@@ -860,6 +860,11 @@ grandfather. The working rules:
   ordinary authoring; only a drop means a gate went quiet). A deliberate
   drop — a replaced duplicate, a disclosed deviation, a mirror-rule
   conversion — is traced to its item and named in the commit.
+- **The rules are consolidated at every close-out**
+  (`docs/briefs/consolidate.md`). A lesson becomes a gate, one rule merged
+  into its place, or history only; `npm run corpus:budget`, part of
+  `npm test`, fails a document or a reader over its word budget in
+  `data/corpus-budget.json`, and the budget is raised only by Derek.
 - **A decision left to Derek is shown, not only described** *(Derek,
   November 15, 2026)*. Whenever a handoff says something is "up to Derek",
   "for Derek", "needs review", or a ruling he may want to overrule, the

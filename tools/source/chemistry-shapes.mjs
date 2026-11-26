@@ -11,6 +11,13 @@
 //   node tools/source/chemistry-shapes.mjs <chapter> --list     every keyed unit, one line each
 //   node tools/source/chemistry-shapes.mjs <chapter> --figures  and every numeric key's figures and sign
 //
+// After the table comes each section's READING LIST: the form sections of
+// the playbook's "Graded items" its author opens, decided by the shapes the
+// section keys. An author reads the rest of the playbook whole and these on
+// demand, so a chapter with no electron configuration does not read that
+// form (docs/briefs/consolidate.md; data/corpus-budget.json counts them
+// against the document, not against the author).
+//
 // After the flags come NOTES: the units whose STRUCTURE the page must shape
 // for the source gates — a part that is only an image, an answer that is
 // only an image, a part the solution leaves unkeyed, a lettered answer under
@@ -373,6 +380,29 @@ export function figureRows(unit) {
   });
 }
 
+/**
+ * The form sections of docs/subjects/chemistry.md "Graded items" a section's
+ * author reads, from the shapes its keyed answers take. Each name is the
+ * opening words of a heading there (a test holds them to the file). `counts`
+ * is one row of the shape table; `hybridization` and `graph` are counted
+ * from the answers and stems, which the table has no column for.
+ */
+export const FORM_SECTIONS = [
+  { heading: 'Measured quantities', when: (counts) => counts.number + counts['equation+'] > 0 },
+  { heading: 'Graph readings', when: (counts) => counts.graph > 0 },
+  { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] > 0 },
+  { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
+  { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
+  { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
+];
+export function formSections(counts) {
+  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, hybridization: 0, graph: 0, ...counts };
+  return FORM_SECTIONS.filter((form) => form.when(filled)).map((form) => form.heading);
+}
+/** An answer that names a hybridization; a unit whose stem names a graph and whose answer prints a number. */
+const HYBRIDIZATION = /hybridi[sz]|\bsp[²³23]?d?[²2]?\b/;
+const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling) diagrams?)\b/i;
+
 function main(argv) {
   const chapter = Number(argv[0]);
   const all = chapters();
@@ -386,18 +416,21 @@ function main(argv) {
   const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'subshell', 'words', 'sentence', 'drawing'];
   const flags = [];
   const notes = [];
+  const reading = [];
   console.log(`Chapter ${chapter}, ${all[chapter - 1].title}: keyed answers by shape (one row per section; parts counted)`);
   console.log(['section', 'module', ...SHAPES, 'unkeyed'].join('\t'));
   all[chapter - 1].modules.forEach((moduleId, index) => {
     const file = path.join(bundle, 'modules', moduleId, 'index.cnxml');
     if (index === 0 || !existsSync(file)) return;
-    const counts = Object.fromEntries([...SHAPES, 'unkeyed'].map((shape) => [shape, 0]));
+    const counts = Object.fromEntries([...SHAPES, 'unkeyed', 'hybridization', 'graph'].map((shape) => [shape, 0]));
     const lines = [];
     for (const unit of keyedUnits(readFileSync(file, 'utf8'))) {
       if (!unit.keyed) { counts.unkeyed += 1; continue; }
       // One of a closed set (keyed-units `closedSet`): the parts are the options.
       const read = unit.choices ? { shape: 'words', component: `one multiplechoice whose options are the stem's lettered parts (${unit.choices.length}), keyed (${unit.chosen})` } : shapeOf(unit.answer, unit.stem);
       counts[read.shape] += 1;
+      if (HYBRIDIZATION.test(unit.answer)) counts.hybridization += 1;
+      if (/\d/.test(unit.answer) && READS_A_GRAPH.test(unit.stem || '')) counts.graph += 1;
       const answer = unit.answer.replace(/\s+/g, ' ').trim();
       const imageOnly = unit.label && !unit.partText && (unit.media || []).length;
       lines.push(`  ${unit.id}\t${read.shape}\t${answer.slice(0, 90) || '(an image)'}\t→ ${read.component}${imageOnly ? ' — the part is only an image' : ''}`);
@@ -419,7 +452,9 @@ function main(argv) {
     }
     console.log([`${chapter}.${index}`, moduleId, ...SHAPES.map((shape) => counts[shape]), counts.unkeyed].join('\t'));
     if (list) console.log(lines.join('\n'));
+    reading.push(`${chapter}.${index}\t${formSections(counts).join('; ') || 'none'}`);
   });
+  console.log(`\nReading list — the form sections of playbook "Graded items" each section's author opens (a first reading: the parent adds one a ruling calls for):\n${reading.join('\n')}`);
   console.log(flags.length
     ? `\nFlags — rule on each before the wave (a source defect, or a shape the forms do not read):\n${flags.join('\n')}`
     : '\nNo flags: every keyed formula reads and every keyed equation balances.');

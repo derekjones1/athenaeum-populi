@@ -170,7 +170,9 @@ worktree), and has its agent append its report as it goes.
    A new defect class becomes a lint, test, or playbook rule; a new grader
    behaviour goes in the `docs/subjects/math.md` token table, a new item
    ruling in its "Rulings on item shapes" — for Chemistry, in the verdict
-   tables and the "Exercises" table of `docs/subjects/chemistry.md`.
+   tables and the "Exercises" table of `docs/subjects/chemistry.md`. Each
+   is written and placed as `docs/briefs/consolidate.md` says, and
+   `npm run corpus:budget` stays inside every budget.
 
 ## Budget (Opus tokens unless noted, measured on the campaign)
 

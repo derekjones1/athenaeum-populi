@@ -95,9 +95,14 @@ campaign, the figure-alt passes, and their kit — are archived under
   left running on 1315 never blocks it)
 - `npm test` — unit tests, content validation, per-page verification, the
   answer cross-check, the source-key and answer-ledger gates, math lint,
-  figure label readability; stays offline and never fetches upstream — in
+  figure label readability, the documents' word budget; stays offline and never fetches upstream — in
   CI, the source gates (`verify:source-keys`, `verify:fillin-residual`) run
   strict against the fetched checkouts instead of skipping
+- `npm run corpus:budget` — the words of every document an agent reads,
+  and of what one agent of each kind reads before it writes, against
+  `data/corpus-budget.json`; fails over budget (part of `npm test`).
+  `-- --tighten` lowers a budget to the words in use; only Derek raises
+  one. The close-out step it enforces is `docs/briefs/consolidate.md`
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
 - `npm run figures:status -- <dir>` — the figure-engine conversion check:

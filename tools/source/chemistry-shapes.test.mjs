@@ -7,7 +7,9 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { figureRows, stemData } from './chemistry-shapes.mjs';
+import { readFileSync } from 'node:fs';
+import { FORM_SECTIONS, figureRows, formSections, stemData } from './chemistry-shapes.mjs';
+import { sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const unit = (stem, answer) => ({ keyed: true, stem, answer });
 const BENZENE = 'When 0.963 g of benzene, C 6 H 6 , is burned in a bomb calorimeter, the temperature of the calorimeter increases by 8.39 °C. The bomb has a heat capacity of 784 J/°C and is submerged in 925 mL of water.';
@@ -91,4 +93,28 @@ test('a key a sentence answer states is read; a unit with no numeric key has no 
   assert.deepEqual([copper.key, copper.sentence, copper.flags], ['335.6', true, ['figures']]);
   assert.deepEqual(figureRows(unit('What is the identity of the metal?', 'Copper is a likely candidate.')), []);
   assert.deepEqual(figureRows({ keyed: false, stem: 'How much heat is produced?', answer: '' }), []);
+});
+
+// The reading list (docs/briefs/consolidate.md): an author opens only the
+// form sections of the playbook's "Graded items" that the section's keyed
+// shapes call for, so every name the tool prints must be a heading there.
+test('the reading list names a form section for each shape that needs one, and none for a section of sentences', () => {
+  assert.deepEqual(formSections({ number: 3 }), ['Measured quantities']);
+  assert.deepEqual(formSections({ formula: 1, 'quantum-numbers': 2 }), ['Formulas and equations', 'Sets of quantum numbers']);
+  assert.deepEqual(formSections({ 'equation+': 1 }), ['Measured quantities', 'Formulas and equations']);
+  assert.deepEqual(formSections({ subshell: 1, hybridization: 1, graph: 1 }), ['Graph readings', 'Electron configurations and orderings', 'Hybridization labels']);
+  assert.deepEqual(formSections({ words: 4, sentence: 9, drawing: 1 }), []);
+});
+
+test('every form section the reading list can name is one heading under "Graded items" of the playbook', () => {
+  const playbook = readFileSync(new URL('../../docs/subjects/chemistry.md', import.meta.url), 'utf8');
+  const graded = sectionNamed(playbook, 'Graded items', 'docs/subjects/chemistry.md');
+  const forms = sections(graded.text).filter((section) => section.level === 3).map((section) => section.title);
+  for (const { heading } of FORM_SECTIONS) {
+    assert.equal(forms.filter((title) => title.startsWith(heading)).length, 1, `"${heading}" opens exactly one ### heading under "Graded items"`);
+  }
+  // And the other way: a form section added to the playbook is one the tool can name.
+  for (const title of forms) {
+    assert.ok(FORM_SECTIONS.some(({ heading }) => title.startsWith(heading)), `the playbook's form section "${title}" is in FORM_SECTIONS, or no author is ever told to read it`);
+  }
 });

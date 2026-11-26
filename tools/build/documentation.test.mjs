@@ -536,11 +536,14 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
   assert.equal(describeIncorrectFeedback('123.88', 'sig-figs:6 last-digit:1', '123.896'), NEAR_MISS_FEEDBACK + NEAR_MISS_TABLE_SENTENCE);
   assert.ok(!read('assets/js/components/math/fill-in.js').includes('own data give'), 'the component names one answer');
   // The data, the tool, the gate's two statuses, the register and its note are named as the code names them.
-  for (const named of ['data/chemistry/elements.json', 'tools/verify/molar-mass.mjs', '`data-differs`', '`table-differs`', DATA_REGISTER, '--write-register',
+  for (const named of ['data/chemistry/elements.json', 'tools/verify/molar-mass.mjs', '`data-differs`', '`table-differs`', DATA_REGISTER,
     'data/chemistry/constants.json', 'tools/source/constants-table.mjs', 'tools/figures/periodic-table.mjs']) {
     assert.ok(chem.includes(named), `the playbook names ${named}`);
     if (/^(?:data|tools)\//.test(named)) assert.ok(exists(named), `${named} exists`);
   }
+  // Writing the register is the parent's close-out step, so the command is
+  // in the run recipe and not in the rules an author reads (November 26, 2026).
+  assert.ok(read('docs/briefs/chemistry/run.md').includes('--write-register'), 'the run recipe names the command that writes the register');
   assert.ok(chem.replace(/\s+/g, ' ').includes(DATA_SOURCE_NOTE), 'the playbook quotes the Source note the gate looks for');
   assert.ok(measuredKeyProblem('0.674', 'sig-figs:3'), 'the lint refuses sig-figs without last-digit');
   assert.match(chem, /`sig-figs:1`\s+takes\s+`last-digit:0`/);
@@ -1441,4 +1444,40 @@ test('the chemistry playbook\'s hybridization table is what the grader does (cha
     }
   }
   assert.ok(typedRead >= 18, `the typed responses are read (${typedRead})`);
+});
+
+// ---- rules, not their history ----------------------------------------------
+
+test('the Chemistry playbook and run recipe carry rules, not their history', async () => {
+  // docs/briefs/consolidate.md, "How a rule is written", rule 4: an operative
+  // document holds no date, no "(chapter N)" tag, and no name of who ruled —
+  // that is the run's narrative, and it goes to docs/history/chemistry.md.
+  // The Chemistry playbook reached 37,900 words with 115 dates and 142
+  // chapter tags in it before the November 26, 2026 consolidation; this
+  // holds the two documents that were cut. The dates of the source itself
+  // (when it was pinned, the PDF's date, the baseline commit) are facts an
+  // author acts on, so the playbook's introduction and "Source and
+  // authority" are not read here.
+  const { sectionNamed } = await import('./corpus-budget.mjs');
+  const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
+  const MARKS = [
+    [new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:[–-]\\d{1,2})?(?:,\\s+20\\d\\d)?`, 'g'), 'a date'],
+    [/\*\((?:chapters?\s+\d|pilot)[^)]*\)\*/g, 'a "(chapter N)" tag'],
+    // "(Derek, …)" says who ruled; "a decision for Derek" is a rule about who decides.
+    [/\(Derek\b|\bDerek,\s/g, 'the name of who ruled'],
+  ];
+  const playbook = read('docs/subjects/chemistry.md');
+  const firstHeading = playbook.indexOf('\n## ');
+  const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/chemistry.md').text;
+  const rules = playbook.slice(firstHeading).replace(source, '');
+  assert.ok(rules.length < playbook.length - source.length + 1 && rules.includes('## Exercises'), 'the rules are read, without the source facts');
+  for (const [name, text] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')]]) {
+    for (const [pattern, what] of MARKS) {
+      const found = [...text.matchAll(pattern)].map((match) => {
+        const line = text.slice(0, match.index).split('\n').length;
+        return `${match[0]} (near "${text.split('\n')[line - 1].trim().slice(0, 60)}")`;
+      });
+      assert.deepEqual(found, [], `${name} holds ${what}: state the rule, and move the story to docs/history/chemistry.md`);
+    }
+  }
 });

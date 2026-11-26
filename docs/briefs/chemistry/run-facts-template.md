@@ -64,6 +64,11 @@ that does not apply.
   and a ruling for the parent before the wave. List too each worked
   example whose printed numbers move, and which of the playbook's two
   Source-note wordings it takes.
+- **Reading list**: the lines `node tools/source/chemistry-shapes.mjs
+  <chapter>` prints under "Reading list", pasted whole — for each section,
+  the form sections of playbook "Graded items" its author and checker
+  open. The parent adds a form a ruling calls for (a graph the stem only
+  links, a hybridization the answer writes in words).
 - **Figure counts and signs** (playbook "Figure counts of a key" and the
   sign rule, "The question's words decide a heat key's sign"): the
   section `node tools/source/chemistry-shapes.mjs <chapter> --figures`

@@ -7024,6 +7024,1795 @@ either value.
   November 25): the conflict, the proposed answer, the reason, and what it
   would change.
 
+## The playbook and the run recipe consolidated (November 26, 2026)
+
+Derek asked whether the project's method was sound. The one structural
+weakness found was that rules were only ever added: this playbook had
+reached 37,887 words in seventeen days (about 55,000 tokens an author read
+before writing one page, with 115 dates, 142 "(chapter N)" tags, and 30
+attributions in it), and it was the third time a rulebook had to be cut by
+hand (Microbiology on September 8, math on October 13). He asked for the cut
+and for a way to make it part of every run: "author, prune/refine, improve
+authoring, reflect, author, in a loop."
+
+### What was built
+
+- **`docs/briefs/consolidate.md`**: how a rule is written (one bold
+  sentence, at most one instance, a gate-held rule in one line, no
+  provenance, each rule once in the file of the reader who acts on it),
+  where a lesson goes, and the steps of every close-out. Every run recipe's
+  lessons step points at it.
+- **`npm run corpus:budget`** (`tools/build/corpus-budget.mjs`, part of
+  `npm test`): a word budget for each of the 54 operative documents and for
+  what one agent of each kind reads before it writes
+  (`data/corpus-budget.json`). Over budget fails the gate; `--tighten`
+  lowers a budget; only Derek raises one. Sabotaged once: a lowered budget
+  and a document with none both failed it.
+- **Form sections on demand.** `tools/source/chemistry-shapes.mjs` prints a
+  reading list after its table: for each section, the form sections of
+  "Graded items" its keyed shapes call for. The author and the checker read
+  only those; a test holds the list's names to the playbook's headings in
+  both directions. "Appendices" is no longer an author's reading.
+- **A test that the two cut documents stay cut**
+  (`documentation.test.mjs`, "carry rules, not their history"): no date, no
+  "(chapter N)" tag, no "(Derek, …)" outside "Source and authority".
+- **No memory file per run.** The recipes said "then the session memory
+  file", which is how the session memory grew to 221 files; 191 were moved
+  to an archive beside it and the recipes now say the history entry and the
+  commit are the record.
+
+### How the cut was made
+
+The playbook was split into eleven parts and the run recipe was a twelfth.
+Each went to one Author-kind agent with the brief above, which wrote the new
+part, the text it cut (below), and a ledger with one row per old rule. A
+second Author-kind agent that had not seen the first one's notes then read
+old against new, for one failure only: a rule an agent could act on that was
+now nowhere, or whose meaning had changed. The pilot was "Numeric keys".
+
+| Part | Before | After |
+|---|---|---|
+| Introduction, Source and authority, The section page | 2,475 | 2,115 |
+| Exercises (the shape table) | 7,779 | 7,120 |
+| Stems | 2,662 | 2,151 |
+| Numeric keys | 4,119 | 3,223 |
+| Added items, Hints | 2,551 | 2,167 |
+| Selfchecks, Source defects, The footer | 3,134 | 2,661 |
+| Notation | 2,511 | 1,827 |
+| Graded items, Formulas and equations | 2,736 | 2,325 |
+| Configurations, Quantum numbers, Hybridization | 3,462 | 3,328 |
+| Measured quantities, Graph readings | 2,879 | 2,167 |
+| Figures, Appendices, Knowledge checks, What is still open | 3,579 | 2,524 |
+| **The playbook** | **37,887** | **31,608** |
+| **The run recipe** | **8,964** | **7,329** |
+
+The cut is 17 percent of the playbook and 18 percent of the recipe, less
+than expected: about a thousand ledger rows, and nearly all of them were
+rules. What an author reads fell further, because the form sections are now
+read on demand:
+
+| Reader | Before | After |
+|---|---|---|
+| Section author (brief, playbook, inherited sections) | 54,424 | 40,029 |
+| Section checker | 44,459 | 30,148 |
+| Parent (recipe, template, the inherited §0, `AGENTS.md`, the new brief) | 15,562 | 15,023 |
+
+### What the second readers found
+
+Thirteen loss checks returned 21 findings, all fixed before the files went
+in: four rules or deciding instances lost, twelve changed, five added.
+
+- **A bare "(lint)" on a rule whose lint holds only part of it** was the
+  commonest (digit grouping in the 1000–2099 band, descriptive subscripts,
+  italic orbital letters, a rubric clause that needs math, the upright
+  label, `lookup: true`). The brief now says a bare "(lint)" claims the
+  whole sentence and a partial gate is named with its part.
+- **A mark that a rule awaits a decision is not provenance.** "Graph
+  readings" lost its "for Derek" on the reading token for a computed value;
+  it is restored in the rule and in "What is still open".
+- **A rule that lived only in a section the author no longer reads.**
+  "In Appendices E through M a stale value is not a defect" is now also in
+  "Numeric keys".
+- Conditions dropped in a merge: "no entry excuses it" (a molar mass asked
+  for itself), "or degrades content" (the `\dfrac` watch), which sentence of
+  a multi-sentence answer a formula-named part is keyed from, "the parent's
+  own table" recomputed, a long section's tiles split between two readers.
+
+Two things the playbook now says that it did not: the tie rule is named
+where it is used (Section 1.5's round-half-to-even), and a formula or
+equation key that does not read is reported and keyed with the parent's
+correction.
+
+### Moved to another reader
+
+Six rules addressed to the parent went to the run recipe (the marked-atom
+reading, a figure count re-read after the solve, the `decimal-places:<n>`
+token and the nuclear-equation and structural-formula forms settled at the
+gate probe, the graph-reading key measured by the parent) and three to the
+checker brief (stem punctuation, a key word the glossary does not pair, a
+long Practice group read for seams). The command that writes the
+source-print register is in the recipe's close-out and no longer in the
+playbook; the documentation test follows it there.
+
+### Open for Derek
+
+1. **The budgets start with no headroom**: each is the words in use,
+   rounded up to the next hundred (`docs/subjects/chemistry.md` 31,700, the
+   author's reading 40,100). A new answer form in a later chapter (a pH
+   needs `decimal-places:<n>` in chapter 14) will not fit the playbook's
+   budget without a cut or a raise. Recommended: keep the author's reading
+   at 40,100, since a form section does not count against it, and raise the
+   document's budget by the size of each new form section when it is
+   approved.
+2. **The shape table of "Exercises" (7,120 words) is read whole by every
+   author**, though a section meets a handful of its 70 rows.
+   `chemistry-shapes.mjs --list` already names the component for each keyed
+   unit. Recommended next: the run facts carry that list, and an author
+   reads the table's first column and only the rows and bullets of the
+   shapes listed — about 5,000 words less.
+3. **The inherited reading is 13,300 words** (life-sciences "Exercises",
+   the core's §3), counted whole as an upper bound; a good part does not
+   apply to this book. Recommended after the table: one page of what
+   Chemistry inherits, in place of the two.
+4. Still open from Sections 11.3–11.5: the reading token on a value
+   computed from a graph reading (11.3), and nitrobenzene's K_f in 11.4's
+   table.
+
+### Text cut from the playbook
+
+Verbatim, grouped by section and by the bold opening of the rule each piece
+came from. Nothing below is operative.
+
+**Moved from the playbook's opening, "Source and authority", and "The section page, in order" (part 01)**
+
+**Introduction**
+
+- "the engine work and the chapter 1 pilot landed the same day."
+- "Chemistry is the first book that is neither a math book nor a
+  life-sciences book."
+
+**The pin postdates the PDF.**
+
+- "Module `m68727` (5.3 Enthalpy) was rewritten wholesale in the last
+  commit (7,823 lines added, 836 removed) and needs a real read against the
+  PDF when chapter 5 is authored."
+
+**The section page, in order**
+
+- "*(pilot, chapter 1.)*"
+
+**Feature boxes.**
+
+- "The first two names are confirmed from the PDF (chapter 1) and
+  "Portrait of a Chemist" from 2.4's (Paula Hammond), and "How Sciences
+  Interconnect" from 3.1's (the neurotransmitter box)."
+
+**Worked examples.**
+
+- "— the item after a Solution is that example's check, as the math books'
+  Try It is."
+
+**A display equation row fits the column**
+
+- "because the page scrolls an over-wide row sideways with no scrollbar and
+  the learner sees it cut off"
+
+**`## Key equations`**
+
+- "The same holds for any difference between the source's key-equations
+  table and the body's equation (4.4: the table drops the percent sign the
+  body prints) — the body's form, a footer clause, an erratum *(chapter
+  4)*."
+
+**`## Key terms`**
+
+- "the source prints almost none"
+
+**Small conventions every page follows**
+
+- "none of them is held by a lint, so each is the checker's to tick
+  (`checker.md` §3 lists them)."
+
+**A reference to another section is a link to that section's page**
+
+- "*(Derek, November 14, 2026; until then it was plain text)*"
+- "and linked by the run that writes it."
+
+**A reference to an appendix is a link to the appendix's page**
+
+- "— the source links them (73 times; 36 to Appendix G), and a learner sent
+  to a table for a value must reach it in one step."
+
+**A hint names the section that teaches what the item needs and this page does not**
+
+- "*(chapter 11)*"
+
+**A reference to a whole chapter is resolved to the section meant**
+
+- "*(chapter 10)*", "*(chapter 11)*"
+- "The run that writes a chapter links what earlier pages say of it."
+
+**Where the content asks the learner to consult what an appendix holds, the words are linked to that appendix even where the source links nothing**
+
+- "*(Derek, November 10, 2026)*"
+
+**Where the stem has no words that name the thing, it takes one linked parenthesis**
+
+- "the form every chapter from 5 on uses"
+- "(10.3 and 10.4 first named Appendix E only in hints; the consistency
+  reader set them beside 10.6) *(chapter 10)*."
+
+**The periodic table is on every page of the book, so no sentence is added for it**
+
+- "*(Derek, November 11, 2026)*"
+- "The lint refuses an added "Use the periodic table.""
+- "and the figure is screens away *(the November 13 sweep linked 2.5's
+  "Using the periodic table" stems; its eight "Use the periodic table"
+  stems followed on November 14, and until then this paragraph still said
+  such a page "needs no link")*."
+
+**A link to a table appendix opens the table over the page**
+
+- "*(Derek, November 11, 2026)*"
+- "— `SiF4` finds SiF₄(*g*) among Appendix G's 360 rows — instead of
+  leaving the page and the answers typed on it"
+- "The author's part does not change:"
+
+**What the page adds to the source's body**
+
+- "*(November 14, 2026)*"
+- "(illustrated with units no exercise uses, so it works no item)"
+
+**a worked example of the book's own, brought forward from the section that prints it**
+
+- "4.2 lists the basic-solution steps and works none, its Check Your
+  Learning and four exercises ask for one"
+
+**Exercises — text moved from the playbook**
+
+**(section opening)**
+- *(pilot, chapter 1.)*
+
+**Every keyed source exercise reaches the page**
+- three in the book (5.2's copper example, 12.3, 13.4) — *(the list is kept on the page as an instance)*
+- *(November 14, 2026, chapter 5; until then every reader took the first and lost the second)*
+
+**Row "a thermochemical equation and its ΔH"**
+- and `chemistry-shapes` reads the answer as a number.
+- *(November 14, 2026, chapter 5)*
+
+**Row "the name of a unit that is one word or a counted word" — A base unit's symbol keeps its case**
+- *(November 24, 2026, audit G11: `M` and `KG` passed for `m` and `kg`)*
+- … fold case as before
+
+**Row "a unit that is a quotient or a product"**
+- The text grader reads `/`, `·`, `×`, `*`, and `°` as spaces, so as a `textin` the product passes for the quotient: a key or accept member carrying one is a lint error in this book
+
+**Row "the name of a compound or an ion"**
+- **A name the module prints as out of date is not a second name** *(Section 2.7)*
+- The grader does not call such a name wrong: a classical -ous/-ic name of the KEYED compound is answered "That is an older name. Give the systematic name." in the tone of a right answer in the wrong form, and the field stays open (`assets/js/lib/text/older-names.mjs`, a table of nine metals; `gradeText` only — every gate still reads it as incorrect; *November 11, 2026, Derek: until then it was refused as plainly wrong*).
+- **A Greek-prefix name of the KEYED metal compound gets a sibling message** *(November 14, 2026; until then a bare "Not quite")*
+- — `form`, the field open, never correct (`assets/js/lib/text/prefix-names.mjs`; the name's counts must give the charge the key prints, so "titanium trichloride" stays plainly incorrect; `gradeText` only, as for the older names). The message does not call the name wrong — IUPAC allows it — and names neither the metal nor whether a numeral is needed.
+- **A name typed without its Roman numeral, or with the charge as an ordinary number, is told so** *(November 14, 2026; until then a bare "Not quite" on eleven items of 2.7)*
+- A wrong charge in either notation stays plainly incorrect, and neither message gives the numeral (`numeralProblem` in `check-text.mjs`, read only against a key that writes a word and then a numeral in parentheses; `gradeText` only).
+- **The opposite slip — a metal of one charge named with that charge as a Roman numeral — is told so too** *(November 24, 2026, audit G13; until then a bare "Not quite")*
+- — IUPAC allows the numeral and 2.7's own example writes "gallium(III) nitride", so the compound is right. Only the metal's one charge (the metals of `FIXED_CHARGE` in `prefix-names.mjs`: groups 1 and 2, aluminum, zinc, cadmium, silver); another numeral stays plainly incorrect (`hasUnneededNumeral` in `check-text.mjs`; `gradeText` only).
+- The item's hint still says what form the name takes — the charge as a Roman numeral in parentheses — since the message does not.
+- The source gate holds a name key to the WHOLE name the source prints
+
+**Row "an electron configuration"**
+- the gate holds each item to the sentence of the element its closing names *(November 15, 2026, chapter 6)*
+
+**Row "an atom's configuration and its ion's, or two ions'"**
+- *(chapter 7)*
+
+**Row "an ion's configuration printed as a bare noble-gas core"**
+- the full expansion and any core-plus-rest of the same electrons are graded right, and the neutral atom's configuration is told the count is wrong.
+- *(chapter 7)*
+
+**Row "an ordering"**
+- *(chapter 6)*
+
+**Row "an ordering the source prints with commas"**
+- The gate reads the comma list as that ordering when its members are the stem part's own, and refuses the reverse or any other order *(chapter 7)*
+
+**Row "an ordering whose members the page's own data tie"**
+- *(chapter 7)*
+
+**Row "a set of quantum numbers for ONE orbital or electron"**
+- *(November 15, 2026)*
+
+**Row "a subshell"**
+- the word grader folds the letter's capital and, against a key that is a subshell, a space between the number and the letter, and the noun after it … *(chapter 6)*
+
+**Row "a hybridization"**
+- The gate holds the key to one WHOLE label the answer prints … *(chapter 8)*
+
+**Row "a bond order, or one per species"**
+- The gate holds the key to the number after "bond order" of the species the closing names, never a subscript ("H₂ bond order = 1" keys 1, not 2) *(chapter 8)*
+
+**Row "bond orders of a group and its member with "the strongest bond""**
+- : the gate reads the species after "strongest bond is" (any superlative the question prints) and options that are formulas through the formula grader, so `O₂²⁻` is not `O₂²⁺` *(chapter 8)*
+
+**Row "one sentence answering several lettered parts"**
+- the gate reads it as the letter *(chapter 8)*
+
+**Row "values sorted by atom"**
+- , so P's shape under S is refused. *(chapter 8)*
+
+**Row "a yes or no that opens the answer"**
+- *(chapter 8)*
+
+**Row "one count per label the stem names"**
+- the gate holds each item to its label's number and refuses an item whose closing names none *(chapter 6)*
+
+**Row "a count said beside labels that are no numbers"**
+- the gate reads a subshell's shell number and an old group label as labels, so the 3 of "3d" or the 5 of "5A" is refused *(chapter 6)*
+
+**Row "a choice the answer names by its LETTER"**
+- *(chapter 6)*
+
+**Row "a lone letter answering a lead-in"**
+- (`closedSet` reads a lone letter under "the most", "the least", "the largest" …) *(chapter 7)*
+
+**Row "members of the stem's unlettered list"**
+- The gate holds yes to the members the answer lists and no to the rest. *(chapter 6)*
+
+**Row "two formulas after an "or""**
+- *(chapter 6)*
+
+**Row "a formula and the symbol of a quantity the module abbreviates"**
+- The gate reads the name through the module's own parenthesis (`printedAbbreviations`) *(chapter 6)*
+
+**Row "two ions the stem tells apart by their charges"**
+- *(chapter 6)*
+
+**Row "several of these at once"**
+- — the source keys nothing more for a covalent part, so there is nothing more to grade there
+- `verify:source-keys` refuses the shape unwrapped (`conditionalUnwrapped`)
+
+**Row "counts of particles"**
+- the source gate reads that sentence and refuses a swapped pair
+- , and the parent lists it in `verify:replay`'s allowlist — *(parent step; already in run.md, "`npm run verify:replay` before the solve")*
+
+**Row "a nuclide symbol with its mass number"**
+- *(November 24, 2026, audit G6: it was "does not read as a formula")*
+- — the atomic number typed first, since the two are stacked in print
+
+**Row "a list sorted into the stem's categories by one answer sentence"**
+- The source gate finds the category whose list holds the member the stem prints
+
+**Row "a list sorted into the stem's categories by SENTENCES"**
+- The gate reads the one sentence that lists the member, its category word through the module's own parenthetical names ("an anion (a negative ion)", `printedGlosses`); a member printed after the colon is the exercise's, never an unkeyed twin's lettered part of the same symbol *(chapter 7)*
+
+**Row "one of the stem's own categories for each of TEN OR MORE short lettered parts" (sortbins)**
+- `verify:source-keys` reads the sortbins as the exercise whose parts its labels are (`judgeKeyedSortbins`): every label a part, every part a label, each label in the one bin its part's answer segment names — by either name of a bin, then through the glossary's alias pairs — and a wrong bin, a missing label, or an extra one is `key-differs`; `verify:source-coverage` counts each labelled part rendered; the blind solve maps every label to a bin.
+- *(November 14, 2026)*
+
+**Row "the parts sorted by LETTER"**
+- (`categoryLetterParts`) *(chapter 7)*
+
+**Row "parts named by FORMULA"**
+- : the gate says yes to the parts the sentence sharing most words with the question lists.
+- and the gate's `conditionalUnwrapped` refuses it *(chapter 7)*
+
+**Row "an answer by role"**
+- *(chapter 4)*
+
+**Row "an answer that tells atoms of one element apart by MARKING"**
+- The gate finds each value in the answer but does not hold it to its atom, so the parent checks each field against the marked symbol. *(moved to run.md as a parent rule)*
+- *(chapter 7, November 15, 2026)*
+
+**Row "a charge"**
+- — the source gates, the solve, and the ledger read the value as before —
+- (… the old "…as a signed number, the sign first, …" is refused, and the token and the closing each require the other)
+- Section 4.2 of the book: "The proper convention for reporting charge is to write the number first, followed by the sign (e.g., 2+), while oxidation number is written with the reversed sequence."
+- Proven through the gate for a cation (2.3's platinum ion), an anion (7.1: the gate reads the charge off the ion's superscript — "P³⁻" keys `-3` — and the stem's "anion" or "cation" chooses among several ions), and a molecule ion (8.4's F₂).
+- *(November 16, 2026, Derek: a charge is written as Section 4.2 says)*
+
+**Row "an oxidation state"**
+- *(chapter 4)*. Word for word since chapter 8 … *(chapter 8)*
+- which the source gate reads
+
+**Row "a formal charge per element"**
+- The gate holds each item to its element's number. *(chapter 7)*
+
+**Row "oxidation states AND formal charges"**
+- the gate holds an "Enter the oxidation state of O …" item to the number after O in the oxidation-state list and an "Enter the formal charge of P …" item to the formal-charge list
+- *(chapter 8)*
+
+**Row "several equations in one answer"**
+- *(chapter 4)*
+
+**Row "a type of reaction where the stem names no set"**
+- *(chapter 4)*
+
+**Row "a name or a level for each lettered part"**
+- *(chapter 11)*
+
+**Row "an equation the stem itself says may have more than one correct answer"**
+- *(chapter 4)*
+
+**Row "amounts answered for each part of another exercise"**
+- *(chapter 4)*
+
+**Row "a chain of rate expressions"**
+- `verify-source-keys` reads every option as terms (species, sign, coefficient) and holds the key to the source's chain term for term (`rateChain`)
+- *(Derek, November 25, 2026, chapter 12)*
+
+**Row "a value estimated from a graph"**
+- *(chapter 9; a self-check until November 17, 2026)*
+
+**Row "several quantities asked in one sentence"**
+- ; the lint reads fill-ins that share one stem up to the closing sentence as parts of one question *(chapter 9)*
+
+**Row "a drawing labelled with the part's own formula"**
+- *(chapter 7)*
+
+**Row "a drawing and words"**
+- (8.1's O₂ sketch, 8.4's labelled σ* drawing) *(chapter 8)*; … *(chapter 7)*
+
+**Row "drawings for each part and a choice"**
+- *(chapter 7)*
+
+**Row "a geometry asked alone"**
+- (the source's own answer to 8.2's printed 19(b))
+- *(chapter 8)*
+
+**Row "two values named in one answer"**
+- *(chapter 7)*
+
+**Row "a part told apart from its siblings only by bold type"**
+- *(chapter 7)*
+
+**Multiple choice stays open**
+- *(Derek, November 10, 2026)*
+- *(Derek, November 25, 2026)*
+
+**An `accept` member is one of two things**
+- *(chapter 2, Sections 2.5–2.6)*
+- *(November 24, 2026)* (on "A third kind, added on re-review")
+
+**A geometry name's `accept` members are the forms the module prints, and the shape's other form**
+- *(chapter 7; changed November 18, 2026)*
+- a learner who types "tetrahedron" for "tetrahedral" knows the answer, so
+- so one name is graded one way everywhere
+
+**From "Stems" (playbook consolidation, part 03)**
+
+**"Enter the … in …" is added only where the source stem leaves the unit open.**
+- "since a rate's unit has no readable spelled form."
+- "*(chapter 2)*"
+
+**In a `fillin` or `multiplechoice` stem a reaction is `$\ce{…}$`** / **One too long for the item's card is split after its arrow**
+- "so the line can wrap (a browser test holds it; the source gates read either form)."
+- "A unit is never inside a stem's math span (`$1.00 \times 10^{3}$ kg` — lint), and a symbol with its value is `($d$ = 0.7134 g/mL)` *(chapter 4)*." (merged into the next rule)
+
+**A symbol with its value in a stem is the symbol in math and the value and unit in prose**
+- "*(November 14, 2026, chapter 5)*"
+- "The stem's math is spoken whole and a unit inside it is read as a product, so a value and its unit inside a stem's math span is a lint error (`$\Delta H = -314\ \text{kJ}$`, as `$12.0\ \text{kg}$`)."
+
+**One part asked in two units and answered in both**
+- Second instance: "("Calculate the heat capacity, in joules and in calories per degree, of the following: …" → "47.6 J/°C; 11.38 cal °C⁻¹";"
+- "`verify:source-keys` holds each item to the number printed under the unit its closing sentence names (an item that names neither is refused), and `verify:source-coverage` requires both items for the part *(November 14, 2026, chapter 5)*."
+
+**A key with a fractional coefficient closes "Type a fraction as 1/2."**
+- "(lint), as a half-reaction item closes "Type an electron as e-.": the equation field's guide says nothing of fractions *(November 14, 2026, chapter 5)*."
+
+**A half-reaction item closes "Type an electron as e-."**
+- "(lint): the equation field's guide does not say an electron is typed *(chapter 4)*."
+
+**A lettered part that names an earlier part by what it produced**
+- "*(chapter 4)*"
+
+**A plain-text address in a stem that no longer answers**
+- "*(chapter 4)*"
+
+**A `multiplechoice` that follows a typed field under one shared stem closes with the question it keys**
+- "*(chapter 8)*"
+- "— four of 8.3's choices first printed only the stem, which never asked what their buttons answer (the rendered-page reading)."
+
+**A charge's closing asks the number first**
+- "*(November 16, 2026, Derek: a charge is written as Section 4.2 says)*"
+
+**"with its sign" is never written**
+- "A negative answer is typed with its minus sign as a matter of course, and the phrase on the negative keys alone tells the learner the answer is negative."
+
+**A part that leans on an earlier part**
+- "No parenthetical sentence and no pointer back: the item above is one keystroke from the item below, and a stem that prints the answer above it has answered it."
+- "the coverage gate matches a part to its source by its stem, and a reworded referent reads as an exercise the page lacks."
+
+**A part named by its letter is named by its position**
+- "*(chapter 2)*"
+- "No lint reads a question for "(a)": the checker does." (the checker brief, `docs/briefs/chemistry/checker.md` "A stem or model answer that names a part by its letter", holds it)
+
+**A keyed exercise that says "repeat [another exercise]"**
+- Second instance: "2.4's Build a Molecule exercise"
+- "points at an unkeyed exercise the page omits, and the learner cannot repeat what the page does not print."
+- "The source gates read such an item as the exercise that refers, not the one it quotes (`keyed-units.mjs`, `refersTo`)."
+
+**A stem that needs an example or an exercise of another section**
+- "*(chapter 6)*", "*(chapter 5)*"
+- "and the source gates match such a stem (`withoutCrossReference`)."
+- ""Table N.M" and "Figure N.M" are the source's numbers and are refused everywhere but the footer and the Source notes (lint)."
+
+**A reaction inline in BODY text too long for a phone's line is split after its arrow into two math spans**
+- "(5.3's two formation equations made the page scroll sideways at 390 px)"
+- "mhchem draws it as a raised dot (lint) *(chapter 5)*."
+
+**A cross-reference to an exercise**
+- "(1.6's cubit exercise lost "(two significant figures)" with its cross-reference)."
+
+**A display equation inside an exercise stem**
+- "(a shortcode parameter cannot hold `$$…$$`)"
+
+**An item identified only by formatting is also named in words.**
+- "An underline is not announced by a screen reader:"
+
+**A stem that asks about each part of ANOTHER exercise**
+- "The referenced exercise is an even-numbered one the page omits, so its part is the only place the learner meets the datum, and it is what the source gates match (nine exercises: 4.3 twice, 13.2, 17.1 twice, 17.2 twice, 17.7, 19.2)."
+
+**An item bound to a figure or table**
+- "the ledger binds that form to the next figure after the item *(November 15, 2026)*."
+- Duplicate statement: "a stem whose figure the source places after the item says "the figure of …, below", and the answer ledger binds it to the next figure *(chapter 6)*."
+
+**A lettered part that is only an image**
+- "The figure is the only thing that tells the parts apart, for the learner and for the source gates, which match such a part by the image its item is bound to."
+
+**A key whose word is not in the stem's own set**
+- "The source gate reads the answer through the module glossary's own "(also, …)" pairs (`glossaryAliases`), so such a key is confirmed and a wrong one refused; a word the glossary does not pair is a prose key, and the checker's to tick."
+
+**Every stem ends with its punctuation**
+- "(read by the checker; no lint holds it) *(chapter 3)*."
+
+**An ordering stem never lists its members in the key's order or its reverse**
+- "a list that does answers the item whatever the field requires, and the replay does not see it (6.5's "Mg, Ca, Rb, Cs" for the key Mg < Ca < Rb < Cs; the rendered-page reader found it)."
+- "(lint, `orderingStemAnswers`) *(chapter 6)*." / "*(chapter 10)*"
+
+**The closing sentence of a name or symbol item says whose**
+- "*(chapter 2; 2.3's earlier "Name the element." stands)*"
+- "(2.5: metal or nonmetal, then the further classification — two `sortbins` since November 14, 2026, twenty multiple choices before)"
+
+**A keyed exercise whose answer comes from a linked simulation**
+- "*(chapter 12)*"
+
+**A units question whose answer the sibling items' closings print**
+- "*(chapter 12)*"
+
+**Numeric keys — text moved from the playbook**
+
+**A key that depends on a table of values is what that table gives**
+- *(chapter 7)*
+
+**`last-digit` is decided by where the numbers come from**
+- *(chapter 4)* (on the 4.5 gallium exception)
+- *(chapter 9)* (on the 9.1 pressure exception)
+- **Any measured value the learner fetches from a table is `1`** — … *(chapter 5)*.
+
+**A numeric key is what this book's own data give: one data set, one right answer**
+- *(Derek, November 12, 2026; this supersedes the November 11 ruling that the source's value stays the key, and the second "worked" value that stood beside it for a day)*.
+- The source's answer key was worked from other masses than its own four-figure table (1990s values: H 1.00794, Cl 35.4527, Zn 65.39), so no table reproduces every answer it prints. The key is therefore this book's: one value, …
+
+**A formula, molecular, or molar mass asked for itself**
+- The gate holds such a key to the tool's sum exactly (`table-differs`; no entry excuses it), …
+
+**Where the key stands a unit or two of its last place from the source's print, the gate reads a data difference**
+- (`dataDifference`; the gate's reading, *chapter 5*).
+- … which the gate writes on request (`node tools/verify/verify-source-keys.mjs content --write-register`) and otherwise checks in both directions; review a change to that file like a key change.
+
+**A row is not an attribution, and a correction is something else.**
+- on 4.3 the mass of C₂H₄ is 5.82 g here and 5.81 in the source, which is what the source's four-figure masses give by this book's method AND what its own first answer, 0.207 mol already rounded, gives — nobody can say which, and the learner needs neither.
+- **A difference no atomic mass causes is a correction, never a row**: 5.3's propane part (d), and 5.3's ammonium nitrate, whose source key divides a heat it had rounded *(chapter 5)*.
+
+**A worked example never reuses a value it has rounded**
+- *(November 14, 2026)*. Section 3.3 tells the learner not to round an intermediate result, and the examples are what a learner copies: 2.3's chlorine example printed 1.99705x = 1.513, and a learner who rounded the same way got 69.16 for the copper Check Your Learning keyed 69.15.
+- (… ; 1.9926 amu + 8.8184 amu = 10.81 amu)
+- Done on 2.3, 3.1, 4.4, and 4.5; the checker retraces every example from its PRINTED numbers and applies its method to its Check Your Learning (`checker.md`).
+
+**A molar mass a stem states for a named compound / A stated value that is simply wrong**
+- *(November 14, 2026)*: 3.3's Check Your Learning gives CoCl₂ 128.9 g/mol, the table gives 129.83, the stem prints 129.8, and the key moves four units with it
+- Until then the source's stem and key stood, and a learner who took the molar mass from the periodic table was marked wrong with nothing said: a stem never states a datum the book's own table contradicts.
+
+**The author's rework is not the check.**
+- A checker who has not read the author's notes recomputes every mass-dependent number on the page, moved or not, and the blind solver answers every mass-dependent item from Appendix A. `last-digit:1` grades a neighbouring value as right, so `solve:compare` lists each agreement that holds only inside the allowance (`≈`): read every row against the table. On 3.1 the checker found five keys left on the old masses, and on 4.4 the solver found a theoretical yield (0.5073 g of copper from the printed 159.60) that author and checker had both passed from the unrounded sum.
+
+**No allowance is widened for rounding at each step**
+- *(chapter 4)*
+- **A step-rounder is told, not accepted** *(November 12, 2026)*: every such miss measured in chapter 4 lands one or two units of the last figure outside the allowance (34.9 for 35.0, 73.5 for 73.3 ± 1, 86.53 for 86.56 ± 1), and there the fill-in says "Close, but not within rounding of the answer…" in place of "Not quite" (`compareMeasured`'s `near`; the table under "Measured quantities" quotes it). The verdict is incorrect and no key or token changed for it; no hint needs a sentence about rounding.
+
+**A key the source's own rounded stem misses is a corrected key.**
+- the stem's numbers return 0.4999, and the source's next exercise gives "0.5000 L of a 0.1222-M solution" as data — the stem was built from the answer and rounded.
+
+**A key the source's own arithmetic misrounds**
+- *(chapter 4)*
+
+**No width is chosen, and no key has a second value.**
+- Chapters 3 and 4 first graded these items inside a relative band, `tolerance:<p>%`, set once per chapter (0.05%, then 0.2%): on the one item it took in chapter 4 it graded a molar mass rounded to three figures correct. For a day a per-item `worked:<value>` replaced it, and a right answer read "the source’s answer is …; this book’s own data give …", which read as the book disagreeing with itself. Both tokens are gone from the grader; a page that declares either does not build.
+
+**The question's words decide a heat key's sign**
+- *(chapter 5)*
+- (5.3: −54.04 and −66.4 under "produced" and "evolved"; +81 for an exothermic dissolution)
+- The lint refuses a negative key on an amount and a hint that breaks either half (`tools/lib/heat-ask.mjs` reads the question; the run facts' figure screen reads the source's stems with it).
+
+**A colour is keyed only to light the eye sees**
+- (lint) *(chapter 6)*. Where a stem states its light (a wavelength, a frequency, a photon's energy) and that light falls outside the visible range, …
+
+**"One data set" covers every table of the book, not only the atomic masses**
+- *(chapter 5)*
+
+**A constant is data like an atomic mass.**
+- The run facts list every constant a key uses, as the page states it and as Appendix D gives it, whether or not the page states it (6.1's Avogadro's number was needed by two items and was on no page).
+- A page-level test counts the notes against the entries (`verify-source-keys.test.mjs`: each must open, at the start of a line, with "*Source note:* the answer graded ") *(chapter 6)*.
+
+**Figure counts of a key**
+- *(chapter 5)*
+- A key ruled after the blind solve has its figure count read again by the solver's note, not by the parent alone.
+
+**Water's normal freezing and boiling points are exact**
+- *(Derek, November 25, 2026; chapter 11)*
+- 11.4's table prints 0.0 and 100.0 and the source's seven water keys split, three at tenths and four exact; one Source note under the table says so, and the three keys at tenths are corrections.
+
+**A kelvin temperature has the figures its last place gives**
+- *(chapter 9; the blind solver)*
+- The figure screen reads the Celsius digits, not the kelvin: the parent converts every temperature of the chapter before ruling on its rows (9.2's hydrogen warmed from −196 °C is 12 L, where the source prints 12.1; the parent's first ruling said every temperature of the module carried three).
+
+**A whole-number key whose trailing zeros hide its count is written plain, and so is its display**
+- as chapters 1–8 write them;
+- 0.974 atm from 740 torr is three, 400 torr from 600 torr is three,
+- *(chapter 9; November 25, 2026: the tank was first keyed `350` at two figures, "the count the source's answer needs", under which 349 was told to round and 340 and 360 graded correct — the source's print never sets the count, the data do, and a print the data's count does not reach is a correction with the standing note, "the answer graded for this exercise is written to the number of significant figures its data give")*.
+
+**A whole-number datum in a stem counts every printed digit, trailing zeros included**
+- *(November 24, 2026)*
+- 5.2's "390 mL" is three figures, … "about 90 minutes" is two.
+- *(November 25, 2026: every sig-figs fill-in, worked example, and calculation self-check of chapters 1–12 was read for it; two results of 9.2 moved, errata 3561–3562)*.
+
+**A worked example converts to kelvin with 273.15 and prints the carried value**
+- *(chapter 9)*
+- (the parent first wrote "273.15"; the checker found it).
+
+**A worked example's result with more figures than its data give is corrected as a key is**
+- *(chapter 9)*
+- The examples are what a learner copies, and the same over-count typed into a field is told to round.
+- *(November 25, 2026, Derek: this result first stood as one "whose count is only ambiguous"; the rule above, that a whole-number datum counts every printed digit, leaves no such count, and the exception is withdrawn)*.
+
+**Where two routes of this book end one unit apart, the key is the ideal gas law's and `last-digit:1` takes the other**
+- *(chapter 9)*
+- 9.5: 270 against 269 L
+
+**A value fetched from the page's own table takes `1` even where a neighbouring row's value is then graded right**
+- *(chapter 9; the consistency reader overturned the parent's `0` by setting the item beside its sibling on the same table)*.
+- the `0` exceptions are for a number the STEM prints, or a value reachable without the stem's data
+
+**`answerDisplay`**
+- *(chapter 6)*
+- "in cal/°C" over cal °C⁻¹, 5.1
+- (lint, *chapter 8*: 43 plain displays of chapters 1, 2, 4, 6, and 7 — counts and two charges — were set in math November 16, 2026)
+
+**From "### Added items" and "### Hints" (playbook part 05)**
+
+**Fillers.**
+
+- "Each objective needs its group in `## Practice` filled to the floor, and
+  the keyed exercises do not cover every objective"
+- "A `textin` keyed to a word its objective heading prints is a lint error
+  in this book"
+- "*(chapter 2: "________ discovered that…" reads aloud as nothing)*; a
+  page uses one form throughout."
+
+**Beyond the floor: one item for a subsection nothing practises**
+
+- "*(Derek, November 11, 2026)*"
+- "Section 2.7's six keyed exercises and two Check Your Learnings fill the
+  floor many times over and ask nothing about an acid"
+- "(an accepted second answer counts: 2.7's HBr item accepts "hydrobromic
+  acid" and still is not practice in naming acids, which is why the two
+  recalls stand)"
+- "Whether a subsection is "touched" is a reading, not something a gate
+  can count: the author names the subsection in the ledger note, and the
+  checker reads the claim."
+
+**A long group is divided by `####` sub-headings where its run changes kind**
+
+- "*(November 14, 2026)*. 1.6 asked 49 items under one objective, and 4.2
+  sixteen half-reaction balances under "Compute the oxidation states for
+  elements in compounds"."
+- "**A sub-heading is never placed inside one exercise** *(chapter 8:
+  8.2's stood between parts (c) and (d) of the matches exercise, below the
+  figure its items say is "above")*"
+- "so whether a group needs dividing is the author's reading and the
+  checker's tick"
+
+**A keyed `selfcheck` whose reveal answers a LATER keyed item**
+
+- "*(chapter 4)*"
+
+**A Check Your Learning item is not repeated in `## Practice`**
+
+- "*(chapter 4)*"
+
+**A heading of the same page is a "subsection"**
+
+- "*(chapter 7; "linked" stood here until chapter 9's consistency reader
+  set it beside page-skeleton rule 9, and 80 of the book's 83 hints already
+  wrote it so)*"
+
+**A hint names the tool**
+
+- "The pilot's pages broke this after the rule was written, so the line is
+  drawn by pairs:"
+
+**A subsection whose title is another item's typed key is named by position**
+
+- "2.7's "the subsection on binary acids" stood above the recall keyed
+  `binary acid`, 12.2's "the catalyst subsection" beside one keyed
+  `catalyst`"
+
+**A hint never points at a body passage that works the item's own question**
+
+- "*(chapter 3)*"
+
+**A hint that needs a table of another section names the table and the section**
+
+- "*(Section 2.7)*"
+
+**Where the module names one substance two ways by its state**
+
+- "*(Section 2.7: a parent decision allowed that sentence, and the checker
+  and the consistency reader both read it as the answer)*"
+
+**A choice and the self-check under it are one question**
+
+- "*(chapter 10)*"
+- "— it is what tells the learner a reason is coming —"
+- "(lint: a sentence of the self-check's question missing from the choice,
+  or two hints)"
+- "Eighteen pairs of chapters 1–9 were swept to this."
+
+**Several items may share one hint / The parts of one exercise are a family**
+
+- "*(chapter 2: "ask whether a metal is combined with nonmetals" gave
+  covalent for (NH₄)₂CO₃, which is ionic)*"
+- "*(swept November 14, 2026)*: 1.2's eight element-compound-mixture parts
+  carried eight hints, the two mixtures' alone generic, and three
+  exercises of 4.1 a part or two with a hint of its own; each now has
+  one."
+
+**A hint shared by a family of items is read against every member**
+
+- "*(chapter 4)*"
+
+**A hint for a calorimetry item**
+
+- "*(chapter 5)*"
+
+**The periodic table is not such a figure**
+
+- "*(November 14, 2026)*"
+- "The rule was written for 2.5 when the periodic table was the source's
+  image; it was never swept to the 46 hints of 2.3, 2.6, 3.1, 3.3, and 4.3
+  that say "the periodic table" alone, and those are right as they stand."
+
+**The lint sees two shapes of this rule and no more**
+
+- "**The lint sees two shapes of this rule and no more** — a hint that
+  opens with an arithmetic imperative (multiply, divide, add, subtract,
+  cube, square), and a verdict on the number's digits — on every
+  auto-graded item. Everything else in the table is the checker's to read,
+  key covered."
+
+**A hint that sends the learner to a figure is checked against the image**
+
+- "*(chapter 6; a reading, not a lint)*: the checker and the render reader
+  open the figure and confirm the value can be read off it."
+- "the figure's description says, truthfully, that it has a wavelength
+  scale, so no pattern over the text can see the defect (Derek, November
+  16, 2026)."
+
+**Part 06 — text moved to history (Selfchecks; Source defects and Source notes; The footer)**
+
+**Selfchecks**
+
+**An "Answers will vary" solution**
+- "a rubric of the sample's own details is one only the sample can meet. `verify:source-keys` confirms the form by finding the source's sample carried whole."
+- "**The same form for an answer that is one possible case without the words** *(chapter 2)*"
+- "the gate holds each part to its own segment."
+- "**And for a question that asks for one of many answers by its own words** *(November 24, 2026)*"
+- "the gate reads those words in the question (`ASKS_FOR_A_SET_RE`)."
+
+**A "write a set of …" answer**
+- "which takes any correct set *(November 15, 2026, Derek)*."
+- "is one possible case of an arrangement, and stays a `selfcheck` in the same form as above:"
+- "a rubric of the source's own rows is one only the source's set can meet. The hint may still say which values are free *(chapter 6; first written with the source's rows as the rubric, and rewritten November 15, 2026)*."
+
+**The clauses of one rubric do not overlap**
+- "*(chapter 8)*"
+- "— the same words would tick both boxes. **A lint error in this book** *(chapter 8)*, read as the rubric-run lint reads a clause."
+- Second instance: "\"formic acid\" / \"0.60 mol of formic acid would be equivalent …\""
+- "and joining them to pass a lint made four rubrics worse before the rule was narrowed. The one rubric of chapters 1–7 it refuses (7.6's PH₂⁻ self-check) was split at a seam November 16, 2026."
+
+**Every rubric clause is a run of the model answer's words**
+- "*(November 15, 2026, Derek; a lint error in this book)*"
+- "\"This amount is worthless\" from \"This amount cannot be weighed by ordinary balances and is worthless\" was refused: a clause that leaves words out is how a \"not\" gets dropped."
+- "The model answer is read as it prints, so a clause's plain text is its TeX and markup:"
+
+**A model answer that does not answer what the question asks …**
+- "*(November 24, 2026; the deep audit found about 45)*."
+- "A clause that would need math or a superscript (a checkpoint renders neither) names the quantity in words." — the parenthesis is now "(lint: a checkpoint renders neither)", held by `tools/lint/lints.mjs` (checkpoint `$` math / raw HTML tag errors).
+
+**Source defects and Source notes**
+
+**A Source note beside an item the learner has not yet answered says THAT the source's answer differs**
+- "*(chapter 7)*. The lint refuses a Source note, or a footer, that repeats a clause of three or more words from a self-check's rubric (6.1's footer said the cesium line fell \"outside the visible range\")."
+
+**A source key the arithmetic does not reach**
+- "the parent adds the decisions entry, the `DISCLOSED_DEVIATIONS` line, and the erratum (core §0 rule 4)." (the parent's filing is in run.md, Errata step)
+
+**A key with FEWER figures than the data give**
+- "and a Source note that says only that the graded answer is written to the figures its data give *(chapter 4)*."
+- "**Every disclosed key deviation of this book carries a \"the answer graded …\" Source note** — a misprinted letter in a formula included (2.7's \"AIF₃\", 4.1's \"MgC1₂\") — and a test counts them: the chapter 4 run facts ruled \"no note\" for both of these and the test refused the page."
+- "(\"*Source note:* the answers graded for the two items above are written to …\"; 9.5's balloon exercise carried the same sentence five times, 9.6's Check Your Learning twice)"
+- "and parts with different reasons keep a note each *(November 17, 2026)*."
+
+**A source equation that cannot be right by the book's own tables**
+- "and names no product *(chapter 4)*."
+
+**A statement the calendar has overtaken**
+- "it stands *(chapter 4)*."
+
+**On a page that teaches a rule, every "reason" a worked example gives …**
+- Second instance: "1.6 says 273.15 is exact and then adds 273.2. The result is right and the working is not: corrected on the page with a Source note, as a wrong key is."
+
+**A body fact corrected against an outside source**
+- "(lint: a note between a paragraph that points \"below\" and its figure or table)"
+
+**A claim that is loose rather than wrong**
+- Second instance: "a rule for bracketed atomic masses that the page's own table shows three exceptions to"
+
+**A data figure that is the source's raster image keeps its cells**
+- Second instance: "(6.4's configuration table; 6.5's electron-affinity and ionization-energy figures)"
+- "**A key widened to accept a second answer the page's own data or a measurement supports** (6.5: hydrogen; barium) carries the note … naming no element *(chapter 6)*."
+
+**A Source note beside an unanswered item never lets the key be worked out**
+- "whether the source prints more figures or fewer *(chapter 10: the parent ruled the other opening onto three pages from chapter 9's sentence without counting the book — 28 notes to 4 — and put them back)*."
+
+**A stem that prints one quantity twice, in two units that disagree**
+- "since the key is the source's *(chapter 9)*."
+
+**A stem datum that is physically off is not changed**
+- "*(chapter 9)*"
+- Second instance: "dry air's density at 20 °C printed as the value near 15 °C"
+- "Chapter 10 has four: ammonia's enthalpy of vaporization printed as 4.8 kJ/mol, liquid carbon dioxide's as 9.8 kJ/mol, a table of alcohol vapor pressures, and a cylinder of carbon dioxide at 65 atm and 20 °C."
+
+**A part that leans on an earlier part restates that part's GIVEN data**
+- "*(chapter 9)*."
+
+**A stem's link never leads to a page that prints the item's key**
+- "*(chapter 9)*"
+- "A ruling that puts a link in a stem is made with the target page open." (parent rule; run.md line 374, "A link ruled into a stem is opened by the parent")
+
+**A self-check whose question presumes what the corrected keys erase**
+- "The gate measures how much of a model answer is the source's: an addition is run through `verify-source-keys` before it is kept, and disclosed, never trimmed to pass *(chapter 9; the blind solver's note)*."
+
+**"A key the source's own arithmetic misrounds" needs every number in the stem.**
+- "*(chapter 9)*."
+
+**A drawing answer that draws something the law forbids**
+- "*(chapter 9)*."
+
+**A Source note the parent words from a reader's finding is read against the page's own numbers before it is sent**
+- "the first note on 9.1's \"100–125 km thick\" said the thermosphere lay above that thickness, and the same sentence gives the thermosphere as starting at 80 km; the fix check caught it *(chapter 9)*." (the rule is in run.md line 336)
+
+**The footer**
+
+**It never prints or contains an item's key.**
+- "never \"(blank: gravity)\" (lint)"
+
+**An `answerForm="equation"` item is counted as an "equation text-recall item"**
+- "and a footer never prints a key, a corrected one included *(chapter 5)*."
+
+**A footer never prints a key's value**
+- "(lint): it names the value (\"the value the source's answer prints for copper(II) oxide\") *(chapter 4)*."
+
+**One phrase per kind of item**
+- "which nine footers of chapters 1, 2, and 4 said until November 14, 2026."
+
+**A body table or figure that prints the key of a later item the page cannot move**
+- "*(chapter 8)*."
+
+**Notation (part 07) — text moved from the playbook**
+
+**One rule decides every case** (opening line)
+- "**Decided November 9, 2026.**"
+
+**In prose**
+- "exactly as in the life-sciences books"
+- "The lint that refuses the ASCII spelling (`H2O`, `Fe3+`) runs on this book with the whole periodic table, where the life-sciences books read a short element list."
+
+**A symbol given a measured value in running text …**
+- "*(Derek, November 14, 2026: one ruling for text; until then the body set it whole in math and only stems split it)*"
+- "The quantity is prose like every other quantity, a worked example reads as the exercise under it does, and the templates hold the symbol and its value on one line."
+- "The lint refuses an inline span that is only a symbol, an equals sign, and a value with its unit."
+
+**A quotient unit in prose, stems, and closing sentences is written with a slash**
+- "the form chapter 12's own prose prints" … "*(chapter 12)*"; "*(chapter 6)*" (footer clause); "The gas constant is the case with two reciprocal units" … "*(chapter 9)*"
+
+**A subshell label with a variable shell number is one upright Unicode token**
+- "*(chapter 6; lint: `$n$s`, `$(n - 1)$d`, and `n\text{s}` in math are refused)*"
+
+**"Wave–particle" takes an en dash**
+- "*(chapter 6)*"
+- "The lint reads two shapes of it: a hyphen before a word that opens a clause and ends no compound (they, it, these, which, but, …), and a hyphen between the numbers of a range with a unit ("3 kHz-300 GHz"). A dash-hyphen before any other word ("range-wavelengths") reads as a compound to a pattern and stays with the reader."
+
+**Orbital, subshell, and hybridization labels are upright Unicode in prose**
+- "*(chapter 8; the practice of chapters 6 and 7, unstated until then)*"
+- "(lint: an italic orbital letter after a shell number, before "orbital", "subshell", "electron", "hybrid", or "bond", and `*sp*`)"
+
+**σ and π in running prose are written with their names**
+- "*(November 16, 2026, Derek)*"
+- ""sigma (σ) and pi (π) bonds"" (second instance)
+- ""pi (π) bonding molecular orbital"" (second instance of a place that already names the symbol)
+- "`$\sigma_{2\text{s}}$`, `$\pi^*$`" (further label instances)
+- "(a screen reader says the letter's name; …)"
+- "("σ and π set as math")" (instance of letters named as letters)
+- "— the lint requires math for π there, and σ goes with it —"
+- "(`bareSigmaPi`, `tools/lint/chemistry-notation.mjs`; 116 in chapter 8 when it went on, 0 after)"
+- "*(chapter 8)*" (molecular-orbital symbol is math)
+
+**In a molecular-orbital symbol the orbital letters are upright**
+- "*(chapter 8)*"; "as the next rule says"
+
+**A single bond between symbols in prose is an en dash**
+- "(lint: U+2212 between two symbols, or between a symbol and = or ≡) *(chapter 8)*"
+- "(lint: U+2212 directly before a symbol or a group formula in prose; the source types the minus sign, and three pages of chapter 10 wrote it two ways) *(chapter 10)*"
+
+**American spelling and the curly apostrophe**
+- "*(chapter 8)*" (twice)
+- "The 234 of chapters 1–7 were swept November 16, 2026."
+- "The grader, the multiple-choice and sort-bins readers, and both source gates read a straight and a curly apostrophe as one (tests), so a learner who types the straight one is right."
+
+**Descriptive subscripts are upright**
+- "*(chapter 6)*. The lint refuses a bare `f` or `i` subscript (`E_f`, `n_{i}`), and passes `_i` in a span that sums or multiplies over it (`\sum_i`)."
+
+**A formula set by hand in math is a lint error**
+- "(math sets letters italic, as variables)"; "all render, and none matches the formulas mhchem sets beside it."
+
+**Symbols for quantities are ordinary math**
+- "italic by house rule"; "(1.3's density exercise wraps d, m, and V in `mtext` and prints them upright)"; "as everywhere"
+
+**A fraction in inline math is `\frac`**
+- "(lint: it crowds the lines around it). An inline fraction is set small, as the math books' `\tfrac` is (the measurements are in `docs/history/chemistry.md`)."
+- "*(Derek, November 10, 2026)*"; "or degrades content"
+- "or checker reports"; "the parent adds it to "The `\dfrac` watch list" in `docs/history/chemistry.md`, and the ban is revisited from that list, not from taste." (parent and checker actions: run.md lines 870–871, checker.md line 302)
+- "*(November 25, 2026; browser test)*"; "the shortcode sets those options in display style, one per row"
+
+**A number in scientific notation never breaks at its ×**
+- "The math render hook holds a short inline `a \times 10^{n}` on one line (browser test)"; "— the library writes no no-break spaces."
+
+**Digit grouping**
+- "the house lint groups"; "The lint lets 1000–2099 through as possible years; the rule does not: `1{,}000\ \text{mL}` *(chapter 3)*, and a second lint refuses a number in that band set in math before a spacing command and a unit, which is never a year *(November 17, 2026)*."
+
+**Rows of an `aligned` display that each hold a fraction are separated by `\\[6pt]`**
+- "*(chapter 3, the rendered-page readers)*: with a bare `\\` one row's denominator sits on the next row's numerator and the column reads as one tall fraction. A lint refuses a bare `\\` between two such rows *(November 17, 2026)*."
+
+**A proportionality sign is math, `$\propto$`**
+- "a bare ∝ in prose or item text renders as a speck in the body face, and a lint refuses it outside math *(chapter 9, November 17, 2026)*."
+
+**The molar unit after a number is `*M*` in prose and stems**
+- "The fill-in's accessible name drops the emphasis markers (`assets/js/lib/shared/speakable-label.mjs`)."
+
+**A micro prefix inside math is `\mu` before the unit**
+- "the site's KaTeX refuses `\text{µg}` under strict mode."
+
+**A dollar sign inside math is `\text{\textdollar}`**
+- "(the lint refuses it in a math span)"
+
+**State symbols**
+- "("AP Body", Inter with its tailed `l` and seriffed `I` as the default letters; `assets/css/custom.css`)"; "but a figure's labels are the source's raster lettering"
+
+**A cancelled unit is `\cancel{\text{…}}`**
+- "The book prints a horizontal strike, which is hard to read through two small letters; the diagonal one means the same and is the usual mark."
+
+**The Node gates render with the same extension**
+- "`npm run lint` and `npm run verify-section` typeset every math span through `tools/lib/katex.mjs`, which loads mhchem; a gate importing `katex` directly would call every `\ce` an undefined control sequence (`tools/lib/katex.test.mjs` refuses one)."
+
+**Accessible names**
+- "MathLive, which speaks a fill-in's question and a multiple choice's options, does not read mhchem, so"; "before the rest is serialized"
+
+**A `textin` question cannot print a power of ten**
+- "it takes no `$…$` math, and a Unicode exponent (`10²³`) is a lint error."; "*(chapter 10)*"
+
+**Part 08 — "Graded items" and "Formulas and equations": text moved to history**
+
+The table `| Typed | Against | Verdict | Feedback |` was kept byte for byte,
+its dated cells included (a test reads it row by row); nothing of it is
+here.
+
+**Decided November 9, 2026: a graded item needs a source key.**
+
+> Decided November 9, 2026: […] The graded pool is the 873 keyed
+> end-of-section exercises and the 288 Check Your Learning items. The 863
+> unkeyed exercises are not given author-derived keys.
+
+**Formulas and equations (opening paragraph)**
+
+> About 60 keyed answers are a formula and about 200 are an equation, from
+> chapter 2 on.
+
+**What the learner types, and sees** (now "The field carries its own typing
+guide")
+
+> The guide's examples are no item's key (a test holds it: the first
+> example, Mn3(PO4)2, was the key of a Check Your Learning item of 2.7).
+
+**A hydrate is the one shape the guide does not cover**
+
+> (a hydrate the page's body prints whose formula holds no key of the page:
+> 2.7's first example, CuSO4.5H2O, held the key of the item that asks
+> copper(II) sulfate's formula) — lint.
+
+(The rule and its instance are kept; only the phrasing "2.7's first
+example" changed.)
+
+**The key is written in the book's print**
+
+> the learner's bare `SO42-` is read every way it can be and is right when
+> one reading is the key — except a count of 1, which is never written:
+> `Al13+` is not Al₁³⁺.
+
+(Grader behaviour; the table rows for `SO42-` and `Al13+` state it.)
+
+**An equation key balances, in atoms and in charge, in lowest terms**
+
+> **Its fraction is written one way** (lint, and the field's "Read as:"
+> prints the same) […] *(November 14, 2026, chapter 5)*.
+
+> A source key that fails is a suspected source defect: the scan that sized
+> this form found four in the book: chapter 4's "MgC1₂" (a digit for the
+> letter), and in chapter 19 "3Cl⁺" for a chloride, "MnO⁴⁻" for
+> permanganate, and an iron(III) ion printed without its charge.
+
+**An equation key keeps the source's state symbols**
+
+> **The field says so twice** *(November 14, 2026)*: the equation guide
+> under it ends "The state symbols (s), (l), (g), and (aq) are optional.",
+> and a response right in everything but a state it typed is `form` with
+> "The substances and coefficients are right. A state symbol you typed
+> differs from the answer’s: check each one, or leave them out — state
+> symbols are optional." (it names no substance). Until then the guide's
+> example showed states and said nothing, and the message was "now check
+> the state symbols, or leave them out": a learner who typed Ca(OH)₂(s)
+> from 4.2's own solubility table, against the source's (aq), read a wrong
+> equation.
+
+> **One exception** *(November 24, 2026)*:
+
+(Both quoted sentences remain in the playbook: the guide's in "The field
+carries its own typing guide", the feedback in the table's state-symbol
+row.)
+
+**An equation key keeps the hydrogen ion the source prints, H⁺ or H₃O⁺**
+
+> *(chapter 4)*: the module balances with H⁺ and its key prints either
+
+**An equation key is one equation and nothing else**
+
+> *(chapter 4)*
+
+**A `textin` takes no `answerDisplay`**
+
+> its key is its own display — a configuration, an ordering, a formula, or
+> a name prints as keyed *(chapter 7)*.
+
+**Not read by these forms**
+
+> An electron configuration and an ordering have their own forms since
+> chapter 6 (next section).
+
+**A logarithm's answer is not asked rightly by `sig-figs:<n>`**
+
+> (first met in chapter 12 or 14)
+
+> so the pair would GRADE such a key correctly when n is the count of
+> digits written (`4.74` under `sig-figs:3`: the comparison is made at the
+> key's last place) and would SAY the wrong thing
+
+> Identified November 12, 2026; not built, there being no item to test it
+> against.
+
+**Formulas and equations: table rows** (the dated and chapter notes cut from the Feedback cells, each with its row's typed response)
+
+- `Al13+`, `C14-`, `Na11+` — a "1" written before the charge's — *(November 24, 2026, audit G2: it was graded correct)*
+- `SO4`, `Se`, `NH4` — the right atoms, no charge — *(chapter 7)*
+- `SO4`, `Se`, `NH4` — the right atoms, no charge — *(chapter 2, Sections 2.5–2.6: a bare "incorrect" sent the learner back to atoms that were right)*
+- `O2`, `O^2`, `Al3`, `SO42` — the key's atoms and its charge' — *(chapter 7)*
+- `3-`, `-3`, `+2` — a charge with no symbol — *(chapter 7)*
+- `C2H2`, `Na2Cl2` — every count a whole-number multiple of th — *(November 14, 2026: a molecular formula typed where 2.4 asks the empirical one was a bare "Not quite")*
+- `2Na(s) + 2H2O(g) -> 2NaOH(aq) + H2(g)` — a state typed that — *(November 14, 2026)*
+- `2Na + 2H2O <=> 2NaOH + H2`, or `⇌` typed — *(November 12, 2026; until then `⇌` was correct against every `⟶` key)*
+- `P4 + 5O2 -> 2P2O5` — *(November 12, 2026)*
+- `6H2O -> O2 + 4H3O+ + 4e-`, `2H2O -> O2 + 4H+ + 4e-` — *(chapter 4)*
+- `2IO3- + 12H+ + 10e- -> I2 + 6H2O` — *(chapter 4)*
+- `Ag(NH3)2+`, `[Ag(NH3)2]+` — *(chapter 4)*
+- `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC — *(November 14, 2026, chapter 5)*
+- `8C + 10H2 + O2 -> 2C2H5OC2H5`, `4Na + 2C + 3O2 -> 2Na2CO3` — *(November 14, 2026)*
+- `2Na(s) + C(s, diamond) + 3/2O2(g) -> Na2CO3(s)` — *(November 14, 2026)*
+- `(3/2)O2`, `1 1/2 O2`, `C(graphite)`, `Fe^(3+)`, `NO3^(-)`,  — *(November 24, 2026, audit G7: each was "does not read as an equation" or a bare "Not quite")*
+- `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` — *(November 24, 2026, audit G7: a bare "Not quite")*
+
+**Part 09 — text moved to history**
+
+**Electron configurations and orderings: `answerForm="configuration"`, `answerForm="ordering"`**
+
+**Section opening**
+
+*(November 15, 2026, before chapter 6.)* Two more `textin` forms.
+
+**What is free, and what is not.**
+
+(the unspaced `1s22s22p63s23p64s23d10` reads one way: a shell number is one digit and always stands before its letter, so the last digit before a letter is the next shell's)
+
+**A list with no sign is refused** *(November 15, 2026)*
+
+**The field carries no typing guide**
+
+The field carries no typing guide — a configuration's would print a configuration, an ordering's a list —
+
+**The key is written in print**
+
+where the source's own answer says the core form is acceptable (the check for chapters 6–8; relaxed November 18, 2026)
+
+Anything else is already free: the order of the subshells, a core beside its expansion, the direction, and each member's writing *(chapter 7)*.
+
+**The key is what the source prints**
+
+`verify:source-keys` reads the CNXML's `1<em>s</em><sup>2</sup>…` and the key as one configuration in any order of subshells
+
+**Replay**
+
+copied as a list — which the field refuses, having no sign, even where the stem lists its members in the key's order (6.5's "Mg, Ca, Rb, Cs" → "Mg < Ca < Rb < Cs").
+
+**Sets of quantum numbers: `answerForm="quantum-numbers"`**
+
+**Section opening**
+
+*(November 15, 2026, Section 6.3; Derek asked that a "write a set of quantum numbers" item be graded and take ANY correct set, not only the source's.)*
+
+**Message order**
+
+The messages are taken in that order: a value that does not read, then the spin, then a value that is not the kind of number it must be, then an l or an mₗ the set's own n or l does not allow, then the shell, then the subshell.
+
+**The key is what the source prints**
+
+`verify:source-keys` reads the source's MathML ½, unsigned (`4 0 0 ( 1 )/( 2 )`), and the key as one set
+
+**The stem prints no set of the key's n and l**
+
+(lint; `verify:replay` replays every set a stem prints, bare or labelled, and the stem itself)
+
+**Hybridization labels: a plain `textin`**
+
+**Section opening**
+
+*(November 16, 2026, before chapter 8.)* A hybridization is a plain `textin` keyed with the label in print — `sp`, `sp²`, `sp³`, `sp³d`, `sp³d²` — read by `checkText` (`hybridOrbitals` in `assets/js/lib/text/check-text.mjs`), in the manner of the subshell fold and only against a key that is such a label.
+
+**The closing sentence**
+
+"Enter the hybrid orbitals used by the terminal carbon atom." *(chapter 8)*
+
+**Table rows**
+
+- `[He]`, `1s2`: *(chapter 7)*
+- `[Xe]4f5`, `[Kr]5s2 4d10 5p6 4f5`, `1s2 2s2 2p6 3s2 3p6 4s2 3d10 4p6 5s2 4d10 5p6 4f5`: *(November 18, 2026)*
+- `[Ar]`, `Ar`, `1s2 2s2 2p6 3s2 3p6`, `[Ne]3s2 3p6`: *(chapter 7)*
+- `K+: [Ar]`, `K: [Ar]`, `Ca2+: [Ar]`, `K+: [Ar]4s1` — a label typed before the configuration: *(November 24, 2026, audit G9 round 2: the first fix dropped the label, so `K: [Ar]` — the neutral atom — was correct)*
+- `P < H < S < O < F`: *(chapter 7)*
+- `H = P < S < O < F`, `F > O > S > H = P`: *(November 24, 2026, audit G10: "Use each of the 5 members…", which was false)*
+
+**Part 10 history: "Measured quantities" and "Graph readings"**
+
+Text removed from `docs/subjects/chemistry.md` that is narrative, not rule,
+copied verbatim and grouped under the rule it came from.
+
+**Measured quantities: `sig-figs:<n> last-digit:<k>` (introduction)**
+
+The ordinary
+fill-in comparison (to nine places) marks a learner wrong for `0.675` when
+their molar mass was rounded on the way, and any tolerance wide
+enough to take that would also take the unrounded readout `0.67442`.
+
+**`last-digit:<k>`**
+
+  Which k: "Exercises", "Numeric keys" — `0` for printed or exact numbers,
+  `1` when a measured factor comes from a table, `2` for the rare key the
+  book's own table reaches by routes more than one unit apart.
+
+(Replaced by a pointer to "Numeric keys", "`last-digit` is decided by where
+the numbers come from", the one statement of the rule.)
+
+  — the allowance is the one
+    judgment the pair asks of an author, so neither value is a default —
+
+**Nothing else changes how a computed value is compared**
+
+  `tolerance:<p>%` (a
+  relative band) and `worked:<value>` (a second right value) were forms
+  until November 12 and 13, 2026; the shortcode and the lint now refuse
+  both ("Numeric keys", "No width is chosen").
+
+**Table row: `6.74 x 10^-1` (correct)**
+
+*(November 14, 2026: it was read as a unit, and every scientific-notation answer typed that way was a bare "Not quite")*
+
+**Table row: `0.67` (form)**
+
+and at one figure `100` and `200` against `150`.
+
+`1.7×10⁻³` against `1.75×10⁻³`
+
+`463` against `462.610`
+
+— `100` against `150`,
+
+`100` against `98.7`, `10` against `9.92`
+
+(the 1.6 stem's own class limit)
+
+*(November 25, 2026: round 2 had tried such a number at one figure too, which told `90` it agreed while `5` against `4.585` was refused; the pilot's ruling is restored)* *(November 24, 2026, audit G3/G4 and round 2: the key was rounded a second time, so the right `7.1` was plainly incorrect and the wrong `7.2` was told it agrees, and two or more short was a bare "Not quite"; a first fix measured a distance and let `10` through for `7.5`)*
+
+*(November 12, 2026: `8` was plainly incorrect)*
+
+**Table row: `0.676` (incorrect)**
+
+*(November 12–13, 2026)*
+
+**Table row: `802` against `-802` (incorrect)**
+
+*(November 14, 2026, chapter 5: an enthalpy change of the wrong direction was a bare "Not quite")*
+
+**Table row: `1.31` against `1310` (incorrect)**
+
+every word of it is true, where the sign sentence's "the size is right" is not *(November 14, 2026)*
+
+**Table rows under `whole-number` and `whole-number charge`**
+
+*(chapter 7)* (twice)
+
+*(November 16, 2026, Derek: a charge is written as Section 4.2 says)* (five times)
+
+*(November 24, 2026, audit G1: it was a bare "Not quite")*
+
+**Count n from the stem's data, and say it when zeros hide it.**
+
+  A
+  whole number ending in zeros shows two or three figures (`400 torr`):
+  declare the count the data give, each whole-number datum counted to its
+  last printed digit ("Measured quantities"); the source's print is the
+  check, never the count.
+
+(The rule is stated in "Numeric keys": "A whole-number key whose trailing
+zeros hide its count" and "A whole-number datum in a stem counts every
+printed digit".)
+
+**Either notation is accepted** / **A notation token comes from the stem's words**
+
+  add
+  `scientific-notation` when the stem says "in scientific notation"
+
+  (a lint, every book; a key written with a power of ten
+  under a stem that does not name the notation declares nothing)
+  *(chapter 6)*.
+
+**The key is one number**
+
+  A list, a pair, or an expression cannot declare
+  `sig-figs` (lint)
+
+**Typing a two-digit exponent works.**
+
+  where the math books' fields
+  leap out after one.
+
+**Graph readings: `reading:<division>` (introduction)**
+
+A question that asks for a value read off a graph has a range for its
+answer: the source prints "about 17–18 mL" for one graph of 9.2's syringe
+and "~18 mL" for the other.
+
+**The key is what the curve AS DRAWN shows**
+
+  — a reading is of the picture, and the learner has nothing else to read.
+
+  and the methane
+  line: 12.4 measured, 12.3 from the table and the ideal gas law
+
+  Keyed 17.7, the item told a
+  learner who read 19 off that curve that the graph could not be read so
+  far from it — found by the blind solver, who read 18.5.
+
+**A response is right within two tenths of that division**
+
+  a scale is read
+  to a tenth of its smallest division ([Section 1.5](/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision/)),
+  and a reading off a curve uses two scales and a stroke with a width of
+  its own. One tenth was weighed and refused (Derek, November 17, 2026).
+  What the figures bear out: the syringe's curve is 0.7 mL wide where it is
+  read and its volume axis has ticks and no grid, so the blind solver's
+  "by eye, 18 or 19" brackets a curve at 18.4, and one tenth (17.9–18.9)
+  would refuse the 19. (The parent's first argument, that a tenth of the
+  pressure axis's division moves the volume 0.8 mL, took that axis's
+  division for 5 psi from the alt text; the figure has a line every 1
+  psi.)
+
+**The source's printed answer is held to the same interval**
+
+  every number it prints is a response the item
+  grades right.
+
+**The blind solve READS the figure**
+
+- **The blind solve READS the figure** (solver brief): its reading inside
+  the interval is the item's solve, and its note gives the division it
+  found and what the data give.
+
+(Stated in `docs/briefs/chemistry/solve.md`, "A graph reading".)
+
+**A value COMPUTED from a reading takes the same token**
+
+  *(chapter 11; for Derek)*
+
+  at 15 °C
+
+  Under
+  `sig-figs:2 last-digit:1` the item took only a reading of 1.49 to
+  1.53 × 10⁻³, a window narrower than the curve's stroke, which a checker, a
+  rendered-page reader, and the blind solver (8.3) each met.
+
+**Figures, Appendices, Knowledge checks, What is still open — text moved from the playbook**
+
+**Decided November 9, 2026: every image ships as the source's raster through `mediafigure`** (now "Nothing is redrawn: every image ships …")
+- Decided November 9, 2026
+- Nothing is redrawn: the math books' analytic-primitive rule governs figures this project draws, and a Lewis structure redrawn by hand is a chance to move an electron pair, several hundred times over.
+
+**A configuration in a figure description holds its element's electrons**
+- *(chapter 6)*
+- "the symbol O and the configuration …" (third example of a description's configuration)
+- (6.4's curium, 97 electrons for element 96, which a count found at once and three readings had passed).
+
+**Three exceptions, each because the source's pixels print data this book has replaced**
+- *(November 12–13, 2026)*
+- (`--check` in the tests): the source's image prints four-figure atomic masses, and the book's keys are worked from IUPAC's five.
+
+**set `kind` on every figure**
+- (verified on section 7.3: 77 images, 568 KB). Every image upstream is a JPEG, so the manifest guesses `photo` for all of them
+- a composite of photographs (the chapter 2 landing's) is a `photo`.
+
+**Every alt is written from the artwork; the source's alt is never kept as it stands.**
+- Chapter 1's source alts called flasks beakers, wax butter, and a 21.6 mL reading 20.8 mL, and the one alt the pilot kept said "Kelvin scale" on a page that teaches lowercase kelvin.
+
+**A figure the source marks `class="scaled-down"` or `scaled-down-30`**
+- a 975 px drawing is set at two thirds of the text width and a 1300 px one almost across it. `source:media` records the class in the manifest (`scale`), the shortcode passes it on with the native width, and the stylesheet gives the figure that share of its own width, never under 26rem (14rem) (browser test). A half-scale drawing narrower than 26rem is set at three quarters of its native width, not held at full size: its letters, drawn to be halved, then match the body text *(chapter 7)*.
+
+**Images outside any captioned figure**
+- About 490 images sit outside any captioned figure. Each shape has one answer:
+
+**A Lewis structure's alt and its model-answer sentences …**
+- *(chapter 7)*: the checker reads them against the drawing, zoomed, before calling a lone pair missing.
+
+**The source gate holds a drawing answer to its picture**
+- (92 parts, from chapter 6 on), the `selfcheck` is confirmed when its model answer shows that image, and refused when it shows none or a neighbouring part's. The sentences beside it are the author's reading of the drawing and are the checker's to read against it.
+- the gate holds it to the part's own image and to the source's words carried whole.
+
+**Appendices (opening)**
+- *(November 10, 2026.)* The book's thirteen appendices are reference pages, authored once and complete
+- The folder's weight is the book's last, so the sidebar lists it after the final chapter (`npm run kc -- weights content/physical-sciences/chemistry --write` moves it when a chapter or check lands).
+
+**An appendix that is a table to look values up in declares `lookup: true`**
+- The validator holds the key to an appendix page that has a table. Every section page of the book then carries the list of those pages (`layouts/_partials/utils/reference-lookups.html`), and a link to one in a section's body opens it over the page: the page's content without its heading and attribution footer, the heading row stuck to the top of the scrolling table, a filter that hides the rows that do not match, the count of rows left, and a link to the appendix's own page. The filter reads what a keyboard types — no subscripts, a hyphen for the minus sign, `x` for ×, a full stop for the hydrate dot — and reads a capital as typed where that finds anything (`Co` is cobalt, `CO` carbon monoxide); a group's name (Appendix G's elements, J's metals: bold in the first cell, the rest empty) lists its whole group (`assets/js/lib/shared/lookup-filter.mjs`).
+- Without JavaScript, on a modified click, and when the page cannot be fetched, the link is a link.
+
+**`npm run verify:source-tables` holds every cell of the finished page to the CNXML** (now "Every cell of the finished page matches the CNXML")
+- (3,418 cells, the tool's `--min-cells` floor in `package.json`; part of `npm test`): each source row is a page row, in order, cell for cell, with the typesetting taken away, and a text cell's sub- and superscripts told apart.
+- a listed difference the page no longer has fails as stale.
+
+**What a page does to a source table**
+- a `<br>` between math spans does not typeset (lint);
+- until November 14, 2026 the cell read "3 (row of …)", which the key term "transition metal: element in groups 3–12" turned into a wrong answer for uranium.
+
+**Every equation in a data table is balanced by a run**
+- Appendix L had six (a complex printed 3+ for 3−, and five ions without their sign); Appendix K had none.
+
+**A corrected cell**
+- (Appendix L's six charges; Appendix C's cubic foot, 28.317 L, which the source truncates and its own Section 1.6 prints rounded; its "(exact, definition)" on torr = 1 mm Hg and atmosphere = 760 mm Hg, removed November 17, 2026, since Section 9.1 says the torr no longer corresponds exactly to a millimeter of mercury — erratum 3233).
+
+**Two appendices follow a named authority, not the source's print**
+- *(Derek, November 12, 2026)*
+
+**Knowledge checks (opening)**
+- What was decided, and when:
+
+**One check per block of chapters, seven pages**
+- *(November 9, 2026)*.
+- The book is flat, so blocks follow the content
+- The edition's "Placement" has the table of blocks with each file and weight
+
+**Quota**
+- *(Derek, November 10, 2026)*: … the lint holds it
+
+**Where the items come from**
+- *(Derek, November 11, 2026)*
+- as in the life-sciences checks.
+- `npm run kc -- sources` (in `npm test`) refuses a fill-in, a formula, or an equation on a check that is not a worked example's question keyed with what its Solution prints.
+
+**Block landings**
+
+Block 1 landed November 11, 2026: `knowledge-check-01-03.md`, 45 items over
+17 sections (17 of them worked-example items), weight 4, the appendices
+moving to 5; chapter 4 took weight 5 and the appendices weight 6; each new
+chapter moves them (`npm run kc -- weights … --write`)
+(`docs/history/chemistry.md`, "Knowledge Check 1").
+
+Block 2 landed November 15, 2026, after chapter 6 was already on the site:
+`knowledge-check-04-05.md`, 22 items over 8 sections (15 of them
+worked-example items), weight 7, chapter 6 moving to 8 and the appendices
+to 9. Section 5.2 carries written items only: every worked example of it
+needs the specific heat of water, which no stem prints
+(`docs/history/chemistry.md`, "Knowledge Check 2").
+
+Block 3 landed November 17, 2026, after chapter 9 was already on the site:
+`knowledge-check-06-08.md`, 39 items over 15 sections (10 of them
+worked-example items), weight 11, chapter 9 moving to 12 and the appendices
+to 13. Seven sections carry written items only — 6.1, 6.2, 7.2, 7.3, 8.1,
+8.3, 8.4 — because their worked examples need a constant no stem prints
+(*h*, *c*, the Rydberg constant), answer with a drawing, or are asked again
+by a Practice item of the block (`docs/history/chemistry.md`, "Knowledge
+Check 3").
+
+Block 4 landed November 25, 2026, after Sections 12.1–12.2 were already on
+the site: `knowledge-check-09-11.md`, 49 items over 17 sections (11 of them
+worked-example items), weight 15, chapter 12 moving to 16 and the
+appendices to 17. Nine sections carry written items only — 9.1, 9.5, 9.6,
+10.2, 10.4, 10.5, 11.1, 11.2, 11.5 — because they have no worked example
+or theirs need the gas constant, a table value, or a reading from a
+picture; 9.6 and 10.1 stand at two items (`docs/history/chemistry.md`,
+"Knowledge Check 4").
+
+**What is still open — the items closed, and the provenance cut**
+
+What chapter 1 settled, and what the scan of the book counted, are in
+`docs/history/chemistry.md`.
+
+- the item forms the text fields do not yet read — … (chapter 6 settled the electron configuration and the ordering);
+- The rest of what chapter 5's answers asked of the grader and the gates (probed November 14, 2026; `docs/history/chemistry.md`, "Before chapter 5") was taught with tests the same day and is now in its sections: the sign and thousand messages ("Measured quantities"), a fractional coefficient ("Formulas and equations"), two units in one part, a ΔH in a stem, and a second Check Your Learning ("Stems", "Exercises"); — CLOSED, as the item itself said.
+- a rubric form for answers where any of many sets is right *(chapter 6)*; — CLOSED November 15, 2026 by the quantum-number field (`answerForm="quantum-numbers"`, `assets/js/lib/text/check-quantum.mjs`; this file, "The quantum-number field (November 15, 2026)"; playbook "Sets of quantum numbers").
+- what the lints of November 16, 2026 do not read (`docs/history/chemistry.md`, "The chapter 5 and 6 lints"): … (measured: 17 hits, 16 of them a topic word, a figure's name, or a name a stem prints; rejected as a rule, so naming an item by its key in a footer is still the checker's to catch)
+- the kit reader's recommendations of November 14 that are not yet built:
+- from chapter 9, Sections 9.1–9.2 (November 17, 2026; `docs/history/chemistry.md`): … (9.2's syringe readings, found by the checker; fill-ins themselves since the reading form, "Graph readings")
+- from chapter 9, Sections 9.3–9.6 (November 17, 2026; `docs/history/chemistry.md`): … (9.3's gallium example, found on the rendered page)
+- `chemistry-prep.py inventory` counted no Check Your Learning for a note headed "Check your Learning" until this run's gate agent fixed its match; — CLOSED in the 9.3–9.6 run: `chemistry-prep.py` matches the title case-insensitively (`(?i:Check Your Learning)`, `tools/source/chemistry-prep.py` lines 96–99; this file, chapter 9 run B).
+
+### Text cut from the run recipe
+
+**Text removed from `docs/briefs/chemistry/run.md` (narrative, not rules)**
+
+Verbatim, grouped under the bold opening of the rule each came from. The
+§0 group headings ("Five things the pilot added", "Five things chapter 2
+added (`docs/history/chemistry.md`, "Chapter 2, Sections 2.1–2.4")", …,
+"Seven things chapter 12's first run added") are removed; each bullet's
+chapter is given below.
+
+**Header**
+
+- "Two readings are new here, and both came out of the chapter 1
+  pilot (`docs/history/chemistry.md`): the cross-page consistency reading,
+  every chapter, and the rendered-page reading, when a chapter renders a
+  shape no earlier chapter did." (now "Two readings are added: …")
+- "Five things the pilot added:"
+
+**§0 — by chapter**
+
+**A chapter of shapes the book has not met may be authored in more than one run** (chapter 2)
+- "(chapter 2 took three: 2.1–2.4, 2.5–2.6, then 2.7)."
+
+**A one-section run needs no clerk** (chapter 2); **A two-section run of prose pages needs no rendered-page reader** (chapter 11, first run); **A small run needs no values agent, run-facts Clerk, or landing Clerk** (chapter 12, first run)
+- "(six numeric keys, two sections)"
+- "which is where this run's two wrong rulings came from, not from the missing agents."
+
+**A clerk that reports in seconds, or in one word, is read on disk** (chapter 3); **An author who applies a round of rulings in under a minute is read on disk** (chapter 9, second run); **An author who reports a rulings round in under a minute is read on disk — again true, and the page was right.** (chapter 11, second run)
+
+**A run paused at a usage limit resumes its agents by `SendMessage`** (chapter 6); **A second usage limit killed three readers at once; all three resumed by `SendMessage`.** (chapter 10)
+- "Two had written only their report's header: tell every reader "append after each page" in the launch prompt as well as the brief."
+
+**The parent adds the exercise counts on a calculator, not in its head** (chapter 10)
+- "two printed-exercise offsets were one too high, the values agent was sent them, and the run-facts Clerk's element count caught it."
+
+**An example with two Check Your Learning items** (chapter 5)
+- "**An example with two Check Your Learning items** was read only for the first by `chemistry-prep.py`, the shapes tool, and the gates until this run; the Clerk's element count found it."
+
+**The PDF range is checked as INDEXES, to the last exercise page.** (chapter 4)
+- "The parent rendered to index 204 after reading the printed folio 204; the chapter ended at index 218, and the first author had no printed exercise pages."
+
+**The answer-key range is checked to its LAST page** (chapter 8)
+- "chapter 8's last answers are on the page where chapter 9's begin."
+
+**The page range of a section is its body's LAST page** (chapter 9, first run)
+- "(… and 9.2 on p-0440; the facts said 0427 and 0439)."
+
+**A values agent runs before the run facts are written** (chapter 11, second run)
+
+**The run facts list the chapter's mass-dependent keys** (chapter 3)
+- "The key IS the table's value: chapters 3 and 4 first kept the source's key inside a percent band, then beside a `worked:<value>`; both are retired and do not build (Derek, November 12, 2026; `docs/history/chemistry.md`, "One data set, one right answer")."
+
+**The table's values are computed by the parent before the wave** (chapter 4)
+- "(the playbook's one method: that rounded sum carried unrounded, an earlier part's rounded answer not reused)"
+
+**The parent's own table of mass-dependent values is recomputed by the one method before it is sent.** (chapter 5)
+- "One row used an example's rounded heat and was a unit off (the author keyed it rightly)."
+
+**Every numeric key is run, not read, before the run facts are written** (chapter 9, first run)
+- "the parent wrote "1305.4 → 1.30 × 10³" beside the Venus key and passed a misrounded source value that the author then caught."
+
+**Run-fact values are written with two digits beyond the key's** (chapter 9, second run)
+
+**A "moved" example result is re-run from the source's OWN printed numbers** (chapter 9, second run)
+- "the parent blamed 273.15 for 9.5's 520 m/s, and the source's own 2.70 × 10⁵ m² s⁻² gives 520."
+
+**The run facts list every CONSTANT a key uses** (chapter 6)
+- "Avogadro's number was needed by two items of 6.1 and was nowhere on the page; … (the source's k was truncated, not rounded)."
+
+**The run facts screen EVERY numeric key** (chapter 5)
+- "the candidates named 4 of the 13 keys that moved. The screen is now `node tools/source/chemistry-shapes.mjs <chapter> --figures`"
+
+**The figure screen reads Celsius digits** (chapter 9, first run)
+- ""Every temperature of the module carries three figures" was written without the conversion, and −196 °C is 77 K: the blind solver found the key (12 L for the source's 12.1) that author, checker, claim pass, and consistency reader had all recomputed at three."
+
+**A figure-screen row whose key comes from a DIFFERENCE** (chapter 12, first run)
+- "The parent wrote "0.375 M, three figures" for 1.00 − 0.625; the blind solver counted two, and two keys moved (0.038, 0.019) after author, checker, claim pass, and consistency reader had all passed three."
+
+**A stem with two data for one quantity** (chapter 9, first run)
+
+**A key that depends on a table of values is re-derived** (chapter 7)
+
+**A module whose keys split between two readings of one datum** (chapter 11, second run)
+
+**An appendix whose value an example fetches is read for that value before the wave.** (chapter 10)
+- "Appendix E's enthalpy of melting was a source misprint (6.088 for 6.01 kJ/mol); the values agent found it only because it listed every constant beside the appendix."
+
+**An appendix row a reader leans on is set beside its sister appendix** (chapter 11, first run)
+- "Appendix G's calcite row gives a solubility product near 1."
+
+**A figure the page calls "to scale"** (chapter 10)
+- "10.4's carbon dioxide diagram is the authority for a reading off it and draws its critical point off the module's table."
+
+**A source ANSWER IMAGE is opened by the parent before the wave** (chapter 8)
+- "and the decision for that exercise changed when the parent looked."
+
+**A parent decision that names a playbook rule is written with the rule open.** (chapter 5)
+- "Run facts decisions 6 and 8 cited the cross-reference rule and ruled the opposite of it (links between sections); the consistency reader caught it and six links were removed. (The rule itself changed the same day, on Derek's word: a reference to another section is now a link. The lesson is the open rule, not the links.)"
+
+**A decision that names the source's markup is checked against the CNXML** (chapter 7)
+
+**A decision that prints a stem is checked against "Notation" as well as "Stems".** (chapter 8)
+- "Two decisions set a lone formula in `$\ce{…}$` in a stem; the gate agent built them, three authors copied the forms files, and the first checker caught it."
+
+**A ruling that gives an exercise "the form of page X" is written with page X open.** (chapter 11, first run)
+- "The parent ruled 11.2's conductivity exercise into "4.2's form" as a choice directly followed by its self-check; 4.2 puts all its choices first, and the lint refused the ruling (a reveal directly above the next part's choice printed its key)."
+
+**A ruling that states a FORM for worked steps** (chapter 11, second run)
+- "the parent's "print the carried value on the row that produces it" went further than the rule, one page applied it and one did not, and the fix check set them side by side; the ruling was narrowed to the rule."
+
+**A decision that makes a source-keyed item a `multiplechoice`** (chapter 12, first run)
+- "The parent ruled invented distractors for the rate-expression chains before reading it; the gate agent said so, and Derek was asked while the author worked."
+
+**A ruling is checked against the house lints before it is sent** (pilot); **A ruling is checked against the errata log as well as the lints** (chapter 3)
+- "an `accept` member the parent allowed was a word the book's own erratum calls a misprint."
+
+**A ruling that asks for a FORM is tried on a scratch item** (chapter 6)
+- "the parent ruled relative links against the playbook, math in a `textin` hint against the lint, a criteria rubric against the rubric lint, and an `accept` member the objective heading prints."
+
+**A ruling that changes the FORM of a stem is run through both source gates** (chapter 4)
+
+**A ruling that fixes a WORDING is counted across the book before it is sent** (chapter 10)
+- "the parent ruled a Source-note opening onto three pages from one chapter's use and the consistency reader's word; the book had it 4 times and the other form 28, and the playbook gave the other. §0 already says a decision that names a playbook rule is written with the rule open."
+
+**One rule for one cause.** (chapter 4)
+- "The parent graded "one unit off because something was rounded mid-way" five ways across three pages before the consistency reader set them side by side;"
+
+**A ruling's `last-digit` is tested for what else it grades right** (chapter 9, first run)
+- "`1` on the newspaper exercise took the reading the closing sentence rules out."
+
+**A `last-digit` exception is set beside the page's other items on the same table** (chapter 9, second run)
+- "the consistency reader should not be the first to compare them."
+
+**A token table is run through `verify:replay` before it is ruled** (chapter 11, second run)
+- "The author caught it."
+
+**A ruling that corrects a key waits for the consistency reader.** (chapter 3)
+
+**A ruling that corrects a model answer files its `DISCLOSED_DEVIATIONS` line BEFORE** (chapter 8); **The source-keys gate reads a corrected word, number, or sentence in a model answer** (chapter 10)
+- "(`swappedWords`, the per-kind deviation lookup, the added words beside a drawing)"
+- "since the gate was taught each of these readings only when a chapter 10 page failed it."
+
+**The keys gate reads a model answer's first and last word, a single letter, and a state symbol as swaps** (chapter 11, first run)
+- "(`verify-source-keys.chapter-11.test.mjs`): until this run "Yes, …" for the source's "No, …", "(y)" for "(z)", and `(s)` for `(aq)` on a product passed. A self-check that asks a whole exercise by its lead-in alone is now read against the whole answer (`leadInExercise`)."
+
+**`--verbose` lists every sentence a model answer ADDS to the source's** (chapter 10)
+- "the gate cannot tell an addition that contradicts the source from one that explains it, so the checker reads each line (`checker.md` §3)."
+
+**An addition to a self-check's model answer goes through the real source-keys gate** (chapter 9, second run)
+- "the gate measures the share of the answer that is the source's,"
+
+**A ruling that moves an item for a leak** (chapter 7)
+
+**Every distractor of a math choice is tested for being TRUE.** (chapter 12, first run)
+- "the checker found two right options in one item."
+
+**A link ruled into a stem is opened by the parent** (chapter 9, second run)
+
+**The landing is a page of the chapter** (chapter 8)
+
+**Stem data that are not the substance's real value are found by the claim pass** (chapter 10)
+- "four in this chapter. The claim pass's brief need not change;"
+
+**The automatic gate probe is not the probe.** (chapter 4)
+- "(chapter 4: the tool said 0 findings and the hand probe found five parts "not seen" and one read as an unkeyed exercise)."
+
+**The hand-built probe items of step 6a carry the page's real stems** (chapter 2)
+- "not the bare source stem: a gate gap can show only on the real stem."
+
+**The automatic probe's finding can be the probe's own defect** (chapter 11, second run)
+- "(a Check Your Learning that names another example was pointed at that example's own check)"
+
+**The gates join a stem's paragraphs before they split its parts** (chapter 9, first run; gate behavior, history only)
+- "**The gates join a stem's paragraphs before they split its parts**: a sentence printed after the last lettered part ("Comment on the likely accuracy of each method.") is a closing, not part (c) (`tools/lib/keyed-units.mjs`)."
+
+**A new answer form is built before the wave by one Author-kind agent** (chapter 6); **The gate agent's own change is re-run on the whole corpus each time** (chapter 6)
+- "an intermediate version broke a chapter 2 page and the parent saw it only because the gate was run after every landing."
+
+**The gate agent's forms files go to the authors** (chapter 7); **A forms file that departs from a playbook rule says so and why** (chapter 8); **The gate agent's forms files carry the source's wording to every page that copies them** (chapter 9, second run)
+- ""follow" beside "the figure above", "occupies of volume", a hint that listed the key's formula. The parent reads each forms file against "Stems" and "Hints" before the wave (chapter 8 said "Notation" and "Stems"; add "Hints")."
+
+**The parent runs both source gates on each page as it lands** (chapter 2)
+
+**A grader change is retested against every caller** (chapter 4); **A grader change is probed on the cases beside it** (chapter 4)
+- "the first near-miss zone called 10¹¹ "close" to 10¹² and 370 close to 350, and was narrowed by figure count before it shipped."
+
+**`verify:typed` types what a learner types** (chapter 8)
+- "the tool typed chapter 8's hybridization keys with their Unicode superscripts, and "82 of 82" said nothing of `sp3d`."
+
+**`verify:typed` takes a route filter** (chapter 6)
+
+**A sentence about how a page looks is written after looking** (chapter 8)
+- "the parent wrote that a line fit at phone width, then measured it, and it did not."
+
+**A lint the readings ask for is measured on the whole book** (chapter 8); **The lints the readings ask for are written while the solve runs** (chapter 10)
+- "Five went on (the hits on chapters 1–7 fixed; 45 items re-hashed and carried by the parent from a snapshot taken before the sweep, each carry asserting that the question and key are byte-for-byte unchanged); two stayed off, and were turned on the same day in a follow-up pass, which is what the rule asks: a stricter check found in a book goes on for that book."
+- "four went on this run."
+
+**A rule promoted mid-run is swept** (pilot); **A rule promoted in the rulings round is swept across the earlier chapters by its lint's own list** (chapter 7)
+
+**A lint's fixes are read before they are kept.** (chapter 8)
+- "Turning on "a rubric clause inside another" joined a one-word choice to its reason in four sound rubrics ("lesser" beside "the calculated q would be lesser") and dropped one checkpoint; the parent read the diff, narrowed the rule to a contained clause of three or more words, and put the four back."
+
+**The browser tests that a kit note says "this chapter moves to a real item" are moved** (chapter 5)
+- "Moving the appendix-lookup test to 5.3 is what showed the page scrolling sideways on a phone."
+
+**The site is built once before the first reading is launched** (chapter 7)
+
+**A question string is looked at rendered** (chapter 9, first run)
+- "`$P$-$V$` in a stem was an empty bullet until a rendered-page reader saw it (the template and a build check now hold it)"
+
+**A rendered-page reader's "clean" is spot-checked on one tile** (chapter 9, second run)
+- "the first tile the parent opened showed a Source note cutting a solution in two and a nested fraction for the `\dfrac` watch list."
+
+**The rendered-page readers compare the page's displays with the print's cancel strokes** (chapter 11, second run)
+- "`verify:source-coverage` now fails a page that sets fewer `\cancel` displays than its module strikes out."
+
+**A reader's "from memory" is not a correction** (chapter 4); **A reader's finding "from memory" goes to a second reader** (chapter 6)
+- "The claim pass marked four findings so; each was opened by the parent (and corrected) or left as printed and listed in the history. The three left as printed were opened the same day in the follow-up and all three were source defects (errata 3032–3035):"
+- "(one grep of the pinned checkout settled "ores such as K[Ag(CN)₂]" from Section 19.1)"
+- "and paraphrases without quotation marks where an address refuses the parent's own request."
+
+**A source page the parent cannot open is saved to `$SP/fetch/`** (chapter 5)
+
+**An example a sentence gives for a MECHANISM** (chapter 11, first run)
+
+**A hint that names a body passage or a figure** (chapter 8)
+- "Three hints pointed at the one figure or sentence that prints the answer; the checker and the fix check each found one the other had passed."
+
+**A hint that points at a figure is read with the figure as the learner has it** (chapter 10)
+- "so "read the region" said nothing."
+
+**A hint shared by the parts of an exercise** (chapter 11, first run)
+- "the fix check caught a hint that sent the learner to Section 10.1 alone."
+
+**An added recall item's key is read against the BODY headings** (chapter 12, first run)
+- "and two hints that said "the catalyst subsection"."
+
+**A lettered part that needs an earlier part's GIVEN data** (chapter 11, second run)
+- "(the methanol–ethanol parts (b) and (c) had lost the masses): the consistency reader and a rendered-page reader found it, no gate."
+
+**Where a caption contrasts two panels** (chapter 8)
+- "the page's first alt repeated the source's "upside down", and one rendered-page reader caught it."
+
+**A round that rewrites alts reopens the images** (chapter 7)
+
+**A footer-audit question about an image is answered with the image open.** (chapter 8)
+- "Two authors answered the close-out audit in seconds from memory; the parent opened the images."
+
+**Every edit to an item re-hashes it** (pilot); **Fixers are told** (pilot)
+
+**A parent who edits an item files its record.** (chapter 2); **The fix check's accepted old→new text is applied by the parent** (chapter 4)
+- "who then re-files the records it re-hashed (§0, chapter 2's last bullet): take the ledger snapshot first."
+
+**A key the solve changes is carried to its new hash only when the stem is byte-for-byte unchanged** (chapter 5)
+
+**A lint sweep's re-hashed items are carried by a script** (chapter 9, first run); **A sweep that restores a sentence to a choice's stem is carried by the parent with assertions** (chapter 10)
+- "`ledger-carry plan` lists it as changed,"
+
+**The parent opens every quotation a Source note prints** (chapter 3); **The parent opens every outside page a Source note cites** (chapter 9, second run)
+- "(the Nobel Foundation's page; the claim pass's saved copy was read instead)."
+
+**A Source note the parent words is read as the learner meets it** (chapter 7); **… read against the page's own numbers** (chapter 9, first run); **A Source note beside an unanswered self-check is read for its answer** (chapter 6)
+- "the fix check found the parent's atmosphere note untrue."
+- "the parent's own wording for the cesium line gave it away."
+
+**A Source note copied from another item's** (chapter 3)
+
+**A value no single source replaces is kept as printed** (chapter 7)
+
+**The errata drafter starts after the blind solve's edits are in** (chapter 5)
+- "three keys moved after its first draft."
+
+**The errata numbers a deviation entry cites are reserved** (chapter 7)
+
+**A run that lands a section re-reads the earlier pages' placeholders** (chapter 2); **The earlier pages' words for this chapter are found by the chapter's topic** (chapter 11, first run); **The consistency reader's grep for whole-chapter references is run on the whole book** (chapter 11, second run)
+- "(3.3 and 4.1 named "the chapter on solutions" in plain text; the consistency reader found them)."
+- "eighteen on finished pages had no section after them; they were resolved in this run and a lint holds the rule."
+
+**When other sessions are finishing fixes in the same tree** (chapter 9, second run)
+
+**macOS has no `timeout` command** (chapter 12, first run); **Port 1315 may be held** (chapter 10)
+
+**A key computed from a graph reading is graded as a reading** (chapter 11, second run)
+- "**A key computed from a graph reading is graded as a reading** (playbook "Graph readings"): the parent ruled it a `sig-figs` fill-in and three readers met the window."
+
+**A stem that lists an ordering's members in key order answers itself** (chapter 6)
+- "**A stem that lists an ordering's members in key order answers itself** whatever the field requires; the rendered-page reader found it, not the replay."
+
+**A `multiplechoice` that follows a typed field under one shared stem closes with the question it keys.** (chapter 8)
+- "Four stems ended "… central O hybridization." above the buttons `delocalized` and `localized`; only the rendered-page reader saw it."
+
+**A units question is read beside its sibling items' closing sentences** (chapter 12, first run)
+- "**A units question is read beside its sibling items' closing sentences**: "Enter … in mol/L/s." twice above "What are the units of this rate?" (a lint holds it now)."
+
+**§1–§4**
+
+**§1 step 6 (Run facts)**
+- "Those are linked too *(Derek, November 10, 2026)*"
+- "**Appendix A is the exception** *(Derek, November 11, 2026)*"
+- "Chapter 3 is almost all molar masses: those items take no pointer."
+- "**Chapter 5 is the first chapter whose items carry such a link** (five keyed exercises and one example, all Appendix G): its parent replaces the link the browser test adds at run time (`tests/browser-check.spec.mjs`, "a table appendix opens over the page") with the page and stem of the first exercise that links Appendix G, and opens that exercise's lookup in a real browser." (done: the test now opens 5.3)
+- "The facts list **every reference to another section** too *(Derek, November 14, 2026)*"
+
+**§2, the checker bullet**
+- "(3.1's checker found five keys left on the old masses)"
+
+**§2, the rendered-page reading**
+- "ran for all three of chapter 2's runs (each found something a test now holds) and after that"
+- "about twenty tiles each" … "From chapter 4 the reading is split at about sixteen tiles a reader (4.2's 31 tiles took two)."
+
+**§4 intro**
+- "the pilot's parent ran a script that checked every quoted fragment of the errata block against the CNXML and the page."
+
+**§4 step 5 (Ledger)**
+- "Done by hand on the November 13 sweep and both November 14 passes;"
+
+**§4 step 6**
+- "(November 14, 2026: 55 scientific-notation items refused `7.04 x 10^2`, which no Node gate types)."
+
+**§4 step 8 (Commit)**
+- "(Derek, October 24, 2026)"
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under

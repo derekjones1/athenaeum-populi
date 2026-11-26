@@ -322,6 +322,8 @@ before the solve.
    page's size; do not thin the quota).
 4. The playbook's "Knowledge checks" section records the landed unit; the
    narrative goes to `docs/history/anatomy-physiology.md`; any new rule to
-   the KC playbook or this file.
+   the KC playbook or this file, placed as `docs/briefs/consolidate.md`
+   "At every close-out" says, with `npm run corpus:budget` inside every
+   budget.
 5. Commit the run's own files at a green close-out (`AGENTS.md`
    "Commits"), the check and the weight shift together.

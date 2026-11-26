@@ -30,11 +30,13 @@ to confirm the bytes landed (several agents write to this tree at once).
 ## 1. Read, in this order — and only this
 
 1. `$SP/run-facts.md`.
-2. `docs/subjects/chemistry.md` — all of it except "Knowledge checks" and
-   "What is still open" (a check has its own edition and its own briefs:
-   `kc-run.md`). "Notation", "The section page, in order",
-   "Exercises", "Measured quantities", and "Figures" are the rules you
-   write to.
+2. `docs/subjects/chemistry.md` — from the top through "Notation", and
+   "Figures": the rules you write to. Under "Graded items" read its
+   opening lines and **only the form sections the run facts list for your
+   section** ("Reading list"), each one whole; a form the list does not
+   name grades a shape your module does not key. Meet such a shape after
+   all, and you read its form then and say so in your report. Not
+   "Appendices", "Knowledge checks", or "What is still open".
 3. `docs/subjects/life-sciences.md` — only "The section page, in order",
    "Notation", "Media: vendored figures", and, under "Exercises", the parts
    on `textin` text recall, `selfcheck` model answers and rubrics, "Each

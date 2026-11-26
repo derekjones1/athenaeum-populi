@@ -593,9 +593,11 @@ the session.
    Biology and Microbiology pages and two Anatomy and Physiology section
    pages (5.1 and 6.3, every callout and figure shape): add a route only for
    a shape no listed page has, and each unit Knowledge Check as it lands.
-7. New lessons: a one-line rule into the playbook section it belongs to;
-   the narrative into `docs/history/anatomy-physiology.md`; a lint or test
-   where one can hold it. Then the session memory file.
+7. **Lessons and consolidation** (`docs/briefs/consolidate.md`, "At every
+   close-out"): each lesson placed on its rung — a lint or test, one rule
+   in the playbook section it belongs to, or history only — the narrative
+   into `docs/history/anatomy-physiology.md`, then `npm run corpus:budget`
+   inside every budget. No memory file for the run.
 8. Commit the run's own files at a green close-out (`AGENTS.md`
    "Commits"; Derek, October 24, 2026), leaving unrelated uncommitted work
    and saying what was left; push only when asked. A large push used to

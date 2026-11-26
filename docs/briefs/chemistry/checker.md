@@ -17,8 +17,10 @@ may read `$SP/keys-N.M.txt` only AFTER forming your own answer to an item.
 **Never read or grep `$SP/parent-only/`** — the parent's notes are there, and a reader who has seen what the parent suspects is no longer an independent reading. Search the repository, never the scratchpad.
 
 Read first: `$SP/run-facts.md` (a page that follows a parent decision is not
-defective for it), then `docs/subjects/chemistry.md` (all but "Knowledge
-checks" and "What is still open") and, in `docs/subjects/life-sciences.md`,
+defective for it), then `docs/subjects/chemistry.md` — from the top through
+"Notation", "Figures", and under "Graded items" the form sections the run
+facts list for this section ("Reading list") plus the one for any form the
+page declares that the list does not name — and, in `docs/subjects/life-sciences.md`,
 "The section page, in order", "Notation", "Media: vendored figures", "Leaks
 across the page", and "Defect classes the checkers find".
 
@@ -130,6 +132,18 @@ catch.
   text is a describing phrase; a reference to another section is a
   link to its page (plain text only in a hint, or while that page is not
   written), and the footer says so.
+- **Does every stem end with its punctuation?** No lint holds it: a part
+  that closes the stem takes a period, an added "Enter …" sentence comes
+  after it, and only a bare number to be rounded or counted (1.5) goes
+  without (playbook "Stems", "Every stem ends with its punctuation").
+- **A key word the module glossary does not pair with the stem's word**
+  ("(also, …)") is a prose key the source gate cannot confirm: tick it
+  against the section's own text (playbook "Stems", "A key whose word is
+  not in the stem's own set").
+- **A Practice group of more than about twenty items is read for seams**:
+  where its run changes kind between exercises and no `#### ` sub-heading
+  labels the change, or a sub-heading falls inside one exercise, it is a
+  finding (playbook "Added items", "A long group is divided").
 
 ## 4. Figures
 

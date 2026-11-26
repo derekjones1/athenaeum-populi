@@ -1,0 +1,169 @@
+{
+  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek.",
+  "documents": {
+    "AGENTS.md": 5200,
+    "CLAUDE.md": 400,
+    "docs/architecture.md": 3200,
+    "docs/authoring-playbook.md": 7600,
+    "docs/briefs/anatomy-physiology/author.md": 3000,
+    "docs/briefs/anatomy-physiology/checker.md": 2400,
+    "docs/briefs/anatomy-physiology/claim-pass.md": 800,
+    "docs/briefs/anatomy-physiology/kc-prompts/README.md": 300,
+    "docs/briefs/anatomy-physiology/kc-prompts/author.md": 1300,
+    "docs/briefs/anatomy-physiology/kc-prompts/checker.md": 700,
+    "docs/briefs/anatomy-physiology/kc-prompts/closeout-clerk.md": 400,
+    "docs/briefs/anatomy-physiology/kc-prompts/errata-clerk.md": 600,
+    "docs/briefs/anatomy-physiology/kc-prompts/second-checker.md": 400,
+    "docs/briefs/anatomy-physiology/kc-prompts/solver.md": 100,
+    "docs/briefs/anatomy-physiology/kc-prompts/sweep.md": 400,
+    "docs/briefs/anatomy-physiology/kc-run.md": 3300,
+    "docs/briefs/anatomy-physiology/run-facts-template.md": 700,
+    "docs/briefs/anatomy-physiology/run.md": 6600,
+    "docs/briefs/anatomy-physiology/solve.md": 500,
+    "docs/briefs/chemistry/author.md": 4700,
+    "docs/briefs/chemistry/checker.md": 3800,
+    "docs/briefs/chemistry/claim-pass.md": 900,
+    "docs/briefs/chemistry/consistency.md": 600,
+    "docs/briefs/chemistry/fix-check.md": 500,
+    "docs/briefs/chemistry/kc-prompts/README.md": 300,
+    "docs/briefs/chemistry/kc-prompts/author.md": 1800,
+    "docs/briefs/chemistry/kc-prompts/checker.md": 1300,
+    "docs/briefs/chemistry/kc-prompts/second-checker.md": 500,
+    "docs/briefs/chemistry/kc-prompts/solver.md": 300,
+    "docs/briefs/chemistry/kc-prompts/sweep.md": 700,
+    "docs/briefs/chemistry/kc-run.md": 3200,
+    "docs/briefs/chemistry/pass-reader.md": 1600,
+    "docs/briefs/chemistry/render-reader.md": 900,
+    "docs/briefs/chemistry/run-facts-template.md": 1100,
+    "docs/briefs/chemistry/run.md": 7400,
+    "docs/briefs/chemistry/solve.md": 1400,
+    "docs/briefs/consolidate.md": 1000,
+    "docs/knowledge-check-playbook-chemistry.md": 3400,
+    "docs/knowledge-check-playbook-life-sciences.md": 3800,
+    "docs/knowledge-check-playbook-math.md": 900,
+    "docs/re-review/README.md": 1900,
+    "docs/re-review/brief-figure-check-math.md": 900,
+    "docs/re-review/brief-knowledge-check-math.md": 900,
+    "docs/re-review/brief-knowledge-check.md": 600,
+    "docs/re-review/brief-life-sciences.md": 1300,
+    "docs/re-review/brief-math.md": 2800,
+    "docs/re-review/solve-math.md": 600,
+    "docs/source/openstax-source-workflow.md": 2900,
+    "docs/subjects/anatomy-physiology.md": 6500,
+    "docs/subjects/biology.md": 1300,
+    "docs/subjects/chemistry.md": 31700,
+    "docs/subjects/life-sciences.md": 12300,
+    "docs/subjects/math.md": 15300,
+    "docs/subjects/microbiology.md": 4600
+  },
+  "unbudgeted": {
+    "docs/history/": "the dated narrative of each run; no agent reads it before working, and text cut from an operative document lands here",
+    "docs/archive/": "closed campaigns, kept for the record",
+    "docs/openstax-errata.md": "a gitignored local log of source defects, absent in CI",
+    "docs/accounts-plan.md": "a gitignored local planning note, absent in CI",
+    "docs/source/openstax-existing-math-audit.md": "generated report",
+    "docs/source/openstax-existing-biology-audit.md": "generated report",
+    "docs/source/openstax-upstream-history-audit.md": "generated report",
+    "docs/source/claim-pass-ledger.md": "a ledger with one row per chapter; it grows with the books, not with the rules"
+  },
+  "readers": {
+    "Chemistry section author": {
+      "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1). The form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted; the inherited life-sciences and core sections are counted whole, an upper bound where the brief names only parts.",
+      "words": 40100,
+      "reads": [
+        {
+          "file": "docs/briefs/chemistry/author.md"
+        },
+        {
+          "file": "docs/subjects/chemistry.md",
+          "except": [
+            "Formulas and equations",
+            "Electron configurations and orderings",
+            "Sets of quantum numbers",
+            "Hybridization labels",
+            "Measured quantities",
+            "Graph readings",
+            "Appendices",
+            "Knowledge checks",
+            "What is still open"
+          ]
+        },
+        {
+          "file": "docs/subjects/life-sciences.md",
+          "except": [
+            "Source and authority",
+            "Where the files go",
+            "Defect classes the checkers find",
+            "Verification",
+            "Knowledge checks",
+            "Completion audit",
+            "Done checklist"
+          ]
+        },
+        {
+          "file": "docs/authoring-playbook.md",
+          "only": [
+            "3. Exercises and components (shortcodes)",
+            "5. Working rules"
+          ]
+        }
+      ]
+    },
+    "Chemistry section checker": {
+      "note": "docs/briefs/chemistry/checker.md, \"Read first\". Form sections on demand, as for the author.",
+      "words": 30200,
+      "reads": [
+        {
+          "file": "docs/briefs/chemistry/checker.md"
+        },
+        {
+          "file": "docs/subjects/chemistry.md",
+          "except": [
+            "Formulas and equations",
+            "Electron configurations and orderings",
+            "Sets of quantum numbers",
+            "Hybridization labels",
+            "Measured quantities",
+            "Graph readings",
+            "Appendices",
+            "Knowledge checks",
+            "What is still open"
+          ]
+        },
+        {
+          "file": "docs/subjects/life-sciences.md",
+          "only": [
+            "The section page, in order",
+            "Notation",
+            "Media: vendored figures",
+            "Defect classes the checkers find"
+          ]
+        }
+      ]
+    },
+    "Chemistry parent": {
+      "note": "The orchestrating session at the start of a chapter run: the recipe, the run-facts template, the Anatomy and Physiology recipe's §0 that binds here, the consolidation brief, and AGENTS.md.",
+      "words": 15100,
+      "reads": [
+        {
+          "file": "docs/briefs/chemistry/run.md"
+        },
+        {
+          "file": "docs/briefs/chemistry/run-facts-template.md"
+        },
+        {
+          "file": "docs/briefs/anatomy-physiology/run.md",
+          "only": [
+            "0. Shape, and why"
+          ]
+        },
+        {
+          "file": "docs/briefs/consolidate.md"
+        },
+        {
+          "file": "AGENTS.md"
+        }
+      ]
+    }
+  }
+}

@@ -151,11 +151,11 @@ All of this is before the blind solve.
    `npm run build && npm run check:build` (report the page's size), the
    check's route in `tests/accessibility.spec.mjs`, then the browser suite
    and the browser pass of the playbook's Verify step 7.
-4. **Records**: the landed check in `docs/subjects/chemistry.md`
-   "Knowledge checks"; the narrative in `docs/history/chemistry.md`
-   ("Knowledge Check N"); any new rule in the playbook edition, a measured
-   lesson in §5 below, a lint or test where one can hold it; the session
-   memory.
+4. **Records**: the landed check and its narrative in `docs/history/chemistry.md`
+   ("Knowledge Check N"); each lesson placed as `docs/briefs/consolidate.md`
+   "At every close-out" says — a lint or test, one rule in the playbook
+   edition, a measured lesson in §5 below, or history only — and
+   `npm run corpus:budget` inside every budget. No memory file for the run.
 5. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
 
