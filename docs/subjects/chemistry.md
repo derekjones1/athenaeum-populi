@@ -1358,12 +1358,13 @@ the mhchem extension, so nothing is loaded:
   starred headword "$\pi^*$ antibonding orbital"); π the number
   ("multiplied by π"); the letters named as letters; `alt` and `longdesc`
   (a figure's printed label is quoted as printed); math; and ALL item text.
-  In items a bare σ or π stays as the source prints it: Unicode in a
-  `textin` or `selfcheck` (question, model answer, hint, rubric), math
-  (`$\sigma$`, `$\pi$`) in a `multiplechoice` or `fillin` question, option,
-  or hint, and in a `selfcheck` that shares a `multiplechoice`'s stem
-  (lint: `bareSigmaPi` and a bare `$\sigma$` or `$\pi$` anywhere else,
-  `tools/lint/chemistry-notation.mjs`).
+  **In items every Greek letter is written one way**: the letter itself in
+  a `textin`, a `selfcheck`, or a `sortbins` label; math (`$\sigma$`,
+  `$\alpha$`) in a `multiplechoice` or `fillin` question, option, hint, or
+  key, and in a `selfcheck` that shares a `multiplechoice`'s stem (lint; a
+  hyphenated prefix, "α-amino acid", keeps the letter). A `textin` key
+  takes the letter or its name as the module prints the term: the grader
+  reads the two as one, so neither is an `accept` member (lint).
 - **In a molecular-orbital symbol the orbital letters are upright**:
   `$\sigma_{2\text{s}}$`, `$\sigma_\text{s}^*$`, `$\pi_{2\text{p}}$` — a
   descriptive subscript; an axis letter stays italic,
@@ -2940,6 +2941,4 @@ was decided:
 - No gate evaluates the numbers of a display chain (9.4's √15.872 = 4).
 - `verify:replay` passes a stem number typed back with fewer figures (40
   for the stem's 40.0) as a coincidence.
-- A bare Greek letter other than σ and π in an option or a `textin` key
-  (chapter 21's α, β, γ) is spelled out by `chemistry-inherited.md`; no
-  Chemistry ruling yet.
+

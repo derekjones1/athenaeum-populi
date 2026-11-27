@@ -110,3 +110,11 @@ Two objective headings under `## Practice` ended with the source's period, where
 period, so every `#…` link is what it was, and the ledger is untouched. The
 rule (`practicePeriodHeadings` in `tools/lint/lints-leaks.mjs`) left the
 Chemistry block the same day and is an error in every book.
+
+## Greek letters and their names fold in the grader (November 26, 2026)
+
+The text grader now reads a Greek letter as its name
+(`docs/history/authoring-playbook.md`, "Grader Greek-letter fold"). One
+accept member became a duplicate and was removed: `β-HCG` on 43.5, beside
+`beta-HCG`. The record carried. 3.3's `omega fat` and 15.2's
+`rho-dependent termination` now grade the letter typed for the name.

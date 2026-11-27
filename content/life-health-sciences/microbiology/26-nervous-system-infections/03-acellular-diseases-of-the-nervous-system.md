@@ -331,7 +331,7 @@ Serious consequences are the common thread among these neurological diseases. Se
 {{< textin
   question="The rogue form of prion protein exists primarily in the ________ conformation."
   answer="beta sheet"
-  accept="beta-pleated sheet|β sheet|β-pleated sheet"
+  accept="beta-pleated sheet"
   hint="See the paragraph that first contrasts the normal and misfolded prion protein forms."
 >}}
 

@@ -58,6 +58,44 @@ export function bareGreekMath(text) {
     .map((match) => ({ index: match.index, written: match[0], letter: match[1] === 'pi' ? 'π' : 'σ' }));
 }
 
+/**
+ * h. A Greek letter outside math in a `multiplechoice` or a `fillin` — its
+ * question, hint, key, shown answer, or an option line (Derek, November 26,
+ * 2026: σ and π's item rule is every Greek letter's). Those two render math,
+ * and a letter set in the body face beside `$\alpha$` in the same stem is
+ * two spellings of one symbol; the house's unicode-math lint reads a few
+ * letters in four params and no option line. A `textin`, a `selfcheck`, and
+ * a `sortbins` take the letter itself, and the text grader reads a letter and
+ * its name as one (`check-text.mjs`, `GREEK_NAMES`). Not a hit: a letter
+ * that is a hyphenated prefix of a name (`α-amino acid`, `β-carotene`: a
+ * word a learner types that way), and a mu directly before a Latin letter
+ * (the micro prefix of a unit, `μm`, where the page did not use U+00B5).
+ */
+const GREEK_NAME = {
+  Α: 'A', Β: 'B', Γ: 'Gamma', Δ: 'Delta', Ε: 'E', Ζ: 'Z', Η: 'H', Θ: 'Theta', Ι: 'I', Κ: 'K', Λ: 'Lambda', Μ: 'M', Ν: 'N', Ξ: 'Xi', Ο: 'O', Π: 'Pi', Ρ: 'P',
+  Σ: 'Sigma', Τ: 'T', Υ: 'Upsilon', Φ: 'Phi', Χ: 'X', Ψ: 'Psi', Ω: 'Omega',
+  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', ι: 'iota', κ: 'kappa', λ: 'lambda', μ: 'mu', ν: 'nu',
+  ξ: 'xi', ο: 'o', π: 'pi', ρ: 'rho', σ: 'sigma', ς: 'varsigma', τ: 'tau', υ: 'upsilon', φ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega',
+};
+export function greekOutsideMathInGradedItems(text) {
+  const source = body(text);
+  const hits = [];
+  for (const name of ['multiplechoice', 'fillin']) {
+    for (const sc of shortcodes(source, name)) {
+      const end = sc.end ?? sc.index;
+      // Math is blanked, offsets kept: `$\alpha$` is how the letter is written here.
+      const item = source.slice(sc.index, end).replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, blankPreservingOffsets);
+      for (const match of item.matchAll(/[\u0391-\u03A9\u03B1-\u03C9]/gu)) {
+        const after = item[match.index + 1] ?? '';
+        if (after === '-' || after === '\u2010' || after === '\u2011') continue;
+        if (match[0] === 'μ' && /[A-Za-z]/.test(after)) continue;
+        hits.push({ index: sc.index + match.index, written: item.slice(Math.max(0, match.index - 14), match.index + 14).replace(/\s+/g, ' ').trim(), letter: match[0], tex: `$\\${GREEK_NAME[match[0]]}$` });
+      }
+    }
+  }
+  return hits.sort((a, b) => a.index - b.index);
+}
+
 /** The item shortcodes whose every word — question, options, hint, model answer, rubric — is the item's. */
 const ITEM_SHORTCODES = ['multiplechoice', 'fillin', 'textin', 'selfcheck', 'sortbins', 'graphplot'];
 

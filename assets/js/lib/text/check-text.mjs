@@ -28,6 +28,8 @@
  * grade correct on their own, so the learner who names both forms is not
  * marked wrong and a hedge (`cAMP (cGMP)`) still fails (September 23, 2026:
  * blind solvers wrote the form three times in one pass).
+ * A Greek letter and its name are one spelling (`GREEK_NAMES`), so neither
+ * is listed beside the other.
  * The author names every other accepted spelling (irregular plural or
  * singular, British, abbreviation) in `accept`; the lint checks they are
  * distinct, not a plural or singular the fold already covers, and not
@@ -51,6 +53,22 @@ const LEADING_ARTICLE = /^(?:a|an|the) /;
 // before Chemistry 2e's nomenclature chapter: a fold here, not an accept
 // member on every sulfate).
 const BRITISH = [[/sulph/g, 'sulf'], [/\baluminium\b/g, 'aluminum'], [/\bcaesium\b/g, 'cesium']];
+// A Greek letter and its English name are one spelling: a page prints "α
+// particle" and a keyboard types "alpha particle", and until November 26,
+// 2026 each needed the other as an `accept` member, which twelve items had
+// and five lacked (`alpha cells` marked "α cells" wrong). A fold here, as
+// for sulph-: the letter reads as its name, in place (`β-oxidation` ≡
+// `beta-oxidation`, `Δ32` ≡ `delta32`). The capital has been lowercased and
+// NFKD has already read the symbol variants (ϕ, ϑ, ϵ) as their letters. One
+// exception: a mu directly before a Latin letter is the micro prefix of a
+// unit (`µm`: NFKD reads the micro sign as mu), never "mu".
+const GREEK_NAMES = {
+  α: 'alpha', β: 'beta', γ: 'gamma', δ: 'delta', ε: 'epsilon', ζ: 'zeta', η: 'eta', θ: 'theta', ι: 'iota', κ: 'kappa', λ: 'lambda', μ: 'mu',
+  ν: 'nu', ξ: 'xi', ο: 'omicron', π: 'pi', ρ: 'rho', σ: 'sigma', ς: 'sigma', τ: 'tau', υ: 'upsilon', φ: 'phi', χ: 'chi', ψ: 'psi', ω: 'omega',
+};
+const GREEK_LETTER = /[α-ω]/g;
+const greekAsNames = (text) => text.replace(GREEK_LETTER, (letter, at) => (
+  letter === 'μ' && /[a-z]/.test(text[at + 1] ?? '') ? letter : GREEK_NAMES[letter] ?? letter));
 
 /**
  * Canonical form of a learner's or author's text: Unicode-decomposed with
@@ -58,7 +76,8 @@ const BRITISH = [[/sulph/g, 'sulf'], [/\baluminium\b/g, 'aluminum'], [/\bcaesium
  * (`Hooke's` → `hookes`), every hyphen/dash/slash/underscore read as a space
  * (`light-dependent` ≡ `light dependent`), other punctuation dropped,
  * whitespace collapsed, and one leading article removed (`the cell` ≡
- * `cell`). Numerals survive so `Type 2 diabetes` keeps its 2.
+ * `cell`). Numerals survive so `Type 2 diabetes` keeps its 2. A Greek letter
+ * reads as its English name (`α particle` ≡ `alpha particle`).
  */
 export function normalizeText(value) {
   return canonical(value, ' ');
@@ -82,7 +101,7 @@ function canonical(value, hyphen) {
   // symbol, not a letter, and would be dropped below with the punctuation;
   // read it as the Greek capital delta it stands for.
   let text = String(value ?? '').replace(/\u2206/g, '\u0394').normalize('NFKD').replace(DIACRITICS, '');
-  text = text.toLowerCase();
+  text = greekAsNames(text.toLowerCase());
   text = text.replace(QUOTES, '').replace(/'/g, '');
   text = text.replace(DASHES, '-').replace(/-+/g, hyphen).replace(/[_/]+/g, ' ');
   text = text.replace(/[^\p{L}\p{N}\s]/gu, ' ');

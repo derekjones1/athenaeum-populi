@@ -260,7 +260,7 @@ short reflex
 {{< textin
   question="The smooth muscle tissues in the walls of blood vessels have ________ receptors that respond to the release of norepinephrine from postganglionic sympathetic fibers by constricting and increasing blood pressure."
   answer="adrenergic"
-  accept="adrenergic receptor|α-adrenergic|alpha-adrenergic"
+  accept="adrenergic receptor|alpha-adrenergic"
   hint="Look in the second paragraph of the Autonomic Tone subsection."
 >}}
 

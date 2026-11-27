@@ -59,3 +59,29 @@ change: Microbiology 14.6's Kirby-Bauer Short Answer stays folded into its
 self-check, as `docs/subjects/microbiology.md` already records (September
 26, 2026), and the figure-bound choice component has no planned
 replacement, which `life-sciences.md` now says.
+
+## Grader Greek-letter fold (November 26, 2026)
+
+Derek, asked how Chemistry should write a Greek letter in an item before
+chapter 21 meets α, β, and γ: "let's try to solve the greek letters now."
+**The text grader reads a Greek letter as its English name**
+(`assets/js/lib/text/check-text.mjs`, `GREEK_NAMES`): `α particle` grades
+for `alpha particle` and `beta-oxidation` for `β-oxidation`, both ways, the
+capital with the small letter and the symbol variants (ϕ, ϑ, ϵ) with their
+letters. A mu directly before a Latin letter is left alone: it is a unit's
+micro prefix, which NFKD reads from the micro sign. Until now each spelling
+needed the other as an `accept` member. A survey of every `textin` in the
+library found twelve items that had the pair and five that lacked it
+(`alpha cells`, `beta cells`, `delta cell`, `omega fat`,
+`rho-dependent termination` each marked the letter wrong).
+
+The duplicate-member lint reads through the grader, so it named what the
+fold made redundant: 14 members on 11 items in 9 files, removed, the
+spelled-out member kept where two members were the pair. One member was
+replaced and not removed: Microbiology 18.2's `beta-2 microglobulin`
+beside the key `β₂ microglobulin` became `beta 2 microglobulin`, since
+the key reads `beta2` and the hyphen fold does not reach the spaced
+form. All 11 records carried (`ledger:carry`), none re-solved; no floor
+moved. `life-sciences.md` "Greek nomenclature prefixes are prose" said to
+list the spelled-out forms in `accept`; it now says the grader reads them.
+The per-book lists are in each book's history.

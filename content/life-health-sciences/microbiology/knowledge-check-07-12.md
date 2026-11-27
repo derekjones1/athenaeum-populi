@@ -96,7 +96,6 @@ carboxylic acid group
 {{< textin
   question="In an amino acid, the hydrogen atom, carboxyl group, and amino group are all bonded to the same carbon atom, called the ________."
   answer="α carbon"
-  accept="alpha carbon"
 >}}
 
 {{< multiplechoice
@@ -120,7 +119,7 @@ a glycoprotein
 {{< textin
   question="A carbon- and energy-storage compound found in the granules of some nonfluorescent species of the genus *Pseudomonas* is ________."
   answer="poly-β-hydroxybutyrate"
-  accept="PHB|poly-beta-hydroxybutyrate"
+  accept="PHB"
 >}}
 
 {{< textin
@@ -676,7 +675,7 @@ damaging DNA, proteins, and other cellular components
 {{< textin
   question="In 1998, researchers found that up to 14% of people in some Eurasian ethnic groups carry a deletion mutation, called ________, in the gene for a T-cell surface coreceptor that many strains of HIV need to enter the host cell."
   answer="CCR5-delta 32"
-  accept="CCR5-Δ32|Δ32|delta 32|CCR5-delta32|delta32"
+  accept="delta 32|CCR5-delta32|delta32"
 >}}
 
 ### 11.6 How Asexual Prokaryotes Achieve Genetic Diversity

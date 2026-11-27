@@ -160,7 +160,7 @@ ketone bodies
 {{< textin
   question="________ is a precursor of cholesterol and is an intermediate that is subsequently converted into β-hydroxybutyrate, the primary ketone body in the blood."
   answer="hydroxymethylglutaryl CoA"
-  accept="HMG CoA|β-hydroxy-β-methylglutaryl CoA|beta-hydroxy-beta-methylglutaryl CoA"
+  accept="HMG CoA|beta-hydroxy-beta-methylglutaryl CoA"
   hint="Look in the second paragraph of the Ketogenesis subsection."
 >}}
 

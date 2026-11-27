@@ -130,7 +130,7 @@ Human pregnancy begins with fertilization of an egg and proceeds through the thr
 {{< textin
   question="The hormone produced by the chorion of the zygote that helps to maintain the corpus luteum and elevated levels of progesterone is called ________."
   answer="human beta chorionic gonadotropin"
-  accept="β-HCG|beta-HCG|hCG|human chorionic gonadotropin|beta human chorionic gonadotropin"
+  accept="beta-HCG|hCG|human chorionic gonadotropin|beta human chorionic gonadotropin"
   hint="Reread the first paragraph of the Human Gestation subsection."
 >}}
 

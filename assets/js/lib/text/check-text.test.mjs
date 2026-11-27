@@ -402,3 +402,23 @@ test('a straight apostrophe and the curly one are one character to the grader, e
   assert.equal(checkText("Avogadro's number", 'mole', { accept: 'Avogadro’s number' }), 'correct', 'an accept member written curly');
   assert.equal(normalizeText("Planck's constant"), normalizeText('Planck’s constant'));
 });
+
+test('a Greek letter and its English name are one spelling, either way round (November 26, 2026)', () => {
+  for (const [typed, key] of [['α particle', 'alpha particle'], ['alpha particle', 'α particle'], ['Alpha-particle', 'α particle'], ['beta decay', 'β decay'],
+    ['γ rays', 'gamma ray'], ['Δ', 'delta'], ['delta', 'Δ'], ['∆', 'delta'], ['beta oxidation', 'β-oxidation'], ['sigma bond', 'σ bond'], ['pi bonds', 'π bond'],
+    ['ϕ', 'phi'], ['Σ', 'sigma'], ['beta2 microglobulin', 'β₂ microglobulin'], ['CCR5-delta32', 'CCR5-Δ32']]) {
+    assert.deepEqual(gradeText(typed, key), { status: 'correct' }, `${typed} against ${key}`);
+  }
+  // The fold reads a letter as its own name and nothing else.
+  assert.equal(checkText('gamma ray', 'β ray'), 'incorrect', 'another letter');
+  assert.equal(checkText('a particle', 'α particle'), 'incorrect', 'the Latin letter it resembles');
+  assert.equal(checkText('beta 2 microglobulin', 'β₂ microglobulin'), 'incorrect', 'a space the key does not have is still a member to list');
+  // A mu directly before a Latin letter is a unit's micro prefix (NFKD reads U+00B5 as mu), never "mu".
+  assert.equal(checkText('µm', 'micrometers', { accept: 'µm' }), 'correct');
+  assert.equal(checkText('mum', 'micrometers', { accept: 'µm' }), 'incorrect');
+  assert.equal(normalizeText('5 µL'), '5 μl');
+  assert.equal(normalizeText('μ'), 'mu');
+  // So neither is an accept member beside the other: the forms are one.
+  assert.deepEqual(acceptedForms('delta', 'Δ'), ['delta']);
+  assert.deepEqual(acceptedForms('β-oxidation', 'beta-oxidation'), ['beta oxidation']);
+});

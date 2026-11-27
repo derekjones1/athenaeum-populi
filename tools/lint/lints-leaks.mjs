@@ -95,7 +95,7 @@ import { amountHintProblem, heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { askedUnit, shownUnit, showsAskedUnit } from '../lib/item-units.mjs';
 import { isWordRun, readWords } from '../lib/rubric-run.mjs';
 import { cePrinted } from '../lib/keyed-units.mjs';
-import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes } from './chemistry-notation.mjs';
+import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
   miscountedConfigurations, proseOnly, sourceNumberReferences, subshellLabelSlips,
@@ -1371,6 +1371,9 @@ export function lintLeaks(src, filename = '') {
     }
     for (const hit of bareGreekMath(text)) {
       err(hit.index, `\`${hit.written}\` is a bare ${hit.letter} set as math outside a multiple choice or fill-in — write the letter (${hit.letter}) in the body, a caption, an alt, a text-in, or a self-check; math is for a multiple-choice or fill-in question, option, or hint (and the self-check that shares its stem), and for an orbital symbol with a subscript, superscript, or star`);
+    }
+    for (const hit of greekOutsideMathInGradedItems(text)) {
+      err(hit.index, `"${hit.written}": the Greek letter ${hit.letter} stands outside math in a multiple choice or fill-in — set it as math, \`${hit.tex}\`, in the question, the options, the hint, and the key alike (a hyphenated prefix of a name, "α-amino acid", keeps the letter; a text-in, a self-check, and a sort-into-bins label take the letter itself; playbook "Notation")`);
     }
     for (const hit of bareSigmaPi(text)) {
       err(hit.index, `"${hit.written}": a bare ${hit.letter} names a bond or orbital in running prose — write it with its name, "${hit.name} (${hit.letter})" ("a sigma (σ) bond", "pi (π) bonding"); item text, alts and longdescs, math, and a label with a subscript, superscript, or star stay as they are (playbook "Notation", σ and π)`);

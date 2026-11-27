@@ -259,8 +259,9 @@ Three cases Biology 2e's chemistry chapters settled (unit 1):
   `ω-3 fatty acid`, `α-carbon` keep the printed glyph everywhere, exercise
   strings included: the exercise lint's unicode-math rule exempts a Greek
   letter followed by a hyphen (a bare `θ` or `α = 30°` is still math). Give
-  the glossary `textin` for such a term an `accept` list with the spelled-out
-  forms (`alpha helix`, `alpha-helix`).
+  the glossary `textin` for such a term no `accept` member for the
+  spelled-out forms: the grader reads a Greek letter as its name, so
+  `alpha helix` and `alpha-helix` grade right (lint).
 
 Cases later chapters settled:
 

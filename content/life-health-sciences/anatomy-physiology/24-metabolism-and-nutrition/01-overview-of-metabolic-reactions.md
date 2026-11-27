@@ -129,7 +129,6 @@ Oxidation-reduction reactions are catalyzed by enzymes that trigger the removal 
 {{< textin
   question="Among the lipids (fats), triglycerides are most often used for energy via a metabolic process called ________."
   answer="β-oxidation"
-  accept="beta-oxidation"
   hint="Look in the paragraph on lipids in the first subsection."
 >}}
 

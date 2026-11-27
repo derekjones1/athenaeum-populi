@@ -3692,6 +3692,14 @@
     "result": "agrees"
    }
   },
+  "06d19ce1e54ce259": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § body, m58817 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "06d5e243774c0924": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -8188,14 +8196,6 @@
   "0f3d4894902e9a81": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "0f43f24734e3ea64": {
-   "verdict": "ok",
-   "note": "author-built from § Arboviral Encephalitis, Check Your Understanding: \"Which is the most common form of viral encephalitis in the United States?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "0f485bf0e8093df6": {
    "verdict": "ok",
@@ -18728,14 +18728,6 @@
   "2305132f86390381": {
    "verdict": "ok",
    "note": "Body VC selfcheck (fig-ch33_03_04 / exercise fs-idp77964000, pyrogen): model answer is the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "23085df8cf6d8269": {
-   "verdict": "ok",
-   "note": "cloze adrenergic from fs-id2525262, referent added; accept adrenergic receptor|α-adrenergic|alpha-adrenergic",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "230b0deee55df976": {
    "verdict": "ok",
@@ -32128,14 +32120,6 @@
    "verdict": "ok",
    "note": "CT fs-id1725306, model answer = solution fs-id1705936 verbatim"
   },
-  "3d64d4b3887083db": {
-   "verdict": "ok",
-   "note": "key-term recall from the Glossary appendix: β-oxidation (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
   "3d6a2aae50b8cbcf": {
    "verdict": "ok",
    "note": "KC 3 11.2 § introduction, m66484 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -37546,6 +37530,14 @@
    "note": "KC 5 22.5 § note Everyday Connection (fs-idp48752928), m66549 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "47c2b66aff74707c": {
+   "verdict": "ok",
+   "note": "author-built from § Arboviral Encephalitis, Check Your Understanding: \"Which is the most common form of viral encephalitis in the United States?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -49430,6 +49422,14 @@
     "result": "agrees"
    }
   },
+  "5eb5832187c0dde1": {
+   "verdict": "ok",
+   "note": "cloze adrenergic from fs-id2525262, referent added; accept adrenergic receptor|α-adrenergic|alpha-adrenergic | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5ebcf192efdbaf8b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56748,6 +56748,14 @@
   "6ebe890c63a45e22": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6ec6ec8e6864e39d": {
+   "verdict": "ok",
+   "note": "KC 2 11.5 § Effects of Mutations on Protein Structure and Function, m58844 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -72826,14 +72834,6 @@
     "result": "agrees"
    }
   },
-  "8e1b4b2417331369": {
-   "verdict": "ok",
-   "note": "glossary recall: human beta chorionic gonadotropin — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "fable-blind-solve",
-    "result": "agrees"
-   }
-  },
   "8e1c41ef6f99f624": {
    "verdict": "ok",
    "note": "KC 2 4.2 § Cell Size, m66446 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -76809,6 +76809,14 @@
     "result": "agrees"
    }
   },
+  "95f64bd288e00643": {
+   "verdict": "ok",
+   "note": "key-term recall: β₂ microglobulin; printed in § Major Histocompatibility Complex Molecules: \"MHC I molecules are composed of a longer α protein chain coupled with a smaller β 2 microglobulin protein, and only the α chain spans the c…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "95fe9973dc5520c0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -80533,14 +80541,6 @@
    "verdict": "ok",
    "note": "Try It 4. Evaluated f(x)=2x^3+5x^2-11x+4 at -4, 1/2, 1 via node: all equal 0. Matches CNXML ti_03_06_04 solution (-4, 1/2, 1). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "9d62a7fc3c635f86": {
-   "verdict": "ok",
-   "note": "KC 2 7.5 § body, m58817 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "9d662e0d0e66e58f": {
    "verdict": "ok",
    "note": "textin line 143: vasodilation (accept vasodilatation, printed in m46400; grader-checked) — re-read against m46058 and the page",
@@ -82445,14 +82445,6 @@
    "note": "source exercise eip-290 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "a166ab7ac0f67eb9": {
-   "verdict": "ok",
-   "note": "KC 2 11.5 § Effects of Mutations on Protein Structure and Function, m58844 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -88404,6 +88396,15 @@
     "result": "agrees"
    }
   },
+  "ad197142ca4b7ebb": {
+   "verdict": "ok",
+   "note": "KC 2 4.1 § Additional Information in Chemical Equations, m68709 | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key stands: m68709 prints \"the uppercase Greek letter delta (Δ) over the arrow\", so the name is the answer and the symbol is the same answer in another form. The item accepts Δ, and the grader now reads the increment sign U+2206 as Δ."
+   }
+  },
   "ad19924e436ad347": {
    "verdict": "ok",
    "note": "Glossary recall (definition fs-id2000981, term pure culture, module m66514); accept 'pure cultures' (plural form the module itself uses in the metagenomics Critical Thinking solution).; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -91600,14 +91601,6 @@
    "verdict": "ok",
    "note": "source exercise fs-idp17737968; key = source solution, re-derived against the CNXML and recomputed from the periodic table | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
   },
-  "b35043d425b14196": {
-   "verdict": "ok",
-   "note": "KC 2 7.4 § Amino Acids and Peptide Bonds, m58816",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "b352c4dde704ec75": {
    "verdict": "ok",
    "note": "source exercise fs-id1167580152328 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -93798,14 +93791,6 @@
   "b7bf04b332e20a85": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "b7c07ac198470ef4": {
-   "verdict": "ok",
-   "note": "cloze from fs-id1539903 'HMG CoA is a precursor of cholesterol and is an intermediate that is subsequently converted into β-hydroxybutyrate, the primary ketone body in the blood' (claim-pass F9: glossary 'first step' wrong; restemmed); key hydroxymethylglutaryl CoA, accept HMG CoA / β-hydroxy-β-methylglutaryl CoA",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97208,6 +97193,14 @@
     "result": "agrees"
    }
   },
+  "be451679ee708d7f": {
+   "verdict": "ok",
+   "note": "β-oxidation: re-read against m46489 body sentence named in the ledger; key printed verbatim | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "be46aa67929f508b": {
    "verdict": "ok",
    "note": "parent re-read 2026-09-24 (Microbiology ch14.5-18 re-review): model answer and rubric checked against the module; checks quote module sentences, no new claims"
@@ -97594,6 +97587,14 @@
   "bf216d198647b209": {
    "verdict": "ok",
    "note": "source exercise fs-idp26092016, the −2 ion: 36 e, Z = 34, Se²⁻; source Se²⁻",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bf21e7ccb3b02a1b": {
+   "verdict": "ok",
+   "note": "KC 2 7.4 § Amino Acids and Peptide Bonds, m58816 | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -101306,14 +101307,6 @@
     "result": "agrees"
    }
   },
-  "c6649f3aa08a2a60": {
-   "verdict": "ok",
-   "note": "key-term recall: β₂ microglobulin; printed in § Major Histocompatibility Complex Molecules: \"MHC I molecules are composed of a longer α protein chain coupled with a smaller β 2 microglobulin protein, and only the α chain spans the c…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c6670d6fae4c810f": {
    "verdict": "ok",
    "note": "20.1 selfcheck false-negative definition + two module reasons (detection threshold, immunocompromised)."
@@ -102135,6 +102128,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver (blind, masked pages)",
+    "result": "agrees"
+   }
+  },
+  "c817f510cdc63181": {
+   "verdict": "ok",
+   "note": "key-term recall from the Glossary appendix: β-oxidation (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator",
     "result": "agrees"
    }
   },
@@ -104598,6 +104599,14 @@
     "result": "agrees"
    }
   },
+  "ccef06443164c697": {
+   "verdict": "ok",
+   "note": "cloze from fs-id1539903 'HMG CoA is a precursor of cholesterol and is an intermediate that is subsequently converted into β-hydroxybutyrate, the primary ketone body in the blood' (claim-pass F9: glossary 'first step' wrong; restemmed); key hydroxymethylglutaryl CoA, accept HMG CoA / β-hydroxy-β-methylglutaryl CoA | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ccf5f28331d742d5": {
    "verdict": "ok",
    "note": "KC 2 11.4 § Protein Targeting, Folding, and Modification, m58843 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -106937,6 +106946,14 @@
    "note": "source exercise fs-id1381227 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "d1e187f6c520d528": {
+   "verdict": "ok",
+   "note": "glossary recall: human beta chorionic gonadotropin — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-11-27 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "fable-blind-solve",
     "result": "agrees"
    }
   },
@@ -111057,15 +111074,6 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
-   }
-  },
-  "da25f6fa9ddc8fa3": {
-   "verdict": "ok",
-   "note": "KC 2 4.1 § Additional Information in Chemical Equations, m68709",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "The key stands: m68709 prints \"the uppercase Greek letter delta (Δ) over the arrow\", so the name is the answer and the symbol is the same answer in another form. The item accepts Δ, and the grader now reads the increment sign U+2206 as Δ."
    }
   },
   "da2ab1c2c27c5f55": {
@@ -122481,14 +122489,6 @@
   "f123ce09e2b29b7f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "f12903b4e3fb16ff": {
-   "verdict": "ok",
-   "note": "β-oxidation: re-read against m46489 body sentence named in the ledger; key printed verbatim",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

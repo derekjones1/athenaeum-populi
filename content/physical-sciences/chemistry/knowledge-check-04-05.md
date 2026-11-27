@@ -36,7 +36,6 @@ weight: 7
 {{< textin
   question="Special conditions necessary for a reaction are sometimes designated by writing a word or symbol above or below a chemical equation’s arrow. For example, a reaction carried out by heating may be indicated by the uppercase Greek letter ________ over the arrow."
   answer="delta"
-  accept="Δ"
 >}}
 
 {{< textin

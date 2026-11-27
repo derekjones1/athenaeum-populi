@@ -162,7 +162,7 @@ the parent acts on them.
   - a decision that makes a source-keyed item a `multiplechoice`:
     "Multiple choice stays open" open. A new row — its shape in the "Exercises" table
     and its rules under "Shape rows" — is Derek's to approve, and so is a
-    new form section, whose words raise the playbook's budget
+    new form section; the words of either raise the playbook's budget
     (`consolidate.md`, close-out step 3).
 - **A ruling is checked against the house lints and the errata log before
   it is sent** (`\dfrac` is banned; a four-digit number in math is

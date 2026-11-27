@@ -4,7 +4,7 @@ Every run teaches rules, and a rule only added is a rule the next agent
 reads later and obeys less. This file is how a rule is written, where each
 kind of text goes, and what the parent does at every close-out to keep the
 documents an agent reads inside their budget. It applies to every
-subject's playbook, run recipe, and briefs.
+playbook, run recipe, and brief.
 
 ## How a rule is written
 
@@ -16,7 +16,7 @@ subject's playbook, run recipe, and briefs.
    the first or is left out.
 3. **A rule a gate holds is one line**: what to write, then the gate in
    parentheses — `(lint)`, `(gate: verify:source-keys)`, `(browser test)`.
-   How the gate works is in the gate; its message is the explanation. A
+   How the gate works is in the gate and its message. A
    bare `(lint)` claims the gate refuses every breach of the sentence:
    where it holds only part, name the part — "(lint: a bare `f` or `i`
    subscript; any other is read)". A table a test reads row by row against
@@ -25,7 +25,7 @@ subject's playbook, run recipe, and briefs.
 4. **No provenance.** No date, no "*(chapter N)*", no name of who ruled or
    who found it, no account of what the rule replaced, how it was first
    wrong, or which pages were swept for it. That is the run's narrative and
-   goes to `docs/history/<subject>.md`, under the run's heading. A mark
+   goes to `docs/history/<subject>.md`. A mark
    that a rule is still awaiting a decision is not provenance: the rule
    says "open" and the playbook's open list names it.
 5. **Superseded text is deleted, not annotated.** A retired token or ruling
@@ -67,13 +67,14 @@ exception.
    sentence and move it up its section. A rule the next chapter's shapes
    cannot meet stays: the run facts name the forms and rows an author reads.
 3. **Run `npm run corpus:budget`.** It fails a document or a reader over
-   budget (`npm test` runs it). Over budget, cut before committing: the
-   seven rules above, on the sections the run touched and then on the
-   file's largest. A budget in `data/corpus-budget.json` is lowered when a
-   document shrinks (`npm run corpus:budget -- --tighten`) and is raised
-   only by Derek. One raise stands approved: **a new form section he
-   approves raises its playbook's budget by its words**, and no reader's:
-   read on demand, it joins each reader's `except` list (test).
+   budget (`npm test` runs it). Over budget, cut before committing by the
+   seven rules above: the sections the run touched, then the file's
+   largest. A budget in `data/corpus-budget.json` is lowered when a
+   document shrinks (`-- --tighten`) and is raised only by Derek. One raise
+   stands approved: **a new form section or shape row he approves raises
+   its playbook's budget by its words**, and a reader's only by a row's
+   line in the table of shapes; the rest, read on demand, is in each
+   reader's `except` list (test).
 4. **Record one line in the run's history entry**: the words of each
    document the run changed, before and after, and how many lessons became
    gates, rules, or history only.
@@ -84,7 +85,7 @@ exception.
 ## Consolidating a whole document
 
 When a document is cut as one job (a new budget, a finished book), the
-agent that rewrites a section also writes two files beside it: the text
+agent that rewrites a section also writes two files: the text
 moved to history, verbatim, and a ledger with one row per rule of the old
 section saying where it went — kept, merged into a named rule, cut to one
 line with its gate named, moved to a named file, or moved to history. A

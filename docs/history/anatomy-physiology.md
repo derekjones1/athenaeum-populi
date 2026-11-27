@@ -3441,3 +3441,13 @@ every flag was verified by the parent on the module or the image.
   pass records moved to `docs/archive/`, so a future run does not load
   them; the pass can be re-run from there if a later measurement calls
   for it. The book is closed.
+
+## Greek letters and their names fold in the grader (November 26, 2026)
+
+The text grader now reads a Greek letter as its name
+(`docs/history/authoring-playbook.md`, "Grader Greek-letter fold"), so
+three accept members became duplicates and were removed: `α-adrenergic`
+(15.2, beside `alpha-adrenergic`), `beta-oxidation` (24.1, beside the key
+`β-oxidation`), and `β-hydroxy-β-methylglutaryl CoA` (24.3, beside its
+spelled-out form). The records carried. 17.9's `delta cell` and 24.5's
+`alpha cells` and `beta cells` now grade the letter typed for the name.

@@ -1,5 +1,5 @@
 {
-  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek. One raise stands approved: a new form section he approves raises its playbook's budget by the words it lands with, and no reader's.",
+  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek. One raise stands approved: a new form section or shape row he approves raises its playbook's budget by the words it lands with, and a reader's only by a row's line in the table of shapes.",
   "documents": {
     "AGENTS.md": 5200,
     "CLAUDE.md": 400,

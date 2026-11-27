@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  straightApostrophes, bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays,
+  straightApostrophes, bareGreekMath, greekOutsideMathInGradedItems, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays,
 } from './chemistry-notation.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
@@ -168,4 +168,18 @@ test('l. a reference to one other chapter names its section; the plural and "thi
   assert.equal(hits('<small>Changes: “the next chapter on liquids” followed by a link to the section meant.</small>\n'), 0, 'the footer quotes the source');
   assert.equal(hits('*Source note:* its low solubility comes from a decrease in entropy, a topic of the later chapter on thermodynamics.\n'), 1, 'a Source note is read');
   assert.equal(hits('---\ntitle: "the chapter on gases"\n---\n{{< mediafigure src="chemistry/x" alt="A cover of the chapter on gases." >}}\n'), 0);
+});
+
+test('h. a Greek letter outside math in a multiple choice or a fill-in: question, hint, key, and option alike (November 26, 2026)', () => {
+  const found = (text) => greekOutsideMathInGradedItems(text).map((hit) => `${hit.letter} ${hit.tex}`);
+  const mc = '{{< multiplechoice question="Which particle is emitted?" answer="α particle" hint="Compare the β value." >}}\nα particle\n$\\beta$ particle\nγ ray\n{{< /multiplechoice >}}\n';
+  assert.deepEqual(found(mc), ['α $\\alpha$', 'β $\\beta$', 'α $\\alpha$', 'γ $\\gamma$'], 'the key, the hint, and two option lines; the option set as math is not a hit');
+  assert.deepEqual(found('{{< fillin question="What is λ, and ΔH, for the light?" answer="5" answerDisplay="$5\\ \\text{nm}$" hint="h" >}}\n'), ['λ $\\lambda$', 'Δ $\\Delta$']);
+  // Math, a hyphenated prefix of a name, and the micro prefix of a unit are not hits.
+  assert.deepEqual(found('{{< fillin question="Find $\\lambda$ in μm or µm for an α-amino acid and β-carotene, where $\\Delta H$ is given." answer="5" hint="h" >}}\n'), []);
+  // A text-in, a self-check, a sort-into-bins label, and the body take the letter itself.
+  assert.deepEqual(found('An α particle.\n{{< textin question="Name the α particle." answer="alpha particle" hint="h" >}}\n{{< selfcheck question="Why are α particles deflected?" hint="h" >}}\nThe α particles are repelled.\n{{< /selfcheck >}}\n'), []);
+  const errors = lintLeaks(mc, CHEM).errors;
+  assert.ok(errors.some((error) => /the Greek letter α stands outside math in a multiple choice or fill-in — set it as math, `\$\\alpha\$`/.test(error)), errors.join('\n'));
+  assert.ok(!lintLeaks(mc, 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md').errors.some((error) => /stands outside math in a multiple choice/.test(error)), 'a Chemistry rule: the life-sciences books spell the letter out');
 });

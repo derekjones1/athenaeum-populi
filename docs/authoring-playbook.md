@@ -430,7 +430,8 @@ must not contain `$…$` math — a text field has no spoken-math name; use
 spellings graded as correct too, **`|`-separated** (`accept="a|b|c"` — a
 comma joins the items into one member the grader can never match, and the
 lint rejects it); grading already ignores case, diacritics, punctuation,
-hyphen-versus-space, and a leading article, and it folds the **regular
+hyphen-versus-space, a Greek letter for its name (`α` ≡ `alpha`), and a
+leading article, and it folds the **regular
 plural both ways** on every listed form: a typed `cells` for `cell` and
 `gases` for `gas` (a trailing `s` or `es`), and a typed `receptor` for
 `receptors` and `gas` for `gases` (the `s`, or an `es` after s/x/z/ch/sh,

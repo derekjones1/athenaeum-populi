@@ -81,11 +81,8 @@ item 9.
   Markdown and raw HTML**: `*italic*`, `**not**`, `<sub>` work there.
 - **A Greek letter used as a hyphenated nomenclature prefix keeps its
   glyph everywhere, item strings included** (the unicode-math lint exempts
-  it); its glossary `textin` lists the spelled-out forms in `accept`.
-- **Any other bare Greek letter in an `answer` or an option is spelled
-  out** (`alpha`, `beta`); the unicode-math lint refuses it in a `fillin`
-  or `multiplechoice` question, hint, `answer`, and `answerDisplay`, and
-  nothing reads an option line. σ and π follow `chemistry.md`.
+  it). Every other Greek letter in an item follows `chemistry.md`
+  "Notation".
 - **The prime is U+2032 (′); magnification is `40×`, no space.**
 - **A param holds no HTML character reference** (`&quot;`, `&amp;`)
   (lint) **and never a straight `"` inside double quotes**: it ends the

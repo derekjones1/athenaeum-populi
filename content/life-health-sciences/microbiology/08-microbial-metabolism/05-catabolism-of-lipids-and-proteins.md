@@ -100,7 +100,6 @@ fatty acids
 {{< textin
   question="The process by which two-carbon units are sequentially removed from fatty acids, producing acetyl-CoA, FADH₂, and NADH is called ________."
   answer="β-oxidation"
-  accept="beta-oxidation"
   hint="Reread the second paragraph under Lipid Catabolism."
 >}}
 

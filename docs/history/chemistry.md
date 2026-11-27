@@ -9013,12 +9013,9 @@ one a rule (the approved raise), none history only.
 
 ### For Derek
 
-1. **Should a new shape row raise the playbook's budget as a new form
-   section now does?** Rows are read on demand too, and the book has added
-   about six a chapter. As written, an approved row must still fit the
-   budget, so each one forces a cut elsewhere in the playbook. Recommended:
-   yes, the same rule for a row, by its own words. It is one clause in
-   `consolidate.md` step 3.
+1. Whether a new shape row raises the playbook's budget as a new form
+   section does, and the Greek letters other than σ and π: both settled
+   the same day, in the follow-up below.
 2. **The reading list is a first reading.** It missed 7 of 175 forms on the
    finished pages, all added items or rulings; authors read the table of
    shapes whole to catch the rest. If a run shows an author missing a row,
@@ -9032,6 +9029,40 @@ records before and after). On the built site, `verify:typed --variants` on
 build: `verify:replay` and `check:build` green, 199 browser tests passed.
 Agents: one Opus claim reader (75k tokens), one Opus rewriter (199k), one
 Opus loss-checker (221k), one Fable solver (80k).
+
+### Follow-up, November 26: rows raise the budget, and Greek letters in items
+
+Derek: "Yes the row should raise the budget and let's try to solve the
+greek letters now."
+
+- **A new shape row he approves raises the playbook's budget by its
+  words**, as a form section does (`consolidate.md` step 3), and a
+  reader's budget only by the row's line in the table of shapes, which
+  every author reads.
+- **In items every Greek letter is written one way** ("Notation", in the σ
+  and π bullet, whose item rule it generalizes): the letter itself in a
+  `textin`, a `selfcheck`, or a `sortbins` label; math in a
+  `multiplechoice` or `fillin`, question, option, hint, and key alike. A
+  survey of the book's items found it already so: no Greek letter outside
+  math in any multiple choice or fill-in (three `µ` unit prefixes apart),
+  the letter itself in 125 places in self-checks and text-ins. The lint
+  that holds it (`greekOutsideMathInGradedItems`,
+  `tools/lint/chemistry-notation.mjs`) reads every Greek letter and the
+  option lines, where the house's unicode-math lint reads ten characters
+  in four params; a hyphenated prefix ("α-amino acid") and a mu before a
+  Latin letter are not hits. Silent on the book when turned on.
+- **A `textin` key takes the letter or its name, and neither is an
+  `accept` member**: the text grader now reads the two as one, in every
+  book (`docs/history/authoring-playbook.md`, "Grader Greek-letter
+  fold"). Knowledge Check 2's `delta` lost its member `Δ`; the record
+  carried.
+- The inherited page's bullet on other Greek letters, and the line this
+  entry added to "What is still open", are gone: the playbook rules.
+
+Both new gates were broken once and seen to fail. `npm test` green; no
+floor moved. On a fresh build: `verify:replay` and `check:build` green,
+`verify:typed --variants` on Knowledge Check 2 (22 items, 0 not graded
+correct), 199 browser tests passed.
 
 ## The `\dfrac` watch list
 

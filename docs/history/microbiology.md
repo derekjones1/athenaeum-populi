@@ -1609,3 +1609,14 @@ names the table it means: 8.4's two items on the types of metabolism, 11.2's
 enzyme sort, and 15.2's self-check on molecular Koch's postulates. 4.4's
 Cutibacterium item stays bound to the nearer of the page's two tables: the
 right one cannot be named without giving the answer.
+
+## Greek letters and their names fold in the grader (November 26, 2026)
+
+The text grader now reads a Greek letter as its name
+(`docs/history/authoring-playbook.md`, "Grader Greek-letter fold"). Accept
+members it made duplicates were removed from six items: `beta-oxidation`
+(8.5); `β sheet` and `β-pleated sheet` (26.3); `alpha carbon`,
+`poly-beta-hydroxybutyrate`, `CCR5-Δ32`, and `Δ32` (Knowledge Check 7–12);
+and on 18.2 `β 2 microglobulin` was removed and `beta-2 microglobulin`
+replaced by `beta 2 microglobulin`, the one spelling the key `β₂
+microglobulin` and the hyphen fold do not reach. All records carried.
