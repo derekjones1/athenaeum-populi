@@ -3517,16 +3517,20 @@ export function lintHugo(src, filename = '', options = {}) {
   // ---- attribution footer: one phrase per kind of item (Chemistry) ----------
   // docs/subjects/chemistry.md "The footer": "multiple-choice items",
   // "fill-ins", "text-recall items", "formula text-recall items",
+  // "equation text-recall items", "rate-law text-recall items",
   // "self-checks", "sort-into-bins items". Nine footers of chapters 1, 2, and
   // 4 — the pilot's, and pages written before the rule — said "multiple
   // choices", "recall items (textin)", and "formula items" until the
   // consistency pass of November 14, 2026. The hyphenated adjective ("a
   // multiple-choice stem") is not an item's name and is left alone.
   if (bookKeyOf(filename) === 'physical-sciences/chemistry') {
-    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b/g;
+    // A rate law's field (12.3) is a "rate-law text-recall item", as an
+    // equation's is an "equation text-recall item": never "rate-law items",
+    // "rate law items", or "rate law text-recall items".
+    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b/g;
     for (const m of mediaSrc.matchAll(/<small>This\b[\s\S]*?<\/small>/g)) {
       for (const hit of m[0].matchAll(ITEM_KIND_SLIP)) {
-        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "self-checks", "sort-into-bins items"`);
+        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "self-checks", "sort-into-bins items"`);
       }
     }
   }

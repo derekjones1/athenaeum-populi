@@ -23,9 +23,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { answerUnits, keyedUnits, listMembers, printedAbbreviations, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ELEMENT_BY_NAME, answerEquations, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets } from '../verify/verify-source-keys.mjs';
-import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
+import { answerUnits, keyedUnits, labelledQuantities, listMembers, printedAbbreviations, twoUnitAnswer } from '../lib/keyed-units.mjs';
+import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
 import { chapters, shapeOf } from './chemistry-shapes.mjs';
@@ -85,6 +85,10 @@ export function itemsFor(unit, units, { abbreviations = [] } = {}) {
   }
   const several = severalItems(answer, base);
   if (several.length) return several;
+  const rateLaw = rateLawItems(answer, base);
+  if (rateLaw.length) return rateLaw;
+  const named = quantityItems(answer, base);
+  if (named.length) return named;
   const item = itemFor(unit, answer, base);
   return item ? [item] : [];
 }
@@ -249,6 +253,52 @@ function severalItems(answer, unclosed) {
   return [];
 }
 
+/** A fill-in key as the page writes it: "8.0 × 10^{−8}" → "8.0\\times10^{-8}". */
+const keyOf = (numeral) => numeral.printed.replace(/[−–]/g, '-').replace(/,(?=\d{3})/g, '').replace(/\s*[×x]\s*10\s*\^\{\s*(-?\d+)\s*\}/, '\\times10^{$1}');
+const TIME_WORDS = { s: 'seconds', min: 'minutes', h: 'hours', d: 'days', day: 'days', year: 'years' };
+
+/**
+ * A rate law and what the answer prints after it (12.3), as the page
+ * carries them: the law as a rate-law textin keyed in print; the rate
+ * constant as a fill-in whose closing names the base units, never the unit
+ * of k (Derek, November 26, 2026), the time unit read from the unit of k;
+ * each order as a whole-number fill-in closing with whose.
+ */
+function rateLawItems(answer, base) {
+  const [law] = sourceRateLaws(answer);
+  if (!law || !/^rate\s*(?:_?\s*\{?\s*\d+\s*\}?)?\s*=/i.test(answer)) return [];
+  const asked = /[.?!:]$/.test(base.question.trim()) ? base.question.trim() : `${base.question.trim()}.`;
+  const items = [{ ...base, type: 'textin', form: 'rate-law', answer: `rate = ${previewChem(law.printed, 'rate-law').replace(/^[^=]*=\s*/, '')}` }];
+  const [constant] = rateConstants(answer);
+  if (constant) {
+    const after = answer.slice(answer.indexOf(constant.printed) + constant.printed.length);
+    const time = /\b(s|min|h|d|day|year)\b(?:\s*\^\{[−-]1\}|\s*$|[;.\s])/.exec(after.split(/[;(]/)[0]);
+    items.push({ ...base, question: `${asked} Enter the value of the rate constant for concentrations in mol/L and time in ${TIME_WORDS[time?.[1]] ?? 'seconds'}.`, type: 'fillin', form: '', answer: keyOf(constant) });
+  }
+  for (const order of answerOrders(answer)) {
+    items.push({ ...base, question: `${asked} ${order.species === null ? 'Enter the overall order of the reaction as a number.' : `Enter the order with respect to ${order.printed.replace(/\s*_\s*/g, '').replace(/\s+/g, '')}.`}`, type: 'fillin', form: 'whole-number', answer: String(order.value) });
+  }
+  return items;
+}
+
+/**
+ * Several quantities each NAMED in the answer (12.1: an interval, a heading
+ * word, a formula after the number; 12.4: a table's rows), one fill-in each,
+ * its closing naming the one it keys as the gates read it (`askedQuantity`).
+ */
+function quantityItems(answer, base) {
+  const entries = labelledQuantities(answer);
+  if (!entries.length) return [];
+  const asked = /[.?!:]$/.test(base.question.trim()) ? base.question.trim() : `${base.question.trim()}.`;
+  const closing = (entry) => {
+    if (entry.row !== undefined) return `Enter the value for the row with ${entry.row} in its first column.`;
+    if (entry.interval) return `Enter the value between ${entry.interval.from} ${entry.interval.unit} and ${entry.interval.to} ${entry.interval.unit}.`;
+    if (entry.formula) return `Enter the value for ${entry.formula.replace(/\^.*$/, '')}.`;
+    return `Enter the ${entry.words.join(' ')}.`;
+  };
+  return entries.map((entry) => ({ ...base, question: `${asked} ${closing(entry)}`, type: 'fillin', form: '', answer: keyOf(entry.numeral) }));
+}
+
 function itemFor(unit, answer, base) {
   const { shape, key: thermochemical, quantities } = shapeOf(answer, unit.stem);
   // Several quantities to one part: each item's closing sentence is the
@@ -278,13 +328,20 @@ export function probeModule(xml) {
     const probe = unit.choices ? itemsFor(unit, units)[0] : { type: 'selfcheck', question: askOf(unit, units), figure: figureOf(unit), model: unit.answer };
     const seen = judgeKeyedUnit(probe, units);
     if (!seen) { findings.push({ unit: unit.id, kind: 'not seen', detail: 'the keys gate reads the unit\'s own stem as no exercise' }); continue; }
-    if (seen.exercise.id !== unit.id) {
+    // A Check Your Learning that leans on an earlier one is probed with that
+    // one's stem restated first (`askOf`); where that reads as the earlier
+    // unit, the page names the example and restates one datum in a
+    // parenthesis instead (12.4's half-life on tungsten): the unit's own
+    // stem is what binds then, and the reading is the probe's, not the gate's.
+    const ownStem = seen.exercise.id !== unit.id && unit.leansOn && seen.exercise.id === unit.leansOn
+      && judgeKeyedUnit({ ...probe, question: unit.stem }, units)?.exercise.id === unit.id;
+    if (seen.exercise.id !== unit.id && !ownStem) {
       // Two units with one stem and one answer are one question asked twice: either reading is right.
       const other = units.find((candidate) => candidate.id === seen.exercise.id);
       if (!other || other.answer !== unit.answer) findings.push({ unit: unit.id, kind: 'read as another', detail: `the keys gate reads the unit's own stem as ${seen.exercise.id}${other && !other.keyed ? ' (UNKEYED: the item would be refused)' : ''} — the two stems are one text; the page's item must differ by its restated data or its figure` });
       continue;
     }
-    const items = itemsFor(unit, units, { abbreviations });
+    const items = itemsFor(ownStem ? { ...unit, leansOn: undefined } : unit, units, { abbreviations });
     for (const item of items) {
       const verdict = judgeKeyedUnit(item, units, { abbreviations });
       if (!verdict || !['confirmed', 'figures-differ', 'symbolic'].includes(verdict.status)) {
@@ -306,7 +363,7 @@ export function probeModule(xml) {
       const [item] = itemsFor(unit, units);
       return `{{< multiplechoice question="${quoted(item.question)}" answer="${quoted(item.answer)}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`;
     }
-    if (twoUnitAnswer(unit.answer, unit.stem).length) {
+    if (twoUnitAnswer(unit.answer, unit.stem).length || labelledQuantities(unit.answer).length) {
       return itemsFor(unit, units).map((item) => `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`).join('\n');
     }
     return `${figure ? `{{< mediafigure src="chemistry/${figure}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n\n` : ''}`

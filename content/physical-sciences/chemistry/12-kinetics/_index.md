@@ -1,6 +1,6 @@
 ---
 title: Kinetics
-description: Kinetics — chemical reaction rates and the factors that affect them.
+description: Kinetics — chemical reaction rates, the factors that affect them, rate laws, and integrated rate laws.
 source_chapter: "12"
 weight: 16
 ---
@@ -37,8 +37,10 @@ occur.
 
 - **Chemical Reaction Rates** — defining chemical reaction rate; deriving rate expressions from the balanced equation for a given chemical reaction; and calculating reaction rates from experimental data.
 - **Factors Affecting Reaction Rates** — describing the effects of chemical nature, physical state, temperature, concentration, and catalysis on reaction rates.
+- **Rate Laws** — explaining the form and function of a rate law; using rate laws to calculate reaction rates; and using rate and concentration data to identify reaction orders and derive rate laws.
+- **Integrated Rate Laws** — explaining the form and function of an integrated rate law; performing integrated rate law calculations for zero-, first-, and second-order reactions; defining half-life and carrying out related calculations; and identifying the order of a reaction from concentration/time data.
 
-The chapter’s remaining sections — Rate Laws; Integrated Rate Laws; Collision Theory; Reaction Mechanisms; and Catalysis — are being written and will appear here when they are finished and verified.
+The chapter’s remaining sections — Collision Theory; Reaction Mechanisms; and Catalysis — are being written and will appear here when they are finished and verified.
 
 ---
 

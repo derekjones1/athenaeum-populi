@@ -34,10 +34,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { keyedUnits, listMembers, printedNumerals, sequentialParts } from '../lib/keyed-units.mjs';
+import { keyedUnits, labelledQuantities, listMembers, printedNumerals, sequentialParts } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { letteredSets, numberWords, numbersOnly } from '../verify/verify-source-keys.mjs';
+import { answerOrders, letteredSets, numberWords, numbersOnly, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -67,7 +67,7 @@ const NUMBER = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?
  * names the rows of the playbook's "Shape rows" the shape alone points to
  * (`rowsFor` adds what the stem and the unit show).
  * Shapes: number, formula, equation, equation+, configuration, ordering,
- * quantum-numbers, subshell, words, sentence, drawing.
+ * quantum-numbers, rate-law, subshell, words, sentence, drawing.
  */
 export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
@@ -90,6 +90,23 @@ export function shapeOf(answer, stem = '') {
       const core = configurations.some((piece) => /^\[(?:He|Ne|Ar|Kr|Xe|Rn)\]$/.test(piece));
       return { shape: 'configuration', rows: ['configuration', 'atom-and-ion-configurations', ...(core ? ['core-configuration'] : []), ...(counts ? ['particle-counts'] : [])], component: `one textin answerForm="configuration" per configuration (${configurations.length})${counts ? ', and one whole-number fillin per count' : ''}, each closing with the atom or ion it asks` };
     }
+  }
+  //   A rate law, alone or followed by its rate constant and its order(s)
+  //   ("rate = k [NOCl]^{2} ; k = 8.0 × 10^{−8} L/mol/h; second order",
+  //   12.3): the law a textin, then one item for each further piece.
+  const law = /^rate\s*(?:_?\s*\{?\s*\d+\s*\}?)?\s*=\s*\*?k\b/i.test(text) ? sourceRateLaws(text)[0] : null;
+  if (law) {
+    const further = [
+      ...(rateConstants(text).length ? ['a fillin for k, its closing naming the base units ("Enter the value of the rate constant for concentrations in mol/L and time in hours.")'] : []),
+      ...answerOrders(text).map((entry) => `a whole-number fillin for the ${entry.species === null ? 'overall order' : `order in ${entry.printed}`}`),
+    ];
+    return { shape: 'rate-law', rows: ['rate-law', ...(further.length ? ['count', 'number'] : [])], component: `textin answerForm="rate-law"${further.length ? `, then ${further.join(', then ')}` : ''}` };
+  }
+  //   A table as the answer: one quantity per row, named by the row's first
+  //   column ("[A]₀ (M) k × 10³ (s⁻¹) 4.88 2.45 3.52 2.51 …", 12.4).
+  const tableRows = labelledQuantities(text).filter((entry) => entry.row !== undefined);
+  if (tableRows.length) {
+    return { shape: 'number', rows: ['number', 'several-quantities'], quantities: tableRows.length, component: `one fillin per row of the answer's table (${tableRows.length}), each closing with its row's first value ("… with an initial concentration of ${tableRows[0].row} mol/L")` };
   }
   //   An ordering: "Rb < Li < N < F".
   if (/</.test(text) && chemCanon(text, 'ordering')) return { shape: 'ordering', rows: ['ordering'], component: 'textin answerForm="ordering"' };
@@ -403,10 +420,11 @@ export const FORM_SECTIONS = [
   { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] > 0 },
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
+  { heading: 'Rate laws', when: (counts) => counts['rate-law'] > 0 },
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
 export function formSections(counts, rows = []) {
-  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, hybridization: 0, graph: 0, ...counts };
+  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, hybridization: 0, graph: 0, ...counts };
   // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
@@ -451,6 +469,10 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // The stem names a graph, or asks an estimate (its link to the figure is dropped: "Use to estimate …"), or the answer says "about".
   if (/\d/.test(answer) && (READS_A_GRAPH.test(stem) || /\b(?:estimate|approximate(?:ly)?)\b/i.test(stem) || /^(?:about|approximately|~|≈)\s*[−–-]?\d/i.test(answer))) add('graph-reading');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
+  // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
+  if (sourceRateLaws(answer).length) add('rate-law');
+  // An order the answer states ("second order in NO", "overall order = 3"): a count.
+  if (answerOrders(answer).length) add('count');
   if (wordy) {
     if (/\b(?:geometr(?:y|ies)|molecular structures?|shapes?)\b/i.test(stem)) add('geometry', 'two-geometries');
     if (/^[A-Z][a-z]? atoms?\b/.test(answer)) add('values-by-atom');
@@ -528,7 +550,7 @@ function main(argv) {
   const known = new Set(allRows.map((row) => row.key));
   const bySection = new Map();
   const figureLines = [];
-  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'subshell', 'words', 'sentence', 'drawing'];
+  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'subshell', 'words', 'sentence', 'drawing'];
   const flags = [];
   const notes = [];
   const reading = [];

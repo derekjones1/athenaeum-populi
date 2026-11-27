@@ -3539,6 +3539,11 @@ test('a Chemistry footer names each kind of item by its one phrase', () => {
   assert.ok(errorsFor('the exercises carried as six multiple choices')[0]?.includes('"multiple choices"'));
   assert.ok(errorsFor('four recall items (textin) added').length >= 1);
   assert.ok(errorsFor('the check carried as two formula items')[0]?.includes('"formula items"'));
+  // A rate law's field (12.3): "rate-law text-recall items", one phrase.
+  assert.equal(errorsFor('the rate laws carried as six rate-law text-recall items').length, 0);
+  for (const slip of ['six rate-law items', 'six rate law items', 'six rate law text-recall items']) {
+    assert.equal(errorsFor(`the rate laws carried as ${slip}`).length, 1, slip);
+  }
   // Another book's footers are not held to Chemistry's phrases.
   assert.equal(errorsFor('the exercises carried as six multiple choices', 'content/life-health-sciences/biology/01-x/01-x.md').length, 0);
 });

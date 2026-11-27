@@ -76,6 +76,12 @@ export function askedUnit(question) {
   // length of one cubit in feet." (1.6) follows a parenthesis, not a period.
   const at = text.lastIndexOf('Enter ');
   if (at < 0 || /[.?!]\s+\S/.test(text.slice(at).replace(/\.$/, ''))) return null;
+  // A rate constant's closing names the BASE units, never the unit of k,
+  // which gives away the overall order (Derek, November 26, 2026: "Enter the
+  // value of the rate constant for concentrations in mol/L and time in
+  // hours.", Chemistry 12.3); the display shows the unit of k. It names no
+  // one unit for the display to show.
+  if (/\bfor concentrations in\s+\S+\s+and time in\s+[a-z]+\.?$/.test(text.slice(at))) return null;
   // The LAST "in": "Enter the mass of phosphorus in the 122 g of AlPO₄, in grams."
   const named = /^Enter\b.*\bin\s+(\S.*?)\.?$/.exec(text.slice(at));
   if (!named) return null;

@@ -1194,6 +1194,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp12625232 part (c); model answer corrected per rulings 7.5-1 (claims F6, Section 6.5: nuclear charge, energy level of the electron removed), Source note; table fs-idm30060832 above | carried Nov 16 2026 (chapter 8 run, lint sweep): orbital letters of the model answer set upright (typography only; question, hint, and every word of the answer unchanged); fields changed: "
   },
+  "022d17accd35af21": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 1.81 M (solution table fs-idm247275488): -ln(1-53.9/100)/300 s = 2.5812e-3 s-1 -> 2.58e-3; source 2.58; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "022e33b5139f4c52": {
    "verdict": "ok",
    "note": "glossary recall fs-id1271559; body fs-id1189148 prints term; accept growth plate (glossary/body alt name)",
@@ -3495,6 +3503,14 @@
     "result": "agrees"
    }
   },
+  "0672153acf516fd6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm222164384: 2.20e7 x 3.3e-6 x 5.9e-7 = 4.2834e-5 -> 4.3e-5 mol/L/s",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "067277c3efcc5ed2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4524,6 +4540,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "0853b1fb7fd735b4": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm285627376: rate = k[OCl-]^2[I-] (x = 2, y = 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0859979a781512a8": {
    "verdict": "ok"
   },
@@ -4689,6 +4713,14 @@
   "08a0f9cce9a1c4d8": {
    "verdict": "ok",
    "note": "KC 2 4.3 § The Plasma Membrane, m66449 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "08a4946b469ae9d9": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm339943456 (note fs-idm379795136): (0.0028-0.0001)/1.3e-6 s = 34.6 min -> 35; source 35 min; last-digit:1 per P4-2; closing dropped (stem names min)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -6761,6 +6793,10 @@
     "result": "agrees"
    }
   },
+  "0c9ad8349eb773ca": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp35909968: source answer whole with CNX_Chem_12_04_CYL1_img"
+  },
   "0ca6028c79ce9ebc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -7170,6 +7206,14 @@
   "0d45ad49d7dd6888": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0d491da366de0622": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check): order in NO = 2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -8948,6 +8992,14 @@
     "result": "agrees"
    }
   },
+  "10c906b0652b29c1": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check2): order in CH3OH = 1 (re-hashed after closing restored to formula; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "10cd7c7413e5e657": {
    "verdict": "ok",
    "note": "-2(9)+3(-3)=-18-9=-27; key p1270 #5 | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -10339,6 +10391,14 @@
   "1378bb13aa3724ad": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "137ffc21410c4f07": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm32841312: zero order",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -14056,6 +14116,14 @@
     "result": "agrees"
    }
   },
+  "19fa36da95ef2f64": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm85213520 (note fs-idp27082688): 1/(0.0576*20.0+50.0) = 0.019550 -> 0.0195 mol/L; source 0.0195; rulings round: rate constant restated in a parenthesis (ruling 4), hint rewritten",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "19fa6b0f94894a16": {
    "verdict": "ok",
    "note": "27/11 = 2.454545...; the block 45 repeats starting immediately after the decimal point. Rounded to 4 places: 2.4545. | carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -15325,6 +15393,14 @@
   "1c4142321b9d6ca7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1c46afaef92837fc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm110943344: 1/(2.42*0.500) = 0.8264 s -> 0.826; source 0.826 s",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -17926,6 +18002,14 @@
     "result": "agrees"
    }
   },
+  "21422b23d89ad05e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49483024 part (a): second order in A (1.9999, 1.997, 1.995) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "214386599125d95b": {
    "verdict": "ok",
    "note": "Cramer's Rule, D=det([[1,2],[-2,1]])=5, Dx=det([[-11,2],[-13,1]])=15, Dy=det([[1,-11],[-2,-13]])=-35; x=3,y=-7. Verified by running cramer2() in Node and checking against printed CNXML solution (3,-7). | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -18323,6 +18407,14 @@
   "2211a3ef32c9b216": {
    "verdict": "ok",
    "note": "source exercise fs-idm121789856 (printed 15) part (a); key Cl (solution fs-idm10691120); Figure 7.6 Br 2.8 < Cl 3.0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "221c04390e92639e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm256410736 part (b): ln3/ln3 = 1",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -19188,6 +19280,18 @@
   "24011d1187690193": {
    "verdict": "ok",
    "note": "Body cloze fs-id2371617 last sentence: '...larger than the areas processing peripheral vision.' accept peripheral | peripheral visual field. accept extended: peripheral field | peripheral region.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "240a3fa5be49bcc3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm285627376: model answer is the source derivation (note fs-idm214856768), result printed 5.8e4 per G5"
+  },
+  "240a9c9ce7f562c6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm238094880: first order in Cl2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -31968,6 +32072,14 @@
     "result": "agrees"
    }
   },
+  "3d182656a8f7b526": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp55838576: [E] = 0.15e-6 g/3e4 g/mol/1.0 L = 5e-12 M; k = 1.0e-10/(5e-12*2.0e-6) = 1.000e7 each row -> 1e7 at one figure (3 × 10^4) per G5, erratum 3566; source 1.0 × 10^7 L mol-1 min-1; figures note; rulings round: hint any one row (Hint reworded by the parent after the fix check or the solve; question and key unchanged.)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3d1a4d850e69a145": {
    "verdict": "ok",
    "note": "a_n=1.25*(-4)^(n-1) for n=1..4, computed by loop: 1.25,-5,20,-80 (source Algebraic #12, printed solution matches). | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -33258,6 +33370,14 @@
   "3f63d3d1fa79b699": {
    "verdict": "ok",
    "note": "selfcheck from CT fs-idp121762688; model answer is the CNXML solution verbatim ('Animal bodies have lateral-medial...organism development.'), with the body's own grammar fix (genes leads -> genes lead) applied — matches this module's own CT solution wording, which already prints 'genes lead'; 4 checkpoints each restate a clause with no new claim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "3f649a4daeb62d09": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57376432: 6.2e-4 x 0.40 = 2.48e-4 -> 2.5e-4 mol/L/min (source answer stray \"(a)\" dropped, P3-1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "3f6740bfe293a25c": {
    "verdict": "ok",
@@ -34691,6 +34811,14 @@
     "result": "agrees"
    }
   },
+  "4225b74a64f2f637": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49483024 part (a): rate = k[A]^2 (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "422badda601dc766": {
    "verdict": "ok",
    "note": "KC 5 25.9 § Elimination of Drugs and Hormones, m46434",
@@ -35091,6 +35219,14 @@
   },
   "42dba9500daa8da9": {
    "verdict": "ok"
+  },
+  "42e3724fa23d0d5c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm234815200: rate = k[CH3CHO]^2 (orders 2.000/2.001/2.002 from trial pairs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "42ec3740384f3bd4": {
    "verdict": "ok",
@@ -39032,6 +39168,14 @@
    "verdict": "ok",
    "note": "3+e^{2t}=7e^{2t} => 3=6e^{2t} => e^{2t}=1/2 => t=-ln2/2, written -\\frac{1}{2}\\ln2. Verified self-grades correct under exact-log and printed equation is rejected. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "4ac317ec461bba7c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 4.05 M (solution table fs-idm247275488): -ln(1-35.9/100)/180 s = 2.4707e-3 s-1 -> 2.47e-3; source 2.47; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4ac56c93b08e75c2": {
    "verdict": "ok",
    "note": "KC 5 26.3 § Fruit, m66574 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -41189,6 +41333,14 @@
     "result": "agrees"
    }
   },
+  "4f1d3873b058220e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 4.88 M (solution table fs-idm247275488): -ln(1-52.0/100)/300 s = 2.4466e-3 s-1 -> 2.45e-3; source 2.45; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4f207e1ee2e50c7b": {
    "verdict": "ok",
    "note": "source exercise fs-id1167659071010 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -42287,6 +42439,14 @@
     "result": "agrees"
    }
   },
+  "512da9cfa18900cb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm256410736 part (a): ln4/ln2 = 2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "512e2638dfdb0096": {
    "verdict": "ok",
    "note": "multiplechoice, Review Question 1 (CNXML exercise fs-id3026200). Options and order (FMN/ubiquinone/cytochrome c1/oxygen) and keyed answer 'FMN' (SOLUTION: A) match source verbatim; confirmed against section text ('two electrons are carried to the first complex via NADH... composed of flavin mononucleotide (FMN)'). No distractor is independently true. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -42581,6 +42741,14 @@
   },
   "51bcbfee20cba943": {
    "verdict": "ok"
+  },
+  "51bd2306f3a67887": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm263803776: rate = k[NOCl]^2 (orders 2.000 from every pair)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "51c630541c321c35": {
    "verdict": "ok",
@@ -44308,6 +44476,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "553daa6c13d35cf5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp145037952: source answer with image, k = 2.20e-5 s-1 introduced by 'The rate constant of the reaction is' (bare-value form) + rubric clause for it; G11 flaw sentence + Source note"
   },
   "553db2432936fc15": {
    "verdict": "ok",
@@ -47447,6 +47619,14 @@
     "result": "agrees"
    }
   },
+  "5b0a84979e437065": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp145037952: order 1 (ln plot linear); source 'first-order reaction'; 'shown in the table above' moved after 'the data provided'; rulings round: closing per General A",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5b0ee835b94aedac": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -49739,6 +49919,14 @@
   "5f83efce19fc8ce9": {
    "verdict": "ok",
    "note": "KC 2 9.2 § Detoxification of Reactive Oxygen Species, m58829",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5f8a1f11e92ebd67": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm35443680 (note fs-idp5361280): 0.693/0.138 = 5.022 d -> 5.02; source 5.02 d; Appendix M note (P4-6)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -52675,6 +52863,14 @@
    "note": "source exercise fs-idp124475872 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "6656e237b5841c8c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm263803776: k = 8.0e-8 L/mol/h, every trial exactly (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -55873,6 +56069,14 @@
     "result": "agrees"
    }
   },
+  "6d15876668a15f41": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check): overall order = 3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6d1d92a9e19ce8f0": {
    "verdict": "ok",
    "note": "cloze of fs-id1386125 sentence 3; referent 'of bile' added",
@@ -56959,6 +57163,14 @@
     "note": "Key stands per the source's convention: the module's own worked answer for its graph is '(−∞,−2)∪(−2,1)∪(1,∞)', open at every discontinuity including the jump at x=1 where one side is closed, so this item's open intervals (−∞,1)∪(1,3)∪(3,∞) follow the book."
    }
   },
+  "6f36244d86754f50": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm263803776: second order",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6f396eb152fffe12": {
    "verdict": "ok",
    "note": "KC 4 20.3 § Hydrostatic Pressure, m46586"
@@ -57479,6 +57691,14 @@
   "7036d1ffaddb9ba7": {
    "verdict": "ok",
    "note": "source exercise fs-idp81167248, iodine-131 protons: Z = 53; source 53 | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "703d8ccdd5b7adc4": {
+   "verdict": "ok",
+   "note": "cloze from glossary definition of integrated rate law (fs-idm46847680): 'equation that relates the concentration of a reactant to elapsed time of reaction'; filler for objective 1 (checker round: replaces the calculus cloze)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -58604,6 +58824,14 @@
     "result": "agrees"
    }
   },
+  "723eaa86ad7e51dc": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check): order in H2 = 1",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "72444c8e68fe7330": {
    "verdict": "ok",
    "note": "source exercise fs-id2153414 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -59178,6 +59406,14 @@
   "737a49d2048ac226": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7385cfafadaac075": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 1.72 M (solution table fs-idm247275488): -ln(1-35.4/100)/180 s = 2.4275e-3 s-1 -> 2.43e-3; source 2.43; rulings round: closing names *M*",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -60528,6 +60764,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "75ed420765c5d998": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp27819360: source answer with image, k = 50.1 L/mol/h introduced by 'The rate constant of the reaction is' + rubric clause for it; G11 flaw sentence + Source note"
   },
   "75f0d6f4dae3d5ba": {
    "verdict": "ok",
@@ -64722,6 +64962,14 @@
     "result": "agrees"
    }
   },
+  "7dc35e0ebe9bf599": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm84405632 second answer: exp(-5.95e-4*2700) = 0.2006 -> 20 percent; source '20% remains'; closing asks percent (P4-3); rulings round: percent closing with comma",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7dc63d80e1bf9c94": {
    "verdict": "ok",
    "note": "Prefix table (module m68674, Common Unit Prefixes) row for symbol p: 10^{-12}; key unchanged, symbol quoted, answerDisplay (G8).",
@@ -66249,6 +66497,14 @@
   "80dd6b12ee524572": {
    "verdict": "ok",
    "note": "source exercise fs-idp16088144 part (c); key 5 (printed as a number word) from solution fs-idm1331360; recounted [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "80df6fe5014c842f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49483024 part (b): trials 7.883e-3, 7.883e-3, 7.865e-3 -> key 7.88e-3, last-digit:2 so trial 3 (7.86) is right (G7) (re-hashed after rulings round; key unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -70001,6 +70257,14 @@
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 401): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "8880c924b47d1ed7": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm285627376: unit mol^-2 L^2 s^-1 = L2/mol2/s (G2, compound-unit; options the units table fs-idm233742304 in order) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "88823c1a7eed985c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -73188,6 +73452,14 @@
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-id1680861; selfcheck model answer matches the CNXML solution verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "8eceb8ce129b8bca": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 3.52 M (solution table fs-idm247275488): -ln(1-52.9/100)/300 s = 2.5097e-3 s-1 -> 2.51e-3; source 2.51; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8ed0d7c2973f8c26": {
    "verdict": "ok",
    "note": "piecewise n^2/(2n+1) (n<=5) / n^2-5 (n>5) for n=1..8, computed by loop: 1/3,4/5,9/7,16/9,25/11,31,44,59 (source Algebraic #17, printed solution matches; all members under 1000). | carried Oct 12 2026 (Precalculus ch11–12 re-review): re-hashed by a form, stem, or hint edit, key unchanged; re-solved blind (fable-solver, 77/77)",
@@ -73267,6 +73539,14 @@
   "8ef90d5990002eae": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8efe307ab41d5942": {
+   "verdict": "ok",
+   "note": "cloze from summary sentence 'Integrated rate laws are mathematically derived from differential rate laws, …' (fs-idm85329552); filler for objective 1 (checker round: replaces the 'differential' blank)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -74384,6 +74664,14 @@
    "verdict": "ok",
    "note": "unkeyed CT fs-id1167663928494 converted per run-facts decision 7: selfcheck, model answer and all four rubric clauses assembled solely from the Micro Connection box's own sentences | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "914c211f5f5984f8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check2): overall order = 1",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "914f586e70935f4b": {
    "verdict": "ok",
    "note": "source exercise fs-idm157365408 part (a) (molecular); counted from the drawing, matches key",
@@ -75305,6 +75593,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "931e45afff6e6ba6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm291799584 part (b): CO not in the rate law"
   },
   "931f3d971054fd87": {
    "verdict": "ok",
@@ -76600,6 +76892,14 @@
     "result": "agrees"
    }
   },
+  "95925a1c9ff854e7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp27819360: order 2 (1/[O3] linear); source 'second order'; 'shown in the table above' moved after 'the data provided'; rulings round: closing per General A",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9594c449b74feff1": {
    "verdict": "ok",
    "note": "CT2 (fs-idp90900816): model answer is the CNXML solution verbatim ('environmental conditions on Earth were extreme: high temperatures, lack of oxygen, high radiation'). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -77874,6 +78174,10 @@
     "note": "462.61 is the same value with the trailing zero untyped; the grader takes it under sig-figs:6 last-digit:1 (probed November 23, 2026: 462.610 and 462.61 correct, 462.6 and 462.60 incorrect), so the form refuses no right answer and the key stays 462.610, as ruled for 459.610 on November 14. The Source-note ambiguity the solver reports (-1387.8 against -1387.83) was a wording gap in the appendix note, reworded the same day; the row value -1387.83 is the authority (erratum 3386)."
    }
   },
+  "97e7304a124e8c0c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm291799584 part (a): (0.50/0.250)^2 = 4, rate falls by a factor of 4"
+  },
   "97e9770a20aa2f02": {
    "verdict": "ok",
    "note": "KC 4 18.4 § Characteristics of Leukocytes, m46701"
@@ -78086,6 +78390,14 @@
   "9859d032eca5fbc3": {
    "verdict": "ok",
    "note": "KC 2 10.9 § Career Connection Physical Therapist box (fs-id2148167), paragraph fs-id1645648, m46407"
+  },
+  "985e94434d93ef8d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 5.33 M (solution table fs-idm247275488): -ln(1-34.6/100)/180 s = 2.3592e-3 s-1 -> 2.36e-3; source 2.36; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "986b58e249c92a13": {
    "verdict": "ok",
@@ -79548,6 +79860,14 @@
   "9b75162e7c5afc53": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9b781fef6c43ab82": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm84405632 first answer: 0.693/5.95e-4 = 1165 s -> 1.16e3; source 1.16 × 10^3 s; 'shown in the figure above' moved after 'Cyclopropane'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -82006,6 +82326,14 @@
     "result": "agrees"
    }
   },
+  "a0790462c46751b0": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm234815200: k = 6.73e-6 L/mol/s; trials 6.7265e-6, 6.7265e-6, 6.7347e-6, all 6.73 at 3 figures (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a07cf0491b849ceb": {
    "verdict": "ok",
    "note": "Sortbins from the CALS table 'Summary of Mechanisms of Genetic Diversity in Prokaryotes' (fs-id1167663877679, 4 rows: Conjugation/Transduction/Transformation/Transposition). The four table definitions plus one module-text distinguishing phrase per mechanism (F+/F- requirement for conjugation; phage packaging for transduction; natural competence for transformation; found in both prokaryotes and eukaryotes for transposition) = 8 items, interleaved def/def/def/def then extra/extra/extra/extra. Placed under the 'asexual gene transfer results in genetic diversity' objective per the life-sciences table rule (no CYU asks the all-four-mechanism contrast).",
@@ -82371,6 +82699,14 @@
   "a14469a581e7f3a6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a1451e781ce3d4d3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm81821952: 0.693/4.85e-2 = 14.29 d -> 14.3; source 14.3 d",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -83607,6 +83943,14 @@
   "a34365e7623442d8": {
    "verdict": "ok",
    "note": "KC 5 25.9 § Regulation of Extracellular Na⁺, m46434"
+  },
+  "a34d80c624ffea5c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm32841312: k = 2.0e-2 mol/L/h (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "a350de366b8e279a": {
    "verdict": "ok",
@@ -86897,6 +87241,14 @@
    "verdict": "ok",
    "note": "Short Answer fs-id1172098395269 (What existing evidence supports the theory that mitochondria are of prokaryotic origin?) — unkeyed; model answer from § Mitochondria. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "a9a01ce226a8e979": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm494886672 (note fs-idm366642224): 0.0028/(2*1.3e-6) s = 17.9 min -> 18; source 18 min; last-digit:1 per P4-2; closing dropped (stem names min) (Hint reworded by the parent after the fix check or the solve; question and key unchanged.)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a9aee2db161a4404": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -87885,6 +88237,14 @@
   "abd4837e97248738": {
    "verdict": "ok",
    "note": "KC 3 17.2 § Pathways Involving Cell Membrane Hormone Receptors, m46667",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "abde96111d6afb1d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm32841312: rate = k (rate constant at every concentration)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -90291,6 +90651,14 @@
   "b0ea4341e9a75eaa": {
    "verdict": "ok",
    "note": "source exercise fs-idm95309216, source solution whole"
+  },
+  "b0ef31d8d07e6223": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp69093472 (note fs-idm72354384): 'Yes.'; 1/[A] vs t linear (r2 0.99999)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b0f1ea7e9811fcf3": {
    "verdict": "ok",
@@ -94446,6 +94814,14 @@
     "result": "agrees"
    }
   },
+  "b8d3e8d33a3a7042": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm238094880: second order in NO",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b8d4bd125a5e7990": {
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Determine the number of triangles possible given $a=31$, $b=)"
@@ -94806,6 +95182,14 @@
   "b9913461ac13bac7": {
    "verdict": "ok",
    "note": "x=-y^2+2y-3: axis y=1, vertex x=-1+2-3=-2 -> (-2,1); x-intercept (y=0) x=-3 -> (-3,0), mirror across y=1 is (-3,2); extra points at y=-1,3 both give x=-6 (checked by substitution), matching mirror pair across axis. Discriminant of y^2-2y+3 is -8 (no real y-intercepts), consistent with CNXML ('it has no y-intercepts'). All 5 points inside grid -8..2/-4..6, integer lattice."
+  },
+  "b9928840d9904574": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm285627376: k = 0.00184/(0.0040^2 x 0.0020) = 57500 exactly; data two figures -> 5.8e4 (source 5.75e4; G5 correction, erratum 3564) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b9a4a020576f9a9f": {
    "verdict": "ok",
@@ -95555,6 +95939,14 @@
   "bb20ff2cb7cbc043": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bb22cebfeb73a30a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp55838576: order in penicillin 1 (rate doubles as [P] doubles); source 'The reaction is first order.'; rulings round: closing per General A",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -101067,6 +101459,10 @@
     "result": "agrees"
    }
   },
+  "c5eeb9f0a4225cc3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp69093472: source answer whole with CNX_Chem_12_04_CYL2_img"
+  },
   "c5f16e2b649c68ea": {
    "verdict": "ok",
    "note": "y=-4 horizontal line; answer {y:-4} matches, derived placement grades correct, a sign-flipped guess (y=4) grades slopeRight not correct. | carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -104814,6 +105210,14 @@
     "result": "agrees"
    }
   },
+  "cd58723cd69a8fd2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm86787888: 1/(8.0e-8*0.15) = 8.33e7 s -> 8.3e7; source 8.3 × 10^7 s",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cd5c661d482ae7bd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -105646,6 +106050,14 @@
    "verdict": "ok",
    "note": "KC 5 25.2 § body Charophytes (fs-idp24816448), m66567 — parent re-read against the module"
   },
+  "cef67f05e9194cb3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm237267424: rate = k[I-][OCl-] (order in I- 1.023, in OCl- 1.000/1.010) (Hint reworded by the parent after the fix check or the solve; question and key unchanged.)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cf0287c2749288ef": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -106465,6 +106877,14 @@
   },
   "d0bcc04576123394": {
    "verdict": "ok"
+  },
+  "d0c2807bedc7a641": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm140350624: 1.21e-4 x 6.5e-9 = 7.865e-13 -> 7.9e-13 mol/L/year",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "d0c5428332dcbac5": {
    "verdict": "ok",
@@ -110216,6 +110636,14 @@
     "result": "agrees"
    }
   },
+  "d8293db826c2be2b": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm148528000 (note fs-idm89005952): source 16.7 days; ln(1/0.10)/0.138 = 16.685; key 17 at two figures per G5, erratum 3565; closing dropped (stem names days); 'iodine−131' minus printed as hyphen; rulings round: display d",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d82c6984cfe4453e": {
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
@@ -110855,6 +111283,14 @@
   "d9b54c4afd5e2e54": {
    "verdict": "ok",
    "note": "select-the-term from body sentence fs-idp120420048 (altitude is a state function, distance is not)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d9b96c9168da4889": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 2.29 M (solution table fs-idm247275488): -ln(1-53.2/100)/300 s = 2.5310e-3 s-1 -> 2.53e-3; source 2.53; rulings round: closing names *M*",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -112338,6 +112774,14 @@
     "result": "agrees"
    }
   },
+  "dccab3a6ee79db2c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm235878704 (#check2): order in CH3CH2OCOCH3 = 0 (re-hashed after closing restored to formula; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dcce58a033be3570": {
    "verdict": "ok",
    "note": "unkeyed SA fs-id1167584653853; selfcheck, model answer is the iodophor-definition sentence | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -112650,6 +113094,14 @@
     "result": "agrees"
    }
   },
+  "dd6b71bb49fc420e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm32553568 (102 L HCl); n = 3.20 × 1.25 = 4.00 mol; V = nRT/P = 4.00 × 0.08206 × 303.15 / (745/760) = 101.51 → 102 (November 27, 2026: the added closing sentence \"Enter the volume in liters.\" was dropped, since the stem asks \"how many liters\"; the key is unchanged and the item was blind-solved again, 101.506 L unrounded.)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dd6d1414ee00cb28": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661568286 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -112689,6 +113141,14 @@
   "dd866c61c91f3845": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "dd974ab4948d75e6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm238094880: rate = k[NO]^2[Cl2]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -121215,6 +121675,14 @@
   "ee5a5fec5ae43aac": {
    "verdict": "ok"
   },
+  "ee6006feefde759f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157675232, row [A]0 = 2.95 M (solution table fs-idm247275488): -ln(1-36.0/100)/180 s = 2.4794e-3 s-1 -> 2.48e-3; source 2.48; rulings round: closing names *M*",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ee6384f11bb4b537": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -121594,6 +122062,15 @@
   },
   "ef3c10ade00b63c5": {
    "verdict": "ok"
+  },
+  "ef3e088f4144d95c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm238094880: k = 9.12 every trial -> 9.1 L2/mol2/h (two figures, 0.50) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key stands at 9.1, the source's (m68789 fs-idm238094880: \"k = 9.1 L² mol⁻² h⁻¹\"). All three rows give 9.12; the count is the table's least precise datum, 0.50 (two figures), which two of the three rows carry. A response of 9.12 from the third row is answered \"now round it to 2 significant figures\" (form), not marked wrong."
+   }
   },
   "ef40cba63f5395b1": {
    "verdict": "ok",
@@ -125451,14 +125928,6 @@
     "result": "agrees"
    }
   },
-  "f6c6d2c34e1ea417": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm32553568 (102 L HCl); n = 3.20 × 1.25 = 4.00 mol; V = nRT/P = 4.00 × 0.08206 × 303.15 / (745/760) = 101.51 → 102",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "f6c8afe5f5a7b4a6": {
    "verdict": "ok",
    "note": "Glossary recall (virion); prompt is the glossary meaning verbatim ('individual virus particle outside a host cell').; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -126652,6 +127121,14 @@
   "f8f425e5ec9b9128": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idp167427680; model answer is the CNXML solution verbatim, checkpoints decompose it with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "f8f7b8c77d179d3c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm237267424: trials 6.10e-2, 6.20e-2, 6.10e-2 -> key 6.1e-2, last-digit:1 so trial 2 is right (G7) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f8fa3361a553a80d": {
    "verdict": "ok",
@@ -128436,6 +128913,14 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-idp43208688. Model answer is the source solution fs-idp4101488 verbatim, split into checkpoint clauses with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "fc462dc8c321e4c8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp89138768: 6 half-lives x 42 d = 252 -> 250 at two figures (42 days two figures) per G5, erratum 3567; source 252 days; figures note; rulings round: display d",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fc4d020ba4ec0d0e": {
    "verdict": "ok",
    "note": "Glossary recall (gall, fs-idm131249840), meaning-to-term textin; accept covers the plural.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -128622,6 +129107,14 @@
   "fca2f7d47298c9e5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fca82af1958f4217": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp35909968 (note fs-idm206842256): 'is not first order' -> no; ln[A] vs t curved (r2 0.969)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

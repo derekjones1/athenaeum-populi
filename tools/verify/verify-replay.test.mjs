@@ -251,3 +251,15 @@ test('a set of quantum numbers a text-in stem prints is a span a learner can cop
   assert.deepEqual(replays(`Is n = 2, l = 1, mₗ = −1, and mₛ = −½ a possible set? ${CLOSE}`, '2 1 0 +1/2'), ['n = 2, l = 1, mₗ = −1, mₛ = −½']);
   assert.deepEqual(replays(`Is 2 0 0 ½ a possible set? ${CLOSE}`, '2 1 0 +1/2'), [], 'another subshell');
 });
+
+test('a rate law a text-in stem prints is a span a learner can copy (Chemistry 2e 12.3)', async () => {
+  const { checkText } = await import('../../assets/js/lib/text/check-text.mjs');
+  const replays = (question, key) => chemSpans(question, 'rate-law').filter((span) => checkText(span, key, { form: 'rate-law' }) === 'correct');
+  const NOCL = 'Nitrosyl chloride, NOCl, decomposes to NO and Cl₂: 2NOCl(g) ⟶ 2NO(g) + Cl₂(g). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above.';
+  assert.deepEqual(chemSpans(NOCL, 'rate-law'), [NOCL], 'no law printed: the stem itself, which the reader refuses');
+  assert.deepEqual(replays(NOCL, 'rate = k[NOCl]²'), []);
+  const PRINTS = 'The rate law for the reaction H₂(g) + 2NO(g) ⟶ N₂O(g) + H₂O(g) has been determined to be rate = k[NO]²[H₂]. Write it again.';
+  assert.deepEqual(chemSpans(PRINTS, 'rate-law'), ['rate = k[NO]²[H₂]', PRINTS]);
+  assert.deepEqual(replays(PRINTS, 'rate = k[NO]²[H₂]'), ['rate = k[NO]²[H₂]'], 'a stem that prints its own key answers itself');
+  assert.deepEqual(replays(PRINTS, 'rate = k[NO]²'), []);
+});

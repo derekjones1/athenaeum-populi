@@ -9064,6 +9064,274 @@ floor moved. On a fresh build: `verify:replay` and `check:build` green,
 `verify:typed --variants` on Knowledge Check 2 (22 items, 0 not graded
 correct), 199 browser tests passed.
 
+## Chapter 12, Sections 12.3–12.4 (November 26–27, 2026)
+
+The second run on chapter 12, from commit `67062e2e`, at Derek's word ("let's
+continue authoring the next 2 sections of chemistry"): Sections 12.3 Rate Laws
+(m68789) and 12.4 Integrated Rate Laws (m68791). The earlier run's prep was
+regenerated in this session's scratchpad (inventory, shapes, figure screen,
+probe; PDF pages 607–625, 641–651, answer key 1164–1167). Printed exercise
+offsets are +11 and +31. The landing and the cover list four sections and say
+Collision Theory, Reaction Mechanisms, and Catalysis are being written.
+
+65 ledger records: 12.3 has 34 (31 auto-graded, 3 self-checks) and 12.4 has 31
+(27 and 4, two of them added clozes under its first objective). Blind solve
+(Fable): 59 items with one re-hashed item of 11.3, 58 agreed, 0 disagreed, 1
+flagged and adjudicated. Errata 3564–3599 (36), with twelve decisions entries.
+
+### A form new to the book: a typed rate law
+
+Seven keyed answers of 12.3 are a rate law, and about eight more follow in
+12.6. Derek was asked before the wave and chose a typed field over orders as
+numbers with a self-check, and over a self-check alone (November 26, 2026).
+`answerForm="rate-law"` is a `textin` read by
+`assets/js/lib/text/check-rate.mjs`: the factors and their orders are the
+answer; factor order, the left side, an order of 1, a factor to the power 0,
+and a state symbol are free; no feedback sentence names a species or an order ("those are the right substances" would
+tell, where a reactant is zero order, which reactants belong). One Author-kind
+gate agent built it from a written specification and was resumed three times; it
+is wired into the shortcode, the component's guide and read-back, the lints,
+`verify:replay`, the Knowledge Check sources gate, `typed-keys`, the shapes tool
+and the probe, and both source gates. The playbook has the `rate-law` row and
+"### Rate laws", whose table `documentation.test.mjs` runs row by row.
+
+Derek's second decision, the same day: **a rate constant's `fillin` names the
+base units** ("for concentrations in mol/L and time in hours"), not the unit
+of k, which gives away the overall order; the unit is a multiple choice only
+where the source asks for it (one item, example 12.5's Check Your Learning).
+
+What the readings changed in the form after it was built:
+
+- The unit multiple choice stands BEFORE the k fill-in: a correct k shows a
+  display that prints the unit (the parent, reading the forms file).
+- The guide's example was `rate = k[X]^2[Y]`, the parent's own, which has the
+  orders of two of the page's keys in their stems' order. The gate agent's
+  test compared whole laws. It is `rate = k[X]^3[Y]`, and a test holds the
+  example's multiset of orders against every keyed law of 12.3 and 12.6 (the
+  rendered-page reader of 12.3).
+- A law right but for an ion's missing charge gets the formula field's
+  ion-charge sentence; a lowercase letter for an unnamed species gets "Those
+  are the right letters — now fix the capitals." (the 12.3 checker).
+- The capital-K sentence lost "a capital K is an equilibrium constant", which
+  the book has not taught at 12.3.
+
+### What the gates had to be taught
+
+A rate law wherever the answer prints it (alone, before "; k = …", in a
+sentence, inside a derivation, from the MathML's print); each order, held to
+the species its closing names; k, held to the number after "k ="; the
+nitroglycerine answer, a table of eight constants the shapes tool had read as
+a formula, as eight fill-ins; a "whether … is first order" stem against an
+answer that says "is not first order". All five probe lines of chapter 12
+were the probe's own and are fixed. The lint that compares a closing's unit
+with the display's was narrowed for the base-units closing
+(`tools/lib/item-units.mjs`). Tests:
+`tools/verify/verify-source-keys.chapter-12b.test.mjs`,
+`assets/js/lib/text/check-rate.test.mjs`.
+
+### Rulings before the wave
+
+- **Four keys are written to their data's figures** (errata 3564–3567): the
+  hypochlorite–iodide k, 5.75 × 10⁴ → 5.8 × 10⁴; iodine-131's time for 90%,
+  16.7 → 17 days; penicillinase's k, 1.0 × 10⁷ → 1 × 10⁷; the steroids, 252 →
+  250 days. The consistency reader recomputed every other key of both modules
+  and found no sibling the rule would move.
+- **A result worked through a logarithm keeps the fewest figures of its
+  data**, as 10.3's Clausius–Clapeyron items do. The values agent had counted
+  a logarithm's decimal places as figures, which moved example 12.7's
+  0.116 h⁻¹ to 0.1155 and let 16.7 days stand; the parent overruled both. The
+  book's Appendix B states no rule for logarithms. The playbook now says so
+  under "Figure counts of a key".
+- **Trials of one table that differ in the key's last figure** (12.3: 6.10,
+  6.20, 6.10 × 10⁻²; 7.883, 7.883, 7.865 × 10⁻³): the key is the source's,
+  which is also the mean, and `last-digit` is the spread, 1 and 2, so that the
+  constant from any one trial is right. This extends the two-routes clauses
+  of the `last-digit` rule to the trials of a stem's own table. The parent's
+  ruling; listed for Derek.
+- **The two ammonia-on-tungsten Check Your Learning items take
+  `last-digit:1`**: their rate constant is the example's result, read off a
+  figure whose line as drawn gives 1.24 × 10⁻⁶ where the example reads
+  1.3 × 10⁻⁶. The butadiene item beside them restates the constant its
+  example GIVES and stays at `0`.
+- **Iodine-131's 0.138 d⁻¹** gives a half-life of 5.02 d; Appendix M lists
+  8.040 d. Both stems stand, each with a Source note that links the appendix
+  and prints no value. (0.693 ÷ 5.01 d, the half-life Appendix M lists for
+  bismuth-210, is 0.138.)
+- **Five cells of two worked-example tables are corrected** (ln 0.0625;
+  1/[C₄H₆] and three values of ln[C₄H₆]), and two lines print the digits they
+  carry.
+- **Both answer plots of 12.4's graphical exercises are drawn off their
+  data.** The source's images ship; each model answer has one sentence saying
+  where, with a Source note after the block.
+
+### What each reading found
+
+- **Checkers** (one per page; every key, trial, and table cell recomputed).
+  12.3: example 12.5 is the reaction of the printed-25 exercise and prints its
+  law and orders, so the footer says so; the unit choice had the rate-law
+  hint; two stems had a colon for the source's period. 12.4: of the two added
+  clozes one printed the other's key (both replaced); three closings named a
+  unit the stem already asks in; a footer claim about two source alts was true
+  of one; "iodine−131" with a minus sign.
+- **Claim pass**: 8 findings.
+  - Kept as printed with a Source note: the alcohol exercise's rate and its
+    sentence about women (Jones, 2010); the hypochlorite–iodide Check Your
+    Learning's law (Chia, 1958), which is not the measured one and not the
+    law the Practice exercise finds for the same reaction; the nitric
+    oxide–ozone constant "at 25 °C", twice the evaluated value (Atkinson and
+    others, 2004); the two butadiene constants for "the same reaction", 64
+    times apart; nitrosyl chloride's constant, per second in 12.4 and per
+    hour in 12.3; a list said to illustrate fractional and negative orders
+    that has neither.
+  - Corrected: "the reaction rate certainly can’t be finite" → "nonzero".
+  - The author had found the unbalanced 2N₂O₅ ⟶ NO₂ + O₂; it is printed
+    balanced.
+- **Consistency reader**: 14 findings. One set of three order closings (they
+  were written four ways, one of them the parent's own in the run facts); the
+  reaction of unnamed species in `\ce` in a fill-in stem and plain in a
+  `textin` (this overturned the parent's checker-round ruling for italics);
+  12.3's general rate law in its own module's italic letters; 12.4's summary
+  table in the chapter's units (this lifted the one exception of the parent's
+  units ruling); "d" for days in every display; the butadiene item's rate
+  constant restated in its stem, not only named in its hint; the row's
+  wording, which said the unit choice "follows".
+- **Rendered pages** (two readers, 17 and 20 tiles): nothing wrong against the
+  print. The guide example (above); the ozone exercise's table, wider than the
+  column, now two columns, and the sulfuryl chloride table with it.
+- **Fix check**: three old→new texts, applied by the parent (a footer clause
+  that still called the list "rate laws with fractional and negative orders";
+  two hints).
+
+### The blind solve
+
+58 agreed. The flag: for the nitrogen monoxide–chlorine constant the solver
+answered 9.1 and named 9.12 as also defensible, since the table's third row
+is three-figure data throughout. The key stands at the source's 9.1 (the
+table's least precise datum is 0.50, which two of the three rows carry); 9.12
+is answered "now round it to 2 significant figures". **The solver found a
+ledger binding no reading had**: the ammonia half-life item was bound to the
+hydrogen peroxide beakers, because its hint said "from the plot". The hint
+was reworded, and the answer carried to the new hash with the question and
+key asserted unchanged.
+
+### Lints written during the run
+
+`tools/lint/chemistry-ch12.mjs` and `lints-leaks.mjs`, each broken once, all
+on with the book silent: the three order closings; an arrow set by hand in a
+stem; the percent closing's comma; one unit spelled two ways in a page's
+displays; a minus sign inside a word; a closing that repeats the unit the
+stem asks in; a rate law the page's body prints anywhere, without the
+footer's "prints the rate law"; a cloze that prints another cloze's key in
+either direction; the footer's phrase "rate-law text-recall items". The
+closing lint had one real hit on a finished page: 11.3's hydrogen chloride
+exercise ("how many liters … Enter the volume in liters."). The closing was
+dropped, the key unchanged, and the item solved again.
+
+### What the process got wrong
+
+- General ruling A said an order's closing names the species "as the stem
+  names it" and was not tried through the source gates; the keys gate refused
+  "methanol". The rule is the species as the source's ANSWER names it.
+- The solve was launched while `verify:replay` was still running; it came
+  back clean.
+- The parent's run facts worded the order closings otherwise than the gate
+  agent's row, and wrote "4.88 mol/L" under a table headed (*M*).
+
+### Outside sources opened by the parent
+
+- Jones, *Forensic Science International*, 2010,
+  doi:10.1016/j.forsciint.2010.02.021 (abstract, Europe PMC).
+- Chia, "Chemistry of +1 iodine in alkaline solution", 1958,
+  osti.gov/biblio/932596.
+- Atkinson and others, *Atmospheric Chemistry and Physics* 4, 1461 (2004),
+  the preferred value for NO + O₃.
+
+### Kept as printed
+
+"Cyclopropane … is used as an anesthetic" (no dated source was opened; two
+sites refused the fetch); the nitrogen monoxide–chlorine constants of the
+example and the exercise, which state no temperature; the butadiene Check
+Your Learning's 0.0195 on a rounding edge.
+
+### Words
+
+| | Before | After |
+|---|---|---|
+| `docs/subjects/chemistry.md` | 31,691 | 32,741 |
+| `docs/briefs/chemistry/solve.md` | 1,315 | 1,347 |
+| `AGENTS.md` | 5,117 | 5,120 |
+
+The playbook's budget is 32,754: 31,700 and the 1,054 words of the row (267),
+the form section (758), and the table line (29) — the raise approved in
+advance. The author's and the checker's budgets rose by the table line.
+Three passages were cut to stay inside it (below). Lessons: thirteen became
+gates or tests, six became rules (the row; trials; a constant read off a
+figure; the count through a logarithm; the footer rule above or below; the
+table phrase beside the data), the rest history.
+
+Cut from "Numeric keys" and "Stems":
+
+> 1.5 says so in a Source note after its paragraph on the ambiguity. 1.5's
+> own exercises follow that section's rule instead (27,340 is four figures
+> there), and the note says "later sections". Chapter 1 is outside the rule:
+> 1.6's pizza example ("set oven to 230 °C (two significant figures)" from
+> 450 °F) and its exercises state their own count and stand.
+
+> **Before a moved result is blamed on the conversion, it is re-run from the
+> source's own printed numbers**: 9.5's 520 m/s is what the source's own
+> 2.70 × 10⁵ m² s⁻² gives, so its 519 m/s is a rounding slip, and the note
+> says that. *(The run recipe keeps this rule.)*
+
+> **Before the book teaches significant figures** (Section 1.5), a measured
+> fill-in whose place is not obvious states it in plain words: "Enter the
+> mass in grams, to the nearest tenth of a gram." From 1.5 on, the count is
+> the learner's to find.
+
+### What the run cost
+
+Agents: values 195k tokens; run-facts Clerk 102k; gate agent 569k; authors
+328k and 349k; checkers 196k and 286k; claim pass 164k; consistency 253k;
+rendered pages 170k and 179k; fix check 157k; blind solver 139k; errata
+drafter 234k.
+
+
+### What the real browser found at close-out
+
+Nothing. `verify:typed` on chapter 12, as typed and with `--variants`: 69
+items, 0 not graded correct; on 11.3, 8 items, 0.
+
+### Close-out
+
+`npm test`, `verify:replay`, `source:verify`, the build, `check:build`, and
+the browser suite (199 passed) closed green; the three outside addresses the
+new Source notes cite answer 200. Floors: 19,202 records (19,137), 8,225
+confirmed (8,165), 5,257 covered (5,224), 9,720 replayed (9,666).
+
+### For Derek
+
+1. **The trials clause** (two items of 12.3). Recommended: keep it. The
+   alternative, a closing that names one trial, grades a learner who
+   averages or picks another trial as wrong. The allowance is symmetric, so
+   6.0 × 10⁻² and 7.90 × 10⁻³ are right too, though no trial gives them.
+   Overturning it changes two tokens and two hints.
+2. **Two keys lose a figure the source prints**: 17 days and 250 days.
+   Recommended: they stand, by the whole-number rule and the rule for a
+   logarithm now written. A decimal-places rule for logarithms would give
+   16.7 and leave 250.
+3. **The three cuts above.** Recommended: leave them cut; two concern
+   chapter 1 only and one is in the run recipe.
+4. **"Cyclopropane is used as an anesthetic."** Recommended: leave it until a
+   dated source is in hand.
+
+### Next
+
+Sections 12.5–12.7. Before the wave: a `decimal-places:<n>` token if 12.5
+keys a logarithm (ln k); in 12.6, a subscripted k₁ is not read by the
+rate-law form and one answer (`fs-idm4441216`) prints two laws, so both need
+a ruling; `Rate₁ =` on the left is read already. For chapter 21: the book
+has three half-lives for iodine-131 (8.02 d, 8.040 d, and an exercise's
+8.70 d). Block 5 (chapters 12–15) after chapter 15.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under
@@ -9144,3 +9412,11 @@ the ban, with its page and line. The ban is reviewed from this list.
   chain of stacked fractions (five terms in the bromide–bromate item), the
   coefficients and the charges small; legible on the tile at 1100 px and,
   wrapped to two lines, at 390 px (the parent). 12.2 reported none.
+- Chapter 12, Sections 12.3–12.4 reported three places. 12.4, the summary
+  table of rate laws (lines ~427–430): the inline fractions of the
+  integrated-rate-law and half-life rows are 6 to 7 px and the subscript of
+  [A]₀ is not readable without zoom; every cell matches print and the table
+  fits (the rendered-page reader). 12.4, the table heading
+  $\frac{1}{[\ce{C4H6}]}$ (L/mol) of the second butadiene example (line
+  ~217): small (the same reader). 12.3, the Δ[X]/Δt headings of three example
+  tables (lines ~115, 149, 174): small, legible (the author).

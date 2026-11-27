@@ -920,3 +920,40 @@ test('Chemistry: a charge closes number first and declares `charge`, each only w
   assert.equal(rule(fillin(`${ASK} ${CHARGE_CLOSING}`, 'charge')).length, 1, 'the token alone');
   assert.equal(rule(fillin(`${ASK} ${CHARGE_CLOSING}`, 'whole-number charge', '1')).length, 1, 'the example pair prints the key 1+');
 });
+
+test('Chemistry 12.3: a rate law declares its form; declared, it needs no closing sentence and is linted as a key', async () => {
+  const page = (item) => `Body text.\n\n${item}\n`;
+  const item = (answer, form = '', accept = '') => `{{< textin\n  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂: 2NOCl(g) ⟶ 2NO(g) + Cl₂(g). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."\n  answer="${answer}"${form ? `\n  answerForm="${form}"` : ''}${accept ? `\n  accept="${accept}"` : ''}\n  hint="Ask by what factor the rate changes when the concentration doubles."\n>}}`;
+  const errors = (src) => errorsOf(src, CHEM);
+  // Graded as words, the factors' brackets and orders are dropped.
+  assert.equal(errors(page(item('rate = k[NOCl]²'))).filter((e) => /rate law graded as words — declare answerForm="rate-law"/.test(e)).length, 1);
+  assert.deepEqual(errors(page(item('rate = k[NOCl]²', 'rate-law'))).filter((e) => /rate|answerForm|accept|typing guide/.test(e)), []);
+  // The key is written in print, with no accept list (lints.mjs, through chemKeyProblem).
+  const { lintHugo } = await import('./lints.mjs');
+  const keyRule = (answer, accept, pattern) => lintHugo(page(item(answer, 'rate-law', accept)), CHEM).errors.filter((e) => pattern.test(e)).length;
+  assert.equal(keyRule('rate = k[NOCl]²', '', /rate law|not written in print|accept/), 0);
+  assert.equal(keyRule('rate = k[NOCl]^2', '', /not written in print/), 1);
+  assert.equal(keyRule('rate = k[NOCl]²', 'k[NOCl]^2', /no accept list/), 1);
+});
+
+test('Chemistry 12.3: a rate law the body prints above a rate-law item is named in the footer ("prints the rate law")', async () => {
+  const { bodyRateLaws } = await import('./lints-leaks.mjs');
+  const item = (answer) => `{{< textin\n  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(g) + Cl₂(g) ⟶ 2NOCl(g). What is the rate law?"\n  answer="${answer}"\n  answerForm="rate-law"\n  hint="Compare two trials in which only one concentration changes."\n>}}`;
+  const footer = (clause) => `\n\n<small>This section is adapted from a source. Changes: ${clause}.</small>\n`;
+  const rule = (src, file = CHEM) => errorsOf(src, file).filter((e) => /prints its key's law/.test(e));
+  const chain = 'The rate law is\n\n$$\\text{rate} = k[\\ce{NO}]^m[\\ce{Cl2}]^n = k[\\ce{NO}]^2[\\ce{Cl2}]$$\n\n';
+  // The law at the end of a chain in display math, the factors in another order than the key's.
+  assert.equal(rule(`${chain}${item('rate = k[Cl₂][NO]²')}${footer('capitals and periods added')}`).length, 1);
+  assert.deepEqual(rule(`${chain}${item('rate = k[Cl₂][NO]²')}${footer('the worked example above the Practice block prints the rate law that the nitrogen monoxide exercise asks')}`), []);
+  // In prose, in Unicode.
+  assert.equal(rule(`The law is rate = k[NO]²[Cl₂] here.\n\n${item('rate = k[NO]²[Cl₂]')}${footer('none')}`).length, 1);
+  // Below the item too, since November 27, 2026 (the whole body is read).
+  assert.equal(rule(`${item('rate = k[NO]²[Cl₂]')}\n\n${chain}${footer('none')}`).length, 1);
+  // Another law, a law with a letter for its order, or the item's own stem: no hit.
+  assert.deepEqual(rule(`The law is rate = k[NO][Cl₂]² here.\n\n${item('rate = k[NO]²[Cl₂]')}${footer('none')}`), []);
+  assert.deepEqual(rule(`$$\\text{rate} = k[\\ce{NO}]^m[\\ce{Cl2}]^n$$\n\n${item('rate = k[NO]')}${footer('none')}`), []);
+  assert.deepEqual(rule(`{{< textin question="The law is rate = k[NO]²[Cl₂]. Write it." answer="rate = k[NO]²[Cl₂]" answerForm="rate-law" hint="h" >}}${footer('none')}`), []);
+  // Another book is not read.
+  assert.deepEqual(rule(`${chain}${item('rate = k[NO]²[Cl₂]')}${footer('none')}`, BIO), []);
+  assert.deepEqual(bodyRateLaws('rate = k[NO]²[Cl₂]').map((law) => law.canon), ['k [Cl2]^1 [NO]^2']);
+});

@@ -529,6 +529,8 @@ const QUANTITY_STOP = new Set(['the', 'and', 'for', 'of', 'rate', 'rates']);
  */
 export function labelledQuantities(answer) {
   const text = String(answer ?? '').trim().replace(/\s*\.\s*$/, '');
+  const table = tableQuantities(text);
+  if (table.length) return table;
   const headed = text.split(';').map((piece) => piece.trim()).filter(Boolean)
     .map((piece) => ({ piece, match: /^([^=]*?[A-Za-z][^=]*?)\s*=\s*([^=]+)$/.exec(piece) }));
   if (headed.length >= 2 && headed.every((entry) => entry.match)) {
@@ -563,6 +565,32 @@ export function labelledQuantities(answer) {
   return [];
 }
 
+/*
+ * A TABLE as the answer (Chemistry 2e 12.4's nitroglycerine: "[ A ] _0 ( M )
+ * k × 10^{3} (s^{−1} ) 4.88 2.45 3.52 2.51 …"): two column headings, the
+ * second a quantity printed times a power of ten, then the rows, each the
+ * first column's value (the row's name: the experiment's initial
+ * concentration) and the quantity. One entry per row, its `numeral` the
+ * quantity itself — 2.45 under "k × 10³" is 2.45 × 10⁻³ — and its `row` the
+ * first column's value, by which a closing sentence names it ("Enter the
+ * rate constant for the experiment with an initial concentration of 4.88
+ * mol/L, in s⁻¹."). Both gates read it through `labelledQuantities`.
+ */
+const TABLE_ANSWER = /^(.*?\S)\s+[A-Za-z]\s*×\s*10\s*\^\{\s*([−–-]?\d+)\s*\}\s*\(([^)]*)\)\s+((?:\d+(?:\.\d+)?\s*)+)$/;
+function tableQuantities(text) {
+  const table = TABLE_ANSWER.exec(text);
+  if (!table) return [];
+  const values = table[4].trim().split(/\s+/);
+  if (values.length < 4 || values.length % 2) return [];
+  const power = -Number(table[2].replace(/[−–]/, '-'));
+  const entries = [];
+  for (let at = 0; at < values.length; at += 2) {
+    const numeral = printedNumerals(`${values[at + 1]} × 10^{${power}}`)[0];
+    entries.push({ printed: `${values[at]} ${values[at + 1]}`, numeral, interval: null, words: [], formula: null, row: Number(values[at]) });
+  }
+  return entries.every((entry) => entry.numeral) && new Set(entries.map((entry) => entry.row)).size === entries.length ? entries : [];
+}
+
 /**
  * The one quantity of `entries` (labelledQuantities) that an item's closing
  * sentence asks for: by its interval ("between 0.0 s and 10.0 s"), by its
@@ -570,6 +598,12 @@ export function labelledQuantities(answer) {
  */
 export function askedQuantity(entries, closing) {
   const text = String(closing ?? '');
+  // A table's row, by the value of its first column the closing names.
+  if (entries.every((entry) => entry.row !== undefined)) {
+    const named = new Set([...text.matchAll(/(?<![\d.])\d+(?:\.\d+)?(?![\d.])/g)].map((match) => Number(match[0])));
+    const hit = entries.filter((entry) => named.has(entry.row));
+    return hit.length === 1 ? hit[0] : null;
+  }
   if (entries.every((entry) => entry.interval)) {
     const named = /\bbetween\s+(\d+(?:\.\d+)?)\s*([A-Za-z]+)\s+and\s+(\d+(?:\.\d+)?)\s*([A-Za-z]+)/.exec(text);
     if (!named) return null;

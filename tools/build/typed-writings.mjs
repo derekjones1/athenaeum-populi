@@ -24,6 +24,12 @@
  *                   seen: an l its own n does not allow, an mₗ its own l
  *                   does not allow, a possible set of another shell, and
  *                   one of the key's shell in another subshell.
+ *   rate-law        pass A: the key as the field's guide says, "rate = " and
+ *                   each concentration in brackets with its order after ^,
+ *                   subscripts as plain numbers, a charge after its ion
+ *                   ("rate = k[NO]^2[Cl2]"). --variants: the factors reversed
+ *                   with no "rate =" and each order a plain number straight
+ *                   after its bracket ("k[Cl2][NO]2") — right.
  */
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const LETTERS = 'spdf';
@@ -89,4 +95,15 @@ export function chargeWritings(answer) {
   const value = Number(String(answer).replace(/−/g, '-'));
   const sign = value < 0 ? '-' : '+';
   return { numberFirst: `${Math.abs(value)}${sign}`, signFirst: `${sign}${Math.abs(value)}` };
+}
+
+/** `[{ typed, kind }]` for a rate-law key ("rate = k[NO]²[Cl₂]"), pass A or B. */
+export function rateLawWritings(key, { variants = false } = {}) {
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const factors = [...String(key).matchAll(/\[([^\]]+)\]([⁰¹²³⁴⁵⁶⁷⁸⁹]*)/g)].map(([, inner, order]) => ({
+    inner: inner.replace(/[₀-₉]/g, (c) => SUB.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (run) => `^${plainSup(run)}`),
+    order: plainSup(order),
+  }));
+  if (!variants) return [{ typed: `rate = k${factors.map((f) => `[${f.inner}]${f.order ? `^${f.order}` : ''}`).join('')}`, kind: 'guide' }];
+  return [{ typed: `k${[...factors].reverse().map((f) => `[${f.inner}]${f.order}`).join('')}`, kind: 'reversed-plain-order' }];
 }

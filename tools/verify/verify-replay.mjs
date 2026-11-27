@@ -114,6 +114,13 @@ export function chemSpans(question, form) {
     ];
     return [...new Set([...runs.flatMap((run) => [...question.matchAll(run)].map((m) => m[0].trim().replace(/\band\s+/g, ''))), question])];
   }
+  // A rate law the stem prints ("has been determined to be rate =
+  // k[NO]²[H₂]", 12.3) — each run from "rate =" or a k through its
+  // bracketed factors — and the whole stem, which the reader must refuse.
+  if (form === 'rate-law') {
+    const runs = [...question.matchAll(/(?:\brate\s*=\s*)?\bk(?:\s*\[[^\]]+\][⁰¹²³⁴⁵⁶⁷⁸⁹]*)*/gi)].map((m) => m[0].trim()).filter((run) => /\[|=/.test(run));
+    return [...new Set([...runs, question])];
+  }
   if (form === 'equation') {
     return [...question.matchAll(/[^:;?]*(?:⟶|→|⇌|->)[^;?]*/g)]
       .map((m) => m[0].trim().replace(/\.$/, '')).filter(Boolean);

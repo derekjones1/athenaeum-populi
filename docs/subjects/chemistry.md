@@ -303,6 +303,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `sentence-with-symbols` | a sentence or two that hold symbols among their words ("Al will form a cation with a charge of 3+: Al³⁺, an aluminum ion. Carbon will form an anion with a charge of 4−: C⁴⁻, a carbide ion.") |
 | `explanation` | an explanation, a list, a description, "answers will vary" |
 | `rate-chain` | a chain of rate expressions the stem asks the learner to write ("rate = +½ Δ[ClF₃]/Δt = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", 12.1) |
+| `rate-law` | a rate law, alone or followed by its rate constant and its order(s) ("rate = k[NOCl]²; k = 8.0 × 10⁻⁸ L/mol/h; second order", 12.3) |
 | `graph-reading` | a value estimated from a graph ("About 12.5 L", "about 17–18 mL", "~18 mL") |
 | `quantities-in-one-sentence` | several quantities asked in one sentence with no lettered parts ("What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?") |
 | `drawing` | a drawing |
@@ -417,10 +418,6 @@ finished page; an author still lists only the first two kinds.
   the stem say so: "Enter the cost to the nearest dollar." The sentence is
   for a key COARSER than the data; a source key with more figures than the
   rules give is a source defect (below).
-- **Before the book teaches significant figures** (Section 1.5), a measured
-  fill-in whose place is not obvious states it in plain words: "Enter the
-  mass in grams, to the nearest tenth of a gram." From 1.5 on, the count is
-  the learner's to find.
 - **A part that leans on an earlier part** ("the cube in part (a)", "the
   nail") restates that part's GIVEN data inline, in its own sentence, never
   its answer: "If a cube with an edge length of 0.843 cm is copper and has a
@@ -487,7 +484,9 @@ finished page; an author still lists only the first two kinds.
   that part). The footer says the parts were restated from the omitted
   exercise.
 - **An item bound to a figure or table** says "the figure above" or "the
-  table above", so the answer ledger binds them. A figure the source places
+  table above", so the answer ledger binds them, directly after the words
+  for the data and never after an equation ("the following data, shown in
+  the table above, …"). A figure the source places
   AFTER its item is named by what it shows, then "below": "the figure of the
   photons a hydrogen atom absorbs and emits, below" (6.2); the ledger binds
   that form to the next figure after the item. **Where a paragraph names
@@ -572,7 +571,8 @@ finished page; an author still lists only the first two kinds.
     prints one more or one fewer digit. A value fetched from the page's own
     table takes `1` even where a neighbouring row's value is then graded
     right (9.3's oxygen collected over water, 0.538 L, where 0.537 is what
-    the next row gives).
+    the next row gives); a rate constant a worked example reads off a figure
+    is fetched the same way (12.4's ammonia on tungsten).
   - `0` all the same in four cases, each about the STEM: a stem that prints
     the factor itself; an item where `1` would grade a number the stem
     prints as correct, once every common table is seen to give the key
@@ -583,10 +583,12 @@ finished page; an author still lists only the first two kinds.
     data's 22.4); and an item where `1` would grade the value ANOTHER datum
     of the stem gives (9.1: a pressure printed in inches of mercury and in
     millibars that are not the same pressure, 101.5 kPa beside 101.4).
-  - `2` only when THIS book's own conversion table offers more than one
-    route and the routes end more than one unit apart — one of them may be
-    exact — with every route computed in the ledger (1.6: Kilimanjaro's
-    19,565 ft, 5.9632 to 5.9635 km by the table's routes). Every route is
+  - `2` only when THIS book's own data offer more than one route and the
+    routes end more than one unit apart — one of them may be exact — with
+    every route computed in the ledger: its conversion table's (1.6:
+    Kilimanjaro's 19,565 ft, 5.9632 to 5.9635 km), or the trials of a
+    stem's own table (12.3: 7.883, 7.883, 7.865 × 10⁻³, the key the
+    source's). Every route is
     this book's own data and the key is one of them. `2` is never the way
     to accept a source's print (5.1's waterbed).
 - **A numeric key is what this book's own data give: one data set, one
@@ -758,9 +760,10 @@ finished page; an author still lists only the first two kinds.
   answer graded " against the entries).
 - **Figure counts of a key**: an exact divisor or multiplier keeps every
   figure of the table value (−1387.83 kJ for 3 Mn is 462.610 per mole of
-  Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), and a difference of
+  Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference of
   two temperatures has the figures its last place gives (110 °C − 100 °C
-  is 10 °C, two figures).
+  is 10 °C, two figures), and a result worked through a logarithm keeps
+  the fewest figures of its data (12.4: 17 days from 90%).
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
   solution keeps the decimal places of its temperature change (0.512
@@ -788,12 +791,8 @@ finished page; an author still lists only the first two kinds.
   zeros included**, as the source's answers do from chapter 2 on: 9.5's
   "500 pounds" is good to the ones place (880 − 500 = 380), and a hedged
   number counts the same ("about 90 minutes" is two). No stem is
-  reworded for it; 1.5 says so in a Source note after its paragraph on the
-  ambiguity. 1.5's own exercises follow that section's rule instead
-  (27,340 is four figures there), and the note says "later sections".
-  Chapter 1 is outside the rule: 1.6's pizza example ("set oven to 230 °C
-  (two significant figures)" from 450 °F) and its exercises state their own
-  count and stand. From chapter 2 on **the rule has no exceptions: a key or
+  reworded for it. Chapter 1 is outside the rule. From chapter 2 on **the
+  rule has no exceptions: a key or
   a worked example's result that reads a trailing zero as not significant
   is corrected**, a key with the standing figures note, an erratum, and a
   `DISCLOSED_DEVIATIONS` line, an example as the next rules say. A key the
@@ -802,10 +801,7 @@ finished page; an author still lists only the first two kinds.
   value** where a later step uses it (297.15 K, not the source's 297 K),
   under the Source note for rounded intermediates with one clause added
   for the 273. A result that moves is a correction (9.2's gas thermometer,
-  −33.3 °C for the source's −33.4). **Before a moved result is blamed on
-  the conversion, it is re-run from the source's own printed numbers**:
-  9.5's 520 m/s is what the source's own 2.70 × 10⁵ m² s⁻² gives, so its
-  519 m/s is a rounding slip, and the note says that.
+  −33.3 °C for the source's −33.4).
 - **A worked example's result with more figures than its data give is
   corrected as a key is**: 9.3's propane example prints 13.5 L of O₂ from
   2.7 L of propane; the page prints 14 L, with a Source note directly
@@ -817,7 +813,8 @@ finished page; an author still lists only the first two kinds.
   gas law's and `last-digit:1` takes the other**: at STP, $nRT/P$ with the
   book's $R$ against the standard molar volume, 22.4 L (9.3: 88.1 against
   88.0 g/mol). The hint names both routes, and the ledger note records both
-  values.
+  values. The trials of a stem's own table one unit apart are two such
+  routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²).
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -1257,6 +1254,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   "sort-into-bins items", "self-checks" — never "multiple choices",
   "recall items (textin)", or "formula items". **An
   `answerForm="equation"` item is counted as an "equation text-recall
+  item", an `answerForm="rate-law"` item as a "rate-law text-recall
   item".** The hyphenated adjective ("a multiple-choice stem") is not an
   item's name.
 - It names every departure from the source in one clause each: restated
@@ -1268,8 +1266,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   answered correctly.**
 - **Not a departure, and no clause**: identical source keys; which
   objective a keyed exercise is placed under (the page's structure).
-- **A body table or figure that prints the key of a later item the page
-  cannot move** (8.4's table of the electron configurations and bond orders
+- **A body table, figure, or worked example that prints the key of an
+  item the page cannot move, above it or below** (lint: a rate law) (8.4's table of the electron configurations and bond orders
   of the second-period diatomic molecules, above the bond-order exercises)
   is disclosed in ONE clause that names the items and prints no value: "the
   table of configurations and bond orders above the Practice block prints
@@ -2036,6 +2034,34 @@ preferred to a self-check.
   term for term, and a distractor keyed fails whatever is disclosed (gate:
   `verify-source-keys`).
 
+### `rate-law`
+
+A `textin` with `answerForm="rate-law"` ("Rate laws") for the law, the rate
+constant as a `fillin`, and each order as a `whole-number` `fillin`, in the
+source's order of asking.
+
+- **An order's closing is one of three sentences** (lint): "Enter the order
+  with respect to NO." — the species as the source's ANSWER names it (gate:
+  `verify:source-keys`) — "Enter the overall order of the reaction as a
+  number.", or "Enter the order of the reaction as a number." (one
+  reactant, or an order found from a plot).
+- **The rate constant's closing names the base units, never the unit of
+  k**, which gives away the overall order: "Enter the value of the rate
+  constant for concentrations in mol/L and time in hours."; its
+  `answerDisplay` shows the unit of k. Where the stem states the order, the
+  closing names the unit. A hint for a constant found from a table says, on
+  every such item, that any one trial gives it.
+- **The unit is asked only where the source asks it** ("with appropriate
+  units"): a `multiplechoice` (the `compound-unit` row's) directly BEFORE
+  the k `fillin`, whose display prints the unit, its options the cells of
+  the table "Rate Constant Units for Common Reaction Orders" in its order.
+- A source answer that is a derivation ends with ONE `selfcheck` carrying it
+  whole, last.
+- **An order found from a plot** is asked FIRST — the order `fillin`, or
+  the yes/no `multiplechoice` where the stem asks one — then a `selfcheck`
+  with the source's plot (`drawing-and-words`) and its rate constant, which
+  a hand-drawn line does not fix (`graph-reading`).
+
 ### `graph-reading`
 
 A `fillin` with `answerForm="reading:<division>"` ("Graph readings"), the
@@ -2447,6 +2473,59 @@ Rules for the key and the stem:
   `quantumStemAnswers`; gate: `verify:replay`). A later item's reveal that
   prints l per orbital type (6.3's "possible l and mₗ values" self-check)
   sits AFTER the sets.
+
+### Rate laws: `answerForm="rate-law"`
+
+A rate law is a `textin` read by `assets/js/lib/text/check-rate.mjs`:
+
+```
+{{</* textin
+  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂. 2NOCl(g) ⟶ 2NO(g) + Cl₂(g). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."
+  answer="rate = k[NOCl]²"
+  answerForm="rate-law"
+  hint="Ask by what factor the rate changes when the concentration doubles."
+*/>}}
+```
+
+**What is free, and what is not.** The factors and their orders are the
+answer; what the table's first two rows grade correct is free. The field
+carries its typing guide and reads back what it has read ("Read as: rate =
+k[NOCl]²"). No message names a species or an order.
+
+| Typed | Against | Verdict | Feedback |
+|---|---|---|---|
+| `rate = k[NO]^2[Cl2]`, `k[Cl2][NO]^2`, `k[NO]^{2}[Cl_2]`, `k [NO]2 [Cl2]`, `k*[NO]^2*[Cl2]`, `k[NO]²[Cl₂]^1`, `k[NO(g)]^2[Cl2(g)]`, `r = k[NO]^2[Cl2]` | `rate = k[NO]²[Cl₂]` | correct | |
+| `k[NO]^2[CO]^0[Cl2]` | the same key | correct | a factor to the power 0 is no factor |
+| `[NO]^2[Cl2]` | the same key | form | "That has the right concentrations and orders — a rate law also has the rate constant: write k in front." |
+| `9.1[NO]^2[Cl2]` | the same key | form | "Write the rate constant as the letter k, not as its value." |
+| `k(NO)^2(Cl2)`, `k NO^2 Cl2` | the same key | form | "Write each concentration in square brackets, as in [X]." |
+| `k[no]^2[cl2]` | the same key | form | "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter." |
+| `K[NO]^2[Cl2]` | the same key | form | "Write the rate constant as a small k, not a capital K." |
+| `k[NO][NO][Cl2]` | the same key | form | "Write each concentration once, with its order as its exponent." |
+| `NO + Cl2 -> NOCl`, `second order` | the same key | incorrect | "That does not read as a rate law. Type it as in rate = k[X]^3[Y]." |
+| `k[NO]^2 + [Cl2]` | the same key | incorrect | "A rate law is a product: the rate constant times each concentration raised to its order." |
+| `k 2[NO][Cl2]` | the same key | incorrect | "An order is an exponent on its concentration, not a number in front of it." |
+| `k[NO][Cl2]`, `k[NO]^2`, `k[NO]^2[Cl2][O2]`, `k[NO2]^2[Cl2]` | the same key | incorrect | No message: "those are the right substances" would tell, where a reactant is zero order, which reactants belong in the law |
+| `k[ClNO]^2` | `rate = k[NOCl]²` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as the question prints it." |
+| `k[OCl-][I-]`, `k[OCl^-][I^-]` | `rate = k[I⁻][OCl⁻]` | correct | |
+| `k[OCl]^2[I]`, `k[OCl-]^2[I]` | `rate = k[OCl⁻]²[I⁻]` | incorrect | "An ion’s symbol ends with its charge: type it after the symbol, as in Mg2+ or F-." — the formula field's sentence, its example pair sharing no element with the key; said only where every factor is right but for an ion's missing charge |
+| `k[OCl+]^2[I-]`, `k[OCl]^2[I]^2` | the same key | incorrect | No message: a wrong charge, or a wrong order beside a missing one |
+| `k[a]^2` | `rate = k[A]²` | form | "Those are the right letters — now fix the capitals." — an unnamed species' letter is no element's symbol, so the element sentence is not said |
+| `rate = k`, `k[A]^0` | `rate = k` | correct | zero order |
+| `k[A]` | `rate = k` | incorrect | |
+
+Rules for the key and the stem:
+
+- **The key is the law in print** (lint): `rate = k`, then each
+  concentration in square brackets — a formula in Unicode, or the one
+  capital letter the source uses for an unnamed species (`[A]`) — with its
+  order as a superscript; no order of 1, no factor to the power 0, no factor
+  twice, no state symbol, no number for k. No `accept`, no `answerDisplay`.
+- **The key is the law the source prints** (`verify:source-keys`), factor for
+  factor and order for order, wherever the answer prints it: alone, before
+  "; k = …", in a sentence, or inside a derivation.
+- **The stem is prose** and adds no sentence about typing: the field's guide
+  says it. A stem that prints the key's own law is replayed (`verify:replay`).
 
 ### Hybridization labels: a plain `textin`
 
@@ -2934,6 +3013,8 @@ was decided:
   agreeing; a figure-count disagreement is only in the solver's note.
 - No lint reads a hint that relies on a constant only another section
   prints.
+- No lint reads an item bound to a figure by a phrase of its hint alone
+  ("from the plot"); the solver's packet shows the binding.
 - No lint reads a display that strikes K⁻¹ and leaves its partner K
   unstruck (9.3's gallium example).
 - No lint compares a symbol's notation between a self-check's question and

@@ -51,6 +51,8 @@
  * And one more (Section 6.3): a SET OF QUANTUM NUMBERS (`4 0 0 +1/2`), read
  * by check-quantum.mjs — not a formula at all, dispatched here so that every
  * caller of the chemistry forms (the field, the lint, the gates) meets it.
+ * And one more (Section 12.3): a RATE LAW (`rate = k[NO]²[Cl₂]`), read by
+ * check-rate.mjs, whose factors are formulas read by `readSpecies`.
  *
  * Not read here: a nuclear equation with both numbers on every nuclide, a
  * condensed structural formula with bonds drawn. docs/subjects/chemistry.md
@@ -60,6 +62,7 @@ import {
   checkConfiguration, configurationCanon, configurationKeyProblem, isConfiguration, previewConfiguration,
 } from './check-config.mjs';
 import { checkQuantum, previewQuantum, quantumCanon, quantumKeyProblem } from './check-quantum.mjs';
+import { checkRateLaw, previewRateLaw, rateLawCanon, rateLawKeyProblem } from './check-rate.mjs';
 
 export const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr '
   + 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg '
@@ -75,7 +78,7 @@ const ARROW = /<=>|<->|⇌|⇄|⟷|↔|-->|->|==>|=>|→|⟶|=/g;
 const EQUILIBRIUM = /<=>|<->|⇌|⇄|⟷|↔/;
 const STATES = new Set(['s', 'l', 'g', 'aq']);
 
-export const CHEM_FORMS = Object.freeze(['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers']);
+export const CHEM_FORMS = Object.freeze(['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law']);
 
 /*
  * A fractional coefficient (Chemistry 2e 5.3: a formation equation is
@@ -1075,6 +1078,7 @@ export function checkChem(input, answer, { accept = '', form } = {}) {
     return grade(typed);
   }
   if (form === 'quantum-numbers') return checkQuantum(typed, answer);
+  if (form === 'rate-law') return checkRateLaw(typed, answer);
   return form === 'equation' ? checkEquation(typed, answer) : checkFormula(typed, answer, { accept });
 }
 
@@ -1084,6 +1088,7 @@ export function previewChem(rawInput, form) {
   if (form === 'configuration') return previewConfiguration(input);
   if (form === 'ordering') return previewOrdering(input);
   if (form === 'quantum-numbers') return previewQuantum(input);
+  if (form === 'rate-law') return previewRateLaw(input);
   if (form === 'equation') {
     const equation = readEquation(input)[0];
     if (!equation) return '';
@@ -1114,6 +1119,7 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
     }
     return null;
   }
+  if (form === 'rate-law') return rateLawKeyProblem(answer, accept);
   if (form === 'quantum-numbers') {
     if (accept) return 'a set of quantum numbers takes no accept list: mₗ and mₛ are already free';
     return quantumKeyProblem(answer);
@@ -1177,6 +1183,7 @@ export function hasFractionalCoefficient(answer) {
 export function chemCanon(text, form) {
   if (form === 'configuration') return configurationCanon(text);
   if (form === 'quantum-numbers') return quantumCanon(text);
+  if (form === 'rate-law') return rateLawCanon(text);
   if (form === 'ordering') {
     // An ordering printed with > is the same order read from the other end.
     const members = orderingKey(String(text ?? '').replace(/\s*\.\s*$/, ''));

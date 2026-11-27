@@ -72,8 +72,8 @@ chemistry, and nuclear chemistry.
   structures in crystalline solids.
 - **Solutions and Colloids** — the dissolution process, electrolytes,
   solubility, colligative properties, and colloids.
-- **Kinetics** — chemical reaction rates and the factors that affect them.
-  The chapter’s last five sections — rate laws, integrated rate laws,
+- **Kinetics** — chemical reaction rates, the factors that affect them,
+  rate laws, and integrated rate laws. The chapter’s last three sections —
   collision theory, reaction mechanisms, and catalysis — are being written.
 
 ## Appendices

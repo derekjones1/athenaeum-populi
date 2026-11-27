@@ -48,6 +48,11 @@ test('an answer display shows the unit its closing asks for (1.6\'s feet over ft
     ['How many grams of oxygen form?', '$12.0\\ \\text{kg}$'],
   ]) assert.deepEqual(unit(fillin({ question, answer: '1.5', display })), [], question);
   assert.deepEqual(unit(fillin({ question: 'Enter the length in feet.', answer: '1.5', display: '$1.5\\ \\text{ft/cubit}$' }), BIO), [], 'Chemistry only');
+  // A rate constant's closing names the base units, its display the unit of k (12.3, Derek, November 26, 2026).
+  for (const time of ['seconds', 'minutes', 'hours']) {
+    assert.deepEqual(unit(fillin({ question: `Determine the rate law and the rate constant. Enter the value of the rate constant for concentrations in mol/L and time in ${time}.`, answer: '6.1\\times10^{-2}', display: '$6.1 \\times 10^{-2}\\ \\text{L/mol/s}$' })), [], time);
+  }
+  assert.equal(unit(fillin({ question: 'Enter the rate constant in seconds.', answer: '6.1\\times10^{-2}', display: '$6.1 \\times 10^{-2}\\ \\text{L/mol/s}$' })).length, 1, 'any other closing is still held to its display');
 });
 
 test('a colour keyed to infrared light is refused in whatever kind of item keys it (6.1\'s cesium line)', () => {

@@ -36,9 +36,9 @@ exercises reach the page), the notation, measured-quantity grading
 `reading:<division>` fill-ins for a value read off a graph, and
 one right answer per item: a key that depends on an atomic mass is what
 the book's own periodic table, `data/chemistry/elements.json`, gives), typed
-formulas, equations, electron configurations, orderings, and sets of quantum
-numbers (`textin` with `answerForm="formula"`, `"equation"`,
-`"configuration"`, `"ordering"`, or `"quantum-numbers"`), hybridization
+formulas, equations, electron configurations, orderings, sets of quantum
+numbers, and rate laws (`textin` with `answerForm="formula"`, `"equation"`,
+`"configuration"`, `"ordering"`, `"quantum-numbers"`, or `"rate-law"`), hybridization
 labels (a plain `textin` keyed `sp³d`) and bond orders (a `fillin` with
 `answerForm="decimal-or-fraction"`),
 the appendix rules, and

@@ -23,12 +23,13 @@
  * their gate first, in page order. Exit 1 when any key is not graded
  * correct.
  *
- * An electron configuration, an ordering, or a set of quantum numbers is
- * typed as typed-writings.mjs says: pass A as its stem's closing sentence
+ * An electron configuration, an ordering, a set of quantum numbers, or a
+ * rate law is typed as typed-writings.mjs says: pass A as its stem's closing sentence
  * asks, --variants every second writing in turn (unspaced, caret, shell
  * order; `>`, a comma list; the other spin, another mₗ, a comma list, the
  * labelled writing, a decimal spin, and four wrong sets whose messages are
- * listed — a kind that starts "wrong-").
+ * listed — a kind that starts "wrong-"; a rate law's factors reversed with no
+ * "rate =" and each order a plain number, `k[Cl2][NO]2`).
  *
  * A charge fill-in (`whole-number charge`) is typed number first ("4+");
  * --variants types it sign first ("+4"), which the field calls an oxidation
@@ -46,10 +47,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { chargeWritings, configurationWritings, orderingWritings, quantumWritings } from './typed-writings.mjs';
+import { chargeWritings, configurationWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 
 /** The forms typed in several writings, each by its writer. */
-const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings };
+const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings };
 const REPO = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:1315';
 const args = process.argv.slice(2);

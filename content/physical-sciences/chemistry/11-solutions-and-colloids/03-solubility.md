@@ -238,7 +238,7 @@ the solubility of gases usually decreases upon heating
 >}}
 
 {{< fillin
-  question="Assuming ideal solution behavior, how many liters of HCl gas, measured at 30.0 °C and 745 torr, are required to prepare 1.25 L of a 3.20-*M* solution of hydrochloric acid? Enter the volume in liters."
+  question="Assuming ideal solution behavior, how many liters of HCl gas, measured at 30.0 °C and 745 torr, are required to prepare 1.25 L of a 3.20-*M* solution of hydrochloric acid?"
   answer="102"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$102\ \text{L}$"

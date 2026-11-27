@@ -95,6 +95,7 @@ import { amountHintProblem, heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { askedUnit, shownUnit, showsAskedUnit } from '../lib/item-units.mjs';
 import { isWordRun, readWords } from '../lib/rubric-run.mjs';
 import { cePrinted } from '../lib/keyed-units.mjs';
+import { CH12_LINTS, CH12_LINTS_ON } from './chemistry-ch12.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -709,7 +710,7 @@ export function footerKeySpellings(item) {
   const form = String(item.params.answerForm ?? '');
   if (!answer) return [];
   if (item.kind === 'textin') {
-    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers'].includes(form) ? [{ kind: form, text: answer }] : [];
+    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law'].includes(form) ? [{ kind: form, text: answer }] : [];
   }
   if (item.kind !== 'fillin' || /\bwhole-number\b/.test(form)) return [];
   const declared = /\bsig-figs:(\d+)/.exec(form);
@@ -789,6 +790,54 @@ export function ceTrailingPunctuation(tex) {
     const close = at - 1;
     const mark = tex[close - 1];
     if (/[.,;]/.test(mark) && tex[close - 2] !== '\\') hits.push({ index: m.index, written: tex.slice(m.index, close + 1), mark });
+  }
+  return hits;
+}
+
+/*
+ * The rate laws a page's BODY prints, with where each stands: every run from
+ * "rate =" through its bracketed factors and orders, in prose or Unicode
+ * (`rate = k[NO]²[Cl₂]`) or in math (`$\text{rate} = k[\ce{NO}]^2[\ce{Cl2}]$`),
+ * or the last link of a chain (`\text{rate} = k[\ce{NO}]^m[\ce{Cl2}]^n = k[\ce{NO}]^2[\ce{Cl2}]`, 12.3),
+ * read by the grader's own reader (`chemCanon(…, 'rate-law')`). An item's own
+ * text is no body: its shortcode is blanked first.
+ */
+const RATE_LAW_IN_BODY = /(?:\brate\s*)?=\s*k(?![A-Za-z_])(?:\s*\\?\[[^\][\n]*\\?\](?:\s*\^\s*\{[^}\n]*\}|\s*\^\s*-?\d+|[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+)?)*(?![ \t]*[\^_[(])(?![A-Za-z0-9])/gi;
+export function bodyRateLaws(text) {
+  const blank = (match) => match.replace(/[^\n]/g, ' ');
+  const body = String(text)
+    .replace(/\{\{<\s*(selfcheck|multiplechoice|sortbins)\b[\s\S]*?\{\{<\s*\/\1\s*>\}\}/g, blank)
+    .replace(/\{\{<\s*(?:fillin|textin|graphplot)\b[\s\S]*?>\}\}/g, blank);
+  // Math as it prints: \text{rate}, \ce{NO}, \left[ … \right], the braces of a group.
+  const printed = body.replace(/\\(?:text|mathrm|ce)\s*\{([^{}]*)\}/g, (match, inner) => inner.padEnd(match.length, ' '))
+    .replace(/\\(?:left|right)\s*(?=[[\]])/g, (match) => ' '.repeat(match.length));
+  return [...printed.matchAll(RATE_LAW_IN_BODY)]
+    .map((match) => ({ index: match.index, printed: match[0].replace(/\s+/g, ' ').trim(), canon: chemCanon(`rate ${match[0].replace(/^\s*rate\s*/i, '')}`.replace(/\\\[/g, '[').replace(/\\\]/g, ']'), 'rate-law') }))
+    .filter((entry) => entry.canon);
+}
+
+/*
+ * A rate law the body prints keys a rate-law item, and the page cannot move
+ * the body: the footer discloses it (playbook "The footer", "A body table or
+ * figure that prints the key of a later item the page cannot move") in a
+ * clause that says the body "prints the rate law" (12.3's printed-25
+ * exercise, its law printed in the example above). `anywhere: false` reads
+ * the body ABOVE the item; `true`, the whole body outside every item and
+ * the footer (12.3's list of rate laws below the acetaldehyde item).
+ */
+// Read anywhere in the body since November 27, 2026 (measured silent on the book).
+export const RATE_LAW_ANYWHERE = true;
+export function rateLawFooterHits(text, items, { anywhere = false } = {}) {
+  const footers = [...String(text).matchAll(/<small>This\b[\s\S]*?<\/small>/g)];
+  const laws = bodyRateLaws(String(text).replace(/<small>This\b[\s\S]*?<\/small>/g, (match) => match.replace(/[^\n]/g, ' ')));
+  const disclosed = footers.some((footer) => /prints the rate law/.test(footer[0]));
+  const hits = [];
+  for (const item of items.filter((entry) => entry.kind === 'textin' && entry.params.answerForm === 'rate-law')) {
+    const key = chemCanon(item.params.answer, 'rate-law');
+    const printed = key && laws.find((law) => (anywhere || law.index < item.index) && law.canon === key);
+    if (printed && !disclosed) {
+      hits.push({ index: item.index, message: `${labelOf(item.kind, item.params)}: the body ${printed.index < item.index ? 'above' : 'below'} prints its key's law (${JSON.stringify(printed.printed)}, line ${String(text).slice(0, printed.index).split('\n').length}) — say so in the footer, in a clause that says the body "prints the rate law" of the item and names the item, never the law (playbook "The footer")` });
+    }
   }
   return hits;
 }
@@ -954,7 +1003,11 @@ export function lintLeaks(src, filename = '') {
       const question = String(item.params.question ?? '');
       const marked = /[\d₀-₉⁰¹²³⁴-⁹⁺⁻()[\]·^]/.test(key) || (key.match(/[A-Z]/g) || []).length >= 2;
       const symbol = /^[A-Z][a-z]?$/.test(key) && /\b(?:symbol|formula)/i.test(question);
-      if (/⟶|→|⇌|->/.test(key)) {
+      if (/^rate\s*=\s*k\b/i.test(key)) {
+        // The word grader drops the brackets and the superscripts: k[NO]²[Cl₂]
+        // would pass for k[NO][Cl₂]², and the factors in another order fail.
+        err(item.index, `${where}: its key ${JSON.stringify(key)} is a rate law graded as words — declare answerForm="rate-law"`);
+      } else if (/⟶|→|⇌|->/.test(key)) {
         err(item.index, `${where}: its key ${JSON.stringify(key)} is an equation graded as words — declare answerForm="equation"`);
       } else if (isConfiguration(key)) {
         // The word grader drops the superscripts' meaning and the order:
@@ -1607,6 +1660,11 @@ export function lintLeaks(src, filename = '') {
         }
       }
     }
+    // A rate law the body prints keys a rate-law item, and the page cannot
+    // move the body: the footer discloses it (`rateLawFooterHits`).
+    for (const hit of rateLawFooterHits(text, items, { anywhere: RATE_LAW_ANYWHERE })) err(hit.index, hit.message);
+    // The lints the readings of 12.3–12.4 asked for that are on (chemistry-ch12.mjs).
+    for (const name of CH12_LINTS_ON) for (const hit of CH12_LINTS[name](text, items)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the

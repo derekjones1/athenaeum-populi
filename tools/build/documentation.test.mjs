@@ -1124,13 +1124,14 @@ test('no typing example shown beside a formula field is an item\'s key', async (
 test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, and the text is unchanged', () => {
   const component = read('assets/js/components/text/text-in.js');
   const guide = /const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1];
-  const GUIDE = Object.fromEntries([...guide.matchAll(/^\s*(\w+): '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
+  const GUIDE = Object.fromEntries([...guide.matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
   const literal = /const GUIDE_UNBROKEN = \/(.+)\/g;/.exec(component);
   assert.ok(literal, 'GUIDE_UNBROKEN is a regular-expression literal with the g flag');
   const pattern = new RegExp(literal[1], 'g');
   const pieces = (text) => [...text.matchAll(pattern)].map((m) => m[0]);
   assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'SO4^2-.']);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
+  assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   // The component rebuilds the text from the cuts; nothing is dropped or doubled.
   for (const text of Object.values(GUIDE)) {
     let done = 0;
@@ -1141,6 +1142,52 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
       done = m.index + m[0].length;
     }
     assert.equal(rebuilt + text.slice(done), text);
+  }
+});
+
+// The rate-law field's guide (Chemistry 2e 12.3) prints a law and a factor:
+// neither may be a keyed rate law of the book — every rate law a Chemistry
+// page keys, and every rate law the source answers in chapter 12 (12.3 and
+// 12.6, whose keys are the same shape), read from the pinned CNXML.
+test('no typing example shown beside a rate-law field is a keyed rate law', async () => {
+  const { checkChem, chemCanon } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const { keyedUnits } = await import('../lib/keyed-units.mjs');
+  const component = read('assets/js/components/text/text-in.js');
+  const guide = /^\s*'rate-law': '([^']*)',$/m.exec(component)[1];
+  const examples = [...guide.matchAll(/: ((?:rate = |\[)[^ ]*?)\.(?= |$)/g)].map((match) => match[1]);
+  assert.deepEqual(examples, ['rate = k[X]^3[Y]', '[S2O8^2-]']);
+  const keys = [];
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm="rate-law"')) continue;
+    for (const item of pageItems(markdown)) if (item.type === 'textin' && item.form === 'rate-law') keys.push(item.answer);
+  }
+  const bundle = fileURLToPath(new URL('sources/openstax/osbooks-chemistry-bundle/modules/', repositoryRoot));
+  for (const id of ['m68789', 'm68794']) {
+    const file = `${bundle}${id}/index.cnxml`;
+    if (!existsSync(file)) continue;
+    for (const unit of keyedUnits(readFileSync(file, 'utf8')).filter((entry) => entry.keyed)) {
+      for (const [law] of String(unit.answer).matchAll(/\brate\s*(?:_?\s*\d)?\s*=\s*\*?k\*?(?:\s*\[[^\]]*\](?:\s*\^\s*\{[^}]*\}|\s*\d)?)*/gi)) {
+        if (chemCanon(law, 'rate-law')) keys.push(law);
+      }
+    }
+  }
+  // Nor may the guide's law have a key's SHAPE — its orders, whatever the
+  // species: "rate = k[X]^2[Y]" stood beside two keys of one second-order and
+  // one first-order factor, in that order (the rendered-page reading, 12.3).
+  const SUPERSCRIPT = { '⁰': 0, '¹': 1, '²': 2, '³': 3, '⁴': 4 };
+  const orders = (law) => [...String(law).matchAll(/\]\s*(?:\^\s*\{?\s*(\d)|([⁰¹²³⁴])|(\d))?/g)]
+    .map((match) => (match[1] ?? match[3] ?? (match[2] ? SUPERSCRIPT[match[2]] : 1)))
+    .map(Number).filter((order) => order !== 0).sort().join(',');
+  assert.equal(orders(examples[0]), '1,3', 'the orders of the guide\'s law are read');
+  assert.ok(keys.length >= 7, `the keyed rate laws are read (${keys.length})`);
+  for (const key of keys) assert.notEqual(orders(key), orders(examples[0]), `${key} has the shape of the guide's ${examples[0]}`);
+  for (const key of keys) {
+    for (const example of examples) {
+      assert.notEqual(checkChem(example, key, { form: 'rate-law' }).status, 'correct', `${key} is answered by the guide's ${example}`);
+      assert.notEqual(chemCanon(example, 'rate-law'), chemCanon(key, 'rate-law'), `${key} is the guide's ${example}`);
+    }
   }
 });
 
@@ -1381,6 +1428,40 @@ test('the playbook\'s quantum-number table is what the grader does, and its clos
   assert.ok(chemKeyProblem('2 2 0 +1/2', 'quantum-numbers'), 'a possible set');
   assert.ok(chemKeyProblem('4 0 0 +1/2', 'quantum-numbers', '4 0 0 −1/2'), 'no accept list');
   assert.match(flat, /\| a set of quantum numbers for ONE orbital or electron .*`answerForm="quantum-numbers"`/, 'the Exercises table names the form');
+});
+
+test('the playbook\'s rate-law table is what the grader does, and the Exercises table names the form', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const flat = chem.replace(/\s+/g, ' ');
+  const heading = chem.indexOf('### Rate laws: `answerForm="rate-law"`');
+  assert.ok(heading > 0, 'the section is found');
+  const section = chem.slice(heading, chem.indexOf('\n### ', heading + 10));
+  const tableStart = section.indexOf('| Typed | Against | Verdict | Feedback |');
+  const after = section.slice(tableStart).split('\n').slice(2);
+  const rows = after.slice(0, after.findIndex((line) => !line.startsWith('|')));
+  assert.ok(rows.length >= 15, `the table's rows are read (${rows.length})`);
+  let key = null;
+  let typedRead = 0;
+  for (const row of rows) {
+    const [typedCell, againstCell, verdictCell, feedbackCell] = row.split(/(?<!\\)\|/).slice(1, -1).map((cell) => cell.trim());
+    const named = /^`([^`]+)`$/.exec(againstCell);
+    if (named) key = named[1];
+    else assert.equal(againstCell, 'the same key', row.slice(0, 60));
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      const verdict = checkChem(typed, key, { form: 'rate-law' });
+      assert.equal(verdict.status, verdictCell, `${typed} against ${key}`);
+      if (verdict.message) assert.ok(feedbackCell.includes(verdict.message), `the row quotes the feedback for ${typed}: ${verdict.message}`);
+      else assert.ok(!/^"/.test(feedbackCell), `${typed} gets no message, and the row quotes none`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 30, `the table's typed responses are read (${typedRead})`);
+  for (const [, key] of section.matchAll(/answer="([^"]+)"\n\s*answerForm="rate-law"/g)) assert.equal(chemKeyProblem(key, 'rate-law'), null, key);
+  assert.ok(chemKeyProblem('rate = k[NO]^2', 'rate-law'), 'a key written in print');
+  assert.ok(chemKeyProblem('rate = k[NO]¹', 'rate-law'), 'no order of 1');
+  assert.ok(chemKeyProblem('rate = k[A]', 'rate-law', 'k[A]'), 'no accept list');
+  assert.match(flat, /\| `rate-law` \| a rate law, alone or followed by its rate constant/, 'the Exercises table names the shape');
 });
 
 test('the playbook\'s configuration and ordering table is what the grader does, and its closing sentences are the lint\'s', async () => {

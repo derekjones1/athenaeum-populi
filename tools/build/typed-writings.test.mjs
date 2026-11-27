@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { configurationWritings, orderingWritings, quantumWritings } from './typed-writings.mjs';
+import { configurationWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -53,4 +53,15 @@ test('a charge key is typed number first (pass A) and sign first (pass B)', asyn
   const { chargeWritings } = await import('./typed-writings.mjs');
   assert.deepEqual(chargeWritings('4'), { numberFirst: '4+', signFirst: '+4' });
   assert.deepEqual(chargeWritings('-3'), { numberFirst: '3-', signFirst: '-3' });
+});
+
+test('a rate law is typed as the field\'s guide says, then reversed with plain orders and no "rate ="', () => {
+  assert.deepEqual(rateLawWritings('rate = k[NO]²[Cl₂]'), [{ typed: 'rate = k[NO]^2[Cl2]', kind: 'guide' }]);
+  assert.deepEqual(rateLawWritings('rate = k[NO]²[Cl₂]', { variants: true }), [{ typed: 'k[Cl2][NO]2', kind: 'reversed-plain-order' }]);
+  assert.deepEqual(rateLawWritings('rate = k'), [{ typed: 'rate = k', kind: 'guide' }]);
+  for (const key of ['rate = k[NO]²[Cl₂]', 'rate = k[NOCl]²', 'rate = k[I⁻][OCl⁻]', 'rate = k[A]²', 'rate = k', 'rate = k[CH₃CHO]²', 'rate = k[OCl⁻]²[I⁻]', 'rate = k[S₂O₈²⁻][I⁻]']) {
+    for (const { typed } of [...rateLawWritings(key), ...rateLawWritings(key, { variants: true })]) {
+      assert.equal(checkChem(typed, key, { form: 'rate-law' }).status, 'correct', `${key}: ${typed}`);
+    }
+  }
 });

@@ -1814,6 +1814,41 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3550,
     reason: 'the source answer to part (b) ends "a slight excess of A" beside "a roughly equal amount of BC, AB, and C"; the stem starts 15 molecules of A and 10 of BC, and each reaction A + BC ⟶ AB + C uses one of each, so A stays five above BC throughout and is about twice each of the others when they are equal; the model answer prints "an excess of A"',
   },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/03-rate-laws.md',
+    exercise: 'fs-idm285627376#check',
+    kind: 'key',
+    erratum: 3564,
+    reason: 'the source answer prints k = 5.75 × 10⁴ mol⁻² L² s⁻¹; its data (0.0040 and 0.0020 M, two figures each) give the rate constant to two figures, 5.8 × 10⁴, and the fill-in keys that with the standing figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/03-rate-laws.md',
+    exercise: 'fs-idm285627376#check',
+    kind: 'solution',
+    erratum: 3564,
+    reason: 'the self-check\'s model answer is the source\'s derivation whole, its result printed as the data\'s two figures, k = 5.8 × 10⁴ mol⁻² L² s⁻¹, for the source\'s 5.75 × 10⁴',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/04-integrated-rate-laws.md',
+    exercise: 'fs-idm148528000#check',
+    kind: 'key',
+    erratum: 3565,
+    reason: 'the source answer prints 16.7 days for 90% of iodine-131 to decay; the stem\'s data (90%, 0.138 d⁻¹) give two figures through the logarithm, and the fill-in keys 17 with the standing figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/04-integrated-rate-laws.md',
+    exercise: 'fs-idp55838576',
+    kind: 'key',
+    erratum: 3566,
+    reason: 'the source answer prints k = 1.0 × 10⁷ L mol⁻¹ min⁻¹; the enzyme\'s molecular weight is printed "3 × 10⁴ g/mol", one figure, so the constant is good to one figure, 1 × 10⁷, which the fill-in keys with the standing figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/04-integrated-rate-laws.md',
+    exercise: 'fs-idp89138768',
+    kind: 'key',
+    erratum: 3567,
+    reason: 'the source answer prints 252 days for 1/64 of the dose to remain; six half-lives of the stem\'s 42 days (two figures) is 250 days to two figures, which the fill-in keys with the standing figures note',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3917,6 +3952,64 @@ export function bondOrders(answer) {
 
 const GREEK = Object.freeze({ alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', lambda: 'λ', mu: 'μ', nu: 'ν', pi: 'π', sigma: 'σ', psi: 'ψ', phi: 'φ', omega: 'ω', chi: 'χ' });
 
+/*
+ * Rate laws (Chemistry 2e 12.3, `answerForm="rate-law"`). The source prints a
+ * rate law in its answers as text or as MathML — "rate = *k*[NO]^{2}[Cl_{2}]",
+ * "rate = k [ CH 3 CHO ]^{2} with k = …", "rate = k [ OCl^{−} ]^{2} [ I^{−}
+ * ]^{1} 0.00184 = …" inside a derivation, "Rate _1 = k [O _3 ]" (12.6) — each
+ * a run from "rate =" through its bracketed factors and their orders, read
+ * by the grader's own reader (`chemCanon(…, 'rate-law')`).
+ */
+const RATE_LAW_RUN = /\brate\s*(?:_?\s*\{?\s*\d+\s*\}?|[₀-₉]+)?\s*=\s*\*?k\*?(?:\s*\[[^\][]*\](?:\s*\^\s*\{[^}]*\}|\s*\^\s*\d+|\s*[⁰¹²³⁴⁵⁶⁷⁸⁹]+|\s+\d+(?![\d.])|\d+(?![\d.]))?)*/gi;
+export function sourceRateLaws(answer) {
+  return [...String(answer ?? '').matchAll(RATE_LAW_RUN)]
+    .map((match) => ({ printed: match[0].trim(), canon: chemCanon(match[0], 'rate-law') }))
+    .filter((entry) => entry.canon);
+}
+
+/*
+ * The orders an answer states (12.3, 12.4), each `{ species, value }`, the
+ * species a formula's canonical spelling or a capital letter ("A"), or null
+ * for the reaction's overall order: "order in NO = 2; order in H _2 = 1;
+ * overall order = 3"; "second order in NO; first order in Cl _2"; "second
+ * order"; "The reaction is zero order."; "this is a first-order reaction";
+ * "The rate law is second order in A …".
+ */
+const ORDER_WORDS = { zero: 0, first: 1, second: 2, third: 3 };
+const speciesKey = (text) => {
+  const bare = String(text ?? '').replace(/[*\s]/g, '').replace(/^\[|\]$/g, '');
+  if (/^[A-Z]$/.test(bare)) return bare;
+  return chemCanon(bare, 'formula');
+};
+export function answerOrders(answer) {
+  const text = String(answer ?? '').replace(/\*/g, '');
+  const out = [];
+  for (const match of text.matchAll(/\b(overall\s+)?order\s+(?:in|with respect to)\s+([^=;,]+?)\s*=\s*(\d+)/gi)) {
+    out.push({ species: match[1] ? null : speciesKey(match[2]), printed: match[2].trim(), value: Number(match[3]) });
+  }
+  for (const match of text.matchAll(/\boverall\s+order\s*=\s*(\d+)/gi)) out.push({ species: null, printed: null, value: Number(match[1]) });
+  for (const match of text.matchAll(/\b(zero|first|second|third)[\s-]order\b(?:\s+(?:reaction\b)?)?(?:\s*in\s+(\[?\s*[A-Z][A-Za-z0-9 _]*?\s*\]?)(?=\s*(?:[;,.]|and\b|$)))?/gi)) {
+    out.push({ species: match[2] ? speciesKey(match[2]) : null, printed: match[2] ? match[2].replace(/[[\]]/g, '').trim() : null, value: ORDER_WORDS[match[1].toLowerCase()] });
+  }
+  return out.filter((entry) => entry.species !== undefined && !(entry.species === null && Number.isNaN(entry.value)));
+}
+
+/** The species an order item's closing names ("Enter the order with respect to NO."), null for the overall order, undefined for none. */
+function askedOrderSpecies(closing) {
+  const text = String(closing ?? '').replace(/\*/g, '');
+  if (!/\border\b/i.test(text)) return undefined;
+  if (/\boverall\b/i.test(text)) return null;
+  const named = /\b(?:with respect to|in)\s+(.+?)\s*\.?\s*$/i.exec(text);
+  if (!named) return null;
+  return speciesKey(named[1]) ?? `word:${named[1].toLowerCase()}`;
+}
+
+/** The rate constants an answer prints after "k =" (12.3, 12.4): each numeral. */
+export function rateConstants(answer) {
+  return [...String(answer ?? '').replace(/\*/g, '').matchAll(/(?<![A-Za-z])k\s*=\s*([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[^}]*\})?)/g)]
+    .map((match) => printedNumerals(match[1])[0]).filter(Boolean);
+}
+
 /** A quantum-number textin against its unit (judgeKeyedUnit). */
 function judgeQuantumSet(item, unit, key, exercise, differs) {
   if (!key) return differs;
@@ -4005,6 +4098,15 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       // orbital of type (y) shown in the figure above.") is held to that
       // label's set, as the sibling fill-ins are held to their numbers.
       if (item.form === 'quantum-numbers') return judgeQuantumSet(item, unit, key, exercise, differs);
+      // A rate law (12.3): the key is a rate law the answer prints, factor for
+      // factor and order for order, wherever it stands in the answer — alone,
+      // before "; k = …" or "with k = …", in a sentence, in a derivation.
+      if (item.form === 'rate-law') {
+        const laws = sourceRateLaws(unit.answer);
+        if (!laws.length) return { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, but source ${unit.id} prints no rate law (${JSON.stringify(unit.answer.slice(0, 120))})` };
+        return key && laws.some((law) => law.canon === key) ? { status: 'confirmed', exercise }
+          : { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${laws.map((law) => JSON.stringify(law.printed)).join(' or ')}` };
+      }
       // Several configurations to one part, each in the sentence of its
       // element ("Co has …: 1s²…3d⁷. I has …: …5p⁵", 6.4): the item whose
       // closing sentence names one element by name ("Enter the electron
@@ -4347,6 +4449,22 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const askedRoles = roleClauses.filter((clause) => closing.includes(` ${clause.role} `));
       if (askedRoles.length === 1) said = askedRoles[0].who;
     }
+    // A yes-or-no question its stem asks with "whether … is X", answered
+    // with no "yes" or "no" — "Graph the following data to determine whether
+    // the reaction A ⟶ B + C is first order." → "The plot of ln[A]_t vs. t is
+    // not linear, indicating the reaction is not first order" (12.4's Check
+    // Your Learning): no when the answer says "not X", yes when it says X.
+    const yesNo = item.options.map((option) => foldedPlain(option));
+    const whether = /\bwhether\b.*?\bis\s+([a-z][a-z -]*?)\s*[.?]?\s*$/i.exec(String(unit.stem ?? '').trim());
+    if (whether && yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no') && !/^\s*(?:yes|no)\b/i.test(unit.answer)) {
+      const phrase = foldedPlain(whether[1]);
+      const text = ` ${foldedPlain(unit.answer)} `;
+      const wanted = text.includes(` not ${phrase} `) ? 'no' : text.includes(` ${phrase} `) ? 'yes' : null;
+      if (wanted) {
+        return foldedPlain(item.answer) === wanted ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 120))}, which says the reaction is ${wanted === 'no' ? 'not ' : ''}${phrase}; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
     const said1 = ` ${foldedPlain(said)} `;
     let named = optionsNamedIn(said1, item.options);
     // An element the answer prints as its formula and the options name in
@@ -4445,6 +4563,64 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const outside = printed.filter((numeral) => !withinReading(numeral, key, division));
       return outside.length === 0 ? { status: 'confirmed', exercise }
         : { status: 'key-differs', exercise, detail: `fillin keys the reading ${JSON.stringify(item.answer)} (${reading[0].trim()}: two tenths of the division either side), but source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, outside it` };
+    }
+    // An order (12.3, 12.4), under a closing that asks one ("Enter the order
+    // with respect to NO.", "Enter the overall order of the reaction as a
+    // number."): held to the order the answer states for THAT species, or
+    // the overall order — said in words ("second order in NO"), or as
+    // "order in NO = 2". An answer that states one order with no species
+    // ("The reaction is first order.") answers any order its item asks;
+    // the overall order is also the sum of the orders of a rate law the
+    // answer prints.
+    // The added "Enter …" sentence where the source's own last sentence runs into it ("… from the following data: Enter …").
+    const enterSentence = /\bEnter\b[^.?!]*[.?!]?\s*$/.exec(askedClosing(item.question))?.[0] ?? askedClosing(item.question);
+    const orderAsked = askedOrderSpecies(enterSentence);
+    const orders = orderAsked === undefined ? [] : answerOrders(unit.answer);
+    if (orders.length) {
+      const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
+      const law = sourceRateLaws(unit.answer)[0];
+      const sum = law ? law.canon.split(' ').slice(1).reduce((total, factor) => total + Number(factor.split('^')[1]), 0) : null;
+      const bySpecies = orders.filter((entry) => entry.species !== null);
+      const overall = orders.filter((entry) => entry.species === null);
+      let held;
+      if (orderAsked === null) held = overall.length ? overall.map((entry) => entry.value) : sum !== null ? [sum] : bySpecies.length === 1 ? [bySpecies[0].value] : [];
+      else {
+        held = bySpecies.filter((entry) => entry.species === orderAsked).map((entry) => entry.value);
+        if (!held.length && !bySpecies.length && overall.length === 1) held = [overall[0].value];
+      }
+      if (!held.length) {
+        return { status: 'key-differs', exercise, detail: `source ${unit.id} states the orders ${JSON.stringify(unit.answer.slice(0, 120))}; the item's closing sentence must name the one it keys ("Enter the order with respect to NO.", "Enter the overall order of the reaction as a number.")` };
+      }
+      return held.includes(value) ? { status: 'confirmed', exercise }
+        : { status: 'key-differs', exercise, detail: `fillin keys the order ${JSON.stringify(item.answer)}, which source ${unit.id} states as ${held.join(' or ')} (${JSON.stringify(unit.answer.slice(0, 120))})` };
+    }
+    // A rate constant (12.3, 12.4), under a closing that asks for it: held to
+    // the number the answer prints after "k =", never an order or a datum
+    // beside it ("rate = k [NOCl]^{2} ; k = 8.0 × 10^{−8} L/mol/h; second order").
+    const constants = /\brate constant\b/i.test(enterSentence) ? rateConstants(unit.answer) : [];
+    if (constants.length) {
+      const same = constants.filter((numeral) => sameNumeral(numeral, key));
+      if (!same.length) return { status: 'key-differs', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${constants.map((numeral) => numeral.printed).join(' or ')}` };
+      const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
+      if (figures && !same.some((numeral) => numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= numeral.sigMax)) {
+        return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].printed)}` };
+      }
+      return { status: 'confirmed', exercise };
+    }
+    // A table as the answer (12.4's nitroglycerine: an initial concentration
+    // and its rate constant per row, the constant printed "k × 10³"): the
+    // item whose closing names a row's first value ("… with an initial
+    // concentration of 4.88 mol/L, in s⁻¹.") is held to that row's quantity.
+    const rows = labelledQuantities(unit.answer).filter((entry) => entry.row !== undefined);
+    if (rows.length) {
+      const asked = askedQuantity(rows, askedClosing(item.question));
+      if (!asked) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a table of ${rows.length} rows (${JSON.stringify(unit.answer.slice(0, 100))}); the item's closing sentence must name the row it keys by its first column's value` };
+      if (!sameNumeral(asked.numeral, key)) return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the row ${JSON.stringify(asked.printed)}, whose quantity is ${asked.numeral.printed}` };
+      const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
+      if (figures && !(asked.numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= asked.numeral.sigMax)) {
+        return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures[1]}, but source ${unit.id} prints ${JSON.stringify(asked.printed)}` };
+      }
+      return { status: 'confirmed', exercise };
     }
     // A bond order (8.4): held to the number the answer prints after "bond
     // order" — never a subscript of the species ("H₂ bond order = 1" keys 1,
