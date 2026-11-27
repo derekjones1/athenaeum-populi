@@ -458,8 +458,11 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
   const lock = JSON.parse(read('data/openstax/source-lock.json')).bundles['chemistry-bundle'];
   assert.match(chem, new RegExp(lock.books.chemistry.contentPath.replace(/^content\//, '').replaceAll('/', '\\/')), 'names the lock\'s contentPath');
   assert.match(chem, new RegExp(lock.books.chemistry.authoredBaselineCommit.slice(0, 8)), 'names the baseline commit the lock pins');
-  assert.match(chem, /docs\/subjects\/life-sciences\.md/, 'inherits the life-sciences notation and media rules');
-  assert.match(chem, /docs\/subjects\/math\.md/, 'points at the fill-in rules');
+  // What it inherits is one page an author reads in place of the other playbooks.
+  assert.match(chem, /docs\/subjects\/chemistry-inherited\.md/, 'points at the page of what it inherits');
+  const inherited = read('docs/subjects/chemistry-inherited.md');
+  assert.match(inherited, /docs\/subjects\/life-sciences\.md/, 'which inherits the life-sciences notation and media rules');
+  assert.match(inherited, /docs\/subjects\/math\.md/, 'and the fill-in rules');
   assert.match(chem, /source:media\s+--\s+--book\s+chemistry/);
 
   // Notation: Unicode in prose, \ce in math — and the lint really runs here.
@@ -1448,7 +1451,7 @@ test('the chemistry playbook\'s hybridization table is what the grader does (cha
 
 // ---- rules, not their history ----------------------------------------------
 
-test('the Chemistry playbook and run recipe carry rules, not their history', async () => {
+test('the Chemistry playbook, its page of inherited rules, and the run recipe carry rules, not their history', async () => {
   // docs/briefs/consolidate.md, "How a rule is written", rule 4: an operative
   // document holds no date, no "(chapter N)" tag, and no name of who ruled —
   // that is the run's narrative, and it goes to docs/history/chemistry.md.
@@ -1471,7 +1474,8 @@ test('the Chemistry playbook and run recipe carry rules, not their history', asy
   const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/chemistry.md').text;
   const rules = playbook.slice(firstHeading).replace(source, '');
   assert.ok(rules.length < playbook.length - source.length + 1 && rules.includes('## Exercises'), 'the rules are read, without the source facts');
-  for (const [name, text] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')]]) {
+  for (const [name, text] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
+    ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')]]) {
     for (const [pattern, what] of MARKS) {
       const found = [...text.matchAll(pattern)].map((match) => {
         const line = text.slice(0, match.index).split('\n').length;
@@ -1480,4 +1484,43 @@ test('the Chemistry playbook and run recipe carry rules, not their history', asy
       assert.deepEqual(found, [], `${name} holds ${what}: state the rule, and move the story to docs/history/chemistry.md`);
     }
   }
+});
+
+// ---- what Chemistry inherits -------------------------------------------------
+
+test('the page of what Chemistry inherits names live originals, and the author and checker are sent to it and not to the other playbooks', () => {
+  // docs/subjects/chemistry-inherited.md states once what the book takes
+  // from the core, life-sciences, and math playbooks, so an author reads one
+  // page in place of about 13,000 words of three. It restates rules that
+  // live elsewhere, so each section ends with an "Originals:" line naming
+  // where: a section renamed or removed there must fail here, and whoever
+  // changes the original then looks at this page.
+  const page = read('docs/subjects/chemistry-inherited.md');
+  const FILES = { 'life-sciences.md': 'docs/subjects/life-sciences.md', 'math.md': 'docs/subjects/math.md', core: 'docs/authoring-playbook.md' };
+  const originals = [...page.matchAll(/^Originals?: ((?:.+\n?)+)/gm)].map((match) => match[1].replace(/\s+/g, ' '));
+  const headings = [...page.matchAll(/^## /gm)].length;
+  assert.ok(headings >= 6 && originals.length === headings, `each of the ${headings} sections ends with its "Originals:" line (${originals.length})`);
+  let named = 0;
+  for (const line of originals) {
+    // "life-sciences.md "A", "B"; core §3 "C"": each quoted name is looked for in the file named before it.
+    for (const part of line.split(';')) {
+      const file = Object.keys(FILES).find((key) => part.includes(key));
+      const names = [...part.matchAll(/"([^"]+)"/g)].map((match) => match[1]);
+      if (!names.length) { assert.match(part, /core §\d/, `"${part.trim()}" names a section of the core by number`); continue; }
+      assert.ok(file, `"${part.trim()}" says which playbook its sections are in`);
+      const original = read(FILES[file]);
+      for (const name of names) {
+        named += 1;
+        assert.ok(original.includes(name), `${FILES[file]} still has "${name}", which chemistry-inherited.md names as an original`);
+      }
+    }
+  }
+  assert.ok(named >= 12, `the originals are read (${named})`);
+  const author = read('docs/briefs/chemistry/author.md');
+  const readFirst = author.slice(author.indexOf('## 1. Read'), author.indexOf('## 2. Your sources'));
+  assert.ok(readFirst.includes('docs/subjects/chemistry-inherited.md'), 'the author brief names the page in its reading list');
+  for (const other of ['docs/subjects/life-sciences.md', 'docs/authoring-playbook.md', 'docs/subjects/math.md']) {
+    assert.ok(!readFirst.includes(other), `the author's reading list no longer sends an author to ${other}`);
+  }
+  assert.ok(read('docs/briefs/chemistry/checker.md').includes('docs/subjects/chemistry-inherited.md'), 'the checker brief names the page');
 });

@@ -1333,7 +1333,7 @@ test('chapter 6\'s shapes, as chemistry-shapes reads them', () => {
   assert.match(shapeOf('x. 4 0 0 ( 1 )/( 2 ) , y. 2 1 0 ( 1 )/( 2 ) , z. 3 2 0 ( 1 )/( 2 )').component, /one textin answerForm="quantum-numbers" per label \(\(x\), \(y\), \(z\)\)/);
   assert.equal(shapeOf('4 0 0 ( 1 )/( 2 )').shape, 'quantum-numbers');
   assert.match(shapeOf('n l m _l s 4 0 0 + ( 1 )/( 2 ) 4 0 0 − ( 1 )/( 2 ) 4 1 −1 + ( 1 )/( 2 )').component, /^selfcheck in the sample-answer form/);
-  assert.deepEqual(shapeOf('2 p'), { shape: 'subshell', component: 'textin keyed 2p' });
+  assert.deepEqual(shapeOf('2 p'), { shape: 'subshell', rows: ['subshell'], component: 'textin keyed 2p' });
   assert.match(shapeOf('x. 2, y. 2, z. 2').component, /one whole-number fillin per label \(\(x\), \(y\), \(z\)\)/);
   assert.equal(shapeOf('n = 4').key, 4);
   assert.equal(shapeOf('The five degenerate 3 d orbitals').key, 5);

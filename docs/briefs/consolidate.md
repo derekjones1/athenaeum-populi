@@ -2,8 +2,8 @@
 
 Every run teaches rules, and a rule only added is a rule the next agent
 reads later and obeys less. This file is how a rule is written, where each
-kind of text goes, and what the parent does at every close-out so that the
-documents an agent reads stay inside their budget. It applies to every
+kind of text goes, and what the parent does at every close-out to keep the
+documents an agent reads inside their budget. It applies to every
 subject's playbook, run recipe, and briefs.
 
 ## How a rule is written
@@ -54,9 +54,9 @@ holds it:
 | about one item | nothing in the operative documents | — (history, and the page) |
 | about what went wrong in the run | a parent rule in the run recipe, if it will recur | one bold sentence; the story to history |
 
-Before writing a new rule, grep its section for the subject. Extending a
-sentence that is already there is the normal case; a new sibling bullet is
-the exception.
+Before writing a new rule, grep its section for the subject: extending a
+sentence already there is the normal case, a new sibling bullet the
+exception.
 
 ## At every close-out
 
@@ -65,14 +65,15 @@ the exception.
    authors broke on two or more pages of this run was not read or not
    understood: make it a lint if a script can hold it; otherwise rewrite its
    sentence and move it up its section. A rule the next chapter's shapes
-   cannot meet stays where it is — the run facts already tell an author
-   which form sections to read.
-3. **Run `npm run corpus:budget`.** It prints each operative document's
-   words against its budget and fails over budget (`npm test` runs it). Over
-   budget, cut before committing: apply the seven rules above to the
-   sections the run touched, then to the largest section of the file. The
-   budget in `data/corpus-budget.json` is lowered when a document shrinks
-   (`npm run corpus:budget -- --tighten`) and is raised only by Derek.
+   cannot meet stays: the run facts name the forms and rows an author reads.
+3. **Run `npm run corpus:budget`.** It fails a document or a reader over
+   budget (`npm test` runs it). Over budget, cut before committing: the
+   seven rules above, on the sections the run touched and then on the
+   file's largest. A budget in `data/corpus-budget.json` is lowered when a
+   document shrinks (`npm run corpus:budget -- --tighten`) and is raised
+   only by Derek. One raise stands approved: **a new form section he
+   approves raises its playbook's budget by its words**, and no reader's:
+   read on demand, it joins each reader's `except` list (test).
 4. **Record one line in the run's history entry**: the words of each
    document the run changed, before and after, and how many lessons became
    gates, rules, or history only.

@@ -42,7 +42,8 @@ numbers (`textin` with `answerForm="formula"`, `"equation"`,
 labels (a plain `textin` keyed `sp³d`) and bond orders (a `fillin` with
 `answerForm="decimal-or-fraction"`),
 the appendix rules, and
-the figure rules; a chapter is run from `docs/briefs/chemistry/run.md` with
+the figure rules, and what the book inherits from the other playbooks is
+`docs/subjects/chemistry-inherited.md`; a chapter is run from `docs/briefs/chemistry/run.md` with
 the agent briefs beside it, and a Knowledge Check (one per block of
 chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under

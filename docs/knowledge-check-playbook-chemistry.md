@@ -173,7 +173,7 @@ an item. So:
     datum: one of the two, never both).
   - **A worked example whose answer is a choice or a name** — ionic or
     molecular, a group's name, a compound's name — is a `multiplechoice`
-    or a plain `textin` under the same rows of the table, and its ledger
+    or a plain `textin` under the same rows ("Shape rows"), and its ledger
     note names the example. No gate reads these two against the Solution:
     the checker does.
 - **A recall item is written from the module**, as in the life-sciences

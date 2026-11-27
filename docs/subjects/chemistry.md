@@ -9,10 +9,11 @@ run from `docs/briefs/chemistry/run.md`; the pilot's narrative is in
 
 `docs/authoring-playbook.md` is the shared core. Chemistry's prose, key
 terms, feature boxes, and figures are shaped like the life-sciences books',
-so it inherits `docs/subjects/life-sciences.md` "Notation" and "Media:
-vendored figures" except where a rule below differs. Its graded items are
-numbers, so its fill-ins follow `docs/subjects/math.md` "Fill-in answer
-shapes" with the measured-quantity tokens described here.
+and its fill-ins follow the math books' answer shapes with the
+measured-quantity tokens described here. **What it takes from those three
+playbooks is stated once in `docs/subjects/chemistry-inherited.md`, which
+an author and a checker read in their place**; where a rule below differs,
+this file wins.
 
 ## Source and authority
 
@@ -59,7 +60,8 @@ it; a finished chapter moves from the cover's "Planned contents" to its
 
 ## The section page, in order
 
-The page is life-sciences "The section page, in order" — objectives
+The page is the life-sciences section page (`chemistry-inherited.md`,
+"The page") — objectives
 callout, body with one `##` per CNXML `<section>`, bold `<term>`s, feature
 boxes as callouts, `mediafigure`s, Markdown tables, `## Summary`,
 `## Key terms`, `## Practice`, the attribution footer — with these
@@ -232,311 +234,96 @@ carries, the first `<example id>#check`, the second `#check2`. A Check Your
 Learning's stem includes the display equations between its paragraphs (a
 Hess's-law check prints its reactions as equations).
 
-The component follows the SHAPE of the source's keyed answer. Where a row
-carries more rules than its cell holds, they follow the table as bullets
-opening with the row's name.
+The component follows the SHAPE of the source's keyed answer. The table
+names each shape the book has met; what to build for it is its row under
+"Shape rows", **read on demand**: the rows the run facts list for the
+section ("Reading list"), every row they cite, and the row of any other
+shape a keyed answer fits. A row is cited by name: the `name` row.
 
-| The keyed answer is | Component |
+| Row | The keyed answer is |
 |---|---|
-| one measured or computed number | `fillin` with `sig-figs:<n> last-digit:<k>` ("Measured quantities"); the stem names the unit. The key is what this book's own data give ("Numeric keys", "A numeric key is what this book's own data give") |
-| a count ("how many significant figures", "how many protons") | `fillin` with `whole-number`, which refuses the stem's own `2.0` retyped against the key `2` |
-| a number in a named notation ("in exponential notation") | `fillin` adding `scientific-notation` |
-| one of a closed set the stem or its figure names (physical or chemical; element, compound, or mixture; exact or uncertain; an inch, a foot, a yard, or a mile; Archer W, X, Y, or Z) | `multiplechoice` whose options are that set, in its own order — a two-option set is a two-option item |
-| a judgment the key supports with a number ("yes; weight = 89.4 kg") | the number as a `fillin` first, then the judgment as a `multiplechoice` |
-| a thermochemical equation and its ΔH ("For the reaction H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ") under a stem that asks a number ("What is the enthalpy change …?") | ONE `fillin` keyed with the ΔH; both source gates take it as the whole unit. Under a stem that asks the equation as well, an equation `textin` and a ΔH `fillin` (`chemistry-shapes` flags it) |
-| a number in each of two units the stem asks ("1310 J; 313 cal") | one `fillin` per unit, each closing with its unit ("Stems") |
-| a choice from the stem's set with a reason ("law (states a consistently observed phenomenon…)"; "increased, because…") | the choice as a `multiplechoice` first, then a `selfcheck` for the explanation with the source's answer as the model — in that order, so the reveal does not hand over the key |
-| a choice that can name two of the stem's categories ("symbolic, microscopic") | one `multiplechoice` whose options are every answer the stem allows, the compound ones written as the key writes them, and the SAME option list on every part of the exercise |
-| an SI prefix's factor ("× 10⁻²") | `fillin` keyed with the bare power of ten, `answer="10^{-2}"`, under `sig-figs:1 last-digit:0` — a bare power-of-ten key is an exact factor, so `0.010` and `1.0×10⁻²` are right too ("Measured quantities") |
-| the name of a unit that is one word or a counted word ("meters", "kilograms", "square meters", "cubic meters") or of a prefix ("centi") | `textin`; the accept list holds the symbol without operators (`m`, `kg`, `m3`) and every crossing the plural fold cannot reach, which folds the LAST word only: `meters squared\|meter squared\|metres squared\|metre squared` |
-| a unit that is a quotient or a product ("meters/second", "kilograms/cubic meter"), or one whose degree sign is the point ("kelvin", never "°K") | `multiplechoice` whose distractors are the confusions the part tests — the product, the inverse, a wrong power, "degrees kelvin" — and never another unit the body allows for the quantity. Never a `textin`: a key or `accept` member carrying `/`, `·`, `×`, `*`, or `°` is a lint error in this book |
-| the name of a compound or an ion ("chromium(III) oxide", "the selenide ion") | `textin`. Capitals, the spaces around a parenthesis, and the parentheses themselves are free; the Roman numeral and every word are not |
-| a formula or an ion's symbol ("Mn₃(PO₄)₂", "FeCl₃·2H₂O", "Se²⁻", "¹⁴C") | `textin` with `answerForm="formula"` ("Formulas and equations") — never a plain `textin`, which reads `CO` as `Co` (lint) |
-| a balanced equation, a half-reaction, a net ionic equation | `textin` with `answerForm="equation"` ("Formulas and equations") |
-| an electron configuration ("1s²2s²2p⁶3s²3p²", "[Kr]5s²4d¹⁰") | `textin` with `answerForm="configuration"` ("Electron configurations and orderings"), the stem closing "Type each subshell followed by its number of electrons, with a space between subshells." (lint) |
-| an atom's configuration and its ion's, or two ions', in one answer ("1s²2s²2p⁶3s²3p¹; Al³⁺: 1s²2s²2p⁶"; "…4p⁵; …4p⁶" for Br and its ion, unlabelled; "K⁺: [Ar], Mg²⁺: [Ne]") | one configuration `textin` each, keyed as printed, the stem closing "Enter the electron configuration of the atom." / "Enter the electron configuration of the ion." before the typing sentence — for two ions of two elements "Enter the electron configuration of the potassium ion." |
-| an ion's configuration printed as a bare noble-gas core ("K⁺: [Ar]") | a configuration `textin` keyed `[Ar]`: the core alone in brackets is a key (lint and gate). Unbracketed, "Ar" is argon's symbol and no configuration |
-| an ordering ("Rb < Li < N < F", "Si⁴⁺ < Al³⁺ < Ca²⁺ < K⁺") | `textin` with `answerForm="ordering"`, the stem closing "Type the symbols in the order you rank them, separated by <." (lint) |
-| an ordering the source prints with commas ("H, C, N, O, F" for "…in order of increasing electronegativity: C, F, H, N, O") | the ordering row: keyed with ` < `, first to last as printed (`H < C < N < O < F`); the gate refuses the reverse or any other order |
-| an ordering whose members the page's own data tie (7.2: H and P, both 2.1 in the electronegativity figure) | the ordering row, keyed as the source prints it, with the other full order in `accept` (`accept="P < H < S < O < F"` beside `H < P < S < O < F`): graded exactly as the key; the gate still holds `answer` to the source's order ("Electron configurations and orderings") |
-| a set of quantum numbers for ONE orbital or electron ("4 0 0 ½"; one per label, "x. 4 0 0 ½, y. 2 1 0 ½, z. 3 2 0 ½") | `textin` with `answerForm="quantum-numbers"` keyed with the source's set in the page's print, `4 0 0 +1/2` ("Sets of quantum numbers"), the stem closing "Type the four values in the order n, l, mₗ, mₛ, separated by spaces." (lint) |
-| a subshell ("2 p", "4 d") | a plain `textin` keyed `2p` — no form |
-| a hybridization ("sp³d", "The selenium atom is sp³d hybridized.") | a plain `textin` keyed with the label in print, Unicode superscripts — `sp`, `sp²`, `sp³`, `sp³d`, `sp³d²` — no `accept`, no `answerForm`, the stem closing LAST, word for word, "Type any superscript as an ordinary number." (lint `HYBRID_CLOSING`; "Graded items", "Hybridization labels") |
-| a bond order, or one per species ("H₂ bond order = 1, H₂⁺ bond order = 0.5, …"; "N₂ has a bond order of 3") | a `fillin` keyed as a decimal (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`) with `answerForm="decimal-or-fraction"`, no significant figures (a bond order is exact) |
-| bond orders of a group and its member with "the strongest bond" ("…, strongest bond is O₂²⁺") | the bond-order fill-ins in the group's order, then ONE `multiplechoice` whose options are the group's members in its order, written in print (`O₂`, `O₂²⁺`, `O₂²⁻`) |
-| one sentence answering several lettered parts ("(a) is a π bond with a node along the axis connecting the nuclei while (b) and (c) are σ bonds that overlap along the axis.") | one `multiplechoice` per part, as the closed-set row: a part whose own segment is only a joining word ("and") is read with the next part's ("are σ bonds"), and an option printed in the plural ("σ bonds" for `$\sigma$ bond`) names it |
-| values sorted by atom, each segment opening with its symbol ("P atoms, trigonal pyramidal; S atoms, bent, with two lone pairs; Cl atoms, trigonal pyramidal") | one plain `textin` per atom, closing "Enter the geometry about the S atoms."; the gate holds each item to its atom's segment. What the segment adds after the name ("with two lone pairs") is no part of the key (`bent`) |
-| a yes or no that opens the answer ("No, two of the p orbitals …"; "Yes, fluorine is …") | the row "a choice from the stem's set with a reason": a `multiplechoice` (`yes`, `no`), then a `selfcheck` with the stem as printed and the source's answer whole. A question whose answer prints no yes or no ("Can a molecule with an odd number of electrons ever be diamagnetic? Explain why or why not.") is a `selfcheck` alone |
-| one count per label the stem names ("x. 2, y. 2, z. 2" for three orbitals drawn (x), (y), (z)) | one `whole-number` `fillin` per label, each stem closing with the label it asks: "Enter the number for the orbital of type (x)." — the gate refuses an item whose closing names none |
-| a count said beside labels that are no numbers ("n = 4", "The five degenerate 3d orbitals", "15 (5A)") | a `whole-number` `fillin` keyed with the count (4, 5, 15), never the 3 of "3d" or the 5 of "5A" (gate) |
-| a choice the answer names by its LETTER among the stem's lettered parts ("(a) Mg (b) Si (c) S (d) Both Mg and S (e) Both Si and S" → "Although both (b) and (c) are correct, (e) encompasses both and is the best answer.") | ONE `multiplechoice` whose options are the parts, in order, keyed with the part the answer calls THE answer ("is the best answer", "is correct") — one of a closed set |
-| a lone letter answering a lead-in that asks for THE one part at an extreme ("For which of the following substances is the least energy required …? (a) MgO … (e) MgF₂" → "(d)") | ONE `multiplechoice` whose options are the parts, in order — one of a closed set (a lone letter under "the most", "the least", "the largest" …). "Only (b)", a list of letters, or a lone letter under no such lead-in stays the names-parts row |
-| members of the stem's unlettered list, named by the answer ("…isoelectronic with Br⁺: Se²⁺, Se, As⁻, Kr, Ga³⁺, Cl⁻?" → "Se, As⁻") | one `multiplechoice` (`yes`, `no`) per member, in the stem's order, as the row for an answer that names parts: "Is the following atom or ion isoelectronic with Br⁺? Se²⁺" — the member after the question mark; yes for the members the answer lists, no for the rest |
-| two formulas after an "or" ("Ne or He") | one formula `textin` keyed with the first, the others in `accept` (`accept="He"`) — each is the module's own answer |
-| a formula and the symbol of a quantity the module abbreviates ("O, IE₁") | the element: a `multiplechoice` over the stem's list where the stem prints one (a `multiplechoice` takes no closing sentence), otherwise a formula `textin` (`O`, "Enter the element’s symbol."); then a plain `textin` for the quantity's NAME as the module spells it out beside the symbol ("first ionization energy (IE₁)"), the symbol in `accept` (`accept="IE1"`): "Enter the name of the energy." |
-| two ions the stem tells apart by their charges ("Which ion with a +1 charge … Which ion with a –2 charge …?" → "Rb⁺, Se²⁻") | one formula `textin` per ion, each closing "Enter the symbol of the ion with a +1 charge." — the gate holds each to the ion with the charge its closing names |
-| several of these at once ("calcium, Ca"; "ionic, Ba²⁺, O²⁻"; "molecular C₂H₂, empirical CH"; an equation and a mass) | one item per piece, each stem saying which ("Enter the molecular formula."): the classification as a `multiplechoice` first, then a formula `textin` per ion or per formula |
-| counts of particles ("47 protons, 47 electrons, 62 neutrons") | one `whole-number` `fillin` per number, each stem closing with a sentence that names the one it asks for in the answer's own word ("Enter the number of neutrons." — the source gate refuses a swapped pair), and a name or formula `textin` for the element where the key prints one |
-| a nuclide symbol with its mass number, with or without the atomic number ("¹³³Cs⁺", "²³₁₁Na") | ONE formula `textin`, keyed in print with every number the source prints (the gate refuses `²³Na` where the source prints ²³₁₁Na) |
-| a list sorted into the stem's categories by one answer sentence, the stem unlettered ("Ionic: KCl, MgCl₂; Covalent: NCl₃, ICl, PCl₅, CCl₄") | one `multiplechoice` per member, the lead-in restated for one ("…predict whether the following chloride is ionic or covalent: KCl."), the options the stem's categories in its order |
-| a list sorted into the stem's categories by SENTENCES, each opening with its members ("P, I, Cl, and O would form anions because they are nonmetals. Mg, In, Cs, Pb, and Co would form cations because they are metals.") | the row above: one `multiplechoice` per member, the question ending with the member after a colon ("Would the following atom be expected to form a negative ion or a positive ion in binary ionic compounds: P?"), the options the stem's categories; then one `selfcheck` with the stem and answer whole, last |
-| one of the stem's own categories for each of TEN OR MORE short lettered parts — names or formulas, each sorted into the categories the lead-in lists ("(a) metal, inner transition metal; (b) nonmetal, representative element; …" for ten elements) | one `sortbins` per classification the stem asks, in the stem's order (2.5: metal or nonmetal, then the further classification) |
-| the parts sorted by LETTER under the stem's categories ("ionic: (b), (d), (e), (g), and (i); covalent: (a), (c), (f), (h), (j), and (k)") | the sortbins row (ten or more parts) or one `multiplechoice` per part: each part's answer is the category its letter stands under |
-| an answer that NAMES parts instead of answering each ("Only (b)"; "(a), (b), (c), (d), and (e)") | one `multiplechoice` per part with the options `yes` and `no`, the lead-in turned into a question about one part ("Will the following increase the percent of ammonia…? Addition of HCl"; "Does the following nucleus lie within the band of stability shown in the figure above? ²¹¹Pb"). Never one item whose options are the parts: "only" is part of the answer, and five of eight cannot be one choice |
-| parts named by FORMULA in a sentence of the answer ("All of these molecules and ions contain polar bonds. Only ClF₅, ClO₂⁻, PCl₃, SeF₄, and PH₂⁻ have dipole moments.") | the row above, one `multiplechoice` (`yes`, `no`) per part ("Does the following molecule or ion have a dipole moment? ClF₅"): yes for the parts listed by the answer's sentence that the question repeats |
-| an answer by role for a reaction the stem prints ("Oxidized: Sn²⁺; reduced: H₂O₂; oxidizing agent: H₂O₂; reducing agent: Sn²⁺") | ONE `multiplechoice` per reaction whose options are the reaction's reactants, the stem closing with the one role it asks in the answer's own words ("Which reactant is the oxidizing agent?"). One item, not one per role: with two reactants the second role is the first one's remainder. Not a formula `textin`: the stem prints both candidates |
-| an answer that tells atoms of one element apart by MARKING a symbol inside the formula (underlined in the source: "C̲H₃CCH tetrahedral, CH₃C̲C̲H linear") | one `textin` per distinct value, the atom named in WORDS by a closing sentence ("Enter the molecular structure around the carbon atom of the CH₃ group.", "…around each of the other two carbon atoms.", "…around the central carbon atom."), no self-check after them: a field cannot show a mark, and words need none |
-| a charge ("4+", "P³⁻") | `fillin` with `answerForm="whole-number charge"`, keyed as a signed number (`4`, `-3`), `answerDisplay` as the book prints a charge (`$4+$`, `$3-$`), the stem closing word for word "Enter the charge with its number first and then its sign, as 1+ or 1−." (lint `CHARGE_CLOSING`) |
-| an oxidation state, or one per element of a compound ("H +1, P +5, O −2"; "N, +5") | one `fillin` `whole-number` per element, keyed as a signed number (`5`, `-2`), `answerDisplay` as the source prints it, the stem closing word for word "Enter the oxidation state of P as a signed number, the sign first, as +2 or −1." — the element's SYMBOL, one the stem prints (a lone formula in a stem is Unicode, "Notation"), and an example pair that is no key of the page (lint `OXIDATION_STATE_CLOSING`; "oxidation number" is the same closing) |
-| a formal charge per element ("H: 0, Cl: 0"; "P: 0, Cl 0"; "C −1, O +1"; "N: 0; all three Cl atoms: 0") | the oxidation-state row: one `fillin` `whole-number` per element, keyed as a signed number, `answerDisplay` as the source prints it, the stem closing word for word "Enter the formal charge of Cl as a signed number, the sign first, as +2 or −2." — the element's SYMBOL, one the stem prints in a formula or names ("the carbon monoxide molecule"; lint `FORMAL_CHARGE_CLOSING`) |
-| oxidation states AND formal charges in one answer, each list after its heading ("Oxidation states P +1, S −1⅓, Cl +5, O –2. Formal charges: P 0; S 0; Cl +2: O –1", 8.2) | the two rows above, one `fillin` per whole number asked, each closing with its own row's sentence: the gate holds each item to its own list, so O's −1 under its oxidation state is refused, and so is a symbol its list gives no whole number for (S −1⅓) |
-| several equations in one answer ("(complete) … (net)"; an equation for each of three metals; molecular, complete ionic, and net ionic) | one equation `textin` per equation, in the source's order, each stem closing with the sentence that says which: "Enter the complete ionic equation.", "Enter the net ionic equation.", "Enter the equation for the reaction of magnesium." Two of them may share one key (4.1: a reaction with no spectator ion); both stand, and the footer does NOT say so — it would hand over the second key |
-| a type of reaction where the stem names no set ("oxidation-reduction (addition)") | a `multiplechoice` whose options are the types the section's own objective names, in its order, then a `selfcheck` with the source's answer whole; the footer says where the options come from |
-| a name or a level for each lettered part where the stem names no set ("ion-dipole forces; dipole-dipole forces; dispersion forces; …" for "Indicate the most important types of intermolecular attractions…"; "high conductivity (solute is an ionic compound …); … nonconductive (…); low conductivity (…)") | one `multiplechoice` per part, the SAME options on every part: the exercise's OWN answer set, written as that exercise's key writes it — so two exercises may spell one force two ways (10.1, 11.1, 11.2) — the forces in the order the book introduces them (dispersion, dipole-dipole, hydrogen bonding, ion-dipole); the footer says where the options come from |
-| an equation the stem itself says may have more than one correct answer, or one that leaves a reactant to the learner ("an appropriate acid"), or two steps with a chained arrow | `selfcheck`, the source's equation the model answer: an equation `textin` takes one answer |
-| amounts answered for each part of another exercise ("0.435 mol Na, 0.217 mol Cl₂, 15.4 g Cl₂") | one `fillin` per amount the part ASKS for — an intermediate amount the answer also prints is not asked — each stem closing "Enter the number of moles of Cl₂." or "Enter the mass of Cl₂ in grams.", the substance named by the FORMULA the answer prints (the gate holds each item to its number by that formula) |
-| two or more quantities ("5371 °F, 3239 K"; a range; a ratio) | one `fillin` per quantity, each stem saying which |
-| a sentence or two that hold symbols among their words ("Al will form a cation with a charge of 3+: Al³⁺, an aluminum ion. Carbon will form an anion with a charge of 4−: C⁴⁻, a carbide ion.") | a formula `textin` per symbol, each stem closing with a sentence that says whose ("Enter the symbol of the ion that carbon forms."), then ONE `selfcheck` with the source's stem and its answer whole — last, so its reveal does not hand over the keys. The gate reads a formula the answer introduces with a colon |
-| an explanation, a list, a description, "answers will vary" | `selfcheck` with the source solution as the model answer and a rubric |
-| a chain of rate expressions the stem asks the learner to write ("rate = +½ Δ[ClF₃]/Δt = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", 12.1) | ONE `multiplechoice` of four whole chains, each option one math span in the source's term order (`\frac`, a concentration `\Delta[\ce{…}]`), the key the source's chain — a chain cannot be typed in a field, and a graded choice is preferred to a self-check |
-| a value estimated from a graph ("About 12.5 L", "about 17–18 mL", "~18 mL") | a `fillin` with `answerForm="reading:<division>"` ("Graph readings"), the figure named in the stem, the stem closing "Enter the volume you read from the graph, in milliliters.", and the source's answer as the `answerDisplay` (`$\text{about }17\text{–}18\ \text{mL}$`) |
-| several quantities asked in one sentence with no lettered parts ("What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?") | one `fillin` per quantity, each repeating the source's stem whole and closing with the one it asks for ("Enter the pressure in kilopascals.") |
-| a drawing | `selfcheck` with the figure in the model answer ("Figures") |
-| a drawing labelled with the part's own formula ("SeF₆: [structure]") | the drawing row: the label is no word of the answer, and the model answer need not print it |
-| a drawing and words ("eight electrons: [symbol]"; "[structure] In this case, the Lewis structure is inadequate …") | the drawing row, the source's words carried whole beside the figure ("Eight electrons:", the figure, then the SOURCE's sentence about it) |
-| drawings for each part and a choice among the parts named in the last part's answer (7.4: "(a) [CO₂] (b) [CO] CO has the strongest carbon-oxygen bond …") | (a)'s drawing `selfcheck`, then ONE `multiplechoice` over the parts ("…Indicate which has the strongest carbon-oxygen bond: CO₂ or CO?"), then (b)'s drawing `selfcheck` carrying the source's sentence whole. Not a separate last sentence `selfcheck`: under the choice's question it binds to (a) and lacks (a)'s drawing |
-| a geometry asked alone ("predict the molecular geometry", "Predict the shape", "Describe the geometry about …") | one plain `textin` keyed with the source's word, closing with the stem's own noun: "Enter the molecular geometry.", "Enter the shape.", "Enter the geometry about the P atoms." |
-| two values named in one answer ("electron-pair geometry: octahedral, molecular structure: square pyramidal"; "The electron-pair geometry is trigonal bipyramidal. The molecular structure is linear."; "Both the electron geometry and the molecular structure are octahedral.") | two plain `textin`s, the geometry first (lint), closing "Enter the electron-pair geometry." and "Enter the molecular structure."; the gate holds each to its own value |
-| a part told apart from its siblings only by bold type inside a formula ("**C**H₃CCH tetrahedral, CH₃**CC**H linear") | one `selfcheck` whose model answer is the source's answer with its bold and nothing added; the rubric clauses are its own runs ("**C**H₃CCH tetrahedral") |
-
-- The row "the name of a unit": **A base unit's symbol keeps its case.**
-  Against a key that names a base or common SI unit, or its square or cube
-  (meter, kilogram, gram, second, kelvin, ampere, mole, candela, liter,
-  joule, pascal, newton, watt, hertz), an `accept` member that is its
-  symbol is compared with case, and the symbol typed with other capitals —
-  or with a plural s (`Ms`, `Kgs`), or squared or cubed against a square or
-  cubic unit (`M3`, `M^3`) — is `form` with "Those are the right letters —
-  now fix the capitals: in a unit’s symbol, a capital and a small letter
-  are different symbols." The name itself, and every other text item's
-  short members (DNA), fold case.
-- The name row ("the name of a compound or an ion"): the grader reads
-  sulph- as sulf-, aluminium as aluminum, and caesium as cesium, so those
-  are never `accept` members. A second name the module itself prints for
-  the compound is one — unless the STEM prints it: 2.7 asks for the IUPAC
-  name of "ferric nitrate", and there the old name retyped must be wrong.
-- The name row: **A name the module prints as out of date is not a second
-  name.** "ferrous chloride", which the module says "was known as" and
-  calls nomenclature "largely abandoned", is not an `accept` member of the
-  item that asks FeCl₂'s name, and neither is a name another exercise's
-  stem prints for the compound as the one to be replaced ("titanium
-  tetrachloride").
-- The name row: the grader answers these slips against a name key, the
-  field staying open; an older name, a Greek-prefix name of the keyed metal
-  compound, and the keyed name without its numeral or with an ordinary
-  number are never `accept` members (lint):
-  - a classical -ous/-ic name of the KEYED compound is `form` with "That is
-    an older name. Give the systematic name."
-    (`assets/js/lib/text/older-names.mjs`); the older name of a different
-    compound ("ferric chloride" for FeCl₂) is incorrect.
-  - **A Greek-prefix name of the KEYED metal compound gets a sibling
-    message**: "titanium tetrachloride" against `titanium(IV) chloride`,
-    "magnesium dichloride" against `magnesium chloride`, a stem's own prefix
-    name retyped included, is `form` with "That name counts the atoms with
-    Greek prefixes, as a compound of two nonmetals is named. Name a metal’s
-    compound as an ionic compound, without prefixes."
-    (`assets/js/lib/text/prefix-names.mjs`). A prefix name whose counts do
-    not give the key's charge ("titanium trichloride") is incorrect.
-  - **A name typed without its Roman numeral, or with the charge as an
-    ordinary number, is told so**: "iron chloride" against `iron(II)
-    chloride` is incorrect with "This metal forms more than one ion, so the
-    name must say which: add the ion’s charge as a Roman numeral in
-    parentheses after the metal’s name.", and "iron(2) chloride" or "iron
-    2+ chloride" is `form` with "That is the right compound — now write the
-    metal ion’s charge as a Roman numeral, not as an ordinary number." A
-    wrong charge in either notation is incorrect.
-  - **The opposite slip — a metal of one charge named with that charge as a
-    Roman numeral — is told so too**: "aluminum(III) fluoride" against
-    `aluminum fluoride`, "cesium(I) chloride" against `cesium chloride`, is
-    `form` with "This metal forms only one ion, so its name needs no Roman
-    numeral: name the compound without it." (IUPAC allows the numeral; 2.7's
-    own example writes "gallium(III) nitride"). It covers the metal's one
-    charge only (groups 1 and 2, aluminum, zinc, cadmium, silver); another
-    numeral is incorrect.
-- The name row: no message names the metal, gives the numeral, or says
-  whether a numeral is needed, so the item's hint says what form the name
-  takes — the charge as a Roman numeral in parentheses.
-- The name row: the key is the WHOLE name the source prints: "cobalt(II)
-  chloride" is refused where the source answers "cobalt(II) chloride
-  hexahydrate" (gate).
-- The name row: **An ion's name is keyed bare** (`selenide`) with the
-  two-word form in `accept` (`selenide ion`): the grader drops "the" and
-  does not drop "ion", so keyed "selenide ion" it marks the bare name wrong.
-- The row "an electron configuration": where an answer prints several in
-  turn ("Co has 27 protons, 27 electrons, and 33 neutrons: 1s²…3d⁷. I has
-  …"), one configuration per atom or ion, each stem saying whose before the
-  typing sentence — "Enter the electron configuration of cobalt-60." — and
-  the counts beside them as the counts row says, "Enter the number of
-  neutrons in an atom of iodine-131." (gate: each item is held to the
-  element its closing names).
-- The row "an atom's configuration and its ion's": the gate holds each item
-  to its own configuration, by the element its closing names, then by
-  "atom" or "ion" — a label with a charge is the ion's; two unlabelled
-  configurations are the atom's, then the ion's, in the stem's order — and
-  refuses a closing that names neither.
-- The quantum-numbers row: one item per label, each closing first with the
-  label it asks — "Enter the set for the orbital of type (x) shown in the
-  figure above." — which the gate holds to that label's set. Any mₗ and
-  either spin of the key's n and l is graded right. The sets of SEVERAL
-  electrons at once (6.3's selenium) stay a `selfcheck` ("Selfchecks").
-- The subshell row: the grader folds the letter's capital, a space between
-  the number and the letter, and the noun after it (`2 p`, `2P`, `the 2p
-  subshell`, `2p orbitals` right; `2s`, `3p` wrong); a bare `p` is told
-  "Give the shell number with the letter."
-- The hybridization row: where the part must say whose, that sentence comes
-  before the closing: "Enter the hybridization of sulfur." The key is one
-  WHOLE label the answer prints (`sp³` is no reading of "sp³d
-  hybridized"); where the answer prints two labels, the one in the clause
-  whose own words the closing names ("Enter the hybrid orbitals used by the
-  terminal carbon atom." → "The terminal carbon atom uses sp³ hybrid
-  orbitals, while the central carbon atom is sp hybridized."). A label
-  keyed under a closing that asks a shape, or a shape under one that asks a
-  hybridization, is refused (gate).
-- The bond-order row: the field takes one number written plainly (`0.5`,
-  `.5`, `1/2`, `0.50` right against `0.5`; `5/2` and `2 1/2` against
-  `2.5`). The stem closes "Enter the bond order of H₂⁺." where it names
-  several species — a lone formula in a stem is Unicode ("Notation";
-  `$\ce{…}$` is for a reaction): "…to have the strongest bond: H₂, H₂⁺,
-  H₂⁻. Enter the bond order of H₂⁺." — and "Enter the bond order." where
-  it names one. The key is the number after "bond order" of the species
-  the closing names, never a subscript ("H₂ bond order = 1" keys 1, not 2;
-  gate).
-- The row "one sentence answering several lettered parts": a bare σ or π
-  in a `multiplechoice` or `fillin` question, option, or hint is
-  `$\sigma$`, `$\pi$` (lint; "Notation", "σ and π").
-- The row "members of the stem's unlettered list": where the answer lists
-  EVERY member, it is an ordering written with commas; where it names ONE
-  (6.5's Cl, O, Ba), it is one `multiplechoice` whose options are the
-  stem's list in its order.
-- The row "several of these at once": **When only some parts have the
-  further pieces** ("(a) covalent; (b) ionic, Ba²⁺, O²⁻" — the source keys
-  nothing more for a covalent part), each part's further items go in a
-  `followup` directly after its `multiplechoice`: in the open they stand
-  under the ionic parts alone and answer the classification by being there
-  (gate: `verify:source-keys`, `conditionalUnwrapped`).
-- The counts row: a count the stem itself prints (the protons of an atom
-  given by its atomic number) is right by the definition the item tests:
-  it stands ("Numeric keys").
-- The nuclide row: a key that prints both numbers asks for both: `^23_11Na`
-  is right, and so is `_11^23Na` (`₁₁²³Na`), the two being stacked in
-  print; `23Na` is the right nuclide short of its atomic number (form
-  feedback); a wrong atomic number is wrong. A key with the mass number
-  alone leaves the atomic number free, but never wrong. A key whose atomic
-  number is not its element's is a lint error.
-- The nuclide row: the stem ends "Type the mass number, then the atomic
-  number after an underscore, before the symbol: ^14_6C." (or, for a mass
-  number alone, "Type the mass number before the symbol, as in 14C.") —
-  with another nuclide where carbon-14 is the answer. Never a fill-in for a
-  number the stem itself gives.
-- The sortbins row: the bins are the stem's categories in its order,
-  written as the stem writes them; the labels the parts in source order;
-  the question the lead-in VERBATIM — addressed to the parts together, its
-  colon a period — then one sentence that says which sort ("Sort the
-  elements into metals and nonmetals."; "Sort the elements by the further
-  classification."). Every label is a part and every part a label, each in
-  the one bin its part's answer names (gates: `verify:source-keys`,
-  `verify:source-coverage`). The footer calls them "sort-into-bins items".
-- The sortbins row: fewer than ten parts, or parts some of which carry
-  further items in a `followup` (2.6's ionic or covalent compounds), stay
-  one `multiplechoice` per part.
-- The row "parts named by FORMULA": a `selfcheck` with the answer whole
-  comes last, its question the lead-in ALONE: listing the parts binds it to
-  one part (gate: `conditionalUnwrapped`).
-- The row "an answer by role": **Where the source prints a role's answer as
-  an ion inside a reactant** ("P³⁻ is oxidized, O₂ is reduced" for K₃P +
-  O₂), the item asks the role whose answer the source prints as a
-  reactant's own formula ("Which reactant is reduced?"), so the key is the
-  source's word.
-- The row "an answer that tells atoms of one element apart by MARKING": in
-  the BODY, where a set holds three items at most, an answer of more values
-  than that stays a `selfcheck` (7.6’s alanine: ten values).
-- The charge row: the token and the closing each require the other, and
-  the sign-first closing ("…as a signed number, the sign first, …") is
-  refused under it (lint `CHARGE_CLOSING`). The field takes `4+`, `3-`,
-  `3−` as right; `+4` is `form`, told it is an oxidation number's writing;
-  a bare `4` is `form`, told to add the sign after the number; the other
-  sign in either order is incorrect, told the size is right ("Measured
-  quantities"). The example pair is no key of the page. Where the stem
-  prints several ions, its "anion" or "cation" says which the item asks
-  (7.1: "P³⁻" keys `-3`). An oxidation state and a formal charge are not
-  charges of ions and stay sign first (the two rows after it).
-- The formal-charge row: a figure the answer adds after the numbers is
-  required by no gate; a `selfcheck` that shows it carries the numbers
-  whole, after the fill-ins.
-- The row "oxidation states AND formal charges": **The example pair of a
-  signed closing is the author's to choose** — one positive number and one
-  negative, "as +3 or −3." — **and neither is a key of a whole-number
-  fill-in on the page** (lint, every signed closing: the formal-charge
-  default "+2 or −2" beside an oxidation state keyed −2 prints that key).
-  On 8.2's matches exercise both closings take "+3 or −3": no number its
-  answer prints.
-- The row "a name or a level for each lettered part": where each part's
-  answer carries a reason in parentheses, ALL the choices come first and
-  then one `selfcheck` per part in part order, each with its part's stem
-  and hint word for word and its part's source answer whole — the form of
-  4.2's type-of-reaction exercise; a self-check directly under its own
-  choice prints the next part's key where two parts share one (lint), and
-  one self-check for the whole answer must rename the parts.
-- The rate-chain row: the three distractors are always the same three
-  confusions — the coefficients used as multipliers instead of reciprocals,
-  the reactants' minus signs left out (every term positive), no
-  coefficients with the signs right. Never the key with every sign
-  exchanged: that chain is the key times −1 and is true wherever no "rate
-  =" leads it (the gate refuses it).
-- The rate-chain row: the stem keeps the source's "Write the equation …"
-  and closes "Which equation relates them?" ("Which equations relate them?"
-  where the source's stem says "equations"). The footer says the item has
-  "the source's chain and three author-written chains" and never names the
-  three confusions, which would pick out the key. The gate holds the key to
-  the source's chain term for term, and a distractor keyed fails whatever
-  is disclosed (gate: `verify-source-keys`).
-- The graph-reading row: where one part of the same question is calculated
-  (9.2's syringe: "(c) 17.7 mL"), that part is a measured `fillin` placed
-  FIRST, so the readings' answers do not give it. A value that needs a
-  construction drawn by hand — a tangent's slope, a rate "estimated from a
-  graph" of data the learner plots — stays a `selfcheck`: two careful
-  drawings differ by more than any scale's reading.
-- The row "a drawing and words": an added describing sentence is written
-  only where the drawing holds something the source's words do not
-  describe (8.1's N₂ answer: the words speak of orbitals, the drawing is a
-  Lewis structure); where the source's words already say what the drawing
-  shows, nothing is added. A part answered in words only ("no electrons
-  Be²⁺") is a `selfcheck` whose model answer is those words ("No
-  electrons: Be²⁺.").
-- The geometry rows ("a geometry asked alone", "two values named in one
-  answer"): an angle or a count of lone pairs printed after the name is no
-  part of the key (`bent`), and the grader takes either typed after the
-  name — "bent (109°)", "bent, with two lone pairs", "bent with 2 lone
-  pairs" — while a different name stays wrong. The `accept` members are
-  in "A geometry name's `accept` members" below.
-- The row "a geometry asked alone": **Where a drawing `selfcheck` closes
-  each part of an exercise whose parts key the same words** (8.2's printed
-  15: "Each S has a bent (109°) geometry, sp³", then "Bent (120°), sp²"),
-  the fields of every part come first and the drawings after them, in part
-  order: a part's reveal directly above the next part's field prints its
-  key (lint, the "directly above" leak).
+| `number` | one measured or computed number |
+| `count` | a count ("how many significant figures", "how many protons") |
+| `named-notation` | a number in a named notation ("in exponential notation") |
+| `closed-set` | one of a closed set the stem or its figure names (physical or chemical; element, compound, or mixture; exact or uncertain; an inch, a foot, a yard, or a mile; Archer W, X, Y, or Z) |
+| `judgment-with-number` | a judgment the key supports with a number ("yes; weight = 89.4 kg") |
+| `thermochemical` | a thermochemical equation and its ΔH ("For the reaction H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ") under a stem that asks a number ("What is the enthalpy change …?") |
+| `two-units` | a number in each of two units the stem asks ("1310 J; 313 cal") |
+| `choice-with-reason` | a choice from the stem's set with a reason ("law (states a consistently observed phenomenon…)"; "increased, because…") |
+| `two-categories` | a choice that can name two of the stem's categories ("symbolic, microscopic") |
+| `prefix-factor` | an SI prefix's factor ("× 10⁻²") |
+| `unit-name` | the name of a unit that is one word or a counted word ("meters", "kilograms", "square meters", "cubic meters") or of a prefix ("centi") |
+| `compound-unit` | a unit that is a quotient or a product ("meters/second", "kilograms/cubic meter"), or one whose degree sign is the point ("kelvin", never "°K") |
+| `name` | the name of a compound or an ion ("chromium(III) oxide", "the selenide ion") |
+| `formula` | a formula or an ion's symbol ("Mn₃(PO₄)₂", "FeCl₃·2H₂O", "Se²⁻", "¹⁴C") |
+| `equation` | a balanced equation, a half-reaction, a net ionic equation |
+| `configuration` | an electron configuration ("1s²2s²2p⁶3s²3p²", "[Kr]5s²4d¹⁰") |
+| `atom-and-ion-configurations` | an atom's configuration and its ion's, or two ions', in one answer ("1s²2s²2p⁶3s²3p¹; Al³⁺: 1s²2s²2p⁶"; "…4p⁵; …4p⁶" for Br and its ion, unlabelled; "K⁺: [Ar], Mg²⁺: [Ne]") |
+| `core-configuration` | an ion's configuration printed as a bare noble-gas core ("K⁺: [Ar]") |
+| `ordering` | an ordering ("Rb < Li < N < F", "Si⁴⁺ < Al³⁺ < Ca²⁺ < K⁺") |
+| `comma-ordering` | an ordering the source prints with commas ("H, C, N, O, F" for "…in order of increasing electronegativity: C, F, H, N, O") |
+| `tied-ordering` | an ordering whose members the page's own data tie (7.2: H and P, both 2.1 in the electronegativity figure) |
+| `quantum-numbers` | a set of quantum numbers for ONE orbital or electron ("4 0 0 ½"; one per label, "x. 4 0 0 ½, y. 2 1 0 ½, z. 3 2 0 ½") |
+| `subshell` | a subshell ("2 p", "4 d") |
+| `hybridization` | a hybridization ("sp³d", "The selenium atom is sp³d hybridized.") |
+| `bond-order` | a bond order, or one per species ("H₂ bond order = 1, H₂⁺ bond order = 0.5, …"; "N₂ has a bond order of 3") |
+| `strongest-bond` | bond orders of a group and its member with "the strongest bond" ("…, strongest bond is O₂²⁺") |
+| `one-sentence-several-parts` | one sentence answering several lettered parts ("(a) is a π bond with a node along the axis connecting the nuclei while (b) and (c) are σ bonds that overlap along the axis.") |
+| `values-by-atom` | values sorted by atom, each segment opening with its symbol ("P atoms, trigonal pyramidal; S atoms, bent, with two lone pairs; Cl atoms, trigonal pyramidal") |
+| `yes-or-no` | a yes or no that opens the answer ("No, two of the p orbitals …"; "Yes, fluorine is …") |
+| `count-per-label` | one count per label the stem names ("x. 2, y. 2, z. 2" for three orbitals drawn (x), (y), (z)) |
+| `count-beside-labels` | a count said beside labels that are no numbers ("n = 4", "The five degenerate 3d orbitals", "15 (5A)") |
+| `lettered-choice` | a choice the answer names by its LETTER among the stem's lettered parts ("(a) Mg (b) Si (c) S (d) Both Mg and S (e) Both Si and S" → "Although both (b) and (c) are correct, (e) encompasses both and is the best answer.") |
+| `lone-letter` | a lone letter answering a lead-in that asks for THE one part at an extreme ("For which of the following substances is the least energy required …? (a) MgO … (e) MgF₂" → "(d)") |
+| `list-members` | members of the stem's unlettered list, named by the answer ("…isoelectronic with Br⁺: Se²⁺, Se, As⁻, Kr, Ga³⁺, Cl⁻?" → "Se, As⁻") |
+| `formulas-with-or` | two formulas after an "or" ("Ne or He") |
+| `formula-and-quantity` | a formula and the symbol of a quantity the module abbreviates ("O, IE₁") |
+| `ions-by-charge` | two ions the stem tells apart by their charges ("Which ion with a +1 charge … Which ion with a –2 charge …?" → "Rb⁺, Se²⁻") |
+| `several-at-once` | several of these at once ("calcium, Ca"; "ionic, Ba²⁺, O²⁻"; "molecular C₂H₂, empirical CH"; an equation and a mass) |
+| `particle-counts` | counts of particles ("47 protons, 47 electrons, 62 neutrons") |
+| `nuclide` | a nuclide symbol with its mass number, with or without the atomic number ("¹³³Cs⁺", "²³₁₁Na") |
+| `sorted-list` | a list sorted into the stem's categories by one answer sentence, the stem unlettered ("Ionic: KCl, MgCl₂; Covalent: NCl₃, ICl, PCl₅, CCl₄") |
+| `sorted-by-sentences` | a list sorted into the stem's categories by SENTENCES, each opening with its members ("P, I, Cl, and O would form anions because they are nonmetals. Mg, In, Cs, Pb, and Co would form cations because they are metals.") |
+| `sortbins` | one of the stem's own categories for each of TEN OR MORE short lettered parts — names or formulas, each sorted into the categories the lead-in lists ("(a) metal, inner transition metal; (b) nonmetal, representative element; …" for ten elements) |
+| `sorted-by-letter` | the parts sorted by LETTER under the stem's categories ("ionic: (b), (d), (e), (g), and (i); covalent: (a), (c), (f), (h), (j), and (k)") |
+| `names-parts` | an answer that NAMES parts instead of answering each ("Only (b)"; "(a), (b), (c), (d), and (e)") |
+| `parts-by-formula` | parts named by FORMULA in a sentence of the answer ("All of these molecules and ions contain polar bonds. Only ClF₅, ClO₂⁻, PCl₃, SeF₄, and PH₂⁻ have dipole moments.") |
+| `role` | an answer by role for a reaction the stem prints ("Oxidized: Sn²⁺; reduced: H₂O₂; oxidizing agent: H₂O₂; reducing agent: Sn²⁺") |
+| `marked-atoms` | an answer that tells atoms of one element apart by MARKING a symbol inside the formula (underlined in the source: "C̲H₃CCH tetrahedral, CH₃C̲C̲H linear") |
+| `charge` | a charge ("4+", "P³⁻") |
+| `oxidation-state` | an oxidation state, or one per element of a compound ("H +1, P +5, O −2"; "N, +5") |
+| `formal-charge` | a formal charge per element ("H: 0, Cl: 0"; "P: 0, Cl 0"; "C −1, O +1"; "N: 0; all three Cl atoms: 0") |
+| `oxidation-states-and-formal-charges` | oxidation states AND formal charges in one answer, each list after its heading ("Oxidation states P +1, S −1⅓, Cl +5, O –2. Formal charges: P 0; S 0; Cl +2: O –1", 8.2) |
+| `several-equations` | several equations in one answer ("(complete) … (net)"; an equation for each of three metals; molecular, complete ionic, and net ionic) |
+| `reaction-type` | a type of reaction where the stem names no set ("oxidation-reduction (addition)") |
+| `name-or-level-per-part` | a name or a level for each lettered part where the stem names no set ("ion-dipole forces; dipole-dipole forces; dispersion forces; …" for "Indicate the most important types of intermolecular attractions…"; "high conductivity (solute is an ionic compound …); … nonconductive (…); low conductivity (…)") |
+| `open-equation` | an equation the stem itself says may have more than one correct answer, or one that leaves a reactant to the learner ("an appropriate acid"), or two steps with a chained arrow |
+| `amounts-per-part` | amounts answered for each part of another exercise ("0.435 mol Na, 0.217 mol Cl₂, 15.4 g Cl₂") |
+| `several-quantities` | two or more quantities ("5371 °F, 3239 K"; a range; a ratio) |
+| `sentence-with-symbols` | a sentence or two that hold symbols among their words ("Al will form a cation with a charge of 3+: Al³⁺, an aluminum ion. Carbon will form an anion with a charge of 4−: C⁴⁻, a carbide ion.") |
+| `explanation` | an explanation, a list, a description, "answers will vary" |
+| `rate-chain` | a chain of rate expressions the stem asks the learner to write ("rate = +½ Δ[ClF₃]/Δt = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", 12.1) |
+| `graph-reading` | a value estimated from a graph ("About 12.5 L", "about 17–18 mL", "~18 mL") |
+| `quantities-in-one-sentence` | several quantities asked in one sentence with no lettered parts ("What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?") |
+| `drawing` | a drawing |
+| `labelled-drawing` | a drawing labelled with the part's own formula ("SeF₆: [structure]") |
+| `drawing-and-words` | a drawing and words ("eight electrons: [symbol]"; "[structure] In this case, the Lewis structure is inadequate …") |
+| `drawings-and-choice` | drawings for each part and a choice among the parts named in the last part's answer (7.4: "(a) [CO₂] (b) [CO] CO has the strongest carbon-oxygen bond …") |
+| `geometry` | a geometry asked alone ("predict the molecular geometry", "Predict the shape", "Describe the geometry about …") |
+| `two-geometries` | two values named in one answer ("electron-pair geometry: octahedral, molecular structure: square pyramidal"; "The electron-pair geometry is trigonal bipyramidal. The molecular structure is linear."; "Both the electron geometry and the molecular structure are octahedral.") |
+| `bold-marked-part` | a part told apart from its siblings only by bold type inside a formula ("**C**H₃CCH tetrahedral, CH₃**CC**H linear") |
 
 **Multiple choice stays open.** Where a keyed answer is a choice among
 things the stem itself prints — its categories, its lettered parts, the
 reactants of its reaction, yes or no to its question — the item is a
 `multiplechoice` (or, for ten or more short parts sorted into the stem's
-categories, one `sortbins` per classification: the sortbins row),
-auto-graded, and never falls back to a `selfcheck` because a gate cannot
-yet read the form: the gate is taught the form, with a test (`run.md` §1
-step 6a). The options are the stem's own set, in its order, the key the
-source's — never a distractor the author invented. Two rows of the table
-name their distractors and are the only exceptions: a unit that is a
-quotient or a product, and a chain of rate expressions; an author adds no
-third.
+categories, one `sortbins` per classification: the `sortbins` row),
+auto-graded, and never falls back to a `selfcheck` because a gate cannot yet
+read the form: the gate is taught the form, with a test (`run.md` §1 step
+6a). The options are the stem's own set, in its order, the key the source's
+— never a distractor the author invented. Two rows name their distractors
+and are the only exceptions, `compound-unit` and `rate-chain`; an author
+adds no third.
 
 **An `accept` member is one of two things.** It is **another name or form
 of the answer that the module itself prints** for the same thing — a
@@ -544,7 +331,7 @@ synonym, a second name for a compound or a group, an abbreviation, a unit's
 symbol, a formula written another way: 2.5's "oxygen group" beside the key
 `chalcogen`, `CH3COOH|HC2H3O2` beside `CH₃CO₂H` — never one the author
 knows from elsewhere, never one the stem prints, and never one the module
-calls out of date (the name row). Or it is **the key's own words spelled
+calls out of date (the `name` row). Or it is **the key's own words spelled
 another way that the grader does not fold**, which no module needs to
 print: a British spelling outside the grader's three element folds
 (`metres`, `metres squared` — the grader reads sulph- as sulf-, aluminium
@@ -563,20 +350,6 @@ for the same thing (IUPAC's "oxoacid" beside `oxyacid`, "radical" beside
 page prints it ("angular" beside `bent`, "vacuum filtration"). The
 re-review standard (`docs/re-review/README.md`, "Accept lists") governs a
 finished page; an author still lists only the first two kinds.
-
-**A geometry name's `accept` members are the forms the module prints, and
-the shape's other form**: a key that is the adjective takes the solid's
-noun and a key that is the noun takes the adjective — `tetrahedron` beside
-`tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
-`trigonal bipyramid`, `square pyramid` beside theirs — and `seesaw` takes
-its open form, `see saw` (lint: the pair is required on every page and
-every check). A second name the module prints for the shape is a member
-too (`sawhorse` and its open form beside `seesaw`, `angular` beside
-`bent`); where the source's answer prints the noun, the noun is the key. The grader already folds the hyphen (`see-saw`), capitals, and an
-angle typed after the name ("bent (109°)"), and those are never members.
-
-The rules below are grouped — stems, numeric keys, added items, hints,
-selfchecks, source defects, the footer — and each is stated once.
 
 ### Stems
 
@@ -1065,8 +838,8 @@ selfchecks, source defects, the footer — and each is stated once.
 - **Fillers.** A group the keyed exercises leave short of the floor (a
   chapter-opening module can leave two objectives with none) is filled with
   glossary-recall `textin`s, summary or body clozes, and select-the-term
-  `multiplechoice` items under life-sciences "Text recall", "Each thing
-  once", and "Leaks across the page" — items whose key the module's own
+  `multiplechoice` items under `chemistry-inherited.md` "Text recall and
+  self-checks" and "Leaks and each thing once" — items whose key the module's own
   glossary or sentence fixes. Before adding a filler to an objective, ask
   whether a keyed exercise placed elsewhere serves that objective at least
   as well. On such a page the added items are most of the practice, so:
@@ -1675,6 +1448,684 @@ the mhchem extension, so nothing is loaded:
   of 1,000,000 Pa" for the source's 10⁶ Pa), or use `multiplechoice` where
   the stem names a set — never options the author invents.
 
+## Shape rows
+
+What to build for each shape of the table in "Exercises", in the table's
+order, read on demand. `node tools/source/chemistry-shapes.mjs <chapter>
+--rows <N.M>` prints a section's rows, each under its shape and with every
+row it cites.
+
+### `number`
+
+`fillin` with `sig-figs:<n> last-digit:<k>` ("Measured quantities"); the
+stem names the unit. The key is what this book's own data give ("Numeric
+keys", "A numeric key is what this book's own data give")
+
+### `count`
+
+`fillin` with `whole-number`, which refuses the stem's own `2.0` retyped
+against the key `2`.
+
+### `named-notation`
+
+`fillin` adding `scientific-notation`.
+
+### `closed-set`
+
+`multiplechoice` whose options are that set, in its own order — a two-option
+set is a two-option item.
+
+### `judgment-with-number`
+
+The number as a `fillin` first, then the judgment as a `multiplechoice`.
+
+### `thermochemical`
+
+ONE `fillin` keyed with the ΔH; both source gates take it as the whole unit.
+Under a stem that asks the equation as well, an equation `textin` and a ΔH
+`fillin` (`chemistry-shapes` flags it)
+
+### `two-units`
+
+One `fillin` per unit, each closing with its unit ("Stems")
+
+### `choice-with-reason`
+
+The choice as a `multiplechoice` first, then a `selfcheck` for the
+explanation with the source's answer as the model — in that order, so the
+reveal does not hand over the key.
+
+### `two-categories`
+
+One `multiplechoice` whose options are every answer the stem allows, the
+compound ones written as the key writes them, and the SAME option list on
+every part of the exercise.
+
+### `prefix-factor`
+
+`fillin` keyed with the bare power of ten, `answer="10^{-2}"`, under
+`sig-figs:1 last-digit:0` — a bare power-of-ten key is an exact factor, so
+`0.010` and `1.0×10⁻²` are right too ("Measured quantities")
+
+### `unit-name`
+
+`textin`; the accept list holds the symbol without operators (`m`, `kg`,
+`m3`) and every crossing the plural fold cannot reach, which folds the LAST
+word only: `meters squared\|meter squared\|metres squared\|metre squared`.
+
+- **A base unit's symbol keeps its case.** Against a key that names a base
+  or common SI unit, or its square or cube (meter, kilogram, gram, second,
+  kelvin, ampere, mole, candela, liter, joule, pascal, newton, watt, hertz),
+  an `accept` member that is its symbol is compared with case, and the
+  symbol typed with other capitals — or with a plural s (`Ms`, `Kgs`), or
+  squared or cubed against a square or cubic unit (`M3`, `M^3`) — is `form`
+  with "Those are the right letters — now fix the capitals: in a unit’s
+  symbol, a capital and a small letter are different symbols." The name
+  itself, and every other text item's short members (DNA), fold case.
+
+### `compound-unit`
+
+`multiplechoice` whose distractors are the confusions the part tests — the
+product, the inverse, a wrong power, "degrees kelvin" — and never another
+unit the body allows for the quantity. Never a `textin`: a key or `accept`
+member carrying `/`, `·`, `×`, `*`, or `°` is a lint error in this book.
+
+### `name`
+
+`textin`. Capitals, the spaces around a parenthesis, and the parentheses
+themselves are free; the Roman numeral and every word are not.
+
+- The grader reads sulph- as sulf-, aluminium as aluminum, and caesium as
+  cesium, so those are never `accept` members. A second name the module
+  itself prints for the compound is one — unless the STEM prints it: 2.7
+  asks for the IUPAC name of "ferric nitrate", and there the old name
+  retyped must be wrong.
+- **A name the module prints as out of date is not a second name.** "ferrous
+  chloride", which the module says "was known as" and calls nomenclature
+  "largely abandoned", is not an `accept` member of the item that asks
+  FeCl₂'s name, and neither is a name another exercise's stem prints for the
+  compound as the one to be replaced ("titanium tetrachloride").
+- The grader answers these slips against a name key, the field staying open;
+  an older name, a Greek-prefix name of the keyed metal compound, and the
+  keyed name without its numeral or with an ordinary number are never
+  `accept` members (lint):
+  - a classical -ous/-ic name of the KEYED compound is `form` with "That is
+    an older name. Give the systematic name."
+    (`assets/js/lib/text/older-names.mjs`); the older name of a different
+    compound ("ferric chloride" for FeCl₂) is incorrect.
+  - **A Greek-prefix name of the KEYED metal compound gets a sibling
+    message**: "titanium tetrachloride" against `titanium(IV) chloride`,
+    "magnesium dichloride" against `magnesium chloride`, a stem's own prefix
+    name retyped included, is `form` with "That name counts the atoms with
+    Greek prefixes, as a compound of two nonmetals is named. Name a metal’s
+    compound as an ionic compound, without prefixes."
+    (`assets/js/lib/text/prefix-names.mjs`). A prefix name whose counts do
+    not give the key's charge ("titanium trichloride") is incorrect.
+  - **A name typed without its Roman numeral, or with the charge as an
+    ordinary number, is told so**: "iron chloride" against `iron(II)
+    chloride` is incorrect with "This metal forms more than one ion, so the
+    name must say which: add the ion’s charge as a Roman numeral in
+    parentheses after the metal’s name.", and "iron(2) chloride" or "iron
+    2+ chloride" is `form` with "That is the right compound — now write the
+    metal ion’s charge as a Roman numeral, not as an ordinary number." A
+    wrong charge in either notation is incorrect.
+  - **The opposite slip — a metal of one charge named with that charge as a
+    Roman numeral — is told so too**: "aluminum(III) fluoride" against
+    `aluminum fluoride`, "cesium(I) chloride" against `cesium chloride`, is
+    `form` with "This metal forms only one ion, so its name needs no Roman
+    numeral: name the compound without it." (IUPAC allows the numeral; 2.7's
+    own example writes "gallium(III) nitride"). It covers the metal's one
+    charge only (groups 1 and 2, aluminum, zinc, cadmium, silver); another
+    numeral is incorrect.
+- No message names the metal, gives the numeral, or says whether a numeral
+  is needed, so the item's hint says what form the name takes — the charge
+  as a Roman numeral in parentheses.
+- The key is the WHOLE name the source prints: "cobalt(II) chloride" is
+  refused where the source answers "cobalt(II) chloride hexahydrate" (gate).
+- **An ion's name is keyed bare** (`selenide`) with the two-word form in
+  `accept` (`selenide ion`): the grader drops "the" and does not drop "ion",
+  so keyed "selenide ion" it marks the bare name wrong.
+
+### `formula`
+
+`textin` with `answerForm="formula"` ("Formulas and equations") — never a
+plain `textin`, which reads `CO` as `Co` (lint)
+
+### `equation`
+
+`textin` with `answerForm="equation"` ("Formulas and equations")
+
+### `configuration`
+
+`textin` with `answerForm="configuration"` ("Electron configurations and
+orderings"), the stem closing "Type each subshell followed by its number of
+electrons, with a space between subshells." (lint)
+
+- Where an answer prints several in turn ("Co has 27 protons, 27 electrons,
+  and 33 neutrons: 1s²…3d⁷. I has …"), one configuration per atom or ion,
+  each stem saying whose before the typing sentence — "Enter the electron
+  configuration of cobalt-60." — and the counts beside them as the
+  `particle-counts` row says, "Enter the number of neutrons in an atom of
+  iodine-131." (gate: each item is held to the element its closing names).
+
+### `atom-and-ion-configurations`
+
+One configuration `textin` each, keyed as printed, the stem closing "Enter
+the electron configuration of the atom." / "Enter the electron configuration
+of the ion." before the typing sentence — for two ions of two elements
+"Enter the electron configuration of the potassium ion."
+
+- The gate holds each item to its own configuration, by the element its
+  closing names, then by "atom" or "ion" — a label with a charge is the
+  ion's; two unlabelled configurations are the atom's, then the ion's, in
+  the stem's order — and refuses a closing that names neither.
+
+### `core-configuration`
+
+A configuration `textin` keyed `[Ar]`: the core alone in brackets is a key
+(lint and gate). Unbracketed, "Ar" is argon's symbol and no configuration.
+
+### `ordering`
+
+`textin` with `answerForm="ordering"`, the stem closing "Type the symbols in
+the order you rank them, separated by <." (lint)
+
+### `comma-ordering`
+
+The `ordering` row: keyed with ` < `, first to last as printed
+(`H < C < N < O < F`); the gate refuses the reverse or any other order.
+
+### `tied-ordering`
+
+The `ordering` row, keyed as the source prints it, with the other full order
+in `accept` (`accept="P < H < S < O < F"` beside `H < P < S < O < F`):
+graded exactly as the key; the gate still holds `answer` to the source's
+order ("Electron configurations and orderings")
+
+### `quantum-numbers`
+
+`textin` with `answerForm="quantum-numbers"` keyed with the source's set in
+the page's print, `4 0 0 +1/2` ("Sets of quantum numbers"), the stem closing
+"Type the four values in the order n, l, mₗ, mₛ, separated by spaces."
+(lint)
+
+- One item per label, each closing first with the label it asks — "Enter the
+  set for the orbital of type (x) shown in the figure above." — which the
+  gate holds to that label's set. Any mₗ and either spin of the key's n and
+  l is graded right. The sets of SEVERAL electrons at once (6.3's selenium)
+  stay a `selfcheck` ("Selfchecks").
+
+### `subshell`
+
+A plain `textin` keyed `2p` — no form.
+
+- The grader folds the letter's capital, a space between the number and the
+  letter, and the noun after it (`2 p`, `2P`, `the 2p subshell`,
+  `2p orbitals` right; `2s`, `3p` wrong); a bare `p` is told "Give the shell
+  number with the letter."
+
+### `hybridization`
+
+A plain `textin` keyed with the label in print, Unicode superscripts — `sp`,
+`sp²`, `sp³`, `sp³d`, `sp³d²` — no `accept`, no `answerForm`, the stem
+closing LAST, word for word, "Type any superscript as an ordinary number."
+(lint `HYBRID_CLOSING`; "Graded items", "Hybridization labels")
+
+- Where the part must say whose, that sentence comes before the closing:
+  "Enter the hybridization of sulfur." The key is one WHOLE label the answer
+  prints (`sp³` is no reading of "sp³d hybridized"); where the answer prints
+  two labels, the one in the clause whose own words the closing names
+  ("Enter the hybrid orbitals used by the terminal carbon atom." → "The
+  terminal carbon atom uses sp³ hybrid orbitals, while the central carbon
+  atom is sp hybridized."). A label keyed under a closing that asks a shape,
+  or a shape under one that asks a hybridization, is refused (gate).
+
+### `bond-order`
+
+A `fillin` keyed as a decimal (`0`, `0.5`, `1`, `1.5`, `2`, `2.5`, `3`) with
+`answerForm="decimal-or-fraction"`, no significant figures (a bond order is
+exact)
+
+- The field takes one number written plainly (`0.5`, `.5`, `1/2`, `0.50`
+  right against `0.5`; `5/2` and `2 1/2` against `2.5`). The stem closes
+  "Enter the bond order of H₂⁺." where it names several species — a lone
+  formula in a stem is Unicode ("Notation"; `$\ce{…}$` is for a reaction):
+  "…to have the strongest bond: H₂, H₂⁺, H₂⁻. Enter the bond order of H₂⁺."
+  — and "Enter the bond order." where it names one. The key is the number
+  after "bond order" of the species the closing names, never a subscript
+  ("H₂ bond order = 1" keys 1, not 2; gate).
+
+### `strongest-bond`
+
+The bond-order fill-ins in the group's order, then ONE `multiplechoice`
+whose options are the group's members in its order, written in print (`O₂`,
+`O₂²⁺`, `O₂²⁻`)
+
+### `one-sentence-several-parts`
+
+One `multiplechoice` per part, as the `closed-set` row: a part whose own
+segment is only a joining word ("and") is read with the next part's ("are σ
+bonds"), and an option printed in the plural ("σ bonds" for `$\sigma$ bond`)
+names it.
+
+- A bare σ or π in a `multiplechoice` or `fillin` question, option, or hint
+  is `$\sigma$`, `$\pi$` (lint; "Notation", "σ and π").
+
+### `values-by-atom`
+
+One plain `textin` per atom, closing "Enter the geometry about the S
+atoms."; the gate holds each item to its atom's segment. What the segment
+adds after the name ("with two lone pairs") is no part of the key (`bent`)
+
+### `yes-or-no`
+
+The `choice-with-reason` row: a `multiplechoice`
+(`yes`, `no`), then a `selfcheck` with the stem as printed and the source's
+answer whole. A question whose answer prints no yes or no ("Can a molecule
+with an odd number of electrons ever be diamagnetic? Explain why or why
+not.") is a `selfcheck` alone.
+
+### `count-per-label`
+
+One `whole-number` `fillin` per label, each stem closing with the label it
+asks: "Enter the number for the orbital of type (x)." — the gate refuses an
+item whose closing names none.
+
+### `count-beside-labels`
+
+A `whole-number` `fillin` keyed with the count (4, 5, 15), never the 3 of
+"3d" or the 5 of "5A" (gate)
+
+### `lettered-choice`
+
+ONE `multiplechoice` whose options are the parts, in order, keyed with the
+part the answer calls THE answer ("is the best answer", "is correct") — one
+of a closed set.
+
+### `lone-letter`
+
+ONE `multiplechoice` whose options are the parts, in order — one of a closed
+set (a lone letter under "the most", "the least", "the largest" …). "Only
+(b)", a list of letters, or a lone letter under no such lead-in stays the
+`names-parts` row.
+
+### `list-members`
+
+One `multiplechoice` (`yes`, `no`) per member, in the stem's order, as the
+`names-parts` row: "Is the following atom or ion isoelectronic with Br⁺?
+Se²⁺" — the member after the question mark; yes for the members the answer
+lists, no for the rest.
+
+- Where the answer lists EVERY member, it is an ordering written with
+  commas; where it names ONE (6.5's Cl, O, Ba), it is one `multiplechoice`
+  whose options are the stem's list in its order.
+
+### `formulas-with-or`
+
+One formula `textin` keyed with the first, the others in `accept`
+(`accept="He"`) — each is the module's own answer.
+
+### `formula-and-quantity`
+
+The element: a `multiplechoice` over the stem's list where the stem prints
+one (a `multiplechoice` takes no closing sentence), otherwise a formula
+`textin` (`O`, "Enter the element’s symbol."); then a plain `textin` for the
+quantity's NAME as the module spells it out beside the symbol ("first
+ionization energy (IE₁)"), the symbol in `accept` (`accept="IE1"`): "Enter
+the name of the energy."
+
+### `ions-by-charge`
+
+One formula `textin` per ion, each closing "Enter the symbol of the ion with
+a +1 charge." — the gate holds each to the ion with the charge its closing
+names.
+
+### `several-at-once`
+
+One item per piece, each stem saying which ("Enter the molecular formula."):
+the classification as a `multiplechoice` first, then a formula `textin` per
+ion or per formula.
+
+- **When only some parts have the further pieces** ("(a) covalent; (b)
+  ionic, Ba²⁺, O²⁻" — the source keys nothing more for a covalent part),
+  each part's further items go in a `followup` directly after its
+  `multiplechoice`: in the open they stand under the ionic parts alone and
+  answer the classification by being there (gate: `verify:source-keys`,
+  `conditionalUnwrapped`).
+
+### `particle-counts`
+
+One `whole-number` `fillin` per number, each stem closing with a sentence
+that names the one it asks for in the answer's own word ("Enter the number
+of neutrons." — the source gate refuses a swapped pair), and a name or
+formula `textin` for the element where the key prints one.
+
+- A count the stem itself prints (the protons of an atom given by its atomic
+  number) is right by the definition the item tests: it stands ("Numeric
+  keys").
+
+### `nuclide`
+
+ONE formula `textin`, keyed in print with every number the source prints
+(the gate refuses `²³Na` where the source prints ²³₁₁Na)
+
+- A key that prints both numbers asks for both: `^23_11Na` is right, and so
+  is `_11^23Na` (`₁₁²³Na`), the two being stacked in print; `23Na` is the
+  right nuclide short of its atomic number (form feedback); a wrong atomic
+  number is wrong. A key with the mass number alone leaves the atomic number
+  free, but never wrong. A key whose atomic number is not its element's is a
+  lint error.
+- The stem ends "Type the mass number, then the atomic number after an
+  underscore, before the symbol: ^14_6C." (or, for a mass number alone,
+  "Type the mass number before the symbol, as in 14C.") — with another
+  nuclide where carbon-14 is the answer. Never a fill-in for a number the
+  stem itself gives.
+
+### `sorted-list`
+
+One `multiplechoice` per member, the lead-in restated for one ("…predict
+whether the following chloride is ionic or covalent: KCl."), the options the
+stem's categories in its order.
+
+### `sorted-by-sentences`
+
+The `sorted-list` row: one `multiplechoice` per member, the question ending
+with the member after a colon ("Would the following atom be expected to form
+a negative ion or a positive ion in binary ionic compounds: P?"), the
+options the stem's categories; then one `selfcheck` with the stem and answer
+whole, last.
+
+### `sortbins`
+
+One `sortbins` per classification the stem asks, in the stem's order (2.5:
+metal or nonmetal, then the further classification)
+
+- The bins are the stem's categories in its order, written as the stem
+  writes them; the labels the parts in source order; the question the
+  lead-in VERBATIM — addressed to the parts together, its colon a period —
+  then one sentence that says which sort ("Sort the elements into metals and
+  nonmetals."; "Sort the elements by the further classification."). Every
+  label is a part and every part a label, each in the one bin its part's
+  answer names (gates: `verify:source-keys`, `verify:source-coverage`). The
+  footer calls them "sort-into-bins items".
+- Fewer than ten parts, or parts some of which carry further items in a
+  `followup` (2.6's ionic or covalent compounds), stay one `multiplechoice`
+  per part.
+- The component takes 2–4 bins and 4–12 items, none grouped by bin and no
+  bin more than two-thirds of them (gate); an exercise it refuses is
+  reported.
+
+### `sorted-by-letter`
+
+The `sortbins` row (ten or more parts) or one `multiplechoice` per part: each
+part's answer is the category its letter stands under.
+
+### `names-parts`
+
+One `multiplechoice` per part with the options `yes` and `no`, the lead-in
+turned into a question about one part ("Will the following increase the
+percent of ammonia…? Addition of HCl"; "Does the following nucleus lie
+within the band of stability shown in the figure above? ²¹¹Pb"). Never one
+item whose options are the parts: "only" is part of the answer, and five of
+eight cannot be one choice.
+
+### `parts-by-formula`
+
+The `names-parts` row, one `multiplechoice` (`yes`, `no`) per part ("Does the
+following molecule or ion have a dipole moment? ClF₅"): yes for the parts
+listed by the answer's sentence that the question repeats.
+
+- A `selfcheck` with the answer whole comes last, its question the lead-in
+  ALONE: listing the parts binds it to one part (gate:
+  `conditionalUnwrapped`).
+
+### `role`
+
+ONE `multiplechoice` per reaction whose options are the reaction's
+reactants, the stem closing with the one role it asks in the answer's own
+words ("Which reactant is the oxidizing agent?"). One item, not one per
+role: with two reactants the second role is the first one's remainder. Not a
+formula `textin`: the stem prints both candidates.
+
+- **Where the source prints a role's answer as an ion inside a reactant**
+  ("P³⁻ is oxidized, O₂ is reduced" for K₃P + O₂), the item asks the role
+  whose answer the source prints as a reactant's own formula ("Which
+  reactant is reduced?"), so the key is the source's word.
+
+### `marked-atoms`
+
+One `textin` per distinct value, the atom named in WORDS by a closing
+sentence ("Enter the molecular structure around the carbon atom of the CH₃
+group.", "…around each of the other two carbon atoms.", "…around the central
+carbon atom."), no self-check after them: a field cannot show a mark, and
+words need none.
+
+- In the BODY, where a set holds three items at most, an answer of more
+  values than that stays a `selfcheck` (7.6’s alanine: ten values).
+
+### `charge`
+
+`fillin` with `answerForm="whole-number charge"`, keyed as a signed number
+(`4`, `-3`), `answerDisplay` as the book prints a charge (`$4+$`, `$3-$`),
+the stem closing word for word "Enter the charge with its number first and
+then its sign, as 1+ or 1−." (lint `CHARGE_CLOSING`)
+
+- The token and the closing each require the other, and the sign-first
+  closing ("…as a signed number, the sign first, …") is refused under it
+  (lint `CHARGE_CLOSING`). The field takes `4+`, `3-`, `3−` as right; `+4`
+  is `form`, told it is an oxidation number's writing; a bare `4` is `form`,
+  told to add the sign after the number; the other sign in either order is
+  incorrect, told the size is right ("Measured quantities"). The example
+  pair is no key of the page. Where the stem prints several ions, its
+  "anion" or "cation" says which the item asks (7.1: "P³⁻" keys `-3`). An
+  oxidation state and a formal charge are not charges of ions and stay sign
+  first (the `oxidation-state` and `formal-charge` rows).
+
+### `oxidation-state`
+
+One `fillin` `whole-number` per element, keyed as a signed number (`5`,
+`-2`), `answerDisplay` as the source prints it, the stem closing word for
+word "Enter the oxidation state of P as a signed number, the sign first, as
++2 or −1." — the element's SYMBOL, one the stem prints (a lone formula in a
+stem is Unicode, "Notation"), and an example pair that is no key of the page
+(lint `OXIDATION_STATE_CLOSING`; "oxidation number" is the same closing)
+
+### `formal-charge`
+
+The `oxidation-state` row: one `fillin` `whole-number` per element, keyed as a
+signed number, `answerDisplay` as the source prints it, the stem closing
+word for word "Enter the formal charge of Cl as a signed number, the sign
+first, as +2 or −2." — the element's SYMBOL, one the stem prints in a
+formula or names ("the carbon monoxide molecule"; lint
+`FORMAL_CHARGE_CLOSING`)
+
+- A figure the answer adds after the numbers is required by no gate; a
+  `selfcheck` that shows it carries the numbers whole, after the fill-ins.
+
+### `oxidation-states-and-formal-charges`
+
+The `oxidation-state` and `formal-charge` rows, one `fillin` per whole
+number asked, each closing with its own row's sentence: the gate holds each
+item to its own list, so O's −1 under its oxidation state is refused, and so
+is a symbol its list gives no whole number for (S −1⅓)
+
+- **The example pair of a signed closing is the author's to choose** — one
+  positive number and one negative, "as +3 or −3." — **and neither is a key
+  of a whole-number fill-in on the page** (lint, every signed closing: the
+  formal-charge default "+2 or −2" beside an oxidation state keyed −2 prints
+  that key). On 8.2's matches exercise both closings take "+3 or −3": no
+  number its answer prints.
+
+### `several-equations`
+
+One equation `textin` per equation, in the source's order, each stem closing
+with the sentence that says which: "Enter the complete ionic equation.",
+"Enter the net ionic equation.", "Enter the equation for the reaction of
+magnesium." Two of them may share one key (4.1: a reaction with no spectator
+ion); both stand, and the footer does NOT say so — it would hand over the
+second key.
+
+### `reaction-type`
+
+A `multiplechoice` whose options are the types the section's own objective
+names, in its order, then a `selfcheck` with the source's answer whole; the
+footer says where the options come from.
+
+### `name-or-level-per-part`
+
+One `multiplechoice` per part, the SAME options on every part: the
+exercise's OWN answer set, written as that exercise's key writes it — so two
+exercises may spell one force two ways (10.1, 11.1, 11.2) — the forces in
+the order the book introduces them (dispersion, dipole-dipole, hydrogen
+bonding, ion-dipole); the footer says where the options come from.
+
+- Where each part's answer carries a reason in parentheses, ALL the choices
+  come first and then one `selfcheck` per part in part order, each with its
+  part's stem and hint word for word and its part's source answer whole —
+  the form of 4.2's type-of-reaction exercise; a self-check directly under
+  its own choice prints the next part's key where two parts share one
+  (lint), and one self-check for the whole answer must rename the parts.
+
+### `open-equation`
+
+`selfcheck`, the source's equation the model answer: an equation `textin`
+takes one answer.
+
+### `amounts-per-part`
+
+One `fillin` per amount the part ASKS for — an intermediate amount the
+answer also prints is not asked — each stem closing "Enter the number of
+moles of Cl₂." or "Enter the mass of Cl₂ in grams.", the substance named by
+the FORMULA the answer prints (the gate holds each item to its number by
+that formula)
+
+### `several-quantities`
+
+One `fillin` per quantity, each stem saying which.
+
+### `sentence-with-symbols`
+
+A formula `textin` per symbol, each stem closing with a sentence that says
+whose ("Enter the symbol of the ion that carbon forms."), then ONE
+`selfcheck` with the source's stem and its answer whole — last, so its
+reveal does not hand over the keys. The gate reads a formula the answer
+introduces with a colon.
+
+### `explanation`
+
+`selfcheck` with the source solution as the model answer and a rubric.
+
+### `rate-chain`
+
+ONE `multiplechoice` of four whole chains, each option one math span in the
+source's term order (`\frac`, a concentration `\Delta[\ce{…}]`), the key the
+source's chain — a chain cannot be typed in a field, and a graded choice is
+preferred to a self-check.
+
+- The three distractors are always the same three confusions — the
+  coefficients used as multipliers instead of reciprocals, the reactants'
+  minus signs left out (every term positive), no coefficients with the signs
+  right. Never the key with every sign exchanged: that chain is the key
+  times −1 and is true wherever no "rate =" leads it (the gate refuses it).
+- The stem keeps the source's "Write the equation …" and closes "Which
+  equation relates them?" ("Which equations relate them?" where the source's
+  stem says "equations"). The footer says the item has "the source's chain
+  and three author-written chains" and never names the three confusions,
+  which would pick out the key. The gate holds the key to the source's chain
+  term for term, and a distractor keyed fails whatever is disclosed (gate:
+  `verify-source-keys`).
+
+### `graph-reading`
+
+A `fillin` with `answerForm="reading:<division>"` ("Graph readings"), the
+figure named in the stem, the stem closing "Enter the volume you read from
+the graph, in milliliters.", and the source's answer as the `answerDisplay`
+(`$\text{about }17\text{–}18\ \text{mL}$`)
+
+- Where one part of the same question is calculated (9.2's syringe: "(c)
+  17.7 mL"), that part is a measured `fillin` placed FIRST, so the readings'
+  answers do not give it. A value that needs a construction drawn by hand —
+  a tangent's slope, a rate "estimated from a graph" of data the learner
+  plots — stays a `selfcheck`: two careful drawings differ by more than any
+  scale's reading.
+
+### `quantities-in-one-sentence`
+
+One `fillin` per quantity, each repeating the source's stem whole and
+closing with the one it asks for ("Enter the pressure in kilopascals.")
+
+### `drawing`
+
+`selfcheck` with the figure in the model answer ("Figures")
+
+### `labelled-drawing`
+
+The `drawing` row: the label is no word of the answer, and the model answer
+need not print it.
+
+### `drawing-and-words`
+
+The `drawing` row, the source's words carried whole beside the figure ("Eight
+electrons:", the figure, then the SOURCE's sentence about it)
+
+- An added describing sentence is written only where the drawing holds
+  something the source's words do not describe (8.1's N₂ answer: the words
+  speak of orbitals, the drawing is a Lewis structure); where the source's
+  words already say what the drawing shows, nothing is added. A part
+  answered in words only ("no electrons Be²⁺") is a `selfcheck` whose model
+  answer is those words ("No electrons: Be²⁺.").
+
+### `drawings-and-choice`
+
+(a)'s drawing `selfcheck`, then ONE `multiplechoice` over the parts
+("…Indicate which has the strongest carbon-oxygen bond: CO₂ or CO?"), then
+(b)'s drawing `selfcheck` carrying the source's sentence whole. Not a
+separate last sentence `selfcheck`: under the choice's question it binds to
+(a) and lacks (a)'s drawing.
+
+### `geometry`
+
+One plain `textin` keyed with the source's word, closing with the stem's own
+noun: "Enter the molecular geometry.", "Enter the shape.", "Enter the
+geometry about the P atoms."
+
+- An angle or a count of lone pairs printed after the name is no part of the
+  key (`bent`), and the grader takes either typed after the name — "bent
+  (109°)", "bent, with two lone pairs", "bent with 2 lone pairs" — while a
+  different name stays wrong.
+- **Where a drawing `selfcheck` closes each part of an exercise whose parts
+  key the same words** (8.2's printed 15: "Each S has a bent (109°)
+  geometry, sp³", then "Bent (120°), sp²"), the fields of every part come
+  first and the drawings after them, in part order: a part's reveal directly
+  above the next part's field prints its key (lint, the "directly above"
+  leak).
+
+**A geometry name's `accept` members are the forms the module prints, and
+the shape's other form**: a key that is the adjective takes the solid's noun
+and a key that is the noun takes the adjective — `tetrahedron` beside
+`tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
+`trigonal bipyramid`, `square pyramid` beside theirs — and `seesaw` takes
+its open form, `see saw` (lint: the pair is required on every page and every
+check). A second name the module prints for the shape is a member too
+(`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`);
+where the source's answer prints the noun, the noun is the key. The grader
+already folds the hyphen (`see-saw`), capitals, and an angle typed after the
+name ("bent (109°)"), and those are never members.
+
+### `two-geometries`
+
+Two plain `textin`s, the geometry first (lint), closing "Enter the
+electron-pair geometry." and "Enter the molecular structure."; the gate
+holds each to its own value.
+
+What may follow a name, and its `accept` members: the `geometry` row.
+
+### `bold-marked-part`
+
+One `selfcheck` whose model answer is the source's answer with its bold and
+nothing added; the rubric clauses are its own runs ("**C**H₃CCH
+tetrahedral")
+
 ## Graded items
 
 **Keyed only: a graded item needs a source key.** The graded pool is the
@@ -2039,12 +2490,12 @@ Rules for the key and the stem:
   `tools/lint/lints-leaks.mjs`): "Type any superscript as an ordinary
   number." — LAST. A part that must say whose puts that sentence first:
   "Enter the hybridization of sulfur. Type any superscript as an ordinary
-  number." The closing uses the stem's own noun, as the geometry row does:
+  number." The closing uses the stem's own noun, as the `geometry` row does:
   under 8.3's "Identify the hybrid orbitals used by the carbon atoms",
   "Enter the hybrid orbitals used by the terminal carbon atom."
 - **The key is what the source prints** (`verify:source-keys`): one whole
   label of the answer, held to the clause the closing names where the
-  answer prints two ("Exercises", the hybridization row).
+  answer prints two (the `hybridization` row).
 - **A label is upright Unicode everywhere** — running text, a `selfcheck`
   answer, a `textin` question — as "Notation" writes an orbital label
   ("Orbital, subshell, and hybridization labels"; the lint reads running
@@ -2208,8 +2659,7 @@ A value the question asks the learner to read off a graph is graded in a
   an erratum and a disclosed deviation — never a wider interval or a moved
   key (the upper graph's "about 17–18 mL": 17 is outside 17.4–19.4).
 - **A value COMPUTED from a reading takes the same token, with the
-  division carried into the answer's unit** (in use, and open: "What is
-  still open"), and its key is the curve as
+  division carried into the answer's unit**, and its key is the curve as
   drawn worked through the item's arithmetic: 11.3's Check Your Learning
   reads oxygen's solubility off an axis marked every 1.0 × 10⁻³ mol/L and
   multiplies by 0.17 atm and oxygen's molar mass, so one division is
@@ -2233,9 +2683,8 @@ Against the key `17.7` under `reading:5`:
 ## Figures
 
 **Nothing is redrawn: every image ships as the source's raster through
-`mediafigure`**, under `docs/subjects/life-sciences.md` "Media: vendored
-figures" — its vendoring, its alt and `longdesc` policy, and its rule that
-every claim comes off the artwork.
+`mediafigure`**, under `chemistry-inherited.md` "Figures" — the alt and
+`longdesc` policy, and the rule that every claim comes off the artwork.
 
 **A configuration in a figure description holds its element's electrons**
 (lint): each one a description attaches to an element — "96 Cm 7s²5f⁹",
@@ -2491,5 +2940,6 @@ was decided:
 - No gate evaluates the numbers of a display chain (9.4's √15.872 = 4).
 - `verify:replay` passes a stem number typed back with fewer figures (40
   for the stem's 40.0) as a coincidence.
-- The reading token on a value COMPUTED from a graph reading (11.3's
-  oxygen, `reading:5.4`) is in use and awaits a ruling ("Graph readings").
+- A bare Greek letter other than σ and π in an option or a `textin` key
+  (chapter 21's α, β, γ) is spelled out by `chemistry-inherited.md`; no
+  Chemistry ruling yet.

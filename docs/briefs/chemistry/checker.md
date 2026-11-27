@@ -18,18 +18,20 @@ may read `$SP/keys-N.M.txt` only AFTER forming your own answer to an item.
 
 Read first: `$SP/run-facts.md` (a page that follows a parent decision is not
 defective for it), then `docs/subjects/chemistry.md` — from the top through
-"Notation", "Figures", and under "Graded items" the form sections the run
-facts list for this section ("Reading list") plus the one for any form the
-page declares that the list does not name — and, in `docs/subjects/life-sciences.md`,
-"The section page, in order", "Notation", "Media: vendored figures", "Leaks
-across the page", and "Defect classes the checkers find".
+"Notation", "Figures", and what the run facts list for this section
+("Reading list"): the rows under "Shape rows" (`node
+tools/source/chemistry-shapes.mjs <chapter> --rows <N.M>` prints them) and
+the form sections under "Graded items", plus the row and the form of any
+shape the page builds that the list does not name — then `docs/subjects/chemistry-inherited.md`, whole (what this
+book takes from the other playbooks), and in `docs/subjects/life-sciences.md`
+only "Defect classes the checkers find".
 
 ## 1. Enumerate
 
 Every `fillin`, `multiplechoice`, `textin`, `selfcheck`, `sortbins` on the
 page, body and Practice, in order, with question, key, form, and hint — a
 `sortbins`' key is its label→bin map, and each label is one lettered part
-(playbook "Exercises" table, the sortbins row: ten or more short parts
+(playbook "Shape rows", the `sortbins` row: ten or more short parts
 sorted into the stem's own categories; fewer stay one `multiplechoice`
 per part). Then enumerate
 the module's `<exercise>`s and worked `<example>`s from the raw CNXML and
@@ -211,7 +213,7 @@ stem shows it.
   key the grader does not fold (playbook "Exercises", "An `accept` member
   is one of two things"). A name
   the module prints as out of date ("was known as", "previously called")
-  is not one (playbook "Exercises", the name row), and its absence from
+  is not one (the playbook's `name` row), and its absence from
   `accept` is not a finding: the lint refuses it there, and the grader
   answers a classical -ous/-ic name of the keyed compound "That is an older
   name. Give the systematic name." without marking it wrong. Any other

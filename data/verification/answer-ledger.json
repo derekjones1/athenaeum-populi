@@ -106633,6 +106633,14 @@
     "result": "agrees"
    }
   },
+  "d11449b451502d74": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp14106448; computed 5.67 − 6.90 × 1.85 = −7.095 -> −7.1 with the table's K_f 6.90, the source's 8.1 corrected against Kaye and Laby (erratum 3563); source prints −9.3 (correction)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d11a0ee8976817bc": {
    "verdict": "ok"
   },
@@ -113488,14 +113496,6 @@
   "df41560cb52b3ce9": {
    "verdict": "ok",
    "note": "source exercise fs-idm178556768: answer opens Yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "df439cdd42037d2b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp14106448; computed -9.315 at Kf 8.1 two figures -> -9 (decision 3); source prints -9.3 (correction)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

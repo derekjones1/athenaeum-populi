@@ -8813,6 +8813,226 @@ chapter is given below.
 **§4 step 8 (Commit)**
 - "(Derek, October 24, 2026)"
 
+## Shape rows on demand, the page of inherited rules, and two rulings (November 26, 2026)
+
+The four items the consolidation left "Open for Derek", from commit
+`448d64d7`, at his word: "Let's apply your recommended fixes."
+
+### 1. The one raise approved in advance
+
+Every budget was set at the words in use, so a new answer form (a pH needs
+`decimal-places:<n>` in chapter 14) could not land without a cut or a raise.
+The rule is now in `docs/briefs/consolidate.md`, close-out step 3: **a new
+form section Derek approves raises its playbook's budget by its words, and
+no reader's.** A test holds the second half
+(`chemistry-shapes.test.mjs`): every form section under "Graded items", and
+"Shape rows", must be in the `except` list of both Chemistry readers in
+`data/corpus-budget.json`. So a form section added to the playbook is
+forced into the tool's `FORM_SECTIONS` (the older test), then out of both
+readers (this one), and what is left over budget is the document, by that
+section's own words. The tool's two over-budget messages say so.
+
+Not extended to shape rows: a new row is still Derek's to approve, and its
+words still have to fit the playbook's budget. See "For Derek".
+
+### 2. The shape table read on demand
+
+The table of "Exercises" was 7,120 words that every author and checker read
+whole. It is now two things:
+
+- **The table of shapes** in "Exercises": 70 rows, a row name and the shape
+  ("`sortbins` | one of the stem's own categories for each of TEN OR MORE
+  short lettered parts …"). Every author reads it whole.
+- **"Shape rows"**, a new `##` section before "Graded items": one `###`
+  per row, headed by its name, holding what was the table's second column
+  and the bullets that followed the table. Read on demand.
+
+The move was made by a script (`restructure.mjs`, in the session's
+scratchpad), not by hand: each cell and each bullet went to its row
+verbatim, and a word-for-word comparison of the file before and after
+showed nothing lost but the bullets' openings ("The name row:", "The row
+"an answer by role":"), which the headings replace. Cut and not moved:
+
+- "The rules below are grouped — stems, numeric keys, added items, hints,
+  selfchecks, source defects, the footer — and each is stated once."
+- "Where a row carries more rules than its cell holds, they follow the
+  table as bullets opening with the row's name."
+- "The `accept` members are in "A geometry name's `accept` members" below."
+  (the paragraph now stands in the `geometry` row itself)
+
+Changed in the move:
+
+- **A row cites another row by name**, in backticks: "the `ordering` row",
+  never "the row above" or "the two rows after it" (thirteen cells and
+  four bullets rewritten; a test refuses the positional form under "Shape
+  rows"). Row names keep the words the bullets already used (`name`,
+  `nuclide`, `sortbins`, `charge`, `rate-chain`, `graph-reading`), with one
+  exception: "the counts row" is `particle-counts`, since `count` is the
+  row for "how many significant figures".
+- "A geometry name's `accept` members" moved from the end of "Exercises"
+  into the `geometry` row; `two-geometries` points at it.
+- "Two rows of the table name their distractors" now names them:
+  `compound-unit` and `rate-chain`.
+
+`tools/source/chemistry-shapes.mjs` names the rows:
+
+- `shapeOf` returns `rows` with every shape, and `rowsFor` adds what the
+  stem and the unit show (the quantity asked: a charge, a formal charge, an
+  oxidation state, a bond order, a geometry, a name, a unit; a part the
+  answer names instead of answering; a number inside a sentence; a drawing
+  beside words; ten or more short parts, for `sortbins`).
+- The reading list prints, for each section, the form sections, the rows
+  (each with every row it cites), and the words the two come to. A form is
+  now also listed when a row the section reads names it, so a number keyed
+  inside a sentence brings "Measured quantities".
+- `--rows <N.M>` prints a section's rows whole, each under its shape and
+  the keyed units that call for it. This is what an author reads.
+- `--list` shows each unit's rows.
+
+Measured on the 59 finished sections (chapters 1 to 12.2): of 175 form
+signatures on the pages (an `answerForm`, a `sortbins`, a closing sentence
+that belongs to one row), the reading list names the row for 168. The seven
+it misses are five pages whose only multiple choice is an added item, 1.6's
+`scientific-notation` fill-ins, and 11.3's computed reading, which was a
+ruling. The rows a section reads come to a median of 243 words and at most
+1,281, against the 4,769 words of rows and bullets every author read
+before. For chapters 12 to 17 the whole on-demand reading, forms and rows,
+averages about 2,700 words a section.
+
+Five tests, each broken once and seen to fail: the table and the rows are
+one list in one order; every row a document cites exists (the playbook, the
+briefs, the recipe, the Knowledge Check playbook, the re-review README);
+every row the tool can name exists; a row brings the rows it cites; the
+readers leave the on-demand sections out.
+
+### 3. What Chemistry inherits, on one page
+
+An author also read parts of three other playbooks, counted at 13,300
+words: life-sciences "The section page, in order", "Notation", "Media:
+vendored figures", and four parts of "Exercises"; the core's §0 rules 4–5,
+six paragraphs of §3, the Practice block, and §5; and, for a numeric key,
+the math playbook's answer shapes. `docs/subjects/chemistry-inherited.md`
+(2,416 words) states what a Chemistry author or checker can act on from
+those parts, once, and the author brief, the checker brief, the playbook's
+introduction, and the run recipe point at it. The checker still reads
+life-sciences "Defect classes the checkers find".
+
+Made as `consolidate.md` says: one Author-kind agent wrote the page and a
+ledger of 272 rows, one per old rule (87 kept, 112 already in the Chemistry
+playbook or the author brief, 38 held by a gate and given one line, 33 that
+cannot arise on a Chemistry page, 2 split); a second, which had not seen
+the first one's reasoning, read old against new.
+
+The second reader opened about 45 of the 95 "already in Chemistry" rows at
+the place each cites, judged all 31 "cannot arise" rows, and checked all of
+the page's gate tags against the source text and five against the lint's
+code. Nine findings on the page and three in paragraphs the old reading
+list never named, all applied before the page went in:
+
+- **A gate the page claimed and nothing holds**: "(lint)" on the
+  self-closing `textin`. The lint reads a closing tag only; the page now
+  says nothing catches `/>}}`.
+- **A rule that pointed in a circle**: "every claim comes off the artwork".
+  The ledger said the playbook's "Figures" held it, the playbook's
+  "Figures" now points at the page, and the page did not state it. It does
+  now.
+- **Three inherited wordings that contradicted the playbook**: a Source
+  note "inside a `selfcheck`'s model answer" (Chemistry: after the block);
+  a count asked as "a `multiplechoice` of counts" (invented distractors);
+  "put the recall item first" (Chemistry's group order is keyed items
+  first, with one named exception).
+- **Two rules wrongly judged not Chemistry's or already there**: the
+  old-value grep of the Knowledge Check and sibling pages after a
+  correction, and a bare Greek letter other than σ and π in an option or a
+  `textin` key. The second is carried as inherited (spelled out) and listed
+  in the playbook's "What is still open": chapter 21 meets α, β, and γ.
+- **Lost**: parallel options on an added multiple choice; two conditions of
+  the directly-above rule (a form the grader folds; a `###` heading does
+  not break the pair).
+- **From the paragraphs outside the old reading**: a `followup` never paces
+  a page; a keyed exercise goes under the objective it tests; and the
+  `sortbins` component's own limits (2–4 bins, 4–12 items, none grouped by
+  bin, no bin over two-thirds), which sit beside the playbook's "ten or
+  more parts, in source order" — now one line in the `sortbins` row, with
+  "an exercise it refuses is reported". The author's list of shortcode
+  comments to read gains `sortbins.html` and `followup.html`.
+
+Three places where the inherited text and the Chemistry playbook
+disagreed, each settled for Chemistry and so left off the page: the spaced
+form of a closed compound as an `accept` member (Chemistry lists `oxy acid`
+beside `oxyacid`); a single letter after a number (under `sig-figs` it is
+`unit`, not a variable); ΔH and partial pressures (math here, not Unicode).
+
+Two tests: each section's "Originals:" line names a section the original
+playbook still has, and the author's reading list names the page and none
+of the three playbooks; the page is in the "rules, not their history" test.
+
+### 4. The two items carried from Sections 11.3–11.5
+
+**The reading token on a value computed from a graph reading: confirmed**
+(Derek, November 26). "Graph readings" keeps the rule as it was in use, a
+`reading:<division>` with the division carried into the answer's unit, and
+the two "open" marks are out of the playbook. No page changed.
+
+**Nitrobenzene's K_f: corrected to 6.90 °C/*m*** (Derek, November 26), by
+`docs/re-review/README.md`. A claim reader opened the references: Kaye and
+Laby 6.90, Lange's 6.852, two uncited tables 7.00, and R T_f² M / Δ_fus H
+from the NIST WebBook's data 6.6 to 7.4; 8.1 appears only in teaching
+tables, and the live OpenStax page still prints it. The parent opened Kaye
+and Laby's table itself before citing it. On 11.4:
+
+- the table prints 6.90, with a Source note directly after it that links
+  Kaye and Laby;
+- the nitrobenzene Check Your Learning keys −7.1 (`sig-figs:2
+  last-digit:1`) where it keyed −9, with the note "worked with this book’s
+  value of $K_\text{f}$ for nitrobenzene";
+- the footer clause is rewritten.
+
+Erratum 3563 (the constant); erratum 3505 (the source's extra figure on the
+same answer) stays, its local handling rewritten. The `DISCLOSED_DEVIATIONS`
+entry carries 3563, and the decisions file has an entry for the table
+beside the item's. One record re-hashed; a fresh blind solve agreed (−7.1,
+"my own count is two"). No floor moved.
+
+### Words
+
+| | Before | After |
+|---|---|---|
+| `docs/subjects/chemistry.md` | 31,603 | 31,697 |
+| `docs/subjects/chemistry-inherited.md` | — | 2,416 |
+| `docs/briefs/chemistry/author.md` | 4,624 | 4,556 |
+| `docs/briefs/chemistry/checker.md` | 3,716 | 3,730 |
+| `docs/briefs/chemistry/run.md` | 7,329 | 7,355 |
+| `docs/briefs/consolidate.md` | 985 | 999 |
+| What an author is counted as reading | 40,029 | 24,292 |
+| What a checker is counted as reading | 30,148 | 24,321 |
+
+The readers' budgets were tightened to those numbers (24,300 and
+24,400). Lessons: five became tests or tool behaviour (the items above),
+one a rule (the approved raise), none history only.
+
+### For Derek
+
+1. **Should a new shape row raise the playbook's budget as a new form
+   section now does?** Rows are read on demand too, and the book has added
+   about six a chapter. As written, an approved row must still fit the
+   budget, so each one forces a cut elsewhere in the playbook. Recommended:
+   yes, the same rule for a row, by its own words. It is one clause in
+   `consolidate.md` step 3.
+2. **The reading list is a first reading.** It missed 7 of 175 forms on the
+   finished pages, all added items or rulings; authors read the table of
+   shapes whole to catch the rest. If a run shows an author missing a row,
+   the fix is a signal in `rowsFor`, with a test.
+
+### Close-out
+
+`npm test` green with every bundle fetched; no floor moved (19,137 ledger
+records before and after). On the built site, `verify:typed --variants` on
+11.4: 45 items, 0 not graded correct. The rest of `npm run ci`, run against that
+build: `verify:replay` and `check:build` green, 199 browser tests passed.
+Agents: one Opus claim reader (75k tokens), one Opus rewriter (199k), one
+Opus loss-checker (221k), one Fable solver (80k).
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under

@@ -4,7 +4,7 @@ You are one of the authors writing the cumulative Knowledge Check for Chapters _
 
 ## Read first, in this order — and only this
 1. `docs/knowledge-check-playbook-chemistry.md` — **"Content rules"** (all of it) and **"Source and answer audit"**. "Placement" and "Verify" are the parent's.
-2. `docs/subjects/chemistry.md` — in "Exercises": the table of components, **"Stems"**, **"Numeric keys"**, **"Added items"**, **"Selfchecks"**; then **"Notation"** and **"Graded items"** (the formula and equation forms, and "Measured quantities"). Not "Hints": a check has none.
+2. `docs/subjects/chemistry.md` — in "Exercises": the table of shapes (under "Shape rows", the row of each shape your items take), **"Stems"**, **"Numeric keys"**, **"Added items"**, **"Selfchecks"**; then **"Notation"** and **"Graded items"** (the formula and equation forms, and "Measured quantities"). Not "Hints": a check has none.
 3. `docs/knowledge-check-playbook-life-sciences.md` — in "Content rules", from the bullet **"A stem stands alone"** to **"No item may print another item's key on the same check"**. These bind every item you WRITE (a recall item, a selfcheck). Its quota, its "Exactly three items", and its "Author-written from the module" bullets are that shelf's, not yours.
 4. `$SP/kc/run-facts.md` — the parent's facts for this block: your sections' objectives, the worked examples ruled NOT usable and why, the block's rows of the source-print register and the examples whose section page recomputed them from the table, the errata and Source notes that touch your modules.
 5. `$SP/kc/examples.txt` — every worked example of the block: title, CNXML id, question, the end of its Solution.

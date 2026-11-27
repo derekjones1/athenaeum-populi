@@ -29,7 +29,12 @@
  *                                                   (rounded up to the next hundred); never raises one
  *   node tools/build/corpus-budget.mjs --json       the same numbers as JSON
  *
- * A budget is raised by hand, by Derek's decision, never by this tool.
+  * A budget is raised by hand, by Derek's decision, never by this tool. One
+ * raise stands approved (docs/briefs/consolidate.md, close-out step 3): a new
+ * form section he approves raises its playbook's budget by the words it lands
+ * with, and no reader's — it is read on demand, so it joins each reader's
+ * `except` list
+ * (tools/source/chemistry-shapes.test.mjs holds the lists to the playbook).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -153,7 +158,7 @@ export function measure(budget, {
     const limit = documents[file];
     documentRows.push({ file, words, limit });
     if (words > limit) {
-      problems.push(`${file} is ${words} words, ${words - limit} over its budget of ${limit}: consolidate it (docs/briefs/consolidate.md) before committing`);
+      problems.push(`${file} is ${words} words, ${words - limit} over its budget of ${limit}: consolidate it (docs/briefs/consolidate.md) before committing — only a new form section Derek approved raises a budget, by its own words`);
     }
   }
   for (const file of Object.keys(documents)) {
@@ -184,7 +189,7 @@ export function measure(budget, {
     }
     readerRows.push({ name, words, limit: reader.words, parts });
     if (words > reader.words) {
-      problems.push(`reader "${name}" reads ${words} words, ${words - reader.words} over its budget of ${reader.words}: an agent of this kind reads all of it before it writes — consolidate (docs/briefs/consolidate.md)`);
+      problems.push(`reader "${name}" reads ${words} words, ${words - reader.words} over its budget of ${reader.words}: an agent of this kind reads all of it before it writes — consolidate (docs/briefs/consolidate.md); a section read on demand belongs in the entry's "except", never a raise`);
     }
   }
   return { documentRows, readerRows, problems };

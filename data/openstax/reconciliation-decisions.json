@@ -10481,7 +10481,18 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3505,
-      "rationale": "The Check Your Learning answer prints \"−9.3 °C\" for a 1.85 m solution in nitrobenzene; the module's table gives K_f = 8.1 °C/m, two figures, so the depression is 15 °C to the ones place and 5.67 °C − 15 °C = −9 °C, as the example above it rounds its own (5.5 − 1.7 = 3.8). The fill-in keys −9 (sig-figs:1 last-digit:0), with a visible Source note after the item, a footer clause, a DISCLOSED_DEVIATIONS entry, and this entry. Ruled by Derek, November 25, 2026 (run facts, decision 3)."
+      "rationale": "The Check Your Learning answer prints \"−9.3 °C\" for a 1.85 m solution in nitrobenzene. That is one figure more than the source's own constant gives (8.1 × 1.85 = 15, and 5.67 − 15 = −9: this erratum), and the constant itself is a source defect (erratum 3563): the page's table prints 6.90 °C/m, so the fill-in keys 5.67 − 6.90 × 1.85 = −7.1 (sig-figs:2 last-digit:1), with the visible Source note \"worked with this book's value of K_f for nitrobenzene\", a footer clause, a DISCLOSED_DEVIATIONS entry (erratum 3563), and this entry. First keyed −9, ruled by Derek, November 25, 2026 (run facts, decision 3); re-keyed when he ruled the constant corrected, November 26, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68783",
+      "sourceElementIds": [
+        "fs-idm37127680"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3563,
+      "rationale": "The table of boiling point elevation and freezing point depression constants prints K_f = 8.1 °C/m for nitrobenzene. Kaye and Laby, Tables of Physical and Chemical Constants, section 3.10.4, prints 6.90 K kg/mol; Lange's Handbook 6.852; other tables 7.00; and R T_f² M / Δ_fus H with the NIST WebBook's 278.9 K and 10.8 to 12.1 kJ/mol gives 6.6 to 7.4. No handbook opened prints 8.1, and the row's other three values agree with the references. The page prints 6.90 with a visible Source note directly after the table linking Kaye and Laby, and a footer clause; the one key the constant decides, the nitrobenzene Check Your Learning, moves from −9 to −7.1. References opened by a claim reader and Kaye and Laby by the orchestrator; ruled by Derek, November 26, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md",

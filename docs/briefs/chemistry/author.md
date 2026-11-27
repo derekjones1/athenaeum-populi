@@ -31,31 +31,24 @@ to confirm the bytes landed (several agents write to this tree at once).
 
 1. `$SP/run-facts.md`.
 2. `docs/subjects/chemistry.md` — from the top through "Notation", and
-   "Figures": the rules you write to. Under "Graded items" read its
-   opening lines and **only the form sections the run facts list for your
-   section** ("Reading list"), each one whole; a form the list does not
-   name grades a shape your module does not key. Meet such a shape after
-   all, and you read its form then and say so in your report. Not
-   "Appendices", "Knowledge checks", or "What is still open".
-3. `docs/subjects/life-sciences.md` — only "The section page, in order",
-   "Notation", "Media: vendored figures", and, under "Exercises", the parts
-   on `textin` text recall, `selfcheck` model answers and rubrics, "Each
-   thing once", and "Leaks across the page". Grep `^## \|^\*\*` for the line
-   numbers and read those ranges. This book inherits them.
-4. `docs/authoring-playbook.md` — §0 rules 4–5 only; in §3 the Fill-in,
-   Multiple choice (text mode), Callouts, Text recall, Self-check, and Media
-   figure paragraphs and "The section-final `## Practice` block" up to
-   "Knowledge Checks"; and §5.
-5. **Only if your module has a numeric keyed answer:**
-   `docs/subjects/math.md` — "Fill-in answer shapes" up to the token table,
-   the `scientific-notation`, `decimal`, `sig-figs:<n>`, and
-   `last-digit:<k>` rows of that table, and under "Standing notes from the
-   closures" the "Money and units on a bare-number key" note.
-6. The shortcode contracts: only the leading `{{- /* … */ -}}` comment of
+   "Figures": the rules you write to. Two parts are read on demand, **only
+   what the run facts list for your section** ("Reading list"): the rows
+   under "Shape rows", which `node tools/source/chemistry-shapes.mjs
+   <chapter> --rows <N.M>` prints whole, and under "Graded items" its
+   opening lines and the form sections listed, each one whole. The list is
+   a first reading of the answers' shapes: where a keyed answer fits
+   another shape of the table in "Exercises", read that row and the form it
+   names then, and say so in your report. Not "Appendices", "Knowledge
+   checks", or "What is still open".
+3. `docs/subjects/chemistry-inherited.md`, whole: what this book takes
+   from the core, life-sciences, and math playbooks, stated once. You do
+   not open those playbooks.
+4. The shortcode contracts: only the leading `{{- /* … */ -}}` comment of
    `layouts/shortcodes/fillin.html`, `multiplechoice.html`, `textin.html`,
-   `selfcheck.html`, `mediafigure.html`; `verify-section` rejects an unknown
+   `selfcheck.html`, `mediafigure.html`, and `sortbins.html` or
+   `followup.html` where you use one; `verify-section` rejects an unknown
    param.
-7. The exemplars named in the run facts, for shape only: the chapter 1
+5. The exemplars named in the run facts, for shape only: the chapter 1
    pages it names, and — where your module keys the shape — the chapter 2
    ITEMS it names, found by their stems. Of a chapter 2 page read only the
    named item and the few lines around it (its figure, its `followup`).
@@ -163,7 +156,7 @@ goes wrong.
 ## 4. The exercises — what bites
 
 - **The form follows the keyed answer's shape** — the table in playbook
-  "Exercises". Do not grade what the source does not key; do not turn an
+  "Exercises" and the shape's row under "Shape rows". Do not grade what the source does not key; do not turn an
   explanation into a multiple choice with invented options.
 - **The stem is the source's, verbatim.** What you add comes after it;
   the closing sentence prints no number: "Enter the volume in liters." A
@@ -253,7 +246,7 @@ goes wrong.
 - **Sort into bins** (`sortbins`) where an exercise sorts TEN OR MORE short
   lettered parts into the stem's own categories: one per classification,
   bins the stem's categories, labels the parts, the lead-in verbatim
-  (playbook "Exercises" table, the sortbins row; 2.5). Fewer than ten, or
+  (playbook "Shape rows", the `sortbins` row; 2.5). Fewer than ten, or
   parts that need a `followup`, stay one `multiplechoice` per part.
 - **A group of more than about twenty items is read for seams** and
   divided by `#### ` labels where its run changes kind, the items left in
@@ -297,7 +290,7 @@ goes wrong.
   too. Never key a filler on a working word of the page's own stems
   (`group`, `period` on the page whose source stems say "the following
   group"): before adding one, ask whether a keyed exercise placed under
-  another objective serves this one at least as well. The leak rules are life-sciences "Leaks across the page":
+  another objective serves this one at least as well. The leak rules are `chemistry-inherited.md` "Leaks and each thing once":
   nothing directly above a `textin` prints its key; a hint says where to
   look and never states the key or the fact that decides the item.
 - **Hints**: the tool — the equation by its name, the table, the rule or
@@ -384,7 +377,7 @@ goes wrong.
   know from elsewhere (playbook "Exercises", "An `accept` member is one of
   two things").
 - **A unit as the answer**: a one-word or counted unit name is a `textin`
-  with the accept crossings the playbook's table lists; a quotient or
+  with the accept crossings the `unit-name` row lists; a quotient or
   product unit, or kelvin against "°K", is a `multiplechoice` (the text
   grader drops `/`, `·`, and `°`; the lint refuses them in a key).
 - **A worked example's stated reasons** are checked against the rule the

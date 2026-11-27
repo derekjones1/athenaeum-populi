@@ -4,7 +4,7 @@ You are the independent checker for **Chapter __CH__: __TITLE__** of the cumulat
 
 ## Read first
 1. `docs/knowledge-check-playbook-chemistry.md` — "Content rules" and "Source and answer audit".
-2. `docs/subjects/chemistry.md` — in "Exercises": the table of components, "Stems", "Numeric keys", "Added items", "Selfchecks"; and "Graded items".
+2. `docs/subjects/chemistry.md` — in "Exercises": the table of shapes (under "Shape rows", the row of each shape the check's items take), "Stems", "Numeric keys", "Added items", "Selfchecks"; and "Graded items".
 3. `docs/knowledge-check-playbook-life-sciences.md` — "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check" (the bar for every WRITTEN item).
 4. `$SP/kc/run-facts.md` — the examples the parent ruled unusable, the block's rows of the source-print register and the examples whose section page recomputed them from the table, the errata and Source notes of your modules.
 

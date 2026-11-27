@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { FORM_SECTIONS, figureRows, formSections, stemData } from './chemistry-shapes.mjs';
+import { FORM_SECTIONS, figureRows, formSections, rowsCited, rowsFor, rowsToRead, shapeIndex, shapeOf, shapeRows, sortsIntoBins, stemData } from './chemistry-shapes.mjs';
 import { sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const unit = (stem, answer) => ({ keyed: true, stem, answer });
@@ -116,5 +116,121 @@ test('every form section the reading list can name is one heading under "Graded 
   // And the other way: a form section added to the playbook is one the tool can name.
   for (const title of forms) {
     assert.ok(FORM_SECTIONS.some(({ heading }) => title.startsWith(heading)), `the playbook's form section "${title}" is in FORM_SECTIONS, or no author is ever told to read it`);
+  }
+});
+
+// The shape rows (docs/briefs/consolidate.md): every author reads the table
+// of shapes in the playbook's "Exercises" whole, and reads a shape's row under
+// "Shape rows" only when the section keys it. So the table and the rows must
+// be one list, every row a tool or a document names must exist, and a row
+// that leans on another must bring it along.
+const PLAYBOOK = readFileSync(new URL('../../docs/subjects/chemistry.md', import.meta.url), 'utf8');
+
+test('the table of shapes in "Exercises" and the rows under "Shape rows" are one list, in one order', () => {
+  const index = [...shapeIndex(PLAYBOOK).keys()];
+  const rows = shapeRows(PLAYBOOK);
+  assert.ok(index.length >= 70, `the table's rows are read (${index.length})`);
+  assert.deepEqual(rows.map((row) => row.key), index, 'each shape of the table has its row under "Shape rows", in the table\'s order, and no row lacks a shape');
+  assert.equal(new Set(index).size, index.length, 'no row name is used twice');
+  for (const row of rows) {
+    assert.match(row.key, /^[a-z][a-z-]*$/, `"${row.key}" is a row name: lower-case words joined by hyphens, in backticks in its heading`);
+    assert.ok(row.shape, `the row \`${row.key}\` has a shape in the table`);
+    assert.ok(row.text.length > 20, `the row \`${row.key}\` says what to build`);
+  }
+});
+
+test('every row a document cites by name is a row of the playbook', () => {
+  const known = new Set(shapeIndex(PLAYBOOK).keys());
+  const documents = ['docs/subjects/chemistry.md', 'docs/briefs/chemistry/author.md', 'docs/briefs/chemistry/checker.md', 'docs/briefs/chemistry/run.md',
+    'docs/briefs/chemistry/run-facts-template.md', 'docs/briefs/chemistry/kc-run.md', 'docs/knowledge-check-playbook-chemistry.md', 'docs/re-review/README.md'];
+  let cited = 0;
+  for (const name of documents) {
+    for (const row of rowsCited(readFileSync(new URL(`../../${name}`, import.meta.url), 'utf8'))) {
+      cited += 1;
+      assert.ok(known.has(row), `${name} cites the \`${row}\` row, which the playbook's table does not have`);
+    }
+  }
+  assert.ok(cited >= 12, `the citations are read (${cited})`);
+  // No row is cited by the position it had in the old table.
+  const rowsText = sectionNamed(PLAYBOOK, 'Shape rows', 'docs/subjects/chemistry.md').text;
+  assert.doesNotMatch(rowsText, /\b(?:the|two) rows? (?:above|below|after it)\b/i, 'a row read on its own cites another row by name, never as "the row above"');
+});
+
+test('every row the tool can name for a keyed unit is a row of the playbook', () => {
+  const known = new Set(shapeIndex(PLAYBOOK).keys());
+  const source = readFileSync(new URL('./chemistry-shapes.mjs', import.meta.url), 'utf8');
+  const named = new Set();
+  for (const [, list] of source.matchAll(/\brows: (.*?)(?:, component:|$)/gm)) for (const [, name] of list.matchAll(/'([a-z][a-z-]*)'/g)) named.add(name);
+  for (const [, list] of source.matchAll(/\badd\(([^)\n]*)\)/g)) for (const [, name] of list.matchAll(/'([a-z][a-z-]*)'/g)) named.add(name);
+  for (const [, name] of source.matchAll(/unitRows\.push\('([a-z-]+)'\)/g)) named.add(name);
+  assert.ok(named.size >= 45, `the tool's row names are read (${named.size})`);
+  for (const name of named) assert.ok(known.has(name), `chemistry-shapes.mjs names the row "${name}", which the playbook's table does not have`);
+});
+
+test('a row brings the rows it cites, in the table\'s order', () => {
+  const keys = (names) => rowsToRead(names, shapeRows(PLAYBOOK)).map((row) => row.key);
+  assert.deepEqual(keys(['comma-ordering']), ['ordering', 'comma-ordering']);
+  assert.deepEqual(keys(['yes-or-no']), ['choice-with-reason', 'yes-or-no']);
+  assert.deepEqual(keys(['oxidation-states-and-formal-charges']), ['oxidation-state', 'formal-charge', 'oxidation-states-and-formal-charges']);
+  assert.deepEqual(keys(['two-geometries']), ['geometry', 'two-geometries']);
+  assert.deepEqual(keys(['number', 'explanation']), ['number', 'explanation']);
+  assert.deepEqual(keys(['no-such-row']), []);
+});
+
+test('the rows of a keyed unit: what the answer\'s shape gives, and what its stem and its unit add', () => {
+  const rows = (stem, answer, extra = {}) => rowsFor({ keyed: true, stem, answer, ...extra }).sort();
+  assert.deepEqual(rows('What is the density of the liquid?', '0.789 g/mL'), ['number']);
+  assert.deepEqual(rows('How many significant figures are in 0.0450?', '3'), ['count', 'number']);
+  // A number a sentence states is still a numeric key (13.2: "K _c = 4.3").
+  assert.ok(rows('What is the value of the equilibrium constant?', 'K _c = 4.3').includes('number'));
+  // "Only (b)" reaches each part as a yes or a no (keyed-units `namedParts`).
+  assert.deepEqual(rows('Which of the following will increase the percent of ammonia? adding HCl', 'yes — the source answers "Only (b)"', { label: 'b' }), ['names-parts']);
+  assert.deepEqual(rows('Is the solution acidic?', 'Yes, the pH is below 7.'), ['yes-or-no']);
+  assert.ok(rows('What is the formal charge of each atom in HCl?', 'H: 0, Cl: 0').includes('formal-charge'));
+  assert.ok(!rows('What is the formal charge of each atom in HCl?', 'H: 0, Cl: 0').includes('charge'), 'a formal charge is not an ion\'s charge');
+  assert.ok(rows('What is the charge of the ion?', '3+').includes('charge'));
+  assert.ok(rows('Predict the molecular geometry of SF 4 .', 'seesaw').includes('geometry'));
+  assert.ok(rows('What is the hybridization of the selenium atom?', 'The selenium atom is sp ^{3} d hybridized.').includes('hybridization'));
+  assert.ok(rows('Name the compound FeCl 3 .', 'iron(III) chloride').includes('name'));
+  // A mass number before a symbol is a nuclide; a power of ten before a unit is not.
+  assert.ok(rows('Write the symbol.', '^{133} Cs^{+}').includes('nuclide'));
+  assert.ok(!rows('What is the rate constant?', '1.0 × 10^{3} L mol^{−1} s^{−1}').includes('nuclide'));
+  assert.ok(rows('Use the graph to estimate the volume at 11.0 psi.', 'About 17–18 mL').includes('graph-reading'));
+  assert.ok(rows('Draw the Lewis structure.', 'eight electrons:', { answerMedia: ['CNX_Chem_07_03_Answer'] }).includes('drawing-and-words'));
+  // The shape alone still decides where it can.
+  assert.deepEqual(shapeOf('Rb < Li < N < F').rows, ['ordering']);
+  assert.deepEqual(shapeOf('').rows, ['drawing']);
+});
+
+test('ten or more short lettered parts are a sort into bins; fewer, or parts answered with numbers, are not', () => {
+  const part = (answer, index) => ({ label: String.fromCharCode(97 + index), answer });
+  assert.equal(sortsIntoBins(Array.from({ length: 10 }, (_, index) => part('metal, representative element', index))), true);
+  assert.equal(sortsIntoBins(Array.from({ length: 9 }, (_, index) => part('metal', index))), false);
+  assert.equal(sortsIntoBins(Array.from({ length: 10 }, (_, index) => part(`${index} protons`, index))), false);
+});
+
+test('a row the section reads brings the form section it names', () => {
+  const rows = rowsToRead(['number'], shapeRows(PLAYBOOK));
+  assert.deepEqual(formSections({ sentence: 4 }, rows), ['Measured quantities'], 'a number keyed inside a sentence still reads "Measured quantities"');
+  assert.deepEqual(formSections({ sentence: 4 }, rowsToRead(['explanation'], shapeRows(PLAYBOOK))), []);
+});
+
+// The budget (docs/briefs/consolidate.md, close-out step 3): what is read on
+// demand counts against the playbook and never against the author or the
+// checker, so a form section added to the playbook must be left out of both
+// readers — and then the playbook is over budget by that section's own
+// words, which is the one raise Derek has approved in advance.
+test('every form section, and "Shape rows", is left out of what the Chemistry author and checker are counted as reading', () => {
+  const budget = JSON.parse(readFileSync(new URL('../../data/corpus-budget.json', import.meta.url), 'utf8'));
+  const graded = sectionNamed(PLAYBOOK, 'Graded items', 'docs/subjects/chemistry.md');
+  const forms = sections(graded.text).filter((section) => section.level === 3).map((section) => section.title);
+  assert.ok(forms.length >= 6, `the form sections are read (${forms.length})`);
+  for (const reader of ['Chemistry section author', 'Chemistry section checker']) {
+    const entry = budget.readers[reader].reads.find((read) => read.file === 'docs/subjects/chemistry.md');
+    assert.ok(entry?.except, `${reader} reads the playbook less the sections it names`);
+    assert.ok(entry.except.includes('Shape rows'), `${reader}: "Shape rows" is read on demand — list it in "except"`);
+    for (const title of forms) {
+      assert.ok(entry.except.some((name) => title.startsWith(name)), `${reader}: the form section "${title}" is read on demand — list it in "except" in data/corpus-budget.json`);
+    }
   }
 });

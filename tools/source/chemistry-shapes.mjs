@@ -10,13 +10,17 @@
 //   node tools/source/chemistry-shapes.mjs <chapter>            the table and the flags
 //   node tools/source/chemistry-shapes.mjs <chapter> --list     every keyed unit, one line each
 //   node tools/source/chemistry-shapes.mjs <chapter> --figures  and every numeric key's figures and sign
+//   node tools/source/chemistry-shapes.mjs <chapter> --rows <N.M>  one section's rows of the playbook, whole
 //
 // After the table comes each section's READING LIST: the form sections of
-// the playbook's "Graded items" its author opens, decided by the shapes the
-// section keys. An author reads the rest of the playbook whole and these on
-// demand, so a chapter with no electron configuration does not read that
-// form (docs/briefs/consolidate.md; data/corpus-budget.json counts them
-// against the document, not against the author).
+// the playbook's "Graded items" and the rows of its "Shape rows" the
+// section's author opens, decided by the shapes the section keys, with the
+// words they come to. An author reads the rest of the playbook whole and
+// these on demand, so a chapter with no electron configuration reads neither
+// that form nor its rows (docs/briefs/consolidate.md; data/corpus-budget.json
+// counts them against the document, not against the author). `--rows` prints
+// a section's rows as the playbook has them, each under its shape and with
+// every row it cites: what the author of that section reads.
 //
 // After the flags come NOTES: the units whose STRUCTURE the page must shape
 // for the source gates — a part that is only an image, an answer that is
@@ -34,8 +38,10 @@ import { keyedUnits, listMembers, printedNumerals, sequentialParts } from '../li
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 import { letteredSets, numberWords, numbersOnly } from '../verify/verify-source-keys.mjs';
+import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const PLAYBOOK = 'docs/subjects/chemistry.md';
 const bundle = path.join(root, 'sources/openstax/osbooks-chemistry-bundle');
 
 /** The chapters of the collection, each a title and its module ids (the first is the introduction). */
@@ -57,13 +63,15 @@ const ASKS_EQUATION = /\bequations?\b|\bwrite\b/i;
 const NUMBER = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?)?/;
 
 /**
- * `{ shape, component, flag? }` for one keyed answer segment.
+ * `{ shape, rows, component, flag? }` for one keyed answer segment: `rows`
+ * names the rows of the playbook's "Shape rows" the shape alone points to
+ * (`rowsFor` adds what the stem and the unit show).
  * Shapes: number, formula, equation, equation+, configuration, ordering,
  * quantum-numbers, subshell, words, sentence, drawing.
  */
 export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
-  if (!text) return { shape: 'drawing', component: 'selfcheck with the figure as the model answer' };
+  if (!text) return { shape: 'drawing', rows: ['drawing'], component: 'selfcheck with the figure as the model answer' };
   // Chapter 6's shapes (docs/subjects/chemistry.md "Exercises").
   //   An electron configuration, alone or after a colon in each element's
   //   sentence ("Co has 27 protons, …: 1s²…3d⁷. I has …: …").
@@ -72,37 +80,38 @@ export function shapeOf(answer, stem = '') {
       // The source prints it spaced, so only a subshell's existence and capacity are read.
       const found = chemKeyProblem(text, 'configuration');
       const problem = found && !/not written in print/.test(found) ? found : null;
-      return { shape: 'configuration', component: 'textin answerForm="configuration"', ...(problem ? { flag: problem } : {}) };
+      return { shape: 'configuration', rows: ['configuration'], component: 'textin answerForm="configuration"', ...(problem ? { flag: problem } : {}) };
     }
     // …or one per atom and ion, labelled or not ("…3p¹; Al³⁺: 1s²2s²2p⁶";
     // "K⁺: [Ar], Mg²⁺: [Ne]", 7.1 — an ion's bare noble-gas core is one).
     const configurations = text.split(/[:;,]\s*|\.\s+(?=[A-Z])/).map((piece) => piece.trim()).filter((piece) => chemCanon(piece, 'configuration'));
     if (configurations.length) {
       const counts = /\d+\s+(?:protons|neutrons|electrons)\b/.test(text);
-      return { shape: 'configuration', component: `one textin answerForm="configuration" per configuration (${configurations.length})${counts ? ', and one whole-number fillin per count' : ''}, each closing with the atom or ion it asks` };
+      const core = configurations.some((piece) => /^\[(?:He|Ne|Ar|Kr|Xe|Rn)\]$/.test(piece));
+      return { shape: 'configuration', rows: ['configuration', 'atom-and-ion-configurations', ...(core ? ['core-configuration'] : []), ...(counts ? ['particle-counts'] : [])], component: `one textin answerForm="configuration" per configuration (${configurations.length})${counts ? ', and one whole-number fillin per count' : ''}, each closing with the atom or ion it asks` };
     }
   }
   //   An ordering: "Rb < Li < N < F".
-  if (/</.test(text) && chemCanon(text, 'ordering')) return { shape: 'ordering', component: 'textin answerForm="ordering"' };
+  if (/</.test(text) && chemCanon(text, 'ordering')) return { shape: 'ordering', rows: ['ordering'], component: 'textin answerForm="ordering"' };
   //   A set of quantum numbers, alone or one per label ("x. 4 0 0 ½, y. 2 1
   //   0 ½, z. 3 2 0 ½", 6.3 — the MathML ½ reads "( 1 )/( 2 )"): a graded
   //   set per orbital. The sets of SEVERAL electrons at once, a table with
   //   its header ("n l m _l s 4 0 0 + ½ 4 0 0 − ½ …", 6.3's selenium), is a
   //   self-check in the sample-answer form.
-  if (chemCanon(text, 'quantum-numbers')) return { shape: 'quantum-numbers', component: 'textin answerForm="quantum-numbers"' };
+  if (chemCanon(text, 'quantum-numbers')) return { shape: 'quantum-numbers', rows: ['quantum-numbers'], component: 'textin answerForm="quantum-numbers"' };
   const sets = letteredSets(text);
   if (sets.length >= 2) {
-    return { shape: 'quantum-numbers', component: `one textin answerForm="quantum-numbers" per label (${sets.map((entry) => `(${entry.label})`).join(', ')}), each closing with the label it asks` };
+    return { shape: 'quantum-numbers', rows: ['quantum-numbers'], component: `one textin answerForm="quantum-numbers" per label (${sets.map((entry) => `(${entry.label})`).join(', ')}), each closing with the label it asks` };
   }
   if (/^n\s+l\s+m\s*_?\s*l\s+(?:m\s*_?\s*)?s\b/.test(text)) {
-    return { shape: 'quantum-numbers', component: 'selfcheck in the sample-answer form: the sets of several electrons, one answer of many' };
+    return { shape: 'quantum-numbers', rows: ['quantum-numbers'], component: 'selfcheck in the sample-answer form: the sets of several electrons, one answer of many' };
   }
   //   A subshell: "2 p", "4 d".
-  if (/^[1-7]\s?[spdf]$/.test(text)) return { shape: 'subshell', component: `textin keyed ${text.replace(/\s/g, '')}` };
+  if (/^[1-7]\s?[spdf]$/.test(text)) return { shape: 'subshell', rows: ['subshell'], component: `textin keyed ${text.replace(/\s/g, '')}` };
   //   One count per label: "x. 2, y. 2, z. 2".
   const labelled = text.split(/,\s*/);
   if (labelled.length >= 2 && labelled.every((piece) => /^[a-z]\.\s+[−–-]?\d+$/.test(piece))) {
-    return { shape: 'number', component: `one whole-number fillin per label (${labelled.map((piece) => `(${piece[0]})`).join(', ')}), each closing with the label it asks` };
+    return { shape: 'number', rows: ['count-per-label'], component: `one whole-number fillin per label (${labelled.map((piece) => `(${piece[0]})`).join(', ')}), each closing with the label it asks` };
   }
   //   A count said in words or beside labels that are no numbers: "n = 4",
   //   "The five degenerate 3d orbitals", "15 (5A)".
@@ -110,7 +119,7 @@ export function shapeOf(answer, stem = '') {
   const spelled = numberWords(counted);
   if ((counted.trim() !== text && /^\d+$/.test(counted.trim())) || (spelled.length === 1 && !/\d/.test(counted) && counted.split(' ').length <= 6)) {
     const key = /^\d+$/.test(counted.trim()) ? Number(counted.trim()) : spelled[0];
-    return { shape: 'number', component: `whole-number fillin keyed ${key}`, key };
+    return { shape: 'number', rows: ['count', 'count-beside-labels'], component: `whole-number fillin keyed ${key}`, key };
   }
   //   Two or more measured quantities, each labelled or not ("ν = 4.568 ×
   //   10¹⁴ s⁻¹; λ = 656.3 nm; …"; "Red: 660 nm; 4.54 × 10¹⁴ Hz; …"), and a
@@ -119,13 +128,14 @@ export function shapeOf(answer, stem = '') {
   if (quantities && (quantities.numbers >= 2 || (quantities.numbers === 1 && quantities.judgments))) {
     return {
       shape: 'number',
+      rows: ['number', ...(quantities.numbers >= 2 ? ['two-units', 'several-quantities', 'quantities-in-one-sentence'] : []), ...(quantities.judgments ? ['judgment-with-number'] : [])],
       quantities: quantities.numbers,
       component: `${quantities.numbers >= 2 ? `one fillin per quantity (${quantities.numbers}), each closing with the quantity it asks` : 'fillin'}${quantities.judgments ? ', then a multiplechoice (yes or no) for the judgment' : ''}`,
     };
   }
   // "SeF₆:" is the label of a drawing that follows it, and "Yes" is not yttrium and einsteinium.
-  if (/:$/.test(text) && text.split(' ').length <= 8) return { shape: 'drawing', component: 'selfcheck with the figure as the model answer (the text is the drawing\'s label)' };
-  if (/^(?:yes|no)\b/i.test(text) && text.split(' ').length <= 8) return { shape: 'words', component: 'multiplechoice (yes or no), then a selfcheck for any reason' };
+  if (/:$/.test(text) && text.split(' ').length <= 8) return { shape: 'drawing', rows: ['labelled-drawing'], component: 'selfcheck with the figure as the model answer (the text is the drawing\'s label)' };
+  if (/^(?:yes|no)\b/i.test(text) && text.split(' ').length <= 8) return { shape: 'words', rows: ['yes-or-no'], component: 'multiplechoice (yes or no), then a selfcheck for any reason' };
   const words = text.split(' ').length;
   // A thermochemical equation: an equation and its ΔH ("For the reaction
   // H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ", 5.3). Its `=` is not an
@@ -135,26 +145,26 @@ export function shapeOf(answer, stem = '') {
   const thermo = THERMOCHEMICAL.exec(text);
   if (thermo && chemCanon(thermo[1], 'equation')) {
     const key = thermo[2].replace(/[−–]/g, '-').replace(/,(?=\d{3})/g, '');
-    if (!ASKS_EQUATION.test(stem)) return { shape: 'number', component: `fillin keyed ${key} (the ΔH: the stem asks a number, not the equation)`, key };
-    return { shape: 'equation+', component: `textin answerForm="equation" for the equation, and a fillin keyed ${key} for its ΔH`, flag: 'a thermochemical equation and its ΔH under a stem that asks the equation: two items, an equation text-in and a ΔH fill-in' };
+    if (!ASKS_EQUATION.test(stem)) return { shape: 'number', rows: ['thermochemical', 'number'], component: `fillin keyed ${key} (the ΔH: the stem asks a number, not the equation)`, key };
+    return { shape: 'equation+', rows: ['thermochemical', 'equation', 'number'], component: `textin answerForm="equation" for the equation, and a fillin keyed ${key} for its ΔH`, flag: 'a thermochemical equation and its ΔH under a stem that asks the equation: two items, an equation text-in and a ΔH fill-in' };
   }
   if (ARROW.test(text)) {
     const arrows = (text.match(/⟶|→|⇌/g) || []).length;
     if (arrows === 1 && chemCanon(text, 'equation')) {
       const problem = chemKeyProblem(text, 'equation', '', { written: false });
-      return { shape: 'equation', component: 'textin answerForm="equation"', ...(problem ? { flag: problem } : {}) };
+      return { shape: 'equation', rows: ['equation'], component: 'textin answerForm="equation"', ...(problem ? { flag: problem } : {}) };
     }
     // One readable equation among other things: an equation and a mass, two equations.
     const pieces = text.split(/[,;]/).map((piece) => piece.trim()).filter((piece) => ARROW.test(piece));
     const readable = pieces.filter((piece) => chemCanon(piece, 'equation'));
     if (readable.length) {
       const problems = readable.map((piece) => chemKeyProblem(piece, 'equation', '', { written: false })).filter(Boolean);
-      return { shape: 'equation+', component: 'one item per piece (textin answerForm="equation" for each equation)', ...(problems.length ? { flag: problems[0] } : {}) };
+      return { shape: 'equation+', rows: ['several-equations', 'several-at-once', 'equation'], component: 'one item per piece (textin answerForm="equation" for each equation)', ...(problems.length ? { flag: problems[0] } : {}) };
     }
-    return { shape: 'equation+', component: 'selfcheck, or split by hand', flag: 'the equation does not read (a condition over the arrow, a nuclide, a structural formula, or a source typo)' };
+    return { shape: 'equation+', rows: ['open-equation', 'equation'], component: 'selfcheck, or split by hand', flag: 'the equation does not read (a condition over the arrow, a nuclide, a structural formula, or a source typo)' };
   }
   if (NUMBER.test(text) && /^(?:\s|$)/.test(text.replace(NUMBER, '')) && text.replace(NUMBER, '').trim().split(' ').length <= 4) {
-    return { shape: 'number', component: 'fillin' };
+    return { shape: 'number', rows: ['number'], component: 'fillin' };
   }
   // A lettered answer under an unlettered stem ("(a) CH₂O; (b) C₂H₄O") is read piece by piece.
   const pieces = text.split(/[,;]|\s(?:and|or)\s/).map((piece) => piece.replace(/^\s*\([a-z]\)\s*/, '').trim()).filter(Boolean);
@@ -166,31 +176,31 @@ export function shapeOf(answer, stem = '') {
     const members = listMembers(stem).map((member) => chemCanon(member, 'formula')).filter(Boolean);
     if (!unread.length && members.length >= 2 && pieces.every((piece) => members.includes(chemCanon(piece, 'formula')))) {
       // One member is one of the stem's closed set; two or more name members.
-      if (pieces.length === 1) return { shape: 'formula', component: `multiplechoice whose options are the stem's list (${members.length}), in its order` };
+      if (pieces.length === 1) return { shape: 'formula', rows: ['list-members'], component: `multiplechoice whose options are the stem's list (${members.length}), in its order` };
       // Every member, in an order: an ordering printed with commas.
       // The key is written with <, first to last as printed; the source gate reads the comma list so (7.2).
-      if (pieces.length === members.length) return { shape: 'ordering', component: 'textin answerForm="ordering" (the answer lists every member in order, with commas: the key is written with <, first to last as printed)' };
-      return { shape: 'words', component: `one multiplechoice (yes or no) per member the stem lists (${members.length})` };
+      if (pieces.length === members.length) return { shape: 'ordering', rows: ['comma-ordering'], component: 'textin answerForm="ordering" (the answer lists every member in order, with commas: the key is written with <, first to last as printed)' };
+      return { shape: 'words', rows: ['list-members'], component: `one multiplechoice (yes or no) per member the stem lists (${members.length})` };
     }
     if (!unread.length && /\sor\s/.test(text)) {
-      return { shape: 'formula', component: 'one textin answerForm="formula" keyed with the first, the others in accept' };
+      return { shape: 'formula', rows: ['formulas-with-or', 'formula'], component: 'one textin answerForm="formula" keyed with the first, the others in accept' };
     }
     if (!unread.length) {
-      return { shape: 'formula', component: pieces.length === 1 ? 'textin answerForm="formula"' : 'one textin answerForm="formula" per formula, each closing with whose (an element, a charge)' };
+      return { shape: 'formula', rows: pieces.length === 1 ? ['formula'] : ['formula', 'several-at-once', 'ions-by-charge'], component: pieces.length === 1 ? 'textin answerForm="formula"' : 'one textin answerForm="formula" per formula, each closing with whose (an element, a charge)' };
     }
     // A quantity's symbol beside a formula ("O, IE₁", 6.5): the formula item,
     // then the quantity's NAME as a plain textin with the symbol in accept.
     if (unread.every((piece) => /^[A-Z]{1,3}\s*_?\s*\d$/.test(piece)) && unread.length < pieces.length) {
-      return { shape: 'formula', component: 'textin answerForm="formula" for the formula, then a textin for the quantity\'s name, its symbol in accept' };
+      return { shape: 'formula', rows: ['formula-and-quantity', 'formula'], component: 'textin answerForm="formula" for the formula, then a textin for the quantity\'s name, its symbol in accept' };
     }
-    if (/^\[(?:He|Ne|Ar|Kr|Xe|Rn)\]|\d[spdf]\s*\^/.test(text)) return { shape: 'words', component: 'selfcheck (an electron configuration: form open)' };
-    return { shape: 'formula', component: 'textin answerForm="formula"', flag: `${JSON.stringify(unread[0])} does not read as a formula (a nuclide symbol, or a source typo)` };
+    if (/^\[(?:He|Ne|Ar|Kr|Xe|Rn)\]|\d[spdf]\s*\^/.test(text)) return { shape: 'words', rows: ['configuration', 'explanation'], component: 'selfcheck (an electron configuration: form open)' };
+    return { shape: 'formula', rows: ['formula', 'nuclide'], component: 'textin answerForm="formula"', flag: `${JSON.stringify(unread[0])} does not read as a formula (a nuclide symbol, or a source typo)` };
   }
   if (NUMBER.test(text) && text.replace(NUMBER, '').trim().split(' ').length <= 4) {
-    return { shape: 'number', component: 'fillin' };
+    return { shape: 'number', rows: ['number'], component: 'fillin' };
   }
-  if (words <= 8) return { shape: 'words', component: 'textin (a name) or multiplechoice (a set the stem names)' };
-  return { shape: 'sentence', component: 'selfcheck' };
+  if (words <= 8) return { shape: 'words', rows: ['closed-set'], component: 'textin (a name) or multiplechoice (a set the stem names)' };
+  return { shape: 'sentence', rows: ['explanation'], component: 'selfcheck' };
 }
 
 /** `{ numbers, judgments }` when every piece of an answer is a measured quantity or a yes/no, else null. */
@@ -395,23 +405,128 @@ export const FORM_SECTIONS = [
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
-export function formSections(counts) {
+export function formSections(counts, rows = []) {
   const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, hybridization: 0, graph: 0, ...counts };
-  return FORM_SECTIONS.filter((form) => form.when(filled)).map((form) => form.heading);
+  // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
+  return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
 /** An answer that names a hybridization; a unit whose stem names a graph and whose answer prints a number. */
 const HYBRIDIZATION = /hybridi[sz]|\bsp[²³23]?d?[²2]?\b/;
 const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling) diagrams?)\b/i;
 
+/*
+ * The rows of the playbook's "Shape rows" one keyed unit's author opens.
+ * `shapeOf` names the rows the answer's shape points to; this adds what the
+ * stem and the unit show: the quantity the stem asks (a charge, a bond
+ * order, a geometry, a name, a unit), a part the answer names instead of
+ * answering, a number inside a sentence, a drawing beside words. A first
+ * reading, as the shape is, and it errs toward one row too many: every
+ * author also reads the table of shapes in "Exercises" whole and opens the
+ * row of a shape this missed.
+ */
+export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
+  const answer = String(unit.answer ?? '').replace(/\s+/g, ' ').trim();
+  const stem = String(unit.stem ?? '').replace(/\s+/g, ' ');
+  const rows = new Set(read.rows || []);
+  const add = (...names) => names.forEach((name) => rows.add(name));
+  const wordy = read.shape === 'words' || read.shape === 'sentence';
+  // "Only (b)" answers every part with a yes or a no (keyed-units `namedParts`).
+  if (/^(?:yes|no) — the source answers /.test(answer)) { rows.delete('yes-or-no'); add('names-parts'); }
+  if (wordy && keyNumerals(answer, read).length) add('number');
+  if (read.shape === 'number' && /^\d+$/.test(answer)) add('count');
+  if (/^[×x]\s*10\b/.test(answer) || /\bprefix(?:es)?\b/i.test(stem)) add('prefix-factor', 'unit-name');
+  if (/\b(?:exponential|scientific) notation\b/i.test(stem)) add('named-notation');
+  if (/\b\d+\s+(?:protons|neutrons|electrons)\b/i.test(answer)) add('particle-counts');
+  // A mass number before a symbol ("^{133} Cs^{+}"), never a power of ten before a unit ("10^{3} J").
+  if (/(?<![\w\])}])\^\{\d+\}\s*(?:_\{\d+\}\s*)?[A-Z][a-z]?\b/.test(answer)) add('nuclide');
+  const formal = /\bformal charges?\b/i.test(stem);
+  const oxidation = /\boxidation (?:states?|numbers?)\b/i.test(stem);
+  if (formal) add('formal-charge');
+  if (oxidation) add('oxidation-state');
+  if (formal && oxidation) add('oxidation-states-and-formal-charges');
+  if (/\bcharges?\b/i.test(stem.replace(/\bformal charges?\b/gi, ''))) add('charge');
+  if (/\bbond orders?\b/i.test(`${stem} ${answer}`)) add('bond-order');
+  if (/\bstrongest bond\b/i.test(`${stem} ${answer}`)) add('strongest-bond');
+  if (HYBRIDIZATION.test(answer)) add('hybridization');
+  // The stem names a graph, or asks an estimate (its link to the figure is dropped: "Use to estimate …"), or the answer says "about".
+  if (/\d/.test(answer) && (READS_A_GRAPH.test(stem) || /\b(?:estimate|approximate(?:ly)?)\b/i.test(stem) || /^(?:about|approximately|~|≈)\s*[−–-]?\d/i.test(answer))) add('graph-reading');
+  if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
+  if (wordy) {
+    if (/\b(?:geometr(?:y|ies)|molecular structures?|shapes?)\b/i.test(stem)) add('geometry', 'two-geometries');
+    if (/^[A-Z][a-z]? atoms?\b/.test(answer)) add('values-by-atom');
+    if (/\bnames?\b|\bnamed\b/i.test(stem)) add('name');
+    if (/\bunits?\b/i.test(stem)) add('unit-name', 'compound-unit');
+    // "law (states …)", "increased, because …": one of the stem's set, then why.
+    if (/^(?:\S+\s+){0,3}\S+?(?:\s*\(|,\s*(?:because|since|as)\b)/i.test(answer)) add('choice-with-reason');
+    // "Oxidized: Sn²⁺; reduced: H₂O₂; …", "Ionic: KCl, MgCl₂; Covalent: …".
+    if (/^(?:oxidized|reduced|oxidizing agent|reducing agent)\b/i.test(answer)) add('role');
+    else if (!unit.label && /^[A-Za-z][\w\s-]{0,30}:\s*[^;.]+;\s*[A-Za-z][\w\s-]{0,30}:/.test(answer)) add('sorted-list');
+  }
+  if (answer && (unit.answerMedia || []).length) add('drawing-and-words');
+  if (unit.refersStem) add('amounts-per-part');
+  return [...rows];
+}
+
+/** Ten or more short lettered parts, each answered in a few words: the playbook's `sortbins` row. */
+export const sortsIntoBins = (parts) => parts.length >= 10
+  && parts.every((part) => part.label && part.answer && part.answer.split(/\s+/).length <= 6 && !/\d/.test(part.answer));
+
+/**
+ * The rows of the playbook, in the table's order: `[{ key, shape, text,
+ * cites }]` — the name, the shape the table of "Exercises" gives it, the
+ * row's own text under "Shape rows", and the rows that text cites ("the
+ * `ordering` row"). A row the table lacks has a null `shape`; a test holds
+ * the two lists to each other.
+ */
+const ROW_CITE = /`([a-z][a-z-]*)`(?=\s+rows?\b|\s+and\s+`[a-z][a-z-]*`\s+rows\b)/g;
+export const rowsCited = (text) => [...new Set([...String(text).matchAll(ROW_CITE)].map((match) => match[1]))];
+export function shapeIndex(playbook) {
+  const index = new Map();
+  for (const line of sectionNamed(playbook, 'Exercises', PLAYBOOK).text.split('\n')) {
+    const cells = /^\| `([a-z][a-z-]*)` \| (.+) \|$/.exec(line);
+    if (cells) index.set(cells[1], cells[2]);
+  }
+  return index;
+}
+export function shapeRows(playbook = readFileSync(path.join(root, PLAYBOOK), 'utf8')) {
+  const parent = sectionNamed(playbook, 'Shape rows', PLAYBOOK);
+  const index = shapeIndex(playbook);
+  return sections(playbook)
+    .filter((section) => section.level === 3 && section.start > parent.start && section.end <= parent.end)
+    .map((section) => {
+      const key = /^`([a-z][a-z-]*)`$/.exec(section.title)?.[1] ?? section.title;
+      const text = section.text.split('\n').slice(1).join('\n').trim();
+      return { key, shape: index.get(key) ?? null, text, cites: rowsCited(text).filter((cited) => cited !== key) };
+    });
+}
+
+/** The rows to read for a set of names: each, and every row one of them cites, in the table's order. */
+export function rowsToRead(names, rows = shapeRows()) {
+  const byKey = new Map(rows.map((row) => [row.key, row]));
+  const wanted = new Set();
+  const visit = (name) => {
+    if (wanted.has(name) || !byKey.has(name)) return;
+    wanted.add(name);
+    byKey.get(name).cites.forEach(visit);
+  };
+  [...names].forEach(visit);
+  return rows.filter((row) => wanted.has(row.key));
+}
+
 function main(argv) {
   const chapter = Number(argv[0]);
   const all = chapters();
   if (!Number.isInteger(chapter) || !all[chapter - 1]) {
-    console.error('usage: node tools/source/chemistry-shapes.mjs <chapter 1–21> [--list] [--figures]');
+    console.error('usage: node tools/source/chemistry-shapes.mjs <chapter 1–21> [--list] [--figures] [--rows <N.M>]');
     process.exit(2);
   }
   const list = argv.includes('--list');
   const figures = argv.includes('--figures');
+  const rowsOf = argv.includes('--rows') ? argv[argv.indexOf('--rows') + 1] : null;
+  const playbook = readFileSync(path.join(root, PLAYBOOK), 'utf8');
+  const allRows = shapeRows(playbook);
+  const known = new Set(allRows.map((row) => row.key));
+  const bySection = new Map();
   const figureLines = [];
   const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'subshell', 'words', 'sentence', 'drawing'];
   const flags = [];
@@ -424,16 +539,25 @@ function main(argv) {
     if (index === 0 || !existsSync(file)) return;
     const counts = Object.fromEntries([...SHAPES, 'unkeyed', 'hybridization', 'graph'].map((shape) => [shape, 0]));
     const lines = [];
-    for (const unit of keyedUnits(readFileSync(file, 'utf8'))) {
+    const named = new Map();
+    const units = keyedUnits(readFileSync(file, 'utf8'));
+    const groups = Map.groupBy(units.filter((unit) => unit.keyed), (unit) => unit.group);
+    for (const unit of units) {
       if (!unit.keyed) { counts.unkeyed += 1; continue; }
       // One of a closed set (keyed-units `closedSet`): the parts are the options.
-      const read = unit.choices ? { shape: 'words', component: `one multiplechoice whose options are the stem's lettered parts (${unit.choices.length}), keyed (${unit.chosen})` } : shapeOf(unit.answer, unit.stem);
+      const read = unit.choices ? { shape: 'words', rows: ['lettered-choice', 'lone-letter'], component: `one multiplechoice whose options are the stem's lettered parts (${unit.choices.length}), keyed (${unit.chosen})` } : shapeOf(unit.answer, unit.stem);
       counts[read.shape] += 1;
       if (HYBRIDIZATION.test(unit.answer)) counts.hybridization += 1;
       if (/\d/.test(unit.answer) && READS_A_GRAPH.test(unit.stem || '')) counts.graph += 1;
       const answer = unit.answer.replace(/\s+/g, ' ').trim();
       const imageOnly = unit.label && !unit.partText && (unit.media || []).length;
-      lines.push(`  ${unit.id}\t${read.shape}\t${answer.slice(0, 90) || '(an image)'}\t→ ${read.component}${imageOnly ? ' — the part is only an image' : ''}`);
+      const unitRows = rowsFor(unit, read);
+      if (sortsIntoBins(groups.get(unit.group) || [])) unitRows.push('sortbins');
+      for (const name of unitRows) {
+        if (!known.has(name)) throw new Error(`"${name}" is no row of ${PLAYBOOK} "Shape rows"`);
+        named.set(name, [...(named.get(name) || []), unit.id]);
+      }
+      lines.push(`  ${unit.id}\t${read.shape}\t${answer.slice(0, 90) || '(an image)'}\t→ ${read.component}${imageOnly ? ' — the part is only an image' : ''}\t[rows: ${unitRows.join(', ')}]`);
       if (read.flag) flags.push(`${chapter}.${index} ${moduleId} ${unit.id}: ${read.flag}\n    ${answer.slice(0, 160)}`);
       const where = `${chapter}.${index} ${moduleId} ${unit.id}`;
       if (figures) figureLines.push(...figureRows(unit).map((row) => ({ where, ...row })));
@@ -452,14 +576,37 @@ function main(argv) {
     }
     console.log([`${chapter}.${index}`, moduleId, ...SHAPES.map((shape) => counts[shape]), counts.unkeyed].join('\t'));
     if (list) console.log(lines.join('\n'));
-    reading.push(`${chapter}.${index}\t${formSections(counts).join('; ') || 'none'}`);
+    const toRead = rowsToRead(named.keys(), allRows);
+    const forms = formSections(counts, toRead);
+    bySection.set(`${chapter}.${index}`, { moduleId, named, toRead });
+    const onDemand = forms.reduce((sum, heading) => sum + countWords(sectionNamed(playbook, heading, PLAYBOOK).text), 0)
+      + toRead.reduce((sum, row) => sum + countWords(row.text), 0);
+    reading.push(`${chapter}.${index}\tforms: ${forms.join('; ') || 'none'}\n\trows: ${toRead.map((row) => row.key).join(', ') || 'none'}\n\t(${onDemand.toLocaleString('en-US')} words on demand)`);
   });
-  console.log(`\nReading list — the form sections of playbook "Graded items" each section's author opens (a first reading: the parent adds one a ruling calls for):\n${reading.join('\n')}`);
+  if (rowsOf !== null) {
+    const section = bySection.get(rowsOf);
+    if (!section) throw new Error(`--rows takes a section of this chapter (${[...bySection.keys()].join(', ')})`);
+    printRows(rowsOf, section);
+    return;
+  }
+  console.log(`\nReading list — what each section's author opens on demand: the form sections of playbook "Graded items" and the rows of "Shape rows" (a first reading: the parent adds one a ruling calls for; \`--rows <N.M>\` prints a section's rows whole):\n${reading.join('\n')}`);
   console.log(flags.length
     ? `\nFlags — rule on each before the wave (a source defect, or a shape the forms do not read):\n${flags.join('\n')}`
     : '\nNo flags: every keyed formula reads and every keyed equation balances.');
   if (notes.length) console.log(`\nNotes — units the page must shape for the source gates:\n${notes.join('\n')}`);
   if (figures) printFigureRows(figureLines);
+}
+
+/** --rows: a section's rows of the playbook, each under its shape, with the keyed units that call for it. */
+function printRows(sectionNumber, { moduleId, named, toRead }) {
+  const words = toRead.reduce((sum, row) => sum + countWords(row.text), 0);
+  console.log(`Section ${sectionNumber} (${moduleId}): ${toRead.length} rows of ${PLAYBOOK} "Shape rows", ${words.toLocaleString('en-US')} words.`);
+  console.log('A first reading: where a keyed answer fits another shape of the table in "Exercises", read that row too and say so in your report.');
+  for (const row of toRead) {
+    const units = named.get(row.key) || [];
+    const why = units.length ? `${units.length} keyed unit(s): ${units.slice(0, 4).join(', ')}${units.length > 4 ? ', …' : ''}` : 'cited by a row above or below';
+    console.log(`\n=== \`${row.key}\` — the keyed answer is ${row.shape ?? '(no shape in the table)'}\n    [${why}]\n\n${row.text}`);
+  }
 }
 
 /** The --figures section: one row per numeric key, then the tally. */
@@ -474,4 +621,11 @@ function printFigureRows(rows) {
   console.log(`${rows.length} rows; flagged: figures ${count('figures')}, zeros ${count('zeros')}, sign ${count('sign')}; ${rows.filter((row) => row.flags.length).length} rows carry a flag.`);
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main(process.argv.slice(2));
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  try {
+    main(process.argv.slice(2));
+  } catch (error) {
+    console.error(`chemistry-shapes: ${error.message}`);
+    process.exit(2);
+  }
+}

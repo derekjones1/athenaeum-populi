@@ -1,5 +1,5 @@
 {
-  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek.",
+  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek. One raise stands approved: a new form section he approves raises its playbook's budget by the words it lands with, and no reader's.",
   "documents": {
     "AGENTS.md": 5200,
     "CLAUDE.md": 400,
@@ -20,7 +20,7 @@
     "docs/briefs/anatomy-physiology/run-facts-template.md": 700,
     "docs/briefs/anatomy-physiology/run.md": 6600,
     "docs/briefs/anatomy-physiology/solve.md": 500,
-    "docs/briefs/chemistry/author.md": 4700,
+    "docs/briefs/chemistry/author.md": 4600,
     "docs/briefs/chemistry/checker.md": 3800,
     "docs/briefs/chemistry/claim-pass.md": 900,
     "docs/briefs/chemistry/consistency.md": 600,
@@ -51,6 +51,7 @@
     "docs/source/openstax-source-workflow.md": 2900,
     "docs/subjects/anatomy-physiology.md": 6500,
     "docs/subjects/biology.md": 1300,
+    "docs/subjects/chemistry-inherited.md": 2500,
     "docs/subjects/chemistry.md": 31700,
     "docs/subjects/life-sciences.md": 12300,
     "docs/subjects/math.md": 15300,
@@ -68,8 +69,8 @@
   },
   "readers": {
     "Chemistry section author": {
-      "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1). The form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted; the inherited life-sciences and core sections are counted whole, an upper bound where the brief names only parts.",
-      "words": 40100,
+      "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
+      "words": 24300,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -77,6 +78,7 @@
         {
           "file": "docs/subjects/chemistry.md",
           "except": [
+            "Shape rows",
             "Formulas and equations",
             "Electron configurations and orderings",
             "Sets of quantum numbers",
@@ -89,29 +91,13 @@
           ]
         },
         {
-          "file": "docs/subjects/life-sciences.md",
-          "except": [
-            "Source and authority",
-            "Where the files go",
-            "Defect classes the checkers find",
-            "Verification",
-            "Knowledge checks",
-            "Completion audit",
-            "Done checklist"
-          ]
-        },
-        {
-          "file": "docs/authoring-playbook.md",
-          "only": [
-            "3. Exercises and components (shortcodes)",
-            "5. Working rules"
-          ]
+          "file": "docs/subjects/chemistry-inherited.md"
         }
       ]
     },
     "Chemistry section checker": {
-      "note": "docs/briefs/chemistry/checker.md, \"Read first\". Form sections on demand, as for the author.",
-      "words": 30200,
+      "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
+      "words": 24400,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"
@@ -119,6 +105,7 @@
         {
           "file": "docs/subjects/chemistry.md",
           "except": [
+            "Shape rows",
             "Formulas and equations",
             "Electron configurations and orderings",
             "Sets of quantum numbers",
@@ -131,11 +118,11 @@
           ]
         },
         {
+          "file": "docs/subjects/chemistry-inherited.md"
+        },
+        {
           "file": "docs/subjects/life-sciences.md",
           "only": [
-            "The section page, in order",
-            "Notation",
-            "Media: vendored figures",
             "Defect classes the checkers find"
           ]
         }

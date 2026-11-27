@@ -1776,8 +1776,8 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',
     exercise: 'fs-idp14106448#check',
     kind: 'key',
-    erratum: 3505,
-    reason: 'the Check Your Learning answer prints "−9.3 °C" for a 1.85 m solution in nitrobenzene; the module\'s table gives K_f = 8.1 °C/m, two figures, so the depression is 15 °C to the ones place and 5.67 °C − 15 °C = −9 °C, as the example above it rounds its own (5.5 − 1.7 = 3.8); the fill-in keys −9 at one significant figure',
+    erratum: 3563,
+    reason: 'the Check Your Learning answer prints "−9.3 °C" for a 1.85 m solution in nitrobenzene, worked with the K_f = 8.1 °C/m the module\'s table prints; reference tables give 6.85 to 7.00 (Kaye and Laby 6.90), so the page\'s table prints 6.90 and the fill-in keys 5.67 °C − 6.90 × 1.85 °C = −7.1 °C at two significant figures (erratum 3505, the source\'s extra figure, is the same answer\'s other defect)',
   },
   {
     page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',

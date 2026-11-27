@@ -2,9 +2,9 @@
 
 This is the orchestrator's checklist for "author chapter N of Chemistry".
 It is the one document the parent reads; the agents read the briefs beside
-it. Rules live in the playbooks (`docs/authoring-playbook.md`,
-`docs/subjects/chemistry.md`, and the parts of
-`docs/subjects/life-sciences.md` that file inherits); this file says who
+it. Rules live in the playbooks (`docs/subjects/chemistry.md`, and
+`docs/subjects/chemistry-inherited.md` for what it takes from the core,
+life-sciences, and math playbooks); this file says who
 reads what, in what order, and restates no rule. The author and checker
 briefs repeat the hint and leak rules on purpose, so a change to one of
 those rules is made in the playbook AND in both briefs.
@@ -160,8 +160,10 @@ the parent acts on them.
     reuses a value it has rounded" open, and it goes no further than the
     rule;
   - a decision that makes a source-keyed item a `multiplechoice`:
-    "Multiple choice stays open" open. A new row of the "Exercises" table
-    is Derek's to approve.
+    "Multiple choice stays open" open. A new row — its shape in the "Exercises" table
+    and its rules under "Shape rows" — is Derek's to approve, and so is a
+    new form section, whose words raise the playbook's budget
+    (`consolidate.md`, close-out step 3).
 - **A ruling is checked against the house lints and the errata log before
   it is sent** (`\dfrac` is banned; a four-digit number in math is
   grouped). Grep `tools/lint/` for the token, or lint a three-line scratch
@@ -339,8 +341,7 @@ the parent acts on them.
 - **An item that names a marked atom in words is read by the parent
   against the marked symbol**: `verify:source-keys` finds each value of an
   answer that tells atoms apart by marking a symbol inside the formula, and
-  does not hold a value to its atom (playbook "Exercises", the row "an
-  answer that tells atoms of one element apart by MARKING").
+  does not hold a value to its atom (the playbook's `marked-atoms` row).
 
 ### Fixes, hashes, and the ledger
 
@@ -433,7 +434,7 @@ the parent acts on them.
    unkeyed exercises, Check Your Learning, figures, tables, feature boxes)
    and, per module, `keys <moduleId> > $SP/keys-N.M.txt`. Then
    `node tools/source/chemistry-shapes.mjs N > $SP/chN-shapes.txt` (add
-   `--list` for every keyed unit): each section's keyed answers by shape —
+   `--list` for every keyed unit and the rows it calls for): each section's keyed answers by shape —
    number, formula, equation, configuration, ordering, quantum-numbers,
    subshell, words, sentence, drawing — with the
    component the playbook's table gives it, and a FLAG on every keyed
