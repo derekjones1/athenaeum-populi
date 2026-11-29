@@ -203,7 +203,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // grader itself, so the trivially-satisfiable-prompt check grades a printed
 // value exactly the way a learner's submission would be graded.
 import {
-  ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem,
+  ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
   splitTopLevelCommas, stripGroupingCommas,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
@@ -2582,6 +2582,8 @@ export function lintHugo(src, filename = '', options = {}) {
       // measuredKeyProblem()'s, beside the grader they protect.
       const measuredProblem = measuredKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
       if (measuredProblem) err(index, `${where}: ${measuredProblem}`);
+      const stemProblem = measuredProblem ? null : stemValueProblem(params.question, params.answer, params.answerForm, { mode: params.answerMode });
+      if (stemProblem) err(index, `${where}: ${stemProblem}`);
       // ---- a graph reading declared beside another token, or on a key that
       // is not one number: readingKeyProblem()'s rules, beside the grader.
       const readingProblem = readingKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
@@ -3518,6 +3520,7 @@ export function lintHugo(src, filename = '', options = {}) {
   // docs/subjects/chemistry.md "The footer": "multiple-choice items",
   // "fill-ins", "text-recall items", "formula text-recall items",
   // "equation text-recall items", "rate-law text-recall items",
+  // "expression text-recall items" (a mass-action expression's field, 12.6),
   // "self-checks", "sort-into-bins items". Nine footers of chapters 1, 2, and
   // 4 — the pilot's, and pages written before the rule — said "multiple
   // choices", "recall items (textin)", and "formula items" until the
@@ -3527,10 +3530,10 @@ export function lintHugo(src, filename = '', options = {}) {
     // A rate law's field (12.3) is a "rate-law text-recall item", as an
     // equation's is an "equation text-recall item": never "rate-law items",
     // "rate law items", or "rate law text-recall items".
-    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b/g;
+    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b/g;
     for (const m of mediaSrc.matchAll(/<small>This\b[\s\S]*?<\/small>/g)) {
       for (const hit of m[0].matchAll(ITEM_KIND_SLIP)) {
-        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "self-checks", "sort-into-bins items"`);
+        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "self-checks", "sort-into-bins items"`);
       }
     }
   }

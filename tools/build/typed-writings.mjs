@@ -30,6 +30,13 @@
  *                   ("rate = k[NO]^2[Cl2]"). --variants: the factors reversed
  *                   with no "rate =" and each order a plain number straight
  *                   after its bracket ("k[Cl2][NO]2") — right.
+ *   mass-action     pass A: the key as the field's guide says, its left side
+ *                   kept, subscripts as plain numbers, each power after ^
+ *                   and a fraction in parentheses ("[F] =
+ *                   (k1[F2]/k-1)^(1/2)"). --variants: the right side alone,
+ *                   a whole power as a plain number straight after its
+ *                   bracket and a fraction as a decimal
+ *                   ("(k1[F2]/k-1)^0.5", "[NH3]2/([N2][H2]3)") — right.
  */
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const LETTERS = 'spdf';
@@ -95,6 +102,36 @@ export function chargeWritings(answer) {
   const value = Number(String(answer).replace(/−/g, '-'));
   const sign = value < 0 ? '-' : '+';
   return { numberFirst: `${Math.abs(value)}${sign}`, signFirst: `${sign}${Math.abs(value)}` };
+}
+
+/** `[{ typed, kind }]` for a mass-action key ("[F] = (k₁[F₂]/k₋₁)¹⁄²", "Kc = [NH₃]²/([N₂][H₂]³)"), pass A or B. */
+export function massActionWritings(key, { variants = false } = {}) {
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const plain = (text, power) => {
+    let out = '';
+    let depth = 0;
+    for (let i = 0; i < text.length; i += 1) {
+      const c = text[i];
+      if (c === '[') depth += 1;
+      if (c === ']') depth -= 1;
+      if (SUB.includes(c)) { out += SUB.indexOf(c); continue; }
+      if (c === '₋') { out += '-'; continue; }
+      const run = /^[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+(?:⁄[⁰¹²³⁴⁵⁶⁷⁸⁹]+)?/.exec(text.slice(i));
+      if (!run) { out += c; continue; }
+      i += run[0].length - 1;
+      // Inside a bracket a superscript is a charge; outside, a power.
+      out += depth > 0 ? `^${plainSup(run[0])}` : power(run[0].split('⁄').map(plainSup), text[i - run[0].length]);
+    }
+    return out;
+  };
+  if (!variants) return [{ typed: plain(String(key), ([top, bottom]) => (bottom ? `^(${top}/${bottom})` : `^${top}`)), kind: 'guide' }];
+  const right = String(key).replace(/^[^=]*=\s*/, '');
+  const decimal = ([top, bottom], before) => {
+    if (!bottom) return before === ']' && /^\d+$/.test(top) ? top : `^${top}`;
+    const value = Number(top) / Number(bottom);
+    return Number.isInteger(value * 1000) ? `^${value}` : `^(${top}/${bottom})`;
+  };
+  return [{ typed: plain(right, decimal), kind: 'right-side-plain-powers' }];
 }
 
 /** `[{ typed, kind }]` for a rate-law key ("rate = k[NO]²[Cl₂]"), pass A or B. */

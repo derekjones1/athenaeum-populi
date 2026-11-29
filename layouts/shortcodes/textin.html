@@ -22,7 +22,11 @@
                set n, l, mₗ, mₛ (`4 0 0 +1/2`, check-quantum.mjs), any
                mₗ and spin of the key's n and l right; no `accept`;
                "rate-law" — a rate law (`rate = k[NO]²[Cl₂]`, `rate = k`,
-               check-rate.mjs), its factors in any order; no `accept`
+               check-rate.mjs), its factors in any order; no `accept`;
+               "mass-action" — concentrations, pressures, and constants
+               multiplied, divided, and raised to powers (`[F] =
+               (k₁[F₂]/k₋₁)¹⁄²`, `Kc = [NH₃]²/([N₂][H₂]³)`,
+               check-mass.mjs), in any algebraic writing; no `accept`
     hint       optional hint
 
   Nothing else: `answerDisplay` and `placeholder` were accepted for a year
@@ -41,14 +45,17 @@
   {{- errorf "textin does not take \"answerMode\" — it grades words, not values; use fillin for a math answer (%s)" $.Position -}}
 {{- end -}}
 {{- $answerForm := .Get "answerForm" | default "" -}}
-{{- if and $answerForm (not (in (slice "formula" "equation" "configuration" "ordering" "quantum-numbers" "rate-law") $answerForm)) -}}
-  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", or \"rate-law\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
+{{- if and $answerForm (not (in (slice "formula" "equation" "configuration" "ordering" "quantum-numbers" "rate-law" "mass-action") $answerForm)) -}}
+  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", \"rate-law\", or \"mass-action\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
 {{- end -}}
 {{- if and (eq $answerForm "quantum-numbers") (.Get "accept") -}}
   {{- errorf "textin answerForm \"quantum-numbers\" takes no accept list — mₗ and mₛ are already free (%s)" .Position -}}
 {{- end -}}
 {{- if and (eq $answerForm "rate-law") (.Get "accept") -}}
   {{- errorf "textin answerForm \"rate-law\" takes no accept list — the factors' order and each formula's writing are already free (%s)" .Position -}}
+{{- end -}}
+{{- if and (eq $answerForm "mass-action") (.Get "accept") -}}
+  {{- errorf "textin answerForm \"mass-action\" takes no accept list — the factors' order and grouping and each power's writing are already free (%s)" .Position -}}
 {{- end -}}
 {{- range (slice "answerDisplay" "placeholder") -}}
   {{- with $.Get . -}}

@@ -6941,7 +6941,11 @@ const LAST_DIGIT_TOKEN = /^last-digit:([0-2])$/;
 // (A third token, `worked:<value>`, gave a key a second right value from
 // November 12 to 13, 2026, and is no longer a form: a key is the one value the
 // book's own data give. It is refused like any unknown token.)
-const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token);
+// A third, declared only where the STEM prints the value to be rounded or
+// rewritten ("Round 0.424 to two significant figures", Chemistry 2e 1.5):
+// see stemEcho below.
+const STEM_VALUE_TOKEN = 'stem-value';
+const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN;
 // A value read off a graph (see "Graph readings" above checkAnswer): the
 // token carries the smallest marked division of the axis it is read from.
 const READING_TOKEN = /^reading:(\d+(?:\.\d+)?|\.\d+)$/;
@@ -6960,7 +6964,7 @@ export function parseAnswerForm(spec) {
 }
 
 export const ANSWER_FORM_TOKENS = Object.freeze([...Object.keys(FORM_PREDICATES), 'denominator:<n>', 'solved:<variable>',
-  'sig-figs:<n>', 'last-digit:<k>', 'reading:<division>']);
+  'sig-figs:<n>', 'last-digit:<k>', 'stem-value', 'reading:<division>']);
 
 /**
  * Feedback for a right value in the wrong shape. It names the shape rather
@@ -7035,7 +7039,7 @@ export function describeAnswerForm(spec) {
     if (figures) return significantFiguresPhrase(Number(figures[1]));
     // The last-digit allowance is how the value is compared, not a shape
     // the learner writes: it has no phrase.
-    if (LAST_DIGIT_TOKEN.test(token)) return null;
+    if (LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN) return null;
     // Nor has a graph reading: any number its scale allows is the answer.
     if (READING_TOKEN.test(token)) return null;
     return FORM_PHRASES[token];
@@ -7933,7 +7937,8 @@ function checkFormToken(studentRaw, token, answerRaw) {
     return numeral !== null && /^(?:\\?%)?$/.test(numeral.rest.trim())
       && numeral.sigMin <= wanted && wanted <= numeral.sigMax;
   }
-  if (LAST_DIGIT_TOKEN.test(token)) return true;
+  // Nor does `stem-value` ask a shape: it is about the stem (stemEcho).
+  if (LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN) return true;
   // A graph reading asks no shape of the writing: readingVerdict grades it.
   if (READING_TOKEN.test(token)) return true;
   return FORM_PREDICATES[token](studentRaw, answerRaw);
@@ -8856,6 +8861,68 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
 }
 
 /**
+ * The numbers a question prints, as numerals (readNumeral): each plain
+ * decimal and each `a\times10^{n}`, in prose or in math, a thousands comma
+ * read through. Not a digit that is part of a word, a formula, or a
+ * subscript (`H2O`, `\ce{C4H8}`, `x_2`, `1s`).
+ */
+export function stemNumerals(question) {
+  const text = String(question ?? '')
+    .replace(/\\ce\{[^{}]*(?:\{[^{}]*\}[^{}]*)*\}/g, ' ')
+    .replace(/[−–]/g, '-')
+    .replace(/\{,\}/g, '')
+    .replace(/(\d),(?=\d{3}(?!\d))/g, '$1')
+    .replace(/×/g, '\\times ')
+    .replace(/(10)([⁺⁻]?[⁰¹²³⁴-⁹]+)/g, (match, ten, power) => `${ten}^{${[...power].map((c) => (c === '⁻' ? '-' : c === '⁺' ? '+' : '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))).join('')}}`);
+  const out = [];
+  for (let i = 0; i < text.length; i += 1) {
+    if (!/\d/.test(text[i]) && !(text[i] === '.' && /\d/.test(text[i + 1] ?? ''))) continue;
+    if (i > 0 && /[\w.^]/.test(text[i - 1])) { while (i < text.length && /[\d.]/.test(text[i])) i += 1; continue; }
+    const numeral = readNumeral(text.slice(i));
+    if (numeral === null) continue;
+    const length = text.length - i - numeral.rest.length;
+    // A minus sign, not the hyphen of a range or a compound word.
+    const negative = text[i - 1] === '-' && !/[\w)\]}]/.test(text[i - 2] ?? ' ');
+    if (!/^[A-Za-z]/.test(numeral.rest)) out.push({ ...numeral, negative });
+    i += Math.max(length, 1) - 1;
+  }
+  return out;
+}
+
+/**
+ * A measured-quantity response that IS a number the question prints, and
+ * that earned `form`: `incorrect` instead. The form sentences say "that
+ * value is right", and of a stem's own datum that is a tell — on a one-figure
+ * key of 40 the stem's 37 °C was answered "now round it to 1 significant
+ * figure" (Chemistry 2e 12.5, November 2026). The grader cannot tell a datum
+ * that happens to round to the key from a value the learner worked out, so
+ * no number of the stem earns the sentence — unless the form declares
+ * `stem-value`: the stem prints the value itself, to be rounded or
+ * rewritten (1.5's "Round 0.424 to two significant figures"). An unfinished
+ * calculation is not a number of the stem and keeps its sentence.
+ * `verify:replay` holds every sig-figs item to this from outside.
+ */
+function stemEcho(measured, studentRaw, options) {
+  if (measured.verdict !== 'form' || measured.reason === 'unworked' || !options.question) return false;
+  if (parseAnswerForm(options.form).tokens.includes(STEM_VALUE_TOKEN)) return false;
+  const { numeral } = readMeasuredWriting(studentRaw);
+  return Boolean(numeral) && stemNumerals(options.question).some((printed) => sameNumber(printed, numeral));
+}
+
+/**
+ * What is wrong with declaring `stem-value` on this item, for the content
+ * lint, or null: the token is for a stem that prints the value to be rounded
+ * or rewritten, so some number of the stem must earn `form` without it.
+ */
+export function stemValueProblem(question, answerRaw, spec, { mode } = {}) {
+  const { tokens } = parseAnswerForm(spec);
+  if (!tokens.includes(STEM_VALUE_TOKEN) || measuredSpec(spec) === null) return null;
+  const form = tokens.filter((token) => token !== STEM_VALUE_TOKEN).join(' ');
+  const earns = stemNumerals(question).some((printed) => checkAnswer(`${printed.negative ? '-' : ''}${printed.written.replace(/^[+-]/, '')}`, answerRaw, { mode, form }) === 'form');
+  return earns ? null : '`stem-value` says the stem prints the value this item rounds or rewrites, and no number of the stem is the key\'s value in another writing — drop the token';
+}
+
+/**
  * What is wrong with declaring `spec` on the key `answerRaw` as a measured
  * quantity, as a sentence for the content lint — or null when nothing is, or
  * when the form names neither token. The pairing rules live here, beside the
@@ -8877,7 +8944,9 @@ export function measuredKeyProblem(answerRaw, spec, { mode } = {}) {
   const { tokens } = parseAnswerForm(spec);
   const figures = tokens.filter((token) => SIG_FIGS_TOKEN.test(token));
   const allowance = tokens.filter((token) => LAST_DIGIT_TOKEN.test(token));
-  if (figures.length === 0 && allowance.length === 0) return null;
+  if (figures.length === 0 && allowance.length === 0) {
+    return tokens.includes(STEM_VALUE_TOKEN) ? '`stem-value` is declared beside `sig-figs:<n> last-digit:<k>`: it says the stem prints the value that item rounds or rewrites' : null;
+  }
   if (figures.length !== 1 || allowance.length !== 1) return PAIR_PROBLEM;
   if (figures[0] === 'sig-figs:1' && allowance[0] !== 'last-digit:0') {
     return '`sig-figs:1` has no last digit to spare — one unit of the only figure is a different answer; declare `last-digit:0`';
@@ -8980,7 +9049,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   const signLast = signLastVerdict(studentRaw, answerRaw, options.form);
   if (signLast !== null) return signLast;
   const measured = measuredVerdict(studentRaw, answerRaw, options);
-  if (measured !== null) return measured.verdict;
+  if (measured !== null) return stemEcho(measured, studentRaw, options) ? 'incorrect' : measured.verdict;
   const reading = readingVerdict(studentRaw, answerRaw, options);
   if (reading !== null) return reading.verdict;
   const timesTyped = letterTimes(studentRaw, answerRaw, options.form);

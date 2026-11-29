@@ -3729,3 +3729,69 @@ test('the Chemistry Knowledge Check for chapters 9–11 follows chapter 11, has 
   await check('0.321');
   await expect.poll(status).toBe('correct');
 });
+
+// A measured quantity does not tell on its own stem (Chemistry 2e 12.5,
+// November 29, 2026): the alkaline phosphatase stem's 37 °C rounds to the
+// one-figure key 40 and was answered "That value is right — now round it to
+// 1 significant figure". The field hands the question to the grader, and a
+// number the stem prints is only "Not quite"; a worked-out value keeps the
+// sentence. 1.5's rounding items, whose stem prints the value to be
+// rounded, declare `stem-value` and keep it too.
+test('a measured-quantity field answers a number of its own stem "Not quite", and a rounding item keeps its sentence', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/12-kinetics/05-collision-theory/');
+  const card = page.locator('fill-in[data-question^="An elevated level of the enzyme alkaline phosphatase"]');
+  await expect(card).toHaveCount(1);
+  const type = async (target, keys) => {
+    const field = target.locator('math-field');
+    await clearMathField(field);
+    await focusMathField(page, field);
+    await page.keyboard.type(keys, { delay: 15 });
+    await target.getByRole('button', { name: /check/i }).click();
+  };
+  const status = (target) => target.evaluate((el) => el.status);
+  await type(card, '37');
+  await expect.poll(() => status(card)).toBe('incorrect');
+  await expect(card.locator('.ap-fillin-feedback')).not.toHaveText(/value is right|round it|significant figure/);
+  await type(card, '41.6');
+  await expect.poll(() => status(card)).toBe('form');
+  await expect(card.locator('.ap-fillin-feedback')).toHaveText(/now round it to 1 significant figure/);
+
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision/');
+  const drill = page.locator('fill-in[data-question$="two significant figures: 135"]');
+  await expect(drill).toHaveCount(1);
+  await type(drill, '135');
+  await expect.poll(() => status(drill)).toBe('form');
+  await expect(drill.locator('.ap-fillin-feedback')).toHaveText(/now round it to 2 significant figures/);
+});
+
+// A mass-action expression is typed into a text field (Chemistry 2e 12.6):
+// the field reads back what it has read, the relation left unsolved is told
+// so, and each ordinary writing of the answer is right.
+test('a mass-action field reads back the expression, says when the relation is not solved, and takes the answer', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms/');
+  const card = page.locator('text-in[data-answer-form="mass-action"]');
+  await expect(card).toHaveCount(1);
+  await waitForUpgrade(card, (el) => (
+    Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-check'))
+  ));
+  await card.scrollIntoViewIfNeeded();
+  const field = card.locator('.ap-textin-field');
+  const feedback = card.locator('.ap-textin-feedback');
+  const status = () => card.evaluate((el) => el.status);
+  await expect(card.locator('.ap-textin-guide')).toContainText('[X]^3[Y]/[Z]^(1/2)');
+
+  await field.fill('[F]^2 = k1[F2]/k-1');
+  await expect(card.locator('.ap-textin-reading')).toHaveText('Read as: [F]² = k₁[F₂]/k₋₁');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('form');
+  await expect(feedback).toHaveText(/That relation is right — now solve it/);
+
+  await field.fill('(k-1[F2]/k1)^(1/2)');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('incorrect');
+
+  await field.fill('sqrt(k1[F2]/k-1)');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('correct');
+  await expect(feedback).toHaveText('Correct!');
+});

@@ -304,6 +304,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `explanation` | an explanation, a list, a description, "answers will vary" |
 | `rate-chain` | a chain of rate expressions the stem asks the learner to write ("rate = +½ Δ[ClF₃]/Δt = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", 12.1) |
 | `rate-law` | a rate law, alone or followed by its rate constant and its order(s) ("rate = k[NOCl]²; k = 8.0 × 10⁻⁸ L/mol/h; second order", 12.3) |
+| `mass-action` | concentrations, pressures, and constants multiplied, divided, and raised to powers, with a left side ("[F] = (k₁[F₂]/k₋₁)¹⁄²", 12.6; an equilibrium-constant expression) |
 | `graph-reading` | a value estimated from a graph ("About 12.5 L", "about 17–18 mL", "~18 mL") |
 | `quantities-in-one-sentence` | several quantities asked in one sentence with no lettered parts ("What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?") |
 | `drawing` | a drawing |
@@ -1254,6 +1255,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   "recall items (textin)", or "formula items". **An
   `answerForm="equation"` item is counted as an "equation text-recall
   item", an `answerForm="rate-law"` item as a "rate-law text-recall
+  item", an `answerForm="mass-action"` item as an "expression text-recall
   item".** The hyphenated adjective ("a multiple-choice stem") is not an
   item's name.
 - It names every departure from the source in one clause each: restated
@@ -2064,6 +2066,20 @@ source's order of asking.
   with the source's plot (`drawing-and-words`) and its rate constant, which
   a hand-drawn line does not fix (`graph-reading`).
 
+### `mass-action`
+
+ONE `textin` with `answerForm="mass-action"` ("Mass-action expressions"),
+keyed with the source's expression and its left side.
+
+- The stem keeps the source's question and closes with a sentence naming
+  the symbols the expression is written in, where the question names none:
+  "Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the
+  step’s forward and reverse reactions." The footer says the sentence was
+  added.
+- A derivation the source prints before the expression is not asked: the
+  expression is the answer, and the item's hint names the step that gives
+  it.
+
 ### `graph-reading`
 
 A `fillin` with `answerForm="reading:<division>"` ("Graph readings"), the
@@ -2529,6 +2545,62 @@ Rules for the key and the stem:
 - **The stem is prose** and adds no sentence about typing: the field's guide
   says it. A stem that prints the key's own law is replayed (`verify:replay`).
 
+### Mass-action expressions: `answerForm="mass-action"`
+
+Concentrations, partial pressures, and constants multiplied, divided, and
+raised to powers — an intermediate's concentration from a fast first step
+(12.6), and from chapter 13 on an equilibrium constant or a reaction
+quotient — are a `textin` read by `assets/js/lib/text/check-mass.mjs`:
+
+```
+{{</* textin
+  question="The first step of a proposed multistep mechanism is: F₂(g) ⇌ 2F(g) (fast). Derive the equation relating atomic fluorine concentration to molecular fluorine concentration. Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the step’s forward and reverse reactions."
+  answer="[F] = (k₁[F₂]/k₋₁)¹⁄²"
+  answerForm="mass-action"
+  hint="Assume the fast step is at equilibrium, as the example assumes for its first step, and set the rates of its forward and reverse reactions equal."
+*/>}}
+```
+
+**What is free, and what is not.** The answer is each symbol with its net
+power, so every algebraic writing is one answer; the field carries its
+typing guide and reads back what it has read. A slash typed on one line is
+read both ways — `a/bc` as a over bc and as (a/b)c — and either reading
+that is the key is right. No message names a symbol or a power.
+
+| Typed | Against | Verdict | Feedback |
+|---|---|---|---|
+| `[F] = (k1[F2]/k-1)^(1/2)`, `(k1[F2]/k-1)^1/2`, `(k1[F2]/k-1)^0.5`, `sqrt(k1[F2]/k-1)`, `(k_1[F_2]/k_{-1})^{1/2}`, `(k1/k-1)^0.5 [F2]^0.5`, `(k1/k-1 [F2])^(1/2)`, `(k1[F2]/k-1)^1/2 = [F]`, `x = (k1[F2]/k-1)^1/2` | `[F] = (k₁[F₂]/k₋₁)¹⁄²` | correct | |
+| `(k1 F2/k-1)^1/2`, `F = (k1[F2]/k-1)^1/2` | the same key | form | "Write each concentration in square brackets, as in [X]." |
+| `[F]^2 = k1[F2]/k-1`, `k1[F2] = k-1[F]^2` | the same key | form | "That relation is right — now solve it for the quantity the question asks for, alone on the left side." |
+| `(k1[F2][F2]/(k-1[F2]))^.5` | the same key | form | "Write each concentration and each constant once, with its power as its exponent." |
+| `(k1[f2]/k-1)^1/2` | the same key | form | "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter." |
+| `(K1[F2]/K-1)^1/2` | the same key | form | "Write a rate constant as a small k, not a capital K." |
+| `F2 <=> 2F`, `the square root of k1` | the same key | incorrect | "That does not read as an expression. Type it as in [X]^2[Y]/[Z]." |
+| `k1[F2] - k-1[F]^2` | the same key | incorrect | "This expression is a product or a quotient — each concentration or constant raised to a power — with nothing added or subtracted." |
+| `(k-1[F2]/k1)^1/2`, `k1[F2]/k-1`, `(k[F2]/k-1)^1/2`, `2(k1[F2]/k-1)^1/2`, `(k1[F]/k-1)^1/2` | the same key | incorrect | No message: an inverted quotient, a wrong power, another symbol |
+| `[NH3]^2/([N2][H2]^3)`, `[NH3]^2/[N2][H2]^3`, `K = [NH3]2/([N2]*[H2]3)`, `[NH3]^2 [N2]^-1 [H2]^-3` | `Kc = [NH₃]²/([N₂][H₂]³)` | correct | the left side, another label for it, or none |
+| `Kc[N2][H2]^3 = [NH3]^2` | the same key | form | "That relation is right — now solve it for the quantity the question asks for, alone on the left side." |
+| `[N2][H2]^3/[NH3]^2`, `[NH3]^2/[N2]*[H2]^3`, `P(NH3)^2/(P(N2)P(H2)^3)` | the same key | incorrect | |
+| `P(NH3)^2/(P(N2)P(H2)^3)`, `Kp = P_NH3^2/(P_N2 P_H2^3)` | `KP = P(NH₃)²/(P(N₂)P(H₂)³)` | correct | a partial pressure is `P(X)` or `P_X` |
+
+Rules for the key and the stem:
+
+- **The key is the expression in print, solved for one quantity** (lint):
+  its left side, `=`, then each concentration in square brackets, a
+  pressure as `P(NH₃)`, a rate constant with its subscript (`k₁`, `k₋₁`), a
+  constant as `Kc`, `KP`, `Ksp`, `Qc`; a power as a superscript, a fraction
+  with the fraction slash (`¹⁄²`); one slash, its denominator in
+  parentheses; a root as the power `¹⁄²`; no symbol twice. No `accept`.
+- **The key is the expression the source prints** (`verify:source-keys`),
+  symbol for symbol and power for power.
+- **The stem is prose, names the symbols the expression is written in**
+  where the source's question does not, and adds no sentence about typing.
+  A stem that prints the key's own expression is replayed (`verify:replay`).
+- Not yet read: an ion typed without its charge gets no sentence, and a
+  constant's subscript is letters only after `K` and `Q` (`k_f` is not
+  read). Chapter 13's run checks the source's print of `K` and `P` against
+  `sourceMassActions` before any is keyed.
+
 ### Hybridization labels: a plain `textin`
 
 A hybridization is a plain `textin` keyed with the label in print — `sp`,
@@ -2599,17 +2671,18 @@ quantity declares both tokens and is compared at the key's own precision:
 */>}}
 ```
 
-(This stem prints the molar mass itself, so its allowance is `0`. The
-tables below grade a three-figure key whose molar mass is fetched from the
-periodic table, `last-digit:1`; their key, `0.674`, is an illustration and
-no item's.)
+(This stem prints its molar mass, so its allowance is `0`; the tables
+below grade `0.674`, no item's key, under `last-digit:1`.)
 
 - **`sig-figs:<n>`** (1–9): the answer is written to n significant figures.
 - **`last-digit:<k>`** (0–2): the response, rounded to n figures, may differ
   from the key by k units of the nth digit. Which k: "Numeric keys",
   "`last-digit` is decided by where the numbers come from".
-  - Both tokens are always declared together — neither value is a
-    default — and `sig-figs:1` takes `last-digit:0` (lint).
+  - Both tokens are always declared together, and `sig-figs:1` takes
+    `last-digit:0` (lint).
+- **`stem-value`** beside the pair where the stem prints the value to be
+  rounded (1.5); any other stem number typed back is "Not quite" (lint;
+  gate: `verify:replay`).
 
 - **Nothing else changes how a computed value is compared** (a value read
   off a graph has its own form, "Graph readings" below; no width and no

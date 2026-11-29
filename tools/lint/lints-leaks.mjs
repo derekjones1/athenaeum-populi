@@ -711,7 +711,7 @@ export function footerKeySpellings(item) {
   const form = String(item.params.answerForm ?? '');
   if (!answer) return [];
   if (item.kind === 'textin') {
-    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law'].includes(form) ? [{ kind: form, text: answer }] : [];
+    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action'].includes(form) ? [{ kind: form, text: answer }] : [];
   }
   if (item.kind !== 'fillin' || /\bwhole-number\b/.test(form)) return [];
   const declared = /\bsig-figs:(\d+)/.exec(form);
@@ -1008,6 +1008,10 @@ export function lintLeaks(src, filename = '') {
         // The word grader drops the brackets and the superscripts: k[NO]²[Cl₂]
         // would pass for k[NO][Cl₂]², and the factors in another order fail.
         err(item.index, `${where}: its key ${JSON.stringify(key)} is a rate law graded as words — declare answerForm="rate-law"`);
+      } else if (/^(?:\[[^\]]+\]|[KQ][A-Za-z]{0,3})\s*=.*[[(]/.test(key) && chemCanon(key, 'mass-action')) {
+        // The word grader drops the brackets, the slash, and the powers:
+        // [NH₃]²/([N₂][H₂]³) would pass for its own inverse.
+        err(item.index, `${where}: its key ${JSON.stringify(key)} is a mass-action expression graded as words — declare answerForm="mass-action"`);
       } else if (/⟶|→|⇌|->/.test(key)) {
         err(item.index, `${where}: its key ${JSON.stringify(key)} is an equation graded as words — declare answerForm="equation"`);
       } else if (isConfiguration(key)) {

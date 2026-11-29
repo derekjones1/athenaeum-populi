@@ -53,7 +53,7 @@ const NUMBER = /^(?:\d+(?:\.\d+)?|\.\d+)(?:\s*(?:[eE]\s*[-+]?\d+|[×xX*·]\s*10\
 const ORDER = /^[-+]?\s*\d+(?:\.\d+)?(?:\s*\/\s*\d+)?/;
 
 /** A bracket's contents as one factor: `{ id, letters, composition, shown }`, or null. */
-function readFactor(raw) {
+export function readFactor(raw) {
   const inner = String(raw).replace(/\*/g, '').replace(STATE, '').trim();
   if (!inner) return null;
   // One capital letter the source uses for an unnamed species ("[A]"): not

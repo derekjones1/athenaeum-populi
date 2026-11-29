@@ -1132,6 +1132,7 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'SO4^2-.']);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
+  assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', 'k1,', 'k-1.']);
   // The component rebuilds the text from the cuts; nothing is dropped or doubled.
   for (const text of Object.values(GUIDE)) {
     let done = 0;
@@ -1428,6 +1429,42 @@ test('the playbook\'s quantum-number table is what the grader does, and its clos
   assert.ok(chemKeyProblem('2 2 0 +1/2', 'quantum-numbers'), 'a possible set');
   assert.ok(chemKeyProblem('4 0 0 +1/2', 'quantum-numbers', '4 0 0 −1/2'), 'no accept list');
   assert.match(flat, /\| a set of quantum numbers for ONE orbital or electron .*`answerForm="quantum-numbers"`/, 'the Exercises table names the form');
+});
+
+test('the playbook\'s mass-action table is what the grader does, and the table of shapes names the form', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const heading = chem.indexOf('### Mass-action expressions: `answerForm="mass-action"`');
+  assert.ok(heading > 0, 'the section is found');
+  const section = chem.slice(heading, chem.indexOf('\n### ', heading + 10));
+  const after = section.slice(section.indexOf('| Typed | Against | Verdict | Feedback |')).split('\n').slice(2);
+  const rows = after.slice(0, after.findIndex((line) => !line.startsWith('|')));
+  assert.ok(rows.length >= 12, `the table's rows are read (${rows.length})`);
+  let key = null;
+  let typedRead = 0;
+  for (const row of rows) {
+    const [typedCell, againstCell, verdictCell, feedbackCell] = row.split(/(?<!\\)\|/).slice(1, -1).map((cell) => cell.trim());
+    const named = /^`([^`]+)`$/.exec(againstCell);
+    if (named) key = named[1];
+    else assert.equal(againstCell, 'the same key', row.slice(0, 60));
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      const verdict = checkChem(typed, key, { form: 'mass-action' });
+      assert.equal(verdict.status, verdictCell, `${typed} against ${key}`);
+      if (verdict.message) assert.ok(feedbackCell.includes(verdict.message), `the row quotes the feedback for ${typed}: ${verdict.message}`);
+      else assert.ok(!/^"/.test(feedbackCell), `${typed} gets no message, and the row quotes none`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 30, `the table's typed responses are read (${typedRead})`);
+  const keys = [...section.matchAll(/answer="([^"]+)"\n\s*answerForm="mass-action"/g)].map((match) => match[1]);
+  assert.ok(keys.length >= 1);
+  for (const printed of keys) assert.equal(chemKeyProblem(printed, 'mass-action'), null, printed);
+  assert.match(chem.replace(/\s+/g, ' '), /\| `mass-action` \| concentrations, pressures, and constants multiplied, divided, and raised to powers/, 'the table of shapes names the shape');
+  // The field's guide is no item's key, and answers none.
+  const guide = /^\s*'mass-action': '([^']*)',$/m.exec(read('assets/js/components/text/text-in.js'))[1];
+  const examples = [...guide.matchAll(/(?<=: |, )([[(k][^,]*?)[,.](?= |$)/g)].map((match) => match[1]);
+  assert.deepEqual(examples, ['[X]^3[Y]/[Z]^(1/2)', 'k1', 'k-1']);
+  for (const printed of keys) for (const example of examples) assert.notEqual(checkChem(example, printed, { form: 'mass-action' }).status, 'correct', `${printed} is answered by the guide's ${example}`);
 });
 
 test('the playbook\'s rate-law table is what the grader does, and the Exercises table names the form', async () => {

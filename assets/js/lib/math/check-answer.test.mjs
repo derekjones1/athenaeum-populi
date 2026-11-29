@@ -1546,7 +1546,7 @@ test('no decoration ever buys the shape a fixture is missing', async (t) => {
   await t.test('every predicate token in the map is swept', () => {
     const swept = new Set(wrongShapeCases.flatMap(([, , form]) => form.trim().split(/\s+/)));
     const unswept = ANSWER_FORM_TOKENS
-      .filter((token) => !token.includes(':') && !swept.has(token));
+      .filter((token) => !token.includes(':') && token !== 'stem-value' && !swept.has(token));
     assert.deepEqual(unswept, [], `no wrong-shape fixture exercises: ${unswept.join(', ')}`);
   });
 
@@ -1780,7 +1780,9 @@ test('answerForm parsing and feedback wording', async (t) => {
       const spec = token === 'denominator:<n>' ? 'denominator:7'
         : token === 'solved:<variable>' ? 'solved:y'
           : token === 'sig-figs:<n>' ? 'sig-figs:3'
-            : token === 'last-digit:<k>' ? 'sig-figs:3 last-digit:1' : token;
+            : token === 'last-digit:<k>' ? 'sig-figs:3 last-digit:1'
+              // `stem-value` is about the stem and has no phrase either.
+              : token === 'stem-value' ? 'sig-figs:3 last-digit:0 stem-value' : token;
       const phrased = describeAnswerForm(spec);
       assert.notEqual(phrased, '');
       assert.ok(!phrased.includes('undefined'), phrased);
@@ -5137,4 +5139,49 @@ test('reading:<division>: a value read off a graph is right within two tenths of
   assert.match(readingKeyProblem('17.7', 'reading:5', { mode: 'unordered' }), /unordered/);
   // Declared beside another token it grades nothing as a reading: the value is compared exactly.
   assert.equal(checkAnswer('18', '17.7', { form: 'reading:5 decimal' }), 'incorrect');
+});
+
+test('a measured quantity does not tell on its own stem: a printed number typed back is incorrect, never "that value is right" (Chemistry 2e 12.5, November 29, 2026)', async () => {
+  const { stemNumerals, stemValueProblem } = await import('./check-answer.mjs');
+  const ALP = 'The rate of the reaction increases 1.47 times if the temperature changes from 30 °C to 37 °C. Enter the activation energy in kJ/mol.';
+  const one = 'sig-figs:1 last-digit:0';
+  // Without the question the stem's 37 rounds to the key: the tell.
+  assert.equal(checkAnswer('37', '40', { form: one }), 'form');
+  assert.equal(describeFormFeedback('37', one, '40'), 'That value is right — now round it to 1 significant figure.');
+  // With it, as the field grades: incorrect, and nothing is added to "Not quite".
+  for (const typed of ['37', '37.0', '3.7\\times10^{1}']) {
+    assert.equal(checkAnswer(typed, '40', { form: one, question: ALP }), 'incorrect', typed);
+    assert.equal(describeIncorrectFeedback(typed, one, '40'), '', typed);
+  }
+  // A value the learner worked out keeps its sentence, and the key is the key.
+  assert.equal(checkAnswer('41.6', '40', { form: one, question: ALP }), 'form');
+  assert.equal(checkAnswer('40', '40', { form: one, question: ALP }), 'correct');
+  // "Agrees as far as it goes" is the same tell (11.4: the stem's 20 °C against 18 torr; 5.3: 24.9 °C against 26 kJ/mol).
+  const two = 'sig-figs:2 last-digit:1';
+  assert.equal(checkAnswer('20', '18', { form: two }), 'form');
+  assert.equal(checkAnswer('20', '18', { form: two, question: 'The vapor pressure of methanol is 94 torr at 20 °C.' }), 'incorrect');
+  assert.equal(checkAnswer('24.9', '26', { form: two, question: 'in 50.0 g of water at 24.9 °C in a calorimeter' }), 'incorrect');
+  // An unfinished calculation is no number of the stem.
+  assert.equal(checkAnswer('628\\times342', '2.15\\times10^{5}', { form: 'sig-figs:3 last-digit:0', question: 'Perform the calculation: $628 \\times 342$' }), 'form');
+
+  // `stem-value`: the stem prints the value to be rounded, and typing it back earns the sentence.
+  const ROUND = 'Round the following to the indicated number of significant figures: 0.424 (to two significant figures)';
+  assert.equal(checkAnswer('0.424', '0.42', { form: 'sig-figs:2 last-digit:0', question: ROUND }), 'incorrect');
+  assert.equal(checkAnswer('0.424', '0.42', { form: 'sig-figs:2 last-digit:0 stem-value', question: ROUND }), 'form');
+  assert.equal(checkAnswer('0.42', '0.42', { form: 'sig-figs:2 last-digit:0 stem-value', question: ROUND }), 'correct');
+  assert.equal(describeFormFeedback('0.424', 'sig-figs:2 last-digit:0 stem-value', '0.42'), 'That value is right — now round it to 2 significant figures.');
+  assert.equal(describeAnswerForm('sig-figs:2 last-digit:0 stem-value'), 'That value is right — now write it to 2 significant figures.');
+  assert.ok(ANSWER_FORM_TOKENS.includes('stem-value'));
+  assert.equal(parseAnswerForm('sig-figs:2 last-digit:0 stem-value').valid, true);
+  assert.equal(checkAnswer('7.04\\times10^{2}', '7.04\\times10^{2}', { form: 'sig-figs:3 last-digit:0 scientific-notation stem-value', question: 'Express in exponential notation: 704' }), 'correct');
+  // The token is refused where it says nothing.
+  assert.equal(stemValueProblem(ROUND, '0.42', 'sig-figs:2 last-digit:0 stem-value'), null);
+  assert.match(stemValueProblem(ALP, '52', 'sig-figs:2 last-digit:0 stem-value'), /no number of the stem/);
+  assert.match(measuredKeyProblem('0.42', 'decimal stem-value'), /beside `sig-figs:<n> last-digit:<k>`/);
+
+  // What the stem reading takes for a number, and what it leaves.
+  const values = (question) => stemNumerals(question).map((n) => `${n.negative ? '-' : ''}${n.mantissa}e${n.exponent}`);
+  assert.deepEqual(values('from 30 °C to 37 °C, 10,900 cubits, $8{,}119$, (1 Å = $1 \\times 10^{-8}$ cm), 6.02 × 10²³, −5.5 kJ, 20-25 mL.'),
+    ['30e0', '37e0', '10900e0', '8119e0', '1e0', '1e-8', '602e21', '-55e-1', '20e0', '25e0']);
+  assert.deepEqual(values('$\\ce{C4H8}$, H2O, $x_2$, the 1s subshell, CH₃OH'), [], 'a formula\'s, a subscript\'s, and a subshell\'s digits are not numbers');
 });

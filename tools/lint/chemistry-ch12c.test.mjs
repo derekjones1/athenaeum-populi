@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shortcodes } from '../lib/content.mjs';
-import { CH12C_LINTS, CH12C_LINTS_ON, chemistrySections, functionNameOutsideMath, gasConstantUnit, italicQuantityInHeadings, italicSpeciesInItems, punctuationInInlineMath, unlinkedSectionReferences } from './chemistry-ch12c.mjs';
+import { CH12C_LINTS, CH12C_LINTS_ON, chemistrySections, functionNameOutsideMath, gasConstantUnit, italicQuantityInHeadings, italicSpeciesInItems, punctuationInDisplayMath, punctuationInInlineMath, unlinkedSectionReferences } from './chemistry-ch12c.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const KINDS = ['fillin', 'multiplechoice', 'textin', 'selfcheck', 'sortbins'];
@@ -52,6 +52,29 @@ test('no comma, period, or semicolon ends an inline math span; a TeX space and d
   assert.equal(punctuationInInlineMath('plot $\\ln k$ against $\\frac{1}{T},$ which').length, 1, '12.5');
   assert.equal(punctuationInInlineMath('the factor $\\frac{3}{2}.$ The').length, 1, '4.3');
   assert.deepEqual(punctuationInInlineMath('$0.5$, $k\\,$ and $a\\;$; then $\\frac{1}{T}$, and\n\n$$x = 1.$$\n'), []);
+});
+
+test('no comma, period, or semicolon ends a display equation, before a closing environment or not; inline math and a TeX space are not read', () => {
+  assert.equal(punctuationInDisplayMath(String.raw`gives
+
+$$\frac{v_\text{A}}{v_\text{B}} = \left(\frac{m_\text{B}}{m_\text{A}}\right)^{1/2}.$$
+
+Since`).length, 1, '9.4');
+  assert.equal(punctuationInDisplayMath(String.raw`$$
+\begin{aligned}
+x &= 2 \\
+&= 3.7\ {}^\circ\text{C}.
+\end{aligned}
+$$`).length, 1, '11.4: before \\end{aligned}');
+  assert.match(punctuationInDisplayMath('$$a = b,$$\nwhere')[0].message, /ends with no comma/);
+  assert.equal(punctuationInDisplayMath('$$a = b;$$').length, 1);
+  assert.deepEqual(punctuationInDisplayMath(String.raw`$$x = 1$$
+
+$$k\,$$
+
+$$\begin{aligned} a &= 1.5 \\ b &= 2 \end{aligned}$$
+
+the inline $x = 1.$ is the other lint's`), []);
 });
 
 test('a plain "Section N.M" whose page exists is a link in the body and a Source note', () => {

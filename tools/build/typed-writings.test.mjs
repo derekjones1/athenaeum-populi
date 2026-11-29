@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { configurationWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -62,6 +62,18 @@ test('a rate law is typed as the field\'s guide says, then reversed with plain o
   for (const key of ['rate = k[NO]²[Cl₂]', 'rate = k[NOCl]²', 'rate = k[I⁻][OCl⁻]', 'rate = k[A]²', 'rate = k', 'rate = k[CH₃CHO]²', 'rate = k[OCl⁻]²[I⁻]', 'rate = k[S₂O₈²⁻][I⁻]']) {
     for (const { typed } of [...rateLawWritings(key), ...rateLawWritings(key, { variants: true })]) {
       assert.equal(checkChem(typed, key, { form: 'rate-law' }).status, 'correct', `${key}: ${typed}`);
+    }
+  }
+});
+
+test('a mass-action key is typed as the guide says, and in a second ordinary writing; both grade right (Chemistry 2e 12.6)', () => {
+  assert.deepEqual(massActionWritings('[F] = (k₁[F₂]/k₋₁)¹⁄²'), [{ typed: '[F] = (k1[F2]/k-1)^(1/2)', kind: 'guide' }]);
+  assert.deepEqual(massActionWritings('[F] = (k₁[F₂]/k₋₁)¹⁄²', { variants: true }), [{ typed: '(k1[F2]/k-1)^0.5', kind: 'right-side-plain-powers' }]);
+  assert.deepEqual(massActionWritings('Kc = [NH₃]²/([N₂][H₂]³)', { variants: true }), [{ typed: '[NH3]2/([N2][H2]3)', kind: 'right-side-plain-powers' }]);
+  assert.deepEqual(massActionWritings('Ksp = [Ag⁺]²[CrO₄²⁻]'), [{ typed: 'Ksp = [Ag^+]^2[CrO4^2-]', kind: 'guide' }]);
+  for (const key of ['[F] = (k₁[F₂]/k₋₁)¹⁄²', 'Kc = [NH₃]²/([N₂][H₂]³)', 'KP = P(NH₃)²/(P(N₂)P(H₂)³)', 'Ksp = [Ag⁺]²[CrO₄²⁻]', 'Ka = [H₃O⁺][A⁻]/[HA]', '[A] = [B]¹⁄³']) {
+    for (const { typed } of [...massActionWritings(key), ...massActionWritings(key, { variants: true })]) {
+      assert.equal(checkChem(typed, key, { form: 'mass-action' }).status, 'correct', `${key}: ${typed}`);
     }
   }
 });

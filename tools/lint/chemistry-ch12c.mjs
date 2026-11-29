@@ -129,13 +129,25 @@ export function functionNameOutsideMath(text) {
 /*
  * 4. No comma, period, or semicolon is the last character inside an inline
  * math span (finding 12): `$\frac{1}{T},$` → `$\frac{1}{T}$,`. A TeX space
- * (`\,`, `\;`) is not punctuation. Display math is not read: the book ends a
- * display with its sentence's punctuation inside it (measured; see the
- * report of this run).
+ * (`\,`, `\;`) is not punctuation. Display math has its own lint, 4b.
  */
 export function punctuationInInlineMath(text) {
   return mathSpans(String(text)).filter((span) => !span.display && /(?<!\\)[,.;]\s*$/.test(span.tex))
     .map((span) => ({ index: span.index, message: `the inline math \`$${span.tex.slice(-40)}$\` ends with its sentence's punctuation — close the math before the ${/,\s*$/.test(span.tex) ? 'comma' : /;\s*$/.test(span.tex) ? 'semicolon' : 'period'}` }));
+}
+
+/*
+ * 4b. Nor does one end a display equation (November 29, 2026: 733 of the
+ * book's 738 displays ended with none, and five carried their sentence's
+ * period). A display stands alone on its line and takes no punctuation, the
+ * sentence going on after it; the mark is read at the end of the math, before
+ * a closing `\end{aligned}`.
+ */
+export function punctuationInDisplayMath(text) {
+  return mathSpans(String(text)).filter((span) => span.display)
+    .map((span) => ({ span, end: span.tex.replace(/(?:\s*\\end\{[a-z*]+\})+\s*$/, '').trimEnd() }))
+    .filter(({ end }) => /(?<!\\)[,.;]$/.test(end))
+    .map(({ span, end }) => ({ index: span.index, message: `the display equation ending \`${end.slice(-40)}\` carries its sentence's punctuation — a display equation ends with no ${end.endsWith(',') ? 'comma' : end.endsWith(';') ? 'semicolon' : 'period'}` }));
 }
 
 /*
@@ -201,6 +213,7 @@ export const CH12C_LINTS = Object.freeze({
   'italic-quantity-in-headings': italicQuantityInHeadings,
   'function-name-outside-math': functionNameOutsideMath,
   'punctuation-in-inline-math': punctuationInInlineMath,
+  'punctuation-in-display-math': punctuationInDisplayMath,
   'unlinked-section-reference': unlinkedSectionReferences,
   'gas-constant-unit': gasConstantUnit,
 });
@@ -210,6 +223,7 @@ export const CH12C_LINTS = Object.freeze({
  * 2026 on the whole book, every hit a true violation, left for the parent to
  * fix after the 12.5–12.6 blind solve: italic-species-in-items 14 (12.1–12.4),
  * italic-quantity-in-headings 3 (6.3, 12.1, 12.4), punctuation-in-inline-math
- * 1 (4.3); the other three silent.
+ * 1 (4.3); the other three silent. punctuation-in-display-math was added
+ * the same day, its 5 hits (2.1, 4.2, 6.3, 9.4, 11.4) fixed with it.
  */
-export const CH12C_LINTS_ON = Object.freeze(['italic-species-in-items', 'italic-quantity-in-headings', 'function-name-outside-math', 'punctuation-in-inline-math', 'unlinked-section-reference', 'gas-constant-unit']);
+export const CH12C_LINTS_ON = Object.freeze(['italic-species-in-items', 'italic-quantity-in-headings', 'function-name-outside-math', 'punctuation-in-inline-math', 'punctuation-in-display-math', 'unlinked-section-reference', 'gas-constant-unit']);

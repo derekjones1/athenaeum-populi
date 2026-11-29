@@ -9509,6 +9509,114 @@ are only an image and a Check Your Learning answered by letter. Then chapter
 13, where an equilibrium-constant expression needs a form before any is
 keyed. Block 5 (chapters 12–15) after chapter 15.
 
+## Three items from "For Derek": the stem's own number, display punctuation, a typed mass-action expression (November 29, 2026)
+
+Derek took the three recommendations left open by Sections 12.5–12.6, and
+ruled the third the other way: the form is built now, not in chapter 13.
+
+### A stem's own number is "Not quite"
+
+Measured over the book, four items told on a stem number, not two: 12.5
+(37 against 40) and 5.3 (24.9 against 26) said "That value is right — now
+round it", and 1.6 (1 against 1.5) and 11.4 (20 against 18) said "That
+agrees with the answer as far as it goes". Seventeen items of 1.5 earn the
+same sentence rightly: their stem prints the value to be rounded or
+rewritten. A script cannot tell the two classes apart (135 against 140 and
+37 against 40 are one shape), so the grader refuses the sentence to every
+number a `sig-figs` stem prints (`stemEcho`, `stemNumerals` in
+`check-answer.mjs`; the field passes its question), and the seventeen
+declare a new token, `stem-value`, which the lint refuses where no stem
+number is the key's value. `verify:replay` reads every such item from
+outside with its own spans (`tellsOnStem`; sabotaged by withholding the
+question: both sentences are reported). The seventeen records carried.
+
+### Display equations end with no punctuation
+
+`punctuation-in-display-math` (`tools/lint/chemistry-ch12c.mjs`, seen to fire
+on 9.4 before the fix); the five periods are gone (2.1, 4.2, 6.3, 9.4,
+11.4). Two were inside self-check model answers (2.1, 9.4), re-read and
+recorded. No footer named any of the five.
+
+### `answerForm="mass-action"`
+
+12.6's Check Your Learning is a `textin` keyed `[F] = (k₁[F₂]/k₋₁)¹⁄²`,
+with a sentence added naming [F], [F₂], k₁, and k₋₁. The reader
+(`assets/js/lib/text/check-mass.mjs`) compares each symbol's net power, so
+every algebraic writing is one answer; it reads concentrations, partial
+pressures, rate constants with a signed subscript, `K` and `Q` with a
+letter subscript, and a general species (HA, A⁻). Design choices Derek may
+want to see:
+
+- **A slash typed on one line is read both ways** (`a/bc` as a over bc and
+  as (a/b)c), and either reading that is the key is right; a key must read
+  one way (lint).
+- **The right relation not solved for the left side is `form`** ("That
+  relation is right — now solve it …").
+- **Another left side, or none, is free**, as in a rate law.
+- **The name is `mass-action`**, and its footer phrase "expression
+  text-recall item".
+
+Registered wherever `rate-law` is: the dispatcher, the shortcode, the
+field's guide and read-back, the key lint and the "graded as words" lint,
+the footer phrase, `verify:replay` (a stem that prints its key),
+`verify:source-keys` (`sourceMassActions`, which undoes the source's
+flattened MathML: "[ F ] = ( ( k 1 [ F 2 ] )/( k −1 ) )^{1/2}"), the shapes
+tool (a `mass-action` column, row, and form section), the Knowledge Check
+source gate, `verify:typed` (both passes), and the solver's brief. The
+blind solver agreed; its remark that the brief showed no fractional power
+changed the brief's example.
+
+Not built, and named in the playbook: an ion typed without its charge gets
+no sentence; `k_f` and `k_r` are not read; the source's print of `K` and
+`P` in chapter 13 is unseen, so `sourceMassActions`' reading of them is a
+guess that chapter 13's probe checks before any is keyed.
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 32,743 | 33,599 | 32,754 → 33,599 |
+| `docs/subjects/math.md` | 15,282 | 15,293 | 15,300 |
+
+The Chemistry budget rose by the new form's own words under the standing
+approval (section 724, shape row 96, table line 25), and the author's and
+checker's by the table line. The `stem-value` rule and the footer phrase
+were paid for by cuts, which keep every rule:
+
+> (This stem prints the molar mass itself, so its allowance is `0`. The
+> tables below grade a three-figure key whose molar mass is fetched from the
+> periodic table, `last-digit:1`; their key, `0.674`, is an illustration and
+> no item's.)
+
+became "(This stem prints its molar mass, so its allowance is `0`; the
+tables below grade `0.674`, no item's key, under `last-digit:1`.)", and
+"— neither value is a default —" went. In `math.md`, three phrases of the
+`sig-figs` row were shortened ("the one form here that also changes",
+"are all read", "has the authoring rules").
+
+### Close-out
+
+`npm test`, `verify:replay`, the build, and `check:build` green; the
+browser suite 200 passed and one failed on an assertion of the new test
+itself (a correct text field prints "Correct!", not its key), corrected and
+passed on its own with the other new test; `verify:typed` on chapters 1 and
+12, as typed and with `--variants`: 272 items, 0 not graded correct.
+Floors: 19,238 records (unchanged: one self-check became one text item),
+9,758 replayed (9,756).
+
+### For Derek
+
+1. **The four design choices above**, the slash read both ways first.
+   Recommended: keep all four; the read-back shows the learner the reading.
+2. **`stem-value` is a third measured-quantity token.** Recommended: keep
+   it; the alternative, a list of the seventeen items in the gate, would
+   leave the field itself unable to tell them apart.
+
+### Next
+
+Unchanged: Section 12.7 Catalysis, then chapter 13, whose shapes tool now
+prints a `mass-action` column.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under

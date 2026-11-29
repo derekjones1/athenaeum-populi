@@ -93,7 +93,7 @@ $$\Delta x \times \Delta p_x = (\Delta x)(m\Delta v) \geq \frac{\hbar}{2}$$
 
 This equation allows us to calculate the limit to how precisely we can know both the simultaneous position of an object and its momentum. For example, if we improve our measurement of an electron’s position so that the uncertainty in the position ($\Delta x$) has a value of, say, 1 pm ($10^{-12}$ m, about 1% of the diameter of a hydrogen atom), then our determination of its momentum must have an uncertainty with a value of at least
 
-$$\begin{aligned} \left[\Delta p = m\Delta v = \frac{\hbar}{(2\Delta x)}\right] &= \frac{1.055 \times 10^{-34}\ \text{kg m}^{2}\text{/s}}{(2 \times 1 \times 10^{-12}\ \text{m})} \\[6pt] &= 5 \times 10^{-23}\ \text{kg m/s}. \end{aligned}$$
+$$\begin{aligned} \left[\Delta p = m\Delta v = \frac{\hbar}{(2\Delta x)}\right] &= \frac{1.055 \times 10^{-34}\ \text{kg m}^{2}\text{/s}}{(2 \times 1 \times 10^{-12}\ \text{m})} \\[6pt] &= 5 \times 10^{-23}\ \text{kg m/s} \end{aligned}$$
 
 The value of $\hbar$ is not large, so the uncertainty in the position or momentum of a macroscopic object like a baseball is too insignificant to observe. However, the mass of a microscopic object such as an electron is small enough that the uncertainty can be large and significant.
 

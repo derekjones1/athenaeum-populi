@@ -111,6 +111,7 @@ import { mediaBindings } from '../lib/exercise-context.mjs';
 import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { foldedForms, hybridLabel, isHybridKey } from '../../assets/js/lib/text/check-text.mjs';
 import { STATE_DIFFERS, chemCanon, checkEquation } from '../../assets/js/lib/text/check-chem.mjs';
+import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
@@ -4045,6 +4046,27 @@ export function sourceRateLaws(answer) {
 }
 
 /*
+ * Mass-action expressions (Chemistry 2e 12.6, `answerForm="mass-action"`).
+ * The source prints one as MathML, flattened with a space before every
+ * subscript and inside every bracket — "[ F ] = ( ( k 1 [ F 2 ] )/( k −1 )
+ * )^{1/2}" — alone or as the last line of a derivation. Each clause of the
+ * answer that has a left side is read by the grader's own reader
+ * (`chemCanon(…, 'mass-action')`) once the flattening is undone: a rate
+ * constant's subscript joined to its k, a bracket's contents closed up.
+ */
+export function sourceMassActions(answer) {
+  const joined = String(answer ?? '').replace(/[−–]/g, '-')
+    .replace(/\[\s*([^\][]*?)\s*\]/g, (match, inner) => `[${inner.replace(/\s+/g, '')}]`)
+    .replace(/\bk\s+(?:_\s*)?\{?\s*(-?\d+)\s*\}?(?![\d.])/g, 'k$1')
+    .replace(/\b([KQ])\s+(?:_\s*)?\{?\s*(c|p|P|eq|sp|a|b|w|f)\s*\}?(?=\s*=)/g, '$1$2');
+  // Not a quantity's value ("[H₃O⁺] = 1.0 × 10⁻⁷ M"): a number or an unbracketed letter on the right is no expression.
+  return joined.split(/;|,\s|\.\s|\n/).map((piece) => piece.trim().replace(/[.]$/, '')).filter((piece) => piece.includes('='))
+    .map((piece) => ({ printed: piece, canon: chemCanon(piece, 'mass-action'), read: readMassAction(piece) }))
+    .filter((entry) => entry.canon && !entry.canon.startsWith('label') && !/ = -?[\d.]/.test(entry.canon) && entry.read.symbols.every((symbol) => symbol.bracket === 'square'))
+    .map(({ printed, canon }) => ({ printed, canon }));
+}
+
+/*
  * The orders an answer states (12.3, 12.4), each `{ species, value }`, the
  * species a formula's canonical spelling or a capital letter ("A"), or null
  * for the reaction's overall order: "order in NO = 2; order in H _2 = 1;
@@ -4271,6 +4293,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         }
         return key && laws.some((law) => law.canon === key) ? { status: 'confirmed', exercise }
           : { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${laws.map((law) => JSON.stringify(law.printed)).join(' or ')}` };
+      }
+      // A mass-action expression (12.6): the key is an expression the answer
+      // prints with its left side, symbol for symbol and power for power.
+      if (item.form === 'mass-action') {
+        const printed = sourceMassActions(unit.answer);
+        if (!printed.length) return { ...differs, detail: `textin keys the expression ${JSON.stringify(item.answer)}, but source ${unit.id} prints no expression with a left side (${JSON.stringify(unit.answer.slice(0, 120))})` };
+        return key && printed.some((entry) => entry.canon === key) ? { status: 'confirmed', exercise }
+          : { ...differs, detail: `textin keys the expression ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${printed.map((entry) => JSON.stringify(entry.printed)).join(' or ')}` };
       }
       // Several configurations to one part, each in the sentence of its
       // element ("Co has …: 1s²…3d⁷. I has …: …5p⁵", 6.4): the item whose

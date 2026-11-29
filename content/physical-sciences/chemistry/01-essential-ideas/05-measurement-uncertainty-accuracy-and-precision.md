@@ -101,7 +101,7 @@ Let’s work through these rules with a few examples.
 {{< fillin
   question="Round the following to the indicated number of significant figures: 0.424 (to two significant figures)"
   answer="0.42"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$0.42$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -109,7 +109,7 @@ Let’s work through these rules with a few examples.
 {{< fillin
   question="Round the following to the indicated number of significant figures: 0.0038661 (to three significant figures)"
   answer="0.00387"
-  answerForm="sig-figs:3 last-digit:0"
+  answerForm="sig-figs:3 last-digit:0 stem-value"
   answerDisplay="$0.00387$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; then find the first digit to be dropped and apply the rounding rules."
 >}}
@@ -117,7 +117,7 @@ Let’s work through these rules with a few examples.
 {{< fillin
   question="Round the following to the indicated number of significant figures: 421.25 (to four significant figures)"
   answer="421.2"
-  answerForm="sig-figs:4 last-digit:0"
+  answerForm="sig-figs:4 last-digit:0 stem-value"
   answerDisplay="$421.2$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -125,7 +125,7 @@ Let’s work through these rules with a few examples.
 {{< fillin
   question="Round the following to the indicated number of significant figures: 28,683.5 (to five significant figures)"
   answer="28684"
-  answerForm="sig-figs:5 last-digit:0"
+  answerForm="sig-figs:5 last-digit:0 stem-value"
   answerDisplay="$28{,}684$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -396,7 +396,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 704"
   answer="7.04\times10^{2}"
-  answerForm="sig-figs:3 last-digit:0 scientific-notation"
+  answerForm="sig-figs:3 last-digit:0 scientific-notation stem-value"
   answerDisplay="$7.04 \times 10^{2}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -404,7 +404,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 0.03344"
   answer="3.344\times10^{-2}"
-  answerForm="sig-figs:4 last-digit:0 scientific-notation"
+  answerForm="sig-figs:4 last-digit:0 scientific-notation stem-value"
   answerDisplay="$3.344 \times 10^{-2}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -412,7 +412,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 547.9"
   answer="5.479\times10^{2}"
-  answerForm="sig-figs:4 last-digit:0 scientific-notation"
+  answerForm="sig-figs:4 last-digit:0 scientific-notation stem-value"
   answerDisplay="$5.479 \times 10^{2}$"
   hint="Recall which digits are significant; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -420,7 +420,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 22086"
   answer="2.2086\times10^{4}"
-  answerForm="sig-figs:5 last-digit:0 scientific-notation"
+  answerForm="sig-figs:5 last-digit:0 scientific-notation stem-value"
   answerDisplay="$2.2086 \times 10^{4}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -428,7 +428,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 1000.00"
   answer="1.00000\times10^{3}"
-  answerForm="sig-figs:6 last-digit:0 scientific-notation"
+  answerForm="sig-figs:6 last-digit:0 scientific-notation stem-value"
   answerDisplay="$1.00000 \times 10^{3}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -436,7 +436,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 0.0000000651"
   answer="6.51\times10^{-8}"
-  answerForm="sig-figs:3 last-digit:0 scientific-notation"
+  answerForm="sig-figs:3 last-digit:0 scientific-notation stem-value"
   answerDisplay="$6.51 \times 10^{-8}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -444,7 +444,7 @@ uncertain
 {{< fillin
   question="Express the following number in exponential notation with correct significant figures: 0.007157"
   answer="7.157\times10^{-3}"
-  answerForm="sig-figs:4 last-digit:0 scientific-notation"
+  answerForm="sig-figs:4 last-digit:0 scientific-notation stem-value"
   answerDisplay="$7.157 \times 10^{-3}$"
   hint="Test each zero against the rules for leading, captive, and trailing zeros; in exponential notation the coefficient carries every significant figure and the power of ten locates the decimal point."
 >}}
@@ -510,7 +510,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: 0.436"
   answer="0.44"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$0.44$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -518,7 +518,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: 9.000"
   answer="9.0"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$9.0$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -526,7 +526,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: 27.2"
   answer="27"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$27$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -534,7 +534,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: 135"
   answer="140"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$140$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}
@@ -542,7 +542,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: $1.497 \times 10^{-3}$"
   answer="1.5\times10^{-3}"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$1.5 \times 10^{-3}$"
   hint="Recall what the power of ten does in exponential notation; then find the first digit to be dropped and apply the rounding rules."
 >}}
@@ -550,7 +550,7 @@ uncertain
 {{< fillin
   question="Round off the following number to two significant figures: 0.445"
   answer="0.44"
-  answerForm="sig-figs:2 last-digit:0"
+  answerForm="sig-figs:2 last-digit:0 stem-value"
   answerDisplay="$0.44$"
   hint="Find the first digit to be dropped, then apply the rounding rules."
 >}}

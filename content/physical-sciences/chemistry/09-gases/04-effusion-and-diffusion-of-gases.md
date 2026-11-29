@@ -198,7 +198,7 @@ $$\frac{v_\text{A}^2}{v_\text{B}^2} = \frac{m_\text{B}}{m_\text{A}}$$
 
 $$\left(\frac{v_\text{A}^2}{v_\text{B}^2}\right)^{1/2} = \left(\frac{m_\text{B}}{m_\text{A}}\right)^{1/2}$$
 
-$$\frac{v_\text{A}}{v_\text{B}} = \left(\frac{m_\text{B}}{m_\text{A}}\right)^{1/2}.$$
+$$\frac{v_\text{A}}{v_\text{B}} = \left(\frac{m_\text{B}}{m_\text{A}}\right)^{1/2}$$
 
 Since the rate of effusion of a gas depends directly on the (average) speed of its molecules, $\frac{\text{rate A}}{\text{rate B}} = \frac{v_\text{A}}{v_\text{B}} = \left(\frac{m_\text{B}}{m_\text{A}}\right)^{1/2}$.
 ===CHECKS===

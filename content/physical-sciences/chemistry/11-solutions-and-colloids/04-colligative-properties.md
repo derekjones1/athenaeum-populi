@@ -558,7 +558,7 @@ Considering the first of these examples, and assuming complete dissociation, a 1
 $$
 \begin{aligned}
 \Delta T_\text{f} &= 2.0\ \text{mol ions/kg water} \times 1.86\ {}^\circ\text{C kg water/mol ion} \\
-&= 3.7\ {}^\circ\text{C}.
+&= 3.7\ {}^\circ\text{C}
 \end{aligned}
 $$
 

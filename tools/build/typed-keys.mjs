@@ -47,10 +47,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { chargeWritings, configurationWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { chargeWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 
 /** The forms typed in several writings, each by its writer. */
-const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings };
+const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings, 'mass-action': massActionWritings };
 const REPO = fileURLToPath(new URL('../..', import.meta.url)).replace(/\/$/, '');
 const BASE = process.env.BASE_URL || 'http://127.0.0.1:1315';
 const args = process.argv.slice(2);

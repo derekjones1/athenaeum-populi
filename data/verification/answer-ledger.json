@@ -3093,6 +3093,14 @@
     "result": "agrees"
    }
   },
+  "056325c66a09a331": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (a); key 0.44 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0565d6c90a04230e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -7914,14 +7922,6 @@
   "0eb6c4bc150c9119": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: next generation sequencing (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "0eb6d567767988b7": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (b); key 9.0 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -14224,6 +14224,10 @@
     "result": "agrees"
    }
   },
+  "1a253c195b666e8b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp44111184: model answer is the source solution, closing period added | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied | re-read November 29, 2026 (display-math punctuation lint): the sentence’s period removed from the end of the model answer’s display equation; the question, the hint, the rubric, and every other character of the model answer unchanged"
+  },
   "1a2646ef84fe24a9": {
    "verdict": "ok",
    "note": "KC 1 3.4 § Example: Calculation of Parts per Million and Parts per Billion Concentrations, m68704",
@@ -19478,14 +19482,6 @@
     "result": "agrees"
    }
   },
-  "245e303aebc01528": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (a); key 0.42 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "246332367c7f0b50": {
    "verdict": "ok",
    "note": "source exercise fs-idp85203904 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -20561,10 +20557,6 @@
   "263463949665e996": {
    "verdict": "ok",
    "note": "KC 2 6.2 § Endergonic Reactions and Exergonic Reactions, m66459 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | parent re-read 2026-09-24 (Biology re-review ch46–47 + KC 1–17): model answer from the module's own sentences, rubric clauses decompose it with no new claim, no nearby key printed"
-  },
-  "2635c3ec44975935": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp252983408 (Answer note fs-idm330964176): [F] = (k1[F2]/k-1)^1/2, model answer framed in the question's words"
   },
   "263b8b49d624d4a5": {
    "verdict": "ok",
@@ -23934,14 +23926,6 @@
   "2ce4b37cd50c9220": {
    "verdict": "ok",
    "note": "KC 6 30.5 § Movement of Water and Minerals in the Xylem, m66600 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "2ce4fe32fd38c20e": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -29853,14 +29837,6 @@
     "result": "agrees"
    }
   },
-  "388d8f8f3d463461": {
-   "verdict": "ok",
-   "note": "22086: captive zero significant, 5 sig figs; decimal point moves 4 places left: 2.2086 x 10^4. Stem regrouped to the CNXML's 22086 (G7); key unchanged.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "388f4131566a473f": {
    "verdict": "ok",
    "note": "KC 5 24.5 § introduction, m66563 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology knowledge check 21-29 author (KC) selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the mycorrhizae and farming paragraph, Section 24.5)"
@@ -32107,14 +32083,6 @@
   "3cea2c90c42d3f1e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "3cf8434f37f16d08": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (c); key 421.2 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -43478,6 +43446,14 @@
     "result": "agrees"
    }
   },
+  "52f99887ee12d9d8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (b); key 0.00387 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "52f9ddfc63c4b4f4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -43779,6 +43755,14 @@
   "537e415020871328": {
    "verdict": "ok",
    "note": "source exercise fs-idp63165504 (printed 3), member Pb: answer lists it under cations (metals)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "538de6a7cb4d9e81": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (b); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -51051,6 +51035,14 @@
     "result": "agrees"
    }
   },
+  "618513fc1788068a": {
+   "verdict": "ok",
+   "note": "22086: captive zero significant, 5 sig figs; decimal point moves 4 places left: 2.2086 x 10^4. Stem regrouped to the CNXML's 22086 (G7); key unchanged. | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "618d0bb0f65dc0a6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -52668,14 +52660,6 @@
   "6596bd77f262765e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "659a3f0736a723e8": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (c); key 27 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -55269,6 +55253,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-B",
+    "result": "agrees"
+   }
+  },
+  "6af6b9595efeec2b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (g); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -59176,14 +59168,6 @@
     "result": "agrees"
    }
   },
-  "72a43d4134463d5d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (b); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "72aa99dd417f6233": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -59543,6 +59527,14 @@
   "736c46c41757ac71": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7372587b3ea5b53d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (c); key 421.2 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -61413,6 +61405,14 @@
   "76f4df9a513effd9": {
    "verdict": "ok",
    "note": "body cloze from § Building Phylogenetic Trees: \"For example, in , all the organisms in the orange region evolved from a single ancestor that had amniotic eggs.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "76f6b58ecdb50d47": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (a); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -63646,22 +63646,6 @@
   "7b0f5092c7951075": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "7b11e0915906fec9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (f); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "7b1295a2a8952153": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (a); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -66060,6 +66044,14 @@
     "result": "agrees"
    }
   },
+  "7fb4286a5fffbb7b": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (a); key 0.42 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7fb45aa3875cdc8e": {
    "verdict": "ok",
    "note": "source exercise fs-idp28640208 (options-differ) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -67152,6 +67144,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "82009afaf84a4d47": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp28025040; source answer carried as the model answer; rubric clause split after the fix check (parent), model answer unchanged | re-read November 15, 2026: rubric clauses rewritten as runs of the model answer’s words; question, hint, and model answer unchanged | carried November 17, 2026 (notation-lint sweep): re-hashed by a row gap (\\\\[6pt]) in the model answer’s display; the question and the key are byte-for-byte unchanged | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied | re-read November 29, 2026 (display-math punctuation lint): the sentence’s period removed from the end of the model answer’s display equation; the question, the hint, the rubric, and every other character of the model answer unchanged"
   },
   "8200ca3baef89217": {
    "verdict": "ok",
@@ -72322,14 +72318,6 @@
     "result": "agrees"
    }
   },
-  "8c3c8508ea3262d5": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (c); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "8c4668b2f9000c5a": {
    "verdict": "ok",
    "note": "Critical Thinking eip-485 (scoliosis); model answer is the source solution verbatim, checkpoints decompose its four sentences with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -73827,14 +73815,6 @@
   "8f2daa0628de366b": {
    "verdict": "ok",
    "note": "m66609 CT exercise fs-idm115792144: model answer is the source solution verbatim ('Asexual reproduction in plants can take place by natural methods or artificial methods. Natural methods include strategies used by the plant to propagate itself. Artificial methods include grafting, cutting, layering, and micropropagation.'), checkpoints decompose its two content clauses with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "8f2f17dfd4c821b8": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (g); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "8f2f3b41c650be45": {
    "verdict": "ok",
@@ -80093,6 +80073,14 @@
     "result": "agrees"
    }
   },
+  "9b97156c503a4942": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (c); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9ba7c35f6dbd405b": {
    "verdict": "ok",
    "note": "KC 6 28.5 § Circulatory Adjustments, m46335",
@@ -83358,6 +83346,14 @@
     "result": "agrees"
    }
   },
+  "a1ffff5800bf599f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (e); key 1.5\\times10^{-3} from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a2019d4a3c5addc4": {
    "verdict": "ok",
    "note": "body CYU selfcheck, model answer assembled from the immediate-phase paragraphs (fs-id1167663638265, fs-id1167661591010) and the late-phase paragraph (fs-id1167663507996) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -84986,14 +84982,6 @@
    "note": "KC 3 14.6 § note visual-connection point mutation types (fs-id2046784), m66392 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "a4f20f3892dc7771": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (a); key 0.44 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -91080,10 +91068,6 @@
     "result": "agrees"
    }
   },
-  "b15a7d0972311270": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp44111184: model answer is the source solution, closing period added | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
   "b15c3ab5bba62064": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -92683,6 +92667,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm32929264 part (a) drawing self-check, image phsphorus2_img (source's ion drawing not chlorate; D6a, Source note after block)"
   },
+  "b46fc901e9137999": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (c); key 27 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b4705f95eed6d19c": {
    "verdict": "ok",
    "note": "source exercise fs-id1172101689049 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -93066,14 +93058,6 @@
   "b5296f21017e2a4d": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "b52b66a56d8274ae": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (b); key 0.00387 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "b52f5550f2e5db05": {
    "verdict": "ok",
@@ -94879,14 +94863,6 @@
     "result": "agrees"
    }
   },
-  "b89667f17d9d9ac9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (e); key 1.5\\times10^{-3} from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "b89a749bc7afbcdb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95033,14 +95009,6 @@
   "b8d4bd125a5e7990": {
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Determine the number of triangles possible given $a=31$, $b=)"
-  },
-  "b8d525f3c2bc47e8": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp24074624 part (e); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "b8de56f284fd259b": {
    "verdict": "ok",
@@ -95394,6 +95362,14 @@
   "b9928840d9904574": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm285627376: k = 0.00184/(0.0040^2 x 0.0020) = 57500 exactly; data two figures -> 5.8e4 (source 5.75e4; G5 correction, erratum 3564) (re-hashed after rulings round; key unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b997fb8dab2df5bd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (e); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -104776,6 +104752,14 @@
     "result": "agrees"
    }
   },
+  "cbf6dd85faf39aa6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (d); key 140 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cbf88641dcb928ad": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idm136194528, solution fs-idm85024048 (m66622). Model answer is the source solution verbatim, reformatted into the same four sentences; each ===CHECKS=== checkpoint is one of those four sentences' own clause, no new claim."
@@ -105121,6 +105105,14 @@
    "note": "m66624 fs-idm94176704, solution B (blood clots or burst blood vessels); matches module text (Stroke is often caused by blood clots and can also be caused by the bursting of a weak blood vessel). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "ccc1686093a00057": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp24074624 part (f); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -106510,6 +106502,14 @@
   "cf6eb8f5ed032d8e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cf74f60ac7d506de": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (b); key 9.0 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -108487,14 +108487,6 @@
   "d3d9e2f87d49bece": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "d3db898660c8e02a": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (f); key 0.44 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -114181,6 +114173,14 @@
     "result": "agrees"
    }
   },
+  "df44edd2066b77a5": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp252983408 (Answer note fs-idm330964176): the source prints [F] = (k1[F2]/k-1)^1/2, keyed in print as a mass-action expression (a self-check until November 29, 2026); derived independently: the fast step at equilibrium gives k1[F2] = k-1[F]^2; the stem's closing sentence names the symbols and is the page's",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "df45458d393e111a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -115286,14 +115286,6 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver (blind, masked pages)",
-    "result": "agrees"
-   }
-  },
-  "e12d21a1f49d80aa": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp15391168 part (d); key 140 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -118224,6 +118216,14 @@
   "e6f5a443e03b7dda": {
    "verdict": "ok",
    "note": "fs-id2288656 key B; Birth: surfactant critical for inflation; RDS box: insufficient surfactant prevents inflation",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e6f5e389be15c92d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp15391168 part (f); key 0.44 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -129926,10 +129926,6 @@
     "result": "agrees"
    }
   },
-  "fda3d1a994de4df2": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp28025040; source answer carried as the model answer; rubric clause split after the fix check (parent), model answer unchanged | re-read November 15, 2026: rubric clauses rewritten as runs of the model answer’s words; question, hint, and model answer unchanged | carried November 17, 2026 (notation-lint sweep): re-hashed by a row gap (\\\\[6pt]) in the model answer’s display; the question and the key are byte-for-byte unchanged | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
   "fda3fd6d95feb140": {
    "verdict": "ok",
    "note": "Locally authored multiple choice (no source exercise tests objective 3 directly): keyed option restates the section's own sentence 'Small hydrophobic ligands can directly diffuse through the plasma membrane and interact with internal receptors,' distractors are the other receptor-binding mechanisms the section describes, none of which fit a small hydrophobic ligand. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -130111,6 +130107,14 @@
    "note": "parent re-read after a checker-driven edit (accept list, wording, or description); key unchanged and re-checked against the CNXML solution/glossary — 33.03 line 216; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "fe094d37f4d22aa9": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },

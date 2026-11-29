@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { keyedUnits, labelledQuantities, listMembers, printedNumerals, sequentialParts } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -67,7 +67,7 @@ const NUMBER = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?
  * names the rows of the playbook's "Shape rows" the shape alone points to
  * (`rowsFor` adds what the stem and the unit show).
  * Shapes: number, formula, equation, equation+, configuration, ordering,
- * quantum-numbers, rate-law, subshell, words, sentence, drawing.
+ * quantum-numbers, rate-law, mass-action, subshell, words, sentence, drawing.
  */
 export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
@@ -90,6 +90,13 @@ export function shapeOf(answer, stem = '') {
       const core = configurations.some((piece) => /^\[(?:He|Ne|Ar|Kr|Xe|Rn)\]$/.test(piece));
       return { shape: 'configuration', rows: ['configuration', 'atom-and-ion-configurations', ...(core ? ['core-configuration'] : []), ...(counts ? ['particle-counts'] : [])], component: `one textin answerForm="configuration" per configuration (${configurations.length})${counts ? ', and one whole-number fillin per count' : ''}, each closing with the atom or ion it asks` };
     }
+  }
+  //   A mass-action expression with its left side, alone ("[ F ] = ( ( k 1
+  //   [ F 2 ] )/( k −1 ) )^{1/2}", 12.6): a textin. One inside a longer
+  //   answer is that answer's shape, with the row added (rowsFor).
+  const expressions = sourceMassActions(text);
+  if (expressions.length && expressions.reduce((sum, entry) => sum + entry.printed.length, 0) >= 0.6 * text.length) {
+    return { shape: 'mass-action', rows: ['mass-action'], component: `${expressions.length > 1 ? `one textin answerForm="mass-action" per expression (${expressions.length})` : 'textin answerForm="mass-action"'}, its stem naming the quantities the expression is written in` };
   }
   //   A rate law, alone or followed by its rate constant and its order(s)
   //   ("rate = k [NOCl]^{2} ; k = 8.0 × 10^{−8} L/mol/h; second order",
@@ -449,10 +456,11 @@ export const FORM_SECTIONS = [
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
   { heading: 'Rate laws', when: (counts) => counts['rate-law'] > 0 },
+  { heading: 'Mass-action expressions', when: (counts) => counts['mass-action'] > 0 },
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
 export function formSections(counts, rows = []) {
-  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, hybridization: 0, graph: 0, ...counts };
+  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
   // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
@@ -499,6 +507,7 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
   if (sourceRateLaws(answer).length) add('rate-law');
+  if (sourceMassActions(answer).length) add('mass-action');
   // An order the answer states ("second order in NO", "overall order = 3"): a count.
   if (answerOrders(answer).length) add('count');
   if (wordy) {
@@ -578,7 +587,7 @@ function main(argv) {
   const known = new Set(allRows.map((row) => row.key));
   const bySection = new Map();
   const figureLines = [];
-  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'subshell', 'words', 'sentence', 'drawing'];
+  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing'];
   const flags = [];
   const notes = [];
   const reading = [];

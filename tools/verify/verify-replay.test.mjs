@@ -263,3 +263,31 @@ test('a rate law a text-in stem prints is a span a learner can copy (Chemistry 2
   assert.deepEqual(replays(PRINTS, 'rate = k[NO]²[H₂]'), ['rate = k[NO]²[H₂]'], 'a stem that prints its own key answers itself');
   assert.deepEqual(replays(PRINTS, 'rate = k[NO]²'), []);
 });
+
+test('a mass-action expression a text-in stem prints is a span a learner can copy (Chemistry 2e 12.6)', async () => {
+  const { checkText } = await import('../../assets/js/lib/text/check-text.mjs');
+  const KEY = '[F] = (k₁[F₂]/k₋₁)¹⁄²';
+  const replays = (question, key) => chemSpans(question, 'mass-action').filter((span) => checkText(span, key, { form: 'mass-action' }) === 'correct');
+  const ASKS = 'The first step of a proposed multistep mechanism is: F₂(g) ⇌ 2F(g) (fast). Derive the equation relating atomic fluorine concentration to molecular fluorine concentration. Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the step’s forward and reverse reactions.';
+  assert.deepEqual(replays(ASKS, KEY), [], 'the stem names the quantities and prints no expression of them');
+  assert.ok(chemSpans(ASKS, 'mass-action').includes(ASKS), 'the whole stem is replayed, and the reader refuses it');
+  assert.deepEqual(replays('The fast step gives [F] = (k₁[F₂]/k₋₁)¹⁄². Write it again.', KEY), ['[F] = (k₁[F₂]/k₋₁)¹⁄²', '(k₁[F₂]/k₋₁)¹⁄²'], 'a stem that prints its own key answers itself, with its left side or without');
+  assert.deepEqual(replays('Since the step is fast, the concentration is (k₁[F₂]/k₋₁)¹⁄², as shown. Write the equation.', KEY), ['(k₁[F₂]/k₋₁)¹⁄²']);
+  assert.deepEqual(replays('The fast step gives [F₂] = k₋₁[F]²/k₁. Write the equation for [F].', KEY), [], 'another expression of the stem is not the key');
+});
+
+test('a sig-figs fill-in that answers its own stem number "that value is right" fails replay (Chemistry 2e 12.5)', async () => {
+  const { tellsOnStem } = await import('./verify-replay.mjs');
+  const question = 'The rate of the reaction increases 1.47 times if the temperature changes from 30 °C to 37 °C. Enter the activation energy in kJ/mol.';
+  const params = { question, answer: '40', answerForm: 'sig-figs:1 last-digit:0' };
+  // As the field grades it, the question along: no sentence.
+  for (const span of ['1.47', '30', '37']) assert.equal(tellsOnStem(span, params), null, span);
+  // The sabotage: a grader that is not given the question (or whose stem
+  // reading misses the number) says the sentence, and the gate reports it.
+  assert.equal(tellsOnStem('37', params, ''), 'That value is right — now round it to 1 significant figure.');
+  assert.equal(tellsOnStem('20', { question: 'x', answer: '18', answerForm: 'sig-figs:2 last-digit:1' }, ''), 'That agrees with the answer as far as it goes — now give it to 2 significant figures.');
+  // Not tells: a printed calculation typed back unfinished, a declared stem-value, a form without sig-figs.
+  assert.equal(tellsOnStem('628 \\times 342', { question: 'Calculate $628 \\times 342$', answer: '2.15\\times10^{5}', answerForm: 'sig-figs:3 last-digit:0' }), null);
+  assert.equal(tellsOnStem('0.424', { question: 'Round 0.424', answer: '0.42', answerForm: 'sig-figs:2 last-digit:0 stem-value' }), null);
+  assert.equal(tellsOnStem('0.5', { question: 'Write 0.5 as a fraction', answer: '\\frac{1}{2}', answerForm: 'fraction' }), null);
+});

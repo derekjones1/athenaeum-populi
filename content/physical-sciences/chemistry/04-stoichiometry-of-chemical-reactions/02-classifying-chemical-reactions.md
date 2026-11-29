@@ -157,7 +157,7 @@ $$\text{acid} + \text{base} \longrightarrow \text{salt} + \text{water}$$
 
 To illustrate a neutralization reaction, consider what happens when a typical antacid such as milk of magnesia (an aqueous suspension of solid Mg(OH)₂) is ingested to ease symptoms associated with excess stomach acid (HCl):
 
-$$\ce{Mg(OH)2(s) + 2HCl(aq) -> MgCl2(aq) + 2H2O(l)}.$$
+$$\ce{Mg(OH)2(s) + 2HCl(aq) -> MgCl2(aq) + 2H2O(l)}$$
 
 Note that in addition to water, this reaction produces a salt, magnesium chloride.
 

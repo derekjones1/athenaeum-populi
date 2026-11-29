@@ -198,6 +198,9 @@ test('a Solution is prose: a formula is found as any run of its words, in the so
   assert.equal(solutionPrints(solution, 'C₁₀H₁₄N₂', 'formula'), true);
   assert.equal(solutionPrints(solution, 'CaH₂PO₄', 'formula'), false);
   assert.equal(solutionPrints('This is the aluminum cation, Al^{3+} .', 'Al³⁺', 'formula'), true);
+  // A mass-action expression (12.6), read with its left side by the grader's reader.
+  assert.equal(solutionPrints('Setting the rates equal gives: [F] = ( k _1 [F _2 ] / k _{−1} )^{1/2} , as required.', '[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action'), true);
+  assert.equal(solutionPrints('Setting the rates equal gives: [F] = ( k _{−1} [F _2 ] / k _1 )^{1/2} .', '[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action'), false);
   assert.equal(solutionPrints('This is the aluminum cation, Al^{3+} .', 'Al³⁻', 'formula'), false);
 });
 

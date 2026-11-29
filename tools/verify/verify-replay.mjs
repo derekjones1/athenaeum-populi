@@ -73,7 +73,7 @@ import { availableParallelism } from 'node:os';
 import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
-import { checkAnswer, checkFormAsGraded } from '../../assets/js/lib/math/check-answer.mjs';
+import { checkAnswer, checkFormAsGraded, describeFormFeedback } from '../../assets/js/lib/math/check-answer.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 
 // file (repo-relative) + a question prefix that names ONE fillin + the exact
@@ -121,12 +121,48 @@ export function chemSpans(question, form) {
     const runs = [...question.matchAll(/(?:\brate\s*=\s*)?\bk(?:\s*\[[^\]]+\][⁰¹²³⁴⁵⁶⁷⁸⁹]*)*/gi)].map((m) => m[0].trim()).filter((run) => /\[|=/.test(run));
     return [...new Set([...runs, question])];
   }
+  // A mass-action expression the stem prints ("where [F] = (k₁[F₂]/k₋₁)¹⁄²",
+  // 12.6): each clause that holds a bracket, from its left side if it has
+  // one and from its first bracket, parenthesis, or constant — and the
+  // whole stem, which the reader must refuse.
+  if (form === 'mass-action') {
+    const runs = [];
+    for (const clause of question.split(/[:;?]|\.(?=\s|$)|,\s/).map((piece) => piece.trim()).filter((piece) => /\[/.test(piece))) {
+      const sided = /(?:\[[^\]]+\]|\b[KQ][A-Za-z]{0,3}|\bk[₀-₉₋\d-]*)\s*=.*$/.exec(clause);
+      if (sided) runs.push(sided[0]);
+      const bare = /(?:[[(√]|\bk[₀-₉₋\d])[^=]*$/.exec(clause);
+      if (bare) runs.push(bare[0]);
+    }
+    return [...new Set([...runs.map((run) => run.trim()), question])];
+  }
   if (form === 'equation') {
     return [...question.matchAll(/[^:;?]*(?:⟶|→|⇌|->)[^;?]*/g)]
       .map((m) => m[0].trim().replace(/\.$/, '')).filter(Boolean);
   }
   return [...new Set(question.split(/\s+/).map((token) => token.replace(/^[(“"]+|[.,;:?!)”"]+$/g, ''))
     .filter((token) => /[A-Z]/.test(token)))];
+}
+
+/**
+ * The sentence a sig-figs fill-in answers one of its own stem's numbers with,
+ * when that sentence says the value is right — or null. On a one-figure key
+ * of 40, the stem's 37 °C earned "That value is right — now round it to 1
+ * significant figure" (Chemistry 2e 12.5): not passable, and still a tell.
+ * The grader refuses it given the question (stemEcho), as the field gives
+ * it; this is the reading from outside, over the gate's own spans. Two
+ * things are not tells: a calculation the stem prints, typed back unfinished
+ * (1.5's "628 × 342"), and an item that declares `stem-value`, whose stem
+ * prints the value to be rounded (the lint refuses the token where no stem
+ * number is that value).
+ */
+export function tellsOnStem(spelling, params, question = params.question) {
+  const form = params.answerForm || '';
+  if (!/(?:^|\s)sig-figs:/.test(form) || /(?:^|\s)stem-value(?:\s|$)/.test(form)) return null;
+  let status;
+  try { status = checkAnswer(spelling, params.answer, { mode: params.answerMode, form, question }); } catch { return null; }
+  if (status !== 'form') return null;
+  const sentence = describeFormFeedback(spelling, form, params.answer) || 'a form sentence';
+  return /finish the calculation/.test(sentence) ? null : sentence;
 }
 
 export const SOUND_COINCIDENCES = [
@@ -255,6 +291,13 @@ function replayFile(file) {
       // normalized one.
       const spellings = [...new Set([value, mathliveSpelling(value)])];
       let graded = false;
+      // A measured quantity's stem number that is told "that value is right"
+      // (tellsOnStem): graded as the field grades it, the question along.
+      const tell = spellings.map((spelling) => tellsOnStem(spelling, sc.params, q)).find(Boolean);
+      if (tell) {
+        const line = src.slice(0, sc.index).split('\n').length;
+        failures.push(`${rel}:${line} answers its own printed ${JSON.stringify(value.slice(0, 50))} with ${JSON.stringify(tell)} (answerForm=${JSON.stringify(sc.params.answerForm || '')}) — a number of the stem must grade "incorrect": the grader's stem reading (check-answer.mjs stemNumerals) missed it, or the item wrongly declares stem-value`);
+      }
       for (const spelling of spellings) {
         let admitted;
         try {

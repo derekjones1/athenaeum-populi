@@ -208,7 +208,9 @@ class FillInElement extends HTMLElement {
     // the value was ever compared, so a learner with a WRONG answer containing
     // parentheses was told "That value is right". Keep the ordering in one
     // place.
-    const status = this._check(latex, this.answer, { mode: this.answerMode, form: this.answerForm });
+    // The question goes along: a measured quantity's field does not answer a
+    // number of its own stem "that value is right" (check-answer.mjs stemEcho).
+    const status = this._check(latex, this.answer, { mode: this.answerMode, form: this.answerForm, question: this.dataset.question || '' });
     // The key goes along too: a right solution set typed in the other
     // notation earns 'form' with no answerForm declared, and its sentence
     // ("now write it in interval notation") is read off the key.

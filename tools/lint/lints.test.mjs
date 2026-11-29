@@ -3969,3 +3969,26 @@ test('a graph reading declares reading:<division> alone, on one numeral key, and
   assert.match(about(lint(fillin('17.7', 'reading:0'))).join('\n'), /not zero/);
   assert.match(about(lint(fillin('17.7', 'reading:5mL'))).join('\n'), /"reading:5mL" name no form/);
 });
+
+test('stem-value is declared beside sig-figs, on a stem that prints the value to be rounded (Chemistry 2e 1.5)', () => {
+  const lint = (question, answer, form) => lintHugo(`{{< fillin question="${question}" answer="${answer}" answerForm="${form}" hint="Count from the first nonzero digit." >}}`,
+    'content/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision.md').errors.filter((error) => /stem-value/.test(error));
+  assert.deepEqual(lint('Round off the following number to two significant figures: 135', '140', 'sig-figs:2 last-digit:0 stem-value'), []);
+  assert.match(lint('A reaction is run at 37 °C. Enter the activation energy in kJ/mol.', '52', 'sig-figs:2 last-digit:0 stem-value')[0], /no number of the stem is the key's value in another writing/);
+  assert.match(lint('Write 135 as a decimal.', '135', 'decimal stem-value')[0], /declared beside `sig-figs:<n> last-digit:<k>`/);
+});
+
+test('a mass-action key is declared, written in print, and takes no accept list (Chemistry 2e 12.6)', async () => {
+  const { lintLeaks } = await import('./lints-leaks.mjs');
+  const PAGE = 'content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md';
+  const item = (answer, form = '', accept = '') => `Body text.\n\n{{< textin\n  question="The first step of a proposed multistep mechanism is: F₂(g) ⇌ 2F(g) (fast). Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁."\n  answer="${answer}"${form ? `\n  answerForm="${form}"` : ''}${accept ? `\n  accept="${accept}"` : ''}\n  hint="Set the rates of the forward and reverse reactions equal."\n>}}\n`;
+  const errors = (source, pattern) => lintHugo(source, 'content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md').errors.filter((error) => pattern.test(error));
+  const asWords = (source) => lintLeaks(source, PAGE).errors.filter((error) => /mass-action expression graded as words — declare answerForm="mass-action"/.test(error)).length;
+  assert.equal(asWords(item('[F] = (k₁[F₂]/k₋₁)¹⁄²')), 1);
+  assert.equal(asWords(item('Kc = [NH₃]²/([N₂][H₂]³)')), 1);
+  assert.equal(asWords(item('[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action')), 0);
+  assert.equal(asWords(item('the equilibrium constant')), 0);
+  assert.deepEqual(errors(item('[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action'), /mass-action|not written in print|accept/), []);
+  assert.equal(errors(item('[F] = (k1[F2]/k-1)^(1/2)', 'mass-action'), /not written in print/).length, 1);
+  assert.equal(errors(item('[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action', '(k1[F2]/k-1)^0.5'), /no accept list/).length, 1);
+});

@@ -307,12 +307,12 @@ function sectionAtLine(markdown) {
   return (line) => at[line - 1] ?? '';
 }
 
-const SOURCED_FORMS = /^(?:formula|equation|configuration|ordering|quantum-numbers|rate-law)$/;
+const SOURCED_FORMS = /^(?:formula|equation|configuration|ordering|quantum-numbers|rate-law|mass-action)$/;
 /** The items of a keyed-only book's check that must re-ask a worked example. */
 const mustBeSourced = (item) => item.type === 'fillin' || (item.type === 'textin' && SOURCED_FORMS.test(item.form || ''));
 
 /** The longest run of a Solution's words read as one formula, and as one equation. */
-const WINDOW = { formula: 14, equation: 48, configuration: 48, ordering: 24, 'quantum-numbers': 32, 'rate-law': 40 };
+const WINDOW = { formula: 14, equation: 48, configuration: 48, ordering: 24, 'quantum-numbers': 32, 'rate-law': 40, 'mass-action': 40 };
 
 /**
  * Whether a worked Solution prints a formula or an equation. A Solution is
