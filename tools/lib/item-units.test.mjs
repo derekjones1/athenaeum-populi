@@ -50,6 +50,7 @@ test('shownUnit reads what an answer display prints after its number', () => {
     ['$\\Delta H = -153\\ \\text{kJ}$', 'kJ'],
     ['$1.4 \\times 10^{2}\\ \\text{Calories}$', 'Cal'],
     ['$1{,}500\\ \\text{g}$ ($1.5\\ \\text{kg}$)', 'g'],
+    ['$-1{,}615.0\\ \\text{kJ/mol}$', 'kJ/mol'],
     ['$25.0\\%$', '%'],
   ]) assert.equal(shownUnit(display), unit, display);
   for (const display of ['$27$', '', undefined, '$\\tfrac{2.0\\ \\text{L}}{67.6\\ \\text{fl oz}}$', '$+3$']) assert.equal(shownUnit(display), null, String(display));

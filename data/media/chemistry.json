@@ -14999,6 +14999,311 @@
       "alt": "In this figure, two graphs are shown. The x-axes are labeled, “Extent of reaction,” and the y-axes are labeled, “Energy ( k J ).” The y-axes are marked off from 0 to 50 in intervals of five. In a, a blue curve is shown. It begins with a horizontal segment at about 6. The curve then rises sharply near the middle to reach a maximum of about 32 and similarly falls to another horizontal segment at about 10. In b, the curve begins and ends similarly, but the maximum reached near the center of the graph is only 20.",
       "caption": ""
     },
+    "CNX_Chem_13_00_Blood": {
+      "source": "media/CNX_Chem_13_00_Blood.jpg",
+      "sourceSha256": "1a4324a4cf58df8e73eb98781622c875f9ca2b56db459b29628d8303a8fffc17",
+      "module": "m68796",
+      "kind": "photo",
+      "width": 1300,
+      "height": 600,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_Chem_13_00_Blood-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 600,
+          "file": "CNX_Chem_13_00_Blood-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An image depicts three tan squares, lying side-by-side along the upper left corner. Two of the same squares also lie side-by-side in the lower right corner. Each square has a black dot in the center. One of the squares is labeled, “C O subscript 2,” and has a double-headed arrow pointing from it to a red tube-like structure that runs between the squares across the image from the upper right to the lower left. This arrow is labeled, “C O subscript 2 dissolved in plasma.” The red tube has two round red shapes in it, and the upper one is labeled, “C O subscript 2 carried in red blood cells.” The gaps between the squares and the red tube are colored light blue. One of the squares along the top of the image is labeled, “C O subscript 2,” and is connected by a double-headed arrow to an equation in the red tube that is labeled, “C O subscript 2, a plus sign, H subscript 2 O, right-facing arrow, H subscript 2 C O subscript 3, right-facing arrow, H C O subscript 3 superscript negative sign, plus sign, H superscript positive sign.” The compound “H C O subscript 3 superscript negative sign” is then connected by a double-headed arrow to the space in the red tube and is labeled, “H C O subscript 3 superscript negative sign dissolved in plasma as carbonic acid.”",
+      "caption": "Transport of carbon dioxide in the body involves several reversible chemical reactions, including hydrolysis and acid ionization (among others)."
+    },
+    "CNX_Chem_13_01_SuperSat": {
+      "source": "media/CNX_Chem_13_01_SuperSat.jpg",
+      "sourceSha256": "b195017dd7d5f118693907dfb1c6cd06361778f39bee9497da1facd9897b5ed0",
+      "module": "m68799",
+      "kind": "photo",
+      "width": 975,
+      "height": 670,
+      "variants": [
+        {
+          "width": 800,
+          "height": 549,
+          "file": "CNX_Chem_13_01_SuperSat-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 670,
+          "file": "CNX_Chem_13_01_SuperSat-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A bottle of soda sitting on the ground is shown with a large amount of fizz-filled liquid spewing out of the top.",
+      "caption": "Opening a soft-drink bottle lowers the CO 2 pressure above the beverage, shifting the dissolution equilibrium and releasing dissolved CO 2 from the beverage. (credit: modification of work by “D Coetzee”/Flickr)"
+    },
+    "CNX_Chem_13_01_bromine": {
+      "source": "media/CNX_Chem_13_01_bromine.jpg",
+      "sourceSha256": "6c6cd713a11f85eb176f86b8038ab240f9d8435eb90cc7728cd4b04bdd2f3723",
+      "module": "m68797",
+      "kind": "photo",
+      "width": 650,
+      "height": 767,
+      "variants": [
+        {
+          "width": 650,
+          "height": 767,
+          "file": "CNX_Chem_13_01_bromine-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A glass container is shown that is filled with an orange-brown gas and a small amount of dark orange liquid.",
+      "caption": "A sealed tube containing an equilibrium mixture of liquid and gaseous bromine. (credit: http://images-of-elements.com/bromine.php)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_01_dynamic": {
+      "source": "media/CNX_Chem_13_01_dynamic.jpg",
+      "sourceSha256": "d0eb8f09840511feaa1be9026c2c63f2e5888e09e12e6dc5577842b28f02c55a",
+      "module": "m68797",
+      "kind": "photo",
+      "width": 650,
+      "height": 483,
+      "variants": [
+        {
+          "width": 650,
+          "height": 483,
+          "file": "CNX_Chem_13_01_dynamic-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two people are shown throwing juggling pins back and forth to one another.",
+      "caption": "A two-person juggling act illustrates the dynamic aspect of chemical equilibria. Each person is throwing and catching clubs at the same rate, and each holds a (approximately) constant number of clubs.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_01_equilibrium": {
+      "source": "media/CNX_Chem_13_01_equilibrium.jpg",
+      "sourceSha256": "766ecd03bfbf9e82c4cd48eaa10b1207a8b21b51b3b5e2bf0de66a5b524f4139",
+      "module": "m68797",
+      "kind": "photo",
+      "width": 650,
+      "height": 1285,
+      "variants": [
+        {
+          "width": 650,
+          "height": 1285,
+          "file": "CNX_Chem_13_01_equilibrium-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A three-part diagram is shown and labeled, “a,” “b,” and “c.” In part a, at the top of the diagram, three beakers are shown, and each one contains a sealed tube. The tube in the left beaker is labeled “t equals 0.” It is full of a colorless gas which is connected to a zoom-in view of the particles in the tube by a downward-facing arrow. This particle view shows seven particles, each composed of two connected blue spheres. Each blue sphere is connected to two red spheres. This type of particle is labeled “N subscript 2 O subscript 4.” The tube in the middle beaker is labeled “pre-equilibrium.” It is full of a light brown gas which is connected to a zoom-in view of the particles in the tube by a downward-facing arrow. This particle view shows nine particles, five of which are composed of two connected blue spheres. Each blue sphere is connected to two red spheres. This type of particle is labeled “N subscript 2 O subscript 4.” The remaining four are composed of two red spheres connected to a blue sphere. This type of particle is labeled “N O subscript 2.” The tube in the right beaker is labeled “at equilibrium.” It is full of a brown gas which is connected to a zoom-in view of the particles in the tube by a downward-facing arrow. This particle view shows eleven particles, three of which are composed of two connected blue spheres. Each blue sphere is connected to two red spheres. The remaining eight are composed of two red spheres connected to a blue sphere. In part b, in the middle of the image, is one graph. This graph has a y-axis labeled, “Concentration,” and an x-axis labeled, “Time.” A red line labeled, “N O subscript 2,” begins in the bottom left corner of the graph at a point labeled, “0,” and rises near the highest point on the y-axis before it levels off and becomes horizontal. A blue line labeled, “N subscript 2 O subscript 4,” begins near the highest point on the y-axis and drops below the midpoint of the y-axis before leveling off. In part c, at the bottom of the image is another graph. This graph has a y-axis labeled, “Rate,” and an x-axis labeled, “Time.” A red line labeled, “k subscript f, [ N subscript 2 O subscript 4 ],” begins in the bottom left corner of the graph at a point labeled, “0,” and rises near the middle of the y-axis before it levels off and becomes horizontal. A blue line labeled, “k subscript f, [ N O subscript 2 ] superscript 2,” begins near the highest point on the y-axis and drops to the same point on the y-axis as the red line before leveling off. The point where both lines become horizontal is labeled, “Equilibrium achieved.”",
+      "caption": "(a) A sealed tube containing colorless N 2 O 4 darkens as it decomposes to yield brown NO 2 . (b) Changes in concentration over time as the decomposition reaction achieves equilibrium. (c) At equilibrium, the forward and reverse reaction rates are equal."
+    },
+    "CNX_Chem_13_02_mixtures": {
+      "source": "media/CNX_Chem_13_02_mixtures.jpg",
+      "sourceSha256": "ca57620ef669111765709758c1607ab1c844d9fbd0fdab7d6245843e8f35cc45",
+      "module": "m68798",
+      "kind": "photo",
+      "width": 1300,
+      "height": 617,
+      "variants": [
+        {
+          "width": 800,
+          "height": 379,
+          "file": "CNX_Chem_13_02_mixtures-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 617,
+          "file": "CNX_Chem_13_02_mixtures-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two sets of bar graphs are shown. The left is labeled, “Before reaction,” and the right is labeled, “At equilibrium.” Both graphs have y-axes labeled, “Concentration ( M ),” and three bars on the x-axes labeled, “Mixture 1,” “Mixture 2,” and “Mixture 3.” The y-axis has a scale beginning at 0.00 and ending at 0.10, with measurement increments of 0.02. The bars on the graphs are color coded and a key is provided with a legend. Red is labeled, “C O;” blue is labeled, “H subscript 2 O;” green is labeled, “C O subscript 2,” and yellow is labeled, “H subscript 2.” The graph on the left shows the red bar for mixture one just above 0.02, labeled “0.0243,” and the blue bar near 0.05, labeled “0.0243.” For mixture two, the green bar is near 0.05, labeled “0.0468,” and the yellow bar is near 0.09, labeled “0.0468.” For mixture 3, the red bar is near 0.01, labeled “0.0330,” the blue bar is slightly above that, labeled “0.190,” with green and yellow topping it off at 0.02. Green is labeled “0.00175” and yellow is labeled “0.00160.” On the right graph, the bar for mixture one shows the red bar slightly above 0.01, labeled “0.0135,” the blue bar stacked on it rising slightly above 0.02, labeled “0.0135,” the green rising near 0.04, labeled “0.0108,” and the yellow bar reaching near 0.05, labeled “0.0108.” A label above this bar reads, “Q equals 0.640.” The bar for mixture two shows the red bar slightly above 0.02, labeled “0.0260,” the blue bar stacked on it rising near 0.05, labeled “0.0260,” the green rising near 0.07, labeled “0.0208,” and the yellow bar reaching near 0.10, labeled “0.0208.” A label above this bar reads “Q equals 0.640.” The bar for mixture three shows the red bar near 0.01, labeled “0.0231,” the blue bar stacked on it rising slightly above 0.01, labeled “0.00909,” the green rising near 0.02, labeled “0.0115,” and the yellow bar reaching 0.02, labeled “0.0117.” A label above this bar reads “Q equals 0.640”.",
+      "caption": "Compositions of three mixtures before (Q c ≠ K c ) and after (Q c = K c ) equilibrium is established for the reaction CO ( g ) + H 2 O ( g ) ⇌ CO 2 ( g ) + H 2 ( g ) ."
+    },
+    "CNX_Chem_13_02_quotient": {
+      "source": "media/CNX_Chem_13_02_quotient.jpg",
+      "sourceSha256": "eb7d150b98fc9ba77e1909264cc0f6d7c1d7cd5d099753ec3a83aacd906dd43c",
+      "module": "m68798",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1115,
+      "variants": [
+        {
+          "width": 800,
+          "height": 686,
+          "file": "CNX_Chem_13_02_quotient-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1115,
+          "file": "CNX_Chem_13_02_quotient-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Four graphs are shown and labeled, “a,” “b,” “c,” and “d.” All four graphs have a vertical dotted line running through the middle labeled, “Equilibrium is reached.” The y-axis on graph a is labeled, “Concentration,” and the x-axis is labeled, “Time.” Three curves are plotted on graph a. The first is labeled, “[ S O subscript 2 ];” this line starts high on the y-axis, ends midway down the y-axis, has a steep initial slope and a more gradual slope as it approaches the far right on the x-axis. The second curve on this graph is labeled, “[ O subscript 2 ];” this line mimics the first except that it starts and ends about fifty percent lower on the y-axis. The third curve is the inverse of the first in shape and is labeled, “[ S O subscript 3 ].” The y-axis on graph b is labeled, “Concentration,” and the x-axis is labeled, “Time.” Three curves are plotted on graph b. The first is labeled, “[ S O subscript 2 ];” this line starts low on the y-axis, ends midway up the y-axis, has a steep initial slope and a more gradual slope as it approaches the far right on the x-axis. The second curve on this graph is labeled, “[ O subscript 2 ];” this line mimics the first except that it ends about fifty percent lower on the y-axis. The third curve is the inverse of the first in shape and is labeled, “[ S O subscript 3 ].” The y-axis on graph c is labeled, “Reaction Quotient,” and the x-axis is labeled, “Time.” A single curve is plotted on graph c. This curve begins at the bottom of the y-axis and rises steeply up near the top of the y-axis, then levels off into a horizontal line. The top point of this line is labeled, “k.” The y-axis on graph d is labeled, “Reaction Quotient,” and the x-axis is labeled, “Time.” A single curve is plotted on graph d. This curve begins near the edge of the top of the y-axis and falls steeply toward the x-axis, then levels off into a horizontal line. The bottom point of this line is labeled, “k.”",
+      "caption": "Changes in concentrations and Q c for a chemical equilibrium achieved beginning with (a) a mixture of reactants only and (b) products only."
+    },
+    "CNX_Chem_13_03_catalyst": {
+      "source": "media/CNX_Chem_13_03_catalyst.jpg",
+      "sourceSha256": "61ed4b131987d7cf0103a8a895fae11f0e43e7dcfb3af4f3661e2dc3ee142780",
+      "module": "m68799",
+      "kind": "photo",
+      "width": 650,
+      "height": 618,
+      "variants": [
+        {
+          "width": 650,
+          "height": 618,
+          "file": "CNX_Chem_13_03_catalyst-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown labeled “Transition state.” The y-axis on the graph is labeled “Energy” and the x-axis is labeled “Extent of Reaction.” Two curves are plotted on the graph. Both start mid-way up the y-axis. The red curve has a steep initial slope as it increases, then reaches its peak where it meets a horizontal dotted line, then has a steep decline before leveling out. From the initial point to the horizontal line, there is a vertical line with arrows on each end labeled “E subscript a forward.” From the end point to the horizontal line, there is a vertical line with arrows on each end labeled “E subscript a reverse.” The second curve is less steep than the first and does not reach as high of a peak on the y-axis. It meets a separate horizontal dotted line at its peak, then declines at a similar rate to the first curve before leveling out with the first curve. From the initial point where the slope begins to increase to the horizontal line, there is a vertical line with arrows on each end labeled “E subscript a forward.” From the end point right as it levels out to the horizontal line, there is a vertical line with arrows on each end labeled “E subscript a reverse.”",
+      "caption": "Reaction diagrams for an elementary process in the absence (red) and presence (blue) of a catalyst. The presence of catalyst lowers the activation energies of both the forward and reverse reactions but does not affect the value of the equilibrium constant.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_03_factory": {
+      "source": "media/CNX_Chem_13_03_factory.jpg",
+      "sourceSha256": "bc170f5ed412a90022c4143b278f3c57545845ce40a9c1176482d8daddd17660",
+      "module": "m68799",
+      "kind": "photo",
+      "width": 1300,
+      "height": 843,
+      "variants": [
+        {
+          "width": 800,
+          "height": 518,
+          "file": "CNX_Chem_13_03_factory-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 843,
+          "file": "CNX_Chem_13_03_factory-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown that is composed of three main sections. The first section shows an intake pipe labeled with blue arrows and the terms, “N subscript 2, H subscript 2, feed gases,” and “Compressor.” This pipe leads to a large chamber with a turbine in the top section and a coil in the bottom section. From top to bottom, the sections of this chamber are labeled, “Heat exchanger,” “Catalyst chamber 400 to 500 degrees C,” “Catalyst,” “Heater,” and “Preheated feed gases.” One pipe leads from the top of this chamber with red arrows and is labeled, “N H subscript 3 and unreacted N subscript 2, H subscript 2,” while another pipe leads to the bottom of the chamber and reads, “Compressor,” and has orange arrows going through it. These two pipes are connected to a square container that is labeled, “Heat exchanger,” and has red arrows going into it from the upper pipe, orange arrows going away from it to the lower pipe and into a third system. The pipes leading into and out of the heat exchanger are labeled, “Recycled N subscript 2, H subscript 2.” The third system shows a container with an interior zig-zag-shaped pipe that sits on a base that contains a curled pipe on a storage tank. From the top of the image to the bottom are the terms, “N H subscript 3 and unreacted N subscript 2, H subscript 2,” “Condenser,” “Cold water in,” “Refrigeration,” “N H subscript 3 ( l ),” and “Storage” Blue arrows lead away from the base of this system and into the second system while other blue arrows lead into the system from the right side of the diagram and back out of the same chamber.",
+      "caption": "The figure shows a typical industrial setup for the commercial production of ammonia by the Haber-Bosch process. The process operates under conditions that stress the chemical equilibrium to favor product formation."
+    },
+    "CNX_Chem_13_04_ICETable1_img": {
+      "source": "media/CNX_Chem_13_04_ICETable1_img.jpg",
+      "sourceSha256": "c8b49225a6659e4ff9f5757fa927083e4ac3dc338ec37d7c7e3b961849767be8",
+      "module": "m68801",
+      "kind": "photo",
+      "width": 975,
+      "height": 321,
+      "variants": [
+        {
+          "width": 800,
+          "height": 263,
+          "file": "CNX_Chem_13_04_ICETable1_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 321,
+          "file": "CNX_Chem_13_04_ICETable1_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “I subscript 2 plus sign I superscript negative sign equilibrium arrow I subscript 3 superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.000 times 10 to the negative third power, negative x, [ I subscript 2 ] subscript i minus x. The second column has the following: 1.000 times 10 to the negative third power, negative x, [ I superscript negative sign ] subscript i minus x. The third column has the following: 0, positive x, [ I superscript negative sign ] subscript i plus x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_04_ICETable2_img": {
+      "source": "media/CNX_Chem_13_04_ICETable2_img.jpg",
+      "sourceSha256": "c9f9c358e57785bcbec1d2fe72629bd574e3bcf771cab6023fdac720d13681d7",
+      "module": "m68801",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_13_04_ICETable2_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_13_04_ICETable2_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “I subscript 2 plus sign I superscript negative sign equilibrium arrow I subscript 3 superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.000 times 10 to the negative third power, negative 3.39 times 10 to the negative fourth power, 6.61 times 10 to the negative fourth power. The second column has the following: 1.000 times 10 to the negative third power, negative 3.39 times 10 to the negative fourth power, 6.61 times 10 to the negative fourth power. The third column has the following: 0, positive 3.39 times 10 to the negative fourth power, 3.39 times 10 to the negative fourth power.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_04_ICETable30_img": {
+      "source": "media/CNX_Chem_13_04_ICETable30_img.jpg",
+      "sourceSha256": "2e216a97873ba2684845b3c73e3144b5ee88b7e5f1af1db98300b900516b51d0",
+      "module": "m68801",
+      "kind": "photo",
+      "width": 975,
+      "height": 263,
+      "variants": [
+        {
+          "width": 800,
+          "height": 215,
+          "file": "CNX_Chem_13_04_ICETable30_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 263,
+          "file": "CNX_Chem_13_04_ICETable30_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following: Initial pressure ( M ), Change ( M ), Equilibrium ( M ). The second column has the header, “H C N ( a q ) equilibrium arrow H superscript plus sign ( a q ) plus C N subscript negative sign ( a q ).” Under the second column is a subgroup of three columns and three rows. The first column has the following: 0.15, negative x, 0.15 minus x. The second column has the following: 0, positive x, x. The third column has the following: 0, positive x, x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_04_ICETable3_img": {
+      "source": "media/CNX_Chem_13_04_ICETable3_img.jpg",
+      "sourceSha256": "0de1955abbde588c54d4fdca9af9db38a894440809cba8bda07c0264f658a1a1",
+      "module": "m68801",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_13_04_ICETable3_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_13_04_ICETable3_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “P C l subscript 5 equilibrium arrow P C l subscript 3 plus C l subscript 2.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.00, negative x, 1.00 minus x. The second column has the following: 0, positive x, x. The third column has the following: 0, positive x, x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_13_05_Butane_img": {
+      "source": "media/CNX_Chem_13_05_Butane_img.jpg",
+      "sourceSha256": "3dce153704027e971a6cd0a4f595a01122bde3bb6834d5ccc263adfc5cdfee6f",
+      "module": "m68801",
+      "kind": "photo",
+      "width": 650,
+      "height": 169,
+      "variants": [
+        {
+          "width": 650,
+          "height": 169,
+          "file": "CNX_Chem_13_05_Butane_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three Lewis structures are shown. The first is labeled, “n dash Butane,” and has a C H subscript 3 single bonded to a C H subscript 2 group. This C H subscript 2 group is single bonded to another C H subscript 2 group which is single bonded to a C H subscript 3 group. The second is labeled, “iso dash Butane,” and is composed of a C H group single bonded to three C H subscript 3 groups. The third structure shows a chain of atoms: “C H subscript 3, C H subscript 2, C H subscript 2, C H subscript 3,” a double-headed arrow, then a carbon atom single bonded to three C H subscript 3 groups as well as a hydrogen atom.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
     "CNX_Chem_14_03_FishLemon": {
       "source": "media/CNX_Chem_14_03_FishLemon.jpg",
       "sourceSha256": "9fe70f7dee5ca566696b82f94fedfec8565ba53869510e7b90ab66dcf31f6fd0",

@@ -41,7 +41,15 @@
  * `k1`, `k_1`, `k-1`, `k_{-1}`, `k₋₁` — nothing is subtracted in this form,
  * so `k-1` can only be k₋₁. `K` and `Q` with an optional subscript (`Kc`,
  * `K_c`, `KP`, `Ksp`, `Qc`) are constants; a partial pressure is `P(NH3)`
- * or `P_NH3`.
+ * or `P_NH3`. A bare capital `R` or `T` — one no small letter or digit
+ * follows, outside square brackets — is the gas constant or the
+ * temperature, a symbol with a power like any other (`KP = Kc(RT)⁻¹`,
+ * 13.2): `Kc/(RT)`, `Kc(RT)^-1`, and `Kc R^-1 T^-1` are one answer. Before
+ * chapter 13 a bare `R` or `T` read as no formula, and the response did not
+ * read; in square brackets (`[R]`, a general species) it is a species still.
+ * Where the right side holds a `K` or a `Q`, the left side is a quantity and
+ * not a label: `Kc = Kc(RT)⁻¹` is not `KP = Kc(RT)⁻¹`, and `Kc = KP(RT)` is
+ * that relation solved for the other constant.
  *
  * Nothing here names a symbol or a power of the key.
  */
@@ -176,7 +184,8 @@ function parseSide(source, { loose = false } = {}) {
       skip();
       if (t[i] !== (c === '(' ? ')' : '}')) { flags.junk = true; return inner; }
       i += 1;
-      return inner;
+      // A product in parentheses stays one factor in print: Kc(RT), not KcRT.
+      return inner && inner.type === 'mul' ? { ...inner, group: true } : inner;
     }
     const root = /^(?:sqrt|√)\s*/.exec(rest);
     if (root) {
@@ -206,7 +215,7 @@ function parseSide(source, { loose = false } = {}) {
       return symbol({ id: `K#${index}`, fold: `k${index}`, shown: `K${[...index].map((d) => (d === '-' ? '₋' : SUBS[Number(d)])).join('')}`, bracket: 'square', capitalK: true });
     }
     // An equilibrium constant or a reaction quotient: K, Kc, K_c, KP, Ksp, Q, Qc.
-    const named = /^([KQ])(?:\s*_\s*\{\s*([A-Za-z]{1,3})\s*\}|\s*_\s*([A-Za-z]{1,3})|([a-z]{1,3}|P)(?![A-Za-z]))?(?![a-z])/.exec(rest);
+    const named = /^([KQ])(?:\s*_\s*\{\s*([A-Za-z]{1,3})\s*\}|\s*_\s*([A-Za-z]{1,3})|([a-z]{1,3}|P)(?![a-z]|[A-QS-Z]))?(?![a-z])/.exec(rest);
     if (named) {
       i += named[0].length;
       const index = named[2] ?? named[3] ?? named[4] ?? '';
@@ -233,6 +242,14 @@ function parseSide(source, { loose = false } = {}) {
       i += number[0].length;
       const value = Number(number[0].replace(/\s+/g, '').replace(/[×*·]10\^\(?([-+]?\d+)\)?/, 'e$1'));
       return { type: 'num', value, shown: number[0].replace(/\s+/g, '') };
+    }
+    // The gas constant and the temperature (13.2's KP = Kc(RT)⁻¹): a bare
+    // capital R or T that no small letter or digit follows ("Ra", "Ti", "T2"
+    // are not these).
+    const gas = /^[RT](?![a-z0-9₀-₉])/.exec(rest);
+    if (gas) {
+      i += 1;
+      return symbol({ id: gas[0], fold: gas[0], shown: gas[0], bracket: 'square', constant: true });
     }
     // A formula with no bracket at all ("k1 F2 / k-1").
     const bare = /^[A-Z][A-Za-z0-9₀-₉]*/.exec(rest);
@@ -262,7 +279,7 @@ function parseSide(source, { loose = false } = {}) {
       const at = i;
       const node = power();
       if (!node) { if (i === at) break; continue; }
-      if (node.type === 'mul') items.push(...node.items); else items.push(node);
+      if (node.type === 'mul' && !node.group) items.push(...node.items); else items.push(node);
     }
     if (!items.length) return null;
     return items.length === 1 ? items[0] : { type: 'mul', items };
@@ -320,7 +337,10 @@ export function readMassAction(raw, { loose = false } = {}) {
     const word = /^[A-Za-z]+$/.test(words) && !/^k$/.test(words) && !/^[KQ]/.test(words) && readFactor(words)?.id == null;
     const side = word ? { node: null, flags: { junk: false, sum: false }, symbols: [] } : parseSide(words, { loose });
     if (!words) return null;
-    left = { ...side, label: word || isLabel(side), text: words.replace(/[\s_{}]/g, '') };
+    // Where the right side holds a K or a Q (KP = Kc(RT)⁻¹), a constant on
+    // the left is the quantity asked, not a label for the expression.
+    const relation = right.symbols.some((entry) => entry.named);
+    left = { ...side, label: word || (isLabel(side) && !relation), text: words.replace(/[\s_{}]/g, '') };
   }
   const symbols = [...(left && !left.label ? left.symbols : []), ...right.symbols];
   return {
@@ -437,7 +457,7 @@ function gradeReading(input, answer, loose) {
 function print(node) {
   if (node.type === 'sym' || node.type === 'num') return node.shown;
   if (node.type === 'mul') {
-    return node.items.map((item, at) => `${at > 0 && item.type === 'num' && node.items[at - 1].type === 'num' ? '·' : ''}${item.type === 'div' ? `(${print(item)})` : print(item)}`).join('');
+    return node.items.map((item, at) => `${at > 0 && item.type === 'num' && node.items[at - 1].type === 'num' ? '·' : ''}${item.type === 'div' || item.group ? `(${print(item)})` : print(item)}`).join('');
   }
   if (node.type === 'div') {
     const top = node.top.type === 'div' ? `(${print(node.top)})` : print(node.top);

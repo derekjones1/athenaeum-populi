@@ -73,8 +73,11 @@ chemistry, and nuclear chemistry.
 - **Solutions and Colloids** — the dissolution process, electrolytes,
   solubility, colligative properties, and colloids.
 - **Kinetics** — chemical reaction rates, the factors that affect them,
-  rate laws, integrated rate laws, collision theory, and reaction
-  mechanisms. The chapter’s last section, catalysis, is being written.
+  rate laws, integrated rate laws, collision theory, reaction mechanisms,
+  and catalysis.
+- **Fundamental Equilibrium Concepts** — chemical equilibria and
+  equilibrium constants. The chapter’s last two sections, Le Châtelier’s
+  principle and equilibrium calculations, are being written.
 
 ## Appendices
 
@@ -88,8 +91,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Fundamental Equilibrium Concepts** — chemical equilibria, equilibrium
-  constants, Le Châtelier’s principle, and equilibrium calculations.
 - **Acid-Base Equilibria** — Brønsted-Lowry acids and bases, pH and pOH,
   relative strengths of acids and bases, hydrolysis of salts, polyprotic
   acids, buffers, and acid-base titrations.

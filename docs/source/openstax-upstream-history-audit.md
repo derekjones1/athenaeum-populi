@@ -17,9 +17,9 @@
 
 ## Coverage
 
-- Mapped local sections: 841
-- Sections changed upstream: 75
-- Content-level changes: 49
+- Mapped local sections: 844
+- Sections changed upstream: 77
+- Content-level changes: 51
 - Markup/metadata-only changes: 26
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -34,7 +34,7 @@
 - biology (`biology-bundle`): `5c58838d2594bc5817127fdc47e127c30b44f2c2`
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
-- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 63 sections mapped
+- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 66 sections mapped
 
 ## Changed mapped sections
 
@@ -429,5 +429,15 @@ Module `m68758`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### chemistry 9.6 — [content/physical-sciences/chemistry/09-gases/06-non-ideal-gas-behavior.md](../../content/physical-sciences/chemistry/09-gases/06-non-ideal-gas-behavior.md)
 
 Module `m68759`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### chemistry 12.7 — [content/physical-sciences/chemistry/12-kinetics/07-catalysis.md](../../content/physical-sciences/chemistry/12-kinetics/07-catalysis.md)
+
+Module `m68795`; content-changed. Changed lanes: instructionalText.
+
+
+### chemistry 13.2 — [content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md](../../content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md)
+
+Module `m68798`; content-changed. Changed lanes: instructionalText.
 
 

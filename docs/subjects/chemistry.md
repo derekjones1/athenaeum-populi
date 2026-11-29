@@ -1432,9 +1432,9 @@ the mhchem extension, so nothing is loaded:
 - **Life-sciences "Display chemical equations are text, not KaTeX" does not
   apply to this book**: its reactions are `$$\ce{…}$$`.
 - **State symbols** are upright inside `\ce{…}` (mhchem follows IUPAC) and
-  italic in prose as the book prints them: `H₂O(*l*)`. The body face tells
-  `l`, `I` and `1` apart upright; a figure's raster lettering may draw a
-  capital I and a lowercase l alike.
+  italic in prose as the book prints them, `H₂O(*l*)`, an item's stem
+  included (lint); a `textin` stem, which renders no italics, writes them
+  upright.
 - **A cancelled unit is `\cancel{\text{…}}`**:
   `$$4.7\ \cancel{\text{g K}} \times \frac{1\ \text{mol K}}{39.098\ \cancel{\text{g K}}} = 0.12\ \text{mol K}$$`.
   The footer of a page that uses it says "unit cancellation set with a
@@ -2072,13 +2072,10 @@ ONE `textin` with `answerForm="mass-action"` ("Mass-action expressions"),
 keyed with the source's expression and its left side.
 
 - The stem keeps the source's question and closes with a sentence naming
-  the symbols the expression is written in, where the question names none:
-  "Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the
-  step’s forward and reverse reactions." The footer says the sentence was
-  added.
-- A derivation the source prints before the expression is not asked: the
-  expression is the answer, and the item's hint names the step that gives
-  it.
+  the symbols the expression is written in, where the question names none
+  (the form section's example). The footer says the sentence was added.
+- A derivation the source prints before the expression is not asked; the
+  hint names the step that gives it.
 
 ### `graph-reading`
 
@@ -2548,9 +2545,8 @@ Rules for the key and the stem:
 ### Mass-action expressions: `answerForm="mass-action"`
 
 Concentrations, partial pressures, and constants multiplied, divided, and
-raised to powers — an intermediate's concentration from a fast first step
-(12.6), and from chapter 13 on an equilibrium constant or a reaction
-quotient — are a `textin` read by `assets/js/lib/text/check-mass.mjs`:
+raised to powers — 12.6's intermediate, chapter 13's K and Q — are a
+`textin` read by `assets/js/lib/text/check-mass.mjs`:
 
 ```
 {{</* textin
@@ -2562,8 +2558,7 @@ quotient — are a `textin` read by `assets/js/lib/text/check-mass.mjs`:
 ```
 
 **What is free, and what is not.** The answer is each symbol with its net
-power, so every algebraic writing is one answer; the field carries its
-typing guide and reads back what it has read. A slash typed on one line is
+power, so every algebraic writing is one answer. A slash typed on one line is
 read both ways — `a/bc` as a over bc and as (a/b)c — and either reading
 that is the key is right. No message names a symbol or a power.
 
@@ -2582,6 +2577,8 @@ that is the key is right. No message names a symbol or a power.
 | `Kc[N2][H2]^3 = [NH3]^2` | the same key | form | "That relation is right — now solve it for the quantity the question asks for, alone on the left side." |
 | `[N2][H2]^3/[NH3]^2`, `[NH3]^2/[N2]*[H2]^3`, `P(NH3)^2/(P(N2)P(H2)^3)` | the same key | incorrect | |
 | `P(NH3)^2/(P(N2)P(H2)^3)`, `Kp = P_NH3^2/(P_N2 P_H2^3)` | `KP = P(NH₃)²/(P(N₂)P(H₂)³)` | correct | a partial pressure is `P(X)` or `P_X` |
+| `Kc/(RT)`, `Kc(RT)^-1`, `Kc R^-1 T^-1`, `KP = Kc/RT` | `KP = Kc(RT)⁻¹` | correct | R and T are symbols with a net power |
+| `Kc(RT)`, `Kc/(RT)^-1`, `Kc = Kc(RT)^-1` | the same key | incorrect | a K or Q on the right makes the left side the quantity asked |
 
 Rules for the key and the stem:
 
@@ -2598,8 +2595,8 @@ Rules for the key and the stem:
   A stem that prints the key's own expression is replayed (`verify:replay`).
 - Not yet read: an ion typed without its charge gets no sentence, and a
   constant's subscript is letters only after `K` and `Q` (`k_f` is not
-  read). Chapter 13's run checks the source's print of `K` and `P` against
-  `sourceMassActions` before any is keyed.
+  read). `R` and `T` standing bare are the gas constant and the
+  temperature; in square brackets, a species.
 
 ### Hybridization labels: a plain `textin`
 

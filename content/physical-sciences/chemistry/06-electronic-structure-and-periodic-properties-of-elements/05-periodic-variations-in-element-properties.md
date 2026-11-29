@@ -300,7 +300,7 @@ no
 >}}
 
 {{< multiplechoice
-  question="Of the five elements Sn, Si, Sb, O, Te, which has the most endothermic reaction? (E represents an atom.) What name is given to the energy for the reaction? E(g) ⟶ E⁺(g) + e⁻."
+  question="Of the five elements Sn, Si, Sb, O, Te, which has the most endothermic reaction? (E represents an atom.) What name is given to the energy for the reaction? E(*g*) ⟶ E⁺(*g*) + e⁻."
   answer="O"
   hint="Identify the process the equation shows, and recall how its energy changes down a group and across a period."
 >}}

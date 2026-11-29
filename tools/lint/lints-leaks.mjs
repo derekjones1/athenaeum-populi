@@ -97,6 +97,7 @@ import { isWordRun, readWords } from '../lib/rubric-run.mjs';
 import { cePrinted } from '../lib/keyed-units.mjs';
 import { CH12_LINTS, CH12_LINTS_ON } from './chemistry-ch12.mjs';
 import { CH12C_LINTS, CH12C_LINTS_ON } from './chemistry-ch12c.mjs';
+import { CH13_LINTS, CH13_LINTS_ON } from './chemistry-ch13.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -1672,6 +1673,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH12_LINTS_ON) for (const hit of CH12_LINTS[name](text, items)) err(hit.index, hit.message);
     // And those the 12.5–12.6 reading asked for (chemistry-ch12c.mjs).
     for (const name of CH12C_LINTS_ON) for (const hit of CH12C_LINTS[name](text, items)) err(hit.index, hit.message);
+    // And those the 12.7–13.2 readings asked for (chemistry-ch13.mjs).
+    for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the

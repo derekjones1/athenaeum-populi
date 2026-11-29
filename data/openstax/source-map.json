@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 12,
-      "mappedSections": 63,
+      "localChapters": 13,
+      "mappedSections": 66,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7835,6 +7835,33 @@
       "moduleId": "m68794",
       "sourceTitle": "Reaction Mechanisms",
       "moduleSha256": "4613374fe89686d254d9c31cebe5ad4b46ed5274ab626403dca73f8cad0b7a49"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/07-catalysis.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "12.7",
+      "moduleId": "m68795",
+      "sourceTitle": "Catalysis",
+      "moduleSha256": "ee2e2659c154544187bde1c8bb00cfe3e2500ac0a6deb23f3b37f2d83a2f545d"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/01-chemical-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "13.1",
+      "moduleId": "m68797",
+      "sourceTitle": "Chemical Equilibria",
+      "moduleSha256": "09bc4e492617251eae11de23a3e795b396c8c329d9599c5d95019e41d6ce800b"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "13.2",
+      "moduleId": "m68798",
+      "sourceTitle": "Equilibrium Constants",
+      "moduleSha256": "56de8f32a2a9374f41e2b953f4503c97490c0e6545c3217011c5bfeca1765541"
     }
   ],
   "appendices": [

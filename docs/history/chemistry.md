@@ -9617,6 +9617,200 @@ Floors: 19,238 records (unchanged: one self-check became one text item),
 Unchanged: Section 12.7 Catalysis, then chapter 13, whose shapes tool now
 prints a `mass-action` column.
 
+## Chapter 12, Section 12.7, and chapter 13, Sections 13.1–13.2 (November 29, 2026)
+
+From commit `df9f04ec`, at Derek's word ("let's continue authoring the next 3
+sections of chemistry"): Section 12.7 Catalysis (m68795), which finishes
+chapter 12, and the first two sections of chapter 13, Fundamental
+Equilibrium Concepts: 13.1 Chemical Equilibria (m68797) and 13.2 Equilibrium
+Constants (m68798). Chapter 13's prep (media, PDF pages 657–692, inventory,
+shapes, probe) was done once for the whole chapter; its landing and the cover
+list two sections and say Shifting Equilibria and Equilibrium Calculations
+are being written. Printed exercise offsets are +75 (12.7), +0, and +5; the
+answer key is on PDF pages 1167–1168.
+
+88 ledger records: 12.7 has 15 (10 auto-graded, 5 self-checks, one added
+recall item), 13.1 has 5 (2 added auto-graded items, 3 self-checks), 13.2
+has 68 (63 and 5; 53 items from its twelve keyed exercises and 15 from the
+five Check Your Learning boxes, no added item). Blind solve (Fable): 75
+items, 68 agreed, 0 disagreed, 7 flagged "also defensible" — six of them a
+second writing the form already grades right, one (12.7, printed 80(a)) a
+pair of diagrams whose first barriers are equal; the key stands on the
+source's own criterion, the lower transition state. Errata 3621–3649 (29),
+with five decisions entries.
+
+### Rulings before the wave (the parent's)
+
+- **A reaction quotient that is exactly zero is a `whole-number` fill-in
+  keyed `0`** (printed 17(e); Example 3's Check Your Learning (c)): a product
+  is absent, and "Measured quantities" has no figure count for zero.
+- **Printed 17(c), "Q_c undefined, proceeds left"**: the direction choice
+  first, then a self-check for the quotient. A quotient with a zero
+  denominator is not a number and not one of a set the stem prints.
+- **Printed 27 (water at 30 °C)**: 0.0418 for the source's 0.042; Appendix E
+  prints 31.8 torr, and the source's own printed 25(d) carries the same
+  appendix's 92.5 torr to three figures. The stem names the atmosphere, which
+  the module never does.
+- **Example 3's Check Your Learning (b)**: 0.24 for 0.23, a register row
+  (whole-number molar masses, or concentrations rounded first, give the
+  print).
+- **Two worked-example results are corrected**: Example 3's third quotient,
+  0.48 → 0.49, and Example 5's product, 2.4 → 2.5 × 10⁵ (it multiplies a cube
+  it had rounded).
+- **Example 4's Check Your Learning (a)–(c), "K_P = K_c(RT)^Δn"**, are typed:
+  the `mass-action` reader now reads R and T as symbols with a net power, and
+  a K or a Q on the right side makes the left side the quantity asked. Two
+  rows of the form's table.
+- **In a `textin` stem and key the constants are written `Kc`, `KP`, `Qc`
+  plain** (Unicode has no subscript c or P); everywhere else they are math.
+- **Printed 21 and 23 restate printed 15's eight reactions**: eight
+  two-option choices and eight yes/no choices (`closed-set`, `names-parts`).
+
+### What the gates and the grader had to be taught
+
+The automatic probes printed no finding; the gate agent's hand probe of the
+items as the pages carry them found the rest, each fixed with a test
+(`tools/verify/verify-source-keys.chapter-13.test.mjs`, `…chapter-12d.test.mjs`;
+25 checks, each broken once). `sourceMassActions` read the source's print of
+K, Q, and P for the first time (an expression inside a sentence, "K_c = … <
+1", "K_P = P_H₂O = 0.042", the K_P/K_c relations). 12.7's printed 78(b)
+confirmed "no" because the formula NO matched the option. The misspelling
+"homogenous" is folded. Coverage requires the quotient AND the direction of
+every part, and no longer lets another exercise's item that prints the same
+reaction cover a part. The shapes tool counted 12.7's "(a) B; (b) B" as two
+formulas (boron). A typed key may carry `⁻¹`.
+
+### What each reading found
+
+- **Checkers** (one per page; every key recomputed, every graph reading
+  measured again). 13.2: **four items needed the gas constant and the page
+  gave it only as a bare 0.0821 in an example** — printed 25(c) raises RT to
+  the tenth power, and that value gives 5.28 × 10⁻³⁹ against a key of
+  5.31 × 10⁻³⁹; the run facts had not listed the constant. 12.7: a footer
+  that named one of two restated lead-ins; a self-check that asked its
+  question twice. 13.1: a hint that paraphrased the contrast its answer turns
+  on.
+- **Claim pass**: 9 findings. Corrected: the Molina box's "Cl₂ and ClONO₂"
+  (HCl and ClONO₂; NOAA and WMO, 2022) and a model answer's "lower reaction
+  energy". Kept with a Source note: nitric oxide above an equation for NO₂;
+  "Two of the above examples" where three have only gaseous terms; the bar
+  chart's exchanged values for mixture 3; the benzene exercise's manufacture
+  from acetylene; a solubility rule that names CuCl. Two rested on memory and
+  went to a second reader, who found no source that settles either: both
+  stand, under "Reviewed and not errata".
+- **Consistency reader**: 14 findings. The parent's own ruling "Use the value
+  of R in Appendix D" against the playbook's linked parenthesis (overturned);
+  state symbols upright in four prose stems; the Q_P Key equation in the
+  table's form, not the body's; an ungrouped 1173.15; markup in a
+  description; and two the rules do not settle (see "For Derek").
+- **Rendered pages**: no reader (no new shape); the parent read three tiles.
+- **Fix check**: three changes (a hint that pointed at the paragraph working
+  its own case; two footer clauses) and a Source note's first clause
+  narrowed to what its quotation shows.
+
+### Lints written during the run
+
+`tools/lint/chemistry-ch13.mjs`, five lints, each broken once, all on with
+the book silent: an appendix linked from a stem by an added imperative (1
+hit, 9.5); an upright state symbol in a prose stem or in prose (10 in 4.2
+and 6.5, 5 in Appendix G); a number from 1000 to 2099 with a decimal part in
+math is no year (2 in 5.3, 4 in Precalculus 4.1); markup in a front-matter
+description; a sentence repeated back to back in a stem. The sweep re-hashed
+8 items, carried by a script that asserts each unchanged but for the swept
+marks. `chapterWithoutSection` passes "chapter on …" as the text of a link to
+another site (12.7's link to *Biology 2e*). An answer display with a grouped
+number and a decimal part was misread by `tools/lib/item-units.mjs`; fixed
+with a test.
+
+### What the process got wrong
+
+- **The run facts did not list R**, against run.md "The run facts list every
+  CONSTANT a key uses": the checker found it.
+- The parent ruled a wording for the Appendix D sentence without the rule
+  open; the consistency reader overturned it.
+- The parent added seven rows to the playbook's mass-action table, 183 words
+  over its budget; five were cut at consolidation.
+- A Source note the parent had asked for under a corrected model answer
+  named "the term this section teaches"; the parent cut the clause on
+  reading it.
+
+### Words
+
+| | Before | After |
+|---|---|---|
+| `docs/subjects/chemistry.md` | 33,599 | 33,595 |
+
+Lessons: fourteen became gates, lints, or tests; three became rule clauses
+(R and T in a typed expression; state symbols in a stem, upright in a
+`textin`; the form section's "not yet read" list); the rest history. Cut
+from the playbook to stay inside its budget, each a restatement:
+
+> The body face tells `l`, `I` and `1` apart upright; a figure's raster
+> lettering may draw a capital I and a lowercase l alike.
+
+> "Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the
+> step’s forward and reverse reactions."
+
+> the expression is the answer, and the item's
+
+> an intermediate's concentration from a fast first step (12.6), and from
+> chapter 13 on an equilibrium constant or a reaction quotient
+
+> the field carries its typing guide and reads back what it has read.
+
+### What the run cost
+
+Agents: values 174k tokens; run-facts Clerk 156k; gate agent 554k; authors
+267k, 197k, and 338k (three or four rounds each); checkers 217k, 146k, and
+240k; claim pass 185k; second reader 86k; consistency 292k; fix check 177k;
+blind solver 128k; lint agent 150k; errata drafter 183k.
+
+### Close-out
+
+`npm test`, `verify:replay`, `source:verify`, the build, and `check:build`
+closed green. The browser suite: 200 passed and one failed — 13.2 scrolled
+sideways by 45 px at phone width, a ten-species reaction in Example 1's list
+of problems; split after its arrow (playbook "Stems"), and the test passed
+on its own. `verify:typed` on chapters 12 and 13, as typed and with
+`--variants`: 172 items, 0 not graded correct. Floors: 19,326 records
+(19,238), 8,337 confirmed (8,253), 5,349 covered (5,283), 9,812 replayed
+(9,758).
+
+### For Derek
+
+1. **A K or a Q given a number: `$K_c$ = 17` or `$K_c = 17$`?** The playbook
+   says both ("An expression with no unit is all math", `$Z = 11$`; "A symbol
+   given a measured value is the symbol in math and the value in prose").
+   13.2 takes the second, which the source gates read. Recommended: the
+   second for any symbol given a number, the first only for an expression
+   with symbols on both sides, and a lint; settle it before 13.3, since
+   chapters 13–16 print hundreds.
+2. **The options of a "which direction" choice.** 13.2 carries three pairs,
+   each its exercise's source words: forward/reverse, left/right, toward the
+   reactants/toward the products. Recommended: a shape row before 13.3 — the
+   key's word and its opposite as the module's body prints them — which is
+   yours to approve.
+3. **Printed 25(c) and a constant raised to the tenth power.** With the
+   example's 0.0821 the answer is 5.28 × 10⁻³⁹, and with 298 K for 298.15 it
+   is 5.34; both are refused under `last-digit:1`, and the lint caps the
+   allowance at 2. The stem now links Appendix D. Recommended: leave it; the
+   alternative is a `last-digit:3` for this one item.
+4. **The typing guide under a typed expression** ends "Subscripts are plain
+   numbers: k1, k-1", also under "Write KP in terms of Kc, R, and T."
+   Recommended: a guide line per kind of key, in the next run that touches
+   the field (it moves a browser test).
+5. **The three rulings before the wave that shape items**: zero as
+   `whole-number`, the "undefined" quotient as a self-check after its
+   direction choice, and `Kc`/`KP`/`Qc` plain in a `textin`. Recommended: keep
+   all three.
+
+### Next
+
+Sections 13.3 Shifting Equilibria: Le Châtelier’s Principle and 13.4
+Equilibrium Calculations, which finish the chapter (the landing's and the
+cover's "being written" sentences go); prep is done. Then chapter 14. Block 5
+(chapters 12–15) after chapter 15.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under
@@ -9707,3 +9901,10 @@ the ban, with its page and line. The ban is reviewed from this list.
   tables (lines ~115, 149, 174): small, legible (the author).
 - Chapter 12, Sections 12.5–12.6: none this run (both authors and both
   checkers reported no fraction that needed `\dfrac`).
+- Chapter 12, Section 12.7: none (the page has no fraction). Chapter 13,
+  Section 13.1: none. Section 13.2 reported two places (the author; the
+  checker flagged the same): the solution to part (c) of the example
+  "Writing Reaction Quotient Expressions" (line ~48), four species with
+  powers in an inline fraction; and the model answer of the lead chloride
+  self-check (line ~954), a charge and an exponent in a small denominator.
+  Mild: lines ~44, 46, 109, 113, 971.

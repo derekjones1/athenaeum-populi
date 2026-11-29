@@ -1,6 +1,6 @@
 ---
 title: Kinetics
-description: Kinetics — chemical reaction rates, the factors that affect them, rate laws, integrated rate laws, collision theory, and reaction mechanisms.
+description: Kinetics — chemical reaction rates, the factors that affect them, rate laws, integrated rate laws, collision theory, reaction mechanisms, and catalysis.
 source_chapter: "12"
 weight: 16
 ---
@@ -41,8 +41,7 @@ occur.
 - **Integrated Rate Laws** — explaining the form and function of an integrated rate law; performing integrated rate law calculations for zero-, first-, and second-order reactions; defining half-life and carrying out related calculations; and identifying the order of a reaction from concentration/time data.
 - **Collision Theory** — using the postulates of collision theory to explain the effects of physical state, temperature, and concentration on reaction rates; defining the concepts of activation energy and transition state; and using the Arrhenius equation in calculations relating rate constants to temperature.
 - **Reaction Mechanisms** — distinguishing net reactions from elementary reactions (steps); identifying the molecularity of elementary reactions; writing a balanced chemical equation for a process given its reaction mechanism; and deriving the rate law consistent with a given reaction mechanism.
-
-The chapter’s remaining section, Catalysis, is being written and will appear here when it is finished and verified.
+- **Catalysis** — explaining the function of a catalyst in terms of reaction mechanisms and potential energy diagrams; and listing examples of catalysis in natural and industrial processes.
 
 ---
 

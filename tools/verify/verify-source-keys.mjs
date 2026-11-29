@@ -1902,6 +1902,20 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3606,
     reason: 'the source answer prints 1.81 × 10⁸ h beside 7.6 × 10⁶ day; the stem\'s rate constant, 2.1 × 10⁻¹¹ s⁻¹, has two figures, so the time is 1.8 × 10⁸ h, which the fill-in keys with the standing figures note',
   },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md',
+    exercise: 'fs-idp103369136',
+    kind: 'key',
+    erratum: 3621,
+    reason: 'the source answer prints K_P = 0.042; Appendix E gives water\'s vapor pressure at 30 °C as 31.8 torr, three figures, and 760 torr per atmosphere is exact, so K_P is 0.0418, which the fill-in keys with the standing figures note (the source\'s own K_P at 50 °C in the exercise before, 0.122, carries the same appendix\'s 92.5 torr to three figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/07-catalysis.md',
+    exercise: 'fs-idm121944048',
+    kind: 'solution',
+    erratum: 3626,
+    reason: 'the source answer says a catalyst provides "a path with a lower reaction energy"; the module\'s own text and Summary say it provides a lower activation energy, and its first figure draws the catalyzed and uncatalyzed curves between the same reactant and product energies, so the model answer prints "a lower activation energy"',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -2421,6 +2435,9 @@ export function leadInExercise(question, exercises) {
   return best && best.score >= MATCH_FLOOR ? best.exercise : null;
 }
 
+/** The words that name a part by its position on the page ("Stems"): "the previous item", "the item before the previous one", "the first item of this exercise", "the two previous items". */
+const POSITION_WORDS = /\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:two|three)\s+)?previous\s+items?|(?:first|second|third|fourth|last)(?:\s+of\s+the\s+(?:two|three|four)\s+previous)?\s+items?(?:\s+of\s+this\s+exercise)?)\b/i;
+
 export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   if (isCheckQuestion(item.question, source)) return { status: 'unmatched' };
   const exercise = bestExercise(item.question, source.exercises) ?? (leadIn ? leadInExercise(item.question, source.exercises) : null);
@@ -2437,7 +2454,15 @@ export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   // so the page's model answer wraps it in one sentence that restates the
   // question. Measuring that sentence by how many of ITS words come from the
   // solution fails every such item; the whole key being present is the test.
-  const coverage = phraseCoverage(item.model, exercise.solution);
+  // A part the solution names by its letter is named by its position on the
+  // page ("Stems": "for the same reason as in part (a)" → "… as in the item
+  // before the previous one", 12.7, where (b)'s choice stands between): in a
+  // short answer the position's words alone put the model under the floor,
+  // so the two are read without them.
+  const positional = /\bparts?\s+\([a-z]\)/i.test(exercise.solution) && POSITION_WORDS.test(item.model)
+    ? phraseCoverage(item.model.replace(new RegExp(POSITION_WORDS.source, 'gi'), ' '), exercise.solution.replace(/\bparts?\s+\([a-z]\)/gi, ' '))
+    : 0;
+  const coverage = Math.max(phraseCoverage(item.model, exercise.solution), positional);
   if (coverage >= 0.95) return { status: 'verbatim', exercise, coverage };
   if (shortSolutionWords(exercise.solution) <= SHORT_SOLUTION_WORDS
     && phraseCoverage(exercise.solution, item.model) >= 0.95) {
@@ -4053,14 +4078,34 @@ export function sourceRateLaws(answer) {
  * answer that has a left side is read by the grader's own reader
  * (`chemCanon(…, 'mass-action')`) once the flattening is undone: a rate
  * constant's subscript joined to its k, a bracket's contents closed up.
+ *
+ * Chapter 13 prints them as checked against `sourceMassActions` before any
+ * was keyed (docs/subjects/chemistry.md "Mass-action expressions"):
+ *   the gas constant and the temperature, read as the grader reads them —
+ *   "K _P = K _c ( RT )^{−1}" (13.2's Example 4);
+ *   a partial pressure set as P with its formula for a subscript — "K P =
+ *   P H 2 O = 0.042" (13.2's [22]) is K_P = P(H₂O), and the value it is
+ *   then given is no part of the expression;
+ *   a comparison after the expression — "K _c = [Ag^{+} ][Cl^{−} ] < 1.",
+ *   "… ) > 1 because PbCl _2 is insoluble …" (13.2's [4]) — is not its;
+ *   nor the words a sentence opens with — "Since K c = …, a value of K _c ≈
+ *   10 means …" (13.2's [6]).
+ * A quantity's value is not an expression: "[H₃O⁺] = 1.0 × 10⁻⁷ M", "K _c =
+ * 4.3", "P O 2 = 49 torr", and a chain of values, "P NO = P NO 2 = 1.90 atm".
  */
+const EXPRESSION_LEFT = '(?:[KQ][A-Za-z]{0,3}|\\[[^\\][]*\\]|k-?\\d*)\\s*=';
 export function sourceMassActions(answer) {
   const joined = String(answer ?? '').replace(/[−–]/g, '-')
     .replace(/\[\s*([^\][]*?)\s*\]/g, (match, inner) => `[${inner.replace(/\s+/g, '')}]`)
     .replace(/\bk\s+(?:_\s*)?\{?\s*(-?\d+)\s*\}?(?![\d.])/g, 'k$1')
-    .replace(/\b([KQ])\s+(?:_\s*)?\{?\s*(c|p|P|eq|sp|a|b|w|f)\s*\}?(?=\s*=)/g, '$1$2');
-  // Not a quantity's value ("[H₃O⁺] = 1.0 × 10⁻⁷ M"): a number or an unbracketed letter on the right is no expression.
-  return joined.split(/;|,\s|\.\s|\n/).map((piece) => piece.trim().replace(/[.]$/, '')).filter((piece) => piece.includes('='))
+    .replace(/\b([KQ])\s+(?:_\s*)?\{?\s*(c|p|P|eq|sp|a|b|w|f)\s*\}?(?=\s*=)/g, '$1$2')
+    .replace(/\bP\s+((?:[A-Z][a-z]?\s*\d*\s*)+?)(?=\s*(?:=|$|[;,)]))/g, (match, formula) => `P(${formula.replace(/\s+/g, '')})`);
+  return joined.split(/;|,\s|\.\s|\n/).map((piece) => piece.trim().replace(/[.]$/, '')
+    .replace(/\s*[<>≈≤≥]\s*\d.*$/, '')
+    .replace(new RegExp(`^(?:[A-Z]?[a-z]+,?\\s+)+(?=${EXPRESSION_LEFT})`), '')
+    .replace(/^([KQ][A-Za-z]{0,3}\s*=[^=]+?)\s*=\s*-?[\d.]+(?:\s*[×x]\s*10\s*\^\s*\{?-?\d+\}?)?\s*[A-Za-z]*\s*$/, '$1')
+    .trim())
+    .filter((piece) => piece.includes('='))
     .map((piece) => ({ printed: piece, canon: chemCanon(piece, 'mass-action'), read: readMassAction(piece) }))
     .filter((entry) => entry.canon && !entry.canon.startsWith('label') && !/ = -?[\d.]/.test(entry.canon) && entry.read.symbols.every((symbol) => symbol.bracket === 'square'))
     .map(({ printed, canon }) => ({ printed, canon }));
@@ -4692,6 +4737,60 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
           : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(opening)}, step ${roman[1]} — the stem's ${JSON.stringify(wanted)}; page keys ${JSON.stringify(item.answer)}` };
       }
     }
+    // Options that are each a comparison with a number — "> 1", "< 1", "≈ 1"
+    // under "Is K_c > 1, < 1, or ≈ 1?", or "$K_c$ ≈ 0.01", "$K_c$ ≈ 10"
+    // (13.2) — read as a sign and a value, which fold to one bare numeral as
+    // words: the key is the option that is the FIRST comparison the answer
+    // prints. "K _c = [Ag⁺][Cl⁻] < 1. …" is "< 1"; "… ) > 1 because PbCl₂ is
+    // insoluble and … (<1 M)" is "> 1" — the later one is the reason's.
+    const comparisonOf = (text) => {
+      const match = /([<>≈≤≥])\s*(\d+(?:\.\d+)?)/.exec(String(text ?? '').replace(/\$[^$]*\$/g, ' '));
+      return match ? `${match[1]}${Number(match[2])}` : null;
+    };
+    const compared = item.options.map((option) => (/^\s*(?:\$[^$]*\$|[KQ]\s*_?\s*\{?[A-Za-z]{0,3}\}?)?\s*[<>≈≤≥]\s*\d+(?:\.\d+)?\s*$/.test(option) ? comparisonOf(option) : null));
+    if (compared.length >= 2 && compared.every(Boolean) && new Set(compared).size === compared.length) {
+      const first = comparisonOf(said);
+      const at = first ? compared.indexOf(first) : -1;
+      const keyAt = item.options.findIndex((option) => option.trim() === String(item.answer).trim());
+      if (at !== -1 && at === keyAt) return { status: 'confirmed', exercise };
+      return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(said.slice(0, 120))}, whose first comparison is ${at === -1 ? 'none of the options' : `the option ${JSON.stringify(item.options[at])}`}; page keys ${JSON.stringify(item.answer)}` };
+    }
+    // A yes-or-no question "Is X a Y …?" answered by a sentence that says so
+    // with no yes or no — "Is NO a catalyst for the decomposition? Explain
+    // your answer." → "NO is a catalyst for the same reason as in part (a)."
+    // (12.7): yes where the answer says "X is a Y", no where "X is not a Y".
+    const isAsked = /\bIs\s+([^?.]{1,40}?)\s+(an?|the)\s+([a-z]+)\b[^?]*\?/.exec(String(unit.stem ?? ''));
+    if (isAsked && yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no') && !/^\s*(?:yes|no)\s*[.,;:!]/i.test(said)) {
+      // (A reply opens "No." or "No,": "NO is a catalyst" names nitric oxide.)
+      const [, subject, article, noun] = isAsked.map((part) => foldedPlain(part ?? ''));
+      const text = ` ${foldedPlain(said)} `;
+      const wanted = text.includes(` ${subject} is not ${article} ${noun} `) ? 'no' : text.includes(` ${subject} is ${article} ${noun} `) ? 'yes' : null;
+      if (wanted) {
+        return foldedPlain(item.answer) === wanted ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(said.slice(0, 120))}, which says ${subject} is ${wanted === 'no' ? 'not ' : ''}${article} ${noun}; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
+    // Options that are the figure's panel letters, "(a)", "(b)", under an
+    // answer that names both — "E _a = 80 kJ for (a) and 70 kJ for (b), so
+    // diagram (b) depicts the catalyzed reaction." (12.7's Check Your
+    // Learning, "Which diagram corresponds to the catalyzed reaction?"): the
+    // key is the letter of the one clause that names one letter and shares
+    // the most words with the item's closing.
+    const panelLetters = item.options.map((option) => /^\s*\(([a-z])\)\s*$/i.exec(option)?.[1].toLowerCase());
+    if (panelLetters.length >= 2 && panelLetters.every(Boolean)) {
+      const closingWords = new Set(foldedPlain(askedClosing(item.question)).split(' ').filter((word) => word.length >= 4));
+      const clauses = said.split(/[,;.]\s+|\s+so\s+/)
+        .map((clause) => ({ clause, letters: [...new Set([...clause.matchAll(/\(([a-z])\)/gi)].map((match) => match[1].toLowerCase()))].filter((letter) => panelLetters.includes(letter)) }))
+        .filter((entry) => entry.letters.length === 1)
+        .map((entry) => ({ letter: entry.letters[0], shared: foldedPlain(entry.clause).split(' ').filter((word) => closingWords.has(word)).length }));
+      const top = Math.max(0, ...clauses.map((entry) => entry.shared));
+      const best = new Set(clauses.filter((entry) => entry.shared === top && top > 0).map((entry) => entry.letter));
+      if (best.size === 1) {
+        const wanted = item.options[panelLetters.indexOf([...best][0])];
+        return compact(wanted) === compact(item.answer) ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(said.slice(0, 140))}, whose clause on what the closing asks names ${wanted}; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
     const said1 = ` ${foldedPlain(said)} `;
     let named = optionsNamedIn(said1, item.options);
     // An element the answer prints as its formula and the options name in
@@ -4712,6 +4811,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return hit.map((plural) => item.options[plurals.indexOf(plural)]);
     };
     if (named.length === 0) named = pluralNamed(said1);
+    // One word the source misspells by a letter — "homogenous" for the
+    // stem's "homogeneous" (13.2's [16], an erratum, no deviation): the one
+    // option of six letters or more a single edit away.
+    if (named.length === 0 && /^[a-z]{6,}$/.test(foldedPlain(said).trim())) {
+      const word = foldedPlain(said).trim();
+      const near = item.options.filter((option) => /^[a-z]{6,}$/.test(foldedPlain(option)) && editDistance(word, foldedPlain(option)) === 1);
+      if (near.length === 1) named = near;
+    }
     // An option the stem prints with the word that joins it to what it is
     // compared with — "greater than, less than, or equal to that of the
     // atmosphere outside the balloon" — answered by the comparison alone
@@ -4783,6 +4890,20 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     const reading = /(?:^|\s)reading:(\d+(?:\.\d+)?|\.\d+)(?:\s|$)/.exec(String(item.form || ''));
     if (reading) {
       const division = readNumeral(reading[1]);
+      // One reading per lettered diagram — "E _a = 80 kJ for (a) and 70 kJ
+      // for (b)" (12.7's Check Your Learning) — under a closing that names
+      // one ("Enter the activation energy of the first step of diagram (a)
+      // in kJ."): held to that diagram's reading alone.
+      const perDiagram = [...unit.answer.matchAll(/(\d+(?:\.\d+)?)\s*[A-Za-z]*\s+for\s+\(([a-z])\)/g)];
+      if (perDiagram.length >= 2 && new Set(perDiagram.map((match) => match[2])).size === perDiagram.length) {
+        const asked = /\(([a-z])\)/.exec(askedClosing(item.question))?.[1];
+        const own = perDiagram.find((match) => match[2] === asked);
+        if (!own) {
+          return { status: 'key-differs', exercise, detail: `source ${unit.id} answers one reading per diagram (${perDiagram.map((match) => `${match[1]} for (${match[2]})`).join(', ')}); the item's closing must name the diagram it asks ("… of diagram (a) in kJ.")` };
+        }
+        return withinReading(readNumeral(own[1]), key, division) ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `fillin keys the reading ${JSON.stringify(item.answer)} (${reading[0].trim()}) for diagram (${asked}), which source ${unit.id} answers ${own[1]}` };
+      }
       const printed = (readingInAskedUnit(unit.answer, item.question).replace(/(\d)\s*[\u2013\u2212-]\s*(?=\d)/g, '$1 ').match(/\d+(?:\.\d+)?/g) || []).map((text) => readNumeral(text));
       if (!printed.length) {
         return { status: 'key-differs', exercise, detail: `fillin declares ${reading[0].trim()}, but source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, which prints no number to hold the reading to` };

@@ -357,6 +357,12 @@ export function chapterWithoutSection(text) {
     const end = rest.search(/[.?!](?=["”’)]?(?:\s|$))|\n/);
     const sentence = end === -1 ? rest : rest.slice(0, end + 1);
     if (/\bSection \d+\.\d+/.test(sentence)) continue;
+    // The words are the text of a link to another site (12.7's "[OpenStax
+    // *Biology 2e* chapter on enzymes](http://openstax.org/…)"): the link
+    // is the reference, and it names another book's chapter, not this one's.
+    const before = prose.slice(0, match.index);
+    const open = before.lastIndexOf('[');
+    if (open !== -1 && !before.slice(open).includes(']') && /^[^\[\]\n]*\]\(https?:\/\//.test(rest)) continue;
     hits.push({ index: match.index, written: String(text).slice(match.index, match.index + match[0].length + 50).replace(/\s+/g, ' ').trim() });
   }
   return hits;

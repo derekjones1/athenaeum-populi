@@ -169,12 +169,12 @@ $g(x)=0.875^x$
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="Which of these functions represents an exponential function: $h(x)=1.75x+2$ or $j(x)=1095.6^{-2x}$?"
-  answer="$j(x)=1095.6^{-2x}$"
+  question="Which of these functions represents an exponential function: $h(x)=1.75x+2$ or $j(x)=1{,}095.6^{-2x}$?"
+  answer="$j(x)=1{,}095.6^{-2x}$"
   hint="Look for a positive constant base other than $1$ raised to a power that contains the variable."
 >}}
 $h(x)=1.75x+2$
-$j(x)=1095.6^{-2x}$
+$j(x)=1{,}095.6^{-2x}$
 {{< /multiplechoice >}}
 
 ## Evaluating exponential functions
@@ -800,7 +800,7 @@ $$
 \begin{array}{lrcl}
 \text{Use the continuous compounding formula.} & A(t) &=& Pe^{rt} \\[4pt]
 \text{Substitute known values for } P,r,\text{ and } t. & &=& 1000(e)^{0.1} \\[4pt]
-\text{Use a calculator to approximate.} & &\approx& 1105.17
+\text{Use a calculator to approximate.} & &\approx& 1{,}105.17
 \end{array}
 $$
 

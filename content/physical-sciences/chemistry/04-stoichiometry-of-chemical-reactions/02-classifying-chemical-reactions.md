@@ -821,7 +821,7 @@ ZnS(s) + 2HCl(aq) ⟶ ZnCl₂(aq) + H₂S(g)
   hint="Identify the acid and the base, write the salt and water they form, and balance by inspection."
 >}}
 
-{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. Mg(OH)₂(s) + HClO₄(aq) ⟶." hint="Check the table of common strong acids for HClO₄, and write the ions a strong acid gives in water." >}}
+{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. Mg(OH)₂(*s*) + HClO₄(*aq*) ⟶." hint="Check the table of common strong acids for HClO₄, and write the ions a strong acid gives in water." >}}
 A correct answer reacts Mg(OH)₂(s) with two HClO₄, written whole or as ions, gives Mg²⁺(aq) and water, and is balanced in atoms and charge. Sample answer: Mg(OH)₂(s) + 2HClO₄(aq) ⟶ Mg²⁺(aq) + 2ClO₄⁻(aq) + 2H₂O(l).
 ===CHECKS===
 reacts Mg(OH)₂(s) with two HClO₄, written whole or as ions
@@ -831,14 +831,14 @@ is balanced in atoms and charge
 
 *Source note:* the source’s answer writes the perchloric acid whole, as HClO₄(*aq*), where the question asks for the reactants and products in water as aqueous ions. A correct answer may write the acid either way, so the model answer gives the source’s equation as a sample.
 
-{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. SO₃(g) + H₂O(l) ⟶ (assume an excess of water and that the product dissolves)." hint="Name the acid SO₃ forms with water, then transfer one hydrogen ion from it to water." >}}
+{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. SO₃(*g*) + H₂O(*l*) ⟶ (assume an excess of water and that the product dissolves)." hint="Name the acid SO₃ forms with water, then transfer one hydrogen ion from it to water." >}}
 SO₃(g) + 2H₂O(l) ⟶ H₃O⁺(aq) + HSO₄⁻(aq), (a solution of H₂SO₄).
 ===CHECKS===
 SO₃(g) + 2H₂O(l)
 H₃O⁺(aq) + HSO₄⁻(aq)
 {{< /selfcheck >}}
 
-{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. SrO(s) + H₂SO₄(l) ⟶." hint="Treat the oxide as the base, and check the solubility guidelines for the salt that forms." >}}
+{{< selfcheck question="Complete and balance the equation for the following acid-base neutralization reaction. If water is used as a solvent, write the reactants and products as aqueous ions. In some cases, there may be more than one correct answer, depending on the amounts of reactants used. SrO(*s*) + H₂SO₄(*l*) ⟶." hint="Treat the oxide as the base, and check the solubility guidelines for the salt that forms." >}}
 SrO(s) + H₂SO₄(l) ⟶ SrSO₄(s) + H₂O.
 ===CHECKS===
 SrO(s) + H₂SO₄(l)
@@ -859,7 +859,7 @@ SrSO₄(s) + H₂O
   hint="Identify the acid and the base, write the salt and the other products they form, and balance by inspection."
 >}}
 
-{{< selfcheck question="Complete and balance the equation of the following reaction, which could be used to remove hydrogen sulfide from natural gas: Na₂CO₃(aq) + H₂S(g) ⟶. (The acid ionization constants are in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/).)" hint="Compare the strengths of the acids H₂S and H₂CO₃, using the acid ionization constants in Appendix H: the larger the constant, the stronger the acid." >}}
+{{< selfcheck question="Complete and balance the equation of the following reaction, which could be used to remove hydrogen sulfide from natural gas: Na₂CO₃(*aq*) + H₂S(*g*) ⟶. (The acid ionization constants are in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/).)" hint="Compare the strengths of the acids H₂S and H₂CO₃, using the acid ionization constants in Appendix H: the larger the constant, the stronger the acid." >}}
 Na₂CO₃(aq) + H₂S(g) ⟶ NaHS(aq) + NaHCO₃(aq). Hydrogen sulfide is a weaker acid than carbonic acid, so it cannot drive carbon dioxide out of a carbonate as a strong acid does. It gives one hydrogen ion to the carbonate ion, which becomes the hydrogen carbonate ion, HCO₃⁻, and what is left of the hydrogen sulfide is the ion HS⁻.
 ===CHECKS===
 Na₂CO₃(aq) + H₂S(g)

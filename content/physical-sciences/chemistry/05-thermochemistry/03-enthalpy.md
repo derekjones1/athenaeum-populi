@@ -175,7 +175,7 @@ The enthalpy changes for many types of chemical and physical processes are avail
 
 $$\begin{aligned}
 &\ce{C2H5OH(l) + 3O2(g) -> 2CO2(g) + 3H2O(l)} \\
-&\qquad \Delta H^\circ = -1366.8\ \text{kJ}
+&\qquad \Delta H^\circ = -1{,}366.8\ \text{kJ}
 \end{aligned}$$
 
 Enthalpies of combustion for many substances have been measured; a few of these are listed in the table below. Many readily available substances with large enthalpies of combustion are used as fuels, including hydrogen, carbon (as coal or charcoal), and **hydrocarbons** (compounds containing only hydrogen and carbon), such as methane, propane, and the major components of gasoline.
@@ -739,7 +739,7 @@ its ΔH° is twice the standard enthalpy of formation of H₂O(g)
   question="Using the data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), calculate the standard enthalpy change for the following reaction: $\ce{Si(s) + 2F2(g) -> SiF4(g)}$. Enter the enthalpy change in kJ/mol."
   answer="-1615.0"
   answerForm="sig-figs:5 last-digit:1"
-  answerDisplay="$-1615.0\ \text{kJ/mol}$"
+  answerDisplay="$-1{,}615.0\ \text{kJ/mol}$"
   hint="Find the standard enthalpies of formation in Appendix G, and use the form of Hess’s law that sums enthalpies of formation."
 >}}
 

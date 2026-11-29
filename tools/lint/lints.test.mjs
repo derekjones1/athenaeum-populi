@@ -264,6 +264,8 @@ test('a re-expression prompt whose answer is printed in the question is an error
       'a digit-grouped printed scalar grades equal to its scientific-notation form'],
     [listFillin('A stadium holds 42,000 fans. Write the capacity in scientific notation.', '4.2 \\times 10^4'),
       'a digit-grouped prose number is a printed value too'],
+    [listFillin('Convert the value $0.50$ to a percent.', '50\\%'),
+      'a value converted to another writing is still a re-expression (only "to a value of" another quantity is not)'],
   ]) {
     assert(
       lintHugo(source, 'content/math/book/01-chapter/01-section.md').errors
@@ -297,6 +299,10 @@ test('an incidental collision with a printed value is sound content', () => {
     // never-re-expressed answer above.
     [listFillin('Add: $5a+7b$.', '5a+7b'),
       'unlike terms legitimately answer with the prompt — the exercise asks the learner to recognize they do not combine'],
+    // One quantity's value converted into ANOTHER's (Chemistry 2e 13.2): where
+    // Δn = 0 the printed K_c is K_P, which the learner must know to answer.
+    [listFillin('Convert the value of $K_c$ to a value of $K_P$ or the value of $K_P$ to a value of $K_c$: $\\ce{H2(g) + I2(g) <=> 2HI(g)}$ $K_c$ = 50.2 at 448 °C. Enter the value of $K_P$.', '50.2'),
+      'a conversion into another quantity is no re-expression of the printed value'],
   ]) {
     assert.equal(
       lintHugo(source, 'content/math/book/01-chapter/01-section.md').errors
@@ -2110,6 +2116,15 @@ test('four or more digits are grouped, and four-digit years are not', () => {
 
   // Outside math the rule is the author's, not the lint's.
   assert.equal(warnsOf('The table lists 5600 hours.').length, 0);
+
+  // A number in the year band with a decimal part is no year (Chemistry
+  // 13.2's `1173.15`): read (`decimalBand`, on by default), grouped as written.
+  const bandOf = (src) => lintHugo(src, 'content/test.md', { decimalBand: true }).errors.filter((w) => w.includes('ungrouped'));
+  assert(bandOf('$[(0.0821)(1173.15)]^{-2}$').some((w) => w.includes('1{,}173')), '13.2');
+  assert.equal(bandOf('$$\\Delta H^\\circ = -1366.8\\ \\text{kJ}$$').length, 1, '5.3: a negative value before a unit');
+  assert.equal(bandOf('$1{,}173.15$, $y=1975$, $2012-2009=3$, $0.1173$, $12.1173$').length, 0, 'grouped, two years, and decimal fractions');
+  assert.equal(warnsOf('$1173.15$').length, 1, 'on by default');
+  assert.equal(lintHugo('$1173.15$', 'content/test.md', { decimalBand: false }).errors.filter((w) => w.includes('ungrouped')).length, 0, 'and can be turned off');
 });
 
 // ---- math span cut by a table cell boundary --------------------------------
@@ -2445,6 +2460,13 @@ test('a superscript exponent is math noise in prose and the only form a figure h
     [],
     'a mediafigure alt/longdesc is an attribute with no typesetter — the minus is exempt on the same terms as the digit',
   );
+  // A mass-action key is the expression in the book's print (13.2's K_P in
+  // terms of K_c, R, and T): its power is a superscript by rule. Only that
+  // key: the same characters in the stem, or a word key, are still refused.
+  const textin = (answer, form) => `{{< textin question="Write the equation relating Kc to KP for the following reaction: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g). Write KP in terms of Kc, R, and T." answer="${answer}"${form ? ` answerForm="${form}"` : ''} hint="h" >}}\n`;
+  assert.deepEqual(minus(textin('KP = Kc(RT)⁻¹', 'mass-action')), [], 'the key of a mass-action text-in is print');
+  assert(minus(textin('KP = Kc(RT)⁻¹', '')).length > 0, 'a key with no form is not exempt');
+  assert(minus(textin('KP = Kc(RT)', 'mass-action').replace('Write KP in terms', 'Write KP = Kc(RT)⁻¹ in terms')).length > 0, 'the stem is not exempt');
 });
 
 test('a stray double backslash in math is caught, but a row separator is not', () => {

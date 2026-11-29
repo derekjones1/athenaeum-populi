@@ -103,7 +103,7 @@ function unitOf(phrase) {
 
 // What an answer display opens with before its unit: an optional "ΔH = ",
 // the number, and an optional power of ten.
-const DISPLAY_NUMBER = /^\$?\s*(?:[^=$]{1,40}=\s*)?[+\-−]?\s*(?:\d[\d,.]*|\.\d+)(?:\{,\}\d+)*\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+))?/;
+const DISPLAY_NUMBER = /^\$?\s*(?:[^=$]{1,40}=\s*)?[+\-−]?\s*(?:\d[\d,.]*|\.\d+)(?:\{,\}\d+)*(?:\.\d+)?\s*(?:\\times\s*10\s*\^\s*(?:\{[^{}]*\}|[-−]?\d+))?/;
 
 /**
  * What an answer display prints after its number, as plain text

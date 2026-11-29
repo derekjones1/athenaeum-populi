@@ -157,6 +157,9 @@ test('l. a reference to one other chapter names its section; the plural and "thi
   assert.equal(hits('It is treated more thoroughly in a later chapter of this text (Section 16.1 Spontaneity). For now…\n'), 0);
   assert.equal(hits('(an exothermic change, as discussed in the chapter on thermochemistry, [Section 5.1 Energy Basics](/x/))\n'), 0);
   assert.equal(hits('{{< fillin\n  question="(Hint: We will see this in a later chapter on gases, [Section 9.3 Stoichiometry of Gaseous Substances, Mixtures, and Reactions](/x/)—for now use 1.00 L.) Enter the volume in liters."\n  answer="2"\n  hint="h"\n>}}\n'), 0, 'item text');
+  // Right: the words are the text of a link to another site (another book's chapter); a site link without a section is still read.
+  assert.equal(hits('The [OpenStax *Biology 2e* chapter on enzymes](http://openstax.org/l/16enzymes) provides an excellent introduction.\n'), 0);
+  assert.equal(hits('See [the chapter on gases](/physical-sciences/chemistry/09-gases/) for more.\n'), 1, 'a link into this site names its section');
   // Wrong: no section in the sentence, even if one follows in the next.
   assert.equal(hits('The details are in the chapter on nuclear chemistry. See Section 21.1 Nuclear Structure and Stability.\n'), 1);
   assert.equal(hits('An earlier chapter of this text described the atomic mass unit.\n'), 1);

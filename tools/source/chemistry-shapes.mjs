@@ -34,7 +34,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { keyedUnits, labelledQuantities, listMembers, printedNumerals, sequentialParts } from '../lib/keyed-units.mjs';
+import { keyedUnits, labelledQuantities, listMembers, printedNumerals, quotientAndDirection, sequentialParts } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws } from '../verify/verify-source-keys.mjs';
@@ -91,6 +91,49 @@ export function shapeOf(answer, stem = '') {
       return { shape: 'configuration', rows: ['configuration', 'atom-and-ion-configurations', ...(core ? ['core-configuration'] : []), ...(counts ? ['particle-counts'] : [])], component: `one textin answerForm="configuration" per configuration (${configurations.length})${counts ? ', and one whole-number fillin per count' : ''}, each closing with the atom or ion it asks` };
     }
   }
+  // Chapter 13's shapes.
+  //   A reaction quotient and the direction the system proceeds ("Q _c 25
+  //   proceeds left", "Q _c = 0, forward."): the quotient a fill-in (a
+  //   self-check where it is no number, "Q _c undefined"), then the
+  //   direction a multiple choice; the coverage gate requires both.
+  const directed = quotientAndDirection(text);
+  if (directed) {
+    const numeric = NUMBER.test(directed.value) && !directed.value.replace(NUMBER, '').trim();
+    const pair = /^(?:forward|reverse)$/.test(directed.direction) ? 'forward, reverse' : 'left, right';
+    return {
+      shape: numeric ? 'number' : 'words',
+      rows: numeric ? ['number', 'closed-set', ...(/^0$/.test(directed.value) ? ['count'] : [])] : ['closed-set', 'explanation'],
+      component: `${numeric ? `${/^0$/.test(directed.value) ? 'whole-number ' : ''}fillin for the quotient (${directed.value}), then` : 'multiplechoice for the direction FIRST, then a selfcheck for the quotient ("undefined"):'} a multiplechoice for the direction (${pair}), keyed ${directed.direction}`,
+      ...(numeric ? { key: undefined } : { noNumber: true }),
+    };
+  }
+  //   A constant's value ("K _P = 1.6 × 10^{−4}", "K _c = 4.3") — a fill-in;
+  //   and an expression chained to its value ("K P = P H 2 O = 0.042", 13.2's
+  //   [22]), whose value is what is asked.
+  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\s*\}?\s*=\s*(?:([^=]+?)\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(text);
+  if (constantValue) {
+    return { shape: 'number', rows: constantValue[1] ? ['number', 'mass-action'] : ['number'], component: `fillin (the constant's value${constantValue[1] ? '; the expression before it is printed, and only the value asked' : ''})` };
+  }
+  //   One of the comparisons the stem offers ("Is K _c > 1, < 1, or ≈ 1?" →
+  //   "K _c > 1"; "… K _c ≈ 0.01, K _c ≈ 1, or K _c ≈ 10"), alone, or after
+  //   the expression the stem asks and before the reason (13.2's [4]): a
+  //   multiple choice over the stem's comparisons. Its "1" is no number key.
+  const offered = [...String(stem).matchAll(/([<>≈])\s*(\d+(?:\.\d+)?)/g)].map((match) => `${match[1]} ${match[2]}`);
+  const compared = /([<>≈])\s*(\d+(?:\.\d+)?)/.exec(text);
+  if (offered.length >= 2 && compared && offered.includes(`${compared[1]} ${compared[2]}`)) {
+    const writes = /\bwrite the expression\b/i.test(stem) && sourceMassActions(text).length > 0;
+    const reason = text.replace(/^.*?[<>≈]\s*\d+(?:\.\d+)?/, '').trim().length > 0 || /^since\b/i.test(text);
+    return {
+      shape: 'words',
+      rows: ['closed-set', ...(writes ? ['mass-action'] : []), ...(reason ? ['choice-with-reason'] : [])],
+      component: `${writes ? 'textin answerForm="mass-action" for the expression, then ' : ''}multiplechoice over the stem's comparisons (${[...new Set(offered)].join(', ')}), keyed ${compared[1]} ${compared[2]}${reason ? ', then a selfcheck for the reason' : ''}`,
+      noNumber: true,
+    };
+  }
+  //   One part of another exercise named yes or no by an answer that names
+  //   the parts ("This situation occurs in (a) and (b).", keyed-units
+  //   `namedParts`).
+  if (/^(?:yes|no) — the source answers /.test(text)) return { shape: 'words', rows: ['names-parts'], component: 'multiplechoice (yes or no) for the part, the lead-in turned into a question about it' };
   //   A mass-action expression with its left side, alone ("[ F ] = ( ( k 1
   //   [ F 2 ] )/( k −1 ) )^{1/2}", 12.6): a textin. One inside a longer
   //   answer is that answer's shape, with the row added (rowsFor).
@@ -391,6 +434,7 @@ export function stemData(stem) {
  */
 const LEADING_NUMERAL = /^\s*(?:[^=\d.;]{1,24}?=\s*)?(?=[−–-]?(?:\d|\.\d))/;
 function keyNumerals(answer, read) {
+  if (read.noNumber) return [];
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim();
   if (read.shape === 'number') {
     if (read.key !== undefined) return printedNumerals(String(read.key)).slice(0, 1);
@@ -466,7 +510,7 @@ export function formSections(counts, rows = []) {
 }
 /** An answer that names a hybridization; a unit whose stem names a graph and whose answer prints a number. */
 const HYBRIDIZATION = /hybridi[sz]|\bsp[²³23]?d?[²2]?\b/;
-const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling) diagrams?)\b/i;
+const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling|reaction) diagrams?)\b/i;
 
 /*
  * The rows of the playbook's "Shape rows" one keyed unit's author opens.
@@ -518,13 +562,28 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
     // "law (states …)", "increased, because …": one of the stem's set, then why.
     if (/^(?:\S+\s+){0,3}\S+?(?:\s*\(|,\s*(?:because|since|as)\b)/i.test(answer)) add('choice-with-reason');
     // "Oxidized: Sn²⁺; reduced: H₂O₂; …", "Ionic: KCl, MgCl₂; Covalent: …".
+    // "Is NO a catalyst for the decomposition? Explain your answer." → "NO
+    // is a catalyst for the same reason …" (12.7): a yes or no said in words.
+    const isAsked = /\bIs\s+([^?.]{1,40}?)\s+(an?|the)\s+([a-z]+)\b[^?]*\?/.exec(stem);
+    if (isAsked && new RegExp(`^${isAsked[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+is\\s+(?:not\\s+)?${isAsked[2]}\\s+${isAsked[3]}\\b`).test(answer)) add('yes-or-no', 'choice-with-reason');
     if (/^(?:oxidized|reduced|oxidizing agent|reducing agent)\b/i.test(answer)) add('role');
     else if (!unit.label && /^[A-Za-z][\w\s-]{0,30}:\s*[^;.]+;\s*[A-Za-z][\w\s-]{0,30}:/.test(answer)) add('sorted-list');
   }
   if (answer && (unit.answerMedia || []).length) add('drawing-and-words');
-  if (unit.refersStem) add('amounts-per-part');
+  // Amounts asked of each part of another exercise (4.3) — not a word asked
+  // of each (13.2's homogeneous or heterogeneous, yes or no).
+  if (unit.refersStem && /\d/.test(answer.replace(/ — the source answers .*$/, ''))) add('amounts-per-part');
   return [...rows];
 }
+
+/**
+ * The panel a part that is only an image is answered by, as a small letter,
+ * or null: "(a) [diagrams] (b) [diagrams]" answered "(a) B; (b) B" (12.7: which
+ * of the pair of reaction diagrams in each figure is catalyzed) — a capital
+ * letter alone, which reads as a formula (boron), names the figure's panel.
+ */
+export const panelLetter = (unit) => (unit.label && !unit.partText && (unit.media || []).length && /^[A-H]\.?$/.test(String(unit.answer ?? '').trim())
+  ? unit.answer.trim()[0].toLowerCase() : null);
 
 /** Ten or more short lettered parts, each answered in a few words: the playbook's `sortbins` row. */
 export const sortsIntoBins = (parts) => parts.length >= 10
@@ -604,7 +663,9 @@ function main(argv) {
     for (const unit of units) {
       if (!unit.keyed) { counts.unkeyed += 1; continue; }
       // One of a closed set (keyed-units `closedSet`): the parts are the options.
-      const read = unit.choices ? { shape: 'words', rows: ['lettered-choice', 'lone-letter'], component: `one multiplechoice whose options are the stem's lettered parts (${unit.choices.length}), keyed (${unit.chosen})` } : shapeOf(unit.answer, unit.stem);
+      const read = unit.choices ? { shape: 'words', rows: ['lettered-choice', 'lone-letter'], component: `one multiplechoice whose options are the stem's lettered parts (${unit.choices.length}), keyed (${unit.chosen})` }
+        : panelLetter(unit) ? { shape: 'words', rows: ['closed-set'], component: `multiplechoice over the figure's panels, (a), (b), keyed (${panelLetter(unit)}) — the source's capital ${unit.answer.trim()} names the panel, not an element` }
+          : shapeOf(unit.answer, unit.stem);
       counts[read.shape] += 1;
       if (HYBRIDIZATION.test(unit.answer)) counts.hybridization += 1;
       if (/\d/.test(unit.answer) && READS_A_GRAPH.test(unit.stem || '')) counts.graph += 1;

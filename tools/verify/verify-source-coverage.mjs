@@ -118,7 +118,7 @@ import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedQuantity, checkYourLearning, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, readingRank, sequentialParts, splittingStem, texAsText, twoUnitAnswer, unitScore, unlinked,
+  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedQuantity, checkYourLearning, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, splittingStem, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
 import { MATCH_FLOOR, askedClosing, askedQuestionOf, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws } from './verify-source-keys.mjs';
 
@@ -132,6 +132,10 @@ export const RUN = 4;
  * 0.5 run floor passed "Discuss the difference between generalized and
  * specialized transduction" on an unrelated item sharing four words. */
 export const PASS_FLOOR = 0.6;
+
+/** How much more nearly another exercise must read an item, as a whole, for
+ * a part of this one to lose it (`coverage`, the exercise first). */
+export const NEAR_MARGIN = 0.1;
 
 /** The share of a source option list an item must print to render it by
  * its options alone. */
@@ -685,7 +689,7 @@ export function scoreItem(unit, item) {
     // word but their own, so nothing weaker tells them apart.
     const reading = unitScore(unit, item.question, item);
     const { score } = reading;
-    return score > 0 ? { score, how: score === 1 ? 'part' : 'part-restated', tie: readingRank(reading) } : { score: 0, how: null, tie: 0 };
+    return score > 0 ? { score, how: score === 1 ? 'part' : 'part-restated', tie: readingRank(reading), near: reading.near ?? 0 } : { score: 0, how: null, tie: 0 };
   }
   // One member of an unlettered list asked as a multiple choice (6.5's yes
   // or no; 7.1's categories, the member after the question's last colon):
@@ -703,7 +707,9 @@ export function scoreItem(unit, item) {
   // … facultative anaerobe, obligate anaerobe, …") rendered as one
   // multiplechoice per figure part: every option the item offers is one
   // the stem itself lists.
-  const listed = item.options.length >= 3 && item.options.every((option) => padded(stem).includes(padded(plain(option)))) ? 1 : 0;
+  // Options that are words: "> 1", "< 1", "≈ 1" (13.2) read as the bare
+  // numeral "1", which any stem prints.
+  const listed = item.options.length >= 3 && item.options.every((option) => /[a-z]/.test(plain(option)) && padded(stem).includes(padded(plain(option)))) ? 1 : 0;
   // A similarity at the MATCH_FLOOR the key cross-check trusts counts as
   // passing evidence even below the run floor.
   const similarScore = similar >= MATCH_FLOOR ? Math.max(similar, PASS_FLOOR) : similar;
@@ -724,7 +730,7 @@ export function scoreItem(unit, item) {
   // `tie` orders equal scores: two exercises sharing one option list
   // (Biology 13.1's two recombination-frequency questions) go to the item
   // whose stem reads like theirs.
-  return { score: best, how, tie: run + similar };
+  return { score: best, how, tie: run + similar, near: similar };
 }
 
 /** Whether a page question transcribes one of the module's body Check Your
@@ -814,6 +820,24 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       if (scored.score >= PASS_FLOOR) candidates.push({ unitIndex, itemIndex, ...scored });
     });
   });
+  // The exercise first, then the part (keyed-units.mjs `unitFor`): a part
+  // that is only a reaction ("(a) CH₄(g) + Cl₂(g) ⇌ …") is printed word for
+  // word by every item of another exercise on the same reaction — 13.2's
+  // [16] and [18] restate [10]'s reactions, its Check Your Learning 2 and 4
+  // print Check Your Learning 1's — so an item is a part's only when no
+  // other exercise reads the item's question more nearly as a whole.
+  const nearest = new Map();
+  for (const candidate of candidates) {
+    const group = units[candidate.unitIndex].group;
+    const held = nearest.get(candidate.itemIndex);
+    if (!held || (candidate.near ?? 0) > held.near) nearest.set(candidate.itemIndex, { group, near: candidate.near ?? 0 });
+  }
+  for (let index = candidates.length - 1; index >= 0; index -= 1) {
+    const candidate = candidates[index];
+    const best = nearest.get(candidate.itemIndex);
+    const partOf = candidate.how === 'part' || candidate.how === 'part-restated';
+    if (partOf && best.group !== units[candidate.unitIndex].group && (candidate.near ?? 0) < best.near - NEAR_MARGIN) candidates.splice(index, 1);
+  }
   // An item that prints one lettered part word for word is that part's, and
   // never a sibling part read by its restated words: 4.1's (d) is carried as
   // three items, one per metal, each printing (d) whole under a lead-in that
@@ -926,6 +950,21 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option))));
     return read.questions.filter((question, at) => !own.some((item) => askedQuestionOf(read.questions, askedClosing(item.question)) === at));
   };
+  // …and a reaction quotient answered with the direction the system
+  // proceeds ("Q _c 25 proceeds left", 13.2; keyed-units
+  // `quotientAndDirection`), only when both have their item: a multiple
+  // choice offering the direction, and a fill-in or a self-check for the
+  // quotient.
+  const directionLacking = (unit, unitIndex) => {
+    if (!keyedOnly || !unit.answer) return [];
+    const read = quotientAndDirection(segmentOf(unit));
+    if (!read) return [];
+    const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    return [
+      ...(own.some((item) => item.type === 'multiplechoice' && item.options.some((option) => plain(option) === read.direction)) ? [] : [`the direction ("${read.direction}") as a multiple choice`]),
+      ...(own.some((item) => item.type === 'fillin' || item.type === 'selfcheck') ? [] : [`the quotient (${JSON.stringify(read.value)}) as a fill-in, or a self-check where it is no number`]),
+    ];
+  };
   return units.map((unit, unitIndex) => {
     const verdict = { id: unit.id, group: unit.group, cls: unit.cls, stem: unit.stem };
     if (omittable(unit)) {
@@ -978,6 +1017,10 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       const unanswered = repliesLacking(unit, unitIndex);
       if (unanswered.length) {
         return { ...verdict, status: 'missing', how: 'yes-or-no', detail: `the source answers each of its questions yes or no, and no yes/no item closes asking ${unanswered.map((question) => JSON.stringify(question.slice(0, 80))).join(', ')} — one per question` };
+      }
+      const undirected = directionLacking(unit, unitIndex);
+      if (undirected.length) {
+        return { ...verdict, status: 'missing', how: 'direction', detail: `the source answers a reaction quotient and the direction the system proceeds, and no item carries ${undirected.join(' or ')} — one item each` };
       }
       const folded = taken.score < 0.9 && isCheckQuestion(item.question, source.checkQuestions);
       return {

@@ -485,6 +485,16 @@ const REEXPRESSION_RE = new RegExp([
 ].join('|'), 'i');
 
 /**
+ * A conversion of one quantity's value into ANOTHER quantity's — Chemistry
+ * 2e 13.2: "Convert the value of K_c to a value of K_P …" — is no
+ * re-expression of the printed value: K_P is K_c(RT)^Δn, and where Δn = 0
+ * ("H₂(g) + I₂(g) ⇌ 2HI(g), K_c = 50.2", answered K_P = 50.2) the printed
+ * value IS the answer, which a learner reaches by knowing that, as "Add: 5a +
+ * 7b" is answered by itself.
+ */
+const ANOTHER_QUANTITY_RE = /\bconvert\s+the\s+values?\s+of\s+[^.?!]{1,40}?\s+to\s+(?:an?\s+)?values?\s+of\b/i;
+
+/**
  * Does the prompt IMPERATIVELY ask the learner to factor? Factoring is the
  * re-expression hazard over an algebraic subject: "Factor: $x^2+6x+8$" prints
  * a polynomial that *is* its own factorization by value, so no choice of
@@ -1196,6 +1206,13 @@ function printedDivisionQuotients(question) {
 }
 
 const groupDigits = (n) => n.replace(/\B(?=(\d{3})+$)/g, '{,}');
+/**
+ * Whether the digit-grouping lint reads a 1000–2099 number with a decimal
+ * part (`ungroupedDigitRuns`). Measured November 29, 2026: 6 hits, swept the
+ * same day before it was turned on — Chemistry 5.3 (`-1366.8`, `-1615.0`)
+ * and Precalculus 4.1 (`1095.6` three times, `1105.17`).
+ */
+const DECIMAL_YEAR_BAND_ON = true;
 
 /**
  * Blank fenced/inline code and HTML comments — documentation, not authored
@@ -1356,8 +1373,13 @@ function maskMathSpans(source, blank) {
  * grouped, with its offset in `source`. The masking is subtle — a near-miss
  * would report text no reader sees — which is why it is one function rather
  * than rules re-derived at the call site.
+ *
+ * `decimalBand`: a number in the 1000–2099 band WITH a decimal part is no
+ * year (`1173.15`, `-1366.8`), so it is read and grouped, `1{,}173.15`
+ * (Chemistry 13.2 consistency reading, November 29, 2026). Off until the
+ * pages it finds are swept — `DECIMAL_YEAR_BAND_ON`.
  */
-function ungroupedDigitRuns(source, blank) {
+function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON } = {}) {
   const runs = [];
   const spans = mathSpans(source)
     .map(({ tex, display, index }) => [index + (display ? 2 : 1), tex]);
@@ -1375,6 +1397,11 @@ function ungroupedDigitRuns(source, blank) {
       const value = m[0];
       if (value.length === 4 && +value >= 1000 && +value <= 2099) continue;
       runs.push({ index: offset + m.index, value, grouped: groupDigits(value) });
+    }
+    if (decimalBand) {
+      for (const m of scan.matchAll(/(?<![\d.])(?:1\d{3}|20\d{2})(?=\.\d)/g)) {
+        runs.push({ index: offset + m.index, value: m[0], grouped: groupDigits(m[0]) });
+      }
     }
   }
   return runs.sort((a, b) => a.index - b.index);
@@ -1679,11 +1706,18 @@ export function lintHugo(src, filename = '', options = {}) {
   // A mediafigure's alt/longdesc is exempt on the same terms as the positive
   // rule below: an attribute cannot hold KaTeX, so `10⁻¹⁸` is the only way an
   // EM-spectrum description can name its frequencies (microbiology 2.1).
+  // …and so is the key of a mass-action text-in, which is the expression in
+  // the book's print by rule (check-mass.mjs `massActionKeyProblem`): 13.2's
+  // `KP = Kc(RT)⁻¹` has no typesetter either, and its own lint refuses `^`.
   const withoutMediaText = (text) => {
     let plain = text;
-    for (const sc of shortcodes(plain, 'mediafigure')) {
+    const exempt = [
+      ...[...shortcodes(plain, 'mediafigure')].map((sc) => ({ sc, keys: ['alt', 'longdesc'] })),
+      ...[...shortcodes(plain, 'textin')].filter((sc) => /\banswerForm\s*=\s*"mass-action"/.test(sc.open)).map((sc) => ({ sc, keys: ['answer'] })),
+    ];
+    for (const { sc, keys } of exempt) {
       const spans = shortcodeParamSpans(sc.open);
-      for (const key of ['alt', 'longdesc']) {
+      for (const key of keys) {
         const span = spans[key];
         if (!span) continue;
         const at = sc.openIndex + span.index;
@@ -1837,8 +1871,9 @@ export function lintHugo(src, filename = '', options = {}) {
   // (`$2012-2009$`) — the same reason figure axes take `xTickGrouping: false`.
   // Nothing in the source distinguishes a year from a quantity, so four-digit
   // values in the 1000–2099 band are skipped rather than risk flagging a year.
-  for (const { index, value, grouped } of ungroupedDigitRuns(mediaSrc, blank)) {
-    err(index, `ungrouped ${value.length}-digit number ${value} in math — write it as ${grouped} (four-digit years are the exception)`);
+  // A number in that band with a decimal part is no year (`decimalBand`).
+  for (const { index, value, grouped } of ungroupedDigitRuns(mediaSrc, blank, { decimalBand: options.decimalBand ?? DECIMAL_YEAR_BAND_ON })) {
+    err(index, `ungrouped ${value.length}-digit number ${value} in math — write it as ${grouped} (four-digit years are the exception; a number with a decimal part is no year)`);
   }
   // Currency read as math. Hugo's goldmark passthrough (hugo.toml) pairs ANY
   // two bare `$` in a paragraph into inline math, so "costs between $300,000
@@ -2679,7 +2714,7 @@ export function lintHugo(src, filename = '', options = {}) {
         ...printedDivisionQuotients(q),
       ];
       const candidates = [
-        ...(REEXPRESSION_RE.test(q) ? printedQuestionValues(q) : []),
+        ...(REEXPRESSION_RE.test(q) && !ANOTHER_QUANTITY_RE.test(q) ? printedQuestionValues(q) : []),
         ...(FACTORING_PROMPT_RE.test(q) ? printedPolynomialSubjects(q) : []),
         ...(ARITHMETIC_PROMPT_RE.test(q) ? printedArithmeticSubjects(q) : []),
         ...(TRIG_VALUE_PROMPT_RE.test(q) ? printedTrigSubjects(q) : []),

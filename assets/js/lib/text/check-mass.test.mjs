@@ -113,3 +113,57 @@ test('the form is dispatched with the other chemistry forms, and the word grader
   assert.equal(massActionCanon('[F] = ( k _1 [F _2 ] / k _{−1} )^{1/2}'), chemCanon(F, 'mass-action'));
   assert.equal(massActionCanon('nothing here'), null);
 });
+
+// Chemistry 2e 13.2's Example 4 Check Your Learning: "Write the equations
+// relating K_c to K_P", answered K_P = K_c(RT)^−1 and K_P = K_c(RT). The gas
+// constant R and the temperature T are symbols with a net power; before
+// chapter 13 a bare R or T read as no formula and nothing read.
+const KP1 = 'KP = Kc(RT)⁻¹';
+const KP0 = 'KP = Kc(RT)';
+test('the gas constant and the temperature: R and T are symbols with a net power', () => {
+  for (const key of [KP1, KP0]) assert.equal(massActionKeyProblem(key), null, key);
+  all(KP1, 'correct', ['KP = Kc(RT)^-1', 'Kc/(RT)', 'Kc(RT)^-1', 'Kc R^-1 T^-1', 'KP = Kc/RT', 'Kp = Kc/(R*T)', 'K_P = K_c (RT)^{-1}', 'KP = Kc/R/T']);
+  all(KP1, 'incorrect', ['Kc(RT)', 'Kc(RT)^2', 'Kc RT^-1', 'Kc/(RT)^-1', 'KP = Kc', 'Kc = Kc(RT)^-1', 'K = Kc(RT)^-1'], undefined);
+  all(KP1, 'form', ['KP(RT) = Kc', 'Kc = KP(RT)'], MASS_SOLVE);
+  all(KP0, 'correct', ['Kc(RT)', 'KP = KcRT', 'Kc*R*T', 'Kc R T', 'KP = Kc(RT)^1']);
+  all(KP0, 'incorrect', ['Kc(RT)^-1', 'Kc/RT', 'KP(RT) = Kc', 'KP = Kc(RT)^2'], undefined);
+  all(KP0, 'form', ['Kc = KP/(RT)', 'KP/(RT) = Kc'], MASS_SOLVE);
+  // A K or a Q on the right makes the left side the quantity asked, not a label.
+  assert.equal(readMassAction(KP1).left.label, false);
+  assert.equal(readMassAction(KC).left.label, true, 'Kc = [NH₃]²/… keeps its label: K = … is another name for it');
+  assert.equal(chemCanon(KP1, 'mass-action'), 'K:p^1 = K:c^1 R^-1 T^-1');
+  assert.equal(massActionCanon('K _P = K _c ( RT )^{-1}'), chemCanon(KP1, 'mass-action'), 'the source\'s print of it');
+  // The field reads back the product in its parentheses.
+  assert.equal(previewMassAction('KP = Kc(RT)^-1'), KP1);
+  assert.equal(previewMassAction('Kc(RT)'), 'Kc(RT)');
+  assert.equal(previewMassAction('Kc/RT'), 'Kc/(RT)');
+});
+
+test('R and T are read only where no species is meant: in square brackets, or with a small letter or a digit after, they are what they were', () => {
+  // A general species in square brackets stays a species.
+  assert.equal(chemCanon('Kc = [R][T]', 'mass-action'), 'K:c^1 = [?R]^1 [?T]^1');
+  // Radium, tellurium, titanium are element symbols, not R or T: a bare one is a concentration without brackets.
+  for (const typed of ['Kc Ra', 'Kc Te', 'Kc Ti']) assert.equal(readMassAction(typed).symbols.some((entry) => entry.constant), false, typed);
+  assert.equal(readMassAction('Kc T2').junk, true, 'T₂ is no symbol');
+  // Every key the corpus carried before, and the acid's general species, read as before.
+  assert.equal(chemCanon(F, 'mass-action'), '[F]^1 = [F2]^0.5 k-1^-0.5 k1^0.5');
+  assert.match(chemCanon(KA, 'mass-action'), /^K:a\^1 = \S+\^1 \[H3O\^\+\]\^1 \[HA\]\^-1$/);
+  all(KA, 'correct', ['[H3O+][A-]/[HA]']);
+  all(KC, 'correct', ['K = [NH3]^2/([N2][H2]^3)']);
+});
+
+// Chemistry 2e 13.2's reaction quotients: a pure solid or liquid typed into
+// the expression, an inverted quotient, a numerator of 1 dropped, an ion
+// without its charge — each a wrong expression, with no sentence.
+test('13.2: a solid or a liquid in the expression, an ion without its charge, a quotient inverted are wrong', () => {
+  all('Qc = [SO₂]', 'correct', ['[SO2]', 'Qc = [SO2]', 'Q = [SO2]']);
+  all('Qc = [SO₂]', 'incorrect', ['Qc = [BaO][SO2]/[BaSO3]', '[BaO][SO2]', '1/[SO2]'], undefined);
+  all('Qc = 1/([P₄][O₂]⁵)', 'correct', ['1/([P4][O2]^5)', '[P4]^-1[O2]^-5', '1/[P4][O2]^5']);
+  all('Qc = 1/([P₄][O₂]⁵)', 'incorrect', ['[P4O10]/([P4][O2]^5)', '[P4][O2]^5'], undefined);
+  all('Qc = [CO₂]/([CH₄][O₂]²)', 'incorrect', ['[CO2][H2O]^2/([CH4][O2]^2)'], undefined);
+  all('Qc = [H₂O]⁵', 'incorrect', ['[H2O]', '[CuSO4][H2O]^5'], undefined);
+  all('Qc = [NH₄⁺][OH⁻]/[NH₃]', 'correct', ['[NH4+][OH-]/[NH3]']);
+  all('Qc = [NH₄⁺][OH⁻]/[NH₃]', 'incorrect', ['[NH4][OH]/[NH3]', '[NH4+][OH-]/([NH3][H2O])'], undefined);
+  all('Kc = [Ag⁺][Cl⁻]', 'incorrect', ['[Ag+][Cl-]/[AgCl]'], undefined);
+  for (const key of ['Qc = [CH₃Cl][HCl]/([CH₄][Cl₂])', 'Qc = [Br]²/[Br₂]', 'Qc = [CO₂]⁸[H₂O]¹⁰/([C₄H₁₀]²[O₂]¹³)', 'Kc = 1/([Pb²⁺][Cl⁻]²)', 'Qc = [H₂O]⁵', 'Qc = [SO₂]']) assert.equal(massActionKeyProblem(key), null, key);
+});

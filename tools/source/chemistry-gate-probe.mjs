@@ -23,12 +23,12 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { answerUnits, keyedUnits, labelledQuantities, listMembers, printedAbbreviations, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { answerUnits, keyedUnits, labelledQuantities, listMembers, printedAbbreviations, quotientAndDirection, twoUnitAnswer } from '../lib/keyed-units.mjs';
+import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
-import { chapters, shapeOf } from './chemistry-shapes.mjs';
+import { chapters, panelLetter, shapeOf } from './chemistry-shapes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const bundle = path.join(root, 'sources/openstax/osbooks-chemistry-bundle');
@@ -65,6 +65,8 @@ export function itemsFor(unit, units, { abbreviations = [] } = {}) {
   const base = { question: askOf(unit, units), figure: figureOf(unit) };
   const chapterSix = chapterSixItems(unit, answer, base, abbreviations);
   if (chapterSix) return chapterSix;
+  const chapterThirteen = chapterThirteenItems(unit, answer, base);
+  if (chapterThirteen) return chapterThirteen;
   if (unit.choices) {
     const options = unit.choices.map((choice) => choice.text);
     return [{ ...base, type: 'multiplechoice', options, answer: options[unit.choices.findIndex((choice) => choice.label === unit.chosen)] }];
@@ -201,6 +203,53 @@ function chapterSixItems(unit, answer, base, abbreviations) {
       return { ...base, question: closed(base.question, `Enter the symbol of the ion with a ${sign === '+' ? '+' : '–'}${size || 1} charge.`), type: 'textin', answer: piece, form: 'formula' };
     });
   }
+  return null;
+}
+
+/**
+ * Chapter 13's shapes, and 12.7's panel letter, built as the page carries
+ * them (docs/subjects/chemistry.md "Mass-action expressions"; the shapes
+ * chemistry-shapes reads), or null:
+ *   a mass-action expression, one textin per expression, keyed in print;
+ *   a reaction quotient and the direction ("Q _c 25 proceeds left"): the
+ *   quotient a fill-in (a self-check where it is no number), then the
+ *   direction a multiple choice of its pair;
+ *   one of the stem's comparisons ("K _c > 1"), after the expression the
+ *   stem asks written (13.2's [4]): the expression a textin, then the
+ *   comparison a multiple choice over the stem's own;
+ *   a constant's value, or an expression chained to it ("K P = P H 2 O =
+ *   0.042"): a fill-in keyed with the value;
+ *   a part named yes or no by an answer that names the parts: a yes/no;
+ *   a capital letter answering a part that is only an image (12.7's "(a)
+ *   B; (b) B"): a multiple choice over the figure's panels.
+ */
+function chapterThirteenItems(unit, answer, base) {
+  const letter = panelLetter(unit);
+  if (letter) return [{ ...base, type: 'multiplechoice', options: ['(a)', '(b)'], answer: `(${letter})` }];
+  const directed = quotientAndDirection(answer);
+  if (directed) {
+    const pair = /^(?:forward|reverse)$/.test(directed.direction) ? ['forward', 'reverse'] : ['left', 'right'];
+    const choice = { ...base, question: closed(base.question, 'In which direction will the system proceed to reach equilibrium?'), type: 'multiplechoice', options: pair, answer: directed.direction };
+    const numeral = /^[−–-]?\d[\d,]*(?:\.\d+)?(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?$/.test(directed.value);
+    if (!numeral) return [choice, { ...base, type: 'selfcheck', question: closed(base.question, 'What is the reaction quotient?'), model: answer }];
+    const key = directed.value.replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}');
+    return [{ ...base, question: closed(base.question, 'Enter the reaction quotient.'), type: 'fillin', form: key === '0' ? 'whole-number' : '', answer: key }, choice];
+  }
+  const { shape } = shapeOf(answer, unit.stem);
+  const offered = [...String(unit.stem).matchAll(/([<>≈])\s*(\d+(?:\.\d+)?)/g)].map((match) => `${match[1]} ${match[2]}`);
+  const compared = /([<>≈])\s*(\d+(?:\.\d+)?)/.exec(answer);
+  if (offered.length >= 2 && compared && offered.includes(`${compared[1]} ${compared[2]}`)) {
+    const expressions = /\bwrite the expression\b/i.test(unit.stem) ? sourceMassActions(answer) : [];
+    return [
+      ...expressions.map((entry) => ({ ...base, question: closed(base.question, 'Write the expression for the equilibrium constant.'), type: 'textin', form: 'mass-action', answer: previewChem(entry.printed, 'mass-action') })),
+      { ...base, type: 'multiplechoice', options: [...new Set(offered)], answer: `${compared[1]} ${compared[2]}` },
+    ];
+  }
+  if (shape === 'mass-action') return sourceMassActions(answer).map((entry) => ({ ...base, type: 'textin', form: 'mass-action', answer: previewChem(entry.printed, 'mass-action') }));
+  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\s*\}?\s*=\s*(?:[^=]+?\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(answer);
+  if (constantValue) return [{ ...base, type: 'fillin', form: '', answer: constantValue[1].replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}') }];
+  const named = /^(yes|no) — the source answers /.exec(answer);
+  if (named) return [{ ...base, type: 'multiplechoice', options: ['yes', 'no'], answer: named[1] }];
   return null;
 }
 
@@ -402,8 +451,9 @@ export function probeModule(xml) {
     const items = itemsFor(ownStem ? { ...unit, leansOn: undefined } : unit, units, { abbreviations });
     for (const item of items) {
       const verdict = judgeKeyedUnit(item, units, { abbreviations });
-      if (!verdict || !['confirmed', 'figures-differ', 'symbolic'].includes(verdict.status)) {
-        findings.push({ unit: unit.id, kind: 'key not confirmed', detail: `${item.type}${item.form ? ` (${item.form})` : ''} keyed with the source's own ${JSON.stringify(item.answer.slice(0, 60))}: ${verdict ? verdict.status : 'no unit'} — a source defect, or an answer that is not the shape chemistry-shapes read` });
+      // A self-check beside a choice (a quotient that is no number) carries the source's answer as its model.
+      if (!verdict || !['confirmed', 'figures-differ', 'symbolic', ...(item.type === 'selfcheck' ? ['verbatim', 'reworded'] : [])].includes(verdict.status)) {
+        findings.push({ unit: unit.id, kind: 'key not confirmed', detail: `${item.type}${item.form ? ` (${item.form})` : ''} keyed with the source's own ${JSON.stringify(String(item.answer ?? item.model).slice(0, 60))}: ${verdict ? verdict.status : 'no unit'} — a source defect, or an answer that is not the shape chemistry-shapes read` });
       }
       // Several keys to one part, one item each: every item must refuse its
       // siblings' keys, or the closing sentence that says which is not read.
@@ -426,10 +476,12 @@ export function probeModule(xml) {
     }
     // A law per reaction, or a yes or no per question: the coverage gate
     // requires each item, so the page carries them all.
-    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem)) {
+    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem) || quotientAndDirection(unit.answer)) {
       return itemsFor(unit, units).map((item) => (item.type === 'textin'
         ? `{{< textin question="${quoted(item.question)}" answer="${quoted(item.answer)}" answerForm="${item.form}" hint="h" >}}\n`
-        : `{{< multiplechoice question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`)).join('\n');
+        : item.type === 'fillin' ? `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`
+          : item.type === 'selfcheck' ? `{{< selfcheck question="${quoted(item.question)}" hint="h" >}}\nModel answer.\n{{< /selfcheck >}}\n`
+            : `{{< multiplechoice question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`)).join('\n');
     }
     return `${figure ? `{{< mediafigure src="chemistry/${figure}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n\n` : ''}`
       + `{{< selfcheck question="${quoted(askOf(unit, units))}" hint="h" >}}\nModel answer.\n{{< /selfcheck >}}\n`;

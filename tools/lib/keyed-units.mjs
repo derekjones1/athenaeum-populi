@@ -786,16 +786,31 @@ export function workedExamples(xml) {
  * The parts an answer NAMES instead of answering one by one — "Only (b)",
  * "(a), (b), (c), (d), and (e)" — as their labels, or null. Such an answer
  * says yes to the parts it names and no to the rest (13.3: which additions
- * raise the ionization; 21.1: which nuclei lie in the band of stability).
+ * raise the ionization; 21.1: which nuclei lie in the band of stability) —
+ * or after a few words that end "in" ("This situation occurs in (a) and
+ * (b).", 13.2: for which reactions of another exercise K_c equals K_P).
  */
 export function namedParts(answer) {
-  const text = String(answer ?? '').trim().replace(/[.;]$/, '');
+  const text = String(answer ?? '').trim().replace(/[.;]$/, '').replace(/^[A-Z][a-z]*(?:\s+[a-z]+){0,3}\s+in\s+(?=\([a-z]\))/, '');
   if (!/^(?:only\s+)?\([a-z]\)(?:\s*,?\s*(?:and\s+)?\([a-z]\))*$/i.test(text)) return null;
   // Labels with nothing between them — no comma, no "and", no "only" — head
   // answers that are images ("(a) [diagram] (b) [diagram]", 6.4's orbital
   // diagrams, read without their images): parts, not a list of names.
   if (/\)\s*\(/.test(text) && !/,|\band\b|^only\b/i.test(text)) return null;
   return [...text.matchAll(/\(([a-z])\)/gi)].map((match) => match[1].toLowerCase());
+}
+
+/**
+ * A reaction quotient and the direction the system proceeds, in one answer
+ * — "Q _c 25 proceeds left", "Q _c undefined proceeds left", "Q _c = 6.45 ×
+ * 10^{3} , forward." (13.2) — as `{ value, direction }`, or null. The page
+ * carries it as two items, the quotient (a fill-in, or a self-check where it
+ * is no number) and the direction (a multiple choice), and the coverage gate
+ * requires both.
+ */
+export function quotientAndDirection(answer) {
+  const match = /^\s*\*?Q\s*\*?\s*_?\s*\{?\s*[cP]?\s*\}?\s*\*?\s*=?\s*(.+?)\s*,?\s+(?:proceeds\s+)?(left|right|forward|reverse)\s*[.;]?\s*$/i.exec(String(answer ?? ''));
+  return match ? { value: match[1].trim(), direction: match[2].toLowerCase() } : null;
 }
 
 /** A part or an answer as the words that name a sample: its parenthetical
@@ -970,7 +985,9 @@ export function splittingStem(exercise, document) {
   const problem = firstElement(exercise, 'problem');
   const own = markedProblem(problem);
   const solution = firstElement(exercise, 'solution');
-  if (sequentialParts(own) || !solution || !sequentialParts(answerText(solution), { answer: true })) return own;
+  // …or names the parts it says yes to ("This situation occurs in (a) and
+  // (b).", 13.2: one yes or no per part of the exercise it refers to).
+  if (sequentialParts(own) || !solution || !(sequentialParts(answerText(solution), { answer: true }) || namedParts(answerText(solution)))) return own;
   const referenced = referencedExercise(exercise, document);
   const theirs = referenced && firstElement(referenced, 'problem') ? sequentialParts(markedStemText(firstElement(referenced, 'problem'))) : null;
   if (!theirs) return own;
@@ -1561,13 +1578,18 @@ export function unitFor(linkedQuestion, units, item = {}) {
   // read as itself.)
   const asked = lastAsk(question);
   if (asked && asked.split(' ').length >= RESTATED_WORDS) {
+    // A lettered part whose LEAD-IN asks that question asks it too (13.2:
+    // "For which of the reactions in [Exercise 10] does K_c … equal K_P …?",
+    // one yes/no per borrowed part, beside its unkeyed twin that refers to
+    // Exercise 11): then no one whole unit is the question's own.
     const carriers = [...groups.values()].flatMap((group) => group.readings)
-      .filter(({ unit }) => unit.partText === null || unit.partText === undefined)
       .filter(({ unit }) => {
-        const own = lastAsk(unit.stem);
+        const whole = unit.partText === null || unit.partText === undefined;
+        const own = lastAsk(whole ? unit.stem : unit.lead || '');
         return own && tokenSimilarity(asked, own) >= ASK_SAME;
       });
-    if (new Set(carriers.map(({ unit }) => unit.group)).size === 1) return carriers[0].unit;
+    const wholeCarrier = carriers.find(({ unit }) => unit.partText === null || unit.partText === undefined);
+    if (wholeCarrier && new Set(carriers.map(({ unit }) => unit.group)).size === 1) return wholeCarrier.unit;
   }
   let best = null;
   for (const group of groups.values()) {
