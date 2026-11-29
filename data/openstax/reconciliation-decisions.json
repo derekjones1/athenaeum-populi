@@ -10816,6 +10816,127 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3587,
       "rationale": "Example 12.8's display prints the reciprocal of the initial concentration as 1/0.200 mol⁻¹; the concentration is 0.200 mol/L, whose reciprocal 1/(0.200 mol L⁻¹) = 5.00 L mol⁻¹ is the term the next line adds. The page prints 1/(0.200 mol L⁻¹), with a footer clause. Found by the values report and the 12.4 author, November 26, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68794",
+      "sourceElementIds": [
+        "fs-idm20987200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3600,
+      "rationale": "The Advanced Placement answer prints k = 5.0 × 10³ mol² L⁻² min⁻¹ for the rate law rate = k[NO]²[H₂]. The law is third order, so k = rate/([NO]²[H₂]) has the unit (mol L⁻¹ min⁻¹)/(mol L⁻¹)³ = L² mol⁻² min⁻¹, the inverse of the print; the value 5.0 × 10³ is right for every trial. The unit multiple choice keys L²/mol²/min with a visible Source note, the k fill-in's answer display prints the corrected unit, and a footer clause and a DISCLOSED_DEVIATIONS key entry carry it. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm128511072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3601,
+      "rationale": "The cyclobutane exercise's answer prints A = 3.9 × 10¹⁵ s⁻¹. With k = 6.1 × 10⁻⁸ s⁻¹ at 598.15 K and Eₐ = 261 kJ/mol, Eₐ/RT = 52.480 and A = 3.78 × 10¹⁵ s⁻¹, which is 3.8 × 10¹⁵ at two figures; the print follows only from rounding Eₐ/RT to 52.5 before the exponential. The fill-in keys 3.8 × 10¹⁵ (sig-figs:2 last-digit:1) with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS key entry. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm131383728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3602,
+      "rationale": "The alkaline phosphatase answer prints 43.0 kJ/mol. The temperatures enter only through their difference, 37 °C − 30 °C = 7 °C, one figure, so the activation energy (43.03 kJ/mol unrounded) is good to one figure: 40 kJ/mol, which the fill-in keys (sig-figs:1 last-digit:0) with the standing figures Source note, a footer clause, and a DISCLOSED_DEVIATIONS key entry. Ruled by Derek, November 29, 2026; found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm58458096"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3603,
+      "rationale": "The hydrogen iodide exercise's answer prints 177 kJ/mol. Least squares over the stem's four points and each of the six pairs of points give 179.92 to 180.03 kJ/mol, and no route through the stem's data gives 177. The fill-in keys 180 (sig-figs:3 last-digit:1) with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS key entry. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm167771040"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3604,
+      "rationale": "The sucrose answer prints Eₐ = 108 kJ, three figures, from rate constants of two figures and a 10 °C difference of two; Eₐ is 108.22 kJ/mol unrounded and is keyed 110 (sig-figs:2 last-digit:1) with the standing figures Source note. The fill-in, a footer clause, and a DISCLOSED_DEVIATIONS key entry carry it. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm167771040"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3605,
+      "rationale": "The sucrose answer prints A = 2.0 × 10⁸ s⁻¹; the stem's data give A = 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (sig-figs:2 last-digit:0). The print follows from no route and, with the printed Eₐ of 108 kJ, would give k(47 °C) = 4.7 × 10⁻¹⁰, contradicting the answer's own 3.2 × 10⁻¹⁰, which stands. A visible Source note, a footer clause, and the DISCLOSED_DEVIATIONS entry of erratum 3604 carry it. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm167771040"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3606,
+      "rationale": "The sucrose answer prints 1.81 × 10⁸ h beside 7.6 × 10⁶ day. The rate constant, 2.1 × 10⁻¹¹ s⁻¹, has two figures, so the time is 1.8 × 10⁸ h (1.81484 × 10⁸ unrounded); the fill-in keys it (sig-figs:2 last-digit:0) with the standing figures Source note, a footer clause, and a DISCLOSED_DEVIATIONS key entry. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68793",
+      "sourceElementIds": [
+        "fs-idm160727824"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3607,
+      "rationale": "The worked example Determination of Eₐ prints 1.8 × 10⁵ J mol⁻¹ or 180 kJ mol⁻¹ in both routes. The graphical route reuses its slope rounded to −2.2 × 10⁴ K (carried, −22 363 K gives 185 930 J/mol), the alternative line's own printed numbers give 185 930 J/mol, and the data's three figures give 185 kJ/mol by every unrounded route. The page prints the reciprocal temperatures with the digits carried and 1.85 × 10⁵ J/mol, 185 kJ/mol in both routes, with a visible Source note and a footer clause. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68794",
+      "sourceElementIds": [
+        "fs-idm20987200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3608,
+      "rationale": "The Advanced Placement answer to part (e) says Step II is the rate-determining step and that step I gives N₂O₂, under a stem that numbers its steps 1, 2, and 3 and beside its own steps 1 and 2. The model answer prints Step 2 and step 1, with a visible Source note directly after it, a footer clause, and a DISCLOSED_DEVIATIONS solution entry. Found by the gate agent and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68794",
+      "sourceElementIds": [
+        "fs-idp128923296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3609,
+      "rationale": "The paragraph after the cyclobutane rate law calls the proposed mechanism reasonable for the butadiene reaction; the reaction is the decomposition of cyclobutane, C₄H₈, to ethylene, and butadiene (C₄H₆) takes no part. The page prints the cyclobutane reaction, with a visible Source note directly after the paragraph and a footer clause. Found by the 12.6 checker, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68794",
+      "sourceElementIds": [
+        "fs-idp240124176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3610,
+      "rationale": "The Summary says the overall rate of a reaction is determined by the rate of the slowest in its mechanism, with no noun after slowest; the body says the slowest step limits the rate. The page prints the slowest step in its mechanism, and the footer names the change. Found by the 12.6 author, November 29, 2026."
     }
   ]
 }

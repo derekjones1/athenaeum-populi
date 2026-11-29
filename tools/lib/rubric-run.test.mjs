@@ -78,3 +78,10 @@ test('a sign is read, so a clause cannot turn one', () => {
   assert(isWordRun('⁶Li⁺ or ⁶₃Li⁺', 'The symbol for the ion you have created is ⁶Li⁺ or $\\ce{^{6}_{3}Li+}$.'));
   assert(!isWordRun('⁶Li⁻', 'The symbol is ⁶Li⁺.'));
 });
+
+test('a named function in math is a word: a clause that names ln k is a run of the model answer', () => {
+  const model = 'a plot of $\\ln k$ versus $\\frac{1}{T}$, gives a straight line';
+  assert.ok(isWordRun('a plot of ln k versus 1/T', model));
+  assert.ok(!isWordRun('a plot of k versus 1/T', model), 'ln is not dropped');
+  assert.deepEqual(readWords('$\\log K$ and $\\Delta T$'), ['log', 'k', 'and', 'δ', 't']);
+});

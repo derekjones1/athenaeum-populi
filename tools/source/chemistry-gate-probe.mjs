@@ -24,7 +24,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { answerUnits, keyedUnits, labelledQuantities, listMembers, printedAbbreviations, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
@@ -85,6 +85,14 @@ export function itemsFor(unit, units, { abbreviations = [] } = {}) {
   }
   const several = severalItems(answer, base);
   if (several.length) return several;
+  const choices = choiceItems(unit, answer, base);
+  if (choices.length) return choices;
+  // Orders stated per species in sentences, no law printed ("[H _2 ] must
+  // enter the rate law to the first power. …", 12.6): one fill-in each.
+  const stated = sourceRateLaws(answer).length ? [] : answerOrders(answer).filter((entry) => entry.species);
+  if (stated.length >= 2) {
+    return stated.map((order) => ({ ...base, question: closed(base.question, `Enter the order with respect to ${order.printed.replace(/\s*_\s*/g, '').replace(/\s+/g, '')}.`), type: 'fillin', form: 'whole-number', answer: String(order.value) }));
+  }
   const rateLaw = rateLawItems(answer, base);
   if (rateLaw.length) return rateLaw;
   const named = quantityItems(answer, base);
@@ -268,6 +276,15 @@ function rateLawItems(answer, base) {
   const [law] = sourceRateLaws(answer);
   if (!law || !/^rate\s*(?:_?\s*\{?\s*\d+\s*\}?)?\s*=/i.test(answer)) return [];
   const asked = /[.?!:]$/.test(base.question.trim()) ? base.question.trim() : `${base.question.trim()}.`;
+  // A law per reaction the stem asks (12.6's termolecular reactions): one
+  // text-in per law, in order, each stem the first question with its
+  // reaction replaced by the law's own (`perReactionStems`).
+  const laws = sourceRateLaws(answer);
+  if (new Set(laws.map((entry) => entry.canon)).size >= 2) {
+    const stems = perReactionStems(base.question);
+    if (!stems || stems.length !== laws.length) return [];
+    return laws.map((entry, at) => ({ ...base, question: stems[at], type: 'textin', form: 'rate-law', answer: `rate = ${previewChem(entry.printed, 'rate-law').replace(/^[^=]*=\s*/, '')}` }));
+  }
   const items = [{ ...base, type: 'textin', form: 'rate-law', answer: `rate = ${previewChem(law.printed, 'rate-law').replace(/^[^=]*=\s*/, '')}` }];
   const [constant] = rateConstants(answer);
   if (constant) {
@@ -279,6 +296,47 @@ function rateLawItems(answer, base) {
     items.push({ ...base, question: `${asked} ${order.species === null ? 'Enter the overall order of the reaction as a number.' : `Enter the order with respect to ${order.printed.replace(/\s*_\s*/g, '').replace(/\s+/g, '')}.`}`, type: 'fillin', form: 'whole-number', answer: String(order.value) });
   }
   return items;
+}
+
+/**
+ * A stem of questions each about one reaction, the later ones only naming
+ * theirs ("What is the rate law for the elementary termolecular reaction A +
+ * 2 B ⟶ products? For 3 A ⟶ products?"): each question whole, the first's
+ * words around its reaction carried to the others' — or null.
+ */
+const REACTION_ASKED = /((?:\d*\s*[A-Z][A-Za-z0-9₀-₉⁺⁻]*\s*\+\s*)*\d*\s*[A-Z][A-Za-z0-9₀-₉⁺⁻]*\s*⟶[^?]*)\?$/;
+export function perReactionStems(stem) {
+  const questions = String(stem).split(/(?<=\?)\s+/).map((question) => question.trim()).filter((question) => /\?$/.test(question));
+  const first = questions.length >= 2 ? REACTION_ASKED.exec(questions[0]) : null;
+  if (!first) return null;
+  const stems = questions.map((question, at) => {
+    if (at === 0) return question;
+    const own = REACTION_ASKED.exec(question);
+    return own ? `${questions[0].slice(0, first.index)}${own[1]}?` : null;
+  });
+  return stems.every(Boolean) ? stems : null;
+}
+
+/**
+ * Two questions answered yes or no one by one (12.6, verify-source-keys
+ * `questionReplies`): a yes/no multiple choice per question, the stem whole
+ * and then the question it asks. And a step the answer names by a Roman
+ * numeral under a stem that numbers its steps ("Step II is the
+ * rate-determining step."): one multiple choice over the stem's steps.
+ */
+function choiceItems(unit, answer, base) {
+  const replies = questionReplies(answer, unit.partText ?? unit.stem);
+  if (replies) {
+    return replies.questions.map((question, at) => ({ ...base, question: `${base.question.trim()} ${question}`, type: 'multiplechoice', options: ['yes', 'no'], answer: replies.replies[at] }));
+  }
+  const step = /^[Ss]tep\s+(VIII|VII|VI|IV|IX|V|III|II|I|X)\b/.exec(answer);
+  const numbered = [...String(unit.stem).matchAll(/\bStep\s+(\d+)\s*:/g)].map((match) => match[1]);
+  const value = step ? ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'].indexOf(step[1]) + 1 : 0;
+  if (value && numbered.includes(String(value))) {
+    const what = /^[Ss]tep\s+\S+\s+is\s+(the\s+[^.]+)\./.exec(answer)?.[1] ?? 'the one the answer names';
+    return [{ ...base, question: closed(base.question, `Which step is ${what}?`), type: 'multiplechoice', options: numbered.map((number) => `Step ${number}`), answer: `Step ${value}` }];
+  }
+  return [];
 }
 
 /**
@@ -294,7 +352,7 @@ function quantityItems(answer, base) {
     if (entry.row !== undefined) return `Enter the value for the row with ${entry.row} in its first column.`;
     if (entry.interval) return `Enter the value between ${entry.interval.from} ${entry.interval.unit} and ${entry.interval.to} ${entry.interval.unit}.`;
     if (entry.formula) return `Enter the value for ${entry.formula.replace(/\^.*$/, '')}.`;
-    return `Enter the ${entry.words.join(' ')}.`;
+    return `Enter the ${entry.name ?? entry.words.join(' ')}.`;
   };
   return entries.map((entry) => ({ ...base, question: `${asked} ${closing(entry)}`, type: 'fillin', form: '', answer: keyOf(entry.numeral) }));
 }
@@ -365,6 +423,13 @@ export function probeModule(xml) {
     }
     if (twoUnitAnswer(unit.answer, unit.stem).length || labelledQuantities(unit.answer).length) {
       return itemsFor(unit, units).map((item) => `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`).join('\n');
+    }
+    // A law per reaction, or a yes or no per question: the coverage gate
+    // requires each item, so the page carries them all.
+    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem)) {
+      return itemsFor(unit, units).map((item) => (item.type === 'textin'
+        ? `{{< textin question="${quoted(item.question)}" answer="${quoted(item.answer)}" answerForm="${item.form}" hint="h" >}}\n`
+        : `{{< multiplechoice question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`)).join('\n');
     }
     return `${figure ? `{{< mediafigure src="chemistry/${figure}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n\n` : ''}`
       + `{{< selfcheck question="${quoted(askOf(unit, units))}" hint="h" >}}\nModel answer.\n{{< /selfcheck >}}\n`;

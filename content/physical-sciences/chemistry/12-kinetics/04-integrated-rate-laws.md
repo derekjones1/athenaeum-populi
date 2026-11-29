@@ -116,7 +116,7 @@ k &= -\text{slope} = -\left(-0.116\ \text{h}^{-1}\right) = 0.116\ \text{h}^{-1}
 \end{aligned}
 $$
 
-| Time (s) | [*A*] |
+| Time (s) | [A] |
 |---|---|
 | 4.0 | 0.220 |
 | 8.0 | 0.144 |
@@ -134,7 +134,7 @@ no
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Graph the following data, shown in the table above, to determine whether the reaction $\ce{A -> B + C}$ is first order." hint="Plot ln[A] against time and ask whether the points fall on a straight line." >}}
-The plot of ln[*A*]ₜ vs. *t* is not linear, indicating the reaction is not first order:
+The plot of ln[A]ₜ vs. *t* is not linear, indicating the reaction is not first order:
 
 {{< mediafigure src="chemistry/CNX_Chem_12_04_CYL1_img" kind="diagram" alt="A graph titled ln[A] vs. Time, of ln[A], from −3 to 0, against time in seconds, marked from 5 to 25. Five dots at 4, 8, 12, 16, and 20 s fall from about −1.5 to about −2.6, joined by a line that bends, each step down smaller than the one before." >}}
 {{< /mediafigure >}}
@@ -241,7 +241,7 @@ $$
 
 *Source note:* the rate constant found here, 0.0614 L/mol/s, is 3.68 L/mol/min, about 64 times the $5.76 \times 10^{-2}$ L/mol/min that the example “The Integrated Rate Law for a Second-Order Reaction” above gives for the same reaction; the source does not say that the two examples’ conditions differ.
 
-| Time (s) | [*A*] (*M*) |
+| Time (s) | [A] (*M*) |
 |---|---|
 | 5 | 0.952 |
 | 10 | 0.625 |
@@ -487,7 +487,7 @@ $$
 
 | Initial [C₃H₅N₃O₉] (*M*) | 4.88 | 3.52 | 2.29 | 1.81 | 5.33 | 4.05 | 2.95 | 1.72 |
 |---|---|---|---|---|---|---|---|---|
-| *t* (s) | 300 | 300 | 300 | 300 | 180 | 180 | 180 | 180 |
+| $t$ (s) | 300 | 300 | 300 | 300 | 180 | 180 | 180 | 180 |
 | % Decomposed | 52.0 | 52.9 | 53.2 | 53.9 | 34.6 | 35.9 | 36.0 | 35.4 |
 
 {{< fillin
@@ -575,7 +575,7 @@ $$
 *Source note:* the rate constant this question gives does not agree with the data of the nitrosyl chloride exercise in [Section 12.3 Rate Laws](/physical-sciences/chemistry/12-kinetics/03-rate-laws/), which are in hours. The answer graded here follows the stem as printed.
 
 {{< fillin
-  question="The reaction of compound *A* to give compounds *C* and *D* was found to be second-order in *A*. The rate constant for the reaction was determined to be 2.42 L/mol/s. If the initial concentration is 0.500 mol/L, what is the value of $t_{1/2}$? Enter the half-life in seconds."
+  question="The reaction of compound A to give compounds C and D was found to be second-order in A. The rate constant for the reaction was determined to be 2.42 L/mol/s. If the initial concentration is 0.500 mol/L, what is the value of $t_{1/2}$? Enter the half-life in seconds."
   answer="0.826"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.826\ \text{s}$"

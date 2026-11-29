@@ -1043,8 +1043,9 @@ test('a key a unit or two from the source’s print by its atomic masses is data
   assert.equal(judge(fillin(oxygen, '0.08647', 'sig-figs:4 last-digit:1')).status, 'key-differs');
   // No table factor declared: graded to the digit, so never the data.
   assert.equal(judge(fillin(oxygen, '0.08643', 'sig-figs:4 last-digit:0')).status, 'key-differs');
-  // Another count of figures than the source prints is not the data either.
-  assert.equal(judge(fillin(oxygen, '0.0864', 'sig-figs:3 last-digit:1')).status, 'key-differs');
+  // Another count of figures than the source prints is not the data either:
+  // the source's number to fewer figures, a figure-count correction (12.5).
+  assert.equal(judge(fillin(oxygen, '0.0864', 'sig-figs:3 last-digit:1')).status, 'figures-differ');
   // Without element data (every other book) the status does not exist.
   assert.equal(judgeKeyedUnit(fillin(oxygen, '0.08643', 'sig-figs:4 last-digit:1'), masses).status, 'key-differs');
 
@@ -1730,7 +1731,7 @@ test('the fill-in for part (c) is held to "(c) 17.7 mL", not to the "~18 mL" of 
   const judge = (answer, form) => judgeKeyedUnit({ type: 'fillin', question: BOYLE_ITEM, answer, form }, syringe);
   assert.equal(judge('17.7', 'sig-figs:3 last-digit:1').status, 'confirmed');
   const corrected = judge('18', 'sig-figs:2 last-digit:0');
-  assert.equal(corrected.status, 'key-differs', 'a key the source does not print for (c) needs its deviation entry');
+  assert.equal(corrected.status, 'figures-differ', 'a key the source does not print for (c) — its 17.7 to two figures — needs its deviation entry');
   assert.equal(corrected.exercise.id, 'fs-idp10418864#check(c)', 'the entry it needs is the one filed: fs-idp10418864#check(c)');
 });
 
@@ -1852,8 +1853,9 @@ test('9.6: a "Check your Learning" in lower case is a lettered unit, two fill-in
   const lead = 'A 560-mL flask contains 21.3 g N₂ at 145 °C. Calculate the pressure of N₂:';
   const a = judgeB({ type: 'fillin', question: `${lead} from the ideal gas law. Enter the pressure in atmospheres.`, answer: '46.6', form: 'sig-figs:3 last-digit:1' });
   const b = judgeB({ type: 'fillin', question: `${lead} from the van der Waals equation. Enter the pressure in atmospheres.`, answer: '46.6', form: 'sig-figs:3 last-digit:1' });
-  assert.deepEqual([a.exercise.id, a.status], ['x9#check(a)', 'key-differs'], 'the corrected key needs the deviation of (a)');
-  assert.deepEqual([b.exercise.id, b.status], ['x9#check(b)', 'key-differs'], '…and the one of (b)');
+  // Each the source's five figures read to three: a figure-count correction.
+  assert.deepEqual([a.exercise.id, a.status], ['x9#check(a)', 'figures-differ'], 'the corrected key needs the deviation of (a)');
+  assert.deepEqual([b.exercise.id, b.status], ['x9#check(b)', 'figures-differ'], '…and the one of (b)');
   assert.equal(judgeB({ type: 'fillin', question: `${lead} from the van der Waals equation. Enter the pressure in atmospheres.`, answer: '46.594', form: 'sig-figs:5 last-digit:1' }).status, 'confirmed');
 });
 

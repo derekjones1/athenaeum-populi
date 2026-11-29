@@ -89,8 +89,9 @@ test('12.3: each order is held to the species its closing names, and k to the nu
   both(`${CHECK} Enter the order with respect to H₂.`, '1', ['2', '3'], 'fs-idm235878704#check');
   both(`${CHECK} Enter the overall order of the reaction as a number.`, '3', ['1', '2'], 'fs-idm235878704#check');
   both(`${A_BC.replace('A ⟶ B + C', '$\\ce{A -> B + C}$').replace('[A]', '[*A*]')} Enter the order with respect to *A*.`, '2', ['1'], 'fs-idm49483024(a)');
-  // The source's 5.75 × 10⁴ is keyed 5.8 × 10⁴ (erratum 3564): a correction the gate reads as one.
-  assert.deepEqual(read(12.3, fillin(`${HYPOCHLORITE.replace(' k ', ' $k$ ')} ${SECONDS}`, '5.8\\times10^{4}', 'sig-figs:2 last-digit:0')), ['fs-idm285627376#check', 'key-differs']);
+  // The source's 5.75 × 10⁴ is keyed 5.8 × 10⁴ (erratum 3564): a correction
+  // the gate reads as one — the same number to fewer figures (12c's test).
+  assert.deepEqual(read(12.3, fillin(`${HYPOCHLORITE.replace(' k ', ' $k$ ')} ${SECONDS}`, '5.8\\times10^{4}', 'sig-figs:2 last-digit:0')), ['fs-idm285627376#check', 'figures-differ']);
   assert.deepEqual(read(12.3, fillin(`${HYPOCHLORITE.replace(' k ', ' $k$ ')} ${SECONDS}`, '5.75\\times10^{4}', 'sig-figs:3 last-digit:0')), ['fs-idm285627376#check', 'confirmed']);
 });
 

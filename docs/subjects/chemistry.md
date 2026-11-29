@@ -371,7 +371,8 @@ finished page; an author still lists only the first two kinds.
 - **In a `fillin` or `multiplechoice` stem a reaction is `$\ce{…}$`**,
   whether the source set it as MathML or as text with subscripts, and a
   `selfcheck` that shares the stem takes the same form; a `textin` stem
-  stays Unicode (it cannot hold math). **One too long for the item's card
+  stays Unicode (it cannot hold math), a condition over its arrow written
+  after the reaction, "(in sunlight)" (gate). **One too long for the item's card
   is split after its arrow into two math spans**, `$\ce{… ->}$ $\ce{…}$`
   (browser test; the source gates read either form).
 - **A symbol with its value in a stem is the symbol in math and the value
@@ -459,7 +460,8 @@ finished page; an author still lists only the first two kinds.
   (lint).
 - **A reaction inline in BODY text too long for a phone's line is split
   after its arrow into two math spans**, as a stem's is (browser test), and
-  **no period, comma, or semicolon stands inside `\ce{…}`** (lint).
+  **no period, comma, or semicolon stands inside `\ce{…}` or ends an
+  inline math span** (lint).
 - **A cross-reference to an exercise** is read against what the page
   renders. A body reference ("see Exercise 1.42 and Exercise 1.43") names
   only the keyed exercises on the page, by describing them ("see the
@@ -563,7 +565,9 @@ finished page; an author still lists only the first two kinds.
     exact by definition, however many steps it takes: a rounding drill,
     significant-figure arithmetic, a metric-prefix conversion, a
     temperature-scale conversion, a density problem whose density the stem
-    prints, a conversion whose every route in the book's table is exact.
+    prints, a conversion whose every route in the book's table is exact, a
+    key its fetched constant cancels from (12.5: A from two rate
+    constants).
   - `1` when the learner fetches a measured value from a table — a
     conversion factor, a molar mass, a constant, an atomic mass, a
     section's table of specific heats, Appendix G, Appendix C's measured
@@ -597,8 +601,7 @@ finished page; an author still lists only the first two kinds.
   (CIAAW, Abridged Standard Atomic Weights 2024: five significant figures,
   fewer where an element's isotopic composition varies) — and Appendix A's
   figure and its table of the elements are both drawn from that file. The
-  key is one value, and a correct response reads the ordinary "Correct —
-  0.08644 g O₂." The number the source prints, where it differs, is
+  key is one value. The number the source prints, where it differs, is
   recorded and is never shown to the learner; it is graded right only when
   it falls inside the item's ordinary `last-digit` allowance.
   - **One method, for the author, the checker, the solver, and the gate.**
@@ -645,9 +648,7 @@ finished page; an author still lists only the first two kinds.
   - **A row is not an attribution, and a correction is something else.**
     A unit or two of the last figure on an item that fetches a mass is a
     row, whatever mix of older masses and a step rounded on the way
-    produced the source's print (4.3: C₂H₄ is 5.82 g here and 5.81 in the
-    source, which both the source's four-figure masses and its own rounded
-    first answer give). A key is a CORRECTION — a `DISCLOSED_DEVIATIONS`
+    produced the source's print. A key is a CORRECTION — a `DISCLOSED_DEVIATIONS`
     key entry, an erratum, an item-level Source note ("Source defects") —
     when it is more than two units from the source's print, or when no
     atomic mass enters the item at all (3.3's dilution, below). **A
@@ -762,7 +763,8 @@ finished page; an author still lists only the first two kinds.
   figure of the table value (−1387.83 kJ for 3 Mn is 462.610 per mole of
   Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference of
   two temperatures has the figures its last place gives (110 °C − 100 °C
-  is 10 °C, two figures), and a result worked through a logarithm keeps
+  is 10 °C, two figures), also where the two enter as 1/T₁ − 1/T₂ (12.5:
+  37 °C − 30 °C, one figure), and a result worked through a logarithm keeps
   the fewest figures of its data (12.4: 17 days from 90%).
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
@@ -775,7 +777,7 @@ finished page; an author still lists only the first two kinds.
 - **A kelvin temperature has the figures its last place gives**: every key
   is worked with $T_\text{K} = T_{°\text{C}} + 273.15$, exact, and a
   Celsius temperature to the units place gives a kelvin temperature to the
-  units place — three figures from 23 °C (296 K), two from −196 °C (77 K).
+  units place — two figures from −196 °C (77 K).
 - **A whole-number key whose trailing zeros hide its count is written
   plain, and so is its display** (`35200` at `sig-figs:3`,
   `$35{,}200\ \text{Pa}$`; `10` at `sig-figs:2`); the declared count is
@@ -802,13 +804,10 @@ finished page; an author still lists only the first two kinds.
   under the Source note for rounded intermediates with one clause added
   for the 273. A result that moves is a correction (9.2's gas thermometer,
   −33.3 °C for the source's −33.4).
-- **A worked example's result with more figures than its data give is
-  corrected as a key is**: 9.3's propane example prints 13.5 L of O₂ from
-  2.7 L of propane; the page prints 14 L, with a Source note directly
-  after that says what the source prints. The same holds for a result with
-  FEWER figures than its data give: 9.2's hair-spray example prints
-  391 kPa from 360 kPa, 24 °C, and 50 °C, where the source prints 390 kPa,
-  with a Source note directly after the display.
+- **A worked example's result with more figures than its data give, or
+  FEWER, is corrected as a key is**, with a Source note directly after the
+  display that says what the source prints: 9.3's propane example prints
+  14 L of O₂ from 2.7 L of propane for the source's 13.5 L.
 - **Where two routes of this book end one unit apart, the key is the ideal
   gas law's and `last-digit:1` takes the other**: at STP, $nRT/P$ with the
   book's $R$ against the standard molar volume, 22.4 L (9.3: 88.1 against
@@ -1288,7 +1287,7 @@ quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
 sign, and the sign of a negative charge, is U+2212 (−) wherever it stands —
 prose, stems, model answers, table cells — whatever dash the source typed
 (2.3's source writes "[53 – (1–) = 54]" with en dashes). An expression with
-no unit is all math or all prose, never half: `$Z = 11$`, not "$Z$ = 11".
+no unit is all math or all prose, never half: `$Z = 11$`, not "$Z$ = 11"; `$\ln k$`, not "ln $k$" (lint).
 **A symbol given a measured value in running text is the symbol in math and
 the equals sign, value, and unit in prose** — `$q$ = −2.9 kJ`,
 `$T_\text{i,rebar}$ = 248 °C`, `$\Delta H^\circ$ = −314 kJ` — in a body
@@ -1304,7 +1303,8 @@ where the source prints mol L⁻¹ s⁻¹; only a bare reciprocal keeps its
 exponent, as its own math span (`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body
 display math keeps the source's form, and each change from the source's
 form is a footer clause. The gas constant in prose, hints, stems, and Key
-terms is `$R$` = 0.08206 L atm/(mol K) and 8.314 kPa L/(mol K); display
+terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K)
+(lint); display
 math keeps the source's mol⁻¹ K⁻¹. **A subshell label with a variable shell
 number is one upright Unicode token**, n included: "ns", "(n − 1)d",
 "ns²np³" (lint). **"Wave–particle" takes an en dash**, and a source hyphen
@@ -1389,7 +1389,9 @@ the mhchem extension, so nothing is loaded:
   `$\Delta H^\circ_\text{f}$`, `$P_1V_1 = P_2V_2$`, `$d = \frac{m}{V}$` —
   italic whatever the source's markup (1.3 prints d, m, and V upright), and
   the same symbol named in a prose parenthetical is math too: "its mass
-  ($m$)". A word equation keeps its words upright:
+  ($m$)", and in a table heading or a caption (lint). **An unnamed species
+  (A, BC) is upright in an item and its table's headings** (lint), italic
+  in the body. A word equation keeps its words upright:
   `$\text{density} = \frac{\text{mass}}{\text{volume}}$`. A numeric
   exponent is math: `$6.022 \times 10^{23}$`.
 - **A fraction in inline math is `\frac`**, as the source sets it, and
@@ -3006,7 +3008,7 @@ was decided:
 - No gate reads a self-check's model answer against a later fill-in's key
   on the same page (9.2's syringe readings).
 - No lint reads a quantity symbol set in Markdown italics (`*h*`, `*P*`)
-  where the page sets its symbols as math.
+  in running text.
 - The landing footer's standing clauses (chapter outline, splash pointer)
   are held by no template.
 - `solve:compare` counts an answer written one figure short of the form as

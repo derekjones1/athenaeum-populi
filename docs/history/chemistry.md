@@ -9332,6 +9332,183 @@ a ruling; `Rate₁ =` on the left is read already. For chapter 21: the book
 has three half-lives for iodine-131 (8.02 d, 8.040 d, and an exercise's
 8.70 d). Block 5 (chapters 12–15) after chapter 15.
 
+## Chapter 12, Sections 12.5–12.6 (November 29, 2026)
+
+The third run on chapter 12, from commit `69ff47ef`, at Derek's word ("let's
+work on the next two sections of chemistry"): Sections 12.5 Collision Theory
+(m68793) and 12.6 Reaction Mechanisms (m68794). Prep was regenerated in this
+session's scratchpad (PDF pages 624–633, 641–642, 649–652, answer key
+1166–1167). Printed exercise offsets are +49 and +66. The landing and the
+cover list six sections and say Catalysis is being written.
+
+36 ledger records: 12.5 has 16 (11 auto-graded, 5 self-checks, one added
+recall item) and 12.6 has 20 (16 and 4). Blind solve (Fable): 27 items, 27
+agreed, 0 disagreed, 0 flagged; the solver reached each corrected figure
+count on its own. Errata 3600–3620 (21), with eleven decisions entries.
+
+### Derek's two rulings before the wave (November 29, 2026)
+
+- **Printed 56, "the rate doubles for every 10 °C rise"**: the keys are 4 and
+  128, exact, as `whole-number` fill-ins. The stem states an idealised rule
+  and the item counts doublings; its temperatures are not read as measured
+  data. One item's ruling, so it is on the page and here, not in the playbook.
+- **Printed 60, alkaline phosphatase**: 40 kJ/mol, one figure, for the
+  source's 43.0. The temperatures enter only through 1/T₁ − 1/T₂, and
+  37 °C − 30 °C is 7 °C; half a degree either way moves the result between 40
+  and 46. The source follows the same count in the section's Check Your
+  Learning (1.1 × 10⁵ from three-figure data 50 K apart). The playbook's
+  "Figure counts of a key" now names the reciprocal case.
+
+### Rulings before the wave (the parent's)
+
+- **Three keys are corrected in value**: the cyclobutane frequency factor,
+  3.9 → 3.8 × 10¹⁵ s⁻¹ (the source rounds Eₐ/RT to 52.5 before the
+  exponential); hydrogen iodide's activation energy, 177 → 180 kJ/mol (least
+  squares and all six pairs of the stem's four points give 179.92 to 180.03);
+  sucrose's frequency factor, 2.0 → 1.4 × 10⁸ s⁻¹ (the print follows from no
+  route and contradicts the answer's own rate constant at 47 °C).
+- **Two more are written to their data's figures**: sucrose's Eₐ, 108 → 110
+  kJ/mol, and its time, 1.81 → 1.8 × 10⁸ h.
+- **`last-digit` is 1 where the learner's R enters and 0 where it cancels**
+  (sucrose's A and k at 47 °C, which follow from the two rate constants and
+  the temperatures alone). Now a clause of the `last-digit` rule.
+- **The worked example "Determination of Eₐ" prints 1.85 × 10⁵ J/mol, 185
+  kJ/mol**, for the source's 1.8 × 10⁵ or 180 by both routes: the graphical
+  route reuses a slope rounded to −2.2 × 10⁴ K, and the alternative line's own
+  printed numbers give 185,930 J/mol. The table stands; the slope lines print
+  the reciprocal temperatures with the digits carried.
+- **12.6, printed 74(c)**: the unit of the rate constant is a multiple choice
+  before the k fill-in, keyed L²/mol²/min; the source prints the unit
+  inverted. Part (e)'s model answer prints "Step 2" and "step 1" for the
+  source's Roman numerals.
+- **12.6's Check Your Learning** ([F] = (k₁[F₂]/k₋₁)^½) is a self-check. See
+  "For Derek".
+
+### What the gates had to be taught
+
+The automatic probe printed no finding; a hand probe of the items as the
+pages carry them found eight. One Author-kind gate agent taught both source
+gates, with `tools/verify/verify-source-keys.chapter-12c.test.mjs` (each of 13
+checks broken once): two rate laws in one answer, each held to the reaction
+its stem prints; a condition over an arrow printed "(in sunlight)" after the
+reaction of a `textin` stem; an order read from "must enter the rate law to
+the first power"; "Step II" as the stem's Step 2; two yes/no questions in one
+stem, each held to its own reply; an answer with no "(a)" marker, whose text
+before "(b)" is part (a)'s; Eₐ, A, and k of one sentence each held to the
+closing that names it. A key written to other figures than the source's now
+reads `figures-differ` wherever it is declared (34 disclosed corrections of
+chapters 1–12 changed label; no count moved). A deviation entry takes an
+optional `itemType`: without it, the entry for the unit choice also excused a
+wrong k beside it. The rubric reader dropped `\ln` from math, so no checkpoint
+could name ln k; it reads function names now (the 12.5 author).
+
+### What each reading found
+
+- **Checkers** (one per page; every key recomputed). 12.5: a footer clause
+  that claimed capitals and periods were added to model answers that are the
+  source's as printed (12.6 had the same clause; the fix check found it); a
+  hint that named the integrated rate law without its section. 12.6: "the
+  butadiene reaction" for cyclobutane's decomposition, corrected with a Source
+  note; the cattle photograph's alt; a rubric clause that checked nothing
+  alone.
+- **Claim pass**: 1 finding. Two sentences of 12.5 set RT beside the energy a
+  molecule needs; kept as printed with a Source note. It did not flag the
+  example's "any two of the provided data pairs", which the values agent and
+  the author had (the ten pairs give 165 to 198 kJ/mol; kept, with a Source
+  note), nor the N₂O₅ Check Your Learning's second-order unit against 12.3's
+  first-order law (kept, with a Source note that links 12.3).
+- **Consistency reader**: 13 findings. An unnamed species was upright in an
+  item's reaction and key and italic in its words, on five pages of the
+  chapter; "ln $k$" half in math; quantity symbols in Markdown italics in
+  table headings; R's unit as J/mol/K where 9.5 writes J/(mol K); 12.3's
+  pointer to Section 12.6 still plain text; a caret power in a rubric
+  checkpoint.
+- **Rendered pages**: no reader (no new shape); the parent read three tiles.
+- **Fix check**: three footer clauses, applied by the parent.
+
+### Lints written during the run
+
+`tools/lint/chemistry-ch12c.mjs`, six lints, each broken once, all on with
+the book silent: an unnamed species in italics in an item or its table's
+headings (14 hits on 12.1–12.4); a quantity symbol in italics in a table
+heading or caption (3: 12.1, 12.4, 6.3); "ln" outside its argument's math; a
+comma, period, or semicolon ending an inline math span (1: 4.3); a plain
+"Section N.M Title" in body text whose page exists; R's unit without
+parentheses. The 22 items the sweep re-hashed were carried by a script that
+asserts the question, key, options, and model answer unchanged but for the
+swept marks. Not done: the punctuation lint does not read display math (5 of
+738 display spans end in punctuation).
+
+### What the process got wrong
+
+- The run facts told the authors to file their own deviation lines, against
+  the brief; corrected before the wave (the parent files them).
+- The forms file carried a `\dfrac` and the source's Roman numerals; the
+  parent's notes at its head overruled both.
+- The parent's first claim-pass ledger edit landed in the errata column.
+
+### Words
+
+| | Before | After |
+|---|---|---|
+| `docs/subjects/chemistry.md` | 32,741 | 32,743 |
+
+Lessons: nineteen became gates, lints, or tests; seven became rule clauses
+(the reciprocal-temperature difference; a constant that cancels; a condition
+over a `textin` stem's arrow; punctuation ending a math span; "ln" in math; R
+in joules; an unnamed species upright in items, a quantity in a table heading
+in math); the rest history. Cut from the playbook to stay inside its budget:
+
+> and a correct response reads the ordinary "Correct — 0.08644 g O₂."
+
+> (4.3: C₂H₄ is 5.82 g here and 5.81 in the source, which both the source's
+> four-figure masses and its own rounded first answer give)
+
+> three figures from 23 °C (296 K),
+
+> The same holds for a result with FEWER figures than its data give: 9.2's
+> hair-spray example prints 391 kPa from 360 kPa, 24 °C, and 50 °C, where the
+> source prints 390 kPa, with a Source note directly after the display.
+
+### What the run cost
+
+Agents: values 142k tokens; run-facts Clerk 104k; gate agent 368k; authors
+278k and 269k (three rounds each); checkers 209k and 149k; claim pass 131k;
+consistency 286k; fix check 129k; blind solver 82k; lint agent 158k; errata
+drafter 150k.
+
+### Close-out
+
+`npm test`, `verify:replay`, `source:verify`, the build, `check:build`, and
+the browser suite (199 passed) closed green; `verify:typed` on chapter 12, as
+typed and with `--variants`: 96 items, 0 not graded correct. Floors: 19,238
+records (19,202), 8,253 confirmed (8,225), 5,283 covered (5,257), 9,756
+replayed (9,720).
+
+### For Derek
+
+1. **12.6's Check Your Learning is a self-check.** Recommended: leave it
+   until chapter 13, whose keyed answers are equilibrium-constant expressions
+   of the same shape; a typed form built for those can take this item too.
+2. **A one-figure key tells on the stem's own number.** On the alkaline
+   phosphatase item, typing the stem's 37 is answered "That value is right —
+   now round it to 1 significant figure". The same happens on one finished
+   item (5.3, 24.9 °C against a key of 26). Recommended: teach `verify:replay`
+   to refuse a stem number that earns that sentence, and for these two items
+   have the grader say only "Not quite"; about 25 lines, not done in this run.
+3. **The four cuts above.** Recommended: leave them cut; each removed a second
+   instance or a sentence the grader already shows.
+4. **The punctuation lint and display math** (5 hits). Recommended: extend it
+   and fix the five in the next run's sweep.
+
+### Next
+
+Section 12.7 Catalysis, which finishes the chapter (the landing's and the
+cover's "being written" sentences go). Its shapes tool notes four parts that
+are only an image and a Check Your Learning answered by letter. Then chapter
+13, where an equilibrium-constant expression needs a form before any is
+keyed. Block 5 (chapters 12–15) after chapter 15.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under
@@ -9420,3 +9597,5 @@ the ban, with its page and line. The ban is reviewed from this list.
   $\frac{1}{[\ce{C4H6}]}$ (L/mol) of the second butadiene example (line
   ~217): small (the same reader). 12.3, the Δ[X]/Δt headings of three example
   tables (lines ~115, 149, 174): small, legible (the author).
+- Chapter 12, Sections 12.5–12.6: none this run (both authors and both
+  checkers reported no fraction that needed `\dfrac`).

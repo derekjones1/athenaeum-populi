@@ -118,9 +118,9 @@ import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedQuantity, checkYourLearning, closedSet, closingStem, closingUnit, labelledQuantities, plain, printedNumerals, readingRank, sequentialParts, splittingStem, texAsText, twoUnitAnswer, unitScore, unlinked,
+  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedQuantity, checkYourLearning, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, readingRank, sequentialParts, splittingStem, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { MATCH_FLOOR, sameNumeral } from './verify-source-keys.mjs';
+import { MATCH_FLOOR, askedClosing, askedQuestionOf, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -873,9 +873,15 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
   // A part answered in two units ("1310 J; 313 cal", Chemistry 2e 5.1) is
   // carried as one fill-in per unit, each closing with a sentence that names
   // its unit; the part is rendered only when every unit has its item.
+  // A lettered part's own segment of the answer (keyed-units.mjs
+  // `letteredAnswer`: also where the answer letters every part but the first).
+  const labelsOf = (unit) => units.filter((other) => other.group === unit.group && other.partText !== undefined).map((other) => other.id.slice(other.group.length + 1, -1));
+  const segmentOf = (unit) => (unit.partText !== undefined && unit.partText !== null && unit.answer
+    ? (letteredAnswer(unit.answer, labelsOf(unit))?.parts.find((part) => `${unit.group}(${part.label})` === unit.id)?.text ?? unit.answer)
+    : unit.answer);
   const unitsLacking = (unit, unitIndex) => {
     const segment = unit.partText !== undefined && unit.answer
-      ? (sequentialParts(unit.answer, { answer: true })?.parts.find((part) => `${unit.group}(${part.label})` === unit.id)?.text ?? unit.answer)
+      ? (letteredAnswer(unit.answer, labelsOf(unit))?.parts.find((part) => `${unit.group}(${part.label})` === unit.id)?.text ?? unit.answer)
       : unit.answer;
     const needed = twoUnitAnswer(segment, unit.stem);
     return { needed, lacking: needed.filter((wanted) => !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
@@ -889,15 +895,36 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
   // the one a learner reads off a graph of their own drawing.
   const quantitiesLacking = (unit, unitIndex) => {
     if (!keyedOnly || !unit.answer) return [];
-    const segment = unit.partText !== undefined && unit.partText !== null
-      ? (sequentialParts(unit.answer, { answer: true })?.parts.find((part) => `${unit.group}(${part.label})` === unit.id)?.text ?? unit.answer)
-      : unit.answer;
+    const segment = segmentOf(unit);
     const entries = labelledQuantities(segment);
     if (!entries.length) return [];
     const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
     return entries.filter((entry) => !own.some((item) => (item.type === 'fillin'
       && askedQuantity(entries, String(item.question).trim().split(/(?<=[.?!][)”’"]?)\s+/).pop()) === entry)
       || (item.type === 'selfcheck' && printedNumerals(texAsText(item.model)).some((numeral) => sameNumeral(numeral, entry.numeral)))));
+  };
+  // An answer that prints several rate laws, one per reaction its stem asks
+  // (Chemistry 2e 12.6's termolecular reactions, verify-source-keys
+  // `lawsForReaction`) is rendered only when each law has its text-in: one
+  // whose stem prints that law's reaction alone.
+  const lawsLacking = (unit, unitIndex) => {
+    if (!keyedOnly || !unit.answer) return [];
+    const segment = segmentOf(unit);
+    const laws = sourceRateLaws(segment).filter((law, at, all) => all.findIndex((other) => other.canon === law.canon) === at);
+    if (laws.length < 2) return [];
+    const own = items.filter((item, itemIndex) => item.type === 'textin' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    return laws.filter((law) => !own.some((item) => (lawsForReaction(segment, item.question) ?? []).some((held) => held.canon === law.canon)));
+  };
+  // …and a stem of several questions answered yes or no one by one (12.6,
+  // verify-source-keys `questionReplies`), only when each question has its
+  // yes/no multiple choice, closing with the question it asks.
+  const repliesLacking = (unit, unitIndex) => {
+    if (!keyedOnly || !unit.answer) return [];
+    const read = questionReplies(segmentOf(unit), unit.partText ?? unit.stem);
+    if (!read) return [];
+    const own = items.filter((item, itemIndex) => item.type === 'multiplechoice' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
+      && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option))));
+    return read.questions.filter((question, at) => !own.some((item) => askedQuestionOf(read.questions, askedClosing(item.question)) === at));
   };
   return units.map((unit, unitIndex) => {
     const verdict = { id: unit.id, group: unit.group, cls: unit.cls, stem: unit.stem };
@@ -943,6 +970,14 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       const unasked = quantitiesLacking(unit, unitIndex);
       if (unasked.length) {
         return { ...verdict, status: 'missing', how: 'quantity', detail: `the source answers it with ${unasked.length > 1 ? 'quantities' : 'a quantity'} no item carries: ${unasked.map((entry) => JSON.stringify(entry.printed.slice(0, 60))).join(', ')} — one fill-in per quantity, closing with the one it asks, or a self-check that prints it` };
+      }
+      const unwritten = lawsLacking(unit, unitIndex);
+      if (unwritten.length) {
+        return { ...verdict, status: 'missing', how: 'rate-law', detail: `the source prints a rate law per reaction, and no text-in carries ${unwritten.map((law) => JSON.stringify(law.printed)).join(', ')} — one text-in per reaction, its stem printing that reaction alone` };
+      }
+      const unanswered = repliesLacking(unit, unitIndex);
+      if (unanswered.length) {
+        return { ...verdict, status: 'missing', how: 'yes-or-no', detail: `the source answers each of its questions yes or no, and no yes/no item closes asking ${unanswered.map((question) => JSON.stringify(question.slice(0, 80))).join(', ')} — one per question` };
       }
       const folded = taken.score < 0.9 && isCheckQuestion(item.question, source.checkQuestions);
       return {

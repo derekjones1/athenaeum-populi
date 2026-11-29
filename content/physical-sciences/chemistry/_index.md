@@ -73,8 +73,8 @@ chemistry, and nuclear chemistry.
 - **Solutions and Colloids** — the dissolution process, electrolytes,
   solubility, colligative properties, and colloids.
 - **Kinetics** — chemical reaction rates, the factors that affect them,
-  rate laws, and integrated rate laws. The chapter’s last three sections —
-  collision theory, reaction mechanisms, and catalysis — are being written.
+  rate laws, integrated rate laws, collision theory, and reaction
+  mechanisms. The chapter’s last section, catalysis, is being written.
 
 ## Appendices
 

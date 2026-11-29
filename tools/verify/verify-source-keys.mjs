@@ -138,6 +138,8 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * selfcheck model answer corrects a wrong source solution; `kind: 'options'` — an
  * option's wording differs from the source list; `kind: 'assignment'` — a
  * sortbins bins an item against the source table (exercise = the table id).
+ * An optional `itemType` ('multiplechoice', 'fillin', …) limits a `key`
+ * entry to that item of its unit, where the unit carries several.
  */
 export const DISCLOSED_DEVIATIONS = Object.freeze([
   {
@@ -1849,6 +1851,56 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3567,
     reason: 'the source answer prints 252 days for 1/64 of the dose to remain; six half-lives of the stem\'s 42 days (two figures) is 250 days to two figures, which the fill-in keys with the standing figures note',
   },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md',
+    exercise: 'fs-idm20987200(c)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    erratum: 3600,
+    reason: 'the source answer prints k = 5.0 × 10³ mol² L⁻² min⁻¹; the law it gives, rate = k[NO]²[H₂], is third order, and k = rate/([NO]²[H₂]) has the unit (mol L⁻¹ min⁻¹)/(mol³ L⁻³) = L² mol⁻² min⁻¹, the inverse of the print, so the unit multiple choice keys L²/mol²/min; the k fill-in keeps the source\'s 5.0 × 10³',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/06-reaction-mechanisms.md',
+    exercise: 'fs-idm20987200(e)',
+    kind: 'solution',
+    erratum: 3608,
+    reason: 'the source answer says "Step II is the rate-determining step. If step I gives N₂O₂ …" under a stem that numbers its steps 1, 2, and 3 and beside its own "steps 1 and 2"; the model answer prints "Step 2" and "step 1"',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm128511072',
+    kind: 'key',
+    erratum: 3601,
+    reason: 'the source answer prints A = 3.9 × 10¹⁵ s⁻¹; k = 6.1 × 10⁻⁸ s⁻¹ at 598.15 K with Eₐ = 261 kJ/mol gives Eₐ/RT = 52.480 and A = 3.78 × 10¹⁵ s⁻¹, 3.8 × 10¹⁵ at the data\'s two figures (the print follows from rounding Eₐ/RT to 52.5 before the exponential)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm131383728',
+    kind: 'key',
+    erratum: 3602,
+    reason: 'the source answer prints 43.0 kJ/mol; the two temperatures enter only through their difference, 37 °C − 30 °C = 7 °C, one figure, so the activation energy (43.03 kJ/mol unrounded) is good to one figure, 40 kJ/mol, which the fill-in keys with the standing figures note (Derek, November 29, 2026)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm58458096',
+    kind: 'key',
+    erratum: 3603,
+    reason: 'the source answer prints 177 kJ/mol; least squares over the stem\'s four points and each of the six pairs of points give 179.92 to 180.03 kJ/mol, and no route through the stem\'s data gives 177, so the fill-in keys 180',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm167771040(a)',
+    kind: 'key',
+    erratum: 3604,
+    reason: 'the source answer prints Eₐ = 108 kJ and A = 2.0 × 10⁸ s⁻¹; the stem\'s rate constants have two figures and 37 °C − 27 °C is 10 °C, so Eₐ (108.22 kJ/mol unrounded) is keyed 110 with the standing figures note, and the frequency factor those data give is 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (erratum 3605: the print follows from no route and, with the printed Eₐ, contradicts the answer\'s own k at 47 °C, which stands)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm167771040(b)',
+    kind: 'key',
+    erratum: 3606,
+    reason: 'the source answer prints 1.81 × 10⁸ h beside 7.6 × 10⁶ day; the stem\'s rate constant, 2.1 × 10⁻¹¹ s⁻¹, has two figures, so the time is 1.8 × 10⁸ h, which the fill-in keys with the standing figures note',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -2800,6 +2852,31 @@ export function sameNumeral(a, b) {
   if (a.negative !== b.negative && a.mantissa !== 0n) return false;
   const to = Math.min(a.exponent, b.exponent);
   return a.mantissa * 10n ** BigInt(a.exponent - to) === b.mantissa * 10n ** BigInt(b.exponent - to);
+}
+
+/** A numeral rounded half up to `figures` significant figures. */
+function roundedTo(numeral, figures) {
+  const digits = numeral.mantissa.toString().length;
+  if (digits <= figures) return numeral;
+  const drop = BigInt(digits - figures);
+  const divisor = 10n ** drop;
+  const rounded = numeral.mantissa / divisor + (2n * (numeral.mantissa % divisor) >= divisor ? 1n : 0n);
+  return { ...numeral, mantissa: rounded, exponent: numeral.exponent + Number(drop) };
+}
+
+/**
+ * A key that is the source's printed number to OTHER figures — the print
+ * rounded to the key's fewer figures (1.81 × 10⁸ keyed 1.8 × 10⁸, 5.75 × 10⁴
+ * keyed 5.8 × 10⁴), or the key rounded to the print's fewer (110 kJ keyed
+ * 113): both read at the fewer count are one number. A figure-count
+ * correction (`figures-differ`), which a `key` deviation discloses; any
+ * other number is another key (`key-differs`). `figures` is the key's
+ * declared `sig-figs:<n>`: only a measured key has figures to correct.
+ */
+export function sameToFewerFigures(printed, key, figures) {
+  if (!Number.isInteger(figures)) return false;
+  const count = Math.min(figures, printed.sigMin);
+  return count >= 1 && !sameNumeral(printed, key) && sameNumeral(roundedTo(printed, count), roundedTo(key, count));
 }
 
 /** A label in words set after a formula: " (empirical formula)". A state symbol ("(aq)", "(s)") is no label. */
@@ -3991,7 +4068,81 @@ export function answerOrders(answer) {
   for (const match of text.matchAll(/\b(zero|first|second|third)[\s-]order\b(?:\s+(?:reaction\b)?)?(?:\s*in\s+(\[?\s*[A-Z][A-Za-z0-9 _]*?\s*\]?)(?=\s*(?:[;,.]|and\b|$)))?/gi)) {
     out.push({ species: match[2] ? speciesKey(match[2]) : null, printed: match[2] ? match[2].replace(/[[\]]/g, '').trim() : null, value: ORDER_WORDS[match[1].toLowerCase()] });
   }
+  // A concentration said to enter the law to a power (12.6's AP question):
+  // "[H _2 ] must enter the rate law to the first power."
+  for (const match of text.matchAll(/\[\s*([A-Z][A-Za-z0-9 _]*?)\s*\]\s+(?:must\s+)?enters?\s+the rate law to the (zero|first|second|third) power\b/gi)) {
+    out.push({ species: speciesKey(match[1]), printed: match[1].trim(), value: ORDER_WORDS[match[2].toLowerCase()] });
+  }
   return out.filter((entry) => entry.species !== undefined && !(entry.species === null && Number.isNaN(entry.value)));
+}
+
+const ROMAN_STEPS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+
+/**
+ * A stem of two or more questions answered one by one, each reply a
+ * sentence opening "Yes." or "No." (12.6: "In general, can we predict …? Can
+ * we predict … ?" → "No. In general, … Yes. If the reaction …"): `{
+ * questions, replies }`, the replies `yes`/`no` in order — or null where the
+ * counts differ or there are fewer than two.
+ */
+export function questionReplies(answer, stem) {
+  const replies = [...String(answer ?? '').matchAll(/(?:^|(?<=[.!?])\s+)(Yes|No)\b\s*[.,;]/g)].map((match) => match[1].toLowerCase());
+  const questions = String(stem ?? '').split(/(?<=\?)\s+/).filter((question) => /\?\s*$/.test(question));
+  return replies.length >= 2 && replies.length === questions.length ? { questions, replies } : null;
+}
+
+/**
+ * Which of a stem's questions a closing asks (12.6's two yes/no
+ * questions): the one question some content word of which — a word no other
+ * question has — the closing prints, while it prints no other question's
+ * own word. -1 for none or more than one.
+ */
+export function askedQuestionOf(questions, closing) {
+  const words = (text) => new Set(foldedPlain(text).split(' ').filter((word) => word && !FUNCTION_WORDS.has(word)));
+  const asked = questions.map(words);
+  const said = words(closing);
+  const own = asked.map((set, index) => [...set].filter((word) => !asked.some((other, at) => at !== index && other.has(word))));
+  const hits = own.map((list) => list.filter((word) => said.has(word)).length);
+  const found = hits.flatMap((hit, index) => (hit > 0 ? [index] : []));
+  return found.length === 1 ? found[0] : -1;
+}
+
+/** The species of a rate law's canonical reading ("k [?A]^1 [B]^2" → A, B), sorted. */
+export function lawSpecies(canon) {
+  return [...String(canon ?? '').matchAll(/\[([^\]]+)\]/g)].map((match) => speciesKey(match[1].replace(/^\?/, ''))).sort();
+}
+
+/**
+ * The reactants of the ONE reaction a question prints ("…the elementary
+ * termolecular reaction A + 2B ⟶ products?" → A, B), each without its
+ * coefficient and state, sorted — or null where the question prints no
+ * arrow, or more than one.
+ */
+export function reactionReactants(question) {
+  const text = String(question ?? '').replace(/\$\\ce\{([^}]*)\}\$/g, (match, ce) => ce.replace(/->|<=>/g, '⟶'));
+  const arrows = [...text.matchAll(/⟶|→|⇌|->/g)];
+  if (arrows.length !== 1) return null;
+  const run = /((?:\d*\s*[A-Z][A-Za-z0-9₀-₉⁺⁻]*(?:\s*\((?:g|l|s|aq)\))?\s*\+\s*)*\d*\s*[A-Z][A-Za-z0-9₀-₉⁺⁻]*(?:\s*\((?:g|l|s|aq)\))?)\s*$/.exec(text.slice(0, arrows[0].index));
+  if (!run) return null;
+  const species = run[1].split('+').map((term) => speciesKey(term.trim().replace(/^\d+\s*/, '').replace(/\s*\((?:g|l|s|aq)\)$/, '')));
+  return species.every(Boolean) ? species.sort() : null;
+}
+
+/**
+ * Of an answer that prints SEVERAL rate laws — one per reaction its stem
+ * asks ("What is the rate law for the elementary termolecular reaction A + 2
+ * B ⟶ products? For 3 A ⟶ products?" → "Rate = k [ A ][ B ]^{2} ; Rate = k
+ * [ A ]^{3}", 12.6) — the law of the one reaction a question prints: the law
+ * whose species are that reaction's reactants. Null where the answer prints
+ * fewer than two laws; [] where the question prints no one reaction or no
+ * law is its.
+ */
+export function lawsForReaction(answer, question) {
+  const laws = sourceRateLaws(answer);
+  if (new Set(laws.map((law) => law.canon)).size < 2) return null;
+  const reactants = reactionReactants(question);
+  if (!reactants) return [];
+  return laws.filter((law) => lawSpecies(law.canon).join() === [...new Set(reactants)].join());
 }
 
 /** The species an order item's closing names ("Enter the order with respect to NO."), null for the overall order, undefined for none. */
@@ -4048,7 +4199,10 @@ function judgeQuantumSet(item, unit, key, exercise, differs) {
  *                   'key-differs'    the segment prints numbers, none of them
  *                                    the key
  *                   'figures-differ' the number is printed, to other figures
- *                                    than the item declares
+ *                                    than the item declares — or the key is
+ *                                    the printed number to other figures
+ *                                    (`sameToFewerFigures`: 1.81 × 10⁸ keyed
+ *                                    1.8 × 10⁸, 110 keyed 113)
  *                   'symbolic'       the key is not one numeral
  *                   'unkeyed'        the segment prints no number at all
  *   selfcheck       judgeSelfcheck's verdict against the segment
@@ -4104,6 +4258,17 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (item.form === 'rate-law') {
         const laws = sourceRateLaws(unit.answer);
         if (!laws.length) return { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, but source ${unit.id} prints no rate law (${JSON.stringify(unit.answer.slice(0, 120))})` };
+        // Two laws to one unit, one per reaction its stem asks (12.6's
+        // termolecular reactions): one text-in per reaction, each stem
+        // printing its reaction alone, and each held to THAT reaction's law.
+        const own = lawsForReaction(unit.answer, item.question);
+        if (own) {
+          if (new Set(own.map((law) => law.canon)).size !== 1) {
+            return { ...differs, detail: `source ${unit.id} prints ${laws.length} rate laws (${laws.map((law) => JSON.stringify(law.printed)).join(', ')}), one per reaction; the item's stem must print the one reaction whose law it keys, alone` };
+          }
+          return own[0].canon === key ? { status: 'confirmed', exercise }
+            : { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)} for the reaction its stem prints, whose law source ${unit.id} prints as ${JSON.stringify(own[0].printed)}` };
+        }
         return key && laws.some((law) => law.canon === key) ? { status: 'confirmed', exercise }
           : { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${laws.map((law) => JSON.stringify(law.printed)).join(' or ')}` };
       }
@@ -4465,6 +4630,38 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
           : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 120))}, which says the reaction is ${wanted === 'no' ? 'not ' : ''}${phrase}; page keys ${JSON.stringify(item.answer)}` };
       }
     }
+    // Two questions in one stem, each answered by a yes or a no that opens
+    // its sentence — "In general, can we predict …? Can we predict … if the
+    // reaction is known to be an elementary reaction?" → "No. In general, …
+    // Yes. If the reaction is …" (12.6): one yes/no item per question, each
+    // closing with the question it asks, and held to THAT question's reply.
+    if (yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no')) {
+      const { questions, replies } = questionReplies(unit.answer, unit.partText ?? unit.stem) ?? {};
+      if (questions) {
+        const asked = askedQuestionOf(questions, askedClosing(item.question));
+        if (asked === -1) {
+          return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${questions.length} questions, each with a yes or a no (${JSON.stringify(unit.answer.slice(0, 100))}); the item's closing must ask one of them in its own words ("Can the effect be predicted if the reaction is known to be an elementary reaction?")` };
+        }
+        return foldedPlain(item.answer) === replies[asked] ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} answers its question ${JSON.stringify(questions[asked].slice(0, 80))} "${replies[asked]}"; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
+    // A step the answer names by a Roman numeral where the stem numbers its
+    // steps in figures — "Step 1: … Step 2: … Step 3: …" → "Step II is the
+    // rate-determining step." (12.6's AP question), options "Step 1",
+    // "Step 2", "Step 3": the numeral names the stem's step of that number.
+    // Read in the answer's opening sentence only, and only for a step.
+    const steps = item.options.map((option) => /^\s*step\s+(\d+)\s*$/i.exec(option)?.[1]);
+    if (steps.length >= 2 && steps.every(Boolean)) {
+      const opening = unit.answer.split(/(?<=[.!?])\s+/)[0];
+      const roman = /\b[Ss]tep\s+(VIII|VII|VI|IV|IX|V|III|II|I|X)\b/.exec(opening);
+      const value = roman ? ROMAN_STEPS.indexOf(roman[1]) + 1 : 0;
+      if (value && steps.includes(String(value)) && new RegExp(`\\bStep\\s+${value}\\b`).test(unit.stem) && !/\bsteps?\s+\d/i.test(opening)) {
+        const wanted = item.options[steps.indexOf(String(value))];
+        return compact(wanted) === compact(item.answer) ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(opening)}, step ${roman[1]} — the stem's ${JSON.stringify(wanted)}; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
     const said1 = ` ${foldedPlain(said)} `;
     let named = optionsNamedIn(said1, item.options);
     // An element the answer prints as its formula and the options name in
@@ -4600,8 +4797,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     const constants = /\brate constant\b/i.test(enterSentence) ? rateConstants(unit.answer) : [];
     if (constants.length) {
       const same = constants.filter((numeral) => sameNumeral(numeral, key));
-      if (!same.length) return { status: 'key-differs', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${constants.map((numeral) => numeral.printed).join(' or ')}` };
       const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
+      const rounded = same.length ? null : constants.find((numeral) => sameToFewerFigures(numeral, key, figures ? Number(figures[1]) : null));
+      if (rounded) return { status: 'figures-differ', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${JSON.stringify(rounded.printed)} — the same number to other figures` };
+      if (!same.length) return { status: 'key-differs', exercise, detail: `fillin keys the rate constant ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${constants.map((numeral) => numeral.printed).join(' or ')}` };
       if (figures && !same.some((numeral) => numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= numeral.sigMax)) {
         return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].printed)}` };
       }
@@ -4779,6 +4978,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (!printed.length && !spelled.length) return { status: 'unkeyed', exercise };
       const differs = dataDiffers(printed);
       if (differs) return differs;
+      const rounded = printed.find((numeral) => sameToFewerFigures(numeral, key, declared ? Number(declared[1]) : null));
+      if (rounded) {
+        return { status: 'figures-differ', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} (sig-figs:${declared[1]}), and source ${unit.id} prints ${JSON.stringify(rounded.printed)} — the same number to other figures, a figure-count correction` };
+      }
       return {
         status: 'key-differs',
         exercise,
@@ -5022,8 +5225,12 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
   // entry for its fill-in and a `solution` entry for the self-check under it
   // (10.6's nickel Check Your Learning, both erratum 3304), and each is in
   // use by its own item. Without a kind, the first entry for the exercise.
-  const deviationFor = (page, exercise, kind) => deviations.find(
-    (entry) => entry.page === page && entry.exercise === exercise && (!kind || entry.kind === kind),
+  // An entry that names an `itemType` discloses only that item of its unit:
+  // 12.6's corrected unit of k is a multiple choice, and the k fill-in under
+  // the same part must still be held to the source's 5.0 × 10³.
+  const deviationFor = (page, exercise, kind, itemType = null) => deviations.find(
+    (entry) => entry.page === page && entry.exercise === exercise && (!kind || entry.kind === kind)
+      && (!entry.itemType || !itemType || entry.itemType === itemType),
   );
 
   // A bundle with no checkout directory at all is skipped wholesale (see the
@@ -5085,8 +5292,8 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
         // part (a) of fs-idp79703472#check, is filed on the #check (3297).
         // A `key` deviation wins over the data-differs reading — a
         // misrounded key is a correction, never a register row.
-        const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind)
-          ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind);
+        const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type)
+          ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type);
         const status = keyedVerdict.status === 'data-differs' && unitDeviation('key')?.kind === 'key'
           ? 'key-differs' : keyedVerdict.status;
         shape.push({

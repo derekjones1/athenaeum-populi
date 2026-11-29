@@ -44,7 +44,7 @@ $$\ce{2Al + 3I2 -> 2AlI3}$$
 Aluminum and iodine react to produce aluminum iodide. The heat of the reaction vaporizes some of the solid iodine as a purple vapor. (credit: modification of work by Mark Ott)
 {{< /mediafigure >}}
 
-**Solution.** Referring to the balanced chemical equation, the stoichiometric factor relating the two substances of interest is $\frac{3\ \text{mol}\ \ce{I2}}{2\ \text{mol}\ \ce{Al}}.$ The molar amount of iodine is derived by multiplying the provided molar amount of aluminum by this factor:
+**Solution.** Referring to the balanced chemical equation, the stoichiometric factor relating the two substances of interest is $\frac{3\ \text{mol}\ \ce{I2}}{2\ \text{mol}\ \ce{Al}}$. The molar amount of iodine is derived by multiplying the provided molar amount of aluminum by this factor:
 
 {{< mediafigure src="chemistry/CNX_Chem_04_03_moleratio1_img" kind="diagram" alt="Two pink boxes joined by an arrow pointing right, from “Moles of Al” to “Moles of I₂,” with “Stoichiometric factor” printed under the arrow." >}}
 {{< /mediafigure >}}

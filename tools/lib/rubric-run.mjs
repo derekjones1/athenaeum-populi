@@ -46,6 +46,8 @@ function twoArgs(tex, names, write) {
 }
 
 /** One span of TeX as the words and values a reader says. */
+const FUNCTION_NAMES = new Set(['ln', 'log', 'exp', 'sin', 'cos', 'tan']);
+
 function readTex(tex) {
   let s = tex;
   // A braced hyphen is the bond between two symbols (`{\text{C}}{-}{\text{H}}`), a dash, not a sign.
@@ -56,7 +58,8 @@ function readTex(tex) {
   s = twoArgs(s, ['underset'], (under, base) => ` ${base} ${under} `);
   s = s.replace(/\\(?:begin|end)\s*\{[^}]*\}/g, ' ');
   s = s.replace(/\\\\(?:\[[^\]]*\])?/g, ' ');
-  s = s.replace(/\\([A-Za-z]+)/g, (whole, name) => GREEK[name] ?? ' ');
+  // A named function is a word of the sentence: `\ln k` reads "ln k".
+  s = s.replace(/\\([A-Za-z]+)/g, (whole, name) => GREEK[name] ?? (FUNCTION_NAMES.has(name) ? ` ${name} ` : ' '));
   s = s.replace(/\\./g, ' ');
   // A sign typed in math is a minus; `->` is an arrow of `\ce{}` and is punctuation.
   s = s.replace(/-+>/g, ' ').replace(/-/g, MINUS);

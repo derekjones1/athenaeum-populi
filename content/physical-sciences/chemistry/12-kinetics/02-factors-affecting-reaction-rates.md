@@ -122,7 +122,7 @@ is very slow
 {{< /selfcheck >}}
 
 {{< selfcheck question="In the [PhET Reactions & Rates](http://openstax.org/l/16PHETreaction) interactive, on the Many Collisions tab, set up a simulation with 15 molecules of A and 10 molecules of BC. Select “Show Bonds” under Options. Click “Pause” and then “Reset All,” and then enter 15 molecules of A and 10 molecules of BC once again. Select “Show Bonds” under Options. This time, increase the initial temperature until, on the graph, the total average energy line is completely above the potential energy curve. Describe what happens to the reaction." hint="Watch how often the molecules on the Many Collisions tab change partners." >}}
-As the temperature is increased, the reaction proceeds at a faster rate. The amount of reactants decreases, and the amount of products increases. After a while, there is a roughly equal amount of *BC*, *AB*, and *C* in the mixture and an excess of *A*.
+As the temperature is increased, the reaction proceeds at a faster rate. The amount of reactants decreases, and the amount of products increases. After a while, there is a roughly equal amount of BC, AB, and C in the mixture and an excess of A.
 ===CHECKS===
 as the temperature is increased, the reaction proceeds at a faster rate
 the amount of reactants decreases

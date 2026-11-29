@@ -324,6 +324,22 @@ export function sequentialParts(whole, { answer = false } = {}) {
 }
 
 /**
+ * A solution's lettered parts for a stem lettered `labels` (`sequentialParts`
+ * with `answer`), read also where the solution letters every part BUT THE
+ * FIRST: "E _a = 108 kJ; A = 2.0 × 10^{8} s^{−1} ; k = …; (b) 1.81 × 10^{8} h
+ * or …; (c) Assuming …" (12.5's sucrose, no "(a)") — the text before "(b)"
+ * is (a)'s answer. Only when that reading letters exactly the stem's parts,
+ * from (a), and (a)'s text is not empty.
+ */
+export function letteredAnswer(answer, labels = []) {
+  const read = sequentialParts(answer, { answer: true });
+  if (read || labels[0] !== 'a' || labels.length < 2 || /^\s*\(a\)/.test(String(answer ?? ''))) return read;
+  const unmarked = sequentialParts(`(a) ${String(answer ?? '').trim()}`, { answer: true });
+  return unmarked && unmarked.parts.length === labels.length && unmarked.parts.every((part, index) => part.label === labels[index])
+    && unmarked.parts[0].text ? unmarked : null;
+}
+
+/**
  * Paragraphs (and display equations) as one marked stem, a `CLOSING_MARK`
  * before the paragraphs that follow the last LETTERED one — a paragraph that
  * opens "(a) ", "(b) ", … — when at least two are lettered and something
@@ -522,6 +538,8 @@ export function twoUnitAnswer(answer, stem) {
  */
 const INTERVAL_IN_HEAD = /(\d+(?:\.\d+)?)\s*[−–-]\s*(\d+(?:\.\d+)?)\s*([A-Za-z]+)\b/;
 const QUANTITY_STOP = new Set(['the', 'and', 'for', 'of', 'rate', 'rates']);
+/** The Arrhenius equation's symbols, each a heading's whole text, and the names a closing asks them by. */
+const SYMBOL_QUANTITIES = [[/^E\s*_?\s*\{?\s*a\s*\}?$/, 'activation energy'], [/^A$/, 'frequency factor'], [/^k$/, 'rate constant']];
 /**
  * The named quantities of an answer segment, or [] — each `{ printed,
  * numeral, interval, words, formula }` — only when EVERY piece of the
@@ -536,11 +554,17 @@ export function labelledQuantities(answer) {
   if (headed.length >= 2 && headed.every((entry) => entry.match)) {
     const entries = headed.map(({ piece, match }) => {
       const interval = INTERVAL_IN_HEAD.exec(match[1]);
+      // A heading that is the Arrhenius symbol of its quantity (12.5's
+      // sucrose: "E _a = 108 kJ; A = 2.0 × 10^{8} s^{−1} ; k = …") is read
+      // as the quantity's name, by which a closing asks it ("Enter the
+      // frequency factor in s⁻¹.").
+      const symbol = SYMBOL_QUANTITIES.find(([pattern]) => pattern.test(match[1].replace(/\*/g, '').trim()));
       return {
         printed: piece,
         numeral: printedNumerals(match[2])[0],
         interval: interval ? { from: Number(interval[1]), to: Number(interval[2]), unit: interval[3] } : null,
-        words: plain(match[1].replace(INTERVAL_IN_HEAD, ' ')).split(' ').filter((word) => /^[a-z]{3,}$/.test(word) && !QUANTITY_STOP.has(word)),
+        words: plain(symbol ? symbol[1] : match[1].replace(INTERVAL_IN_HEAD, ' ')).split(' ').filter((word) => /^[a-z]{3,}$/.test(word) && !QUANTITY_STOP.has(word)),
+        ...(symbol ? { name: symbol[1] } : {}),
         formula: null,
       };
     });
@@ -1020,7 +1044,7 @@ function splitUnits(whole) {
       ? { parts: [...byRole].map(([label, text]) => ({ label, text })) }
       // "Only (b)" answers every part: yes to the parts it names, no to the others.
       : named ? { parts: lettered.parts.map(({ label }) => ({ label, text: `${named.includes(label) ? 'yes' : 'no'} — the source answers ${JSON.stringify(unit.answer.trim())}` })) }
-        : sequentialParts(unit.answer, { answer: true });
+        : letteredAnswer(unit.answer, lettered.parts.map((part) => part.label));
     const drawn = sequentialParts(answerMarked ?? '', { answer: true });
     for (const part of lettered.parts) {
       const segment = answers?.parts.find((candidate) => candidate.label === part.label);
@@ -1111,6 +1135,17 @@ export function unitScore(unit, linkedQuestion, item = {}) {
   return score >= WHOLE_FLOOR ? { score, words: 0, near: score, exact: 0, refers: unit.refersTo } : reading;
 }
 
+/**
+ * A part that is a reaction with a condition set OVER its arrow — one
+ * lowercase word directly after the arrow, as `answerText` reads the source's
+ * `<m:mover>` ("O 3 → sunlight O 2 + O", 12.6) — as a `textin` stem prints
+ * it: the reaction, then "(in <the word>)". Null for any other part.
+ */
+export function conditionAfterReaction(partText) {
+  const found = /^(.*\S)\s*(?:→|⟶)\s*([a-z]{3,})\s+(\S.*)$/.exec(String(partText ?? '').trim());
+  return found ? `${found[1]} ⟶ ${found[3]} (in ${found[2]})` : null;
+}
+
 function ownScore(unit, question, item = {}) {
   // A sort into the stem's own categories (docs/subjects/chemistry.md
   // "Exercises", 2.5): the item asks the exercise's lead-in, which addresses
@@ -1165,11 +1200,16 @@ function ownScore(unit, question, item = {}) {
   const configured = /\d[spdf][⁰¹²³⁴-⁹]/.test(question) || /[A-Za-z)][₀-₉⁰¹²³⁴-⁹⁺⁻]/.test(question);
   const near = Math.max(tokenSimilarity(question, unit.stem), configured ? tokenSimilarity(plain(question), plain(unit.stem)) : 0);
   if (unit.partText !== null && unit.partText !== undefined) {
-    const part = plain(unit.partText);
+    // A condition the source sets over a reaction's arrow ("O 3 → sunlight
+    // O 2 + O", 12.6), which a `textin` stem cannot set, is printed after
+    // the reaction as "(in sunlight)": the part as the question prints it.
+    const moved = conditionAfterReaction(unit.partText);
+    const partText = moved && !tight(question).includes(tight(unit.partText)) && tight(question).includes(tight(moved)) ? moved : unit.partText;
+    const part = plain(partText);
     // The length of the part printed character for character, so that of
     // "NO 2" and "NO 2 −" under one lead-in the longer one the question
     // prints is its part.
-    const exact = part && tight(question).includes(tight(unit.partText)) ? tight(unit.partText).length : 0;
+    const exact = part && tight(question).includes(tight(partText)) ? tight(partText).length : 0;
     if (!part) {
       // A part that is only an image: every sibling's item prints the same
       // words, so the part is the one whose image the item is bound to

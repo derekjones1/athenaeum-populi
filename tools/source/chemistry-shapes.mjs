@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { keyedUnits, labelledQuantities, listMembers, printedNumerals, sequentialParts } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { answerOrders, letteredSets, numberWords, numbersOnly, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceRateLaws } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -95,6 +95,12 @@ export function shapeOf(answer, stem = '') {
   //   ("rate = k [NOCl]^{2} ; k = 8.0 × 10^{−8} L/mol/h; second order",
   //   12.3): the law a textin, then one item for each further piece.
   const law = /^rate\s*(?:_?\s*\{?\s*\d+\s*\}?)?\s*=\s*\*?k\b/i.test(text) ? sourceRateLaws(text)[0] : null;
+  //   …or a law per reaction the stem asks ("Rate = k [ A ][ B ]^{2} ; Rate
+  //   = k [ A ]^{3}", 12.6): one text-in per law, its stem the reaction alone.
+  const laws = law ? new Set(sourceRateLaws(text).map((entry) => entry.canon)).size : 0;
+  if (laws >= 2) {
+    return { shape: 'rate-law', rows: ['rate-law'], component: `one textin answerForm="rate-law" per law (${laws}), each stem asking its one reaction alone` };
+  }
   if (law) {
     const further = [
       ...(rateConstants(text).length ? ['a fillin for k, its closing naming the base units ("Enter the value of the rate constant for concentrations in mol/L and time in hours.")'] : []),
@@ -153,6 +159,28 @@ export function shapeOf(answer, stem = '') {
   // "SeF₆:" is the label of a drawing that follows it, and "Yes" is not yttrium and einsteinium.
   if (/:$/.test(text) && text.split(' ').length <= 8) return { shape: 'drawing', rows: ['labelled-drawing'], component: 'selfcheck with the figure as the model answer (the text is the drawing\'s label)' };
   if (/^(?:yes|no)\b/i.test(text) && text.split(' ').length <= 8) return { shape: 'words', rows: ['yes-or-no'], component: 'multiplechoice (yes or no), then a selfcheck for any reason' };
+  // Two or more questions, each answered by a sentence opening "Yes." or
+  // "No." (12.6): a yes/no per question, each closing with the question it asks.
+  const replies = questionReplies(text, stem);
+  if (replies) return { shape: 'words', rows: ['yes-or-no', 'choice-with-reason'], component: `one multiplechoice (yes or no) per question (${replies.questions.length}), each closing with the question it asks in its own words, then a selfcheck with the answer whole` };
+  // A step named by a Roman numeral under a stem that numbers its steps
+  // ("Step II is the rate-determining step. …", 12.6): one of the stem's set.
+  const step = /^[Ss]tep\s+(VIII|VII|VI|IV|IX|V|III|II|I|X)\b/.exec(text);
+  const numbered = [...String(stem).matchAll(/\bStep\s+(\d+)\s*:/g)].map((match) => match[1]);
+  if (step && numbered.length >= 2) {
+    return { shape: 'words', rows: ['choice-with-reason', 'closed-set'], component: `multiplechoice over the stem's steps (${numbered.map((number) => `Step ${number}`).join(', ')}), keyed with the step the answer names by its Roman numeral, then a selfcheck with the answer whole` };
+  }
+  // An order per species stated in sentences ("[H _2 ] must enter the rate
+  // law to the first power. … [NO] must enter … second power.", 12.6).
+  const stated = !law ? answerOrders(text).filter((entry) => entry.species) : [];
+  if (stated.length >= 2) {
+    return { shape: 'number', rows: ['count', 'rate-law', 'explanation'], component: `one whole-number fillin per order (${stated.map((entry) => entry.printed.replace(/\s*_\s*/g, '')).join(', ')}), each closing "Enter the order with respect to X.", then a selfcheck for the reasoning` };
+  }
+  // One value printed in two units, "or" between ("1.81 × 10^{8} h or 7.6 ×
+  // 10^{6} day", 12.5): one item, keyed with either ("Stems").
+  if (/^[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?\s+[A-Za-z]+\s+or\s+[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?\s+[A-Za-z]+$/.test(text)) {
+    return { shape: 'number', rows: ['number'], component: 'one fillin, keyed with either value, its closing naming the unit it keys' };
+  }
   const words = text.split(' ').length;
   // A thermochemical equation: an equation and its ΔH ("For the reaction
   // H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ", 5.3). Its `=` is not an

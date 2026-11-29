@@ -41,7 +41,7 @@ Each change in concentration, time interval, and rate in the table is the one fo
 
 **The rate of decomposition of H₂O₂ in an aqueous solution decreases as the concentration of H₂O₂ decreases.**
 
-| Time (h) | [H₂O₂] (mol/L) | Δ[H₂O₂] (mol/L) | Δ*t* (h) | Rate of Decomposition, (mol/L/h) |
+| Time (h) | [H₂O₂] (mol/L) | Δ[H₂O₂] (mol/L) | $\Delta t$ (h) | Rate of Decomposition, (mol/L/h) |
 |---|---|---|---|---|
 | 0.00 | 1.000 | | | |
 | 6.00 | 0.500 | −0.500 | 6.00 | 0.0833 |
@@ -266,10 +266,10 @@ $\text{rate} = +\frac{\Delta[\ce{ClF3}]}{\Delta t} = -\frac{\Delta[\ce{Cl2}]}{\D
 
 | Time (s) | 0.0 | 5.0 | 10.0 | 15.0 | 20.0 | 25.0 | 35.0 |
 |---|---|---|---|---|---|---|---|
-| [*A*] (*M*) | 1.00 | 0.775 | 0.625 | 0.465 | 0.360 | 0.285 | 0.230 |
+| [A] (*M*) | 1.00 | 0.775 | 0.625 | 0.465 | 0.360 | 0.285 | 0.230 |
 
 {{< fillin
-  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Determine the average rate of disappearance of *A* between 0.0 s and 10.0 s, and between 10.0 s and 20.0 s. Enter the average rate between 0.0 s and 10.0 s in mol/L/s."
+  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Determine the average rate of disappearance of A between 0.0 s and 10.0 s, and between 10.0 s and 20.0 s. Enter the average rate between 0.0 s and 10.0 s in mol/L/s."
   answer="0.038"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.038\ \text{mol/L/s}$"
@@ -279,14 +279,14 @@ $\text{rate} = +\frac{\Delta[\ce{ClF3}]}{\Delta t} = -\frac{\Delta[\ce{Cl2}]}{\D
 *Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
-  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Determine the average rate of disappearance of *A* between 0.0 s and 10.0 s, and between 10.0 s and 20.0 s. Enter the average rate between 10.0 s and 20.0 s in mol/L/s."
+  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Determine the average rate of disappearance of A between 0.0 s and 10.0 s, and between 10.0 s and 20.0 s. Enter the average rate between 10.0 s and 20.0 s in mol/L/s."
   answer="0.0265"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.0265\ \text{mol/L/s}$"
   hint="Use the definition of the average rate in the Key terms list."
 >}}
 
-{{< selfcheck question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Estimate the instantaneous rate of disappearance of *A* at 15.0 s from a graph of time versus [*A*]. What are the units of this rate?" hint="Use the definition of the instantaneous rate in the Key terms list." >}}
+{{< selfcheck question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Estimate the instantaneous rate of disappearance of A at 15.0 s from a graph of time versus [A]. What are the units of this rate?" hint="Use the definition of the instantaneous rate in the Key terms list." >}}
 Instantaneous rate, 15 s = 0.023 mol/L/s.
 ===CHECKS===
 instantaneous rate, 15 s
@@ -294,7 +294,7 @@ instantaneous rate, 15 s
 {{< /selfcheck >}}
 
 {{< fillin
-  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Use the rates found in the previous items to determine the average rate of formation of *B* between 0.00 s and 10.0 s, and the instantaneous rate of formation of *B* at 15.0 s. Enter the average rate of formation of *B* between 0.00 s and 10.0 s in mol/L/s."
+  question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Use the rates found in the previous items to determine the average rate of formation of B between 0.00 s and 10.0 s, and the instantaneous rate of formation of B at 15.0 s. Enter the average rate of formation of B between 0.00 s and 10.0 s in mol/L/s."
   answer="0.019"
   answerForm="sig-figs:2 last-digit:0"
   answerDisplay="$0.019\ \text{mol/L/s}$"
@@ -303,7 +303,7 @@ instantaneous rate, 15 s
 
 *Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
-{{< selfcheck question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Use the rates found in the previous items to determine the average rate of formation of *B* between 0.00 s and 10.0 s, and the instantaneous rate of formation of *B* at 15.0 s. Give the instantaneous rate of formation of *B* at 15.0 s." hint="Relate the rate of formation of B to the rate of disappearance of A through the coefficients of the equation." >}}
+{{< selfcheck question="A study of the rate of the reaction represented as $\ce{2A -> B}$ gave the following data, shown in the table above. Use the rates found in the previous items to determine the average rate of formation of B between 0.00 s and 10.0 s, and the instantaneous rate of formation of B at 15.0 s. Give the instantaneous rate of formation of B at 15.0 s." hint="Relate the rate of formation of B to the rate of disappearance of A through the coefficients of the equation." >}}
 Instantaneous rate for B formation = 0.012 mol/L/s.
 ===CHECKS===
 instantaneous rate for B formation
