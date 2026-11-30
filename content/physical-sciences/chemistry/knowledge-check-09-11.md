@@ -280,7 +280,7 @@ molecular
 >}}
 
 {{< fillin
-  question="In a diffractometer, X-rays with a wavelength of 0.1315 nm were used to produce a diffraction pattern for copper. The first order diffraction ($n = 1$) occurred at an angle $\theta = 25.25^\circ$. Determine the spacing between the diffracting planes in copper. Enter the spacing in nanometers."
+  question="In a diffractometer, X-rays with a wavelength of 0.1315 nm were used to produce a diffraction pattern for copper. The first order diffraction ($n$ = 1) occurred at an angle $\theta = 25.25^\circ$. Determine the spacing between the diffracting planes in copper. Enter the spacing in nanometers."
   answer="0.154"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$0.154\ \text{nm}$"

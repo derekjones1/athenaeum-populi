@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { shortcodes } from '../lib/content.mjs';
-import { CH13_LINTS, CH13_LINTS_ON, appendixLinkImperative, markupInDescription, repeatedSentenceInStem, uprightStateSymbolsInBody, uprightStateSymbolsInStems } from './chemistry-ch13.mjs';
+import { CH13_LINTS, CH13_LINTS_ON, appendixLinkImperative, directionOptions, markupInDescription, repeatedSentenceInStem, symbolGivenNumber, symbolGivenNumberInMath, uprightStateSymbolsInBody, uprightStateSymbolsInStems } from './chemistry-ch13.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const KINDS = ['fillin', 'multiplechoice', 'textin', 'selfcheck', 'sortbins'];
@@ -56,10 +56,46 @@ test('no sentence of a stem is repeated back to back', () => {
   assert.deepEqual(run(repeatedSentenceInStem, fillin('What is the rate. What is the rate? Enter it.')), [], 'different sentences');
 });
 
+test('a symbol given a number is the symbol in math and the relation and number in prose', () => {
+  assert.equal(symbolGivenNumber('K_c = 17').fix, '$K_c$ = 17', 'the form 13.2 did not take');
+  assert.equal(symbolGivenNumber('Z = 11').fix, '$Z$ = 11', 'the playbook\'s own old example');
+  assert.equal(symbolGivenNumber('c = -10').fix, '$c$ = −10', 'the minus sign becomes U+2212');
+  assert.equal(symbolGivenNumber('K_P = 4.50 \\times 10^{-5}').fix, '$K_P$ = $4.50 \\times 10^{-5}$', 'a power of ten keeps its own span');
+  assert.equal(symbolGivenNumber('\\Delta H < 0').fix, '$\\Delta H$ < 0');
+  assert.equal(symbolGivenNumber('l \\geq 1').fix, '$l$ ≥ 1');
+  assert.equal(symbolGivenNumber('P^* \\approx 0').fix, '$P^*$ ≈ 0');
+  assert.equal(symbolGivenNumber('k_{-1} = 5').fix, '$k_{-1}$ = 5', 'a minus sign inside a subscript is no arithmetic');
+  for (const expression of ['Q_c = K_c', 'n = 1, 2, 3', 'm_l = -1, 0, +1', '2l + 1 = 5', '1660/4 = 415', '1 + 2 = 3', 'm_s = +\\frac{1}{2}', 'q = c \\times m \\times \\Delta T', 'K_c = 0.64 = Q_c', 'Q_c < K_c \\ (0.040 < 0.64)', '\\ln k', 'x', '1.00 - 0.7576 = 0.2424', '\\theta = 25.25^\\circ', 'T = 800\\ {}^\\circ\\text{C}']) {
+    assert.equal(symbolGivenNumber(expression), null, expression);
+  }
+  assert.equal(symbolGivenNumberInMath('An orbital with $n = 3$ and $l = 1$.\n').length, 2, 'chapter 6 before the sweep');
+  assert.match(symbolGivenNumberInMath(fillin('The reaction has $K_c = 17$. Enter $Q_c$.'))[0].message, /\$K_c\$ = 17/, 'a stem');
+  assert.deepEqual(symbolGivenNumberInMath([
+    'An orbital with $n$ = 3; $K_P$ = $4.50 \\times 10^{-5}$; $Q_c = K_c$.',
+    '$$K_c = 0.64$$',
+    '{{< fillin\n  question="What is $x$?"\n  answer="3"\n  answerDisplay="$x = 3$"\n  hint="h"\n>}}',
+    'In code: `$n = 3$`.',
+  ].join('\n\n')), [], 'the house form, display math, an answerDisplay, and code');
+});
+
+test('a direction choice offers one of three pairs, in order, and a third option only "no shift"', () => {
+  const choice = (...options) => `{{< multiplechoice question="In which direction will the system proceed to reach equilibrium?" answer="${options[0]}" hint="h" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`;
+  for (const options of [['forward', 'reverse'], ['left', 'right'], ['toward the reactants', 'toward the products'], ['left', 'right', 'no shift']]) {
+    assert.deepEqual(run(directionOptions, choice(...options)), [], options.join(', '));
+  }
+  for (const options of [['reverse', 'forward'], ['right', 'left'], ['toward the products', 'toward the reactants'], ['forward', 'left'], ['to the left', 'to the right'], ['forward', 'backward'], ['left', 'right', 'no change'], ['left', 'right', 'neither'], ['left', 'no shift', 'right']]) {
+    assert.equal(run(directionOptions, choice(...options)).length, 1, options.join(', '));
+  }
+  assert.deepEqual(run(directionOptions, choice('left', 'right', 'top', 'bottom')), [], 'a place in a figure, not a direction');
+  assert.deepEqual(run(directionOptions, choice('increases', 'decreases')), []);
+});
+
 test('every lint that is on runs on a Chemistry page and nowhere else', () => {
   for (const name of CH13_LINTS_ON) assert.ok(CH13_LINTS[name], name);
   const page = '---\ntitle: X\ndescription: "K_c"\n---\n\nBody.\n';
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /description is plain text/.test(e)).length, 1);
   assert.deepEqual(lintLeaks(page, 'content/life-health-sciences/biology/01-x/01-x.md').errors.filter((e) => /description is plain text/.test(e)), []);
   assert.equal(lintLeaks('| Sb₂S₃(s) | −174.89 |\n', CHEM).errors.filter((e) => /state symbol upright/.test(e)).length, 1, 'the body lint is on');
+  assert.equal(lintLeaks('The shell with $n = 3$.\n', CHEM).errors.filter((e) => /symbol and its number in one math span/.test(e)).length, 1, 'the notation lint is on');
+  assert.deepEqual(lintLeaks('The shell with $n = 3$.\n', 'content/math/precalculus/01-x/01-x.md').errors.filter((e) => /symbol and its number/.test(e)), [], 'and only on Chemistry');
 });

@@ -113,12 +113,82 @@ export function repeatedSentenceInStem(text, items) {
   return hits;
 }
 
+/*
+ * 6. A symbol given a number is the symbol in math and the relation and the
+ * number in prose (Derek, November 29, 2026, settling "For Derek" item 1 of
+ * the 12.7–13.2 run; playbook "Notation"): `$K_c$ = 17`, `$n$ = 3`,
+ * `$\Delta H$ < 0`, never `$K_c = 17$`. A power of ten is its own span,
+ * `$K_P$ = $4.50 \times 10^{-5}$`. Read: an inline span that is one symbol,
+ * one of = < > ≈ ≤ ≥, and one number. Not read: display math; an `answer`,
+ * `answerDisplay`, or `accept`; a left side that is arithmetic (`2l + 1 = 5`,
+ * `1660/4 = 415`); a right side that is a list, a fraction, or a symbol
+ * (`n = 1, 2, 3`, `Q_c = K_c`) — those are expressions and stay all math.
+ */
+const RELATIONS = { '=': '=', '<': '<', '>': '>', '\\approx': '≈', '\\le': '≤', '\\leq': '≤', '\\ge': '≥', '\\geq': '≥' };
+const SYMBOL_RELATION_NUMBER = /^([^=<>]*?)\s*(=|<|>|\\approx|\\leq?|\\geq?)(?![A-Za-z])\s*([+\-−]?\d[\d.]*(?:\{,\}\d{3})*)(\s*\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*$/;
+/** `{ symbol, relation, number, power, fix }` when `tex` is a symbol given one number, else null; `fix` is the house writing. */
+export function symbolGivenNumber(tex) {
+  const m = SYMBOL_RELATION_NUMBER.exec(String(tex).trim());
+  if (!m) return null;
+  const symbol = m[1].trim();
+  // A symbol, not arithmetic: no operator outside a sub- or superscript group.
+  const bare = symbol.replace(/[_^]\s*(?:\{[^{}]*\}|\\[A-Za-z]+|.)/g, '');
+  if (!symbol || !/[A-Za-z]/.test(bare) || /^[\d(+\-−]/.test(symbol) || /[+\-−/,;]|\\(?:t?frac|times|div|cdot|pm|ce|to|rightarrow|approx|leq?|geq?|neq?)(?![A-Za-z])/.test(bare)) return null;
+  const number = m[3].replace(/^-/, '−').replace(/\{,\}/g, ',');
+  const fix = m[4] ? `$${symbol}$ ${RELATIONS[m[2]]} $${m[3]}${m[4].replace(/^\s*/, ' ')}$` : `$${symbol}$ ${RELATIONS[m[2]]} ${number}`;
+  return { symbol, relation: RELATIONS[m[2]], number: m[3], power: m[4] ?? '', fix };
+}
+/** Every inline span of `text` that `symbolGivenNumber` reads, outside an answer, an `answerDisplay`, or an `accept`: `{ index, length, tex, fix }`. */
+export function symbolGivenNumberSpans(text) {
+  const src = String(text);
+  const spans = [];
+  for (const span of mathSpans(src, { maskCode: true })) {
+    if (span.display) continue;
+    const found = symbolGivenNumber(span.tex);
+    if (!found) continue;
+    const lineStart = src.lastIndexOf('\n', span.index) + 1;
+    const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];
+    if (param === 'answerDisplay' || param === 'answer' || param === 'accept') continue;
+    spans.push({ index: span.index, length: span.length, tex: span.tex, fix: found.fix });
+  }
+  return spans;
+}
+export function symbolGivenNumberInMath(text) {
+  return symbolGivenNumberSpans(text).map((span) => ({ index: span.index, message: `\`$${span.tex}$\` sets a symbol and its number in one math span — the symbol is math and the relation and the number are prose: \`${span.fix}\` (playbook "Notation"; an expression with a symbol on each side stays all math)` }));
+}
+
+/*
+ * 7. A "which direction" choice offers the key's word and its opposite
+ * (playbook "Shape rows", the `direction` row; "For Derek" item 2 of the
+ * same run): forward, reverse; left, right; toward the reactants, toward
+ * the products — each pair in that order whichever is the key, and a third
+ * option only "no shift". Read: a `multiplechoice` every option of which is
+ * a direction word (so "left" beside "top" in a figure question is not
+ * read). Refused: a pair out of order, words of two pairs mixed, another
+ * spelling ("to the left", "backward", "no change").
+ */
+const DIRECTION_PAIRS = [['forward', 'reverse'], ['left', 'right'], ['toward the reactants', 'toward the products']];
+const DIRECTION_WORD = /^(?:forward|reverse|backward|left|right|(?:to|toward|towards) the (?:left|right|reactants?|products?)|toward (?:reactants|products)|no (?:shift|change|effect)|neither)$/i;
+export function directionOptions(text, items) {
+  const hits = [];
+  for (const item of items.filter((entry) => entry.kind === 'multiplechoice')) {
+    const options = String(item.inner ?? '').split('\n').map((line) => line.trim()).filter(Boolean);
+    if (options.length < 2 || !options.every((option) => DIRECTION_WORD.test(option))) continue;
+    const pair = DIRECTION_PAIRS.find(([first, second]) => options[0] === first && options[1] === second);
+    if (pair && (options.length === 2 || (options.length === 3 && options[2] === 'no shift'))) continue;
+    hits.push({ index: item.index, message: `${labelOf(item)}: its options are ${options.map((option) => `"${option}"`).join(', ')} — a direction choice offers the key's word and its opposite, in this order: ${DIRECTION_PAIRS.map((entry) => entry.join(', ')).join('; ')}; a third option only "no shift" (playbook "Shape rows", the \`direction\` row)` });
+  }
+  return hits;
+}
+
 export const CH13_LINTS = Object.freeze({
   'appendix-link-imperative': appendixLinkImperative,
   'upright-state-symbols-in-stems': uprightStateSymbolsInStems,
   'upright-state-symbols-in-body': uprightStateSymbolsInBody,
   'markup-in-description': markupInDescription,
   'repeated-sentence-in-stem': repeatedSentenceInStem,
+  'symbol-given-number-in-math': symbolGivenNumberInMath,
+  'direction-options': directionOptions,
 });
 
 /**
@@ -127,6 +197,9 @@ export const CH13_LINTS = Object.freeze({
  * after the 12.7–13.2 blind solve: appendix-link-imperative 1 (9.5),
  * upright-state-symbols-in-stems 5 items (4.2 four self-checks, 6.5 one
  * multiple choice), upright-state-symbols-in-body 5 (Appendix G's table);
- * the other two silent.
+ * the other two silent. The last two went on the same evening, at Derek's
+ * word on the run's open items: symbol-given-number-in-math 121 spans in 17
+ * pages (90 of them chapter 6's quantum numbers), swept; direction-options
+ * silent, 13.2's ten choices already in the three pairs.
  */
-export const CH13_LINTS_ON = Object.freeze(['appendix-link-imperative', 'upright-state-symbols-in-stems', 'upright-state-symbols-in-body', 'markup-in-description', 'repeated-sentence-in-stem']);
+export const CH13_LINTS_ON = Object.freeze(['appendix-link-imperative', 'upright-state-symbols-in-stems', 'upright-state-symbols-in-body', 'markup-in-description', 'repeated-sentence-in-stem', 'symbol-given-number-in-math', 'direction-options']);

@@ -22,7 +22,7 @@ The development of modern atomic theory revealed much about the inner structure 
 If an atom could be expanded to the size of a football stadium, the nucleus would be the size of a single blueberry. (credit middle: modification of work by “babyknight”/Wikimedia Commons; credit right: modification of work by Paxson Woelber)
 {{< /mediafigure >}}
 
-Atoms—and the protons, neutrons, and electrons that compose them—are extremely small. For example, a carbon atom weighs less than $2 \times 10^{-23}$ g, and an electron has a charge of less than $2 \times 10^{-19}$ C (coulomb). When describing the properties of tiny objects such as atoms, we use appropriately small units of measure, such as the **unified atomic mass unit (u)** and the **fundamental unit of charge ($e$)**. The unified atomic mass unit is defined as exactly 1/12 of the mass of a single atom of the carbon-12 isotope (more on isotopes is provided later in this section) and is equal to $1.6605 \times 10^{-24}$ g. The **dalton (Da)** is an alternative mass unit that is equivalent to the u. Many literature resources, including this text, use the older term atomic mass unit (amu) when referring to the u or the Da. The fundamental unit of charge (also called the elementary charge) equals the magnitude of the charge of an electron ($e$) with $e = 1.602 \times 10^{-19}$ C.
+Atoms—and the protons, neutrons, and electrons that compose them—are extremely small. For example, a carbon atom weighs less than $2 \times 10^{-23}$ g, and an electron has a charge of less than $2 \times 10^{-19}$ C (coulomb). When describing the properties of tiny objects such as atoms, we use appropriately small units of measure, such as the **unified atomic mass unit (u)** and the **fundamental unit of charge ($e$)**. The unified atomic mass unit is defined as exactly 1/12 of the mass of a single atom of the carbon-12 isotope (more on isotopes is provided later in this section) and is equal to $1.6605 \times 10^{-24}$ g. The **dalton (Da)** is an alternative mass unit that is equivalent to the u. Many literature resources, including this text, use the older term atomic mass unit (amu) when referring to the u or the Da. The fundamental unit of charge (also called the elementary charge) equals the magnitude of the charge of an electron ($e$) with $e$ = $1.602 \times 10^{-19}$ C.
 
 A proton has a mass of 1.0073 amu and a charge of 1+. A neutron is a slightly heavier particle with a mass 1.0087 amu and a charge of zero; as its name suggests, it is neutral. The electron has a charge of 1− and is a much lighter particle with a mass of about 0.00055 amu (it would take about 1800 electrons to equal the mass of one proton). The properties of these fundamental particles are summarized in the table below. (An observant student might notice that the sum of an atom’s subatomic particles does not equal the atom’s actual mass: The total mass of six protons, six neutrons, and six electrons is 12.0993 amu, slightly larger than 12.00 amu. This “missing” mass is known as the mass defect, and you will learn about it in the chapter on nuclear chemistry, Section 21.1 Nuclear Structure and Stability.)
 
@@ -42,7 +42,7 @@ Atoms are electrically neutral if they contain the same number of positively cha
 
 Atomic charge = number of protons − number of electrons
 
-As will be discussed in more detail later in this chapter, atoms (and molecules) typically acquire charge by gaining or losing electrons. An atom that gains one or more electrons will exhibit a negative charge and is called an **anion**. Positively charged atoms called **cations** are formed when an atom loses one or more electrons. For example, a neutral sodium atom ($Z = 11$) has 11 electrons. If this atom loses one electron, it will become a cation with a 1+ charge (11 − 10 = 1+). A neutral oxygen atom ($Z = 8$) has eight electrons, and if it gains two electrons it will become an anion with a 2− charge (8 − 10 = 2−).
+As will be discussed in more detail later in this chapter, atoms (and molecules) typically acquire charge by gaining or losing electrons. An atom that gains one or more electrons will exhibit a negative charge and is called an **anion**. Positively charged atoms called **cations** are formed when an atom loses one or more electrons. For example, a neutral sodium atom ($Z$ = 11) has 11 electrons. If this atom loses one electron, it will become a cation with a 1+ charge (11 − 10 = 1+). A neutral oxygen atom ($Z$ = 8) has eight electrons, and if it gains two electrons it will become an anion with a 2− charge (8 − 10 = 2−).
 
 **Example.** *Composition of an Atom.* Iodine is an essential trace element in our diet; it is needed to produce thyroid hormone. Insufficient iodine in the diet can lead to the development of a goiter, an enlargement of the thyroid gland (shown in the figure below).
 
@@ -211,7 +211,7 @@ Substituting this into the average mass equation, we have:
 
 $$\begin{aligned} 35.453\ \text{amu} &= (x \times 34.96885\ \text{amu}) \\ &\quad + [(1.00 - x) \times 36.96590\ \text{amu}] \\ 35.453 &= 34.96885x + 36.96590 - 36.96590x \\ 1.99705x &= 1.5129 \\ x &= \frac{1.5129}{1.99705} = 0.7576 \end{aligned}$$
 
-So solving yields: $x = 0.7576$, which means that $1.00 - 0.7576 = 0.2424$. Therefore, chlorine consists of 75.76% ³⁵Cl and 24.24% ³⁷Cl.
+So solving yields: $x$ = 0.7576, which means that $1.00 - 0.7576 = 0.2424$. Therefore, chlorine consists of 75.76% ³⁵Cl and 24.24% ³⁷Cl.
 
 {{< fillin
   question="Naturally occurring copper consists of ⁶³Cu (mass 62.9296 amu) and ⁶⁵Cu (mass 64.9278 amu), with an average mass of 63.546 amu. What is the percent composition of Cu in terms of these two isotopes? Enter the percent abundance of ⁶³Cu as a number, without the percent sign."
@@ -268,7 +268,7 @@ See an [animation that explains mass spectrometry](http://openstax.org/l/16MassS
 - **cation** — positively charged atom or molecule (contains fewer electrons than protons).
 - **chemical symbol** — one-, two-, or three-letter abbreviation used to represent an element or its atoms.
 - **Dalton (Da)** — alternative unit equivalent to the atomic mass unit.
-- **fundamental unit of charge** — (also called the elementary charge) equals the magnitude of the charge of an electron ($e$) with $e = 1.602 \times 10^{-19}$ C.
+- **fundamental unit of charge** — (also called the elementary charge) equals the magnitude of the charge of an electron ($e$) with $e$ = $1.602 \times 10^{-19}$ C.
 - **ion** — electrically charged atom or molecule (contains unequal numbers of protons and electrons).
 - **mass number ($A$)** — sum of the numbers of neutrons and protons in the nucleus of an atom.
 - **unified atomic mass unit (u)** — alternative unit equivalent to the atomic mass unit.

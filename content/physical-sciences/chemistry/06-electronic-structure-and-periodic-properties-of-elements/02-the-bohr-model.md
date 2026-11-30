@@ -36,7 +36,7 @@ $$\frac{1}{\lambda} = \frac{k}{hc}\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right)
 
 which is identical to the Rydberg equation in which $R_\infty = \frac{k}{hc}$. When Bohr calculated his theoretical value for the Rydberg constant, $R_\infty$, and compared it with the experimentally accepted value, he got excellent agreement. Since the Rydberg constant was one of the most precisely measured constants at that time, this level of agreement was astonishing and meant that **Bohr’s model** was taken seriously, despite the many assumptions that Bohr needed to derive it.
 
-The lowest few energy levels are shown in the figure of the energy levels of a hydrogen atom below. One of the fundamental laws of physics is that matter is most stable with the lowest possible energy. Thus, the electron in a hydrogen atom usually moves in the $n = 1$ orbit, the orbit in which it has the lowest energy. When the electron is in this lowest energy orbit, the atom is said to be in its **ground electronic state** (or simply ground state). If the atom receives energy from an outside source, it is possible for the electron to move to an orbit with a higher $n$ value and the atom is now in an **excited electronic state** (or simply an excited state) with a higher energy. When an electron transitions from an excited state (higher energy orbit) to a less excited state, or ground state, the difference in energy is emitted as a photon. Similarly, if a photon is absorbed by an atom, the energy of the photon moves an electron from a lower energy orbit up to a more excited one. We can relate the energy of electrons in atoms to what we learned previously about energy. The law of conservation of energy says that we can neither create nor destroy energy. Thus, if a certain amount of external energy is required to excite an electron from one energy level to another, that same amount of energy will be liberated when the electron returns to its initial state (shown in the figure of the photons a hydrogen atom absorbs and emits, below the first example).
+The lowest few energy levels are shown in the figure of the energy levels of a hydrogen atom below. One of the fundamental laws of physics is that matter is most stable with the lowest possible energy. Thus, the electron in a hydrogen atom usually moves in the $n$ = 1 orbit, the orbit in which it has the lowest energy. When the electron is in this lowest energy orbit, the atom is said to be in its **ground electronic state** (or simply ground state). If the atom receives energy from an outside source, it is possible for the electron to move to an orbit with a higher $n$ value and the atom is now in an **excited electronic state** (or simply an excited state) with a higher energy. When an electron transitions from an excited state (higher energy orbit) to a less excited state, or ground state, the difference in energy is emitted as a photon. Similarly, if a photon is absorbed by an atom, the energy of the photon moves an electron from a lower energy orbit up to a more excited one. We can relate the energy of electrons in atoms to what we learned previously about energy. The law of conservation of energy says that we can neither create nor destroy energy. Thus, if a certain amount of external energy is required to excite an electron from one energy level to another, that same amount of energy will be liberated when the electron returns to its initial state (shown in the figure of the photons a hydrogen atom absorbs and emits, below the first example).
 
 Since Bohr’s model involved only a single electron, it could also be applied to the single electron ions He⁺, Li²⁺, Be³⁺, and so forth, which differ from hydrogen only in their nuclear charges, and so one-electron atoms and ions are collectively referred to as hydrogen-like atoms. The energy expression for hydrogen-like atoms is a generalization of the hydrogen atom energy, in which $Z$ is the nuclear charge (+1 for hydrogen, +2 for He, +3 for Li, and so on) and $k$ has a value of $2.180 \times 10^{-18}$ J.
 
@@ -48,7 +48,7 @@ The sizes of the circular orbits for hydrogen-like atoms are given in terms of t
 
 $$r = \frac{n^2}{Z}\,a_0$$
 
-The equation also shows us that as the electron’s energy increases (as $n$ increases), the electron is found at greater distances from the nucleus. This is implied by the inverse dependence of electrostatic attraction on distance, since, as the electron moves away from the nucleus, the electrostatic attraction between it and the nucleus decreases and it is held less tightly in the atom. Note that as $n$ gets larger and the orbits get larger, their energies get closer to zero, and so the limits $n \longrightarrow \infty$ and $r \longrightarrow \infty$ imply that $E = 0$ corresponds to the ionization limit where the electron is completely removed from the nucleus. Thus, for hydrogen in the ground state $n = 1$, the ionization energy would be:
+The equation also shows us that as the electron’s energy increases (as $n$ increases), the electron is found at greater distances from the nucleus. This is implied by the inverse dependence of electrostatic attraction on distance, since, as the electron moves away from the nucleus, the electrostatic attraction between it and the nucleus decreases and it is held less tightly in the atom. Note that as $n$ gets larger and the orbits get larger, their energies get closer to zero, and so the limits $n \longrightarrow \infty$ and $r \longrightarrow \infty$ imply that $E$ = 0 corresponds to the ionization limit where the electron is completely removed from the nucleus. Thus, for hydrogen in the ground state $n$ = 1, the ionization energy would be:
 
 $$\Delta E = E_{n \longrightarrow \infty} - E_1 = 0 + k = k$$
 
@@ -58,7 +58,7 @@ With three extremely puzzling paradoxes now solved (blackbody radiation, the pho
 Quantum numbers and energy levels in a hydrogen atom. The more negative the calculated value, the lower the energy.
 {{< /mediafigure >}}
 
-**Example.** *Calculating the Energy of an Electron in a Bohr Orbit.* Early researchers were very excited when they were able to predict the energy of an electron at a particular distance from the nucleus in a hydrogen atom. If a spark promotes the electron in a hydrogen atom into an orbit with $n = 3$, what is the calculated energy, in joules, of the electron?
+**Example.** *Calculating the Energy of an Electron in a Bohr Orbit.* Early researchers were very excited when they were able to predict the energy of an electron at a particular distance from the nucleus in a hydrogen atom. If a spark promotes the electron in a hydrogen atom into an orbit with $n$ = 3, what is the calculated energy, in joules, of the electron?
 
 **Solution.** The energy of the electron is given by this equation:
 
@@ -69,7 +69,7 @@ The atomic number, $Z$, of hydrogen is 1; $k$ = $2.180 \times 10^{-18}$ J; and t
 $$E = \frac{-(2.180 \times 10^{-18}\ \text{J}) \times (1)^2}{(3)^2} = -2.422 \times 10^{-19}\ \text{J}$$
 
 {{< fillin
-  question="The electron in the figure of the photons a hydrogen atom absorbs and emits, below, is promoted even further to an orbit with $n = 6$. What is its new energy? Enter the energy in joules."
+  question="The electron in the figure of the photons a hydrogen atom absorbs and emits, below, is promoted even further to an orbit with $n$ = 6. What is its new energy? Enter the energy in joules."
   answer="-6.056\times10^{-20}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$-6.056 \times 10^{-20}\ \text{J}$"
@@ -82,9 +82,9 @@ $$E = \frac{-(2.180 \times 10^{-18}\ \text{J}) \times (1)^2}{(3)^2} = -2.422 \ti
 The horizontal lines show the relative energy of orbits in the Bohr model of the hydrogen atom, and the vertical arrows depict the energy of photons absorbed (left) or emitted (right) as electrons move between these orbits.
 {{< /mediafigure >}}
 
-**Example.** *Calculating the Energy and Wavelength of Electron Transitions in a One-electron (Bohr) System.* What is the energy (in joules) and the wavelength (in meters) of the line in the spectrum of hydrogen that represents the movement of an electron from Bohr orbit with $n = 4$ to the orbit with $n = 6$? In what part of the electromagnetic spectrum do we find this radiation?
+**Example.** *Calculating the Energy and Wavelength of Electron Transitions in a One-electron (Bohr) System.* What is the energy (in joules) and the wavelength (in meters) of the line in the spectrum of hydrogen that represents the movement of an electron from Bohr orbit with $n$ = 4 to the orbit with $n$ = 6? In what part of the electromagnetic spectrum do we find this radiation?
 
-**Solution.** In this case, the electron starts out with $n = 4$, so $n_\text{i} = 4$. It comes to rest in the $n = 6$ orbit, so $n_\text{f} = 6$. The difference in energy between the two states is given by this expression:
+**Solution.** In this case, the electron starts out with $n$ = 4, so $n_\text{i}$ = 4. It comes to rest in the $n$ = 6 orbit, so $n_\text{f}$ = 6. The difference in energy between the two states is given by this expression:
 
 $$\Delta E = E_\text{f} - E_\text{i} = -2.180 \times 10^{-18}\left(\frac{1}{n_\text{f}^2} - \frac{1}{n_\text{i}^2}\right)$$
 
@@ -94,7 +94,7 @@ $$\Delta E = -2.180 \times 10^{-18}\left(\frac{1}{36} - \frac{1}{16}\right)\ \te
 
 $$\Delta E = 7.569 \times 10^{-20}\ \text{J}$$
 
-This energy difference is positive, indicating a photon enters the system (is absorbed) to excite the electron from the $n = 4$ orbit up to the $n = 6$ orbit. The wavelength of a photon with this energy is found by the expression $\Delta E = \frac{hc}{\lambda}$. Rearrangement gives:
+This energy difference is positive, indicating a photon enters the system (is absorbed) to excite the electron from the $n$ = 4 orbit up to the $n$ = 6 orbit. The wavelength of a photon with this energy is found by the expression $\Delta E = \frac{hc}{\lambda}$. Rearrangement gives:
 
 $$\lambda = \frac{hc}{E}$$
 
@@ -105,7 +105,7 @@ $$\begin{aligned} &= (6.626 \times 10^{-34}\ \cancel{\text{J}}\ \cancel{\text{s}
 From the illustration of the electromagnetic spectrum in [Section 6.1 Electromagnetic Energy](/physical-sciences/chemistry/06-electronic-structure-and-periodic-properties-of-elements/01-electromagnetic-energy/), we can see that this wavelength is found in the infrared portion of the electromagnetic spectrum.
 
 {{< fillin
-  question="What is the energy in joules and the wavelength in meters of the photon produced when an electron falls from the $n = 5$ to the $n = 3$ level in a He⁺ ion ($Z = 2$ for He⁺)? Enter the energy in joules."
+  question="What is the energy in joules and the wavelength in meters of the photon produced when an electron falls from the $n$ = 5 to the $n$ = 3 level in a He⁺ ion ($Z$ = 2 for He⁺)? Enter the energy in joules."
   answer="6.201\times10^{-19}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$6.201 \times 10^{-19}\ \text{J}$"
@@ -115,7 +115,7 @@ From the illustration of the electromagnetic spectrum in [Section 6.1 Electromag
 *Source note:* the answer graded for this exercise is worked with this book’s value of $k$; the source’s answer was worked with another value.
 
 {{< fillin
-  question="What is the energy in joules and the wavelength in meters of the photon produced when an electron falls from the $n = 5$ to the $n = 3$ level in a He⁺ ion ($Z = 2$ for He⁺)? Enter the wavelength in meters."
+  question="What is the energy in joules and the wavelength in meters of the photon produced when an electron falls from the $n$ = 5 to the $n$ = 3 level in a He⁺ ion ($Z$ = 2 for He⁺)? Enter the wavelength in meters."
   answer="3.204\times10^{-7}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$3.204 \times 10^{-7}\ \text{m}$"
@@ -173,7 +173,7 @@ values between those quantized values are not permitted
 *Source note:* the answer graded for this exercise is worked with this book’s value of $k$; the source’s answer was worked with another value.
 
 {{< fillin
-  question="Using the Bohr model, determine the energy of an electron with $n = 8$ in a hydrogen atom. Enter the energy in joules."
+  question="Using the Bohr model, determine the energy of an electron with $n$ = 8 in a hydrogen atom. Enter the energy in joules."
   answer="-3.406\times10^{-20}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$-3.406 \times 10^{-20}\ \text{J}$"
@@ -183,7 +183,7 @@ values between those quantized values are not permitted
 *Source note:* the answer graded for this exercise is worked with this book’s value of $k$; the source’s answer was worked with another value.
 
 {{< fillin
-  question="What is the radius, in [angstroms](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/), of the orbit of an electron with $n = 8$ in a hydrogen atom?"
+  question="What is the radius, in [angstroms](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/), of the orbit of an electron with $n$ = 8 in a hydrogen atom?"
   answer="33.87"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$33.87\ \text{Å}$"
@@ -206,7 +206,7 @@ such quantum jumps will produce discrete spectra
 ### Use the Rydberg equation to calculate energies of light emitted or absorbed by hydrogen atoms
 
 {{< fillin
-  question="The electron volt (eV) is a convenient unit of energy for expressing atomic-scale energies. It is the amount of energy that an electron gains when subjected to a potential of 1 volt; 1 eV = $1.602 \times 10^{-19}$ J. Using the Bohr model, determine the energy, in electron volts, of the photon produced when an electron in a hydrogen atom moves from the orbit with $n = 5$ to the orbit with $n = 2$."
+  question="The electron volt (eV) is a convenient unit of energy for expressing atomic-scale energies. It is the amount of energy that an electron gains when subjected to a potential of 1 volt; 1 eV = $1.602 \times 10^{-19}$ J. Using the Bohr model, determine the energy, in electron volts, of the photon produced when an electron in a hydrogen atom moves from the orbit with $n$ = 5 to the orbit with $n$ = 2."
   answer="2.858"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$2.858\ \text{eV}$"
@@ -216,7 +216,7 @@ such quantum jumps will produce discrete spectra
 *Source note:* the answer graded for this exercise is worked with this book’s value of $k$; the source’s answer was worked with another value.
 
 {{< fillin
-  question="Using the Bohr model, determine the energy in joules of the photon produced when an electron in a Li²⁺ ion moves from the orbit with $n = 2$ to the orbit with $n = 1$."
+  question="Using the Bohr model, determine the energy in joules of the photon produced when an electron in a Li²⁺ ion moves from the orbit with $n$ = 2 to the orbit with $n$ = 1."
   answer="1.472\times10^{-17}"
   answerForm="sig-figs:4 last-digit:1"
   answerDisplay="$1.472 \times 10^{-17}\ \text{J}$"

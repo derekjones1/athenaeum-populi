@@ -301,7 +301,7 @@ An atom like the boron atom in BF₃, which does not have eight electrons, is ve
 
 ### Hypervalent Molecules
 
-Elements in the second period of the periodic table ($n = 2$) can accommodate only eight electrons in their valence shell orbitals because they have only four valence orbitals (one 2s and three 2p orbitals). Elements in the third and higher periods ($n \ge 3$) have more than four valence orbitals and can share more than four pairs of electrons with other atoms because they have empty d orbitals in the same shell. Molecules formed from these elements are sometimes called **hypervalent molecules**. The figure below shows the Lewis structures for two hypervalent molecules, PCl₅ and SF₆.
+Elements in the second period of the periodic table ($n$ = 2) can accommodate only eight electrons in their valence shell orbitals because they have only four valence orbitals (one 2s and three 2p orbitals). Elements in the third and higher periods ($n$ ≥ 3) have more than four valence orbitals and can share more than four pairs of electrons with other atoms because they have empty d orbitals in the same shell. Molecules formed from these elements are sometimes called **hypervalent molecules**. The figure below shows the Lewis structures for two hypervalent molecules, PCl₅ and SF₆.
 
 {{< mediafigure src="chemistry/CNX_Chem_07_03_PF5SF6_img" kind="diagram" alt="Two Lewis structures. Left: a phosphorus atom single-bonded to five chlorine atoms, each with three lone pairs. Right: a sulfur atom single-bonded to six fluorine atoms, each with three lone pairs. Neither central atom has a lone pair." >}}
 In PCl₅, the central atom phosphorus shares five pairs of electrons. In SF₆, sulfur shares six pairs of electrons.

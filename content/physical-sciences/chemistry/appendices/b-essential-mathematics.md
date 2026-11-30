@@ -167,7 +167,7 @@ $$x = \frac{-b \pm \sqrt{b^{2} - 4ac}}{2a}$$
 
 **Example.** *Solving Quadratic Equations.* Solve the quadratic equation $3x^{2} + 13x - 10 = 0$.
 
-**Solution.** Substituting the values $a = 3$, $b = 13$, $c = -10$ in the formula, we obtain
+**Solution.** Substituting the values $a$ = 3, $b$ = 13, $c$ = −10 in the formula, we obtain
 
 $$x = \frac{-13 \pm \sqrt{(13)^{2} - 4 \times 3 \times (-10)}}{2 \times 3}$$
 

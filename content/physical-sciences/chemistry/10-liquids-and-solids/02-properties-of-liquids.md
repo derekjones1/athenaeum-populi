@@ -94,7 +94,7 @@ For water, $T$ = 71.99 mN/m and $\rho$ = 1.0 g/cm³.
 
 **Solution.** The liquid will rise to a height $h$ given by: $h = \frac{2T\cos\theta}{r\rho g}$
 
-The newton is defined as a kg m/s², and so the provided surface tension is equivalent to 0.07199 kg/s². The provided density must be converted into units that will cancel appropriately: $\rho$ = 1000 kg/m³. The diameter of the tube in meters is 0.00025 m, so the radius is 0.000125 m. For a glass tube immersed in water, the contact angle is $\theta$ = 0°, so $\cos\theta = 1$. Finally, acceleration due to gravity on the earth is $g$ = 9.8 m/s². Substituting these values into the equation, and cancelling units, we have:
+The newton is defined as a kg m/s², and so the provided surface tension is equivalent to 0.07199 kg/s². The provided density must be converted into units that will cancel appropriately: $\rho$ = 1000 kg/m³. The diameter of the tube in meters is 0.00025 m, so the radius is 0.000125 m. For a glass tube immersed in water, the contact angle is $\theta$ = 0°, so $\cos\theta$ = 1. Finally, acceleration due to gravity on the earth is $g$ = 9.8 m/s². Substituting these values into the equation, and cancelling units, we have:
 
 $$\begin{aligned} h &= \frac{2\left(0.07199\ \text{kg/s}^{2}\right)}{\left(0.000125\ \text{m}\right)\left(1{,}000\ \text{kg/m}^{3}\right)\left(9.8\ \text{m/s}^{2}\right)} \\[6pt] &= 0.12\ \text{m} = 12\ \text{cm} \end{aligned}$$
 

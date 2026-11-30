@@ -368,7 +368,7 @@ An X-ray diffractometer, such as the one illustrated in the figure below, may be
 (a) In a diffractometer, a beam of X-rays strikes a crystalline material, producing (b) an X-ray diffraction pattern that can be analyzed to determine the crystal structure.
 {{< /mediafigure >}}
 
-**Example.** *Using the Bragg Equation.* In a diffractometer, X-rays with a wavelength of 0.1315 nm were used to produce a diffraction pattern for copper. The first order diffraction ($n = 1$) occurred at an angle $\theta = 25.25^\circ$. Determine the spacing between the diffracting planes in copper.
+**Example.** *Using the Bragg Equation.* In a diffractometer, X-rays with a wavelength of 0.1315 nm were used to produce a diffraction pattern for copper. The first order diffraction ($n$ = 1) occurred at an angle $\theta = 25.25^\circ$. Determine the spacing between the diffracting planes in copper.
 
 **Solution.** The distance between the planes is found by solving the Bragg equation, $n\lambda = 2d \sin \theta$, for $d$.
 

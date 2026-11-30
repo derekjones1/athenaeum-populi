@@ -73,7 +73,7 @@ only an integer number of wavelengths could fit exactly within the orbit
 >}}
 
 {{< fillin
-  question="Calculate the maximum number of electrons that can occupy a shell with $n = 5$. Note you are only looking at the orbitals with the specified $n$ value, not those at lower energies."
+  question="Calculate the maximum number of electrons that can occupy a shell with $n$ = 5. Note you are only looking at the orbitals with the specified $n$ value, not those at lower energies."
   answer="50"
   answerForm="whole-number"
   answerDisplay="$50$"

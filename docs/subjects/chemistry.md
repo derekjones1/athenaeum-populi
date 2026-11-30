@@ -246,6 +246,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `count` | a count ("how many significant figures", "how many protons") |
 | `named-notation` | a number in a named notation ("in exponential notation") |
 | `closed-set` | one of a closed set the stem or its figure names (physical or chemical; element, compound, or mixture; exact or uncertain; an inch, a foot, a yard, or a mile; Archer W, X, Y, or Z) |
+| `direction` | the direction a reaction proceeds or an equilibrium shifts ("proceeds left", "forward", "shift toward the reactants") |
 | `judgment-with-number` | a judgment the key supports with a number ("yes; weight = 89.4 kg") |
 | `thermochemical` | a thermochemical equation and its ΔH ("For the reaction H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ") under a stem that asks a number ("What is the enthalpy change …?") |
 | `two-units` | a number in each of two units the stem asks ("1310 J; 313 cal") |
@@ -1289,10 +1290,10 @@ quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
 sign, and the sign of a negative charge, is U+2212 (−) wherever it stands —
 prose, stems, model answers, table cells — whatever dash the source typed
 (2.3's source writes "[53 – (1–) = 54]" with en dashes). An expression with
-no unit is all math or all prose, never half: `$Z = 11$`, not "$Z$ = 11"; `$\ln k$`, not "ln $k$" (lint).
-**A symbol given a measured value in running text is the symbol in math and
-the equals sign, value, and unit in prose** — `$q$ = −2.9 kJ`,
-`$T_\text{i,rebar}$ = 248 °C`, `$\Delta H^\circ$ = −314 kJ` — in a body
+a symbol on each side is all math, never half: `$Q_c = K_c$`; `$\ln k$`, not "ln $k$" (lint).
+**A symbol given a number in running text is the symbol in math and
+the relation, number, and unit in prose** — `$q$ = −2.9 kJ`, `$K_c$ = 17`,
+`$n$ = 3`, `$\Delta H$ < 0`, `$K_P$ = $4.50 \times 10^{-5}$` — in a body
 sentence, a solution, a model answer, and an exercise stem alike (lint).
 Arithmetic stays in math — a fraction, a conversion factor, a chain of
 equalities, a relation between two quantities
@@ -1477,6 +1478,18 @@ against the key `2`.
 
 `multiplechoice` whose options are that set, in its own order — a two-option
 set is a two-option item.
+
+### `direction`
+
+`multiplechoice` with two options, the key's word and its opposite, as one
+of three pairs and in this order whichever is the key: forward, reverse;
+left, right; toward the reactants, toward the products (lint). A third
+option, "no shift", only in an exercise one of whose parts is keyed with no
+shift ("no effect"), and then in every part of it. A stem that asks no
+direction in its own words closes "In which direction will the system
+proceed to reach equilibrium?" After a quotient the key prints, the
+`judgment-with-number` row; where the quotient is no number ("undefined"),
+the choice first, then a `selfcheck` for the quotient.
 
 ### `judgment-with-number`
 

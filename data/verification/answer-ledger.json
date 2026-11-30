@@ -472,14 +472,6 @@
     "result": "agrees"
    }
   },
-  "00ea1b6166f68d4e": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp30549440 (Example 6.5), energy: 2.180e-18*4*(1/9-1/25) = 6.20089e-19 -> 6.201e-19; source 6.198e-19 (k = 2.179); correction with Source note",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "00ecceab9a68123a": {
    "verdict": "ok",
    "note": "sin(2x)=sin(x+x)=sinx cosx+cosx sinx=2 sinx cosx by the sum formula for sine; confirmed by numeric sampling of x -- functions are the Same, matching the CNXML-printed solution."
@@ -3045,14 +3037,6 @@
     "result": "agrees"
    }
   },
-  "05501fbaf6aafe25": {
-   "verdict": "ok",
-   "note": "KC 3 6.3 § Example: Maximum Number of Electrons, m68733",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "0550cf73175b9e34": {
    "verdict": "ok",
    "note": "cloze bladder; fs-id2309996 last sentence",
@@ -4982,6 +4966,14 @@
    "note": "key-term recall: aerial filaments; printed in § Alternative Patterns of Cell Division: \"Within these aerial filaments , elongated cells divide simultaneously.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "092025d12e736e93": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp30549440 (Example 6.5), wavelength: hc/6.20089e-19 = 3.20353e-7 -> 3.204e-7 (h 6.626e-34, c 2.998e8 as printed in the example); source 3.205e-7 (k = 2.179), within last-digit:1; correction with Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -12548,6 +12540,10 @@
     "result": "agrees"
    }
   },
+  "17114bf006f87274": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm139949520 part (e): l and m_l sets carried whole, framed in the question's words | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed."
+  },
   "17188b4457473354": {
    "verdict": "ok",
    "note": "MC fs-id1359443: 'traits determined by inherited genes.' answer='genes.' matches keyed solution B, section text supports it (genes code for traits), no other option is also true. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -15678,6 +15674,14 @@
   "1c9cb693127d8867": {
    "verdict": "ok",
    "note": "KC 1 3.3 § Glycocalyces and S-Layers, m58792"
+  },
+  "1c9e55b87a512ebb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm139949520 part (b), type (y) p in n = 2: 3 | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "1ca33b577f37d528": {
    "verdict": "ok",
@@ -18954,6 +18958,14 @@
    "verdict": "ok",
    "note": "Body VC selfcheck (fig-ch33_03_04 / exercise fs-idp77964000, pyrogen): model answer is the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "230578fac9740ac7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp90797744 (printed 27): k*9*(1-1/4) = 1.4715e-17 exactly, a tie; Appendix B rule (5 after odd digit rounds up) -> 1.472e-17 (decision 3); source 1.471e-17 (k = 2.179), within last-digit:1; correction with Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "230b0deee55df976": {
    "verdict": "ok",
    "note": "KC 3 16.7 § body Cancer and Translational/Post-translational Control (fs-id1988417), m66509 — parent re-read against the module | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -21842,14 +21854,6 @@
   "28954cc251b32c72": {
    "verdict": "ok",
    "note": "Body cloze, m46687 fs-id1469316: 'the steroid hormone calcitriol (also known as 1,25-dihydroxyvitamin D), which is the active form of vitamin D3, in the kidneys' (parenthetical dropped, accepted).",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "289a9b41c6c411ff": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp21050416 (printed 19): k(1/4-1/25) = 4.5780e-19 J / 1.602e-19 = 2.85768 -> 2.858 eV; source 2.856 eV (k = 2.179); correction with Source note | re-solved blind November 24, 2026 (fix pass after the deep audit; changed): the solver’s answer agrees with the key.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -30184,6 +30188,14 @@
     "result": "agrees"
    }
   },
+  "38eed332d8e76afe": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm139949520 part (b), type (z) d in n = 2: 0 (l ≤ n − 1 = 1) | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "38f73147a5c94946": {
    "verdict": "ok",
    "note": "source exercise fs-id1338802 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -37596,6 +37608,14 @@
     "result": "agrees"
    }
   },
+  "4701d252f98603b8": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was 83eb219044d63b08] Check Your Learning of example fs-idp247735616 (Example 6.4): E6 = -k/36 with k = 2.180e-18 J (decision 3) = -6.0556e-20 -> -6.056e-20; source prints -6.053e-20 (k = 2.179); correction with item Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4702691c7292af64": {
    "verdict": "ok",
    "note": "a1=3, a_n=-3*a_(n-1) for n=2..5, computed by loop: 3,-9,27,-81,243 (source Algebraic #27, printed solution matches). | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -40489,6 +40509,14 @@
   "4cc6cd210b170952": {
    "verdict": "ok",
    "note": "Interactive Link fs-id1910573 graded per run facts Part C; fixed by Aging box fs-id1372881; model answer = solution fs-id1412545 verbatim"
+  },
+  "4cc860e44f1b4ccb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp21050416 (printed 19): k(1/4-1/25) = 4.5780e-19 J / 1.602e-19 = 2.85768 -> 2.858 eV; source 2.856 eV (k = 2.179); correction with Source note | re-solved blind November 24, 2026 (fix pass after the deep audit; changed): the solver’s answer agrees with the key. | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4cc8d494b5372496": {
    "verdict": "ok",
@@ -46872,14 +46900,6 @@
     "result": "agrees"
    }
   },
-  "59247a1c12fa48b8": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm139949520 part (b), type (z) d in n = 2: 0 (l ≤ n − 1 = 1)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "592a16995a2b218f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -50703,14 +50723,6 @@
     "result": "agrees"
    }
   },
-  "6044b9a57e539d97": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm7154736 (printed 25): r = 64 a0 = 64*5.292e-11 m = 33.8688 A -> 33.87 (a0 four figures, n exact; decision 4); source 33.9 A (three figures); Source note; stem orbital corrected to orbit (rulings-2 F7)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "604b992658f9746a": {
    "verdict": "ok"
   },
@@ -51350,6 +51362,14 @@
   "6190716052ff8a96": {
    "verdict": "ok",
    "note": "body cloze fs-id1243032",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "61939e8be17879b6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm7154736 (printed 25): r = 64 a0 = 64*5.292e-11 m = 33.8688 A -> 33.87 (a0 four figures, n exact; decision 4); source 33.9 A (three figures); Source note; stem orbital corrected to orbit (rulings-2 F7) | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53051,6 +53071,10 @@
     "result": "agrees"
    }
   },
+  "65c2ab38d1460530": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12625232 part (a); model answer = source solution segment (a) | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed."
+  },
   "65c68f1e2f2140de": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -53157,14 +53181,6 @@
   "66198cfa82ead534": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "66224c2d6393a4f2": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm161581600: 2l + 1 = 5 (source 'The five degenerate 3d orbitals') | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -59911,14 +59927,6 @@
   "737a49d2048ac226": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "738c75137e7ae57a": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp30549440 (Example 6.5), wavelength: hc/6.20089e-19 = 3.20353e-7 -> 3.204e-7 (h 6.626e-34, c 2.998e8 as printed in the example); source 3.205e-7 (k = 2.179), within last-digit:1; correction with Source note",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -67067,14 +67075,6 @@
     "result": "agrees"
    }
   },
-  "8108032305e4ec7c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm139949520 part (b), type (y) p in n = 2: 3",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "810fb617ab42853b": {
    "verdict": "ok"
   },
@@ -67220,6 +67220,14 @@
   "81677fc0c65a493e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "816a213b5bcdb910": {
+   "verdict": "ok",
+   "note": "select-the-term from body sentence fs-idm379766304 \"...so the forward reaction proceeds at a finite rate while the reverse reaction rate is zero.\"; options the two directions that sentence names | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -79552,14 +79560,6 @@
     "result": "agrees"
    }
   },
-  "997e70319051c1df": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm139949520 part (b), type (x) s in n = 2: 1",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "9984c7c29c84f348": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -80630,14 +80630,6 @@
   "9be156ecff1936a1": {
    "verdict": "ok",
    "note": "KC 5 29.2 § Class Chondrichthyes: Cartilaginous Fishes, m66589 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "9be45cf9b1d1a5a0": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp44268800 (printed 23): -k/64 = -3.40625e-20 -> -3.406e-20; source -3.405e-20 (k = 2.179); correction with Source note",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -86176,14 +86168,6 @@
     "result": "agrees"
    }
   },
-  "a673491e67584488": {
-   "verdict": "ok",
-   "note": "select-the-term from body sentence fs-idm379766304 \"...so the forward reaction proceeds at a finite rate while the reverse reaction rate is zero.\"; options the two directions that sentence names",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "a67611f952f594e6": {
    "verdict": "ok",
    "note": "body cloze fs-id2643758 lymphoid bullet, last sentence; accept thymus gland (checker fix)",
@@ -86717,14 +86701,6 @@
   "a77326c995c38fed": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "a777bd4bbf41b3d0": {
-   "verdict": "ok",
-   "note": "[hash rebuilt after a parent edit; was 83eb219044d63b08] Check Your Learning of example fs-idp247735616 (Example 6.4): E6 = -k/36 with k = 2.180e-18 J (decision 3) = -6.0556e-20 -> -6.056e-20; source prints -6.053e-20 (k = 2.179); correction with item Source note",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -93160,6 +93136,15 @@
    "verdict": "ok",
    "note": "Critical Thinking eip-568; source solution says 'Possible answers include' three items for a 'describe two ways' prompt — all three kept verbatim-near as the model answer, consistent with the source's own 'possible answers' framing; checkpoints decompose it with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "b463c22fa54c4026": {
+   "verdict": "ok",
+   "note": "KC 4 10.6 § Example: Using the Bragg Equation, m68773 | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key stays 0.154, the value the source and the section page print; the errata log rules the three figures kept as printed (Section 10.6, Bragg example, \"Not an erratum\"). 0.1541 is graded form, so the learner is told to round, not marked wrong."
+   }
+  },
   "b463f23a865bf520": {
    "verdict": "ok",
    "note": "source exercise fs-idm32929264 part (a) drawing self-check, image phsphorus2_img (source's ion drawing not chlorate; D6a, Source note after block)"
@@ -97200,6 +97185,14 @@
     "result": "agrees"
    }
   },
+  "bc2ad3d147248e20": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm139949520 part (b), type (x) s in n = 2: 1 | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bc2ecf63b199394f": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661442116 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -99177,10 +99170,6 @@
   "c0022972d8d2b178": {
    "verdict": "ok",
    "note": "m66651 fs-idm32162688 CTQ, model answer reuses source solution fs-idm85451968 verbatim; 3 checkpoints each a clause of it. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "c00aeb887e4b759d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp12625232 part (a); model answer = source solution segment (a)"
   },
   "c00e048a93ea91ca": {
    "verdict": "ok",
@@ -111290,14 +111279,6 @@
     "result": "agrees"
    }
   },
-  "d7d56471c99cf212": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp90797744 (printed 27): k*9*(1-1/4) = 1.4715e-17 exactly, a tie; Appendix B rule (5 after odd digit rounds up) -> 1.472e-17 (decision 3); source 1.471e-17 (k = 2.179), within last-digit:1; correction with Source note",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "d7db3bb4ac8673cc": {
    "verdict": "ok",
    "solved": {
@@ -114179,10 +114160,6 @@
     "result": "agrees"
    }
   },
-  "ddeec37e5ec77bd3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm139949520 part (e): l and m_l sets carried whole, framed in the question's words"
-  },
   "ddf4549bdb84c0a2": {
    "verdict": "ok",
    "note": "m66438 CT solution fs-id1770003 (electrons in dehydration/hydrolysis) verbatim; two CHECKS clauses split one solution sentence into two restatements, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -115793,6 +115770,14 @@
     "result": "agrees"
    }
   },
+  "e0e35775a0088553": {
+   "verdict": "ok",
+   "note": "selenium exercise: model answer rewritten Nov 15 2026 to the sample-answer form; parent re-read: Se is [Ar]3d10 4s2 4p4, so six electrons have n = 4 (two 4s with l = 0, m_l = 0 and opposite spins; four 4p with l = 1, m_l −1..+1), no two sets alike; the source's six rows unchanged | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
   "e0ebb0dcf1e1b692": {
    "verdict": "ok",
    "note": "Practice selfcheck, unkeyed Short Answer fs-id1167663652655 — model answer assembled from the neutralizing-antibody definition sentence and the plaque-reduction-assay/titer sentences, which sit in different paragraphs; rewritten per checker finding so antibody-virus complex formation (removed by phagocytosis) and receptor-blocking read as the module's two parallel outcomes of virion coating, not one causing the other. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -116973,14 +116958,6 @@
   "e34c019cd210a953": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: optimum growth temperature (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "e3522918430f4d95": {
-   "verdict": "ok",
-   "note": "selenium exercise: model answer rewritten Nov 15 2026 to the sample-answer form; parent re-read: Se is [Ar]3d10 4s2 4p4, so six electrons have n = 4 (two 4s with l = 0, m_l = 0 and opposite spins; four 4p with l = 1, m_l −1..+1), no two sets alike; the source's six rows unchanged",
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
@@ -121011,15 +120988,6 @@
     "result": "agrees"
    }
   },
-  "eba4bb7ce125a7d8": {
-   "verdict": "ok",
-   "note": "KC 4 10.6 § Example: Using the Bragg Equation, m68773",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "The key stays 0.154, the value the source and the section page print; the errata log rules the three figures kept as printed (Section 10.6, Bragg example, \"Not an erratum\"). 0.1541 is graded form, so the learner is told to round, not marked wrong."
-   }
-  },
   "eba63cfc3a6cce17": {
    "verdict": "ok",
    "note": "sortbins, converted from unkeyed Short Answer fs-id1172100984608 ('What are some differences in chromosomal structures between prokaryotes and eukaryotes?') under the life-sciences 'comparison/compare-and-contrast pair fixes a category assignment' rule. Bins: Eukaryotic cells / Prokaryotic cells. All 8 items are the module's own distinguishing phrases (§ Organization of Eukaryotic Chromosome: linear, multiple chromosomes, diploid/two copies, nucleus; § Organization of Prokaryotic Chromosomes: circular, single chromosome, haploid/one copy, nucleoid). Interleaved, no bin-label word ('eukaryotic'/'prokaryotic') on any item; renamed bins from 'chromosomes' to 'cells' after the lint flagged the word collision with item text. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -122204,6 +122172,14 @@
   "edd1bd02aacd5b09": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "edd2d296353d8309": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp30549440 (Example 6.5), energy: 2.180e-18*4*(1/9-1/25) = 6.20089e-19 -> 6.201e-19; source 6.198e-19 (k = 2.179); correction with Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123905,6 +123881,14 @@
   "f1373f696ecf0649": {
    "verdict": "ok",
    "note": "body cloze from § Discovery and Characterization of DNA: \"These are adenine, guanine, cytosine, thymine (in DNA), and uracil (in RNA).\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f13886d63735012a": {
+   "verdict": "ok",
+   "note": "KC 3 6.3 § Example: Maximum Number of Electrons, m68733 | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -125962,6 +125946,14 @@
   "f4f9b2eb9ef52f5c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f4fb20f85e5578b7": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm161581600: 2l + 1 = 5 (source 'The five degenerate 3d orbitals') | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged) | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -131854,6 +131846,14 @@
    "note": "glossary recall: glucagon (fs-idp826528) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "fffedfac31e42722": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp44268800 (printed 23): -k/64 = -3.40625e-20 -> -3.406e-20; source -3.405e-20 (k = 2.179); correction with Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   }

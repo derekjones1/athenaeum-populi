@@ -145,11 +145,11 @@ The values $n_\text{f}$ and $n_\text{i}$ are the final and initial energy states
 
 The principal quantum number is one of three quantum numbers used to characterize an orbital. An **atomic orbital** is a general region in an atom within which an electron is most probable to reside. The quantum mechanical model specifies the probability of finding an electron in the three-dimensional space around the nucleus and is based on solutions of the Schrödinger equation. In addition, the principal quantum number defines the energy of an electron in a hydrogen or hydrogen-like atom or an ion (an atom or an ion with only one electron) and the general region in which discrete energy levels of electrons in a multi-electron atoms and ions are located.
 
-Another quantum number is $l$, the **secondary (angular momentum) quantum number**. It is an integer that may take the values, $l = 0, 1, 2, \ldots, n - 1$. This means that an orbital with $n = 1$ can have only one value of $l$, $l = 0$, whereas $n = 2$ permits $l = 0$ and $l = 1$, and so on. Whereas the principal quantum number, $n$, defines the general size and energy of the orbital, the secondary quantum number $l$ specifies the shape of the orbital. Orbitals with the same values of $n$ and $l$ define a **subshell**.
+Another quantum number is $l$, the **secondary (angular momentum) quantum number**. It is an integer that may take the values, $l = 0, 1, 2, \ldots, n - 1$. This means that an orbital with $n$ = 1 can have only one value of $l$, $l$ = 0, whereas $n$ = 2 permits $l$ = 0 and $l$ = 1, and so on. Whereas the principal quantum number, $n$, defines the general size and energy of the orbital, the secondary quantum number $l$ specifies the shape of the orbital. Orbitals with the same values of $n$ and $l$ define a **subshell**.
 
 *Source note:* the source defines a subshell here as the orbitals with the same value of $l$; the orbitals of a subshell share both $n$ and $l$, as the source’s own Key term and Summary define it.
 
-Orbitals with $l = 0$ are called **s orbitals** and they make up the s subshells. The value $l = 1$ corresponds to the p orbitals. For a given $n$, **p orbitals** constitute a p subshell (e.g., 3p if $n = 3$). The orbitals with $l = 2$ are called the **d orbitals**, followed by the f-, g-, and h-orbitals for $l = 3, 4, \text{ and } 5$.
+Orbitals with $l$ = 0 are called **s orbitals** and they make up the s subshells. The value $l$ = 1 corresponds to the p orbitals. For a given $n$, **p orbitals** constitute a p subshell (e.g., 3p if $n$ = 3). The orbitals with $l$ = 2 are called the **d orbitals**, followed by the f-, g-, and h-orbitals for $l = 3, 4, \text{ and } 5$.
 
 There are certain distances from the nucleus at which the probability density of finding an electron located at a particular orbital is zero. In other words, the value of the wavefunction $\psi$ is zero at this distance for this orbital. Such a value of radius $r$ is called a radial node. The number of radial nodes in an orbital is $n - l - 1$.
 
@@ -159,7 +159,7 @@ The graphs show the probability ($y$ axis) of finding an electron for the 1s, 2s
 
 *Source note:* the graphs’ vertical axes are labeled probability density, but the curves drawn, zero at the nucleus, are the radial probability: the probability density multiplied by $4\pi r^2$. The probability density of the 1s orbital rises all the way to the nucleus ([Orbitron, University of Sheffield: the 1s orbital](https://winter.group.shef.ac.uk/orbitron/atomic_orbitals/1s/index.html) and [its radial distribution function](https://winter.group.shef.ac.uk/orbitron/atomic_orbitals/1s/1s_radial_distribution.html)).
 
-Consider the examples in the figure above. The orbitals depicted are of the s type, thus $l = 0$ for all of them. It can be seen from the graphs that there are $1 - 0 - 1 = 0$ places where the density is zero (nodes) for 1s ($n = 1$), $2 - 0 - 1 = 1$ node for 2s, and $3 - 0 - 1 = 2$ nodes for the 3s orbitals.
+Consider the examples in the figure above. The orbitals depicted are of the s type, thus $l$ = 0 for all of them. It can be seen from the graphs that there are $1 - 0 - 1 = 0$ places where the density is zero (nodes) for 1s ($n$ = 1), $2 - 0 - 1 = 1$ node for 2s, and $3 - 0 - 1 = 2$ nodes for the 3s orbitals.
 
 The s subshell electron density distribution is spherical and the p subshell has a dumbbell shape. The d and **f orbitals** are more complex. These shapes represent the three-dimensional regions within which the electron is likely to be found.
 
@@ -169,13 +169,13 @@ Shapes of s, p, d, and f orbitals.
 
 *Source note:* the label $f_{y(x^2-z^2)}$ belongs to the cubic set of f orbitals; the general set, which the figure’s other six f labels come from, has $f_{z(x^2-y^2)}$ in its place ([Orbitron, University of Sheffield](https://winter.group.shef.ac.uk/orbitron/atomic_orbitals/4f/index.html)). As printed, the seven f labels name only six independent orbitals.
 
-The **magnetic quantum number**, $m_l$, specifies the relative spatial orientation of a particular orbital. Generally speaking, $m_l$ can be equal to $-l, -(l - 1), \ldots, 0, \ldots, (l - 1), l$. The total number of possible orbitals with the same value of $l$ (that is, in the same subshell) is $2l + 1$. Thus, there is one s-orbital in an s subshell ($l = 0$), there are three p-orbitals in a p subshell ($l = 1$), five d-orbitals in a d subshell ($l = 2$), seven f-orbitals in an f subshell ($l = 3$), and so forth. The principal quantum number defines the general value of the electronic energy. The angular momentum quantum number determines the shape of the orbital. And the magnetic quantum number specifies orientation of the orbital in space, as can be seen in the figure above.
+The **magnetic quantum number**, $m_l$, specifies the relative spatial orientation of a particular orbital. Generally speaking, $m_l$ can be equal to $-l, -(l - 1), \ldots, 0, \ldots, (l - 1), l$. The total number of possible orbitals with the same value of $l$ (that is, in the same subshell) is $2l + 1$. Thus, there is one s-orbital in an s subshell ($l$ = 0), there are three p-orbitals in a p subshell ($l$ = 1), five d-orbitals in a d subshell ($l$ = 2), seven f-orbitals in an f subshell ($l$ = 3), and so forth. The principal quantum number defines the general value of the electronic energy. The angular momentum quantum number determines the shape of the orbital. And the magnetic quantum number specifies orientation of the orbital in space, as can be seen in the figure above.
 
 {{< mediafigure src="chemistry/CNX_Chem_06_03_subshells" kind="diagram" alt="An energy diagram with an upward arrow labeled E at the left. Short horizontal lines, one per orbital, are grouped and labeled by subshell, rising from left to right: one line for 1s at the bottom; one line for 2s well above it; three lines for 2p a little higher; one line for 3s well above those; three lines for 3p a little higher; five lines for 3d near the top; one line for 4s, a little lower than the 3d lines; and three lines for 4p, the highest of all." longdesc="The vertical arrow labeled E rises along the left edge. Moving right, each group of lines sits at its own height: 1s, a single line at the very bottom; 2s, a single line about halfway up; 2p, three lines in a row slightly above 2s; 3s, a single line much higher; 3p, three lines slightly above 3s; 3d, five lines near the top of the diagram; 4s, a single line to the right of 3d and slightly below the 3d lines; and 4p, three lines at the far right, slightly above the 3d lines, the highest in the diagram." >}}
 The chart shows the energies of electron orbitals in a multi-electron atom.
 {{< /mediafigure >}}
 
-The figure above illustrates the energy levels for various orbitals. The number before the orbital name (such as 2s, 3p, and so forth) stands for the principal quantum number, $n$. The letter in the orbital name defines the subshell with a specific angular momentum quantum number $l = 0$ for s orbitals, 1 for p orbitals, 2 for d orbitals. Finally, there are more than one possible orbitals for $l \geq 1$, each corresponding to a specific value of $m_l$. In the case of a hydrogen atom or a one-electron ion (such as He⁺, Li²⁺, and so on), energies of all the orbitals with the same $n$ are the same. This is called a degeneracy, and the energy levels for the same principal quantum number, $n$, are called **degenerate orbitals**. However, in atoms with more than one electron, this degeneracy is eliminated by the electron–electron interactions, and orbitals that belong to different subshells have different energies, as shown in the figure above. Orbitals within the same subshell are still degenerate and have the same energy.
+The figure above illustrates the energy levels for various orbitals. The number before the orbital name (such as 2s, 3p, and so forth) stands for the principal quantum number, $n$. The letter in the orbital name defines the subshell with a specific angular momentum quantum number $l$ = 0 for s orbitals, 1 for p orbitals, 2 for d orbitals. Finally, there are more than one possible orbitals for $l$ ≥ 1, each corresponding to a specific value of $m_l$. In the case of a hydrogen atom or a one-electron ion (such as He⁺, Li²⁺, and so on), energies of all the orbitals with the same $n$ are the same. This is called a degeneracy, and the energy levels for the same principal quantum number, $n$, are called **degenerate orbitals**. However, in atoms with more than one electron, this degeneracy is eliminated by the electron–electron interactions, and orbitals that belong to different subshells have different energies, as shown in the figure above. Orbitals within the same subshell are still degenerate and have the same energy.
 
 While the three quantum numbers discussed in the previous paragraphs work well for describing electron orbitals, some experiments showed that they were not sufficient to explain all observed results. When hydrogen-line spectra are examined at extremely high resolution, some lines are actually not single peaks but, rather, pairs of closely spaced lines. This is the so-called fine structure of the spectrum, and it implies that there are additional small differences in energies of electrons even when they are located in the same orbital. These observations led Samuel Goudsmit and George Uhlenbeck to propose that electrons have a fourth quantum number. They called this the **spin quantum number**, or $\boldsymbol{m_s}$.
 
@@ -208,9 +208,9 @@ The properties and meaning of the quantum numbers of electrons in atoms are brie
 | magnetic quantum number | $m_l$ | $-l \leq m_l \leq l$ | orientation of the orbital |
 | spin quantum number | $m_s$ | $+\frac{1}{2}, -\frac{1}{2}$ | direction of the intrinsic quantum “spinning” of the electron |
 
-**Example.** *Working with Shells and Subshells.* Indicate the number of subshells, the number of orbitals in each subshell, and the values of $l$ and $m_l$ for the orbitals in the $n = 4$ shell of an atom.
+**Example.** *Working with Shells and Subshells.* Indicate the number of subshells, the number of orbitals in each subshell, and the values of $l$ and $m_l$ for the orbitals in the $n$ = 4 shell of an atom.
 
-**Solution.** For $n = 4$, $l$ can have values of 0, 1, 2, and 3. Thus, s, p, d, and f subshells are found in the $n = 4$ shell of an atom. For $l = 0$ (the s subshell), $m_l$ can only be 0. Thus, there is only one 4s orbital. For $l = 1$ (p-type orbitals), $m$ can have values of −1, 0, +1, so we find three 4p orbitals. For $l = 2$ (d-type orbitals), $m_l$ can have values of −2, −1, 0, +1, +2, so we have five 4d orbitals. When $l = 3$ (f-type orbitals), $m_l$ can have values of −3, −2, −1, 0, +1, +2, +3, and we can have seven 4f orbitals. Thus, we find a total of 16 orbitals in the $n = 4$ shell of an atom.
+**Solution.** For $n$ = 4, $l$ can have values of 0, 1, 2, and 3. Thus, s, p, d, and f subshells are found in the $n$ = 4 shell of an atom. For $l$ = 0 (the s subshell), $m_l$ can only be 0. Thus, there is only one 4s orbital. For $l$ = 1 (p-type orbitals), $m$ can have values of −1, 0, +1, so we find three 4p orbitals. For $l$ = 2 (d-type orbitals), $m_l$ can have values of −2, −1, 0, +1, +2, so we have five 4d orbitals. When $l$ = 3 (f-type orbitals), $m_l$ can have values of −3, −2, −1, 0, +1, +2, +3, and we can have seven 4f orbitals. Thus, we find a total of 16 orbitals in the $n$ = 4 shell of an atom.
 
 {{< textin
   question="Identify the subshell in which electrons with the following quantum numbers are found: n = 3, l = 1. Enter the subshell."
@@ -230,11 +230,11 @@ The properties and meaning of the quantum numbers of electrons in atoms are brie
   hint="Recall which letter names the orbitals of each value of l, and write the shell number before it."
 >}}
 
-**Example.** *Maximum Number of Electrons.* Calculate the maximum number of electrons that can occupy a shell with (a) $n = 2$, (b) $n = 5$, and (c) $n$ as a variable. Note you are only looking at the orbitals with the specified $n$ value, not those at lower energies.
+**Example.** *Maximum Number of Electrons.* Calculate the maximum number of electrons that can occupy a shell with (a) $n$ = 2, (b) $n$ = 5, and (c) $n$ as a variable. Note you are only looking at the orbitals with the specified $n$ value, not those at lower energies.
 
-**Solution.** (a) When $n = 2$, there are four orbitals (a single 2s orbital, and three orbitals labeled 2p). These four orbitals can contain eight electrons.
+**Solution.** (a) When $n$ = 2, there are four orbitals (a single 2s orbital, and three orbitals labeled 2p). These four orbitals can contain eight electrons.
 
-(b) When $n = 5$, there are five subshells of orbitals that we need to sum:
+(b) When $n$ = 5, there are five subshells of orbitals that we need to sum:
 
 $$\begin{aligned} &\phantom{+}1\ \text{orbital labeled 5s} \\ &\phantom{+}3\ \text{orbitals labeled 5p} \\ &\phantom{+}5\ \text{orbitals labeled 5d} \\ &\phantom{+}7\ \text{orbitals labeled 5f} \\ &\underline{+9\ \text{orbitals labeled 5g}} \\ &\phantom{+}25\ \text{orbitals total} \end{aligned}$$
 
@@ -273,7 +273,7 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 | 5d | 5 | 2 | 5 | 2 |
 
 {{< fillin
-  question="How many orbitals have $l = 2$ and $n = 3$?"
+  question="How many orbitals have $l$ = 2 and $n$ = 3?"
   answer="5"
   answerForm="whole-number"
   answerDisplay="$5$"
@@ -289,17 +289,17 @@ Again, each orbital holds two electrons, so 50 electrons can fit in this shell.
 
 - **secondary (angular momentum) quantum number ($l$)** — quantum number distinguishing the different shapes of orbitals; it is also a measure of the orbital angular momentum.
 - **atomic orbital** — mathematical function that describes the behavior of an electron in an atom (also called the wavefunction).
-- **d orbital** — region of space with high electron density that is either four lobed or contains a dumbbell and torus shape; describes orbitals with $l = 2$.
+- **d orbital** — region of space with high electron density that is either four lobed or contains a dumbbell and torus shape; describes orbitals with $l$ = 2.
 - **degenerate orbitals** — orbitals that have the same energy.
 - **electron density** — a measure of the probability of locating an electron in a particular region of space, it is equal to the squared absolute value of the wave function $\psi$.
-- **f orbital** — multilobed region of space with high electron density, describes orbitals with $l = 3$.
+- **f orbital** — multilobed region of space with high electron density, describes orbitals with $l$ = 3.
 - **Heisenberg uncertainty principle** — rule stating that it is impossible to exactly determine both certain conjugate dynamical properties such as the momentum and the position of a particle at the same time. The uncertainty principle is a consequence of quantum particles exhibiting wave–particle duality.
 - **magnetic quantum number ($m_l$)** — quantum number signifying the orientation of an atomic orbital around the nucleus.
-- **p orbital** — dumbbell-shaped region of space with high electron density, describes orbitals with $l = 1$.
+- **p orbital** — dumbbell-shaped region of space with high electron density, describes orbitals with $l$ = 1.
 - **Pauli exclusion principle** — specifies that no two electrons in an atom can have the same value for all four quantum numbers.
 - **principal quantum number ($n$)** — quantum number specifying the shell an electron occupies in an atom.
 - **quantum mechanics** — field of study that includes quantization of energy, wave–particle duality, and the Heisenberg uncertainty principle to describe matter.
-- **s orbital** — spherical region of space with high electron density, describes orbitals with $l = 0$.
+- **s orbital** — spherical region of space with high electron density, describes orbitals with $l$ = 0.
 - **shell** — atomic orbitals with the same principal quantum number, $n$.
 - **spin quantum number ($m_s$)** — number specifying the electron spin direction, either $+\frac{1}{2}$ or $-\frac{1}{2}$.
 - **subshell** — atomic orbitals with the same values of $n$ and $l$.
@@ -429,21 +429,21 @@ mₛ determines the spin of an electron
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n = 2$? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (x) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (x) shown in the figure above."
   answer="1"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n = 2$? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (y) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (y) shown in the figure above."
   answer="3"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
 >}}
 
 {{< fillin
-  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n = 2$? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (z) shown in the figure above."
+  question="Consider the orbitals shown here in outline. How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)? Enter the number of orbitals of type (z) shown in the figure above."
   answer="0"
   answerForm="whole-number"
   hint="Identify the kind of orbital each outline shows, then use the values of $l$ a shell allows and the number of orbitals in a subshell."
@@ -492,7 +492,7 @@ mₛ determines the spin of an electron
 >}}
 
 {{< selfcheck question="Consider the orbitals shown here in outline. What are the possible $l$ and $m_l$ values for an orbital of type (x)? Of type (y)? Of type (z)? Answer for the orbitals shown in the figure above." hint="Identify the kind of orbital each outline shows, then use the rule for the values the magnetic quantum number may take." >}}
-For an orbital of type (x): $l = 0$, $m_l = 0$. For an orbital of type (y): $l = 1$, $m_l = -1, 0, \text{ or } +1$. For an orbital of type (z): $l = 2$, $m_l = -2, -1, 0, +1, +2$.
+For an orbital of type (x): $l$ = 0, $m_l$ = 0. For an orbital of type (y): $l$ = 1, $m_l = -1, 0, \text{ or } +1$. For an orbital of type (z): $l$ = 2, $m_l = -2, -1, 0, +1, +2$.
 ===CHECKS===
 for an orbital of type (x): l = 0, mₗ = 0
 for an orbital of type (y): l = 1, mₗ = −1, 0, or +1
@@ -508,8 +508,8 @@ for an orbital of type (z): l = 2, mₗ = −2, −1, 0, +1, +2
   hint="Use the number of orbitals in a shell, as in the example on the maximum number of electrons, and the Pauli exclusion principle."
 >}}
 
-{{< selfcheck question="Write a set of quantum numbers for each of the electrons with an $n$ of 4 in a Se atom." hint="Use selenium’s position in the periodic table to find how many of its electrons have $n = 4$ and in which subshells, then give each electron its own set under the Pauli exclusion principle: any arrangement with no two sets alike is right." >}}
-A correct answer gives six sets of quantum numbers, one for each of the electrons with an $n$ of 4 in a Se atom, and no two sets are alike: every set has $n = 4$; two sets have $l = 0$ and $m_l = 0$, one with each spin; and four sets have $l = 1$ and an $m_l$ of −1, 0, or +1. Sample answer:
+{{< selfcheck question="Write a set of quantum numbers for each of the electrons with an $n$ of 4 in a Se atom." hint="Use selenium’s position in the periodic table to find how many of its electrons have $n$ = 4 and in which subshells, then give each electron its own set under the Pauli exclusion principle: any arrangement with no two sets alike is right." >}}
+A correct answer gives six sets of quantum numbers, one for each of the electrons with an $n$ of 4 in a Se atom, and no two sets are alike: every set has $n$ = 4; two sets have $l$ = 0 and $m_l$ = 0, one with each spin; and four sets have $l$ = 1 and an $m_l$ of −1, 0, or +1. Sample answer:
 
 | $n$ | $l$ | $m_l$ | $s$ |
 |---|---|---|---|

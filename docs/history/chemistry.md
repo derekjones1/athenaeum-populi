@@ -9811,6 +9811,105 @@ Equilibrium Calculations, which finish the chapter (the landing's and the
 cover's "being written" sentences go); prep is done. Then chapter 14. Block 5
 (chapters 12–15) after chapter 15.
 
+## The open items of 12.7–13.2: a symbol given a number, and the `direction` row (November 29, 2026)
+
+Derek, on the run's "For Derek" list: "Let's apply your recommended fixes."
+Items 1 and 2 are built here; items 3 and 5 were recommendations to leave
+things as they are, and stand; item 4 (the typing guide's subscript line)
+was not in his message and stays open for the next run that touches the
+field.
+
+### A symbol given a number is the symbol in math and the number in prose
+
+The playbook's two sentences disagreed (`$Z = 11$` all math; a measured
+value with the symbol in math and the value in prose). One rule now: **a
+symbol given a number in running text is the symbol in math and the
+relation, number, and unit in prose** — `$K_c$ = 17`, `$n$ = 3`,
+`$\Delta H$ < 0`, `$K_P$ = $4.50 \times 10^{-5}$` — and an expression with a
+symbol on each side stays all math (`$Q_c = K_c$`, `$n = 1, 2, 3$`,
+`$2l + 1 = 5$`). The parent's reading, beyond the recommendation's words:
+the rule covers a comparison with a number (<, >, ≈, ≤, ≥) as it covers an
+equals sign, since 13.2 already wrote `$K_c$ > 1` twenty times and eight
+spans elsewhere wrote `$\Delta H < 0$`.
+
+Measured on the book before the rule: 121 inline spans in 17 pages wrote
+the retired form, 90 of them chapter 6's quantum numbers (`$n = 3$`,
+`$l = 1$`), the rest in 2.3, 5.3, 7.3, 7.5, 10.2, 10.6, 11.4, 12.3, 12.5,
+13.1, Appendix B, and Knowledge Checks 2 and 3. All swept by the lint's own
+`fix` (`symbolGivenNumberSpans`, `tools/lint/chemistry-ch13.mjs`), a leading
+hyphen-minus becoming U+2212 and a power of ten keeping its own span.
+`symbol-given-number-in-math` is on for the book, silent after the sweep;
+it does not read display math, an `answer`, an `answerDisplay`, or an
+`accept`. 13.1's footer said "the time $t = 0$ set as math"; it now says
+"the symbol $t$ of the time $t$ = 0".
+
+Seventeen items were re-hashed (6.2 seven, 6.3 six, 7.5, 13.1, and the two
+Knowledge Checks one each; fourteen graded items and three self-checks). `ledger:carry plan` on the plain snapshot carried none, as it
+should: a stem changed. Run against a snapshot whose own strings had been
+passed through the same sweep, it carried all seventeen and left nothing to
+re-read — each item differs from its pre-edit self by the swept marks and
+by nothing else. The parent read every changed stem in a word diff.
+
+### The `direction` row
+
+A new shape row, approved with the recommendation: a "which direction"
+choice is a two-option `multiplechoice`, the key's word and its opposite,
+as one of three pairs in a fixed order — forward, reverse; left, right;
+toward the reactants, toward the products. 13.2's ten choices already stood
+so (three, six, and one), so no item changed. Two things the row adds that
+the recommendation did not spell out, both for 13.3, whose key prints
+"T increase = shift right, V = no effect": a third option is "no shift"
+and nothing else, in every part of an exercise one of whose parts is keyed
+so; and a stem that asks no direction in its own words closes "In which
+direction will the system proceed to reach equilibrium?", which is how
+13.2's nine such stems close.
+
+`direction-options` (same module) reads a multiple choice every option of
+which is a direction word and refuses a pair out of order, two pairs mixed,
+and another spelling ("to the left", "backward", "no change"); silent on
+the book. The shapes tool lists the row for a quotient with its direction
+(in place of `closed-set`) and for any answer that states a shift, so
+13.3's and 13.4's reading lists carry it. Both lints were broken once and
+their tests seen to fail.
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 33,595 | 33,723 | 33,599 → 33,727 |
+
+The budget rose by the row's own words under the standing approval (the
+row and its table line, 128); the Notation rule was rewritten in the words it had.
+No reader's budget moved: the author and the checker read the table line
+inside the room they had. Lessons: two became lints, one a shape row, one
+a rule sentence.
+
+### Close-out
+
+`npm test` green before the first edit and after the last; `verify:replay`
+(9,812 replayed, unchanged), `source:verify`, the build, and `check:build`
+green; the browser suite 201 passed. `verify:typed` was started on a route
+filter that matched more than chapter 6 and stopped after nine pages, the
+four swept graded pages of chapter 6 among them: 0 not graded correct. No
+floor moved (19,326 records).
+
+### For Derek
+
+1. **"no shift" as the third option's one spelling** is the parent's pick
+   ahead of 13.3, where the key prints "no effect". Recommended: keep it —
+   it answers "in which direction will the equilibrium shift?" in the
+   question's own verb; say so if you would rather the key's words.
+2. **The comparison signs follow the equals sign** (`$\Delta H$ < 0`).
+   Recommended: keep; the alternative leaves `$K_c$ > 1` and `$K_c$ = 17`
+   in two forms in one stem.
+3. **Still open from the last run**: the typing guide's "Subscripts are
+   plain numbers: k1, k-1" under a `KP`/`Kc` key. Recommended as before: a
+   guide line per kind of key, in the next run that touches the field.
+
+### Next
+
+Unchanged: Sections 13.3 and 13.4, which finish chapter 13.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under

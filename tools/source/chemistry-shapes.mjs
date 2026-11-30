@@ -102,7 +102,7 @@ export function shapeOf(answer, stem = '') {
     const pair = /^(?:forward|reverse)$/.test(directed.direction) ? 'forward, reverse' : 'left, right';
     return {
       shape: numeric ? 'number' : 'words',
-      rows: numeric ? ['number', 'closed-set', ...(/^0$/.test(directed.value) ? ['count'] : [])] : ['closed-set', 'explanation'],
+      rows: numeric ? ['number', 'direction', ...(/^0$/.test(directed.value) ? ['count'] : [])] : ['direction', 'explanation'],
       component: `${numeric ? `${/^0$/.test(directed.value) ? 'whole-number ' : ''}fillin for the quotient (${directed.value}), then` : 'multiplechoice for the direction FIRST, then a selfcheck for the quotient ("undefined"):'} a multiplechoice for the direction (${pair}), keyed ${directed.direction}`,
       ...(numeric ? { key: undefined } : { noNumber: true }),
     };
@@ -552,6 +552,8 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
   if (sourceRateLaws(answer).length) add('rate-law');
   if (sourceMassActions(answer).length) add('mass-action');
+  // A direction the answer states ("shift right", "shift toward the reactants", "a shift to the left"; 13.3): the `direction` row.
+  if (/\bshifts?\s+(?:to(?:ward)?\s+(?:the\s+)?)?(?:left|right|reactants|products)\b/i.test(answer)) add('direction');
   // An order the answer states ("second order in NO", "overall order = 3"): a count.
   if (answerOrders(answer).length) add('count');
   if (wordy) {

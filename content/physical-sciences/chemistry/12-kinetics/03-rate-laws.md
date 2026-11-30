@@ -26,7 +26,7 @@ $$\text{rate} = k[A]^m[B]^n$$
 
 in which [*A*] and [*B*] represent the molar concentrations of reactants, and $k$ is the **rate constant**, which is specific for a particular reaction at a particular temperature. The exponents $m$ and $n$ are the **reaction orders** and are typically positive integers, though they can be fractions, negative, or zero. The rate constant $k$ and the reaction orders $m$ and $n$ must be determined experimentally by observing how the rate of a reaction changes as the concentrations of the reactants are changed. The rate constant $k$ is independent of the reactant concentrations, but it does vary with temperature.
 
-The reaction orders in a rate law describe the mathematical dependence of the rate on reactant concentrations. Referring to the generic rate law above, the reaction is $m$ order with respect to *A* and $n$ order with respect to *B*. For example, if $m = 1$ and $n = 2$, the reaction is first order in *A* and second order in *B*. The **overall reaction order** is simply the sum of orders for each reactant. For the example rate law here, the reaction is third order overall ($1 + 2 = 3$). A few specific examples are shown below to further illustrate this concept.
+The reaction orders in a rate law describe the mathematical dependence of the rate on reactant concentrations. Referring to the generic rate law above, the reaction is $m$ order with respect to *A* and $n$ order with respect to *B*. For example, if $m$ = 1 and $n$ = 2, the reaction is first order in *A* and second order in *B*. The **overall reaction order** is simply the sum of orders for each reactant. For the example rate law here, the reaction is third order overall ($1 + 2 = 3$). A few specific examples are shown below to further illustrate this concept.
 
 The rate law:
 
@@ -52,7 +52,7 @@ is second order in NO₂ and zero order in CO at 100 °C. What is the rate law f
 
 $$\text{rate} = k[\ce{NO2}]^m[\ce{CO}]^n$$
 
-The reaction is second order in NO₂; thus $m = 2$. The reaction is zero order in CO; thus $n = 0$. The rate law is:
+The reaction is second order in NO₂; thus $m$ = 2. The reaction is zero order in CO; thus $n$ = 0. The rate law is:
 
 $$\text{rate} = k[\ce{NO2}]^2[\ce{CO}]^0 = k[\ce{NO2}]^2$$
 

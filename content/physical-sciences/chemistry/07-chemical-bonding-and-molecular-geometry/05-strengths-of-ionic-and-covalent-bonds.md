@@ -171,7 +171,7 @@ The lattice energy $\Delta H_\text{lattice}$ of an ionic crystal can be expresse
 
 $$\Delta H_\text{lattice} = \frac{C(Z^+)(Z^-)}{R_\text{o}}$$
 
-in which $C$ is a constant that depends on the type of crystal structure; $Z^+$ and $Z^-$ are the charges on the ions; and $R_\text{o}$ is the interionic distance (the sum of the radii of the positive and negative ions). Thus, the lattice energy of an ionic crystal increases rapidly as the charges of the ions increase and the sizes of the ions decrease. When all other parameters are kept constant, doubling the charge of both the cation and anion quadruples the lattice energy. For example, the lattice energy of LiF ($Z^+$ and $Z^- = 1$) is 1023 kJ/mol, whereas that of MgO ($Z^+$ and $Z^- = 2$) is 3900 kJ/mol ($R_\text{o}$ is nearly the same—about 200 pm for both compounds).
+in which $C$ is a constant that depends on the type of crystal structure; $Z^+$ and $Z^-$ are the charges on the ions; and $R_\text{o}$ is the interionic distance (the sum of the radii of the positive and negative ions). Thus, the lattice energy of an ionic crystal increases rapidly as the charges of the ions increase and the sizes of the ions decrease. When all other parameters are kept constant, doubling the charge of both the cation and anion quadruples the lattice energy. For example, the lattice energy of LiF ($Z^+$ and $Z^-$ = 1) is 1023 kJ/mol, whereas that of MgO ($Z^+$ and $Z^-$ = 2) is 3900 kJ/mol ($R_\text{o}$ is nearly the same—about 200 pm for both compounds).
 
 Different interatomic distances produce different lattice energies. For example, we can compare the lattice energy of MgF₂ (2957 kJ/mol) to that of MgI₂ (2327 kJ/mol) to observe the effect on lattice energy of the smaller ionic size of F⁻ as compared to I⁻.
 
@@ -311,7 +311,7 @@ a double bond between the fifth and sixth
 {{< /selfcheck >}}
 
 {{< selfcheck question="Use principles of atomic structure to answer the following: The radius of the Ca atom is 197 pm; the radius of the Ca²⁺ ion is 99 pm. Account for the difference. (This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service.)" hint="Compare the electron configuration of the calcium atom with that of its ion." >}}
-When two electrons are removed from the valence shell, the Ca radius loses the outermost energy level and reverts to the lower $n = 3$ level, which is much smaller in radius.
+When two electrons are removed from the valence shell, the Ca radius loses the outermost energy level and reverts to the lower $n$ = 3 level, which is much smaller in radius.
 ===CHECKS===
 two electrons are removed from the valence shell
 the Ca radius loses the outermost energy level

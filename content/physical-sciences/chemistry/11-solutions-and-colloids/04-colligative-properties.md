@@ -195,7 +195,7 @@ Recalling that the total pressure of a gaseous mixture is equal to the sum of pa
 
 $$P_\text{solution} = \sum_i P_i = \sum_i X_iP_i^*$$
 
-A nonvolatile substance is one whose vapor pressure is negligible ($P^* \approx 0$), and so the vapor pressure above a solution containing only nonvolatile solutes is due only to the solvent:
+A nonvolatile substance is one whose vapor pressure is negligible ($P^*$ ≈ 0), and so the vapor pressure above a solution containing only nonvolatile solutes is due only to the solvent:
 
 $$P_\text{solution} = X_\text{solvent}P_\text{solvent}^*$$
 
