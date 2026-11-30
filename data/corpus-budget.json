@@ -52,7 +52,7 @@
     "docs/subjects/anatomy-physiology.md": 6500,
     "docs/subjects/biology.md": 1300,
     "docs/subjects/chemistry-inherited.md": 2500,
-    "docs/subjects/chemistry.md": 33727,
+    "docs/subjects/chemistry.md": 33930,
     "docs/subjects/life-sciences.md": 12300,
     "docs/subjects/math.md": 15300,
     "docs/subjects/microbiology.md": 4600
@@ -70,7 +70,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 24354,
+      "words": 24385,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"

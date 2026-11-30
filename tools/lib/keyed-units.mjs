@@ -140,8 +140,26 @@ export function cePrinted(text) {
  * H–Cl bond energy) was read as "begin array ll ce delta circ hline", none of
  * which the source prints, and diverged at 28%.
  */
+// A term in one variable set as math — `$4x$`, `$-4x$`, `$x$`,
+// `$\frac{4}{3}x$` (13.4's changes in an ICE table) — read as the source
+// prints it: "4 x", "−4 x", "( 4 )/( 3 ) x", the sign kept as U+2212.
+// Only x, the variable of an ICE table: `$\frac{1}{2}m$` (9.4's kinetic
+// energy) and the like keep the reading they had.
+const VARIABLE_TERM = /^\s*([+−–-]?)\s*(?:\\[td]?frac\s*\{(\d+)\}\s*\{(\d+)\}|(\d+(?:\.\d+)?))?\s*(x)\s*$/;
+
 export function texAsText(text) {
-  return String(text ?? '').replace(/\$\$([\s\S]*?)\$\$|\$([^$]*)\$/g, (match, display, inline) => ` ${cePrinted(display ?? inline)
+  return String(text ?? '').replace(/\$\$([\s\S]*?)\$\$|\$([^$]*)\$/g, (match, display, inline) => {
+    const term = inline === undefined ? null : VARIABLE_TERM.exec(inline);
+    if (term) {
+      const [, sign, top, bottom, whole, variable] = term;
+      return ` ${/[−–-]/.test(sign) ? '−' : ''}${top ? `( ${top} )/( ${bottom} ) ` : whole ? `${whole} ` : ''}${variable} `;
+    }
+    return mathAsText(display ?? inline);
+  });
+}
+
+function mathAsText(tex) {
+  return ` ${cePrinted(tex)
     .replace(/\\(?:begin|end)\{[^}]*\}(?:\{[lcr|\s]*\})?/g, ' ')
     .replace(/\\\\(?:\[[^\]]*\])?/g, ' ')
     .replace(/\\(?:hline|quad|qquad|left|right|,|;|!|\s)/g, ' ')
@@ -151,7 +169,7 @@ export function texAsText(text) {
     .replace(/\\Delta/g, 'Δ')
     .replace(/\\(?:cdot|times)/g, '×')
     .replace(/\\[A-Za-z]+/g, ' ')
-    .replace(/[{}^_]/g, ' ')} `);
+    .replace(/[{}^_]/g, ' ')} `;
 }
 
 /**
@@ -813,6 +831,152 @@ export function quotientAndDirection(answer) {
   return match ? { value: match[1].trim(), direction: match[2].toLowerCase() } : null;
 }
 
+/**
+ * The coefficient of x in a change of an ICE table, as a number — the
+ * source's "−2 x", "+2 x", "( 4 )/( 3 ) x", "– ( 1 )/( 4 ) x", "x", the
+ * page's key `-2x`, `2x`, `\frac{4}{3}x`, `-\frac{1}{4}x` — or null for
+ * anything else.
+ */
+export function changeInX(text) {
+  const folded = String(text ?? '').replace(/\*/g, '').replace(/[−–]/g, '-').replace(/\\[td]?frac/g, '\\frac').replace(/\s+/g, '');
+  const match = /^([+-]?)(?:\\frac\{(\d+)\}\{(\d+)\}|\((\d+)\)\/\((\d+)\)|(\d+(?:\.\d+)?))?x$/.exec(folded);
+  if (!match) return null;
+  const [, sign, fn, fd, pn, pd, whole] = match;
+  const size = fn ? Number(fn) / Number(fd) : pn ? Number(pn) / Number(pd) : whole ? Number(whole) : 1;
+  return sign === '-' ? -size : size;
+}
+
+/**
+ * A part that is a reaction and its row of changes in an ICE table, some
+ * entries given and the rest blank — "2 SO 3 ( g ) ⇌ 2 SO 2 ( g ) + O 2 ( g )
+ * change ___ ___ + x", answered "−2 x , +2 x" (13.4's [11]; its Example 1
+ * Check Your Learning prints the row with no "change", and its answer prints
+ * the given entry too: "2 x , x , −2 x") — as one entry per column, `{
+ * species, given, change }`: the species is the formula without its
+ * coefficient and state (`tight`), `change` the coefficient of x
+ * (`changeInX`), given or answered. A pure solid or liquid has no column
+ * where the row is one entry short (NH₄Cl(s), Ni(s)). Null where the part is
+ * no such row, or the answer is not one change per blank (or per column).
+ */
+/**
+ * The reaction of a part that is a reaction and its row of changes (`iceRow`),
+ * without the row — what the page's stem prints, the row itself set as a
+ * table above the items (13.4's [11]) — or null for any other part.
+ */
+export function rowReaction(partText) {
+  const text = String(partText ?? '');
+  const last = [...text.matchAll(/\(\s*(?:g|s|l|aq|a q)\s*\)/g)].at(-1);
+  if (!/⇌/.test(text) || !last) return null;
+  const row = text.slice(last.index + last[0].length).replace(/^\s*change\b/, '');
+  return row.trim() && !row.replace(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g, '').trim()
+    ? text.slice(0, last.index + last[0].length) : null;
+}
+
+/**
+ * The given entry a page's stem states in words — "The change for O₂ is
+ * $+x$." (13.4's [11], its row set as a table above the items) — as `{
+ * species, change }`, or null where the stem states none.
+ */
+export function statedChange(question) {
+  const stated = /\bThe change for\s+(?:\$\\ce\{)?([^\s$}]+)\}?\$?\s+is\s+\$([^$]+)\$/.exec(String(question ?? ''));
+  return stated ? { species: tight(stated[1]), change: changeInX(stated[2]) } : null;
+}
+
+export function iceRow(partText, answer) {
+  const text = String(partText ?? '');
+  const states = [...text.matchAll(/\(\s*(?:g|s|l|aq|a q)\s*\)/g)];
+  if (!/⇌/.test(text) || !states.length) return null;
+  const last = states.at(-1);
+  const reaction = text.slice(0, last.index + last[0].length);
+  const row = text.slice(last.index + last[0].length).replace(/^\s*change\b/, '');
+  const entries = [...row.matchAll(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g)].map((match) => match[0]);
+  if (!entries.length || row.replace(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g, '').trim()) return null;
+  const species = reaction.split('⇌').flatMap((side) => side.split(/\s\+\s/)).map((piece) => piece.trim()).filter(Boolean)
+    .map((piece) => ({ species: tight(piece).replace(/^\d+/, '').replace(/\((?:g|s|l|aq)\)$/, ''), condensed: /\(\s*(?:s|l)\s*\)\s*$/.test(piece) }));
+  const columns = species.length === entries.length ? species
+    : species.filter((entry) => !entry.condensed).length === entries.length ? species.filter((entry) => !entry.condensed) : null;
+  if (!columns) return null;
+  const values = String(answer ?? '').replace(/[;.]\s*$/, '').split(/\s*[,;]\s*/).map((value) => changeInX(value));
+  if (values.some((value) => value === null)) return null;
+  const blanks = entries.map((entry, at) => (/^_+$/.test(entry) ? at : -1)).filter((at) => at !== -1);
+  if (!blanks.length || (values.length !== blanks.length && values.length !== entries.length)) return null;
+  return columns.map((column, at) => {
+    const given = !/^_+$/.test(entries[at]);
+    const change = given ? changeInX(entries[at]) : values.length === entries.length ? values[at] : values[blanks.indexOf(at)];
+    return { species: column.species, given, change };
+  });
+}
+
+/** The column of an `iceRow` whose change a closing sentence asks ("Enter the change for SO₃ in terms of x."), or null. */
+export function askedChange(row, closing) {
+  const asked = /\bchange (?:for|in|of)\s+(?:\$\\ce\{)?([^\s$}]+)/i.exec(String(closing ?? ''));
+  if (!asked || !row) return null;
+  const species = tight(asked[1].replace(/[?,.;]+$/, ''));
+  const own = row.filter((column) => column.species === species);
+  return own.length === 1 ? own[0] : null;
+}
+
+const STRESS_NOUN = { T: 'temperature', V: 'volume', P: 'pressure' };
+/**
+ * One stress's response, of an answer that gives one per stress — "T
+ * increase = shift right, V decrease = shift left"; "T increase = shift
+ * right, V = no effect" (13.3's [8], under "How will an increase in
+ * temperature affect …? How will a decrease in the volume … affect each?")
+ * — for an item that asks ONE stress: the clause whose letter is the stress
+ * the question names (temperature, volume, pressure), and whose change word,
+ * where it prints one, the question prints too. Null unless the answer gives
+ * two or more stresses and the question names exactly one of them.
+ */
+export function stressClause(answer, question) {
+  return askedStress(stressClauses(answer), question)?.response ?? null;
+}
+
+/** An answer's stresses (`stressClause`) as `[{ stress, change, response }]`, or [] unless it gives two or more. */
+export function stressClauses(answer) {
+  const clauses = String(answer ?? '').split(/[,;]\s*/).map((clause) => /^\s*\*?([TVP])\*?\s*(increase|decrease)?\s*=\s*(.+?)\s*\.?\s*$/.exec(clause)).filter(Boolean)
+    .map(([, letter, change, response]) => ({ stress: STRESS_NOUN[letter], change: change ?? null, response }));
+  return clauses.length >= 2 && new Set(clauses.map((clause) => clause.stress)).size === clauses.length ? clauses : [];
+}
+
+/** The one of `stressClauses` a question asks — its stress named, and its change word where it prints one — or null. */
+export function askedStress(clauses, question) {
+  const asked = ` ${String(question ?? '').toLowerCase().replace(/[?.,;:]/g, ' ')} `;
+  const named = clauses.filter((clause) => asked.includes(` ${clause.stress} `));
+  if (named.length !== 1) return null;
+  return !named[0].change || asked.includes(` ${named[0].change} `) ? named[0] : null;
+}
+
+/**
+ * One species' response, of an answer that gives one per species in square
+ * brackets — "[H _2 ] increases, [CO] decreases, [CH _3 OH] increases"
+ * (13.3's [10] and [12], one multiple choice per species) — for an item whose
+ * closing asks "the concentration of" one of them: that species' words. Null
+ * unless the answer brackets two or more species and the closing names one.
+ */
+export function speciesClause(answer, closing) {
+  return askedSpecies(speciesClauses(answer), closing)?.said ?? null;
+}
+
+/** An answer's bracketed species and their words (`speciesClause`) as `[{ species, said }]`, or [] unless it brackets two or more. */
+export function speciesClauses(answer) {
+  // The answer's first sentence is nothing but such clauses — never a
+  // sentence of reasons that brackets a species in passing ("… which will
+  // react with [CH 3 CO 2 −] …. Thus, [CH 3 CO 2 −] decreases and …", 14.6).
+  const opening = String(answer ?? '').trim().split(/\.\s+(?=[A-Z])/)[0].replace(/[.;]\s*$/, '');
+  const pieces = opening.split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((piece) => /^\[([^\][]+)\]\s*((?:increases|decreases|no change)(?: slightly)?)$/.exec(piece.trim()));
+  if (pieces.length < 2 || !pieces.every(Boolean)) return [];
+  const clauses = pieces.map((match) => ({ species: tight(match[1]), printed: match[1].replace(/[\s_]/g, ''), said: match[2] }));
+  return new Set(clauses.map((clause) => clause.species)).size === clauses.length ? clauses : [];
+}
+
+/** The one of `speciesClauses` whose concentration a closing sentence asks, or null. */
+export function askedSpecies(clauses, closing) {
+  const asked = /\bconcentration of\s+(\S+)/i.exec(String(closing ?? ''));
+  if (!asked) return null;
+  const species = tight(asked[1].replace(/[?,.;]+$/, ''));
+  return clauses.find((clause) => clause.species === species) ?? null;
+}
+
 /** A part or an answer as the words that name a sample: its parenthetical
  * asides ("(18.02 g/mol)") and its articles and "of" dropped, space-padded. */
 const sampleWords = (text) => padded(plain(String(text ?? '').replace(/\([^)]*\)/g, ' '))
@@ -1123,7 +1287,8 @@ export function workedExampleUnits(xml) {
  * sign of any kind a hyphen. `plain` drops a charge's sign with the rest of
  * the punctuation; this keeps it, and tells As³⁺ from As³⁻.
  */
-const tight = (value) => String(value ?? '').normalize('NFKC').replace(/\\[a-zA-Z]+/g, '')
+// The page's `\ce{… <=> …}` and `$\Delta H$` are the source's "⇌" and "Δ H".
+const tight = (value) => String(value ?? '').normalize('NFKC').replace(/<=>/g, '⇌').replace(/\\Delta(?![a-zA-Z])/g, 'Δ').replace(/\\[a-zA-Z]+/g, '')
   .replace(/[\s${}^_\\]/g, '').replace(/[−–]/g, '-').toLowerCase();
 
 /** How many times a space-padded phrase stands in a space-padded text; two in a row share the space between them. */
@@ -1161,6 +1326,47 @@ export function unitScore(unit, linkedQuestion, item = {}) {
 export function conditionAfterReaction(partText) {
   const found = /^(.*\S)\s*(?:→|⟶)\s*([a-z]{3,})\s+(\S.*)$/.exec(String(partText ?? '').trim());
   return found ? `${found[1]} ⟶ ${found[3]} (in ${found[2]})` : null;
+}
+
+/**
+ * A part that asks after several species at once — "the concentrations of
+ * H 2 , CO, and CH 3 OH", "the concentration of each reactant and product"
+ * (13.3's [10] and [12]) — narrowed to the one the question asks ("the
+ * concentration of CO"), when the question prints the narrowed part
+ * character for character (`tight`); else null. A listed species must be one
+ * of the list's; "each reactant and product" takes the question's.
+ */
+const LISTED_SPECIES = /\bconcentrations of ((?:[^,?]+,\s*)+(?:and\s+)?[^,?]+?)(?=\s+at\b)/;
+/**
+ * The species a part asks after together ("the concentrations of H 2 , CO,
+ * and CH 3 OH at equilibrium", 13.3's [10]), as `[{ species, said }]` with
+ * the one answer they share ("no changes.", its (f)) — `speciesClauses`' form,
+ * so the coverage gate requires one item per species — or [] where the part
+ * lists none or the answer is not "no change(s)".
+ */
+export function listedSpeciesClauses(partText, answer) {
+  const listed = LISTED_SPECIES.exec(String(partText ?? ''));
+  if (!listed || !/^\s*no changes?\s*\.?\s*$/i.test(String(answer ?? ''))) return [];
+  const members = listed[1].split(/,\s*(?:and\s+)?|\s+and\s+/).map((member) => member.trim()).filter(Boolean);
+  return members.length >= 2 ? members.map((member) => ({ species: tight(member), printed: member.replace(/[\s_]/g, ''), said: 'no change' })) : [];
+}
+
+export function narrowedPart(partText, question) {
+  const text = String(partText ?? '');
+  const held = tight(question);
+  const listed = LISTED_SPECIES.exec(text);
+  const members = listed ? listed[1].split(/,\s*(?:and\s+)?|\s+and\s+/).map((member) => member.trim()).filter(Boolean) : [];
+  for (const member of members) {
+    const candidate = text.replace(listed[0], `concentration of ${member}`);
+    if (held.includes(tight(candidate))) return candidate;
+  }
+  const each = /\bconcentration of each reactant and product\b/.exec(text);
+  const asked = each && /\bconcentration of\s+(\S+)/i.exec(String(question ?? ''));
+  if (asked && !/^each$/i.test(asked[1])) {
+    const candidate = text.replace(each[0], `concentration of ${asked[1]}`);
+    if (held.includes(tight(candidate))) return candidate;
+  }
+  return null;
 }
 
 function ownScore(unit, question, item = {}) {
@@ -1221,12 +1427,22 @@ function ownScore(unit, question, item = {}) {
     // O 2 + O", 12.6), which a `textin` stem cannot set, is printed after
     // the reaction as "(in sunlight)": the part as the question prints it.
     const moved = conditionAfterReaction(unit.partText);
-    const partText = moved && !tight(question).includes(tight(unit.partText)) && tight(question).includes(tight(moved)) ? moved : unit.partText;
+    // A part that asks after several species at once, carried as one item
+    // per species ("…the concentrations of H 2 , CO, and CH 3 OH at
+    // equilibrium if more H 2 is added?" → "…the concentration of CO at
+    // equilibrium if more H₂ is added?", 13.3's [10]): the part as the
+    // question narrows it.
+    const narrowed = moved ? null : narrowedPart(unit.partText, question);
+    const partText = narrowed ?? (moved && !tight(question).includes(tight(unit.partText)) && tight(question).includes(tight(moved)) ? moved : unit.partText);
     const part = plain(partText);
     // The length of the part printed character for character, so that of
     // "NO 2" and "NO 2 −" under one lead-in the longer one the question
     // prints is its part.
-    const exact = part && tight(question).includes(tight(partText)) ? tight(partText).length : 0;
+    // (A reaction and its ICE row, the row set as a table the stem does not
+    // print, 13.4's [11]: the reaction printed is the part printed.)
+    const rowReactionText = rowReaction(partText);
+    const exact = part && tight(question).includes(tight(partText)) ? tight(partText).length
+      : rowReactionText && tight(question).includes(tight(rowReactionText)) ? tight(rowReactionText).length : 0;
     if (!part) {
       // A part that is only an image: every sibling's item prints the same
       // words, so the part is the one whose image the item is bound to
@@ -1243,7 +1459,13 @@ function ownScore(unit, question, item = {}) {
     // the word "in") is printed by every sibling's item. It is this part's
     // item only when it prints them once more than the lead does.
     const inLead = unit.lead ? occurrences(padded(part), padded(plain(unit.lead))) : 0;
-    const printed = occurrences(padded(part), asked) > inLead;
+    // A part that is a reaction (with its ΔH) the page sets as `$\ce{…}$`
+    // reads apart word by word from the source's MathML ("2NH3(g)" is one
+    // word, "2 NH 3 ( g )" five): it is printed when the question holds it
+    // character for character (13.3's [8], whose stems restate one of the
+    // lead-in's two questions at a time).
+    const reactionPrinted = exact > 0 && /⇌/.test(partText) && !(unit.lead && tight(unit.lead).includes(tight(partText)));
+    const printed = occurrences(padded(part), asked) > inLead || reactionPrinted || Boolean(narrowed);
     if (!printed) {
       // A part the page had to restate — "the cube in part (a)" replaced by
       // that part's given data, a trailing "Explain." moved to the selfcheck
@@ -1256,7 +1478,11 @@ function ownScore(unit, question, item = {}) {
       // …and only under its OWN lead-in: 1.4's two simulation exercises open
       // with the same sentence and then part ways, and a part of one must not
       // be read into an item that carries the other's lead-in.
-      const underOwnLead = !unit.lead || phraseCoverage(unit.lead, question) >= RESTATED_FLOOR;
+      // (A lead-in that is a reaction the question prints in Unicode — "Consider
+      // the equilibrium 4 NO 2 ( g ) + …", 13.4's [37] — is printed character
+      // for character, word runs apart.)
+      const underOwnLead = !unit.lead || phraseCoverage(unit.lead, question) >= RESTATED_FLOOR
+        || (/⇌/.test(unit.lead) && tight(question).includes(tight(unit.lead)));
       const share = words >= RESTATED_WORDS && underOwnLead ? phraseCoverage(unit.partText, question) : 0;
       if (share >= RESTATED_FLOOR) return { score: RESTATED_SCORE * share, words, near, exact };
       // A part that is only a datum set inline in the lead-in's sentence —

@@ -196,6 +196,14 @@
     "result": "agrees"
    }
   },
+  "0054c5b94752765a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (a), keyed with the CNXML solution’s expression; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0056495f047b1c5c": {
    "verdict": "ok",
    "note": "source exercise fs-idp45105856 (options-differ) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -776,6 +784,14 @@
     "result": "agrees"
    }
   },
+  "01579cafebbc96c3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm94442464#check — Enter the equilibrium concentration of NH₄⁺; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "015bdd42464a3a52": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -848,6 +864,14 @@
    "note": "Parent re-derived after adding accept 'essential fatty acid(s)': 3.3 glossary 'omega fat — type of polyunsaturated fat that the body requires; the numbering of the carbon omega starts from the methyl end'; the prose calls the same fats essential fatty acids; term absent from the prompt.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "01796c1842b681fc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (b), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -1117,6 +1141,14 @@
   "020ab1da44d710a8": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661369825 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "020ddbbe56a57f56": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp184218304#check(a) — Enter the change for SO₃; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -1624,6 +1656,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "02f1cdf818de9c0d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp91440288(b); re-derived against the CNXML"
   },
   "02f5d4f0dc2b44b4": {
    "verdict": "ok",
@@ -6434,6 +6470,14 @@
     "result": "agrees"
    }
   },
+  "0bc4eee0b6d3cfe1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (c), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0bcfbe70b28b3fa6": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -6658,6 +6702,14 @@
     "result": "agrees"
    }
   },
+  "0c48378fa81897a5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp316125088; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0c49ad42518b6869": {
    "verdict": "ok",
    "note": "source exercise fs-idp16088144 part (b); key 3 (printed as a number word) from solution fs-idm1331360; recounted [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
@@ -6737,6 +6789,14 @@
   "0c72782776eaae78": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "0c76247e10bc9f52": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (a), keyed left as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0c7ac8cbb315aa82": {
    "verdict": "ok",
@@ -6956,6 +7016,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "0ce6ffb359b6ac6c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm19235840(b); re-derived against the CNXML; rulings round (rulings.md)"
   },
   "0ce956f7a4df933e": {
    "verdict": "ok"
@@ -10978,6 +11042,14 @@
     "result": "agrees"
    }
   },
+  "144a4d49ae80400d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp148498768; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "144b3b7b0044dfde": {
    "verdict": "ok",
    "note": "glossary recall: compound (fs-idp140338805993200) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -11406,6 +11478,14 @@
     "result": "agrees"
    }
   },
+  "1524e756cbc63a42": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(b) — Enter the change for NH₃; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1528972974e516da": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -11638,6 +11718,14 @@
   "15a1c8e5bece900d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "15a510e811f0670e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (c), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -12655,6 +12743,10 @@
     "by": "fable-solver",
     "result": "agrees"
    }
+  },
+  "1752a9f9850b242c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp121255200(c); re-derived against the CNXML; fix-check round (fix-check-ch13b.md)"
   },
   "1754136e74243ca3": {
    "verdict": "ok",
@@ -13724,6 +13816,14 @@
     "result": "agrees"
    }
   },
+  "191a26763f24965d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149802032 — Enter the equilibrium partial pressure of NO₂; re-derived against the CNXML; form sig-figs:3 last-digit:0; last-digit:0 though R is fetched: every common R with 298.15 K gives 1.90, and last-digit:1 would grade the stem's 1.91",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "192238dac7a5eb57": {
    "verdict": "ok",
    "note": "key-term recall: polycistronic; printed in § summary: \"Genes encoding proteins of related functions are frequently transcribed under the control of a single promoter in prokaryotes, resulting in…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -13981,6 +14081,14 @@
   "1998fe1ec4b407d5": {
    "verdict": "ok",
    "note": "summary cloze, fs-id2123442 last sentence; key 'nucleus ambiguus' verbatim",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "19999319cd81c83b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (b), keyed no shift as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -15254,6 +15362,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "1bddc5df466574eb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92538384, model answer the CNXML solution whole"
   },
   "1bdde07873cc8c71": {
    "verdict": "ok",
@@ -17901,6 +18013,14 @@
     "result": "agrees"
    }
   },
+  "20d6f53a73ced147": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(c) — Enter the change for CH₄; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "20d85e0912bc92c6": {
    "verdict": "ok",
    "note": "Body CYU selfcheck, fs-id1172098382783 bullet 2 (\"How did Joseph Lister's work contribute...\"); model answer from § The Germ Theory of Disease's Lister paragraph (fs-id1172100932077). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -19056,6 +19176,14 @@
   "23425c066ae36022": {
    "verdict": "ok",
    "note": "source exercise fs-idm547056, key 'physical' (solution fs-idp10857184; PDF answer key ch1 #29); options in the stem order 'chemical or physical'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2346200e6e8be30b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (e), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -21172,6 +21300,14 @@
     "result": "agrees"
    }
   },
+  "272e8d98ddf86e50": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (d), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "273091377550a17a": {
    "verdict": "ok"
   },
@@ -22502,6 +22638,14 @@
    "verdict": "ok",
    "note": "CT fs-id2354914 solution verbatim"
   },
+  "29ce1611757de6f0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (c), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "29cfa4957e069915": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp3359488 (answer: 7.25 × 10⁻³ in 100.0 mL or 0.0725 g/L; keyed in g/L, form 08); 1.45e-3 g × 760/152 / 0.1000 L = 0.0725 g/L",
@@ -22749,6 +22893,14 @@
     "result": "agrees"
    }
   },
+  "2a5619836896021e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (b), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2a56cae009a841bb": {
    "verdict": "ok",
    "note": "point (0,-1): cot t=x/y=0/-1=0 | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -22864,6 +23016,14 @@
   },
   "2a9b4c3ce6b1021d": {
    "verdict": "ok"
+  },
+  "2a9d6a75502a4cf5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (a), keyed right as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2a9fa552c163b9f8": {
    "verdict": "ok",
@@ -23022,6 +23182,14 @@
    "note": "KC 5 27.4 § body Post-Cambrian Evolution and Mass Extinctions (fs-idm144982320), m66586 (parent replacement of a free-phrase cloze) — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "2af318f336f502a0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (e), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -23369,6 +23537,14 @@
   "2b7f80394dc4e242": {
    "verdict": "ok",
    "note": "KC 3 13.2 § Cerebral Cortex, m46533"
+  },
+  "2b861c00df53c042": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (e), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2b888ed2183ec357": {
    "verdict": "ok",
@@ -25229,6 +25405,14 @@
   "2f1ca834086bc5b0": {
    "verdict": "ok",
    "note": "RQ fs-id2007793, source key D vagus; body fs-id1490633 + fs-id674898 (vagus targets thoracic and upper abdominal organs).",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2f1f645d1cd47e7a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (f), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -30013,6 +30197,14 @@
     "result": "agrees"
    }
   },
+  "38a7ed74de401d16": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp91440288(a) — Enter the equilibrium concentration of N₂O₄; re-derived against the CNXML; form sig-figs:3 last-digit:0 Parent, after the blind solve: the closing sentence now ends \", after subtracting the change found with that assumption.\" (the first solver entered the initial value under \"neglected\"); key and form unchanged; a fresh blind re-solve agreed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "38a90cbab4f9d267": {
    "verdict": "ok",
    "note": "KC 4 21.1 § Functions of the Lymphatic System, m46563",
@@ -30554,6 +30746,14 @@
   "39adc23834701f1a": {
    "verdict": "ok",
    "note": "197/2.2046=89.36→89.4 kg | rebound 2026-11-16 (ledger-carry): \"the table\" now binds to the Markdown table, a named table to the table of that name; stem, options, key, and the page's blocks unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "39b545cafefd34e1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52451264 part (c), keyed no as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -34107,6 +34307,14 @@
     "result": "agrees"
    }
   },
+  "406229a96c645f55": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp69595744#check; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "406276f11dc875e6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -34314,6 +34522,14 @@
   "40c654d011819698": {
    "verdict": "ok",
    "note": "author-built from § Type III Hypersensitivities: \"Systemic type III hypersensitivity ( serum sickness ) occurs when immune complexes deposit in various body sites, resulting in a more gener…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "40c8b3a055657d30": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(c) — Enter the change for H₂; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -34919,6 +35135,14 @@
   "41d6e0f31775a2f5": {
    "verdict": "ok",
    "note": "body cloze from § Dilution Tests: \"The MIC assay can also be performed using 96-well microdilution trays, which allow for the use of small volumes and automated dispensing de…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "41da1b785c1522b6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(b) — Enter the change for N₂; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -39592,6 +39816,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "4b12ccb78ff39f3e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check — Enter the equilibrium concentration of CH₃CO₂H; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4b140154301c9298": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -40848,6 +41080,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "4d4568a9189e2ad9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14144048, model answer the CNXML solution whole"
+  },
   "4d464ad9883e4cbe": {
    "verdict": "ok",
    "note": "Microbiology 22.1 source SA selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the mucociliary escalator, mucosal defenses, and alveolar macrophage sentences) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -41377,6 +41613,10 @@
     "result": "agrees"
    }
   },
+  "4e715aa99ebce90e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp176997392, model answer the CNXML solution whole"
+  },
   "4e71bc5f48d45c36": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -41491,6 +41731,14 @@
   "4eb1cbde51e26486": {
    "verdict": "ok",
    "note": "body cloze from § Nematoda (Roundworms): \"Infection can cause larval migrans, which can result in vision loss and eye inflammation, or fever, fatigue, coughing, and abdominal pain,…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4eba626cfeeee64d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp170146416; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:3 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -43675,6 +43923,14 @@
   },
   "52e478d99713dcc6": {
    "verdict": "ok"
+  },
+  "52ed7f64b548b4c9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149802032 — Enter the equilibrium partial pressure of NO; re-derived against the CNXML; form sig-figs:3 last-digit:0; last-digit:0 though R is fetched: every common R with 298.15 K gives 1.90, and last-digit:1 would grade the stem's 1.91",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "52ee8c4f77f48f49": {
    "verdict": "ok",
@@ -46556,6 +46812,14 @@
    "verdict": "ok",
    "note": "CT fs-id1598121; solution This is a venule.; model restates question description; fs-id1434801 venule walls."
   },
+  "5888bc2215f97cb1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp55521216 — Enter the equilibrium concentration of PCl₅; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5889dee1e1babbfb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -47306,6 +47570,14 @@
   "59d99f50b5918284": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "59da3ce20867027e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check — Enter the equilibrium concentration of CH₃CO₂C₂H₅; re-derived against the CNXML; form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -49653,6 +49925,14 @@
     "result": "agrees"
    }
   },
+  "5e1110db8cb8f691": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check — Enter the equilibrium concentration of H₂O; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5e11949cd8ce1c43": {
    "verdict": "ok",
    "note": "source exercise fs-id1171360483684 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -50364,6 +50644,14 @@
     "result": "agrees"
    }
   },
+  "5f90691d88ca69f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (d), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5f92e82f4cdf905c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -50776,6 +51064,14 @@
   "6083846e74eae998": {
    "verdict": "ok",
    "note": "CNXML Critical Thinking exercise fs-id1172099532162; source prints no key. Model answer assembled from § Endospores (survival and dormancy sentences)."
+  },
+  "60851221cdaef072": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (b), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6087d01f8bb32cfe": {
    "verdict": "ok",
@@ -52362,6 +52658,15 @@
     "result": "agrees"
    }
   },
+  "63f31744fb0f6ccd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp121255200(d); re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 49 stands. The pinned CNXML (m68801, fs-idp121255200, part (d)) answers \"P O2 = 49 torr\" under \"how much will the pressure of O2 change?\": the question asks the size of the change and gives the 28 torr without a sign, so no sign is asked; -49 is graded incorrect."
+   }
+  },
   "63f9b2645bb21990": {
    "verdict": "ok",
    "note": "6.4 author reading: body cloze fs-id1121829: This is called appositional growth; accept appositional growth",
@@ -53145,6 +53450,14 @@
   "65ecbaef680c0d88": {
    "verdict": "ok",
    "note": "body cloze fs-id1333836: 'The vertebral arteries enter the cranium through the foramen magnum of the occipital bone.'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "65f20abafbf8e079": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp157656016#check; re-derived against the CNXML; form sig-figs:1 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -56089,6 +56402,14 @@
    "verdict": "ok",
    "note": "m66441 CT solution fs-idm40512360 (cortisol crossing the membrane) verbatim; four CHECKS clauses restate its sentences. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "6c17db34db7a48ce": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp151659712; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6c203ea61c871548": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56338,6 +56659,14 @@
   "6c9d51253099f854": {
    "verdict": "ok",
    "note": "author-built from § Hemagglutination Assay, Check Your Understanding: \"What is the outcome of a positive HIA test?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6ca25173555e1b8e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp184218304#check(a) — Enter the change for SO₂; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -58242,6 +58571,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-B",
+    "result": "agrees"
+   }
+  },
+  "705140380b15cb1b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52451264 part (a), keyed no as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -60315,6 +60652,14 @@
     "result": "agrees"
    }
   },
+  "7444a78cae7e3dee": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm94442464#check — Enter the equilibrium concentration of OH⁻; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "745224ca0aa736ab": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -61145,6 +61490,14 @@
   },
   "75ac6f2d6fc3a98d": {
    "verdict": "ok"
+  },
+  "75ac876b7e9241c0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(a) — Enter the change for SO₃; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "75b00ab09a393f5c": {
    "verdict": "ok",
@@ -62778,6 +63131,14 @@
     "result": "agrees"
    }
   },
+  "78dad5d4cab193af": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp78773232(a); re-derived against the CNXML; rulings round (rulings.md)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "78dcb5c8bff90731": {
    "verdict": "ok",
    "note": "glossary recall: perforin (fs-idp56828592) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -63949,6 +64310,14 @@
   "7ae5a359e1d9aeba": {
    "verdict": "ok"
   },
+  "7ae8a535578959ba": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp91440288(a) — Enter the equilibrium concentration of NO₂; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7ae9be0ffcb6a999": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -64222,6 +64591,14 @@
   "7b747f24a805a8b8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7b79de1cf95d89a6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp70745776; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -65803,6 +66180,10 @@
     "result": "agrees"
    }
   },
+  "7e81aec2b993883a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp78773232(b); re-derived against the CNXML; rulings round (rulings.md)"
+  },
   "7e87098335784b80": {
    "verdict": "ok",
    "note": "2240/2.2046=1016.06→1.0160e3 kg (5 sf)",
@@ -66516,6 +66897,14 @@
   "7fe40f4854c4e7ea": {
    "verdict": "ok",
    "note": "Bio 22.1 endolith selfcheck: source \"hypolith\" replaced by the tolerance it describes, inline source note, erratum 990 (m66542); parent re-read Sep 23 2026"
+  },
+  "7fe548ab5bccd215": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(e) — Enter the change for HCl; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7fe64ca3ce12fa28": {
    "verdict": "ok",
@@ -67827,6 +68216,14 @@
     "result": "agrees"
    }
   },
+  "82a4adc27cdf76de": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of HI.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:3 last-digit:1; corrected key, decision 6, erratum 3652",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "82a83d22064c659d": {
    "verdict": "ok"
   },
@@ -68650,6 +69047,14 @@
   "84437aec66b898c9": {
    "verdict": "ok",
    "note": "source exercise fs-id1172097182412 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "84443972d70f702e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check — Enter the equilibrium concentration of C₂H₅OH; re-derived against the CNXML; form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -71691,6 +72096,10 @@
    "verdict": "ok",
    "note": "Critical Thinking eip-409/eip-79 (HDAC9): question and solution transcribed verbatim as model answer; checkpoints are literal substrings of the model answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "8a1681cb137f567a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp157396912, model answer the CNXML solution whole"
+  },
   "8a17c7e91275faeb": {
    "verdict": "ok"
   },
@@ -72210,6 +72619,14 @@
   "8b33b4aa37d23a86": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8b343b92aa840446": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(a) — Enter the change for SO₂; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -73881,6 +74298,14 @@
     "result": "agrees"
    }
   },
+  "8e8bc0de5af263ed": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (d), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8e8e275056ede713": {
    "verdict": "ok",
    "note": "model answer assembles the IHC-definition sentence and the ICC-contrast sentence, both fs-id1167662791403/fs-id1167662674522 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -74885,6 +75310,14 @@
     "result": "agrees"
    }
   },
+  "90a6634c54c0b854": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (b), keyed right as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "90a73abc1d2fad5e": {
    "verdict": "ok",
    "note": "author-built from § Natural Killer Cells: \"Natural killer cell with perforin-containing granules.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -75458,6 +75891,14 @@
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "91be851acf1ee1af": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp291800000(b); re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -76323,6 +76764,14 @@
   "936e8d59a417d129": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9377a12af973aa65": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp99980832; re-derived against the CNXML; form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -79160,6 +79609,14 @@
     "result": "agrees"
    }
   },
+  "98bc53ee4e3e2110": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp343440336; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "98bc9031f5ec3ea4": {
    "verdict": "ok"
   },
@@ -79216,6 +79673,14 @@
    "note": "body cloze from § Examples of Logistic Growth: \"Yeast, a microscopic fungus used to make bread and alcoholic beverages, exhibits the classical S-shaped curve when grown in a test tube ( a…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solve",
+    "result": "agrees"
+   }
+  },
+  "98e63c0ca0531c3b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp55521216 — Enter the equilibrium concentration of PCl₃; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -79744,6 +80209,14 @@
   "9a127e6779b14195": {
    "verdict": "ok",
    "note": "glossary recall fs-id1387600 hindmilk (appetite clause omitted)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9a1419200b8536d8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (e), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -80333,6 +80806,14 @@
     "result": "agrees"
    }
   },
+  "9b291a5cef8610a3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (d), keyed left as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9b3526fa6cc3c04a": {
    "verdict": "ok",
    "note": "KC 1 4.3 § Cytophaga, Fusobacterium, and Bacteroides (fs-id1172100577416), m58797",
@@ -80653,6 +81134,10 @@
   },
   "9be826ed74a85ded": {
    "verdict": "ok"
+  },
+  "9becb63c083c01d4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp210607184; re-derived against the CNXML; rulings round (rulings.md)"
   },
   "9bf05559d13b3fc2": {
    "verdict": "ok",
@@ -81569,6 +82054,14 @@
     "result": "agrees"
    }
   },
+  "9dc3d07aae7eac22": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of H₂.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:1 last-digit:0; corrected key, decision 6, erratum 3652",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9dc4158102522e63": {
    "verdict": "ok",
    "note": "IL fs-id1983807 selfcheck; model = source solution fs-id1393149; fixed by fs-id2825202 + Figure 15.9 caption"
@@ -81955,6 +82448,14 @@
   "9e86a006be835a40": {
    "verdict": "ok"
   },
+  "9e86af822315e466": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (c), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9e8b3f3c34f67867": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -82282,6 +82783,14 @@
   "9f25cfbba74c9aaa": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "9f2fcecb198b75e3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (b), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "9f30c7ecf7a5799f": {
    "verdict": "ok",
@@ -84174,6 +84683,14 @@
     "result": "agrees"
    }
   },
+  "a29b3e579e5b32a8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm19235840(a) — Enter the equilibrium pressure of S₂; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a29b97d5818cc489": {
    "verdict": "ok",
    "note": "source exercise fs-idp221295264 (printed 2.47) part (e) classification — solution fs-idm3993968; hint rewritten after check | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page)",
@@ -84481,6 +84998,14 @@
   "a32c9d016e8a3a67": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a32d01cc40781bed": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (b), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -84936,6 +85461,14 @@
   "a40106ca0d8cedfa": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a401385746ec1a19": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm19235840(a) — Enter the equilibrium pressure of H₂; re-derived against the CNXML; form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -88168,6 +88701,14 @@
     "result": "agrees"
    }
   },
+  "aa82e1c123b1c2f4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (b), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "aa889b907b5d4f5a": {
    "verdict": "ok",
    "note": "m66463 CT exercise fs-id1511408, solution fs-id2291594: model answer matches source verbatim (vitamins/minerals as coenzymes/cofactors; example vitamin C for collagen; example Mg2+ for pyruvate dehydrogenase, Fe/Mg ion notation updated to site style Mg²⁺; vitamins not produced by the body). All 5 CHECKS clauses restate the model answer, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -88978,6 +89519,10 @@
     "result": "agrees"
    }
   },
+  "ac17c911ca25869b": {
+   "verdict": "ok",
+   "note": "Author-written question for the closing sentence of source exercise fs-idp201703744 (printed 13.42): model answer is that sentence, part letters named by position (parent ruling); re-derived against the CNXML solution"
+  },
   "ac1a4a930aafc395": {
    "verdict": "ok",
    "note": "Review fs-id1812561 key B paracrine; verbatim; body 'paracrine ... induces a response in neighboring cells'",
@@ -89429,6 +89974,14 @@
   "ad1c6b61d673f5f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ad1fb813785307e3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp184218304#check(b) — Enter the change for C₄H₈; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -94038,6 +94591,14 @@
    "verdict": "ok",
    "note": "x=(4+-sqrt(16-20))/2=2+-i, verified by substitution; key p1297 #5 | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "b61106d402b10b00": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm94442464#check — Enter the equilibrium concentration of NH₃; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b61358b04995d924": {
    "verdict": "ok",
    "note": "body cloze from § Genital Herpes: \"While herpes simplex virus type 1 (HSV-1) is generally associated with oral lesions like cold sores or fever blisters (see Viral Infections…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -94049,6 +94610,14 @@
   "b61744d88dd386a9": {
    "verdict": "ok",
    "note": "body cloze fs-id1448861 '(also called the subcutaneous layer or superficial fascia)'; accept adds 'subcutaneous tissue' (term printed in other chapters)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b621938e4acc7cde": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp176997392, keyed no as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -94733,6 +95302,14 @@
   "b77e8e3822f6d8be": {
    "verdict": "ok",
    "note": "KC 2 11.4 § Elongation, m58843 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b77eed13e81eea91": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(b) — Enter the change for H₂O; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95733,6 +96310,10 @@
    "verdict": "ok",
    "note": "Microbiology 23.6 source SA selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the trichomoniasis text and the Disease Profile table; missing bacterium disclosed with a link)"
   },
+  "b94995e98f0d8436": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp116788016; re-derived against the CNXML"
+  },
   "b955da3e6206f57e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -96200,6 +96781,14 @@
   "ba43efb0e1de409b": {
    "verdict": "ok"
   },
+  "ba47644841b9d45c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp288474752; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ba47af6159dfb1cd": {
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-idm71000694 — model answer is the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -96279,6 +96868,10 @@
   "ba6a36aee4e154d0": {
    "verdict": "ok",
    "note": "CT fs-id2260825; model answer = solution fs-id2110324 verbatim."
+  },
+  "ba6dc7c263892d31": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp291800000(b); re-derived against the CNXML; fix-check round (fix-check-ch13b.md)"
   },
   "ba76da8d0507f047": {
    "verdict": "ok",
@@ -96641,6 +97234,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "bb238f943a6313d7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50583536, model answer the CNXML solution whole"
   },
   "bb288039aaf4d22c": {
    "verdict": "ok",
@@ -97507,6 +98104,14 @@
   "bcb19d3d1a3bed67": {
    "verdict": "ok",
    "note": "author-built from § Cell Size: \"This figure shows relative sizes of microbes on a logarithmic scale (recall that each unit of increase in a logarithmic scale represents a…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bcb76e88d7ed6b93": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (d), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -100995,6 +101600,14 @@
     "note": "Source-keyed multiple choice (m58851 solution: D). The module's oversight paragraph describes FDA review of the IND, the clinical hold 'prior to or during the clinical trial', and the NDA for manufacture and marketing, so the source key stands; 'during clinical trials' alone is the incomplete answer the source's own option D supersedes."
    }
   },
+  "c3a62997e0bc0e5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (c), keyed left as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c3ad62d95cde0760": {
    "verdict": "ok",
    "note": "source exercise fs-id1172100621865 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -101380,6 +101993,14 @@
   "c47cc1b1f347e06b": {
    "verdict": "ok",
    "note": "source Multiple Choice fs-id1167663560800, key A 'roseola' verbatim, source option order | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c47f55aa9c18c78b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp121255200(a); re-derived against the CNXML; rulings round (rulings.md)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -103067,6 +103688,14 @@
    "verdict": "ok",
    "note": "parent re-read 2026-09-24 (Microbiology ch14.5-18 re-review): model answer and rubric checked against the module; checks quote module sentences, no new claims"
   },
+  "c79bd9262c552895": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp116933168; re-derived against the CNXML; fix-check round (fix-check-ch13b.md); form sig-figs:3 last-digit:1",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c7a03eec692f8802": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -103200,6 +103829,14 @@
   "c7e362a52d29cb61": {
    "verdict": "ok",
    "note": "1+29e^(-.62t)=4/3 -> t=ln87/.62=7.203 -> 7.2; key p1316 #65"
+  },
+  "c7e50fff72cb9759": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (c), keyed decreases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "c7e87d4ebbba8984": {
    "verdict": "ok",
@@ -105000,6 +105637,14 @@
   "cb2bed469261f931": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661737846 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cb2c298e95f3ecff": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(d) — Enter the change for CH₄; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -106876,9 +107521,25 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-id1856351, model answer = solution fs-id2336693 verbatim; rubric = its clauses"
   },
+  "cf10b96368cca7c7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (e), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cf147b1311ad3684": {
    "verdict": "ok",
    "note": "glossary recall: development (fs-id1938697) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cf163ccfe5009e25": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp291800000(a); re-derived against the CNXML; form sig-figs:2 last-digit:0",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -106912,6 +107573,14 @@
    "note": "KC 3 15.2 § body Initiation of Transcription in Prokaryotes (fs-id2321141), m66498 — parent re-read against the module; replaced in the September 5, 2026 reverse-recall sweep (the earlier item re-asked a section Practice fact); re-solved cold by the orchestrator (Fable) on September 5, 2026 after the sweep replacements — the September 5 sweep solve had been run by a Sonnet agent",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "cf2c8efef74cc723": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (c), keyed left as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -107710,6 +108379,10 @@
     "result": "agrees"
    }
   },
+  "d0d0b4d1d6255b89": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp6498944, model answer the CNXML solution whole; hint names the Heterogeneous Equilibria subsection of Section 13.2 (ruling G2)"
+  },
   "d0d42e77150f3fa5": {
    "verdict": "ok",
    "note": "KC 2 6.2 § Free Energy, m66459 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -108110,6 +108783,14 @@
   "d1d7d36cd4c587f7": {
    "verdict": "ok",
    "note": "body cloze from § introduction: \"Animal organs and organ systems constantly adjust to internal and external changes through a process called homeostasis (“steady state”).\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d1da2cff902fd83f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(d) — Enter the change for CO; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -110172,6 +110853,14 @@
   "d5df6f7533390287": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d5e2fde8f50eca85": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp53124112 part (d), keyed right as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -113354,6 +114043,14 @@
     "result": "agrees"
    }
   },
+  "dc26ef5571be310c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (d), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dc388021c3c6116c": {
    "verdict": "ok",
    "note": "source exercise fs-idm48178048; part: ; key 3 re-derived against the CNXML",
@@ -114160,6 +114857,14 @@
     "result": "agrees"
    }
   },
+  "ddf15a2b0f198613": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(d) — Enter the change for H₂; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ddf4549bdb84c0a2": {
    "verdict": "ok",
    "note": "m66438 CT solution fs-id1770003 (electrons in dehydration/hydrolysis) verbatim; two CHECKS clauses split one solution sentence into two restatements, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -114601,6 +115306,14 @@
   "deee66261cf720c0": {
    "verdict": "ok",
    "note": "source fs-id2498643 solution verbatim"
+  },
+  "deef0d4e6e3af291": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp88215808#check2 — Enter the equilibrium concentration of I₂.; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:3 last-digit:1; corrected key, decision 6, erratum 3652",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "def3183deb75be83": {
    "verdict": "ok",
@@ -115926,6 +116639,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "e14f83b914e7fcb9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149802032 — Enter the equilibrium partial pressure of N₂O₃; re-derived against the CNXML; form sig-figs:3 last-digit:0; last-digit:0 though R is fetched: every common R with 298.15 K gives 1.90, and last-digit:1 would grade the stem's 1.91",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key 1.90 stands (pinned CNXML m68801, fs-idp149802032: \"P N2O3 = 1.90 atm\"). The book converts with 273.15 exactly (playbook \"A kelvin temperature has the figures its last place gives\"): 298.15 K gives 1.8957 with every value of R; 1.89 follows only from 298 K. last-digit:0 because 1 would grade the stem's own K_P = 1.91 as correct; a response of 1.89 gets the grader's \"Close\" message."
    }
   },
   "e154e79a0d641dd8": {
@@ -117781,6 +118503,14 @@
    "verdict": "ok",
    "note": "CNXML fs-idm3674368/fs-idm58621312 solution transcribed verbatim as model answer. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "e4e0d3f0dd71cb5c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (c), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e4e10fb37220f6b9": {
    "verdict": "ok",
    "note": "Glossary textin, term 'above-ground biomass' (fs-idm142038672). Prompt is the glossary meaning verbatim; answer matches the glossary term, accept 'aboveground biomass' — the module itself prints the unhyphenated spelling twice (fs-idm103544816) alongside the hyphenated glossary form. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -119044,6 +119774,10 @@
   "e78d98046780e135": {
    "verdict": "ok",
    "note": "source exercise fs-idm4937568 (printed 39); model answer = solution fs-idm73513280 verbatim"
+  },
+  "e79658da48db2d48": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp121255200(b); re-derived against the CNXML; rulings round (rulings.md)"
   },
   "e7977e92f668ed0c": {
    "verdict": "ok",
@@ -120945,6 +121679,14 @@
     "result": "agrees"
    }
   },
+  "eb849c75c4e3ac8f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp55521216 — Enter the equilibrium concentration of Cl₂; re-derived against the CNXML; form sig-figs:3 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eb85e84bbcbf68e7": {
    "verdict": "ok",
    "note": "source exercise fs-id1171359210036 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -121031,6 +121773,14 @@
   "ebac03ca4ef6b42f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ebac83ea29da2b23": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (e), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -121292,6 +122042,14 @@
    "note": "key-term recall: primary structure; printed in § Protein Structure: \"The primary structure of a protein is the sequence of amino acids.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "ec1e098911b9126d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (f), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -122458,6 +123216,14 @@
   "ee41e99757829abb": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Evolution may be convergent with similar traits evolving in multiple species or divergent with diverse traits evolving in multiple species…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ee4230eebce04930": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm19235840(a) — Enter the equilibrium pressure of H₂S; re-derived against the CNXML; form sig-figs:3 last-digit:0 Parent, after the blind solve: the closing sentence now ends \", after subtracting the change found with that assumption.\" (the first solver entered the initial value under \"neglected\"); key and form unchanged; a fresh blind re-solve agreed.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -124281,6 +125047,14 @@
     "result": "agrees"
    }
   },
+  "f218b576ee82c2cc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp201703744 part (a), keyed with the CNXML solution’s expression",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f21d7dcadb288264": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idp4363264, solution fs-idm143870304, transcribed verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -124655,6 +125429,14 @@
   "f2ae1d8626aa2acc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f2b354d52ca1975b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp189641568(f) — Enter the change for Ni(CO)₄; re-derived against the CNXML",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -127943,6 +128725,14 @@
     "result": "agrees"
    }
   },
+  "f8bc04fcb54f3637": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (d), keyed increases as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f8bcabaf6f63c43e": {
    "verdict": "ok",
    "solved": {
@@ -128317,6 +129107,14 @@
   "f96865d4a1f6184e": {
    "verdict": "ok",
    "note": "selfcheck; model answer and CHECKS from m58895 line 25 (CGD/NADPH oxidase/superoxide radical passage), no new claim | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "f96c333bcf6af3fb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp99670512; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:2 last-digit:1",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f975af02374e8b36": {
    "verdict": "ok",
@@ -130793,6 +131591,14 @@
     "result": "agrees"
    }
   },
+  "fe1ab4ece6659822": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp65024704 part (f), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fe22f898add5bf38": {
    "verdict": "ok",
    "note": "source exercise fs-id1167659407721 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -131582,6 +132388,10 @@
     "result": "agrees"
    }
   },
+  "ff796a072345c247": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp184218304#check(c); re-derived against the CNXML; fix-check round (fix-check-ch13b.md)"
+  },
   "ff8090cb199bc560": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -131846,6 +132656,14 @@
    "note": "glossary recall: glucagon (fs-idp826528) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "fffdd917a8c6d718": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52451264 part (b), keyed yes as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },

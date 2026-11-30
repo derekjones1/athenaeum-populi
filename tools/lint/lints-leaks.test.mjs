@@ -957,3 +957,15 @@ test('Chemistry 12.3: a rate law the body prints above a rate-law item is named 
   assert.deepEqual(rule(`${chain}${item('rate = k[NO]²[Cl₂]')}${footer('none')}`, BIO), []);
   assert.deepEqual(bodyRateLaws('rate = k[NO]²[Cl₂]').map((law) => law.canon), ['k [Cl2]^1 [NO]^2']);
 });
+
+test('a change in an ICE table, an expression in x, never carries "Type a fraction as 1/2." (Chemistry 2e 13.4)', () => {
+  const item = (answer, question) => `Body text.\n\n{{< fillin\n  question="${question}"\n  answer="${answer}"\n  hint="Use the coefficients."\n>}}\n`;
+  const stem = 'Complete the following partial ICE table. $\\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Enter the change for NH₃ in terms of $x$.';
+  const refused = (src) => errorsOf(src, CHEM).filter((e) => /no fraction sentence fits/.test(e));
+  assert.equal(refused(item('\\frac{4}{3}x', `${stem} Type a fraction as 1/2.`)).length, 1);
+  assert.equal(refused(item('-\\frac{2}{3}x', `${stem} Type a fraction as 1/2.`)).length, 1);
+  assert.equal(refused(item('-2x', `${stem} Type a fraction as 1/2.`)).length, 1);
+  assert.deepEqual(refused(item('\\frac{4}{3}x', stem)), [], 'without the sentence: nothing required of it');
+  assert.deepEqual(errorsOf(item('\\frac{4}{3}x', stem), CHEM).filter((e) => /how a fraction is typed/.test(e)), [], 'and no lint asks for the sentence');
+  assert.deepEqual(refused(item('0.50', `What is it? Type a fraction as 1/2.`)), [], 'a number key is not an expression in a variable');
+});

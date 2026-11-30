@@ -98,6 +98,7 @@ import { cePrinted } from '../lib/keyed-units.mjs';
 import { CH12_LINTS, CH12_LINTS_ON } from './chemistry-ch12.mjs';
 import { CH12C_LINTS, CH12C_LINTS_ON } from './chemistry-ch12c.mjs';
 import { CH13_LINTS, CH13_LINTS_ON } from './chemistry-ch13.mjs';
+import { CH13B_LINTS, CH13B_LINTS_ON } from './chemistry-ch13b.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -981,6 +982,17 @@ export function lintLeaks(src, filename = '') {
   })();
   const inPractice = (index) => index > practiceStart && index < practiceEnd;
 
+  // ---- "Type a fraction as 1/2." never on an expression in a variable ------
+  // A change in an ICE table keyed `\frac{4}{3}x` (Chemistry 2e 13.4): typed
+  // as told, "4/3x" is 4/(3x) and graded wrong, and the sentence on only some
+  // blanks says which ones are fractions. The math field draws what "/" makes.
+  for (const item of items) {
+    if (!chemistry || item.kind !== 'fillin') continue;
+    if (/^[+-]?(?:\\[td]?frac\{\d+\}\{\d+\})?\d*(?:\.\d+)?[a-z]$/.test(String(item.params.answer ?? '').trim())
+      && /Type a fraction as 1\/2\./.test(String(item.params.question ?? ''))) {
+      err(item.index, `${labelOf('fillin', item.params)}: its key is an expression in a variable, which no fraction sentence fits ("4/3x" is read as 4/(3x)) — remove "Type a fraction as 1/2."`);
+    }
+  }
   for (let k = 0; k < items.length; k += 1) {
     const item = items[k];
     if (item.kind !== 'textin') continue;
@@ -1675,6 +1687,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH12C_LINTS_ON) for (const hit of CH12C_LINTS[name](text, items)) err(hit.index, hit.message);
     // And those the 12.7–13.2 readings asked for (chemistry-ch13.mjs).
     for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items)) err(hit.index, hit.message);
+    // And those the 13.3–13.4 readings asked for (chemistry-ch13b.mjs).
+    for (const name of CH13B_LINTS_ON) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the

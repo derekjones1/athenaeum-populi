@@ -47,7 +47,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { chargeWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { changeInXWritings, chargeWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 
 /** The forms typed in several writings, each by its writer. */
 const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings, 'mass-action': massActionWritings };
@@ -110,12 +110,17 @@ function keysFor(answer) {
   if (m) return `${m[1]}*10^${m[2]}`;
   m = answer.match(/^10\^\{(-?\d+)\}$/);
   if (m) return `10^${m[1]}`;
+  // A change in an ICE table, an expression in x (13.4): "-2x", "4x/3".
+  const change = changeInXWritings(answer);
+  if (change) return change.keys;
   return /^-?[\d.]+$/.test(answer) ? answer : null;
 }
 /** A second way an ordinary learner writes the same number, or null. */
 function variantFor(answer, question, form = '') {
   let m = answer.match(/^(-?[\d.]+)\\times10\^\{(-?\d+)\}$/);
   if (m) return { keys: `${m[1]} x 10^${m[2]}`, kind: 'letter-x' };
+  const change = changeInXWritings(answer);
+  if (change) return change.variant;
   // A bond order's half typed as the fraction it is: 0.5 as 1/2, 2.5 as 5/2.
   if (/decimal-or-fraction/.test(form) && /^\d*\.5$/.test(answer)) return { keys: `${Math.round(Number(answer) * 2)}/2`, kind: 'fraction' };
   if (/^\d+$/.test(answer) && /oxidation/i.test(question)) return { keys: `+${answer}`, kind: 'plus-sign' };

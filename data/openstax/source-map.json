@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 13,
-      "mappedSections": 66,
+      "mappedSections": 68,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7862,6 +7862,24 @@
       "moduleId": "m68798",
       "sourceTitle": "Equilibrium Constants",
       "moduleSha256": "56de8f32a2a9374f41e2b953f4503c97490c0e6545c3217011c5bfeca1765541"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/03-shifting-equilibria-le-chateliers-principle.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "13.3",
+      "moduleId": "m68799",
+      "sourceTitle": "Shifting Equilibria: Le Châtelier’s Principle",
+      "moduleSha256": "f931ac832b2f2c14e2e2f5cfb4ce15d060329df5d9601adb75e43b1287aac46f"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "13.4",
+      "moduleId": "m68801",
+      "sourceTitle": "Equilibrium Calculations",
+      "moduleSha256": "3d150e08f4d261e6333ca936d4c70be14a0cd5e74f97315c12c2b2e721accbdf"
     }
   ],
   "appendices": [

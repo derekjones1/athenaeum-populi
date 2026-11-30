@@ -1,6 +1,6 @@
 ---
 title: Fundamental Equilibrium Concepts
-description: Fundamental Equilibrium Concepts — chemical equilibria and equilibrium constants.
+description: Fundamental Equilibrium Concepts — chemical equilibria, equilibrium constants, Le Châtelier’s principle, and equilibrium calculations.
 source_chapter: "13"
 weight: 17
 ---
@@ -26,8 +26,8 @@ introduction to the essential aspects of chemical equilibria.
 
 - **Chemical Equilibria** — describing the nature of equilibrium systems; and explaining the dynamic nature of a chemical equilibrium.
 - **Equilibrium Constants** — deriving reaction quotients from chemical equations representing homogeneous and heterogeneous reactions; calculating values of reaction quotients and equilibrium constants, using concentrations and pressures; and relating the magnitude of an equilibrium constant to properties of the chemical system.
-
-The chapter’s remaining sections, Shifting Equilibria: Le Châtelier’s Principle and Equilibrium Calculations, are being written and will appear here when they are finished and verified.
+- **Shifting Equilibria: Le Châtelier’s Principle** — describing the ways in which an equilibrium system can be stressed; and predicting the response of a stressed equilibrium using Le Châtelier’s principle.
+- **Equilibrium Calculations** — identifying the changes in concentration or pressure that occur for chemical species in equilibrium systems; and calculating equilibrium concentrations or pressures and equilibrium constants, using various algebraic approaches.
 
 ---
 

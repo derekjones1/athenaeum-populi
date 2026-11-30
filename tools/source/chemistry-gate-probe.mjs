@@ -23,8 +23,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { answerUnits, keyedUnits, labelledQuantities, listMembers, printedAbbreviations, quotientAndDirection, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
+import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
@@ -235,6 +235,47 @@ function chapterThirteenItems(unit, answer, base) {
     const key = directed.value.replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}');
     return [{ ...base, question: closed(base.question, 'Enter the reaction quotient.'), type: 'fillin', form: key === '0' ? 'whole-number' : '', answer: key }, choice];
   }
+  // One response per stress ("T increase = shift right, V decrease = shift
+  // left", 13.3's [8]): one direction choice per stress, its stem the
+  // lead-in's own question about that stress, restated for the one part.
+  const stresses = unit.partText ? stressClauses(answer) : [];
+  if (stresses.length) {
+    const asks = String(unit.lead ?? '').split(/(?<=\?)\s+/);
+    const items = stresses.map((clause) => {
+      const asked = asks.find((sentence) => new RegExp(`\\b${clause.stress}\\b`).test(sentence));
+      if (!asked) return null;
+      const question = `${asked.replace(/each of the following equilibria/, 'the following equilibrium').replace(/affect each\?/, 'affect the following equilibrium?')} ${unit.partText}. In which direction will the system proceed to reach equilibrium?`;
+      const key = /^\s*no effect\s*$/i.test(clause.response) ? 'no shift' : clause.response.replace(/^shift\s+/, '');
+      return { ...base, question, type: 'multiplechoice', options: ['left', 'right', 'no shift'], answer: key };
+    });
+    if (items.every(Boolean)) return items;
+  }
+  // One response per species ("[H _2 ] increases, [CO] decreases, …", [10],
+  // [12]): one choice per species, the part narrowed to it.
+  const species = unit.partText ? (speciesClauses(answer).length ? speciesClauses(answer) : listedSpeciesClauses(unit.partText, answer)) : [];
+  if (species.length) {
+    return species.map((clause) => ({
+      ...base,
+      question: `${unit.lead} ${unit.partText.replace(/\bconcentrations of (?:[^,?]+,\s*)+(?:and\s+)?[^,?]+?(?=\s+at\b)|\bconcentration of each reactant and product\b/, `concentration of ${clause.printed}`)}`,
+      type: 'multiplechoice', options: ['increases', 'decreases', 'no change'], answer: clause.said,
+    }));
+  }
+  // A row of changes in an ICE table (13.4's [11]): one plain fill-in per blank.
+  const row = iceRow(unit.partText ?? unit.stem, answer);
+  if (row) {
+    // The page states the given entry in words (the row is a table above the items).
+    const given = row.filter((column) => column.given).map((column) => `The change for ${column.species} is $${column.change}x$.`).join(' ');
+    return row.filter((column) => !column.given).map((column) => ({ ...base, question: `${base.question}${given ? ` ${given}` : ''} Enter the change for ${column.species} in terms of x.`, type: 'fillin', form: '', answer: `${column.change}x` }));
+  }
+  // A value per species ("[PCl _5 ] = 1.80 M ; [Cl _2 ] = 0.195 M ; …"): one fill-in per species.
+  const values = speciesValues(answer);
+  if (values.length >= 2) {
+    return values.map((entry) => ({ ...base, question: closed(base.question, `Enter the equilibrium value of ${entry.formula}.`), type: 'fillin', form: '', answer: entry.numeral.printed.replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}') }));
+  }
+  // One number after its label ("[NH _3 ] = 9.1 × 10^{−2} M", "P O 2 = 49
+  // torr"): a fill-in keyed with the number, not the label's subscript.
+  const labelled = /^(?:\[[^\][]+\]|P\s*_?\s*[A-Z][A-Za-z0-9 _]*?)\s*=\s*([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*[A-Za-z]*$/.exec(answer);
+  if (labelled) return [{ ...base, type: 'fillin', form: '', answer: labelled[1].replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}') }];
   const { shape } = shapeOf(answer, unit.stem);
   const offered = [...String(unit.stem).matchAll(/([<>≈])\s*(\d+(?:\.\d+)?)/g)].map((match) => `${match[1]} ${match[2]}`);
   const compared = /([<>≈])\s*(\d+(?:\.\d+)?)/.exec(answer);
@@ -474,9 +515,13 @@ export function probeModule(xml) {
     if (twoUnitAnswer(unit.answer, unit.stem).length || labelledQuantities(unit.answer).length) {
       return itemsFor(unit, units).map((item) => `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`).join('\n');
     }
-    // A law per reaction, or a yes or no per question: the coverage gate
-    // requires each item, so the page carries them all.
-    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem) || quotientAndDirection(unit.answer)) {
+    // A law per reaction, or a yes or no per question — or a response per
+    // stress or per species, a change per blank of an ICE row, a value per
+    // species (13.3, 13.4): the coverage gate requires each item, so the
+    // page carries them all.
+    const perClause = (unit.partText && (stressClauses(unit.answer).length || speciesClauses(unit.answer).length || listedSpeciesClauses(unit.partText, unit.answer).length))
+      || iceRow(unit.partText ?? unit.stem, unit.answer) || speciesValues(unit.answer).length >= 2;
+    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem) || quotientAndDirection(unit.answer) || perClause) {
       return itemsFor(unit, units).map((item) => (item.type === 'textin'
         ? `{{< textin question="${quoted(item.question)}" answer="${quoted(item.answer)}" answerForm="${item.form}" hint="h" >}}\n`
         : item.type === 'fillin' ? `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`

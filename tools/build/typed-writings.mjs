@@ -97,6 +97,22 @@ export function quantumWritings(key, { variants = false } = {}) {
   return out;
 }
 
+/**
+ * A change in an ICE table keyed as an expression in x (`-2x`, `x`,
+ * `\frac{4}{3}x`, `-\frac{1}{4}x`; 13.4), as `{ keys, variant }` for a plain
+ * fill-in's MathLive field, or null for any other key. Pass A types the
+ * coefficient, then x — a fraction as "4x/3", which the field's "/" sets as
+ * the fraction 4x over 3; --variants types the fraction in parentheses before
+ * x, "(4/3)x", and a whole coefficient with "*", "2*x".
+ */
+export function changeInXWritings(key) {
+  const match = /^(-?)(?:\\frac\{(\d+)\}\{(\d+)\}|(\d*))x$/.exec(String(key ?? '').replace(/−/g, '-').replace(/\\[td]frac/g, '\\frac'));
+  if (!match) return null;
+  const [, sign, top, bottom, whole] = match;
+  if (top) return { keys: `${sign}${top === '1' ? '' : top}x/${bottom}`, variant: { keys: `${sign}(${top}/${bottom})x`, kind: 'fraction-before-x' } };
+  return { keys: `${sign}${whole}x`, variant: whole ? { keys: `${sign}${whole}*x`, kind: 'times-sign' } : null };
+}
+
 /** A charge key ("4", "-3") as typed number first ("4+", "3-") and sign first ("+4", "-3"). */
 export function chargeWritings(answer) {
   const value = Number(String(answer).replace(/−/g, '-'));

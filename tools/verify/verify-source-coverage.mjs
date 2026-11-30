@@ -118,9 +118,9 @@ import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedQuantity, checkYourLearning, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, splittingStem, texAsText, twoUnitAnswer, unitScore, unlinked,
+  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { MATCH_FLOOR, askedClosing, askedQuestionOf, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws } from './verify-source-keys.mjs';
+import { MATCH_FLOOR, askedClosing, askedQuestionOf, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -965,6 +965,38 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       ...(own.some((item) => item.type === 'fillin' || item.type === 'selfcheck') ? [] : [`the quotient (${JSON.stringify(read.value)}) as a fill-in, or a self-check where it is no number`]),
     ];
   };
+  // …and an answer of one response per stress ("T increase = shift right, V
+  // decrease = shift left", 13.3's [8]) or per species ("[H _2 ] increases,
+  // [CO] decreases, [CH _3 OH] increases", [10] and [12]; keyed-units
+  // `stressClauses`, `speciesClauses`), only when each has its multiple
+  // choice: one whose question names that stress, or whose closing asks the
+  // concentration of that species.
+  const clausesLacking = (unit, unitIndex) => {
+    if (!keyedOnly || !unit.answer) return [];
+    const segment = segmentOf(unit);
+    const own = items.filter((item, itemIndex) => item.type === 'multiplechoice' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    const stresses = stressClauses(segment);
+    // ([10](f)'s "no changes." under a part that lists its species: one each.)
+    const species = speciesClauses(segment).length ? speciesClauses(segment) : listedSpeciesClauses(unit.partText, segment);
+    // …and a row of changes in an ICE table (13.4's [11]; keyed-units
+    // `iceRow`): one fill-in per blank, its closing naming the species.
+    const row = iceRow(unit.partText ?? unit.stem, segment) ?? [];
+    // …and a value per species ("[PCl _5 ] = 1.80 M ; [Cl _2 ] = 0.195 M ;
+    // …", 13.4; verify-source-keys `speciesValues`): one fill-in per species,
+    // its closing naming it, or a self-check that prints its number.
+    const values = speciesValues(segment);
+    const closingWords = (item) => new Set(String(askedClosing(item.question)).split(/\s+/).map((word) => word.normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-').replace(/[.,;:?]+$/, '')));
+    const valued = values.length >= 2 ? values.filter((entry) => !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
+      && ((item.type === 'fillin' && closingWords(item).has(entry.formula))
+        || (item.type === 'selfcheck' && printedNumerals(texAsText(item.model)).some((numeral) => sameNumeral(numeral, entry.numeral)))))) : [];
+    const filled = items.filter((item, itemIndex) => item.type === 'fillin' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    return [
+      ...row.filter((column) => !column.given && !filled.some((item) => askedChange(row, askedClosing(item.question)) === column)).map((column) => `the blank under ${column.species} as a fill-in`),
+      ...valued.map((entry) => `the value of ${entry.formula} as a fill-in`),
+      ...stresses.filter((clause) => !own.some((item) => askedStress(stresses, item.question) === clause)).map((clause) => `the ${clause.stress} ("${clause.response}")`),
+      ...species.filter((clause) => !own.some((item) => askedSpecies(species, askedClosing(item.question)) === clause)).map((clause) => `the species "${clause.species}" ("${clause.said}")`),
+    ];
+  };
   return units.map((unit, unitIndex) => {
     const verdict = { id: unit.id, group: unit.group, cls: unit.cls, stem: unit.stem };
     if (omittable(unit)) {
@@ -1021,6 +1053,10 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       const undirected = directionLacking(unit, unitIndex);
       if (undirected.length) {
         return { ...verdict, status: 'missing', how: 'direction', detail: `the source answers a reaction quotient and the direction the system proceeds, and no item carries ${undirected.join(' or ')} — one item each` };
+      }
+      const unclaused = clausesLacking(unit, unitIndex);
+      if (unclaused.length) {
+        return { ...verdict, status: 'missing', how: 'per-clause', detail: `the source answers one response per stress, per species, or per blank of an ICE row, and no item asks ${unclaused.join(', ')} — one item each, its question naming the one it asks` };
       }
       const folded = taken.score < 0.9 && isCheckQuestion(item.question, source.checkQuestions);
       return {

@@ -9910,6 +9910,194 @@ floor moved (19,326 records).
 
 Unchanged: Sections 13.3 and 13.4, which finish chapter 13.
 
+## Chapter 13, Sections 13.3–13.4, which finish the chapter (November 29, 2026)
+
+From commit `024b3156`, at Derek's word ("Let's work on the next two sections
+of chemistry"): 13.3 Shifting Equilibria: Le Châtelier’s Principle (m68799)
+and 13.4 Equilibrium Calculations (m68801). The chapter's prep was the last
+run's; shapes, the figure screen, and the probe were regenerated. Printed
+exercise offsets are +30 (printed 31–49) and +49 (printed 50–89); the answer
+key is on PDF pages 1168–1169. The landing and the cover list four sections
+and lose their "being written" sentences.
+
+110 ledger records: 13.3 has 48 (39 multiple-choice items, 2 expression
+text-recall items, 7 self-checks; no added item), 13.4 has 62 (16 in the body
+from its six Check Your Learning boxes, 46 from its twenty keyed exercises:
+51 fill-ins, 2 expression text-recall items, 9 self-checks). Blind solve
+(Fable): 94 items, 90 agreed, 2 disagreed, 2 flagged "also defensible". Both
+disagreements were one ambiguity — printed 74(a) and 76(a) say the change is
+"small enough to be neglected", and the solver entered the initial value;
+each closing now ends ", after subtracting the change found with that
+assumption.", and a fresh two-item re-solve agreed. The flags (−49 for 49
+torr; 1.89 for 1.90 atm with 298 K) are adjudicated, the keys standing.
+Errata 3650–3671 (22), with eight decisions entries and three deviation
+entries.
+
+### Rulings before the wave (the parent's)
+
+- **A change in an ICE table is the new `change-in-x` row**, approved by
+  Derek mid-run ("That should be good if it's visually fine, and just a table
+  then shouldn't be an issue"): a small Markdown table above each part — the
+  species as column heads, a "Change" row with the given entry and the
+  blanks — then one plain `fillin` per blank keyed with an expression in x
+  (`-2x`, `\frac{4}{3}x`), each stem stating the given entry in words. The
+  gate agent's first form printed the row inline in the stem; the parent sent
+  it back for the table.
+- **Printed 38 (temperature and volume)**: the `direction` row, two choices
+  per part, left / right / no shift. **Printed 40 and 42 ("what will happen
+  to the concentrations")**: the `name-or-level-per-part` row, one choice per
+  species per part, increases / decreases / no change; printed 42's closing
+  sentence about carbon is one self-check after its twelve choices.
+- **Example 4's second Check Your Learning** is keyed 0.07, 1.07, 1.87 M for
+  the source's 0.06, 1.06, 1.88 (x rounded to 0.94 before it is subtracted;
+  the print returns K = 55.6 for the stem's 50.5).
+- **Two worked-example slips are corrected**: Example 4's [PCl₅], 0.87 →
+  0.86 M, and Example 5's three-figure root, 8.56 → 8.57 × 10⁻⁶.
+- **A ΔH or a K a stem or the body states is not changed** where Appendix G
+  gives another value; five such ΔH values are under "Reviewed and not
+  errata".
+
+### What the gates and the grader had to be taught
+
+One gate agent, six rounds, each change with a test
+(`tools/verify/verify-source-keys.chapter-13b.test.mjs`, 15 checks, each
+broken once). Before the wave: printed 38 had no unit per stress and "no
+effect" was not read as no shift; printed 40(b) was read as (f); the ICE
+blanks were `symbolic` and are now each held to its own blank and its stated
+entry; a several-quantities fill-in keyed with any species' number passed.
+From the real pages: a list of part letters renamed by a count phrase ("In
+the four changes above"); an unlettered answer split over lettered parts,
+whose self-check may omit the expression the page's `mass-action` item keys
+(the hand probe had read only the verdict's status, not its changed words —
+`engine-gate.mjs` now prints them); "identify two sets" and an "A or B"
+answer in the sample-answer form; `$4x$` in a model answer read as the
+source's 4x. `verify:typed` types the new keys. The lint that requires "Type
+a fraction as 1/2." covers equation keys only; it now refuses the sentence on
+a key in x, where typing 4/3x makes 4/(3x).
+
+### What each reading found
+
+- **Checkers.** 13.3: 5 defects, 6 concerns, no wrong key — rubrics that
+  checked two of four listed ways or stopped before the condition. 13.4: 6
+  defects, 10 concerns, every key matching — and **the parent's own ruling
+  was wrong**: printed 88's `last-digit:1` graded the stem's own 1.91 right;
+  it is `0`. Two self-checks needed the sample-answer form; a model answer
+  that stopped short of its question was completed.
+- **Claim pass**: 8 findings. Corrected with Source notes: the Haber
+  constant "on the order of 10⁻⁵ at 25 °C" (500 °C; Appendix G gives about
+  6 × 10⁵ at 25 °C), "roughly two billion pounds" of ammonia a year (38
+  billion; USGS, 2024), and H₂CO₃ named "hydrogen carbonate". Kept with a
+  Source note: K_c = 50.0 at 400 °C beside the book's 50.2 at 448 °C, and
+  the NO example's "air at 1 atm" beside concentrations eight times too
+  large. **The sentence the page had added to printed 84(b)'s model answer
+  was unsound**: the exercise's two mixtures do not conserve carbon, and the
+  model answer now says the second does not follow from the first. The claim
+  pass found both things the parent had suspected.
+- **Consistency reader**: 12 findings — the symbol sentence of a
+  `mass-action` item written four ways (now "Write it as Kc." where the stem
+  already asks for the expression), hints that named Section 13.2 beside
+  twins that did not, x written three ways, overlapping rubric clauses, a
+  model answer calling pressures concentrations, and two pairs of playbook
+  rules that could not both be followed.
+- **Rendered pages**: two readers on 13.4 (the first tables transcribed from
+  ICE-table images); every cell matched the print. The parent read three
+  tiles.
+- **Fix check**: four changes and eight judgment calls, no wrong key or
+  fact; the ammonia figure moved from 37 to 38 billion pounds (37.5
+  unrounded).
+
+### Lints written during the run
+
+`tools/lint/chemistry-ch13b.mjs`, each broken once. On, with the book
+silent: a coefficient or sign outside a variable's math; a rubric clause
+that ends before its point; an unbalanced bracket in a rubric clause; a
+Source note between a lead-in and its list. Off, with the count: rubric
+clauses that overlap (66 hits; "parallel" needs a ruling). Measured only: a
+key that another item's stem on the page prints (9 hits in 3.3, 5.3, 11.4,
+13.2, 13.4).
+
+### What the process got wrong
+
+- The parent ruled `last-digit:1` for printed 88 without setting the key ± 1
+  beside the stem's own numbers; the checker and `verify:replay` both caught
+  it. A values agent should make that test before it proposes `1`.
+- The gate agent's hand probe passed a form the corpus gate failed, twice,
+  because it read a verdict's status and not its changed words.
+- The parent's ruling for 84(b) ("complete the model answer") produced a
+  sentence that argued from the computation it was checking; the claim pass
+  caught it.
+- The parent launched the readings before building the site (run.md: the
+  site is built once before the first reading).
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 33,724 | 33,924 | 33,727 → 33,930 |
+| Chemistry section author (reader) | 24,326 | 24,365 | 24,354 → 24,385 |
+
+The budgets rose by the approved row's own words (the row, 172; its table
+line, 31). Four clauses were fitted inside by trimming the new row: the
+fraction sentence is an equation key's; a one-figure misrounded key keeps
+`last-digit:0`; a DATA table printed as an image keeps its cells (an ICE
+table is transcribed); "Write it as Kc." in the `mass-action` row. Lessons:
+seventeen became gates, lints, or tests; four became rule clauses; history
+only — a check step may substitute the answer as reported; the
+rounded-intermediates note needs a variant for a page whose result moves;
+the values agent's test of an allowance against the stem.
+
+### What the run cost
+
+Agents: values 147k tokens; run-facts Clerk 125k; gate agent 546k (six
+rounds); authors 265k and 348k (four rounds each); checkers 206k and 240k;
+claim pass 127k; consistency 264k; rendered-page readers 134k and 125k; fix
+check 170k; blind solver 116k and 68k; lint agent 114k; errata drafter 158k.
+
+### Close-out
+
+`npm test`, `verify:replay`, `source:verify`, the build, and `check:build`
+closed green; the browser suite 201 passed. `verify:typed` on chapter 13, as
+typed and with `--variants`: 159 items, 0 not graded correct. Floors: 19,436
+records (19,326), 8,442 confirmed (8,337), 5,413 covered (5,349), 9,938
+replayed (9,812).
+
+### For Derek
+
+1. **The `change-in-x` items, as built** — look at printed 60 on the 13.4
+   page. Recommended: keep. One thing to know: in the field, typing 4/3x
+   makes 4/(3x), graded wrong with no message; (4/3)x, 4x/3 and the
+   fraction key then x are right. Recommended: a grader message for a
+   variable left in a denominator, in the next run that touches the field.
+2. **The closing sentence of a `direction` choice on a SHIFT.** The row's
+   one sentence, "In which direction will the system proceed to reach
+   equilibrium?", now closes 13.3's eight temperature and volume choices,
+   where "no shift" is an option. Recommended: keep the one sentence; the
+   alternative is a second, "In which direction will the equilibrium
+   shift?", for a stress on a system at equilibrium.
+3. **Example 4's second Check Your Learning, [H₂] = 0.07** is a one-figure
+   key on a rounding edge (0.0650): the lint holds it to `last-digit:0`, so
+   the source's 0.06 is graded wrong while its two siblings accept the
+   source's print. Recommended: keep; the alternative is to let a
+   one-figure corrected key take `last-digit:1`.
+4. **Overlapping rubric clauses**: 66 in the book by the lint's first
+   reading, most of them sound parallel clauses. Recommended: a ruling on
+   "parallel" (same length, differing in up to three words) and a sweep in a
+   run of its own.
+5. **Printed 84(b)'s fill-in** keeps the source's "Compare … discuss …
+   Explain …" above a number field, because the gate binds the item only by
+   its whole stem; the self-check under it carries the discussion.
+   Recommended: teach the gate a part's question cut at its first sentence,
+   with the next gate change.
+6. **Still open**: the typing guide's "Subscripts are plain numbers: k1,
+   k-1" under a `Kc` key (a guide line per kind of key).
+
+### Next
+
+Chapter 14, Acid-Base Equilibria (seven sections; its ICE tables are images
+too, and its answers are the first logarithms: the `decimal-places:<n>`
+token is settled at its gate probe). Block 5's Knowledge Check (chapters
+12–15) follows chapter 15.
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under
@@ -10007,3 +10195,5 @@ the ban, with its page and line. The ban is reviewed from this list.
   powers in an inline fraction; and the model answer of the lead chloride
   self-check (line ~954), a charge and an exponent in a small denominator.
   Mild: lines ~44, 46, 109, 113, 971.
+- Chapter 13, Sections 13.3–13.4: none (both authors reported no fraction
+  made hard to read by the ban).

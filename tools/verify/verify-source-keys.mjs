@@ -116,7 +116,7 @@ import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/m
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedQuantity, ceAsPrint, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -1916,6 +1916,27 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3626,
     reason: 'the source answer says a catalyst provides "a path with a lower reaction energy"; the module\'s own text and Summary say it provides a lower activation energy, and its first figure draws the catalyzed and uncatalyzed curves between the same reactant and product energies, so the model answer prints "a lower activation energy"',
   },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
+    exercise: 'fs-idp88215808#check2',
+    kind: 'key',
+    erratum: 3652,
+    reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
+    exercise: 'fs-idm19235840',
+    kind: 'solution',
+    erratum: 3653,
+    reason: 'the source answer to part (b) confirms the assumption "by comparing the initial concentration of the H2S to its concentration at equilibrium (0.824 atm versus 0.810 atm)"; the quantities are pressures, as the stem asks and the units say, so the model answer prints "pressure"',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
+    exercise: 'fs-idp291800000',
+    kind: 'solution',
+    erratum: 3658,
+    reason: 'the source answer to part (b) gives the amount of CO2 and the origin of the water but neither compares it with part (a) nor says whether it is reasonable, as the question asks; the model answer adds the comparison and says the second mixture does not follow from the first (CO + CO2 is 0.53 mol before and 0.90 mol after, with only H2 and water added or removed)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -2407,12 +2428,25 @@ const VARYING_EXERCISE_RE = /\b(?:answers?|responses?) (?:may|will) vary\b|\both
  * …" (1.1: a method, of which the source gives one). Added November 24,
  * 2026 with the fix pass that put those three in the sample-answer form.
  */
-const ASKS_FOR_A_SET_RE = /\bwrite a set of\b|\bidentify an? (?:molecule|compound|substance|element|ion)\b|\bmore than one correct answer\b|\bexplain how you could\b/i;
+const ASKS_FOR_A_SET_RE = /\bwrite a set of\b|\bidentify an? (?:molecule|compound|substance|element|ion)\b|\bmore than one correct answer\b|\bexplain how you could\b|\bidentify (?:two|three|four|\d+) sets of\b/i;
+
+/**
+ * An answer that is two alternatives, either right: two comma lists of as
+ * many members, " or " between them ("4 x , 7 x , −4 x , −6 x or −4 x , −7
+ * x , 4 x , 6 x", 13.4's Example 1 Check Your Learning (c)).
+ */
+export function alternativeLists(answer) {
+  const sides = String(answer ?? '').replace(/[.;]\s*$/, '').split(/\s+or\s+/);
+  if (sides.length !== 2) return false;
+  const [one, two] = sides.map((side) => side.split(/\s*,\s*/).map((member) => member.trim()).filter(Boolean));
+  return one.length >= 2 && one.length === two.length && [...one, ...two].every((member) => member.split(/\s+/).length <= 3);
+}
 
 /** Whether a model answer carries a part's sample whole — its segment less any sentence that only says answers vary. */
 function sampleCarried(segment, model) {
   const sample = segment.split(/(?<=[.!?])\s+/).filter((sentence) => !VARYING_EXERCISE_RE.test(sentence)).join(' ').trim();
-  return Boolean(sample) && phraseCoverage(sample, model) >= 0.95;
+  // The model's math read as it prints ("$-4x$" is the source's "−4 x").
+  return Boolean(sample) && Math.max(phraseCoverage(sample, model), phraseCoverage(sample, texAsText(model))) >= 0.95;
 }
 
 /**
@@ -3225,6 +3259,28 @@ function measuredUnits(answer) {
   return out;
 }
 
+/**
+ * A value per species, each after its concentration in square brackets or
+ * its pressure P — "[NO _2 ] = 1.17 × 10^{−3} M ; [N _2 O _4 ] = 0.128 M",
+ * "[H _2 S] = 0.810 atm, [H _2 ] = 0.014 atm, …", "P N 2 O 3 = 1.90 atm and
+ * P NO = P NO 2 = 1.90 atm", "[ OH^{−} ] = [ NH 4^{+} ] = 0.0021 M ; …"
+ * (13.4: one fill-in per species) — as `[{ formula, numeral }]`, every label
+ * of a chain given the chain's one number.
+ */
+export function speciesValues(answer) {
+  // Each species once: an answer that gives two sets ("[A] = 0.1 M, …; and
+  // [A] = 0.01, …", 13.4's [1]) is no value per species.
+  const entries = String(answer ?? '').split(/[,;]|\s+and\s+/).flatMap((piece) => {
+    const links = piece.split('=');
+    if (links.length < 2) return [];
+    const numeral = printedNumerals(links.at(-1))[0];
+    const labels = links.slice(0, -1).map((link) => /^\s*\[\s*(.+?)\s*\]\s*$/.exec(link)?.[1] ?? /^\s*P\s*_?\s*([A-Z][A-Za-z0-9 _()^{}+−–-]*?)\s*$/.exec(link)?.[1]);
+    if (!numeral || !labels.every(Boolean)) return [];
+    return labels.map((label) => ({ formula: formulaChars(label), numeral }));
+  });
+  return new Set(entries.map((entry) => entry.formula)).size === entries.length ? entries : [];
+}
+
 function heldNumber(answer, question, key) {
   const closing = String(question).split(/(?<=[.?!][)”’"]?)\s+/).pop();
   // An oxidation number stated in words beside another quantity — "59.95%;
@@ -3283,7 +3339,7 @@ function heldNumber(answer, question, key) {
     // A subscript with no digit is still a formula where it is two symbols
     // or more ("X NaCl = 0.052" beside "X H 2 O = 0.95", 11.4's worked example).
     .filter((entry) => entry.numeral && (/\d/.test(entry.formula) || /^(?:[A-Z][a-z]?){2,}$/.test(entry.formula)));
-  for (const entries of [perFormula, fractions]) {
+  for (const entries of [perFormula, fractions, speciesValues(answer)]) {
     if (entries.length < 2) continue;
     const words = new Set(String(closing).split(/\s+/).map((word) => formulaChars(word.replace(/[.,;:?]+$/, ''))));
     let asked = entries.filter((entry) => words.has(entry.formula));
@@ -3570,7 +3626,19 @@ export function addedSentences(model, solution, question = '') {
 }
 
 export function swappedWords(model, solution, { all = false } = {}) {
-  const words = (text) => foldedPlain(texAsText(String(text ?? ''))).split(' ').filter(Boolean);
+  // A term in one variable keeps its sign as a word, so "−4x" for the
+  // source's "4x" is a change (13.4's Check Your Learning (c)); `plain` would
+  // drop it. The sign must stand before a coefficient and one lowercase
+  // letter alone, never inside a word ("dipole-dipole") or a unit ("−65.9 kJ").
+  // Each such term is one word, its sign and coefficient in it ("neg4x",
+  // "pos2over3x"), so a sign or a coefficient changed is one word changed.
+  // Read alike on both sides: the source's "−4 x" and the page's `$-4x$`
+  // or "−4*x*". Only a term in x with a sign or a coefficient: the source's
+  // "y" of an orbital label (6.3) or "( 1 )/( 2 ) m" (9.4) is read as before.
+  const signed = (text) => text.replace(/(^|[\s,;(])([+−–-]?)\s*(?:\(\s*(\d+)\s*\)\s*\/\s*\(\s*(\d+)\s*\)|(\d+(?:\.\d+)?))?\s*\*?(x)\*?(?![A-Za-z0-9.])/g,
+    (match, lead, sign, top, bottom, whole, variable) => ((sign || top || whole)
+      ? `${lead} ${/[−–-]/.test(sign) ? 'neg' : 'pos'}${top ? `${top}over${bottom}` : whole ?? ''}${variable} ` : match));
+  const words = (text) => foldedPlain(signed(texAsText(String(text ?? '')))).split(' ').filter(Boolean);
   const a = words(solution);
   const b = words(model);
   if (!a.length || !b.length || a.length * b.length > 4e6) return [];
@@ -3613,7 +3681,17 @@ export function swappedWords(model, solution, { all = false } = {}) {
     const typo = from.length === 1 && to.length === 1 && !/\d/.test(from[0] + to[0]) && Math.max(from[0].length, to[0].length) > 1
       && editDistance(from[0], to[0]) <= 1;
     const small = from.length <= 2 && to.length <= 2;
-    const benign = joined || (!all && (position || typo));
+    // …or a LIST of part letters named by a phrase that counts them — "In
+    // (b), (c), (d), and (e), the mass of carbon will change …" printed "In
+    // the four changes above, …" (13.3's [12]: one self-check after the
+    // parts' unlettered items, which the playbook has rename the parts): the
+    // count word must be the number of letters.
+    const letters = from.filter((word) => /^[a-h]$/.test(word));
+    const COUNTS = { two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8 };
+    const counts = to.map((word) => COUNTS[word] ?? (/^\d$/.test(word) ? Number(word) : null)).filter((count) => count !== null);
+    const renamed = letters.length >= 2 && from.every((word) => /^[a-h]$/.test(word) || ['and', 'or'].includes(word))
+      && !to.some((word) => /^[a-h]$/.test(word)) && counts.length === 1 && counts[0] === letters.length;
+    const benign = joined || (!all && (position || typo || renamed));
     // A word changed at the very start or end of the answer has no carried
     // words on that side: "Yes, an ideal solution is formed …" for the
     // source's "No, …" (11.1) is a change, the other side carried.
@@ -3665,6 +3743,30 @@ export function swappedWords(model, solution, { all = false } = {}) {
     swaps.push([a.slice(sourceIndex, sourceIndex + sourceLength).join(' '), b.slice(modelIndex, modelIndex + modelLength).join(' ')]);
   }
   return swaps;
+}
+
+/**
+ * The changed words of a model answer that omits the expression its
+ * exercise's `mass-action` text-in keys — an unlettered answer split over
+ * lettered parts, "K c = ( [ C ]^{2} )/( … ) . [A] = 0.1 M , … ; and [A] =
+ * 0.01, …" (13.4's [1]): part (a)'s text-in carries the expression, part
+ * (b)'s self-check the two sets. Read with each expression the answer prints
+ * put back in front; [] where one of them accounts for every change. Only the
+ * expression: a set dropped is still a change.
+ */
+/** The exercise groups a page's confirmed `mass-action` text-ins key (`swapsBesideExpression`'s condition). */
+export function expressedGroups(markdown, units, options = {}) {
+  return new Set(pageItems(markdown)
+    .filter((item) => item.type === 'textin' && item.form === 'mass-action')
+    .map((item) => judgeKeyedUnit(item, units, options))
+    .filter((verdict) => verdict?.status === 'confirmed').map((verdict) => verdict.exercise.group));
+}
+
+export function swapsBesideExpression(model, answer) {
+  for (const entry of sourceMassActions(answer)) {
+    if (!swappedWords(`${entry.printed} ${model}`, answer).length) return [];
+  }
+  return swappedWords(model, answer);
 }
 
 export function askedClosing(question) {
@@ -4594,6 +4696,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // the fill-ins key): the item's is the species after "is".
     const superlative = /\b(strongest|weakest|highest|lowest|largest|smallest|longest|shortest)\s+[a-z ]*?\bis\s+([^,;]+?)\s*\.?\s*$/i.exec(unit.answer);
     if (superlative && new RegExp(`\\b${superlative[1]}\\b`, 'i').test(item.question)) said = superlative[2];
+    // One stress of several — "T increase = shift right, V decrease = shift
+    // left" (13.3's [8], one choice per stress per part): the clause of the
+    // stress the item's question names. "no effect" is the row's "no shift".
+    // One species of several — "[H _2 ] increases, [CO] decreases, …"
+    // (13.3's [10], [12], one choice per species per part): the words after
+    // the species the closing asks the concentration of.
+    const stressed = stressClause(unit.answer, item.question);
+    if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
+    const species = speciesClause(unit.answer, askedClosing(item.question));
+    if (species) said = species;
     // Options that are chains of rate expressions (12.1: "rate = +½ Δ[ClF₃]/Δt
     // = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", each a whole chain set in math): the key
     // is the option that IS the source's chain, term for term in its order —
@@ -4878,6 +4990,30 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     };
   }
   if (item.type === 'fillin') {
+    // A change in an ICE table, an expression in x (13.4's [11] and Example
+    // 1's Check Your Learning): one plain fill-in per blank, its closing
+    // naming the species ("Enter the change for SO₃ in terms of x."), held to
+    // THAT blank's change — never to a sibling blank's, and never to an
+    // entry the stem gives.
+    const ice = iceRow(unit.partText ?? unit.stem, unit.answer);
+    if (ice) {
+      const asked = askedChange(ice, askedClosing(item.question));
+      const typed = changeInX(item.answer);
+      const differs = { status: 'key-differs', exercise };
+      if (!asked) return { ...differs, detail: `source ${unit.id} is a row of changes in an ICE table (${JSON.stringify(unit.answer.slice(0, 80))}); the item's closing must name the one species whose blank it asks ("Enter the change for SO₃ in terms of x.")` };
+      if (asked.given) return { ...differs, detail: `the change the closing asks is given in source ${unit.id}'s own row — no blank; the item asks nothing` };
+      // The given entry the stem states in words ("The change for O₂ is
+      // $+x$.", the row a table above the items) must be the row's own: its
+      // species a given column, its change the one printed there.
+      const stated = statedChange(item.question);
+      const givenColumns = ice.filter((column) => column.given);
+      if (givenColumns.length && !stated) return { ...differs, detail: `the stem must state the given entry of source ${unit.id}'s row in words ("The change for O₂ is $+x$.")` };
+      if (stated && !givenColumns.some((column) => column.species === stated.species && stated.change !== null && Math.abs(column.change - stated.change) < 1e-9)) {
+        return { ...differs, detail: `the stem states a given entry source ${unit.id}'s row does not print (${givenColumns.map((column) => `${column.species} ${column.change}x`).join(', ')})` };
+      }
+      if (typed === null || Math.abs(typed - asked.change) > 1e-9) return { ...differs, detail: `fill-in keys ${JSON.stringify(item.answer)} for the blank its closing names, whose change source ${unit.id} prints as ${asked.change}x` };
+      return { status: 'confirmed', exercise };
+    }
     const key = keyNumeral(item.answer);
     if (!key) return { status: 'symbolic', exercise };
     // A value read off a graph (`reading:<division>`, 9.2's syringe): the
@@ -5277,9 +5413,23 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // others. The same form — what every correct set has, then "Sample
   // answer:" and the source's set whole — so the rubric is the criteria and
   // not the source's own rows, which only the source's set can meet.
+  // …and an answer of ALTERNATIVES, either one right — "4 x , 7 x , −4 x ,
+  // −6 x or −4 x , −7 x , 4 x , 6 x" (13.4's Example 1 Check Your Learning
+  // (c)): what a right answer has, then "Sample answer:" and the source's
+  // answer whole, both alternatives, so the rubric demands neither.
   if (judged.status === 'diverges' && item.type === 'selfcheck' && /\bSample answer:/.test(item.model)
-    && ASKS_FOR_A_SET_RE.test(item.question) && sampleCarried(unit.answer, item.model)) {
-    return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'a "write a set of" exercise: the source\'s set carried whole as the sample in the model answer' };
+    && (ASKS_FOR_A_SET_RE.test(item.question) || alternativeLists(unit.answer))) {
+    // An unlettered answer split over lettered parts prints the expression
+    // part (a)'s `mass-action` text-in keys before the sets (13.4's [1]):
+    // the sample is the sets, and `checkCorpus` holds an expression left out
+    // to that text-in on the page (`omits`, `expressedGroups`).
+    const expressions = sourceMassActions(unit.answer);
+    const bare = expressions.reduce((text, entry) => text.replace(entry.printed, ' '), unit.answer).replace(/^\s*\.\s*/, '').trim();
+    if (sampleCarried(unit.answer, item.model) || (expressions.length && sampleCarried(bare, item.model))) {
+      const omits = expressions.filter((entry) => !swappedWords(`${entry.printed} ${item.model.replace(/^.*?\bSample answer:\s*/s, '')}`, unit.answer).length
+        && swappedWords(item.model.replace(/^.*?\bSample answer:\s*/s, ''), unit.answer).length).map((entry) => entry.printed);
+      return { status: 'reworded', exercise, coverage: judged.coverage, ...(omits.length ? { omits } : {}), detail: `a "write a set of" exercise: the source's set carried whole as the sample in the model answer${omits.length ? ', the expression another item keys left out' : ''}` };
+    }
   }
   return { ...judged, exercise };
 }
@@ -5427,14 +5577,30 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     const differencesBefore = differences.length;
     // This page's items by the unit each transcribes, for `conditionalUnwrapped`.
     const shape = [];
+    // The exercises whose expression a `mass-action` text-in on this page
+    // keys: a self-check of the same exercise may leave it out
+    // (`swapsBesideExpression`, 13.4's [1]).
+    const expressed = !units ? new Set() : expressedGroups(pageMarkdown, units, { aliases, elements, abbreviations });
     for (const item of pageItems(pageMarkdown)) {
       const where = `${section.localPath}:${item.line}`;
       // A sortbins that sorts a lettered exercise's parts is read against
       // that exercise (`judgeKeyedSortbins`); any other falls through to
       // `judgeSortbins`'s table reading below.
-      const keyedVerdict = !units ? null
+      let keyedVerdict = !units ? null
         : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
           : judgeKeyedUnit(item, units, { aliases, elements, abbreviations });
+      // A sample that leaves out the expression (`omits`) stands only beside
+      // the text-in that keys it; with none on the page, it diverges.
+      if (keyedVerdict?.omits && !expressed.has(keyedVerdict.exercise.group)) {
+        keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, coverage: keyedVerdict.coverage, detail: `the sample leaves out the expression ${keyedVerdict.omits.join(', ')}, and no mass-action text-in of the exercise on this page keys it` };
+      }
+      if (keyedVerdict?.swaps && item.type === 'selfcheck' && expressed.has(keyedVerdict.exercise.group)) {
+        const own = units.find((unit) => unit.id === keyedVerdict.exercise.id);
+        if (own && !swapsBesideExpression(item.model, own.answer).length) {
+          const { swaps, edits, ...rest } = keyedVerdict;
+          keyedVerdict = rest;
+        }
+      }
       if (keyedVerdict) {
         // A key the book corrects on purpose stays a disclosed correction,
         // with its erratum, however near the source's print it lands.

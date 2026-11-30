@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { changeInXWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -75,5 +75,19 @@ test('a mass-action key is typed as the guide says, and in a second ordinary wri
     for (const { typed } of [...massActionWritings(key), ...massActionWritings(key, { variants: true })]) {
       assert.equal(checkChem(typed, key, { form: 'mass-action' }).status, 'correct', `${key}: ${typed}`);
     }
+  }
+});
+
+test('a change in an ICE table, an expression in x, is typed as a coefficient then x, and in a second writing; both grade right (Chemistry 2e 13.4)', async () => {
+  const { checkAnswer } = await import('../../assets/js/lib/math/check-answer.mjs');
+  assert.deepEqual(changeInXWritings('-2x'), { keys: '-2x', variant: { keys: '-2*x', kind: 'times-sign' } });
+  assert.deepEqual(changeInXWritings('x'), { keys: 'x', variant: null });
+  assert.deepEqual(changeInXWritings('\\frac{4}{3}x'), { keys: '4x/3', variant: { keys: '(4/3)x', kind: 'fraction-before-x' } });
+  assert.deepEqual(changeInXWritings('-\\frac{1}{4}x'), { keys: '-x/4', variant: { keys: '-(1/4)x', kind: 'fraction-before-x' } });
+  assert.equal(changeInXWritings('0.50'), null);
+  assert.equal(changeInXWritings('6.00\\times10^{-2}'), null);
+  for (const key of ['-2x', '2x', 'x', '-x', '3x', '-3x', '\\frac{4}{3}x', '-\\frac{2}{3}x', '-\\frac{1}{4}x']) {
+    const { keys, variant } = changeInXWritings(key);
+    for (const typed of [keys, variant?.keys].filter(Boolean)) assert.equal(await checkAnswer(typed, key, {}), 'correct', `${key}: ${typed}`);
   }
 });

@@ -75,9 +75,8 @@ chemistry, and nuclear chemistry.
 - **Kinetics** — chemical reaction rates, the factors that affect them,
   rate laws, integrated rate laws, collision theory, reaction mechanisms,
   and catalysis.
-- **Fundamental Equilibrium Concepts** — chemical equilibria and
-  equilibrium constants. The chapter’s last two sections, Le Châtelier’s
-  principle and equilibrium calculations, are being written.
+- **Fundamental Equilibrium Concepts** — chemical equilibria, equilibrium
+  constants, Le Châtelier’s principle, and equilibrium calculations.
 
 ## Appendices
 

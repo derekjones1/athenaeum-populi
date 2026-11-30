@@ -10995,6 +10995,95 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3627,
       "rationale": "The Mario J. Molina box says the majority of atmospheric chlorine exists as the catalytically inactive forms Cl₂ and ClONO₂. NOAA and WMO, Twenty Questions and Answers About the Ozone Layer: 2022 Update, Question 7, name the reservoir gases as HCl and ClONO₂. The page prints HCl and ClONO₂, with a visible Source note directly after the paragraph citing that assessment and a footer clause. Found by the claim pass, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68801",
+      "sourceElementIds": [
+        "fs-idp178654352"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3650,
+      "rationale": "The example \"Calculation of Equilibrium Concentrations\" prints [PCl₅] = 1.00 − 0.135 = 0.87 M, subtracting the root rounded to 0.135 and rounding the tie 0.865 up. The root carried is 0.135091, and 1.00 − 0.135091 = 0.864909, which is 0.86. The page prints 0.86 in the result and the check with a visible Source note and a footer clause. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68801",
+      "sourceElementIds": [
+        "fs-idp64062640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3651,
+      "rationale": "The example \"Calculation of Equilibrium Concentrations Using an Algebra-Simplifying Assumption\" prints the three-figure root as x = 8.56 × 10⁻⁶ M. The quadratic x² + 4.9 × 10⁻¹⁰ x − 7.35 × 10⁻¹¹ = 0 has the root 8.573 × 10⁻⁶, which is 8.57 × 10⁻⁶ at three figures; the two-figure 8.6 × 10⁻⁶ is right. The page prints 8.57 × 10⁻⁶ with a visible Source note and a footer clause. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68801",
+      "sourceElementIds": [
+        "fs-idp88215808",
+        "fs-idp222432912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3652,
+      "rationale": "The answer to the second Check Your Learning of \"Calculation of Equilibrium Concentrations\" prints [H₂] = 0.06 M, [I₂] = 1.06 M, and [HI] = 1.88 M, from x rounded to 0.94 before it is subtracted; those values return K = 55.6 for the stem's 50.5. With x carried (0.934984) the concentrations are 0.0650, 1.0650, and 1.8700, so the fill-ins key 0.07, 1.07, and 1.87, each with a Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the values report and the parent, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68801",
+      "sourceElementIds": [
+        "fs-idm19235840"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3653,
+      "rationale": "The answer to the H₂S exercise prints the equilibrium pressures in square brackets and, in part (b), confirms the assumption \"by comparing the initial concentration of the H2S to its concentration at equilibrium (0.824 atm versus 0.810 atm)\". The quantities are pressures, as the stem asks and the units say. The model answer prints \"pressure\", with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the rendered-page reader and the consistency reader, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/03-shifting-equilibria-le-chateliers-principle.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68799",
+      "sourceElementIds": [
+        "fs-idp44583392"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3654,
+      "rationale": "The ammonia case study gives K_P \"on the order of 10⁻⁵ at 25 °C\". Appendix G's free energies give ΔG° = −33.0 kJ and K_P about 6 × 10⁵ at 25 °C; a constant of the order of 10⁻⁵ is the one near 500 °C (Section 13.4's K_c = 6.00 × 10⁻² at 500 °C is K_P = 1.49 × 10⁻⁵). The page prints \"at 500 °C\" with a visible Source note and a footer clause. Found by the values report, the 13.3 author, and the claim pass, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/03-shifting-equilibria-le-chateliers-principle.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68799",
+      "sourceElementIds": [
+        "fs-idp7823504"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3655,
+      "rationale": "The ammonia case study says the US produces \"roughly two billion pounds\" a year. The U.S. Geological Survey's Mineral Commodity Summaries 2024 lists 14,000 thousand metric tons of contained nitrogen for 2023, which is 17.0 million metric tons of ammonia, about 38 billion pounds. The page prints 38 billion pounds with a visible Source note citing the summary and a footer clause. Found by the 13.3 author and the claim pass, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/03-shifting-equilibria-le-chateliers-principle.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68799",
+      "sourceElementIds": [
+        "fs-idm204820432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3656,
+      "rationale": "The soft-drink box says carbon dioxide dissolved in water reacts to produce \"hydrogen carbonate, a weak acid that subsequently ionized to yield bicarbonate\". The product of CO₂ + H₂O is H₂CO₃, carbonic acid; hydrogen carbonate is the name of the anion HCO₃⁻, which bicarbonate also names. The page prints \"carbonic acid\" with a visible Source note citing Section 2.7 and a footer clause. Found by the claim pass, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68801",
+      "sourceElementIds": [
+        "fs-idp291800000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3658,
+      "rationale": "The two equilibrium mixtures of the CO₂ exercise do not agree with each other: CO + CO₂ is 0.20 + 0.33 = 0.53 mol in the first and 0.40 + 0.50 = 0.90 mol in the second, with only H₂ and water added or removed. The source's answer to part (b) neither compares the two amounts nor says whether the second is reasonable, as the question asks. The model answer adds those sentences, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the claim pass, November 29, 2026."
     }
   ]
 }

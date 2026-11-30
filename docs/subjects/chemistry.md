@@ -306,6 +306,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `rate-chain` | a chain of rate expressions the stem asks the learner to write ("rate = +½ Δ[ClF₃]/Δt = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", 12.1) |
 | `rate-law` | a rate law, alone or followed by its rate constant and its order(s) ("rate = k[NOCl]²; k = 8.0 × 10⁻⁸ L/mol/h; second order", 12.3) |
 | `mass-action` | concentrations, pressures, and constants multiplied, divided, and raised to powers, with a left side ("[F] = (k₁[F₂]/k₋₁)¹⁄²", 12.6; an equilibrium-constant expression) |
+| `change-in-x` | a row of changes in an ICE table, an expression in x per blank ("−2x, +2x" for "2SO₃(g) ⇌ 2SO₂(g) + O₂(g), change ___ ___ +x", 13.4) |
 | `graph-reading` | a value estimated from a graph ("About 12.5 L", "about 17–18 mL", "~18 mL") |
 | `quantities-in-one-sentence` | several quantities asked in one sentence with no lettered parts ("What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?") |
 | `drawing` | a drawing |
@@ -394,7 +395,7 @@ finished page; an author still lists only the first two kinds.
   `verify:source-keys`, `verify:source-coverage`). One value printed twice
   under a stem that asks it once ("41,360 J/mol or 41.4 kJ/mol") is one
   item, keyed with either.
-- **A key with a fractional coefficient closes "Type a fraction as 1/2."**
+- **An equation key with a fractional coefficient closes "Type a fraction as 1/2."**
   and **a half-reaction item closes "Type an electron as e-."** (lint).
 - **A lettered part that names an earlier part by what it produced**
   ("(b) Perform the calculations outlined.") keeps the source's order, the
@@ -722,7 +723,8 @@ finished page; an author still lists only the first two kinds.
     stem, the unrounded result one unit from the printed answer (4.5's
     oxalic acid Check Your Learning, 0.264733 printed as 0.2648) — is a
     source defect: the page keys the computed value with a Source note, and
-    takes `last-digit:1` so that the source's printed value is still right.
+    takes `last-digit:1` so that the source's printed value is still right
+    (a one-figure key keeps `0`: lint).
     A slip of arithmetic or of copying in a worked example (3.2's 8.624 for
     the 8.641 of the line above) is corrected the same way.
   - **No width is chosen, and no key has a second value.**
@@ -1236,7 +1238,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the measured value, as the figure prints it and as measured, with one
   threshold stated or implied for the whole list**, and the extended
   description transcribes the figure as printed (6.5's electron-affinity
-  and ionization-energy figures; a table printed as an image is one too,
+  and ionization-energy figures; a data table printed as an image is one too,
   6.4's configuration table).
 
 ### The footer
@@ -2086,9 +2088,24 @@ keyed with the source's expression and its left side.
 
 - The stem keeps the source's question and closes with a sentence naming
   the symbols the expression is written in, where the question names none
-  (the form section's example). The footer says the sentence was added.
+  (the form section's example) — "Write it as Kc." where the question
+  already asks for the expression. The footer says the sentence was added.
 - A derivation the source prints before the expression is not asked; the
   hint names the step that gives it.
+
+### `change-in-x`
+
+The row is a Markdown table above the part's items: the species as column
+heads in `$\ce{…}$`, then a "Change" row with each given entry in math
+(`$+x$`) and each blank as `___` (a pure solid keeps its column, its cell
+empty). Then one plain `fillin` per blank, keyed with that blank's change
+(`answer="-2x"`, `answer="\frac{4}{3}x"`), no `answerForm`. The stem is the lead-in and the
+reaction, then the given entry in words with the sign the source prints,
+then the closing: "Complete the following partial ICE table.
+$\ce{2SO3(g) <=> 2SO2(g) + O2(g)}$. The change for O₂ is $+x$. Enter the
+change for SO₃ in terms of $x$." (gates: each item is held to its own
+blank and its stated entry; every blank is required). An answer with two right rows and nothing given is
+the table, then one `selfcheck` whose stem is the lead-in and the reaction.
 
 ### `graph-reading`
 

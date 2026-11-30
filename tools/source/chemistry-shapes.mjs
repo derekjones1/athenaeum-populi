@@ -34,10 +34,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { keyedUnits, labelledQuantities, listMembers, printedNumerals, quotientAndDirection, sequentialParts } from '../lib/keyed-units.mjs';
+import { iceRow, keyedUnits, labelledQuantities, listMembers, printedNumerals, quotientAndDirection, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws } from '../verify/verify-source-keys.mjs';
+import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -113,6 +113,26 @@ export function shapeOf(answer, stem = '') {
   const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\s*\}?\s*=\s*(?:([^=]+?)\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(text);
   if (constantValue) {
     return { shape: 'number', rows: constantValue[1] ? ['number', 'mass-action'] : ['number'], component: `fillin (the constant's value${constantValue[1] ? '; the expression before it is printed, and only the value asked' : ''})` };
+  }
+  //   A value per species, each after its concentration or pressure ("[PCl
+  //   _5 ] = 1.80 M ; [Cl _2 ] = 0.195 M ; …"; "P N 2 O 3 = 1.90 atm and P
+  //   NO = P NO 2 = 1.90 atm", 13.4): one fill-in per species.
+  const perSpecies = speciesValues(text);
+  if (perSpecies.length >= 2) {
+    return { shape: 'number', rows: ['number', 'several-quantities'], quantities: perSpecies.length, component: `one fillin per species (${perSpecies.length}), each closing with the species it asks ("Enter the equilibrium concentration of … in mol/L."); species that share one printed number are each keyed with it` };
+  }
+  //   One number after its label ("[NH _3 ] = 9.1 × 10^{−2} M", "P _BrCl =
+  //   4.9 × 10^{−2} atm", "P O 2 = 49 torr"): the label is the quantity the
+  //   stem asks, no word of the key.
+  if (/^(?:\[[^\][]+\]|P\s*_?\s*[A-Z][A-Za-z0-9 _]*?)\s*=\s*[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?\s*[A-Za-z]*$/.test(text)) {
+    return { shape: 'number', rows: ['number'], component: 'fillin (the label before the number names the quantity the stem asks; the closing names the unit)' };
+  }
+  //   A row of changes in an ICE table, an expression in x ("−2 x , +2 x"
+  //   under "… change ___ ___ + x", 13.4's [11]): one plain fill-in per blank.
+  const row = iceRow(stem, text);
+  if (row) {
+    const blanks = row.filter((column) => !column.given).length;
+    return { shape: 'words', rows: ['change-in-x'], component: `one plain fillin per blank (${blanks}), keyed with its change in x as the math books key an expression (-2x, \\frac{4}{3}x), each closing "Enter the change for X in terms of $x$."` };
   }
   //   One of the comparisons the stem offers ("Is K _c > 1, < 1, or ≈ 1?" →
   //   "K _c > 1"; "… K _c ≈ 0.01, K _c ≈ 1, or K _c ≈ 10"), alone, or after
@@ -574,7 +594,16 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   if (answer && (unit.answerMedia || []).length) add('drawing-and-words');
   // Amounts asked of each part of another exercise (4.3) — not a word asked
   // of each (13.2's homogeneous or heterogeneous, yes or no).
-  if (unit.refersStem && /\d/.test(answer.replace(/ — the source answers .*$/, ''))) add('amounts-per-part');
+  // (A sentence whose only number is a 1 — 13.4's [13], "Activities of pure
+  // crystalline solids equal 1 and are constant; …", which asks why of
+  // another exercise's part — answers no amount.)
+  const referred = answer.replace(/ — the source answers .*$/, '');
+  const onlyOne = printedNumerals(referred).every((numeral) => numeral.printed.trim() === '1') && referred.split(' ').length > 8;
+  if (unit.refersStem && /\d/.test(referred) && !onlyOne) add('amounts-per-part');
+  // One response per species of the part ("[H _2 ] increases, [CO] decreases,
+  // …"), or the part asks after several ("…the concentrations of H 2 , CO, and
+  // CH 3 OH…" answered "no changes."; 13.3's [10], [12]): one choice per species.
+  if (speciesClauses(answer).length || /\bconcentrations of [^,?]+,/.test(String(unit.partText ?? ''))) add('name-or-level-per-part');
   return [...rows];
 }
 
