@@ -192,12 +192,36 @@ export function sourceNoteSplitsLeadIn(text) {
   return hits;
 }
 
+/*
+ * 6. A written ask over a number field: a `fillin` whose stem tells the
+ * learner to "Explain", "Discuss", or "Justify" asks for words the field
+ * cannot take (5.2's metal: "(Note: … Explain how you can confidently
+ * determine the identity of the metal)"; 10.6's nickel: "… simple cubic
+ * structure? Explain."). The fill-in's stem stops before the ask, with a
+ * footer clause, and the self-check beside it prints the part whole. Read
+ * as the capitalized word, which opens a sentence. "Compare" is not read:
+ * the source answers 9.1's "Compare that pressure in psi to …" with the two
+ * numbers alone, and they are its two fill-ins.
+ */
+const FILLIN = /\{\{<\s*fillin\b[\s\S]*?>\}\}/g;
+const WRITTEN_ASK = /\b(Explain|Discuss|Justify)\b/;
+export function writtenAskOverNumberField(text) {
+  const hits = [];
+  for (const m of String(text).matchAll(FILLIN)) {
+    const question = /\bquestion="((?:[^"\\]|\\.)*)"/.exec(m[0]);
+    const ask = question && WRITTEN_ASK.exec(question[1]);
+    if (ask) hits.push({ index: m.index, message: `a fill-in's stem says "${ask[1]}" over a number field — end the stem before the written ask (footer clause) and leave the ask to the self-check beside it` });
+  }
+  return hits;
+}
+
 export const CH13B_LINTS = Object.freeze({
   'sign-outside-variable-math': signOutsideVariableMath,
   'dangling-checkpoint': danglingCheckpoint,
   'unbalanced-checkpoint': unbalancedCheckpoint,
   'overlapping-checkpoints': overlappingCheckpoints,
   'source-note-splits-lead-in': sourceNoteSplitsLeadIn,
+  'written-ask-over-number-field': writtenAskOverNumberField,
 });
 
 /**
@@ -207,6 +231,7 @@ export const CH13B_LINTS = Object.freeze({
  * 13.4's drafts already corrected), so on. overlapping-checkpoints went on
  * the same day, after Derek's ruling on parallel clauses: read by place in
  * the model answer it found two rubrics (10.6's silicon density, 11.4's
- * beef), both recut.
+ * beef), both recut. written-ask-over-number-field went on November 30,
+ * 2026, silent after 5.2's and 10.6's stems were cut.
  */
-export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in']);
+export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in', 'written-ask-over-number-field']);

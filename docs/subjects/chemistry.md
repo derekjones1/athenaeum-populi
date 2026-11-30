@@ -988,10 +988,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **A choice and the self-check under it are one question**: the
   `multiplechoice` keeps the stem whole, its "Explain your answer."
   included, and the two items carry ONE hint, word for word (lint). A
-  formula or number field before its self-check may drop the closing
-  "Explain your answer." with a footer clause, since its own closing
+  formula or number field before its self-check may drop
+  "Explain your answer." with a footer clause, since its closing
   sentence follows; a number field stops at its part's first question
-  (gate).
+  (gate) and never says "Explain", "Discuss", "Justify" (lint).
 - Several items may share one hint — and **a shared hint is read, key
   covered, against every item it serves**, the module's own named
   exceptions first ("ask whether a metal is combined with nonmetals" gives

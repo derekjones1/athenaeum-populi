@@ -10134,7 +10134,8 @@ Derek" items of the run above. Pages touched: 10.6, 11.4, 13.4.
    ask in their stem and were not touched (5.2 line 118, a parenthesis;
    9.1 lines 361 and 369, "Compare that pressure …", where the comparison
    may be the number asked; 10.6 line 89, a trailing "Explain."): read them
-   at the next run that opens those pages.
+   at the next run that opens those pages. **Read and closed November 30,
+   2026** (the entry below).
 6. **The mass-action field has a guide per kind of key**: concentrations
    ("…[X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows
    its ion: [S2O8^2-]."), numbered rate constants (the old line, "k1,
@@ -10251,3 +10252,30 @@ the ban, with its page and line. The ban is reviewed from this list.
   Mild: lines ~44, 46, 109, 113, 971.
 - Chapter 13, Sections 13.3–13.4: none (both authors reported no fraction
   made hard to read by the ban).
+
+## The three written asks left over a number field, read against the source (November 30, 2026)
+
+A fix pass on finished pages (`docs/re-review/README.md`), closing item 5
+of the entry above. Pages touched: 5.2, 10.6. 9.1 read, unchanged.
+
+- **5.2, the silver/gray metal's Check Your Learning** (m68726): the
+  source's parenthesis "(Note: … Explain how you can confidently determine
+  the identity of the metal)" stood over the specific-heat field. Cut from
+  the fill-in; the self-check directly after it prints the question whole
+  and carries the gold-or-lead answer. Footer clause added.
+- **10.6, nickel's Check Your Learning** (m68773): the fill-in for the
+  density a simple cubic cell would give dropped the source's closing
+  "Explain."; the yes-or-no choice and the self-check keep it. Footer
+  clause added.
+- **9.1, Venus** (m68750): stands. The source's whole answer is "Earth:
+  14.7 lb in⁻²; Venus: 1.30 × 10³ lb in⁻²", so "Compare that pressure in
+  psi to …" asks the two numbers and nothing written; they are its two
+  fill-ins.
+- **Lint, on**: `written-ask-over-number-field` (chemistry-ch13b.mjs) — a
+  fill-in's stem with "Explain", "Discuss", or "Justify" is an error;
+  "Compare" is not read, for 9.1's reason. Silent on the book after the
+  two cuts. Playbook line beside the first-question rule.
+
+Both keys unchanged (0.13 J/g °C, 2.227 g/cm³), re-hashed and re-solved
+blind by a fresh Fable agent: both agree. 19,436 records, no floor moved.
+

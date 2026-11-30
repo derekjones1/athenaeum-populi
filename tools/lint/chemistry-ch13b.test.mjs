@@ -1,7 +1,7 @@
 // The lints the readings of Chemistry 2e 13.3–13.4 asked for (chemistry-ch13b.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, unbalancedCheckpoint } from './chemistry-ch13b.mjs';
+import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, unbalancedCheckpoint, writtenAskOverNumberField } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md';
@@ -89,4 +89,15 @@ test('every lint that is on runs on a Chemistry page and nowhere else', () => {
   const page = 'The change for SO₂ is 2$x$.\n';
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /outside the math of its variable/.test(e)).length, 1);
   assert.deepEqual(lintLeaks(page, 'content/math/precalculus/01-x/01-x.md').errors.filter((e) => /outside the math of its variable/.test(e)), []);
+});
+
+test('a written ask over a number field is an error; a self-check and a "Compare" answered by numbers are not', () => {
+  const fillin = (question) => `{{< fillin\n  question="${question}"\n  answer="2.227"\n>}}\n`;
+  assert.equal(writtenAskOverNumberField(fillin('Does nickel crystallize in a simple cubic structure? Explain. Enter the density.')).length, 1);
+  assert.equal(writtenAskOverNumberField(fillin('Determine the specific heat. (Note: Explain how you can determine the identity of the metal). Enter the specific heat.')).length, 1);
+  assert.equal(writtenAskOverNumberField(fillin('How many moles were there? Compare this with part (a), and discuss it. Justify your answer.')).length, 1);
+  assert.equal(writtenAskOverNumberField(fillin('Does nickel crystallize in a simple cubic structure? Enter the density.')).length, 0);
+  assert.equal(writtenAskOverNumberField(fillin('Compare that pressure in psi to the normal pressure on earth at sea level in psi. Enter the pressure on Venus in psi.')).length, 0, '9.1: the comparison is the two numbers');
+  assert.equal(writtenAskOverNumberField('{{< selfcheck question="Does nickel crystallize in a simple cubic structure? Explain." >}}\nNo.\n{{< /selfcheck >}}\n').length, 0);
+  assert.ok(CH13B_LINTS_ON.includes('written-ask-over-number-field'));
 });
