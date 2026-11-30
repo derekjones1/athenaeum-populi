@@ -7215,9 +7215,28 @@ const NUMBER_SHAPE_TOKENS = new Set(['decimal', 'whole-number', 'fraction', 'per
  * `(-\infty,-\frac12]` against a `decimal` key is one number in the wrong
  * notation and keeps the token's sentence.
  */
+// A fraction times a variable, typed straight through (`4/3x` for an ICE
+// table's 4/3 x, Chemistry 2e 13.4): the field keeps the variable under the
+// bar, `\frac{4}{3x}`, which is another value and was a bare "Not quite"
+// (November 29, 2026). Said only of exactly that writing — one fraction, a
+// numeral over a numeral and one letter — and only where the same fraction
+// with the letter beside it is what the key takes, so a response wrong for
+// any other reason hears nothing. Still incorrect: the sentence says how the
+// response was read and how to type a product, and prints no number.
+export const variableInDenominatorFeedback = (letter) => `That reads with ${letter} under the fraction bar. To multiply a fraction by ${letter}, press the right arrow key to leave the fraction before you type ${letter}.`;
+const NUMERAL_OVER_NUMERAL_LETTER = /^([+-]?)\\[dt]?frac\{(\d+)\}\{(\d+)\s*([A-Za-z])\}$/;
+function variableLeftInDenominator(studentRaw, spec, answerRaw) {
+  const written = NUMERAL_OVER_NUMERAL_LETTER.exec(bareLatex(String(studentRaw ?? '')).replace(/−/g, '-'));
+  if (!written) return '';
+  const [, sign, over, under, letter] = written;
+  if (checkAnswer(`${sign}\\frac{${over}}{${under}}${letter}`, answerRaw, { form: spec }) !== 'correct') return '';
+  return variableInDenominatorFeedback(letter);
+}
+
 /**
  * The feedback for an 'incorrect' verdict on THIS response, or '' when
- * there is nothing to add to "Not quite". Three cases, all of a measured
+ * there is nothing to add to "Not quite". A variable typed under a fraction's
+ * bar (variableLeftInDenominator), and three cases of a measured
  * quantity: a unit or two outside its allowance (NEAR_MISS_FEEDBACK, with
  * NEAR_MISS_TABLE_SENTENCE where a factor is looked up); right but for its
  * sign (WRONG_SIGN_FEEDBACK); its digits right and a thousand times off
@@ -7226,6 +7245,8 @@ const NUMBER_SHAPE_TOKENS = new Set(['decimal', 'whole-number', 'fraction', 'per
 export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'incorrect' ? charge.message : '';
+  const slipped = answerRaw === undefined ? '' : variableLeftInDenominator(studentRaw, spec, answerRaw);
+  if (slipped) return slipped;
   if (answerRaw !== undefined && wholeNumberSignFlipped(studentRaw, answerRaw, spec)) return WRONG_SIGN_FEEDBACK;
   const reading = answerRaw === undefined ? null : readingVerdict(studentRaw, answerRaw, { form: spec });
   if (reading !== null) return reading.verdict === 'incorrect' && reading.reason === 'near' ? READING_NEAR_MISS_FEEDBACK : '';

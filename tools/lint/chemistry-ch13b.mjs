@@ -5,13 +5,14 @@
  * `index`), returning `[{ index, message }]`. `CH13B_LINTS` names each;
  * `CH13B_LINTS_ON` lists the ones lints-leaks.mjs runs on a Chemistry page.
  * A lint named in `CH13B_LINTS` and not in `CH13B_LINTS_ON` is measured and
- * awaits its sweep (or, for rubric-overlap, Derek's ruling).
+ * awaits its sweep.
  *
  * A rubric checkpoint (a line under `===CHECKS===`) is a checkbox label set
  * as plain text — no `$` math (lints.mjs) — so lint 1 does not read it, and
  * lints 2–4 read nothing else.
  */
-import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
+import { blankPreservingOffsets, mathSpans, shortcodes } from '../lib/content.mjs';
+import { readWords } from '../lib/rubric-run.mjs';
 
 const blankRange = (s, from, to) => s.slice(0, from) + blankPreservingOffsets(s.slice(from, to)) + s.slice(to);
 const CHECKS_BLOCK = /^[ \t]*===CHECKS===[ \t]*\n([\s\S]*?)(?=^[ \t]*\{\{<\s*\/selfcheck\s*>\}\})/gm;
@@ -109,25 +110,60 @@ export function unbalancedCheckpoint(text) {
 }
 
 /*
- * 4. Two checkpoints of one self-check overlap: they share a run of four or
- * more consecutive words, and are not parallel (parallel: the same number
- * of words, differing in at most two places — "the change for SO₂ is 2x" /
- * "the change for SO₃ is −2x"). OFF: measured on the book (see the report).
+ * 4. Two checkpoints of one self-check overlap: they take the same words of
+ * the model answer. A checkpoint is a run of the model answer's words
+ * (`tools/lib/rubric-run.mjs`), so each has its place — or places — in it,
+ * and two overlap when, wherever each is placed, three or more words are in
+ * both ("the ions … in the beef lower the freezing point" / "lower the
+ * freezing point of the beef below −1 °C", 11.4: one "lower the freezing
+ * point" ticks two boxes). Derek's ruling, November 29, 2026: parallel
+ * clauses are sound. Parallel clauses are two runs — "the value of an
+ * extensive property …" / "the value of an intensive property …" repeat
+ * words the model answer also prints twice — so they are never an overlap
+ * here, whatever their lengths (measured on the book: of the 66 pairs that
+ * share four words, 62 differ in length or in more than three words, and
+ * one is an overlap). One or two shared words are a choice its reason
+ * repeats, or a step that starts where the last one ended ("mol HCl ⟶ mol
+ * GaCl₃" / "mol GaCl₃ ⟶ mass GaCl₃"), and pass. A checkpoint that is no
+ * run of the model answer has no place and is the rubric-run lint's.
  */
-const wordsOf = (line) => line.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
-const RUN = 4;
+const SHARED_WORDS = 3;
+/** Every place `clause` stands in `model` as a run of whole words: `[first, end)` word indexes. */
+export function placesIn(clause, model) {
+  const needle = readWords(clause).join('');
+  if (!needle) return [];
+  const starts = new Map();
+  const ends = new Map();
+  let stream = '';
+  readWords(model).forEach((word, at) => {
+    starts.set(stream.length, at);
+    stream += word;
+    ends.set(stream.length, at + 1);
+  });
+  const places = [];
+  for (let at = stream.indexOf(needle); at !== -1; at = stream.indexOf(needle, at + 1)) {
+    if (starts.has(at) && ends.has(at + needle.length)) places.push([starts.get(at), ends.get(at + needle.length)]);
+  }
+  return places;
+}
 export function overlappingCheckpoints(text) {
-  const groups = new Map();
-  for (const entry of checkpointLines(text)) groups.set(entry.group, [...(groups.get(entry.group) ?? []), entry]);
   const hits = [];
-  for (const lines of groups.values()) {
-    for (let i = 0; i < lines.length; i += 1) {
-      for (let j = i + 1; j < lines.length; j += 1) {
-        const a = wordsOf(lines[i].line), b = wordsOf(lines[j].line);
-        if (a.length === b.length && a.filter((w, k) => w !== b[k]).length <= 2) continue;
-        const grams = new Set(a.slice(0, a.length - RUN + 1).map((_, k) => a.slice(k, k + RUN).join(' ')));
-        const shared = b.slice(0, Math.max(0, b.length - RUN + 1)).map((_, k) => b.slice(k, k + RUN).join(' ')).find((g) => grams.has(g));
-        if (shared) hits.push({ index: lines[j].index, message: `checkpoints "${lines[i].line}" and "${lines[j].line}" share the words "${shared}" — each clause checks its own point; copy the run that is the second one's point alone` });
+  for (const sc of shortcodes(String(text), 'selfcheck')) {
+    const [model, tail] = String(sc.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m);
+    if (!tail) continue;
+    const words = readWords(model);
+    const clauses = tail.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => ({ line, places: placesIn(line, model) }));
+    for (let i = 0; i < clauses.length; i += 1) {
+      for (let j = i + 1; j < clauses.length; j += 1) {
+        let least = null;
+        for (const [a0, a1] of clauses[i].places) {
+          for (const [b0, b1] of clauses[j].places) {
+            const from = Math.max(a0, b0), to = Math.min(a1, b1);
+            if (least === null || to - from < least.to - least.from) least = { from, to };
+          }
+        }
+        if (least === null || least.to - least.from < SHARED_WORDS) continue;
+        hits.push({ index: sc.index, message: `selfcheck: the rubric clauses ${JSON.stringify(clauses[i].line)} and ${JSON.stringify(clauses[j].line)} both take the model answer's words "${words.slice(least.from, least.to).join(' ')}" — the same words tick two boxes; cut the two at a seam so each clause is its own run of the answer (parallel clauses, which repeat words the answer prints twice, are not this)` });
       }
     }
   }
@@ -168,9 +204,9 @@ export const CH13B_LINTS = Object.freeze({
  * The lints lints-leaks.mjs runs on a Chemistry page. Measured November 29,
  * 2026 on the whole book: sign-outside-variable-math, dangling-checkpoint,
  * unbalanced-checkpoint, and source-note-splits-lead-in silent (13.3's and
- * 13.4's drafts already corrected), so on. overlapping-checkpoints is off:
- * 66 pairs, most of them parallel clauses differing in three or more words
- * ("the starting materials consist of four green spheres…" / "the products
- * consist of four green spheres…"), awaiting Derek's ruling.
+ * 13.4's drafts already corrected), so on. overlapping-checkpoints went on
+ * the same day, after Derek's ruling on parallel clauses: read by place in
+ * the model answer it found two rubrics (10.6's silicon density, 11.4's
+ * beef), both recut.
  */
-export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'source-note-splits-lead-in']);
+export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in']);

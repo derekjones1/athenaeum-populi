@@ -1132,7 +1132,9 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'SO4^2-.']);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
-  assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', 'k1,', 'k-1.']);
+  assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);
+  assert.deepEqual(pieces(GUIDE['mass-action-rate-constants']), ['[X]^3[Y]/[Z]^(1/2).', 'k1,', 'k-1.']);
+  assert.deepEqual(pieces(GUIDE['mass-action-constants']), ['X^3/Y^(1/2).', 'Kc,', 'KP.']);
   // The component rebuilds the text from the cuts; nothing is dropped or doubled.
   for (const text of Object.values(GUIDE)) {
     let done = 0;
@@ -1461,10 +1463,39 @@ test('the playbook\'s mass-action table is what the grader does, and the table o
   for (const printed of keys) assert.equal(chemKeyProblem(printed, 'mass-action'), null, printed);
   assert.match(chem.replace(/\s+/g, ' '), /\| `mass-action` \| concentrations, pressures, and constants multiplied, divided, and raised to powers/, 'the table of shapes names the shape');
   // The field's guide is no item's key, and answers none.
-  const guide = /^\s*'mass-action': '([^']*)',$/m.exec(read('assets/js/components/text/text-in.js'))[1];
-  const examples = [...guide.matchAll(/(?<=: |, )([[(k][^,]*?)[,.](?= |$)/g)].map((match) => match[1]);
-  assert.deepEqual(examples, ['[X]^3[Y]/[Z]^(1/2)', 'k1', 'k-1']);
-  for (const printed of keys) for (const example of examples) assert.notEqual(checkChem(example, printed, { form: 'mass-action' }).status, 'correct', `${printed} is answered by the guide's ${example}`);
+  // The field has a guide per kind of key (rate constants, equilibrium
+  // constants related to each other, concentrations alone): every example of
+  // every one is read against every mass-action key of the CONTENT, and each
+  // key is shown the guide of its own kind.
+  const component = read('assets/js/components/text/text-in.js');
+  const guides = Object.fromEntries([...component.matchAll(/^\s*'(mass-action[\w-]*)': '([^']*)',$/gm)].map((match) => [match[1], match[2]]));
+  assert.deepEqual(Object.keys(guides), ['mass-action', 'mass-action-rate-constants', 'mass-action-constants']);
+  const examplesOf = (guide) => [...guide.matchAll(/(?<=: |, )([[(kA-Z][^,]*?)[,.](?= |$)/g)].map((match) => match[1]);
+  assert.deepEqual(examplesOf(guides['mass-action']), ['[X]^3[Y]/[Z]^(1/2)', '[S2O8^2-]']);
+  assert.deepEqual(examplesOf(guides['mass-action-rate-constants']), ['[X]^3[Y]/[Z]^(1/2)', 'k1', 'k-1']);
+  assert.deepEqual(examplesOf(guides['mass-action-constants']), ['X^3/Y^(1/2)', 'Kc', 'KP']);
+  const guideFor = new Function('GUIDE', `${/function guideFor\(form, answer = ''\) \{[\s\S]*?\n\}/.exec(component)[0]}; return guideFor;`)(guides);
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const contentKeys = [];
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm="mass-action"')) continue;
+    for (const item of pageItems(markdown)) if (item.type === 'textin' && item.form === 'mass-action') contentKeys.push(item.answer);
+  }
+  assert.ok(contentKeys.length >= 20, `the content's mass-action keys are read (${contentKeys.length})`);
+  const shown = (key) => Object.keys(guides).find((name) => guides[name] === guideFor('mass-action', key));
+  assert.equal(shown('[F] = (k₁[F₂]/k₋₁)¹⁄²'), 'mass-action-rate-constants');
+  assert.equal(shown('KP = Kc(RT)⁻¹'), 'mass-action-constants');
+  assert.equal(shown('Kc = [Ag⁺][Cl⁻]'), 'mass-action');
+  assert.equal(shown('Qc = [SO₃]²/([SO₂]²[O₂])'), 'mass-action');
+  for (const key of contentKeys) {
+    // A guide that names k1 stands only under a key with a numbered rate
+    // constant, and the one that names Kc and KP only under a key that
+    // relates constants — the line once stood under all of them.
+    assert.equal(shown(key) === 'mass-action-rate-constants', /k[₀-₉₋]/.test(key), key);
+    assert.equal(shown(key) === 'mass-action-constants', !/\[/.test(key), key);
+  }
+  for (const printed of [...keys, ...contentKeys]) for (const guide of Object.values(guides)) for (const example of examplesOf(guide)) assert.notEqual(checkChem(example, printed, { form: 'mass-action' }).status, 'correct', `${printed} is answered by the guide's ${example}`);
 });
 
 test('the playbook\'s rate-law table is what the grader does, and the Exercises table names the form', async () => {

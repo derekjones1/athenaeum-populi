@@ -1337,6 +1337,18 @@ export function conditionAfterReaction(partText) {
  * of the list's; "each reactant and product" takes the question's.
  */
 const LISTED_SPECIES = /\bconcentrations of ((?:[^,?]+,\s*)+(?:and\s+)?[^,?]+?)(?=\s+at\b)/;
+
+/**
+ * A part's text up to and including its first question, when more follows
+ * it; null when the part asks nothing with a question mark or ends with its
+ * first question (then nothing is cut, and the part is printed whole).
+ */
+export function firstAsk(partText) {
+  const sentences = String(partText ?? '').split(/(?<=[.?!])\s+/);
+  const at = sentences.findIndex((sentence) => sentence.trim().endsWith('?'));
+  return at === -1 || at === sentences.length - 1 ? null : sentences.slice(0, at + 1).join(' ');
+}
+
 /**
  * The species a part asks after together ("the concentrations of H 2 , CO,
  * and CH 3 OH at equilibrium", 13.3's [10]), as `[{ species, said }]` with
@@ -1485,6 +1497,17 @@ function ownScore(unit, question, item = {}) {
         || (/⇌/.test(unit.lead) && tight(question).includes(tight(unit.lead)));
       const share = words >= RESTATED_WORDS && underOwnLead ? phraseCoverage(unit.partText, question) : 0;
       if (share >= RESTATED_FLOOR) return { score: RESTATED_SCORE * share, words, near, exact };
+      // A part that asks a number and then for words about it — "… How many
+      // moles of CO 2 were in the new equilibrium mixture? Compare this with
+      // the quantity in part (a), and discuss … Explain how it is possible
+      // …" (13.4's [35](b)): the number's fill-in prints the part up to its
+      // first question and no further, so no "discuss" or "explain" stands
+      // over a number field; the self-check beside it prints the part whole
+      // and carries the words. Only a fill-in is read so, and only where
+      // something follows the question (`firstAsk`).
+      const head = item.type === 'fillin' && underOwnLead ? firstAsk(unit.partText) : null;
+      const headShare = head && plain(head).split(' ').length >= RESTATED_WORDS ? phraseCoverage(head, question) : 0;
+      if (headShare >= RESTATED_FLOOR) return { score: RESTATED_SCORE * headShare, words: plain(head).split(' ').length, near, exact };
       // A part that is only a datum set inline in the lead-in's sentence —
       // "…contains two lines whose frequencies are (a) 3.45 × 10¹⁴ Hz and (b)
       // 6.53 × 10¹⁴ Hz. What are …?" (6.1) — restated per part in the

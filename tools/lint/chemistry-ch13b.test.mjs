@@ -1,7 +1,7 @@
 // The lints the readings of Chemistry 2e 13.3–13.4 asked for (chemistry-ch13b.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, signOutsideVariableMath, sourceNoteSplitsLeadIn, unbalancedCheckpoint } from './chemistry-ch13b.mjs';
+import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, unbalancedCheckpoint } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md';
@@ -38,10 +38,34 @@ test('a rubric checkpoint\'s parentheses and brackets balance', () => {
   assert.deepEqual(unbalancedCheckpoint(selfcheck('m (with a stray ")" in the model', 'the three make [C]²/([A][B]²) equal to the constant', 'NO₂ (a brown gas) forms')), [], 'balanced; the model answer is not read');
 });
 
-test('two checkpoints of one self-check do not share four words unless parallel', () => {
-  assert.equal(overlappingCheckpoints(selfcheck('m', 'the increase in volume lowers the partial pressures of all reactants', 'the partial pressures of all reactants fall')).length, 1);
-  assert.deepEqual(overlappingCheckpoints(selfcheck('m', 'the change for SO₂ is 2x in this row', 'the change for SO₃ is −2x in this row')), [], 'parallel: two words differ');
-  assert.deepEqual(overlappingCheckpoints(selfcheck('m', 'the partial pressures of all reactants fall', 'x y') + selfcheck('m', 'the partial pressures of all reactants rise', 'x z')), [], 'two self-checks are not compared');
+test('two checkpoints of one self-check do not take the same words of the model answer; parallel clauses are two runs', () => {
+  const beef = 'The ions and compounds present in the water in the beef lower the freezing point of the beef below −1 °C.';
+  const hit = overlappingCheckpoints(selfcheck(beef, 'the ions and compounds present in the water in the beef lower the freezing point', 'lower the freezing point of the beef below −1 °C'));
+  assert.equal(hit.length, 1, '11.4 as it stood');
+  assert.match(hit[0].message, /both take the model answer's words "lower the freezing point"/);
+  assert.deepEqual(overlappingCheckpoints(selfcheck(beef, 'the ions and compounds present in the water in the beef', 'lower the freezing point of the beef below −1 °C')), [], 'cut at a seam');
+  assert.equal(overlappingCheckpoints(selfcheck('The crystal structure of Si shows that it is less tightly packed (coordination number 4) in the solid than Al (coordination number 12).', 'the crystal structure of Si shows that it is less tightly packed', 'less tightly packed (coordination number 4) in the solid than Al (coordination number 12)')).length, 1, '10.6 as it stood: three words');
+  // Parallel clauses: the words they share are printed twice, so each clause has its own.
+  assert.deepEqual(overlappingCheckpoints(selfcheck(
+    'The value of an extensive property depends upon the amount of matter being considered, whereas the value of an intensive property is the same regardless of the amount of matter being considered.',
+    'the value of an extensive property depends upon the amount of matter being considered',
+    'the value of an intensive property is the same regardless of the amount of matter being considered',
+  )), [], 'the playbook\'s pair: 14 words and 17');
+  assert.deepEqual(overlappingCheckpoints(selfcheck(
+    'The starting materials consist of four green spheres and two blue spheres. The products consist of four green spheres and two blue spheres.',
+    'the starting materials consist of four green spheres and two blue spheres',
+    'the products consist of four green spheres and two blue spheres',
+  )), [], '2.1: nine words shared, each clause its own sentence');
+  assert.deepEqual(overlappingCheckpoints(selfcheck('The change for SO₂ is $2x$ and the change for SO₃ is $-2x$.', 'the change for SO₂ is 2x', 'the change for SO₃ is −2x')), [], 'the same length, one word apart');
+  // One or two words shared: a step that starts where the last ended, a choice its reason repeats.
+  assert.deepEqual(overlappingCheckpoints(selfcheck('volume HCl solution ⟶ mol HCl ⟶ mol GaCl₃ ⟶ mass GaCl₃', 'volume HCl solution ⟶ mol HCl', 'mol HCl ⟶ mol GaCl₃', 'mol GaCl₃ ⟶ mass GaCl₃')), []);
+  // A clause printed twice in the answer overlaps another only if it does so wherever it is placed.
+  assert.deepEqual(overlappingCheckpoints(selfcheck('The pressure of the gas rises, and so the pressure of the gas rises above one atmosphere here.', 'the pressure of the gas', 'the pressure of the gas rises above one atmosphere')), [], 'the first can take the first place');
+  assert.equal(overlappingCheckpoints(selfcheck('And so the pressure of the gas rises above one atmosphere here.', 'the pressure of the gas', 'the pressure of the gas rises above one atmosphere')).length, 1, 'printed once: the same words');
+  // A clause that is no run of the answer has no place: the rubric-run lint's, not this one's.
+  assert.deepEqual(overlappingCheckpoints(selfcheck('m', 'the partial pressures of all reactants fall', 'the partial pressures of all reactants')), []);
+  assert.deepEqual(overlappingCheckpoints(selfcheck('The partial pressures of all reactants fall.', 'the partial pressures of all reactants fall', 'x y') + selfcheck('The partial pressures of all reactants rise.', 'the partial pressures of all reactants', 'x z')), [], 'two self-checks are not compared');
+  assert.deepEqual(placesIn('ΔT is large', 'Here Δ T is large, and ΔT is large.'), [[1, 5], [6, 9]], 'spacing inside the run is not compared');
   assert.equal(checkpointLines(selfcheck('m', 'a b', 'c d')).length, 2);
 });
 
@@ -58,7 +82,10 @@ test('a Source note does not stand between a lead-in and what it introduces', ()
 
 test('every lint that is on runs on a Chemistry page and nowhere else', () => {
   for (const name of CH13B_LINTS_ON) assert.ok(CH13B_LINTS[name], name);
-  assert.ok(!CH13B_LINTS_ON.includes('overlapping-checkpoints'), 'off: 66 hits await Derek');
+  assert.ok(CH13B_LINTS_ON.includes('overlapping-checkpoints'), 'on since Derek\'s ruling on parallel clauses (November 29, 2026)');
+  const beef = selfcheck('The ions in the beef lower the freezing point of the beef below −1 °C.', 'the ions in the beef lower the freezing point', 'lower the freezing point of the beef below −1 °C');
+  assert.equal(lintLeaks(beef, CHEM).errors.filter((e) => /both take the model answer's words/.test(e)).length, 1);
+  assert.deepEqual(lintLeaks(beef, 'content/life-health-sciences/biology/01-x/01-x.md').errors.filter((e) => /both take the model answer's words/.test(e)), []);
   const page = 'The change for SO₂ is 2$x$.\n';
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /outside the math of its variable/.test(e)).length, 1);
   assert.deepEqual(lintLeaks(page, 'content/math/precalculus/01-x/01-x.md').errors.filter((e) => /outside the math of its variable/.test(e)), []);

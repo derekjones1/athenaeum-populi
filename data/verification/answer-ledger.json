@@ -2643,10 +2643,6 @@
    "verdict": "ok",
    "note": "body selfcheck; carries fs-id1172100981472 (source SA, dropped as duplicate per run-facts C4 #13); model answer = phagocytosis/defensins sentence + degranulation sentence + NETs sentence, all from Neutrophils (PMNs) subsection. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "04bf5b62c70f3444": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp128682240: model answer = source solution"
-  },
   "04bf9462c41808d0": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -8496,6 +8492,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "0f95ea38db324db3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm95309216, source solution whole | re-read Nov 29 2026: rubric recut at a seam (overlapping-checkpoints lint); stem and model answer unchanged"
   },
   "0f9c4a57b0c14202": {
    "verdict": "ok",
@@ -75894,14 +75894,6 @@
     "result": "agrees"
    }
   },
-  "91be851acf1ee1af": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp291800000(b); re-derived against the CNXML; form sig-figs:2 last-digit:0",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "91bf3808cea35623": {
    "verdict": "ok",
    "note": "source exercise fs-idp267125008 part (h); re-derived (atoms and charge balanced, lowest terms) against raw CNXML m68709",
@@ -91861,10 +91853,6 @@
   "b0e7d14c7d57a7cd": {
    "verdict": "ok",
    "note": "node: cot(-π/8)=Math.cos(-π/8)/Math.sin(-π/8)=-2.414213562373095, rounds to -2.414 at 3dp | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "b0ea4341e9a75eaa": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm95309216, source solution whole"
   },
   "b0f1ea7e9811fcf3": {
    "verdict": "ok",
@@ -112356,6 +112344,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "d8acad928cc096ec": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp128682240: model answer = source solution | re-read Nov 29 2026: rubric recut at a seam (overlapping-checkpoints lint); stem and model answer unchanged"
+  },
   "d8ad5bc6c2031fac": {
    "verdict": "ok",
    "note": "CT fs-id1165447772028 solution verbatim"
@@ -117478,6 +117470,14 @@
   "e2e08e366f882328": {
    "verdict": "ok",
    "note": "KC 2 11.1 § The Lever System of Muscle and Bone Interactions, m46487",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e2e432da45b6ee5a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp291800000(b); re-derived against the CNXML; form sig-figs:2 last-digit:0 | Nov 29 2026: stem cut at the part's first question (the compare/discuss/explain sentences are the self-check's); key unchanged; re-solved blind",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

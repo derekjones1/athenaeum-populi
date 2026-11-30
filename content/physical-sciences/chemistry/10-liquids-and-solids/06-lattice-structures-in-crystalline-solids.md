@@ -488,8 +488,8 @@ one atom in the center of the cube
 {{< selfcheck question="The density of aluminum is 2.7 g/cm³; that of silicon is 2.3 g/cm³. Explain why Si has the lower density even though it has heavier atoms." hint="Think about what a density depends on besides the mass of each atom." >}}
 The crystal structure of Si shows that it is less tightly packed (coordination number 4) in the solid than Al (coordination number 12).
 ===CHECKS===
-the crystal structure of Si shows that it is less tightly packed
-less tightly packed (coordination number 4) in the solid than Al (coordination number 12)
+the crystal structure of Si shows that it is less tightly packed (coordination number 4)
+in the solid than Al (coordination number 12)
 {{< /selfcheck >}}
 
 {{< textin question="Cadmium sulfide, sometimes used as a yellow pigment by artists, crystallizes with cadmium, occupying one-half of the tetrahedral holes in a closest packed array of sulfide ions. What is the formula of cadmium sulfide?" answer="CdS" answerForm="formula" hint="Count the tetrahedral holes per anion in a closest-packed array." >}}

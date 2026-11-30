@@ -3764,6 +3764,59 @@ test('a measured-quantity field answers a number of its own stem "Not quite", an
   await expect(drill.locator('.ap-fillin-feedback')).toHaveText(/now round it to 2 significant figures/);
 });
 
+// An ICE-table blank keyed (4/3)x (Chemistry 2e 13.4): typed straight
+// through, 4/3x, the field keeps x under the bar. That was a bare "Not
+// quite"; it is still incorrect and is now told how it was read.
+test('4/3x typed into an ICE-table blank is told x is under the bar, and the product is right', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations/');
+  const card = page.locator('fill-in[data-question*="4NH3(g) + 3O2(g)"][data-question$="Enter the change for NH₃ in terms of $x$."]');
+  await expect(card).toHaveCount(1);
+  await card.scrollIntoViewIfNeeded();
+  await waitForUpgrade(card, (el) => Boolean(el.querySelector('math-field')));
+  const field = card.locator('math-field');
+  const status = () => card.evaluate((el) => el.status);
+  const type = async (keys) => {
+    await clearMathField(field);
+    await focusMathField(page, field);
+    for (const key of keys) {
+      if (key.length > 1) await page.keyboard.press(key);
+      else await page.keyboard.type(key, { delay: 15 });
+    }
+    await card.getByRole('button', { name: /check/i }).click();
+  };
+  await type([...'4/3x']);
+  await expect.poll(status).toBe('incorrect');
+  await expect(card.locator('.ap-fillin-feedback')).toContainText('That reads with x under the fraction bar. To multiply a fraction by x, press the right arrow key to leave the fraction before you type x.');
+  await type([...'4/x']);
+  await expect.poll(status).toBe('incorrect');
+  await expect(card.locator('.ap-fillin-feedback')).not.toContainText('under the fraction bar');
+  // Last: a field answered correctly is closed.
+  await type([...'4/3', 'ArrowRight', 'x']);
+  await expect.poll(status).toBe('correct');
+});
+
+// A mass-action field's guide is the one for its key's symbols (Chemistry 2e
+// 13.2): "Subscripts are plain numbers: k1, k-1" once stood under "Write KP
+// in terms of Kc, R, and T" and under every Kc expression.
+test('a mass-action field shows the typing guide for its kind of key', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants/');
+  const ready = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide'));
+  const relation = page.locator('text-in[data-answer="KP = Kc(RT)⁻¹"]');
+  await expect(relation).toHaveCount(1);
+  await relation.scrollIntoViewIfNeeded();
+  await waitForUpgrade(relation, ready);
+  await expect(relation.locator('.ap-textin-guide')).toHaveText('Type a power after ^ and a quotient with /: X^3/Y^(1/2). Subscripts are plain letters: Kc, KP.');
+  const field = relation.locator('.ap-textin-field');
+  await expect(field).toHaveAttribute('aria-describedby', await relation.locator('.ap-textin-guide').getAttribute('id'));
+  const expression = page.locator('text-in[data-answer="Kc = [Ag⁺][Cl⁻]"]');
+  await expect(expression).toHaveCount(1);
+  await expression.scrollIntoViewIfNeeded();
+  await waitForUpgrade(expression, ready);
+  await expect(expression.locator('.ap-textin-guide')).toHaveText('Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].');
+  // No field of this page is keyed with a numbered rate constant.
+  await expect(page.locator('.ap-textin-guide', { hasText: 'k1' })).toHaveCount(0);
+});
+
 // A mass-action expression is typed into a text field (Chemistry 2e 12.6):
 // the field reads back what it has read, the relation left unsolved is told
 // so, and each ordinary writing of the answer is right.
@@ -3779,6 +3832,7 @@ test('a mass-action field reads back the expression, says when the relation is n
   const feedback = card.locator('.ap-textin-feedback');
   const status = () => card.evaluate((el) => el.status);
   await expect(card.locator('.ap-textin-guide')).toContainText('[X]^3[Y]/[Z]^(1/2)');
+  await expect(card.locator('.ap-textin-guide')).toContainText('Subscripts are plain numbers: k1, k-1.');
 
   await field.fill('[F]^2 = k1[F2]/k-1');
   await expect(card.locator('.ap-textin-reading')).toHaveText('Read as: [F]² = k₁[F₂]/k₋₁');

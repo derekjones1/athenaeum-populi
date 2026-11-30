@@ -26,7 +26,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { judgeKeyedUnit, swappedWords } from './verify-source-keys.mjs';
 import { coverage, sourceExercises } from './verify-source-coverage.mjs';
-import { changeInX, iceRow, keyedUnits, narrowedPart, speciesClause, stressClause } from '../lib/keyed-units.mjs';
+import { changeInX, firstAsk, iceRow, keyedUnits, narrowedPart, speciesClause, stressClause } from '../lib/keyed-units.mjs';
 import { probeModule } from '../source/chemistry-gate-probe.mjs';
 import { rowsFor, shapeOf } from '../source/chemistry-shapes.mjs';
 
@@ -394,4 +394,34 @@ test('13.4 Example 1 Check Your Learning (c): a term in x set as math ($4x$, $-4
   assert.deepEqual(swappedWords('the changes are $\\frac{4}{3}x$, $-\\frac{2}{3}x$, and $-2x$ in that order', long), []);
   assert.equal(swappedWords('the changes are $\\frac{4}{3}x$, $\\frac{2}{3}x$, and $-2x$ in that order', long).length, 1, 'a fraction\'s sign');
   assert.equal(swappedWords('the changes are $\\frac{4}{3}x$, $-\\frac{1}{3}x$, and $-2x$ in that order', long).length, 1, 'a fraction\'s numerator');
+});
+
+// 13.4's [35](b) asks a number, then for words about it ("Compare this …
+// discuss … Explain …"). The number's fill-in once had to print all of it
+// above its field to be read as the part (November 29, 2026).
+test('13.4 [35](b): the fill-in prints the part up to its first question; the self-check prints it whole', { skip }, () => {
+  assert.equal(firstAsk('A mixture was made. How many moles were there? Compare this with part (a). Explain.'), 'A mixture was made. How many moles were there?');
+  assert.equal(firstAsk('A mixture was made. How many moles were there?'), null, 'nothing follows the question: nothing is cut');
+  assert.equal(firstAsk('Calculate the pressure. Explain.'), null, 'no question mark: the part is printed whole');
+  const L35 = 'The equilibrium constant ($K_c$) for this reaction is 5.0 at a given temperature. $\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}$';
+  const given = 'Maintaining the same temperature, additional H₂ was added to the system, and some water vapor was removed by drying. A new equilibrium mixture was thereby established containing 0.40 mol of CO, 0.30 mol of water vapor, and 1.2 mol of H₂ in a liter.';
+  const ask = 'How many moles of CO₂ were in the new equilibrium mixture?';
+  const words = 'Compare this with the quantity in part (a), and discuss whether the second value is reasonable. Explain how it is possible for the water vapor concentration to be the same in the two equilibrium solutions even though some vapor was removed before the second equilibrium was established.';
+  const id = 'fs-idp291800000(b)';
+  const cut = fillin(`${L35} ${given} ${ask} Enter the amount of CO₂.`, '0.50');
+  held(13.4, cut, ['0.33', '1.2'], id);
+  // The part printed whole is still the part, for the fill-in and the self-check.
+  held(13.4, fillin(`${L35} ${given} ${ask} ${words} Enter the amount of CO₂.`, '0.50'), ['0.33'], id);
+  const why = selfcheck(`${L35} ${given} ${ask} ${words}`, '[CO₂] = 0.50 *M*. Added H₂ forms some water as a result of a shift to the left after H₂ is added.');
+  assert.deepEqual(read(13.4, why), [id, 'verbatim']);
+  // Only a fill-in is cut: a self-check that stops at the question is not the part's.
+  assert.notEqual(read(13.4, selfcheck(`${L35} ${given} ${ask}`, '[CO₂] = 0.50 *M*. Added H₂ forms some water as a result of a shift to the left after H₂ is added.'))?.[0], id);
+  // The cut fill-in under another lead-in, or without the part's given data, is not the part's.
+  assert.notEqual(read(13.4, fillin(`${given} ${ask} Enter the amount of CO₂.`.replace(/0\.40|0\.30|1\.2/g, '2.5'), '0.50'))?.[0], id);
+  assert.notEqual(read(13.4, fillin(`${L35} ${ask} Enter the amount of CO₂.`, '0.50'))?.[0], id);
+  // Part (a) is still (a), and the cut fill-in does not stand in for the self-check: both are required.
+  const a35 = fillin(`${L35} On analysis, an equilibrium mixture of the substances present at the given temperature was found to contain 0.20 mol of CO, 0.30 mol of water vapor, and 0.90 mol of H₂ in a liter. How many moles of CO₂ were there in the equilibrium mixture?`, '0.33');
+  assert.deepEqual(read(13.4, a35), ['fs-idp291800000(a)', 'confirmed']);
+  assert.equal(covered(13.4, [a35, cut, why], id), 'rendered');
+  assert.equal(covered(13.4, [a35, why], id), 'rendered', 'the self-check prints the part whole');
 });

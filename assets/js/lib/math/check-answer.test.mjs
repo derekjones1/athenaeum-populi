@@ -5185,3 +5185,32 @@ test('a measured quantity does not tell on its own stem: a printed number typed 
     ['30e0', '37e0', '10900e0', '8119e0', '1e0', '1e-8', '602e21', '-55e-1', '20e0', '25e0']);
   assert.deepEqual(values('$\\ce{C4H8}$, H2O, $x_2$, the 1s subshell, CH₃OH'), [], 'a formula\'s, a subscript\'s, and a subshell\'s digits are not numbers');
 });
+
+// Chemistry 2e 13.4's ICE-table blanks (November 29, 2026): `4/3x` typed
+// straight through keeps x under the bar, and was a bare "Not quite".
+test('a variable typed under a fraction bar is told so, only where the fraction beside the variable is the key', async () => {
+  const { variableInDenominatorFeedback } = await import('./check-answer.mjs');
+  const said = variableInDenominatorFeedback('x');
+  const grade = (typed, key, form) => [checkAnswer(typed, key, { form }), describeIncorrectFeedback(typed, form, key)];
+  for (const [typed, key] of [
+    ['\\frac{4}{3x}', '\\frac{4}{3}x'],
+    ['\\frac{4}{3 x}', '\\frac{4}{3}x'],
+    ['-\\frac{4}{3x}', '-\\frac{4}{3}x'],
+    ['\\frac{1}{2x}', '\\frac{x}{2}'],
+    ['\\frac{6}{4x}', '1.5x'],
+  ]) assert.deepEqual(grade(typed, key), ['incorrect', said], `${typed} against ${key}`);
+  assert.deepEqual(grade('\\frac{1}{2y}', '\\frac{1}{2}y'), ['incorrect', variableInDenominatorFeedback('y')], 'the sentence names the letter typed');
+  // Wrong for another reason: nothing is said.
+  for (const [typed, key] of [
+    ['\\frac{4}{3x}', '-\\frac{4}{3}x'],
+    ['\\frac{2}{3x}', '\\frac{4}{3}x'],
+    ['\\frac{4}{3x}', '2x'],
+    ['\\frac{1}{2x}', '2x'],
+    ['\\frac{4}{3x^{2}}', '\\frac{4}{3}x'],
+    ['\\frac{4}{3x}+1', '\\frac{4}{3}x'],
+  ]) assert.deepEqual(grade(typed, key), ['incorrect', ''], `${typed} against ${key}`);
+  // The right writings are right, and a key with the variable under the bar takes it there.
+  for (const typed of ['\\frac{4}{3}x', '\\frac{4x}{3}', '(\\frac{4}{3})x']) assert.equal(checkAnswer(typed, '\\frac{4}{3}x'), 'correct', typed);
+  assert.equal(checkAnswer('\\frac{4}{3x}', '\\frac{4}{3x}'), 'correct');
+  assert.doesNotMatch(said, /\d/, 'the sentence prints no number, so no key');
+});

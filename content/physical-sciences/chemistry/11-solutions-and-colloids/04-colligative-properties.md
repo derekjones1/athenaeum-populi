@@ -860,7 +860,7 @@ agreement of these values supports the assumption that HCl is not ionized
 {{< selfcheck question="Meat can be classified as fresh (not frozen) even though it is stored at −1 °C. Why wouldn’t meat freeze at this temperature?" hint="Reread the Freezing Point Depression subsection above." >}}
 The ions and compounds present in the water in the beef lower the freezing point of the beef below −1 °C.
 ===CHECKS===
-the ions and compounds present in the water in the beef lower the freezing point
+the ions and compounds present in the water in the beef
 lower the freezing point of the beef below −1 °C
 {{< /selfcheck >}}
 

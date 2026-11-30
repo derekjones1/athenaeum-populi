@@ -52,8 +52,24 @@ const GUIDE = {
   formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, SO4^2-.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
-  'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers: k1, k-1.',
+  'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
+  'mass-action-rate-constants': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers: k1, k-1.',
+  'mass-action-constants': 'Type a power after ^ and a quotient with /: X^3/Y^(1/2). Subscripts are plain letters: Kc, KP.',
 };
+// A mass-action field's guide is the one for the symbols its key is written
+// in — rate constants with number subscripts (12.6's k₁, k₋₁), equilibrium
+// constants related to each other (13.2's "Write KP in terms of Kc, R, and
+// T", which has no concentration to bracket), or concentrations alone. The
+// line "Subscripts are plain numbers: k1, k-1" once stood under all three
+// (November 29, 2026). The stem already names the symbols, so the choice
+// says nothing the question does not.
+function guideFor(form, answer = '') {
+  if (form !== 'mass-action') return GUIDE[form];
+  const key = String(answer);
+  if (/k[\u2080-\u2089\u208B]/.test(key)) return GUIDE['mass-action-rate-constants'];
+  if (/=.*K[A-Za-z]/.test(key)) return GUIDE['mass-action-constants'];
+  return GUIDE[form];
+}
 // Every form whose field reads back what it has read ("Read as: 1s²2s²2p⁶").
 const READ_BACK = ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action'];
 // The pieces of a guide a line must not break inside: the arrow as typed,
@@ -78,6 +94,7 @@ class TextInElement extends HTMLElement {
     this.answer = this.dataset.answer || '';
     this.accept = this.dataset.accept || '';
     this.form = this.dataset.answerForm || '';
+    this.guideText = guideFor(this.form, this.answer);
     this.status = 'idle';
     this.done = false;
 
@@ -122,7 +139,7 @@ class TextInElement extends HTMLElement {
     this.feedback = feedback;
 
     wrap.append(form);
-    if (READ_BACK.includes(this.form) && !GUIDE[this.form]) {
+    if (READ_BACK.includes(this.form) && !this.guideText) {
       // A configuration, an ordering, or a set of quantum numbers has no
       // guide: its stem closes with how to type it (the lint holds the
       // sentence), and the field reads back what it has read, as a formula
@@ -134,7 +151,7 @@ class TextInElement extends HTMLElement {
       this.reading = reading;
       wrap.append(reading);
     }
-    if (GUIDE[this.form]) {
+    if (this.guideText) {
       // A formula field shows what it has read, in the book's print, as the
       // learner types: "SO42-" is read back as SO₄²⁻ before it is checked.
       // The reading is not announced on every keystroke (aria-hidden); the
@@ -148,7 +165,7 @@ class TextInElement extends HTMLElement {
       // The arrow and each example stay on one line: a browser breaks after
       // a hyphen, and the guide once showed "O2 -" over "> 2H2O" (found by
       // the rendered-page reading of Chemistry 4.1). The text is unchanged.
-      const text = GUIDE[this.form];
+      const text = this.guideText;
       let done = 0;
       for (const match of text.matchAll(GUIDE_UNBROKEN)) {
         guide.append(text.slice(done, match.index));

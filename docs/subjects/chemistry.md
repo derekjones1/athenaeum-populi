@@ -990,7 +990,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   included, and the two items carry ONE hint, word for word (lint). A
   formula or number field before its self-check may drop the closing
   "Explain your answer." with a footer clause, since its own closing
-  sentence follows.
+  sentence follows; a number field stops at its part's first question
+  (gate).
 - Several items may share one hint — and **a shared hint is read, key
   covered, against every item it serves**, the module's own named
   exceptions first ("ask whether a metal is combined with nonmetals" gives
@@ -1068,12 +1069,11 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **The clauses of one rubric do not overlap**: split the model answer's
   words at a seam ("hybridization is introduced" / "to explain the
   geometry of bonding orbitals in valence bond theory"); no clause of three
-  or more words lies wholly inside another (lint). Two things are sound and
-  pass: parallel clauses that share a run of words ("the value of an
-  extensive property …" / "the value of an intensive property …"), and a
-  choice of one or two words that its reason repeats ("lesser" / "the
-  calculated q would be lesser") — the choice and the reason are two
-  checks, and are not joined.
+  or more words lies wholly inside another, and no two take the same three
+  words of the answer (lints). Sound: parallel clauses, which repeat words
+  the answer prints twice ("the value of an extensive property …" / "the
+  value of an intensive property …"), and a choice of one or two words
+  its reason repeats ("lesser" / "the calculated q would be lesser").
 - **Every rubric clause is a run of the model answer's words** (lint):
   copied, never reworded, and never two runs joined over the words between
   them ("This amount is worthless" from "This amount cannot be weighed by

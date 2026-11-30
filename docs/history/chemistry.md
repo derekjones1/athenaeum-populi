@@ -10098,6 +10098,60 @@ too, and its answers are the first logarithms: the `decimal-places:<n>`
 token is settled at its gate probe). Block 5's Knowledge Check (chapters
 12–15) follows chapter 15.
 
+## Derek's rulings on the 13.3–13.4 open items, applied (November 29–30, 2026)
+
+A fix pass on finished pages (`docs/re-review/README.md`), the six "For
+Derek" items of the run above. Pages touched: 10.6, 11.4, 13.4.
+
+1. **A variable left under a fraction bar is told so.** `4/3x` typed into a
+   math field is `\frac{4}{3x}`; where the same fraction with the letter
+   beside it is the key, the response is still incorrect and hears "That
+   reads with x under the fraction bar. To multiply a fraction by x, press
+   the right arrow key to leave the fraction before you type x."
+   (`variableLeftInDenominator`, check-answer.mjs — every book's fill-ins,
+   only for exactly a numeral over a numeral and one letter). Unit test and
+   a browser test on 13.4's (4/3)x blank.
+2. Closing sentence on a shift: not ruled on; stands as built.
+3. **[H₂] = 0.07 stays** at `last-digit:0`.
+4. **Overlapping rubric clauses: the lint is on.** Derek approved "parallel
+   = the same length, differing in up to three words". Measured before the
+   sweep, that reading cleared 4 of the 66 pairs; the other 62 were nearly
+   all sound parallel clauses of different lengths, the playbook's own
+   extensive/intensive pair among them. The lint therefore reads what the
+   ruling was for — parallel clauses pass — by place: two clauses overlap
+   when, wherever each stands in the model answer, three or more words are
+   in both. Parallel clauses repeat words the answer prints twice, so they
+   never overlap, at any length. On the book: 2 rubrics, both recut at a
+   seam (10.6's silicon density, 11.4's beef); 5 pairs share one or two
+   words (a step chain's "mol HCl", 12.7's "the same") and pass. **The
+   definition differs from the words Derek approved; it is his to reverse.**
+5. **A number field ends at its part's first question.** `unitFor`
+   (keyed-units.mjs `firstAsk`) reads a fill-in that prints a part up to its
+   first question as that part, under its own lead-in; a self-check must
+   still print the part whole. Printed 84(b)'s fill-in lost "Compare …
+   discuss … Explain …"; key unchanged, re-solved blind (agrees). Gate test
+   broken twice to see it fail. Three other fill-ins still carry a prose
+   ask in their stem and were not touched (5.2 line 118, a parenthesis;
+   9.1 lines 361 and 369, "Compare that pressure …", where the comparison
+   may be the number asked; 10.6 line 89, a trailing "Explain."): read them
+   at the next run that opens those pages.
+6. **The mass-action field has a guide per kind of key**: concentrations
+   ("…[X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows
+   its ion: [S2O8^2-]."), numbered rate constants (the old line, "k1,
+   k-1"), and constants related to each other ("Type a power after ^ and a
+   quotient with /: X^3/Y^(1/2). Subscripts are plain letters: Kc, KP.").
+   `guideFor` in text-in.js chooses by the key's symbols; a documentation
+   test holds every content key to its kind and every example to answering
+   no key; a browser test reads the guides on 13.2.
+
+Gates: `npm test`, `verify:replay`, build, `check:build` green; browser
+suite 202 of 203 on the first run (the new 4/3x test cleared a field
+already answered correctly — reordered), the four affected tests green
+after. Floors unchanged (19,436 records; three re-hashed items re-read,
+three stranded records pruned). `verify:typed` not re-run: no key or form
+changed. No erratum. Playbook: the overlap rule and the number-field rule,
+inside the budget (chemistry.md 33,926 of 33,930).
+
 ## The `\dfrac` watch list
 
 Every inline fraction an author or checker reports as hard to read under
