@@ -389,7 +389,8 @@ goes wrong.
   "Notation").
 - At most 2–3 interactive items in a row in the BODY; a Check Your Learning
   with more parts than that is split by a sentence of the source's own text
-  or reported to the parent. The Practice block is exempt.
+  or reported to the parent. One source unit's items are not a run; the
+  Practice block is exempt.
 
 ## 5. Verify, then report
 

@@ -12090,3 +12090,112 @@ constant plain and a power of ten in Unicode. That run removes the landing's
 "Multiple Equilibria" title against erratum 3743, and links 15.2's two hints
 that name Section 15.3. It closes Knowledge Check block 5 (chapters 12–15),
 so the block's check follows it.
+
+## Derek's rulings on the 15.1–15.2 list, applied: a third kind of equation `accept`, four rule sentences, and the `key` a deviation entry must name (December 1, 2026)
+
+Derek, on the list above: “Let's apply your recommendations for the decisions
+for me.” One main session, after the run's own session stopped at a usage
+limit with everything committed; one agent (the blind solver, one item).
+
+### Kept as built (items 1, 2, 4, 6; chapter 14's items 2–5)
+
+No page changed for these. The stem constant stands over the appendix's
+(printed 25 keyed 0.34 g); 15.2 printed 64 keeps the approximation sentence;
+printed 45 keeps its six choices; 7.4's hydroxylamine part stays exempt.
+From chapter 14's list: the difference rule on concentrations and amounts,
+14.4 Example 1's 2.63, the blood box's 6.1 and 7.4, and caffeine and the
+three aqua-ion values as printed.
+
+### An equation's `accept` takes another formula the module prints (item 3)
+
+`check-chem.mjs` gives an equation's `accept` a third kind beside the other
+arrow and the water form: the key with a substance written as another
+formula — the same arrow, and each species paired with a key species of the
+same atoms, charge, coefficient, and state (`formulaRewriting`). The lint
+cannot know what the module prints; that is the checker's to read, and the
+playbook says so. Another arrow, state, coefficient, or reaction is still
+refused, and the same formulas in another order are still "already graded
+correct".
+
+15.2 printed 84(a) is an equation field again: key `H₃BO₃ + H₂O ⟶ H₄BO₄⁻ +
+H⁺`, the source's, with the three writings that use B(OH)₃ or B(OH)₄⁻ in
+`accept`. The self-check and its added sentence are gone; the footer counts
+6 equation text-ins and 11 self-checks. The page has 34 Practice items as
+before, 24 of them typed by `verify:typed`; the chapter's auto-graded count
+is 154 of 173. A fresh Fable solver given the stem and the masked page
+answered `H3BO3 + H2O -> B(OH)4^- + H^+` (an `accept` member, graded
+correct) and called the hydronium writing with a second water equally
+sound; it is graded correct too, as is `[B(OH)4]^-`. It also called the
+equilibrium arrow sound: that writing gets the form sentence ("write the
+equation with a single arrow"), not a wrong mark. The Brønsted-Lowry
+ionization (`H3BO3 + H2O -> H2BO3^- + H3O^+`) and the hinted equation with
+OH⁻ are refused.
+
+### A deviation entry names its key (chapter 14's item 8)
+
+The gate now refuses a `key` entry with no `key` that excuses two
+differently keyed items of its unit (`keylessDeviations`). The list said
+five entries; the check found twelve, seven of them chapter 15's own. Each
+was split into one entry per corrected quantity, every key read against the
+entry's reason. One hid a defect of the record: 11.4's dichloromethane mole
+fraction (0.807 for the source's 0.808) was called a register row in its
+entry's reason and was in no register — the keyless entry for the chlorine
+fraction excused it. Recomputed (0.3526 mol in 1.8245 mol leaves 0.8067),
+and registered. 12.6's test, which recorded that a keyless entry "excuses a
+wrong k beside it", now asserts the refusal.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,515 → 34,566 (budget 34,567). Added:
+
+- "Where two routes … end one unit apart": "More than two units apart, the
+  stem names the approximation: "Assume that the change in concentration is
+  small compared with 0.0325 *M*."" (item 2).
+- "An equation's `accept`": "A substance the module prints under two
+  formulas adds each such writing of the key (`B(OH)₃` for `H₃BO₃`, 15.2)."
+  (item 3).
+- "A symbol given a number": "Stems and model answers may keep the source's
+  `[OH⁻] = 0.0125 *M*` (no lint)." (item 5; no page swept).
+- The linked parenthesis: "A worked example using an unprinted constant
+  takes the parenthesis too (14.6)." (chapter 14's item 7).
+
+Shortened to make room, meaning kept: "The hint may name the appendix in
+plain words; a hint alone is not where the pointer lives." → "A hint may
+also name it, never alone."; "after the source's stem and before the closing
+sentence" → "after the source's stem, before the closing sentence"; "A
+proton given up needs no water form: `HA + H₂O ⟶ H₃O⁺ + A⁻` already reads as
+`HA ⟶ H⁺ + A⁻`." → "A proton given up needs none: `HA + H₂O ⟶ H₃O⁺ + A⁻`
+reads as the H⁺ form."
+
+`docs/briefs/chemistry/author.md`, 4,556 → 4,564: "One source unit's items
+are not a run; the Practice block is exempt." (chapter 14's item 6).
+
+### Close-out
+
+`npm test` green after one test rewritten (12.6's, above); `verify:replay`,
+the build, `check:build`, and the browser suite (204 passed, 2 skipped)
+green; `verify:typed` on chapter 15: 157 items
+typed, 0 not graded correct. No pin moved. `corpus:budget` inside every
+budget: the playbook and the section author's reading each have one word
+left, the parent's none.
+
+### For Derek
+
+1. **The playbook is one word from its budget and its headroom is spent.**
+   The four sentences fitted only by shortening three others.
+   **Recommendation:** the 15.3 run opens with a consolidation of the
+   playbook and of `run.md` §1 step 6 (item 7 of the list above, not yet
+   done), before it adds a word.
+2. **The equilibrium arrow on 84(a) gets the form sentence, not a correct
+   mark.** Boric acid is a weak acid and the solver called ⇌ sound.
+   **Recommendation:** keep — the source prints the single arrow and the
+   sentence says what to change; taking both arrows needs four more
+   members, since a rewriting keeps the key's arrow.
+3. **Still open from the earlier lists**: the gate pass's items 1 and 4
+   (both "keep"/"leave", as built) and the first chapter 14 list's
+   carry-overs. None gates the next run.
+
+### Next
+
+Unchanged: Section 15.3 Coupled Equilibria, as the entry above describes,
+opening with the consolidation of item 1.

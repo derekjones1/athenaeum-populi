@@ -233,7 +233,11 @@ test('12.6: the corrected unit of k is a disclosed correction, and its entry exc
     assert.equal(none.failures.length, 1);
     assert.match(none.failures[0], /whose unit is none of the options; page keys "L²\/mol²\/min"/);
     assert.deepEqual(walk(right, [filed]), { failures: [], disclosed: [1, 0] });
-    assert.deepEqual(walk('2', [filed]).failures, [], 'an entry for the part excuses a wrong k beside it');
+    // An entry with no `key` and no `itemType` used to excuse a wrong k beside
+    // it; since December 1, 2026 an entry that excuses two keys is refused.
+    const both = walk('2', [filed]).failures;
+    assert.equal(both.length, 1);
+    assert.match(both[0], /names no key and excuses 2 items keyed "L²\/mol²\/min", "2"/);
     const typed = { ...filed, itemType: 'multiplechoice' };
     assert.deepEqual(walk(right, [typed]), { failures: [], disclosed: [1, 0] });
     const wrong = walk('2', [typed]);

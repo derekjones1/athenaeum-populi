@@ -109200,6 +109200,15 @@
    "verdict": "ok",
    "note": "KC 7 39.2 § body Gas Exchange across the Alveoli (fs-idp3947216), m66646 — parent re-read against the module"
   },
+  "cd5217e908ae29ec": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm16601024 part (a): equation field keyed with the source equation H₃BO₃ + H₂O ⟶ H₄BO₄⁻ + H⁺; accept holds the three writings with B(OH)₃ and B(OH)₄⁻, formulas the module prints for the same substances (ruling of December 1, 2026; was a selfcheck)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The answer is the accept member H₃BO₃ + H₂O ⟶ B(OH)₄⁻ + H⁺ and is graded correct; the also-defensible hydronium writing with a second water is graded correct too, as the grader reads H⁺ and H₃O⁺ as one notation (check-chem test, December 1, 2026). The key is the source answer, H₃BO₃ + H₂O ⟶ H₄BO₄⁻ + H⁺ (fs-idm16601024 part (a))."
+   }
+  },
   "cd57e6c578a92739": {
    "verdict": "ok",
    "note": "author-built from § Dengue Fever: \"These are Flavivirus species that are transmitted to humans by A. aegypti or A. albopictus mosquitoes.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",

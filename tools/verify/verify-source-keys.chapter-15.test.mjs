@@ -11,7 +11,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { answerEquations, judgeKeyedUnit, judgedVerdict, pageItems, sourceMassActions, speciesValues } from './verify-source-keys.mjs';
+import { DISCLOSED_DEVIATIONS, answerEquations, judgeKeyedUnit, judgedVerdict, keylessDeviations, pageItems, sourceMassActions, speciesValues } from './verify-source-keys.mjs';
 import { coverage, sourceExercises } from './verify-source-coverage.mjs';
 import { iceRow, keyedUnits, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
 import { probeModule } from '../source/chemistry-gate-probe.mjs';
@@ -270,4 +270,23 @@ test('15.2 printed 84(a): a selfcheck carrying the source\'s equation and an add
   assert.ok(verdict.added && verdict.addedSentences.length === 1, 'the added sentence is listed, so a filed solution entry is in use');
   assert.equal(read(15.2, pageItems(markup({ ...own, model: own.model.replace('H4BO4- + H+', 'B(OH)3 + H2O') }))[0])[1], 'diverges');
   assert.equal(covered(15.2, [own], 'fs-idm16601024(a)'), 'rendered');
+});
+
+// Derek's ruling (December 1, 2026): a `key` entry names its key wherever it
+// excuses more than one quantity of its unit. Twelve entries did not, and one
+// of them (11.4's mole fractions) hid a key the register did not list.
+test('a key entry with no `key` that excuses two differently keyed items is refused; one item, or a named key, is not', () => {
+  const entry = { page: 'p.md', exercise: 'fs-x(b)', kind: 'key', erratum: 1, reason: 'r' };
+  const named = { ...entry, key: '2.9' };
+  assert.equal(keylessDeviations(new Map([[entry, new Set(['2.9'])], [named, new Set(['2.9'])]])).length, 0);
+  const [failure, ...rest] = keylessDeviations(new Map([[entry, new Set(['2.9', '1.4'])]]));
+  assert.equal(rest.length, 0);
+  assert.match(failure.detail, /fs-x\(b\) \(erratum 1\) names no key and excuses 2 items keyed "2.9", "1.4"/);
+  // The filed register: no two `key` entries of one page and exercise without a `key` between them.
+  const seen = new Map();
+  for (const deviation of DISCLOSED_DEVIATIONS.filter((d) => d.kind === 'key')) {
+    const id = `${deviation.page} ${deviation.exercise} ${deviation.itemType ?? ''}`;
+    seen.set(id, [...(seen.get(id) ?? []), deviation]);
+  }
+  for (const [id, entries] of seen) if (entries.length > 1) assert.ok(entries.every((d) => d.key !== undefined), `${id}: several key entries, each must name its key`);
 });

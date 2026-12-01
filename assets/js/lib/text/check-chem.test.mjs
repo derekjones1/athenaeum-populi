@@ -867,18 +867,18 @@ test('an arrow sentence is never returned while an accept member carries the oth
   assert.equal(checkChem('2Na(g) + 2H2O -> 2NaOH + H2', key, { form: 'equation', accept: both }).message, STATE_DIFFERS);
 });
 
-test('chemKeyProblem holds an equation accept member to the two kinds', () => {
+test('chemKeyProblem holds an equation accept member to the three kinds', () => {
   const ammonia = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
   assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + H₃O⁺(aq) ⟶ NH₄⁺(aq) + H₂O(l)'), /already graded correct against the key/);
-  assert.equal(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)'), `${EQUATION_ACCEPT_KINDS}; "NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)" is neither`);
+  assert.equal(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)'), `${EQUATION_ACCEPT_KINDS}; "NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)" is none of them`);
   assert.match(EQUATION_ACCEPT_KINDS, /other arrow/);
   assert.match(EQUATION_ACCEPT_KINDS, /water form/);
   assert.match(chemKeyProblem('OH⁻(aq) + H⁺(aq) ⟶ H₂O(l)', 'equation', 'OH⁻(aq) + H₂O(l) ⟶ H₂O(l) + OH⁻(aq)'), /same species and coefficients on both sides/);
   assert.match(chemKeyProblem(ammonia, 'equation', 'NH3 + H2O -> NH4+ + OH-'), /accept member "NH3 \+ H2O -> NH4\+ \+ OH-"/);
   assert.match(chemKeyProblem(ammonia, 'equation', 'NH3 + H2O -> NH4^+ + OH^-'), /not in the book's print/);
   const sodium = '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)';
-  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2Na⁺(aq) + 2OH⁻(aq) + H₂(g)'), /is neither/);
-  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(l)'), /is neither/, 'another state is not the other arrow');
+  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2Na⁺(aq) + 2OH⁻(aq) + H₂(g)'), /is none of them/);
+  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(l)'), /is none of them/, 'another state is not the other arrow');
   assert.match(chemKeyProblem(sodium, 'equation', '4Na(s) + 4H₂O(l) ⇌ 4NaOH(aq) + 2H₂(g)'), /lowest terms/);
   assert.match(chemKeyProblem(sodium, 'equation', 'Na(s) + H₂O(l) ⇌ NaOH(aq) + H₂(g)'), /not balanced/);
   assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(g)|2H₂O(l) + 2Na(s) ⇌ H₂(g) + 2NaOH(aq)'), /listed twice/);
@@ -887,7 +887,31 @@ test('chemKeyProblem holds an equation accept member to the two kinds', () => {
   // The H⁺ form beside a water-form key, and either arrow on the member.
   assert.equal(chemKeyProblem('NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)', 'equation', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)'), null);
   // The water form must keep X and Y, states and all.
-  assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(g) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)'), /is neither/);
+  assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(g) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)'), /is none of them/);
+});
+
+// Derek's ruling (December 1, 2026): a substance the module prints under two
+// formulas. 15.2 printed 84(a), boric acid with water.
+test('an equation accept member may be the key with a substance under another formula', () => {
+  const key = 'H₃BO₃ + H₂O ⟶ H₄BO₄⁻ + H⁺';
+  const accept = 'B(OH)₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|H₃BO₃ + H₂O ⟶ B(OH)₄⁻ + H⁺|B(OH)₃ + H₂O ⟶ H₄BO₄⁻ + H⁺';
+  assert.equal(chemKeyProblem(key, 'equation', accept), null);
+  assert.match(EQUATION_ACCEPT_KINDS, /another formula the module prints/);
+  for (const typed of ['H3BO3 + H2O -> H4BO4- + H+', 'B(OH)3 + H2O -> B(OH)4- + H+', 'B(OH)3 + 2H2O -> B(OH)4- + H3O+', 'H3BO3 + 2H2O -> B(OH)4- + H3O+', 'H2O + B(OH)3 -> H+ + H4BO4-']) {
+    assert.equal(checkChem(typed, key, { form: 'equation', accept }).status, 'correct', typed);
+  }
+  // Without the members the other writing is a form verdict, never correct.
+  assert.equal(checkChem('B(OH)3 + H2O -> B(OH)4- + H+', key, { form: 'equation' }).status, 'form');
+  // Still refused with the members: another reaction, a Brønsted-Lowry ionization, an unbalanced line.
+  for (const typed of ['B(OH)3 + OH- -> B(OH)4-', 'H3BO3 -> H2BO3- + H+', 'B(OH)3 + H2O -> B(OH)4-', 'H3BO3 + H2O -> H3BO3 + H2O']) {
+    assert.notEqual(checkChem(typed, key, { form: 'equation', accept }).status, 'correct', typed);
+  }
+  // Another arrow, coefficient, state, or charge is not another formula.
+  assert.match(chemKeyProblem(key, 'equation', 'B(OH)₃ + H₂O ⇌ B(OH)₄⁻ + H⁺'), /is none of them/);
+  assert.match(chemKeyProblem('H₃BO₃(aq) + H₂O(l) ⟶ H₄BO₄⁻(aq) + H⁺(aq)', 'equation', 'B(OH)₃(s) + H₂O(l) ⟶ B(OH)₄⁻(aq) + H⁺(aq)'), /is none of them/);
+  assert.match(chemKeyProblem(key, 'equation', 'B(OH)₃ + OH⁻ ⟶ B(OH)₄⁻'), /is none of them/);
+  // The same formulas in another order are the key itself.
+  assert.match(chemKeyProblem(key, 'equation', 'H₂O + H₃BO₃ ⟶ H⁺ + H₄BO₄⁻'), /already graded correct/);
 });
 
 // The coordinator's probe (November 30, 2026): a direct match on an accept

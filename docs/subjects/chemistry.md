@@ -164,9 +164,10 @@ differences:
    and nothing added:
    `Using the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), predict…`.
    **Where the stem has no words that name the thing, it takes one linked
-   parenthesis** after the source's stem and before the closing sentence:
-   "(Standard enthalpies of formation are in [Appendix G](…).)". The hint may name the
-   appendix in plain words; a hint alone is not where the pointer lives.
+   parenthesis** after the source's stem, before the closing sentence:
+   "(Standard enthalpies of formation are in [Appendix G](…).)". A hint may also name
+   it, never alone. A worked example using an unprinted constant takes
+   the parenthesis too (14.6).
    **The periodic table is on every page of the book, so no sentence is
    added for it**: the page rail carries a "Periodic table" control (the
    book's `reference` entry in its `_index.md`;
@@ -823,6 +824,8 @@ finished page; an author still lists only the first two kinds.
   values. The trials of a stem's own table one unit apart are two such
   routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are
   the small-$x$ approximation and the exact root (14.7: 2.50 beside 2.51).
+  More than two units apart, the stem names the approximation: "Assume
+  that the change in concentration is small compared with 0.0325 *M*."
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -1305,6 +1308,8 @@ sentence, a solution, a model answer, and an exercise stem alike (lint).
 A concentration `[X]`, pH, pOH, and pK are such symbols — `$\text{pH}$ = 7`,
 `$[\ce{OH-}]$ = 0.0125 *M*`, a relation between them all math
 (`$\text{pH} + \text{pOH} = 14.00$`) — and “pH 7.3” in a sentence is prose.
+Stems and model answers may keep the source's `[OH⁻] = 0.0125 *M*` (no
+lint).
 Arithmetic stays in math — a fraction, a conversion factor, a chain of
 equalities, a relation between two quantities
 (`$1\ \text{ppm} = 10^{3}\ \text{ppb}$`) — and so do display math and an
@@ -2327,12 +2332,14 @@ Rules for the key and the stem:
   its other arrow, where either arrow is right, and, for a proton taken
   from H⁺ (`NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)`), the water form
   (`NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)`; for water itself
-  `2H₂O(l) ⟶ H₃O⁺(aq) + OH⁻(aq)`). A proton given up needs no water form:
-  `HA + H₂O ⟶ H₃O⁺ + A⁻` already reads as `HA ⟶ H⁺ + A⁻`. Another partner
+  `2H₂O(l) ⟶ H₃O⁺(aq) + OH⁻(aq)`). A proton given up needs none:
+  `HA + H₂O ⟶ H₃O⁺ + A⁻` reads as the H⁺ form. Another partner
   is not accepted (OH⁻ taking the proton, a named acid giving it), so the
   stem's closing names the form: "Enter the equation in which NH₄⁺ gives up
   H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
   of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
+  A substance the module prints under two formulas adds each such writing of the key
+  (`B(OH)₃` for `H₃BO₃`, 15.2).
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a

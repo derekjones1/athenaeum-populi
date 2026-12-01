@@ -142,7 +142,9 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * An optional `itemType` ('multiplechoice', 'fillin', …) limits a `key`
  * entry to that item of its unit, where the unit carries several; an
  * optional `key` (the item's answer exactly as the page keys it) limits it
- * to the one item keyed with it, where the unit carries several quantities.
+ * to the one item keyed with it, where the unit carries several quantities;
+ * an entry that excuses two differently keyed items must name its `key`
+ * (keylessDeviations).
  */
 export const DISCLOSED_DEVIATIONS = Object.freeze([
   {
@@ -1044,6 +1046,23 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/03-composition-of-substances-and-solutions/01-formula-mass-and-the-mole-concept.md',
     exercise: 'fs-idp40492096',
     kind: 'key',
+    key: '27.0',
+    erratum: 2987,
+    reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/03-composition-of-substances-and-solutions/01-formula-mass-and-the-mole-concept.md',
+    exercise: 'fs-idp40492096',
+    kind: 'key',
+    key: '53.8',
+    erratum: 2987,
+    reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/03-composition-of-substances-and-solutions/01-formula-mass-and-the-mole-concept.md',
+    exercise: 'fs-idp40492096',
+    kind: 'key',
+    key: '80.9',
     erratum: 2987,
     reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
   },
@@ -1268,6 +1287,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/06-electronic-structure-and-periodic-properties-of-elements/02-the-bohr-model.md',
     exercise: 'fs-idp30549440#check',
     kind: 'key',
+    key: '6.201\\times10^{-19}',
+    erratum: 3102,
+    reason: 'the Check Your Learning answer prints "6.198 × 10^–19 J; 3.205 × 10^−7 m" for He+ falling from n = 5 to n = 3, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J the energy is 6.2009 × 10^−19 J and the wavelength 3.2035 × 10^−7 m, so the fill-ins key 6.201 and 3.204',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/06-electronic-structure-and-periodic-properties-of-elements/02-the-bohr-model.md',
+    exercise: 'fs-idp30549440#check',
+    kind: 'key',
+    key: '3.204\\times10^{-7}',
     erratum: 3102,
     reason: 'the Check Your Learning answer prints "6.198 × 10^–19 J; 3.205 × 10^−7 m" for He+ falling from n = 5 to n = 3, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J the energy is 6.2009 × 10^−19 J and the wavelength 3.2035 × 10^−7 m, so the fill-ins key 6.201 and 3.204',
   },
@@ -1492,6 +1520,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/09-gases/05-the-kinetic-molecular-theory.md',
     exercise: 'fs-idm150122880(f)',
     kind: 'key',
+    key: '4.0\\times10^{5}',
+    erratum: 3239,
+    reason: 'the source answer prints "(f) 4.01 × 10⁵ g; net lifting capacity = 384 lb", three figures each, for a balloon of 1.1 × 10⁵ ft³; the volume has two figures, so 1.1 × 10⁵ ft³ × 28.317 L/ft³ × 0.12886 g/L = 4.014 × 10⁵ g is keyed 4.0 × 10⁵ g, and that lifting power in pounds (884.9 lb, good to the tens place) less 500 lb is 385 lb, keyed 380 lb at two significant figures',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/09-gases/05-the-kinetic-molecular-theory.md',
+    exercise: 'fs-idm150122880(f)',
+    kind: 'key',
+    key: '380',
     erratum: 3239,
     reason: 'the source answer prints "(f) 4.01 × 10⁵ g; net lifting capacity = 384 lb", three figures each, for a balloon of 1.1 × 10⁵ ft³; the volume has two figures, so 1.1 × 10⁵ ft³ × 28.317 L/ft³ × 0.12886 g/L = 4.014 × 10⁵ g is keyed 4.0 × 10⁵ g, and that lifting power in pounds (884.9 lb, good to the tens place) less 500 lb is 385 lb, keyed 380 lb at two significant figures',
   },
@@ -1767,6 +1804,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',
     exercise: 'fs-idm61658912(c)',
     kind: 'key',
+    key: '0.19',
     erratum: 3504,
     reason: 'the source answer prints "X Cl2 = 0.192" for 25 g of Cl₂ in 125 g of dichloromethane; 25 g has two figures and 0.3526 mol ÷ 1.8245 mol = 0.1933, which no table of masses rounds to 0.192, so the Cl₂ fill-in keys 0.19 at two significant figures; the CH₂Cl₂ fill-in keys the table\'s 0.807 beside the source\'s 0.808, a register row',
   },
@@ -1887,6 +1925,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
     exercise: 'fs-idm167771040(a)',
     kind: 'key',
+    key: '110',
+    erratum: 3604,
+    reason: 'the source answer prints Eₐ = 108 kJ and A = 2.0 × 10⁸ s⁻¹; the stem\'s rate constants have two figures and 37 °C − 27 °C is 10 °C, so Eₐ (108.22 kJ/mol unrounded) is keyed 110 with the standing figures note, and the frequency factor those data give is 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (erratum 3605: the print follows from no route and, with the printed Eₐ, contradicts the answer\'s own k at 47 °C, which stands)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/12-kinetics/05-collision-theory.md',
+    exercise: 'fs-idm167771040(a)',
+    kind: 'key',
+    key: '1.4\\times10^{8}',
     erratum: 3604,
     reason: 'the source answer prints Eₐ = 108 kJ and A = 2.0 × 10⁸ s⁻¹; the stem\'s rate constants have two figures and 37 °C − 27 °C is 10 °C, so Eₐ (108.22 kJ/mol unrounded) is keyed 110 with the standing figures note, and the frequency factor those data give is 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (erratum 3605: the print follows from no route and, with the printed Eₐ, contradicts the answer\'s own k at 47 °C, which stands)',
   },
@@ -1915,6 +1962,23 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
     exercise: 'fs-idp88215808#check2',
     kind: 'key',
+    key: '0.07',
+    erratum: 3652,
+    reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
+    exercise: 'fs-idp88215808#check2',
+    kind: 'key',
+    key: '1.07',
+    erratum: 3652,
+    reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md',
+    exercise: 'fs-idp88215808#check2',
+    kind: 'key',
+    key: '1.87',
     erratum: 3652,
     reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
   },
@@ -2167,6 +2231,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp14208112(b)',
     kind: 'key',
+    key: '2.3\\times10^{-5}',
+    erratum: 3759,
+    reason: '15(b): the source prints [Ca²⁺] 2.2 × 10⁻⁵ M, a misround of its own 2.26 × 10⁻⁵; the key is 2.3 × 10⁻⁵ (decision 13), and [F⁻] is the stem\'s 0.00133 M at its three figures for the source\'s 0.0013',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(b)',
+    kind: 'key',
+    key: '0.00133',
     erratum: 3759,
     reason: '15(b): the source prints [Ca²⁺] 2.2 × 10⁻⁵ M, a misround of its own 2.26 × 10⁻⁵; the key is 2.3 × 10⁻⁵ (decision 13), and [F⁻] is the stem\'s 0.00133 M at its three figures for the source\'s 0.0013',
   },
@@ -2181,6 +2254,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp14208112(c)',
     kind: 'key',
+    key: '0.224',
+    erratum: 3761,
+    reason: '15(c): the source prints [SO₄²⁻] 0.2238 M (four figures from three-figure data; key 0.224) and [Ag⁺] 7.4 × 10⁻³ M, twice a rounded x; the key is 7.3 × 10⁻³ (decision 13)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(c)',
+    kind: 'key',
+    key: '7.3\\times10^{-3}',
     erratum: 3761,
     reason: '15(c): the source prints [SO₄²⁻] 0.2238 M (four figures from three-figure data; key 0.224) and [Ag⁺] 7.4 × 10⁻³ M, twice a rounded x; the key is 7.3 × 10⁻³ (decision 13)',
   },
@@ -2211,6 +2293,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp14499248(d)',
     kind: 'key',
+    key: '0.051',
+    erratum: 3766,
+    reason: '17(d): the source labels the hydroxide concentration "[C₂)₄²⁻] = 0.051 M" (a misprint for [OH⁻], key 0.051 unchanged) and prints [Ca²⁺] 5.18 × 10⁻⁴, three figures from a two-figure K_sp; keyed 5.2 × 10⁻⁴ (decision 14 as amended) (errata 3766, the label, and 3767, the [Ca²⁺] figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14499248(d)',
+    kind: 'key',
+    key: '5.2\\times10^{-4}',
     erratum: 3766,
     reason: '17(d): the source labels the hydroxide concentration "[C₂)₄²⁻] = 0.051 M" (a misprint for [OH⁻], key 0.051 unchanged) and prints [Ca²⁺] 5.18 × 10⁻⁴, three figures from a two-figure K_sp; keyed 5.2 × 10⁻⁴ (decision 14 as amended) (errata 3766, the label, and 3767, the [Ca²⁺] figures)',
   },
@@ -2232,6 +2323,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp15085264(b)',
     kind: 'key',
+    key: '2.9\\times10^{-2}',
+    erratum: 3773,
+    reason: '27(b): the source prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp; keyed 2.9 × 10⁻² and 1.4 × 10⁻² (decision 16)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp15085264(b)',
+    kind: 'key',
+    key: '1.4\\times10^{-2}',
     erratum: 3773,
     reason: '27(b): the source prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp; keyed 2.9 × 10⁻² and 1.4 × 10⁻² (decision 16)',
   },
@@ -2239,6 +2339,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp15085264(c)',
     kind: 'key',
+    key: '4\\times10^{-5}',
+    erratum: 3774,
+    reason: '27(c): the source prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp; keyed 4 × 10⁻⁵ and 7 × 10⁻⁵ (decision 16)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp15085264(c)',
+    kind: 'key',
+    key: '7\\times10^{-5}',
     erratum: 3774,
     reason: '27(c): the source prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp; keyed 4 × 10⁻⁵ and 7 × 10⁻⁵ (decision 16)',
   },
@@ -2253,6 +2362,15 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
     exercise: 'fs-idp1809552',
     kind: 'key',
+    key: '2.28',
+    erratum: 3777,
+    reason: '41: the source works from Appendix J\'s 1.4 × 10⁻⁷ for NiCO₃, not the stem\'s 1.36 × 10⁻⁷; the stem\'s constants give 2.28 L and 7.4 × 10⁻⁷ g (decision 19)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp1809552',
+    kind: 'key',
+    key: '7.4\\times10^{-7}',
     erratum: 3777,
     reason: '41: the source works from Appendix J\'s 1.4 × 10⁻⁷ for NiCO₃, not the stem\'s 1.36 × 10⁻⁷; the stem\'s constants give 2.28 L and 7.4 × 10⁻⁷ g (decision 19)',
   },
@@ -6279,6 +6397,8 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   const notes = [];
   const verdicts = [];
   const used = new Set();
+  // The distinct keys each `key` entry excused (keylessDeviations).
+  const excused = new Map();
   // Keys that part from the source's print by the atomic masses behind them
   // (ELEMENT_DATA_BOOKS): the rows of the register.
   const differences = [];
@@ -6305,7 +6425,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
       && (entry.key === undefined || itemAnswer === null || entry.key === itemAnswer),
   );
   return {
-    counts, failures, notes, verdicts, used, differences, undisclosed, addedCount, deviationFor,
+    counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, deviationFor,
     elements: () => (elementData ??= loadElements(repositoryRoot)),
   };
 }
@@ -6316,7 +6436,7 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
  * adds for it.
  */
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
-  const { counts, failures, notes, verdicts, used, differences, undisclosed, addedCount, deviationFor } = state;
+  const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, deviationFor } = state;
   const source = readModule(moduleXml);
   // A keyed-only book's items are read against the unit each transcribes
   // first (an exercise part and its own answer segment); only an item that
@@ -6419,6 +6539,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
         const deviation = status === 'unkeyed-unit' ? null : unitDeviation(wanted);
         if (deviation && deviation.kind === wanted) {
           used.add(deviation);
+          if (wanted === 'key' && item.answer != null) excused.set(deviation, (excused.get(deviation) ?? new Set()).add(item.answer));
           // A text-in's tally is summed whole into the confirmed count, so
           // its disclosed corrections are counted beside it, not in it.
           if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
@@ -6598,6 +6719,25 @@ export function registerFailures(repositoryRoot, differences, pages) {
   return failures;
 }
 
+/**
+ * A `key` entry that names no `key` and excused two or more differently
+ * keyed items of its unit (December 1, 2026): one entry must not excuse
+ * every quantity of a unit, so each corrected quantity takes its own entry
+ * with its `key`.
+ */
+export function keylessDeviations(excused) {
+  const failures = [];
+  for (const [deviation, keys] of excused) {
+    if (deviation.key !== undefined || keys.size < 2) continue;
+    failures.push({
+      page: deviation.page,
+      line: 0,
+      detail: `DISCLOSED_DEVIATIONS entry for ${deviation.exercise} (erratum ${deviation.erratum}) names no key and excuses ${keys.size} items keyed ${[...keys].map((key) => JSON.stringify(key)).join(', ')} — file one entry per corrected quantity, each with its key`,
+    });
+  }
+  return failures;
+}
+
 /** A deviation of a page that was read and that no item used: stale. */
 export function staleDeviations(deviations, used, pagesRead) {
   const failures = [];
@@ -6662,6 +6802,7 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
   const pagesRead = checked.map((section) => section.localPath);
   if (register === 'check') failures.push(...registerFailures(repositoryRoot, differences, pagesRead));
   failures.push(...staleDeviations(deviations, used, pagesRead));
+  failures.push(...keylessDeviations(state.excused));
 
   const confirmed = counts.multiplechoice.confirmed
     + Object.values(counts.textin).reduce((a, b) => a + b, 0)

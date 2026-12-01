@@ -27,8 +27,9 @@
  *                       are right and the equation is not balanced
  *
  * An equation's `accept` members are equations, each graded as the key is:
- * only the key under its other arrow, or the water form / H⁺ form of the
- * same proton transfer (checkEquation, chemKeyProblem).
+ * only the key under its other arrow, the water form / H⁺ form of the same
+ * proton transfer, or the key with a substance under another formula the
+ * module prints (checkEquation, chemKeyProblem).
  *
  * State symbols are optional in a response: `(s)`, `(l)`, `(g)`, `(aq)` are
  * compared only where the learner typed one.
@@ -858,8 +859,10 @@ const acceptMembers = (accept) => String(accept || '').split('|').map((member) =
 
 /*
  * An equation's `accept` (November 30, 2026, the narrow ruling): each member
- * is graded exactly as a key is, and is only the key under the other arrow
- * or the water form / H⁺ form of the same proton transfer (chemKeyProblem).
+ * is graded exactly as a key is, and is only the key under the other arrow,
+ * the water form / H⁺ form of the same proton transfer, or (December 1,
+ * 2026) the key with a substance under another formula the module prints
+ * (chemKeyProblem).
  * A response is `correct` against the key or any member; otherwise the best
  * of the candidates' verdicts stands — `form`, then `incorrect` with a
  * message, then a bare `incorrect`, the key's own first among equals. An
@@ -1332,20 +1335,51 @@ function waterForm(equation) {
   return { x: left[1 - water], y };
 }
 
+/**
+ * Whether `member` is the key with one or more substances written as another
+ * formula (December 1, 2026: 15.2's boric acid, `B(OH)₃` for `H₃BO₃` and
+ * `B(OH)₄⁻` for `H₄BO₄⁻`): the same arrow, and on each side every species
+ * paired one to one with a key species of the same atoms, charge,
+ * coefficient, and state — at least one of them under another writing. That
+ * the module prints the other formula is the checker's to read; an isomer
+ * the module never prints passes here.
+ */
+function formulaRewriting(key, member) {
+  if (key.equilibrium !== member.equilibrium) return false;
+  const [k, m] = [key, member].map((equation) => asTyped(equation).sides.map((side) => side.map(([species]) => species)));
+  let rewritten = false;
+  for (const i of [0, 1]) {
+    if (k[i].length !== m[i].length) return false;
+    const left = [...m[i]];
+    for (const species of k[i]) {
+      const same = (other) => other.coef === species.coef && (other.state ?? null) === (species.state ?? null) && (other.allotrope ?? null) === (species.allotrope ?? null)
+        && sameTotals(sideTotals([[{ ...species, coef: 1 }]]), sideTotals([[{ ...other, coef: 1 }]]));
+      let at = left.findIndex((other) => other.canon === species.canon && same(other));
+      if (at < 0) {
+        at = left.findIndex(same);
+        if (at < 0) return false;
+        rewritten = true;
+      }
+      left.splice(at, 1);
+    }
+  }
+  return rewritten;
+}
+
 /** Whether one equation is the H⁺ form and the other the water form of one proton transfer, under either arrow. */
 function protonPair(a, b) {
   const pair = (h, w) => Boolean(h && w) && sameStated(h.x, w.x) && sameStated(h.y, w.y);
   return pair(protonForm(a), waterForm(b)) || pair(protonForm(b), waterForm(a));
 }
 
-export const EQUATION_ACCEPT_KINDS = 'an equation\'s accept member is only one of two things: the key under the other arrow (the same species, coefficients, and states with ⟶ for ⇌, or the reverse), or the water form of a proton taken from H⁺ or the H⁺ form of one taken from water (X + H⁺ ⟶ Y beside X + H₂O ⟶ Y + OH⁻, under either arrow; with X = H₂O, 2H₂O ⟶ H₃O⁺ + OH⁻)';
+export const EQUATION_ACCEPT_KINDS = 'an equation\'s accept member is only one of three things: the key under the other arrow (the same species, coefficients, and states with ⟶ for ⇌, or the reverse), the water form of a proton taken from H⁺ or the H⁺ form of one taken from water (X + H⁺ ⟶ Y beside X + H₂O ⟶ Y + OH⁻, under either arrow; with X = H₂O, 2H₂O ⟶ H₃O⁺ + OH⁻), or the key with a substance written as another formula the module prints for it (B(OH)₃ for H₃BO₃: the same atoms and charge, coefficient, and state, under the key\'s arrow)';
 
 /**
  * Why `member` cannot be an `accept` member of the equation key `answer`, or
  * null (the narrow ruling, November 30, 2026). The key's own rules apply to
  * the member as written, and it is written in the book's print, as the field
  * prints it back; it is not the same species on both sides, not already
- * graded correct against the key, and it is one of the two kinds
+ * graded correct against the key, and it is one of the three kinds
  * (EQUATION_ACCEPT_KINDS). Another partner (`NH₃ + HCl ⟶ NH₄⁺ + Cl⁻` for
  * `NH₃ + H⁺ ⟶ NH₄⁺`) is another reaction, refused.
  */
@@ -1361,7 +1395,8 @@ function equationAcceptProblem(member, answer, written) {
   const flipped = (text) => text.replace(/ <=> | -> /, (arrow) => (arrow === ' -> ' ? ' <=> ' : ' -> '));
   if (statedCanon(equation) === flipped(statedCanon(key))) return null;
   if (protonPair(key, equation)) return null;
-  return `${EQUATION_ACCEPT_KINDS}; ${JSON.stringify(member)} is neither`;
+  if (formulaRewriting(key, equation)) return null;
+  return `${EQUATION_ACCEPT_KINDS}; ${JSON.stringify(member)} is none of them`;
 }
 
 /** Each species' leading coefficient in a key as printed, with its value: [['½', 0.5], ['4', 4]]. */
