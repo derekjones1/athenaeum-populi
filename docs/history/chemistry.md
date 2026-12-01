@@ -11050,3 +11050,66 @@ Chapter 14, Sections 14.3–14.7, after Derek's rulings on items 3, 5, 7, and
 stage and `ruling:try`: measure it the same way (the parent's friction log,
 the readers' cause tags) and set the counts beside chapter 14's 14 unread
 rules and 10 author misses.
+
+## Derek's rulings on the four-fix pass, applied: the five cross-group reveal pairs read by hand (November 30, 2026)
+
+Derek, on the “For Derek” list above: “apply all the recommended fixes
+here”, of items 1, 3, 4, and 5. One main session; no agent, no page edited.
+
+- **Item 1, confirmed.** `consolidate.md`'s budget stands at 1,034.
+- **Item 3, accepted.** 14.1's six acid self-checks stay below the six base
+  equation fields until item 5 of the chapter 14 list (the proton-transfer
+  reading) is built; the footer clause stands.
+- **Item 4, accepted.** 8.1's “later in this chapter” is Section 8.3 and
+  13.4's “as shown earlier in this chapter” is Section 13.2.
+- **Item 5.** The lint stays at the group. The five pairs it prints at
+  `scope: 'page'` were each read on the page, the reveal against the later
+  item's stem, options, and group. None is a defect:
+
+| Page | The reveal | The later item | Verdict |
+|---|---|---|---|
+| 2.1 | the body's Check Your Learning on compounds X and Y, the source's answer: “This small, whole-number ratio supports the law of multiple proportions” | the Practice multiple choice naming the law a statement describes, keyed “the law of multiple proportions” | by design: an added recall item whose statement is the Summary's sentence and whose key the worked example and the Key terms print; the reveal sits after its own graded part, 70 lines above |
+| 6.3 | the orbital sketch's figure alt, “labeled 2p sub y” | the subshell of n = 2, l = 1, keyed “2p” | chance: a drawing's label, which ties no quantum number to a letter |
+| 8.1 | the O₂ figure's `longdesc`, “No small spheres are drawn on the bonded atoms” | “Do you agree?” (N₂'s three π bonds), keyed “no” | chance: the word “No” opening a sentence about the drawing |
+| 9.6 | “The conditions described in (b), high temperature and low pressure” | the van der Waals constant for molecular size, keyed *b* | chance: an option's letter |
+| 12.3 | the body's Check Your Learning on OCl⁻ and I⁻, “rate = k[OCl⁻]²[I⁻]¹” | the alcohol exercise's rate law, keyed “rate = k” | chance: the first words of another reaction's rate law |
+
+The two the earlier pass named as chance matches are; so are 6.3 and 12.3.
+2.1 is the one true naming of a later key, and it is what a body does: the
+remedies the rule offers (a move, then a rewording of the added item) do
+not apply to a source answer in the body and a recall item the Summary
+answers. The measure's four chance matches are of three kinds a page-scope
+lint would have to learn first: a figure's alt or `longdesc` inside a
+reveal, an option letter against a one-letter key, and a rate-law key read
+as words. The verdicts are noted beside the measure in
+`tools/lint/chemistry-ch14b.mjs`, so a sixth pair is the only one read
+next time.
+
+To reproduce: `selfcheckLaterLeaks(text, items, { scope: 'page' })` less the
+`scope: 'group'` hits, over every file under
+`content/physical-sciences/chemistry` (5 pairs; 0 at the group).
+
+### Close-out
+
+- `npm test` green; no baseline moved, no ledger record touched, no erratum.
+- Committed by the main session; not pushed.
+
+### For Derek
+
+1. **Item 2 of the list above (which playbooks keep headroom) was not in
+   the message.** It stands as built: the four a Chemistry run writes to and
+   the two Chemistry readers. **Recommendation:** keep it.
+2. **Still open and gating Sections 14.3–14.7**: items 3 (K_w), 5 (the
+   proton-transfer reading), 7 and 8 (two playbook sentences; 64 words of
+   headroom left) of the chapter 14 list. Items 1, 4, 6, and 9–14 and fixes
+   5–7 of the report are as they were.
+3. **The Boyle date** (14.1's “In 1680, Robert Boyle reported…”) is not
+   logged: the second reader's source dates the colour observations to 1664
+   and names a chemical work of 1680, which does not show the sentence
+   wrong. **Recommendation:** leave it unlogged unless a source is found
+   that the 1680 work does not report them.
+
+### Next
+
+Unchanged: chapter 14, Sections 14.3–14.7, after Derek's rulings on items
+3, 5, 7, and 8 of the chapter 14 list.

@@ -346,7 +346,13 @@ export const CH14B_LINTS = Object.freeze({
  * selfcheck-answers-later-item: 42 before the label and contrast narrowing
  * (7.6's VSEPR group, 8.2's hybridization groups, 13.2's direction items),
  * 0 after; its equation-or-reverse reading 2 (14.1, the acid self-checks
- * above the base fields), cleared by moving them, then 0.
+ * above the base fields), cleared by moving them, then 0. At scope 'page'
+ * (the measurement) 5 more pairs, each read on its page the same day and
+ * none a defect: 2.1's body Check Your Learning names the law a Practice
+ * recall item keys (what a body does); 6.3 "2p" (a figure alt's "2p sub
+ * y"), 8.1 "no" (a longdesc sentence opening "No"), 9.6 "b" (the option
+ * letter "(b)"), and 12.3 "rate = k" (the first words of another reaction's
+ * rate law) are chance matches. A sixth pair is the one to read.
  * in-chapter-reference-without-section: 12 ("later / earlier / previously in
  * this chapter" on chapters 1–8 and 13 and the chapter 2 landing), cleared
  * by naming the sections, then 0. All three on.
