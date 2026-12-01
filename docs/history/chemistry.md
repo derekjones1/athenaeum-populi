@@ -11109,6 +11109,15 @@ To reproduce: `selfcheckLaterLeaks(text, items, { scope: 'page' })` less the
    wrong. **Recommendation:** leave it unlogged unless a source is found
    that the 1680 work does not report them.
 
+### The Boyle date, ruled
+
+Derek, the same day, on item 3 above: “apply the recommended option”. 14.1's
+“In 1680, Robert Boyle reported…” stays as printed with no note and is not
+an erratum; its line in the errata file's “Reviewed and *not* errata” list
+for chapter 14, written by the chapter's run as “so far”, now carries the
+ruling and what would reopen it (a source showing the 1680 work does not
+report the traits). No page edited.
+
 ### Next
 
 Unchanged: chapter 14, Sections 14.3–14.7, after Derek's rulings on items
