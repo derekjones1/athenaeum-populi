@@ -381,19 +381,19 @@ permits the computation of pH:
 $$\text{pH} = 14.00 - \text{pOH} = 14.00 - 2.401 = 11.60$$
 
 {{< fillin
-  question="Calculate the hydroxide ion concentration and the percent ionization of a 0.0325-*M* solution of ammonia, a weak base with a $K_\text{b}$ of $1.76 \times 10^{-5}$. Enter the hydroxide ion concentration in mol/L."
+  question="Calculate the hydroxide ion concentration and the percent ionization of a 0.0325-*M* solution of ammonia, a weak base with a $K_\text{b}$ of $1.76 \times 10^{-5}$. Assume that the change in concentration is small compared with 0.0325 *M*. Enter the hydroxide ion concentration in mol/L."
   answer="7.56\times10^{-4}"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$7.56 \times 10^{-4}\ \text{mol/L}$"
-  hint="Set up an ICE table and assume the change is small compared with 0.0325 *M*, as the example above does; then use the definition of percent ionization for a base."
+  hint="Set up an ICE table as the example above does, then use the definition of percent ionization for a base."
 >}}
 
 {{< fillin
-  question="Calculate the hydroxide ion concentration and the percent ionization of a 0.0325-*M* solution of ammonia, a weak base with a $K_\text{b}$ of $1.76 \times 10^{-5}$. Enter the percent ionization as a number, without the percent sign."
+  question="Calculate the hydroxide ion concentration and the percent ionization of a 0.0325-*M* solution of ammonia, a weak base with a $K_\text{b}$ of $1.76 \times 10^{-5}$. Assume that the change in concentration is small compared with 0.0325 *M*. Enter the percent ionization as a number, without the percent sign."
   answer="2.33"
   answerForm="sig-figs:3 last-digit:0"
   answerDisplay="$2.33\%$"
-  hint="Set up an ICE table and assume the change is small compared with 0.0325 *M*, as the example above does; then use the definition of percent ionization for a base."
+  hint="Set up an ICE table as the example above does, then use the definition of percent ionization for a base."
 >}}
 
 In some cases, the strength of the weak acid or base and its formal (initial) concentration result in an appreciable ionization. Though the ICE strategy remains effective for these systems, the algebra is a bit more involved because the simplifying assumption that $x$ is negligible cannot be made. Calculations of this sort are demonstrated in the example below.

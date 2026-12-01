@@ -309,10 +309,16 @@ export function sequentialParts(whole, { answer = false } = {}) {
   // A stray period after a label is read as a comma is: "… 3 d^{6} . (e).
   // Sm: 1 s^{2} …" (6.4's ions, erratum 3120) left part (e) unanswered and
   // its answer inside (d)'s.
-  const after = answer ? '(?:[,:.]?\\s+|$|(?=\\^\\{))' : '(?:\\s+|(?=\\^\\{))';
+  // …and a number may follow the label with no space: "(a)1.77 × 10^{–7} ;
+  // (b) 1.6 × …" (15.1's printed 11) left part (a) holding every part's number.
+  const after = answer ? '(?:[,:.]?\\s+|$|(?=\\^\\{)|(?=\\d))' : '(?:\\s+|(?=\\^\\{))';
   for (let code = 97; code <= 122; code += 1) {
     const label = String.fromCharCode(code);
-    const found = new RegExp(`${before}\\(${label}\\)${after}`).exec(stem.slice(from));
+    // (In an answer read out of MathML the label is spaced, "( a ) BaSO 4 ( s
+    // ) ⇌ …; ( b ) …": 15.1's Example 1 Check Your Learning — and then it
+    // opens the answer or follows a semicolon, as a state "( g )" never does.)
+    const found = new RegExp(`${before}\\(${label}\\)${after}`).exec(stem.slice(from))
+      ?? (answer ? new RegExp(`(?:^|;)\\s*\\(\\s+${label}\\s+\\)\\s+`).exec(stem.slice(from)) : null);
     if (!found) break;
     marks.push({ label, start: from + found.index, end: from + found.index + found[0].length });
     from = from + found.index + found[0].length;
@@ -408,6 +414,10 @@ function stemText(node, { marked = false } = {}) {
     if (typeof candidate === 'string') { parts.push(candidate); return; }
     const name = localName(candidate);
     if (name === 'media' && marked) {
+      // A table printed as an image ("This table has two main columns …",
+      // 15.2's printed 68 ICE table) is transcribed as a Markdown table, the
+      // image dropped (playbook "Figures"): no drawing a model answer owes.
+      if (/^\s*This table\b/i.test(candidate.attributes?.alt || '')) return;
       const image = descendants(candidate, (child) => localName(child) === 'image')[0];
       const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
       if (file) parts.push(` ⟦media:${file}⟧ `);
@@ -909,6 +919,12 @@ export function changeInX(text) {
  * (`changeInX`), given or answered. A pure solid or liquid has no column
  * where the row is one entry short (NH₄Cl(s), Ni(s)). Null where the part is
  * no such row, or the answer is not one change per blank (or per column).
+ *
+ * The reaction may print a plain arrow (15.1's [1], "AgI ( s ) ⟶ Ag + ( a q )
+ * + I − ( a q ) x _____"), and the answer may reprint the whole part — the
+ * reaction, then every entry of the row, each answered one underlined ("AgI (
+ * s ) ⇌ Ag^{+} ( a q ) + I^{−} ( a q ) x x _"): the row is then read after
+ * the answer's last state, its underline marks dropped, one entry per column.
  */
 /**
  * The reaction of a part that is a reaction and its row of changes (`iceRow`),
@@ -918,7 +934,7 @@ export function changeInX(text) {
 export function rowReaction(partText) {
   const text = String(partText ?? '');
   const last = [...text.matchAll(/\(\s*(?:g|s|l|aq|a q)\s*\)/g)].at(-1);
-  if (!/⇌/.test(text) || !last) return null;
+  if (!ICE_ARROW.test(text) || !last) return null;
   const row = text.slice(last.index + last[0].length).replace(/^\s*change\b/, '');
   return row.trim() && !row.replace(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g, '').trim()
     ? text.slice(0, last.index + last[0].length) : null;
@@ -934,21 +950,34 @@ export function statedChange(question) {
   return stated ? { species: tight(stated[1]), change: changeInX(stated[2]) } : null;
 }
 
+const ICE_ARROW = /[⇌⟶]/;
+const ICE_ENTRY = /_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g;
+/** An answer that reprints its part (`iceRow`): the row after its reaction, the underline marks dropped, entry by entry; else null. */
+const reprintedRow = (answer) => {
+  const text = String(answer ?? '');
+  const last = [...text.matchAll(/\(\s*(?:g|s|l|aq|a q)\s*\)/g)].at(-1);
+  if (!ICE_ARROW.test(text) || !last) return null;
+  const row = text.slice(last.index + last[0].length).replace(/(^|\s)_(?=\s|$)/g, ' ').replace(/[;.]\s*$/, '');
+  const entries = [...row.matchAll(ICE_ENTRY)].map((match) => match[0]);
+  return entries.length && !row.replace(ICE_ENTRY, '').trim() && !entries.some((entry) => /^_+$/.test(entry)) ? entries : null;
+};
+
 export function iceRow(partText, answer) {
   const text = String(partText ?? '');
   const states = [...text.matchAll(/\(\s*(?:g|s|l|aq|a q)\s*\)/g)];
-  if (!/⇌/.test(text) || !states.length) return null;
+  if (!ICE_ARROW.test(text) || !states.length) return null;
   const last = states.at(-1);
   const reaction = text.slice(0, last.index + last[0].length);
   const row = text.slice(last.index + last[0].length).replace(/^\s*change\b/, '');
   const entries = [...row.matchAll(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g)].map((match) => match[0]);
   if (!entries.length || row.replace(/_{3,}|[+−–-]?\s*(?:\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)\s*)?(?:\d+(?:\.\d+)?\s*)?x\b/g, '').trim()) return null;
-  const species = reaction.split('⇌').flatMap((side) => side.split(/\s\+\s/)).map((piece) => piece.trim()).filter(Boolean)
+  // (A charge printed apart, "Ag + ( a q )", is no plus between species.)
+  const species = reaction.split(ICE_ARROW).flatMap((side) => side.split(/\s\+\s(?!\(\s*(?:g|s|l|aq|a q)\s*\))/)).map((piece) => piece.trim()).filter(Boolean)
     .map((piece) => ({ species: tight(piece).replace(/^\d+/, '').replace(/\((?:g|s|l|aq)\)$/, ''), condensed: /\(\s*(?:s|l)\s*\)\s*$/.test(piece) }));
   const columns = species.length === entries.length ? species
     : species.filter((entry) => !entry.condensed).length === entries.length ? species.filter((entry) => !entry.condensed) : null;
   if (!columns) return null;
-  const values = String(answer ?? '').replace(/[;.]\s*$/, '').split(/\s*[,;]\s*/).map((value) => changeInX(value));
+  const values = (reprintedRow(answer) ?? String(answer ?? '').replace(/[;.]\s*$/, '').split(/\s*[,;]\s*/)).map((value) => changeInX(value));
   if (values.some((value) => value === null)) return null;
   const blanks = entries.map((entry, at) => (/^_+$/.test(entry) ? at : -1)).filter((at) => at !== -1);
   if (!blanks.length || (values.length !== blanks.length && values.length !== entries.length)) return null;
@@ -1015,14 +1044,25 @@ export function speciesClauses(answer) {
   // sentence of reasons that brackets a species in passing ("… which will
   // react with [CH 3 CO 2 −] …. Thus, [CH 3 CO 2 −] decreases and …", 14.6).
   const opening = String(answer ?? '').trim().split(/\.\s+(?=[A-Z])/)[0].replace(/[.;]\s*$/, '');
-  const pieces = opening.split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((piece) => /^\[([^\][]+)\]\s*((?:increases|decreases|no change)(?: slightly)?)$/.exec(piece.trim()));
-  if (pieces.length < 2 || !pieces.every(Boolean)) return [];
-  const clauses = pieces.map((match) => ({ species: tight(match[1]), printed: match[1].replace(/[\s_]/g, ''), said: match[2] }));
+  // The solid's amount is said as its mass: "mass of NiCO _3 ( s ) increases,
+  // [Ni^{2+} ] increases, [ CO 3^{2−} ] decreases" (15.1's Example 12 Check
+  // Your Learning), its species `mass:` and the formula.
+  const clauseOf = (piece) => {
+    const bracketed = /^\[([^\][]+)\]\s*((?:increases|decreases|no change)(?: slightly)?)$/.exec(piece);
+    if (bracketed) return { species: tight(bracketed[1]), printed: bracketed[1].replace(/[\s_]/g, ''), said: bracketed[2] };
+    const mass = /^mass of\s+(.+?)\s*(?:\(\s*s\s*\))?\s+((?:increases|decreases|no change)(?: slightly)?)$/.exec(piece);
+    return mass ? { species: `mass:${tight(mass[1])}`, printed: `mass of ${mass[1].replace(/[\s_]/g, '')}`, said: mass[2] } : null;
+  };
+  const clauses = opening.split(/\s*,\s*(?:and\s+)?|\s+and\s+/).map((piece) => clauseOf(piece.trim()));
+  if (clauses.length < 2 || !clauses.every(Boolean)) return [];
   return new Set(clauses.map((clause) => clause.species)).size === clauses.length ? clauses : [];
 }
 
 /** The one of `speciesClauses` whose concentration a closing sentence asks, or null. */
 export function askedSpecies(clauses, closing) {
+  // (The solid's amount, "What is the effect on the amount of solid NiCO₃?", is its `mass:` clause.)
+  const solid = /\b(?:amount|mass) of (?:solid\s+)?(\S+)/i.exec(String(closing ?? ''));
+  if (solid) return clauses.find((clause) => clause.species === `mass:${tight(solid[1].replace(/[?,.;]+$/, ''))}`) ?? null;
   const asked = /\bconcentration of\s+(\S+)/i.exec(String(closing ?? ''));
   if (!asked) return null;
   const species = tight(asked[1].replace(/[?,.;]+$/, ''));
@@ -1095,10 +1135,39 @@ export function closedSet(stem, answer) {
     && String(answer).split(/(?<=[.?!])\s+/).some((sentence) => sentence.includes(`(${letters[0]})`) && extreme.test(sentence))) {
     return { lead: lettered.lead, choices, chosen: letters[0] };
   }
+  const asked = askedTwice(lettered, answer);
+  if (asked) return { lead: lettered.lead, choices, chosen: asked[0].label, asked };
   const said = sampleWords(answer);
   const named = lettered.parts.filter((part) => sampleWords(part.text).trim() && said.includes(sampleWords(part.text)));
   if (named.length !== 1) return null;
   return { lead: lettered.lead, choices, chosen: named[0].label };
+}
+
+/**
+ * Two questions over one closed set, each answered by naming one part in a
+ * sentence of its own that carries the question's word: "Which of the
+ * following carbonates will precipitate first? Which will precipitate last?
+ * Explain. (a) MgCO 3 • 3 H 2 O K sp = 1 × 1 0 − 5 … (e) MnCO 3 K sp = 8.8 ×
+ * 1 0 − 11" → "MnCO _3 will form first since … MgCO _3 •3H _2 O will be the
+ * last to precipitate since …" (15.1's printed 59). A part is named by its
+ * formula, the words before any "K sp" it prints. Returns `[{ word, label }]`
+ * in the lead-in's order, or null.
+ */
+const ASKED_WORD = /\b(first|last)\b/i;
+function askedTwice(lettered, answer) {
+  const words = [...String(lettered.lead).matchAll(/\bWhich\b[^?]*\?/g)].map((match) => ASKED_WORD.exec(match[0])?.[1]?.toLowerCase());
+  if (words.length !== 2 || words.some((word) => !word) || words[0] === words[1]) return null;
+  const formulaOf = (part) => tight(part.text.split(/\s+K\s*_?\s*sp\b/)[0]);
+  const sentences = String(answer ?? '').split(/(?<=[.?!])\s+/);
+  const asked = words.map((word) => {
+    const own = sentences.filter((sentence) => new RegExp(`\\b${word}\\b`, 'i').test(sentence));
+    if (own.length !== 1) return null;
+    const said = tight(own[0]);
+    const hits = lettered.parts.filter((part) => formulaOf(part) && said.includes(formulaOf(part)));
+    const longest = hits.filter((part) => !hits.some((other) => other !== part && formulaOf(other).includes(formulaOf(part))));
+    return longest.length === 1 ? { word, label: longest[0].label } : null;
+  });
+  return asked.every(Boolean) && asked[0].label !== asked[1].label ? asked : null;
 }
 
 /** A "which of the following" lead-in with no extreme and no "best": its lone echoed letter names a part (yes), not a choice. */
@@ -1144,6 +1213,13 @@ export function choiceLabels(choices, options = []) {
   const labels = options.map((option) => {
     const exact = choices.filter((choice) => tight(choice.text) === tight(option));
     if (exact.length === 1) return exact[0].label;
+    // A part that prints a constant in math ("MgCO 3 • 3 H 2 O K sp = 1 × 1 0
+    // − 5", 15.1's printed 59), as an option "MgCO₃·3H₂O, $K_\text{sp} = 1
+    // \times 10^{-5}$": character for character but for the times sign, the
+    // comma before the constant, and the dot of a hydrate.
+    const loose = (value) => tight(value).replace(/[×,]/g, '').replace(/[•∙]/g, '·');
+    const near = choices.filter((choice) => loose(choice.text) === loose(option));
+    if (near.length === 1) return near[0].label;
     const ranked = choices.map((choice) => ({ label: choice.label, score: tokenSimilarity(choice.text, option) }))
       .sort((a, b) => b.score - a.score);
     return ranked[0].score >= CHOICE_FLOOR && ranked[0].score > (ranked[1]?.score ?? 0) ? ranked[0].label : null;
@@ -1311,7 +1387,7 @@ function splitUnits(whole) {
     // One of a closed set: one unit, its parts the options (`closedSet`).
     const closed = unit.keyed ? closedSet(marked ?? unit.stem, unit.answer) : null;
     if (closed) {
-      units.push({ ...unit, group: unit.id, label: null, lead: closed.lead, partText: null, choices: closed.choices, chosen: closed.chosen, answerMedia: [] });
+      units.push({ ...unit, group: unit.id, label: null, lead: closed.lead, partText: null, choices: closed.choices, chosen: closed.chosen, ...(closed.asked ? { asked: closed.asked } : {}), answerMedia: [] });
       continue;
     }
     const lettered = sequentialParts(marked ?? unit.stem);

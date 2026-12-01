@@ -17,10 +17,10 @@
 
 ## Coverage
 
-- Mapped local sections: 853
-- Sections changed upstream: 79
+- Mapped local sections: 855
+- Sections changed upstream: 80
 - Content-level changes: 51
-- Markup/metadata-only changes: 28
+- Markup/metadata-only changes: 29
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -34,7 +34,7 @@
 - biology (`biology-bundle`): `5c58838d2594bc5817127fdc47e127c30b44f2c2`
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
-- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 75 sections mapped
+- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 77 sections mapped
 
 ## Changed mapped sections
 
@@ -449,5 +449,10 @@ Module `m68803`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### chemistry 14.5 — [content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md](../../content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md)
 
 Module `m68807`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### chemistry 15.1 — [content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md](../../content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md)
+
+Module `m68811`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 

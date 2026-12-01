@@ -48,7 +48,10 @@ export const CONTEXT_PHRASE_RE = new RegExp(
   + `(?:the|this|that|each|both|these|those) (?:(?:same|two|three|bar|line|following) )?${CONTEXT_NOUN}s? (?:(?:shown|pictured|given|displayed|drawn|plotted) )?(?:above|below)\\b`
   + '|(?:shown|pictured) (?:above|below)\\b'
   + `|(?:above|below) ${CONTEXT_NOUN}s?\\b`
-  + `|(?:using|use|from|refer to|according to|based on) (?:(?:the|this) )?(?:(?:same|following|preceding) )?${CONTEXT_NOUN}s?\\b(?! of| that| in)`
+  // (Not "from the data given": the stem's own data, as a hint says it —
+  // "Find the concentration of the common ion from the data given (a mass
+  // …)", Chemistry 15.1 — bound 20 items to an unrelated table above.)
+  + `|(?:using|use|from|refer to|according to|based on) (?:(?:the|this) )?(?:(?:same|following|preceding) )?${CONTEXT_NOUN}s?\\b(?! of| that| in| given)`
   + `|(?:in|on) (?:the|this) (?:(?:same|following|preceding) )?${PICTURE_NOUN}s?\\b(?! of| that| in)`
   + `|(?:the|this) same ${CONTEXT_NOUN}s?\\b`
   // A figure named by what it shows and placed AFTER its item: "the figure

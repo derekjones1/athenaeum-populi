@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 14,
-      "mappedSections": 75,
+      "localChapters": 15,
+      "mappedSections": 77,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7943,6 +7943,24 @@
       "moduleId": "m68809",
       "sourceTitle": "Acid-Base Titrations",
       "moduleSha256": "4104213080cd70ddfeb094d51e084563eb6f6ad6901c4109d9df36db774601af"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "15.1",
+      "moduleId": "m68811",
+      "sourceTitle": "Precipitation and Dissolution",
+      "moduleSha256": "8e515e333cded76b4fc6d608ff54efbc4f35c1e2ab67cd1088ae6aecfd929d06"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "15.2",
+      "moduleId": "m68813",
+      "sourceTitle": "Lewis Acids and Bases",
+      "moduleSha256": "d3f5e06c88db9ab79e85387f0a584dbe1f93b6c02ded9e2508df6fba30818797"
     }
   ],
   "appendices": [

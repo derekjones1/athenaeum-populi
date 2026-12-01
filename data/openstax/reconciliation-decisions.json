@@ -11340,6 +11340,304 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3708,
       "rationale": "The blood box computes pH = 6.4 + log(0.024/0.0012) = 7.7 against its own \"about 7.4\". The constant for the carbon dioxide–bicarbonate pair in blood at 37 °C is about 6.10 (Occhipinti and Boron, International Journal of Molecular Sciences 2019, doi:10.3390/ijms20153841), and 6.1 + log 20 = 7.40. The page prints 6.1 and 7.4, with a visible Source note citing the constant's source and a footer clause; a body claim, so there is no deviation line. Found by the 14.6 author and the claim pass (F6), ruled in the run facts after the second reader, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp13270928"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3758,
+      "rationale": "The answer to part (d) of the gram-solubility exercise prints K_sp = 7.91 × 10⁻²², from a rounded molar solubility; the data give 7.95 × 10⁻²². The fill-in keys 7.95 × 10⁻²² (`sig-figs:3 last-digit:1`) with a visible Source note (“the answer graded here is not the one the source prints for the solubility product of La₂(MoO₄)₃; the source’s value does not follow from the stem’s data.”) and the footer clause (“the last solubility product of the gram-solubility exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 12), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14208112"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3759,
+      "rationale": "The answer to part (b) of the common-ion exercise prints [Ca²⁺] = 2.2 × 10⁻⁵ M against its own 2.26 × 10⁻⁵, and [F⁻] = 0.0013 M for the stem's 0.00133 M. Two fill-ins: 2.3 × 10⁻⁵ (`sig-figs:2 last-digit:2`) with an item Source note (“the answer graded here is not the one the source prints for the calcium ion concentration; the source’s value does not follow from the stem’s data.”) and 0.00133 (`sig-figs:3 last-digit:0`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”). The footer says so (“the calcium ion concentration of the calcium fluoride part”; “the fluoride ion and sulfate ion concentrations of the common-ion exercise”). `DISCLOSED_DEVIATIONS` lines (kind `key`, and kind `solution` for the model answer). Found by the values report, ruled in the run facts (decision 13), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14208112"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3760,
+      "rationale": "The check of part (b) divides the change in [Ca²⁺] by [F⁻], where the fluoride concentration changes by twice that. The model answer prints the 3.40% check, and a visible Source note follows the block (“its check compares the change in the fluoride ion concentration with that concentration”); the footer says so (“the calcium fluoride check computed with the change in the fluoride ion concentration”). A `DISCLOSED_DEVIATIONS` line (kind `solution`) covers the model answer. Found by the 15.1 checker, ruled by the parent after the checker round, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14208112"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3761,
+      "rationale": "The answer to part (c) of the common-ion exercise prints [SO₄²⁻] = 0.2238 M (four figures from three) and [Ag⁺] = 7.4 × 10⁻³ M (twice a rounded x). Two fill-ins: 0.224 (`sig-figs:3 last-digit:1`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and 7.3 × 10⁻³ (`sig-figs:2 last-digit:1`) with an item note (“the answer graded here is not the one the source prints for the silver ion concentration; the source’s value does not follow from the stem’s data.”). The footer says so (“the silver ion concentration of the silver sulfate part”). `DISCLOSED_DEVIATIONS` lines (kind `key`, and kind `solution`). Found by the values report, ruled in the run facts (decision 13), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14208112"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3762,
+      "rationale": "The check of part (c) prints “× 100% = 1.64 × 10⁻²”, a fraction written after “× 100%”. The model answer prints the carried change and the percentage, with a Source note after it (“the check as a percentage; the source’s answer prints other values for both concentrations and gives the check as a fraction after ‘× 100%’”), and the footer says so (“the silver sulfate check with the carried change and as a percentage”). A `DISCLOSED_DEVIATIONS` line (kind `solution`) covers the model answer. Found by the values report, ruled in the run facts (decision 13), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14499248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3764,
+      "rationale": "The answer to part (a) of the second common-ion exercise labels the thallium(I) concentration “[Ti⁺]”. The fill-in asks [Tl⁺] and keys the source's 0.031, with a visible Source note (“the source’s answer labels this concentration with the symbol of another element, a misprint for Tl⁺.”) and the footer clause (“the thallium(I) ion concentration of the thallium(I) chloride part asked where the source’s answer misprints its symbol”). A `DISCLOSED_DEVIATIONS` line (kind `key`, key 0.031). Found by the 15.1 author, ruled in the run facts (decision 14), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14499248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3765,
+      "rationale": "The answer to part (c) of the second common-ion exercise prints [Mg²⁺] = 0.0244 M (three figures from four) and [C₂O₄²⁻] = 2.9 × 10⁻⁵ M (two from one). Two fill-ins: 0.02444 (`sig-figs:4 last-digit:1`) and 3 × 10⁻⁵ (`sig-figs:1 last-digit:0`), with one plural note after them (“the answers graded for the two items above are written to the number of significant figures their data give, which is not the number the source prints.”) and the footer clause (“the magnesium ion and oxalate ion concentrations of the magnesium oxalate part”). A `DISCLOSED_DEVIATIONS` line (kind `key`) for the part. Found by the values report, ruled in the run facts (decision 14), the [Mg²⁺] correction restored in the blind-solve round and confirmed by the parent, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14499248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3766,
+      "rationale": "The answer to part (d) of the second common-ion exercise labels the hydroxide concentration “[C₂)₄²⁻]”. The fill-in asks [OH⁻] and keys the source's 0.051 (`sig-figs:2 last-digit:1`, so 0.050 to 0.052 are graded right), with a visible Source note (“the source’s answer labels this concentration with the formula of another ion, a misprint for OH⁻.”) and the footer clause (“the hydroxide ion concentration of the calcium hydroxide part asked under its own formula where the source’s answer misprints its label as another ion”). The `DISCLOSED_DEVIATIONS` line of the part (kind `key`) names it. Found by the 15.1 author, ruled in the run facts (decision 14 as amended), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14499248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3767,
+      "rationale": "The answer to part (d) of the second common-ion exercise prints [Ca²⁺] = 5.18 × 10⁻⁴ M, three figures from a two-figure K_sp. The fill-in keys 5.2 × 10⁻⁴ (`sig-figs:2 last-digit:2`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and the footer clause (“the calcium ion concentration of the calcium hydroxide part”). The `DISCLOSED_DEVIATIONS` line of the part (kind `key`) covers it. Found by the values report, ruled in the run facts (decision 14), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp14922048"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3770,
+      "rationale": "The answer to the gypsum exercise prints 0.72 g, which follows from Appendix J's K_sp and a rounded x, not from the stem's constant. The fill-in keys 0.34 (`sig-figs:2 last-digit:1`) with a visible Source note (“the answer graded here is not the one the source prints for the mass of the salt; the source’s value does not follow from the stem’s data.”) and the footer clause (“the gypsum mass”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 15; on the list for Derek), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp15085264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3772,
+      "rationale": "The answer to part (a) of the ion-concentration exercise prints 1.3 × 10⁻⁵ M for silver iodide, the value for silver chloride. Two fill-ins key 1.2 × 10⁻⁸ with a visible Source note (“the answers graded for the two items above are not the ones the source prints; the source’s values do not follow from the stem’s data.”) and the footer clause (“the two ion concentrations of the silver iodide part of the ion-concentration exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 16), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp15085264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3773,
+      "rationale": "The answer to part (b) of the ion-concentration exercise prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp. The fill-ins key 2.9 × 10⁻² and 1.4 × 10⁻² (`sig-figs:2 last-digit:1`) with a plural figures note after the parts (b) and (c) items (“the answers graded for the four items above are written to the number of significant figures their data give, which is not the number the source prints.”); the footer says so (“the four ion concentrations of the silver sulfate and manganese(II) hydroxide parts of the ion-concentration exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 16), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp15085264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3774,
+      "rationale": "The answer to part (c) of the ion-concentration exercise prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp. The fill-ins key 4 × 10⁻⁵ and 7 × 10⁻⁵ (`sig-figs:1 last-digit:1`), under the plural figures note of the part (b) entry; the footer clause is the same. A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 16), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp1351072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3775,
+      "rationale": "The answer to part (a) of the K_sp-from-concentrations exercise prints 1.45 × 10⁻⁴, three figures from a two-figure [Cl⁻]. The fill-in keys 1.5 × 10⁻⁴ (`sig-figs:2 last-digit:0`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and the footer clause (“the first solubility product of the concentrations exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 17), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp1809552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3777,
+      "rationale": "The answers to the nickel(II) carbonate exercise print 2.25 L and 7.2 × 10⁻⁷ g, worked from Appendix J's K_sp for NiCO₃ rather than the stem's. The fill-ins key 2.28 (`sig-figs:3 last-digit:1`) and 7.4 × 10⁻⁷ (`sig-figs:2 last-digit:1`), with one plural Source note (“the answers graded for the two items above are not the ones the source prints; the source’s values do not follow from the stem’s data.”) and the footer clause (“the volume and the mass of the nickel(II) carbonate exercise”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 19), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp2904912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3782,
+      "rationale": "The answer to the Milk of Magnesia exercise prints 1.23 × 10⁻³ g, which follows from the cube root of K_sp/6, not K_sp/4. The fill-in keys 1.4 × 10⁻³ (`sig-figs:2 last-digit:0`, the stem printing both K_sp and the molar mass) with a visible Source note (“the answer graded here is not the one the source prints for the mass of Milk of Magnesia; the source’s value does not follow from the stem’s data.”) and the footer clause (“the mass of Milk of Magnesia”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 23), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm87668752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3791,
+      "rationale": "The answer of the example's Check Your Learning prints 2.9 × 10⁻²² M, two figures from a one-figure formation constant. The fill-in keys 3 × 10⁻²² (`sig-figs:1 last-digit:0`) with the figures note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and the footer clause (“its key written to the number of significant figures its data give, with a Source note”). A `DISCLOSED_DEVIATIONS` line (kind `key`). Found by the values report, ruled in the run facts (decision 26), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm105219776"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3793,
+      "rationale": "The answer drawing for CO₂ + OH⁻ gives the negatively charged oxygen atom of HCO₃⁻ two lone pairs, where it has three. The page keeps the image and its model answer names the flaw (“The drawing shows that charged oxygen atom with two lone pairs.”), with a visible Source note (“the source’s drawing of the product in the model answer above is inexact at one oxygen atom.”) and the footer clause (“the drawings of the carbon dioxide answer, of the hydrogen chloride and phosphine answer, and of the calcium oxide answer kept as the source prints them, each with a sentence in its model answer naming where it is inexact and a Source note”). A `DISCLOSED_DEVIATIONS` line (kind `solution`). Found by the 15.2 author, confirmed by the 15.2 checker, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idp26968080"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3797,
+      "rationale": "The answer drawing for HCl + PH₃ draws PH₃ in brackets with a + charge, though it is a neutral molecule. The page keeps the image and its model answer names the flaw (“The drawing prints PH₃ in brackets with a + charge; it is a neutral molecule.”), with a visible Source note (“the source’s drawing of the reactants in the model answer above is inexact in the charge it prints.”) and the footer clause for the three drawings (“each with a sentence in its model answer naming where it is inexact and a Source note”). A `DISCLOSED_DEVIATIONS` line (kind `solution`). Found by the 15.2 checker (defect 2), ruled by the parent, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idp26968080"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3798,
+      "rationale": "The answer drawing for CaO + SO₃ prints the charge of the sulfate ion as −, where it is 2−. The page keeps the image and its model answer names the flaw (“The drawing prints a 1− charge on the sulfate ion, whose charge is 2−.”), with a visible Source note (“the source’s drawing of the product in the model answer above is inexact in the charge it prints.”) and the same footer clause (“each with a sentence in its model answer naming where it is inexact and a Source note”). A `DISCLOSED_DEVIATIONS` line (kind `solution`). Found by the 15.2 author, confirmed by the 15.2 checker, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm47551360"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3800,
+      "rationale": "The answer to the liquid HF exercise prints the second product as “BF₄”, with no charge, and the equation does not balance. The text-in keys HF(l) + BF₃(g) ⟶ H⁺ + BF₄⁻ with a visible Source note (“the answer graded here is not the one the source prints for the reaction of HF with BF₃; the source’s equation does not balance.”) and the footer clause (“the second equation of the liquid HF exercise corrected where the source’s does not balance, with a Source note”). A `DISCLOSED_DEVIATIONS` line (kind `key`, with the key). Found by the values report and the gate agent, ruled in the run facts (decision 31), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp765232",
+        "fs-idp1351072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3750,
+      "rationale": "The barium sulfate box prints K_sp = 10.08 × 10⁻¹⁰, ten times the value the book's Appendix J and the module's own answer give. The page prints 1.08 × 10⁻¹⁰ with a visible Source note after the sentence (“the source prints this solubility product as 10.08 × 10⁻¹⁰, ten times the value for barium sulfate that this book’s Appendix J lists; the appendix’s value is printed here.”) and a footer clause (“the solubility product of barium sulfate in the medical-imaging box corrected to the value Appendix J lists, with a Source note”). A `reconciliation-decisions.json` entry. Found by the values report, ruled in the run facts (decision 7), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp392704"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3751,
+      "rationale": "The manganese hydroxide example prints pH = 10.52, two decimal places from a solubility product of one significant figure, beside its own “rounded to one significant digit”. The page prints the carried hydroxide concentration (3.333 × 10⁻⁴) and the pH 10.5, with a visible Source note after the display (“the source prints this pH as 10.52, with two decimal places.”) and a footer clause (“the pH of the manganese example printed with the carried hydroxide concentration and to the one decimal place its data give, with a Source note”). A `reconciliation-decisions.json` entry. The Check Your Learning (printed 10.97, two decimal places from two-figure data) is untouched. Found by the values report, ruled in the run facts (decision 8), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68811",
+      "sourceElementIds": [
+        "fs-idp1200896"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3753,
+      "rationale": "The selective precipitation paragraph says the ion forming the least soluble compound precipitates first, which fails between compounds of different formula types. The page prints the corrected sentence (“the ion whose compound reaches its solubility product at the lowest concentration of counter ion will precipitate first”) with a visible Source note after the paragraph (“the source says here that the ion forming the least soluble compound precipitates first. That holds for compounds of the same formula type”) and a footer clause (“the sentence on which ion precipitates first in selective precipitation corrected for compounds of different formula types, with a Source note”). A `reconciliation-decisions.json` entry. No hint or model answer on the page leans on the old sentence across formula types. Found by the claim pass (Finding 15.1-B), ruled by the parent (rulings, 15.1 #11), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm87668752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3789,
+      "rationale": "The example on the dissociation of Ag(NH₃)₂⁺ prints [NH₃] = 2.2 × 10⁻³ M, twice the rounded x, where 2x is 2.3 × 10⁻³ M. The page prints the carried digits (“[NH₃] = 0 + 2x = 2(1.137 × 10⁻³)” on its own line) and 2.3 × 10⁻³ M, with a visible Source note after the display (“the source prints 2.2 × 10⁻³ M for the ammonia concentration, the rounded value of x doubled, and 0.099 for the complex ion’s concentration, a difference written to a place past the last one 0.10 holds; both are corrected here.”) and the footer clause (“two of its equilibrium concentrations corrected, with a Source note that gives the source’s values”). A `reconciliation-decisions.json` entry. Found by the values report, ruled in the run facts (decision 25), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm87668752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3790,
+      "rationale": "The same example prints [Ag(NH₃)₂⁺] = 0.10 − 0.0011 = 0.099, a place past the last one 0.10 holds. The page prints “0.10 − x = 0.10 − 0.001137 = 0.10” under the same Source note as the entry above, and the footer says so (“two of its equilibrium concentrations corrected, with a Source note that gives the source’s values”). A `reconciliation-decisions.json` entry. Found by the values report, ruled in the run facts (decision 25), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68813",
+      "sourceElementIds": [
+        "fs-idm90510160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3792,
+      "rationale": "The glossary entry for “complex ion” says the central atom is “surrounding” the ligands. The page prints “surrounded by”, with a visible Source note after the glossary (“the wording of the Key-terms entry for complex ion differs from the source’s, which is at odds with the section’s own sentence on complex ions.”) and a footer clause (“‘surrounding’ corrected to ‘surrounded by’ in the Key-terms entry for complex ion, against the body’s own sentence, with a Source note”). A `reconciliation-decisions.json` entry. Found by the claim pass (Finding 15.2-A), ruled by the parent (rulings, 15.2 #6), December 1, 2026."
     }
   ]
 }

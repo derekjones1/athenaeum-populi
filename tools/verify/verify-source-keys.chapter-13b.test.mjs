@@ -77,8 +77,10 @@ test('the readers: a stress, a species, a blank of an ICE row, a part narrowed t
   assert.equal(speciesClause(answer, 'What will happen to the concentration of O₂ at equilibrium?'), null);
   assert.equal(speciesClause('[H _2 O] no change, [CO] no change, [H _2 ] no change', 'What will happen to the concentration of H₂O at equilibrium?'), 'no change', 'H₂O is not H₂');
   assert.equal(speciesClause('[NH _3 ] = 9.1 × 10^{−2} M', 'the concentration of NH₃'), null, 'a value is no response');
-  // Only an answer that is nothing but such clauses (14.5, 14.6, 15.1 bracket species in sentences of reasons).
-  assert.equal(speciesClause('mass of NiCO _3 ( s ) increases, [Ni^{2+} ] increases, [ CO 3^{2−} ] decreases', 'What happens to the concentration of Ni²⁺?'), null);
+  // Only an answer that is nothing but such clauses (14.5, 14.6 bracket species in sentences of reasons).
+  // 15.1's Example 12 is such clauses — the solid's amount said as its mass is one of them (the
+  // chapter-15 gate pass, December 1, 2026; verify-source-keys.chapter-15.test.mjs).
+  assert.equal(speciesClause('mass of NiCO _3 ( s ) increases, [Ni^{2+} ] decreases, [ CO 3^{2−} ] increases', 'What happens to the concentration of Ni²⁺?'), 'decreases');
   assert.equal(speciesClause('[H _3 O^{+} ] and [ HCO 3^{−} ] are practically equal', 'the concentration of H₃O⁺'), null);
   assert.equal(speciesClause('The added HCl will increase the concentration of H _3 O^{+} slightly. Thus, [ CH 3 CO 2^{−} ] decreases and [CH _3 CO _2 H] increases.', 'the concentration of CH₃CO₂H'), null);
   for (const [text, value] of [['−2 x', -2], ['+2 x', 2], ['( 4 )/( 3 ) x', 4 / 3], ['– ( 2 )/( 3 ) x', -2 / 3], ['x', 1], ['– x', -1], ['-2x', -2], ['\\frac{4}{3}x', 4 / 3], ['-\\frac{1}{4}x', -0.25], ['2*x*', 2]]) assert.equal(changeInX(text), value, text);

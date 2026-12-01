@@ -510,7 +510,7 @@ so that NH₃ is the conjugate base of that acid
 ### Use the ion-product constant for water to calculate hydronium and hydroxide ion concentrations
 
 {{< textin
-  question="Rearrangement of the *K*<sub>w</sub> expression shows that [OH⁻] is ________ proportional to [H₃O⁺]."
+  question="Rearrangement of the Kw expression shows that [OH⁻] is ________ proportional to [H₃O⁺]."
   answer="inversely"
   accept="inversely proportional"
   hint="Look at the worked example on a solution of an acid in water, where the expression is rearranged for the hydroxide ion concentration."

@@ -16150,6 +16150,694 @@
       "alt": "A graph is shown which is titled “Titration of Weak Acid.” The horizontal axis is labeled “Volume of 0.100 M N a O H added (m L)” and begins at 0 with markings every 5 units up to 50. The vertical axis is labeled “p H” and begins at 0 and increases by single units up to 14. A red curve is drawn on the graph. The curve begins at (0, 3) and passes through the points (5, 4.1), (10, 4.7), (15, 5), (20, 5.5), and (22.5, 6), after which it rapidly increases, forming a vertical section centered at the point (25, 8.7). The rapid increase of the curve then levels off and the curve passes through the points (30, 12), (35, 12.4), (40, 12.5), (45, 12.6), and (50, 12.6). A brown rectangle extends horizontally across the graph covering the p H of 3 to 4.2 range. To the right, this rectangle is labeled “Methyl orange p H range.” A blue rectangle extends horizontally across the graph covering the p H of 4.6 to 8 range. To the right, this rectangle is labeled “Litmus p H range.” A purple rectangle extends horizontally across the graph covering the p H of 8.4 to 10 range. To the right, this rectangle is labeled “Phenolphthalein p H range.” The midpoint of the vertical segment of the curve is labeled “Equivalence point p H, 8.72.”",
       "caption": "Titration curves for strong and weak acids illustrating the proper choice of acid-base indicator. Any of the three indicators will exhibit a reasonably sharp color change at the equivalence point of the strong acid titration, but only phenolphthalein is suitable for use in the weak acid titration."
     },
+    "CNX_Chem_15_00_Fluorite": {
+      "source": "media/CNX_Chem_15_00_Fluorite.jpg",
+      "sourceSha256": "c91cd8b03036ea1322e16f84a9bd4dae3056744f02df3808e41a68f3b4f648c7",
+      "module": "m68810",
+      "kind": "photo",
+      "width": 1300,
+      "height": 600,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_Chem_15_00_Fluorite-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 600,
+          "file": "CNX_Chem_15_00_Fluorite-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An image is shown of a cluster of clear crystals, showing primarily cubic and some octahedral shapes. A large cubic crystal at the center of the photograph has a deep emerald green center with deep purple corners and a small royal blue region just right of center. A smaller cubic crystal to its left shows purple corners and edges with royal blue coloration toward the center. Similar coloration is seen in other crystals in the structure, though most of the smaller crystals are clear and colorless.",
+      "caption": "The mineral fluorite (CaF 2 ) is formed when dissolved calcium and fluoride ions precipitate from groundwater within the Earth’s crust. Note that pure fluorite is colorless, and that the color in this sample is due to the presence of other metal ions in the crystal."
+    },
+    "CNX_Chem_15_01_AgCl": {
+      "source": "media/CNX_Chem_15_01_AgCl.jpg",
+      "sourceSha256": "9b140b73232e3347d3cabd1327bab816d11db53e20373e93cee6dfbb06709ff6",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 975,
+      "height": 392,
+      "variants": [
+        {
+          "width": 800,
+          "height": 321,
+          "file": "CNX_Chem_15_01_AgCl-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 392,
+          "file": "CNX_Chem_15_01_AgCl-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two beakers are shown with a bidirectional arrow between them. Both beakers are just over half filled with a clear, colorless liquid. The beaker on the left shows a cubic structure composed of alternating green and slightly larger grey spheres. Evenly distributed in the region outside, 11 space filling models are shown. These are each composed of a central red sphere with two smaller white spheres attached in a bent arrangement. In the beaker on the right, the green and grey spheres are no longer connected in a cubic structure. Nine green spheres, 10 grey spheres, and 11 red and white molecules are evenly mixed and distributed throughout the liquid in the beaker.",
+      "caption": "Silver chloride is a sparingly soluble ionic solid. When it is added to water, it dissolves slightly and produces a mixture consisting of a very dilute solution of Ag + and Cl – ions in equilibrium with undissolved silver chloride."
+    },
+    "CNX_Chem_15_01_BariumXray": {
+      "source": "media/CNX_Chem_15_01_BariumXray.jpg",
+      "sourceSha256": "b5434ec8ddd2771ae2c29c829200983b8529075731dd48656e201dc08ef9a16f",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 650,
+      "height": 934,
+      "variants": [
+        {
+          "width": 650,
+          "height": 934,
+          "file": "CNX_Chem_15_01_BariumXray-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains one image. A black and white abdominal x-ray image is shown in which the intestinal tract of a person is clearly visible in white.",
+      "caption": "A suspension of barium sulfate coats the intestinal tract, permitting greater visual detail than a traditional X-ray. (credit modification of work by “glitzy queen00”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_Blood": {
+      "source": "media/CNX_Chem_15_01_Blood.jpg",
+      "sourceSha256": "01048d20d8c5c7f60d1663f14af92e15b2050a30d33b631bb9d1be3f227e880f",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 585,
+      "height": 570,
+      "variants": [
+        {
+          "width": 585,
+          "height": 570,
+          "file": "CNX_Chem_15_01_Blood-585.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph is shown of 6 vials of blood resting on and near a black and white document. Two of the vials have purple caps, three have tan caps, and one has a red cap. Each has a label and the vials with tan caps have a small amount of an off-white material present in a layer at the base of the vial.",
+      "caption": "Anticoagulants can be added to blood that will combine with the Ca 2+ ions in blood serum and prevent the blood from clotting. (credit: modification of work by Neeta Lind)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_ICETable1_img": {
+      "source": "media/CNX_Chem_15_01_ICETable1_img.jpg",
+      "sourceSha256": "ee1b9e83d116d2d3804842e1976524502505f42aad2cdeb783caa571f6fbaf45",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_15_01_ICETable1_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_15_01_ICETable1_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header of, “C u B r equilibrium arrow C u superscript positive sign plus B r superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following 0, positive x, x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_ICETable2_img": {
+      "source": "media/CNX_Chem_15_01_ICETable2_img.jpg",
+      "sourceSha256": "8a9aa7b2fe89ae2673ae7e9cda6c70f0cc26e6de55168734b3d170727252126d",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_15_01_ICETable2_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_15_01_ICETable2_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of, “H g subscript 2 C l subscript 2 equilibrium arrow H g subscript 2 superscript 2 positive sign plus 2 C l superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following: 0, positive 2 x, 2 x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_ICETable3_img": {
+      "source": "media/CNX_Chem_15_01_ICETable3_img.jpg",
+      "sourceSha256": "0e33c5af54a44e860c4e64e9bc90e604548db97e77655158bdc213f1c9ac895e",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_15_01_ICETable3_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_15_01_ICETable3_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header, “C d S equilibrium arrow C d to the second power plus S to the second power superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0.010, positive x, 0.010 plus x. The third column has the following: 0, positive x, x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_ICETable7_img": {
+      "source": "media/CNX_Chem_15_01_ICETable7_img.jpg",
+      "sourceSha256": "8a22433d8040dfff22e636df62082ced047dc2fdd598ab0aef2597a7d1f28a1c",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 975,
+      "height": 263,
+      "variants": [
+        {
+          "width": 800,
+          "height": 215,
+          "file": "CNX_Chem_15_01_ICETable7_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 263,
+          "file": "CNX_Chem_15_01_ICETable7_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header of, “C a ( O H ) subscript 2 equilibrium arrow C a superscript 2 positive sign plus 2 O H superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following 0, positive 2 x, 2 x.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_OilPaints": {
+      "source": "media/CNX_Chem_15_01_OilPaints.jpg",
+      "sourceSha256": "e0af798001e12e45db57f713bd29db4e7ecee7e5c10cf7dc8b5a7524b63933d7",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_15_01_OilPaints-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph is shown of a portion of an oil painting which reveals colors of orange, brown, yellow, green, blue, and purple colors in its strokes. A few water droplets rest on the surface.",
+      "caption": "Oil paints contain pigments that are very slightly soluble in water. In addition to chrome yellow (PbCrO 4 ), examples include Prussian blue (Fe 7 (CN) 18 ), the reddish-orange color vermilion (HgS), and green color veridian (Cr 2 O 3 ). (credit: Sonny Abesamis)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_01_Wastewater": {
+      "source": "media/CNX_Chem_15_01_Wastewater.jpg",
+      "sourceSha256": "f4ed1a7899bd1d85b111051a8b69537fdc6a53b19c2d373c725ec61773e76f62",
+      "module": "m68811",
+      "kind": "photo",
+      "width": 650,
+      "height": 439,
+      "variants": [
+        {
+          "width": 650,
+          "height": 439,
+          "file": "CNX_Chem_15_01_Wastewater-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A color photograph is shown of a high volume wastewater treatment facility. Nineteen large circular pools of water undergoing treatment are visible across the center of the photograph. A building and parking lot are visible in the foreground.",
+      "caption": "Wastewater treatment facilities, such as this one, remove contaminants from wastewater before the water is released back into the natural environment. (credit: “eutrophication&hypoxia”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_02_AlOH4_img": {
+      "source": "media/CNX_Chem_15_02_AlOH4_img.jpg",
+      "sourceSha256": "76f47da2cb95f07cd3119b2df1151f25f0876e8e5709af4fa3992ff35251a449",
+      "module": "m68814",
+      "kind": "photo",
+      "width": 325,
+      "height": 169,
+      "variants": [
+        {
+          "width": 325,
+          "height": 169,
+          "file": "CNX_Chem_15_02_AlOH4_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An H atom is bonded to an O atom. The O atom has 2 dots above it and 2 dots below it. The O atom is bonded to an A l atom, which has three additional O atoms bonded to it as well. Each of these additional O atoms has 4 dots arranged around it, and is bonded to an H atom. This entire molecule is contained in brackets, to the right of which is a superscripted negative sign.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_02_Answer18a_img": {
+      "source": "media/CNX_Chem_15_02_Answer18a_img.jpg",
+      "sourceSha256": "5d928fb0a5879db333cab0c09497318af77835ba75d4309ed905698941f0d76b",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 650,
+      "height": 151,
+      "variants": [
+        {
+          "width": 650,
+          "height": 151,
+          "file": "CNX_Chem_15_02_Answer18a_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a chemical reaction modeled with structural formulas. On the left side is a structure with a central C atom. O atoms, each with two unshared electron pairs, are double bonded to the left and right sides of the C atom. Following a plus sign is another structure in brackets which has an O atom with three unshared electron dot pairs single bonded to an H atom on the right. Outside the brackets is superscript negative sign. Following a right pointing arrow is a structure in brackets that has a central C atom to which 3 O atoms are bonded. Above and slightly to the right, one of the O atoms is connected with a double bond. This O atom has two unshared electron pairs. The second O atom is single bonded below and slightly to the right. This O atom has three unshared electron pairs. The third O atom is bonded to the left of the C atom. This O atom has two unshared electron pairs and an H atom single bonded to its left. Outside the brackets to the right is a superscript negative symbol.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer18b_img": {
+      "source": "media/CNX_Chem_15_02_Answer18b_img.jpg",
+      "sourceSha256": "46d74a80b22fef25aaf486f70952b010a0671e257702e7d724ad74efef80fc2d",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 203,
+      "variants": [
+        {
+          "width": 800,
+          "height": 166,
+          "file": "CNX_Chem_15_02_Answer18b_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 203,
+          "file": "CNX_Chem_15_02_Answer18b_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a chemical reaction modeled with structural formulas. On the left side is a structure that has a central B atom to which 3 O atoms are bonded. The O atoms above and below slightly right of the B atom each have an H atom single bonded to the right. The third O atom is single bonded to the left side of the B atom. This O atom has an H atom single bonded to its left side. All O atoms in this structure have two unshared electron pairs. Following a plus sign is another structure which has an O atom single bonded to an H atom on its right. The O atom has three unshared electron pairs. The structure appears in brackets with a superscript negative sign. Following a right pointing arrow is a structure in brackets has a central B atom to which 4 O atoms are bonded. The O atoms above, below, and right of the B atom each hav an H atom single bonded to the right. The third O atom is single bonded to the left side of the B atom. This O atom has an H atom single bonded to its left side. All O atoms in this structure have two unshared electron pairs. Outside the brackets to the right is a superscript negative symbol.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer18c_img": {
+      "source": "media/CNX_Chem_15_02_Answer18c_img.jpg",
+      "sourceSha256": "1ead8c112b7286d3c565ec97d76526fe2002ffdc5c28df6424f7862ea3c08de2",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 650,
+      "height": 112,
+      "variants": [
+        {
+          "width": 650,
+          "height": 112,
+          "file": "CNX_Chem_15_02_Answer18c_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left, two I atoms, each with 3 unshared electron pairs, are joined with a single bond. Following a plus sign is another structure which has an I atom with four pairs of electron dots and a superscript negative sign. Following a right pointing arrow is a structure in brackets that has three I atoms connected in a line with single bonds. The two end I atoms have three unshared electron dot pairs and the I atom at the center has two unshared electron pairs. Outside the brackets is a superscript negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer18d_img": {
+      "source": "media/CNX_Chem_15_02_Answer18d_img.jpg",
+      "sourceSha256": "9da39ae9d7cd1247dddd806d07ac7cb7c5f03c2de3b852b3c7ce177f2658a644",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 650,
+      "height": 209,
+      "variants": [
+        {
+          "width": 650,
+          "height": 209,
+          "file": "CNX_Chem_15_02_Answer18d_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left, an A l atom is positioned at the center of a structure and three Cl atoms are single bonded above, left, and below. Each C l atom has three pairs of electron dots. Following a plus sign is another structure which has an F atom is surrounded by four electron dot pairs and a superscript negative symbol. Following a right pointing arrow is a structure in brackets that has a central A l atom to which 4 C l atoms are connected with single bonds above, below, to the left, and to the right. Each C l atom in this structure has three pairs of electron dots. Outside the brackets is a superscript negative symbol.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer18e_img": {
+      "source": "media/CNX_Chem_15_02_Answer18e_img.jpg",
+      "sourceSha256": "e430d2291d55fc0a64e5bbafe2cd0e1e9d81f64a27486d314e5d7c46ce762f4c",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 650,
+      "height": 207,
+      "variants": [
+        {
+          "width": 650,
+          "height": 207,
+          "file": "CNX_Chem_15_02_Answer18e_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left is a structure which has an S atom at the center. O atoms are single bonded above and below. These O atoms have three electron dot pairs each. To the right of the S atom is a double bonded O atom which has two pairs of electron dots. Following a plus sign is an O atom which is surrounded by four electron dot pairs and has a superscript 2 negative. Following a right pointing arrow is a structure in brackets that has a central S atom to which 4 O atoms are connected with single bonds above, below, to the left, and to the right. Each of the O atoms has three pairs of electron dots. Outside the brackets is a superscript 2 negative.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer24a_img": {
+      "source": "media/CNX_Chem_15_02_Answer24a_img.jpg",
+      "sourceSha256": "7af1b6260fd02ebde0ad4b2cb31f96dd2f43b79aa45dfcbf5bb5a24c97fded9a",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 304,
+      "variants": [
+        {
+          "width": 800,
+          "height": 249,
+          "file": "CNX_Chem_15_02_Answer24a_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 304,
+          "file": "CNX_Chem_15_02_Answer24a_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure represents a chemical reaction in two rows. The top row shows the reaction using chemical formulas. The second row uses structural formulas to represent the reaction. The first row contains the equation H C l ( g ) plus P H subscript 3 ( g ) right pointing arrow left bracket P H subscript 4 right bracket superscript plus plus left bracket C l with 4 pairs of electron dots right bracket superscript negative sign. The second row begins on the left with H left bracket C l with four unshared electron pairs right bracket plus a structure in brackets with a central P atom with H atoms single bonded at the left, above, and to the right. A single unshared electron pair is on the central P atom. Outside the brackets to the right is a superscript plus sign. Following a right pointing arrow is a structure in brackets with a central P atom with H atoms single bonded at the left, above, below, and to the right. Outside the brackets is a superscript plus sign. This structure is followed by a plus and a C l atom in brackets with four unshared electron pairs and a superscript negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer24b_img": {
+      "source": "media/CNX_Chem_15_02_Answer24b_img.jpg",
+      "sourceSha256": "d6c672c55bd5aadd6ab4a9caf163454b7208bb9cfd9face2721b94fa971c6aae",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 1200,
+      "height": 156,
+      "variants": [
+        {
+          "width": 800,
+          "height": 104,
+          "file": "CNX_Chem_15_02_Answer24b_img-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 156,
+          "file": "CNX_Chem_15_02_Answer24b_img-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure represents a chemical reaction using structural formulas. A structure is shown in brackets on the left which is composed of a central O atom with one unshared electron pair and three single bonded H atoms to the left, right, and above the atom. Outside the brackets to the right is a superscript plus sign. Following a plus sign, is another structure in brackets composed of a central C atom with one unshared electron pair and three single bonded H atoms to the left, right, and above the atom. Outside the brackets to the right is a superscript negative sign. Following a right pointing arrow is a structure with a central C atom with H atoms single bonded above, below, left and right. Following a plus sign is a structure with a central O atom with two unshared electron pairs and two H atoms connected with single bonds.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer24c_img": {
+      "source": "media/CNX_Chem_15_02_Answer24c_img.jpg",
+      "sourceSha256": "6d7ff52f27b73dd35729c44f5edafbf33b4e7fd3b024325d0f46e643842af669",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 172,
+      "variants": [
+        {
+          "width": 800,
+          "height": 141,
+          "file": "CNX_Chem_15_02_Answer24c_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 172,
+          "file": "CNX_Chem_15_02_Answer24c_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure represents a chemical reaction using structural formulas. On the left, C a superscript 2 plus is just left of bracket O with four unshared electron pairs right bracket superscript 2 negative plus a structure with a central S atom to which two O atoms are single bonded at the left and right, and a single O atom is double bonded above. The two single bonded O atoms each have three unshared electron pairs and the double bonded O atom has two unshared electron pairs. Following a right pointing arrow is C a superscript 2 plus just left of a structure in brackets with a central S atom which has 4 O atoms single bonded at the left, above, below, and to the right. Each of the O atoms has three unshared electron pairs. Outside the brackets to the right is a superscript two negative.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Answer24d_img": {
+      "source": "media/CNX_Chem_15_02_Answer24d_img.jpg",
+      "sourceSha256": "0176c98fea469741a2f01622a1aa619664b24f2e96284de80cc226935a26a6bf",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 1200,
+      "height": 175,
+      "variants": [
+        {
+          "width": 800,
+          "height": 116,
+          "file": "CNX_Chem_15_02_Answer24d_img-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 175,
+          "file": "CNX_Chem_15_02_Answer24d_img-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure represents a chemical reaction using structural formulas. A structure is shown in brackets on the left which is composed of a central N atom with four single bonded H atoms to the left, right, above, and below the atom. Outside the brackets to the right is a superscript plus sign. Following a plus sign, is another structure in brackets composed of a C atom with three single bonded H atoms above, below, and to the left. A second C atom is single bonded to the right. This C atom has H atoms single bonded above and below. To the right of the second C atom, an O atom is single bonded. This O atom has three unshared electron pairs. Outside the brackets to the right is a subperscript negative. Following a right pointing arrow is a structure composed of a C atom with three single bonded H atoms above, below, and to the left. A second C atom is single bonded to the right. This C atom has H atoms single bonded above and below. To the right of the second C atom, an O atom is single bonded. This O atom has two unshared electron pairs and an H atom single bonded to its right.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_BF3-LA_img": {
+      "source": "media/CNX_Chem_15_02_BF3-LA_img.jpg",
+      "sourceSha256": "4da3ea22c088605f255a3e0be61c499e94640d85ec870709ba19992210cb160c",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 650,
+      "height": 247,
+      "variants": [
+        {
+          "width": 650,
+          "height": 247,
+          "file": "CNX_Chem_15_02_BF3-LA_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left, an F atom is surrounded by four electron dot pairs and has a superscript negative symbol. This structure is labeled below as “Lewis base.” Following a plus sign is another structure which has a B atom at the center and three F atoms single bonded above, right, and below. Each F atom has three pairs of electron dots. This structure is labeled below as “Lewis acid.” Following a right pointing arrow is a structure in brackets that has a central B atom to which 4 F atoms are connected with single bonds above, below, to the left, and to the right. Each F atom in this structure has three pairs of electron dots. Outside the brackets is a superscript negative symbol. This structure is labeled below as “Acid-base adduct.”",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_02_CuCN2-_img": {
+      "source": "media/CNX_Chem_15_02_CuCN2-_img.jpg",
+      "sourceSha256": "987d3246119ea9ab3dca3addfeb829b583a0a5a91e3fc17e249e76b2ada2f968",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 325,
+      "height": 43,
+      "variants": [
+        {
+          "width": 325,
+          "height": 43,
+          "file": "CNX_Chem_15_02_CuCN2-_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A Cu atom is bonded to two C atoms. Each of these C atoms is triple bonded to an N atom. Each N atom has two dots on the side of it.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_Displace_img": {
+      "source": "media/CNX_Chem_15_02_Displace_img.jpg",
+      "sourceSha256": "0949efdc3cb6e55e40c8e2182b38a19f5d4ba1d87358fa10e2778dd8c7ac0401",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 1300,
+      "height": 538,
+      "variants": [
+        {
+          "width": 800,
+          "height": 331,
+          "file": "CNX_Chem_15_02_Displace_img-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 538,
+          "file": "CNX_Chem_15_02_Displace_img-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two chemical reactions in two rows using structural formulas. First row, to the left, in brackets is a structure with a central A g atom to which N atoms are connected with single bonds to the left and right. Each N atom has H atoms bonded above, below, and to the outside. Outside the brackets is a superscript plus symbol. This structure is labeled “Acid-base adduct.” Following a plus sign is a 2 and another structure in brackets that shows a C atom triple bonded to an N atom. The C atom has an unshared electron pair on its left side and the N atom has an unshared pair on its right side. Outside the brackets to the right is a superscript negative symbol. This structure is labeled “Base.” Following a right pointing arrow is a structure in brackets with a central A g atom to which 4 FC atoms are connected with single bonds to the left and right. At each of the two ends, N atoms are triple bonded to the C atoms. The N atoms each have an unshared electron pair at the end of the structure. Outside the brackets is a superscript negative symbol. This structure is labeled “New adduct.” Following a plus sign is an N atom with H atoms single bonded above, to the left, and below. A single electron dot pair is on the left side of the N atom. This structure is labeled “New base.” In the second row, on the left side in brackets is a structure with a central C atom. O atoms, each with three unshared electron pairs, are single bonded above and below and a third O atom, with two unshared electron pairs, is double bonded to the right. Outside the brackets is a superscript 2 negative. This structure is labeled “Acid-base adduct.” Following a plus sign is another structure with an S atom at the center. O atoms are single bonded above and below. These O atoms have three electron dot pairs each. To the right of the S atom is a double bonded O atom which has two pairs of electron dots. This structure is labeled “Acid.” Following a right pointing arrow is a structure in brackets with a central S atom to which 4 O atoms are connected with single bonds above, below, left, and right. Each of the O atoms has three pairs of electron dots. Outside the brackets is a superscript 2 negative. This structure is labeled “New adduct.” Following a plus sign is a structure with a central C atom that has two O atoms, each with two unshared electron pairs, double bonded to the left and right.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_ICETable1_img": {
+      "source": "media/CNX_Chem_15_02_ICETable1_img.jpg",
+      "sourceSha256": "006889efa0679fc89eff06fc648ed2f6fb9705b7cf1f20fd8193e4c944e8c944",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 264,
+      "variants": [
+        {
+          "width": 800,
+          "height": 216,
+          "file": "CNX_Chem_15_02_ICETable1_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 264,
+          "file": "CNX_Chem_15_02_ICETable1_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header, “A g superscript positive sign plus 2 N H subscript 3 equilibrium sign A g ( N H subscript 3 ) subscript 2 superscript positive sign.” Under the second column is a subgroup of three rows and three columns. The first column contains: 0, positive x, x. The second column contains: 0, positive 2 x, 2 x. The third column contains 0.10, negative x, and 0.10 minus x.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_ICETable3_img": {
+      "source": "media/CNX_Chem_15_02_ICETable3_img.jpg",
+      "sourceSha256": "daea1cf50b1a984046b1218b01608973cea9662ff92228f984901fee50f7cc5e",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 206,
+      "variants": [
+        {
+          "width": 800,
+          "height": 169,
+          "file": "CNX_Chem_15_02_ICETable3_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 206,
+          "file": "CNX_Chem_15_02_ICETable3_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has two main columns and three rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ) and Equilibrium ( M ). The second column has the header, “[ C d ( C N ) subscript 4 to the second power superscript negative sign ] [ C N superscript negative sign ] [ C d to the second power superscript positive sign ].” Under the second column is a subgroup of two rows and three columns. The first column contains the following: 0.250 and 0.250 minus x. The second column contains the following: 0 and 4 x. The third column contains the following: 0 and x.",
+      "caption": ""
+    },
+    "CNX_Chem_15_02_NH3-LBase_img": {
+      "source": "media/CNX_Chem_15_02_NH3-LBase_img.jpg",
+      "sourceSha256": "b17dc07c3b6b5422fc6efd70a55e5178cd1e6cc5f1cb6bd0e92726ba6b6b1ec6",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 247,
+      "variants": [
+        {
+          "width": 800,
+          "height": 202,
+          "file": "CNX_Chem_15_02_NH3-LBase_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 247,
+          "file": "CNX_Chem_15_02_NH3-LBase_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left side, a 2 preceeds an N atom which has H atoms single bonded above, to the left, and below. A single electron dot pair is on the right side of the N atom. This structure is labeled below as “Lewis base.” Following a plus sign is an A g atom which has a superscript plus symbol. Following a right pointing arrow is a structure in brackets that has a central A g atom to which N atoms are connected with single bonds to the left and to the right. Each of these N atoms has H atoms bonded above, below, and to the outside of the structure. Outside the brackets is a superscript plus symbol. This structure is labeled below as “Acid-base adduct.”",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_02_NonmetalOx_img": {
+      "source": "media/CNX_Chem_15_02_NonmetalOx_img.jpg",
+      "sourceSha256": "d1a7ed7f47c3db4296a40a32208c064861a4c91d7be54fbae3ca1019f974a0c7",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 247,
+      "variants": [
+        {
+          "width": 800,
+          "height": 202,
+          "file": "CNX_Chem_15_02_NonmetalOx_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 247,
+          "file": "CNX_Chem_15_02_NonmetalOx_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure illustrates a chemical reaction using structural formulas. On the left, an O atom is surrounded by four electron dot pairs and has a superscript 2 negative. This structure is labeled below as “Lewis base.” Following a plus sign is another structure which has an S atom at the center. O atoms are single bonded above and below. These O atoms have three electron dot pairs each. To the right of the S atom is a double bonded O atom which has two pairs of electron dots. This structure is labeled below as “Lewis acid.” Following a right pointing arrow is a structure in brackets that has a central S atom to which 4 O atoms are connected with single bonds above, below, to the left, and to the right. Each of the O atoms has three pairs of electron dots. Outside the brackets is a superscript 2 negative. This structure is labeled below as “Acid-base adduct.”",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_03_AgBr_img": {
+      "source": "media/CNX_Chem_15_03_AgBr_img.jpg",
+      "sourceSha256": "eb023b68da45958557af82af04bd72ca7e9b1e59fb5c7b9d3e70cad1576ea8de",
+      "module": "m68814",
+      "kind": "photo",
+      "width": 1000,
+      "height": 176,
+      "variants": [
+        {
+          "width": 800,
+          "height": 141,
+          "file": "CNX_Chem_15_03_AgBr_img-800.webp"
+        },
+        {
+          "width": 1000,
+          "height": 176,
+          "file": "CNX_Chem_15_03_AgBr_img-1000.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A chemical reaction is shown using structural formulas. On the left, A g superscript plus is followed by a plus sign, the number 2, and a structure in brackets. The structure is composed of a central S atom which has O atoms single bonded above, right, and below. A second S atom is single bonded to the left. Each of these bonded atoms has 6 dots around it. Outside the brackets is a superscript 2 negative. Following a bidirectional arrow is a structure in brackets with a central A g atom. To the left and right, S atoms are single bonded to the A g atom. Each of these S atoms has four dots around it, and an S atom connected with a single bond moving out from the central A g atom, forming the ends of the structure. Each of these atoms has three O atoms attached with single bonds above, below, and at the end of the structure. Each O atom has six dots around it. Outside the brackets is a superscript 3 negative.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_03_Apatite": {
+      "source": "media/CNX_Chem_15_03_Apatite.jpg",
+      "sourceSha256": "6f998fc84d37eb3fc08f620271947b935aba86ba7e93b0787bda993318532d9c",
+      "module": "m68814",
+      "kind": "photo",
+      "width": 650,
+      "height": 383,
+      "variants": [
+        {
+          "width": 650,
+          "height": 383,
+          "file": "CNX_Chem_15_03_Apatite-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes an image of two large light blue apatite crystals in a mineral conglomerate that includes white, grey, and tan crystals. The blue apatite crystals have a dull, dusty, or powdered appearance.",
+      "caption": "Crystal of the mineral hydroxyapatite, Ca 5 (PO 4 ) 3 OH, is shown here. The pure compound is white, but like many other minerals, this sample is colored because of the presence of impurities.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_03_CoralReef": {
+      "source": "media/CNX_Chem_15_03_CoralReef.jpg",
+      "sourceSha256": "2ee4e8197e18d24e3242a54a51a797c2c45c2c09d10bd10201d17857d662f73f",
+      "module": "m68814",
+      "kind": "photo",
+      "width": 975,
+      "height": 386,
+      "variants": [
+        {
+          "width": 800,
+          "height": 316,
+          "file": "CNX_Chem_15_03_CoralReef-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 386,
+          "file": "CNX_Chem_15_03_CoralReef-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains two photographs of coral reefs. In a, a colorful reef that includes hues of purple and pink corals is shown in blue green water with fish swimming in the background. In b, grey-green mossy looking coral is shown in a blue aquatic environment. This photo does not have the colorful appearance or fish that were shown in figure a.",
+      "caption": "Healthy coral reefs (a) support a dense and diverse array of sea life across the ocean food chain. But when coral are unable to adequately build and maintain their calcium carbonate skeletons because of excess ocean acidification, the unhealthy reef (b) is only capable of hosting a small fraction of the species as before, and the local food chain starts to collapse. (credit a: modification of work by NOAA Photo Library; credit b: modification of work by “prilfish”/Flickr)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_03_Toothpaste": {
+      "source": "media/CNX_Chem_15_03_Toothpaste.jpg",
+      "sourceSha256": "529cfd42f17d84e8fd53f7995401ffd8a47596886ea00edf58ccd8cf36eb2fa2",
+      "module": "m68814",
+      "kind": "photo",
+      "width": 650,
+      "height": 269,
+      "variants": [
+        {
+          "width": 650,
+          "height": 269,
+          "file": "CNX_Chem_15_03_Toothpaste-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Replace with updated art; figure in “99” art folder is current and correct",
+      "caption": "Fluoride, found in many toothpastes, helps prevent tooth decay (credit: Kerry Ceszyk).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_15_03_hydronium_img": {
+      "source": "media/CNX_Chem_15_03_hydronium_img.jpg",
+      "sourceSha256": "8e5669097cc512b4aa3b1dbc7e6bdd796c1c87ea472da69534881cdbb1ce1864",
+      "module": "m68813",
+      "kind": "photo",
+      "width": 975,
+      "height": 343,
+      "variants": [
+        {
+          "width": 800,
+          "height": 281,
+          "file": "CNX_Chem_15_03_hydronium_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 343,
+          "file": "CNX_Chem_15_03_hydronium_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows two reactions represented with Lewis structures. The first shows an O atom bonded to two H atoms. The O atom has two lone pairs of electrons. There is a plus sign and then an H atom with a superscript positive sign followed by a right-facing arrow. The next Lewis structure is in brackets and shows an O atom bonded to three H atoms. There is one lone pair of electrons on the O atom. Outside of the brackets is a superscript positive sign. The second reaction shows an N atom bonded to three H atoms. The N atom has one lone pair of electrons. There is a plus sign and then an H superscript positive sign. After the H superscript positive sign is a right-facing arrow. The next Lewis structure is in brackets. It shows an N atom bonded to four H atoms. There is a superscript positive sign outside the brackets.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",

@@ -118,9 +118,9 @@ import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
+  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, keyedUnits, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { MATCH_FLOOR, askedClosing, askedQuestionOf, ionsNamedInWords, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, ionsNamedInWords, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -535,7 +535,11 @@ export function sourceExercises(xml) {
     .flatMap((note) => descendants(note, (node) => localName(node) === 'item'))
     .map((item) => spacedText(item))
     .filter(Boolean);
-  return { exercises: found, checkQuestions };
+  // The drawings each keyed unit's answer is (keyed-units `answerMedia`), by
+  // unit id: a part answered by a drawing alone owes a self-check that shows
+  // it (`piecesLacking`).
+  const answerMedia = new Map(keyedUnits(document).filter((unit) => unit.answerMedia?.length).map((unit) => [unit.id, unit.answerMedia]));
+  return { exercises: found, checkQuestions, answerMedia };
 }
 
 /* ---- page side ------------------------------------------------------------ */
@@ -584,6 +588,10 @@ export function pageTexts(markdown) {
         // A self-check's model answer (before its rubric), for a part
         // answered with several named quantities (`quantitiesLacking`).
         ...(name === 'selfcheck' ? { model: String(sc.inner || '').split('===CHECKS===')[0] } : {}),
+        // A fill-in's key, for a species whose label the source misprints (`clausesLacking`).
+        ...(name === 'fillin' ? { answer: sc.params.answer ?? '' } : {}),
+        // A text-in's form and key, for an answer in pieces (`piecesLacking`).
+        ...(name === 'textin' ? { form: sc.params.answerForm ?? '', answer: sc.params.answer ?? '' } : {}),
       });
     }
   }
@@ -762,7 +770,7 @@ function unitsOf(exercise, orientation = 0) {
     // One of a closed set: ONE unit, rendered by one multiple choice whose
     // options are its parts — every part an option.
     const closed = exercise.keyed ? closedSet(exercise.marked ?? exercise.stem, exercise.answer) : null;
-    if (closed) return [{ ...exercise, group: exercise.id, lead: closed.lead, choices: closed.choices, chosen: closed.chosen }];
+    if (closed) return [{ ...exercise, group: exercise.id, lead: closed.lead, choices: closed.choices, chosen: closed.chosen, ...(closed.asked ? { asked: closed.asked } : {}) }];
     const lettered = sequentialParts(exercise.marked ?? exercise.stem);
     if (!lettered) return [{ ...exercise, group: exercise.id }];
     return lettered.parts.map((part) => ({
@@ -965,6 +973,69 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       ...(own.some((item) => item.type === 'fillin' || item.type === 'selfcheck') ? [] : [`the quotient (${JSON.stringify(read.value)}) as a fill-in, or a self-check where it is no number`]),
     ];
   };
+  // …and an answer in pieces of different kinds (15.1), only when each piece
+  // has its item: a dissolution equation and its K_sp expression ("LaF 3 ( s
+  // ) ⇌ … K sp = [ La^{3+} ] [ F^{−} ]^{3}", printed 9 and Example 1; printed
+  // 57 adds a mass), an equation text-in and a mass-action text-in (and a
+  // fill-in); a reagent after the ions it separates ("… : Add SO 4^{2−} .",
+  // printed 45), a formula text-in; a judgment the stem asks yes or no and
+  // the answer states in the stem's own verb ("State whether or not it is
+  // appropriate to neglect …" → "… may not be neglected", printed 17; "Does
+  // … meet these standards?", printed 23; "Will KClO 4 precipitate …?" →
+  // "No, Q = 4.0 × 10^{–3} , …", Example 8), a yes/no multiple choice — and
+  // the Q such an answer prints, a fill-in; a precipitate named first
+  // ("[Ag^{+} ] = 1.0 × 10^{–11} M ; AgBr precipitates first", Example 11),
+  // a formula text-in, beside a fill-in for the number.
+  const piecesLacking = (unit, unitIndex) => {
+    if (!keyedOnly || unit.choices || (!unit.answer && !source.answerMedia?.has(unit.id))) return [];
+    const segment = segmentOf(unit) ?? '';
+    const own = items.filter((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    const has = (test) => own.some(test);
+    const textin = (form) => (item) => item.type === 'textin' && item.form === form;
+    const fillin = (item) => item.type === 'fillin';
+    const yesNo = (item) => item.type === 'multiplechoice' && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option)));
+    const lacking = [];
+    const drawings = source.answerMedia?.get(unit.id) ?? [];
+    if (answerEquations(segment).length === 1 && sourceMassActions(segment).length === 1) {
+      if (!has(textin('equation'))) lacking.push('the equation as an equation text-in');
+      if (!has(textin('mass-action'))) lacking.push('the expression as a mass-action text-in');
+      if (/\]\s*(?:\^\{\d+\})?\s+[−–-]?\d/.test(segment) && !has(fillin)) lacking.push('the quantity after the expression as a fill-in');
+    }
+    // (A multiple choice over ions carries it too: 15.1's printed 45, ruled December 1, 2026.)
+    if (REAGENT_ADDED.test(segment) && !has(textin('formula')) && !has((item) => item.type === 'multiplechoice')) lacking.push('the reagent as a formula text-in or a multiple choice');
+    const stem = String(unit.partText ? `${unit.lead ?? ''} ${unit.partText}` : unit.stem);
+    const asksYesNo = ASKS_YES_NO.test(stem);
+    const judged = asksYesNo ? judgedVerdict(stem, segment) : null;
+    // (A yes or a no that opens the answer before its Q — "No, Q = 4.0 ×
+    // 10^{–3} , …" under "Will KClO 4 precipitate …?" — is the same piece.)
+    const quotient = /(?<![A-Za-z])\*?Q\*?\s*=\s*[−–-]?\d/.test(segment) && JUDGED_VERBS.some((candidate) => new RegExp(`\\b${candidate}`, 'i').test(stem));
+    // (Not where the answer is also a drawing — "… is consistent with the
+    // actual structure: [structure]" (7.4's hydroxylamine) is the
+    // drawing-and-words row's self-check.)
+    if ((judged || (quotient && /^\s*(?:yes|no)\b/i.test(segment))) && asksYesNo && !drawings.length && !has(yesNo)) lacking.push(`the judgment (${judged ? `"${judged.verb}…"` : 'its opening yes or no'}) as a yes/no multiple choice`);
+    if (quotient && asksYesNo && !has(fillin)) lacking.push('Q as a fill-in');
+    // A drawing the answer is or holds (15.2's printed 76: Lewis structures,
+    // the acid and the base labelled in it; 78(b)–(d), an equation beside
+    // its structures; 68, an ICE table): a self-check whose model answer
+    // shows it, whatever choice or text-in stands beside it.
+    // (Any self-check of the page: one drawing may answer every part, 9.2's four graphs.)
+    if (drawings.length && !drawings.every((media) => items.some((item) => item.type === 'selfcheck' && String(item.model).includes(media)))) lacking.push('the drawing as a self-check whose model answer shows it');
+    // Several equations to one part (15.2's printed 82): once one is a
+    // text-in, every one is.
+    const equations = answerEquations(segment);
+    const equationItems = own.filter(textin('equation')).length;
+    if (equations.length >= 2 && !sourceMassActions(segment).length && equationItems && equationItems < equations.length) lacking.push(`every equation as a text-in (${equations.length}, ${equationItems} carried)`);
+    // A hybridization a part asks beside a judgment (15.2's printed 84(c):
+    // "What is the hybridization on the boron, and is it consistent …?"):
+    // its plain text-in, keyed with the label.
+    // (One label only: an answer of a shape and a label per case, 8.2's AB₃, is a self-check.)
+    const labels = segment.match(/\bsp\s*(?:\^\{?\d\}?|[²³])?(?:\s*d)?/g) ?? [];
+    if (judged && /\bhybridi[sz]ation\b/i.test(stem) && labels.length === 1 && !has((item) => item.type === 'textin' && !item.form && /^sp/.test(String(item.answer).trim()))) lacking.push('the hybridization as a plain text-in');
+    const first = /(\S+)\s+precipitates first\b/.exec(segment);
+    if (first && !has(textin('formula'))) lacking.push(`the precipitate (${first[1]}) as a formula text-in`);
+    if (first && printedNumerals(segment.replace(first[0], '')).length && !has(fillin)) lacking.push('the number beside it as a fill-in');
+    return lacking;
+  };
   // …and an answer of one response per stress ("T increase = shift right, V
   // decrease = shift left", 13.3's [8]) or per species ("[H _2 ] increases,
   // [CO] decreases, [CH _3 OH] increases", [10] and [12]; keyed-units
@@ -1002,11 +1073,31 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     const statedNotAsked = (entry) => Boolean(givenText) && !askedBrackets.has(entry.formula)
       && givenText.normalize('NFKC').replace(/[\s_{}^$]/g, '').includes(entry.formula)
       && printedNumerals(givenText).some((numeral) => sameNumeral(numeral, entry.numeral));
-    const valued = values.length >= 2 ? values.filter((entry) => !statedNotAsked(entry) && !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
-      && ((item.type === 'fillin' && closingWords(item).has(entry.formula))
+    // A species the asking part does not name, where it names another the
+    // answer values — "What is the concentration of SO 4 2− in such water?"
+    // over "7.8 × 10^{–3} M = [SO₄²⁻] = [Ca²⁺]" (15.1's printed 23); "Find the
+    // concentration of iodate ions …" over "[Cu^{2+}] = …; [IO₃⁻] = …" (its
+    // printed 53(b)) — is printed on the way, and not owed.
+    const askText = stemSentences.slice(Math.max(askAt, 0)).join(' ');
+    const askSquashed = askText.normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-');
+    const askNames = (entry) => askSquashed.includes(entry.formula) || ionsNamedInWords(askText).includes(entry.formula);
+    const namesSome = values.some(askNames);
+    // A fill-in whose closing names no species the answer values, keyed with
+    // this entry's number, is this entry's: a label the source misprints
+    // ("[Ti^{+} ] = 0.031 M" for Tl⁺, printed 17(a)) is carried under the
+    // right one, its correction a filed deviation of the keys gate.
+    const keyedFor = (item, entry) => item.type === 'fillin' && !values.some((other) => closingWords(item).has(other.formula))
+      && keyNumeral(item.answer) && sameNumeral(keyNumeral(item.answer), entry.numeral);
+    const valued = values.length >= 2 ? values.filter((entry) => !statedNotAsked(entry) && !(namesSome && !askNames(entry)) && !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
+      && ((item.type === 'fillin' && (closingWords(item).has(entry.formula) || keyedFor(item, entry)))
         || (item.type === 'selfcheck' && printedNumerals(texAsText(item.model)).some((numeral) => sameNumeral(numeral, entry.numeral)))))) : [];
     const filled = items.filter((item, itemIndex) => item.type === 'fillin' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    // …and each of two questions over one closed set (keyed-units
+    // `closedSet`'s `asked`, 15.1's printed 59: "Which … first? Which …
+    // last?"): one multiple choice each, its closing naming the one it asks.
+    const asked = (unit.asked ?? []).filter((entry) => !own.some((item) => ` ${plain(askedClosing(item.question))} `.includes(` ${entry.word} `)));
     return [
+      ...asked.map((entry) => `the part chosen ${entry.word} as a multiple choice`),
       ...row.filter((column) => !column.given && !filled.some((item) => askedChange(row, askedClosing(item.question)) === column)).map((column) => `the blank under ${column.species} as a fill-in`),
       ...valued.map((entry) => `the value of ${entry.formula} as a fill-in`),
       ...stresses.filter((clause) => !own.some((item) => askedStress(stresses, item.question) === clause)).map((clause) => `the ${clause.stress} ("${clause.response}")`),
@@ -1069,6 +1160,10 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       const undirected = directionLacking(unit, unitIndex);
       if (undirected.length) {
         return { ...verdict, status: 'missing', how: 'direction', detail: `the source answers a reaction quotient and the direction the system proceeds, and no item carries ${undirected.join(' or ')} — one item each` };
+      }
+      const unpieced = piecesLacking(unit, unitIndex);
+      if (unpieced.length) {
+        return { ...verdict, status: 'missing', how: 'pieces', detail: `the source answers it in pieces of different kinds, and no item carries ${unpieced.join(', ')} — one item each` };
       }
       const unclaused = clausesLacking(unit, unitIndex);
       if (unclaused.length) {

@@ -4043,3 +4043,16 @@ test('a self-check\'s rubric clause may carry a Unicode power of ten; body prose
   const dollar = lintHugo(selfcheck('the constant is $1.8 \\times 10^{-5}$\na mole is 6.02 × 10²³ particles'), page).errors.filter((e) => e.includes('must not contain `$` math'));
   assert.equal(dollar.length, 1, '`$` in a clause still fails');
 });
+
+test('a text-in\'s question may print a power of ten in Unicode; nothing else of it, and no other field', () => {
+  // December 1, 2026 (Chemistry 15.1's printed 57): a text-in question is
+  // prose and refuses `$…$`, so "7.1 × 10⁻¹²" is the only form a constant
+  // there can take.
+  const page = 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md';
+  const sup = (source) => lintHugo(source, page).errors.filter((e) => /superscript (?:minus|exponent)/.test(e));
+  const textin = (question) => `{{< textin question="${question}" answer="Ksp = [Mg²⁺][OH⁻]²" answerForm="mass-action" hint="h" >}}\n`;
+  assert.deepEqual(sup(textin('Ksp = 7.1 × 10⁻¹² and Kw = 1 × 10⁻¹⁴ = [H₃O⁺][OH⁻]. Enter the expression.')), [], 'powers of ten, and ion charges');
+  assert.deepEqual(sup(textin('A mole is 6.02 × 10²³ particles. Enter the expression.')), [], 'a positive power of ten');
+  assert.equal(sup(textin('The rate is k(RT)⁻¹. Enter the expression.')).length, 1, 'another superscript minus in the question is still held');
+  assert.equal(sup('{{< fillin question="Ksp = 7.1 × 10⁻¹². Enter the mass." answer="1" hint="h" >}}\n').length, 1, 'a fill-in\'s question takes math: still held');
+});

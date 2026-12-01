@@ -37,7 +37,7 @@ import { fileURLToPath } from 'node:url';
 import { iceRow, keyedUnits, labelledQuantities, listMembers, printedNumerals, quotientAndDirection, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
+import { REAGENT_ADDED, answerEquations, answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -298,7 +298,24 @@ export function shapeOf(answer, stem = '') {
       const problems = readable.map((piece) => chemKeyProblem(piece, 'equation', '', { written: false })).filter(Boolean);
       return { shape: 'equation+', rows: ['several-equations', 'several-at-once', 'equation'], component: 'one item per piece (textin answerForm="equation" for each equation)', ...(problems.length ? { flag: problems[0] } : {}) };
     }
+    // A dissolution equation and its K_sp expression, perhaps a quantity after
+    // them ("LaF 3 ( s ) ⇌ … K sp = [ La^{3+} ] [ F^{−} ]^{3}", 15.1's printed
+    // 9 and 57): an equation text-in, then a mass-action text-in (then a fill-in).
+    const equations = answerEquations(text);
+    if (equations.length === 1 && sourceMassActions(text).length === 1) {
+      const quantity = /\]\s*(?:\^\{\d+\})?\s+[−–-]?\d/.test(text);
+      return { shape: 'equation+', rows: ['equation', 'mass-action', 'several-at-once', ...(quantity ? ['number'] : [])], component: `textin answerForm="equation" for the equation, then textin answerForm="mass-action" for the expression${quantity ? ', then a fillin for the quantity' : ''}, each closing with the one it asks` };
+    }
     return { shape: 'equation+', rows: ['open-equation', 'equation'], component: 'selfcheck, or split by hand', flag: 'the equation does not read (a condition over the arrow, a nuclide, a structural formula, or a source typo)' };
+  }
+  // A reagent after the ions it separates ("Hg 2^{2+} and Cu^{2+} : Add SO
+  // 4^{2−} .", "… : Add OH^{–} until [OH^{–} ] = 0.050 M .", 15.1's printed
+  // 45): a formula text-in keyed with the reagent, then a fill-in for a
+  // concentration the answer gives it.
+  const reagent = REAGENT_ADDED.exec(text);
+  if (reagent && chemCanon(reagent[1], 'formula')) {
+    const until = /\buntil\b[^=]*=\s*[−–-]?\d/.test(text);
+    return { shape: 'formula', rows: ['formula', ...(until ? ['number'] : [])], component: `textin answerForm="formula" keyed with the reagent (${reagent[1].replace(/\s+/g, '')}), closing "Enter the formula of the ion to add."${until ? ', then a fillin for the concentration the answer reaches' : ''}` };
   }
   if (NUMBER.test(text) && /^(?:\s|$)/.test(text.replace(NUMBER, '')) && text.replace(NUMBER, '').trim().split(' ').length <= 4) {
     return { shape: 'number', rows: ['number'], component: 'fillin' };
@@ -604,7 +621,8 @@ export function formSections(counts, rows = []) {
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
 /** An answer that names a hybridization; a unit whose stem names a graph and whose answer prints a number. */
-const HYBRIDIZATION = /hybridi[sz]|\bsp[²³23]?d?[²2]?\b/;
+// (Never the subscript of K sp, "K sp = [ La^{3+} ] …", 15.1.)
+const HYBRIDIZATION = /hybridi[sz]|(?<!\bK\s*_?\s*)\bsp[²³23]?d?[²2]?\b/;
 const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling|reaction) diagrams?)\b/i;
 
 /*

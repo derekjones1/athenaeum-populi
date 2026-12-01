@@ -172,7 +172,7 @@ high temperature, low pressure
 low temperature, high pressure
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Under which of the following sets of conditions does a real gas behave most like an ideal gas, and for which conditions is a real gas expected to deviate from ideal behavior? Explain. (a) high pressure, small volume; (b) high temperature, low pressure; (c) low temperature, high pressure" hint="Ask which conditions make the volume of the molecules and the attractions between them matter least." >}}
+{{< selfcheck question="Under which of the following sets of conditions does a real gas behave most like an ideal gas, and for which conditions is a real gas expected to deviate from ideal behavior? Explain. (a) high pressure, small volume; (b) high temperature, low pressure; (c) low temperature, high pressure." hint="Ask which conditions make the volume of the molecules and the attractions between them matter least." >}}
 The gas behavior most like an ideal gas will occur under the conditions that minimize the chances of significant interactions between the gaseous atoms/molecules, namely, low pressures (fewer atoms/molecules per unit volume) and high temperatures (greater kinetic energies of atoms/molecules make them less susceptible to attractive forces). The conditions described in (b), high temperature and low pressure, are therefore most likely to yield ideal gas behavior.
 ===CHECKS===
 the gas behavior most like an ideal gas will occur under the conditions that minimize the chances of significant interactions between the gaseous atoms/molecules

@@ -363,7 +363,7 @@ finished page; an author still lists only the first two kinds.
   chemical: condensation of steam". The footer says the lead-ins were
   restated in the singular.
 - **"Enter the … in …" is added only where the source stem leaves the unit
-  open.** One named unit is spelled out ("grams", "liters", "kelvin",
+  open**; a unitless constant closes "Enter the value of $K_\text{sp}$." One named unit is spelled out ("grams", "liters", "kelvin",
   "degrees Celsius"); a quotient or product unit is its symbol ("g/mL",
   "m/s", "kJ/mol", "mol/L/s"). A unit the book itself prints only as a
   symbol (amu) is named by that symbol: "Enter the average atomic mass in
@@ -676,9 +676,10 @@ finished page; an author still lists only the first two kinds.
     9.20 × 10²⁰). The result does not change; one Source note directly
     after the first such calculation on the page — "*Source note:* the
     source rounds the intermediate values of this section’s …
-    calculations before it adds or divides them. Here each intermediate
+    calculations before it uses them again. Here each intermediate
     value is printed with the digits that are carried, and only the result
-    is rounded; the results are the same." — a footer clause, and one
+    is rounded; the results are the same, except where a note below says
+    otherwise." — a footer clause, and one
     erratum per module.
   - **A molar mass a stem states for a named compound** prints the table's
     value at the stem's own count of figures, with an item-level Source
@@ -1201,7 +1202,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   has opened and closes "The answer graded here follows the stem as
   printed." — it never says what the answer would otherwise be. A note
   that follows a choice item is placed after the self-check under it and
-  does not say which option the measured value favours.
+  does not say which option the measured value favours. A constant a
+  stem prints that Appendix J or K lists differently stands the same way;
+  its note links the appendix and cites nothing else (15.1's
+  CaSO₄·2H₂O).
 - **A part that leans on an earlier part restates that part's GIVEN data,
   never its result — and not a datum that answers an earlier part** (9.5's
   balloon: parts (d)–(f) restate the cool air's density and the hot air's
@@ -1439,8 +1443,7 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   apply to this book**: its reactions are `$$\ce{…}$$`.
 - **State symbols** are upright inside `\ce{…}` (mhchem follows IUPAC) and
   italic in prose as the book prints them, `H₂O(*l*)`, an item's stem
-  included (lint); a `textin` stem, which renders no italics, writes them
-  upright.
+  included (lint), a `textin`'s too.
 - **A cancelled unit is `\cancel{\text{…}}`**:
   `$$4.7\ \cancel{\text{g K}} \times \frac{1\ \text{mol K}}{39.098\ \cancel{\text{g K}}} = 0.12\ \text{mol K}$$`.
   The footer of a page that uses it says "unit cancellation set with a
@@ -2334,7 +2337,8 @@ Rules for the key and the stem:
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a
   formula or an equation the stem prints is Unicode text, state symbols
-  included.
+  included, a constant is plain (`Ksp`, `Kw`), and a power of ten is
+  Unicode (lint).
 - **A formula or equation the stem prints is replayed** (`verify:replay`):
   "Determine the empirical formula: sucrose, C₁₂H₂₂O₁₁" is answered by its
   own stem, and is recorded as a sound coincidence or it fails.

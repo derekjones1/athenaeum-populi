@@ -196,7 +196,9 @@ that triggers it.
      that is 269.46 by one route and 269.64 by the other).
    - **A "moved" example result is re-run from the source's OWN printed
      numbers before the run facts say why it moved** (the source's own
-     2.70 × 10⁵ m² s⁻² gives 9.5's 520 m/s; 273.15 was not the cause).
+     2.70 × 10⁵ m² s⁻² gives 9.5's 520 m/s; 273.15 was not the cause). A key
+     called unreachable is first tried with what stays in solution (15.1:
+     3.99 kg).
    - **The run facts list every CONSTANT a key uses, not only the ones the
      page states** (6.1's Avogadro's number), and each stated constant is set
      against Appendix D before the wave.

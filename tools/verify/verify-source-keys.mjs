@@ -2127,6 +2127,158 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3707,
     reason: 'the source answer says "Br is to the left and below S"; bromine (group 17, period 4) is to the right of and below sulfur (group 16, period 3), and the model answer says "to the right and below"',
   },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md',
+    exercise: 'fs-idm87668752#check',
+    kind: 'key',
+    erratum: 3791,
+    reason: 'the Check Your Learning answer prints "2.9 × 10⁻²² M"; the formation constant it is worked from, Appendix K\'s for Ag(CN)₂⁻, has one significant figure, so the fill-in keys 3 × 10⁻²² mol/L at one figure (decision 26)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md',
+    exercise: 'fs-idm47551360',
+    kind: 'key',
+    key: 'HF(l) + BF₃(g) ⟶ H⁺ + BF₄⁻',
+    erratum: 3800,
+    reason: 'the source solution prints the second equation\'s product "BF₄" with no charge, so the equation does not balance in charge; HF + BF₃ gives H⁺ and the tetrafluoroborate ion, BF₄⁻, and the text-in for that reaction keys it (decision 31)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md',
+    exercise: 'fs-idm105219776(a)',
+    kind: 'solution',
+    erratum: 3793,
+    reason: 'the source\'s answer drawing for CO₂ + OH⁻ ⟶ HCO₃⁻ shows the negatively charged oxygen atom of HCO₃⁻ with two lone pairs where it has three; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md',
+    exercise: 'fs-idp26968080(c)',
+    kind: 'solution',
+    erratum: 3798,
+    reason: 'the source\'s answer drawing for CaO + SO₃ ⟶ CaSO₄ prints the sulfate ion\'s charge as 1−; it is 2−; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp13270928(d)',
+    kind: 'key',
+    erratum: 3758,
+    reason: '11(d): the source prints 7.91 × 10⁻²² from a rounded molar solubility; the data give 7.95 × 10⁻²² (decision 12)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(b)',
+    kind: 'key',
+    erratum: 3759,
+    reason: '15(b): the source prints [Ca²⁺] 2.2 × 10⁻⁵ M, a misround of its own 2.26 × 10⁻⁵; the key is 2.3 × 10⁻⁵ (decision 13), and [F⁻] is the stem\'s 0.00133 M at its three figures for the source\'s 0.0013',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(b)',
+    kind: 'solution',
+    erratum: 3760,
+    reason: '15(b): the model answer prints [Ca²⁺] = 2.3 × 10⁻⁵ M for the source\'s misrounded 2.2 × 10⁻⁵, [F⁻] = 0.00133 M (the stem\'s datum at its figures) for 0.0013, and its check line from those values (decision 13) (erratum 3760: the check line, which divides the change in [Ca²⁺] by [F⁻]; the key corrections are 3759)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(c)',
+    kind: 'key',
+    erratum: 3761,
+    reason: '15(c): the source prints [SO₄²⁻] 0.2238 M (four figures from three-figure data; key 0.224) and [Ag⁺] 7.4 × 10⁻³ M, twice a rounded x; the key is 7.3 × 10⁻³ (decision 13)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14208112(c)',
+    kind: 'solution',
+    erratum: 3762,
+    reason: '15(c): the model answer prints [SO₄²⁻] = 0.224 M and [Ag⁺] = 7.3 × 10⁻³ M, as the keys do (decision 13) (erratum 3762: the check line\'s fraction after "× 100%"; the key corrections are 3761)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14499248(a)',
+    kind: 'key',
+    key: '0.031',
+    erratum: 3764,
+    reason: '17(a): the source labels the thallium(I) concentration "[Ti⁺]"; the fill-in asks [Tl⁺] and keys the source\'s 0.031 (decision 14)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14499248(c)',
+    kind: 'key',
+    key: '3\\times10^{-5}',
+    erratum: 3765,
+    reason: '17(c): the source prints [C₂O₄²⁻] = 2.9 × 10⁻⁵ M, two figures from the one-figure K_sp of MgC₂O₄; the fill-in keys 3 × 10⁻⁵ (decision 14; the source\'s [Mg²⁺] 0.0244 stands)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14499248(d)',
+    kind: 'key',
+    erratum: 3766,
+    reason: '17(d): the source labels the hydroxide concentration "[C₂)₄²⁻] = 0.051 M" (a misprint for [OH⁻], key 0.051 unchanged) and prints [Ca²⁺] 5.18 × 10⁻⁴, three figures from a two-figure K_sp; keyed 5.2 × 10⁻⁴ (decision 14 as amended) (errata 3766, the label, and 3767, the [Ca²⁺] figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14922048',
+    kind: 'key',
+    erratum: 3770,
+    reason: '25: the source keys 0.72 g from Appendix J\'s K_sp for CaSO₄·2H₂O, not the stem\'s 2.4 × 10⁻⁵, which the item keeps; the stem\'s constant gives 0.34 g (decision 15)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp15085264(a)',
+    kind: 'key',
+    erratum: 3772,
+    reason: '27(a): the source prints 1.3 × 10⁻⁵ M, the value for silver chloride; AgI\'s K_sp gives 1.2 × 10⁻⁸ M for both ions (decision 16)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp15085264(b)',
+    kind: 'key',
+    erratum: 3773,
+    reason: '27(b): the source prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp; keyed 2.9 × 10⁻² and 1.4 × 10⁻² (decision 16)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp15085264(c)',
+    kind: 'key',
+    erratum: 3774,
+    reason: '27(c): the source prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp; keyed 4 × 10⁻⁵ and 7 × 10⁻⁵ (decision 16)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp1351072(a)',
+    kind: 'key',
+    erratum: 3775,
+    reason: '29(a): the source prints 1.45 × 10⁻⁴, three figures from the two-figure [Cl⁻]; keyed 1.5 × 10⁻⁴ (decision 17)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp1809552',
+    kind: 'key',
+    erratum: 3777,
+    reason: '41: the source works from Appendix J\'s 1.4 × 10⁻⁷ for NiCO₃, not the stem\'s 1.36 × 10⁻⁷; the stem\'s constants give 2.28 L and 7.4 × 10⁻⁷ g (decision 19)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp2904912',
+    kind: 'key',
+    itemType: 'fillin',
+    erratum: 3782,
+    reason: '57: the source\'s 1.23 × 10⁻³ g takes the cube root of K_sp/6 for K_sp/4; the stem\'s K_sp and molar mass give 1.4 × 10⁻³ g (decision 23)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/02-lewis-acids-and-bases.md',
+    exercise: 'fs-idp26968080(a)',
+    kind: 'solution',
+    erratum: 3797,
+    reason: '78(a): the source\'s answer drawing for HCl + PH₃ draws its second row with a flaw the model answer names in one sentence after the image, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
+    exercise: 'fs-idp14499248(c)',
+    kind: 'key',
+    key: '0.02444',
+    erratum: 3765,
+    reason: '17(c): the source prints [Mg²⁺] = 0.0244 M, three figures where the data (2.250 L, 8.156 g) give four; the fill-in keys 0.02444 (figures)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3413,8 +3565,14 @@ export function answerEquations(answer) {
       // The Brønsted-Lowry roles printed under the species and read after
       // the equation — "… ⟶ Mg²⁺(aq) + 2Cl⁻(aq) + 2H₂O(l) BB BA CB CA"
       // (14.3's printed 8) — are no part of it.
+      // …nor is the constant's expression printed after the equation, and
+      // what follows it — "LaF 3 ( s ) ⇌ La^{3+} ( a q ) + 3F^{−} ( a q ) K sp
+      // = [ La^{3+} ] [ F^{−} ]^{3}" (15.1's printed 9), "… K sp = [ Mg^{2+} ]
+      // [ OH^{−} ]^{2} 1.23 × 10^{−3} g Mg(OH) _2" (its printed 57): the
+      // expression is read by `sourceMassActions`.
       const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')
-        .replace(/(?:\s+(?:BA|BB|CA|CB)){2,}\s*$/, '').trim();
+        .replace(/(?:\s+(?:BA|BB|CA|CB)){2,}\s*$/, '')
+        .replace(/([⇌⟶].*?)\s+[KQ]\s*_?\s*\{?\s*(?:sp|c|p|P|eq|a|b|w|f|d)?\s*\}?\s*=\s*\[.*$/, '$1').trim();
       const canon = printed ? chemCanon(printed, 'equation') : null;
       if (canon) { entries.push({ label: (after || before).toLowerCase(), canon, printed }); continue; }
       // Two equations to one part separated by a comma (14.1's 13(a): "NH₃ +
@@ -3536,8 +3694,20 @@ function measuredUnits(answer) {
  * of a chain given the chain's one number.
  */
 export function speciesValues(answer) {
+  // A check's arithmetic after the values — "… [Cl^{−} ] = 0.025 M . Check:
+  // ( 6.4 × 10^{−9} M )/( 0.025 M ) × 100% = 2.6 × 10^{−5} % …" (15.1's
+  // printed 15) — is no species' value.
+  answer = String(answer ?? '').replace(/\s*\.?\s*\bCheck:[\s\S]*$/, '');
   const direct = speciesRun(answer);
   if (direct.length) return direct;
+  // A judgment, then the species one after another with no separator — "The
+  // change in initial concentration of common ion may be neglected. [Ba^{2+}
+  // ] = 2.4 × 10^{–4} M [F^{–} ] = 0.313 M" (15.1's printed 17).
+  const judged = /^[^[]*?[.)]\s*(\[[^\]]+\]\s*=[\s\S]+)$/.exec(answer);
+  if (judged) {
+    const run = speciesRun(judged[1].replace(/(\d|\bM)\s+(?=\[)/g, '$1; '));
+    if (run.length) return run;
+  }
   // A worked answer that ends with the species one after another and no
   // separator between them — "… Thus, the concentrations of solute species
   // at equilibrium are: [H 3 O^{+} ] = [ClO^{–} ] = 1.6 × 10^{−5} M
@@ -3555,8 +3725,11 @@ function speciesRun(answer) {
   // _2 H) _2 ] 7.2 × 10^{−3} M , … = [H _3 O^{+} ] 2.8 × 10^{−3} M" (14.5's
   // printed 49) — is that species' value all the same.
   const entries = String(answer ?? '').split(/[,;]|\s+and\s+/).flatMap((piece) => {
-    const links = piece.replace(/\]\s+(?=[−–-]?\d)/g, '] = ').split('=');
+    let links = piece.replace(/\]\s+(?=[−–-]?\d)/g, '] = ').split('=');
     if (links.length < 2) return [];
+    // The value first: "6.4 × 10^{−9} M = [Ag^{+} ]", "7.8 × 10^{–3} M = [
+    // SO 4^{2−} ] = [Ca^{2+} ]" (15.1's printed 15 and 23).
+    if (!printedNumerals(links.at(-1))[0] && /^\s*\[[^\]]+\]\s*$/.test(links.at(-1)) && /^\s*[−–-]?\d[^[\]]*$/.test(links[0])) links = [...links.slice(1), links[0]];
     const numeral = printedNumerals(links.at(-1))[0];
     const labels = links.slice(0, -1).map((link) => /^\s*\[\s*(.+?)\s*\]\s*$/.exec(link)?.[1] ?? /^\s*P\s*_?\s*([A-Z][A-Za-z0-9 _()^{}+−–-]*?)\s*$/.exec(link)?.[1]);
     if (!numeral || !labels.every(Boolean)) return [];
@@ -3591,6 +3764,9 @@ export function ionsNamedInWords(closing) {
   const named = [];
   if (/\bhydronium ion\b/i.test(closing)) named.push('H3O+');
   if (/\bhydroxide ion\b/i.test(closing)) named.push('OH-');
+  // (15.1: "Find the concentration of iodate ions …", "the concentration of sulfate ion".)
+  if (/\biodate ions?\b/i.test(closing)) named.push('IO3-');
+  if (/\bsulfate ions?\b/i.test(closing)) named.push('SO42-');
   return named;
 }
 
@@ -3661,6 +3837,18 @@ function heldNumber(answer, question, key) {
   if (percentsBeside.length && molars.length && /^Enter\b/.test(closing)) {
     if (/\bpercent\b/i.test(closing)) return percentsBeside.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the percent', numerals: percentsBeside };
     if (/\bin mol\/L\b/.test(closing)) return molars.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the concentration (the value printed with M)', numerals: molars };
+  }
+  // A reaction quotient beside the solubility product it is compared with —
+  // "No precipitation of CaHPO _4 ; Q = 1 × 10^{–7} , which is less than K
+  // _sp (7 × 10^{–7} )" (15.1's Example 7 Check Your Learning; Example 8's
+  // "… K _sp = 1.05 × 10^{–2}"): a closing that asks Q is held to Q's
+  // number, one that asks the solubility product to K_sp's.
+  const QUANTITY_NUMERAL = '([−–-]?\\d[\\d.]*(?:\\s*×\\s*10\\s*\\^\\{[−–-]?\\d+\\})?)';
+  const quotients = [...String(answer).matchAll(new RegExp(`(?<![A-Za-z])\\*?Q\\*?\\s*=\\s*${QUANTITY_NUMERAL}`, 'g'))].map((match) => printedNumerals(match[1])[0]).filter(Boolean);
+  const products = [...String(answer).matchAll(new RegExp(`(?<![A-Za-z])\\*?K\\*?\\s*_?\\s*\\{?sp\\}?\\s*(?:=|\\()\\s*${QUANTITY_NUMERAL}`, 'g'))].map((match) => printedNumerals(match[1])[0]).filter(Boolean);
+  if (quotients.length && products.length) {
+    if (/\breaction quotient\b|(?<![A-Za-z])Q(?![A-Za-z])/.test(closing)) return quotients.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the reaction quotient Q', numerals: quotients };
+    if (/\bsolubility product\b|(?<![A-Za-z])K\s*_?\s*\{?sp\b/.test(closing)) return products.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the solubility product', numerals: products };
   }
   if (stated.length) {
     if (/\boxidation (?:states?|numbers?)\b/i.test(closing)) {
@@ -4574,13 +4762,20 @@ export function sourceRateLaws(answer) {
  */
 const EXPRESSION_LEFT = '(?:[KQ][A-Za-z]{0,3}|\\[[^\\][]*\\]|k-?\\d*)\\s*=';
 export function sourceMassActions(answer) {
-  const joined = String(answer ?? '').replace(/[−–]/g, '-')
+  // (A charge set as two superscripts, "SO 4^{2}^{−}", is one: 15.1's Example 1.)
+  const joined = String(answer ?? '').replace(/[−–]/g, '-').replace(/\^\{(\d+)\}\^\{([+-])\}/g, '^{$1$2}')
     .replace(/\[\s*([^\][]*?)\s*\]/g, (match, inner) => `[${inner.replace(/\s+/g, '')}]`)
     .replace(/\bk\s+(?:_\s*)?\{?\s*(-?\d+)\s*\}?(?![\d.])/g, 'k$1')
     .replace(/\b([KQ])\s+(?:_\s*)?\{?\s*(c|p|P|eq|sp|a|b|w|f)\s*\}?(?=\s*=)/g, '$1$2')
     .replace(/\bP\s+((?:[A-Z][a-z]?\s*\d*\s*)+?)(?=\s*(?:=|$|[;,)]))/g, (match, formula) => `P(${formula.replace(/\s+/g, '')})`);
   return joined.split(/;|,\s|\.\s|\n/).map((piece) => piece.trim().replace(/[.]$/, '')
     .replace(/\s*[<>≈≤≥]\s*\d.*$/, '')
+    // An expression printed after its dissolution equation, and a quantity
+    // printed after it ("Mg(OH) 2 ( s ) ⇌ Mg^{2+} + 2OH^{-} Ksp = [Mg^{2+}]
+    // [OH^{-}]^{2} 1.23 × 10^{-3} g Mg(OH) _2", 15.1's printed 57): the
+    // expression alone.
+    .replace(new RegExp(`^[^=]*[⇌⟶][^=]*?\\s(?=${EXPRESSION_LEFT})`), '')
+    .replace(/(\]\s*(?:\^\s*\{?\s*-?\d+\s*\}?)?)\s+-?\d[\d.]*(?:\s*[×x]\s*10\s*\^\s*\{?-?\d+\}?)?\s+[A-Za-z].*$/, '$1')
     .replace(new RegExp(`^(?:[A-Z]?[a-z]+,?\\s+)+(?=${EXPRESSION_LEFT})`), '')
     .replace(/^([KQ][A-Za-z]{0,3}\s*=[^=]+?)\s*=\s*-?[\d.]+(?:\s*[×x]\s*10\s*\^\s*\{?-?\d+\}?)?\s*[A-Za-z]*\s*$/, '$1')
     .trim())
@@ -4755,6 +4950,35 @@ function judgeQuantumSet(item, unit, key, exercise, differs) {
  *   any             'unkeyed-unit'   the unit has NO printed answer — the
  *                                    book does not render it
  */
+/** The verbs a yes-or-no judgment is read in where the answer states it with no yes or no (15.1's printed 17, 23, 31; 15.2's printed 84(c), "is consistent"): the stem each form shares. */
+export const JUDGED_VERBS = Object.freeze(['precipitat', 'neglect', 'meet', 'consistent']);
+
+/** A stem that asks a yes or no: "whether", a question opening with its verb, or one joined to another ("…, and is it consistent with …?", 15.2's printed 84(c)). */
+export const ASKS_YES_NO = /\bwhether\b|(?:^|[.?!]\s+)(?:Does|Do|Will|Is|Are|Can)\b|(?:,|\band)\s+(?:is|are|does|do|will|can)\s+(?:it|they|this|that|the)\b/;
+
+/**
+ * The yes or no an answer states in a judged verb (`JUDGED_VERBS`) that a
+ * question holds, with no "yes" or "no" of its own — `{ verb, verdict,
+ * clause }`: "no" where not/no/cannot/never stands before the verb in each
+ * clause of the answer that holds it, "yes" where none does. Null where the
+ * question holds no such verb, the answer opens with a yes or a no, or its
+ * clauses disagree ("If this value is larger than K _sp , precipitation will
+ * occur. … so no precipitation will occur.", 15.3).
+ */
+export function judgedVerdict(question, answer) {
+  const verb = JUDGED_VERBS.find((candidate) => new RegExp(`\\b${candidate}`, 'i').test(String(question ?? '')));
+  if (!verb || /^\s*(?:yes|no)\s*[.,;:!]/i.test(String(answer ?? ''))) return null;
+  const clauses = String(answer ?? '').split(/[;.](?:\s|$)|,\s+(?=[“"]?[A-Za-z])/).filter((clause) => new RegExp(`\\b${verb}`, 'i').test(clause));
+  const verdicts = [...new Set(clauses.map((clause) => (new RegExp(`\\b(?:not|no|cannot|never)\\b[^,;]*?\\b${verb}`, 'i').test(clause) ? 'no' : 'yes')))];
+  return verdicts.length === 1 ? { verb, verdict: verdicts[0], clause: clauses[0] } : null;
+}
+
+/** A mass a data-difference reading needs to enter the item (`judgeKeyedUnit`'s `massEnters`). */
+const MASS_ENTERS = /\d\s*(?:mg|kg|g)\b(?!\s*\/\s*(?:L|mL)\b)|\d\s*g\s*\/\s*100\s*mL|\bgrams?\b|\bmilligrams?\b|\bkilograms?\b|\bmolar mass\b|\bg\/mol\b|\bmass(?:es)?\b|\bppm\b|\bparts per million\b|\bpercent by mass\b|\bamu\b|\bdensity\b|\bg\/(?:cm|mL|L)\b/i;
+
+/** A reagent after the ions it separates ("… and … : Add SO 4^{2−} .", 15.1's printed 45): the added species. */
+export const REAGENT_ADDED = /:\s*Add\s+(.+?)(?:\s+until\b.*)?\s*\.?\s*$/;
+
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
@@ -4860,11 +5084,23 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       // Mg₆Si₄H₆O₁₆ (molecular formula)", 3.2) is read without its label too.
       // A condition the answer repeats after its equation ("… + MnO₂(s) (in
       // base)", 4.2) is the stem's, not a species: read without it.
+      // A reagent printed after the ions it separates — "Hg 2^{2+} and Cu^{2+}
+      // : Add SO 4^{2−} .", "Zn^{2+} and Sr^{2+} : Add OH^{–} until [OH^{–} ]
+      // = 0.050 M ." (15.1's printed 45) — is the key, and only it: the pair
+      // before the colon is the stem's own part.
+      const added = item.form === 'formula' ? REAGENT_ADDED.exec(unit.answer) : null;
+      if (added) {
+        return chemCanon(added[1], 'formula') === key ? { status: 'confirmed', exercise }
+          : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the reagent, which source ${unit.id} gives as ${JSON.stringify(added[1])} after the ions it separates` };
+      }
       const pieces = [unit.answer, ...unit.answer.split(/[,;]|\s(?:and|or)\s|\s*\.\s+(?=[A-Z])/)]
         .map((piece) => piece.trim().replace(/[.:]$/, ''))
         .flatMap((piece) => [piece, piece.replace(LABEL_AFTER, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')])
         .flatMap((piece) => (piece.includes(':') ? [piece, piece.slice(piece.lastIndexOf(':') + 1).trim()] : [piece]))
         .flatMap((piece) => [piece, piece.replace(/^(?:[A-Za-z][a-z]{2,}\s+)+(?:(?:is|are)\s+)?/, '')])
+        // …and one a sentence opens with ("AgBr precipitates first", 15.1's
+        // Example 11 Check Your Learning): read without the words after it.
+        .flatMap((piece) => [piece, piece.replace(/(?:\s+[a-z]{2,})+\s*$/, '')])
         // A formula printed after a number and its unit ("124 g/mol P _4",
         // 9.3's Check Your Learning: the molar mass and the formula it
         // gives) is read without them.
@@ -5018,6 +5254,17 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // (a molar mass, with a Source note) is still its part.
     const labels = choiceLabels(unit.choices, item.options);
     const keyed = labels ? labels[item.options.findIndex((option) => compact(option) === compact(item.answer))] : undefined;
+    // Two questions over the one set (`closedSet`'s `asked`, 15.1's printed
+    // 59: "Which … will precipitate first? Which will precipitate last?"):
+    // the closing names the one it asks, and is held to that one's part.
+    if (unit.asked) {
+      const closing = ` ${foldedPlain(askedClosing(item.question))} `;
+      const named = unit.asked.filter((entry) => closing.includes(` ${entry.word} `));
+      if (named.length !== 1) return { status: 'key-differs', exercise, detail: `source ${unit.id} asks two questions over its parts (${unit.asked.map((entry) => entry.word).join(', ')}); the item's closing must name the one it asks ("Which will precipitate ${unit.asked[0].word}?")` };
+      if (keyed === named[0].label) return { status: 'confirmed', exercise };
+      const right = unit.choices.find((choice) => choice.label === named[0].label);
+      return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, naming part (${named[0].label}) ${JSON.stringify(right.text)} ${named[0].word}; page keys ${JSON.stringify(item.answer)}${keyed ? `, part (${keyed})` : ''}` };
+    }
     if (keyed === unit.chosen) return { status: 'confirmed', exercise };
     const chosen = unit.choices.find((choice) => choice.label === unit.chosen);
     return {
@@ -5025,6 +5272,20 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       exercise,
       detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, naming part (${unit.chosen}) ${JSON.stringify(chosen.text)}; page keys ${JSON.stringify(item.answer)}${keyed ? `, part (${keyed})` : ''}`,
     };
+  }
+  // A reagent after the ions it separates ("Hg 2^{2+} and Cu^{2+} : Add SO
+  // 4^{2−} .", 15.1's printed 45), carried as a multiple choice over ions
+  // (the question is open — several ions separate a pair — so the field is a
+  // choice, ruled December 1, 2026): the keyed option is the reagent, read
+  // as a formula; the stem's own ions among the options are distractors.
+  const reagent = item.type === 'multiplechoice' ? REAGENT_ADDED.exec(unit.answer) : null;
+  if (reagent && chemCanon(reagent[1], 'formula')) {
+    const wanted = chemCanon(reagent[1], 'formula');
+    const named = item.options.filter((option) => chemCanon(option, 'formula') === wanted);
+    if (named.length === 1 && compact(named[0]) === compact(item.answer)) return { status: 'confirmed', exercise };
+    return { status: 'key-differs', exercise, detail: named.length === 1
+      ? `source ${unit.id} adds ${JSON.stringify(reagent[1])} to separate the ions; page keys ${JSON.stringify(item.answer)}`
+      : `source ${unit.id} adds ${JSON.stringify(reagent[1])}, which ${named.length ? 'more than one option' : 'no option'} of the multiple choice is` };
   }
   // One member of an unlettered list asked yes or no (6.5, isoelectronic
   // with Br⁺): yes when the answer lists the member, no when it does not.
@@ -5115,6 +5376,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
     const species = speciesClause(unit.answer, askedClosing(item.question));
     if (species) said = species;
+    // "no effect except to increase the amount of solid NiCO _3" (15.1's
+    // Example 12 Check Your Learning, part (c)): the solid's amount
+    // increases, and every concentration the part asks has no effect.
+    const except = /^\s*no (?:appreciable )?effect except to (increase|decrease) the (?:amount|mass) of (?:solid\s+)?(.+?)\s*\.?\s*$/i.exec(unit.answer);
+    if (except && !species) {
+      const solid = /\b(?:amount|mass) of (?:solid\s+)?(\S+?)[?.]?\s*$/i.exec(askedClosing(item.question));
+      said = solid ? (formulaChars(solid[1]) === formulaChars(except[2]) ? `${except[1]}s` : 'the amount of another solid') : 'no effect';
+    }
     // The direction of one part answered in a sentence of concentration
     // changes — "… The equilibrium will shift to the right, increasing …";
     // "Adding NaCl has no effect on the concentrations of the ions." (14.3's
@@ -5238,6 +5507,22 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return foldedPlain(item.answer) === wanted ? { status: 'confirmed', exercise }
           : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 120))}, which says the reaction is ${wanted === 'no' ? 'not ' : ''}${phrase}; page keys ${JSON.stringify(item.answer)}` };
       }
+    }
+    // A yes-or-no question the page asks of a judgment the answer states
+    // with no yes or no, in the question's own verb — "Does the following
+    // compound precipitate? CaCO₃: …" → "CaCO _3 does precipitate.", "The
+    // compound does not precipitate." (15.1's printed 31); "Is it
+    // appropriate to neglect the change …?" → "… may not be neglected (must
+    // solve quadratic equation) …" (its printed 17); "Does … meet these
+    // standards?" → "… “gyp” water does not meet the standards." (its
+    // printed 23): no where a "not" or "no" stands before the verb in the
+    // answer's clause that holds it, yes where none does. Every clause that
+    // holds the verb must agree.
+    const askedSentence = (String(item.question).match(/[^.?!]*\?/g) || []).pop() ?? '';
+    const judged = yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no') ? judgedVerdict(askedSentence, unit.answer) : null;
+    if (judged) {
+      return foldedPlain(item.answer) === judged.verdict ? { status: 'confirmed', exercise }
+        : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(judged.clause.trim().slice(0, 120))}, a ${judged.verdict} to the question the item asks in its verb "${judged.verb}"; page keys ${JSON.stringify(item.answer)}` };
     }
     // Two questions in one stem, each answered by a yes or a no that opens
     // its sentence — "In general, can we predict …? Can we predict … if the
@@ -5654,8 +5939,19 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // two from the source's print is a wrong key or a misrounding, never a
     // register row (14.2's 6.5155 against the source's 6.5156).
     const logarithmKey = /(?:^|\s)decimal-places:/.test(String(item.form || ''));
+    // …and an item no atomic mass enters is no row either: "A difference no
+    // atomic mass causes is a correction, never a row" (playbook "A row is not
+    // an attribution"; 15.1's printed 15(b) [Ca²⁺] in 0.00133 M KF, 27(b)'s
+    // concentrations from a K_sp). A mass enters where the stem or the item
+    // prints one (grams, a g/100 mL solubility, a molar mass, ppm by mass),
+    // asks one, or prints no number at all (a formula mass).
+    // (A stem with no number whose data are a constant fetched from an
+    // appendix other than the periodic table — 27(b)'s K_sp from Appendix J
+    // — is no formula mass.)
+    const fetchesConstant = /\/appendices\/[c-m]-/.test(String(item.question)) || /\bAppendix [C-M]\b/.test(String(unit.stem ?? ''));
+    const massEnters = MASS_ENTERS.test(`${item.question} ${unit.stem ?? ''}`) || (statesNoNumber(item.question) && !fetchesConstant);
     const dataDiffers = (numerals) => {
-      const near = elements && allowance && !logarithmKey ? dataDifference(key, numerals) : null;
+      const near = elements && allowance && !logarithmKey && massEnters ? dataDifference(key, numerals) : null;
       if (near && (table || statesNoNumber(item.question) || !declared || (near.numeral.sigMin <= Number(declared[1]) && Number(declared[1]) <= near.numeral.sigMax))) {
         return { status: 'data-differs', exercise, sourcePrint: near.numeral.printed, units: near.units };
       }
@@ -5840,6 +6136,29 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (missing.length) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) that the selfcheck's model answer does not show` };
     if (judged.status === 'diverges' && phraseCoverage(unit.answer, item.model) >= 0.95) {
       return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'source words carried whole beside the source\'s drawing' };
+    }
+  }
+  // An answer that is only equations (15.2's printed 78(b)–(d), beside a
+  // drawing; printed 84(a), a selfcheck by ruling): the model answer carries
+  // them set as `$\\ce{…}$` — every equation the source prints, read as an
+  // equation, and no other — then sentences the page adds: the one or two
+  // "Figures" has the author write about a drawing, the 9.2 drawing-flaw
+  // sentence, a disclosed sentence on other writings of a species. Those are
+  // added sentences, never a divergence, and a filed `solution` deviation is
+  // in use (`added`).
+  {
+    const sourceEquations = answerEquations(unit.answer);
+    const rest = sourceEquations.reduce((text, entry) => text.replace(entry.printed, ' '), String(unit.answer)).replace(/[\s.,;:]+/g, '');
+    if (judged.status === 'diverges' && item.type === 'selfcheck' && sourceEquations.length && !rest) {
+      const canons = sourceEquations.map((entry) => entry.canon);
+      const modelEquations = [...String(item.model ?? '').matchAll(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g)]
+        .map((match) => chemCanon(ceAsPrint(match[1]), 'equation')).filter(Boolean);
+      if (canons.every((canon) => modelEquations.includes(canon)) && modelEquations.every((canon) => canons.includes(canon))) {
+        const words = String(item.model ?? '').replace(/\{\{<\s*mediafigure\b[\s\S]*?\{\{<\s*\/mediafigure\s*>\}\}/g, ' ').replace(/\$[^$]*\$/g, ' ').replace(/\{\{<[^>]*>\}\}/g, ' ');
+        const sentences = words.split(/(?<=[.!?])\s+/).map((sentence) => sentence.replace(/\s+/g, ' ').trim()).filter((sentence) => /\p{L}{2,}/u.test(sentence));
+        return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'the source\'s equations carried whole',
+          ...(sentences.length ? (unit.answerMedia || []).length ? { added: true, describing: sentences } : { added: true, addedSentences: sentences } : {}) };
+      }
     }
   }
   // A simulation exercise answered part by part for ONE choice the learner

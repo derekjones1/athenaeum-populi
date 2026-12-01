@@ -1793,6 +1793,17 @@ export function lintHugo(src, filename = '', options = {}) {
         plain = plain.slice(0, at) + blank(span.raw) + plain.slice(at + span.raw.length);
       }
     }
+    // …and a power of ten in a text-in's question: the question is prose and
+    // refuses `$…$` (its own lint), so "7.1 × 10⁻¹²" is the only form a
+    // constant there can take (15.1's printed 57, December 1, 2026). Only the
+    // power of ten: every other superscript of the question is still read.
+    for (const sc of [...shortcodes(plain, 'textin')]) {
+      const span = shortcodeParamSpans(sc.open).question;
+      if (!span) continue;
+      const at = sc.openIndex + span.index;
+      const cleared = span.raw.replace(/10⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (power) => blank(power));
+      plain = plain.slice(0, at) + cleared + plain.slice(at + span.raw.length);
+    }
     return plain;
   };
   for (const m of withoutMediaText(withoutFigureSpecs(mediaSrc, blank)).matchAll(/(?<![A-Za-z\u2080-\u2089)\u00B2\u00B3\u2074-\u2079])⁻|⁻(?=[\u2070\u00B9\u00B2\u00B3\u2074-\u2079])/g)) {

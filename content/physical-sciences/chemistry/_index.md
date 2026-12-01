@@ -80,6 +80,8 @@ chemistry, and nuclear chemistry.
 - **Acid-Base Equilibria** — Brønsted-Lowry acids and bases, pH and pOH,
   the relative strengths of acids and bases, the hydrolysis of salts,
   polyprotic acids, buffers, and acid-base titrations.
+- **Equilibria of Other Reaction Classes** — precipitation and dissolution
+  and Lewis acids and bases; Coupled Equilibria is being written.
 
 ## Appendices
 
@@ -93,8 +95,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Equilibria of Other Reaction Classes** — precipitation and dissolution,
-  Lewis acids and bases, and coupled equilibria.
 - **Thermodynamics** — spontaneity, entropy, the second and third laws of
   thermodynamics, and free energy.
 - **Electrochemistry** — redox chemistry, galvanic cells, electrode and

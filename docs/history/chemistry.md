@@ -11805,3 +11805,288 @@ should name, for the authors: the scratch deviations register and its reader
 script; that a forms file's rubric clauses are runs of the model answer; and
 that an appendix parenthesis goes on every item that needs a constant, the
 amphiprotic comparisons included.
+
+## 14.3's approximation named, and chapter 15 begun: Sections 15.1–15.2, an open question keyed to one formula, and a source key the parent called a slip (December 1, 2026)
+
+"Let's apply your recommendation here and then author the next two sections
+of chemistry", one parent session from `docs/briefs/chemistry/run.md`.
+
+### Item 1 of chapter 14's list, ruled by Derek
+
+14.3 Example 7's Check Your Learning (keyed 7.56 × 10⁻⁴ mol/L and 2.33%, the
+approximation's values, eight units from the exact root's): both stems now
+carry "Assume that the change in concentration is small compared with
+0.0325 *M*." before the closing sentence, and the shared hint no longer says
+it. Keys and tokens unchanged. A fresh Fable solver given the two new stems
+alone answered 7.56 × 10⁻⁴ and 2.33 and wrote that the instruction is what
+fixes the keys; both records were re-filed under the new hashes.
+
+### Chapter 15, Sections 15.1 and 15.2
+
+Prep for the chapter was done once (media, PDF indexes 747–780 and answer-key
+pages 1172–1176, inventory, keys files, shapes, figure screen, automatic
+probe: 0 findings). This run authored 15.1 Precipitation and Dissolution
+(m68811) and 15.2 Lewis Acids and Bases (m68813) through the blind solve and
+close-out, with the landing. 15.3 Coupled Equilibria (m68814) is the next
+run; the landing and the cover say it is being written.
+
+15.1: 5 figures, 4 ICE tables transcribed from images, 4 key terms, 13
+examples whose Check Your Learning units are 34 body items, 30 keyed
+exercises as 104 Practice items (60 fill-ins, 26 choices, 10 text-ins, 8
+self-checks), 30 unkeyed omitted. 15.2: 15 figures, 9 key terms, one
+example and its Check Your Learning, 12 keyed exercises as 34 Practice items
+(9 fill-ins, 6 choices, 7 text-ins, 12 self-checks), 12 unkeyed omitted.
+173 items, 153 of them auto-graded.
+
+The source's chapter outline calls the third section "Multiple Equilibria"
+and the module is titled "Coupled Equilibria"; the landing uses the module's
+title and says so.
+
+### Rulings before the wave (run facts decisions 1–42)
+
+A values agent ran every key, example number, and constant; the parent ruled
+with "Numeric keys" and "Source defects" open.
+
+- **A stem constant that Appendix J or K lists differently stands, and the
+  key follows the stem**, with a note that links the appendix (15.1 printed
+  25, 41(b), 57; 15.2 printed 66, 70). Printed 25's source key was worked
+  from the appendix's value, not the stem's: keyed 0.34 g from the stem.
+- **Figures from a fetched constant**: 15.1 printed 15(c), 17(c), 17(d),
+  27(b), 27(c), 29(a), and 15.2's Check Your Learning (3 × 10⁻²² from a
+  one-figure K_f) are written to their data's count.
+- **Slips**: 27(a) prints silver chloride's value for silver iodide; 57
+  takes ∛(K_sp/6) for ∛(K_sp/4); 11(d), 15(c), and 41 reuse a rounded or a
+  wrong constant; 15(b) misrounds its own 2.26.
+- **A datum the book lacks**: Appendix J has no zinc hydroxide row, so
+  printed 15(d) and 45(d) carry the K_sp the source's key was worked from,
+  4.5 × 10⁻¹⁷, in parentheses.
+- **Approximation and exact root**: two units apart is `last-digit:2`
+  (15(b), 17(d)); four units apart (15.2 printed 64) takes the sentence
+  Derek ruled for 14.3.
+- **Worked examples**: 15.1 Example 10's pH is 10.5 for the source's 10.52
+  (its own parenthesis says one significant digit); 15.2 Example 1's [NH₃]
+  is 2.3 × 10⁻³ *M* for 2.2 and its complex 0.10 *M* for 0.099. The barium
+  sulfate box's "10.08 × 10⁻¹⁰" is Appendix J's 1.08 × 10⁻¹⁰.
+
+### What the gates, the grader, and the lints had to be taught
+
+The automatic probe printed 0 findings; the gate agent's hand probe found
+twelve readings to teach, with tests in
+`verify-source-keys.chapter-15.test.mjs`: the "complete the changes" rows
+(a plain arrow, an answer that reprints its part); an equation followed by
+its K_sp expression; "(a)1.77" labels; two questions over one set; species
+values after a judgment or before a "Check:" tail; a reagent after "Add";
+Q against K_sp; does and does-not-precipitate judgments; the effect on each
+quantity; a precipitate's formula; 15.2's drawings and the second equation
+of printed 82. Later rounds: a table printed as an image is not a drawing a
+self-check must show; a describing sentence under a source equation and its
+drawing; a reagent multiple choice, confirmed when the keyed option is the
+source's reagent; a self-check whose model answer is the source's equation;
+a filed `key` deviation over the data-difference reading where no mass
+causes the difference. The leak lint no longer counts a formula key as
+printed where the species stands inside a bracketed concentration. A
+`textin` question may print a power of ten in Unicode. `solve:emit` bound
+twenty 15.1 items to an unrelated table because a hint said "from the data
+given"; fixed in `exercise-context.mjs` with a test, and no finished page's
+binding moved.
+
+Lints written in the run (`tools/lint/chemistry-ch15.mjs`), each measured on
+the whole book and on with its hits fixed: `<sub>` in a `textin` question (2:
+11.4, 14.1); a self-check question with no closing punctuation (1: 9.6); an
+unbraced exponent in math (0); a key that goes through 14.00 declared
+`last-digit:0` (0, after it was narrowed to exempt a concentration read from
+its own logarithm). The three older items were carried to their new hashes by
+a script that asserts key, hint, accept, form, and model answer byte for byte.
+
+### What each reading found
+
+- **Checkers**: no wrong key on either page. 15.2: 7 defects — a third
+  flawed source drawing the page did not disclose (PH₃ bracketed with a +
+  charge among the reactants of printed 78(a)), nine self-check stems ending
+  on a formula with no period, rubric clauses that only repeated the stem.
+  15.1: 7 defects — two exponents unbraced, a shared hint false for one part
+  (zinc hydroxide is unlisted and not soluble), a missing appendix
+  parenthesis, footer gaps.
+- **Claim pass**: 7 findings. Corrected on the page: 15.1's "the ion forming
+  the least soluble compound will precipitate first", true only within one
+  formula type (from Appendix J at 0.10 *M* each, Ag₃PO₄ begins at 1.8 ×
+  10⁻¹⁵ *M* phosphate, before the less soluble Ca₃(PO₄)₂ at 3.6 × 10⁻¹⁵ *M*;
+  the parent re-ran it); "veridian"; 15.2's glossary "surrounding"; "potassium
+  cyanide ion". Kept with a Source note: MgCl₂(*s*) in printed 51's equation
+  (the source's own Section 17.7 prints it aqueous); "about 50% of urinary
+  calculi … consist of calcium phosphate" (Lieske and others, 2014, read by
+  the parent in the saved abstract). Kept with no note: calomel's patients
+  "rarely suffered any mercury poisoning" — the evidence opened is of a later
+  century — and the formula beside viridian.
+- **Consistency reading**: 15 findings. Ruled: a concentration worked through
+  14.00 is `last-digit:1` (the parent's decision 13 had said `0`); the number
+  before the judgment in every `judgment-with-number`; chapter 14's
+  rounded-intermediates sentence word for word; `Ksp` plain in a `textin`
+  stem; footer clauses for keys the page prints elsewhere; correction notes
+  that name their quantity.
+- **Fix check**: 4 changes and 7 judgment calls. It caught the parent's own
+  note on MgCl₂(*s*), which cited nothing and lacked the fixed closing.
+- **Blind solve** (a fresh Fable agent, 154 items): 132 agree, 2 disagree,
+  20 flagged. The two disagreements and four flags were one finding: printed
+  45 asks "What reagent might be used…", and a formula text-in keyed to the
+  source's ion marked sound answers wrong (Cl⁻ for Hg₂²⁺ and Cu²⁺; SO₄²⁻ for
+  Zn²⁺ and Sr²⁺). The six parts became multiple choices whose three
+  distractors precipitate neither ion; a second fresh solver chose the key in
+  each and found exactly one option that works. It also found that 45(d)
+  could not be answered from Appendix J alone, and the stem took the zinc
+  hydroxide datum. 15.2 printed 84(a) became a self-check: the solver wrote
+  the equation two sound ways and neither is the key's writing.
+
+### Rulings reversed in the run
+
+- **Printed 51, 3.99 kg.** The values agent could not reproduce it, and the
+  parent ruled it a slip and keyed 3.97. The blind solver named the route:
+  the stoichiometric 3.97444 kg plus the hydroxide that stays in solution at
+  the remaining 0.1% of the magnesium, 3.98952 kg. The source's key stands at
+  `last-digit:2`; the correction was withdrawn before any erratum was filed.
+- **Printed 17(c) [Mg²⁺]** was ruled three times: 0.02444 (the data's four
+  figures), then the source's 0.0244 when the checker showed the route that
+  keeps the dissolved magnesium gives 0.02447, then 0.02444 again, since the
+  part's own keyed judgment is that the change may be neglected and three
+  readers counted four figures.
+- **Printed 17(d) [OH⁻]**: 0.0501 was the parent's first key; pH 12.700
+  through 14.00 has two places, and the key is the source's 0.051 with
+  `last-digit:1` taking 0.050.
+- **Printed 19** refers to the unkeyed 18, not to 17 as the run facts said;
+  18 only refers on to 17, and the item names the one solution it concerns.
+- **Printed 45** was ruled a self-check, built as text-ins by the gate
+  agent's forms file, and is six choices.
+- **"potassium cyanide ion"** was ruled to stand, then corrected.
+
+### What the process got wrong
+
+- **A source key called a slip without its fuller route**, for the second
+  chapter running (14.6's 5.220). `run.md` now says a key called unreachable
+  is first tried with what stays in solution.
+- **An open question was given a one-formula key.** No gate reads whether a
+  question has one answer; the solver did. The forms file that proposed the
+  text-ins passed both gates.
+- **The parent ruled a figure count on one part without the part's judgment
+  beside it** (17(c)), and a `last-digit` against the playbook's own K_w
+  sentence (15(d)).
+- **The landing Clerk took the third section's title from the outline**, and
+  the pins Clerk inferred dispositions for the claim-pass row from the pages
+  (two wrong); the parent corrected both. A Clerk's row of verdicts is copied
+  from the rulings file, not inferred.
+- **The forms files carried `$\ce{…}$` and `<sub>` in `textin` stems** and
+  the source's print as tokens; three authors' worth of rework on one page.
+
+### The `\dfrac` watch list
+
+None reported on 15.1 or 15.2.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,466 → 34,515 (budget 34,567):
+
+- "State symbols": "an item's stem included (lint); a `textin` stem, which
+  renders no italics, writes them upright." → "an item's stem included
+  (lint), a `textin`'s too." (the question renders Markdown).
+- "A worked example never reuses a value it has rounded", the note: "before
+  it adds or divides them … the results are the same." → "before it uses
+  them again … the results are the same, except where a note below says
+  otherwise." (the sentence the pages carry).
+- "The stem is prose": added "a constant is plain (`Ksp`, `Kw`), and a power
+  of ten is Unicode (lint)."
+- "A stem datum that is physically off is not changed": added "A constant a
+  stem prints that Appendix J or K lists differently stands the same way; its
+  note links the appendix and cites nothing else (15.1's CaSO₄·2H₂O)."
+- "Enter the … in …": added "a unitless constant closes "Enter the value of
+  $K_\text{sp}$.""
+
+`docs/briefs/chemistry/run.md`, 7,243 → 7,258 (budget 7,400; the parent's
+reading is at its budget, 15,100): after "273.15 was not the cause)." added
+"A key called unreachable is first tried with what stays in solution (15.1:
+3.99 kg)."
+
+### What the run cost
+
+Sixteen agents: values, run-facts Clerk, landing Clerk, gate (resumed ten
+times), two authors (resumed seven and six times), two checkers, claim pass,
+consistency, fix check, three blind solvers (two items, 154 items, seven
+items), pins Clerk, errata Clerk. About 5 million subagent tokens by the
+harness's count: the gate agent 0.75, authors 0.86, checkers 0.49, readings
+and fix check 0.75, errata 0.40, values and facts 0.36, solvers 0.34, the
+Clerks 0.13.
+
+### Close-out
+
+Errata 3743–3805 (63 entries, 296 quoted fragments matched by script against
+the CNXML and the pages), with a "Reviewed and not errata" section of
+eighteen. Twenty-one `DISCLOSED_DEVIATIONS` lines; twenty-seven decisions
+entries; two register rows (15.1's NH₄MgAsO₄·6H₂O solubility product, 2.3 for
+2.2 × 10⁻⁹; 15.2's NaCN mass, 0.0282 for 0.0281 g). Seventy-four sound
+coincidences in `verify:replay` (five new: the given x of two change rows, and
+three common-ion concentrations the dissolution does not move). The landing
+lists the two sections on the site and names the third as being written; the
+cover moved the chapter to `## Chapters`; no earlier page named these sections
+in plain text. Pins: 855 mapped sections, Chemistry 77; `--min-confirmed`
+8,658 → 8,792; `--min-covered` 5,559 → 5,667; `--min-replayed` 10,075 →
+10,182; `--min-exercises` 19,686 → 19,859. `npm test` green after one failure
+fixed (the landing listed Coupled Equilibria among its sections; a landing
+lists only the sections on the site); `verify:replay`, `source:verify`, the
+build, `check:build`, and the browser suite (204 passed, 2 skipped) green;
+`check:external-links` reports no dead link on a chapter 15 page.
+`verify:typed` on chapter 15: 153 items typed, 0 not graded correct, and 0
+refused among the variant writings. `corpus:budget` inside every budget (the
+Chemistry parent at its budget, 0 words left). Twelve vendored ICE-table
+images of chapter 15 are no longer referenced by a page (the tables are
+Markdown); they were left in place.
+
+### For Derek
+
+1. **A stem constant that differs from the appendix** (five items). The stem
+   stands and the key follows it, with a note. Printed 25 is the one that
+   matters: the source's own key (0.72 g) was worked from Appendix J's 6.1 ×
+   10⁻⁵, not the stem's 2.4 × 10⁻⁵, and the page keys 0.34 g from the stem.
+   **Recommendation:** keep — it is the rule the playbook already had for a
+   stem datum. To take the other side: print Appendix J's constant in the
+   stem and key 0.74 g.
+2. **Printed 64 (15.2) carries the approximation sentence** you ruled for
+   14.3, applied here without asking because the cause is the same (8.2
+   against 7.8 × 10⁻⁵). **Recommendation:** keep, and treat the 14.3 ruling
+   as the rule for any approximation more than two units from the exact
+   root.
+3. **Printed 84(a) is a self-check** because an equation's `accept` may hold
+   no other formula, and the module writes the borate ion two ways.
+   **Recommendation:** let `accept` take a formula the module itself prints
+   for the same substance (a playbook sentence and a lint change), and
+   return the item to a graded field.
+4. **Printed 45 is six multiple choices with distractors that precipitate
+   neither ion.** They are easy to rule out. **Recommendation:** keep; a
+   distractor that precipitates both ions would separate them in principle,
+   and a one-formula field marked sound answers wrong.
+5. **A concentration given a number**: the playbook says a lint holds
+   `$[\ce{OH-}]$ = 0.0125 *M*` in stems and model answers; no such lint
+   exists, and chapters 14 and 15 write both forms. **Recommendation:** write
+   the prose form into the playbook for stems and model answers (the
+   source's own) and drop the claim of a lint, rather than sweep two
+   chapters.
+6. **7.4's hydroxylamine part** is exempt from the new yes/no requirement
+   because its answer is a drawing. **Recommendation:** leave it; add the
+   yes/no only if that page is re-reviewed.
+7. **The Chemistry parent's reading is at its budget** (15,100 of 15,100).
+   The next rule for `run.md` needs a consolidation or a raise.
+   **Recommendation:** consolidate `run.md` §1 step 6 in the 15.3 run before
+   adding to it.
+8. **Still open from the earlier lists**: chapter 14's items 2–8, and the
+   carry-overs it names. None gates the next run.
+
+### Next
+
+Section 15.3 Coupled Equilibria (m68814): 2 examples, 10 keyed exercises,
+3 figures. The prep outputs do not survive a session, so the cheap half is
+redone (PDF indexes 765–770, exercises 778–780, answer key 1175–1176). The
+run facts should carry, for the author: the forms of 15.1 for a K_sp item and
+of 15.2 for a formation constant; that a question with more than one sound
+answer is a choice, not a one-formula field; that a `textin` stem writes a
+constant plain and a power of ten in Unicode. That run removes the landing's
+"being written" paragraph and the cover's clause, checks m68814's inner
+"Multiple Equilibria" title against erratum 3743, and links 15.2's two hints
+that name Section 15.3. It closes Knowledge Check block 5 (chapters 12–15),
+so the block's check follows it.

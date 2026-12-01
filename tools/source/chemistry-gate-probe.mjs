@@ -24,7 +24,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ELEMENT_BY_NAME, answerEquations, answerOrders, judgeKeyedUnit, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
+import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquations, answerOrders, judgeKeyedUnit, judgedVerdict, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
@@ -65,10 +65,14 @@ export function itemsFor(unit, units, { abbreviations = [] } = {}) {
   const base = { question: askOf(unit, units), figure: figureOf(unit) };
   const chapterSix = chapterSixItems(unit, answer, base, abbreviations);
   if (chapterSix) return chapterSix;
+  const pieces = unit.choices ? null : pieceItems(unit, answer, base);
+  if (pieces) return pieces;
   const chapterThirteen = chapterThirteenItems(unit, answer, base);
   if (chapterThirteen) return chapterThirteen;
   if (unit.choices) {
     const options = unit.choices.map((choice) => choice.text);
+    // Two questions over the one set (15.1's printed 59): one choice each, closing with its word.
+    if (unit.asked) return unit.asked.map((entry) => ({ ...base, question: closed(base.question, `Which is ${entry.word}?`), type: 'multiplechoice', options, answer: options[unit.choices.findIndex((choice) => choice.label === entry.label)] }));
     return [{ ...base, type: 'multiplechoice', options, answer: options[unit.choices.findIndex((choice) => choice.label === unit.chosen)] }];
   }
   const labelled = labelledFormulas(answer, 'formula');
@@ -254,9 +258,14 @@ function chapterThirteenItems(unit, answer, base) {
   // [12]): one choice per species, the part narrowed to it.
   const species = unit.partText ? (speciesClauses(answer).length ? speciesClauses(answer) : listedSpeciesClauses(unit.partText, answer)) : [];
   if (species.length) {
+    const narrows = /\bconcentrations of (?:[^,?]+,\s*)+(?:and\s+)?[^,?]+?(?=\s+at\b)|\bconcentration of each reactant and product\b/;
     return species.map((clause) => ({
       ...base,
-      question: `${unit.lead} ${unit.partText.replace(/\bconcentrations of (?:[^,?]+,\s*)+(?:and\s+)?[^,?]+?(?=\s+at\b)|\bconcentration of each reactant and product\b/, `concentration of ${clause.printed}`)}`,
+      // A part that names no species (15.1's Example 12: the lead-in asks
+      // after the solid's amount and two concentrations, the part is what is
+      // added) closes with the quantity it asks.
+      question: narrows.test(unit.partText) ? `${unit.lead} ${unit.partText.replace(narrows, `concentration of ${clause.printed}`)}`
+        : `${closed(`${unit.lead} ${unit.partText}`, `What is the effect on the ${/^mass:/.test(clause.species) ? clause.printed.replace(/^mass of /, 'amount of solid ') : `concentration of ${clause.printed}`}?`)}`,
       type: 'multiplechoice', options: ['increases', 'decreases', 'no change'], answer: clause.said,
     }));
   }
@@ -291,6 +300,65 @@ function chapterThirteenItems(unit, answer, base) {
   if (constantValue) return [{ ...base, type: 'fillin', form: '', answer: constantValue[1].replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}') }];
   const named = /^(yes|no) — the source answers /.exec(answer);
   if (named) return [{ ...base, type: 'multiplechoice', options: ['yes', 'no'], answer: named[1] }];
+  return null;
+}
+
+/** A printed number as a fill-in's key. */
+const printedKey = (printed) => printed.replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{([−–-]?\d+)\}/, (match, power) => `\\times10^{${power.replace(/[−–]/g, '-')}}`).trim();
+
+/**
+ * Chapter 15's answers in pieces of different kinds (the coverage gate's
+ * `piecesLacking`), built as the page carries them, or null: a dissolution
+ * equation and its K_sp expression (and a quantity after them); a reagent
+ * after the ions it separates (and the concentration it is added to); a
+ * judgment the stem asks yes or no and the answer states in its verb, or
+ * opens with before its Q (with the Q, and a value per species); a
+ * precipitate named first beside a number.
+ */
+function pieceItems(unit, answer, base) {
+  const equations = answerEquations(answer);
+  const expressions = sourceMassActions(answer);
+  if (equations.length === 1 && expressions.length === 1) {
+    const quantity = /\]\s*(?:\^\{\d+\})?\s+([−–-]?\d[\d.]*(?:\s*×\s*10\s*\^\{[−–-]?\d+\})?)/.exec(answer);
+    return [
+      { ...base, question: closed(base.question, 'Enter the equation.'), type: 'textin', answer: equations[0].printed, form: 'equation' },
+      { ...base, question: closed(base.question, 'Enter the expression.'), type: 'textin', answer: expressions[0].printed, form: 'mass-action' },
+      ...(quantity ? [{ ...base, question: closed(base.question, 'Enter the mass in grams.'), type: 'fillin', form: '', answer: printedKey(quantity[1]) }] : []),
+    ];
+  }
+  const reagent = REAGENT_ADDED.exec(answer);
+  if (reagent && chemCanon(reagent[1], 'formula')) {
+    const until = /\buntil\b[^=]*=\s*([−–-]?\d[\d.]*)/.exec(answer);
+    return [
+      { ...base, question: closed(base.question, 'Enter the formula of the ion to add.'), type: 'textin', answer: reagent[1], form: 'formula' },
+      ...(until ? [{ ...base, question: closed(base.question, 'Enter the concentration to reach, in mol/L.'), type: 'fillin', form: '', answer: until[1] }] : []),
+    ];
+  }
+  const stem = unit.partText ? `${unit.lead ?? ''} ${unit.partText}` : unit.stem;
+  const asksYesNo = ASKS_YES_NO.test(stem);
+  const judged = asksYesNo ? judgedVerdict(stem, answer) : null;
+  const quotient = /(?<![A-Za-z])\*?Q\*?\s*=\s*([−–-]?\d[\d.]*(?:\s*×\s*10\s*\^\{[−–-]?\d+\})?)/.exec(answer);
+  const verb = JUDGED_VERBS.find((candidate) => new RegExp(`\\b${candidate}`, 'i').test(stem));
+  const opening = /^\s*(yes|no)\b/i.exec(answer);
+  if (asksYesNo && verb && (judged || (quotient && opening))) {
+    const species = speciesValues(answer);
+    // A hybridization asked beside the judgment (15.2's printed 84(c)): its plain text-in first.
+    const label = /\bhybridi[sz]ation\b/i.test(stem) ? /\bsp\s*(?:\^\{(\d)\}|([²³]))?/.exec(answer) : null;
+    return [
+      ...(label ? [{ ...base, question: closed(base.question, 'Enter the hybridization. Type any superscript as an ordinary number.'), type: 'textin', form: '', answer: `sp${({ 2: '²', 3: '³' })[label[1]] ?? label[2] ?? ''}` }] : []),
+      ...(quotient ? [{ ...base, question: closed(base.question, 'Enter the reaction quotient Q.'), type: 'fillin', form: '', answer: printedKey(quotient[1]) }] : []),
+      { ...base, question: closed(base.question, `Yes or no: does it ${verb}?`), type: 'multiplechoice', options: ['yes', 'no'], answer: judged ? judged.verdict : opening[1].toLowerCase() },
+      ...(species.length >= 2 ? species.map((entry) => ({ ...base, question: closed(base.question, `Enter the equilibrium value of ${entry.formula}.`), type: 'fillin', form: '', answer: printedKey(entry.numeral.printed) })) : []),
+    ];
+  }
+  const first = /(\S+)\s+precipitates first\b/.exec(answer);
+  const value = first ? /=\s*([−–-]?\d[\d.]*(?:\s*×\s*10\s*\^\{[−–-]?\d+\})?)/.exec(answer) : null;
+  if (first && value) {
+    return [
+      { ...base, question: closed(base.question, 'Enter the concentration in mol/L.'), type: 'fillin', form: '', answer: printedKey(value[1]) },
+      { ...base, question: closed(base.question, 'Enter the formula of the precipitate.'), type: 'textin', answer: first[1], form: 'formula' },
+    ];
+  }
   return null;
 }
 
@@ -512,8 +580,7 @@ export function probeModule(xml) {
   const page = keyed.filter((unit) => !(unit.label && unit.answered === false)).map((unit) => {
     const figure = figureOf(unit);
     if (unit.choices) {
-      const [item] = itemsFor(unit, units);
-      return `{{< multiplechoice question="${quoted(item.question)}" answer="${quoted(item.answer)}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`;
+      return itemsFor(unit, units).map((item) => `{{< multiplechoice question="${quoted(item.question)}" answer="${quoted(item.answer)}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`).join('\n');
     }
     if (twoUnitAnswer(unit.answer, unit.stem).length || labelledQuantities(unit.answer).length) {
       return itemsFor(unit, units).map((item) => `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`).join('\n');
@@ -522,14 +589,17 @@ export function probeModule(xml) {
     // stress or per species, a change per blank of an ICE row, a value per
     // species (13.3, 13.4): the coverage gate requires each item, so the
     // page carries them all.
-    const perClause = (unit.partText && (stressClauses(unit.answer).length || speciesClauses(unit.answer).length || listedSpeciesClauses(unit.partText, unit.answer).length))
+    const perClause = (!unit.choices && pieceItems(unit, unit.answer.replace(/\s+/g, ' ').trim().replace(/[.;]$/, ''), { question: '', figure: '' }))
+      || (unit.partText && (stressClauses(unit.answer).length || speciesClauses(unit.answer).length || listedSpeciesClauses(unit.partText, unit.answer).length))
       || iceRow(unit.partText ?? unit.stem, unit.answer) || speciesValues(unit.answer).length >= 2;
-    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem) || quotientAndDirection(unit.answer) || perClause) {
-      return itemsFor(unit, units).map((item) => (item.type === 'textin'
+    // A drawing the answer is or holds: a self-check that shows it, after the unit's other items (the coverage gate's `piecesLacking`).
+    const drawn = (unit.answerMedia ?? []).map((media) => `${figure ? `{{< mediafigure src="chemistry/${figure}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n\n` : ''}{{< selfcheck question="${quoted(askOf(unit, units))}" hint="h" >}}\n{{< mediafigure src="chemistry/${media}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n{{< /selfcheck >}}\n`).join('\n');
+    if (new Set(sourceRateLaws(unit.answer).map((law) => law.canon)).size >= 2 || questionReplies(unit.answer, unit.partText ?? unit.stem) || quotientAndDirection(unit.answer) || perClause || drawn) {
+      return [drawn, ...(drawn && !perClause && !(unit.answer || '').trim() ? [] : itemsFor(unit, units).map((item) => (item.type === 'textin'
         ? `{{< textin question="${quoted(item.question)}" answer="${quoted(item.answer)}" answerForm="${item.form}" hint="h" >}}\n`
         : item.type === 'fillin' ? `{{< fillin question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n`
           : item.type === 'selfcheck' ? `{{< selfcheck question="${quoted(item.question)}" hint="h" >}}\nModel answer.\n{{< /selfcheck >}}\n`
-            : `{{< multiplechoice question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`)).join('\n');
+            : `{{< multiplechoice question="${quoted(item.question)}" answer="${item.answer}" hint="h" >}}\n${item.options.join('\n')}\n{{< /multiplechoice >}}\n`)))].filter(Boolean).join('\n');
     }
     return `${figure ? `{{< mediafigure src="chemistry/${figure}" kind="diagram" alt="A structure." >}}\n{{< /mediafigure >}}\n\n` : ''}`
       + `{{< selfcheck question="${quoted(askOf(unit, units))}" hint="h" >}}\nModel answer.\n{{< /selfcheck >}}\n`;

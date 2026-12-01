@@ -941,7 +941,7 @@ determine the molar mass from the number of moles and the mass of solute
 >}}
 
 {{< textin
-  question="A sample of sulfur weighing 0.210 g was dissolved in 17.8 g of carbon disulfide, CS₂ (*K*<sub>b</sub> = 2.34 °C/*m*). If the boiling point elevation was 0.107 °C, what is the formula of a sulfur molecule in carbon disulfide (assuming ideal solution behavior)?"
+  question="A sample of sulfur weighing 0.210 g was dissolved in 17.8 g of carbon disulfide, CS₂ (Kb = 2.34 °C/*m*). If the boiling point elevation was 0.107 °C, what is the formula of a sulfur molecule in carbon disulfide (assuming ideal solution behavior)?"
   answer="S₈"
   answerForm="formula"
   hint="Find the molar mass of the dissolved sulfur from the boiling point elevation equation, then compare it with the atomic mass of sulfur from the periodic table."

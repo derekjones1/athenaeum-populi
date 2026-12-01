@@ -985,3 +985,22 @@ test('an equation field\'s accept member is searched for as an equation, either 
   assert.deepEqual(selfcheckForwardLeak(sc, field), { field: 'model answer', member: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', norm: 'its reverse' });
   assert.equal(selfcheckForwardLeak({ ...sc, inner: 'Sample answer: water takes no part.' }, field), null);
 });
+
+test('a formula text-in\'s key printed only as a concentration label in a reveal is no leak (15.1, printed 15(d) above 45(d))', () => {
+  const sc = { kind: 'selfcheck', inner: '[OH⁻] = $2.8 \\times 10^{-3}$ *M*; $5.7 \\times 10^{-12}$ *M* = [Zn²⁺].\n===CHECKS===\n[OH⁻] = 2.8 × 10⁻³ M' };
+  const reagent = { kind: 'textin', params: { answer: 'OH⁻', answerForm: 'formula' } };
+  assert.equal(selfcheckForwardLeak(sc, reagent), null);
+  // …printed as a species outside the brackets, it still leaks.
+  const named = { kind: 'selfcheck', inner: 'Add OH⁻ until [OH⁻] = 0.050 *M*.\n===CHECKS===\nadd OH⁻' };
+  assert.equal(selfcheckForwardLeak(named, reagent)?.member, 'OH⁻');
+  // A key that is no formula keeps its bracketed reading.
+  assert.ok(selfcheckForwardLeak(sc, { kind: 'textin', params: { answer: 'OH⁻' } }));
+});
+
+test('a multiple choice keyed with an ion, printed only as a concentration label in a reveal, is no leak (15.1, printed 45(d) as a choice)', () => {
+  const sc = { kind: 'selfcheck', closed: true, params: {}, inner: '[OH⁻] = $2.8 \\times 10^{-3}$ *M*; $5.7 \\times 10^{-12}$ *M* = [Zn²⁺].\n===CHECKS===\n[OH⁻] = 2.8 × 10⁻³ M' };
+  const choice = { kind: 'multiplechoice', closed: true, params: { question: 'Zn²⁺ and Sr²⁺. Which ion, added, separates them?', answer: 'OH⁻' }, inner: '\nOH⁻\nS²⁻\nSO₄²⁻\nCl⁻\n' };
+  assert.equal(selfcheckForwardLeak(sc, choice), null);
+  const named = { kind: 'selfcheck', closed: true, params: {}, inner: 'Add OH⁻ to precipitate the zinc.\n===CHECKS===\nadd OH⁻' };
+  assert.equal(selfcheckForwardLeak(named, choice)?.member, 'OH⁻', 'printed outside brackets it still leaks');
+});

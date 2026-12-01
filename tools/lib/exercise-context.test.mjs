@@ -204,3 +204,10 @@ test('"the following data:" introduces data the stem itself prints, and is not p
   // No colon: the drawing is on the page (Chemistry 2.1).
   assert.ok(referencesContext({ kind: 'fillin', params: { question: 'In the following drawing, the green spheres represent atoms of a certain element.' } }));
 });
+
+test('"from the data given" is the stem\'s own data, no picture (Chemistry 15.1, December 1, 2026)', () => {
+  const hint = 'Find the concentration of the common ion from the data given (a mass with a molar mass computed from the formula), set up an ICE table, and solve.';
+  assert.equal(referencesContext({ kind: 'fillin', params: { question: 'AgCl(s) in 0.025 M NaCl. Enter the concentration.', hint } }), null);
+  assert.ok(referencesContext({ kind: 'fillin', params: { question: 'Using the data above, find the order.' } }), 'the data above still binds');
+  assert.ok(referencesContext({ kind: 'fillin', params: { question: 'Determine the order from the data in the table above.' } }), 'a table named beside it still binds');
+});
