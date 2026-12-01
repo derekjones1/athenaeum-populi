@@ -490,9 +490,12 @@ finished page; an author still lists only the first two kinds.
   the table above, …"). A figure the source places
   AFTER its item is named by what it shows, then "below": "the figure of the
   photons a hydrogen atom absorbs and emits, below" (6.2); the ledger binds
-  that form to the next figure after the item. **Where a paragraph names
-  two figures, each gets a describing phrase and "above" or "below"**,
-  never a bare "the figure below" twice.
+  that form to the next figure after the item. A figure above, named by
+  what it shows ("the figure of the pH and pOH scales above"), is named in
+  words its description says — alt, caption, or file name — that single it
+  out (a lint: 9.5's graph says Xe to He, never "noble gases"). **Where a
+  paragraph names two figures, each gets a describing phrase and "above"
+  or "below"**, never a bare "the figure below" twice.
 - **A lettered part that is only an image** ("(a) [structure] (b)
   [structure]", 2.4) has no words of its own: its `mediafigure` goes
   directly above its item or items, and each stem is the lead-in restated
@@ -3134,9 +3137,7 @@ was decided:
   figure count).
 - Not yet built: a `verify-section` mode that runs both source gates and
   the leak reading on one page; the fact half of the run facts and the PDF
-  index range scripted; a fill-in judge for `ledger:provenance` (until
-  then a Chemistry fill-in's note is carried by hand — the tool labels it
-  "author-built").
+  index range scripted.
 - No gate reads a self-check's model answer against a later fill-in's key
   on the same page (9.2's syringe readings).
 - No lint reads a quantity symbol set in Markdown italics (`*h*`, `*P*`)

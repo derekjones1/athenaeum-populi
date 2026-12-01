@@ -15,7 +15,14 @@
  * its `KC` tie — never touching the verdict or `solved` — and
  * writes a merge-ready result file:
  *
- *   section page   a source match from `verify-source-keys` (the exercise
+ *   section page   in a keyed-only book (Chemistry), the unit the keys gate
+ *                  reads the item against — the exercise part or the Check
+ *                  Your Learning it transcribes (`judgeKeyedUnit`), whatever
+ *                  the item's kind: a fill-in and a formula or equation
+ *                  text-in share no sentence with the module, and the
+ *                  sentence matcher gave 14.1's equation fields a Summary
+ *                  sentence (December 1, 2026); otherwise
+ *                  a source match from `verify-source-keys` (the exercise
  *                  id, the glossary or bolded term, the summary or body
  *                  sentence that prints a textin key, the table a sortbins
  *                  matches); otherwise, for an author-built item, the module
@@ -46,8 +53,11 @@ import {
 import { SOLVE_NOTE, extractExercises, isPlaceholderNote, readLedger } from './answer-ledger.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import {
-  readModule, pageItems, judgeMultipleChoice, judgeTextin, judgeSortbins, judgeSelfcheck,
+  ELEMENT_DATA_BOOKS, readModule, pageItems, judgeMultipleChoice, judgeTextin, judgeSortbins, judgeSelfcheck,
+  judgeKeyedUnit, judgeKeyedSortbins,
 } from './verify-source-keys.mjs';
+import { KEYED_ONLY_BOOKS, keyedUnits, moduleAliases, printedAbbreviations } from '../lib/keyed-units.mjs';
+import { loadElements } from '../lib/elements.mjs';
 
 /** A best-sentence match whose word overlap is below this is reported for a
  * reader rather than trusted. */
@@ -170,11 +180,32 @@ function judgedItem(exercise, items) {
 }
 
 /**
- * The provenance of one item on a mapped section page.
+ * A keyed unit's id as a note names it: `fs-idm113554592(a)` is "source
+ * exercise fs-idm113554592 part (a)", `fs-idp171180224#check(b)` "Check Your
+ * Learning of example fs-idp171180224 part (b)", `fs-idm235878704#check2`
+ * "Check Your Learning of example fs-idm235878704 (#check2)".
+ */
+export function unitName(id) {
+  const [, base, check, part] = /^(.*?)(#check\d*)?(\([^()]*\))?$/.exec(String(id));
+  // An example's second Check Your Learning is `#check2`: named, since the
+  // example's id alone is the first.
+  const which = check && check !== '#check' ? ` (${check})` : '';
+  return `${check ? 'Check Your Learning of example' : 'source exercise'} ${base}${which}${part ? ` part ${part}` : ''}`;
+}
+
+/**
+ * The provenance of one item on a mapped section page. `keyed`, for a
+ * keyed-only book, is `{ units, aliases, abbreviations, elements }` as the
+ * keys gate builds them (`judgeSectionPage`).
  * @returns {{ note: string, low: boolean }}
  */
-export function sectionProvenance(exercise, { source, outline, items, appendix = null }) {
+export function sectionProvenance(exercise, { source, outline, items, appendix = null, keyed = null }) {
   const item = judgedItem(exercise, items);
+  // The unit the keys gate holds the item to, before any sentence is read.
+  const unit = !keyed || !item ? null
+    : item.type === 'sortbins' ? judgeKeyedSortbins(item, keyed.units, { aliases: keyed.aliases })
+      : judgeKeyedUnit(item, keyed.units, keyed);
+  if (unit?.exercise) return { note: `${unitName(unit.exercise.id)} (${unit.status})`, low: false };
   const verdict = item
     ? { multiplechoice: judgeMultipleChoice, textin: judgeTextin, sortbins: judgeSortbins, selfcheck: judgeSelfcheck }[item.type]?.(item, source)
     : null;
@@ -205,8 +236,8 @@ export function sectionProvenance(exercise, { source, outline, items, appendix =
   const printsKey = (candidate) => ` ${normalizeText(candidate.text)} `.includes(key);
   const printed = ['summary', 'body', 'term'].includes(status);
   const overall = bestSentence(exercise, outline);
-  const keyed = printed ? bestSentence(exercise, outline, printsKey) : null;
-  const sentence = keyed && (!overall || overall.score <= keyed.score + 0.1) ? keyed : overall;
+  const printing = printed ? bestSentence(exercise, outline, printsKey) : null;
+  const sentence = printing && (!overall || overall.score <= printing.score + 0.1) ? printing : overall;
   if (!sentence) return { note: 'author-built; no module sentence found', low: true };
   const low = sentence.score < LOW_CONFIDENCE;
   const where = `§ ${sentence.section}: "${clip(sentence.text)}"`;
@@ -248,11 +279,19 @@ export function planProvenance({ repositoryRoot, root, entries, date }) {
   const sectionByPath = new Map(map.sections.map((section) => [section.localPath, section]));
   const sectionByNumber = new Map(map.sections.map((section) => [`${section.book} ${section.sourceSection}`, section]));
   const modules = new Map();
+  let elements = null;
   const moduleFor = (section) => {
     if (modules.has(section.moduleId)) return modules.get(section.moduleId);
     const file = path.join(bundleSourceDirectory(repositoryRoot, lock, section.bundle), 'modules', section.moduleId, 'index.cnxml');
     const loaded = existsSync(file)
-      ? (() => { const xml = readFileSync(file, 'utf8'); return { source: readModule(xml), outline: moduleOutline(xml) }; })()
+      ? (() => {
+        const xml = readFileSync(file, 'utf8');
+        const keyed = !KEYED_ONLY_BOOKS.includes(section.book) ? null : {
+          units: keyedUnits(xml), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
+          elements: ELEMENT_DATA_BOOKS.includes(section.book) ? (elements ??= loadElements(repositoryRoot)) : null,
+        };
+        return { source: readModule(xml), outline: moduleOutline(xml), keyed };
+      })()
       : null;
     modules.set(section.moduleId, loaded);
     return loaded;

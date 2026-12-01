@@ -19,6 +19,26 @@ test('a named picture its name cannot single out is not a missing figure', () =>
   assert.deepEqual(dangling(`Body.\n\n${zGraph}\n\n${item}\n`), [], 'one graph says it: bound to it');
 });
 
+// …and in Chemistry, the book being written, a name that singles out no
+// picture is its own error (December 1, 2026): the item is bound to none.
+const unbound = (text, page = PAGE) => lintHugo(text, page).errors.filter((error) => error.includes('single out no one picture'));
+test('in Chemistry a named picture its name cannot single out is an error; one it singles out is not', () => {
+  const two = unbound(`Body.\n\n${zGraph}\n\nMore.\n\n${sixGraphs}\n\n${item}\n`);
+  assert.equal(two.length, 1, two.join('\n'));
+  assert.match(two[0], /"the graph of \$Z\$ against pressure above" names a picture by what it shows/);
+  assert.deepEqual(unbound(`Body.\n\n${zGraph}\n\n${item}\n`), [], 'one graph says it: bound to it');
+  // The name in words only the one description says.
+  const named = item.replace('against pressure above', 'against pressure in atmospheres above');
+  assert.deepEqual(unbound(`Body.\n\n${zGraph}\n\nMore.\n\n${sixGraphs}\n\n${named}\n`), []);
+  // A hyphenated word is its parts: "five-curve" is "five" and "curve".
+  const hyphen = item.replace('the graph of $Z$ against pressure above', 'the graph of the five-curve axes above');
+  assert.deepEqual(unbound(`Body.\n\n${zGraph}\n\nMore.\n\n${sixGraphs}\n\n${hyphen}\n`), []);
+  // A finished book keeps such a name: the check is on for Chemistry.
+  assert.deepEqual(unbound(`Body.\n\n${zGraph}\n\nMore.\n\n${sixGraphs}\n\n${item}\n`, 'content/life-health-sciences/anatomy-physiology/05-the-integumentary-system/01-layers-of-the-skin.md'), []);
+  // No picture at all above it is the missing-figure error, once.
+  assert.deepEqual(unbound(`Body.\n\n${item}\n`), []);
+});
+
 test('a named picture with no picture above it is still a missing figure', () => {
   const none = dangling(`Body.\n\n${item}\n`);
   assert.equal(none.length, 1, none.join('\n'));

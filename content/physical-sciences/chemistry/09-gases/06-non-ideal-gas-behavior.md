@@ -220,7 +220,7 @@ in some cases, we see that at a high pressure and low temperature, the ideal gas
 
 *Source note:* this model answer adds one word to the source’s, whose temperature condition for the breakdown of the ideal gas approximation does not agree with what this section says of it.
 
-{{< selfcheck question="Answer the following question: What is the effect of the volume of gas molecules on $Z$? Under what conditions is this effect small? When is it large? Explain using an appropriate diagram." hint="Read the graph of $Z$ against pressure above, at low and at high pressures." >}}
+{{< selfcheck question="Answer the following question: What is the effect of the volume of gas molecules on $Z$? Under what conditions is this effect small? When is it large? Explain using an appropriate diagram." hint="Read the graph of $Z$ against pressure for five gases above, at low and at high pressures." >}}
 The volume of the gas molecules raises $Z$. At low pressures this effect is small, and the correction for intermolecular attractions is more significant. At higher pressures, the molecules themselves take up an appreciable fraction of the total volume, so $Z$ increases and the gas becomes less compressible (see the graph of $Z$ against pressure above).
 ===CHECKS===
 the volume of the gas molecules raises Z
@@ -232,7 +232,7 @@ Z increases and the gas becomes less compressible
 
 *Source note:* this model answer is not the source’s, whose account of the effect of molecular volume does not agree with what this section says of it.
 
-{{< selfcheck question="Answer the following question: What is the effect of intermolecular attractions on the value of $Z$? Under what conditions is this effect small? When is it large? Explain using an appropriate diagram." hint="Read the graph of $Z$ against pressure above where its curves dip below 1." >}}
+{{< selfcheck question="Answer the following question: What is the effect of intermolecular attractions on the value of $Z$? Under what conditions is this effect small? When is it large? Explain using an appropriate diagram." hint="Read the graph of $Z$ against pressure for five gases above where its curves dip below 1." >}}
 Intermolecular attractions lower $Z$: they pull the molecules a little closer together, which makes the gas more compressible than an ideal gas. Once again, at low pressures, the effect of intermolecular attractions on $Z$ would be more important than the correction factor for the volume of the gas molecules themselves, though perhaps still small. At higher pressures and low temperatures, the effect of intermolecular attractions would be larger. See the graph of $Z$ against pressure above.
 ===CHECKS===
 intermolecular attractions lower Z

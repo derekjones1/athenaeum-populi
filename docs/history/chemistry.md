@@ -11359,3 +11359,131 @@ Chapter 14, Sections 14.3–14.7: nothing gates it. The run facts should
 name, for the author: the `accept` rule for an ionization the source
 prints under either arrow; “K_w is the exception”; and that a hint naming
 a picture uses the words of that picture's description.
+
+## Four items from the gate pass's "For Derek": two acceptances, the named pictures, and `ledger:provenance` (December 1, 2026)
+
+Derek, on items 2, 3, 5, and 6 of the list above: “Let's apply your
+recommendations.” One main session; one agent (the blind solver).
+
+### Confirmed and accepted (items 2 and 3)
+
+- **Both budget raises stand confirmed**: the playbook's 301 words for the
+  equation reading, and the `decimal-places:<n>` token's 186 (item 1 of the
+  chapter 14 list), the token a member of “Measured quantities”. Both were
+  already in `data/corpus-budget.json`; no number moved.
+- **The three reworded feedback sentences are accepted** for every equation
+  field, chapters 4, 5, and 11 included. Nothing to change.
+
+### The named pictures (item 5)
+
+The recommendation was to reword six hints. Read item by item, the cause
+was two things, and only one of them was the pages' words:
+
+- **A hyphenated word was read as one word.** “The second-period diagrams”
+  and “the polystyrene-cup calorimeter” were in no description, whose
+  caption and alt say “in the second period” and “two polystyrene cups”.
+  `nameWords` now reads a hyphenated word as its parts. Measured on every
+  item of every book before and after: six bindings move — 8.4's three
+  (the two of the list and a third the list missed, the N₂²⁺ self-check)
+  to the eight-column diagram, 5.2's three (not on the list: the same
+  defect in a stem) to the cup calorimeter — and nothing else. No page
+  edited for these six.
+- **Two names used words the picture does not say.** 9.6's two hints say
+  “the graph of $Z$ against pressure for five gases above” (the exercise's
+  six small graphs also say “against” and “pressure”; only the Z graph
+  says “five gases”). 9.5's name stood in the stem, so the stem changed:
+  “the graph of the five speed curves labeled Xe, Kr, Ar, Ne, and He
+  above”, was “the figure of the speed distributions of the noble gases
+  above”; its hint names both graphs the same way.
+
+Ten items bound that were bound to nothing; each target read against its
+page. Chemistry now holds no named picture its name does not single out,
+so the check is on for the book: a lint error (`namedPictureUnbound`),
+with the rule in the playbook's “An item bound to a figure or table”. The
+finished books hold four such names (Intermediate Algebra 3.5 ×2,
+Precalculus 1.7, Anatomy and Physiology 5.1) and are not linted. Two tests pinned the old
+behaviour on purpose (“5.2's finished items keep the binding they have —
+nothing”); both now pin the binding.
+
+Ledger: 8 records carried by `ledger-carry rebind` (pages unchanged, or a
+hint-only edit); 9.5's multiple choice solved blind by a fresh solver
+(agrees, H₂O; found the picture from the stem's name alone, no second
+answer); 9.5's self-check re-read by the parent, its note carried.
+
+### `ledger:provenance` (item 6)
+
+The tool never asked the keys gate which unit a Chemistry item transcribes:
+it judged four kinds by the life-sciences judges and sent everything else —
+every fill-in, every formula and equation field — to the sentence matcher.
+For a keyed-only book it now calls `judgeKeyedUnit` first, as
+`judgeSectionPage` does, and names the unit (“source exercise
+fs-idm113554592 part (b) (confirmed)”, “Check Your Learning of example …
+(#check2)”). This is also the fill-in judge on the playbook's open list,
+which is struck, and `run.md` §4 step 5 no longer tells the parent to carry
+fill-in notes by hand.
+
+Measured on every Chemistry section item against the note the ledger
+holds: of 2,067 items, 1,965 are now traced to a unit (404 were before,
+and no fill-in or equation field); where the held note names an exercise
+id, the tool agrees on 1,828 and differs on 7 — four of 7.6 that the tool
+itself had labelled glossary recalls in November, two self-checks whose
+notes name the module sentences they were built from (1.3, 5.3), and one
+slip in a hand-written note (11.4's molality self-check named the
+mole-fraction exercise above it; corrected, so 6 remain). The tool only ever writes a
+placeholder's note; run for real on 9.5's re-solved item it wrote the
+exercise the old hand note named.
+
+### What the process got wrong
+
+1. The gate pass's list counted six hints from the 27 records its first
+   build had moved. The items that build never moved (8.4's third, 5.2's
+   three) were in the same state and on no list; a scan of every book for
+   the state itself found them.
+2. The recommendation named a fix (reword six hints) before the cause was
+   read. Four of the six needed no rewording.
+
+### Words
+
+`docs/subjects/chemistry.md` 34,416 → 34,441 of 34,567 (the naming rule in,
+the open-list entry out; 24 of 150 headroom spent). `run.md` 7,236 → 7,214.
+Readers: author 24,416 of 24,522, checker 24,445 of 24,551, parent 15,056
+of 15,100. Lessons: 1 binding rule corrected, 1 lint on, 1 tool taught, 1
+playbook sentence; the rest history only.
+
+### Close-out
+
+- `npm run ci` green: 12,757 unit tests, 12,755 pass, 0 fail (12,754 and
+  12,752 before); `verify:replay`, build, `check:build`, the browser suite.
+  `verify-section` on 5.2, 8.4, 9.5, and 9.6.
+- No baseline moved: ledger 19,518 records (8 re-bound, 1 solved blind, 1
+  re-read, 1 note corrected, 10 stranded records pruned).
+- Two pages edited (9.5: two stems, two hints; 9.6: two hints). No key, no
+  erratum, no `DISCLOSED_DEVIATIONS` entry.
+- The blind solver cost 58 thousand tokens.
+- Committed by the main session; not pushed.
+
+### For Derek
+
+1. **5.2's three items and 8.4's third are bound by this pass though they
+   were not on the list.** They had the same defect, and the lint could not
+   go on for the book with them standing. **Recommendation:** keep. To
+   take it back: `nameWords` reads a hyphenated word whole again, and the
+   lint comes off.
+2. **9.5's stem no longer says “the noble gases”.** The picture prints only
+   the five symbols, and its description is held to what is printed.
+   **Recommendation:** keep the stem; the alternative is an alt that says
+   “noble gases”, a word the image does not show.
+3. **Four names in finished books single out no picture** (Intermediate
+   Algebra 3.5 ×2 and Precalculus 1.7, “the graph of … above” with one
+   name word; Anatomy and Physiology 5.1's “the micrograph of the
+   epidermis”).
+   **Recommendation:** leave them; each has one name word, which the rule
+   refuses by design, and the lint is on for the book being written.
+4. **Still open from the gate pass's list**: items 1 and 4 (both
+   “keep”/“leave”, as built), and item 7's carry-overs. None gates the
+   next run.
+
+### Next
+
+Chapter 14, Sections 14.3–14.7: nothing gates it. The run facts name, for
+the author, the three things the gate pass listed; the third is now a lint.

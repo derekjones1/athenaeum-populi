@@ -284,7 +284,13 @@ const pictureTitle = (block) => {
   return `${fileWords(block.raw)} ${alt.split(/(?<=[.!?])\s/)[0]}`;
 };
 const NAME_STOP = new Set(['the', 'and', 'for', 'each', 'its', 'their', 'this', 'that', 'with', 'from', 'some']);
-const nameWords = (text) => new Set((String(text).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z][a-z-]{2,}/g) || [])
+// A hyphenated word is its parts: "the second-period diagrams" names the
+// picture whose caption says "in the second period", and "the
+// polystyrene-cup calorimeter" the one of "two polystyrene cups". Read as
+// one word, neither is in any description, and six items of Chemistry 5.2
+// and 8.4 bound nothing; read as parts, those six bind their picture and no
+// other item of any book moves (measured December 1, 2026).
+const nameWords = (text) => new Set((String(text).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z]{3,}/g) || [])
   .map((word) => word.replace(/ies$/, 'y').replace(/s$/, '')).filter((word) => !NAME_STOP.has(word)));
 function namedTable(name, exercise, blocks, direction) {
   const wanted = nameWords(name);
@@ -305,6 +311,18 @@ function namedTable(name, exercise, blocks, direction) {
       || (candidate.shared === best.shared && candidate.markdown === best.markdown && candidate.extra < best.extra)) best = candidate;
   }
   return best?.table ?? null;
+}
+
+/**
+ * Does the item name a picture above it by what it shows, in words that
+ * single out none (`namedFigure`)? The item then binds as if the name were
+ * not read — to nothing, most often — and the blind solver is handed no
+ * picture. A lint for the book being written (`lints.mjs`): the name is
+ * reworded in words its picture's description says.
+ */
+export function namedPictureUnbound(exercise, blocks, reference = referencesContext(exercise)) {
+  const figureName = reference?.direction === 'above' ? FIGURE_NAMED.exec(reference.phrase ?? '') : null;
+  return Boolean(figureName) && !namedFigure(figureName[1], exercise, blocks, 'above');
 }
 
 /** The exercise shortcodes a page item can be, for `mediaBindings`. */

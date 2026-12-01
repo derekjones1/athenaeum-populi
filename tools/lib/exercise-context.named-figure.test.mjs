@@ -88,6 +88,14 @@ test('Chemistry 9.5 and 9.6: two pictures that say the name equally, and none sa
     figure('CNX_Chem_09_06_Exercise1_img', 'Six graphs, two to a row. Gas C: Z against pressure, a curve.', ''),
   ];
   assert.equal(boundTo(z, 'Read the graph of $Z$ against pressure above, at low and at high pressures.'), null);
+  // The names as reworded (December 1, 2026), each in words only its own
+  // picture's description says: "five … curves labeled", "five gases".
+  assert.equal(boundTo(speeds, 'It is shown in the graph of the five speed curves labeled Xe, Kr, Ar, Ne, and He above.'), 'CNX_Chem_09_05_MolSpeed3');
+  const zFull = [
+    figure('CNX_Chem_09_06_ZvsPgraph', 'A graph of Z, from 0 to 2.0, against P (atm), from 0 to 1000. Five colored curves start at Z = 1.0 at zero pressure. A legend at the right names the five gases by color.', 'A graph of the compressibility factor (Z) vs. pressure shows that gases deviate from ideal behavior.'),
+    z[1],
+  ];
+  assert.equal(boundTo(zFull, 'Read the graph of $Z$ against pressure for five gases above, at low and at high pressures.'), 'CNX_Chem_09_06_ZvsPgraph');
   // Sound neighbour (9.2): one picture says every word, past a nearer one
   // that says only "two graphs".
   const syringe = [
@@ -102,7 +110,12 @@ test('Chemistry 8.4: a name word no picture says picks out nothing', () => {
     figure('CNX_Chem_08_04_X2MOs-bb74', 'Eight gray columns side by side, headed Li₂ to Ne₂. Each column holds the same eight valence molecular orbitals.', 'This shows the MO diagrams for each homonuclear diatomic molecule in the second period.'),
     figure('CNX_Chem_08_04_O2MO-912b', 'An energy arrow labeled E points up at the left; the molecular orbitals of O₂.', 'The molecular orbital energy diagram for O₂ predicts two unpaired electrons.'),
   ];
-  assert.equal(boundTo(page, 'Compare the Li₂ and F₂ columns in the figure of the second-period molecular orbital diagrams above.'), null, 'not O₂\'s diagram, the nearest that says "molecular orbital diagram"');
+  assert.equal(boundTo(page, 'Compare the Li₂ and F₂ columns in the figure of the third-period molecular orbital diagrams above.'), null, 'not O₂\'s diagram, the nearest that says "molecular orbital diagram"');
+  // A hyphenated word is its parts (December 1, 2026): "second-period" is
+  // the caption's "in the second period". Read as one word it was in no
+  // description, and 8.4's three items and 5.2's three bound nothing.
+  assert.equal(boundTo(page, 'Compare the Li₂ and F₂ columns in the figure of the second-period molecular orbital diagrams above.'), 'CNX_Chem_08_04_X2MOs-bb74');
+  assert.equal(boundTo(page, 'Compare the order of the levels in the figure of the second-period diagrams above.'), 'CNX_Chem_08_04_X2MOs-bb74');
   assert.equal(boundTo(page, 'Compare the columns in the figure of the homonuclear diatomic molecules above.'), 'CNX_Chem_08_04_X2MOs-bb74');
 });
 

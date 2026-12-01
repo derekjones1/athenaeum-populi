@@ -1,9 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
-  LOW_CONFIDENCE, appendixGlossary, bestSentence, checkProvenance, moduleOutline, sectionProvenance,
+  LOW_CONFIDENCE, appendixGlossary, bestSentence, checkProvenance, moduleOutline, sectionProvenance, unitName,
 } from './ledger-provenance.mjs';
 import { readModule, pageItems } from './verify-source-keys.mjs';
+import { keyedUnits, moduleAliases, printedAbbreviations } from '../lib/keyed-units.mjs';
 
 // ledger-provenance.mjs regenerates the note a record lost to a solve
 // placeholder. These fixtures pin what each kind of item is traced to and
@@ -91,4 +95,49 @@ test('a Glossary appendix entry is its emphasized headword and the meaning after
 <item id="g1"><emphasis>biomolecule</emphasis> molecule that is part of living matter</item>
 <item id="g2">a stray item with no headword</item></list></content></document>`;
   assert.deepEqual(appendixGlossary(xml).glossary, [{ id: 'g1', term: 'biomolecule', meaning: 'molecule that is part of living matter' }]);
+});
+
+// A keyed-only book (Chemistry): the unit the keys gate reads the item
+// against is its provenance, whatever the item's kind. Before December 1,
+// 2026 a fill-in or an equation field went to the sentence matcher, which
+// gave 14.1's acid equations a Summary sentence at low confidence.
+test('a keyed unit is named as a note names it', () => {
+  assert.equal(unitName('fs-idm113554592(a)'), 'source exercise fs-idm113554592 part (a)');
+  assert.equal(unitName('fs-idp61935360'), 'source exercise fs-idp61935360');
+  assert.equal(unitName('fs-idp171180224#check(b)'), 'Check Your Learning of example fs-idp171180224 part (b)');
+  assert.equal(unitName('fs-idm123712192#check'), 'Check Your Learning of example fs-idm123712192');
+  assert.equal(unitName('fs-idm235878704#check2'), 'Check Your Learning of example fs-idm235878704 (#check2)');
+});
+
+const CHEMISTRY_14_1 = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../sources/openstax/osbooks-chemistry-bundle/modules/m68803/index.cnxml');
+test('a Chemistry equation field is traced to the unit the keys gate pairs it with', { skip: !existsSync(CHEMISTRY_14_1) }, () => {
+  const xml = readFileSync(CHEMISTRY_14_1, 'utf8');
+  const page = `{{< textin
+  question="Show by suitable net ionic equations that the following species can act as a Brønsted-Lowry acid: HCl. Enter the equation in which HCl gives up H⁺, written with H⁺ as a product."
+  answer="HCl(aq) ⟶ H⁺(aq) + Cl⁻(aq)"
+  accept="HCl(aq) ⇌ H⁺(aq) + Cl⁻(aq)"
+  answerForm="equation"
+>}}
+
+{{< textin
+  question="Write separate equations representing the reaction of H₂PO₄⁻ as an acid with OH⁻. Enter the equation."
+  answer="H₂PO₄⁻(aq) + OH⁻(aq) ⇌ HPO₄²⁻(aq) + H₂O(l)"
+  answerForm="equation"
+>}}
+`;
+  const items = pageItems(page);
+  const context = { source: readModule(xml), outline: moduleOutline(xml), items };
+  const keyed = { units: keyedUnits(xml), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml), elements: null };
+  const note = (item, withKeyed) => sectionProvenance(
+    exerciseAt(item.line, item.type, { question: item.question, answer: item.answer, answerForm: item.form }),
+    { ...context, ...(withKeyed ? { keyed } : {}) },
+  );
+  assert.deepEqual(note(items[0], true), { note: 'source exercise fs-idm113554592 part (b) (confirmed)', low: false });
+  assert.deepEqual(note(items[1], true), { note: 'Check Your Learning of example fs-idp171180224 part (b) (confirmed)', low: false });
+  // Without the units the same field is a sentence match, and a wrong one.
+  assert.match(note(items[0], false).note, /^author-built from §/);
+  // A key the gate refuses still names its unit, with the gate's verdict.
+  const wrong = { ...items[0], answer: 'HCl(aq) ⟶ H⁺(aq) + Cl(aq)' };
+  assert.equal(sectionProvenance(exerciseAt(wrong.line, wrong.type, { question: wrong.question, answer: wrong.answer }), { ...context, items: [wrong], keyed }).note,
+    'source exercise fs-idm113554592 part (b) (key-differs)');
 });

@@ -178,12 +178,12 @@ any single molecule can speed up or slow down as it collides with other molecule
 the average speed of all the molecules is constant at constant temperature
 {{< /selfcheck >}}
 
-{{< multiplechoice question="The distribution of molecular speeds in a sample of helium is shown in the figure of the speed distributions of the noble gases above. If the sample is cooled, will the distribution of speeds look more like that of H₂ or of H₂O? Explain your answer." answer="H₂O" hint="Compare the figure of the speed distributions of nitrogen at four temperatures with the figure of the speed distributions of the noble gases at one temperature." >}}
+{{< multiplechoice question="The distribution of molecular speeds in a sample of helium is shown in the graph of the five speed curves labeled Xe, Kr, Ar, Ne, and He above. If the sample is cooled, will the distribution of speeds look more like that of H₂ or of H₂O? Explain your answer." answer="H₂O" hint="Compare the graph of the four speed curves of N₂, one for each temperature, with the graph of the five speed curves, one for each gas at one temperature." >}}
 H₂
 H₂O
 {{< /multiplechoice >}}
 
-{{< selfcheck question="The distribution of molecular speeds in a sample of helium is shown in the figure of the speed distributions of the noble gases above. If the sample is cooled, will the distribution of speeds look more like that of H₂ or of H₂O? Explain your answer." hint="Compare the figure of the speed distributions of nitrogen at four temperatures with the figure of the speed distributions of the noble gases at one temperature." >}}
+{{< selfcheck question="The distribution of molecular speeds in a sample of helium is shown in the graph of the five speed curves labeled Xe, Kr, Ar, Ne, and He above. If the sample is cooled, will the distribution of speeds look more like that of H₂ or of H₂O? Explain your answer." hint="Compare the graph of the four speed curves of N₂, one for each temperature, with the graph of the five speed curves, one for each gas at one temperature." >}}
 H₂O. Cooling slows the speeds of the He atoms, causing them to behave as though they were heavier.
 ===CHECKS===
 cooling slows the speeds of the He atoms

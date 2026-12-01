@@ -217,7 +217,7 @@ import { decodeHtmlEntities, hasFileBackedCssImage, htmlAttribute, openTagRe } f
 import { duplicatesOf, practiceItems, sameItem, isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 // The figure/table binding the answer ledger builds identity from: a stem
 // that names "the graph above" must have a graph above it.
-import { dependencyOf, figureLikeBlocks, referencesContext } from '../lib/exercise-context.mjs';
+import { dependencyOf, figureLikeBlocks, referencesContext, namedPictureUnbound } from '../lib/exercise-context.mjs';
 // The one objectives-callout parser, shared with the structure validator and
 // the source audit so the three tools never diagnose the callout differently.
 import { parseObjectivesCallout } from '../lib/openstax-source.mjs';
@@ -3056,6 +3056,15 @@ export function lintHugo(src, filename = '', options = {}) {
       const namedPicture = reference && reference.direction === 'above'
         && /^(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of /i.test(reference.phrase)
         && blocks.some((block) => block.kind !== 'table' && block.end <= sc.index);
+      // …and in the book being written that is itself the defect: the item
+      // is bound to no picture, so the blind solver is handed none. The name
+      // is written in words the picture's description says (Chemistry 9.5's
+      // "the noble gases" named a graph whose description says only Xe, Kr,
+      // Ar, Ne, and He). Ten items cleared and the check turned on, December
+      // 1, 2026; the finished books hold four such names and keep them.
+      if (namedPicture && bookKeyOf(filename) === 'physical-sciences/chemistry' && namedPictureUnbound(sc, blocks, reference)) {
+        err(sc.index, `${sc.kind} ("${(sc.params.question || '').slice(0, 50)}"): "${reference.phrase}" names a picture by what it shows, but its words single out no one picture above it, so the item is bound to none — write the name in words that picture's description says (its alt, extended description, caption, or file name; two words at least), and where several pictures say them all, in words only its file name or its alt's first sentence says`);
+      }
       if (reference && !namedPicture && !dependencyOf(sc, blocks, reference)) {
         err(sc.index, `${sc.kind} ("${(sc.params.question || '').slice(0, 50)}"): "${reference.phrase}" names a figure, graph, or table, but no apfigure, mediafigure, inline <svg>, Markdown table, or image sits ${reference.direction} it on the page — a reader (and the answer ledger) cannot tell what it depends on; state what the item needs in the stem, or add the figure`);
       }

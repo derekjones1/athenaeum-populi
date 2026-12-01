@@ -556,10 +556,6 @@
     "result": "agrees"
    }
   },
-  "0110f544e367b1ed": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm133690944, solution fs-idm119081680 whole | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
   "0111c6fa920c1591": {
    "verdict": "ok",
    "note": "glossary recall: Homo sapiens sapiens (fs-idp54635888) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -5704,14 +5700,6 @@
     "result": "agrees"
    }
   },
-  "0a7933d6ff78ab1c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm76747104, solution fs-idm149192752 (“Yes, …”): key yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "0a7958562497eebd": {
    "verdict": "ok",
    "note": "KC 5 28.1 § body Reproduction (fs-idm10676560), m66394 — parent re-read against the module"
@@ -7055,14 +7043,6 @@
   "0ceedb0d1f348b9e": {
    "verdict": "ok",
    "note": "key-term recall: plasma; printed in § Plasma Protein Mediators: \"Many nonspecific innate immune factors are found in plasma , the fluid portion of blood.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "0cef47d732efdfdb": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm68277040 exothermic",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -35558,6 +35538,14 @@
     "result": "agrees"
    }
   },
+  "4275e0ec0e17d74c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16129152 (confirmed) — provenance backfilled 2026-12-01 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "427a9b465e258b64": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -36678,6 +36666,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "449222bf3440113e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm76747104, solution fs-idm149192752 (“Yes, …”), whole; one word corrected (“atoms” → “electrons”), parent ruling D3, erratum 3178 | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page"
   },
   "4494513d64634687": {
    "verdict": "ok",
@@ -39296,10 +39288,6 @@
   "499fe656432cc985": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "49a3fdb456cc9641": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp16129152: solution carried whole"
   },
   "49aa40f12333ded8": {
    "verdict": "ok",
@@ -43203,14 +43191,6 @@
   "513d1f397b2d8d1a": {
    "verdict": "ok",
    "note": "Critical Thinking (m66504 fs-idm269564080/fs-idm101659264), model answer is the source solution verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
-  "513d2ce68f37cffc": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp16129152: answer opens H2O",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "513dc830ae51544e": {
    "verdict": "ok",
@@ -47871,6 +47851,10 @@
     "result": "agrees"
    }
   },
+  "5a05367b158482a1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm133690944, solution fs-idm119081680 whole | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page"
+  },
   "5a09790b9d0dd7f1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -50726,10 +50710,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "5f3fb52bb1f05d3f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm89275552, answer verbatim with $Z$ and describing phrase | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
   },
   "5f425e4dc72bf6b8": {
    "verdict": "ok",
@@ -59606,14 +59586,6 @@
   "71973f0d56ec835a": {
    "verdict": "ok",
    "note": "re-read against m46549 CNXML and the page: when you swim under water",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "719b550c552dff56": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm9202400 (printed 23); 38.498 -> 38.5",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -68791,6 +68763,14 @@
     "result": "agrees"
    }
   },
+  "8315f54b56434d7b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm76747104, solution fs-idm149192752 (“Yes, …”): key yes | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "831a5b01b3dba065": {
    "verdict": "ok",
    "note": "source exercise fs-idm48178048; part: ; key -2 re-derived against the CNXML",
@@ -69326,10 +69306,6 @@
     "result": "agrees"
    }
   },
-  "841d9354e4c08c28": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm89275552(c), CORRECTED model answer per ruling 3 (deviation fs-idm89275552(c), erratum 3253)"
-  },
   "84220d39d964ff85": {
    "verdict": "ok",
    "note": "Glossary recall (chronic infection, fs-idm121246112), meaning-to-term textin; accept covers the plural.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -69860,6 +69836,14 @@
   "84e118a00ec2716f": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm2891376 — model answer the source solution; part: Carbonate, CO₃²⁻, is a common polyatomic ion found in various materials from eggshells to  | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
+  },
+  "84e38f56da021aba": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm68277040 exothermic | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "84e68c85a4fc6458": {
    "verdict": "ok",
@@ -70502,7 +70486,7 @@
   },
   "8630dfa1b42ab7f5": {
    "verdict": "ok",
-   "note": "source exercise fs-idp169432880 part (a): model answer = source solution (a) (re-derived after rulings round)"
+   "note": "source exercise fs-idp36246800 part (a): model answer = source solution (a) (re-derived after rulings round) | December 1, 2026: the exercise id corrected (the note named fs-idp169432880, the mole-fraction exercise above it; the keys gate and the CNXML pair the molality stem with fs-idp36246800)"
   },
   "8634eb9e63963657": {
    "verdict": "ok",
@@ -73187,6 +73171,10 @@
     "result": "agrees"
    }
   },
+  "8b9cb25d5dc9ef02": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16129152: solution carried whole | December 1, 2026: the stem names its picture in words the picture’s description says (“the graph of the five speed curves labeled Xe, Kr, Ar, Ne, and He above”, was “the figure of the speed distributions of the noble gases above”) and the hint likewise; model answer and checks unchanged; re-read by the parent against the page and the picture"
+  },
   "8b9e729886cb749b": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -74175,6 +74163,10 @@
   "8d6648194096036b": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idm94008144: model answer is the CNXML solution with 'Stees soils' corrected to 'Steep soils' (same typo as the body's Topography paragraph, fs-idp77262848) — the printed PDF sets the same sentence as 'Steeps soils', a different misreading of the same word, confirming 'Stees' is not a deliberate spelling. Reported as a source defect; no change to the taught content. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "8d6959e757c1fd65": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm89275552, answer verbatim with $Z$ and describing phrase | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page"
   },
   "8d72929eca333b69": {
    "verdict": "ok",
@@ -75662,6 +75654,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "909c704abd703e08": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm89275552(c), CORRECTED model answer per ruling 3 (deviation fs-idm89275552(c), erratum 3253) | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page"
   },
   "909d9e73b78a6292": {
    "verdict": "ok",
@@ -83688,10 +83684,6 @@
   "a03400b194f702dc": {
    "verdict": "ok",
    "note": "source exercise fs-idm63569328 (printed 35); model answer = solution fs-idp17367568 verbatim"
-  },
-  "a0384dcad75b840e": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm76747104, solution fs-idm149192752 (“Yes, …”), whole; one word corrected (“atoms” → “electrons”), parent ruling D3, erratum 3178"
   },
   "a03afe941587d767": {
    "verdict": "ok",
@@ -103072,15 +103064,6 @@
     "result": "agrees"
    }
   },
-  "c53e7f97cc25daa1": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm68277040 (printed 25) heat; -2174 J -> -2.2 kJ",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "m68726 fs-idm68277040 answers −2.2 kJ: 153.0 g of solution × 4.18 × 3.4 = 2174 J; −2.1 takes the water alone (the hint names the solution's mass), and the stem now closes “Enter the heat, q,” so the sign is asked."
-   }
-  },
   "c5468981ee9f73dd": {
    "verdict": "ok",
    "note": "author-built from § Forms of Energy Important in Human Functioning: \"Mechanical energy, which is stored in physical systems such as machines, engines, or the human body, directly powers the movement of matter.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -110116,6 +110099,14 @@
    "verdict": "ok",
    "note": "selfcheck: Describe at least two approaches to therapeutic anti-cancer vaccines — model answer names all three m58896 approaches (sipuleucel-T/Provenge, T-VEC/Imlygic, the DNA-vaccine-style genetic-engineering approach); source prints no key. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "d3815575f9fdc261": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm9202400 (printed 23); 38.498 -> 38.5 | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d387b7c9cf5904a0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -110162,6 +110153,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "d393a5b8f7530054": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm68277040 (printed 25) heat; -2174 J -> -2.2 kJ | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68726 fs-idm68277040 answers −2.2 kJ: 153.0 g of solution × 4.18 × 3.4 = 2174 J; −2.1 takes the water alone (the hint names the solution's mass), and the stem now closes “Enter the heat, q,” so the sign is asked."
    }
   },
   "d394aa1ce04cf637": {
