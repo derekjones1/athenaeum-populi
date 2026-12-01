@@ -600,6 +600,8 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
   const AMMINE = 'AgCl(s) + 2NH₃(aq) ⟶ [Ag(NH₃)₂]⁺(aq) + Cl⁻(aq)';
   const ETHER = '4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)';
   const SODA = '2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)';
+  const AMMONIA_BASE = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
+  const AMMONIA_BASE_ACCEPT = 'NH₃(aq) + H⁺(aq) ⇌ NH₄⁺(aq)|NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)|NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)';
   const cases = [
     { shown: 'Mn3(PO4)2', key: 'Mn₃(PO₄)₂', form: 'formula', status: 'correct' },
     { shown: 'Mn_3(PO_4)_2', key: 'Mn₃(PO₄)₂', form: 'formula', status: 'correct' },
@@ -665,6 +667,11 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     { shown: 'NO3^(-)', typed: 'Fe(NO3)3 => Fe^3+ + 3NO3^(-)', key: 'Fe(NO₃)₃(s) ⟶ Fe³⁺(aq) + 3NO₃⁻(aq)', form: 'equation', status: 'correct' },
     { shown: '4C + 5H2 + 1/2O2 -> (C2H5)2O', key: ETHER, form: 'equation', status: 'form' },
     { shown: '… -> CH3CH2OCH2CH3', typed: '4C + 5H2 + 1/2O2 -> CH3CH2OCH2CH3', key: ETHER, form: 'equation', status: 'form' },
+    // Chapter 14 (November 30, 2026): a key that is the exchange of H⁺ and
+    // H₃O⁺ itself, and an equation's `accept` (the other arrow, the water form).
+    ...['H+ -> H+', 'H3O+ -> H3O+', 'H3O+ -> H2O + H+'].map((shown) => ({ shown, key: 'H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)', form: 'equation', status: 'incorrect' })),
+    ...['NH3 + H+ <=> NH4+', 'NH3 + H2O -> NH4+ + OH-', 'NH3 + H3O+ -> NH4+ + H2O'].map((shown) => ({ shown, key: AMMONIA_BASE, accept: AMMONIA_BASE_ACCEPT, form: 'equation', status: 'correct' })),
+    { shown: 'NH3 + H+ <=> NH4+', typed: 'NH3 + HCl -> NH4+ + Cl-', key: AMMONIA_BASE, accept: AMMONIA_BASE_ACCEPT, form: 'equation', status: 'incorrect', aside: true },
   ];
   // The table, row by row: the backticked responses of its Typed cell (not
   // "for `NaCl`", which names a key, nor `=` or `→`, which name an arrow).
@@ -688,8 +695,9 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     }
   }
   assert.ok(shownRead >= 30, `the table's typed responses are read (${shownRead})`);
-  for (const { shown, typed = shown, key, form, status } of cases) {
-    const verdict = checkChem(typed, key, { form });
+  for (const { shown, typed = shown, key, accept = '', form, status } of cases) {
+    assert.equal(chemKeyProblem(key, form, accept), null, `${key} with its accept is a sound key`);
+    const verdict = checkChem(typed, key, { accept, form });
     assert.equal(verdict.status, status, `${typed} against ${key}`);
     assert.ok(flat.includes(`\`${shown}\``), `the playbook's table shows ${shown}`);
     if (verdict.message) assert.ok(flat.includes(verdict.message.slice(0, 40)), `the playbook quotes the feedback for ${typed}`);

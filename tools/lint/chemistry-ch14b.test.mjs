@@ -222,3 +222,11 @@ test('all three lints are on, each measured silent on the book', () => {
   assert.ok(lintLeaks('As introduced in another chapter of this text, acid-base chemistry.\n', CHEM).errors.some((e) => /names the section meant/.test(e)), 'lint 3 through lintLeaks');
   assert.ok(!lintLeaks(bad, BIO).errors.some((e) => /added sentence/.test(e)), 'Chemistry only');
 });
+
+test('2. an equation field\'s accept member printed in a reveal further up is refused too (November 30, 2026)', () => {
+  const [sc] = itemsOf(acid('NH₄⁺', 'NH4+(aq) + OH-(aq) -> NH3(aq) + H2O(l)'));
+  const field = itemsOf(base('NH₃', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)')).find((i) => i.kind === 'textin');
+  assert.equal(equationLeak(sc, field), null, 'the key alone is not printed');
+  const withAccept = { ...field, params: { ...field.params, accept: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)' } };
+  assert.deepEqual(equationLeak(sc, withAccept), { field: 'model answer', member: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', norm: 'its reverse' });
+});

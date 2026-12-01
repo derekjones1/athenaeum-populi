@@ -346,3 +346,14 @@ test('a worked Solution in prose: labelled configurations, the whole ranking, a 
     refused('10.6', fillin(CALCIUM, '1.54', 'sig-figs:4 last-digit:0'), /does not print/);
   });
 }
+
+test('leaks read an equation field\'s accept member as an equation, either way round (November 30, 2026)', () => {
+  const page = [
+    '### 14.1 Brønsted-Lowry Acids and Bases', '',
+    '{{< textin question="Enter the equation for the reaction of NH₃ with H⁺." answer="NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)" accept="NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)" answerForm="equation" >}}', '',
+    '{{< multiplechoice question="In $\\ce{NH4+ + OH- -> NH3 + H2O}$, which species is the base?" answer="OH⁻" >}}\nNH₄⁺\nOH⁻\n{{< /multiplechoice >}}', '',
+    '{{< multiplechoice question="Which species takes nh3 aq h2o l nh4 aq oh aq in turn?" answer="none" >}}\nnone\nall\n{{< /multiplechoice >}}',
+  ].join('\n');
+  const leaks = findLeaks(page).map((leak) => [leak.key, leak.as, leak.part, leak.printedLine]);
+  assert.deepEqual(leaks.filter(([key]) => key.includes('OH⁻(aq)')), [['NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', 'its reverse', 'stem', 5]], 'found as an equation, and never as its words');
+});

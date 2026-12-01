@@ -26,6 +26,10 @@
  *             incorrect anything else; the message says when the substances
  *                       are right and the equation is not balanced
  *
+ * An equation's `accept` members are equations, each graded as the key is:
+ * only the key under its other arrow, or the water form / H⁺ form of the
+ * same proton transfer (checkEquation, chemKeyProblem).
+ *
  * State symbols are optional in a response: `(s)`, `(l)`, `(g)`, `(aq)` are
  * compared only where the learner typed one.
  *
@@ -606,7 +610,11 @@ function balances(response) {
  */
 const HYDROXIDE = 'OH^-';
 const MEDIUM_SPECIES = new Set([PROTON, HYDROXIDE, WATER]);
-const OTHER_SOLUTION = 'That is balanced — now write it for the solution the question names: an acidic solution has H⁺ (or H₃O⁺), a basic solution OH⁻.';
+// Two sentences, chosen by what the key holds: a question about a proton
+// transfer names no solution, so the sentence names the ion the answer has
+// (November 30, 2026; until then "write it for the solution the question names").
+export const OTHER_SOLUTION_ACID = 'That is balanced, but it is written with OH⁻ where the answer has H⁺ (or H₃O⁺). Write it with H⁺ (or H₃O⁺) and no OH⁻.';
+export const OTHER_SOLUTION_BASE = 'That is balanced, but it is written with H⁺ (or H₃O⁺) where the answer has OH⁻. Write it with OH⁻ and no H⁺.';
 
 /** Every choice of one reading per species (at most 64), as plain species lists. */
 function choices(equation) {
@@ -642,11 +650,12 @@ function mediumView(sides) {
   return { core, water, hydroxide, acid, base };
 }
 
+/** The other-solution sentence for the key's medium, or null. */
 function otherSolution(key, responses) {
   const keyView = mediumView(asProtons(key).sides.map((side) => side.map(([species]) => species)));
   // A key whose H⁺ (or OH⁻) is only a spectator, the same on both sides, has no medium to convert.
-  if (keyView.acid === keyView.base || Math.abs(keyView.hydroxide) < 1e-9) return false;
-  return responses.some((response) => {
+  if (keyView.acid === keyView.base || Math.abs(keyView.hydroxide) < 1e-9) return null;
+  const found = responses.some((response) => {
     const read = asProtons(response);
     return choices(read).some((sides) => {
       const view = mediumView(sides);
@@ -667,6 +676,8 @@ function otherSolution(key, responses) {
       return Math.abs(view.water - keyView.water * ratio) < 1e-9 && Math.abs(view.hydroxide - keyView.hydroxide * ratio) < 1e-9;
     });
   });
+  if (!found) return null;
+  return keyView.acid ? OTHER_SOLUTION_ACID : OTHER_SOLUTION_BASE;
 }
 
 /*
@@ -677,8 +688,10 @@ function otherSolution(key, responses) {
  * and nothing about the reaction that the key's own arrow does not say.
  * `=` is the one-way arrow, as it is everywhere else.
  */
-const ONE_WAY_ARROW = 'Those are the right substances and coefficients — now write the equation with a single arrow (->). The double arrow is for a reaction that reaches equilibrium.';
-const EQUILIBRIUM_ARROW = 'Those are the right substances and coefficients — now write the equation with the equilibrium arrow (<=>): this reaction does not go to completion.';
+// It says nothing about the reaction (November 30, 2026): an item may key a
+// proton transfer with ⟶ that the book elsewhere writes with ⇌.
+export const ONE_WAY_ARROW = 'Those are the right substances and coefficients — now write the equation with a single arrow (->), as the answer does.';
+export const EQUILIBRIUM_ARROW = 'Those are the right substances and coefficients — now write the equation with the equilibrium arrow (<=>): this reaction does not go to completion.';
 
 /*
  * A formula written as the simplest ratio of its atoms (Chemistry 2e 4.2:
@@ -788,8 +801,75 @@ export const ONE_MOLE = 'That balances, but the question asks for the equation w
 const stateAgrees = ({ key: k, reading }) => !reading.state || !k.state
   || (reading.state === k.state && (!reading.allotrope || !k.allotrope || reading.allotrope === k.allotrope));
 
-/** @returns {{ status: 'empty'|'correct'|'form'|'incorrect', message?: string }} */
-export function checkEquation(input, answer) {
+/**
+ * The equation as typed, with the same species written twice on one side
+ * added up (`H2O + H2O` is `2H2O`, as asProtons does for water) and nothing
+ * else changed: no H₃O⁺ split, no water cancelled.
+ */
+function asTyped(equation) {
+  return {
+    ...equation,
+    sides: equation.sides.map((side) => {
+      const out = [];
+      const held = new Map();
+      for (const readings of side) {
+        if (readings.length !== 1) {
+          out.push(readings);
+          continue;
+        }
+        const [species] = readings;
+        const same = held.get(species.canon);
+        if (same) {
+          same.coef += species.coef;
+          same.state = same.state ?? species.state;
+          continue;
+        }
+        const copy = { ...species };
+        held.set(copy.canon, copy);
+        out.push([copy]);
+      }
+      return out;
+    }),
+  };
+}
+
+/** Whether both sides hold the same species with the same coefficients (`H⁺ ⟶ H⁺`). */
+function sameBothSides(equation) {
+  const pairs = matchSide(equation.sides[0], equation.sides[1]);
+  return Boolean(pairs) && pairs.every(({ key, reading }) => Math.abs(key.coef - reading.coef) < 1e-9);
+}
+
+/*
+ * A degenerate key (November 30, 2026). asProtons reads H₃O⁺ as H⁺ + H₂O and
+ * cancels water, so `H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)` and `H₃O⁺(aq) ⟶ H⁺(aq) +
+ * H₂O(l)` (Chemistry 2e 14.1) both read as H⁺ ⟶ H⁺, and `H+ -> H+`, `H3O+ ->
+ * H3O+`, and the reverse equation were graded correct. When the key read
+ * through asProtons has the same species and coefficients on both sides, the
+ * item — its key and every `accept` member — is compared as typed (asTyped):
+ * H₃O⁺ and H⁺ are different species. A member that is itself such an
+ * equation is compared as typed too, as it would be were it the key. And a
+ * response with the same species and coefficients on both sides is never
+ * `correct` against any key.
+ */
+const degenerateThroughProtons = (equation) => sameBothSides(asProtons(equation));
+
+/** The `|`-separated members of an `accept` list. */
+const acceptMembers = (accept) => String(accept || '').split('|').map((member) => member.trim()).filter(Boolean);
+
+/*
+ * An equation's `accept` (November 30, 2026, the narrow ruling): each member
+ * is graded exactly as a key is, and is only the key under the other arrow
+ * or the water form / H⁺ form of the same proton transfer (chemKeyProblem).
+ * A response is `correct` against the key or any member; otherwise the best
+ * of the candidates' verdicts stands — `form`, then `incorrect` with a
+ * message, then a bare `incorrect`, the key's own first among equals. An
+ * arrow sentence is never returned while some candidate carries the other
+ * arrow with the same substances: that candidate grades the response
+ * `correct`, which returns first.
+ *
+ * @returns {{ status: 'empty'|'correct'|'form'|'incorrect', message?: string }}
+ */
+export function checkEquation(input, answer, { accept = '' } = {}) {
   if (!String(input ?? '').trim()) return { status: 'empty' };
   const key = readEquation(answer)[0];
   if (!key) return { status: 'incorrect' };
@@ -798,11 +878,40 @@ export function checkEquation(input, answer) {
     if (typedBareElectron(input)) return { status: 'incorrect', message: BARE_ELECTRON };
     return { status: 'incorrect', message: 'That does not read as an equation. Type it on one line with a plus sign between substances and -> for the arrow, like 2H2 + O2 -> 2H2O.' };
   }
-  const hydrogenIon = holdsHydrogenIon(key) || responses.some(holdsHydrogenIon);
-  const comparedKey = hydrogenIon ? asProtons(key) : key;
+  // The same species and coefficients on both sides as typed is no reaction:
+  // never correct, and not told it is near any key.
+  if (responses.every((typed) => sameBothSides(asTyped(typed)))) return { status: 'incorrect' };
+  const itemAsTyped = degenerateThroughProtons(key);
+  const candidates = [key, ...acceptMembers(accept).map((member) => readEquation(member)[0]).filter(Boolean)];
+  // A DIRECT verdict — the response matched a candidate's own substances
+  // side for side (its arrow, a state, the coefficients, one mole; or the
+  // right substances unbalanced) — outranks, from any candidate, a FALLBACK
+  // (the other solution, a simplest-ratio formula, missing electrons,
+  // another writing of a formula): the water form typed doubled against a
+  // key in H⁺ with that form in `accept` is told its coefficients, never to
+  // drop OH⁻. Among direct verdicts form comes before incorrect with a
+  // message; a fallback is returned only when no candidate gives a direct
+  // verdict. The key's own comes first among equals.
+  const rank = (verdict) => (verdict.status === 'form' ? 2 : verdict.message ? 1 : 0);
+  let direct = null;
+  let fallback = null;
+  for (const candidate of candidates) {
+    const { fallback: isFallback, ...verdict } = gradeEquation(candidate, responses, itemAsTyped || degenerateThroughProtons(candidate));
+    if (verdict.status === 'correct') return verdict;
+    if (isFallback) fallback = fallback ?? verdict;
+    else if (rank(verdict) > 0 && (!direct || rank(verdict) > rank(direct))) direct = verdict;
+  }
+  return direct ?? fallback ?? { status: 'incorrect' };
+}
+
+/** One candidate's verdict on a response's readings; `typedOnly` compares as typed (no H⁺/H₃O⁺ reading). */
+function gradeEquation(key, responses, typedOnly) {
+  const hydrogenIon = !typedOnly && (holdsHydrogenIon(key) || responses.some(holdsHydrogenIon));
+  const comparedKey = hydrogenIon ? asProtons(key) : typedOnly ? asTyped(key) : key;
+  const compare = (typed) => (hydrogenIon ? asProtons(typed) : typedOnly ? asTyped(typed) : typed);
   let best = { status: 'incorrect' };
   for (const typed of responses) {
-    const response = hydrogenIon ? asProtons(typed) : typed;
+    const response = compare(typed);
     const left = matchSide(comparedKey.sides[0], response.sides[0]);
     const right = matchSide(comparedKey.sides[1], response.sides[1]);
     // The right substances: the same species on each side, read in one
@@ -821,7 +930,9 @@ export function checkEquation(input, answer) {
         if (statesAgree && typed.equilibrium !== key.equilibrium) {
           return { status: 'form', message: key.equilibrium ? EQUILIBRIUM_ARROW : ONE_WAY_ARROW };
         }
-        if (statesAgree) return { status: 'correct' };
+        // `H+ -> H+` is never right, whatever the key (one reading of a response that reads two ways).
+        if (statesAgree && !sameBothSides(asTyped(typed))) return { status: 'correct' };
+        if (statesAgree) continue;
         best = { status: 'form', message: STATE_DIFFERS };
         continue;
       }
@@ -839,12 +950,15 @@ export function checkEquation(input, answer) {
       best = { status: 'incorrect', message: 'Those are the right substances, but the equation is not balanced: count each element, and the charge, on both sides.' };
     }
   }
-  if (best.status === 'incorrect' && otherSolution(key, responses)) return { status: 'form', message: OTHER_SOLUTION };
+  if (best.status === 'incorrect') {
+    const medium = otherSolution(key, responses);
+    if (medium) return { status: 'form', message: medium, fallback: true };
+  }
   if (best.status === 'incorrect' && !best.message) {
     const divided = simplestRatioFormula(key, responses);
-    if (divided) return { status: 'form', message: divided };
-    if (missingElectrons(key, responses)) return { status: 'incorrect', message: NO_ELECTRONS };
-    if (otherFormulaWriting(comparedKey, hydrogenIon ? responses.map(asProtons) : responses, key.equilibrium)) return { status: 'form', message: OTHER_FORMULA_WRITING };
+    if (divided) return { status: 'form', message: divided, fallback: true };
+    if (missingElectrons(key, responses)) return { status: 'incorrect', message: NO_ELECTRONS, fallback: true };
+    if (otherFormulaWriting(comparedKey, responses.map(compare), key.equilibrium)) return { status: 'form', message: OTHER_FORMULA_WRITING, fallback: true };
   }
   return best;
 }
@@ -862,7 +976,11 @@ export function checkEquation(input, answer) {
  * key's, and the arrow and every typed state too: with either also wrong it
  * is plainly incorrect, so the message never masks them.
  */
-export const OTHER_FORMULA_WRITING = 'Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as the question prints it.';
+// "As this book prints it", not "as the question prints it" (November 30,
+// 2026): a product the question does not print (14.1: methanol typed HOCH3
+// for CH₃OH) has no print in the question. The formula field has its own
+// sentence; check-rate.mjs's RATE_ATOM_ORDER is a separate constant.
+export const OTHER_FORMULA_WRITING = 'Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it.';
 function otherFormulaWriting(key, responses, equilibrium) {
   return responses.some((response) => {
     if (response.equilibrium !== equilibrium) return false;
@@ -1083,7 +1201,7 @@ export function checkChem(input, answer, { accept = '', form } = {}) {
   if (form === 'quantum-numbers') return checkQuantum(typed, answer);
   if (form === 'rate-law') return checkRateLaw(typed, answer);
   if (form === 'mass-action') return checkMassAction(typed, answer);
-  return form === 'equation' ? checkEquation(typed, answer) : checkFormula(typed, answer, { accept });
+  return form === 'equation' ? checkEquation(typed, answer, { accept }) : checkFormula(typed, answer, { accept });
 }
 
 /** What the field shows a learner it has read, or '' when it reads nothing yet. */
@@ -1144,7 +1262,22 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
     }
     return null;
   }
-  if (accept) return 'an equation takes no accept list: species order and state symbols are already free';
+  const own = equationKeyProblem(answer, written);
+  if (own) return own;
+  const members = acceptMembers(accept);
+  const seen = new Set();
+  for (const member of members) {
+    const problem = equationAcceptProblem(member, answer, written);
+    if (problem) return problem;
+    const id = statedCanon(readEquation(member)[0]);
+    if (seen.has(id)) return `the accept member ${JSON.stringify(member)} is listed twice`;
+    seen.add(id);
+  }
+  return null;
+}
+
+/** Why an equation KEY (or an accept member, read as one) cannot be graded, or null. */
+function equationKeyProblem(answer, written) {
   const equations = readEquation(answer);
   if (!equations.length) return `${JSON.stringify(answer)} does not read as an equation with one arrow`;
   const equation = equations[0];
@@ -1164,6 +1297,69 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
     if (printed !== wanted) return `the coefficient ${JSON.stringify(printed)} is written ${JSON.stringify(wanted)} — a fraction in a key is the glyph where Unicode has one (½, ¼, ¾), otherwise its digits around the fraction slash U+2044 (3⁄2), never a slash, a decimal, or a mixed number`;
   }
   return null;
+}
+
+/** An equation's species, coefficients, states, and arrow as one string, duplicates on a side added up. */
+function statedCanon(equation) {
+  const sides = asTyped(equation).sides.map((side) => side.map(([species]) => `${species.coef}${species.canon}(${species.state ?? ''}${species.allotrope ? `,${species.allotrope}` : ''})`).sort().join(' + '));
+  return `${sides[0]}${equation.equilibrium ? ' <=> ' : ' -> '}${sides[1]}`;
+}
+
+const sameStated = (a, b) => a.canon === b.canon && (a.state ?? null) === (b.state ?? null) && (a.allotrope ?? null) === (b.allotrope ?? null);
+
+/** `X + H⁺ ⟶ Y` (H⁺ with coefficient 1, one other reactant, one product, each once): `{ x, y }`, or null. */
+function protonForm(equation) {
+  const [left, right] = asTyped(equation).sides.map((side) => side.map(([species]) => species));
+  if (left.length !== 2 || right.length !== 1 || [...left, ...right].some((species) => species.coef !== 1)) return null;
+  const at = left.findIndex((species) => species.canon === PROTON);
+  if (at < 0 || left[1 - at].canon === PROTON) return null;
+  return { x: left[1 - at], y: right[0] };
+}
+
+/** `X + H₂O ⟶ Y + OH⁻` (each once; with X = H₂O, `2H₂O ⟶ Y + OH⁻`): `{ x, y }`, or null. */
+function waterForm(equation) {
+  const [left, right] = asTyped(equation).sides.map((side) => side.map(([species]) => species));
+  if (right.length !== 2 || right.some((species) => species.coef !== 1)) return null;
+  const hydroxide = right.findIndex((species) => species.canon === HYDROXIDE);
+  if (hydroxide < 0 || right[1 - hydroxide].canon === HYDROXIDE) return null;
+  const y = right[1 - hydroxide];
+  if (left.length === 1 && left[0].canon === WATER && left[0].coef === 2) return { x: { ...left[0], coef: 1 }, y };
+  if (left.length !== 2 || left.some((species) => species.coef !== 1)) return null;
+  const water = left.findIndex((species) => species.canon === WATER);
+  if (water < 0) return null;
+  return { x: left[1 - water], y };
+}
+
+/** Whether one equation is the H⁺ form and the other the water form of one proton transfer, under either arrow. */
+function protonPair(a, b) {
+  const pair = (h, w) => Boolean(h && w) && sameStated(h.x, w.x) && sameStated(h.y, w.y);
+  return pair(protonForm(a), waterForm(b)) || pair(protonForm(b), waterForm(a));
+}
+
+export const EQUATION_ACCEPT_KINDS = 'an equation\'s accept member is only one of two things: the key under the other arrow (the same species, coefficients, and states with ⟶ for ⇌, or the reverse), or the water form of a proton taken from H⁺ or the H⁺ form of one taken from water (X + H⁺ ⟶ Y beside X + H₂O ⟶ Y + OH⁻, under either arrow; with X = H₂O, 2H₂O ⟶ H₃O⁺ + OH⁻)';
+
+/**
+ * Why `member` cannot be an `accept` member of the equation key `answer`, or
+ * null (the narrow ruling, November 30, 2026). The key's own rules apply to
+ * the member as written, and it is written in the book's print, as the field
+ * prints it back; it is not the same species on both sides, not already
+ * graded correct against the key, and it is one of the two kinds
+ * (EQUATION_ACCEPT_KINDS). Another partner (`NH₃ + HCl ⟶ NH₄⁺ + Cl⁻` for
+ * `NH₃ + H⁺ ⟶ NH₄⁺`) is another reaction, refused.
+ */
+function equationAcceptProblem(member, answer, written) {
+  const own = equationKeyProblem(member, written);
+  if (own) return `the accept member ${JSON.stringify(member)}: ${own}`;
+  const printed = previewChem(member, 'equation');
+  if (written && printed !== member) return `the accept member ${JSON.stringify(member)} is not in the book's print, as a key is: write it ${JSON.stringify(printed)}`;
+  const equation = readEquation(member)[0];
+  if (sameBothSides(asTyped(equation))) return `the accept member ${JSON.stringify(member)} has the same species and coefficients on both sides`;
+  if (checkEquation(member, answer).status === 'correct') return `the accept member ${JSON.stringify(member)} is already graded correct against the key — H⁺ and H₃O⁺, species order, and state symbols are already free`;
+  const key = readEquation(answer)[0];
+  const flipped = (text) => text.replace(/ <=> | -> /, (arrow) => (arrow === ' -> ' ? ' <=> ' : ' -> '));
+  if (statedCanon(equation) === flipped(statedCanon(key))) return null;
+  if (protonPair(key, equation)) return null;
+  return `${EQUATION_ACCEPT_KINDS}; ${JSON.stringify(member)} is neither`;
 }
 
 /** Each species' leading coefficient in a key as printed, with its value: [['½', 0.5], ['4', 4]]. */

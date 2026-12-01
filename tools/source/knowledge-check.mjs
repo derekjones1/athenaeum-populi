@@ -72,6 +72,7 @@ import { normalizeStem } from '../lib/practice-index.mjs';
 import { extractExercises, readLedger } from '../verify/answer-ledger.mjs';
 import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 import { foldedForms, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
+import { equationMemberPrinted } from '../lint/lints-leaks.mjs';
 
 const CHECK_FILE = /^knowledge-check-(\d+)-(\d+)\.md$/;
 const CHAPTER_DIR = /^(\d+)-/;
@@ -203,7 +204,10 @@ export function checkItems(markdown) {
   for (const kind of ['multiplechoice', 'textin', 'selfcheck', 'sortbins', 'fillin']) {
     for (const sc of shortcodes(markdown, kind)) {
       const p = sc.params;
-      const keys = kind === 'textin' ? [p.answer, ...String(p.accept ?? '').split('|')]
+      // An equation field's accept members are equations, not words
+      // (November 30, 2026): they are searched for as equations below.
+      const equationField = kind === 'textin' && p.answerForm === 'equation';
+      const keys = kind === 'textin' ? [p.answer, ...(equationField ? [] : String(p.accept ?? '').split('|'))]
         : kind === 'multiplechoice' ? [p.answer] : [];
       // A fill-in's key is a number: it leaks where another item prints the
       // same VALUE, however it is written. Three digits or more — a count
@@ -229,6 +233,8 @@ export function checkItems(markdown) {
         number: number && String(number.mantissa).length >= 3 ? { numeral: number, written: String(p.answer) } : null,
         numerals: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, printedNumerals(numeralText(text))])),
         printed: Object.fromEntries(Object.entries(printed).map(([part, text]) => [part, ` ${normalizeText(text)} `])),
+        raw: printed,
+        equationParams: equationField && p.accept ? p : null,
       });
     }
   }
@@ -258,6 +264,16 @@ export function findLeaks(markdown) {
           const form = forms.find((f) => text.includes(` ${f} `));
           if (form) leaks.push({ key, keyLine: owner.line, printedLine: other.line, part, as: form, distance: Math.abs(other.index - owner.index) });
         }
+      }
+    }
+  }
+  // An equation field's accept member printed as an equation, either way round.
+  for (const owner of items.filter((item) => item.equationParams)) {
+    for (const other of items) {
+      if (other === owner) continue;
+      for (const [part, text] of Object.entries(other.raw)) {
+        const hit = equationMemberPrinted(text, owner.equationParams);
+        if (hit) leaks.push({ key: hit.member, keyLine: owner.line, printedLine: other.line, part, as: hit.norm, distance: Math.abs(other.index - owner.index) });
       }
     }
   }

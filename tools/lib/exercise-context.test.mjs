@@ -124,8 +124,17 @@ test('"the figure of …, below" binds the next figure after the item, whatever 
     '{{< mediafigure src="chemistry/CNX_Chem_06_02_BohrArrows" kind="diagram" alt="Arrows." >}}\nCaption.\n{{< /mediafigure >}}',
   ].join('\n\n');
   assert.deepEqual([...mediaBindings(page).values()], ['CNX_Chem_06_02_BohrArrows']);
-  // "Above" in the same form is not read (5.2's calorimeter would rebind finished items).
-  assert.equal(referencesContext({ kind: 'fillin', params: { question: 'Using the figure of the polystyrene-cup calorimeter above, find q.' } })?.phrase ?? null, null);
+  // "Above" in the same form is not read unless the named picture above is
+  // (`namedAbove`), and then it binds only the one picture the name picks out:
+  // no picture of 5.2 says "polystyrene-cup calorimeter" whole, so its
+  // finished items keep the binding they have unread — nothing.
+  const calorimeterAsk = 'Using the figure of the polystyrene-cup calorimeter above, find q.';
+  assert.equal(referencesContext({ kind: 'fillin', params: { question: calorimeterAsk } }, { namedAbove: false })?.phrase ?? null, null);
+  const calorimeterPage = [
+    '{{< mediafigure src="chemistry/CNX_Chem_05_02_Calorim" kind="diagram" alt="A cutaway drawing of two nested polystyrene cups holding a blue liquid." >}}\nA simple calorimeter.\n{{< /mediafigure >}}',
+    `{{< fillin question="${calorimeterAsk}" answer="1" >}}`,
+  ].join('\n\n');
+  assert.deepEqual([...mediaBindings(calorimeterPage).values()], []);
 });
 
 test('"the table" binds to the Markdown table, not to a picture that stands nearer (Chemistry 5.1)', () => {

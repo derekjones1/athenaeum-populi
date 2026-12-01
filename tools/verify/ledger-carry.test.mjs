@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { extractExercises, validateRecord } from './answer-ledger.mjs';
-import { pageBlocks, planCarry, planRebind, snapshot } from './ledger-carry.mjs';
+import { acceptNeutral, pageBlocks, planCarry, planRebind, snapshot } from './ledger-carry.mjs';
 
 const TOOL = new URL('./ledger-carry.mjs', import.meta.url).pathname;
 
@@ -223,4 +223,14 @@ test('the CLI lists the moves without writing, writes them with --out, and refus
   writeFileSync(join(dir, 'old.json'), JSON.stringify(snap.exercises));
   assert.equal(run(['rebind', 'old.json', 'content']).status, 2, 'a snapshot from before the blocks were recorded cannot prove a block was on the page');
   assert.equal(run(['plan', 'old.json', 'content', '--out', 'carry']).status, 0, 'plan still reads the older snapshot');
+});
+
+// November 30, 2026: an equation field's accept members are equations, graded by check-chem.mjs.
+test('an equation field\'s accept addition carries; its removal does not', () => {
+  const params = { question: 'Write the equation for the reaction of NH₃ with H⁺.', answer: 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)', answerForm: 'equation', hint: 'h' };
+  const accept = 'NH₃(aq) + H⁺(aq) ⇌ NH₄⁺(aq)|NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)|NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)';
+  const before = { kind: 'textin', params };
+  const now = { kind: 'textin', params: { ...params, accept } };
+  assert.equal(acceptNeutral(before, now), true, 'the key still grades correct');
+  assert.equal(acceptNeutral(now, before), false, 'the water form no longer grades correct');
 });

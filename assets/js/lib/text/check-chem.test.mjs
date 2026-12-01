@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   checkChem, checkEquation, checkFormula, chemCanon, chemKeyProblem, fractionText, prettySpecies, previewChem, readSpecies, MULTIPLIED_FORMULA, ONE_MOLE, OTHER_FORMULA_WRITING, STATE_DIFFERS,
+  EQUILIBRIUM_ARROW, ONE_WAY_ARROW, OTHER_SOLUTION_ACID, OTHER_SOLUTION_BASE, EQUATION_ACCEPT_KINDS,
 } from './check-chem.mjs';
 
 const formula = (typed, key, accept = '') => checkFormula(typed, key, { accept }).status;
@@ -245,8 +246,8 @@ test('only water cancels: spectator ions stay, and a net ionic equation is not t
 // Chemistry 2e 4.2: the half-reaction method balances with H⁺ and converts to
 // a basic solution in a last step, so a learner who stops early types the
 // right reaction in acid against a key in base (and the reverse).
-test('the right reaction balanced for the other solution is told to use the solution the question names', () => {
-  const medium = /solution the question names/;
+test('the right reaction balanced for the other solution is told which ion the answer has', () => {
+  const medium = /^That is balanced, but it is written with (OH⁻|H⁺ \(or H₃O⁺\)) where the answer has (H⁺ \(or H₃O⁺\)|OH⁻)\./;
   const pairs = [
     // Base keys (4.37(e), (h); 4.41(a), (b); Check Your Learning) against their acid forms.
     ['6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq)', '2IO3- + 12H+ + 10e- -> I2 + 6H2O'],
@@ -268,6 +269,8 @@ test('the right reaction balanced for the other solution is told to use the solu
     const result = checkEquation(typed, key);
     assert.equal(result.status, 'form', `${typed} against ${key}`);
     assert.match(result.message, medium, typed);
+    // The sentence names the ion the KEY holds (November 30, 2026).
+    assert.equal(result.message, /OH⁻/.test(key) ? OTHER_SOLUTION_BASE : OTHER_SOLUTION_ACID, typed);
     assert.equal(chemKeyProblem(key, 'equation'), null, key);
   }
   // Doubled in the other solution: still the solution first.
@@ -374,7 +377,7 @@ test('a key must read one way, and an equation key must balance in lowest terms'
   assert.match(chemKeyProblem('8H⁺ + MnO₄⁻ + 4e⁻ ⟶ Mn²⁺ + 4H₂O', 'equation'), /not balanced/, 'charge counts');
   assert.match(chemKeyProblem('4Na + 4H₂O ⟶ 4NaOH + 2H₂', 'equation'), /lowest terms/);
   assert.match(chemKeyProblem('2Na + 2H₂O', 'equation'), /one arrow/);
-  assert.match(chemKeyProblem('H₂ + Cl₂ ⟶ 2HCl', 'equation', 'x'), /no accept list/);
+  assert.match(chemKeyProblem('H₂ + Cl₂ ⟶ 2HCl', 'equation', 'x'), /does not read as an equation/);
   assert.match(chemKeyProblem('H₂O', 'name'), /not a text form/);
 });
 
@@ -792,4 +795,112 @@ test('a charge typed alone against an ion\'s symbol is told the symbol is missin
   assert.notEqual(grade('2-', 'CO₂').message, BARE_CHARGE_MESSAGE);
   assert.notEqual(grade('3', 'P³⁻').message, BARE_CHARGE_MESSAGE);
   assert.equal(grade('P3-', 'P³⁻').status, 'correct');
+});
+
+// November 30, 2026 (the narrow ruling): an equation field's `accept` holds
+// the key under its other arrow, or the water form / H⁺ form of one proton
+// transfer; a degenerate key is compared as typed; three sentences say only
+// what is true. The table is Chemistry 2e 14.1's.
+test('an equation field grades its accept members as keys (Chemistry 14.1 acceptance table)', () => {
+  const grade = (typed, key, accept = '') => checkChem(typed, key, { form: 'equation', accept });
+  const rows = [
+    ['NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)', 'NH₃(aq) + H⁺(aq) ⇌ NH₄⁺(aq)|NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)|NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)',
+      ['NH3 + H+ -> NH4+', 'NH3 + H+ <=> NH4+', 'NH3 + H2O -> NH4+ + OH-', 'NH3 + H2O <=> NH4+ + OH-', 'NH3 + H3O+ -> NH4+ + H2O'],
+      ['NH3 + HCl -> NH4+ + Cl-', 'NH4+ -> NH3 + H+', 'NH3 + H2O -> NH4+ + 2OH-']],
+    ['H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)', 'H₂O(l) + H⁺(aq) ⇌ H₃O⁺(aq)|2H₂O(l) ⟶ H₃O⁺(aq) + OH⁻(aq)|2H₂O(l) ⇌ H₃O⁺(aq) + OH⁻(aq)',
+      ['H2O + H+ -> H3O+', 'H2O + H+ <=> H3O+', '2H2O -> H3O+ + OH-', 'H2O + H2O <=> H3O+ + OH-'],
+      ['H+ -> H+', 'H3O+ -> H3O+', 'H3O+ -> H2O + H+', 'H2O -> H+ + OH-', 'H2O + H3O+ -> H3O+ + H2O']],
+    ['OH⁻(aq) + H⁺(aq) ⟶ H₂O(l)', 'OH⁻(aq) + H⁺(aq) ⇌ H₂O(l)', ['OH- + H+ -> H2O', 'OH- + H+ <=> H2O', 'OH- + H3O+ -> 2H2O'], []],
+    ['H₃O⁺(aq) ⟶ H⁺(aq) + H₂O(l)', 'H₃O⁺(aq) ⇌ H⁺(aq) + H₂O(l)', ['H3O+ -> H+ + H2O', 'H3O+ <=> H2O + H+'],
+      ['H+ -> H+', 'H3O+ + H2O -> H2O + H3O+', 'H2O + H+ -> H3O+']],
+    ['CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)', 'CH₃CO₂H(aq) ⇌ H⁺(aq) + CH₃CO₂⁻(aq)',
+      ['CH3CO2H -> H+ + CH3CO2-', 'CH3CO2H <=> H+ + CH3CO2-', 'CH3CO2H + H2O -> H3O+ + CH3CO2-', 'CH3CO2H + H2O <=> H3O+ + CH3CO2-'], []],
+    ['NH₃(aq) ⟶ H⁺(aq) + NH₂⁻(aq)', 'NH₃(aq) ⇌ H⁺(aq) + NH₂⁻(aq)', ['NH3 + H2O -> H3O+ + NH2-'], ['NH3 + H2O -> NH4+ + OH-']],
+  ];
+  for (const [key, accept, right, wrong] of rows) {
+    assert.equal(chemKeyProblem(key, 'equation', accept), null, `${key} | ${accept}`);
+    for (const typed of right) assert.equal(grade(typed, key, accept).status, 'correct', `${typed} against ${key}`);
+    for (const typed of wrong) assert.equal(grade(typed, key, accept).status, 'incorrect', `${typed} against ${key}`);
+  }
+  assert.match(grade('NH3 + H2O -> NH4+ + 2OH-', rows[0][0], rows[0][1]).message, /not balanced/);
+  const acetic = rows[4];
+  assert.deepEqual(grade('CH3CO2H + OH- -> CH3CO2- + H2O', acetic[0], acetic[1]), { status: 'form', message: OTHER_SOLUTION_ACID });
+  assert.deepEqual(grade('CH3COOH -> H+ + CH3COO-', acetic[0], acetic[1]), { status: 'form', message: OTHER_FORMULA_WRITING });
+  assert.deepEqual(grade('2Na + 2H2O <=> 2NaOH + H2', '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)'), { status: 'form', message: ONE_WAY_ARROW });
+});
+
+test('A1: a key that reads H⁺ ⟶ H⁺ through H₃O⁺ is compared as typed, and H⁺ ⟶ H⁺ is never correct', () => {
+  for (const key of ['H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)', 'H₃O⁺(aq) ⟶ H⁺(aq) + H₂O(l)']) {
+    for (const typed of ['H+ -> H+', 'H3O+ -> H3O+', 'H2O + H3O+ -> H3O+ + H2O']) assert.equal(equation(typed, key), 'incorrect', `${typed} against ${key}`);
+  }
+  assert.equal(equation('H3O+ -> H2O + H+', 'H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)'), 'incorrect', 'the reverse');
+  assert.equal(equation('H+ + H2O -> H3O+', 'H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)'), 'correct', 'species order is still free');
+  // As typed, the same species twice on a side is added up.
+  assert.equal(equation('H2O + H2O -> H3O+ + OH-', '2H₂O(l) ⟶ H₃O⁺(aq) + OH⁻(aq)'), 'correct');
+  // Never correct against any key, even one that is itself the same both sides.
+  assert.equal(equation('H+ -> H+', 'H⁺(aq) ⟶ H⁺(aq)'), 'incorrect');
+  // An ordinary key keeps reading H₃O⁺ as H⁺ + H₂O.
+  assert.equal(equation('NH3 + H3O+ -> NH4+ + H2O', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)'), 'correct');
+});
+
+test('A2–A4: the arrow, other-solution, and other-writing sentences assert only what is true', () => {
+  assert.equal(ONE_WAY_ARROW, 'Those are the right substances and coefficients — now write the equation with a single arrow (->), as the answer does.');
+  assert.doesNotMatch(ONE_WAY_ARROW, /equilibrium|completion/);
+  assert.match(EQUILIBRIUM_ARROW, /does not go to completion/);
+  assert.equal(OTHER_SOLUTION_ACID, 'That is balanced, but it is written with OH⁻ where the answer has H⁺ (or H₃O⁺). Write it with H⁺ (or H₃O⁺) and no OH⁻.');
+  assert.equal(OTHER_SOLUTION_BASE, 'That is balanced, but it is written with H⁺ (or H₃O⁺) where the answer has OH⁻. Write it with OH⁻ and no H⁺.');
+  assert.deepEqual(checkEquation('NH3 + H2O -> NH4+ + OH-', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)'), { status: 'form', message: OTHER_SOLUTION_ACID });
+  assert.deepEqual(checkEquation('Cl- + 3H2O -> ClO3- + 6H+ + 6e-', 'Cl⁻(aq) + 6OH⁻(aq) ⟶ ClO₃⁻(aq) + 3H₂O(l) + 6e⁻'), { status: 'form', message: OTHER_SOLUTION_BASE });
+  assert.equal(OTHER_FORMULA_WRITING, 'Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it.');
+  // 14.1: methanol typed HOCH3 for CH₃OH, a product the question does not print.
+  assert.deepEqual(checkEquation('CH3O- + H+ -> HOCH3', 'CH₃O⁻(aq) + H⁺(aq) ⟶ CH₃OH(aq)'), { status: 'form', message: OTHER_FORMULA_WRITING });
+});
+
+test('an arrow sentence is never returned while an accept member carries the other arrow', () => {
+  const key = '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)';
+  const both = '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(g)';
+  assert.equal(chemKeyProblem(key, 'equation', both), null);
+  for (const typed of ['2Na + 2H2O <=> 2NaOH + H2', '2Na + 2H2O -> 2NaOH + H2']) assert.equal(checkChem(typed, key, { form: 'equation', accept: both }).status, 'correct', typed);
+  // Only the other arrow's own verdicts remain: a doubled equation is told its coefficients, under either arrow.
+  assert.match(checkChem('4Na + 4H2O <=> 4NaOH + 2H2', key, { form: 'equation', accept: both }).message, /smallest whole-number/);
+  // The key's own message comes first among equals.
+  assert.equal(checkChem('2Na(g) + 2H2O -> 2NaOH + H2', key, { form: 'equation', accept: both }).message, STATE_DIFFERS);
+});
+
+test('chemKeyProblem holds an equation accept member to the two kinds', () => {
+  const ammonia = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
+  assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + H₃O⁺(aq) ⟶ NH₄⁺(aq) + H₂O(l)'), /already graded correct against the key/);
+  assert.equal(chemKeyProblem(ammonia, 'equation', 'NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)'), `${EQUATION_ACCEPT_KINDS}; "NH₃(aq) + HCl(aq) ⟶ NH₄⁺(aq) + Cl⁻(aq)" is neither`);
+  assert.match(EQUATION_ACCEPT_KINDS, /other arrow/);
+  assert.match(EQUATION_ACCEPT_KINDS, /water form/);
+  assert.match(chemKeyProblem('OH⁻(aq) + H⁺(aq) ⟶ H₂O(l)', 'equation', 'OH⁻(aq) + H₂O(l) ⟶ H₂O(l) + OH⁻(aq)'), /same species and coefficients on both sides/);
+  assert.match(chemKeyProblem(ammonia, 'equation', 'NH3 + H2O -> NH4+ + OH-'), /accept member "NH3 \+ H2O -> NH4\+ \+ OH-"/);
+  assert.match(chemKeyProblem(ammonia, 'equation', 'NH3 + H2O -> NH4^+ + OH^-'), /not in the book's print/);
+  const sodium = '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)';
+  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2Na⁺(aq) + 2OH⁻(aq) + H₂(g)'), /is neither/);
+  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(l)'), /is neither/, 'another state is not the other arrow');
+  assert.match(chemKeyProblem(sodium, 'equation', '4Na(s) + 4H₂O(l) ⇌ 4NaOH(aq) + 2H₂(g)'), /lowest terms/);
+  assert.match(chemKeyProblem(sodium, 'equation', 'Na(s) + H₂O(l) ⇌ NaOH(aq) + H₂(g)'), /not balanced/);
+  assert.match(chemKeyProblem(sodium, 'equation', '2Na(s) + 2H₂O(l) ⇌ 2NaOH(aq) + H₂(g)|2H₂O(l) + 2Na(s) ⇌ H₂(g) + 2NaOH(aq)'), /listed twice/);
+  // Redundant: the water writing of an acid's ionization is already the key.
+  assert.match(chemKeyProblem('CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)', 'equation', 'CH₃CO₂H(aq) + H₂O(l) ⟶ H₃O⁺(aq) + CH₃CO₂⁻(aq)'), /already graded correct/);
+  // The H⁺ form beside a water-form key, and either arrow on the member.
+  assert.equal(chemKeyProblem('NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)', 'equation', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)'), null);
+  // The water form must keep X and Y, states and all.
+  assert.match(chemKeyProblem(ammonia, 'equation', 'NH₃(g) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)'), /is neither/);
+});
+
+// The coordinator's probe (November 30, 2026): a direct match on an accept
+// member outranks a fallback sentence from the key.
+test('a direct verdict from any candidate outranks a fallback from the key', () => {
+  const key = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
+  const accept = 'NH₃(aq) + H⁺(aq) ⇌ NH₄⁺(aq)|NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)|NH₃(aq) + H₂O(l) ⇌ NH₄⁺(aq) + OH⁻(aq)';
+  const grade = (typed, k = key, a = accept) => checkChem(typed, k, { form: 'equation', accept: a });
+  assert.deepEqual(grade('2NH3 + 2H2O -> 2NH4+ + 2OH-'), { status: 'form', message: 'That is balanced — now write it with the smallest whole-number coefficients.' });
+  assert.deepEqual(grade('NH3(g) + H2O(l) -> NH4+(aq) + OH-(aq)'), { status: 'form', message: STATE_DIFFERS });
+  assert.match(grade('NH3 + H2O -> NH4+ + 2OH-').message, /not balanced/);
+  const acetic = 'CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)';
+  const other = 'CH₃CO₂H(aq) ⇌ H⁺(aq) + CH₃CO₂⁻(aq)';
+  assert.deepEqual(grade('CH3CO2H + OH- -> CH3CO2- + H2O', acetic, other), { status: 'form', message: OTHER_SOLUTION_ACID });
+  assert.deepEqual(grade('CH3COOH -> H+ + CH3COO-', acetic, other), { status: 'form', message: OTHER_FORMULA_WRITING });
 });

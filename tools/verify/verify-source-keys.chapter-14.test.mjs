@@ -207,3 +207,16 @@ test('14.1 [11]: a correction inside a sample answer is read as in a plain model
   assert.equal(asPrinted.status, 'reworded');
   assert.equal(asPrinted.swaps, undefined, 'the source\'s own states: nothing to disclose');
 });
+
+// November 30, 2026: an equation field's `accept` (the key under the other
+// arrow, or the water / H⁺ form) is not a source print. The item is held by
+// its KEY alone: a member neither confirms a wrong key nor fails a right one.
+test('14.1: an equation item is confirmed by its key, never by an accept member', { skip: skip141 }, () => {
+  const units141 = keyedUnits(readFileSync(file141, 'utf8'));
+  const lead = 'State which of the following species are amphiprotic and write chemical equations illustrating the amphiprotic character of these species: NH₃.';
+  const closing = 'Enter the equation for the reaction of NH₃ with OCH₃⁻.';
+  const item = (answer, accept) => ({ type: 'textin', question: `${lead} ${closing}`, answer, accept, form: 'equation' });
+  const status = (entry) => judgeKeyedUnit(entry, units141)?.status;
+  assert.equal(status(item('NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH', 'NH₃ + OCH₃⁻ ⇌ NH₂⁻ + CH₃OH')), 'confirmed');
+  assert.equal(status(item('NH₃ + OCH₃⁻ ⇌ NH₂⁻ + CH₃OH', 'NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH')), 'key-differs', 'the source\'s print as a member vouches for nothing');
+});

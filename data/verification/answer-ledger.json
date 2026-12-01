@@ -6295,10 +6295,6 @@
     "result": "agrees"
    }
   },
-  "0b74a22c9798924c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (d) (open-equation, sample form; ruling B)"
-  },
   "0b7aa87715c534d5": {
    "verdict": "ok",
    "solved": {
@@ -6341,14 +6337,6 @@
   "0b7fb179e7a45edf": {
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 529): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "0b85d85f3645bc71": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (f), equation with H⁺ (ruling B′)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "0b8ba1043e796a83": {
    "verdict": "ok",
@@ -6477,14 +6465,6 @@
   "0bb7cc90370e214b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "0bb938113eaf8d74": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm69160048 (printed 41); graph reading of CNX_Chem_10_03_VapPress2, water curve at 83.3 kPa: drawn 95.4 °C, Appendix E 94.6 °C, within a tenth of the 20 °C division -> key 94.6 (run facts decision 12), reading:20; source 'approximately 95 °C' inside the interval",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -7609,6 +7589,14 @@
     "result": "agrees"
    }
   },
+  "0de29a2aae391d91": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50664544 (40%); KBr curve 60.8 g/100 g H₂O at 10 °C → 37.8% → 40 at one significant digit, as the stem asks | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0de361c5976f1fbc": {
    "verdict": "ok",
    "note": "CT fs-idp8568960: model answer transcribes solution fs-idp46667424 verbatim, checks decompose its two clauses plus the water clause. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -7777,15 +7765,6 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
-   }
-  },
-  "0e2d9905f559dbce": {
-   "verdict": "ok",
-   "note": "source-keyed: m68751 Check Your Learning fs-idp10418864 part (b), answer \"~18 mL\"; a graph reading (reading:5) keyed 17.7 mL — the 1/P line as drawn measures 17.6 at 1/11.0 psi and the figure's labeled points (PV = 195) give 17.7; the source's 18 is inside 16.7 to 18.7. A self-check until November 17, 2026. Provenance written by hand.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Parent, November 17, 2026: a graph reading (reading:5), an interval by its form. The key is 17.7 mL (the line as drawn measures 17.6 at 1/P = 0.0909; the labeled points give 17.7); the solver's 18 and its measured 17.8 both lie in 16.7 to 18.7 and grade correct, as does the source's \"~18 mL\" (CNXML fs-idp10418864, part (b))."
    }
   },
   "0e31676c4e6652e5": {
@@ -8641,10 +8620,6 @@
     "result": "agrees"
    }
   },
-  "0fc534bdf7a9c8a3": {
-   "verdict": "ok",
-   "note": "CNXML exercise fs-id1167662614430 (unkeyed Critical Thinking); its two figure links (OSC_Microbio_11_02_DNARep, OSC_Microbio_11_02_MesStahl) rendered as describing phrases per playbook rule. Model answer assembled from the Meselson-Stahl paragraph's own account of the one-round vs. two-round results. CHECKER D3: the model answer's clause 'a single purple band positioned closer to the red ¹⁴N band ... to replace ¹⁵N' repairs the garbled CNXML sentence fs-id1167662443949 (prints '<sup>14</sup><sup>14</sup>' / '<sup>15</sup>' with no 'N'); the ¹⁴N/¹⁵N reading is the only sensible one and is now disclosed in the footer and logged as a suspected source defect. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
   "0fc7c05b7db63836": {
    "verdict": "ok",
    "note": "source exercise fs-idm50302448 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -8732,14 +8707,6 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "0fe602009acc91a9": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp10418864 part (c): 6.5 psi x 30.0 mL / 11.0 psi = 17.727 -> 18 mL (two figures, 6.5 psi); source prints 17.7, corrected per decision 14 (erratum 3206)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -9745,6 +9712,14 @@
     "result": "agrees"
    }
   },
+  "11e803d58b75117a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (e), equation with one H⁺ (ruling B′; the stem says one H⁺ since November 30, 2026)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "11e95874746e87bb": {
    "verdict": "ok",
    "note": "KC 2 9.3 § Cell Growth, m66380 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -9878,6 +9853,10 @@
   "1227cfee232b96f0": {
    "verdict": "ok",
    "note": "body CYU, Electron Microscopy subsection, bullet 1; model answer from §Electron Microscopy paras 1-2 | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "1229834d0ec71027": {
+   "verdict": "ok",
+   "note": "IL fs-id1983807 selfcheck; model = source solution fs-id1393149; fixed by fs-id2825202 + Figure 15.9 caption | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
   },
   "1229e7dc4c161ea6": {
    "verdict": "ok",
@@ -11766,14 +11745,6 @@
   },
   "159f6a89ab30bdf8": {
    "verdict": "ok"
-  },
-  "15a06df4873d7659": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm2891376 — key trigonal planar; part: Enter the molecular structure.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "15a1c8e5bece900d": {
    "verdict": "ok",
@@ -14067,6 +14038,14 @@
    "verdict": "ok",
    "note": "model answer is CNXML solution fs-id2897121 (m66480) verbatim; rubric checkpoints are clauses of that solution | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "195929c3884925a2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (c), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "195b1dbc14634ab0": {
    "verdict": "ok",
    "note": "source exercise fs-idp57788496 part (c); key homogeneous re-derived against the CNXML",
@@ -16191,10 +16170,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "1d34712e43e56ecb": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (f) (open-equation, sample form; ruling B)"
   },
   "1d35319b6bfb2aad": {
    "verdict": "ok",
@@ -19405,10 +19380,6 @@
     "result": "agrees"
    }
   },
-  "237615bfd12b59fd": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp10418864 closing comment: source answer text after (c), (a)/(b) named as the two graph readings above | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
   "237b87ca79ddd88a": {
    "verdict": "ok",
    "note": "source exercise fs-idm53911232 part (e), conjugate acid",
@@ -20196,14 +20167,6 @@
    "verdict": "ok",
    "note": "cos(105deg)=cos(45+60); Math.cos(105 deg in rad) vs (sqrt2-sqrt6)/4 agree to 1e-12. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "2520aa65fd64c3c1": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp50664544 (40%); KBr curve 60.8 g/100 g H₂O at 10 °C → 37.8% → 40 at one significant digit, as the stem asks",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "2522743abb5b7191": {
    "verdict": "ok",
    "note": "body CYU, stays selfcheck — honest answer assembles three separate processing steps (5' cap, poly-A tail, splicing) from § Transcription in Eukaryotes; unmatched. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -20219,14 +20182,6 @@
   "2526796171d50296": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "25269f12a3f22c3a": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (a), equation with H⁺ (ruling B′)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -22293,6 +22248,14 @@
     "result": "agrees"
    }
   },
+  "28f273c39e254845": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp10418864 part (c): 6.5 psi x 30.0 mL / 11.0 psi = 17.727 -> 18 mL (two figures, 6.5 psi); source prints 17.7, corrected per decision 14 (erratum 3206) | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "28fc96954c0d04e8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -23650,6 +23613,14 @@
     "result": "agrees"
    }
   },
+  "2b7dccb783c21ab9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (c), equation with H⁺ (ruling B′) | carried 2026-12-01 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2b7f80394dc4e242": {
    "verdict": "ok",
    "note": "KC 3 13.2 § Cerebral Cortex, m46533"
@@ -23905,15 +23876,6 @@
     "result": "agrees"
    }
   },
-  "2c0e54010166500f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp268784, [H3O+]; lime juice read at pH 2 on CNX_Chem_14_02_phscale (decision 9)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Both writings are graded correct: under sig-figs:1 the plain 0.01 and 1×10⁻² are the same one-figure value (playbook \"Measured quantities\"). Key 1\\times10^{-2} is the source's print. The packet bound this item to the indicator photograph, not the pH-scale chart its stem names; the solver read the chart. The binding is recorded as a tool defect."
-   }
-  },
   "2c0e57dc732251e7": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: tolerance (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -24144,6 +24106,14 @@
   "2c90c1910b545b04": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "2c9118a27b8d0298": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (f), equation with H⁺ (ruling B′) | carried 2026-12-01 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2c92fda774eb1c20": {
    "verdict": "ok",
@@ -26553,6 +26523,14 @@
     "result": "agrees"
    }
   },
+  "313682d5028c1ce6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (b), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "313685b909630db7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -28709,14 +28687,6 @@
    "verdict": "ok",
    "note": "CNXML fs-idp52114640 solution transcribed verbatim as model answer."
   },
-  "355ed966e5a7737f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (c), equation with H⁺ (ruling B′)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "355f4df0ba5e59fa": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -29429,14 +29399,6 @@
   "369812b731ab1e5d": {
    "verdict": "ok",
    "note": "RQ fs-id2596426 key B opsonization; fixed by fs-id2760204 last sentence",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "3699d98df881aa9b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (d), equation with H⁺ (ruling B′)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -31316,10 +31278,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "3a5953b26d0bd10a": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (a) (open-equation, sample form; ruling B)"
   },
   "3a5f41c3bae5eabe": {
    "verdict": "ok",
@@ -38140,6 +38098,14 @@
    "verdict": "ok",
    "note": "KC 2 9.5 § Superior Rotation and Inferior Rotation, m46398"
   },
+  "4757326837de1efc": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm2891376 — key trigonal planar; part: Enter the molecular structure. | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "475afbfbe8de300d": {
    "verdict": "ok"
   },
@@ -41242,10 +41208,6 @@
    "verdict": "ok",
    "note": "CT fs-id2650465 model answer = fs-id2575144 verbatim"
   },
-  "4d3283b8fd223ece": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (c) (open-equation, sample form; ruling B)"
-  },
   "4d328584d474a723": {
    "verdict": "ok"
   },
@@ -43040,6 +43002,10 @@
   "50c3d3c2e0dcd6ad": {
    "verdict": "ok"
   },
+  "50c4494739d0439a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16137760 (printed 19): solution carried whole as model answer | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
+  },
   "50c96eb8d25de9cf": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -44115,6 +44081,14 @@
    "note": "source exercise fs-idm45775568 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "52e38c21a5e4f053": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39772000 part (a): 'ion-dipole' | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -45429,6 +45403,15 @@
   "55909766fcde806a": {
    "verdict": "ok",
    "note": "author selfcheck, model = fs-id2021199 sentences 6-8 verbatim"
+  },
+  "5594bbbfcb3eb86b": {
+   "verdict": "ok",
+   "note": "source-keyed: m68751 Check Your Learning fs-idp10418864 part (b), answer \"~18 mL\"; a graph reading (reading:5) keyed 17.7 mL — the 1/P line as drawn measures 17.6 at 1/11.0 psi and the figure's labeled points (PV = 195) give 17.7; the source's 18 is inside 16.7 to 18.7. A self-check until November 17, 2026. Provenance written by hand. | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Parent, November 17, 2026: a graph reading (reading:5), an interval by its form. The key is 17.7 mL (the line as drawn measures 17.6 at 1/P = 0.0909; the labeled points give 17.7); the solver's 18 and its measured 17.8 both lie in 16.7 to 18.7 and grade correct, as does the source's \"~18 mL\" (CNXML fs-idp10418864, part (b))."
+   }
   },
   "559eeeb2a05ad9e1": {
    "verdict": "ok",
@@ -50965,6 +50948,14 @@
    "verdict": "ok",
    "note": "KC 1 3.5 § body The Cell Cycle Out of Control: Implications (fs-id1865047), m46034"
   },
+  "5fb6b14b11930be0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp268784, [OH-]; pOH 12 -> 1e-12 | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5fb884da2bd02e04": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -52223,15 +52214,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "6257a00ba5914e6c": {
-   "verdict": "ok",
-   "note": "source-keyed: m68751 Check Your Learning fs-idp10418864 part (a), answer \"about 17–18 mL\"; a graph reading (reading:5) keyed 18.4 mL, the P-V curve as the figure draws it at 11.0 psi (measured on CNX_Chem_09_03_BoylesLaw1-1300.webp: stroke 18.0 to 18.7), not the labeled points' 17.7 — disclosed deviation, erratum 3234 (the point (15.0, 13.0) is drawn at 15.8 mL). A self-check until November 17, 2026. Provenance written by hand (ledger:provenance labels a Chemistry fill-in author-built).",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Parent, November 17, 2026: the item is a graph reading (reading:5), whose answer is an interval by its form. The key is 18.4 mL, the curve as drawn (parent's pixel measurement: stroke 18.0 to 18.7 at 11.0 psi); the solver's 18.5 and its second reading 18 both lie in 17.4 to 19.4 and both grade correct. The source's \"about 17–18 mL\" is the disclosed deviation fs-idp10418864#check(a), erratum 3234 (the figure draws its point (15.0, 13.0) at 15.8 mL). The figure binding the solver reports (nearest figure above, not the syringe figure the stem names) is recorded in docs/history/chemistry.md."
-   }
-  },
   "62590154933e41e1": {
    "verdict": "ok",
    "note": "Try It 2: 3*4*5=60, multiplication principle. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -53355,6 +53337,14 @@
    "note": "key-term recall from the Glossary appendix: bioremediation (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "6521dc8d3572e7e7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (f), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -56719,10 +56709,6 @@
   "6c253ff394962942": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "6c27949f82e4e032": {
-   "verdict": "ok",
-   "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass"
   },
   "6c28a321100e28b5": {
    "verdict": "ok",
@@ -67798,10 +67784,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "80f51aee2065bdb3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (e) (open-equation, sample form; ruling B)"
-  },
   "80fb6e8ea282e225": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -69137,6 +69119,14 @@
     "result": "agrees"
    }
   },
+  "83bc4e9d29bcc51c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm69160048 (printed 41); graph reading of CNX_Chem_10_03_VapPress2, water curve at 83.3 kPa: drawn 95.4 °C, Appendix E 94.6 °C, within a tenth of the 20 °C division -> key 94.6 (run facts decision 12), reading:20; source 'approximately 95 °C' inside the interval | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "83bc745988b496de": {
    "verdict": "ok",
    "note": "author-built from § Restriction Enzymes and Ligases: \"The creation of recombinant DNA molecules is possible due to the use of naturally occurring restriction endonucleases ( restriction enzymes…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -70218,10 +70208,6 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-id1318756, model answer = solution fs-id1543336 verbatim"
   },
-  "858a8cd80f8867ed": {
-   "verdict": "ok",
-   "note": "ILQ fs-id1173409 (solution fs-id1187632) verbatim minus leading figure link; fixed by fs-id1689574 spiny ... desmosome"
-  },
   "858b02269aebfd86": {
    "verdict": "ok",
    "note": "19.1 violet-flower VC self-check, parent re-read 2026-09-23 (ch19 re-review): 500 x 0.64 = 320 VV, 500 x 0.32 = 160 Vv, 500 x 0.04 = 20 vv; 480 violet, 20 white; model answer = source solution; only the hint changed"
@@ -70880,6 +70866,14 @@
   "86ef91de8f555ec2": {
    "verdict": "ok",
    "note": "18.5 CT fs-id2138549; model answer = solution fs-id2390379 verbatim; checks are its clauses."
+  },
+  "86f07a5b57047679": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm6481344 part (a); key 'ion-dipole forces' from solution fs-idm55414080 | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "86f18706da12d1d1": {
    "verdict": "ok",
@@ -71705,6 +71699,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "88bb0e071c9ee225": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (b), equation with H⁺ (ruling B′) | carried 2026-12-01 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "88bca8c979099c33": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp132624672; computed 26,563 g/mol; source 3e4 g/mol",
@@ -71990,14 +71992,6 @@
    "note": "glossary recall: monogamy (fs-idp158367088) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "8937a930ce39eeca": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (e), equation with H⁺ (ruling B′)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -77979,6 +77973,10 @@
     "result": "agrees"
    }
   },
+  "94e7934435f898f5": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp10418864 closing comment: source answer text after (c), (a)/(b) named as the two graph readings above | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
+  },
   "94ee4629c800156a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -80976,6 +80974,14 @@
     "result": "agrees"
    }
   },
+  "9ac0f406c562197c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (d), equation with H⁺ (ruling B′) | carried 2026-12-01 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9ac1c8a42ed50367": {
    "verdict": "ok",
    "note": "body cloze from § Female Gametophyte: \"The female gametophyte is contained within a structure called the archegonium.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -82092,14 +82098,6 @@
     "result": "agrees"
    }
   },
-  "9cf1dca2d609c75d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm6481344 part (a); key 'ion-dipole forces' from solution fs-idm55414080",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "9cf810076a9f58d5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -82468,10 +82466,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "9dc4158102522e63": {
-   "verdict": "ok",
-   "note": "IL fs-id1983807 selfcheck; model = source solution fs-id1393149; fixed by fs-id2825202 + Figure 15.9 caption"
   },
   "9dc474516d54cf86": {
    "verdict": "ok",
@@ -86249,6 +86243,14 @@
   },
   "a49f5e8d2889e9bb": {
    "verdict": "ok"
+  },
+  "a4a17c9d407e88b2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (a), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "a4a1a3465e8c1b3e": {
    "verdict": "ok",
@@ -90944,6 +90946,15 @@
     "result": "agrees"
    }
   },
+  "ae066d9fb23fbbcd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp268784, [H3O+]; lime juice read at pH 2 on CNX_Chem_14_02_phscale (decision 9) | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Both writings are graded correct: under sig-figs:1 the plain 0.01 and 1×10⁻² are the same one-figure value (playbook \"Measured quantities\"). Key 1\\times10^{-2} is the source's print. The packet bound this item to the indicator photograph, not the pH-scale chart its stem names; the solver read the chart. The binding is recorded as a tool defect."
+   }
+  },
   "ae08f43714266a8c": {
    "verdict": "ok",
    "note": "Review fs-id2347595, key D 'high; low' confirmed in CNXML; body fs-id2757526 fixes it",
@@ -92372,6 +92383,14 @@
     "result": "agrees"
    }
   },
+  "b11886ae46495388": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp47136656 — key linear; part: Enter the molecular structure. | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b119e68d3df547b5": {
    "verdict": "ok",
    "note": "KC 5 23.3 § Anatomy of a Tooth, m46511",
@@ -92997,14 +93016,6 @@
   "b25668b3681e3908": {
    "verdict": "ok",
    "note": "glossary recall: photomorphogenesis (fs-idp151500928) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "b257a177f9732e96": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm39772000 part (a): 'ion-dipole'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95293,6 +95304,10 @@
     "result": "agrees"
    }
   },
+  "b6a501d1f974934a": {
+   "verdict": "ok",
+   "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
+  },
   "b6adb50f6570f91f": {
    "verdict": "ok",
    "note": "KC 2 7.3 § glossary transverse foramen (fs-id1491897), body Cervical Vertebrae (fs-id2350051), paragraph fs-id2157005, m46352",
@@ -96388,6 +96403,14 @@
   "b8a004a7d5d92c2a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b8a2cf38f563e84b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62968960 part (a), equation with H⁺ (ruling B′) | carried 2026-12-01 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -99059,10 +99082,6 @@
     "result": "agrees"
    }
   },
-  "bda9eea670b1f049": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp16137760 (printed 19): solution carried whole as model answer"
-  },
   "bdaaf5d48207d1c4": {
    "verdict": "ok",
    "note": "Body fs-id1569493: Steroid hormones are derived from the lipid cholesterol.",
@@ -101675,6 +101694,14 @@
     "result": "agrees"
    }
   },
+  "c2e236097b0707e8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp82124112 — key linear; part: Predict the electron pair geometry and molecular structure for molecules of XeF₂. Enter th | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c2e541aa7aad9824": {
    "verdict": "ok",
    "solved": {
@@ -103739,6 +103766,15 @@
   "c6a3be497cca1a2b": {
    "verdict": "ok"
   },
+  "c6a7e2d5261ded3c": {
+   "verdict": "ok",
+   "note": "source-keyed: m68751 Check Your Learning fs-idp10418864 part (a), answer \"about 17–18 mL\"; a graph reading (reading:5) keyed 18.4 mL, the P-V curve as the figure draws it at 11.0 psi (measured on CNX_Chem_09_03_BoylesLaw1-1300.webp: stroke 18.0 to 18.7), not the labeled points' 17.7 — disclosed deviation, erratum 3234 (the point (15.0, 13.0) is drawn at 15.8 mL). A self-check until November 17, 2026. Provenance written by hand (ledger:provenance labels a Chemistry fill-in author-built). | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Parent, November 17, 2026: the item is a graph reading (reading:5), whose answer is an interval by its form. The key is 18.4 mL, the curve as drawn (parent's pixel measurement: stroke 18.0 to 18.7 at 11.0 psi); the solver's 18.5 and its second reading 18 both lie in 17.4 to 19.4 and both grade correct. The source's \"about 17–18 mL\" is the disclosed deviation fs-idp10418864#check(a), erratum 3234 (the figure draws its point (15.0, 13.0) at 15.8 mL). The figure binding the solver reports (nearest figure above, not the syringe figure the stem names) is recorded in docs/history/chemistry.md."
+   }
+  },
   "c6a913d5d1fd2f6a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -105633,6 +105669,14 @@
    "verdict": "ok",
    "note": "unkeyed SA fs-id1167583835713, selfcheck, model answer from water-activity paragraph | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "ca4b674c71516f69": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (d), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ca4f52b8a763c8d0": {
    "verdict": "ok",
    "note": "source exercise fs-id1167584667818 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -107292,6 +107336,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "cd9129db0c7c55b1": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm16663792 — key trigonal pyramidal; part: The hydronium ion, H₃O⁺, forms when acids are dissolved in water. Predict the electron-pai | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cd934c5f56621b77": {
    "verdict": "ok",
    "note": "key-term recall: bilirubin; printed in § Hepatitis: \"Additionally, when the liver is diseased or injured, it is unable to break down hemoglobin effectively, and bilirubin can build up in the b…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -107331,6 +107383,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "cd9f1780c4d9ff2c": {
+   "verdict": "ok",
+   "note": "ILQ fs-id1173409 (solution fs-id1187632) verbatim minus leading figure link; fixed by fs-id1689574 spiny ... desmosome | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
   },
   "cda76b46574d12af": {
    "verdict": "ok",
@@ -109671,14 +109727,6 @@
   "d2957d4d8d65d019": {
    "verdict": "ok",
    "note": "table tbl-ch18_03 rows: GH, PRL, ACTH, FSH, LH = Anterior; ADH, Oxytocin = Posterior; MSH = Intermediate zone; TSH row left out (RQ fs-id1085968 keys it)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "d29618eb1a9a305b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm62968960 part (b), equation with H⁺ (ruling B′)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -112203,14 +112251,6 @@
    "verdict": "ok",
    "note": "parent re-derivation: solved from the printed question with node arithmetic and replayed through checkAnswer after adding answerForm/fixing hint or option TeX; value unchanged from the agent-derived key"
   },
-  "d7602f0ac0a0185b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp47136656 — key linear; part: Enter the molecular structure.",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "d760ed51549800bc": {
    "verdict": "ok",
    "note": "source exercise eip-837 (options-differ) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -113010,6 +113050,14 @@
   "d90e1d987b5029a9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d9130ded3669edbd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113554592 part (e), equation with H⁺ a product (Derek, November 30, 2026: the acid exercise as equation fields)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -115383,14 +115431,6 @@
   "ddea3d37162c8b23": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ddeb1dcb51653424": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm16663792 — key trigonal pyramidal; part: The hydronium ion, H₃O⁺, forms when acids are dissolved in water. Predict the electron-pai",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119906,6 +119946,10 @@
     "result": "agrees"
    }
   },
+  "e68b5f449614445c": {
+   "verdict": "ok",
+   "note": "CNXML exercise fs-id1167662614430 (unkeyed Critical Thinking); its two figure links (OSC_Microbio_11_02_DNARep, OSC_Microbio_11_02_MesStahl) rendered as describing phrases per playbook rule. Model answer assembled from the Meselson-Stahl paragraph's own account of the one-round vs. two-round results. CHECKER D3: the model answer's clause 'a single purple band positioned closer to the red ¹⁴N band ... to replace ¹⁵N' repairs the garbled CNXML sentence fs-id1167662443949 (prints '<sup>14</sup><sup>14</sup>' / '<sup>15</sup>' with no 'N'); the ¹⁴N/¹⁵N reading is the only sensible one and is now disclosed in the footer and logged as a suspected source defect. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
+  },
   "e68ff64d00d1e4c1": {
    "verdict": "ok",
    "note": "KC 3 14.2 § Drug Interactions (Eye on Ethics: Resistance Regulation), m58859"
@@ -120561,14 +120605,6 @@
   "e8033b57e31e2a38": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "e80ac8b289f03b9b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp82124112 — key linear; part: Predict the electron pair geometry and molecular structure for molecules of XeF₂. Enter th",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "e80d57de7bd96c2a": {
    "verdict": "ok",
@@ -125328,10 +125364,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "f16098c386bacd56": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113554592 part (b) (open-equation, sample form; ruling B)"
   },
   "f1625cb34472b22e": {
    "verdict": "ok",
@@ -132726,14 +132758,6 @@
   "ff08417200c5e61f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ff0daa800be0afa6": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp268784, [OH-]; pOH 12 -> 1e-12",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

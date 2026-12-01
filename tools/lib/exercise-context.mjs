@@ -34,7 +34,15 @@ const PICTURE_NOUN = '(?:figure|table|diagram|image|micrograph|photo|photograph|
  * a stem points at page context — "the graph above", "shown below",
  * "according to the table", "using the same figure".
  */
-const NAMED_PICTURE_ABOVE = '|(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of [^.?!;]{1,90}?,? above\\b';
+// The name ends where the picture's name ends: it never runs through a
+// "paragraph", "sentence", or "caption", or into a second "the figure of".
+// "Look at the figure of the sensory homunculus and the end of the paragraph
+// above it" (Anatomy and Physiology 14.2) says "above" of the paragraph; read
+// across it, 15.3's "the figure of the pupillary reflex pathways and the last
+// sentence of the paragraph just above the figure of the fiber tracts" bound
+// the fiber tracts (November 30, 2026).
+const PICTURE_NAME_ENDS = '\\b(?:paragraph|sentence|caption)s?\\b|\\b(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of\\b';
+const NAMED_PICTURE_ABOVE = `|(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of (?:(?!${PICTURE_NAME_ENDS})[^.?!;]){1,90}?,? above\\b`;
 export const CONTEXT_PHRASE_RE = new RegExp(
   '\\b(?:'
   + `(?:the|this|that|each|both|these|those) (?:(?:same|two|three|bar|line|following) )?${CONTEXT_NOUN}s? (?:(?:shown|pictured|given|displayed|drawn|plotted) )?(?:above|below)\\b`
@@ -58,17 +66,19 @@ export const CONTEXT_PHRASE_RE = new RegExp(
   + '|(?:the|this) table of [^.?!;,]{1,60}? above\\b'
   // …and a PICTURE named by what it shows, above its item: "the figure of
   // the pH and pOH scales above" (Chemistry 14.2). Read so it binds ONLY to
-  // the picture its words describe (`namedFigure`); where none does, it
-  // binds nothing, so the 18 finished items the "below" note above names
-  // keep the binding they have (November 30, 2026).
+  // the one picture its words pick out (`namedFigure`); where they pick out
+  // none, or cannot tell two apart, the phrase binds as it does unread, so
+  // the 18 finished items the "below" note above names keep the binding
+  // they have (November 30, 2026).
   + ')',
   'i',
 );
-// …and with the named picture above read. OFF until the parent rules on the
-// 27 ledger records it re-binds (gate round 6, November 30, 2026; the list
-// is in that run's scratchpad, gate-binding-changes.txt). Where the name
-// describes no picture, the item binds as it does without it.
-export const NAMED_PICTURE_ABOVE_ON = false;
+// …and with the named picture above read. ON since November 30, 2026: the
+// parent read the 27 items it re-bound against their pages, ten of them on
+// the wrong picture (a nearest-of-equal guess); `namedFigure` was rebuilt
+// to bind the named picture or nothing, and the switch left on. Where the
+// name picks out no one picture, the item binds as it does without it.
+export const NAMED_PICTURE_ABOVE_ON = true;
 const NAMED_PHRASE_RE = new RegExp(CONTEXT_PHRASE_RE.source.replace(/\)$/, `${NAMED_PICTURE_ABOVE})`), 'i');
 
 /** The kinds of block an exercise can depend on, in the order they are
@@ -226,29 +236,53 @@ const TABLE_NAMED = /^(?:the|this) table of (.+?),? (?:above|below)$/i;
 
 /**
  * "The figure of the pH and pOH scales above" on a page with several
- * pictures: the one in that direction whose description (its alt, its
- * extended description, its caption) shares the most of the name's words,
- * of two equal the nearer. Chemistry 14.2's lime-juice items bound to the
- * nearest picture above them, the indicator photograph, where their stem
- * names the chart of the pH and pOH scales further up (solve:emit's packet,
- * November 30, 2026). Null when no picture shares two of the name's words,
- * or the name has fewer than two: the nearest picture then stands, as before.
+ * pictures: the ONE picture in that direction the name picks out, or null.
+ * Chemistry 14.2's lime-juice items bound to the nearest picture above them,
+ * the indicator photograph, where their stem names the chart of the pH and
+ * pOH scales further up (solve:emit's packet, November 30, 2026).
+ *
+ * A picture is described by the name when its description — its alt, its
+ * extended description, its caption, and its file name — says every one of
+ * the name's words (two at least). One such picture is the one named. Of
+ * several, the one whose TITLE (its file name and its alt's opening
+ * sentence) says every word, if only one does: "the micrograph of the cells
+ * of the epidermis" (Anatomy and Physiology 5.1), where five pictures'
+ * captions talk of the cells of the epidermis and one is filed as
+ * `505_Cells_of_the_Epidermis`; "the figure of molecular structures"
+ * (Chemistry 7.6), where every drawing's caption says "molecular structure"
+ * and one alt opens "A table of molecular structures". Otherwise null, and
+ * the phrase binds as it does unread.
+ *
+ * Never the best of several or the nearer of equals: a wrong binding hands
+ * the blind solver the wrong picture, which is worse than none. That guess
+ * bound 7.6's four items to the nearest drawing whose caption said
+ * "molecular structure", 9.5's to nitrogen's speeds where the noble gases'
+ * are named, and 9.6's to an exercise's six small graphs where the graph of
+ * Z against pressure is named (the parent's reading, November 30, 2026).
  */
 const FIGURE_NAMED = /^(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of (.+?),? (?:above|below)$/i;
 function namedFigure(name, exercise, blocks, direction) {
-  const wanted = nameWords(name);
-  if (wanted.size < 2) return null;
-  const pictures = blocks.filter((block) => PICTURE_KINDS.has(block.kind)
-    && (direction === 'below' ? block.index >= exercise.end : block.end <= exercise.index));
-  if (direction !== 'below') pictures.reverse();
-  let best = null;
-  for (const picture of pictures) {
-    const says = nameWords(String(picture.raw).replace(/\bsrc="[^"]*"/g, ' '));
-    const shared = [...wanted].filter((word) => says.has(word)).length;
-    if (shared >= 2 && (!best || shared > best.shared)) best = { picture, shared };
-  }
-  return best?.picture ?? null;
+  const wanted = [...nameWords(name)];
+  if (wanted.length < 2) return null;
+  const saysAll = (text) => {
+    const says = nameWords(text);
+    return wanted.every((word) => says.has(word));
+  };
+  const described = blocks.filter((block) => PICTURE_KINDS.has(block.kind)
+    && (direction === 'below' ? block.index >= exercise.end : block.end <= exercise.index)
+    && saysAll(pictureDescription(block)));
+  if (described.length < 2) return described[0] ?? null;
+  const titled = described.filter((block) => saysAll(pictureTitle(block)));
+  return titled.length === 1 ? titled[0] : null;
 }
+// A file name's words: `anatomy-physiology/505_Cells_of_the_Epidermis` says
+// "cells of the epidermis"; the folder is the book, not the picture.
+const fileWords = (raw) => ((/\bsrc="([^"]*)"/.exec(raw) || [])[1] ?? '').split('/').pop().replace(/_/g, ' ');
+const pictureDescription = (block) => `${String(block.raw).replace(/\bsrc="[^"]*"/g, ' ')} ${fileWords(block.raw)}`;
+const pictureTitle = (block) => {
+  const alt = (/\balt="([^"]*)"/.exec(block.raw) || [])[1] ?? '';
+  return `${fileWords(block.raw)} ${alt.split(/(?<=[.!?])\s/)[0]}`;
+};
 const NAME_STOP = new Set(['the', 'and', 'for', 'each', 'its', 'their', 'this', 'that', 'with', 'from', 'some']);
 const nameWords = (text) => new Set((String(text).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z][a-z-]{2,}/g) || [])
   .map((word) => word.replace(/ies$/, 'y').replace(/s$/, '')).filter((word) => !NAME_STOP.has(word)));

@@ -267,9 +267,15 @@ function containsWholeWordRun(haystack, needle) {
 /** A short, stable label for an item in a diagnostic, in lints.mjs's shape. */
 const labelOf = (kind, params) => `${kind} (${(params.question || '?').slice(0, 40)}…)`;
 
-/** Every spelling of a textin the grader takes: its members and their two-way regular-plural folds. */
+/**
+ * Every spelling of a textin the grader takes: its members and their two-way
+ * regular-plural folds. An equation field's `accept` members are equations,
+ * not words (November 30, 2026): they are searched for as equations by
+ * `equationMemberPrinted`, and only the key is read here as words.
+ */
 function gradedSpellings(params) {
-  const members = [params.answer || '', ...(params.accept || '').split('|')]
+  const accept = params.answerForm === 'equation' ? [] : (params.accept || '').split('|');
+  const members = [params.answer || '', ...accept]
     .map((raw) => ({ raw, norm: normalizeText(raw) }))
     .filter((m) => m.norm);
   const out = [];
@@ -279,6 +285,42 @@ function gradedSpellings(params) {
     }
   }
   return out;
+}
+
+/** An equation's canonical form (`chemCanon`, states dropped), with either arrow read as one; null when it is not one. */
+export const equationCanon = (text) => {
+  const canon = chemCanon(String(text ?? ''), 'equation');
+  return canon ? canon.replace(' <=> ', ' -> ') : null;
+};
+/** The same canon read from the other side. */
+export const reversedCanon = (canon) => canon.split(' -> ').reverse().join(' -> ');
+
+/** The equations a text prints, as `equationCanon`s: each `\ce{…}` span that reads as one, and each plain clause with a reaction arrow. */
+export function printedEquations(text) {
+  const inner = String(text ?? '');
+  const spans = [...inner.matchAll(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g)].map((m) => equationCanon(m[1]));
+  const plain = inner.replace(/\$[^$]*\$/g, ' ').split(/[;.]\s|\n/).filter((s) => /[⟶⇌→]|->/.test(s))
+    .map((s) => equationCanon(s.replace(/^[^:]*:\s*/, '')));
+  return [...spans, ...plain].filter(Boolean);
+}
+
+/**
+ * An equation field's `accept` member that `text` prints as an equation,
+ * either way round (states not compared): `{ member, norm }`, or null. The
+ * key is read by the word rules (`gradedSpellings`) and, in a selfcheck's
+ * reveal, by chemistry-ch14b.mjs's `equationLeak`.
+ */
+export function equationMemberPrinted(text, params) {
+  if (params.answerForm !== 'equation' || !params.accept) return null;
+  const printed = printedEquations(text);
+  if (!printed.length) return null;
+  for (const member of String(params.accept).split('|').map((m) => m.trim()).filter(Boolean)) {
+    const canon = equationCanon(member);
+    if (!canon) continue;
+    if (printed.includes(canon)) return { member, norm: 'the same equation' };
+    if (printed.includes(reversedCanon(canon))) return { member, norm: 'its reverse' };
+  }
+  return null;
 }
 
 // ---- number-keyed textins ----------------------------------------------------
@@ -555,6 +597,8 @@ export function directlyAboveLeak(prev, textin) {
     const hit = spellings.find((s) => containsWholeWordRun(haystack, s.norm)
       && (!formula || tight(value).includes(tight(s.member))));
     if (hit) return { field, member: hit.member, norm: hit.norm };
+    const equation = equationMemberPrinted(value, textin.params);
+    if (equation) return { field, ...equation };
   }
   return null;
 }
@@ -588,6 +632,12 @@ export function selfcheckForwardLeak(sc, next, count = /^(?:\d+|zero|one|two|thr
   for (const [field, hay] of fields) {
     const hit = spellings.find((s) => containsWholeWordRun(hay, s.norm));
     if (hit) return { field, member: hit.member, norm: hit.norm };
+  }
+  if (next.kind === 'textin') {
+    const inModel = equationMemberPrinted(parts[0], next.params);
+    if (inModel) return { field: 'model answer', ...inModel };
+    const inClause = equationMemberPrinted(parts[1] || '', next.params);
+    if (inClause) return { field: 'rubric clause', ...inClause };
   }
   return null;
 }

@@ -11122,3 +11122,240 @@ report the traits). No page edited.
 
 Unchanged: chapter 14, Sections 14.3–14.7, after Derek's rulings on items
 3, 5, 7, and 8 of the chapter 14 list.
+
+## The gate pass before Sections 14.3–14.7: K_w, three rule sentences, an equation's `accept`, and the named picture (November 30 – December 1, 2026)
+
+Derek, on the recommendation above: “Yes, I think narrower is good. The
+word.” Four steps: item 3 of the chapter 14 list (K_w), items 7 and 8 (the
+playbook sentences), item 5 with item 13 (the proton-transfer reading, the
+narrow version), and item 12 (the figure binding), which the parent added.
+One main session did the design, the readings, the rulings, the documents,
+and the ledger; nine agents did the rest (below).
+
+### K_w and the three sentences
+
+- **K_w stands as the chapters state it** (item 3): 1.0 × 10⁻¹⁴ and
+  pK_w = 14.00 at 25 °C over Appendix E's 0.991 × 10⁻¹⁴, no note, and a key
+  worked from it takes `last-digit:1`. Written as the exception inside
+  “One data set”, whose sentence on Appendices E through M it contradicts.
+- **A concentration worked from a pH, a pOH, or a pK** has as many
+  significant figures as the logarithm has decimal places (item 8), after
+  the 14.00 sentence in “Figure counts of a key”.
+- **`[X]`, pH, pOH, and pK are symbols** (item 7), in “Notation”, with the
+  two forms and “pH 7.3” as prose.
+
+93 words against 64 of headroom, so the playbook was consolidated, as the
+recommendation said it would be: an Author cut 213 words in 24 edits with a
+ledger, a second reader who had not seen the notes found two losses (the
+scope of the `git diff 7d41ed00` check, and the one example of a hint
+naming a LATER section), and both were restored. The history clauses cut:
+
+> Pinned November 9, 2026. · (April 15, 2026), of commit `7d41ed00` · 65
+> upstream commits separate the baseline from the pin, nearly all errata,
+> touching 34 of this book's modules. · The scan's full counts are in
+> `docs/history/chemistry.md`. · (8.2's stood between parts (c) and (d),
+> below the figure its items say is “above”) · (1.4's area item pointed at
+> the table of base units, which has no area unit) · (4.1: the one
+> net-ionic item with no spectator ion had its own wording)
+
+(The whole ledger, 24 rows, and the second reader's report were in the
+run's scratchpad, `consolidate/`.)
+
+### An equation's `accept`, and four sentences made true
+
+The grader already read `HA + H₂O ⟶ H₃O⁺ + A⁻` as `HA ⟶ H⁺ + A⁻` (chapter
+4's H⁺/H₃O⁺ rule), so the acid half of “the water form and the H⁺ form
+grade as one” needed nothing. What was missing or wrong:
+
+- **A live grading hole.** The key `H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)` (14.1, on
+  the site since the chapter landed) read through that rule is H⁺ ⟶ H⁺, and
+  `H+ -> H+`, `H3O+ -> H3O+`, and the reverse equation were graded correct.
+  A key that is itself the exchange is now compared as typed, and the same
+  species on both sides is never right.
+- **`accept` on an equation field**, `|` between members, each graded as a
+  key is — and each only one of two things (`chemKeyProblem`, so the lint):
+  the key under its other arrow, or the water form of a proton taken from
+  H⁺ (`X + H₂O ⟶ Y + OH⁻` beside `X + H⁺ ⟶ Y`; for water,
+  `2H₂O ⟶ H₃O⁺ + OH⁻`). A member the grader already grades right, one with
+  the same species on both sides, and any other reaction are refused. The
+  opt-in is the list itself: `accept` already reached the grader from the
+  page and from every tool, so no parameter was added anywhere.
+- **Three sentences reworded** to say only what is true: the one-way arrow
+  (“…with a single arrow (->), as the answer does.”); the other solution,
+  now two (“…written with OH⁻ where the answer has H⁺ (or H₃O⁺). Write it
+  with H⁺ (or H₃O⁺) and no OH⁻.” and its mirror), which named “the solution
+  the question names” to a question that names none; and the other formula
+  writing (“…as this book prints it.”, item 13).
+- Not accepted, by the narrow ruling: another partner. An acid answered with
+  OH⁻ gets the second sentence; a named acid or base as partner is
+  incorrect.
+
+The agent's own acceptance table passed and the parent's probe still found
+a fault: against an item that accepts the water form, `2NH3 + 2H2O ->
+2NH4+ + 2OH-` and a wrong state on the water form were told to write H⁺ and
+no OH⁻. A verdict from matching a candidate's own substances now outranks a
+fallback sentence from any other candidate. Before and after on every
+equation key in `content/` (80 items, 632 gradings): 78 differences are the
+arrow sentence's words, 2 are the 14.1 hole. Tools taught that an equation
+field's members are equations: `lints-leaks.mjs`, `chemistry-ch14b.mjs`,
+the figure-alt rule of `lints.mjs`, `kc leaks`, and `verify:typed`, which
+now types every member. Two sabotages (the hole reopened; any member let
+through), each seen to fail.
+
+### 14.1: twelve equation fields
+
+The acid exercise's six self-checks are equation fields keyed to the
+source's printed equations, `accept` the other arrow, closing “Enter the
+equation in which X gives up H⁺, written with H⁺ as a product.” The base
+exercise's six fields keep stem, key, and hint and gain the other arrow
+and, but for OH⁻, the water form under both arrows. Order: acid, base, as
+the source has them; the ammonia-conjugate self-check, which the source
+prints first, stays after both (its reveal prints the reverse of an acid
+key and of a base member; the lint fired when it stood between).
+
+- Tried with `ruling:try` before it was applied: nothing added.
+- **Fix check** (an Author who wrote none of it): one finding, a missing
+  footer clause — the amphiprotic-definition reveal, below the group,
+  prints an equation the ammonia item accepts and one the HCl item grades
+  right. Added.
+- **Blind solve**, twice. The first solver agreed with all twelve keys and
+  said seven stems left a second answer open: “gives up H⁺” names no
+  acceptor (the page itself prints HSO₄⁻ + OH⁻ as HSO₄⁻ acting as an acid),
+  and “the reaction of S²⁻ with H⁺” does not say one proton (S²⁻ + 2H⁺ ⟶
+  H₂S). The acid closing gained “written with H⁺ as a product” and the
+  sulfide stem “one H⁺”; a second fresh solver, on the seven, found each
+  stem names one equation. 12 agree, 0 flagged.
+- Footer census unchanged at 7 exercises as 52 items: 16 formula, 18
+  multiple choice, 16 equation (was 10), 2 self-checks (was 8).
+
+### The named picture above
+
+Item 12's fix (“the figure of the pH and pOH scales above” binds the
+picture its words describe) was built and tested on November 30 and left
+off for the parent to rule on its 27 records. Switched on and read against
+the pages, **ten of the 27 landed on the wrong picture**: 7.6's four items
+on whichever picture nearest them says “molecular structure”, 8.4's two on
+the O₂ diagram, 9.5's two on the nitrogen curves, 9.6's two on an
+exercise's six small graphs, and Anatomy and Physiology 15.3's on a figure
+the hint only mentions beside a paragraph. The rule as rebuilt: a name
+binds a picture only when that picture's description has every word of the
+name; of several, the one whose title (file name and the alt's first
+sentence) has them all; otherwise the item binds as if the name were not
+read. A name stops at “paragraph”, “sentence”, “caption”, or a second “the
+figure of”. Four other designs were measured and rejected (the highest
+count alone, every word alone, rarity weighting: 13 moves each; title
+only: 7).
+
+19 records re-bound, each read on its page; 8 of the 27 stay as they were
+(14.2:310 and 15.3:103 of Anatomy and Physiology; 8.4 ×2, 9.5 ×2, 9.6 ×2).
+9.2's scuba item binds the photograph the source exercise links (m68751,
+`fs-idp16137760`). With the reading on, the reference lint called 14 sound
+items of five books a missing figure; it now refuses a named picture only
+when no picture stands above the item, with a test seen to fail without
+it. `AGENTS.md` states the rule.
+
+### What the process got wrong
+
+1. The parent recommended switching item 12's fix on as a formality. Its
+   27 records had been counted and never read; reading them was the step
+   that found the rule wrong.
+2. The parent described the narrow version to Derek as excluding H₃O⁺ as
+   the proton's partner. The grader has read H₃O⁺ as H⁺ since chapter 4, so
+   `NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O` is and stays right; what the narrow version
+   excludes is OH⁻ or a named acid or base as the partner.
+3. The first closing the parent ruled for the acid items left a second
+   answer open; the blind solver found it, not the ruling's author or the
+   fix check.
+4. The grader agent's acceptance table was the parent's, and passed with
+   the ranking fault in it. The parent's probe of answers outside the table
+   found the fault.
+5. `ledger:provenance` wrote seven low-confidence notes that quote the
+   wrong sentence for an equation item; the parent wrote the seven by hand.
+6. Every agent was refused a report file in the scratchpad by the harness
+   again; the reports came as final messages.
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 34,202 | 34,416 | 34,266 → 34,567 |
+| `AGENTS.md` | 5,198 | 5,196 | 5,200 |
+| reader: Chemistry section author | 24,458 | 24,370 | 24,522 |
+| reader: Chemistry section checker | 24,487 | 24,399 | 24,551 |
+| reader: Chemistry parent | 15,080 | 15,078 | 15,100 |
+
+The playbook: +93 (three sentences), −213 (consolidation), +17 (two
+restorations), +317 (the equation rule, two table rows, three reworded
+sentences, the `open-equation` row and its line in the table of shapes).
+The budget rose by 301, the words the equation reading landed with before
+its closings were tightened, under the standing allowance for a form
+section Derek approves; the headroom is whole again (151 of 150). The
+readers needed no raise. Lessons: 1 grader reading with 4 corrections, 1
+binding rule rebuilt, 1 lint narrowed, 5 tools taught, 3 playbook
+sentences, 1 playbook rule; the rest history only.
+
+### What the pass cost
+
+Agent tokens in thousands: the binding agent 173; the grader agent, two
+rounds, 273; the consolidation 121 and its second reader 63; the 14.1
+author 108; the fix check 144; two blind solvers 65 and 63.
+
+### Close-out
+
+- `npm run ci` green: 12,754 unit tests, 12,752 pass, 0 fail (12,732 and
+  12,730 before); `verify:replay` 9,997 spans, none accepted;
+  `source:verify`, build, and `check:build` (7,950 of 20,000 files); the
+  browser suite 203 of 203; `corpus:budget` inside every budget.
+- `verify:typed` on chapter 14 with the build served: 101 keys and members
+  typed (79 items and the 22 `accept` members of 14.1), 0 not graded
+  correct; `--variants` the same, 0 refused.
+- No baseline moved: `verify:source-keys` 8,517 confirmed (six self-checks
+  the source confirmed are six equation fields it confirms), coverage
+  5,463, ledger 19,518 records (19 re-bound, 6 carried, 7 solved blind, 6
+  self-check records pruned).
+- No erratum; no `DISCLOSED_DEVIATIONS` entry; one page edited (14.1).
+- Committed by the main session; not pushed.
+
+### For Derek
+
+1. **The water form makes three printed equations answers.** The labeling
+   exercise's cyanide stem, the autoionization equation (body, figure alt,
+   Summary), and the water–ammonia figure's alt print equations the base
+   exercise's CN⁻, H₂O, and NH₃ items now grade right, and none can move;
+   the footer names each. **Recommendation:** keep — the page already
+   disclosed overlaps of this kind between the source's own exercises, and
+   the key itself (the H⁺ form) is printed nowhere. To take it back: drop
+   the water-form members of those three items, and their footer clause.
+2. **The playbook's budget rose by 301 words** for the equation reading,
+   under the allowance for a form section you approve; it is the same
+   question as item 1 of the chapter 14 list (the `decimal-places` token's
+   186). **Recommendation:** confirm both.
+3. **Three reworded sentences reach every equation field**, chapters 4, 5,
+   and 11 included: the one-way arrow, the other solution, the other
+   formula writing. No verdict changed there; 78 arrow messages read
+   differently. **Recommendation:** accept.
+4. **A partner the ruling refuses gets no sentence on two kinds of
+   answer**: a named base on an acid item (`HCl + NH3 -> NH4+ + Cl-`) and
+   OH⁻ on the hydronium item, whose key is compared as typed. The stems now
+   say “written with H⁺ as a product”, so neither answers its stem.
+   **Recommendation:** leave; a sentence for them belongs to the wide
+   version if you want it later.
+5. **Eight items name a picture no rule can single out** and stay unbound,
+   as they were: 8.4 ×2, 9.5 ×2, 9.6 ×2, and two of Anatomy and Physiology
+   (14.2, 15.3). **Recommendation:** in a small fix pass, reword the six
+   Chemistry hints so each name uses words its picture's description has
+   (9.5's figure never says “noble gases”); a hint edit carries its record.
+6. **`ledger:provenance` misreads an equation item** (low-confidence notes
+   quoting a Summary sentence). **Recommendation:** teach it to pair an
+   equation field with its source exercise as the keys gate does, before
+   14.3's forty-odd equation items need it.
+7. **Still open from the chapter 14 list**: items 1, 4, 6, 9–11, and 14
+   (acceptances and one-clause additions), and fixes 5–7 of the report.
+   None gates the next run.
+
+### Next
+
+Chapter 14, Sections 14.3–14.7: nothing gates it. The run facts should
+name, for the author: the `accept` rule for an ionization the source
+prints under either arrow; “K_w is the exception”; and that a hint naming
+a picture uses the words of that picture's description.

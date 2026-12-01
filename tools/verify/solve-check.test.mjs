@@ -421,3 +421,22 @@ test('a solver\'s set of quantum numbers is graded by the real reader: any mₗ 
   const masked = maskKeys('{{< textin\n  question="Enter the set. Type the four values in the order n, l, mₗ, mₛ, separated by spaces."\n  answer="2 1 0 +1/2"\n  answerForm="quantum-numbers"\n  hint="Look at the outline."\n>}}\n');
   assert.doesNotMatch(masked, /2 1 0/);
 });
+
+// November 30, 2026: an equation field's accept members are graded through
+// the real grader at compare, and never reach the packet at emit.
+test('an equation text-in: emit strips its accept members, compare grades them through the grader', () => {
+  const exercise = {
+    hash: 'h', kind: 'textin', path: 'p.md', line: 1,
+    params: {
+      question: 'Write the equation for the reaction of NH₃ with H⁺.', answer: 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)', answerForm: 'equation',
+      accept: 'NH₃(aq) + H⁺(aq) ⇌ NH₄⁺(aq)|NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', hint: 'h',
+    },
+  };
+  assert.doesNotMatch(JSON.stringify(packetItem(exercise)), /OH⁻|⇌|accept/);
+  // Graded correct by a member, not 'form' against the key (without the list both are 'form').
+  assert.deepEqual(gradeAnswer(exercise, 'NH3 + H2O -> NH4+ + OH-'), { status: 'agrees', detail: 'NH3 + H2O -> NH4+ + OH-' });
+  assert.deepEqual(gradeAnswer(exercise, 'NH3 + H+ <=> NH4+'), { status: 'agrees', detail: 'NH3 + H+ <=> NH4+' });
+  const bare = { ...exercise, params: { ...exercise.params, accept: '' } };
+  assert.match(gradeAnswer(bare, 'NH3 + H2O -> NH4+ + OH-').detail, /form differs/);
+  assert.equal(gradeAnswer(exercise, 'NH3 + HCl -> NH4+ + Cl-').status, 'disagrees');
+});

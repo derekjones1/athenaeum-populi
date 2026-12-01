@@ -4014,3 +4014,15 @@ test('a mass-action key is declared, written in print, and takes no accept list 
   assert.equal(errors(item('[F] = (k1[F2]/k-1)^(1/2)', 'mass-action'), /not written in print/).length, 1);
   assert.equal(errors(item('[F] = (k₁[F₂]/k₋₁)¹⁄²', 'mass-action', '(k1[F2]/k-1)^0.5'), /no accept list/).length, 1);
 });
+
+test('a mediafigure above an equation field is read for its accept members as equations (November 30, 2026)', () => {
+  const manifests = { biology: { figures: { 'fig-1': { file: 'fig-1.webp', width: 400, height: 300 } } } };
+  const lint = (source) => lintHugo(source, SECTION, { mediaManifests: manifests })
+    .errors.filter((e) => e.includes('prints the answer of the item directly below it'));
+  const figure = (alt) => `{{< mediafigure src="biology/fig-1" alt="${alt}" >}}\nA caption.\n{{< /mediafigure >}}`;
+  const field = '{{< textin question="Enter the equation for the reaction of NH₃ with H⁺." answer="NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)" accept="NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)" answerForm="equation" hint="h" >}}';
+  const hits = lint(`${figure('Ammonia takes a proton from water: NH₃ + H₂O ⟶ NH₄⁺ + OH⁻')}\n${field}`);
+  assert.equal(hits.length, 1);
+  assert.match(hits[0], /the same equation/);
+  assert.deepEqual(lint(`${figure('Ammonia and water, NH₃ and H₂O, beside NH₄⁺ and OH⁻ ions.')}\n${field}`), [], 'its species named one by one are no equation');
+});

@@ -228,6 +228,7 @@ import { checkText, closedForm, foldedForms, isOlderName, isPrefixName, normaliz
 // A textin whose answer is a chemical formula or equation is validated by the
 // grader that reads it, not by the word rules.
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
+import { equationMemberPrinted } from './lints-leaks.mjs';
 import { systematicName } from '../../assets/js/lib/text/older-names.mjs';
 // Coverage measure for selfcheck rubric checkpoints — the same token-set
 // coverage verify-source-keys holds model answers to.
@@ -3047,7 +3048,15 @@ export function lintHugo(src, filename = '', options = {}) {
     const blocks = figureLikeBlocks(mediaSrc, { exerciseSpans: exercisesOnPage });
     for (const sc of exercisesOnPage) {
       const reference = referencesContext(sc);
-      if (reference && !dependencyOf(sc, blocks, reference)) {
+      // A picture named by what it shows ("the figure of the speed
+      // distributions of the noble gases above") binds nothing, by design,
+      // when its name cannot tell it from its neighbours
+      // (exercise-context.mjs, `namedFigure`): the page lacks it only when
+      // no picture at all stands above the item.
+      const namedPicture = reference && reference.direction === 'above'
+        && /^(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of /i.test(reference.phrase)
+        && blocks.some((block) => block.kind !== 'table' && block.end <= sc.index);
+      if (reference && !namedPicture && !dependencyOf(sc, blocks, reference)) {
         err(sc.index, `${sc.kind} ("${(sc.params.question || '').slice(0, 50)}"): "${reference.phrase}" names a figure, graph, or table, but no apfigure, mediafigure, inline <svg>, Markdown table, or image sits ${reference.direction} it on the page — a reader (and the answer ledger) cannot tell what it depends on; state what the item needs in the stem, or add the figure`);
       }
     }
@@ -3465,8 +3474,15 @@ export function lintHugo(src, filename = '', options = {}) {
       // member proves nothing and is skipped.
       const isMultiWord = (s) => normalizeText(s).split(' ').filter(Boolean).length >= 2;
       if (next.kind === 'textin') {
-        const members = [next.params.answer, ...(next.params.accept || '').split('|')].filter(Boolean).filter(isMultiWord);
-        for (const member of members) {
+        // An equation field's accept members are equations, not words
+        // (November 30, 2026): searched for as equations, either way round.
+        const equationField = next.params.answerForm === 'equation';
+        const members = [next.params.answer, ...(equationField ? [] : (next.params.accept || '').split('|'))].filter(Boolean).filter(isMultiWord);
+        const printedMember = equationField ? equationMemberPrinted(`${params.alt || ''}\n${params.longdesc || ''}`, next.params) : null;
+        if (printedMember) {
+          err(index, `${where}: its alt/longdesc prints the answer of the item directly below it (${JSON.stringify(printedMember.member)}, ${printedMember.norm}) — describe what is shown, never what the item asks for`);
+        }
+        for (const member of printedMember ? [] : members) {
           if (containsWholeWordRun(figText, normalizeText(member))) {
             err(index, `${where}: its alt/longdesc prints the answer of the item directly below it (${JSON.stringify(member)}) — describe what is shown, never what the item asks for`);
             break;

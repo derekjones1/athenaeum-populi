@@ -77,22 +77,27 @@ test('a fragment whose form a lint refuses adds that lint', { skip: noSources },
 });
 
 test("a ruling that turns a group's only graded items into self-checks reports the practice floor", { skip: noSources }, () => {
-  const first = lineOf(PAGE_1, 'textin', 'Brønsted-Lowry base: H₂O.');
+  // 14.1's acid and base exercises are the group's twelve graded items
+  // (equation fields since November 30, 2026; before, the base six alone).
+  const first = lineOf(PAGE_1, 'textin', 'Brønsted-Lowry acid: H₃O⁺.');
   const last = lineOf(PAGE_1, 'textin', 'Brønsted-Lowry base: H₂PO₄⁻.');
-  const species = ['H₂O', 'OH⁻', 'NH₃', 'CN⁻', 'S²⁻', 'H₂PO₄⁻'];
-  const selfchecks = species.map((formula) => `{{< selfcheck question="Show by suitable net ionic equations that the following species can act as a Brønsted-Lowry base: ${formula}." hint="Recall what a Brønsted-Lowry base does." >}}
-A good answer shows by a suitable net ionic equation, balanced in atoms and in charge, that ${formula} can act as a Brønsted-Lowry base, accepting a proton.
+  const selfcheck = (role, does) => (formula) => `{{< selfcheck question="Show by suitable net ionic equations that the following species can act as a Brønsted-Lowry ${role}: ${formula}." hint="Recall what a Brønsted-Lowry ${role} does." >}}
+A good answer shows by a suitable net ionic equation, balanced in atoms and in charge, that ${formula} can act as a Brønsted-Lowry ${role}, ${does}.
 ===CHECKS===
 balanced in atoms and in charge
-accepting a proton
-{{< /selfcheck >}}`).join('\n\n');
+${does}
+{{< /selfcheck >}}`;
+  const selfchecks = [
+    ...['H₃O⁺', 'HCl', 'NH₃', 'CH₃CO₂H', 'NH₄⁺', 'HSO₄⁻'].map(selfcheck('acid', 'giving up a proton')),
+    ...['H₂O', 'OH⁻', 'NH₃', 'CN⁻', 'S²⁻', 'H₂PO₄⁻'].map(selfcheck('base', 'accepting a proton')),
+  ].join('\n\n');
   const { text, status } = tryIt(['--page', PAGE_1, '--fragment', fragment(`${selfchecks}\n`), '--replace', `${first}-${last}`]);
   assert.equal(status, 1, text);
-  assert.match(text, /replacing textin L\d+, textin L\d+, textin L\d+, textin L\d+, textin L\d+, textin L\d+$/m);
+  assert.match(text, /replacing (?:textin L\d+, ){11}textin L\d+$/m);
   assert.match(text, /\+ L\d+: Practice group `### Write equations for acid and base ionization reactions` has no auto-graded exercise/);
-  assert.match(text, /source-keys gate \(m68803, DISCLOSED_DEVIATIONS read\): 6 failure\(s\) added/);
+  assert.match(text, /source-keys gate \(m68803, DISCLOSED_DEVIATIONS read\): 12 failure\(s\) added/);
   assert.match(text, /siblings \(selfcheck\): \d+ on the page/);
-  assert.ok(text.split('\n').length <= 40, `${text.split('\n').length} lines`);
+  assert.ok(text.split('\n').length <= 52, `${text.split('\n').length} lines`);
 });
 
 test('before the page exists, the fragment is judged against the module', { skip: noSources }, () => {

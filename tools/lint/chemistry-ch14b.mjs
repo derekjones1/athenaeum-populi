@@ -24,8 +24,7 @@
  *      earlier / later chapter".
  */
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
-import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
-import { selfcheckForwardLeak } from './lints-leaks.mjs';
+import { equationCanon, equationMemberPrinted, printedEquations, reversedCanon, selfcheckForwardLeak } from './lints-leaks.mjs';
 import { unresolvedReferences } from './chemistry-notation.mjs';
 
 const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
@@ -156,7 +155,13 @@ const groupOf = (starts, index) => {
 
 /** The normalized key and options of a graded item: a textin's members, a multiple choice's options. */
 function labelsOf(item) {
-  if (item.kind === 'textin') return [item.params.answer, ...String(item.params.accept ?? '').split('|')].map((s) => normalizeText(String(s ?? ''))).filter(Boolean);
+  // An equation field's accept members are its own reaction written another
+  // way, not labels of a closed set (November 30, 2026): read as words they
+  // drop the arrow, so `H₃O⁺ ⇌ H⁺ + H₂O` would label another item's key.
+  if (item.kind === 'textin') {
+    const accept = item.params.answerForm === 'equation' ? [] : String(item.params.accept ?? '').split('|');
+    return [item.params.answer, ...accept].map((s) => normalizeText(String(s ?? ''))).filter(Boolean);
+  }
   if (item.kind === 'multiplechoice') return String(item.inner ?? '').split('\n').map((s) => normalizeText(s.replace(/\.$/, ''))).filter(Boolean);
   return [];
 }
@@ -198,24 +203,8 @@ function isContrast(sc, later, others) {
   });
 }
 
-/** An equation's canonical form (`chemCanon`, states dropped), with either arrow read as one. */
-const equationCanon = (text) => {
-  const canon = chemCanon(String(text ?? ''), 'equation');
-  return canon ? canon.replace(' <=> ', ' -> ') : null;
-};
-const reversed = (canon) => canon.split(' -> ').reverse().join(' -> ');
-
-/**
- * The equations a selfcheck's reveal prints: each `\ce{…}` span that reads
- * as an equation, and each clause of plain text with a reaction arrow.
- */
-function revealEquations(sc) {
-  const inner = String(sc.inner ?? '');
-  const spans = [...inner.matchAll(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g)].map((m) => equationCanon(m[1]));
-  const plain = inner.replace(/\$[^$]*\$/g, ' ').split(/[;.]\s|\n/).filter((s) => /[⟶⇌→]|->/.test(s))
-    .map((s) => equationCanon(s.replace(/^[^:]*:\s*/, '')));
-  return [...spans, ...plain].filter(Boolean);
-}
+/** The equations a selfcheck's reveal prints (lints-leaks.mjs `printedEquations`). */
+const revealEquations = (sc) => printedEquations(sc.inner);
 
 /**
  * Does the reveal print the equation `later` (an equation text-recall item)
@@ -229,8 +218,12 @@ export function equationLeak(sc, later) {
   if (later.kind !== 'textin' || later.params.answerForm !== 'equation') return null;
   const key = equationCanon(later.params.answer);
   if (!key) return null;
-  const hit = revealEquations(sc).find((eq) => eq === key || eq === reversed(key));
-  return hit ? { field: 'model answer', member: later.params.answer, norm: hit === key ? 'the same equation' : 'its reverse' } : null;
+  const hit = revealEquations(sc).find((eq) => eq === key || eq === reversedCanon(key));
+  if (hit) return { field: 'model answer', member: later.params.answer, norm: hit === key ? 'the same equation' : 'its reverse' };
+  // An `accept` member is the key's reaction written another way (its other
+  // arrow, or the water / H⁺ form of the transfer), searched for the same way.
+  const member = equationMemberPrinted(sc.inner, later.params);
+  return member ? { field: 'model answer', ...member } : null;
 }
 
 /**

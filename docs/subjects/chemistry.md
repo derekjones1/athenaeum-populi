@@ -1,6 +1,6 @@
 # Chemistry — subject playbook
 
-Pinned November 9, 2026. This file records the source, the page skeleton,
+This file records the source, the page skeleton,
 the exercise rules, the notation and grading rules the engine enforces, and
 the figure rules. Every rule here is operative as written and is stated
 once; "What is still open" lists what a later chapter settles. A chapter is
@@ -26,10 +26,9 @@ this file wins.
   `npm run source:fetch -- --bundle chemistry-bundle` materializes it.
 - **Visual authority:** `sources/chemistry-2e_-_WEB.pdf` (generated
   2026-04-20, 1,203 pages). The baseline is the last upstream commit before
-  that date, `7d41ed00` (April 15, 2026).
-- **The pin postdates the PDF.** 65 upstream commits separate the baseline
-  from the pin, nearly all errata, touching 34 of this book's modules.
-  Where the PDF and the CNXML disagree in one of those modules, run
+  that date, `7d41ed00`.
+- **The pin postdates the PDF.** Where the PDF and the CNXML disagree in a
+  module the commits since `7d41ed00` touch, run
   `git diff 7d41ed00 HEAD -- modules/<id>` in the checkout before logging an
   erratum: the difference may be a correction the PDF predates.
 - **Structure:** flat — 21 chapters, no units, 114 numbered sections
@@ -41,8 +40,7 @@ this file wins.
   exercises, as in the printed book, and every Check Your Learning; none
   is multiple choice. About a third of the keyed answers are one number
   with a unit; the rest are sentences, lettered multi-part answers,
-  formulas, names, and 65 drawings. Objectives are in `md:abstract`. The
-  scan's full counts are in `docs/history/chemistry.md`.
+  formulas, names, and 65 drawings. Objectives are in `md:abstract`.
 - **License:** the pinned `LICENSE` and the collection metadata say
   **CC BY-NC-SA 4.0**. Senior contributing authors for the footer: Paul
   Flowers, Klaus Theopold, Richard Langley, William R. Robinson.
@@ -167,8 +165,7 @@ differences:
    `Using the [periodic table](/physical-sciences/chemistry/appendices/a-the-periodic-table/), predict…`.
    **Where the stem has no words that name the thing, it takes one linked
    parenthesis** after the source's stem and before the closing sentence:
-   "(Standard enthalpies of formation are in [Appendix G](…).)", "(The
-   properties of water are in [Appendix E](…).)". The hint may name the
+   "(Standard enthalpies of formation are in [Appendix G](…).)". The hint may name the
    appendix in plain words; a hint alone is not where the pointer lives.
    **The periodic table is on every page of the book, so no sentence is
    added for it**: the page rail carries a "Periodic table" control (the
@@ -185,8 +182,8 @@ differences:
    link on each item that needs it**, since each item is answered on its
    own and only the periodic table is at hand. A page that shows the table
    itself (2.5 prints the periodic table) links the words all the same
-   wherever a stem says them — "Using the periodic table, classify…", "Use
-   the periodic table to give the name…" — since the link opens the table
+   wherever a stem says them — "Using the periodic table, classify…" —
+   since the link opens the table
    beside the item.
    **A link to a table appendix opens the table over the page**:
    Appendices C–M declare `lookup: true`, and on a section page a body link
@@ -231,7 +228,7 @@ omitted, and the footer says how many.** The source keys the odd-numbered
 exercises and every Check Your Learning; an item is built on those and on
 the module's glossary and summary, never on an answer the author derived.
 An example may end with more than one Check Your Learning, each with its own
-Answer note (5.2's copper example, 12.3, 13.4); each is a keyed unit the page
+Answer note (5.2's copper example); each is a keyed unit the page
 carries, the first `<example id>#check`, the second `#check2`. A Check Your
 Learning's stem includes the display equations between its paragraphs (a
 Hess's-law check prints its reactions as equations).
@@ -300,7 +297,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `several-equations` | several equations in one answer ("(complete) … (net)"; an equation for each of three metals; molecular, complete ionic, and net ionic) |
 | `reaction-type` | a type of reaction where the stem names no set ("oxidation-reduction (addition)") |
 | `name-or-level-per-part` | a name or a level for each lettered part where the stem names no set ("ion-dipole forces; dipole-dipole forces; dispersion forces; …" for "Indicate the most important types of intermolecular attractions…"; "high conductivity (solute is an ionic compound …); … nonconductive (…); low conductivity (…)") |
-| `open-equation` | an equation the stem itself says may have more than one correct answer, or one that leaves a reactant to the learner ("an appropriate acid"), or two steps with a chained arrow |
+| `open-equation` | an equation the stem itself says may have more than one correct answer, or one that leaves a reactant to the learner ("an appropriate acid"), or two steps with a chained arrow; not a proton transfer a closing can pin ("…can act as a Brønsted-Lowry acid": `equation`) |
 | `amounts-per-part` | amounts answered for each part of another exercise ("0.435 mol Na, 0.217 mol Cl₂, 15.4 g Cl₂") |
 | `several-quantities` | two or more quantities ("5371 °F, 3239 K"; a range; a ratio) |
 | `sentence-with-symbols` | a sentence or two that hold symbols among their words ("Al will form a cation with a charge of 3+: Al³⁺, an aluminum ion. Carbon will form an anion with a charge of 4−: C⁴⁻, a carbide ion.") |
@@ -344,16 +341,14 @@ print: a British spelling outside the grader's three element folds
 and caesium, and nothing else), an irregular plural or singular, the closed
 or open form of a compound word (`oxy acid` beside `oxyacid`), the blank's
 phrase with its head noun ("Added items"), or another form of the key's own
-word that completes the stem's sentence as well (`soy` beside `soybeans`,
-`experiment` beside `experimentation`: 1.1). A spelling the grader already
+word that completes the stem's sentence as well (`soy` beside `soybeans`:
+1.1). A spelling the grader already
 reads — capitals, a hyphen, a regular plural, sulph- — is never a member.
-The life-sciences rule that `accept` lists "a standard abbreviation" is
-narrowed here to an abbreviation the module prints. **A third kind, added
+**A third kind, added
 on re-review**: a correct standard name or phrasing a learner would type
 that the module does not print, when a reference the fixer opened prints it
-for the same thing (IUPAC's "oxoacid" beside `oxyacid`, "radical" beside
-`free radical`, "gravitation" beside `gravity`) or the page or a sibling
-page prints it ("angular" beside `bent`, "vacuum filtration"). The
+for the same thing (IUPAC's "oxoacid" beside `oxyacid`) or the page or a
+sibling page prints it ("angular" beside `bent`). The
 re-review standard (`docs/re-review/README.md`, "Accept lists") governs a
 finished page; an author still lists only the first two kinds.
 
@@ -414,8 +409,7 @@ finished page; an author still lists only the first two kinds.
   localized?"
 - **A charge's closing asks the number first**, "Enter the charge with its
   number first and then its sign, as 1+ or 1−." (lint), and an oxidation
-  state's and a formal charge's ask the sign first — the book writes the
-  two each its own way (Section 4.2).
+  state's and a formal charge's ask the sign first.
 - **"with its sign" is never written** (lint).
 - **A stem that cannot name its unit without answering** (convert to the SI
   base unit) says "Enter the value without its unit", and the footer says
@@ -564,8 +558,7 @@ finished page; an author still lists only the first two kinds.
   are right (an ordering's `accept`, "Electron configurations and
   orderings"); where a yes-or-no turns on the tie, the item is a `selfcheck`
   with a Source note.
-- **`last-digit` is decided by where the numbers come from** (this is the
-  one statement of the rule):
+- **`last-digit` is decided by where the numbers come from**:
   - `0` when every number in the calculation is printed in the stem or
     exact by definition, however many steps it takes: a rounding drill,
     significant-figure arithmetic, a metric-prefix conversion, a
@@ -597,13 +590,12 @@ finished page; an author still lists only the first two kinds.
     every route computed in the ledger: its conversion table's (1.6:
     Kilimanjaro's 19,565 ft, 5.9632 to 5.9635 km), or the trials of a
     stem's own table (12.3: 7.883, 7.883, 7.865 × 10⁻³, the key the
-    source's). Every route is
-    this book's own data and the key is one of them. `2` is never the way
+    source's). The key is one of the routes. `2` is never the way
     to accept a source's print (5.1's waterbed).
 - **A numeric key is what this book's own data give: one data set, one
   right answer.** The book's periodic table is
   `data/chemistry/elements.json` — IUPAC's abridged standard atomic weights
-  (CIAAW, Abridged Standard Atomic Weights 2024: five significant figures,
+  (CIAAW 2024: five significant figures,
   fewer where an element's isotopic composition varies) — and Appendix A's
   figure and its table of the elements are both drawn from that file. The
   key is one value. The number the source prints, where it differs, is
@@ -620,8 +612,7 @@ finished page; an author still lists only the first two kinds.
     every later step is carried unrounded — an earlier part's rounded
     answer is NOT reused in a later part — and only the final result is
     rounded, to the item's declared `sig-figs:<n>`. A constant the page
-    states is used as stated (6.022 × 10²³). Run the arithmetic; keep the
-    script's output.
+    states is used as stated (6.022 × 10²³). Keep the script's output.
   - **A formula, molecular, or molar mass asked for itself** is
     `sig-figs:<n> last-digit:1`, n the figures of the tool's sum (18.015
     → 5; 123.896 → 6), keyed to that sum exactly, with no register row or
@@ -752,7 +743,10 @@ finished page; an author still lists only the first two kinds.
   wherever a stem gives none (5.2's TNT exercise reaches the source's key
   only with 4.18). A value Appendices E through M print is the key's datum
   as printed, also where an outside table now gives another: a stale value
-  there is not a defect ("Appendices").
+  there is not a defect ("Appendices"). $K_\text{w}$ is the exception: the
+  chapters’ 1.0 × 10⁻¹⁴ at 25 °C (p$K_\text{w}$ = 14.00) stands over
+  Appendix E’s 0.991 × 10⁻¹⁴, with no note, and a key worked from it takes
+  `last-digit:1`.
 - **A constant is data like an atomic mass.** A constant the page states
   that Appendix D's value does not round to is replaced on the page by
   Appendix D's value at the page's figures, with one Source note where it
@@ -773,7 +767,9 @@ finished page; an author still lists only the first two kinds.
   37 °C − 30 °C, one figure), and a result worked through a logarithm keeps
   the fewest figures of its data (12.4: 17 days from 90%). The 14.00 of
   pH + pOH = 14.00 has two decimal places, and a pH or pOH worked from it
-  has at most two (14.2: 14.00 − 3.587 is 10.41).
+  has at most two (14.2: 14.00 − 3.587 is 10.41). A concentration worked
+  from a pH, a pOH, or a pK has as many significant figures as that
+  logarithm has decimal places.
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
   solution keeps the decimal places of its temperature change (0.512
@@ -798,10 +794,10 @@ finished page; an author still lists only the first two kinds.
   `DATA_FIGURES_NOTE` in `tools/lint/chemistry-readings.mjs`, word for
   word).
 - **A whole-number datum in a stem counts every printed digit, trailing
-  zeros included**, as the source's answers do from chapter 2 on: 9.5's
+  zeros included**: 9.5's
   "500 pounds" is good to the ones place (880 − 500 = 380), and a hedged
   number counts the same ("about 90 minutes" is two). No stem is
-  reworded for it. Chapter 1 is outside the rule. From chapter 2 on **the
+  reworded for it. Chapter 1 is outside the rule. **Elsewhere the
   rule has no exceptions: a key or
   a worked example's result that reads a trailing zero as not significant
   is corrected**, a key with the standing figures note, an erratum, and a
@@ -910,8 +906,7 @@ finished page; an author still lists only the first two kinds.
   conversions"). The group's opening items may stand above the first
   sub-heading. **A sub-heading is never placed inside one exercise**: the
   seam is between exercises, and an exercise's stem figure stands under
-  the same sub-heading as all its items (8.2's stood between parts (c) and
-  (d), below the figure its items say is "above"). No count forces one — a
+  the same sub-heading as all its items. No count forces one — a
   run of thirty items of one kind has no seam to label — so any group of
   more than about twenty items is read for seams.
 - **Order inside a group:** the source's keyed items first, in source
@@ -979,8 +974,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the hint names the question to ask and the list the options come from,
   never the subsection the case is printed in — that subsection's title is
   the key.
-- A hint never sends the learner to a table that lacks the answer (1.4's
-  area item pointed at the table of base units, which has no area unit).
+- A hint never sends the learner to a table that lacks the answer.
 - **A hint never points at a body passage that works the item's own
   question**: 3.2's body computes ammonia's percent composition, and
   printed 3.33(a) asks it — "the method of the ammonia calculation above"
@@ -1001,8 +995,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   exceptions first ("ask whether a metal is combined with nonmetals" gives
   covalent for (NH₄)₂CO₃, which is ionic). **The parts of one exercise are
   a family**: they carry one hint, and a member of a family whose hint
-  differs is a tell (4.1: the one net-ionic item with no spectator ion had
-  its own wording). Write one sentence true of all: "Compare each species
+  differs is a tell. Write one sentence true of all: "Compare each species
   on the two sides of the complete ionic equation, and remove any that
   appear unchanged on both." A part that is a different kind of ask (a net
   ionic equation among molecular ones) is not a tell. A hint shared across
@@ -1099,9 +1092,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
     second clause starting at its verb ("is worthless", 4.4); the subject
     is not supplied again.
 
-  The reading is `tools/lib/rubric-run.mjs`. The life-sciences books keep
-  their word-overlap bar (`docs/subjects/life-sciences.md`: "there is no
-  rubric sweep").
+  The reading is `tools/lib/rubric-run.mjs`.
 
 - **A model answer that does not answer what the question asks, stops
   short of it, or states something false is completed or corrected**. The
@@ -1296,13 +1287,16 @@ superscripts: `H₂O`, `SO₄²⁻`, `Fe³⁺`, `CuSO₄·5H₂O`, `¹⁴C`, `1s
 quantity is prose too: `15.00 g`, `75.0 mL`, `128.9 g/mol` — never
 `$15.00\ \text{g}$`, which an exercise string speaks as "15.00g". A minus
 sign, and the sign of a negative charge, is U+2212 (−) wherever it stands —
-prose, stems, model answers, table cells — whatever dash the source typed
-(2.3's source writes "[53 – (1–) = 54]" with en dashes). An expression with
+prose, stems, model answers, table cells — whatever dash the source typed.
+An expression with
 a symbol on each side is all math, never half: `$Q_c = K_c$`; `$\ln k$`, not "ln $k$" (lint).
 **A symbol given a number in running text is the symbol in math and
 the relation, number, and unit in prose** — `$q$ = −2.9 kJ`, `$K_c$ = 17`,
 `$n$ = 3`, `$\Delta H$ < 0`, `$K_P$ = $4.50 \times 10^{-5}$` — in a body
 sentence, a solution, a model answer, and an exercise stem alike (lint).
+A concentration `[X]`, pH, pOH, and pK are such symbols — `$\text{pH}$ = 7`,
+`$[\ce{OH-}]$ = 0.0125 *M*`, a relation between them all math
+(`$\text{pH} + \text{pOH} = 14.00$`) — and “pH 7.3” in a sentence is prose.
 Arithmetic stays in math — a fraction, a conversion factor, a chain of
 equalities, a relation between two quantities
 (`$1\ \text{ppm} = 10^{3}\ \text{ppb}$`) — and so do display math and an
@@ -1328,8 +1322,7 @@ before any other word, "range-wavelengths", is the reader's to catch).
 **In math** — every source `<equation>` that is mathematics, and any
 inline span that is — a formula is `\ce{…}`. (A source `<equation>` that
 only sets a name beside a formula, as 2.7's two hydrates are, is prose:
-one line each, "name, formula", in Unicode.) Hugo's embedded KaTeX carries
-the mhchem extension, so nothing is loaded:
+one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
 
 | Write | For |
 |---|---|
@@ -2013,7 +2006,9 @@ bonding, ion-dipole); the footer says where the options come from.
 ### `open-equation`
 
 `selfcheck`, the source's equation the model answer: an equation `textin`
-takes one answer.
+takes one reaction. A proton transfer is not this row where a closing can
+name its form ("Show by suitable net ionic equations that NH₄⁺ can act as a
+Brønsted-Lowry acid": `equation`, with its `accept`).
 
 ### `amounts-per-part`
 
@@ -2263,14 +2258,14 @@ half-reaction key close their stems too ("Stems").
 | `2Na(s) + 2H2O(g) -> 2NaOH(aq) + H2(g)` — a state typed that is not the key's | the equation above | form | "The substances and coefficients are right. A state symbol you typed differs from the answer’s: check each one, or leave them out — state symbols are optional." |
 | `4Na + 4H2O -> 4NaOH + 2H2` | | form | "That is balanced — now write it with the smallest whole-number coefficients." |
 | `Na + H2O -> NaOH + H2` | | incorrect | "Those are the right substances, but the equation is not balanced…" |
-| `2Na + 2H2O <=> 2NaOH + H2`, or `⇌` typed | the equation above | form | "Those are the right substances and coefficients — now write the equation with a single arrow (->). The double arrow is for a reaction that reaches equilibrium." The arrow is part of the equation: a `⇌` key answered with `->` or `=` is told "…now write the equation with the equilibrium arrow (<=>): this reaction does not go to completion." |
+| `2Na + 2H2O <=> 2NaOH + H2`, or `⇌` typed | the equation above | form | "Those are the right substances and coefficients — now write the equation with a single arrow (->), as the answer does." The arrow is part of the equation: a `⇌` key answered with `->` or `=` is told "…now write the equation with the equilibrium arrow (<=>): this reaction does not go to completion." |
 | `P4 + 5O2 -> 2P2O5` | `P₄(s) + 5O₂(g) ⟶ P₄O₁₀(s)` | form | "That balances, but one formula is an empirical formula — the simplest ratio of its atoms. Write that substance’s molecular formula, a whole-number multiple of it." Only for a response that balances and has the key's species, side for side, with one or more divided through by a whole number; it names no substance |
 | `4P + 5O2 -> P4O10` | the same key | form | "That balances, but one element is written as separate atoms. Write it as the molecule it exists as." |
 | `Cu -> Cu2+ + 2e` | `Cu(s) ⟶ Cu²⁺(aq) + 2e⁻` | incorrect | "An electron carries its charge: type it as e-, as in 2e-." (it was told the line was no equation, and sent to the arrow) |
 | `Cu -> Cu2+` | the same half-reaction | incorrect | "Those are the right substances, but a half-reaction also shows the electrons transferred: add e- to the side that balances the charge." |
 | `8H+ + MnO4- + 5e- -> Mn2+ + 4H2O` | the half-reaction | correct | |
 | `6H2O -> O2 + 4H3O+ + 4e-`, `2H2O -> O2 + 4H+ + 4e-` | `2H₂O(l) ⟶ O₂(g) + 4H⁺(aq) + 4e⁻` | correct | H₃O⁺ is read as H⁺ + H₂O and water on both sides cancels, either way round |
-| `2IO3- + 12H+ + 10e- -> I2 + 6H2O` | `6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq)`, and an acid key answered with OH⁻ | form | "That is balanced — now write it for the solution the question names: an acidic solution has H⁺ (or H₃O⁺), a basic solution OH⁻." Only for a balanced response that becomes the key by H⁺ + OH⁻ ⟶ H₂O, where one equation holds OH⁻ and the other H⁺ in its place |
+| `2IO3- + 12H+ + 10e- -> I2 + 6H2O` | `6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq)`, and an acid key answered with OH⁻ | form | "That is balanced, but it is written with H⁺ (or H₃O⁺) where the answer has OH⁻. Write it with OH⁻ and no H⁺." — against a key with H⁺, "…with OH⁻ where the answer has H⁺ (or H₃O⁺). Write it with H⁺ (or H₃O⁺) and no OH⁻." It names no solution: a proton-transfer item has none. Only for a balanced response that becomes the key by H⁺ + OH⁻ ⟶ H₂O, where one equation holds OH⁻ and the other H⁺ in its place |
 | `Pb2+ + SO4^2- -> PbSO4` | the complete ionic equation | incorrect | No message: only water cancels, so spectator ions stay |
 | `Ag(NH3)2+`, `[Ag(NH3)2]+` | `[Ag(NH₃)₂]⁺` in an equation | correct | In an equation a group taken once is only grouping; a formula item gives `Ag(NH3)2+` the "usual order and grouping" message |
 | `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC2H5`, `2Na + C + 3/2O2 -> Na2CO3`, `2Na + C + 1.5O2 -> Na2CO3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)`, `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | A fraction is read typed as 1/2, ½, 0.5, 3/2, 1.5, or 1½, and "Read as:" prints it as the key does |
@@ -2278,7 +2273,9 @@ half-reaction key close their stems too ("Stems").
 | `2Na(s) + C(s) + 3/2O2(g) -> Na2CO3(s)` | `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | `(s, graphite)` is a state: `(s)` typed for it is right, since a response with no states at all is right; an allotrope typed is compared |
 | `2Na(s) + C(s, diamond) + 3/2O2(g) -> Na2CO3(s)` | the same key | form | the state-symbol sentence above |
 | `(3/2)O2`, `1 1/2 O2`, `C(graphite)`, `Fe^(3+)`, `NO3^(-)`, `=>` or `==>` for the arrow | the keys above; `Fe(NO₃)₃(s) ⟶ Fe³⁺(aq) + 3NO₃⁻(aq)` | correct | A fraction in parentheses, a mixed number with a space, an allotrope named alone (read as `(s, graphite)`; `C(diamond)` gets the state sentence), a charge in parentheses after the caret, and the arrows `=>`, `==>` are read |
-| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as the question prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect (round 2); it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first *(audit G8)*. The equation form reads no `accept` member, so the stem's formula is the one asked for |
+| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect (round 2); it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first *(audit G8)*. An equation's `accept` holds no other formula, so the book's is the one asked for |
+| `H+ -> H+`, `H3O+ -> H3O+`, `H3O+ -> H2O + H+` | `H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)` | incorrect | A key that is itself the exchange of H⁺ and H₃O⁺ is compared as typed, H₃O⁺ and H⁺ two species and no water cancelled; the same species on both sides is never right |
+| `NH3 + H+ <=> NH4+`, `NH3 + H2O -> NH4+ + OH-`, `NH3 + H3O+ -> NH4+ + H2O` | `NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)` with its `accept` (below) | correct | Each `accept` member is graded as a key is; `NH3 + HCl -> NH4+ + Cl-` stays incorrect |
 
 Rules for the key and the stem:
 
@@ -2317,8 +2314,18 @@ Rules for the key and the stem:
   ("⟶ NH₄NO₃(s) (after drying)"), or a note (", (a solution of H₂SO₄)")
   becomes one item per equation, the note cut from the key.
 - **A formula's `accept`** holds the other formulas the MODULE prints for
-  the substance (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), typed plainly. An
-  equation takes none (lint).
+  the substance (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), typed plainly.
+- **An equation's `accept`** holds only the key's own reaction written the
+  other way, in the book's print, `|` between members (lint): the key under
+  its other arrow, where either arrow is right, and, for a proton taken
+  from H⁺ (`NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)`), the water form
+  (`NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)`; for water itself
+  `2H₂O(l) ⟶ H₃O⁺(aq) + OH⁻(aq)`). A proton given up needs no water form:
+  `HA + H₂O ⟶ H₃O⁺ + A⁻` already reads as `HA ⟶ H⁺ + A⁻`. Another partner
+  is not accepted (OH⁻ taking the proton, a named acid giving it), so the
+  stem's closing names the form: "Enter the equation in which NH₄⁺ gives up
+  H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
+  of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a

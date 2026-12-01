@@ -969,3 +969,19 @@ test('a change in an ICE table, an expression in x, never carries "Type a fracti
   assert.deepEqual(errorsOf(item('\\frac{4}{3}x', stem), CHEM).filter((e) => /how a fraction is typed/.test(e)), [], 'and no lint asks for the sentence');
   assert.deepEqual(refused(item('0.50', `What is it? Type a fraction as 1/2.`)), [], 'a number key is not an expression in a variable');
 });
+
+// November 30, 2026: an equation field's accept members are equations, not
+// words — searched for as equations, either way round, never as word runs.
+test('an equation field\'s accept member is searched for as an equation, either way round', () => {
+  const field = { kind: 'textin', params: { answer: 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)', answerForm: 'equation', accept: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)' } };
+  const above = (stem) => ({ kind: 'textin', params: { question: stem, hint: 'x' } });
+  assert.deepEqual(directlyAboveLeak(above('Ammonia in water: $\\ce{NH3 + H2O -> NH4+ + OH-}$.'), field),
+    { field: 'stem', member: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', norm: 'the same equation' });
+  assert.equal(directlyAboveLeak(above('Written back: NH₄⁺ + OH⁻ ⇌ NH₃ + H₂O'), field).norm, 'its reverse');
+  // The member's words without its equation are no leak (they were, read as words).
+  assert.equal(directlyAboveLeak(above('Name NH3 aq H2O l NH4 aq OH aq in turn.'), field), null);
+  assert.equal(directlyAboveLeak(above('Another reaction: NH₃ + HCl ⟶ NH₄⁺ + Cl⁻.'), field), null);
+  const sc = { kind: 'selfcheck', params: {}, inner: 'Sample answer: $\\ce{NH4+ + OH- -> NH3 + H2O}$.' };
+  assert.deepEqual(selfcheckForwardLeak(sc, field), { field: 'model answer', member: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', norm: 'its reverse' });
+  assert.equal(selfcheckForwardLeak({ ...sc, inner: 'Sample answer: water takes no part.' }, field), null);
+});

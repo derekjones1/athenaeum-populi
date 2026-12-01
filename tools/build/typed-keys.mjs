@@ -16,7 +16,8 @@
  *
  * Default pass: each fill-in's key as digits, sign, point and `*10^n`; each
  * formula or equation by the field's own typing guide (`TeO3^2-`, `->`,
- * `^23_11Na`); each plain text-in as keyed; each multiple choice by its
+ * `^23_11Na`), and each `accept` member of an equation field the same way
+ * (one record each, kind "accept-member …"); each plain text-in as keyed; each multiple choice by its
  * keyed option; each sort-into-bins by picking up every label and placing
  * it in its keyed bin, then Check (one item per sortbins, as the solve and
  * the ledger count it). Items inside a follow-up are reached by answering
@@ -243,6 +244,27 @@ for (const route of routes()) {
         await item.locator('.ap-textin-check').waitFor({ timeout: 20000 });
         const field = item.locator('.ap-textin-field');
         await field.scrollIntoViewIfNeeded();
+        // An equation field's `accept` members are equations (the key under
+        // its other arrow, or the water / H⁺ form of one proton transfer):
+        // each is typed as the key is, one record each, and one not graded
+        // correct fails the run. They are typed before the key, so the
+        // key's own writing is the last and any follow-up opens.
+        if (info.form === 'equation' && info.accept) {
+          for (const member of info.accept.split('|').map((entry) => entry.trim()).filter(Boolean)) {
+            const one = { ...record, kind: `accept-member ${kind}`, member };
+            one.typed = pass === 'A' ? asciiChem(member) : asciiChem(member, { caret: false, states: false, decimal: true });
+            await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
+            await field.fill(one.typed);
+            one.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
+            await field.press('Enter');
+            await page.waitForTimeout(60);
+            one.status = await item.evaluate((el) => el.status);
+            one.feedback = (await item.locator('.ap-textin-feedback').textContent()).trim();
+            one.result = one.status === 'correct' ? 'correct' : 'NOT-CORRECT';
+            results.push(one);
+          }
+          await item.evaluate((el) => { el.done = false; el.field.readOnly = false; el.button.disabled = false; });
+        }
         await field.fill(typed);
         if (info.form) record.reading = (await item.locator('.ap-textin-reading').textContent().catch(() => '')) ?? '';
         await field.press('Enter');

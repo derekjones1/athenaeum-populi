@@ -305,9 +305,11 @@ table", "shown above") — the source of the nearest such block in that
 direction (an `apfigure`, `mediafigure`, inline `<svg>`, Markdown table, or
 image). "The table" is the nearest Markdown table (or a picture whose
 description opens by calling it a table), never a nearer photograph, and a
-table named by what it shows — "the table of bond energies above" — is the
-table whose title or header row says so; on a page with several tables,
-name the one meant *(November 16, 2026; `tools/lib/exercise-context.mjs`)*.
+table or picture named by what it shows — "the table of bond energies
+above", "the figure of the pH and pOH scales above" — is the one whose
+title, header row, or description says so (a picture no name singles out
+binds as if unnamed); on a page with several, name the one meant
+*(`tools/lib/exercise-context.mjs`)*.
 Reflowing a shortcode keeps its verdict; changing any semantic
 character — question, answer, option, hint, config, or the figure/table it
 depends on — drops it out of the ledger and fails `npm run verify:ledger`
@@ -531,9 +533,7 @@ the shim's candidate list or an executable path — never an install.
 ## Commits
 
 **A run commits its own files at a green close-out, without asking**
-*(Derek, October 24, 2026; this replaces "do not commit unless asked",
-which this file still said until November 14, 2026, against every run
-recipe)*. A run is anything a recipe here closes out — a chapter, a
+*(Derek, October 24, 2026)*. A run is anything a recipe here closes out — a chapter, a
 Knowledge Check, a re-review row, a fix pass over finished pages — and green
 means that recipe's own gates (`npm test` at least; `npm run ci` where the
 change reaches the build or the browser). Stage the files the run changed
