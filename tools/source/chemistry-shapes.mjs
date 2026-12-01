@@ -425,8 +425,16 @@ function temperatureDifferences(placed) {
   return out;
 }
 
+/** A logarithm's name just before a numeral: "pH is 6.52", "pOH = 3.2", "a pH of −1.07". */
+const LOGARITHM_BEFORE = /\bp(?:OH|H|K[ab]?)\s*(?:is|of|=|was)?\s*$/;
+/** A logarithm's name just before a key in its answer: "pH = 3.587", "pOH = pH = 6.5156". */
+const LOGARITHM_KEY_BEFORE = /\bp(?:OH|H|K[ab]?)\s*(?:=|is|of)\s*(?:[^;,=]*=\s*)*$/;
+
 /** The stem's measured data, each `{ figures, printed }`, temperature differences last. */
-export function stemData(stem) {
+export const stemData = (stem) => taggedStemData(stem).map(({ temperature, ...datum }) => datum);
+
+/** …each marked `temperature` where it is one (no argument of a logarithm). */
+function taggedStemData(stem) {
   const placed = numeralsInPlace(stem);
   const data = [];
   for (const { numeral, before, after } of placed) {
@@ -436,9 +444,12 @@ export function stemData(stem) {
       if (!FOLLOWED_BY_UNIT.test(after) || MOLE_COUNT.test(after)) continue;
       if (numeral.mantissa === 1n && numeral.exponent === 0) continue;
     }
-    data.push({ figures: datumFigures(numeral), printed: numeral.printed });
+    // A pH the stem prints ("whose pH is 6.52") carries its decimal places as
+    // figures: the logarithm rule read backward (14.2, the antilogarithm).
+    if (LOGARITHM_BEFORE.test(before) && !FOLLOWED_BY_UNIT.test(after)) { data.push({ figures: Math.max(0, -numeral.exponent), printed: `pH-like ${numeral.printed}` }); continue; }
+    data.push({ figures: datumFigures(numeral), printed: numeral.printed, ...(TEMPERATURE_UNIT.test(after) ? { temperature: true } : {}) });
   }
-  return [...data, ...temperatureDifferences(placed)];
+  return [...data, ...temperatureDifferences(placed).map((datum) => ({ ...datum, temperature: true }))];
 }
 
 /*
@@ -483,10 +494,38 @@ export function figureRows(unit) {
   const read = shapeOf(unit.answer, unit.stem);
   const keys = keyNumerals(unit.answer, read);
   if (!keys.length) return [];
-  const data = stemData(unit.stem);
+  const tagged = taggedStemData(unit.stem);
+  const data = tagged.map(({ temperature, ...datum }) => datum);
   const fewest = data.reduce((least, datum) => (!least || datum.figures < least.figures ? datum : least), null);
   const heat = heatAsk(unit.stem);
+  // A logarithm (a pH, a pOH, a pK) is screened by its decimal places
+  // against the figures of the data it is the logarithm of — no temperature
+  // (25 °C is no argument of a log): the logarithm rule, `decimal-places:<n>`.
+  const text = String(unit.answer ?? '').replace(/\s+/g, ' ');
+  const asksLogarithm = /\bthe p(?:OH|H|K[ab]?)\b/.test(String(unit.stem).split(/(?<=[.?!])\s+/).filter(Boolean).pop() ?? '') && !/concentration/i.test(String(unit.stem).split(/(?<=[.?!])\s+/).filter(Boolean).pop() ?? '');
+  const logData = tagged.filter((datum) => !datum.temperature).map(({ temperature, ...datum }) => datum);
+  const logFewest = logData.reduce((least, datum) => (!least || datum.figures < least.figures ? datum : least), null);
+  let cursor = 0;
   return keys.map((numeral) => {
+    const at = text.indexOf(numeral.printed.trim(), cursor);
+    if (at >= 0) cursor = at + numeral.printed.trim().length;
+    const before = at >= 0 ? text.slice(Math.max(0, at - 60), at).split(';').pop() : '';
+    const logarithm = LOGARITHM_KEY_BEFORE.test(before) || (keys.length === 1 && asksLogarithm && !numeral.scientific);
+    if (logarithm) {
+      const places = Math.max(0, -numeral.exponent);
+      const negative = isNegativeKey(numeral.printed);
+      return {
+        key: numeral.printed.trim(),
+        figures: `${places} dp`,
+        ambiguous: false,
+        data: logFewest,
+        sign: negative ? '−' : '+',
+        heat: '',
+        flags: logFewest && places !== logFewest.figures ? ['places'] : [],
+        sentence: read.shape !== 'number',
+        logarithm: true,
+      };
+    }
     const ambiguous = numeral.sigMin !== numeral.sigMax;
     const flags = [];
     if (!ambiguous && fewest && numeral.sigMax !== fewest.figures) flags.push('figures');
@@ -762,14 +801,14 @@ function printRows(sectionNumber, { moduleId, named, toRead }) {
 
 /** The --figures section: one row per numeric key, then the tally. */
 function printFigureRows(rows) {
-  console.log('\nFigure counts and signs — rule on every flagged row before the wave (a screen: a flag is a question, not a defect):');
+  console.log('\nFigure counts and signs — rule on every flagged row before the wave (a screen: a flag is a question, not a defect). A pH, pOH or pK key is screened by decimal places (the logarithm rule), and a pH the stem prints counts its places as figures:');
   console.log(['where', 'key', 'figures', 'data (fewest)', 'sign', 'heat', 'flags'].join('\t'));
   for (const row of rows) {
     const data = row.data ? `${row.data.figures} (${row.data.printed})` : '–';
     console.log([row.where, row.key, row.figures, data, row.sign, row.heat, row.flags.join(' '), row.sentence ? '(read from a sentence answer)' : ''].join('\t').trimEnd());
   }
   const count = (flag) => rows.filter((row) => row.flags.includes(flag)).length;
-  console.log(`${rows.length} rows; flagged: figures ${count('figures')}, zeros ${count('zeros')}, sign ${count('sign')}; ${rows.filter((row) => row.flags.length).length} rows carry a flag.`);
+  console.log(`${rows.length} rows (${rows.filter((row) => row.logarithm).length} logarithms, screened by decimal places — "N dp" — against the data's figures, temperatures left out); flagged: figures ${count('figures')}, places ${count('places')}, zeros ${count('zeros')}, sign ${count('sign')}; ${rows.filter((row) => row.flags.length).length} rows carry a flag.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

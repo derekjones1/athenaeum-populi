@@ -1098,6 +1098,31 @@ export function categoryLetterParts(answer) {
 }
 
 /**
+ * An answer that sorts the parts under category HEADS and still answers
+ * each part — "amphiprotic: (a) NH₃ + H₃O⁺ ⟶ …, …; (b) …; not amphiprotic:
+ * (c) Br⁻; (d) NH₄⁺; (e) AsO₄³⁻" (14.1's [13]): a Map from each of the
+ * exercise's `labels` to the head it stands under ("amphiprotic"), or null
+ * unless there are two heads or more, every label stands under one, and none
+ * under two. The parts' own answers are read as before; this is the
+ * category a "Is this species amphiprotic?" choice is held to.
+ */
+export function categoryHeadParts(answer, labels) {
+  const text = String(answer ?? '');
+  const heads = [...text.matchAll(/(?:^|[;.]\s*)([A-Za-z][A-Za-z -]*?)\s*:\s*(?=\(\s*[a-z]\s*\))/g)];
+  if (heads.length < 2) return null;
+  const byPart = new Map();
+  for (const [index, head] of heads.entries()) {
+    const body = text.slice(head.index + head[0].length, index + 1 < heads.length ? heads[index + 1].index : text.length);
+    for (const [, label] of body.matchAll(/(?:^|[\s;,])\(\s*([a-z])\s*\)/g)) {
+      if (!labels.includes(label)) continue;
+      if (byPart.has(label)) return null;
+      byPart.set(label, head[1].trim());
+    }
+  }
+  return labels.every((label) => byPart.has(label)) ? byPart : null;
+}
+
+/**
  * An answer lettered by ROLE first and part second — "Oxidized: (a) Sn²⁺;
  * (b) Hg; (c) Al; reduced: (a) H₂O₂; (b) PbO₂; …" (17.1) — regrouped by
  * part: a Map from label to "Oxidized: Sn²⁺; reduced: H₂O₂; …", or null
@@ -1220,6 +1245,7 @@ function splitUnits(whole) {
       continue;
     }
     const byRole = roleFirstParts(unit.answer) ?? categoryLetterParts(unit.answer);
+    const categories = byRole ? null : categoryHeadParts(unit.answer, lettered.parts.map((part) => part.label));
     const named = byRole ? null : namedParts(unit.answer);
     const answers = byRole
       ? { parts: [...byRole].map(([label, text]) => ({ label, text })) }
@@ -1244,7 +1270,9 @@ function splitUnits(whole) {
         ...(lettered.shared ? { sharedClosing: lettered.closing } : {}),
         // A lettered stem whose solution is not lettered answers every part
         // with the whole solution.
-        answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '') : '') : unit.answer,
+        answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : unit.answer,
+        // The category head its letter stands under (`categoryHeadParts`).
+        ...(categories ? { category: categories.get(part.label) } : {}),
         // False when the solution letters its parts and prints none for this
         // one (8.4 answers (a)–(c) of five parts): a part the source leaves
         // unkeyed inside a keyed exercise. `chemistry-shapes` flags it.

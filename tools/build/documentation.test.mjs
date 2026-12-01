@@ -554,6 +554,36 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
   assert.match(chem, /The\s+key\s+is\s+one\s+number/);
   assert.ok(measuredKeyProblem('5371,3239', 'sig-figs:4 last-digit:0'), 'the lint refuses sig-figs on a list key');
 
+  // A logarithm (chapter 14, November 30, 2026): every row of the playbook's
+  // `decimal-places` table is the grader's, read here row by row — each
+  // writing in the Typed cell against the row's own key ("X against Y") or
+  // the table's, its verdict, and its sentence quoted or named.
+  const logTable = /Against the pH `4\.74` under `(decimal-places:2 last-digit:0)`:\n\n((?:\|.*\n)+)/.exec(chem);
+  assert.ok(logTable, 'the playbook carries the decimal-places worked table');
+  const logForm = logTable[1];
+  const named = { 'the near-miss sentence': NEAR_MISS_FEEDBACK, 'the sign sentence': WRONG_SIGN_FEEDBACK };
+  const logRows = logTable[2].trim().split('\n').slice(2).map((line) => line.split('|').slice(1, -1).map((cell) => cell.trim()));
+  assert.ok(logRows.length >= 7, 'the table keeps its seven rows');
+  for (const [typedCell, verdict, feedback] of logRows) {
+    const quoted = /"([^"]+)"/.exec(feedback)?.[1];
+    const sentence = quoted ?? Object.entries(named).find(([words]) => feedback.startsWith(words))?.[1] ?? '';
+    for (const part of typedCell.split(';').map((piece) => piece.trim())) {
+      const writings = [...part.matchAll(/`([^`]+)`/g)].map((match) => match[1]);
+      const key = /\bagainst\b/.test(part) ? writings.pop() : '4.74';
+      for (const typed of writings) {
+        const input = typed.replace(/ M$/, 'M');
+        assert.equal(checkAnswer(input, key, { form: logForm }), verdict, `${typed} against ${key} under ${logForm}`);
+        if (verdict === 'form') assert.equal(describeFormFeedback(input, logForm, key), sentence, `the form sentence for ${typed}`);
+        if (verdict === 'incorrect') assert.equal(describeIncorrectFeedback(input, logForm, key), sentence, `the sentence for ${typed}`);
+      }
+    }
+  }
+  assert.ok(measuredKeyProblem('4.7', 'decimal-places:2 last-digit:0'), 'the lint refuses a key not written to its places');
+  assert.ok(measuredKeyProblem('4.7', 'decimal-places:1 last-digit:1'), 'the lint refuses an allowance on one place');
+  assert.match(chem, /`decimal-places:1` takes `last-digit:0`/);
+  assert.ok(measuredKeyProblem('4.74', 'decimal-places:2 last-digit:0 sig-figs:3'), 'the lint refuses both counts');
+  assert.match(chem, /"Enter the pH\."/, 'the playbook gives the closing');
+
   // Formulas and equations: the playbook's table is the grader's behaviour.
   const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
   const flat = chem.replace(/\s+/g, ' ');
@@ -723,6 +753,13 @@ test('the fillin shortcode accepts exactly the exported answerForm tokens', () =
   assert.ok(exported.delete('sig-figs:<n>'), 'ANSWER_FORM_TOKENS still exports the sig-figs family');
   assert.match(fillinShortcode, /findRE\s+`\^sig-figs:\[1-9\]\$`/,
     'the shortcode still matches the sig-figs:<n> family with findRE');
+  // A logarithm's count (November 30, 2026): one to six decimal places.
+  assert.ok(exported.delete('decimal-places:<n>'), 'ANSWER_FORM_TOKENS exports the decimal-places family');
+  assert.match(fillinShortcode, /findRE\s+`\^decimal-places:\[1-6\]\$`/,
+    'the shortcode matches the decimal-places:<n> family with findRE');
+  for (const [token, valid] of [['decimal-places:1', true], ['decimal-places:6', true], ['decimal-places:0', false], ['decimal-places:7', false]]) {
+    assert.equal(parseAnswerForm(token).valid, valid, `the grader ${valid ? 'reads' : 'refuses'} ${token}, as the template does`);
+  }
   assert.ok(exported.delete('last-digit:<k>'), 'ANSWER_FORM_TOKENS still exports the last-digit family');
   assert.match(fillinShortcode, /findRE\s+`\^last-digit:\[0-2\]\$`/,
     'the shortcode still matches the last-digit:<k> family with findRE');
@@ -1129,7 +1166,7 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   assert.ok(literal, 'GUIDE_UNBROKEN is a regular-expression literal with the g flag');
   const pattern = new RegExp(literal[1], 'g');
   const pieces = (text) => [...text.matchAll(pattern)].map((m) => m[0]);
-  assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'SO4^2-.']);
+  assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'TeO3^2-.']);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);

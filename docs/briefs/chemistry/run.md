@@ -280,14 +280,13 @@ the parent acts on them.
 - **A sentence about how a page looks is written after looking**
   (measure a line before writing that it fits at phone width).
 - **A shape no form reads is settled at the gate probe (step 6a) of the
-  first chapter that meets it, before any such item is keyed**: a
-  logarithm's answer (a pH, a pK, a ln k) needs a `decimal-places:<n>`
-  token — the comparison `sig-figs:<n>` makes, counted from the decimal
-  point, with its own feedback sentences; a nuclear equation with both
+  first chapter that meets it, before any such item is keyed** (chapter
+  14's logarithms: `decimal-places:<n>`): a nuclear equation with both
   numbers on every nuclide (chapter 21) and a condensed structural formula
   with its bonds drawn (chapter 20) need a form. Until then such an item is
   a `selfcheck` (playbook "Formulas and equations", "Not read by these
-  forms").
+  forms"). **An old row on a new source layout is probed too**: one real
+  item per row the section's reading list names, through the real gate.
 
 ### The readings
 

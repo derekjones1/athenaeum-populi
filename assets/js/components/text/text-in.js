@@ -41,7 +41,9 @@ const MESSAGES = {
 // spend a sentence on it, and it says nothing about the answer — so its
 // examples are no item's key (a test reads every formula and equation key
 // of the content against them: the first example, Mn3(PO4)2, was the key
-// of a Check Your Learning item of Chemistry 2.7). The equation example
+// of a Check Your Learning item of Chemistry 2.7, and the second, SO4^2-,
+// of an item of 14.1's conjugate-pair exercise: TeO3^2- is in no module of
+// the book, November 30, 2026). The equation example
 // shows every piece a learner is unsure how to type — a subscript, a group
 // in parentheses, a charge, a coefficient, a state symbol (the first one,
 // 2H2 + O2 -> 2H2O, showed neither a charge nor a state: chapter 4). An
@@ -49,7 +51,7 @@ const MESSAGES = {
 // they are optional, which is how the grader reads a response (check-chem:
 // a state is compared only where the learner typed one; November 14, 2026).
 const GUIDE = {
-  formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, SO4^2-.',
+  formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, TeO3^2-.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',

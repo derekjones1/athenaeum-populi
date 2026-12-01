@@ -53,8 +53,6 @@ Although (a) an elephant’s weight is large, creating a very large force on the
 
 The SI unit of pressure is the **pascal (Pa)**, with 1 Pa = 1 N/m², where N is the newton, a unit of force defined as 1 kg m/s². One pascal is a small pressure; in many cases, it is more convenient to use units of kilopascal (1 kPa = 1000 Pa) or **bar** (1 bar = 100,000 Pa). In the United States, pressure is often measured in pounds of force on an area of one square inch—**pounds per square inch (psi)**—for example, in car tires. Pressure can also be measured using the unit **atmosphere (atm)**, which originally represented the average air pressure at sea level. The table below provides some information on these and a few other common units for pressure measurements.
 
-*Source note:* the source adds “at the approximate latitude of Paris (45°)”. Paris lies at about 48°50′ N, according to the [Paris Observatory](https://observatoiredeparis.psl.eu/access-to-the-paris-site.html?lang=en); 45° is the latitude at which the standard acceleration of gravity, 980.665 cm/s², under which the atmosphere’s 760 mm of mercury were taken, was believed to hold, according to [NBS Monograph 8](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph8.pdf).
-
 **Pressure Units**
 
 | Unit Name and Abbreviation | Definition or Relation to Other Unit |
@@ -68,6 +66,8 @@ The SI unit of pressure is the **pascal (Pa)**, with 1 Pa = 1 N/m², where N is 
 | inches of mercury (in. Hg) | 1 in. Hg = 3386 Pa<br>used by aviation industry, also some weather reports |
 | torr | $1\ \text{torr} = \frac{1}{760}\ \text{atm}$; named after Evangelista Torricelli, inventor of the barometer |
 | millimeters of mercury (mm Hg) | 1 mm Hg ~1 torr |
+
+*Source note:* the source adds “at the approximate latitude of Paris (45°)”. Paris lies at about 48°50′ N, according to the [Paris Observatory](https://observatoiredeparis.psl.eu/access-to-the-paris-site.html?lang=en); 45° is the latitude at which the standard acceleration of gravity, 980.665 cm/s², under which the atmosphere’s 760 mm of mercury were taken, was believed to hold, according to [NBS Monograph 8](https://nvlpubs.nist.gov/nistpubs/Legacy/MONO/nbsmonograph8.pdf).
 
 **Example.** *Conversion of Pressure Units.* The United States National Weather Service reports pressure in both inches of Hg and millibars. Convert a pressure of 29.2 in. Hg into:
 

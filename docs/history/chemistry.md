@@ -1521,6 +1521,15 @@ word for word as `run.md` had them.
 
 From `run.md`, "What a chapter cost".
 
+Chapter 14, Sections 14.1–14.2 (two sections and one answer form, 72
+blind-solved items; wall time about an hour and twenty-five minutes, one
+session): authors 329k (four rounds) and 284k (three rounds) tokens;
+checkers 239k and 225k; claim pass 119k; second reader 72k; consistency
+reader 269k; fix check 179k; blind solver 99k. Before and during the wave,
+the gate agent 591k (six rounds) and the values agent 127k. Clerks: 106k
+(run facts), 50k (landing), 141k (errata), 58k (fix), and 61k (pins). About
+2,950k over 16 agents.
+
 Chapter 10 (six sections, 77 auto-graded items and 47 self-checks; two
 working days in one session, across one usage-limit pause): authors 378k,
 335k, 403k, 354k, 285k, and 420k tokens each across all rounds (10.1 to
@@ -10252,6 +10261,7 @@ the ban, with its page and line. The ban is reviewed from this list.
   Mild: lines ~44, 46, 109, 113, 971.
 - Chapter 13, Sections 13.3–13.4: none (both authors reported no fraction
   made hard to read by the ban).
+- Chapter 14, Sections 14.1–14.2 (November 30, 2026): none this chapter.
 
 ## The three written asks left over a number field, read against the source (November 30, 2026)
 
@@ -10278,4 +10288,503 @@ of the entry above. Pages touched: 5.2, 10.6. 9.1 read, unchanged.
 
 Both keys unchanged (0.13 J/g °C, 2.227 g/cm³), re-hashed and re-solved
 blind by a fresh Fable agent: both agree. 19,436 records, no floor moved.
+
+## Chapter 14, Sections 14.1–14.2: the first logarithm keys and the `decimal-places:<n>` token (November 30, 2026)
+
+"Author chapter 14 of Chemistry", run from `docs/briefs/chemistry/run.md` by
+a parent session that was itself observed (a main session read its files).
+The chapter-wide prep ran once: media (36 images vendored), PDF pages
+693–747 and answer-key pages 1169–1172, the inventory, the shapes, the
+figure screen, and the gate probe (143 keyed units, 0 findings). This run
+authored 14.1 Brønsted-Lowry Acids and Bases (m68803), 14.2 pH and pOH
+(m68804), and the chapter landing (m68802), through the blind solve and
+close-out; 14.3–14.7 are the next run or runs. It was split because 14.2
+keys the book’s first logarithms. The landing lists the two sections and
+says the other five are being written; it has no `authoring_status`.
+
+Printed-exercise offsets for the chapter: 14.1 +0, 14.2 +14, 14.3 +25, 14.4
++68, 14.5 +71, 14.6 +76, 14.7 +91. The PDF: body p-0693–p-0736 (14.1
+p-0693–0697, 14.2 p-0697–0702, 14.3 from p-0702, 14.4 from 0716, 14.5 from
+0721, 14.6 from 0724, 14.7 0730–0736), Key Terms p-0737, Key Equations
+p-0737–0738, Summary p-0738, Exercises p-0739–0746; answer key key-1169 to
+key-1172.
+
+14.1 has 4 drawings (all four source alts rewritten), 10 key terms, 7 keyed
+exercises as 52 items (16 formula fields, 10 equation fields, 18 multiple
+choice, 8 self-checks), 5 Check Your Learning items, 2 added items, and 7
+unkeyed exercises omitted. 14.2 has 4 figures (one with a long
+description), 5 key terms, 6 keyed exercises as 18 items (16 fill-ins, 2
+self-checks), 4 Check Your Learning fill-ins, 1 added multiple choice, and
+5 unkeyed exercises omitted.
+
+### The token
+
+The gate agent built it from a written specification, in six rounds, one
+agent. `answerForm="decimal-places:<n> last-digit:<k>"` on a `fillin`, n
+1–6, k 0–2; the key a plain decimal with exactly n places (`3.587`,
+`-0.40`); never beside `sig-figs`. The comparison is `sig-figs`’s, counted
+from the decimal point. Feedback: “That value is right — now round it to 2
+decimal places.” and “That agrees with the answer as far as it goes — now
+give it to 2 decimal places.” (“1 decimal place” in the singular); the
+near-miss, sign, and unit sentences are the `sig-figs` ones; the thousand
+sentence is never said of a logarithm.
+
+Decided by the gate agent and reported to the parent: the near-miss zone is
+one unit at one place and two from two places (a logarithm to n places is
+written with n+1 digits); `4.74e0` and `4.74×10⁰` are correct; `5` against
+4.74 is incorrect with nothing said; `pH=4.74` and `pK_a=4.74` typed with
+the label are read as the value; a key of `0.00` is allowed;
+`decimal-places:1` takes `last-digit:0` (a lint, as `sig-figs:1` does).
+
+Every caller: `check-answer.mjs`, `significant-figures.mjs`, `fill-in.js`,
+the `fillin` shortcode, `lints-leaks.mjs`, `verify-replay.mjs`,
+`verify-source-keys.mjs`, `typed-keys.mjs` (`--variants` types
+“pH=<key>”), `chemistry-shapes.mjs --figures` (a pH, pOH, or pK row is
+screened “N dp” against the data’s figures, flag `places`), and
+`documentation.test.mjs`; `solve-check.mjs` reads it already.
+
+A closing sentence states no count: “Enter the pH.” / “Enter the pOH.” (no
+stem in the book states a count of figures; Section 14.2’s own first
+example teaches the rule). The parent’s first specification said “to two
+decimal places” and was corrected before any item was built.
+
+Playbook words: `docs/subjects/chemistry.md` 33,931 → 34,117 by `wc -w`
+(the budget tool’s count 33,930 → 34,116; the budget was raised by the
+token’s 186 words, the standing approval for a form section, confirmed by
+the coordinator mid-run); `docs/subjects/math.md` 15,293 → 15,323 (+30: a
+documentation test requires a row for every token; budget 15,300 →
+15,330). `docs/briefs/chemistry/run.md` 7,357 → 7,357 (the “A shape no form
+reads” rule rewritten: the token is built; “an old row on a new source
+layout is probed too”). `docs/briefs/chemistry/solve.md` 1,382 → 1,382 (the
+typing guide’s example).
+
+### Rulings before the wave (the parent’s; run facts decisions 1–16)
+
+- **A logarithm key is `decimal-places:<n>`**, n the significant figures of
+  the argument; a concentration from a pH keeps `sig-figs:<n>`, n the pH’s
+  decimal places.
+- **`last-digit`**: 0 where every number is in the stem; 1 where the
+  learner fetches the page’s 25 °C constant (K_w = 1.0 × 10⁻¹⁴, pK_w =
+  14.00): the second quantity of each part of printed exercise 19,
+  exercise 21’s [OH⁻], exercise 25. A one-figure or one-place key keeps 0.
+- **K_w at 25 °C** stays 1.0 × 10⁻¹⁴ as the modules state it; Appendix E
+  prints 0.991 × 10⁻¹⁴ (pK_w 14.00 in both). No Source note.
+- **Corrections, each with its erratum**: 14.1 printed exercise 13(a), the
+  unbalanced “NH₃ + H₃O⁺ ⟶ NH₄OH + H₂O” (3672); 14.1 exercise 11, water
+  written (aq) in the answer’s two equations (3678); 14.2 exercise 15,
+  “2.910 × 10⁻¹⁴” in the working (3674); 14.2 exercise 17, pH and pOH
+  6.5156 from a rounded intermediate, keyed 6.5155 with `last-digit:1`
+  (3675); 14.2 exercise 19(d), pH 14.4 keyed 14.40 with the standing
+  figures note (3676); 14.2 exercise 25, the answer labelled [OH⁻] (3673, a
+  label, no deviation); the landing’s “H+” printed on the line (3677); 14.2’s
+  Environmental Science box, acid rain “now a growing problem in industrial
+  areas of China and India” (3679, against C. Li and others, Scientific
+  Reports 7, 2017, opened by the parent).
+- **14.2 exercise 23 (lime juice)**: the pH is read off the page’s chart,
+  whose arrow ends on the pH 2 tick (measured on the 1300-pixel image); keys
+  1 × 10⁻² and 1 × 10⁻¹² at `sig-figs:1 last-digit:0`, the stem saying “Read
+  the pH to the nearest whole number.”
+- **Held for Derek**: 14.2 exercise 19(a)’s pOH (10.413 if 14.00 is exact,
+  10.41 if it has two decimal places; the module’s own example 3 rounds
+  14.00 − 1.903 to 12.10). It is a `selfcheck` showing the source’s 10.413,
+  with no note.
+
+### What the gates and the grader had to be taught
+
+Each with a test broken once.
+
+1. The keys gate confirmed sibling-swapped pH and pOH keys (8 of 10 on a
+   wrong-key page): “pH = 3.587; pOH = 10.413” was two loose numbers. It now
+   holds “Enter the pH.” to the pH’s number, and “hydronium ion” /
+   “hydroxide ion” closings to their ion; a `decimal-places` key written to
+   other places than the source prints is `figures-differ`.
+2. A wrong pH one unit off under `last-digit:1` came back `data-differs`,
+   the atomic-mass register’s reading; a `decimal-places` key is now kept
+   out of it.
+3. A comma-separated pair of equations in one answer was not split, so a
+   swapped equation was confirmed; it is split and each item held to the
+   reactant its closing names.
+4. The coverage gate called the concentration items “missing” because
+   “Enter the hydronium ion concentration in mol/L.” names no formula; it
+   reads the words as the formula.
+5. 14.1 landed with 14 gate failures and 4 prose-keyed items though the
+   automatic probe had printed 0 findings: the gate did not read the `role`
+   row’s labels as this source prints them (“HNO₃(BA), H₂O(BB), H₃O⁺(CA),
+   NO₃⁻(CB)”), the `sorted-by-letter` row with equations under its heads, or
+   a sample answer that opens “One example for…”. All three taught.
+6. A sample answer under a stem asking for “suitable” equations is read as
+   one case of several, and a sample made only of the source’s equation is
+   compared as an equation (“( a q )” against “(aq)”). That made one
+   finished page’s deviation entry stale — 4.2’s fs-idp105919968(a),
+   erratum 3498 — and the entry was removed; the page and the erratum’s
+   substance are unchanged.
+7. A correction inside a sample answer (H₂O(l) for the source’s (aq)) is
+   read as a correction; “An example is” counts as one case of several.
+8. The formula field’s typing guide showed SO₄²⁻, which is the source’s key
+   to 14.1 exercise 7(e) (“The guide’s examples are no item’s key”, a test);
+   the guide now shows TeO₃²⁻, no key anywhere in the book.
+
+### What each reading found
+
+Findings as tagged by cause: [R] a rule the author was told to read, [J]
+judgment, [N] no rule and one should exist, [U] upstream (the run facts, a
+ruling, the forms file, or the source).
+
+| reader | [R] | [J] | [N] | [U] |
+|---|---|---|---|---|
+| checker 14.1 (4 defects, 8 concerns) | 4 | 7 | 2 | 2 |
+| checker 14.2 (3 defects, 7 concerns) | 3 | 3 | 3 | 3 |
+| consistency reader (12 findings) | 4 | 2 | 7 | 5 |
+| fix check (4 changes, 6 judgment calls) | 4 | 6 | 2 | 3 |
+| sum | 15 | 18 | 14 | 13 |
+
+Of the 15 [R], 5 trace to the parent’s own rulings or the forms file it
+passed, not to the author’s reading.
+
+- **Checker 14.1**: a self-check whose reveal answered a later keyed item; a
+  footer that disclosed body overlaps but not stem-to-stem ones; a rubric
+  clause that checked the sample’s own species; a Source note beside a
+  hidden `followup`. **Checker 14.2**: a hint on four items that stated the
+  fact they turn on; two footer clauses.
+- **Claim pass** (one reader): 3 claims raised, 1 corrected (the acid-rain
+  sentence), 2 kept (the example’s blood pH 7.3; “its reaction with
+  ammonia”, which the page’s first figure supports — the reader had missed
+  the figure), 1 Source note reworded, and 1 claim from memory (“In 1680,
+  Robert Boyle”) sent to a second reader, who opened the Dictionary of
+  Scientific Biography: the colour-indicator observations are dated 1664
+  and a chemical work of 1680 is named; kept as printed.
+- **Consistency reader**: the two pages wrote a relation between
+  concentrations two ways (ruled: a relation or chain between [X], pH, pOH
+  is all math; one given a number is the symbol in math and the rest prose);
+  the landing’s “another chapter of this text” unresolved (linked to
+  Section 4.2); “later in this chapter” bare on 14.1 (Section 14.4, plain
+  text); the provisional corrections 3672, 3674, and 3678 all stand beside
+  the module.
+- **The parent’s tile run** (17 + 12 + 2 tiles) found a page error
+  `verify-section` and the build had passed: two item shortcodes with no
+  blank line between them, and the first never initialised.
+- **Blind solve** (one fresh Fable agent, 72 items): 68 agree, 0 disagree,
+  4 flagged and adjudicated (three spellings — N₂H₆²⁺, N₂H₄, HOCH₃ — which
+  the field answers with the form sentence; 0.01 beside 1 × 10⁻²). Its
+  figure count agreed with every `sig-figs` and `decimal-places` form. It
+  found the two lime-juice packets bound to the wrong figure.
+
+### Lints written during the run
+
+- `logarithm-by-sig-figs` (`tools/lint/chemistry-ch14.mjs`): a `fillin`
+  whose closing asks for a pH, pOH, or pK may not declare `sig-figs`. 0 hits
+  on 1,067 pages; on.
+- An item shortcode is set off by blank lines (runs in `verify-section`). 1
+  corpus hit, an HTML comment above a multiple choice that renders fine, now
+  a boundary; 0 hits; on.
+- The Source-note-before-its-figure lint also catches plain paragraphs
+  between the note and the figure or table. 2 hits, both chapter 9 (9.1’s
+  “Paris (45°)” note above the Pressure Units table; 9.3’s Susan Solomon
+  note with a paragraph between it and her photograph): both notes moved,
+  words unchanged, 9.3’s footer clause naming the note’s place corrected; no
+  item touched; on.
+
+### What the process got wrong
+
+The parent’s own, from its friction log.
+
+1. Decision 1 of the run facts named the wrong rows for two exercises
+   (`names-parts` for a `role` shape; `equation` for a stem that asks for
+   “suitable” equations). The author followed the rows, not the decision.
+2. A ruling in the checker round (exercises 3 and 5 of 14.1 to self-checks)
+   was sent without trying it on one real item through both gates or setting
+   it beside the page’s other items of the same shape: it emptied an
+   objective group of graded items and failed the keys gate twelve times.
+   Revised in the next round (exercise 5 back to equation fields whose
+   closing names the second reactant, as exercise 13’s do; exercise 3 six
+   self-checks).
+3. The parent launched the 14.2 author on the forms file before reading it,
+   and wrote a form (a closing sentence) into the gate agent’s specification
+   before counting the wording across the book.
+4. Three of the fix check’s four changes were to words the parent’s rulings
+   had supplied (a Source note placed “after the paragraph” that belongs
+   after the figure; the word “later”; a footer clause quoted without its
+   reason).
+5. The automatic probe’s “0 findings” was read as cover for 14.1, whose rows
+   were old but whose source layout was new.
+6. The site was built before the readings, but only the tile run shows a
+   page error, and `run.md` runs tiles only for a rendered-page reading.
+
+### The `\dfrac` watch list
+
+None this chapter (both authors reported no display fraction of concern;
+14.2 has no fraction).
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 33,931 | 34,117 | 33,930 → 34,116 |
+| `docs/subjects/math.md` | 15,293 | 15,323 | 15,300 → 15,330 |
+| `docs/briefs/chemistry/run.md` | 7,357 | 7,357 | |
+| `docs/briefs/chemistry/solve.md` | 1,382 | 1,382 | |
+
+Lessons: 3 lints, 8 gate or grader changes with tests, 1 parent rule
+(`run.md`), the rest history only — the parent reader had 8 words left and
+the playbook is exactly at its raised budget.
+
+### What the run cost
+
+Agent tokens in thousands, from the launch log: gate agent, six rounds, 591;
+author 14.1, four rounds, 329; author 14.2, three rounds, 284; consistency
+reader 269; checker 14.1 239; checker 14.2 225; fix check 179; errata
+drafter 141; values agent 127; claim pass 119; run-facts Clerk 106; blind
+solver 99; second reader 72; pins Clerk 61; fix Clerk 58; landing Clerk 50.
+Total about 2,950 thousand over 16 agents, for two sections and one answer
+form. Wall time: about an hour and twenty-five minutes (14:15 to 15:40 on
+the agents log).
+
+### Close-out
+
+- Baseline before the run: `npm test` 12,671 tests, 12,669 pass, 0 fail.
+  After: 12,705 tests, 12,703 pass, 0 fail (2 skipped both times);
+  `corpus:budget` inside every budget.
+- `verify:replay` green (9,997 spans replayed, none accepted);
+  `source:verify` green (Chemistry 70 of 114 sections mapped); build and
+  `check:build` green (1,073 pages; 7,950 of 20,000 files).
+- Floors moved by `baseline:update`: `verify:source-keys --min-confirmed`
+  8,442 → 8,518 (75 confirmed keys of the two pages, and 1 on 4.2 whose
+  stale deviation entry was removed); answer ledger 19,436 → 19,518 records
+  (82 author records, 72 of them also solved blind; 0 pruned); source
+  coverage 5,413 → 5,463 exercises rendered; provenance pin 846 → 848
+  sections (Chemistry 68 → 70).
+- `verify:typed` on the chapter: 72 items, 0 not graded correct;
+  `--variants`: 72 items, 0 refused (a pH typed with its label, “pH=3.587”,
+  among them).
+- External links: no chapter 14 hit. Browser suite: 202 of 203 on the
+  first run — 14.1 scrolled sideways by 75 px at phone width, an inline
+  reaction of the third worked example that was not split after its
+  arrow (playbook “Stems”, “A reaction inline in BODY text too long for a
+  phone’s line is split after its arrow”); both reactions of that solution
+  split by the parent (body text, no item), the site rebuilt, the test
+  re-run green. `verify-section` and the tiles do not see it: only this
+  test measures a page at 390 px.
+- Errata 3672–3687 (16 entries: 8 by the parent’s rulings, 8 alt and typo
+  entries from the authors’ ledgers) and seven “Reviewed and not errata”;
+  six decisions entries; five `DISCLOSED_DEVIATIONS` entries added and one
+  (erratum 3498) removed.
+- Not committed: the run stops before the commit by instruction; the main
+  session commits.
+
+### For Derek
+
+1. **The `decimal-places:<n>` token and its playbook words (Nov 30).**
+   `run.md` §0 (“A shape no form reads is settled at the gate probe”)
+   prescribes the token; “Rulings and decisions” says a new shape row or
+   form section is Derek’s to approve and that its words raise the
+   playbook’s budget. At the start of the run the author reader had 13
+   words left and the parent 8. What was done: the token is built and
+   specified at the gate probe as `run.md` prescribes; its playbook words
+   (under “Measured quantities”, replacing the “Until a `decimal-places:<n>`
+   token is built” paragraph) raise the playbook’s and the readers’ budgets
+   by exactly their own count, entered in the “Words” table above. The
+   coordinator confirmed this reading mid-run. **Recommendation:** confirm
+   the token as a member of the existing “Measured quantities” form section
+   (not a new form section), and confirm the budget rise by the counted
+   words. To reverse: the token’s items fall back to `selfcheck` and the
+   paragraph returns to its old words.
+   *Counted:* `docs/subjects/chemistry.md` +186 words (budget 33,930 →
+   34,116) and `docs/subjects/math.md` +30 (a documentation test requires
+   every token to have a row there; budget 15,300 → 15,330). Readers’
+   budgets unchanged.
+2. **Is the 14.00 of pH + pOH = 14.00 exact, or a number with two decimal
+   places? (Nov 30)** The source splits: its worked example 3 of Section
+   14.2 rounds 14.00 − 1.903 to 12.10 (two places), its answer to exercise
+   5(a) prints pOH = 10.413 from 14.00 − 3.587 (three places: 14.00 exact),
+   and 5(d) prints 14.4 (one place; 14.40 under either reading). In
+   14.1–14.2 only 5(a)’s pOH depends on the answer; 14.3–14.7 will have
+   more. `run.md` makes a split between two readings of one datum Derek’s.
+   What was done: 5(a)’s pOH is a `selfcheck` showing the source’s 10.413
+   with no note; nothing else waits. **Recommendation:** two decimal places
+   (pK_w = −log of a two-figure K_w, and the page’s own worked example
+   teaches it): key 10.41, `decimal-places:2 last-digit:1`, a disclosed
+   deviation, the standing figures note, one erratum; add to the playbook’s
+   “Figure counts of a key” the clause “pK_w = 14.00 has two decimal
+   places”. To take the other reading instead: key 10.413 and reword
+   example 3’s 12.10 to 12.097 with a Source note.
+3. **K_w at 25 °C: the modules’ 1.0 × 10⁻¹⁴ beside Appendix E’s 0.991 ×
+   10⁻¹⁴ (Nov 30).** The playbook’s “A constant is data like an atomic mass”
+   replaces a page’s constant by Appendix D’s value; K_w is in Appendix E,
+   whose value does not round to 1.0 × 10⁻¹⁴ at two figures (its pK_w column
+   does print 14.00). What was done: the modules’ value stands on the pages,
+   no Source note; every key that fetches the constant takes `last-digit:1`,
+   which covers the one unit the appendix’s K_w gives.
+   **Recommendation:** confirm, and add “K_w = 1.0 × 10⁻¹⁴ and pK_w = 14.00
+   at 25 °C stand as the chapters state them” to that playbook rule, since
+   chapters 14–17 all lean on it.
+4. **An antilogarithm of a pH read off a figure to the whole number (14.2
+   exercise 9, lime juice).** No rule gives its figure count (zero decimal
+   places would be zero figures) and `reading:<division>` cannot carry a
+   division of a logarithmic axis. What was done: keys 1 × 10⁻² and 1 ×
+   10⁻¹² at `sig-figs:1 last-digit:0`, the stem saying “Read the pH to the
+   nearest whole number.” **Recommendation:** keep, and add one clause to
+   “Graph readings” naming this case.
+5. **“Show by suitable net ionic equations…” (14.1 exercises 3 and 5,
+   twelve parts) became self-checks (Nov 30).** Built first as equation
+   fields keyed to the source’s H⁺ form, they refused the chapter’s own form
+   (NH₃ + H₂O ⟶ NH₄⁺ + OH⁻ was “form”, with a sentence about “the solution
+   the question names”) and answered ⇌ on a weak acid with “The double arrow
+   is for a reaction that reaches equilibrium”. What was done: the
+   playbook’s `open-equation` row (a stem that leaves the reaction to the
+   learner is a `selfcheck`). **Recommendation:** before 14.3–14.7, a
+   proton-transfer reading for the equation field — the water form and the
+   H⁺ form of one ionization graded as one answer, and either arrow
+   accepted where the key is an acid or base ionization — so these can be
+   typed and graded; and reword the double-arrow sentence so it asserts
+   nothing about the reaction (“…write it with a single arrow (->), as the
+   answer does.”). Both are grader changes for every book’s equation fields:
+   yours.
+6. **The `role` row says one item per reaction; 14.1 exercise 9 has two**
+   (the acid among the reactants, its conjugate base among the products),
+   because four roles leave two independent choices. **Recommendation:**
+   keep, and add to the row “a second item where a second role is chosen
+   among the products”.
+7. **Are a concentration [X] and pH, pOH, pK “symbols” for the notation
+   rule? (Nov 30, consistency reading)** The two pages wrote relations
+   between them two ways. Ruled for this chapter from “Notation” as it
+   stands: a relation or chain between two of them is all math; one given a
+   number is the symbol in math and the rest in prose; “pH 7.3” in a
+   sentence is prose. **Recommendation:** one sentence in “Notation” saying
+   so before 14.3–14.7 (five pages dense with them); it needs words the
+   playbook’s budget does not have (the document is exactly at its raised
+   budget).
+8. **Two rules this chapter made live only in the run facts**: a
+   concentration worked from a pH has as many significant figures as the pH
+   has decimal places; a key that fetches the 25 °C K_w or pK_w takes
+   `last-digit:1`. **Recommendation:** both into “Measured quantities”
+   beside the token (about 45 words), with item 3’s sentence on K_w.
+9. **A gate change removed a deviation entry of a finished page**: 4.2’s
+   `fs-idp105919968(a)` (erratum 3498, kind `solution`). The keys gate now
+   reads a sample answer made of the source’s equation as the source’s
+   (needed for 14.1’s “suitable net ionic equations”), so the entry was
+   stale by the gate’s own rule; the page and the erratum are unchanged, and
+   the erratum’s “Local handling” line is updated. **Recommendation:**
+   accept.
+10. **The standing figures note says “significant figures” under a key
+    counted in decimal places** (14.2 exercise 5(d), pH 14.40). Kept word
+    for word (lint), and true by the section’s own log rule.
+    **Recommendation:** leave one note; do not add a decimal-places variant.
+11. **A Source note for an item inside a `followup`** (14.1 exercise 13(a))
+    sits after the exercise’s last item and names no species, since beside
+    the hidden follow-up it would tell which choice opens it. The
+    consistency reader would rather it sat beside its item.
+    **Recommendation:** keep; one clause in “Source defects and Source
+    notes” for the case.
+12. **An item whose stem names a figure that is not the nearest one above it
+    is bound to the wrong picture** (solve packets and the answer ledger
+    share the code). 14.2’s two lime-juice items are hashed with the
+    indicator photograph, not the pH-scale chart; the solver read the right
+    chart. A fix is built and tested but switched off
+    (`NAMED_PICTURE_ABOVE_ON = false`): on, it re-binds 27 records in
+    finished chapters (6 from a wrong picture — 14.2 ×2, 9.2 ×2, 10.3, 11.3
+    — and 21 from no binding), listed in `gate-binding-changes.txt` in the
+    run’s scratchpad. **Recommendation:** turn it on in its own fix pass,
+    carrying the 27 records by a script that asserts question and key
+    unchanged; no re-solve is needed for a binding.
+13. **A product the stem does not print has no “as the question prints it”**
+    (the solver, on 14.1’s NH₃ + OCH₃⁻ item: methanol typed HOCH3 gets the
+    form sentence telling the learner to write each formula as the question
+    prints it, and the question prints no methanol). Kept: CH₃OH is the
+    source’s and the book’s spelling. **Recommendation:** with item 5’s
+    grader pass, reword that sentence for a formula the stem does not print
+    (“…as this book writes it”).
+14. **Two finished chapter 9 pages were edited** (the re-review route): the
+    extended Source-note lint found a note standing before the table or
+    photograph its paragraph introduces on 9.1 and 9.3; each note was moved,
+    words unchanged, and 9.3’s footer clause naming the note’s place was
+    corrected. No item, key, or hash changed. **Recommendation:** accept.
+
+### The observer’s report: is what a session reads too big to follow?
+
+Derek’s question before the run. The main session watched the parent and
+its sixteen agents (their transcripts, the launch log, the parent’s friction
+log) and had the four readers tag every finding by cause.
+
+**Measured.**
+
+- 53 findings, 60 tags: a rule the author had read, 15 (5 of them caused by
+  the parent’s rulings or the forms file, leaving 10); judgment, 18; no
+  rule exists, 14; upstream (run facts, rulings, source), 13.
+- The authors’ 10: footer truth and disclosure 4, and one each of a
+  Source note’s wording, a sample-form rubric, a reveal that answers a
+  later item, a cross-reference left unresolved, a hint that states its
+  item’s fact, and a chain of equalities half in prose. Seven of the ten
+  are applied to the finished page, not to an item as it is written. None
+  is a key, a choice of form, a stem, or a figure. Both authors’ first
+  rounds verified; the blind solve disagreed with no key.
+- The parent logged at least 14 rules of `run.md` it had read and did not
+  follow, 35 friction lines in all. Nearly all are §0 lessons that
+  trigger on a moment inside a §1 step (“before it is sent”, “before the
+  authors get it”); it found them by grep after acting. One cost an author
+  round and a gate round.
+- An author holds about 117 thousand tokens before it writes a line and
+  peaks near 300; the reader budget’s 24,400 words count the fixed
+  documents only (not the run facts, keys, listed rows and forms, or the
+  source). The observer’s estimate before the run, 40 thousand, was wrong.
+
+**Answer.** The authors’ reading is large and was followed; cutting
+“Exercises” from it would save tokens, not defects. The parent’s recipe is
+the document too big to follow as written: §0 is lines 21–404 of 733,
+about 70 lessons read before the steps begin.
+
+**Fixes, in the order recommended.** None is applied; each is Derek’s.
+
+1. **`run.md` §0 by stage.** Move each lesson under the §1 step that
+   triggers it, as a five-to-eight-line checklist before each kind of
+   launch (ruling, author, checker, reader, close-out). No new words.
+2. **A ruling is tested by a tool, not by the parent’s memory.** A
+   `ruling:try` script runs a ruled item through `verify-section` and both
+   source gates; the round’s prompt carries its output. It runs in the gate
+   agent or a fresh agent: “the parent’s context stays small” and “the
+   parent tests every ruling” cannot both be followed, and the parent
+   skipped the test twice for that reason.
+3. **Lints for the end-of-page rules** the authors dropped: a footer clause
+   required when a Practice stem gains a closing sentence or a restated
+   lead-in (the gate already pairs each stem with its source); a reveal
+   that prints a later item’s key; a bare “later in this chapter”.
+4. **A standing headroom of about 150 words per playbook**, spent by a run
+   on a rule a reader asked for and restored at consolidation. At zero,
+   three needed sentences became decisions for Derek (items 1, 7, 8) and
+   “the budget decides the rung, not the lesson”.
+5. **A fresh agent after the gate agent’s second round.** It was resumed
+   six times to 590 thousand tokens; the last two rounds wrote two small
+   lints.
+6. **Gaps in `run.md`**, one line each: where to cut a split chapter; the
+   agents a mid-sized run drops, as a table; an interim-landing exemplar in
+   the kit; what a page carries while a decision of Derek’s is open; a
+   checker finding that needs a ruling; precedence when two readers
+   disagree; a new lint goes on with its hits fixed, and off only for a
+   hit that is Derek’s; a phone-width measure of each new page before the
+   readings; the close-out order stated once, not in two recipes.
+7. **The reader budget measured from a transcript**, not from the fixed
+   documents.
+
+**“For Derek” by root**, so one ruling settles a group: the logarithm’s
+places (items 2, 3, 8, 10); the equation field’s reading of a proton
+transfer (5, 13); the playbook’s budget (1, 7, 8); shape rows (6, 11);
+finished pages touched (9, 14); the figure binding (12). Item 4 stands
+alone. One claim kept as printed that the observer would log as a possible
+erratum: 14.1’s “In 1680, Robert Boyle reported…” — the second reader’s
+two sources date the colour work to 1664 and none gives 1680.
+
+The observer’s one error: an instruction layered on the recipe (“do not
+raise a budget”) collided with the token the recipe already planned;
+corrected in the first twenty minutes.
+
+### Next
+
+Chapter 14, Sections 14.3–14.7 (five sections; 14.3 has 22 keyed exercises
+and 8 worked examples, and its ICE tables are images). Before it: Derek’s
+rulings on items 2 (14.00), 3 (K_w), 5 (a proton-transfer reading for the
+equation field), 7 and 8 (two playbook sentences). The figure screen
+already flags 14.6 fs-idm148474576(c), 5.220, for its places. 14.2’s
+“Section 14.7 Acid-Base Titrations” and 14.1’s “Section 14.4 Hydrolysis of
+Salts” are plain text until those pages exist; 2.7, 4.2, and 4.5 point at
+14.3 and 14.7. Block 5’s Knowledge Check (chapters 12–15) follows chapter
+15.
 

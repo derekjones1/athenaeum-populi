@@ -1489,6 +1489,70 @@ function elementSuppliesName(block, id) {
 // with room to spare.
 const MIN_FOOTER_CHARS = 200;
 
+/**
+ * Every `*Source note:*` paragraph that follows a paragraph pointing at the
+ * figure or table below, with nothing but plain paragraphs between the note
+ * and that figure or table (none, or 14.2's one: the run of November 30,
+ * 2026 found a note one paragraph above its figure that the first form of
+ * this rule did not reach). `[{ index, pointer, between }]`, `between` the
+ * plain paragraphs between note and figure. A plain paragraph is prose: not
+ * a shortcode, a table, a heading, a list, display math, a rule, or HTML.
+ */
+/**
+ * Every item shortcode not set off by a blank line from what is before and
+ * after it: `[{ index, kind, side }]`. Goldmark ends an HTML block only at a
+ * blank line, so an item touching another block is wrapped with it in ONE
+ * `<p>` — a `<div>` inside a `<p>`, which the browser splits, and the
+ * component finds no wrapper (14.2, November 30, 2026: a fill-in moved
+ * directly under another's `>}}`; verify-section and the build passed, and
+ * the first never initialised). A scratch build of every case printed: two
+ * fill-ins, a multiple choice and a text-in, two self-checks, a paragraph
+ * line before or after a fill-in, and a multiple choice directly above a
+ * `followup` — each run inside one `<p>`. Inside a `followup` items may touch
+ * each other and its own tags (its output is one wrapper): the followup is
+ * the block, and IT needs the blank lines.
+ */
+const ITEM_BLOCKS = ['fillin', 'textin', 'multiplechoice', 'selfcheck', 'sortbins', 'followup'];
+export function itemsNotSetOff(text) {
+  const src = String(text);
+  const followups = [...shortcodes(src, 'followup')].filter((sc) => sc.closed);
+  const inside = (sc) => followups.some((wrapper) => sc.index > wrapper.index && sc.end <= wrapper.end);
+  const hits = [];
+  for (const kind of ITEM_BLOCKS) {
+    for (const sc of shortcodes(src, kind)) {
+      if (!sc.closed || (kind !== 'followup' && inside(sc))) continue;
+      const before = src.slice(0, sc.index);
+      const after = src.slice(sc.end);
+      // Before: the start of the body (after front matter) or a blank line.
+      // An HTML comment's closing line ends its own block (Intermediate
+      // Algebra's knowledge check 7–12 sets one directly above an item, and
+      // its built page wraps nothing).
+      const openOk = /(?:^|\n[ \t]*\n)[ \t]*$/.test(before) || /^---\n[\s\S]*?\n---\n[ \t]*$/.test(before) || /-->[ \t]*\n[ \t]*$/.test(before);
+      const closeOk = /^[ \t]*(?:\n[ \t]*\n|\n?[ \t]*$)/.test(after);
+      if (!openOk) hits.push({ index: sc.index, kind, side: 'before' });
+      if (!closeOk) hits.push({ index: sc.index, kind, side: 'after' });
+    }
+  }
+  return hits.sort((a, b) => a.index - b.index);
+}
+
+const POINTS_BELOW = /\b(?:figure|table|diagram|photograph|image|illustration|chart|graph)s?\s+below\b|\b(?:shown|given|listed|illustrated|depicted|summarized)\s+below\b|\bfollowing\s+(?:figure|table|diagram)\b/i;
+export function sourceNotesBeforeFigure(text) {
+  const blocks = [];
+  for (const m of String(text).matchAll(/[^\n](?:[^\n]|\n(?![ \t]*\n))*/g)) blocks.push({ index: m.index, text: m[0] });
+  const isFigure = (block) => /^\{\{<\s*(?:mediafigure|apfigure)\b/.test(block.text) || /^\|/.test(block.text) || /^\*\*[^\n]*\*\*\s*\n\|/.test(block.text);
+  const isNote = (block) => block.text.startsWith('*Source note:*');
+  const isPlain = (block) => !isNote(block) && !/^(?:\{\{|\||#|[-*+] |\d+\. |\$\$|<|---|```|>)/.test(block.text);
+  const hits = [];
+  blocks.forEach((block, at) => {
+    if (!isNote(block) || at === 0 || !POINTS_BELOW.test(blocks[at - 1].text)) return;
+    let next = at + 1;
+    while (next < blocks.length && isPlain(blocks[next])) next += 1;
+    if (next < blocks.length && isFigure(blocks[next])) hits.push({ index: block.index, pointer: blocks[at - 1].text, between: next - at - 1 });
+  });
+  return hits;
+}
+
 export function lintHugo(src, filename = '', options = {}) {
   const errors = [];
   // Lazy and cached per call: only touch disk if a mediafigure shortcode is
@@ -3532,12 +3596,18 @@ export function lintHugo(src, filename = '', options = {}) {
   // `*Source note:*` paragraph, then the figure or table. A reference page is
   // exempt: an appendix's note is about the table it stands over.
   if (!isAppendixPage) {
-    const POINTS_BELOW = /\b(?:figure|table|diagram|photograph|image|illustration|chart|graph)s?\s+below\b|\b(?:shown|given|listed|illustrated|depicted|summarized)\s+below\b|\bfollowing\s+(?:figure|table|diagram)\b/i;
-    for (const m of mediaSrc.matchAll(/(^|\n)([^\n]+)\n[ \t]*\n(\*Source note:\*[^\n]*)\n[ \t]*\n(?=\{\{<\s*(?:mediafigure|apfigure)\b|\|)/g)) {
-      if (!POINTS_BELOW.test(m[2])) continue;
-      const at = m.index + m[1].length + m[2].length + m[0].slice(m[1].length + m[2].length).indexOf('*Source note:*');
-      err(at, `a Source note stands between a paragraph that points at the figure or table below (${JSON.stringify(m[2].slice(-60))}) and that figure or table — put the note directly after the figure or table`);
+    // Plain paragraphs between note and figure too: measured November 30,
+    // 2026 with 2 hits (9.1's latitude note above the pressure-units table's
+    // title; 9.3's Susan Solomon note in its callout), both moved after their
+    // table and photograph the same day, and the form turned on.
+    for (const hit of sourceNotesBeforeFigure(mediaSrc)) {
+      err(hit.index, `a Source note stands between a paragraph that points at the figure or table below (${JSON.stringify(hit.pointer.slice(-60))}) and that figure or table${hit.between ? `, ${hit.between} plain paragraph${hit.between === 1 ? '' : 's'} before it` : ''} — put the note directly after the figure or table`);
     }
+  }
+
+  // ---- an item shortcode set off by blank lines (itemsNotSetOff) -----------
+  for (const hit of itemsNotSetOff(mediaSrc)) {
+    err(hit.index, `${hit.kind} touches the block ${hit.side} it with no blank line between — Markdown then wraps both in one <p> and the component never initialises (14.2); leave a blank line ${hit.side} the shortcode${hit.kind === 'followup' ? ' (the followup as a whole; items inside it may touch)' : ''}`);
   }
 
   // ---- empty Media callout ---------------------------------------------------

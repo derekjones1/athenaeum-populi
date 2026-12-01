@@ -144,7 +144,7 @@ export function chemSpans(question, form) {
 }
 
 /**
- * The sentence a sig-figs fill-in answers one of its own stem's numbers with,
+ * The sentence a sig-figs (or decimal-places) fill-in answers one of its own stem's numbers with,
  * when that sentence says the value is right — or null. On a one-figure key
  * of 40, the stem's 37 °C earned "That value is right — now round it to 1
  * significant figure" (Chemistry 2e 12.5): not passable, and still a tell.
@@ -157,7 +157,7 @@ export function chemSpans(question, form) {
  */
 export function tellsOnStem(spelling, params, question = params.question) {
   const form = params.answerForm || '';
-  if (!/(?:^|\s)sig-figs:/.test(form) || /(?:^|\s)stem-value(?:\s|$)/.test(form)) return null;
+  if (!/(?:^|\s)(?:sig-figs|decimal-places):/.test(form) || /(?:^|\s)stem-value(?:\s|$)/.test(form)) return null;
   let status;
   try { status = checkAnswer(spelling, params.answer, { mode: params.answerMode, form, question }); } catch { return null; }
   if (status !== 'form') return null;

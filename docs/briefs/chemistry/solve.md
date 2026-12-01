@@ -83,7 +83,7 @@ those places.
   `alsoDefensible` whenever the page supports it too.
 - **A `textin`:** the word or phrase the page uses, in the page's spelling.
   When the packet's `answerForm` is `formula` or `equation`, type it as a
-  learner would on a plain keyboard, capitals exact: `Ca3(PO4)2`, `SO4^2-`,
+  learner would on a plain keyboard, capitals exact: `Ca3(PO4)2`, `TeO3^2-`,
   `Na2CO3.10H2O`, `2H2 + O2 -> 2H2O` (state symbols optional, a charge
   after `^`, smallest whole-number coefficients). The exception: an
   equation the question asks for one mole of a substance (a formation

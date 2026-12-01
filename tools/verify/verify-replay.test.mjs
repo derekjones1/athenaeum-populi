@@ -291,3 +291,11 @@ test('a sig-figs fill-in that answers its own stem number "that value is right" 
   assert.equal(tellsOnStem('0.424', { question: 'Round 0.424', answer: '0.42', answerForm: 'sig-figs:2 last-digit:0 stem-value' }), null);
   assert.equal(tellsOnStem('0.5', { question: 'Write 0.5 as a fraction', answer: '\\frac{1}{2}', answerForm: 'fraction' }), null);
 });
+
+test('a decimal-places fill-in is held to its stem numbers as a sig-figs one is (Chemistry 2e 14.2)', async () => {
+  const { tellsOnStem } = await import('./verify-replay.mjs');
+  const params = { question: 'A meter reads a pH of 4.7447. Enter the pH.', answer: '4.74', answerForm: 'decimal-places:2 last-digit:0' };
+  assert.equal(tellsOnStem('4.7447', params), null, 'as the field grades it, the question along');
+  assert.equal(tellsOnStem('4.7447', params, ''), 'That value is right — now round it to 2 decimal places.', 'the sabotage the gate reports');
+  assert.equal(tellsOnStem('4.7447', { ...params, answerForm: 'decimal-places:2 last-digit:0 stem-value' }, ''), null, 'a declared stem-value');
+});

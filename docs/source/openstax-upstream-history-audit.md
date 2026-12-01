@@ -17,10 +17,10 @@
 
 ## Coverage
 
-- Mapped local sections: 846
-- Sections changed upstream: 77
+- Mapped local sections: 848
+- Sections changed upstream: 78
 - Content-level changes: 51
-- Markup/metadata-only changes: 26
+- Markup/metadata-only changes: 27
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -34,7 +34,7 @@
 - biology (`biology-bundle`): `5c58838d2594bc5817127fdc47e127c30b44f2c2`
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
-- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 68 sections mapped
+- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 70 sections mapped
 
 ## Changed mapped sections
 
@@ -439,5 +439,10 @@ Module `m68795`; content-changed. Changed lanes: instructionalText.
 ### chemistry 13.2 — [content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md](../../content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/02-equilibrium-constants.md)
 
 Module `m68798`; content-changed. Changed lanes: instructionalText.
+
+
+### chemistry 14.1 — [content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md](../../content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md)
+
+Module `m68803`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 

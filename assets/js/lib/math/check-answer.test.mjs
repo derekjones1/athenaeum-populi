@@ -1780,6 +1780,7 @@ test('answerForm parsing and feedback wording', async (t) => {
       const spec = token === 'denominator:<n>' ? 'denominator:7'
         : token === 'solved:<variable>' ? 'solved:y'
           : token === 'sig-figs:<n>' ? 'sig-figs:3'
+          : token === 'decimal-places:<n>' ? 'decimal-places:2'
             : token === 'last-digit:<k>' ? 'sig-figs:3 last-digit:1'
               // `stem-value` is about the stem and has no phrase either.
               : token === 'stem-value' ? 'sig-figs:3 last-digit:0 stem-value' : token;

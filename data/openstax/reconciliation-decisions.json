@@ -11084,6 +11084,72 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3658,
       "rationale": "The two equilibrium mixtures of the CO₂ exercise do not agree with each other: CO + CO₂ is 0.20 + 0.33 = 0.53 mol in the first and 0.40 + 0.50 = 0.90 mol in the second, with only H₂ and water added or removed. The source's answer to part (b) neither compares the two amounts nor says whether the second is reasonable, as the question asks. The model answer adds those sentences, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the claim pass, November 29, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68803",
+      "sourceElementIds": [
+        "fs-idp125665056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3672,
+      "rationale": "The first equation of the answer for ammonia in the amphiprotic-species exercise, NH₃ + H₃O⁺ ⟶ NH₄OH + H₂O, balances neither in atoms (H 6, O 1 on the left; H 7, O 2 on the right) nor in charge (1+ against 0). The text-in keys NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O, the proton transfer the exercise asks for, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the 14.1 author, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68804",
+      "sourceElementIds": [
+        "fs-idp63054032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3674,
+      "rationale": "The answer to the neutral-water-at-40-°C exercise takes the square root of 2.910 × 10⁻¹⁴, where the stem gives K_w = 2.9 × 10⁻¹⁴ at 40 °C; the result 1.7 × 10⁻⁷ stands. The model answer prints the stem's constant, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the 14.2 author, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68804",
+      "sourceElementIds": [
+        "fs-idp62460480"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3675,
+      "rationale": "The answer prints pH = pOH = 6.5156, the logarithm of its own rounded 3.051 × 10⁻⁷. The stem's K_w = 9.311 × 10⁻¹⁴ carried unrounded gives [H₃O⁺] = 3.05139 × 10⁻⁷ and pH = 6.515502, which is 6.5155. The two fill-ins key 6.5155 with last-digit:1, so the source's 6.5156 is graded right too, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line (two items). Found by the 14.2 author, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68804",
+      "sourceElementIds": [
+        "fs-idm78388032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3676,
+      "rationale": "Part (d) of the completely ionized solutions prints pH = 14.4 for 2.5 M KOH. The concentration has two figures, so the pOH, −0.40, and the pH carry two decimal places: 14.00 + 0.40 = 14.40, as parts (b) and (c) of the same answer print two. The fill-in keys 14.40 (decimal-places:2 last-digit:1) with the standing figures note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the 14.2 author, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68803",
+      "sourceElementIds": [
+        "fs-idm62869120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3678,
+      "rationale": "The answer to \"What are amphiprotic species?\" writes water as H₂O(aq) in both example equations; the module writes liquid water as H₂O(l) everywhere else. The model answer prints H₂O(l), with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the 14.1 author, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68804",
+      "sourceElementIds": [
+        "fs-idm22038432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3679,
+      "rationale": "The Environmental Science box says acid rain is now a growing problem in industrial areas of China and India. Sulfur dioxide emissions, its main cause, have not grown in both: C. Li and others, \"India Is Overtaking China as the World's Largest Emitter of Anthropogenic Sulfur Dioxide\", Scientific Reports 7 (2017), doi:10.1038/s41598-017-14639-8, abstract: \"Since 2007, emissions in China have declined by 75% while those in India have increased by 50%.\" The page prints \"It has also been a problem in industrial areas of China and India.\" with a visible Source note citing the paper after the box's figure and a footer clause. Found by the 14.2 author and the claim pass, November 30, 2026."
     }
   ]
 }

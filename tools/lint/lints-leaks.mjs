@@ -99,6 +99,7 @@ import { CH12_LINTS, CH12_LINTS_ON } from './chemistry-ch12.mjs';
 import { CH12C_LINTS, CH12C_LINTS_ON } from './chemistry-ch12c.mjs';
 import { CH13_LINTS, CH13_LINTS_ON } from './chemistry-ch13.mjs';
 import { CH13B_LINTS, CH13B_LINTS_ON } from './chemistry-ch13b.mjs';
+import { CH14_LINTS, CH14_LINTS_ON } from './chemistry-ch14.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -702,7 +703,8 @@ function writtenSigFigs(number) {
 
 /**
  * The spellings of a graded item's key that its page's footer must not
- * print: a measured fill-in's key of three or more significant figures,
+ * print: a measured fill-in's key of three or more significant figures (a
+ * logarithm's, `decimal-places`, at any count),
  * written as the key writes it and as its answer display does (the mantissa
  * of a power of ten, thousands separators dropped), and a formula or an
  * equation key. A whole-number key is a count, and a year-shaped integer is
@@ -728,7 +730,9 @@ export function footerKeySpellings(item) {
     const figures = writtenSigFigs(number);
     if (figures === null) continue;
     if (!number.includes('.') && /^(?:1[5-9]|20)\d\d$/.test(number)) continue;
-    if (Math.max(figures, declared && number === mantissa.replace(/^[-−+]/, '') ? Number(declared[1]) : 0) < 3) continue;
+    // A logarithm's key (`decimal-places`) is always its own spelling: a pH
+    // of 0.68 shows two figures and is still the key.
+    if (!/\bdecimal-places:/.test(form) && Math.max(figures, declared && number === mantissa.replace(/^[-−+]/, '') ? Number(declared[1]) : 0) < 3) continue;
     spellings.push({ kind: 'number', text: number });
   }
   return spellings;
@@ -1689,6 +1693,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items)) err(hit.index, hit.message);
     // And those the 13.3–13.4 readings asked for (chemistry-ch13b.mjs).
     for (const name of CH13B_LINTS_ON) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
+    // And chapter 14's: a logarithm's answer is not asked by `sig-figs` (chemistry-ch14.mjs).
+    for (const name of CH14_LINTS_ON) for (const hit of CH14_LINTS[name](text, items)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the

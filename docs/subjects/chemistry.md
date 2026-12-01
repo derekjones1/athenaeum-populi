@@ -2228,7 +2228,7 @@ charge, hydrate, coefficients — where a plain `textin` reads words:
 
 **The field carries its own typing guide, so no stem spends a sentence on
 it** ("Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2,
-SO4^2-."; an equation field's adds the arrow, an example with charges and
+TeO3^2-."; an equation field's adds the arrow, an example with charges and
 states, and "The state symbols (s), (l), (g), and (aq) are optional."),
 and it shows what it has read in the book's print as the learner types
 ("Read as: SO₄²⁻"). The guide's examples are no item's key (test).
@@ -2328,10 +2328,9 @@ Rules for the key and the stem:
   own forms (next section).
 - **A logarithm's answer is not asked rightly by `sig-figs:<n>`** — a pH,
   a pK, a ln k. The figures of a logarithm are its decimal places (pH 4.74
-  from 1.8 × 10⁻⁵ has two), so the pair would grade such a key correctly
-  and say the wrong thing: "round it to 3 significant figures" of a number
-  the book calls two. Until a `decimal-places:<n>` token is built (run.md
-  step 6a), such an item is not authored as a `fillin` with the pair.
+  from 1.8 × 10⁻⁵ has two), so it declares `decimal-places:<n>` ("Measured
+  quantities"); `sig-figs` under a closing that asks a pH, a pOH or a pK is
+  a lint error.
 
 ### Electron configurations and orderings: `answerForm="configuration"`, `answerForm="ordering"`
 
@@ -2710,6 +2709,12 @@ below grade `0.674`, no item's key, under `last-digit:1`.)
 - **`stem-value`** beside the pair where the stem prints the value to be
   rounded (1.5); any other stem number typed back is "Not quite" (lint;
   gate: `verify:replay`).
+- **`decimal-places:<n>`** (1–6) in place of `sig-figs:<n>` for a
+  logarithm (a pH, a pOH, a pK), beside its `last-digit:<k>`: the same
+  comparison counted from the decimal point, n the figures of the datum it
+  is the logarithm of. The key is one plain decimal with n places (`4.74`,
+  `-0.40`); `decimal-places:1` takes `last-digit:0` (lint). The closing
+  names the quantity, not the count: "Enter the pH."
 
 - **Nothing else changes how a computed value is compared** (a value read
   off a graph has its own form, "Graph readings" below; no width and no
@@ -2769,6 +2774,20 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
   `-802`) gets the thousand sentence, not the sign sentence.
 - **`4+`** (`whole-number charge`): typed as the superscript the page
   prints, `4^{+}` or `^{4+}`, it is the same charge.
+
+Against the pH `4.74` under `decimal-places:2 last-digit:0`:
+
+| Typed | Verdict | Feedback |
+|---|---|---|
+| `4.74`, `pH=4.74`, `4.74e0` | correct | |
+| `4.7447` | form | "That value is right — now round it to 2 decimal places." |
+| `4.7`; `8` against `8.00` | form | "That agrees with the answer as far as it goes — now give it to 2 decimal places." The `0.67` rules, counted in places |
+| `5` | incorrect | two places short, from fewer than two shown |
+| `4.76` | incorrect | the near-miss sentence: one unit at one place, two from two |
+| `-4.74`; `0.40` against `-0.40` | incorrect | the sign sentence |
+| `4.74 M` | unit | "Right number — enter it without the unit." |
+
+A pH has no unit to be a thousand times off in: no thousand sentence.
 
 Rules for the key and the stem:
 

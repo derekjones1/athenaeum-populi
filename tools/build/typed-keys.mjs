@@ -15,7 +15,7 @@
  *   npm run verify:typed -- [routeFilter] [--variants] [--book <path>] [--out file.json]
  *
  * Default pass: each fill-in's key as digits, sign, point and `*10^n`; each
- * formula or equation by the field's own typing guide (`SO4^2-`, `->`,
+ * formula or equation by the field's own typing guide (`TeO3^2-`, `->`,
  * `^23_11Na`); each plain text-in as keyed; each multiple choice by its
  * keyed option; each sort-into-bins by picking up every label and placing
  * it in its keyed bin, then Check (one item per sortbins, as the solve and
@@ -36,7 +36,7 @@
  * number's writing (form).
  *
  * --variants: a second ordinary way of writing each answer instead — the
- * letter x for the times sign, a leading "+" on an oxidation state, no
+ * letter x for the times sign, a logarithm's name before it ("pH=4.74"), a leading "+" on an oxidation state, no
  * leading zero, a thousands comma, a charge typed bare with no state
  * symbols (and a fractional coefficient as its decimal, 1.5 for 3⁄2), a name in lower case (a sortbins has no second writing: it is
  * placed as keyed in both passes). Not every variant must be right (that is a
@@ -121,6 +121,10 @@ function variantFor(answer, question, form = '') {
   if (m) return { keys: `${m[1]} x 10^${m[2]}`, kind: 'letter-x' };
   const change = changeInXWritings(answer);
   if (change) return change.variant;
+  // A logarithm typed with its name before it, as the book's answers print
+  // it: "pH=4.74" (decimal-places, chapter 14).
+  const logarithm = /(?:^|\s)decimal-places:/.test(form) ? /\bEnter the (pOH|pH|pK[ab]?)\b/.exec(question) : null;
+  if (logarithm) return { keys: `${logarithm[1]}=${answer}`, kind: 'logarithm-label' };
   // A bond order's half typed as the fraction it is: 0.5 as 1/2, 2.5 as 5/2.
   if (/decimal-or-fraction/.test(form) && /^\d*\.5$/.test(answer)) return { keys: `${Math.round(Number(answer) * 2)}/2`, kind: 'fraction' };
   if (/^\d+$/.test(answer) && /oxidation/i.test(question)) return { keys: `+${answer}`, kind: 'plus-sign' };
@@ -152,6 +156,8 @@ for (const route of routes()) {
       accept: el.dataset.accept ?? '',
       config: el.dataset.config ?? '',
       question: (el.dataset.question ?? el.querySelector('.ap-sortbins-question')?.textContent ?? '').trim().slice(0, 140),
+      // The closing sentence whole (the question above is cut at 140): a variant reads what it asks.
+      closing: (el.dataset.question ?? '').trim().split(/(?<=[.?!])\s+/).pop(),
       hidden: !el.getClientRects().length,
       inFollowup: Boolean(el.closest('ap-followup')),
     }));
@@ -255,7 +261,7 @@ for (const route of routes()) {
         // oxidation-number writing, which the field answers with a form message.
         const charge = /(?:^|\s)charge(?:\s|$)/.test(info.form) ? chargeWritings(info.answer) : null;
         const canonical = charge ? charge.numberFirst : keysFor(info.answer);
-        const variant = pass === 'B' ? (charge ? { keys: charge.signFirst, kind: 'sign-first' } : variantFor(info.answer, info.question, info.form)) : null;
+        const variant = pass === 'B' ? (charge ? { keys: charge.signFirst, kind: 'sign-first' } : variantFor(info.answer, `${info.question} ${info.closing}`, info.form)) : null;
         const keys = variant ? variant.keys : canonical;
         record.kind = variant ? variant.kind : 'as-keyed';
         if (keys === null) { record.result = 'UNTYPEABLE-KEY'; results.push(record); continue; }

@@ -34,6 +34,7 @@ const PICTURE_NOUN = '(?:figure|table|diagram|image|micrograph|photo|photograph|
  * a stem points at page context — "the graph above", "shown below",
  * "according to the table", "using the same figure".
  */
+const NAMED_PICTURE_ABOVE = '|(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of [^.?!;]{1,90}?,? above\\b';
 export const CONTEXT_PHRASE_RE = new RegExp(
   '\\b(?:'
   + `(?:the|this|that|each|both|these|those) (?:(?:same|two|three|bar|line|following) )?${CONTEXT_NOUN}s? (?:(?:shown|pictured|given|displayed|drawn|plotted) )?(?:above|below)\\b`
@@ -55,9 +56,20 @@ export const CONTEXT_PHRASE_RE = new RegExp(
   // four items of 5.1 were bound to nothing; and on a page with several
   // tables the name is what says which one (`dependencyOf`).
   + '|(?:the|this) table of [^.?!;,]{1,60}? above\\b'
+  // …and a PICTURE named by what it shows, above its item: "the figure of
+  // the pH and pOH scales above" (Chemistry 14.2). Read so it binds ONLY to
+  // the picture its words describe (`namedFigure`); where none does, it
+  // binds nothing, so the 18 finished items the "below" note above names
+  // keep the binding they have (November 30, 2026).
   + ')',
   'i',
 );
+// …and with the named picture above read. OFF until the parent rules on the
+// 27 ledger records it re-binds (gate round 6, November 30, 2026; the list
+// is in that run's scratchpad, gate-binding-changes.txt). Where the name
+// describes no picture, the item binds as it does without it.
+export const NAMED_PICTURE_ABOVE_ON = false;
+const NAMED_PHRASE_RE = new RegExp(CONTEXT_PHRASE_RE.source.replace(/\)$/, `${NAMED_PICTURE_ABOVE})`), 'i');
 
 /** The kinds of block an exercise can depend on, in the order they are
  * searched for; a graphplot is a KEY the learner draws, never a figure. */
@@ -113,13 +125,13 @@ export function figureLikeBlocks(source, { exerciseSpans = [] } = {}) {
  * the options, not the page. "below" wins only when nothing says "above":
  * "the table above lists … the values below" still reads from above.
  */
-export function referencesContext({ kind, params = {}, inner = '' }) {
+export function referencesContext({ kind, params = {}, inner = '' }, { legacy = false, namedAbove = NAMED_PICTURE_ABOVE_ON } = {}) {
   const scanInner = (kind === 'multiplechoice' && params.mode !== 'graph') || kind === 'selfcheck';
   const text = [params.question || '', params.hint || '', scanInner ? inner : ''].join(' ');
   // "…from the following data: N₂(g) + 2O₂(g) ⟶ 2NO₂(g) ΔH° = 66.4 kJ; …"
   // (Chemistry 5.3): what follows the colon is the data, in the stem itself.
   // Read as page context it bound the item to a diagram 500 lines up.
-  const m = [...text.matchAll(new RegExp(CONTEXT_PHRASE_RE.source, 'gi'))]
+  const m = [...text.matchAll(new RegExp((namedAbove && !legacy ? NAMED_PHRASE_RE : CONTEXT_PHRASE_RE).source, 'gi'))]
     .find((match) => !(/\bfollowing\b/i.test(match[0]) && text[match.index + match[0].length] === ':'));
   if (!m) return null;
   // A figure or table named with a describing phrase says its own direction,
@@ -184,7 +196,12 @@ export function dependencyOf(exercise, blocks, reference) {
     return found;
   };
   const name = TABLE_NAMED.exec(reference.phrase ?? '');
+  const figureName = FIGURE_NAMED.exec(reference.phrase ?? '');
+  if (figureName && reference.direction === 'above') {
+    return namedFigure(figureName[1], exercise, blocks, 'above') ?? dependencyOf(exercise, blocks, referencesContext(exercise, { legacy: true }));
+  }
   return (name && namedTable(name[1], exercise, blocks, reference.direction))
+    ?? (figureName && namedFigure(figureName[1], exercise, blocks, reference.direction))
     ?? nearest(admits) ?? (orNearest ? nearest(ANY_BLOCK) : null);
 }
 
@@ -206,6 +223,32 @@ export function dependencyOf(exercise, blocks, reference) {
  * re-hash the item.
  */
 const TABLE_NAMED = /^(?:the|this) table of (.+?),? (?:above|below)$/i;
+
+/**
+ * "The figure of the pH and pOH scales above" on a page with several
+ * pictures: the one in that direction whose description (its alt, its
+ * extended description, its caption) shares the most of the name's words,
+ * of two equal the nearer. Chemistry 14.2's lime-juice items bound to the
+ * nearest picture above them, the indicator photograph, where their stem
+ * names the chart of the pH and pOH scales further up (solve:emit's packet,
+ * November 30, 2026). Null when no picture shares two of the name's words,
+ * or the name has fewer than two: the nearest picture then stands, as before.
+ */
+const FIGURE_NAMED = /^(?:the|this) (?:figure|photograph|photo|diagram|chart|graph|image|drawing|illustration|micrograph) of (.+?),? (?:above|below)$/i;
+function namedFigure(name, exercise, blocks, direction) {
+  const wanted = nameWords(name);
+  if (wanted.size < 2) return null;
+  const pictures = blocks.filter((block) => PICTURE_KINDS.has(block.kind)
+    && (direction === 'below' ? block.index >= exercise.end : block.end <= exercise.index));
+  if (direction !== 'below') pictures.reverse();
+  let best = null;
+  for (const picture of pictures) {
+    const says = nameWords(String(picture.raw).replace(/\bsrc="[^"]*"/g, ' '));
+    const shared = [...wanted].filter((word) => says.has(word)).length;
+    if (shared >= 2 && (!best || shared > best.shared)) best = { picture, shared };
+  }
+  return best?.picture ?? null;
+}
 const NAME_STOP = new Set(['the', 'and', 'for', 'each', 'its', 'their', 'this', 'that', 'with', 'from', 'some']);
 const nameWords = (text) => new Set((String(text).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z][a-z-]{2,}/g) || [])
   .map((word) => word.replace(/ies$/, 'y').replace(/s$/, '')).filter((word) => !NAME_STOP.has(word)));

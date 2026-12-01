@@ -21,7 +21,8 @@
                     grading alone accepts the prompt retyped back; this grades
                     the shape too. A measured quantity (a science answer
                     keyed to its significant figures) declares
-                    `sig-figs:<n> last-digit:<k>` here, which also changes
+                    `sig-figs:<n> last-digit:<k>` here (a logarithm
+                    `decimal-places:<n> last-digit:<k>`), which also changes
                     how its value is compared — docs/subjects/chemistry.md. For the accepted tokens read $formTokens
                     below — it is the list this template validates against, and
                     tools/build/documentation.test.mjs asserts it set-equals
@@ -52,7 +53,7 @@
 {{- range (split $answerForm " ") -}}
   {{- $token := trim . " " -}}
   {{- if $token -}}
-    {{- if not (or (in $formTokens $token) (findRE `^denominator:\d+$` $token) (findRE `^solved:[a-zA-Z]$` $token) (findRE `^sig-figs:[1-9]$` $token) (findRE `^last-digit:[0-2]$` $token) (findRE `^reading:(\d+(\.\d+)?|\.\d+)$` $token)) -}}
+    {{- if not (or (in $formTokens $token) (findRE `^denominator:\d+$` $token) (findRE `^solved:[a-zA-Z]$` $token) (findRE `^sig-figs:[1-9]$` $token) (findRE `^decimal-places:[1-6]$` $token) (findRE `^last-digit:[0-2]$` $token) (findRE `^reading:(\d+(\.\d+)?|\.\d+)$` $token)) -}}
       {{- errorf "fillin answerForm token %q is not a form (%s)" $token $.Position -}}
     {{- end -}}
   {{- end -}}

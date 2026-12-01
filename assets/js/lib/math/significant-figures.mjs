@@ -284,14 +284,19 @@ export const nearUnits = (figures) => (figures <= 1 ? 0 : figures === 2 ? 1 : 2)
  * sentence follows.
  */
 export function compareMeasured(response, key, spec) {
-  const compared = compareAtKeyPrecision(response, key, spec);
+  const atPrecision = spec.places === undefined ? compareAtKeyPrecision : compareAtPlaces;
+  const compared = atPrecision(response, key, spec);
   if (compared.verdict !== 'incorrect' || compared.reason || response.mantissa === 0n || key.mantissa === 0n) return compared;
   const right = (numeral) => {
-    const verdict = compareAtKeyPrecision(numeral, key, spec);
+    const verdict = atPrecision(numeral, key, spec);
     return verdict.verdict === 'correct' || (verdict.verdict === 'form' && verdict.reason === 'too-many');
   };
   const flipped = { ...response, negative: !response.negative };
   if (right(flipped)) return { verdict: 'incorrect', reason: 'sign' };
+  // A logarithm has no unit to be a thousand times off in: a pH typed for
+  // the wrong concentration unit is off by 3 added, not by 10³ times, so
+  // the thousand sentence is not said under `decimal-places`.
+  if (spec.places !== undefined) return compared;
   const thousandfold = (numeral) => [3, -3].some((step) => right({ ...numeral, exponent: numeral.exponent + step }));
   if (thousandfold(response) || thousandfold(flipped)) return { verdict: 'incorrect', reason: 'thousand' };
   return compared;
@@ -312,6 +317,76 @@ function roundingsAt(key, count) {
   const at = (mantissa) => ({ ...key, mantissa, exponent: key.exponent + cut });
   if (remainder * 2n === unit) return [at(quotient), at(quotient + 1n)];
   return [at(quotient + (remainder * 2n > unit ? 1n : 0n))];
+}
+
+/**
+ * The decimal places a numeral is written to: `4.74` and `4.74e0` show two,
+ * `5` none, `5\times10^{1}` minus one. A logarithm's figures are counted
+ * here (`decimal-places:<n>`, check-answer.mjs "Measured quantities").
+ */
+export const placesShown = (numeral) => (numeral.exponent === 0 ? 0 : -numeral.exponent);
+
+/** The magnitude rounded at the power of ten `place` (a no-op when it shows no more). */
+export function roundToPlace(numeral, place, { halfEven = false } = {}) {
+  if (numeral.exponent >= place) return numeral;
+  const unit = pow10(place - numeral.exponent);
+  const quotient = numeral.mantissa / unit;
+  const remainder = numeral.mantissa % unit;
+  const half = unit / 2n;
+  const up = halfEven ? remainder > half || (remainder === half && quotient % 2n === 1n) : remainder >= half;
+  return { ...numeral, mantissa: quotient + (up ? 1n : 0n), exponent: place };
+}
+
+/** The key rounded at `place`: one value, or both neighbours of a tie (roundingsAt). */
+function roundingsAtPlace(key, place) {
+  if (key.exponent >= place) return [key];
+  const unit = pow10(place - key.exponent);
+  const quotient = key.mantissa / unit;
+  const remainder = key.mantissa % unit;
+  const at = (mantissa) => ({ ...key, mantissa, exponent: place });
+  if (remainder * 2n === unit) return [at(quotient), at(quotient + 1n)];
+  return [at(quotient + (remainder * 2n > unit ? 1n : 0n))];
+}
+
+const equalValue = (a, b) => within(a, b, 0, Math.min(a.exponent, b.exponent));
+
+/**
+ * compareAtKeyPrecision, counted from the decimal point: the grading of
+ * `decimal-places:<n>`, for a logarithm (a pH, a pOH, a pK), whose figures
+ * are its decimal places (Chemistry 2e 14.2). Same verdicts and reasons:
+ *
+ *   - `correct`: written to n places, within `lastDigit` units of the nth.
+ *   - `too-many`: more places, and rounded to n (either rule) within it.
+ *   - `too-few`: fewer places, and EQUAL to the key rounded to its own
+ *     places (a tie, either neighbour) — one place short at any count (`5`
+ *     for 4.7), two or more short only from two places shown (`4.7` for
+ *     4.743 is refused, as `0.7` for 0.674 is); and the key's own number with
+ *     its zeros dropped (`8` and `8.0` for 8.00). A rounding across a power
+ *     of ten is still a rounding to the place (`10` for 9.7 at one place):
+ *     the sig-figs guard against `10` for 7.5 counts figures, not places.
+ *   - `near`: a miss of up to nearUnits(n + 1) units beyond the allowance
+ *     (one at one place, two from two): a logarithm to n places is written
+ *     with n + 1 digits, its characteristic and its places.
+ *
+ * The key may be zero (pH 0.00 of a 1 M strong acid). The coarser-table
+ * near miss of sig-figs is not carried: it is about atomic masses.
+ */
+function compareAtPlaces(response, key, { places, lastDigit = 0 }) {
+  const rules = [false, true];
+  const place = -places;
+  const near = (numeral) => within(numeral, key, lastDigit, place);
+  const close = (numeral) => within(numeral, key, lastDigit + nearUnits(places + 1), place);
+  const miss = (numerals) => (numerals.some(close) ? { verdict: 'incorrect', reason: 'near' } : { verdict: 'incorrect' });
+  const shown = placesShown(response);
+  if (shown === places) return near(response) ? { verdict: 'correct' } : miss([response]);
+  if (shown > places) {
+    const rounded = rules.map((halfEven) => roundToPlace(response, place, { halfEven }));
+    return rounded.some(near) ? { verdict: 'form', reason: 'too-many' } : miss(rounded);
+  }
+  const roundsTo = () => roundingsAtPlace(key, -shown).some((rounded) => equalValue(response, rounded));
+  if ((shown === places - 1 || (shown >= 2 && shown <= places - 2)) && roundsTo()) return { verdict: 'form', reason: 'too-few' };
+  if (equalValue(response, key)) return { verdict: 'form', reason: 'too-few' };
+  return { verdict: 'incorrect' };
 }
 
 function compareAtKeyPrecision(response, key, { figures, lastDigit = 0 }) {

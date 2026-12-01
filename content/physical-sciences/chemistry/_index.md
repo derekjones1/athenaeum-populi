@@ -77,6 +77,10 @@ chemistry, and nuclear chemistry.
   and catalysis.
 - **Fundamental Equilibrium Concepts** — chemical equilibria, equilibrium
   constants, Le Châtelier’s principle, and equilibrium calculations.
+- **Acid-Base Equilibria** — Brønsted-Lowry acids and bases and pH and
+  pOH. The chapter’s other five sections, Relative Strengths of Acids and
+  Bases, Hydrolysis of Salts, Polyprotic Acids, Buffers, and Acid-Base
+  Titrations, are being written.
 
 ## Appendices
 
@@ -90,9 +94,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Acid-Base Equilibria** — Brønsted-Lowry acids and bases, pH and pOH,
-  relative strengths of acids and bases, hydrolysis of salts, polyprotic
-  acids, buffers, and acid-base titrations.
 - **Equilibria of Other Reaction Classes** — precipitation and dissolution,
   Lewis acids and bases, and coupled equilibria.
 - **Thermodynamics** — spontaneity, entropy, the second and third laws of

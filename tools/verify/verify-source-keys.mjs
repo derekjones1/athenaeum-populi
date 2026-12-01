@@ -1741,13 +1741,6 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     reason: 'part (d) asks first what intermolecular attractions do to Z, and the answer never says; the model answer begins "Intermolecular attractions lower Z: they pull the molecules a little closer together, which makes the gas more compressible than an ideal gas."',
   },
   {
-    page: 'content/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions.md',
-    exercise: 'fs-idp105919968(a)',
-    kind: 'solution',
-    erratum: 3498,
-    reason: 'the question asks for aqueous ions and the source answer writes HClO₄(aq) whole; the model answer says what a correct answer contains, written whole or as ions, then gives the source equation as "Sample answer:"',
-  },
-  {
     page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',
     exercise: 'fs-idp40718720(b)',
     kind: 'key',
@@ -1936,6 +1929,41 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 3658,
     reason: 'the source answer to part (b) gives the amount of CO2 and the origin of the water but neither compares it with part (a) nor says whether it is reasonable, as the question asks; the model answer adds the comparison and says the second mixture does not follow from the first (CO + CO2 is 0.53 mol before and 0.90 mol after, with only H2 and water added or removed)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md',
+    exercise: 'fs-idp125665056(a)',
+    kind: 'key',
+    erratum: 3672,
+    reason: 'the source answer\'s first equation for NH3, "NH3 + H3O+ ⟶ NH4OH + H2O", balances neither in atoms (H 6, O 1 on the left; H 7, O 2 on the right) nor in charge (1+ against 0); the text-in keys NH3 + H3O+ ⟶ NH4+ + H2O, the proton transfer the exercise illustrates, with a Source note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases.md',
+    exercise: 'fs-idm62869120',
+    kind: 'solution',
+    erratum: 3678,
+    reason: 'the source answer writes water as H2O(aq) in both of its example equations; the module writes liquid water H2O(l) everywhere else (its Check Your Learning, exercise 5(a), the body), so the model answer prints H2O(l)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',
+    exercise: 'fs-idp63054032',
+    kind: 'solution',
+    erratum: 3674,
+    reason: 'the source answer takes the square root of "2.910 × 10−14", where the stem gives Kw = 2.9 × 10−14 at 40 °C; the model answer prints (2.9 × 10−14)^(1/2), the stem\'s datum, and keeps the result 1.7 × 10−7',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',
+    exercise: 'fs-idp62460480',
+    kind: 'key',
+    erratum: 3675,
+    reason: 'the source answer prints pH = pOH = 6.5156, the logarithm of its own rounded 3.051 × 10−7; the stem\'s Kw = 9.311 × 10−14 gives [H3O+] = 3.05139 × 10−7 and pH = 6.51550, so the two fill-ins key 6.5155 at decimal-places:4 last-digit:1 (the source\'s 6.5156 still graded right), with one Source note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',
+    exercise: 'fs-idm78388032(d)',
+    kind: 'key',
+    erratum: 3676,
+    reason: 'the source answer prints pH = 14.4 for 2.5 M KOH; the concentration has two figures, so the pOH, −0.40, and the pH have two decimal places, 14.00 + 0.40 = 14.40, which the fill-in keys with the standing figures note',
   },
 ]);
 
@@ -2421,6 +2449,40 @@ const OPEN_ANSWER_RE = /^(?:the )?(?:answers?|responses?) (?:is open|are open|wi
 const VARYING_EXERCISE_RE = /\b(?:answers?|responses?) (?:may|will) vary\b|\bother answers\b[^.]*\bpossible\b/i;
 
 /**
+ * A solution that opens as one case of several, without the words "answers
+ * vary": "One example for NH₃ as a conjugate acid: …; as a conjugate base:
+ * …" (14.1's [1]) — the playbook's "one possible case without the words".
+ * Unlike VARYING_EXERCISE_RE its sentence IS the sample, and is carried.
+ */
+const ONE_CASE_RE = /^\s*one example (?:for|of)\b|\ban example is\b/i;
+
+/**
+ * A question that asks for one case of several by its own words: "Show by
+ * suitable net ionic equations that each of the following species can act
+ * as a Brønsted-Lowry acid" (14.1's [3]); "Illustrate with suitable
+ * equations." (its [11]); an equation for "an appropriate acid". The
+ * source's equation is one of many right ones: the sample form.
+ */
+const SUITABLE_ASK_RE = /\b(?:suitable|an appropriate)\b[^.?!]*\bequations?\b|\bequations?\b[^.?!]*\b(?:suitable|an appropriate)\b/i;
+
+/** Whether an answer is one case of several, by its own words (ONE_CASE_RE) or the question's (SUITABLE_ASK_RE). */
+export const oneCaseOfSeveral = (answer, question) => ONE_CASE_RE.test(String(answer ?? '')) || SUITABLE_ASK_RE.test(String(question ?? ''));
+
+/**
+ * The words a sample-form model answer changes in the source's answer —
+ * `{ swaps?, edits? }` read on the sample alone (after "Sample answer:"),
+ * so a correction inside it (14.1's H₂O(aq) printed H₂O(l), erratum 3678)
+ * puts its `solution` deviation in use, and an undisclosed one fails, as in
+ * a plain model answer.
+ */
+function sampleChanges(answer, model) {
+  const sample = String(model ?? '').replace(/^.*?\bSample answer:\s*/s, '');
+  const swaps = swappedWords(sample, answer);
+  const edits = swappedWords(sample, answer, { all: true });
+  return { ...(swaps.length ? { swaps } : {}), ...(edits.length ? { edits } : {}) };
+}
+
+/**
  * A question that asks for one of many correct answers by its own words:
  * "Write a set of quantum numbers for …"; "Identify a molecule with trigonal
  * bipyramidal molecular structure." (7.6); "… there may be more than one
@@ -2446,7 +2508,16 @@ export function alternativeLists(answer) {
 function sampleCarried(segment, model) {
   const sample = segment.split(/(?<=[.!?])\s+/).filter((sentence) => !VARYING_EXERCISE_RE.test(sentence)).join(' ').trim();
   // The model's math read as it prints ("$-4x$" is the source's "−4 x").
-  return Boolean(sample) && Math.max(phraseCoverage(sample, model), phraseCoverage(sample, texAsText(model))) >= 0.95;
+  if (Boolean(sample) && Math.max(phraseCoverage(sample, model), phraseCoverage(sample, texAsText(model))) >= 0.95) return true;
+  // A sample that is only the source's equation(s): each read as an
+  // equation, since the source's "( a q )" is no word run of the page's
+  // "(aq)" (14.1's [3]). Every equation the source prints, and nothing of
+  // the sample but equations; a state changed is `sampleChanges`' to report.
+  const theirs = answerEquations(sample);
+  const own = String(model ?? '').replace(/^.*?\bSample answer:\s*/s, '');
+  const ours = answerEquations(texAsText(own).replace(/\.\s*$/, ''));
+  return theirs.length > 0 && theirs.length === ours.length && theirs.every((entry, index) => entry.canon === ours[index].canon)
+    && !foldedPlain(sample.replace(/[^;,]*⟶[^;,]*|[^;,]*⇌[^;,]*/g, ' ')).trim();
 }
 
 /**
@@ -3172,7 +3243,15 @@ export function answerEquations(answer) {
     for (const piece of segment.split(';')) {
       const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '').trim();
       const canon = printed ? chemCanon(printed, 'equation') : null;
-      if (canon) entries.push({ label: (after || before).toLowerCase(), canon, printed });
+      if (canon) { entries.push({ label: (after || before).toLowerCase(), canon, printed }); continue; }
+      // Two equations to one part separated by a comma (14.1's 13(a): "NH₃ +
+      // H₃O⁺ ⟶ …, NH₃ + OCH₃⁻ ⟶ …"): each comma piece read, where every
+      // one is an equation (a state's comma, "(s, graphite)", splits none).
+      const commaPieces = printed.split(/,(?![^()]*\))/).map((part) => part.trim()).filter(Boolean);
+      const read = commaPieces.length >= 2 ? commaPieces.map((part) => ({ part, canon: chemCanon(part, 'equation') })) : [];
+      if (read.length && read.every((entry) => entry.canon)) {
+        for (const entry of read) entries.push({ label: (after || before).toLowerCase(), canon: entry.canon, printed: entry.part });
+      }
     }
     before = '';
   };
@@ -3203,7 +3282,23 @@ function askedEquations(equations, question) {
   const byLabel = equations.filter((entry) => entry.label && unique(entry.label).some((word) => closing.includes(` ${word} `)));
   if (byLabel.length && new Set(byLabel.map((entry) => entry.label)).size === 1) return byLabel;
   if (labels.length) return null;
-  return byElement(equations, closing);
+  return byElement(equations, closing) ?? byReactant(equations, question);
+}
+
+/**
+ * Of several unlabelled equations, the one whose reactants hold the ONE
+ * formula the closing sentence names that stands among the reactants of
+ * exactly one of them: "Enter the equation for the reaction of NH₃ with
+ * H₃O⁺." → of 14.1's 13(a) "NH₃ + H₃O⁺ ⟶ …, NH₃ + OCH₃⁻ ⟶ …" the first
+ * (NH₃ is in both and decides nothing). Null otherwise.
+ */
+function byReactant(equations, question) {
+  const closing = String(question).split(/(?<=[.?!:][)”’"]?)\s+/).pop();
+  const reactantsOf = (entry) => entry.canon.split(/\s*(?:->|<=>|⟶|⇌)\s*/)[0].split(/\s+\+\s+/).map((species) => species.replace(/^\d+/, '').replace(/\([a-z]+\)$/, ''));
+  const named = String(closing).split(/\s+/).map((word) => chemCanon(word.replace(/[.,;:?]+$/, ''), 'formula')).filter(Boolean);
+  const telling = [...new Set(named)].filter((formula) => equations.filter((entry) => reactantsOf(entry).includes(formula)).length === 1);
+  if (telling.length !== 1) return null;
+  return equations.filter((entry) => reactantsOf(entry).includes(telling[0]));
 }
 
 /**
@@ -3281,6 +3376,56 @@ export function speciesValues(answer) {
   return new Set(entries.map((entry) => entry.formula)).size === entries.length ? entries : [];
 }
 
+/**
+ * The logarithms an answer prints by label — "pH = 3.587; pOH = 10.413",
+ * "pOH = 11.6, pH = 2.4", "pOH = pH = 6.5156" — as `{ label, numeral }`,
+ * the numeral the last of the piece's links; each label once, else none.
+ */
+export function labelledLogarithms(answer) {
+  const entries = String(answer ?? '').split(/[;,]/).flatMap((piece) => {
+    const links = piece.split('=');
+    if (links.length < 2 || !/^\s*p(?:OH|H|K[ab]?)\s*$/.test(links[0])) return [];
+    const numeral = printedNumerals(links.at(-1))[0];
+    if (!numeral) return [];
+    return links.slice(0, -1).map((link) => link.trim()).filter((link) => /^p(?:OH|H|K[ab]?)$/.test(link)).map((label) => ({ label, numeral }));
+  });
+  return new Set(entries.map((entry) => entry.label)).size === entries.length ? entries : [];
+}
+
+/**
+ * The ions a closing sentence names in words, as `formulaChars` writes their
+ * formulas: 14.2's "Enter the hydronium ion concentration in mol/L." over
+ * "[H₃O⁺] = 3.0 × 10⁻⁷ M; [OH⁻] = 3.3 × 10⁻⁸ M" names H3O+. Read by this
+ * gate and the coverage gate alike.
+ */
+export function ionsNamedInWords(closing) {
+  const named = [];
+  if (/\bhydronium ion\b/i.test(closing)) named.push('H3O+');
+  if (/\bhydroxide ion\b/i.test(closing)) named.push('OH-');
+  return named;
+}
+
+/** The labels of a Brønsted-Lowry role answer, and the closing words that ask each. */
+const PROTON_ROLES = [['CB', /\bconjugate base\b/i], ['CA', /\bconjugate acid\b/i], ['BA', /\bbr(?:ø|o)nsted[- ]lowry acid\b/i], ['BB', /\bbr(?:ø|o)nsted[- ]lowry base\b/i]];
+
+/**
+ * The options of a choice that carry the role its closing asks, by the
+ * answer's labels — "HNO _3 (BA), H _2 O(BB), H _3 O^{+} (CA), NO 3^{−} ( CB )"
+ * — or null when the answer labels no two species or the closing asks no
+ * one role. An option is read as a formula (`chemCanon`).
+ */
+export function roleLabelOption(answer, item) {
+  const labelled = [...String(answer ?? '').matchAll(/([^,]+?)\s*\(\s*((?:BA|BB|CA|CB)(?:\s+and\s+(?:BA|BB|CA|CB))*)\s*\)/g)]
+    .map((match) => ({ canon: chemCanon(match[1].trim(), 'formula'), roles: match[2].split(/\s+and\s+/) }))
+    .filter((entry) => entry.canon);
+  if (labelled.length < 2) return null;
+  const closing = String(item.question).split(/(?<=[.?!:])\s+/).pop();
+  const asked = PROTON_ROLES.filter(([, words]) => words.test(closing));
+  if (asked.length !== 1) return null;
+  const role = asked[0][0];
+  return item.options.filter((option) => labelled.some((entry) => entry.roles.includes(role) && entry.canon === chemCanon(option, 'formula')));
+}
+
 function heldNumber(answer, question, key) {
   const closing = String(question).split(/(?<=[.?!][)”’"]?)\s+/).pop();
   // An oxidation number stated in words beside another quantity — "59.95%;
@@ -3339,9 +3484,19 @@ function heldNumber(answer, question, key) {
     // A subscript with no digit is still a formula where it is two symbols
     // or more ("X NaCl = 0.052" beside "X H 2 O = 0.95", 11.4's worked example).
     .filter((entry) => entry.numeral && (/\d/.test(entry.formula) || /^(?:[A-Z][a-z]?){2,}$/.test(entry.formula)));
+  // A pH and a pOH printed side by side — "pH = 3.587; pOH = 10.413"
+  // (14.2): "Enter the pH." is keyed with the pH's number and "Enter the
+  // pOH." with the pOH's, so a swapped pair is refused.
+  const logarithms = labelledLogarithms(answer);
+  const askedLogarithm = /\bp(?:OH|H|K[ab]?)\b/.exec(closing);
+  if (logarithms.length >= 2 && askedLogarithm) {
+    const held = logarithms.filter((entry) => entry.label === askedLogarithm[0]).map((entry) => entry.numeral);
+    if (held.length) return held.some((numeral) => sameNumeral(numeral, key)) ? null : { what: `the ${askedLogarithm[0]}`, numerals: held };
+  }
   for (const entries of [perFormula, fractions, speciesValues(answer)]) {
     if (entries.length < 2) continue;
     const words = new Set(String(closing).split(/\s+/).map((word) => formulaChars(word.replace(/[.,;:?]+$/, ''))));
+    for (const formula of ionsNamedInWords(closing)) words.add(formula);
     let asked = entries.filter((entry) => words.has(entry.formula));
     // A label the source misprints with a capital I for the l of Cl — "X CH
     // 2 CI 2" for dichloromethane (11.4's (c)) — is read so only when no
@@ -4667,6 +4822,27 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(listed.sentence.slice(0, 120))}, which ${listed.wanted === 'yes' ? 'lists' : 'does not list'} the part ${JSON.stringify(unit.partText)}; page keys ${JSON.stringify(item.answer)}` };
   }
   if (item.type === 'multiplechoice') {
+    // A part sorted under a category head that still answers the part
+    // ("amphiprotic: (a) …; (b) …; not amphiprotic: (c) Br⁻; …", 14.1's
+    // [13]; keyed-units `categoryHeadParts`): a choice among the categories
+    // is held to the head its letter stands under.
+    if (unit.category) {
+      const heads = item.options.filter((option) => foldedPlain(option) === foldedPlain(unit.category));
+      if (heads.length === 1) {
+        return compact(heads[0]) === compact(item.answer) ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `source ${unit.id} sorts this part under "${unit.category}"; page keys ${JSON.stringify(item.answer)}` };
+      }
+    }
+    // A label per species for its role in a proton transfer — "HNO₃(BA),
+    // H₂O(BB), H₃O⁺(CA), NO₃⁻(CB)" (14.1's [9]): a choice whose closing asks
+    // a role ("Which reactant is the Brønsted-Lowry acid?", "Which product
+    // is its conjugate base?") is held to the one option carrying that
+    // role's label; "OH⁻(CB and CA)" carries both.
+    const roleHeld = roleLabelOption(unit.answer, item);
+    if (roleHeld) {
+      return roleHeld.length === 1 && compact(roleHeld[0]) === compact(item.answer) ? { status: 'confirmed', exercise }
+        : { status: 'key-differs', exercise, detail: `source ${unit.id} labels ${roleHeld.length === 1 ? JSON.stringify(roleHeld[0]) : `${roleHeld.length} of the options`} with the role the closing asks (${JSON.stringify(unit.answer.slice(0, 120))}); page keys ${JSON.stringify(item.answer)}` };
+    }
     // Two answers that hold several choices at once, each narrowed to the
     // one THIS item asks for before the options are read against it:
     //   "Ionic: KCl, MgCl₂; Covalent: NCl₃, ICl, …" — a list sorted into the
@@ -5219,8 +5395,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // mass (199.99 where the source prints 199.9976), a formula that is a
     // drawing, the mass of carbon in C₅H₁₂ (60.055 where the source, from
     // 12.01, prints 60.05). The blind solve is such a key's reader.
+    // A logarithm (`decimal-places`) holds no atomic mass: a pH a unit or
+    // two from the source's print is a wrong key or a misrounding, never a
+    // register row (14.2's 6.5155 against the source's 6.5156).
+    const logarithmKey = /(?:^|\s)decimal-places:/.test(String(item.form || ''));
     const dataDiffers = (numerals) => {
-      const near = elements && allowance ? dataDifference(key, numerals) : null;
+      const near = elements && allowance && !logarithmKey ? dataDifference(key, numerals) : null;
       if (near && (table || statesNoNumber(item.question) || !declared || (near.numeral.sigMin <= Number(declared[1]) && Number(declared[1]) <= near.numeral.sigMax))) {
         return { status: 'data-differs', exercise, sourcePrint: near.numeral.printed, units: near.units };
       }
@@ -5275,6 +5455,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         detail: `fillin keys ${JSON.stringify(item.answer)} but source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`,
       };
     }
+    // A logarithm's count is its decimal places: `14.40` under
+    // decimal-places:2 is refused where the source prints 14.4.
+    const places = String(item.form || '').match(/(?:^|\s)decimal-places:(\d)(?:\s|$)/);
+    if (places && !same.some((numeral) => -numeral.exponent === Number(places[1]))) {
+      return { status: 'figures-differ', exercise, detail: `fillin declares decimal-places:${places[1]}, but source ${unit.id} prints ${JSON.stringify(same[0].printed)}, which shows ${Math.max(0, -same[0].exponent)} decimal place(s)` };
+    }
     const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
     if (figures && !same.some((numeral) => numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= numeral.sigMax)) {
       const shown = same[0].sigMin === same[0].sigMax ? `${same[0].sigMin}` : `${same[0].sigMin}–${same[0].sigMax}`;
@@ -5321,8 +5507,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // …and a typo set right ("be" → "by", "weighted" → "weighed") or a part
     // named by its position, which needs no disclosure, still puts a filed
     // `solution` deviation in use (`edits`): 10.6's TlI answer, erratum 3300.
-    const swaps = swappedWords(item.model, unit.answer);
-    const edits = swappedWords(item.model, unit.answer, { all: true });
+    // A sample-form model answer is read on its sample: the opening
+    // sentence is the page's own, and beside it a changed state symbol in
+    // the source's equation (14.1's [11]) is no hunk swappedWords reports.
+    const { swaps = [], edits = [] } = /\bSample answer:/.test(String(item.model ?? '')) ? sampleChanges(unit.answer, item.model)
+      : { swaps: swappedWords(item.model, unit.answer), edits: swappedWords(item.model, unit.answer, { all: true }) };
     if (swaps.length) judged = { ...judged, swaps };
     if (edits.length) judged = { ...judged, edits };
     // Beside a figure the source answers with as well as words (2.4's
@@ -5349,7 +5538,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       checkQuestions: null,
       exercises: [{ id: unit.id, problem: item.question, solution: foldedPlain(unit.answer), options: [] }],
     });
-    if (folded.status === 'verbatim' || folded.status === 'reworded') judged = folded;
+    // A sample read so keeps what it changes in the source's words (14.1's
+    // [11], H₂O(aq) printed H₂O(l)): `sampleChanges`, as above.
+    if (folded.status === 'verbatim' || folded.status === 'reworded') {
+      judged = /\bSample answer:/.test(String(item.model ?? '')) ? { ...folded, ...sampleChanges(unit.answer, item.model) } : folded;
+    }
   }
   // The WORD of an answer whose other pieces are quantities the fill-ins
   // above it key ("ν = …; λ = 656.3 nm; …; red", 6.1's surgical laser; the
@@ -5402,11 +5595,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // varying-answer form — what any good answer contains, then "Sample
   // answer:" and the part's own segment carried whole.
   if (judged.status === 'diverges' && item.type === 'selfcheck' && /\bSample answer:/.test(item.model)
-    && VARYING_EXERCISE_RE.test(units.filter((other) => other.group === unit.group).map((other) => other.answer).join(' '))
+    && (VARYING_EXERCISE_RE.test(units.filter((other) => other.group === unit.group).map((other) => other.answer).join(' ')) || oneCaseOfSeveral(unit.answer, item.question))
     // The sentence that says so belongs to the exercise, not to the part it
     // happens to close: the part's sample is its segment without it.
     && sampleCarried(unit.answer, item.model)) {
-    return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'varying-answer exercise: the part\'s sample carried whole in the model answer' };
+    return { status: 'reworded', exercise, coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), detail: 'varying-answer exercise: the part\'s sample carried whole in the model answer' };
   }
   // "Write a set of quantum numbers for …" (6.3): the QUESTION asks for a
   // set, one of many, and the source answers with one and says nothing of the
@@ -5428,7 +5621,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (sampleCarried(unit.answer, item.model) || (expressions.length && sampleCarried(bare, item.model))) {
       const omits = expressions.filter((entry) => !swappedWords(`${entry.printed} ${item.model.replace(/^.*?\bSample answer:\s*/s, '')}`, unit.answer).length
         && swappedWords(item.model.replace(/^.*?\bSample answer:\s*/s, ''), unit.answer).length).map((entry) => entry.printed);
-      return { status: 'reworded', exercise, coverage: judged.coverage, ...(omits.length ? { omits } : {}), detail: `a "write a set of" exercise: the source's set carried whole as the sample in the model answer${omits.length ? ', the expression another item keys left out' : ''}` };
+      return { status: 'reworded', exercise, coverage: judged.coverage, ...sampleChanges(unit.answer, item.model), ...(omits.length ? { omits } : {}), detail: `a "write a set of" exercise: the source's set carried whole as the sample in the model answer${omits.length ? ', the expression another item keys left out' : ''}` };
     }
   }
   return { ...judged, exercise };

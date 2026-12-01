@@ -234,3 +234,25 @@ test('every form section, and "Shape rows", is left out of what the Chemistry au
     }
   }
 });
+
+test('a logarithm key is screened by its decimal places against the figures of its argument (14.2)', () => {
+  const stem = 'Calculate the pH and the pOH of each of the following solutions at 25 °C for which the substances ionize completely: (a) 0.000259 M HClO 4';
+  const [pH, pOH] = figureRows(unit(stem, 'pH = 3.587; pOH = 10.413'));
+  assert.equal(pH.figures, '3 dp');
+  assert.equal(pH.data.printed, '0.000259', 'the temperature is no argument of the log');
+  assert.deepEqual(pH.flags, []);
+  assert.equal(pOH.figures, '3 dp');
+  assert.ok(pH.logarithm && pOH.logarithm);
+  const [short] = figureRows(unit('… (d) 2.5 M KOH', 'pH = 14.4'));
+  assert.deepEqual(short.flags, ['places'], 'one place from a two-figure datum');
+  // The lone key of a stem that asks the pH, unlabelled.
+  const [bare] = figureRows(unit('Air-saturated water has a hydronium ion concentration of 2.0 × 10 −6 M. Calculate the pH of the solution at 25 °C.', '5.70'));
+  assert.equal(bare.figures, '2 dp');
+  assert.deepEqual(bare.flags, []);
+  // A pH the stem prints counts its places as figures; a concentration key is screened by figures.
+  const [h3o] = figureRows(unit('What are the hydronium and hydroxide ion concentrations in a solution whose pH is 6.52?', '[H _3 O^{+} ] = 3.0 × 10^{−7} M; [OH^{−} ] = 3.3 × 10^{−8} M'));
+  assert.equal(h3o.figures, '2');
+  assert.equal(h3o.data.figures, 2);
+  assert.deepEqual(h3o.flags, []);
+  assert.deepEqual(stemData('Calculate the pH of 100 mL of a solution').map((datum) => datum.figures), [3], '"pH of 100 mL" is a volume');
+});

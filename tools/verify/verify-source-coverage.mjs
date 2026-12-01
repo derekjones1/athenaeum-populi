@@ -120,7 +120,7 @@ import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
   KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
-import { MATCH_FLOOR, askedClosing, askedQuestionOf, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
+import { MATCH_FLOOR, askedClosing, askedQuestionOf, ionsNamedInWords, lawsForReaction, questionReplies, sameNumeral, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
 export { KEYED_ONLY_BOOKS, plain, sequentialParts };
 
@@ -985,7 +985,9 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     // …", 13.4; verify-source-keys `speciesValues`): one fill-in per species,
     // its closing naming it, or a self-check that prints its number.
     const values = speciesValues(segment);
-    const closingWords = (item) => new Set(String(askedClosing(item.question)).split(/\s+/).map((word) => word.normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-').replace(/[.,;:?]+$/, '')));
+    // An ion named in words counts as its formula ("Enter the hydronium ion
+    // concentration in mol/L.", 14.2; `ionsNamedInWords`).
+    const closingWords = (item) => new Set([...String(askedClosing(item.question)).split(/\s+/).map((word) => word.normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-').replace(/[.,;:?]+$/, '')), ...ionsNamedInWords(askedClosing(item.question))]);
     const valued = values.length >= 2 ? values.filter((entry) => !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
       && ((item.type === 'fillin' && closingWords(item).has(entry.formula))
         || (item.type === 'selfcheck' && printedNumerals(texAsText(item.model)).some((numeral) => sameNumeral(numeral, entry.numeral)))))) : [];

@@ -6938,6 +6938,10 @@ const SOLVED_TOKEN = /^solved:([a-zA-Z])$/;
 // how many units of the last one the value may differ by.
 const SIG_FIGS_TOKEN = /^sig-figs:([1-9])$/;
 const LAST_DIGIT_TOKEN = /^last-digit:([0-2])$/;
+// A logarithm's answer (a pH, a pOH, a pK) in place of `sig-figs:<n>`: its
+// figures are its decimal places, so the same comparison is counted from the
+// decimal point (Chemistry 2e 14.2, November 30, 2026).
+const DECIMAL_PLACES_TOKEN = /^decimal-places:([1-6])$/;
 // (A third token, `worked:<value>`, gave a key a second right value from
 // November 12 to 13, 2026, and is no longer a form: a key is the one value the
 // book's own data give. It is refused like any unknown token.)
@@ -6945,7 +6949,7 @@ const LAST_DIGIT_TOKEN = /^last-digit:([0-2])$/;
 // rewritten ("Round 0.424 to two significant figures", Chemistry 2e 1.5):
 // see stemEcho below.
 const STEM_VALUE_TOKEN = 'stem-value';
-const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN;
+const isMeasuredToken = (token) => SIG_FIGS_TOKEN.test(token) || DECIMAL_PLACES_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN;
 // A value read off a graph (see "Graph readings" above checkAnswer): the
 // token carries the smallest marked division of the axis it is read from.
 const READING_TOKEN = /^reading:(\d+(?:\.\d+)?|\.\d+)$/;
@@ -6964,7 +6968,7 @@ export function parseAnswerForm(spec) {
 }
 
 export const ANSWER_FORM_TOKENS = Object.freeze([...Object.keys(FORM_PREDICATES), 'denominator:<n>', 'solved:<variable>',
-  'sig-figs:<n>', 'last-digit:<k>', 'stem-value', 'reading:<division>']);
+  'sig-figs:<n>', 'decimal-places:<n>', 'last-digit:<k>', 'stem-value', 'reading:<division>']);
 
 /**
  * Feedback for a right value in the wrong shape. It names the shape rather
@@ -7037,6 +7041,8 @@ export function describeAnswerForm(spec) {
     if (solved) return `solved for ${solved[1]}, with ${solved[1]} alone on one side`;
     const figures = token.match(SIG_FIGS_TOKEN);
     if (figures) return significantFiguresPhrase(Number(figures[1]));
+    const places = token.match(DECIMAL_PLACES_TOKEN);
+    if (places) return decimalPlacesPhrase(Number(places[1]));
     // The last-digit allowance is how the value is compared, not a shape
     // the learner writes: it has no phrase.
     if (LAST_DIGIT_TOKEN.test(token) || token === STEM_VALUE_TOKEN) return null;
@@ -7046,7 +7052,7 @@ export function describeAnswerForm(spec) {
   }).filter(Boolean);
   // The number of figures reads last: "in scientific notation to 3
   // significant figures", whichever order the tokens were declared in.
-  phrases.sort((a, b) => /significant figure/.test(a) - /significant figure/.test(b));
+  phrases.sort((a, b) => /significant figure|decimal place/.test(a) - /significant figure|decimal place/.test(b));
   // `last-digit:<k>` alone names no shape (the lint refuses it without its
   // `sig-figs`), and "now write it ." is not a sentence.
   if (phrases.length === 0) return '';
@@ -7054,6 +7060,7 @@ export function describeAnswerForm(spec) {
 }
 
 const significantFiguresPhrase = (figures) => `to ${figures} significant figure${figures === 1 ? '' : 's'}`;
+const decimalPlacesPhrase = (places) => `to ${places} decimal place${places === 1 ? '' : 's'}`;
 
 /**
  * The sentence for a measured-quantity response that earned `form`
@@ -7061,8 +7068,8 @@ const significantFiguresPhrase = (figures) => `to ${figures} significant figure$
  * learner's chemistry was right.
  */
 function measuredFormFeedback(reason, spec) {
-  const { figures } = measuredSpec(spec);
-  const to = significantFiguresPhrase(figures);
+  const { figures, places } = measuredSpec(spec);
+  const to = places === undefined ? significantFiguresPhrase(figures) : decimalPlacesPhrase(places);
   if (reason === 'too-many') return `That value is right — now round it ${to}.`;
   if (reason === 'too-few') return `That agrees with the answer as far as it goes — now give it ${to}.`;
   if (reason === 'unworked') return `That value is right — now finish the calculation and enter just the result, ${to}.`;
@@ -8742,10 +8749,12 @@ function measuredSpec(spec) {
   const { tokens, valid } = parseAnswerForm(spec);
   if (!valid) return null;
   const figures = tokens.find((token) => SIG_FIGS_TOKEN.test(token));
-  if (!figures) return null;
+  const places = tokens.find((token) => DECIMAL_PLACES_TOKEN.test(token));
+  // Both declared is the lint's to refuse; the grader reads the figures.
+  if (!figures && !places) return null;
   const lastDigit = tokens.find((token) => LAST_DIGIT_TOKEN.test(token));
   return {
-    figures: Number(figures.match(SIG_FIGS_TOKEN)[1]),
+    ...(figures ? { figures: Number(figures.match(SIG_FIGS_TOKEN)[1]) } : { places: Number(places.match(DECIMAL_PLACES_TOKEN)[1]) }),
     lastDigit: lastDigit ? Number(lastDigit.match(LAST_DIGIT_TOKEN)[1]) : 0,
     rest: tokens.filter((token) => !isMeasuredToken(token)).join(' '),
   };
@@ -8763,6 +8772,9 @@ function measuredSpec(spec) {
 // reads the "or"), and the book's own abbreviation for inches ends in a
 // period, `in.`.
 const MEASURED_UNIT_PIECE = String.raw`\s|[A-Za-zµμΩÅ°]|\\(?:text|textrm|mathrm|operatorname)\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\(?:mu|Omega|degree|AA|circ|cdot|min|lor)(?![a-zA-Z])|\.|\/|\(|\)|\^\s*(?:\{\s*-?\d\s*\}|-?\d)|\^\s*\{?\s*\\circ\s*\}?`;
+// A logarithm's name typed before its value, `pH=4.74`, `pK_a=4.74` (a
+// learner writes it as the book's answers print it): a label, as `M=` is.
+const LOGARITHM_LABEL = /^\s*(?:\\(?:mathrm|text)\s*\{\s*)?p(?:OH|H|K(?:_\{?[ab]\}?|[ab])?)\s*\}?\s*=(?![=<>])\s*/;
 const MEASURED_UNIT_TAIL = new RegExp(`^(?:${MEASURED_UNIT_PIECE})+$`);
 const MEASURED_UNIT_INK = /[A-Za-zµμΩÅ°]/;
 const PERCENT_SIGN_ONLY = /^\\?%$/;
@@ -8777,7 +8789,7 @@ function readMeasuredWriting(raw) {
   const unlabelled = String(raw ?? '')
     .replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : ''))
     .replace(CURRENCY_PREFIX, '$1');
-  let text = bareLatex(unlabelled).replace(LEADING_VARIABLE_LABEL, '').trim();
+  let text = bareLatex(unlabelled).replace(LEADING_VARIABLE_LABEL, '').replace(LOGARITHM_LABEL, '').trim();
   // A compound unit typed with a solidus: MathLive turns `/` into a fraction
   // over everything before it, so `0.674 mol/L` arrives as
   // `\\frac{0.674mol}{L}` and `-802 kJ/mol` as `-\\frac{802kJ}{mol}`. A
@@ -8831,6 +8843,12 @@ function letterTimes(studentRaw, answerRaw, form) {
   return response.replace(LETTER_TIMES, '$1\\times');
 }
 
+/** An evaluated value written out to at least `places` decimal places (its zeros padded). */
+function placesReadout(value, places) {
+  if (value.exponent <= -places) return value;
+  return { ...value, mantissa: value.mantissa * 10n ** BigInt(value.exponent + places), exponent: -places };
+}
+
 /**
  * The verdict for a response to a measured-quantity key, as
  * `{ verdict, reason? }`, or null when the form declares no `sig-figs`, or
@@ -8840,7 +8858,8 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
   const spec = measuredSpec(options.form);
   if (spec === null || options.unordered === true || options.mode === 'unordered') return null;
   const key = readNumeral(bareLatex(answerRaw ?? ''));
-  if (key === null || key.mantissa === 0n) return null;
+  // A logarithm may be zero (pH 0.00); a count of figures needs a nonzero key.
+  if (key === null || (key.mantissa === 0n && spec.places === undefined)) return null;
   const keyRest = key.rest.trim();
   const keyPercent = PERCENT_SIGN_ONLY.test(keyRest);
   if (keyRest !== '' && !keyPercent) return null;
@@ -8854,8 +8873,9 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
     // key's figures, sits within the allowance. The evaluation shows however
     // many digits it happens to (`\frac{1}{2}` shows one), so it is read as
     // a readout to be rounded, never as a count of figures.
+    // Under `decimal-places` the readout is held to one place more than asked.
     const shown = spec.figures + 1;
-    const readout = { ...writing.value, sigMin: shown, sigMax: shown };
+    const readout = spec.places === undefined ? { ...writing.value, sigMin: shown, sigMax: shown } : placesReadout(writing.value, spec.places + 1);
     return compareMeasured(readout, key, spec).verdict === 'incorrect'
       ? { verdict: 'incorrect' }
       : { verdict: 'form', reason: 'unworked' };
@@ -8868,7 +8888,7 @@ function measuredVerdict(studentRaw, answerRaw, options = {}) {
   // (Chemistry 2e 1.4, the pilot's checker). A measured one-figure result is
   // keyed with its coefficient, `1\times10^{3}`, and keeps the count.
   // By the same reading `0.0104` is not the factor "unrounded": it is another number.
-  if (key.bare && compared.verdict === 'form' && compared.reason === 'too-many') {
+  if (key.bare && spec.places === undefined && compared.verdict === 'form' && compared.reason === 'too-many') {
     compared = { verdict: sameNumber(writing.numeral, key) ? 'correct' : 'incorrect' };
   }
   if (compared.verdict !== 'correct') return compared;
@@ -8961,12 +8981,32 @@ export function stemValueProblem(question, answerRaw, spec, { mode } = {}) {
  */
 const PAIR_PROBLEM = 'a measured quantity declares exactly one `sig-figs:<n>` and one `last-digit:<k>` together — `last-digit:0` when the last digit is determined (a rounding drill, arithmetic on printed numbers), `last-digit:1` when it is the uncertain digit of a result computed from measured data';
 
+const PLACES_PAIR_PROBLEM = 'a logarithm\'s answer declares exactly one `decimal-places:<n>` and one `last-digit:<k>` together — `last-digit:0` when the last place is determined (a logarithm of a printed number), `last-digit:1` when it is the uncertain place of a result computed from measured data';
+
 export function measuredKeyProblem(answerRaw, spec, { mode } = {}) {
   const { tokens } = parseAnswerForm(spec);
   const figures = tokens.filter((token) => SIG_FIGS_TOKEN.test(token));
+  const places = tokens.filter((token) => DECIMAL_PLACES_TOKEN.test(token));
   const allowance = tokens.filter((token) => LAST_DIGIT_TOKEN.test(token));
-  if (figures.length === 0 && allowance.length === 0) {
+  if (figures.length === 0 && places.length === 0 && allowance.length === 0) {
     return tokens.includes(STEM_VALUE_TOKEN) ? '`stem-value` is declared beside `sig-figs:<n> last-digit:<k>`: it says the stem prints the value that item rounds or rewrites' : null;
+  }
+  if (places.length !== 0) {
+    if (figures.length !== 0) return '`decimal-places:<n>` and `sig-figs:<n>` are two counts of one answer\'s figures: a logarithm (a pH, a pOH, a pK) declares `decimal-places`, every other measured quantity `sig-figs` — never both';
+    if (places.length !== 1 || allowance.length !== 1) return PLACES_PAIR_PROBLEM;
+    if (places[0] === 'decimal-places:1' && allowance[0] !== 'last-digit:0') {
+      return '`decimal-places:1` has no last place to spare — the one place is the logarithm\'s only figure, and one unit of it is a different answer; declare `last-digit:0`';
+    }
+    if (mode === 'unordered') return '`decimal-places` grades one number; it cannot be declared with answerMode="unordered"';
+    if (tokens.some((token) => token === 'percent' || token === 'scientific-notation')) {
+      return '`decimal-places` grades a logarithm, a plain decimal: it is declared without `percent` and `scientific-notation`';
+    }
+    const n = Number(places[0].match(DECIMAL_PLACES_TOKEN)[1]);
+    const written = bareLatex(answerRaw ?? '').trim().match(/^-?\d+\.(\d+)$/);
+    if (!written || written[1].length !== n) {
+      return `a \`decimal-places:${n}\` key is ONE plain decimal written with exactly ${n} digit${n === 1 ? '' : 's'} after the point (\`4.74\`, \`-0.40\`), never in scientific notation; an answer of two quantities is two fill-ins`;
+    }
+    return null;
   }
   if (figures.length !== 1 || allowance.length !== 1) return PAIR_PROBLEM;
   if (figures[0] === 'sig-figs:1' && allowance[0] !== 'last-digit:0') {
