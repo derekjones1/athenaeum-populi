@@ -2049,7 +2049,10 @@ function chemistrySectionRoutes() {
       }
     }
   }
-  return routes.sort();
+  // CHEM_ROUTES=14- (a substring of the route) runs a walk on one chapter
+  // against a served build, as a run's render check does; unset, every page.
+  const only = process.env.CHEM_ROUTES;
+  return routes.filter((route) => !only || route.includes(only)).sort();
 }
 
 // The book's reference pages (November 10, 2026): long data tables, where
@@ -3156,6 +3159,64 @@ test('on every Chemistry page no inline formula in an item\'s question runs past
   await expect.poll(wide).toEqual({ blocks: 0, stops: 0 });
   await page.setViewportSize({ width: 390, height: 900 });
   await expect.poll(async () => (await wide()).blocks).toBeGreaterThan(0);
+});
+
+// 14.5 shipped fill-in stems whose inline equations were cut at the card's
+// right edge at desktop width (December 1, 2026). The test above asks a
+// question's formulas; this asks EVERY formula of a card — stem, options,
+// hint, and the model answer and rubric of a self-check, its reveal opened —
+// against the card's content box, at a desktop, a narrow desktop, and a
+// phone width. A formula inside a box that scrolls sideways (a wide block, a
+// display row) is measured by that box: what scrolls is not cut. A hidden
+// item (a follow-up not yet shown) has no box and is skipped.
+test('on every Chemistry page no formula anywhere in an item card runs past the card, its reveals opened', async ({ page }) => {
+  const routes = chemistrySectionRoutes();
+  const whole = !process.env.CHEM_ROUTES;
+  if (whole) expect(routes.length, 'Chemistry section pages were discovered in public/').toBeGreaterThanOrEqual(6);
+  test.setTimeout(60_000 + routes.length * 9_000);
+  let measured = 0;
+  const overflowing = [];
+  for (const width of [1280, 1100, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const route of routes) {
+      await gotoBuiltPage(page, route);
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(() => {
+        for (const details of document.querySelectorAll('.content :is(.ap-fillin, .ap-mc, .ap-textin, .ap-selfcheck, .ap-sortbins, .ap-graphplot) details')) details.open = true;
+      });
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const audit = await page.evaluate(() => {
+        const CARDS = '.ap-fillin, .ap-mc, .ap-textin, .ap-selfcheck, .ap-sortbins, .ap-graphplot';
+        const over = [];
+        let count = 0;
+        for (const card of document.querySelectorAll(`.content :is(${CARDS})`)) {
+          const box = card.getBoundingClientRect();
+          if (!box.width) continue;
+          const style = getComputedStyle(card);
+          const right = box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight);
+          for (const math of card.querySelectorAll('.katex')) {
+            if (math.parentElement.closest('.katex')) continue;
+            let measuredBy = math;
+            for (let up = math.parentElement; up && up !== card; up = up.parentElement) {
+              if (['auto', 'scroll'].includes(getComputedStyle(up).overflowX)) { measuredBy = up; break; }
+            }
+            const rect = measuredBy.getBoundingClientRect();
+            if (!rect.width) continue;
+            count += 1;
+            if (rect.right > right + 1) {
+              const part = math.closest('[class*="question"]') ? 'stem' : (math.closest('[class^="ap-"]:not(.ap-math-glue):not(.ap-katex-wide)')?.className.split(' ')[0] ?? 'card');
+              over.push(`${card.className.split(' ')[0]} ${part}: ${(math.querySelector('annotation')?.textContent ?? '').replace(/\s+/g, ' ').slice(0, 50)} by ${Math.round(rect.right - right)} px`);
+            }
+          }
+        }
+        return { over, count };
+      });
+      for (const hit of audit.over) overflowing.push(`${route} at ${width} px: ${hit}`);
+      if (width === 1280) measured += audit.count;
+    }
+  }
+  if (whole) expect(measured, 'formulas in item cards were measured').toBeGreaterThan(100);
+  expect(overflowing, 'a formula in an item card runs past the card').toEqual([]);
 });
 
 // Chapter 4's "Not acted on" list (November 12, 2026): six responses that were

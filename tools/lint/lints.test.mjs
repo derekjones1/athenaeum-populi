@@ -4026,3 +4026,20 @@ test('a mediafigure above an equation field is read for its accept members as eq
   assert.match(hits[0], /the same equation/);
   assert.deepEqual(lint(`${figure('Ammonia and water, NH₃ and H₂O, beside NH₄⁺ and OH⁻ ions.')}\n${field}`), [], 'its species named one by one are no equation');
 });
+
+test('a self-check\'s rubric clause may carry a Unicode power of ten; body prose and `$` in a clause may not', () => {
+  // December 1, 2026 (Chemistry 14.5): a checkpoint is a checkbox label set as
+  // plain text, so it refuses `$…$`; "1.8 × 10⁻⁵" and "10²³" in Unicode are
+  // the only way it can carry a power of ten — exempt as alt text is.
+  const page = 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md';
+  const sup = (source) => lintHugo(source, page).errors.filter((e) => /superscript (?:minus|exponent)/.test(e));
+  const selfcheck = (clauses) => `{{< selfcheck question="What is K_b?" hint="Use the data." >}}\nThe constant is $1.8 \\times 10^{-5}$, and a mole is $6.02 \\times 10^{23}$ particles.\n===CHECKS===\n${clauses}\n{{< /selfcheck >}}\n`;
+  assert.deepEqual(sup(selfcheck('the constant is 1.8 × 10⁻⁵\na mole is 6.02 × 10²³ particles')), [], 'a clause with a Unicode power of ten');
+  const run = (clauses) => lintHugo(selfcheck(clauses), page).errors.filter((e) => e.includes('not a run of the model answer'));
+  assert.deepEqual(run('the constant is 1.8 × 10⁻⁵\na mole is 6.02 × 10²³ particles'), [], 'the clause\'s 10⁻⁵ is the model\'s $10^{-5}$ word for word');
+  assert.equal(run('the constant is 1.8 × 10⁻⁶\na mole is 6.02 × 10²³ particles').length, 1, 'another exponent is no run');
+  assert.equal(sup('The constant is 1.8 × 10⁻⁵, and a mole is 6.02 × 10²³ particles.\n').length, 2, 'the same text in body prose still fails, both rules');
+  assert.equal(sup(selfcheck('the constant is 1.8 × 10⁻⁵\nfine').replace('The constant is $1.8 \\times 10^{-5}$', 'The constant is 1.8 × 10⁻⁵')).length, 1, 'the model answer above ===CHECKS=== is still held');
+  const dollar = lintHugo(selfcheck('the constant is $1.8 \\times 10^{-5}$\na mole is 6.02 × 10²³ particles'), page).errors.filter((e) => e.includes('must not contain `$` math'));
+  assert.equal(dollar.length, 1, '`$` in a clause still fails');
+});

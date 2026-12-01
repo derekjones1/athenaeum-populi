@@ -11161,6 +11161,185 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3688,
       "rationale": "Part (a) of the completely ionized solutions prints pOH = 10.413 for 0.000259 M HClO₄, three decimal places from 14.00 − 3.587. pK_w = 14.00 has two decimal places (K_w = 1.0 × 10⁻¹⁴, two figures), and the module's own worked example rounds 14.00 − 1.903 to 12.10, so the pOH is 10.41. The fill-in keys 10.41 (decimal-places:2 last-digit:1) with the plural figures note it shares with part (d), a footer clause, and a DISCLOSED_DEVIATIONS key line. Ruled by Derek, November 30, 2026: the 14.00 of pH + pOH = 14.00 is read to two decimal places."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68805",
+      "sourceElementIds": [
+        "fs-idm82380304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3689,
+      "rationale": "The answer for the base constant of HSO₃⁻ in the conjugate-constant exercise prints 6.3 × 10⁻¹³. Appendix H gives K_a = 1.6 × 10⁻² for H₂SO₃, so K_b = 1.0 × 10⁻¹⁴ ÷ 1.6 × 10⁻² = 6.25 × 10⁻¹³ exactly, a tie that Section 1.5 rounds to the even digit, 6.2 × 10⁻¹³. The fill-in keys 6.2 × 10⁻¹³ (sig-figs:2 last-digit:1), so the source's 6.3 × 10⁻¹³ is graded right as well, with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the values report, ruled in the run facts (decision 7), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68805",
+      "sourceElementIds": [
+        "fs-idm75310368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3691,
+      "rationale": "The answer for 0.050 M nicotine prints [C₁₀H₁₄N₂] = 0.049 M, which truncates 0.050 − 0.00019, and carries two figures from K_b1 = 7 × 10⁻⁷ into 1.9 × 10⁻⁴ and 5.3 × 10⁻¹¹. The ionized amount has one figure, 2 × 10⁻⁴ M for [C₁₀H₁₄N₂H⁺] and [OH⁻], and [H₃O⁺] is 5 × 10⁻¹¹ M; the remaining base is 0.050 M; [C₁₀H₁₄N₂H₂²⁺] = 1.4 × 10⁻¹¹ M stands. Four of the five fill-ins are keyed to the corrected values, with a Source note for the first and a plural one for the last, a footer clause, and four DISCLOSED_DEVIATIONS key lines. Found by the values report, ruled in the run facts (decision 9), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68805",
+      "sourceElementIds": [
+        "fs-idm93044768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3692,
+      "rationale": "The answer for the base constant of household ammonia from a pH of 11.612 prints K_b = 1.77 × 10⁻⁵, three figures from a pOH worked through 14.00, which has two decimal places. K_b has two figures, 1.8 × 10⁻⁵, as the module's own Check Your Learning after Example 5 prints for the same data. The fill-in keys 1.8 × 10⁻⁵ (sig-figs:2 last-digit:1) with the standing figures note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the values report, ruled in the run facts (decision 10), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68807",
+      "sourceElementIds": [
+        "fs-idp1592608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3693,
+      "rationale": "The answer of the H₂S Check Your Learning prints [H₃O⁺] = [HS⁻] = 0.000094 M with two figures from the one-figure datum \"approximately 0.1 M\", and [S²⁻] = 1 × 10⁻¹⁹ M where K_a2 is printed 1.0 × 10⁻¹⁹. The concentrations are 9 × 10⁻⁵ M and [S²⁻] equals K_a2, 1.0 × 10⁻¹⁹ M. Three fill-ins key 9 × 10⁻⁵ (sig-figs:1 last-digit:0), 9 × 10⁻⁵, and 1.0 × 10⁻¹⁹ (sig-figs:2 last-digit:0) with the plural figures note, a footer clause, and two DISCLOSED_DEVIATIONS key lines. Found by the values report, ruled in the run facts (decision 14), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68807",
+      "sourceElementIds": [
+        "fs-idm125378656"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3694,
+      "rationale": "The answer for 0.010 M phthalic acid prints [C₆H₄(CO₂H)₂] = 7.2 × 10⁻³ M. A difference keeps the last place of the term with fewer decimal places, and 0.010 has three, so 0.010 − 0.0028 = 0.007 M, 7 × 10⁻³; the other three answers stand. The fill-in keys 7 × 10⁻³ (sig-figs:1 last-digit:0) with the figures Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the values report, ruled in the run facts (decisions 2 and 15), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68807",
+      "sourceElementIds": [
+        "fs-idp153083664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3695,
+      "rationale": "The answer to the HTe⁻ exercise prints K_a2 = 1.5 × 10⁻¹¹ in part (a), and part (c) works with it, where Appendix H (m68866) prints 1.6 × 10⁻¹¹ for HTe⁻; [Te²⁻] = x in part (c) should be 1.6 × 10⁻¹¹ M (the percent is unchanged). The fill-in for (a) keys 1.6 × 10⁻¹¹ (sig-figs:2 last-digit:1) linked to Appendix H, and the self-check's model answer for (c) prints 1.6 × 10⁻¹¹, each with a Source note, a footer clause, and two DISCLOSED_DEVIATIONS lines (kind key for (a), kind solution for (c)). Found by the values report, ruled in the run facts (decision 16), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/06-buffers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68808",
+      "sourceElementIds": [
+        "fs-idm148474576"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3696,
+      "rationale": "The answer to part (c) of the acetate buffer exercise prints pH = 5.220, the pH of the unmixed 0.200 M and 0.600 M solutions. A buffer from equal volumes holds 0.100 M acetic acid and 0.300 M acetate; 3.00 mL of 0.034 M HCl (1.02 × 10⁻⁴ mol) gives 4.7447 + log(0.059898/0.020102) = 5.219. The fill-in keys 5.219 (decimal-places:3 last-digit:0) with a Source note, a footer clause, and a DISCLOSED_DEVIATIONS key line. Found by the values report and the 14.6 author, ruled in the run facts (decision 17), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68809",
+      "sourceElementIds": [
+        "fs-idm49336656"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3697,
+      "rationale": "The answer of the first titration Check Your Learning prints 1.5111 at 15.0 mL (the logarithm of 2.00 mmol in 65.0 mL is 1.5119, 1.512 to three places), \"7\" for 7.00 at 25.0 mL, and 12.523 for 12.52 at 40.0 mL (14.00 − 1.477 has two decimal places). Four fill-ins key 1.000, 1.512 (decimal-places:3 last-digit:0), 7.00 and 12.52 (decimal-places:2 last-digit:1), with two Source notes, a footer clause, and three DISCLOSED_DEVIATIONS key lines. Found by the values report, the 14.7 author, and the 14.7 checker, ruled in the run facts (decision 20), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68809",
+      "sourceElementIds": [
+        "fs-idm99459616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3698,
+      "rationale": "The answer of the second titration Check Your Learning prints 8.29 at the equivalence point from K_b rounded to 5.6 × 10⁻¹¹ (carried 5.5556 × 10⁻¹¹ gives 8.28), 12.097 for 12.10 at 30.0 mL (14.00 − 1.903 has two decimal places), and labels the equivalence point \"25.00 mL\" where the stem lists 25.0 mL. Four fill-ins key 8.28 and 12.10 (decimal-places:2 last-digit:1), the label read as 25.0 mL, with two Source notes, a footer clause, and two DISCLOSED_DEVIATIONS key lines. Found by the values report and the 14.7 checker, ruled in the run facts (decision 21), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68809",
+      "sourceElementIds": [
+        "fs-idp255636208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3699,
+      "rationale": "The answers to parts (c) and (e) of the barbituric acid exercise print pH = 5.60 and 11.08. The acid left at 39 mL, 4.0 − 3.9 mmol, and the excess base at 41 mL are 0.1 mmol, one figure, so the pH has one decimal place: 5.6 (carried 5.5998) and 11.1 (carried 11.0915); the printed 11.08 also comes from [OH⁻] rounded before its logarithm. The fill-ins key 5.6 and 11.1 (decimal-places:1 last-digit:0), parts (a), (b), and (d) keep the source's values, with a plural Source note, a footer clause, and two DISCLOSED_DEVIATIONS key lines. Found by the values report and the 14.7 author, ruled in the run facts (decision 22), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68805",
+      "sourceElementIds": [
+        "fs-idm1433984"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3700,
+      "rationale": "The last line of Example 5, (0.0046)(0.0046)/(0.0470) = 4.6 × 10⁻⁴, returns 4.5 × 10⁻⁴ from its own numbers, and 4.4 × 10⁻⁴ from the values carried ([H₃O⁺] = 4.571 × 10⁻³ M, [HNO₂] = 0.04703 M). The printed 4.6 × 10⁻⁴ is the value Appendix H lists for nitrous acid, not a result of these data. The page prints the values carried and the result 4.4 × 10⁻⁴, with a visible Source note and a footer clause; the example is not a keyed unit, so there is no deviation line. Found by the 14.3 author and the values report, ruled in the run facts (decision 4), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/04-hydrolysis-of-salts.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68806",
+      "sourceElementIds": [
+        "fs-idm172853552",
+        "fs-idm122608832"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3701,
+      "rationale": "Examples 1 and 4 print pH 2.64 and 2.92 from rounded intermediate values. Example 1 rounds x to 0.0023 M before the logarithm (carried, x = 2.328 × 10⁻³ M gives 2.63); Example 4 rounds x to 1.2 × 10⁻³ M (carried, 1.183 × 10⁻³ M gives 2.93). The page prints the carried values and the results 2.63 and 2.93, each with its own visible Source note, and a footer clause; neither example is a keyed unit, so there is no deviation line. Found by the 14.4 author, ruled in the run facts (decision 4), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68809",
+      "sourceElementIds": [
+        "fs-idm87178400"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3702,
+      "rationale": "The table of pH values prints 6.13 at 24.0 mL and 6.44 at 24.5 mL in the weak-acid column, which follow from pK_a rounded to 4.745 (carried, 4.7447 gives 6.12 and 6.43), and 2.20 at 22.0 mL in the strong-acid column, from [H₃O⁺] rounded to 6.38 × 10⁻³ M before its logarithm (carried, 6.3830 × 10⁻³ M gives 2.19). The page's table prints 2.19, 6.12, and 6.43 with one visible Source note and a footer clause; the table cells are not keyed units, so there is no deviation line. Found by the 14.7 author and the 14.7 checker, ruled in the run facts (decision 4), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/06-buffers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68808",
+      "sourceElementIds": [
+        "fs-idp65661488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3706,
+      "rationale": "The paragraph on blood calls 7.35 \"the value determined by the buffer pairs pKa\". 7.35 is a pH of blood, not the pK_a of the H₂CO₃/HCO₃⁻ pair, which is about 6.1 in blood (Occhipinti and Boron, International Journal of Molecular Sciences 2019, doi:10.3390/ijms20153841); the pH is set by that pK_a together with the ratio of the pair's concentrations. The page prints the corrected sentence with a visible Source note citing the paper and a footer clause; a body claim, so there is no deviation line. Found by the 14.6 author and the claim pass (F5), ruled in the run facts, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68805",
+      "sourceElementIds": [
+        "fs-idm117245456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3707,
+      "rationale": "The answer to part (e) of the more-acidic-compound exercise says \"Br is to the left and below S\"; bromine stands to the right of and below sulfur, and the answer's own rule (acidity increases from left to right and from top to bottom) gives HBr only with Br to the right. The self-check's model answer and its rubric clause print \"Br is to the right and below S\", with a visible Source note, a footer clause, and a DISCLOSED_DEVIATIONS solution line. Found by the 14.3 author and the claim pass, ruled in the rulings round, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/06-buffers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68808",
+      "sourceElementIds": [
+        "fs-idm108618160",
+        "fs-idm43954064",
+        "fs-idp15032160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3708,
+      "rationale": "The blood box computes pH = 6.4 + log(0.024/0.0012) = 7.7 against its own \"about 7.4\". The constant for the carbon dioxide–bicarbonate pair in blood at 37 °C is about 6.10 (Occhipinti and Boron, International Journal of Molecular Sciences 2019, doi:10.3390/ijms20153841), and 6.1 + log 20 = 7.40. The page prints 6.1 and 7.4, with a visible Source note citing the constant's source and a footer clause; a body claim, so there is no deviation line. Found by the 14.6 author and the claim pass (F6), ruled in the run facts after the second reader, December 1, 2026."
     }
   ]
 }

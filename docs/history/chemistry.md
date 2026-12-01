@@ -11487,3 +11487,321 @@ playbook sentence; the rest history only.
 
 Chapter 14, Sections 14.3–14.7: nothing gates it. The run facts name, for
 the author, the three things the gate pass listed; the third is now a lint.
+
+## Chapter 14 finished: Sections 14.3–14.7, a Check Your Learning no tool could see, and twenty keys the data do not reach (December 1, 2026)
+
+"Let's finish the rest of chapter 14 authoring", run from
+`docs/briefs/chemistry/run.md` by one parent session. The chapter-wide prep of
+the first run had left no scratchpad, so the cheap half was redone (PDF pages
+693–747 and answer-key pages 1169–1172, inventory, keys files, shapes, figure
+screen, gate probe); the media were already vendored. This run authored 14.3
+Relative Strengths of Acids and Bases (m68805), 14.4 Hydrolysis of Salts
+(m68806), 14.5 Polyprotic Acids (m68807), 14.6 Buffers (m68808), and 14.7
+Acid-Base Titrations (m68809), through the blind solve and close-out, and
+finished the landing and the cover's entry. Chapter 14 is complete.
+
+14.3 has 10 figures and 4 ICE tables transcribed from images, 5 key terms, 22
+keyed exercises as 93 Practice items, 8 Check Your Learning units as 10 body
+items, and 21 unkeyed exercises omitted (103 graded items). 14.4: 1 figure, 16
+items (4 Check Your Learning, 1 keyed exercise, 4 added). 14.5: 1 figure, 15
+items after one was cut. 14.6: 4 figures, 16 items (2 added). 14.7: 3 figures,
+1 table, 17 items (3 added). 167 items in all, 131 of them auto-graded.
+
+### A Check Your Learning no tool could see
+
+The run-facts Clerk's element count gave 14.3 eight Check Your Learning units
+where the inventory, the keys file, the shapes tool, the gate probe, and
+`keyedUnits` all gave seven. Example 5's is titled "Check Your Learning." with
+a period, and every reader matched the title exactly. The gate agent fixed
+`keyedUnits` and `chemistry-prep.py` with tests and swept the pinned bundle:
+292 titled, 292 units, this the only one written so, and no finished page had
+missed one. Chapter 14 has 146 keyed units (143 before; printed 48 is three
+yes/no units).
+
+### Rulings before the wave (run facts decisions 1–25)
+
+A values agent ran every key, example number, table cell, and constant by the
+one method before the run facts were written, and the parent ruled with
+"Numeric keys" open. Twenty keys left the source's print, each a rule the
+playbook already had:
+
+- **Through 14.00, two places** (the 14.2 ruling): 14.3 printed 68 K_b
+  1.77 → 1.8 × 10⁻⁵ (the module's own Check Your Learning on the same data
+  prints 1.8); 14.7's two Check Your Learning units 12.523 → 12.52, 12.097 →
+  12.10, "7" → 7.00.
+- **The data's figures**: nicotine (K_b1 = 7 × 10⁻⁷, one figure) 1.9 × 10⁻⁴ →
+  2 × 10⁻⁴ twice and 5.3 × 10⁻¹¹ → 5 × 10⁻¹¹, and its 0.049, a misround, →
+  0.050; hydrogen sulfide ("approximately 0.1 *M*") 0.000094 → 9 × 10⁻⁵ and
+  1 × 10⁻¹⁹ → 1.0 × 10⁻¹⁹.
+- **A difference's last place**, which `run.md` already applied to the figure
+  screen and the playbook only to temperatures: phthalic acid 7.2 × 10⁻³ →
+  7 × 10⁻³ (0.010 − 0.0028); barbituric acid 5.60 → 5.6 and 11.08 → 11.1
+  (4.0 − 3.9 mmol). The blind solver counted one figure for both without
+  being told.
+- **A tie**: K_b of HSO₃⁻, exactly 6.25 × 10⁻¹³, keyed 6.2 at `last-digit:1`.
+- **This book's Appendix H**: K_a of HTe⁻ 1.5 → 1.6 × 10⁻¹¹ (the source's own
+  appendix prints 1.6).
+- **Arithmetic**: 14.7's 1.5111 → 1.512; 8.29 → 8.28 (K_b rounded first);
+  14.6 printed 90(c) 5.220 → 5.219 (below).
+- **Worked examples and a table**: 14.3 Example 5's K_a 4.6 → 4.4 × 10⁻⁴ (its
+  own printed line returns 4.5); 14.4 Example 1's pH 2.64 → 2.63 and Example
+  4's 2.92 → 2.93; three cells of 14.7's table (6.13 → 6.12, 6.44 → 6.43, and
+  2.20 → 2.19, which the 14.7 checker found: the values agent had rounded
+  2.194977 to 2.1950 before it rounded to 2.19 or 2.20).
+
+Two routes one unit apart — the small-x approximation and the exact root —
+take the source's route as key and `last-digit:1` (14.7: 2.50 beside 2.51,
+2.37 beside 2.38). Where they are eight units apart (14.3 Example 7's Check
+Your Learning, 7.56 against 7.48 × 10⁻⁴ *M*, 2.33% against 2.30%) the key is
+the approximation's, the source's print, at `last-digit:0`: provisional, and
+first on the list for Derek.
+
+### What the gates and the grader had to be taught
+
+The automatic probe printed 0 findings; the hand probe (every keyed unit as
+the page carries it, right key and wrong key) found fourteen readings to
+teach, each with a test in `verify-source-keys.chapter-14c.test.mjs`: the
+period in the title; a titration answer's four pH values not held to their
+volumes (the 0.00 mL item keyed with the 40.0 mL value passed); "7.56 × 10⁻⁴
+*M*, 2.33%" not held to its own number; "37 g (0.27 mol)" confirming 0.27
+under "Enter the mass"; species values with no "=" and after "at equilibrium
+are:"; an ordering stem that re-lists its members; "<<"; a molarity's *M* read
+into a formula; a choice before a semicolon; a direction stated in a sentence;
+role labels after an equation, then read by column for the conjugate-pair
+choices; a lone echoed letter under a lead-in that names no extreme
+(`names-parts`, as 13.3 has it, where the gate had read printed 48 as its
+unkeyed twin); twin stems; `listMembers` on a list that runs past its "?";
+and a datum the stem gives and does not ask, which is not owed an item. A
+deviation entry took an optional `key` so that one entry no longer excuses
+every quantity of its unit. The shapes tool no longer reads "pH = 2.41" as
+words, "approximately 0.1 *M*" as a graph reading, or a list question as an
+explanation. The ordering grader reads "<<", "≪", ">>", and "≫" (21 ordering
+items, each writing 0 of 21 before and 21 of 21 after).
+
+The twenty deviation lines could not be filed before the wave: four tests
+refuse an entry whose page, Source note, or erratum does not exist. They were
+kept in a scratch register the pages were read through, and pasted in after
+the errata were logged.
+
+### What each reading found
+
+- **Checkers** (one per page, every key reworked blind): no wrong key on any
+  page. 14.3: 9 defects (a stem printing the equation the item above asks
+  for; self-check reveals handing over later orderings; percent closings; a
+  heading level). 14.4: 3 (salt items that need a K_a with no appendix link; a
+  hint printing half its key). 14.5: 3. 14.6: 2 (a bullet for the hydrate
+  dot; a rubric that checked a label). 14.7: 1, the table cell above. The 14.4
+  checker dissents on 2.63: the exact root, 2.6352, rounds to the source's
+  2.64; the ruling stands on the example's own approximation and the note
+  names both of the source's roundings.
+- **The parent's tiles**: 14.5's five phthalic-acid stems had their two
+  ionization equations clipped at the card's edge at desktop width. Split
+  after the arrow, as 14.1 does; re-read on the tile.
+- **Claim pass**: 9 findings. Corrected on the page with a Source note: 14.6's
+  "the buffer pair's pKa, in this case, 7.35", and the blood box's
+  6.4 + log(0.024/0.0012) = 7.7 against its own "about 7.4" (6.1 gives 7.4;
+  Occhipinti and Boron, *Int. J. Mol. Sci.* 20, 2019, opened by the parent).
+  Kept as printed with a Source note: caffeine's K_b of 2.5 × 10⁻⁴ (PubChem's
+  record lists a pKa of 0.7 for the cation — and a "10.4 at 40 °C" that is
+  the source's value, for which the second reader found no primary support);
+  salicylic acid's ordering (the CRC value PubChem quotes makes the acid
+  mostly ionized at 0.001 *M*); the binary-acids figure's K_a of HF and H₂S
+  against Appendix H; 14.4's three aqua-ion pK_a values against the USGS
+  PHREEQC database. Reviewed and kept: "11%", "7–8 mL", "Methyl orange is a
+  good example". It missed "Br is to the left and below S" in a 14.3 model
+  answer, which the author had caught.
+- **Consistency reading**: 17 findings. Ruled by the playbook as it stands: a
+  generic species as 14.6 writes it; carried digits in 14.5's and 14.6's
+  examples; "$x$ ≪ 0.25" as a symbol and a prose relation; an ICE table's
+  empty water column kept; one placement for an appendix parenthesis; the
+  conjugate-pair choices held in a `followup` of their equation item.
+- **Fix check**: 8 changes and 7 judgment calls, all footers, notes, one hint,
+  and two rubrics. It caught the parent: the salicylic acid note said "2.97
+  from the CRC Handbook", copied from the claim pass's summary; in the saved
+  record 2.97 is Serjeant and Dempsey's and the CRC line is “pKa1 = 2.98 at
+  20 °C (carboxylic acid)”.
+- **Blind solve** (a fresh Fable agent, 131 items): 124 agree, 0 disagree, 7
+  flagged and adjudicated — the two routes (four items), the tie, a hyphen
+  the grader folds, and 14.6's 5.219. The solver named what the parent had
+  not seen: the source's 5.220 is what the unmixed 0.200 *M* and 0.600 *M*
+  give when they are taken as the buffer's own. It is not a misround, so the
+  item went from `last-digit:1` to `last-digit:0` after the solve (stem and
+  key unchanged; both records re-filed under the new hash) and the erratum
+  says what the source did.
+
+### Rulings reversed in the run
+
+- 14.5's Check Your Learning asked for [H₂S], which its stem gives as
+  "approximately 0.1 *M*" and does not ask. The consistency reader said so;
+  the parent first ruled "stands", then saw it in the replay list and cut the
+  item. The coverage gate no longer owes a given datum an item.
+- 14.5's carbonic-acid exercise was ruled a self-check; its author wrote five
+  yes/no items; the gate was taught the stem and the graded form kept.
+- 14.7's single plural figures note became two: the 15.0 mL key differs from
+  the source in value, not only in places.
+
+### Lints and tests written during the run
+
+On, each measured on the whole book and its hits fixed: a bullet inside a
+formula (0 hits); `$x \ll c$` all in math (2, both 14.3); a hint's plain
+molar unit (0); a generic species upright in body math (0); a heading's depth
+against the CNXML (0 across 219 headings); a hint that prints a word of a
+multi-word key (2.7, two hints shared by eight items); the percent closing's
+house words (10.6, one stem); "the answer graded" opening a note for a key
+that is the source's (4.2, one note, now the widened-key sentence). A test
+holds every "answer graded" note to a `DISCLOSED_DEVIATIONS` entry. A rubric
+clause may carry a Unicode power of ten: the page-wide superscript lints
+refused what the playbook already said a clause may hold. A browser test
+opens every self-check on a Chemistry page and measures its formulas at 1280,
+1100, and 390 px: five overflowed at phone width (14.1 three, 14.6 two),
+because only stem formulas were made to scroll; `scrollable-regions.js` now
+includes the model answer.
+
+### What the process got wrong
+
+- **The parent ruled 14.6's 5.220 a misround from a values report that had
+  run "every route" but not the source's.** A key one unit from the print on
+  stem-only data is re-run from the source's own reading before it is called
+  a slip of rounding; here the solver did it.
+- **The parent wrote an attribution it had not read.** `run.md` now says an
+  attribution is copied from the saved file.
+- **A shared lint file was edited while authors were verifying**, and one
+  author's `verify-section` crashed on the half-edited file. `run.md` says an
+  edit to a shared file leaves it loadable.
+- **`run.md` said to file a deviation line before a ruling is sent; the tests
+  refuse that.** Reworded: drafted in a scratch register, filed at close-out.
+- **The forms files carried rubric clauses that were not runs of their model
+  answers, and printed-exercise numbers without the offset.** Three authors
+  rewrote the clauses; no gate reads a forms file's rubric.
+- **Four fill-ins in a row** follow every several-quantities Check Your
+  Learning (14.5, 14.7 twice, 14.4's four choices), over the author brief's
+  two or three, with no source sentence to split them. Left; for Derek.
+- **A usage limit stopped the gate agent and the second reader mid-task**;
+  both resumed by `SendMessage` after the reset and lost nothing (the second
+  reader had written nothing and was resumed, not replaced).
+
+### The `\dfrac` watch list
+
+14.4, lines 159 and 163 (inline `\frac` in the third and fourth parts of the
+salts example's solution, the source's form); 14.5, the HTe⁻ (c) model
+answer's inline fractions (a display there makes the gate read the answer as
+verbatim and its entry stale). None reported on 14.3, 14.6, or 14.7.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,441 → 34,466 (budget 34,567):
+
+- "Figure counts of a key": "a difference of two temperatures has the figures
+  its last place gives (110 °C − 100 °C is 10 °C, two figures)" → "a
+  difference has the figures its last place gives (110 °C − 100 °C is 10 °C,
+  two figures; 0.010 *M* − 0.0028 *M* is 0.007 *M*, one)".
+- "Where two routes of this book end one unit apart": after "(12.3: 6.1
+  beside 6.2 × 10⁻²)" added ", and so are the small-$x$ approximation and the
+  exact root (14.7: 2.50 beside 2.51)."
+- The table-as-image row: "transcribed from the image" → "transcribed from
+  the image with every column it prints".
+
+`docs/briefs/chemistry/run.md`, 7,214 → 7,243 (budget 7,400):
+
+- "A ruling that corrects a model answer files its `DISCLOSED_DEVIATIONS`
+  line BEFORE the ruling is sent, and says the gate script will read
+  "diverges" until the real gate is run … the parent runs it on the first
+  page that lands with an entry." → "A ruling that corrects a key or a model
+  answer has its `DISCLOSED_DEVIATIONS` line drafted before it is sent, in a
+  scratch register (the tests refuse an entry whose page, note, or erratum is
+  missing), and says the real gate reads "diverges" until close-out … Pages
+  are read through the gate agent's reader script; the lines go in after the
+  errata."
+- The values agent: added "every cell of a computed table worked unrounded".
+- "The parent opens every quotation": added "and an attribution is copied
+  from the saved file".
+- "A new answer form is built before the wave": added "and an edit to a
+  shared file leaves it loadable while authors are live."
+
+### What the run cost
+
+Twenty-four agents: values, run-facts Clerk, gate (resumed seven times), five
+authors (each resumed four to six times), five checkers, claim pass,
+consistency, second reader, fix check, blind solver, lint agent (resumed
+once), and three Clerks (links and landing, errata, decisions). About 5.7
+million subagent tokens by the harness's count: authors 1.73 million,
+checkers 1.08, the gate agent 0.63, readings and fix check 0.92, values and
+facts 0.46, errata 0.35, lints 0.23, solver 0.17, the rest 0.13. One
+five-hour usage limit was hit near the end of the rulings round.
+
+### Close-out
+
+Errata 3689–3742 (3710 unused: 53 entries, 22 of them reserved in the run,
+the rest numbered by the drafter in page order, 368 quoted fragments matched
+by script against the CNXML, the pages, and the saved sources), with a
+"Reviewed and not errata" section of six. Twenty `DISCLOSED_DEVIATIONS`
+lines; sixteen decisions entries; no new register row (the two keys that
+fetch a molar mass agree with the source's print). Nine sound coincidences
+recorded in `verify:replay` (a weak acid's equilibrium concentration that is
+the stem's own; a concentration equal to a second ionization constant the
+stem prints). Five earlier references to these sections linked (2.7, 4.2,
+4.5, 14.1, 14.2), the landing's "being written" paragraph removed, the cover
+updated. Pins: 853 mapped sections, Chemistry 75; `--min-confirmed` 8,517 →
+8,658; `--min-covered` 5,463 → 5,559; `--min-replayed` 9,997 → 10,075;
+`--min-exercises` 19,518 → 19,686. `npm test` green (after two failures
+fixed: ≪ and ≫, which Inter 4.1 lacks, recorded as fall-through characters;
+one chapter-14c test made independent of the live deviations register);
+`verify:replay`, `source:verify`, the build, `check:build`, and the browser
+suite (204 passed, 2 skipped) green; `check:external-links` reports no dead
+link on a chapter 14 page. `verify:typed` on chapter 14: 232 items typed, 0
+not graded correct; of the variant writings, six refused, all 14.3's
+orderings typed as a comma list, each answered "Put < between the symbols to
+show the order." `corpus:budget` inside every budget (Chemistry parent 15
+words left).
+
+### For Derek
+
+1. **The approximation against the exact root, more than one unit apart**
+   (14.3 Example 7's Check Your Learning). Keyed 7.56 × 10⁻⁴ *M* and 2.33%,
+   the source's and the section's route; a learner who solves the quadratic
+   (7.48 × 10⁻⁴ *M*, 2.30%) is marked wrong, and the hint says to assume the
+   change is small. **Recommendation:** a closing sentence that names the
+   route ("…assuming the change is small compared with 0.0325 *M*."), which
+   makes the keyed answer the asked one; it needs your word because it adds a
+   method to a source stem. To take the other side: key the exact root with
+   a Source note.
+2. **The difference rule now reaches concentrations and amounts**, and moved
+   three keys to one figure (7 × 10⁻³, 5.6, 11.1). `run.md` already ruled the
+   figure screen this way; the playbook sentence is new. A side effect: at
+   one figure, phthalic acid's failed approximation (6.7 × 10⁻³) rounds to
+   the key. **Recommendation:** keep; the alternative keeps two figures the
+   subtraction does not give.
+3. **14.4 Example 1's pH is 2.63 for the source's 2.64**, and the exact root
+   also rounds to 2.64 (the checker's dissent). **Recommendation:** keep
+   2.63 — the example works the approximation and the rule is "never reuse a
+   rounded value" — or rule that a result within one unit of the exact root
+   stands as printed, which would restore 2.64 here and nowhere else in the
+   book so far.
+4. **The blood box is corrected to 6.1 and 7.4**, with a citation, where the
+   source prints 6.4 and 7.7. **Recommendation:** keep; the box now agrees
+   with its own first sentence. To take it back: the source's numbers with
+   the same note.
+5. **Caffeine and the three aqua-ion pK_a values are kept as printed with
+   Source notes** that quote PubChem and the USGS database.
+   **Recommendation:** keep; no stem datum was changed.
+6. **Four fill-ins in a row after a several-quantities Check Your Learning.**
+   **Recommendation:** say in `author.md` that the items of one source unit
+   are not a run, rather than splitting them with invented prose.
+7. **A worked example that uses a constant it does not print now carries a
+   linked appendix sentence** (14.6, with a footer clause); the playbook
+   gives that form only for an item. **Recommendation:** accept, and add the
+   clause when the playbook is next opened.
+8. **`key` on a deviation entry is optional**; five older entries cover
+   units with several quantities. **Recommendation:** make it required in a
+   small pass.
+9. **Still open from the earlier lists**: items 1 and 4 of the gate pass's
+   list, and the chapter 14 list's carry-overs. None gates the next run.
+
+### Next
+
+Chapter 15, Equilibria of Other Reaction Classes. It closes Knowledge Check
+block 5 (chapters 12–15), so the block's check follows it. The run facts
+should name, for the authors: the scratch deviations register and its reader
+script; that a forms file's rubric clauses are runs of the model answer; and
+that an appendix parenthesis goes on every item that needs a constant, the
+amphiprotic comparisons included.

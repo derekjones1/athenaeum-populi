@@ -1774,8 +1774,12 @@ export function lintHugo(src, filename = '', options = {}) {
   // …and so is the key of a mass-action text-in, which is the expression in
   // the book's print by rule (check-mass.mjs `massActionKeyProblem`): 13.2's
   // `KP = Kc(RT)⁻¹` has no typesetter either, and its own lint refuses `^`.
+  // …and so is a self-check's rubric clause (a line after `===CHECKS===`):
+  // a checkbox label set as plain text, which refuses `$…$` (below), so
+  // "1.8 × 10⁻⁵" or "10²³" in Unicode is the only way a clause can carry a
+  // power of ten (December 1, 2026: Chemistry 14.5's numeric checkpoints).
   const withoutMediaText = (text) => {
-    let plain = text;
+    let plain = text.replace(/(^[ \t]*===CHECKS===[ \t]*\n)([\s\S]*?)(?=^[ \t]*\{\{<\s*\/selfcheck\s*>\}\})/gm, (whole, line, clauses) => line + blank(clauses));
     const exempt = [
       ...[...shortcodes(plain, 'mediafigure')].map((sc) => ({ sc, keys: ['alt', 'longdesc'] })),
       ...[...shortcodes(plain, 'textin')].filter((sc) => /\banswerForm\s*=\s*"mass-action"/.test(sc.open)).map((sc) => ({ sc, keys: ['answer'] })),
@@ -1809,7 +1813,7 @@ export function lintHugo(src, filename = '', options = {}) {
   {
     const plain = withoutMediaText(withoutFigureSpecs(mediaSrc, blank));
     for (const m of plain.matchAll(/[0-9][⁰¹²³⁴-⁹]+/g)) {
-      err(m.index, `unicode superscript exponent ${JSON.stringify(m[0])} — a numeric exponent is math: write it inside $…$ as 10^{84} or 4^2 (figure specs and mediafigure alt/longdesc are exempt)`);
+      err(m.index, `unicode superscript exponent ${JSON.stringify(m[0])} — a numeric exponent is math: write it inside $…$ as 10^{84} or 4^2 (figure specs, mediafigure alt/longdesc, and a self-check's rubric clauses are exempt)`);
     }
   }
   // One codepoint per glyph: the micrometre prefix is the MICRO SIGN (U+00B5),

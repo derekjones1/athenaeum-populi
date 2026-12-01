@@ -99,3 +99,14 @@ test('every lint that is on runs on a Chemistry page and nowhere else', () => {
   assert.equal(lintLeaks('The shell with $n = 3$.\n', CHEM).errors.filter((e) => /symbol and its number in one math span/.test(e)).length, 1, 'the notation lint is on');
   assert.deepEqual(lintLeaks('The shell with $n = 3$.\n', 'content/math/precalculus/01-x/01-x.md').errors.filter((e) => /symbol and its number/.test(e)), [], 'and only on Chemistry');
 });
+
+test('symbol-given-number-in-math reads ≪ and ≫ (\\ll, \\gg) against a number (14.3, December 1, 2026)', () => {
+  assert.equal(symbolGivenNumber('x \\ll 0.25').fix, '$x$ ≪ 0.25');
+  assert.equal(symbolGivenNumber('x ≪ 0.5').fix, '$x$ ≪ 0.5');
+  assert.equal(symbolGivenNumber('x \\gg 0.010').fix, '$x$ ≫ 0.010');
+  assert.equal(symbolGivenNumber('K_\\text{b} \\gg K_\\text{a}'), null, 'a symbol on each side stays all math');
+  assert.equal(symbolGivenNumber('8.6 \\times 10^{-6} \\ll 0.15'), null, 'a number on each side is no symbol given a number');
+  assert.equal(symbolGivenNumber('\\text{if } x \\ll 0.15\\ M\\text{, then } (0.15 - x) \\approx 0.15'), null);
+  assert.equal(symbolGivenNumberInMath('Since $x \\ll 0.25$, the change is neglected.\n').length, 1);
+  assert.deepEqual(symbolGivenNumberInMath('Since $x$ ≪ 0.25, the change is neglected.\n'), []);
+});

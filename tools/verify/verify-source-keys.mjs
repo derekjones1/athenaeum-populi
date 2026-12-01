@@ -140,7 +140,9 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * option's wording differs from the source list; `kind: 'assignment'` — a
  * sortbins bins an item against the source table (exercise = the table id).
  * An optional `itemType` ('multiplechoice', 'fillin', …) limits a `key`
- * entry to that item of its unit, where the unit carries several.
+ * entry to that item of its unit, where the unit carries several; an
+ * optional `key` (the item's answer exactly as the page keys it) limits it
+ * to the one item keyed with it, where the unit carries several quantities.
  */
 export const DISCLOSED_DEVIATIONS = Object.freeze([
   {
@@ -1972,6 +1974,159 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3676,
     reason: 'the source answer prints pH = 14.4 for 2.5 M KOH; the concentration has two figures, so the pOH, −0.40, and the pH have two decimal places, 14.00 + 0.40 = 14.40, which the fill-in keys with the standing figures note',
   },
+  // Chemistry 2e 14.3–14.7 (December 1, 2026).
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm82380304(f)',
+    kind: 'key',
+    erratum: 3689,
+    reason: 'the source answer prints K_b = 6.3 × 10−13 for HSO3− as a base; 1.0 × 10−14 ÷ 1.6 × 10−2 is exactly 6.25 × 10−13, a tie, which Section 1.5\'s round-half-to-even writes 6.2 × 10−13; the fill-in keys 6.2 × 10−13 at sig-figs:2 last-digit:1 (the half-up 6.3 graded right too) with the Source note in 1.6\'s wording',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm75310368',
+    kind: 'key',
+    key: '0.050',
+    erratum: 3691,
+    reason: 'the source answer prints [C10H14N2] = 0.049 M for 0.050 M nicotine; 0.050 − 0.0002 is 0.0498, which is 0.050 at the stem\'s thousandths place (0.049 truncates), keyed 0.050 with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm75310368',
+    kind: 'key',
+    key: '2\\times10^{-4}',
+    erratum: 3691,
+    reason: 'the source answer prints [C10H14N2H+] = [OH−] = 1.9 × 10−4 M; Kb1 = 7 × 10−7 has one figure, so x has one: 2 × 10−4, keyed at sig-figs:1 with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm75310368',
+    kind: 'key',
+    key: '5\\times10^{-11}',
+    erratum: 3691,
+    reason: 'the source answer prints [H3O+] = 5.3 × 10−11 M; from Kw over the one-figure [OH−] it has one figure, 5 × 10−11, keyed at sig-figs:1 with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm93044768',
+    kind: 'key',
+    erratum: 3692,
+    reason: 'the source answer prints Kb = 1.77 × 10−5 from pH 11.612 of 0.950 M NH3; the pOH worked through 14.00 has at most two decimal places, so [OH−] and Kb have two figures, 1.8 × 10−5 — the value the module\'s own Check Your Learning on the same data prints — keyed with the standing figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idp3008704(a)',
+    kind: 'key',
+    key: '0.0092',
+    erratum: 3703,
+    reason: 'the source answer labels the hypochlorous acid concentration "[HClO−] = 0.0092 M", a typo for [HClO]; the fill-in asks [HClO] and keys 0.0092, the source\'s value under its correct label',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md',
+    exercise: 'fs-idp1592608#check',
+    kind: 'key',
+    key: '9\\times10^{-5}',
+    erratum: 3693,
+    reason: 'the source answer prints [H3O+] = [HS−] = 0.000094 M; the only concentration datum, "approximately 0.1 M", has one figure, so x has one: 9 × 10−5, keyed at sig-figs:1 with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md',
+    exercise: 'fs-idp1592608#check',
+    kind: 'key',
+    key: '1.0\\times10^{-19}',
+    erratum: 3693,
+    reason: 'the source answer prints [S2−] = 1 × 10−19 M; [S2−] equals Ka2 exactly (the ratio [HS−]/[H3O+] is 1), and the stem prints Ka2 = 1.0 × 10−19, so the key keeps its two figures, 1.0 × 10−19, with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md',
+    exercise: 'fs-idm125378656',
+    kind: 'key',
+    key: '7\\times10^{-3}',
+    erratum: 3694,
+    reason: 'the source answer prints [C6H4(CO2H)2] = 7.2 × 10−3 M; 0.010 − 0.0028 keeps the thousandths place of 0.010 (a difference is ruled by its last place), 0.007, keyed 7 × 10−3 at sig-figs:1 with the figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md',
+    exercise: 'fs-idp153083664(a)',
+    kind: 'key',
+    erratum: 3695,
+    reason: 'the source answer prints Ka2 = 1.5 × 10−11 for HTe−; this book\'s Appendix H (and the source\'s own) prints 1.6 × 10−11, which the fill-in keys, linked to Appendix H, with the item Source note "the answer graded for this exercise is this book’s Appendix H value; the source’s answer prints another."',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md',
+    exercise: 'fs-idp153083664(c)',
+    kind: 'solution',
+    erratum: 3695,
+    reason: 'the source solution prints [Te2−] = x = 1.5 × 10−11 M from its Ka2 of 1.5 × 10−11; with this book\'s Appendix H value the model answer prints 1.6 × 10−11 (the percent, 1.1 × 10−7%, stands)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/06-buffers.md',
+    exercise: 'fs-idm148474576(c)',
+    kind: 'key',
+    erratum: 3696,
+    reason: 'the source answer prints pH = 5.220 after 3.00 mL of 0.034 M HCl is added to 0.200 L of the buffer; 5.220 is what the unmixed concentrations, 0.200 M and 0.600 M, give when they are taken as the buffer\'s own, but a buffer prepared from equal volumes holds 0.100 M acetic acid and 0.300 M acetate, 0.0200 and 0.0600 mol in 0.200 L, and those give 5.2189, keyed 5.219 at decimal-places:3 last-digit:0 (every number is in the stem; the blind solver named the source\'s reading)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idm49336656#check',
+    kind: 'key',
+    key: '1.512',
+    erratum: 3697,
+    reason: 'the source answer prints 1.5111 at 15.0 mL; 2.00 mmol in 65.0 mL is 0.03077 M, pH 1.5119, three places from three-figure data: 1.512, with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idm49336656#check',
+    kind: 'key',
+    key: '7.00',
+    erratum: 3697,
+    reason: 'the source answer prints "7" at 25.0 mL, the equivalence point; the example above prints pH = 7.00 (pKw = 14.00), keyed 7.00 at decimal-places:2 last-digit:1 with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idm49336656#check',
+    kind: 'key',
+    key: '12.52',
+    erratum: 3697,
+    reason: 'the source answer prints 12.523 at 40.0 mL; a pH worked through 14.00 has at most two decimal places, 12.52, with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idm99459616#check',
+    kind: 'key',
+    key: '8.28',
+    erratum: 3698,
+    reason: 'the source answer prints 8.29 at the equivalence point (labelled 25.00 mL); it is worked from Kb rounded to 5.6 × 10−11, and Kb carried unrounded gives 8.284, keyed 8.28 with the Source note for a key the source\'s own arithmetic misrounds',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idm99459616#check',
+    kind: 'key',
+    key: '12.10',
+    erratum: 3698,
+    reason: 'the source answer prints 12.097 at 30.0 mL; a pH worked through 14.00 has at most two decimal places, 12.10',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idp255636208(c)',
+    kind: 'key',
+    erratum: 3699,
+    reason: 'the source answer prints pH = 5.60 at 39 mL; 40 mL and 39 mL are known to the mL, so the 0.1 mmol of acid left has one figure and the pH one decimal place, 5.6, with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md',
+    exercise: 'fs-idp255636208(e)',
+    kind: 'key',
+    erratum: 3699,
+    reason: 'the source answer prints pH = 11.08 at 41 mL, from [OH−] rounded to 1.2 × 10−3; the 0.1 mmol of excess base has one figure, so the pH has one decimal place, 11.1, with the plural figures note',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md',
+    exercise: 'fs-idm117245456(e)',
+    kind: 'solution',
+    erratum: 3707,
+    reason: 'the source answer says "Br is to the left and below S"; bromine (group 17, period 4) is to the right of and below sulfur (group 16, period 3), and the model answer says "to the right and below"',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -2238,6 +2393,13 @@ export function pageItems(markdown) {
       // source answers with is confirmed by the page showing that image.
       figures: [...sc.inner.matchAll(/\{\{<\s*mediafigure\b[^>]*?\bsrc="([^"]*)"/g)].map((match) => match[1].split('/').pop()),
     });
+  }
+  // Whether each item stands under `## Practice` (an exercise) or in the
+  // body (a Check Your Learning): `unitFor`'s last tie-break between twins.
+  const practiceAt = markdown.search(/^## Practice\s*$/m);
+  if (practiceAt !== -1) {
+    const practiceLine = lineOf(markdown, practiceAt);
+    for (const item of items) item.practice = item.line > practiceLine;
   }
   return items;
 }
@@ -3248,7 +3410,11 @@ export function answerEquations(answer) {
   let before = '';
   const push = (segment, after) => {
     for (const piece of segment.split(';')) {
-      const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '').trim();
+      // The Brønsted-Lowry roles printed under the species and read after
+      // the equation — "… ⟶ Mg²⁺(aq) + 2Cl⁻(aq) + 2H₂O(l) BB BA CB CA"
+      // (14.3's printed 8) — are no part of it.
+      const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')
+        .replace(/(?:\s+(?:BA|BB|CA|CB)){2,}\s*$/, '').trim();
       const canon = printed ? chemCanon(printed, 'equation') : null;
       if (canon) { entries.push({ label: (after || before).toLowerCase(), canon, printed }); continue; }
       // Two equations to one part separated by a comma (14.1's 13(a): "NH₃ +
@@ -3370,10 +3536,26 @@ function measuredUnits(answer) {
  * of a chain given the chain's one number.
  */
 export function speciesValues(answer) {
+  const direct = speciesRun(answer);
+  if (direct.length) return direct;
+  // A worked answer that ends with the species one after another and no
+  // separator between them — "… Thus, the concentrations of solute species
+  // at equilibrium are: [H 3 O^{+} ] = [ClO^{–} ] = 1.6 × 10^{−5} M
+  // [HClO^{–} ] = 0.0092 M [OH^{−} ] = 6.1 × 10^{−10} M" (14.3's printed 35,
+  // one line each in the source): the run after "are:", read one bracket at
+  // a time.
+  const tail = /\bat equilibrium are:\s*([\s\S]+)$/.exec(String(answer ?? ''));
+  return tail ? speciesRun(tail[1].replace(/(\d|\bM)\s+(?=\[)/g, '$1; ')) : [];
+}
+
+function speciesRun(answer) {
   // Each species once: an answer that gives two sets ("[A] = 0.1 M, …; and
   // [A] = 0.01, …", 13.4's [1]) is no value per species.
+  // A value printed right after its bracket with no "=" — "[C _6 H _4 (CO
+  // _2 H) _2 ] 7.2 × 10^{−3} M , … = [H _3 O^{+} ] 2.8 × 10^{−3} M" (14.5's
+  // printed 49) — is that species' value all the same.
   const entries = String(answer ?? '').split(/[,;]|\s+and\s+/).flatMap((piece) => {
-    const links = piece.split('=');
+    const links = piece.replace(/\]\s+(?=[−–-]?\d)/g, '] = ').split('=');
     if (links.length < 2) return [];
     const numeral = printedNumerals(links.at(-1))[0];
     const labels = links.slice(0, -1).map((link) => /^\s*\[\s*(.+?)\s*\]\s*$/.exec(link)?.[1] ?? /^\s*P\s*_?\s*([A-Z][A-Za-z0-9 _()^{}+−–-]*?)\s*$/.exec(link)?.[1]);
@@ -3422,7 +3604,7 @@ const PROTON_ROLES = [['CB', /\bconjugate base\b/i], ['CA', /\bconjugate acid\b/
  * one role. An option is read as a formula (`chemCanon`).
  */
 export function roleLabelOption(answer, item) {
-  const labelled = [...String(answer ?? '').matchAll(/([^,]+?)\s*\(\s*((?:BA|BB|CA|CB)(?:\s+and\s+(?:BA|BB|CA|CB))*)\s*\)/g)]
+  const labelled = [...String(answer ?? '').matchAll(/([^,;:]+?)\s*\(\s*((?:BA|BB|CA|CB)(?:\s+and\s+(?:BA|BB|CA|CB))*)\s*\)/g)]
     .map((match) => ({ canon: chemCanon(match[1].trim(), 'formula'), roles: match[2].split(/\s+and\s+/) }))
     .filter((entry) => entry.canon);
   if (labelled.length < 2) return null;
@@ -3463,6 +3645,23 @@ function heldNumber(answer, question, key) {
       return under.some((numeral) => sameNumeral(numeral, key)) ? null : { what: `the value in ${quotient[1]}`, numerals: under };
     }
   }
+  // A concentration beside a percent — "7.56 × 10^{−4} M , 2.33%" (14.3's
+  // Example 7 Check Your Learning, one fill-in each): the item whose closing
+  // asks a percent is held to the number printed with "%", and the one whose
+  // closing asks mol/L to the number printed with M.
+  // Only an answer made of such pieces and nothing else: a worked answer
+  // that prints "less than 5%" beside its concentrations is no such pair.
+  const besidePieces = String(answer).trim().replace(/\.$/, '').split(/\s*[,;]\s*/).filter(Boolean)
+    .map((piece) => /^([−–-]?\d[\d.]*(?:\s*×\s*10\s*\^\{[−–-]?\d+\})?)\s*(\*?M\*?|%)$/.exec(piece.trim()));
+  const molarPairs = besidePieces.length >= 2 && besidePieces.every(Boolean) ? besidePieces : [];
+  const percentsBeside = molarPairs.filter((match) => match[2] === '%').map((match) => printedNumerals(match[1])[0]).filter(Boolean);
+  const molars = molarPairs.filter((match) => match[2] !== '%').map((match) => printedNumerals(match[1])[0]).filter(Boolean);
+  // The closing is the page's added "Enter …" sentence: the source's own
+  // question asks both.
+  if (percentsBeside.length && molars.length && /^Enter\b/.test(closing)) {
+    if (/\bpercent\b/i.test(closing)) return percentsBeside.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the percent', numerals: percentsBeside };
+    if (/\bin mol\/L\b/.test(closing)) return molars.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the concentration (the value printed with M)', numerals: molars };
+  }
   if (stated.length) {
     if (/\boxidation (?:states?|numbers?)\b/i.test(closing)) {
       return stated.some((numeral) => sameNumeral(numeral, key)) ? null : { what: 'the oxidation number the answer states', numerals: stated };
@@ -3500,7 +3699,8 @@ function heldNumber(answer, question, key) {
     const held = logarithms.filter((entry) => entry.label === askedLogarithm[0]).map((entry) => entry.numeral);
     if (held.length) return held.some((numeral) => sameNumeral(numeral, key)) ? null : { what: `the ${askedLogarithm[0]}`, numerals: held };
   }
-  for (const entries of [perFormula, fractions, speciesValues(answer)]) {
+  const perSpecies = speciesValues(answer);
+  for (const entries of [perFormula, fractions, perSpecies]) {
     if (entries.length < 2) continue;
     const words = new Set(String(closing).split(/\s+/).map((word) => formulaChars(word.replace(/[.,;:?]+$/, ''))));
     for (const formula of ionsNamedInWords(closing)) words.add(formula);
@@ -3514,6 +3714,16 @@ function heldNumber(answer, question, key) {
     }
     if (asked.length === 1) {
       return sameNumeral(asked[0].numeral, key) ? null : { what: `the value for ${asked[0].formula}`, numerals: [asked[0].numeral] };
+    }
+    // A value per species whose closing asks the concentration of a species
+    // the answer prints NO value for — 14.3's printed 35(a) prints
+    // "[HClO⁻] = 0.0092 M", a typo, and "Enter the equilibrium concentration
+    // of HClO in mol/L." is held by nothing else: refused, and a corrected
+    // label is a filed `key` deviation (erratum 3703), not a pass on any
+    // number the answer happens to print.
+    const named = /\bconcentration of (\S+?) in\b/.exec(closing);
+    if (entries === perSpecies && !asked.length && named && chemCanon(named[1].replace(/[.,;:]+$/, ''), 'formula')) {
+      return { what: `the concentration of ${named[1]}, a species the answer prints no value for (it labels ${entries.map((entry) => entry.formula).join(', ')})`, numerals: [] };
     }
   }
   // A mole fraction and a molality with no labels — "7.14 × 10^{−3} ; 0.399
@@ -3618,7 +3828,12 @@ function heldNumber(answer, question, key) {
   }
   const KINDS = { mol: 'moles', g: 'mass', kg: 'mass', mg: 'mass' };
   const amounts = [];
-  for (const piece of String(answer).split(/[,;]/)) {
+  // …also an answer that is one amount and the same amount in parentheses in
+  // the other kind, "37 g (0.27 mol)" (14.6's printed 62), and nothing else:
+  // "Enter the mass in grams." is held to the 37. (Only so: a worked
+  // Solution's "(…)" is no second amount.)
+  const pair = /^\s*([^()]*\d[^()]*?\s(?:mol|g))\s*\(\s*([^()]*\d[^()]*?\s(?:mol|g))\s*\)\s*\.?\s*$/.exec(String(answer));
+  for (const piece of pair ? [pair[1], pair[2]] : String(answer).split(/[,;]/)) {
     const [numeral] = printedNumerals(piece);
     if (!numeral) continue;
     const rest = /^\s*(mol|kg|mg|g)\b\s*(.*)$/.exec(piece.slice(piece.indexOf(numeral.printed) + numeral.printed.length));
@@ -4671,6 +4886,15 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         const read = listed.length >= 2 ? chemCanon(listed.join(' < '), 'ordering') : null;
         if (read && asked.length === listed.length && [...asked].sort().join() === read.split(' < ').sort().join()) pieces.push(read);
       }
+      // An ordering that marks one step "much less" ("HTe⁻ < HS⁻ << PH₂⁻ <
+      // NH₂⁻", 14.3's printed 18(e)): still that order, the page's key
+      // written with < throughout (the field reads one sign).
+      if (item.form === 'ordering' && /<<|≪|>>|≫/.test(unit.answer)) {
+        for (const piece of unit.answer.split(';')) {
+          const read = chemCanon(piece.replace(/<<|≪/g, '<').replace(/>>|≫/g, '>'), 'ordering');
+          if (read) pieces.push(read);
+        }
+      }
       if (!key || !pieces.includes(key)) return differs;
       // The canonical reading drops state symbols, and the grader compares
       // every one a learner types: a key whose state is not the one the
@@ -4806,7 +5030,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // with Br⁺): yes when the answer lists the member, no when it does not.
   const member = item.type === 'multiplechoice' ? memberAsked(unit, item.question, item) : null;
   if (member) {
-    const listed = unit.answer.split(/,|\s(?:and|or)\s/).map((piece) => tightMember(piece)).filter(Boolean);
+    // A bracketed concentration ends at its bracket: "[H _3 O^{+} ] and [
+    // HCO 3^{−} ] are practically equal" (14.5's printed 72) lists [HCO₃⁻].
+    const listed = unit.answer.split(/,|\s(?:and|or)\s/).map((piece) => tightMember(piece.replace(/^(\s*\[[^\]]*\]).*$/s, '$1'))).filter(Boolean);
     const wanted = listed.includes(tightMember(member)) ? 'yes' : 'no';
     if (foldedPlain(item.answer) === wanted) return { status: 'confirmed', exercise };
     return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}, which ${wanted === 'yes' ? 'lists' : 'does not list'} ${JSON.stringify(member)}; page keys ${JSON.stringify(item.answer)}` };
@@ -4889,6 +5115,19 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
     const species = speciesClause(unit.answer, askedClosing(item.question));
     if (species) said = species;
+    // The direction of one part answered in a sentence of concentration
+    // changes — "… The equilibrium will shift to the right, increasing …";
+    // "Adding NaCl has no effect on the concentrations of the ions." (14.3's
+    // printed 25, the `direction` row under "In which direction will the
+    // system proceed to reach equilibrium?"): the one direction the answer
+    // shifts to, or "no shift" for an answer that shifts nowhere and says
+    // "no effect".
+    if (!stressed && !species && /\bin which direction\b/i.test(item.question)
+      && item.options.some((option) => /^(?:left|right)$/.test(foldedPlain(option)))) {
+      const shifts = [...new Set([...unit.answer.matchAll(/\bshift(?:s|ed)?\b[^.;]*?\bto(?:ward)?\s+the\s+(left|right)\b/gi)].map((match) => match[1].toLowerCase()))];
+      if (shifts.length === 1) said = shifts[0];
+      else if (!shifts.length && /\bno effect\b/i.test(unit.answer) && item.options.some((option) => foldedPlain(option) === 'no shift')) said = 'no shift';
+    }
     // Options that are chains of rate expressions (12.1: "rate = +½ Δ[ClF₃]/Δt
     // = −Δ[Cl₂]/Δt = −⅓ Δ[F₂]/Δt", each a whole chain set in math): the key
     // is the option that IS the source's chain, term for term in its order —
@@ -5140,9 +5379,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // reason — "ICl. ICl and Br₂ have similar masses …" (10.1's Check Your
     // Learning; the row "a choice from the stem's set with a reason"): the
     // reason names the other options too, so the choice is the one the
-    // opening sentence names, and nothing else.
+    // opening sentence names, and nothing else. The choice may close with a
+    // semicolon instead ("H _2 O; NH _3 is a base and water is neutral, …",
+    // 14.3's printed 16(b)): the clause before it is the opening.
     if (named.length > 1 && said === unit.answer) {
-      const opening = unit.answer.split(/(?<=[.!?])\s+(?=[A-Z0-9−–-])/)[0].replace(/[.!?]\s*$/, '').trim();
+      const opening = unit.answer.split(/(?<=[.!?])\s+(?=[A-Z0-9−–-])|\s*;\s+/)[0].replace(/[.!?]\s*$/, '').trim();
       const openingFormula = chemCanon(opening, 'formula');
       const hit = formulas.every(Boolean) && openingFormula
         ? item.options.filter((option, at) => formulas[at] === openingFormula)
@@ -5285,6 +5526,13 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const asked = askedQuantity(rows, askedClosing(item.question));
       if (!asked) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a table of ${rows.length} rows (${JSON.stringify(unit.answer.slice(0, 100))}); the item's closing sentence must name the row it keys by its first column's value` };
       if (!sameNumeral(asked.numeral, key)) return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the row ${JSON.stringify(asked.printed)}, whose quantity is ${asked.numeral.printed}` };
+      // A pH per listed point (14.7): its count is its decimal places, as
+      // any logarithm's below — 7.00 under decimal-places:2 is refused where
+      // the source prints 7.
+      const rowPlaces = String(item.form || '').match(/(?:^|\s)decimal-places:(\d)(?:\s|$)/);
+      if (rowPlaces && -asked.numeral.exponent !== Number(rowPlaces[1])) {
+        return { status: 'figures-differ', exercise, detail: `fillin declares decimal-places:${rowPlaces[1]}, but source ${unit.id} prints ${JSON.stringify(asked.printed)}, which shows ${Math.max(0, -asked.numeral.exponent)} decimal place(s)` };
+      }
       const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
       if (figures && !(asked.numeral.sigMin <= Number(figures[1]) && Number(figures[1]) <= asked.numeral.sigMax)) {
         return { status: 'figures-differ', exercise, detail: `fillin declares sig-figs:${figures[1]}, but source ${unit.id} prints ${JSON.stringify(asked.printed)}` };
@@ -5729,9 +5977,13 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   // An entry that names an `itemType` discloses only that item of its unit:
   // 12.6's corrected unit of k is a multiple choice, and the k fill-in under
   // the same part must still be held to the source's 5.0 × 10³.
-  const deviationFor = (page, exercise, kind, itemType = null) => deviations.find(
+  // An entry that names a `key` discloses only the item keyed with it: one
+  // pH of 14.7's four titration points corrected (7 keyed 7.00) must leave
+  // its three siblings held to their own values, a wrong pairing refused.
+  const deviationFor = (page, exercise, kind, itemType = null, itemAnswer = null) => deviations.find(
     (entry) => entry.page === page && entry.exercise === exercise && (!kind || entry.kind === kind)
-      && (!entry.itemType || !itemType || entry.itemType === itemType),
+      && (!entry.itemType || !itemType || entry.itemType === itemType)
+      && (entry.key === undefined || itemAnswer === null || entry.key === itemAnswer),
   );
   return {
     counts, failures, notes, verdicts, used, differences, undisclosed, addedCount, deviationFor,
@@ -5789,8 +6041,8 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       // part (a) of fs-idp79703472#check, is filed on the #check (3297).
       // A `key` deviation wins over the data-differs reading — a
       // misrounded key is a correction, never a register row.
-      const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type)
-        ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type);
+      const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type, item.answer ?? null)
+        ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type, item.answer ?? null);
       const status = keyedVerdict.status === 'data-differs' && unitDeviation('key')?.kind === 'key'
         ? 'key-differs' : keyedVerdict.status;
       shape.push({

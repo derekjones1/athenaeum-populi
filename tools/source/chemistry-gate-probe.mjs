@@ -287,7 +287,7 @@ function chapterThirteenItems(unit, answer, base) {
     ];
   }
   if (shape === 'mass-action') return sourceMassActions(answer).map((entry) => ({ ...base, type: 'textin', form: 'mass-action', answer: previewChem(entry.printed, 'mass-action') }));
-  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\s*\}?\s*=\s*(?:[^=]+?\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(answer);
+  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\d?\s*\}?\s*=\s*(?:[^=]+?\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(answer);
   if (constantValue) return [{ ...base, type: 'fillin', form: '', answer: constantValue[1].replace(/[−–]/g, '-').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}') }];
   const named = /^(yes|no) — the source answers /.exec(answer);
   if (named) return [{ ...base, type: 'multiplechoice', options: ['yes', 'no'], answer: named[1] }];
@@ -455,7 +455,10 @@ function itemFor(unit, answer, base) {
   // A thermochemical answer under a stem that asks a number: the ΔH alone (5.3).
   if (shape === 'number' && thermochemical) return { ...base, type: 'fillin', answer: thermochemical, form: '' };
   if (shape === 'number') {
-    const numeral = /[−–-]?\d[\d,]*(?:\.\d+)?(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?/.exec(answer);
+    // A label's own digit is no key: "K a2 = 1.5 × 10^{−11}" (14.5) keys the
+    // value after "=", and "pH = 2.41" the same.
+    const valued = /^[^=]*?[A-Za-z][^=]*=\s*([−–-]?\d[^=]*)$/.exec(answer);
+    const numeral = /[−–-]?\d[\d,]*(?:\.\d+)?(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?/.exec(valued ? valued[1] : answer);
     if (!numeral) return null;
     const key = numeral[0].replace(/[−–]/g, '-').replace(/,(?=\d{3})/g, '').replace(/\s*[×x]\s*10\s*\^\{(-?\d+)\}/, '\\times10^{$1}');
     return { ...base, type: 'fillin', answer: key, form: '' };

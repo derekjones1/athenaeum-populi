@@ -36,8 +36,11 @@ const SELECTOR = '.content .katex-display, .content table, .content h2:has(> #ke
 // changes. Each question is watched by a ResizeObserver, so a viewport or
 // orientation change, the KaTeX fonts arriving, and a follow-up item that
 // appears later (from `hidden`, size zero) each re-run the check.
+// A self-check's model answer is read the same way (December 1, 2026: on a
+// phone, the reaction equations the reveals of Chemistry 14.1 and 14.6 print
+// ran 70–125 px past the card); it is measured when its reveal is opened.
 const QUESTIONS = '.content :is(.ap-fillin-question, .ap-mc-question, .ap-textin-question, '
-  + '.ap-selfcheck-question, .ap-sortbins-question, .ap-graphplot-question)';
+  + '.ap-selfcheck-question, .ap-sortbins-question, .ap-graphplot-question, .ap-selfcheck-model)';
 const WIDE = 'ap-katex-wide';
 
 function markWideQuestionMath() {

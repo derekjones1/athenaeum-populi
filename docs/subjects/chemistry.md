@@ -764,9 +764,9 @@ finished page; an author still lists only the first two kinds.
   answer graded " against the entries).
 - **Figure counts of a key**: an exact divisor or multiplier keeps every
   figure of the table value (−1387.83 kJ for 3 Mn is 462.610 per mole of
-  Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference of
-  two temperatures has the figures its last place gives (110 °C − 100 °C
-  is 10 °C, two figures), also where the two enter as 1/T₁ − 1/T₂ (12.5:
+  Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference
+  has the figures its last place gives (110 °C − 100 °C is 10 °C, two
+  figures; 0.010 *M* − 0.0028 *M* is 0.007 *M*, one), also where the two enter as 1/T₁ − 1/T₂ (12.5:
   37 °C − 30 °C, one figure), and a result worked through a logarithm keeps
   the fewest figures of its data (12.4: 17 days from 90%). The 14.00 of
   pH + pOH = 14.00 has two decimal places, and a pH or pOH worked from it
@@ -820,7 +820,8 @@ finished page; an author still lists only the first two kinds.
   book's $R$ against the standard molar volume, 22.4 L (9.3: 88.1 against
   88.0 g/mol). The hint names both routes, and the ledger note records both
   values. The trials of a stem's own table one unit apart are two such
-  routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²).
+  routes, the key the source's (12.3: 6.1 beside 6.2 × 10⁻²), and so are
+  the small-$x$ approximation and the exact root (14.7: 2.50 beside 2.51).
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -2955,7 +2956,7 @@ An image outside any captioned figure takes the answer for its shape:
 | a structure or diagram in running text or a worked example | a `mediafigure` where the source places it, **with no caption** (the source prints none), `kind="diagram"`, and an alt read off the artwork |
 | an image in an exercise stem | the `mediafigure` directly above the item, the stem saying "the figure above" or "shown above" so the answer ledger binds the two |
 | a drawing as the keyed answer ("Write the Lewis structure for…") | a `selfcheck` whose model answer is the `mediafigure` followed by one or two sentences saying what the drawing shows |
-| a table printed as an image (the ICE tables of chapters 13–15) | a Markdown table transcribed from the image, the image dropped, and the footer saying so |
+| a table printed as an image (the ICE tables of chapters 13–15) | a Markdown table transcribed from the image with every column it prints, the image dropped, and the footer saying so |
 
 - **An image in an exercise stem**: the alt describes what is drawn and
   never states the answer.

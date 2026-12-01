@@ -325,10 +325,28 @@ export function inChapterReferenceWithoutSection(text) {
   }));
 }
 
+/*
+ * 4. bullet-in-formula — the bullet U+2022 inside a chemical formula: a
+ *    hydrate's dot is the raised dot U+00B7, "NaCH₃CO₂·3H₂O" (the source
+ *    prints "NaCH 3 CO 2 •3H 2 O" in 14.6's printed 62; the formula field
+ *    reads "·", and the bullet renders as a large disc). Read on the whole
+ *    page text, stems and alt text included: a bullet between a formula's
+ *    end (a letter, a digit, a subscript, a bracket) and its next part (a
+ *    count or a capital).
+ */
+const BULLET_IN_FORMULA = /[A-Za-z0-9₀-₉)\]]\s?\u2022\s?\d*\s?[A-Z([]/g;
+export function bulletInFormula(text) {
+  return [...String(text).matchAll(BULLET_IN_FORMULA)].map((match) => ({
+    index: match.index,
+    message: `"${match[0]}": a hydrate's dot is the raised dot · (U+00B7), not the bullet • (U+2022) — "NaCH₃CO₂·3H₂O" (playbook "Formulas and equations": FeCl₃·2H₂O)`,
+  }));
+}
+
 export const CH14B_LINTS = Object.freeze({
   'added-closing-undisclosed': addedClosingUndisclosed,
   'selfcheck-answers-later-item': selfcheckAnswersLaterItem,
   'in-chapter-reference-without-section': inChapterReferenceWithoutSection,
+  'bullet-in-formula': bulletInFormula,
 });
 
 /*
@@ -350,4 +368,9 @@ export const CH14B_LINTS = Object.freeze({
  * this chapter" on chapters 1–8 and 13 and the chapter 2 landing), cleared
  * by naming the sections, then 0. All three on.
  */
-export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section']);
+/*
+ * bullet-in-formula, measured December 1, 2026 on the whole book (and every
+ * page of content/): 0 hits (06-buffers.md's one, NaCH₃CO₂•3H₂O, had already
+ * been rewritten with ·). On.
+ */
+export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula']);

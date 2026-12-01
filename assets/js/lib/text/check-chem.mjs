@@ -1012,7 +1012,9 @@ const orderingMembers = (count) => `Use each of the ${count} members the questio
 
 /** The members of an ordering as typed, in the key's direction: `{ pieces, mixed }`, or null. */
 function orderingPieces(raw) {
-  const text = prepare(raw).trim();
+  // "Much less than" is still less than: "HTe⁻ < HS⁻ << PH₂⁻ < NH₂⁻" (14.3's
+  // printed 43(e) prints one), typed as << or ≪, and >> or ≫ the other way.
+  const text = prepare(String(raw ?? '').replace(/<<|≪/g, '<').replace(/>>|≫/g, '>')).trim();
   if (!text) return null;
   const less = text.includes('<');
   const more = text.includes('>');

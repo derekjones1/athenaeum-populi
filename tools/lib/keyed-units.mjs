@@ -77,7 +77,10 @@ export const plain = (value) => normalizeText(String(value ?? '')
   .replace(/(?<![A-Za-z])([A-Z]) ([a-z]) (?=\(\s*(?:s|l|g|aq)\s*\))/g, '$1$2 ')
   //   a run of symbols before a subscript or a parenthesis is one formula
   //   ("Pb ( N O 3 )", "Ca F 2", "K N O 3" with the N underlined);
-  .replace(/(?<![A-Za-z])[A-Z][a-z]?(?: [A-Z][a-z]?)+(?= \d| \()/g, (run) => run.replace(/ /g, ''))
+  //   — but a molarity's M after its number is no symbol of the formula
+  //   ("0.0784 M C 6 H 5 NH 2", 14.3: the page's "*M* C₆H₅NH₂" keeps it apart);
+  .replace(/(?<![A-Za-z])[A-Z][a-z]?(?: [A-Z][a-z]?)+(?= \d| \()/g, (run, at, whole) => (/^M /.test(run) && /\d\s$/.test(whole.slice(0, at))
+    ? `M ${run.slice(2).replace(/ /g, '')}` : run.replace(/ /g, '')))
   //   and a coefficient is its own number ("2HNO₃" is the source's "2 HNO 3").
   .replace(/(?<![\w.,])(\d+)(?=[A-Z[(])/g, '$1 ')
   //   A subshell is its shell number and its letter (chapter 6): the page's
@@ -169,7 +172,11 @@ function mathAsText(tex) {
     .replace(/\\Delta/g, 'Δ')
     .replace(/\\(?:cdot|times)/g, '×')
     .replace(/\\[A-Za-z]+/g, ' ')
-    .replace(/[{}^_]/g, ' ')} `;
+    // A power of ten stays one, as the source prints it ("5.8 × 10^{−6}",
+    // 14.3's printed 35: a self-check that prints each species' value).
+    .replace(/10\s*\^\s*\{\s*([−–-]?)\s*(\d+)\s*\}/g, (match, sign, digits) => `10\u0000${sign ? '−' : ''}${digits}\u0001`)
+    .replace(/[{}^_]/g, ' ')
+    .replace(/\u0000/g, '^{').replace(/\u0001/g, '}')} `;
 }
 
 /**
@@ -448,6 +455,24 @@ export function answerText(node) {
       const [top, bottom] = (candidate.children || []).filter((child) => typeof child !== 'string');
       return ` (${top ? visit(top) : ''})/(${bottom ? visit(bottom) : ''}) `;
     }
+    // An equation set as a table whose second row labels the species under
+    // them by their Brønsted-Lowry roles (14.3's printed 8: "Mg(OH)₂(s) +
+    // 2HCl(aq) ⟶ Mg²⁺(aq) + 2Cl⁻(aq) + 2H₂O(l)" over "BB BA – – CB CA"): the
+    // equation, then each labelled species by its column, "; roles: Mg ( OH
+    // ) 2 (BB), HCl (BA), …", as `roleLabelOption` reads a labelled answer.
+    if (name === 'mtable') {
+      const rows = (candidate.children || []).filter((child) => typeof child !== 'string' && localName(child) === 'mtr');
+      const cells = (row) => (row.children || []).filter((child) => typeof child !== 'string' && localName(child) === 'mtd')
+        .map((cell) => normalizeWhitespace(visit(cell)));
+      if (rows.length === 2) {
+        const [species, labels] = rows.map(cells);
+        if (labels.some(Boolean) && labels.every((label) => /^(?:|BA|BB|CA|CB)$/.test(label))) {
+          const roles = labels.map((label, at) => (label && species[at]
+            ? `${species[at].replace(/\(\s*(?:s|l|g|a\s*q)\s*\)/g, ' ').replace(/[+⟶→]\s*$/, '').trim().replace(/^\d+\s*(?=[A-Z])/, '')} (${label})` : null)).filter(Boolean);
+          return ` ${species.join(' ')} ; roles: ${roles.join(', ')} `;
+        }
+      }
+    }
     return ` ${inner()} `;
   };
   return normalizeWhitespace(visit(node)).replace(/\s*\^\{/g, '^{');
@@ -567,7 +592,9 @@ export function labelledQuantities(answer) {
   const text = String(answer ?? '').trim().replace(/\s*\.\s*$/, '');
   const table = tableQuantities(text);
   if (table.length) return table;
-  const headed = text.split(';').map((piece) => piece.trim()).filter(Boolean)
+  const rows = colonRows(text);
+  if (rows.length) return rows;
+  const headed =text.split(';').map((piece) => piece.trim()).filter(Boolean)
     .map((piece) => ({ piece, match: /^([^=]*?[A-Za-z][^=]*?)\s*=\s*([^=]+)$/.exec(piece) }));
   if (headed.length >= 2 && headed.every((entry) => entry.match)) {
     const entries = headed.map(({ piece, match }) => {
@@ -633,6 +660,31 @@ function tableQuantities(text) {
   return entries.every((entry) => entry.numeral) && new Set(entries.map((entry) => entry.row)).size === entries.length ? entries : [];
 }
 
+/*
+ * A value per listed point, each after the point and a colon (Chemistry 2e
+ * 14.7's titration Check Your Learning: "0.00: 1.000; 15.0: 1.5111; 25.0: 7;
+ * 40.0: 12.523", or "0.00 mL: 2.37; …; 25.00 mL: 8.29"): one entry per
+ * point, its `numeral` the value, its `row` the point's number, by which a
+ * closing sentence names it ("Enter the pH at 15.0 mL of added base." — 25.0
+ * and the answer's 25.00 are one point). Every piece must be one, two or
+ * more, the points distinct and in one unit (or none).
+ */
+const COLON_ROW = /^([−–-]?\d+(?:\.\d+)?)\s*([A-Za-z]+)?\s*:\s*(\S.*)$/;
+function colonRows(text) {
+  const pieces = text.split(';').map((piece) => piece.trim()).filter(Boolean);
+  if (pieces.length < 2) return [];
+  const entries = [];
+  for (const piece of pieces) {
+    const match = COLON_ROW.exec(piece);
+    if (!match) return [];
+    const numerals = printedNumerals(match[3]);
+    if (numerals.length !== 1) return [];
+    entries.push({ printed: piece, numeral: numerals[0], interval: null, words: [], formula: null, row: Number(match[1].replace(/[−–]/, '-')), rowPrinted: match[1], rowUnit: match[2] ?? null });
+  }
+  const unitsUsed = new Set(entries.map((entry) => entry.rowUnit).filter(Boolean));
+  return new Set(entries.map((entry) => entry.row)).size === entries.length && unitsUsed.size <= 1 ? entries : [];
+}
+
 /**
  * The one quantity of `entries` (labelledQuantities) that an item's closing
  * sentence asks for: by its interval ("between 0.0 s and 10.0 s"), by its
@@ -690,7 +742,7 @@ export function checkYourLearning(document) {
     // temperature, then the final temperature). The first keeps the id
     // `<example id>#check` every page and ledger already cites; the second is
     // `#check2`, the third `#check3`.
-    const starts = children.map((child, index) => (localName(child) === 'para' && /^check your learning$/i.test(titleOf(child)) ? index : -1)).filter((index) => index !== -1);
+    const starts = children.map((child, index) => (localName(child) === 'para' && /^check your learning\.?$/i.test(titleOf(child)) ? index : -1)).filter((index) => index !== -1);
     starts.forEach((at, ordinal) => {
       const next = starts[ordinal + 1] ?? children.length;
       const answerAt = children.findIndex((child, index) => index > at && index < next && localName(child) === 'note' && /^answer:?$/i.test(titleOf(child)));
@@ -700,12 +752,12 @@ export function checkYourLearning(document) {
       // information: [two equations]"), and without them the stem is eight
       // words that read like any exercise that prints one of those reactions.
       const paragraphs = children.slice(at, answerAt === -1 ? at + 1 : answerAt).filter((child) => localName(child) === 'para' || localName(child) === 'equation');
-      const read = (options) => normalizeWhitespace(paragraphs.map((para) => stemText(para, options)).join(' ')).replace(/^check your learning\s*/i, '');
+      const read = (options) => normalizeWhitespace(paragraphs.map((para) => stemText(para, options)).join(' ')).replace(/^check your learning\.?\s*/i, '');
       const stem = read();
       if (!stem) return;
       // Marked by paragraph, so a closing after the last lettered paragraph
       // is told from that part (`markedParagraphs`).
-      const marked = markedParagraphs(paragraphs).replace(/^check your learning\s*/i, '');
+      const marked = markedParagraphs(paragraphs).replace(/^check your learning\.?\s*/i, '');
       // The example whose Check Your Learning this one leans on ("the sweetened
       // tea described in [Example 3.14]", 3.3): the page restates that one's
       // given data (`unitFor`; the gate probe builds the item so).
@@ -745,7 +797,7 @@ function leanTarget(document, paragraphs, link, target) {
   if (!thing || !targetExample) return `${target}#check`;
   const children = (targetExample.children || []).filter((child) => typeof child !== 'string');
   const checkAt = children.findIndex((child) => localName(child) === 'para'
-    && /^check your learning$/i.test(normalizeWhitespace(stemText(firstElement(child, 'title') || { children: [] }))));
+    && /^check your learning\.?$/i.test(normalizeWhitespace(stemText(firstElement(child, 'title') || { children: [] }))));
   const words = (nodes) => new Set(normalizeWhitespace(nodes.map((node) => stemText(node)).join(' ')).toLowerCase().split(/[^a-z-]+/));
   if (checkAt !== -1 && words(children.slice(checkAt)).has(thing)) return `${target}#check`;
   return words(children.slice(0, checkAt === -1 ? children.length : checkAt)).has(thing) ? target : `${target}#check`;
@@ -770,7 +822,7 @@ export function workedExamples(xml) {
     const titleOf = (node) => normalizeWhitespace(stemText(firstElement(node, 'title') || { children: [] }));
     const solutionAt = children.findIndex((child) => localName(child) === 'para' && /^solution\b/i.test(titleOf(child)));
     if (solutionAt < 1) continue;
-    const checkAt = children.findIndex((child, index) => index > solutionAt && localName(child) === 'para' && /^check your learning$/i.test(titleOf(child)));
+    const checkAt = children.findIndex((child, index) => index > solutionAt && localName(child) === 'para' && /^check your learning\.?$/i.test(titleOf(child)));
     const asked = children.slice(0, solutionAt);
     const worked = children.slice(solutionAt, checkAt === -1 ? children.length : checkAt);
     const title = titleOf(asked[0]);
@@ -999,6 +1051,7 @@ export function closedSet(stem, answer) {
   const lettered = sequentialParts(stem);
   if (!lettered) return null;
   const choices = lettered.parts.map(({ label, text }) => ({ label, text }));
+  if (echoedNamedPart(stem, answer)) return null;
   // An answer that is ONE part's letter and that part's own words, and
   // nothing else — "(e) molecular crystals" under "Which best describes these
   // crystals? (a) ionic (b) covalent network … (e) molecular crystals";
@@ -1007,7 +1060,13 @@ export function closedSet(stem, answer) {
   // asks: the parts are the options.
   const echoed = /^\s*\(([a-z])\)\s*(.+?)\s*\.?\s*$/.exec(String(answer ?? ''));
   if (echoed && lettered.parts.some((part) => part.label === echoed[1] && tight(part.text).replace(/\.$/, '') === tight(echoed[2]))) {
-    return { lead: lettered.lead, choices, chosen: echoed[1] };
+    // …except under "Which of the following …?" that names no extreme
+    // ("Which of the following will increase the percent of NH₃ …? (a) …"
+    // → "(b) The addition of HCl", 14.3's printed 23): a lone letter there
+    // says yes to its part and no to the others — the `names-parts` row, as
+    // 13.3 carries the same question ("Only (b)") — not one choice of three.
+    if (!echoedNamesParts(lettered.lead)) return { lead: lettered.lead, choices, chosen: echoed[1] };
+    return null;
   }
   if (!/\bwhich of the following\b/i.test(lettered.lead)) return null;
   // A lone letter under a lead-in that asks for THE one part with the most
@@ -1040,6 +1099,22 @@ export function closedSet(stem, answer) {
   const named = lettered.parts.filter((part) => sampleWords(part.text).trim() && said.includes(sampleWords(part.text)));
   if (named.length !== 1) return null;
   return { lead: lettered.lead, choices, chosen: named[0].label };
+}
+
+/** A "which of the following" lead-in with no extreme and no "best": its lone echoed letter names a part (yes), not a choice. */
+const echoedNamesParts = (lead) => /\bwhich of the following\b/i.test(lead) && !SUPERLATIVE.test(lead) && !/\bbest\b/i.test(lead);
+
+/**
+ * The part an answer names by its letter and its own words alone — "(b) The
+ * addition of HCl" — under a lead-in `echoedNamesParts` reads as asking
+ * which parts: its label, as `namedParts` gives "Only (b)"; else null.
+ */
+export function echoedNamedPart(stem, answer) {
+  const lettered = sequentialParts(stem);
+  const echoed = /^\s*\(([a-z])\)\s*(.+?)\s*\.?\s*$/.exec(String(answer ?? ''));
+  if (!lettered || !echoed || !echoedNamesParts(lettered.lead)) return null;
+  const same = (part) => tight(part.text).replace(/\.$/, '') === tight(echoed[2]) || (sampleWords(part.text).trim() && sampleWords(part.text) === sampleWords(echoed[2]));
+  return lettered.parts.some((part) => part.label === echoed[1] && same(part)) ? [echoed[1]] : null;
 }
 
 /** A lead-in that asks for the one part at an extreme: "the least energy", "the most energy", "the largest", "the highest". */
@@ -1246,7 +1321,7 @@ function splitUnits(whole) {
     }
     const byRole = roleFirstParts(unit.answer) ?? categoryLetterParts(unit.answer);
     const categories = byRole ? null : categoryHeadParts(unit.answer, lettered.parts.map((part) => part.label));
-    const named = byRole ? null : namedParts(unit.answer);
+    const named = byRole ? null : (namedParts(unit.answer) ?? echoedNamedPart(marked ?? unit.stem, unit.answer));
     const answers = byRole
       ? { parts: [...byRole].map(([label, text]) => ({ label, text })) }
       // "Only (b)" answers every part: yes to the parts it names, no to the others.
@@ -1602,7 +1677,9 @@ function formulaSet(text) {
  * colons, up to that sentence's end, holding the same formulas each once.
  */
 export function relistedPart(partText, question) {
-  const part = formulaSet(partText);
+  // A list after a word and a colon ("acidity: HOCl, HOBr, HOI", 14.3's
+  // ranking exercise) is the same list: the word names what to rank by.
+  const part = formulaSet(partText) ?? formulaSet(String(partText ?? '').replace(/^\s*[A-Za-z]+(?:\s+[A-Za-z]+)?\s*:\s*/, ''));
   if (!part) return false;
   return String(question ?? '').split(':').slice(1)
     .some((after) => formulaSet(after.split(/[.?!](?:\s|$)/)[0]) === part);
@@ -1637,10 +1714,16 @@ export function listMembers(stem) {
   const text = String(stem ?? '');
   const at = listStart(text);
   if (at === -1) return [];
-  const members = text.slice(at).replace(/[?.]\s*$/, '').split(/,|\s+or\s+/).map((member) => member.replace(/^\s*(?:or|and)\s+/, '').trim()).filter(Boolean);
+  // The list ends at its question mark, whatever sentence follows it ("…:
+  // [H₃O⁺], [OH⁻], …, [CO₃²⁻]? No calculations are needed to answer this
+  // question.", 14.5's printed 72).
+  const tail = text.slice(at);
+  const asked = tail.indexOf('?');
+  const members = (asked === -1 ? tail : tail.slice(0, asked)).replace(/[?.]\s*$/, '').split(/,|\s+or\s+/).map((member) => member.replace(/^\s*(?:or|and)\s+/, '').trim()).filter(Boolean);
   // A formula's subscripts are no words of it: the source's "C 2 H 2" is
-  // one member, as "Se 2+" is.
-  const words = (member) => member.split(' ').filter((word) => !/^[\d+−–-]+$/.test(word)).length;
+  // one member, as "Se 2+" is; and a concentration's brackets are no words
+  // ("[ H 3 O + ]", 14.5's printed 72).
+  const words = (member) => member.split(' ').filter((word) => !/^[\d+−–\-[\]]+$/.test(word)).length;
   return members.length >= 2 && members.every((member) => words(member) <= 3) ? members : [];
 }
 
@@ -1874,7 +1957,13 @@ export function unitFor(linkedQuestion, units, item = {}) {
     // then the KEYED one — a page renders no unkeyed exercise, so a stem
     // that is word for word a keyed exercise's and its unkeyed twin's
     // (9.2: the two differ only in the figure they point at) is the keyed one.
-    const better = group.near - best?.near || group.score - best?.score || Number(group.keyed) - Number(best?.keyed);
+    // …and last, a Check Your Learning and an exercise that restate to one
+    // stem word for word (14.4: Example 3's K₂CO₃ and printed 41(b)'s): the
+    // item in the body is the Check Your Learning's, the item under
+    // `## Practice` the exercise's (`pageItems` sets `practice`).
+    const placed = (candidate) => (item.practice === undefined || !candidate ? 0
+      : Number(candidate.readings.some(({ unit }) => String(unit.id).includes('#check')) !== item.practice));
+    const better = group.near - best?.near || group.score - best?.score || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
     if (!best || better > 0) best = group;
   }
   if (!best) return null;

@@ -77,10 +77,9 @@ chemistry, and nuclear chemistry.
   and catalysis.
 - **Fundamental Equilibrium Concepts** — chemical equilibria, equilibrium
   constants, Le Châtelier’s principle, and equilibrium calculations.
-- **Acid-Base Equilibria** — Brønsted-Lowry acids and bases and pH and
-  pOH. The chapter’s other five sections, Relative Strengths of Acids and
-  Bases, Hydrolysis of Salts, Polyprotic Acids, Buffers, and Acid-Base
-  Titrations, are being written.
+- **Acid-Base Equilibria** — Brønsted-Lowry acids and bases, pH and pOH,
+  the relative strengths of acids and bases, the hydrolysis of salts,
+  polyprotic acids, buffers, and acid-base titrations.
 
 ## Appendices
 

@@ -513,7 +513,7 @@ the ratio of thallium to iodide must be 1:1
 {{< /selfcheck >}}
 
 {{< fillin
-  question="What is the percent by mass of titanium in rutile, a mineral that contains titanium and oxygen, if structure can be described as a closest packed array of oxide ions with titanium ions in one-half of the octahedral holes? What is the oxidation number of titanium? Enter the percent by mass of titanium."
+  question="What is the percent by mass of titanium in rutile, a mineral that contains titanium and oxygen, if structure can be described as a closest packed array of oxide ions with titanium ions in one-half of the octahedral holes? What is the oxidation number of titanium? Enter the percent by mass of titanium as a number, without the percent sign."
   answer="59.935"
   answerForm="sig-figs:5 last-digit:1"
   answerDisplay="$59.935\%$"

@@ -69,6 +69,14 @@ const NUMBER = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?
  * Shapes: number, formula, equation, equation+, configuration, ordering,
  * quantum-numbers, rate-law, mass-action, subshell, words, sentence, drawing.
  */
+/** A bracketed species squashed for comparison: "[ HCO 3 − ]" and "[ HCO 3^{−} ]" both "HCO3−". */
+export const squashSpecies = (text) => String(text).replace(/^\s*\[|\]\s*$/g, '').replace(/[\s_^{}]/g, '').replace(/[–-]/g, '−');
+/** The members of the stem's list that are concentrations, `[…]`, squashed; [] when any member is not. */
+export function listConcentrations(stem) {
+  const members = listMembers(stem);
+  return members.length && members.every((member) => /^\[[^[\]]+\]$/.test(member.trim())) ? members.map(squashSpecies) : [];
+}
+
 export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
   if (!text) return { shape: 'drawing', rows: ['drawing'], component: 'selfcheck with the figure as the model answer' };
@@ -110,9 +118,18 @@ export function shapeOf(answer, stem = '') {
   //   A constant's value ("K _P = 1.6 × 10^{−4}", "K _c = 4.3") — a fill-in;
   //   and an expression chained to its value ("K P = P H 2 O = 0.042", 13.2's
   //   [22]), whose value is what is asked.
-  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\s*\}?\s*=\s*(?:([^=]+?)\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(text);
+  //   A numbered constant ("K a2 = 1.5 × 10^{−11}", 14.5) is one too.
+  const constantValue = /^[KQ]\s*_?\s*\{?\s*[A-Za-z]{0,3}\d?\s*\}?\s*=\s*(?:([^=]+?)\s*=\s*)?([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?)\s*$/.exec(text);
   if (constantValue) {
     return { shape: 'number', rows: constantValue[1] ? ['number', 'mass-action'] : ['number'], component: `fillin (the constant's value${constantValue[1] ? '; the expression before it is printed, and only the value asked' : ''})` };
+  }
+  //   A pH, a pOH, or a percent ionization labelled by its name ("pH =
+  //   2.41", "pH 11.16", "percent ionization = 1.3%", 14.3): one number, a
+  //   fill-in — never a word of a closed set. The label is the quantity the
+  //   stem asks; the closing names it ("Enter the pH.").
+  const labelledLog = /^(p(?:H|OH)|percent ionization)\s*=?\s*([−–-]?\d[\d.,]*)\s*%?$/i.exec(text);
+  if (labelledLog) {
+    return { shape: 'number', rows: ['number'], component: `fillin keyed ${labelledLog[2]} (the ${labelledLog[1]} the label names${/^p(?:H|OH)$/i.test(labelledLog[1]) ? ', under decimal-places' : ''})` };
   }
   //   A value per species, each after its concentration or pressure ("[PCl
   //   _5 ] = 1.80 M ; [Cl _2 ] = 0.195 M ; …"; "P N 2 O 3 = 1.90 atm and P
@@ -181,6 +198,11 @@ export function shapeOf(answer, stem = '') {
   //   A table as the answer: one quantity per row, named by the row's first
   //   column ("[A]₀ (M) k × 10³ (s⁻¹) 4.88 2.45 3.52 2.51 …", 12.4).
   const tableRows = labelledQuantities(text).filter((entry) => entry.row !== undefined);
+  //   …or a value per listed point after a colon ("0.00 mL: 2.37; 15.0 mL:
+  //   3.92; …", 14.7): one fillin per point, its closing naming the point.
+  if (tableRows.length && tableRows[0].rowUnit !== undefined) {
+    return { shape: 'number', rows: ['number', 'several-quantities', 'quantities-in-one-sentence'], quantities: tableRows.length, component: `one fillin per listed point (${tableRows.length}), each closing with its point ("Enter the pH at ${tableRows[1].rowPrinted}${tableRows[1].rowUnit ? ` ${tableRows[1].rowUnit}` : ''} …"), held to the value the answer pairs with it` };
+  }
   if (tableRows.length) {
     return { shape: 'number', rows: ['number', 'several-quantities'], quantities: tableRows.length, component: `one fillin per row of the answer's table (${tableRows.length}), each closing with its row's first value ("… with an initial concentration of ${tableRows[0].row} mol/L")` };
   }
@@ -280,6 +302,20 @@ export function shapeOf(answer, stem = '') {
   }
   if (NUMBER.test(text) && /^(?:\s|$)/.test(text.replace(NUMBER, '')) && text.replace(NUMBER, '').trim().split(' ').length <= 4) {
     return { shape: 'number', rows: ['number'], component: 'fillin' };
+  }
+  // Members of a list of concentrations the stem prints ("…: [H₃O⁺], [OH⁻],
+  // [H₂CO₃], [HCO₃⁻], [CO₃²⁻]?"), the answer naming some of them and
+  // restating the stem's words ("[H₃O⁺] and [HCO₃⁻] are practically equal",
+  // 14.5): yes or no to each, as the formula list below. Compared with the
+  // spacing, `_`, `^`, and braces of the source's two printings squashed.
+  const concentrations = listConcentrations(stem);
+  if (concentrations.length >= 2) {
+    const named = [...text.matchAll(/\[[^[\]]+\]/g)].map((match) => squashSpecies(match[0]));
+    const rest = text.replace(/\[[^[\]]+\]/g, ' ').replace(/,/g, ' ').split(/\s+/).filter(Boolean);
+    const restated = rest.every((word) => /^(?:and|or|are|is|be)$/i.test(word) || new RegExp(`(?<![\\w])${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w])`, 'i').test(stem));
+    if (named.length && named.every((member) => concentrations.includes(member)) && restated) {
+      return { shape: 'words', rows: ['list-members'], component: `one multiplechoice (yes or no) per member the stem lists (${concentrations.length})` };
+    }
   }
   // A lettered answer under an unlettered stem ("(a) CH₂O; (b) C₂H₄O") is read piece by piece.
   const pieces = text.split(/[,;]|\s(?:and|or)\s/).map((piece) => piece.replace(/^\s*\([a-z]\)\s*/, '').trim()).filter(Boolean);
@@ -606,7 +642,9 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   if (/\bstrongest bond\b/i.test(`${stem} ${answer}`)) add('strongest-bond');
   if (HYBRIDIZATION.test(answer)) add('hybridization');
   // The stem names a graph, or asks an estimate (its link to the figure is dropped: "Use to estimate …"), or the answer says "about".
-  if (/\d/.test(answer) && (READS_A_GRAPH.test(stem) || /\b(?:estimate|approximate(?:ly)?)\b/i.test(stem) || /^(?:about|approximately|~|≈)\s*[−–-]?\d/i.test(answer))) add('graph-reading');
+  // A datum the stem gives approximately ("is approximately 0.1 M", 14.5's
+  // Check Your Learning) asks no estimate: "approximate" before a number is not read.
+  if (/\d/.test(answer) && (READS_A_GRAPH.test(stem) || /\bestimate\b|\bapproximate(?:ly)?\b(?!\s*[−–-]?\d)/i.test(stem) ||/^(?:about|approximately|~|≈)\s*[−–-]?\d/i.test(answer))) add('graph-reading');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
   if (sourceRateLaws(answer).length) add('rate-law');

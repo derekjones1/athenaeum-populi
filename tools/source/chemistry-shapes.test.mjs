@@ -256,3 +256,26 @@ test('a logarithm key is screened by its decimal places against the figures of i
   assert.deepEqual(h3o.flags, []);
   assert.deepEqual(stemData('Calculate the pH of 100 mL of a solution').map((datum) => datum.figures), [3], '"pH of 100 mL" is a volume');
 });
+
+// 14.5's two misreadings (December 1, 2026): a datum given approximately
+// asks no estimate, and a list of concentrations answered by naming some of
+// them is yes or no per member, not an explanation.
+test('14.5: "approximately 0.1 M" in the stem is a datum, not a graph reading', () => {
+  const stem = 'The concentration of H 2 S in a saturated aqueous solution at room temperature is approximately 0.1 M . Calculate [ H 3 O + ] , [HS − ], and [S 2− ] in the solution:';
+  const answer = '[H _2 S] = 0.1 M ; [ H 3 O^{+} ] = [HS^{−} ] = 0.000094 M ; [S^{2−} ] = 1 × 10^{−19} M';
+  assert.ok(!rowsFor(unit(stem, answer)).includes('graph-reading'));
+  assert.ok(!rowsFor(unit('The hydronium ion concentration of vinegar is approximately 4 × 10 −3 M . What is the pOH?', '11.6')).includes('graph-reading'), '14.2');
+  // The nearest sound cases: an approximate value asked, an estimate asked.
+  assert.ok(rowsFor(unit('What is the approximate pH of the solution?', 'about 5')).includes('graph-reading'));
+  assert.ok(rowsFor(unit('Estimate the boiling point at 0.5 atm.', '82 °C')).includes('graph-reading'));
+});
+
+test('14.5: a list of concentrations answered by naming two is one yes or no per member', () => {
+  const stem = 'Which of the following concentrations would be practically equal in a calculation of the equilibrium concentrations in a 0.134- M solution of H 2 CO 3 , a diprotic acid: [ H 3 O + ] , [OH − ], [H 2 CO 3 ], [ HCO 3 − ] , [ CO 3 2− ] ? No calculations are needed to answer this question.';
+  const read = shapeOf('[H _3 O^{+} ] and [ HCO 3^{−} ] are practically equal', stem);
+  assert.deepEqual(read.rows, ['list-members']);
+  assert.match(read.component, /yes or no\) per member the stem lists \(5\)/);
+  // The nearest sound cases: a species the list lacks, an answer that explains.
+  assert.deepEqual(shapeOf('[H _3 O^{+} ] and [ Na^{+} ] are practically equal', stem).rows, ['explanation']);
+  assert.deepEqual(shapeOf('[H _3 O^{+} ] and [ HCO 3^{−} ] are practically equal because the second ionization is negligible and leaves both unchanged', stem).rows, ['explanation']);
+});

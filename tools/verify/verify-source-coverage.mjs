@@ -988,7 +988,21 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     // An ion named in words counts as its formula ("Enter the hydronium ion
     // concentration in mol/L.", 14.2; `ionsNamedInWords`).
     const closingWords = (item) => new Set([...String(askedClosing(item.question)).split(/\s+/).map((word) => word.normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-').replace(/[.,;:?]+$/, '')), ...ionsNamedInWords(askedClosing(item.question))]);
-    const valued = values.length >= 2 ? values.filter((entry) => !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
+    // A species the stem itself GIVES and does not ask — "The concentration
+    // of H₂S … is approximately 0.1 M. Calculate [H₃O⁺], [HS⁻], and [S²⁻] …"
+    // (14.5's Check Your Learning), whose answer repeats "[H₂S] = 0.1 M" —
+    // is no part the page owes: before the stem's first asking sentence the
+    // stem prints that species and that value, and the asking part names no
+    // bracket of it. (Ruled December 1, 2026: no field asks back a datum.)
+    const stemSentences = String(unit.stem ?? '').split(/(?<=[.?!])\s+/);
+    const askAt = stemSentences.findIndex((sentence) => /\b(?:Calculate|Determine|Find|What|Which|How)\b|\?/.test(sentence));
+    const givenText = askAt > 0 ? stemSentences.slice(0, askAt).join(' ') : '';
+    const askedBrackets = new Set([...stemSentences.slice(Math.max(askAt, 0)).join(' ').matchAll(/\[([^\]]+)\]/g)]
+      .map((match) => match[1].normalize('NFKC').replace(/[\s_{}^$]/g, '').replace(/[−–]/g, '-')));
+    const statedNotAsked = (entry) => Boolean(givenText) && !askedBrackets.has(entry.formula)
+      && givenText.normalize('NFKC').replace(/[\s_{}^$]/g, '').includes(entry.formula)
+      && printedNumerals(givenText).some((numeral) => sameNumeral(numeral, entry.numeral));
+    const valued = values.length >= 2 ? values.filter((entry) => !statedNotAsked(entry) && !items.some((item, itemIndex) => bestUnitOf.get(itemIndex)?.unitIndex === unitIndex
       && ((item.type === 'fillin' && closingWords(item).has(entry.formula))
         || (item.type === 'selfcheck' && printedNumerals(texAsText(item.model)).some((numeral) => sameNumeral(numeral, entry.numeral)))))) : [];
     const filled = items.filter((item, itemIndex) => item.type === 'fillin' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);

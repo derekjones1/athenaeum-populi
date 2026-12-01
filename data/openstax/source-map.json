@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 14,
-      "mappedSections": 70,
+      "mappedSections": 75,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7898,6 +7898,51 @@
       "moduleId": "m68804",
       "sourceTitle": "pH and pOH",
       "moduleSha256": "3b2209907f2053e1ef84ab96b4522b2fed4bbdb4f416f40de6b18cc992f36ca4"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/03-relative-strengths-of-acids-and-bases.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "14.3",
+      "moduleId": "m68805",
+      "sourceTitle": "Relative Strengths of Acids and Bases",
+      "moduleSha256": "c40bd252f15b6ad1f062644cd285fb208198204b81743be84994c4f27266a506"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/04-hydrolysis-of-salts.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "14.4",
+      "moduleId": "m68806",
+      "sourceTitle": "Hydrolysis of Salts",
+      "moduleSha256": "66b85f1d16b629d7c155047f950d6dd1133ae06e74300d2ddb43a775c2f15101"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/05-polyprotic-acids.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "14.5",
+      "moduleId": "m68807",
+      "sourceTitle": "Polyprotic Acids",
+      "moduleSha256": "da8a965c123547fc390fe7fa81cd85f3c98b67aaceda51a58be2d4a7ea5eb905"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/06-buffers.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "14.6",
+      "moduleId": "m68808",
+      "sourceTitle": "Buffers",
+      "moduleSha256": "15a31b4f2530e1c13e4343b251a79b7751af6850495527dbb33be35a3d9c5750"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/07-acid-base-titrations.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "14.7",
+      "moduleId": "m68809",
+      "sourceTitle": "Acid-Base Titrations",
+      "moduleSha256": "4104213080cd70ddfeb094d51e084563eb6f6ad6901c4109d9df36db774601af"
     }
   ],
   "appendices": [

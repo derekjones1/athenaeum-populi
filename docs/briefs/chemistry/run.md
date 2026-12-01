@@ -178,8 +178,9 @@ that triggers it.
    at close-out).
    - **A values agent runs before the run facts are written** (Author kind,
      one report): every key, example number, and constant by the one method,
-     each stem datum beside the appendix that prints it, a proposed ruling
-     for every flagged row of the figure screen. Its proposals are not
+     each stem datum beside the appendix that prints it, every cell of a
+     computed table worked unrounded, a proposed ruling for every flagged
+     row of the figure screen. Its proposals are not
      rulings: the run facts say which stand.
    - **The table's values are computed before the wave, by the one method,
      and the parent's own table is recomputed so before it is sent**: every mass-dependent key AND
@@ -286,7 +287,8 @@ that triggers it.
      from a written specification** (the forms, what is free, each message,
      the closing sentence, every caller), and the same agent is resumed for
      each gate finding as pages land: it holds the gates' code in its
-     context. **Its own change is re-run on the whole corpus each time.**
+     context. **Its own change is re-run on the whole corpus each time**,
+     and an edit to a shared file leaves it loadable while authors are live.
    - **A grader change is retested against every caller of the function it
      touches** (`chemCanon` is read by the Knowledge Check sources gate): run
      `tools/source`, `tools/verify`, `tools/lib`, and `tools/lint` tests, not
@@ -480,13 +482,13 @@ ship.
   sets the item beside the module's other exercises (3.59's "wrong" key
   was the next exercise's given datum). A ruling made earlier is sent
   marked provisional, and says what would overturn it.
-- **A ruling that corrects a model answer files its `DISCLOSED_DEVIATIONS`
-  line BEFORE the ruling is sent**, and says the gate script will read
-  "diverges" until the real gate is run: an author told to leave an item
-  alone when a gate refuses a ruling will, rightly, revert it.
-  `$SP/engine-gate.mjs` does not read the deviations; `node
-  tools/verify/verify-source-keys.mjs <page> --verbose` does, and the
-  parent runs it on the first page that lands with an entry.
+- **A ruling that corrects a key or a model answer has its
+  `DISCLOSED_DEVIATIONS` line drafted before it is sent**, in a scratch
+  register (the tests refuse an entry whose page, note, or erratum is
+  missing), and says the real gate reads "diverges" until close-out: an
+  author whose gate refuses a ruling will, rightly, revert it. Pages are
+  read through the gate agent's reader script; the lines go in after the
+  errata.
 - **The errata numbers a deviation entry cites are reserved in the
   parent's notes as they are filed**, and the drafter numbers the rest
   after them.
@@ -511,7 +513,8 @@ ship.
     to an attraction Section 11.2 defines).
 - **The parent opens every quotation a Source note prints, and every
   outside page it cites**, whatever the claim pass says it opened: a
-  reader's "opened" is not the parent's "seen". No words seen, no
+  reader's "opened" is not the parent's "seen", and an attribution is
+  copied from the saved file. No words seen, no
   quotation marks — paraphrase or leave it out; where a site refuses the
   parent's own request, the note quotes nothing.
 - **A Source note the parent words is read before it is sent**: as the

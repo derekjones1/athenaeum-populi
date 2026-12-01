@@ -214,8 +214,8 @@ test('3. a reference resolved to this page passes; a bare one still fires (13.2)
   assert.equal(inChapterReferenceWithoutSection('mentioned previously in this chapter. This section shows more.\n').length, 1, '"this section" in the next sentence does not resolve it');
 });
 
-test('all three lints are on, each measured silent on the book', () => {
-  assert.deepEqual(Object.keys(CH14B_LINTS), ['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section']);
+test('all four lints are on, each measured silent on the book', () => {
+  assert.deepEqual(Object.keys(CH14B_LINTS), ['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula']);
   assert.deepEqual([...CH14B_LINTS_ON], Object.keys(CH14B_LINTS));
   const bad = page142(PRACTICE_CLAUSE);
   assert.ok(lintLeaks(bad, CHEM).errors.some((e) => /the Practice items close with an added sentence/.test(e)), 'lint 1 through lintLeaks');
@@ -229,4 +229,17 @@ test('2. an equation field\'s accept member printed in a reveal further up is re
   assert.equal(equationLeak(sc, field), null, 'the key alone is not printed');
   const withAccept = { ...field, params: { ...field.params, accept: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)' } };
   assert.deepEqual(equationLeak(sc, withAccept), { field: 'model answer', member: 'NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', norm: 'its reverse' });
+});
+
+import { bulletInFormula } from './chemistry-ch14b.mjs';
+
+test('bullet-in-formula: a hydrate takes the raised dot, never the bullet', () => {
+  const stem = (formula) => fillin(`How much solid ${formula} must be added to 0.300 L of a 0.50-*M* acetic acid solution to give a buffer with a pH of 5.00? Enter the mass in grams.`);
+  assert.equal(bulletInFormula(stem('NaCH₃CO₂•3H₂O')).length, 1, 'the source\'s bullet');
+  assert.equal(bulletInFormula('CuSO₄ • 5H₂O and Na₂CO₃•10H₂O').length, 2, 'with or without spaces');
+  assert.deepEqual(bulletInFormula(stem('NaCH₃CO₂·3H₂O')), [], 'the raised dot');
+  assert.deepEqual(bulletInFormula('A list:\n\n• first item\n• second item\n'), [], 'a bullet that starts a line joins no formula');
+  assert.ok(CH14B_LINTS_ON.includes('bullet-in-formula'));
+  // Run by lints-leaks on a Chemistry page.
+  assert.ok(lintLeaks(stem('NaCH₃CO₂•3H₂O'), CHEM).errors.some((e) => e.includes('raised dot')));
 });

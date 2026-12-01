@@ -49,3 +49,18 @@ test('keys reads a Check Your Learning whatever the capitals of its title (9.6 p
     rmSync(bundle, { recursive: true, force: true });
   }
 });
+
+// December 1, 2026: 14.3's Example 5 titles its Check Your Learning "Check
+// Your Learning." — with a period — and every reader missed the unit.
+test('keys reads a Check Your Learning whose title ends with a period (14.3\'s Example 5)', () => {
+  const bundle = mkdtempSync(path.join(tmpdir(), 'chemistry-prep-'));
+  try {
+    mkdirSync(path.join(bundle, 'modules', 'm00001'), { recursive: true });
+    writeFileSync(path.join(bundle, 'modules', 'm00001', 'index.cnxml'), MODULE.replace('Check your Learning', 'Check Your Learning.'), 'utf8');
+    const out = execFileSync('python3', [SCRIPT, 'keys', 'm00001'], { encoding: 'utf8', env: { ...process.env, CHEM_BUNDLE: bundle } });
+    assert.equal((out.match(/CHECK YOUR LEARNING:/g) ?? []).length, 2, 'the titled-with-a-period one is read');
+    assert.doesNotMatch(out, /no Check Your Learning \/ Answer pair found/);
+  } finally {
+    rmSync(bundle, { recursive: true, force: true });
+  }
+});

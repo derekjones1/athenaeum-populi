@@ -904,3 +904,14 @@ test('a direct verdict from any candidate outranks a fallback from the key', () 
   assert.deepEqual(grade('CH3CO2H + OH- -> CH3CO2- + H2O', acetic, other), { status: 'form', message: OTHER_SOLUTION_ACID });
   assert.deepEqual(grade('CH3COOH -> H+ + CH3COO-', acetic, other), { status: 'form', message: OTHER_FORMULA_WRITING });
 });
+
+test('an ordering typed with "<<" or "≪" (">>", "≫") is that order (14.3\'s printed 43(e) prints one)', async () => {
+  const { checkOrdering, ORDERING_REVERSED, ORDERING_ORDER, ORDERING_MIXED } = await import('./check-chem.mjs');
+  const key = 'HTe⁻ < HS⁻ < PH₂⁻ < NH₂⁻';
+  for (const typed of ['HTe- < HS- << PH2- < NH2-', 'HTe- < HS- ≪ PH2- < NH2-', 'NH2- > PH2- >> HS- > HTe-', 'NH2- > PH2- ≫ HS- > HTe-', 'HTe- << HS- << PH2- << NH2-']) {
+    assert.deepEqual(checkOrdering(typed, key), { status: 'correct' }, typed);
+  }
+  assert.deepEqual(checkOrdering('NH2- < PH2- << HS- < HTe-', key), { status: 'incorrect', message: ORDERING_REVERSED });
+  assert.deepEqual(checkOrdering('HS- < HTe- << PH2- < NH2-', key), { status: 'incorrect', message: ORDERING_ORDER });
+  assert.deepEqual(checkOrdering('HTe- < HS- >> PH2- < NH2-', key), { status: 'incorrect', message: ORDERING_MIXED }, 'one sign all the way through');
+});

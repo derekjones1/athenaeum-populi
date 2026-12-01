@@ -124,8 +124,11 @@ export function repeatedSentenceInStem(text, items) {
  * `1660/4 = 415`); a right side that is a list, a fraction, or a symbol
  * (`n = 1, 2, 3`, `Q_c = K_c`) — those are expressions and stay all math.
  */
-const RELATIONS = { '=': '=', '<': '<', '>': '>', '\\approx': '≈', '\\le': '≤', '\\leq': '≤', '\\ge': '≥', '\\geq': '≥' };
-const SYMBOL_RELATION_NUMBER = /^([^=<>]*?)\s*(=|<|>|\\approx|\\leq?|\\geq?)(?![A-Za-z])\s*([+\-−]?\d[\d.]*(?:\{,\}\d{3})*)(\s*\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*$/;
+// …and "much less" or "much greater" than a number, ≪ ≫ \ll \gg (14.3's
+// `$x \ll 0.25$` → `$x$ ≪ 0.25`; measured December 1, 2026: those two on
+// the new 14.3 page, no other symbol given a number on the whole of content/).
+const RELATIONS = { '=': '=', '<': '<', '>': '>', '\\approx': '≈', '\\le': '≤', '\\leq': '≤', '\\ge': '≥', '\\geq': '≥', '\\ll': '≪', '\\gg': '≫', '≪': '≪', '≫': '≫' };
+const SYMBOL_RELATION_NUMBER = /^([^=<>≪≫]*?)\s*(=|<|>|≪|≫|\\approx|\\leq?|\\geq?|\\ll|\\gg)(?![A-Za-z])\s*([+\-−]?\d[\d.]*(?:\{,\}\d{3})*)(\s*\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d))?\s*$/;
 /** `{ symbol, relation, number, power, fix }` when `tex` is a symbol given one number, else null; `fix` is the house writing. */
 export function symbolGivenNumber(tex) {
   const m = SYMBOL_RELATION_NUMBER.exec(String(tex).trim());
