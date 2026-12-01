@@ -16,6 +16,7 @@ const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-con
 
 test('an appendix link in a stem is in the source\'s words or one parenthesis; an added imperative is refused', () => {
   assert.equal(run(appendixLinkImperative, fillin(`What is $K_P$? Use the value of $R$ in ${D}. Enter the value of $K_P$.`)).length, 1, '13.2 as drafted');
+  assert.equal(run(appendixLinkImperative, fillin(`Refer to [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/) for solubility products for calcium salts. Which is most soluble?`)).length, 0, '15.1 printed 21: the source\'s own sentence, its link on the words the source links');
   assert.equal(run(appendixLinkImperative, fillin(`What is the rate? (The factor for gallons is in [Appendix C](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/); use the standard enthalpies of formation in ${G}, with the water formed as a gas.)`)).length, 1, '9.5: an imperative inside the parenthesis');
   assert.equal(run(appendixLinkImperative, textin(`Look up the constant in ${D}.`)).length, 1);
   assert.deepEqual(run(appendixLinkImperative, [

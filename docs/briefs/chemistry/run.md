@@ -167,8 +167,8 @@ that triggers it.
    target the book has not reached is plain text, and the run that writes
    that page links what points to it (`grep -rn 'Section N\.' content/physical-sciences/chemistry`
    at close-out).
-   - **A values agent runs before the run facts are written** (Author kind,
-     one report): every key, example number, and constant by the one method,
+   - **A values agent runs before the run facts are written** (Author kind;
+     a constants file and one per section; an author reads its own): every key, example number, and constant by the one method,
      each stem datum beside the appendix that prints it, every cell of a
      computed table worked unrounded, a proposed ruling for every flagged
      row of the figure screen. Its proposals are not
@@ -285,7 +285,8 @@ that triggers it.
      run is believed.** It takes a route filter ("06-electronic"), not a
      content path, and reads `BASE_URL`, not `PORT`.
    - **The gate agent's forms files go to the authors** (`engine-forms/`):
-     every decided shape as a passing item; an author who departs from one
+     each decided shape as ONE passing item, never the page whole;
+     an author who departs from one
      runs `engine-gate.mjs` read-only on the page. **A forms file that
      departs from a playbook rule says so and why**, and the parent reads
      each forms file against "Notation", "Stems", and "Hints" before the
@@ -315,7 +316,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   The checker recomputes every mass-dependent number on the page — keys
   and body alike, moved or not — without the author's notes: the author's
   rework is not the check. Checker defects go back to the page's author by
-  `SendMessage`.
+  `SendMessage`. **A returning checker is measured before its report is
+  used** (`npm run reader:measure -- <subagents folder> --coverage
+  docs/subjects/chemistry.md --through Notation --require Checker`) and
+  resumed with the required ranges it left unread.
 - **As soon as the first author reports**, and again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
   gates on the page: `verify:source-coverage`
@@ -698,5 +702,5 @@ is the surest way.
 
 The measured tokens and wall time of each run are in
 `docs/history/chemistry.md` ("What the kit's runs cost"). `npm run reader:measure --
-<the session's subagents folder>` prints what each agent held at its first
-write and at its peak; the run's entry records both for the authors.
+<subagents folder>` prints what each agent held at its first write and
+peak; the entry records the authors'.

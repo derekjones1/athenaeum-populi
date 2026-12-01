@@ -18,6 +18,19 @@
  *   peak     the largest context of any request.
  *   reads    the files it opened with Read before that first write.
  *
+ * `--coverage <document>` asks a second question, of the whole transcript:
+ * how much of ONE document did each agent open, and did it open the part
+ * its brief names? (Chapter 15's first checker of 15.1 read 240 of the
+ * playbook's 3,140 lines, and nothing showed it.) Lines are counted from
+ * every Read of the file (its offset and limit) and every `sed -n 'A,Bp'`
+ * over it in a Bash call; a `grep` over it is not a reading. `--through
+ * <heading>` names the required part, from the document's first line to the
+ * line before the heading after that one of the same or a higher level
+ * ("Notation": the top through the end of "Notation"); the tool prints the
+ * lines of that part each agent did not open and exits 1 when `--require
+ * <words>` names agents (by a word of their description) and one of them
+ * left any unread.
+ *
  * A request's context is its input tokens plus the cached tokens read and
  * written. A directory is read for every `*.jsonl` in it (a session's
  * `subagents/` folder), each named by the `description` of the
@@ -66,6 +79,67 @@ export function measureTranscript(text) {
   return { requests: seen.size, before, peak, reads };
 }
 
+/**
+ * The lines of the document at `documentPath` a transcript opened: a Set of
+ * 1-based line numbers no greater than `lineCount`.
+ */
+export function linesRead(text, documentPath, lineCount) {
+  const read = new Set();
+  const add = (from, to) => {
+    for (let line = Math.max(1, from); line <= Math.min(lineCount, to); line += 1) read.add(line);
+  };
+  const names = (candidate) => typeof candidate === 'string' && (candidate === documentPath || candidate.endsWith(`/${documentPath}`));
+  for (const line of String(text).split('\n')) {
+    if (!line.trim()) continue;
+    let row;
+    try {
+      row = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (row?.type !== 'assistant') continue;
+    for (const block of Array.isArray(row.message?.content) ? row.message.content : []) {
+      if (block?.type !== 'tool_use') continue;
+      const input = block.input ?? {};
+      if (block.name === 'Read' && names(input.file_path)) {
+        const from = Number(input.offset) || 1;
+        add(from, from + (Number(input.limit) || 2000) - 1);
+      } else if (block.name === 'Bash' && typeof input.command === 'string') {
+        // Each `sed` script whose file argument is the document: its `A,Bp` ranges.
+        for (const [, single, double, file] of input.command.matchAll(/\bsed\s+(?:-[a-zA-Z]+\s+)*(?:'([^']*)'|"([^"]*)")\s+(\S+)/g)) {
+          if (!names(file.replace(/[;&|)]+$/, '').replace(/^["']|["']$/g, ''))) continue;
+          for (const [, from, to] of (single ?? double).matchAll(/(\d+),(\d+)p/g)) add(Number(from), Number(to));
+        }
+      }
+    }
+  }
+  return read;
+}
+
+/**
+ * The 1-based last line of the part of a Markdown document that runs from
+ * its top through the section headed `heading`, or null when no heading has
+ * those words.
+ */
+export function lastLineThrough(markdown, heading) {
+  const lines = String(markdown).split('\n');
+  const level = (line) => /^(#{1,6}) /.exec(line)?.[1].length ?? 0;
+  const at = lines.findIndex((line) => level(line) && line.replace(/^#+ /, '').trim() === heading);
+  if (at < 0) return null;
+  for (let i = at + 1; i < lines.length; i += 1) if (level(lines[i]) && level(lines[i]) <= level(lines[at])) return i;
+  return lines.length;
+}
+
+/** A sorted list of numbers as runs: [[1, 4], [9, 9]]. */
+export function runsOf(numbers) {
+  const runs = [];
+  for (const n of [...numbers].sort((a, b) => a - b)) {
+    if (runs.length && n === runs.at(-1)[1] + 1) runs.at(-1)[1] = n;
+    else runs.push([n, n]);
+  }
+  return runs;
+}
+
 /** The transcripts a path names: itself, or every `*.jsonl` directly inside a directory. */
 export function transcriptsAt(target) {
   if (!statSync(target).isDirectory()) return [target];
@@ -86,14 +160,49 @@ function labelOf(file) {
 
 const thousands = (n) => (n === null ? '—' : `${Math.round(n / 1000)}k`);
 
+function coverage(files, document, through, require) {
+  if (!existsSync(document)) {
+    console.error(`--coverage: no such document ${document}`);
+    return 2;
+  }
+  const markdown = readFileSync(document, 'utf8');
+  const total = markdown.split('\n').length;
+  const last = through ? lastLineThrough(markdown, through) : total;
+  if (last === null) {
+    console.error(`--through: ${document} has no heading "${through}"`);
+    return 2;
+  }
+  console.log(`${document}: ${total} lines${through ? `; required, the top through "${through}": lines 1–${last}` : ''}`);
+  let short = 0;
+  for (const file of files) {
+    const read = linesRead(readFileSync(file, 'utf8'), document, total);
+    const label = labelOf(file);
+    const missing = [];
+    for (let line = 1; line <= last; line += 1) if (!read.has(line)) missing.push(line);
+    const held = require.length ? require.some((word) => label.includes(word)) : false;
+    const gaps = runsOf(missing).map(([from, to]) => (from === to ? `${from}` : `${from}–${to}`)).join(', ');
+    console.log(`${String(read.size).padStart(6)} read  ${missing.length ? `${held ? '✗' : '·'} ${missing.length} of the required unread (${gaps})` : '✓ the required part whole'}  ${label}`);
+    if (held && missing.length) short += 1;
+  }
+  if (short) console.log(`\n✗ ${short} agent(s) held to the reading left part of it unread: resume each with the ranges above.`);
+  return short ? 1 : 0;
+}
+
 function main(argv) {
-  const targets = argv.filter((arg) => !arg.startsWith('--'));
+  const valued = new Set(['--coverage', '--through', '--require']);
+  const options = {};
+  const targets = [];
+  for (let i = 0; i < argv.length; i += 1) {
+    if (valued.has(argv[i])) options[argv[i]] = argv[i += 1];
+    else if (!argv[i].startsWith('--')) targets.push(argv[i]);
+  }
   const verbose = argv.includes('--reads');
   if (!targets.length) {
-    console.error('usage: node tools/build/reader-measure.mjs <transcript.jsonl | directory> […] [--reads]');
+    console.error('usage: node tools/build/reader-measure.mjs <transcript.jsonl | directory> […] [--reads] [--coverage <document> [--through <heading>] [--require <word,word>]]');
     return 2;
   }
   const files = targets.flatMap(transcriptsAt);
+  if (options['--coverage']) return coverage(files, options['--coverage'], options['--through'], (options['--require'] ?? '').split(',').filter(Boolean));
   console.log(`${'before'.padStart(7)} ${'peak'.padStart(6)} ${'reads'.padStart(5)}  agent`);
   for (const file of files) {
     const { before, peak, reads } = measureTranscript(readFileSync(file, 'utf8'));

@@ -24,7 +24,8 @@ tools/source/chemistry-shapes.mjs <chapter> --rows <N.M>` prints them) and
 the form sections under "Graded items", plus the row and the form of any
 shape the page builds that the list does not name — then `docs/subjects/chemistry-inherited.md`, whole (what this
 book takes from the other playbooks), and in `docs/subjects/life-sciences.md`
-only "Defect classes the checkers find".
+only "Defect classes the checkers find". Read a long file in consecutive
+ranges from its first line; the parent measures what you opened.
 
 ## 1. Enumerate
 

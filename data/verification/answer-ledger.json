@@ -310,14 +310,6 @@
    "verdict": "ok",
    "note": "KC 5 26.2 § Regulation of Water Output, m46416"
   },
-  "00879693673c62db": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp2904912; key 1.4\\times10^{-3} (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "00883b645f75f31f": {
    "verdict": "ok"
   },
@@ -2751,14 +2743,6 @@
   "04d9a3c52859a555": {
    "verdict": "ok"
   },
-  "04dd1a70a7d2d961": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(c); key Ksp = [Ag⁺]²[SO₄²⁻]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "04e36fa830263d23": {
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-idm79772960/solution fs-idp21508256, cycads-vs-palms; model answer is the source solution verbatim, checks decompose its four clauses. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -4930,6 +4914,14 @@
     "result": "agrees"
    }
   },
+  "08c791f11b897209": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp2904912; key Mg(OH)₂(s) ⇌ Mg²⁺ + 2OH⁻ | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "08cab1396ad0aa3f": {
    "verdict": "ok",
    "note": "m66677 fs-idp71215264; source key B, 'first trimester'; page keys B; supported by 'Internal organs and body structures begin to develop during the first trimester. By five weeks, limb buds, eyes, the heart, and liver have been basically formed.' | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -5295,14 +5287,6 @@
    "note": "glossary recall: mycelium (fs-idp34007872) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "0977ba3d146aa853": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp1466960(b); key no",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -8861,10 +8845,6 @@
   "0fec5acacfbb9a97": {
    "verdict": "ok"
   },
-  "0ff5871b6751982f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp14208112(b); key (self-check model answer)"
-  },
   "0ff6a6ad24a3968e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167660204573 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -10992,14 +10972,6 @@
   "13d83440d05b61a2": {
    "verdict": "ok",
    "note": "Bio 29.6 eutherian clades selfcheck: m66593 Living Mammals last paragraph (two clades + four superorders); parent re-read Sep 23 2026"
-  },
-  "13da603e94bb1bfa": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp14726720; key CaSO₄·2H₂O",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "13dbc1e0a68d9c59": {
    "verdict": "ok",
@@ -18715,6 +18687,14 @@
    "note": "source exercise fs-idm102719984 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "21593c2e8091fd62": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14726720; key CaSO₄·2H₂O | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -33360,6 +33340,10 @@
     "result": "agrees"
    }
   },
+  "3d4e0d56804a17a2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14208112(b); key (self-check model answer) | carried December 1, 2026 (parent): the rubric clause that repeated the stem’s concentration replaced by the computed one; question and model answer unchanged"
+  },
   "3d4f59cf3448e121": {
    "verdict": "ok",
    "note": "Microbiology 3.4 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the labeled generalized eukaryotic cell earlier in the section, positions read off both images)"
@@ -35831,6 +35815,14 @@
    "verdict": "ok",
    "note": "Unkeyed Short Answer fs-id1172100744408, REVERTED to selfcheck per checker finding D1 — the module never mentions canned, sealed food, or botulism, so a graded key is dishonest. Model answer now states only what the module gives (obligate-anaerobe habitat sentence; the *Clostridioides*/*Clostridium* genus + endospore sentence) and explicitly says the module does not discuss canned foods. Objective 3's group keeps its four source MCs as its graded floor; no filler added. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "41b4d625343f53cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp2904912; key 1.4\\times10^{-3} (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md) | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "41b7a2fa6d4ab690": {
    "verdict": "ok"
   },
@@ -36758,6 +36750,14 @@
   "436a9d50ee1c1a9e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662464904 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "43713b0d49168cdb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(c); key Ksp = [Ag⁺]²[SO₄²⁻] | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -39700,14 +39700,6 @@
   "4907e2c007470368": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "490d8058a44a42f5": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp1466960(c); key no",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -50469,14 +50461,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "5d194fa130040e0c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(b); key Ksp = [Ca²⁺][CO₃²⁻]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5d1dfea1eec11dfd": {
    "verdict": "ok",
    "note": "Review fs-id1752256 key C",
@@ -53746,14 +53730,6 @@
     "result": "agrees"
    }
   },
-  "639df7dcad042b73": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(d); key Ksp = [Pb²⁺][OH⁻]²",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "639e191346f8618f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -53838,14 +53814,6 @@
    "note": "glossary recall: gynoecium (fs-idm41961392) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "63e24eb507da2f88": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(d); key Pb(OH)₂(s) ⇌ Pb²⁺(aq) + 2OH⁻(aq)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -55648,6 +55616,14 @@
   "67bb436f80a28e0c": {
    "verdict": "ok",
    "note": "glossary fs-id1927608; body fs-id1478018",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "67c428e9bfeda569": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1466960(c); key no | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -59837,6 +59813,14 @@
     "result": "agrees"
    }
   },
+  "700937f442a6df7e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(d); key Pb(OH)₂(s) ⇌ Pb²⁺(aq) + 2OH⁻(aq) | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "700ba44556303831": {
    "verdict": "ok",
    "note": "glossary recall: micropyle (fs-idm247068400) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -61384,6 +61368,10 @@
   "72ce1d1942dade05": {
    "verdict": "ok"
   },
+  "72d0b4ed332f176c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14208112(a); key (self-check model answer) | carried December 1, 2026 (parent): the rubric clause that repeated the stem’s concentration replaced by the computed one; question and model answer unchanged"
+  },
   "72d3071928236ab6": {
    "verdict": "ok",
    "note": "source exercise fs-idp203400832: 40 e, Zr; source Zr",
@@ -61828,14 +61816,6 @@
     "result": "agrees"
    }
   },
-  "73c06b9be8f9afd0": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(a); key Ksp = [La³⁺][F⁻]³",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "73c316f76905ebdb": {
    "verdict": "ok",
    "note": "Disclosed correction (verify-source-keys.mjs DISCLOSED_DEVIATIONS, exercise fs-idm70127392, erratum 133, m66488 solution fs-id1441032): source names PpYY/PpYy/ppYY/ppYy (purple/white flower-color genotypes from an unrelated item) for the printed RrYY x rrYy seed-shape cross. Independently re-derived the cross: parent RrYY gametes are RY/rY (2 types, Y fixed homozygous); parent rrYy gametes are rY/ry (2 types, r fixed homozygous); the 2x2 grid gives RrYY, RrYy, rrYY, rrYy — matching the page's corrected model answer exactly, with RrYY/RrYy round-yellow and rrYY/rrYy wrinkled-yellow (1:1 phenotype ratio) and a 2x2/four-square grid (each parent contributes only 2 gamete types). CHECKS clauses restate the page's own corrected model answer, per the chapter brief's instruction to check against the correction rather than the source's wrong solution, with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -62182,6 +62162,14 @@
   "7472d9529695024d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7478a92d233eb6d5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14726720; key CaSO₄·2H₂O | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -63329,6 +63317,14 @@
    "verdict": "ok",
    "note": "m66491 critical-thinking solution fs-id2491136: 'The Chromosomal Theory of Inheritance proposed that genes reside on chromosomes. The understanding that chromosomes are linear arrays of genes explained linkage, and crossing over explained recombination.' Page model answer is verbatim. Four CHECKS clauses each restate a fragment of that sentence, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "765e8a1095e75209": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(a); key LaF₃(s) ⇌ La³⁺(aq) + 3F⁻(aq) | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7663c102a9fd3b32": {
    "verdict": "ok",
    "note": "CT fs-id1478468 solution fs-id1765683 verbatim"
@@ -63450,14 +63446,6 @@
    "note": "summary cloze from § summary: \"Fungi, as food, play a role in human nutrition in the form of mushrooms, and also as agents of fermentation in the production of bread, che…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "76aa28cc5f55859d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp1466960(a); key yes",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -65349,6 +65337,14 @@
   "7a12df28003632bb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7a12ec7140976308": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1466960(d); key yes | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -76985,14 +76981,6 @@
     "result": "agrees"
    }
   },
-  "906e79734af05ade": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(b); key CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "907c4ffd55dd74b9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78341,14 +78329,6 @@
   "92e319aa3f5a77e6": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "92e9cd166ac69576": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp14726720; key CaSO₄·2H₂O",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "92eaf8c9636ad4a7": {
    "verdict": "ok",
@@ -79831,10 +79811,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "95b9b4b7b1bf0ff6": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm16601024 part (a): selfcheck (blind-solve ruling), model answer the source equation H₃BO₃ + H₂O ⟶ H₄BO₄⁻ + H⁺ plus a sentence naming B(OH)₄⁻ and H₃O⁺ writings (needs a solution deviation)"
   },
   "95bff0fde60c595d": {
    "verdict": "ok",
@@ -82655,6 +82631,14 @@
   "9b0ff7af011abd0d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9b1b58d6eb39ece0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(b); key Ksp = [Ca²⁺][CO₃²⁻] | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -92759,6 +92743,14 @@
     "result": "agrees"
    }
   },
+  "ae56d53159f23d0b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1466960(b); key no | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ae57c695fc4d9b1f": {
    "verdict": "ok",
    "note": "re-derived by the parent (IA ch3 re-review, Sep 28 2026): y=3: horizontal line {y:3}; answer JSON matches the equation in the stem",
@@ -93435,6 +93427,14 @@
    "note": "Locally authored textin from glossary definition 'electromagnetic spectrum' (fs-idm194226544): 'range of all possible frequencies of radiation'. Answer matches the glossary term exactly. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "af6ae63ca85bda4d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(a); key Ksp = [La³⁺][F⁻]³ | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -95522,6 +95522,14 @@
     "result": "agrees"
    }
   },
+  "b3978e30337ac4fd": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp1242128; key 1.0\\times10^{-11} | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b3992bcf122b10de": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -97378,6 +97386,14 @@
     "result": "agrees"
    }
   },
+  "b73bd495f103340e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp2904912; key Ksp = [Mg²⁺][OH⁻]² | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b73c02844175a087": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98081,6 +98097,14 @@
   "b86a45ac84ed67a8": {
    "verdict": "ok",
    "note": "glossary recall: synaptic signal (fs-id1406679) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b86ec305c02eb9f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(b); key CaCO₃(s) ⇌ Ca²⁺(aq) + CO₃²⁻(aq) | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -99131,14 +99155,6 @@
   "ba47af6159dfb1cd": {
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-idm71000694 — model answer is the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "ba47b70e8b2dc6b7": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(c); key Ag₂SO₄(s) ⇌ 2Ag⁺(aq) + SO₄²⁻(aq)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "ba49ab0b1b682e5b": {
    "verdict": "ok",
@@ -103778,14 +103794,6 @@
     "result": "agrees"
    }
   },
-  "c31fb95644242d15": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp2904912; key Ksp = [Mg²⁺][OH⁻]²",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c3211312941509d1": {
    "verdict": "ok",
    "note": "source exercise fs-idp15085264(e); key 2.6\\times10^{-4}",
@@ -108277,6 +108285,14 @@
     "result": "agrees"
    }
   },
+  "cb5fc334e4ddf3b8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp1242128; key AgBr | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cb6891018794a143": {
    "verdict": "ok"
   },
@@ -109329,14 +109345,6 @@
    "verdict": "ok",
    "note": "re-read against CNXML m58913; keyed sentence/table checks out | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "cd847c6f28c235f9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp1466960(d); key yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "cd868aa0a0beccc5": {
    "verdict": "ok",
    "note": "parent re-read 2026-09-24 (Microbiology ch14.5-18 re-review): model answer and rubric checked against the module; checks quote module sentences, no new claims"
@@ -110366,14 +110374,6 @@
   "cf74f60ac7d506de": {
    "verdict": "ok",
    "note": "source exercise fs-idp15391168 part (b); key 9.0 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "cf755a2b86f05ee9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp13118608(a); key LaF₃(s) ⇌ La³⁺(aq) + 3F⁻(aq)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119204,6 +119204,14 @@
     "note": "parent Sep 23 2026: synonym of the key, already graded correct by the accept list/plural fold; key stands"
    }
   },
+  "e0c88a2d227db6cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(d); key Ksp = [Pb²⁺][OH⁻]² | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e0c898a51dde8ebe": {
    "verdict": "ok",
    "note": "body cloze, m46604 fs-id2250789: 'cerebellar role in procedural memory' ; accept procedural memory|motor|motor memory (next sentence: procedural memory is motor memory)",
@@ -120600,14 +120608,6 @@
   },
   "e3839abf6449119c": {
    "verdict": "ok"
-  },
-  "e3864cbf34aac600": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp2904912; key Mg(OH)₂(s) ⇌ Mg²⁺ + 2OH⁻",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "e38bc3da2ccf0d0e": {
    "verdict": "ok"
@@ -123291,10 +123291,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "e910569d7c6ede2e": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp14208112(a); key (self-check model answer)"
   },
   "e913150916e4a104": {
    "verdict": "ok",
@@ -126049,6 +126045,14 @@
   "edfa7efa061f830b": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: antisepsis (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "edfc16be93d17087": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13118608(c); key Ag₂SO₄(s) ⇌ 2Ag⁺(aq) + SO₄²⁻(aq) | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -131949,14 +131953,6 @@
     "result": "agrees"
    }
   },
-  "f90b2ed704507aa1": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp1242128; key AgBr",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "f90d5282f0900fff": {
    "verdict": "ok",
    "note": "cloze from fs-id2336934 'The central strand of the flagellum, the axial filament, is formed from one centriole…'",
@@ -133513,6 +133509,14 @@
     "result": "agrees"
    }
   },
+  "fbba911a08102a42": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1466960(a); key yes | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fbbb9462856beca1": {
    "verdict": "ok",
    "note": "Matches m66445 exercise fs-id1718974, solution fs-id1628564: 'A light microscope would be ideal when viewing a small living organism, especially when the cell has been stained to reveal details.' Model answer verbatim; both CHECKS clauses restate the solution. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -134484,14 +134488,6 @@
   "fd95395d8bae00ed": {
    "verdict": "ok",
    "note": "source exercise fs-idp18848768 (options-differ) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "fd96acf770a9a250": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp1242128; key 1.0\\times10^{-11}",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

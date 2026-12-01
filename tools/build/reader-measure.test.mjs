@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { measureTranscript, transcriptsAt } from './reader-measure.mjs';
+import { lastLineThrough, linesRead, measureTranscript, runsOf, transcriptsAt } from './reader-measure.mjs';
 
 const usage = (input, read, created) => ({ input_tokens: input, cache_read_input_tokens: read, cache_creation_input_tokens: created, output_tokens: 9 });
 const assistant = (id, tokens, ...content) => JSON.stringify({ type: 'assistant', message: { id, usage: usage(...tokens), content } });
@@ -47,4 +47,28 @@ test('a directory is read for its transcripts, in name order, and nothing else',
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+// Chapter 15's first checker of 15.1 opened 240 of the playbook's 3,140
+// lines; `--coverage` is the reading that shows it.
+test('the lines of a document a transcript opened: Reads and sed ranges, never a grep', () => {
+  const doc = 'docs/subjects/chemistry.md';
+  const transcript = [
+    assistant('m1', [1, 0, 1], use('Read', { file_path: `/repo/${doc}`, offset: 11, limit: 10 })),
+    assistant('m2', [1, 0, 1], use('Bash', { command: `cd /repo; sed -n '31,33p;40,41p' ${doc}; sed -n '90,99p' other.md; grep -n rule ${doc}` })),
+    assistant('m3', [1, 0, 1], use('Read', { file_path: '/repo/docs/subjects/chemistry-inherited.md' })),
+    assistant('m4', [1, 0, 1], use('Read', { file_path: `/repo/${doc}`, offset: 58 })),
+  ].join('\n');
+  const read = linesRead(transcript, doc, 60);
+  assert.deepEqual(runsOf(read), [[11, 20], [31, 33], [40, 41], [58, 60]]);
+  assert.equal(linesRead(assistant('m1', [1, 0, 1], use('Read', { file_path: `/repo/${doc}` })), doc, 60).size, 60, 'a Read with no range is the whole file');
+  assert.equal(linesRead(assistant('m1', [1, 0, 1], use('Bash', { command: `grep -n "" ${doc}` })), doc, 60).size, 0);
+});
+
+test('the required part runs from the top through the named section, its subsections included', () => {
+  const markdown = ['# Title', 'a', '## Exercises', 'b', '### Stems', 'c', '## Notation', 'd', '### Signs', 'e', '## Shape rows', 'f'].join('\n');
+  assert.equal(lastLineThrough(markdown, 'Notation'), 10);
+  assert.equal(lastLineThrough(markdown, 'Stems'), 6);
+  assert.equal(lastLineThrough(markdown, 'Shape rows'), 12);
+  assert.equal(lastLineThrough(markdown, 'Figures'), null);
 });

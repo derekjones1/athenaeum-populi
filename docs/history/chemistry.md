@@ -12492,3 +12492,122 @@ found it; `chemistry.before.md` lacks three sentences added later today).
 
 - "A round run without the snapshot is paid for with a remap script or a second solve."
 - ": a re-solve of an unchanged question is waste."
+
+## What the chapter 15 agents read, measured: three cuts, a checker that read 240 lines, and 15.1 read again (December 1, 2026)
+
+Derek, on the measuring tool: “Let's run that reader measure to see what
+could be cut, if any. try to be conservative I'd rather read more and be
+more accurate than risk fidelity”, then “All 4 please” on the four
+recommendations. One main session; two agents (an Opus checker, a Fable
+solver of seven items).
+
+### Measured
+
+Almost all of what the sixteen agents held was the playbook, the run facts,
+the source, the keys, and the page under review. Three things were not:
+
+- **Author 15.1 read the gate agent's whole pre-built page**
+  (`gate15/full-15.1.md`, 47 thousand characters, about 27 thousand tokens)
+  beside the per-shape forms file the recipe prescribes.
+- **Both authors read the chapter's whole values report**; the 15.2 author
+  needed about half of it.
+- **Checker 15.1 read its page once whole and again in ranges** (about 25
+  thousand tokens twice).
+
+And one agent read too little: **Checker 15.1 opened 240 of the playbook's
+3,140 lines** ("Numeric keys" only), where its brief says the top through
+"Notation"; Checker 15.2 read 1,558. Its launch prompt was the longer one
+and steered it to rework every numeric key.
+
+### The four changes
+
+1. `run.md`: the forms files carry "each decided shape as ONE passing item,
+   never the page whole".
+2. `run.md`: the values agent writes "a constants file and one per section;
+   an author reads its own".
+3. `reader:measure --coverage <document> --through <heading> --require
+   <words>` counts the lines of a document each agent opened (Reads and
+   `sed` ranges; a `grep` is no reading) and exits 1 when a required agent
+   left part unread; `run.md`: "A returning checker is measured before its
+   report is used … and resumed with the required ranges it left unread";
+   `checker.md`: "Read a long file in consecutive ranges from its first
+   line; the parent measures what you opened." On the chapter 15
+   transcripts it refuses Checker 15.1 and passes both authors and Checker
+   15.2.
+4. A completing check of 15.1 by a fresh Opus checker that read the brief,
+   the playbook from the top through "Notation" and "Figures", the
+   inherited page, the run facts, and the page whole: 3 defects and 15
+   judgments, no number questioned.
+
+### What the completing check found, and the rulings
+
+Fixed on the page:
+
+- **Printed 21** linked "solubility products for calcium salts" where the
+  source links "Appendix J". The cause was a lint: `appendixLinkImperative`
+  took the source's own "Refer to Appendix J for…" for an imperative the
+  item added, and the page had moved the link to pass it. The lint now
+  takes "Refer to" as it takes "See" (one sentence of the book's source),
+  with a test; both stems link "Appendix J" and the footer's clause is gone.
+- **Printed 9's shared hint** pointed at the example that works part (b)'s
+  two keys; the clause is dropped from the eight items. The same for the
+  two items of Example 11's Check Your Learning, whose hint pointed at the
+  sentence that names the precipitate.
+- **Printed 57**: a period after the stem's closing parenthesis in its three
+  items, with a footer clause.
+- **Printed 31**: the lead-in is turned into one question ("Does the
+  following compound precipitate from a solution that has the
+  concentrations indicated?"), as printed 7's is; it had kept the source's
+  question and added a second.
+- **Printed 15(a), 15(b)**: the rubric clause that repeated the stem's
+  concentration is the computed one ("6.4 × 10⁻⁹ M = [Ag⁺]", "2.3 × 10⁻⁵ M
+  = [Ca²⁺]").
+- **The footer**: names the closing questions the page adds to its choices;
+  says the Milk of Magnesia text-ins write Ksp and Kw plain; no longer
+  prints CaSO₄·2H₂O, which is the key of printed 21's two choices.
+
+Kept, each a judgment: the Summary's first bullet merging two source
+paragraphs split by a display; the second word change in the corrected
+selective-precipitation sentence (the footer says the sentence is
+corrected); different hints for a number and the yes/no after it; the
+author-worded `####` sub-headings, and printed 41 and 59 under labels that
+do not describe them; the label-misprint notes of 17(a) and 17(d), which
+follow 14.3's; printed 55's hint naming the common ion; printed 57's K_w
+chain in prose in the fill-in, as its two text-in siblings must write it.
+
+Records: twelve carried by `ledger-carry plan` (ten hints, two links), two
+self-checks carried by the parent with their notes, and seven items
+re-solved by a fresh Fable solver given the new stems alone — 7 agree. It
+noted that 57's K_w is unused and that "the ionic reaction" could be read
+as wanting water's too; the stem is the source's.
+
+### Words
+
+`docs/briefs/chemistry/run.md`, 7,062 → 7,100 (budget 7,100, 0 left; the
+parent's reading 14,945 of 15,000). `docs/briefs/chemistry/checker.md`,
+3,730 → 3,747.
+
+### Close-out
+
+`npm test`, `verify:replay`, the build, and `check:build` green;
+`verify:typed` on chapter 15: 157 items, 0 not graded correct. The browser
+suite was not re-run for these edits; the 15.3 run's close-out runs it.
+
+### For Derek
+
+1. **`run.md` is at its budget again.** This morning's tightening set it to
+   7,100 from 7,400; the three rules above used the 38 words it left.
+   **Recommendation:** raise it to 7,250 — the document is 300 words smaller
+   than it was yesterday, and the next rule should not need a consolidation.
+2. **15.1's sub-headings.** Printed 41 sits under "Predicting
+   precipitation" and printed 59 under "More solubility calculations".
+   **Recommendation:** leave them; a heading cannot move an exercise out of
+   source order, and the labels mislead nobody about what to do.
+3. **Printed 57's fill-in writes its K_w chain half in prose.**
+   **Recommendation:** keep, with its two text-in siblings, under the
+   sentence ruled today for a concentration in a stem.
+
+### Next
+
+Section 15.3 Coupled Equilibria, run now as the test of the consolidated
+playbook and recipe, and measured against the 15.1–15.2 run.

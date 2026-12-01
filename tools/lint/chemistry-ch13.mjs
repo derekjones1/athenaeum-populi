@@ -32,11 +32,14 @@ const STEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'selfcheck', 'sortbins
  * a link "[Appendix X]" whose clause — from the last "(", ".", "?", "!",
  * ";", or ":" before it — opens with an imperative the item added ("Use the
  * value of $R$ in [Appendix D](…)", "; use the standard enthalpies of
- * formation in [Appendix G](…)", "Look up …"). "See" is the source's own
- * form and stays; "Using" is a participle, not an imperative.
+ * formation in [Appendix G](…)", "Look up …"). "See" and "Refer to" are the
+ * source's own forms and stay (15.1's "Refer to [Appendix J](…) for
+ * solubility products for calcium salts.": refused until December 1, 2026,
+ * the page had moved the link off the words the source links); "Using" is a
+ * participle, not an imperative.
  */
 const APPENDIX_LINK = /\[(Appendix [A-Z])\]\(\/physical-sciences\/chemistry\/appendices\/[^)]*\)/g;
-const IMPERATIVE = /^(?:use|look\s+up|look|find|consult|refer\s+to|take|get|obtain|check)\b/i;
+const IMPERATIVE = /^(?:use|look\s+up|look|find|consult|take|get|obtain|check)\b/i;
 export function appendixLinkImperative(text, items) {
   const hits = [];
   for (const item of items.filter((entry) => STEM_KINDS.includes(entry.kind))) {
