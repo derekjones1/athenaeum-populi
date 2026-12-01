@@ -22,6 +22,7 @@
     "test": "node --test && npm run validate && npm run verify:content && npm run verify:answers && npm run verify:source-keys && npm run verify:source-coverage && npm run verify:kc-sources && npm run verify:source-tables && npm run verify:fillin-residual && npm run verify:ledger && npm run lint && npm run check:figures && npm run corpus:budget",
     "check:figures": "node tools/figures/check-figure-overlaps.mjs content",
     "corpus:budget": "node tools/build/corpus-budget.mjs",
+    "reader:measure": "node tools/build/reader-measure.mjs",
     "figures:status": "node tools/figures/check-figure-overlaps.mjs --status",
     "figures:convert": "node tools/figures/convert-figures.mjs",
     "figures:numberlines": "node tools/figures/convert-inline-numberlines.mjs",

@@ -12199,3 +12199,296 @@ left, the parent's none.
 
 Unchanged: Section 15.3 Coupled Equilibria, as the entry above describes,
 opening with the consolidation of item 1.
+
+## The older carry-overs: the first chapter 14 list, fixes 5–7 of its report, and a consolidation of the playbook and the recipe (December 1, 2026)
+
+Derek, on the carry-overs named at the end of the entry above: “Let's start
+on this one now.” One main session; five agents — a Sonnet reader that
+checked `run.md` for the report's gaps, two rewriters (the playbook, the
+recipe), and two second readers that had not seen the rewriters' notes.
+
+### Accepted as built
+
+The gate pass's items 1 (the water form makes three printed equations
+answers) and 4 (no sentence for a partner the ruling refuses). From the
+first chapter 14 list: item 9 (4.2's stale deviation entry removed by a gate
+change), item 10 (one standing figures note, no decimal-places variant), and
+item 14 (the two chapter 9 Source notes moved). Item 1 of that list was
+confirmed on December 1. Nothing changed for these.
+
+### Three playbook clauses (items 4, 6, 11)
+
+- "Graph readings": "**A pH read to the whole number and then antilogged
+  takes no reading token**: its key is `sig-figs:1 last-digit:0`, the stem
+  saying "Read the pH to the nearest whole number." (14.2's lime juice)."
+- The `role` row: "A second item where a second role is chosen among the
+  products (14.1's conjugate base)."
+- "Source defects and Source notes": "**A Source note for an item inside a
+  `followup` sits after the exercise's last item and names no species**:
+  beside the hidden follow-up it would tell which choice opens it."
+
+### The report's fixes 5–7
+
+A Sonnet reader took the report's ten topics to `run.md` as it stands: one
+was covered (the close-out order is stated once) and nine were missing. The
+recipe gained, each under the step that triggers it:
+
+- **Fix 5**: "After its second round a fresh agent takes over from a
+  written list of the open findings." (the gate agent; chapter 15's was
+  resumed ten times to 754 thousand tokens).
+- **Fix 6**: where a split chapter is cut (a section boundary, the first
+  run the smaller and holding the sections the rest lean on), with the
+  interim landing's paragraph quoted; the agents a run drops, as a table
+  with a row for a run of new shapes; a checker finding that needs a
+  ruling comes to the parent; where two readers disagree the parent rules
+  from the source and the playbook; while a decision of Derek's is open
+  the page carries the recommended form; each new page measured at phone
+  width before the readings; a lint stays off only for a hit that is
+  Derek's to decide.
+- **Fix 7**: `npm run reader:measure -- <a session's subagents folder>`
+  (`tools/build/reader-measure.mjs`, with tests) reads each agent's
+  transcript and prints the context it held at its first write and at its
+  peak, with the files it had read. On the chapter 15 run: the two authors
+  held 279 and 310 thousand tokens before their first write and peaked at
+  370 and 488; the checkers 182 and 240; the consistency reader 305; the
+  gate agent 163, peaking at 754. The report's 117 thousand for an author
+  was chapter 14's; the reader budget's 24,400 words are a small part of
+  it. The recipe's "What a chapter cost" names the command.
+
+### The consolidation
+
+Both documents were at their budgets, so the additions could not land
+without it (`consolidate.md`, "Consolidating a whole document"). Each
+rewriter wrote the text it removed and a ledger of every rule it touched;
+each second reader read every changed hunk, old against new.
+
+- `docs/subjects/chemistry.md`: 34,566 → 34,646 with the three clauses →
+  34,309. 29 rules tightened across "Source and authority" to "Notation",
+  none merged or dropped; nothing from "Shape rows" onward was cut. The
+  second reader read 30 hunks and found nothing lost. Budget 34,567 →
+  34,459: the playbook and both readers are back at their full 150 words of
+  headroom.
+- `docs/briefs/chemistry/run.md`: 7,258 → 7,440 with the new lines → 7,062.
+  24 passages tightened, the most in §1 step 6. The second reader read 28
+  hunks, found nothing lost and one sentence weakened ("A reference to a
+  section is a link (playbook, page skeleton rule 9)"), restored. Budget
+  7,400 → 7,100; the parent's reading 15,100 → 15,000, at 14,904.
+
+Lessons: one became a tool (fix 7), twelve became rule sentences, the rest
+is this entry.
+
+### Close-out
+
+`npm test` green; no page, key, or pin changed.
+
+### For Derek
+
+1. **The nine recipe lines are the parent's drafts of rules the report
+   only named.** Three are judgments rather than records of practice: the
+   first run of a split chapter is the smaller; a fresh gate agent after
+   the SECOND round; neither reader's word is the tiebreak.
+   **Recommendation:** keep them through the 15.3 run and amend from what
+   it shows.
+2. **An author holds about 300 thousand tokens before its first write.**
+   The fixed reading is a fraction of that; the rest is run facts, keys,
+   source, and forms. **Recommendation:** after 15.3, run `reader:measure
+   --reads` on its authors and cut what the list shows was read and not
+   needed, before any further cut to the playbook.
+3. **Still open from the first chapter 14 list**: item 13 only (the "as the
+   question prints it" sentence for a product the stem does not print).
+   Item 12, the named picture above, is on (`NAMED_PICTURE_ABOVE_ON`).
+   **Recommendation:** take 13 with the next grader change.
+
+### Next
+
+Unchanged: Section 15.3 Coupled Equilibria. Item 7 of the 15.1–15.2 list
+(consolidating `run.md` §1 step 6) is done by this pass.
+
+### Text removed from the playbook, verbatim
+
+**Text removed from docs/subjects/chemistry.md, verbatim, by section**
+
+Diff base: `chemistry.start.md` beside this file (the playbook as this job
+found it; `chemistry.before.md` lacks three sentences added later today).
+
+**Source and authority**
+
+- **Pinned source:** "The repository also ships *Chemistry: Atoms First 2e*,
+  which shares 122 of the 149 modules, so the checkout is scoped to the
+  Chemistry 2e collection" (kept: "The checkout is scoped to the Chemistry
+  2e collection").
+
+**The section page, in order**
+
+- Rule 4, **Tables.**: "The source's numbered markers are not kept: a
+  superscript numeral on "Density (g/mL)" reads as a power." (kept: the
+  first clause).
+- Rule 9, **A reference to an appendix is a link to the appendix's page**:
+  "A hint may name an appendix or a section ("Find the standard enthalpies
+  of formation in Appendix G.") but takes no link: a hint is plain text."
+  (kept: the rule, pointing at "Hints", which states "a hint is plain
+  text").
+- Rule 9, **A reference to a whole chapter is resolved to the section
+  meant**: "never a link to the chapter's landing page, which holds no
+  content" (removed: "which holds no content").
+- Rule 9, **Where the content asks the learner to consult what an appendix
+  holds, …**: "The test is what the learner must do, not what the source
+  marked up:".
+- Rule 9, **Every other appendix still needs its link on each item that
+  needs it**: "wherever a stem says them — "Using the periodic table,
+  classify…" — since the link opens the table beside the item."
+
+**Exercises**
+
+- Opening rule: "The source keys the odd-numbered exercises and every Check
+  Your Learning; an item is built on those and on the module's glossary and
+  summary" (kept: "An item is built on those keys and on the module's
+  glossary and summary"; what the source keys is in "Source and
+  authority").
+
+**Stems**
+
+- **A plain-text address in a stem that no longer answers**: "so the page
+  does not link a dead page".
+- **A key to a place coarser than the data force**: "The sentence is for a
+  key COARSER than the data;".
+- **A part that leans on an earlier part**: "keeps the source's words: the
+  coverage gate matches a part to its source by its stem."
+- **A stem that needs an example or an exercise of another section**: "(an
+  absolute site-root path; plain text only for a section not yet on the
+  site)" — a restatement of page-skeleton rule 9.
+- **A count is asked before the quantity it counts.**: "The grader's own
+  feedback names the count ("now round it to 2 significant figures"), so a
+  "how many significant figures can you justify" item goes first."
+
+**Numeric keys**
+
+- **A step-rounder is told, not accepted**: "the grader answers a miss just
+  outside the allowance with "Close, but not within rounding of the
+  answer…" (grader: `compareMeasured`'s `near`);".
+- **A key the source's own rounded stem misses is a corrected key.**: "(the
+  stem was built from the answer and rounded)".
+- **A constant is data like an atomic mass.**: "(test:
+  `verify-source-keys.test.mjs` counts notes opening "*Source note:* the
+  answer graded " against the entries)".
+- **A whole-number key whose trailing zeros hide its count is written
+  plain, and so is its display**: "with the standing note, "the answer
+  graded for this exercise is written to the number of significant figures
+  its data give" (lint: the full note, `DATA_FIGURES_NOTE` in
+  `tools/lint/chemistry-readings.mjs`, word for word)." (the note's full
+  wording stays in "Source defects and Source notes").
+
+**Added items**
+
+- **Fillers.**: "(a chapter-opening module can leave two objectives with
+  none)"; "On such a page the added items are most of the practice, so:".
+- **Beyond the floor: one item for a subsection nothing practises.**:
+  "(2.7's HBr item accepts "hydrobromic acid" and is still not practice in
+  naming acids)".
+- **A long group is divided by `####` sub-headings where its run changes
+  kind.**: "No count forces one — a run of thirty items of one kind has no
+  seam to label — so any group of more than about twenty items is read for
+  seams."
+- **A Check Your Learning item is not repeated in `## Practice`**: "every
+  keyed exercise reaches the page, and the footer says the source repeats
+  it".
+
+**Hints**
+
+- **A hint for a calorimetry item whose solution's mass is the water plus
+  what dissolved says so**: "the water's mass alone gives a neighbouring
+  value the item marks wrong."
+- **The periodic table is not such a figure**: "("…with the atomic mass
+  from the periodic table", the table above)".
+- **A hint that sends the learner to a figure is checked against the
+  image, not its description**: "6.1's hint sent three wavelengths to a
+  figure whose color strip has no marks inside it, under a description that
+  says, truthfully, that it has a wavelength scale."
+
+**Selfchecks**
+
+- **A bare value or bare symbol**: ", and a one-letter clause checks
+  nothing".
+- **A "write a set of …" answer**: ", so a learner who wrote a different
+  correct set can tick every box".
+
+**Source defects and Source notes**
+
+- **Corrected parts of one exercise that share a reason and stand together
+  take ONE note, plural, after the last of them**: "— the page prints no
+  part letters —" (kept as "never part letters").
+
+**The footer**
+
+- **A body table, figure, or worked example that prints the key of an item
+  the page cannot move, above it or below**: "(8.4's table of the electron
+  configurations and bond orders of the second-period diatomic molecules,
+  above the bond-order exercises)" (the quoted footer clause, the same
+  instance, stays).
+
+**Notation**
+
+- **A tilde that means "about" before a math span goes inside the span**:
+  ", so the line cannot break between them".
+- **State symbols**: "(mhchem follows IUPAC)".
+
+### Text removed from the recipe, verbatim
+
+**Text removed from `docs/briefs/chemistry/run.md` — verbatim, by section**
+
+**(opening, before §0)**
+
+- "with that book's content rules swapped for this one's: only the source's keyed exercises are graded and the unkeyed ones are omitted; worked examples and their Check Your Learning items; numeric keys graded to their significant figures; `## Key equations`. Two readings are added:"
+
+**0. Shape, and why**
+
+- (The parent adds the exercise counts on a calculator) ": an example with two Check Your Learning items was once read only for the first."
+
+**1. Before the wave**
+
+**Step 3, PDF pages**
+
+- "(chapter 1's at indexes 1135–1137 and chapter 2's at 1137–1138; the run facts carry this chapter's). A section's range ends on the next section's first page."
+- (The PDF range is checked as INDEXES) "(9.1 ends on p-0428, where 9.2 begins)"
+
+**Step 4, Extraction**
+
+- "— number, formula, equation, configuration, ordering, quantum-numbers, subshell, words, sentence, drawing —"
+- (NOTES) ": a part that is only an image, an answer that is only an image, a part the solution leaves unkeyed, a lettered answer under a stem whose parts are in another exercise."
+
+**Step 6, Run facts**
+
+- (figures and sign) ", and the parent rules on each flagged row" — still stated in "The run facts screen EVERY numeric key".
+- (Appendix A is the exception) "("Using the periodic table, …")" — second printing of the instance; "and every OTHER appendix still needs its link on each item that needs it." "A link to a table appendix (C–M) opens the table over the page with a row filter (playbook, "Appendices"); the author adds nothing for it."
+- (every reference to another section) "A reference to a section is a link (playbook, page skeleton rule 9);" — rule 9 is still cited once, at the appendices.
+- (Every numeric key is run, not read) "("269.5 → 270" stood for a value that is 269.46 by one route and 269.64 by the other)"
+- (A "moved" example result) "; 273.15 was not the cause"
+- (A source ANSWER IMAGE) "(chapter 8's "chlorate ion" drawing has a carbon atom at its centre)"
+
+**Step 6a, Gate probe**
+
+- "The source gates were written from the shapes of the chapters already on the site, and a shape they have not met fails a sound page in the middle of the wave, or lets a part go unrequired. The probe builds, for every keyed unit of the chapter, the item the page will carry — the source's own stem, the source's own answer as its key — and asks both gates what they will be asked of the real page."
+- "The probe is the only early reading the gates give: `verify-section` does not run them, so an author never sees a gate failure, and the parent first sees one after `build-map`."
+- (The automatic gate probe is not the probe.) "It builds one item per keyed unit from the bare source stem; an agent builds every NEW shape as the page will carry it — the page's real stem, its link and closing sentence — right key and wrong key, before the wave."
+- (A new answer form) ": it holds the gates' code in its context."
+- (The gate agent's forms files) ", and three authors copy what one forms file carries."
+
+**2. The wave**
+
+- (The source-keys gate reads a correction in a model answer) "— a corrected word, number, or sentence, the first and last word, a single letter, a state symbol, the words added beside a drawing:"
+- (An item that names a marked atom) "finds each value of an answer that tells atoms apart by marking a symbol inside the formula, and"
+
+**Before a ruling is sent**
+
+- (A hint is read against what it points at) "(three hints pointed at the one figure or sentence that prints the answer)"
+- (The parent opens every quotation) ": a reader's "opened" is not the parent's "seen", and"
+
+**3. The blind solve**
+
+- "So read every answer's `note`, not only the disagreements, and every note that names the form, whatever the tally says."
+- (What the solve does not read) ": the alt on the masked page is the author's reading of it, and a solver who reads only the alt repeats the author's mistake."
+
+**Edits after the solve**
+
+- "A round run without the snapshot is paid for with a remap script or a second solve."
+- ": a re-solve of an unchanged question is waste."

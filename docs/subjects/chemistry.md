@@ -19,9 +19,8 @@ this file wins.
 
 - **Pinned source:** `openstax/osbooks-chemistry-bundle` at the commit in
   `data/openstax/source-lock.json` (bundle `chemistry-bundle`, book
-  `chemistry`, collection `chemistry-2e`, `col26069`). The repository also
-  ships *Chemistry: Atoms First 2e*, which shares 122 of the 149 modules, so
-  the checkout is scoped to the Chemistry 2e collection
+  `chemistry`, collection `chemistry-2e`, `col26069`). The checkout is
+  scoped to the Chemistry 2e collection
   (`moduleScope: "mapped-collections"`, 149 modules);
   `npm run source:fetch -- --bundle chemistry-bundle` materializes it.
 - **Visual authority:** `sources/chemistry-2e_-_WEB.pdf` (generated
@@ -91,8 +90,7 @@ differences:
 4. **Tables.** A table's title is a bold line directly above the table; a
    table footnote is a sentence directly below it, marked `*`, `†`, `‡`,
    `§` in the order the notes first appear (written `\*` for the first).
-   The source's numbered markers are not kept: a superscript numeral on
-   "Density (g/mL)" reads as a power.
+   The source's numbered markers are not kept.
 5. **`## Summary`** is the module's "Key Concepts and Summary" section, one
    bullet per source paragraph.
 6. **`## Key equations`** — the module's `key-equations` section, one
@@ -132,9 +130,8 @@ differences:
    to the appendix's page** in the same places,
    `[Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)`.
    The footer says "the references to Appendix G linked to its page in this
-   book". A hint may name an appendix or a section ("Find the standard
-   enthalpies of formation in Appendix G.") but takes no link: a hint is
-   plain text.
+   book". A hint may name an appendix or a section but takes no link
+   ("Hints").
    **A hint names the section that teaches what the item needs and this
    page does not** — a definition as well as a constant or a table
    (11.1's force-name items need Section 10.1's forces, and the attraction
@@ -142,7 +139,7 @@ differences:
    **A reference to a whole chapter is resolved to the section meant**:
    the source's words stay and the section follows in parentheses as a
    link — "the chapter on thermochemistry ([Section 5.3 Enthalpy](…))" —
-   never a link to the chapter's landing page, which holds no content
+   never a link to the chapter's landing page
    (lint; a link that names the chapter's opening figure, which is only on
    the landing, is the exception). Where the reference already stands
    inside a parenthesis, the link follows a comma instead of a second
@@ -153,8 +150,7 @@ differences:
 
    **Where the content asks the learner to consult what an appendix
    holds, the words are linked to that appendix even where the source
-   links nothing.** The test is what the learner must do, not what the
-   source marked up: a stem, an example, or a body sentence that sends the
+   links nothing.** A stem, an example, or a body sentence that sends the
    learner to a table the page itself does not show — "Using the periodic
    table, predict…" on 2.6, which shows none (Appendix A); a formation
    enthalpy, a solubility product, an ionization constant, a reduction
@@ -183,9 +179,7 @@ differences:
    link on each item that needs it**, since each item is answered on its
    own and only the periodic table is at hand. A page that shows the table
    itself (2.5 prints the periodic table) links the words all the same
-   wherever a stem says them — "Using the periodic table, classify…" —
-   since the link opens the table
-   beside the item.
+   wherever a stem says them.
    **A link to a table appendix opens the table over the page**:
    Appendices C–M declare `lookup: true`, and on a section page a body link
    to one of them opens it in a dialog with a "Filter rows" field
@@ -225,9 +219,8 @@ differences:
 
 **Every keyed source exercise reaches the page, one component per lettered
 part, in source order within its objective group. The unkeyed exercises are
-omitted, and the footer says how many.** The source keys the odd-numbered
-exercises and every Check Your Learning; an item is built on those and on
-the module's glossary and summary, never on an answer the author derived.
+omitted, and the footer says how many.** An item is built on those keys and
+on the module's glossary and summary, never on an answer the author derived.
 An example may end with more than one Check Your Learning, each with its own
 Answer note (5.2's copper example); each is a keyed unit the page
 carries, the first `<example id>#check`, the second `#check2`. A Check Your
@@ -400,7 +393,7 @@ finished page; an author still lists only the first two kinds.
   earlier part first, when that part's answer holds no key of the later
   one (4.3: the outline is a chain of steps with no number).
 - **A plain-text address in a stem that no longer answers** is printed
-  without its scheme, so the page does not link a dead page; the footer
+  without its scheme; the footer
   says what it returned and when, and the erratum the same.
 - **A `multiplechoice` that follows a typed field under one shared stem
   closes with the question it keys**: 8.3's printed 29 asks "indicate the
@@ -416,9 +409,8 @@ finished page; an author still lists only the first two kinds.
   base unit) says "Enter the value without its unit", and the footer says
   which items those are.
 - **A key to a place coarser than the data force** — whole dollars — has
-  the stem say so: "Enter the cost to the nearest dollar." The sentence is
-  for a key COARSER than the data; a source key with more figures than the
-  rules give is a source defect (below).
+  the stem say so: "Enter the cost to the nearest dollar." A source key
+  with more figures than the rules give is a source defect (below).
 - **A part that leans on an earlier part** ("the cube in part (a)", "the
   nail") restates that part's GIVEN data inline, in its own sentence, never
   its answer: "If a cube with an edge length of 0.843 cm is copper and has a
@@ -426,8 +418,8 @@ finished page; an author still lists only the first two kinds.
   that prints the answer of the item above has answered it. "The value you
   measured in the previous item" is only for data the learner measured in a
   simulation. A part that only refers back, with no datum to carry ("This
-  lumber can be used as vertical studs…"), keeps the source's words: the
-  coverage gate matches a part to its source by its stem.
+  lumber can be used as vertical studs…"), keeps the source's words
+  (gate: `verify:source-coverage`).
 - **A part named by its letter is named by its position.** The page prints
   no part letters, so "your prediction from (a)", "the molecules drawn in
   (a) and (b)", and a model answer's "the predictions from (a), (b), and
@@ -449,8 +441,7 @@ finished page; an author still lists only the first two kinds.
   named in the footer; a hint is not where a needed number lives.
 - **A stem that needs an example or an exercise of another section** keeps
   the source's words with the reference named by title and section and
-  linked by page-skeleton rule 9 (an absolute site-root path; plain text
-  only for a section not yet on the site) ("the example “Heat Flow in an
+  linked by page-skeleton rule 9 ("the example “Heat Flow in an
   Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
   then restates in one parenthesis every GIVEN datum the key depends on —
   never the example's result or the exercise's answer (gate:
@@ -514,9 +505,9 @@ finished page; an author still lists only the first two kinds.
   "main-group (representative) element", answered "representative
   element" — is written as the stem writes it and is named by either
   name; so is a `sortbins` bin.
-- **A count is asked before the quantity it counts.** The grader's own
-  feedback names the count ("now round it to 2 significant figures"), so a
-  "how many significant figures can you justify" item goes first.
+- **A count is asked before the quantity it counts.** A "how many
+  significant figures can you justify" item goes first, since the grader's
+  feedback on the quantity names the count.
 - **Every stem ends with its punctuation.** A part that closes the stem
   takes a period — "…the following molecule? CH₄." — and an added "Enter
   …" sentence comes after it. The one exception is a part that is a bare
@@ -701,14 +692,11 @@ finished page; an author still lists only the first two kinds.
     carrying values unrounded (Section 3.3), so a response that rounds each
     step and lands a unit away is graded by the same `last-digit` as any
     other — `0` when every number is in the stem. **A step-rounder is told,
-    not accepted**: the grader answers a miss just outside the allowance
-    with "Close, but not within rounding of the answer…" (grader:
-    `compareMeasured`'s `near`); no key or token changes for it, and no
-    hint needs a sentence about rounding.
+    not accepted** (grader: `compareMeasured`'s `near`): no key or token
+    changes for it, and no hint needs a sentence about rounding.
   - **A key the source's own rounded stem misses is a corrected key.**
     Printed 3.59 dilutes 0.1718 L of 0.3556 M propanol to 0.1222 M and
-    answers 0.5000 L; the stem's numbers return 0.4999 (the stem was built
-    from the answer and rounded). The page keys 0.4999, `sig-figs:4
+    answers 0.5000 L; the stem's numbers return 0.4999. The page keys 0.4999, `sig-figs:4
     last-digit:0` (every number is in the stem), with an item-level Source
     note, an erratum, and a `DISCLOSED_DEVIATIONS` entry. A tie rounded the
     other way is decided by the book's own rounding rule, Section 1.5's
@@ -762,8 +750,7 @@ finished page; an author still lists only the first two kinds.
   the answer graded for this exercise is worked with this book’s value of
   $k$; the source’s answer was worked with another value." — true whether
   or not the source's print still falls inside `last-digit:1` (test:
-  `verify-source-keys.test.mjs` counts notes opening "*Source note:* the
-  answer graded " against the entries).
+  `verify-source-keys.test.mjs`).
 - **Figure counts of a key**: an exact divisor or multiplier keeps every
   figure of the table value (−1387.83 kJ for 3 Mn is 462.610 per mole of
   Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference
@@ -794,10 +781,7 @@ finished page; an author still lists only the first two kinds.
   printed digit (the next rule): 349 bar from a 180-L tank is three, where
   the source prints 350 bar. The source's print never sets the count, the
   data do, and a print the data's count does not reach is a correction
-  with the standing note, "the answer graded for this exercise is written
-  to the number of significant figures its data give" (lint: the full note,
-  `DATA_FIGURES_NOTE` in `tools/lint/chemistry-readings.mjs`, word for
-  word).
+  with the standing figures note ("Source defects"; lint: word for word).
 - **A whole-number datum in a stem counts every printed digit, trailing
   zeros included**: 9.5's
   "500 pounds" is good to the ones place (880 − 500 = 380), and a hedged
@@ -843,14 +827,13 @@ finished page; an author still lists only the first two kinds.
 - **The practice floor is the `default` `BOOK_RULES` profile**: two
   exercises per objective group and five per section, each group with at
   least one auto-graded item (lint).
-- **Fillers.** A group the keyed exercises leave short of the floor (a
-  chapter-opening module can leave two objectives with none) is filled with
+- **Fillers.** A group the keyed exercises leave short of the floor is filled with
   glossary-recall `textin`s, summary or body clozes, and select-the-term
   `multiplechoice` items under `chemistry-inherited.md` "Text recall and
   self-checks" and "Leaks and each thing once" — items whose key the module's own
   glossary or sentence fixes. Before adding a filler to an objective, ask
   whether a keyed exercise placed elsewhere serves that objective at least
-  as well. On such a page the added items are most of the practice, so:
+  as well. Every filler meets these:
   - **One answer fits.** Never blank the last item of an open list ("…to
     medicine and ________") or a word with a common synonym ("reproduced":
     repeated and replicated fit). Run the blank's likely rivals through
@@ -898,9 +881,7 @@ finished page; an author still lists only the first two kinds.
   exercise or Check Your Learning asks …"). Never a second item for a
   subsection, never one for a subsection a source item already reaches,
   and never to lengthen a group for its own sake. An item that only
-  accepts the subsection's term as a second answer does not reach it
-  (2.7's HBr item accepts "hydrobromic acid" and is still not practice in
-  naming acids).
+  accepts the subsection's term as a second answer does not reach it.
 - **A long group is divided by `####` sub-headings where its run changes
   kind.** A sub-heading labels the run below it in the page's own words
   for the thing (a body heading, an example's title, the objective's
@@ -914,9 +895,8 @@ finished page; an author still lists only the first two kinds.
   conversions"). The group's opening items may stand above the first
   sub-heading. **A sub-heading is never placed inside one exercise**: the
   seam is between exercises, and an exercise's stem figure stands under
-  the same sub-heading as all its items. No count forces one — a
-  run of thirty items of one kind has no seam to label — so any group of
-  more than about twenty items is read for seams.
+  the same sub-heading as all its items. Any group of more than about
+  twenty items is read for seams; no count forces one.
 - **Order inside a group:** the source's keyed items first, in source
   order, then the added items — except that an added item goes above a
   keyed `selfcheck` whose model answer prints its key (1.3: the "directly
@@ -927,9 +907,8 @@ finished page; an author still lists only the first two kinds.
   exercise's model answer names the type the next exercise's first part
   asks) (lint: a key the reveal prints, an equation either way round).
 - **A Check Your Learning item is not repeated in `## Practice`** — unless
-  a keyed exercise of the source repeats it (4.4's Freon-12 exercise):
-  every keyed exercise reaches the page, and the footer says the source
-  repeats it — and a Practice item is not a Check Your Learning with the
+  a keyed exercise of the source repeats it (4.4's Freon-12 exercise),
+  which the footer says — and a Practice item is not a Check Your Learning with the
   numbers changed.
 
 ### Hints
@@ -1012,21 +991,19 @@ digits, never states the shape of the result. The line is drawn by pairs:
   split by which part needs which table, since the split tells.
 - **A hint for a calorimetry item whose solution's mass is the water plus
   what dissolved says so** ("the mass of the water and the dissolved solid
-  together"), with no number: the water's mass alone gives a neighbouring
-  value the item marks wrong.
+  together"), with no number.
 - **A hint that sends the learner to read small print in a RASTER figure**
   (a name or a value in a photograph or a scanned chart) also names the
   table that lists it, in plain words. **The periodic table is not such a
   figure**: it is the book's own drawing, opened at full size from the
   "Periodic table" control on every page, with the table of the elements
   under it in Appendix A — so a hint says "the periodic table" and nothing
-  more ("…with the atomic mass from the periodic table", the table above).
+  more.
 - **A hint that sends the learner to a figure is checked against the
   image, not its description**: it stands only where the value can be read
-  off the image itself — a scale, marked where the answer falls. 6.1's
-  hint sent three wavelengths to a figure whose color strip has no marks
-  inside it, under a description that says, truthfully, that it has a
-  wavelength scale. No lint reads a picture.
+  off the image itself — a scale, marked where the answer falls (6.1's
+  color strip has no marks inside it, though its description names a
+  wavelength scale). No lint reads a picture.
 
 ### Selfchecks
 
@@ -1037,7 +1014,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the source's own words — the quantity named, and its value with its
   unit. Two exceptions, each said in the footer:
   - **A bare value or bare symbol** ("0.230 g/mL", "d = 3.3 g/mL") has no
-    words to split, and a one-letter clause checks nothing: the model
+    words to split: the model
     answer names the quantity in the QUESTION's own words ("The density of
     the foam sample is 0.230 g/mL."), and the rubric is that name and the
     value with its unit, as two clauses.
@@ -1068,8 +1045,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   form above: an opening sentence that says what EVERY correct set has (the
   values the question fixes, and the range each free value may take), the
   added label "Sample answer:", and the source's set, whole. The rubric is
-  the opening sentence's clauses, never the source's own rows, so a learner
-  who wrote a different correct set can tick every box. The hint may still
+  the opening sentence's clauses, never the source's own rows. The hint may still
   say which values are free.
 - **The clauses of one rubric do not overlap**: split the model answer's
   words at a seam ("hybridization is introduced" / "to explain the
@@ -1122,6 +1098,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   it sits above the field, and the corrected value or name answers the
   item. Neither a Source note nor the footer repeats a self-check rubric
   clause of three or more words (lint).
+- **A Source note for an item inside a `followup` sits after the
+  exercise's last item and names no species**: beside the hidden follow-up
+  it would tell which choice opens it.
 - **A Source note beside an unanswered item never lets the key be worked
   out**: no source value, no arithmetic, no direction of the error ("the
   product truncated rather than rounded" told the learner to round up).
@@ -1159,7 +1138,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   ("*Source note:* the answers graded for the two items above are written
   to …"), which the test counts for every corrected part of that exercise.
   The note says which items it covers in words a reader of the page can
-  follow — the page prints no part letters — and parts with different
+  follow, never part letters, and parts with different
   reasons keep a note each.
 - **"A key the source's own arithmetic misrounds" needs every number in
   the stem.** Where the factor is a table's (9.1's Venus: 88.8 atm × the
@@ -1279,8 +1258,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **Not a departure, and no clause**: identical source keys; which
   objective a keyed exercise is placed under (the page's structure).
 - **A body table, figure, or worked example that prints the key of an
-  item the page cannot move, above it or below** (lint: a rate law) (8.4's table of the electron configurations and bond orders
-  of the second-period diatomic molecules, above the bond-order exercises)
+  item the page cannot move, above it or below** (lint: a rate law)
   is disclosed in ONE clause that names the items and prints no value: "the
   table of configurations and bond orders above the Practice block prints
   the keys of the bond-order fill-ins of the printed-41 exercise, which
@@ -1441,12 +1419,12 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
 - **A micro prefix inside math is `\mu` before the unit**, `\mu\text{g}`,
   never `\text{µg}` (lint); prose keeps µ (U+00B5).
 - **A tilde that means "about" before a math span goes inside the span**,
-  `(${\sim}10^{-3}$ mol)`, so the line cannot break between them.
+  `(${\sim}10^{-3}$ mol)`.
 - **A dollar sign inside math is `\text{\textdollar}`**; `\$` is for
   prose only (lint).
 - **Life-sciences "Display chemical equations are text, not KaTeX" does not
   apply to this book**: its reactions are `$$\ce{…}$$`.
-- **State symbols** are upright inside `\ce{…}` (mhchem follows IUPAC) and
+- **State symbols** are upright inside `\ce{…}` and
   italic in prose as the book prints them, `H₂O(*l*)`, an item's stem
   included (lint), a `textin`'s too.
 - **A cancelled unit is `\cancel{\text{…}}`**:
@@ -1913,8 +1891,9 @@ listed by the answer's sentence that the question repeats.
 ONE `multiplechoice` per reaction whose options are the reaction's
 reactants, the stem closing with the one role it asks in the answer's own
 words ("Which reactant is the oxidizing agent?"). One item, not one per
-role: with two reactants the second role is the first one's remainder. Not a
-formula `textin`: the stem prints both candidates.
+role: with two reactants the second role is the first one's remainder. A
+second item where a second role is chosen among the products (14.1's
+conjugate base). Not a formula `textin`: the stem prints both candidates.
 
 - **Where the source prints a role's answer as an ion inside a reactant**
   ("P³⁻ is oxidized, O₂ is reduced" for K₃P + O₂), the item asks the role
@@ -2895,6 +2874,9 @@ A value the question asks the learner to read off a graph is graded in a
   5.4 mg/L and the item declares `reading:5.4` on 8.2 (7.1 to 9.3). A
   computed answer whose stem fixes ONE significant figure (11.3's 40% of
   KBr) needs no reading token.
+- **A pH read to the whole number and then antilogged takes no reading
+  token**: its key is `sig-figs:1 last-digit:0`, the stem saying "Read the
+  pH to the nearest whole number." (14.2's lime juice).
 - **The token is declared alone**, on a key that is one number (lint). No
   count of significant figures is asked: `17`, `17.5`, and `18` are all
   readings. The `answerDisplay` is the source's answer in its own words.
