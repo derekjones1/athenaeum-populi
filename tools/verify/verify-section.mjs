@@ -33,7 +33,8 @@
  * there is no non-failing tier.
  */
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ce, checkAnswer, keyAsTyped, preprocess } from '../../assets/js/lib/math/check-answer.mjs';
 import { parseGraphPlotConfig } from '../../assets/js/lib/math/graph-plot-config.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
@@ -45,28 +46,17 @@ import { renderMath } from '../lib/katex.mjs';
 import { hasUnpairedDollar, maskCode, mathSpans, shortcodes } from '../lib/content.mjs';
 import { loadPracticeIndexForBook } from '../lib/practice-index.mjs';
 
-const usage = (detail) => {
-  if (detail) console.error(`verify-section: ${detail}`);
-  console.error('usage: node tools/verify/verify-section.mjs [--skip-lint] <file.md> [...]');
-  process.exit(2);
-};
-let cli;
-try { cli = parseCliArgs(process.argv.slice(2), { boolFlags: ['skip-lint'], positional: { name: 'file' } }); } catch (error) { usage(error.message); }
-const files = cli.positional;
-const skipLint = cli.bool('skip-lint');
-if (!files.length) usage();
-
-let fail = 0;
 // Failures go to stderr, like every other verifier in tools/: a caller that
 // pipes stdout somewhere (or discards it) must still see why the run failed.
 // Every message carries the CURRENT FILE: the `== file` headings go to
 // stdout, so a caller that relays stdout and stderr separately (verify-all
 // does) would otherwise detach errors from the file they belong to and send
-// a maintainer to the wrong book.
+// a maintainer to the wrong book. `verifySection` collects them for one page
+// (the CLI below prints them; ruling-try.mjs reads them for a trial page).
 let currentFile = '';
+let problems = [];
 const bad = (m) => {
-  fail++;
-  console.error(`  ✗ ${m.includes(currentFile) ? m : `${currentFile}: ${m}`}`);
+  problems.push(m.includes(currentFile) ? m : `${currentFile}: ${m}`);
 };
 
 /**
@@ -165,10 +155,14 @@ function factsPanel(src, interactiveSrc) {
     + `cross-links ${crossLinks}`;
 }
 
-for (const f of files) {
-  console.log(`\n== ${f}`);
+/**
+ * Every check above for one page's text `src`, judged as the page at path
+ * `f` (the lints scope themselves by the path's book): its problems, each
+ * one message, and its facts panel (or null).
+ */
+export function verifySection(src, f, { skipLint = false } = {}) {
   currentFile = f;
-  const src = readFileSync(f, 'utf8');
+  problems = [];
   const interactiveSrc = maskCode(src);
 
   if (!skipLint) {
@@ -315,14 +309,37 @@ for (const f of files) {
 
   // Informational facts panel — never a failure, and only for section pages
   // (those with a `## Practice` heading); math and index pages print nothing.
-  const facts = factsPanel(src, interactiveSrc);
-  if (facts) console.log(facts);
+  return { problems, facts: factsPanel(src, interactiveSrc) };
 }
 
-if (fail) {
-  console.error(`\n✖ ${fail} problem(s).`);
-  process.exit(1);
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const usage = (detail) => {
+    if (detail) console.error(`verify-section: ${detail}`);
+    console.error('usage: node tools/verify/verify-section.mjs [--skip-lint] <file.md> [...]');
+    process.exit(2);
+  };
+  let cli;
+  try { cli = parseCliArgs(process.argv.slice(2), { boolFlags: ['skip-lint'], positional: { name: 'file' } }); } catch (error) { usage(error.message); }
+  const files = cli.positional;
+  const skipLint = cli.bool('skip-lint');
+  if (!files.length) usage();
+
+  let fail = 0;
+  for (const f of files) {
+    console.log(`\n== ${f}`);
+    const { problems: found, facts } = verifySection(readFileSync(f, 'utf8'), f, { skipLint });
+    for (const m of found) {
+      fail++;
+      console.error(`  ✗ ${m}`);
+    }
+    if (facts) console.log(facts);
+  }
+
+  if (fail) {
+    console.error(`\n✖ ${fail} problem(s).`);
+    process.exit(1);
+  }
+  // A success banner, so a passing run says so in the same shape as its siblings
+  // rather than ending in silence a reader has to interpret.
+  console.log(`\n✓ ${files.length} section(s) verified.`);
 }
-// A success banner, so a passing run says so in the same shape as its siblings
-// rather than ending in silence a reader has to interpret.
-console.log(`\n✓ ${files.length} section(s) verified.`);

@@ -103,7 +103,9 @@ campaign, the figure-alt passes, and their kit — are archived under
   and of what one agent of each kind reads before it writes, against
   `data/corpus-budget.json`; fails over budget (part of `npm test`).
   `-- --tighten` lowers a budget to the words in use; only Derek raises
-  one. The close-out step it enforces is `docs/briefs/consolidate.md`
+  one, and the playbooks of the book being written keep 150 words of
+  headroom a run spends without asking. The close-out step it enforces is
+  `docs/briefs/consolidate.md`
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
 - `npm run figures:status -- <dir>` — the figure-engine conversion check:
@@ -233,6 +235,12 @@ campaign, the figure-alt passes, and their kit — are archived under
   one the page does not grade correct; `--variants` types a second ordinary
   writing of each and lists what is refused. A chapter's close-out step
   (`docs/briefs/chemistry/run.md` §4), not part of `test` or `ci`
+- `npm run ruling:try -- --page <page> --fragment <file> [--replace <line>]`
+  — a ruling tried before it is sent: the items as ruled, on their page in
+  memory, through `verify-section` and both source gates, printing what
+  the ruling adds or breaks and the page's items of the same form
+  (`docs/briefs/chemistry/run.md`, "Before a ruling is sent"); writes
+  nothing
 - `npm run build` — clean production build plus global Pagefind
 - `npm run check:build` — route, link, search, SEO (composed titles,
   breadcrumb/entity JSON-LD), and file-count gates

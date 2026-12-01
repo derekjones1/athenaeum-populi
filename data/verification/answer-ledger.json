@@ -17848,10 +17848,6 @@
    "verdict": "ok",
    "note": "graded from the Subtypes of Helper T Cells table (fs-id1167658047912) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "205b91d8fc1029ef": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm78388032 part (a), pOH; source's 10.413 as model answer, held for Derek (decision 7)"
-  },
   "205dcecf94f23d88": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -47417,6 +47413,14 @@
   "593806b3a8b842d8": {
    "verdict": "ok",
    "note": "source exercise fs-idm32613120 (atm): 615/760 = 0.80921 -> 0.809, source 0.809",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "59384556fcbdcfff": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78388032 part (a), pOH; 14.00-3.5867=10.4133 -> 10.41, the 14.00 read to two decimal places (Derek's ruling, November 30, 2026); source prints 10.413 (erratum 3688)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

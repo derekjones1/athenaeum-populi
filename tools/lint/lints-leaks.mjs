@@ -100,6 +100,7 @@ import { CH12C_LINTS, CH12C_LINTS_ON } from './chemistry-ch12c.mjs';
 import { CH13_LINTS, CH13_LINTS_ON } from './chemistry-ch13.mjs';
 import { CH13B_LINTS, CH13B_LINTS_ON } from './chemistry-ch13b.mjs';
 import { CH14_LINTS, CH14_LINTS_ON } from './chemistry-ch14.mjs';
+import { CH14B_LINTS, CH14B_LINTS_ON } from './chemistry-ch14b.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
   chapterLandingLinks, choiceSelfcheckStems, colourOutsideVisible, dashHyphens, dataFiguresNoteVariants, DATA_FIGURES_NOTE, italicDescriptiveSubscripts,
@@ -1695,6 +1696,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH13B_LINTS_ON) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
     // And chapter 14's: a logarithm's answer is not asked by `sig-figs` (chemistry-ch14.mjs).
     for (const name of CH14_LINTS_ON) for (const hit of CH14_LINTS[name](text, items)) err(hit.index, hit.message);
+    // And the end-of-page rules chapter 14's authors dropped, each behind its own switch (chemistry-ch14b.mjs).
+    for (const name of CH14B_LINTS_ON) for (const hit of CH14B_LINTS[name](text, items)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
     // 10^{3}\ \text{kg}$" is read aloud as a product of the number and the
     // word (the stem's math is spoken whole). The unit goes outside the

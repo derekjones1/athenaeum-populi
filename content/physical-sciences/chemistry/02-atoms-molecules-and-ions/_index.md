@@ -27,7 +27,7 @@ based on the amounts and identities of certain molecules in a patient’s
 exhaled breath. In Sangeeta Bhatia’s lab at MIT, a team used substances
 that react specifically inside diseased lung tissue; the products of the
 reactions will be present as biomarkers that can be identified through mass
-spectrometry (an analytical method discussed later in the chapter). A
+spectrometry (an analytical method discussed later in the chapter, [Section 2.3 Atomic Structure and Symbolism](/physical-sciences/chemistry/02-atoms-molecules-and-ions/03-atomic-structure-and-symbolism/)). A
 potential application would allow patients with early symptoms to inhale or
 ingest a "sensor" substance, and, minutes later, to breathe into a detector
 for diagnosis. Similar research by scientists such as Laura López-Sánchez
@@ -50,4 +50,4 @@ the concept of molecular identity.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 2: Atoms, Molecules, and Ions](https://openstax.org/books/chemistry-2e/pages/2-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 2: Atoms, Molecules, and Ions](https://openstax.org/books/chemistry-2e/pages/2-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the reference to “later in the chapter” followed by the section meant, Section 2.3 Atomic Structure and Symbolism, linked to its page; the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections.</small>

@@ -1,5 +1,5 @@
 {
-  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek. One raise stands approved: a new form section or shape row he approves raises its playbook's budget by the words it lands with, and a reader's only by a row's line in the table of shapes.",
+  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Lowered by `npm run corpus:budget -- --tighten`; raised only by Derek. One raise stands approved: a new form section or shape row he approves raises its playbook's budget by the words it lands with, and a reader's only by a row's line in the table of shapes. `headroom`: the playbooks of the book being written, and the readers that read them, stand `words` above their consolidated size; a run spends that margin on a rule a reader asked for, and the run that would go over cuts the document back to its full margin (docs/briefs/consolidate.md, close-out step 3). Derek, November 30, 2026; when the next book starts, its playbooks take the list.",
   "documents": {
     "AGENTS.md": 5200,
     "CLAUDE.md": 400,
@@ -37,8 +37,8 @@
     "docs/briefs/chemistry/run-facts-template.md": 1100,
     "docs/briefs/chemistry/run.md": 7400,
     "docs/briefs/chemistry/solve.md": 1400,
-    "docs/briefs/consolidate.md": 1000,
-    "docs/knowledge-check-playbook-chemistry.md": 3400,
+    "docs/briefs/consolidate.md": 1034,
+    "docs/knowledge-check-playbook-chemistry.md": 3504,
     "docs/knowledge-check-playbook-life-sciences.md": 3800,
     "docs/knowledge-check-playbook-math.md": 900,
     "docs/re-review/README.md": 1900,
@@ -51,10 +51,10 @@
     "docs/source/openstax-source-workflow.md": 2900,
     "docs/subjects/anatomy-physiology.md": 6500,
     "docs/subjects/biology.md": 1300,
-    "docs/subjects/chemistry-inherited.md": 2500,
-    "docs/subjects/chemistry.md": 34116,
+    "docs/subjects/chemistry-inherited.md": 2524,
+    "docs/subjects/chemistry.md": 34266,
     "docs/subjects/life-sciences.md": 12300,
-    "docs/subjects/math.md": 15330,
+    "docs/subjects/math.md": 15473,
     "docs/subjects/microbiology.md": 4600
   },
   "unbudgeted": {
@@ -67,10 +67,23 @@
     "docs/source/openstax-upstream-history-audit.md": "generated report",
     "docs/source/claim-pass-ledger.md": "a ledger with one row per chapter; it grows with the books, not with the rules"
   },
+  "headroom": {
+    "words": 150,
+    "documents": [
+      "docs/subjects/chemistry.md",
+      "docs/subjects/chemistry-inherited.md",
+      "docs/knowledge-check-playbook-chemistry.md",
+      "docs/subjects/math.md"
+    ],
+    "readers": [
+      "Chemistry section author",
+      "Chemistry section checker"
+    ]
+  },
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 24385,
+      "words": 24522,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -99,7 +112,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 24454,
+      "words": 24551,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"

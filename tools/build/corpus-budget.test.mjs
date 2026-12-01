@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BUDGET_FILE, countWords, entryWords, measure, operativeDocs, sectionNamed, sections, tightened } from './corpus-budget.mjs';
+import { BUDGET_FILE, countWords, entryWords, headroomOf, headroomSpent, measure, operativeDocs, sectionNamed, sections, tightened } from './corpus-budget.mjs';
 
 const DOC = [
   '# Book',
@@ -104,6 +104,43 @@ test('tightening lowers a budget to the next hundred above the words in use and 
   assert.equal(budget.documents['a.md'], 1000, 'the budget passed in is not changed');
 });
 
+test('a playbook with headroom reports what a run has spent, and going over says to restore the whole margin', () => {
+  const docs = ['docs/a.md', 'docs/b.md'];
+  const readText = (file) => (file === 'docs/a.md' ? 'one two three four five six' : 'one two three');
+  const budget = {
+    documents: { 'docs/a.md': 10, 'docs/b.md': 3 },
+    readers: { author: { words: 12, reads: [{ file: 'docs/a.md' }, { file: 'docs/b.md' }] } },
+    headroom: { words: 5, documents: ['docs/a.md'], readers: ['author'] },
+  };
+  const { documentRows, readerRows, problems } = measure(budget, { docs, readText });
+  assert.deepEqual(problems, []);
+  // docs/a.md: 6 words under a budget of 10 — 4 left of a margin of 5, so 1 spent.
+  assert.equal(headroomSpent(documentRows.find((row) => row.file === 'docs/a.md')), 1);
+  assert.equal(headroomSpent(documentRows.find((row) => row.file === 'docs/b.md')), 0, 'a document with no headroom has spent none');
+  assert.equal(headroomSpent(readerRows[0]), 2);
+  assert.equal(headroomSpent({ words: 3, limit: 20, headroom: 5 }), 0, 'room beyond the margin is not negative spending');
+  assert.equal(headroomSpent({ words: 30, limit: 20, headroom: 5 }), 5, 'over budget, the whole margin is spent');
+
+  const over = measure({ ...budget, documents: { 'docs/a.md': 5, 'docs/b.md': 3 } }, { docs, readText });
+  assert.match(over.problems.join('\n'), /docs\/a\.md is 6 words, 1 over its budget of 5: its 5 words of headroom are spent: cut it back to 0 words, its full headroom/);
+
+  const unknown = measure({ ...budget, headroom: { words: 5, documents: ['docs/gone.md'], readers: ['nobody'] } }, { docs, readText });
+  assert.match(unknown.problems.join('\n'), /gives headroom to docs\/gone\.md, which has no budget/);
+  assert.match(unknown.problems.join('\n'), /gives headroom to reader "nobody", which is not a reader/);
+  assert.throws(() => headroomOf({ headroom: { words: -1 } }), /whole number of words/);
+  assert.deepEqual([...headroomOf({}).documents], [], 'a budget file with no headroom has none');
+});
+
+test('tightening a budget with headroom keeps the margin above the words in use', () => {
+  const budget = { documents: { 'a.md': 1000, 'b.md': 1000 }, readers: { r: { words: 900, reads: [] } } };
+  const { next } = tightened(budget, {
+    documentRows: [{ file: 'a.md', words: 412, limit: 1000, headroom: 150 }, { file: 'b.md', words: 412, limit: 1000, headroom: 0 }],
+    readerRows: [{ name: 'r', words: 760, limit: 900, headroom: 150 }],
+  });
+  assert.deepEqual(next.documents, { 'a.md': 562, 'b.md': 500 });
+  assert.equal(next.readers.r.words, 900, 'never raised: 760 + 150 is above the budget it has');
+});
+
 test('the committed budget accounts for every operative document, and each reader names live sections', () => {
   // The numbers themselves are held by `npm run corpus:budget` (part of
   // `npm test`); here the file's shape: every document is budgeted or
@@ -118,5 +155,12 @@ test('the committed budget accounts for every operative document, and each reade
   assert.ok(operativeDocs().includes('docs/briefs/consolidate.md'));
   for (const [name, reader] of Object.entries(budget.readers)) {
     assert.ok(reader.reads.length && Number.isInteger(reader.words), `reader "${name}" has a list and a budget`);
+  }
+  // The headroom is for playbooks: a subject playbook or a Knowledge Check
+  // playbook, never a brief or a recipe, whose rules a tool or a step holds.
+  const margin = headroomOf(budget);
+  assert.ok(margin.words > 0 && margin.documents.size > 0, 'the playbooks of the book being written have headroom');
+  for (const file of margin.documents) {
+    assert.match(file, /^docs\/(subjects\/|knowledge-check-playbook-)/, `${file} is a playbook`);
   }
 });

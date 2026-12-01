@@ -11150,6 +11150,17 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3679,
       "rationale": "The Environmental Science box says acid rain is now a growing problem in industrial areas of China and India. Sulfur dioxide emissions, its main cause, have not grown in both: C. Li and others, \"India Is Overtaking China as the World's Largest Emitter of Anthropogenic Sulfur Dioxide\", Scientific Reports 7 (2017), doi:10.1038/s41598-017-14639-8, abstract: \"Since 2007, emissions in China have declined by 75% while those in India have increased by 50%.\" The page prints \"It has also been a problem in industrial areas of China and India.\" with a visible Source note citing the paper after the box's figure and a footer clause. Found by the 14.2 author and the claim pass, November 30, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68804",
+      "sourceElementIds": [
+        "fs-idm78388032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3688,
+      "rationale": "Part (a) of the completely ionized solutions prints pOH = 10.413 for 0.000259 M HClO₄, three decimal places from 14.00 − 3.587. pK_w = 14.00 has two decimal places (K_w = 1.0 × 10⁻¹⁴, two figures), and the module's own worked example rounds 14.00 − 1.903 to 12.10, so the pOH is 10.41. The fill-in keys 10.41 (decimal-places:2 last-digit:1) with the plural figures note it shares with part (d), a footer clause, and a DISCLOSED_DEVIATIONS key line. Ruled by Derek, November 30, 2026: the 14.00 of pH + pOH = 14.00 is read to two decimal places."
     }
   ]
 }

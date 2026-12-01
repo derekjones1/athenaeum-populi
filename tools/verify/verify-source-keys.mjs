@@ -1960,6 +1960,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
   },
   {
     page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',
+    exercise: 'fs-idm78388032(a)',
+    kind: 'key',
+    erratum: 3688,
+    reason: 'the source answer prints pOH = 10.413 for 0.000259 M HClO4, as if the 14.00 of pH + pOH = 14.00 were exact; pKw = 14.00 has two decimal places (Kw = 1.0 × 10−14, two figures), and the module\'s own worked example rounds 14.00 − 1.903 to 12.10, so 14.00 − 3.587 is 10.41, which the fill-in keys at decimal-places:2 last-digit:1 with the plural figures note it shares with part (d)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/14-acid-base-equilibria/02-ph-and-poh.md',
     exercise: 'fs-idm78388032(d)',
     kind: 'key',
     erratum: 3676,
@@ -5688,12 +5695,12 @@ export function conditionalUnwrapped(records) {
 
 export const isLifeSciencesPage = (localPath) => localPath.startsWith('content/life-health-sciences/');
 
-export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose = false, register = 'check', deviations = DISCLOSED_DEVIATIONS } = {}) {
-  const lock = loadSourceLock(repositoryRoot);
-  const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
-  const prefix = contentRoot.replace(/\/+$/, '') + '/';
-  const sections = map.sections.filter((section) => (section.localPath + '/').startsWith(prefix) || contentRoot === 'content');
-
+/**
+ * The tallies one run of the gate keeps across pages (`checkCorpus`, or one
+ * trial page in ruling-try.mjs): counts, failures, notes, verdicts, the
+ * deviations in use, and `deviationFor` over the register read.
+ */
+export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
   const counts = {
     multiplechoice: { confirmed: 0, disclosed: 0, unmatched: 0, 'prose-key': 0, unkeyed: 0 },
     textin: { glossary: 0, 'glossary-completed': 0, term: 0, summary: 0, body: 0 },
@@ -5726,6 +5733,325 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
     (entry) => entry.page === page && entry.exercise === exercise && (!kind || entry.kind === kind)
       && (!entry.itemType || !itemType || entry.itemType === itemType),
   );
+  return {
+    counts, failures, notes, verdicts, used, differences, undisclosed, addedCount, deviationFor,
+    elements: () => (elementData ??= loadElements(repositoryRoot)),
+  };
+}
+
+/**
+ * Judge one mapped section's page (`pageMarkdown`) against its module
+ * (`moduleXml`), adding to `state` (`gateState`) what `checkCorpus`
+ * adds for it.
+ */
+export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
+  const { counts, failures, notes, verdicts, used, differences, undisclosed, addedCount, deviationFor } = state;
+  const source = readModule(moduleXml);
+  // A keyed-only book's items are read against the unit each transcribes
+  // first (an exercise part and its own answer segment); only an item that
+  // transcribes no unit falls through to the ordinary judges below.
+  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml) : null;
+  const aliases = units ? moduleAliases(moduleXml) : [];
+  const abbreviations = units ? printedAbbreviations(moduleXml) : [];
+  const elements = ELEMENT_DATA_BOOKS.includes(section.book) ? state.elements() : null;
+  const differencesBefore = differences.length;
+  // This page's items by the unit each transcribes, for `conditionalUnwrapped`.
+  const shape = [];
+  // The exercises whose expression a `mass-action` text-in on this page
+  // keys: a self-check of the same exercise may leave it out
+  // (`swapsBesideExpression`, 13.4's [1]).
+  const expressed = !units ? new Set() : expressedGroups(pageMarkdown, units, { aliases, elements, abbreviations });
+  for (const item of pageItems(pageMarkdown)) {
+    const where = `${section.localPath}:${item.line}`;
+    // A sortbins that sorts a lettered exercise's parts is read against
+    // that exercise (`judgeKeyedSortbins`); any other falls through to
+    // `judgeSortbins`'s table reading below.
+    let keyedVerdict = !units ? null
+      : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
+        : judgeKeyedUnit(item, units, { aliases, elements, abbreviations });
+    // A sample that leaves out the expression (`omits`) stands only beside
+    // the text-in that keys it; with none on the page, it diverges.
+    if (keyedVerdict?.omits && !expressed.has(keyedVerdict.exercise.group)) {
+      keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, coverage: keyedVerdict.coverage, detail: `the sample leaves out the expression ${keyedVerdict.omits.join(', ')}, and no mass-action text-in of the exercise on this page keys it` };
+    }
+    if (keyedVerdict?.swaps && item.type === 'selfcheck' && expressed.has(keyedVerdict.exercise.group)) {
+      const own = units.find((unit) => unit.id === keyedVerdict.exercise.id);
+      if (own && !swapsBesideExpression(item.model, own.answer).length) {
+        const { swaps, edits, ...rest } = keyedVerdict;
+        keyedVerdict = rest;
+      }
+    }
+    if (keyedVerdict) {
+      // A key the book corrects on purpose stays a disclosed correction,
+      // with its erratum, however near the source's print it lands.
+      // A deviation filed on a lettered exercise (or a Check Your
+      // Learning with parts) covers its parts: 10.6's silver radius,
+      // part (a) of fs-idp79703472#check, is filed on the #check (3297).
+      // A `key` deviation wins over the data-differs reading — a
+      // misrounded key is a correction, never a register row.
+      const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type)
+        ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type);
+      const status = keyedVerdict.status === 'data-differs' && unitDeviation('key')?.kind === 'key'
+        ? 'key-differs' : keyedVerdict.status;
+      shape.push({
+        group: keyedVerdict.exercise.group, unit: keyedVerdict.exercise.id,
+        type: item.type, line: item.line, options: item.options, followup: Boolean(item.followup),
+      });
+      verdicts.push({ page: section.localPath, line: item.line, type: item.type, status });
+      // The page's own sentences in a model answer, listed for the checker
+      // (never a failure): added ones, and a drawing's describing ones.
+      // An added sentence under a filed `solution` entry is that entry's
+      // correction (it is in use, below), and says so.
+      const filedSolution = unitDeviation('solution');
+      for (const sentence of keyedVerdict.addedSentences ?? []) {
+        addedCount.added += 1;
+        notes.push(`${where} added sentence (${filedSolution ? `disclosed, erratum ${filedSolution.erratum}` : 'read it against the source'}): ${sentence}`);
+      }
+      for (const sentence of keyedVerdict.describing ?? []) {
+        addedCount.describing += 1;
+        notes.push(`${where} drawing's describing sentence (beside the source's image): ${sentence}`);
+      }
+      // A model answer that changes the source's words, or adds words
+      // beside its image (`judgeKeyedUnit`'s `swaps`, `added`): a `solution`
+      // deviation for the exercise (or its whole lettered exercise) is the
+      // disclosure, and is in use; a word changed with none is reported.
+      if ((keyedVerdict.swaps || keyedVerdict.edits || keyedVerdict.added || keyedVerdict.addedSentences) && ['confirmed', 'verbatim', 'reworded'].includes(status)) {
+        const deviation = unitDeviation('solution');
+        const solution = deviation?.kind === 'solution' ? deviation : null;
+        if (solution) {
+          used.add(solution);
+          counts.selfcheck.disclosed += 1;
+          notes.push(`${where} model answer corrects the source solution on purpose (erratum ${solution.erratum})`);
+          continue;
+        }
+        if (keyedVerdict.swaps) {
+          const swapped = keyedVerdict.swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
+          undisclosed.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, swaps: keyedVerdict.swaps });
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${keyedVerdict.exercise.id}: the selfcheck's model answer changes a word of the source's answer (${swapped}) with no DISCLOSED_DEVIATIONS line (kind "solution")\n    a correction needs an errata entry and that line; otherwise restore the source's words`,
+          });
+        }
+      }
+      if (status === 'table-differs' || status === 'wrong-option') {
+        failures.push({ page: section.localPath, line: item.line, detail: keyedVerdict.detail });
+      } else if (status === 'data-differs') {
+        counts.fillin.dataDiffers = (counts.fillin.dataDiffers ?? 0) + 1;
+        differences.push({
+          page: section.localPath, exercise: keyedVerdict.exercise.id, key: item.answer,
+          sourcePrint: keyedVerdict.sourcePrint, units: keyedVerdict.units,
+        });
+        notes.push(`${where} fillin keys ${item.answer} from this book’s atomic masses; the source prints ${keyedVerdict.sourcePrint}`);
+      } else if (['key-differs', 'figures-differ', 'diverges', 'unkeyed-unit'].includes(status)) {
+        const wanted = status === 'diverges' ? 'solution' : 'key';
+        const deviation = status === 'unkeyed-unit' ? null : unitDeviation(wanted);
+        if (deviation && deviation.kind === wanted) {
+          used.add(deviation);
+          // A text-in's tally is summed whole into the confirmed count, so
+          // its disclosed corrections are counted beside it, not in it.
+          if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
+          else counts[item.type].disclosed += 1;
+          notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
+        } else {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: status === 'unkeyed-unit' ? keyedVerdict.detail
+              : `${keyedVerdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind ${JSON.stringify(wanted)})`,
+          });
+        }
+      } else {
+        counts[item.type][status] = (counts[item.type][status] || 0) + 1;
+        if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
+      }
+      continue;
+    }
+    if (item.type === 'multiplechoice') {
+      const verdict = judgeMultipleChoice(item, source);
+      if (verdict.status === 'key-differs' || verdict.status === 'options-differ') {
+        const wanted = verdict.status === 'key-differs' ? 'key' : 'options';
+        const deviation = deviationFor(section.localPath, verdict.exercise.id, wanted);
+        if (deviation && deviation.kind === wanted) {
+          used.add(deviation);
+          // A text-in's tally is summed whole into the confirmed count, so
+          // its disclosed corrections are counted beside it, not in it.
+          if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
+          else counts[item.type].disclosed += 1;
+          notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
+        } else {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind ${JSON.stringify(wanted)})`,
+          });
+        }
+      } else {
+        counts[item.type][verdict.status] += 1;
+        if (verdict.status !== 'confirmed') notes.push(`${where} ${item.type} ${verdict.status}: ${item.question.slice(0, 80)}`);
+      }
+    } else if (item.type === 'fillin') {
+      const verdict = judgeFillin(item, source);
+      verdicts.push({ page: section.localPath, line: item.line, type: 'fillin', status: verdict.status });
+      if (verdict.status === 'key-differs') {
+        const deviation = deviationFor(section.localPath, verdict.exercise.id, 'key');
+        if (deviation && deviation.kind === 'key') {
+          used.add(deviation);
+          counts.fillin.disclosed += 1;
+          notes.push(`${where} keys against the source solution on purpose (erratum ${deviation.erratum})`);
+        } else {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "key")`,
+          });
+        }
+      } else {
+        counts.fillin[verdict.status] += 1;
+        if (verdict.status !== 'confirmed') notes.push(`${where} fillin ${verdict.status}: ${item.question.slice(0, 80)}`);
+      }
+    } else if (item.type === 'textin') {
+      const verdict = judgeTextin(item, source);
+      if (verdict.status === 'unsourced') failures.push({ page: section.localPath, line: item.line, detail: verdict.detail });
+      else counts.textin[verdict.status] += 1;
+      // Life-sciences only (content/life-health-sciences/…): a textin keyed
+      // to a source Fill in the Blank whose word the module BODY never
+      // prints — only the exercise's own <solution> does — leaves a
+      // body-reading learner with no way to recover it. See
+      // docs/subjects/life-sciences.md, "Text recall" ("A `textin` key is
+      // printed in the module's BODY") and tools/verify/measure-body-keys.mjs,
+      // whose corpus measurement this promotes.
+      if (isLifeSciencesPage(section.localPath)) {
+        const badExercise = unprintableFillInTheBlank(item, source);
+        if (badExercise) {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `textin keys ${JSON.stringify(item.answer)} to Fill in the Blank ${badExercise.id}, whose word the module body never prints (only its own <solution> does)`
+              + '\n    render as multiplechoice, see the playbook (docs/subjects/life-sciences.md, "Text recall")',
+          });
+        }
+      }
+    } else if (item.type === 'sortbins') {
+      const verdict = judgeSortbins(item, source);
+      if (verdict.status === 'assignment-differs') {
+        const deviation = deviationFor(section.localPath, verdict.table.id, 'assignment');
+        if (deviation && deviation.kind === 'assignment') {
+          used.add(deviation);
+          counts.sortbins.disclosed += 1;
+          notes.push(`${where} bins against the source table on purpose (erratum ${deviation.erratum})`);
+        } else {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "assignment")`,
+          });
+        }
+      } else {
+        counts.sortbins[verdict.status] += 1;
+        if (verdict.status !== 'confirmed') notes.push(`${where} sortbins ${verdict.status}: ${item.question.slice(0, 80)}`);
+      }
+    } else {
+      const verdict = judgeSelfcheck(item, source, { leadIn: Boolean(units) });
+      // A keyed-only book's self-check read against a WHOLE exercise (a
+      // lettered exercise's answer carried whole under its lead-in, 11.2)
+      // is held to the source's words as a unit's is (`judgeKeyedUnit`'s
+      // `swaps`): "high conductivity" printed for (d)'s "low
+      // conductivity" shares every word with the source.
+      if (units && ['verbatim', 'reworded'].includes(verdict.status)) {
+        const swaps = swappedWords(item.model, verdict.exercise.solution);
+        if (swaps.length && deviationFor(section.localPath, verdict.exercise.id, 'solution')?.kind !== 'solution') {
+          const swapped = swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
+          undisclosed.push({ page: section.localPath, line: item.line, exercise: verdict.exercise.id, swaps });
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${verdict.exercise.id}: the selfcheck's model answer changes a word of the source's answer (${swapped}) with no DISCLOSED_DEVIATIONS line (kind "solution")\n    a correction needs an errata entry and that line; otherwise restore the source's words`,
+          });
+          continue;
+        }
+      }
+      if (verdict.status === 'diverges') {
+        const deviation = deviationFor(section.localPath, verdict.exercise.id, 'solution');
+        if (deviation && deviation.kind === 'solution') {
+          used.add(deviation);
+          counts.selfcheck.disclosed += 1;
+          notes.push(`${where} model answer corrects the source solution on purpose (erratum ${deviation.erratum})`);
+        } else {
+          failures.push({
+            page: section.localPath,
+            line: item.line,
+            detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "solution")`,
+          });
+        }
+      } else {
+        counts.selfcheck[verdict.status] += 1;
+        if (verdict.status !== 'verbatim') notes.push(`${where} selfcheck ${verdict.status}${verdict.coverage != null ? ` (coverage ${verdict.coverage.toFixed(2)})` : ''}: ${item.question.slice(0, 80)}`);
+      }
+    }
+  }
+  for (const offender of conditionalUnwrapped(shape)) {
+    failures.push({ page: section.localPath, line: offender.line, detail: offender.detail });
+  }
+  // A page whose keys part from the source's print by the data says so,
+  // once, and a page that says so has such keys.
+  if (elements) {
+    const rows = differences.length - differencesBefore;
+    const says = pageMarkdown.includes(DATA_SOURCE_NOTE);
+    if (rows && !says) {
+      failures.push({ page: section.localPath, line: 0, detail: `${rows} key(s) differ from the source’s print by the atomic masses behind them, and the page does not say so — under \`## Practice\`, a paragraph opening ${JSON.stringify(DATA_SOURCE_NOTE)}` });
+    } else if (!rows && says) {
+      failures.push({ page: section.localPath, line: 0, detail: 'the page carries the Source note on atomic masses under `## Practice`, but no key of the page differs from the source’s print that way — drop the paragraph' });
+    }
+  }
+}
+
+/** The register's failures for the pages read (`pagesRead`, local paths). */
+export function registerFailures(repositoryRoot, differences, pages) {
+  const failures = [];
+  // The register: every data difference a run computes is a reviewed row,
+  // and every row on a page that was read is one the run computed.
+  const pagesRead = new Set(pages);
+  const recorded = new Map(readDataRegister(repositoryRoot).filter((row) => pagesRead.has(row.page)).map((row) => [registerKey(row), row]));
+  const computed = new Map(differences.map((row) => [registerKey(row), row]));
+  for (const [key, row] of computed) {
+    if (!recorded.has(key)) {
+      failures.push({ page: row.page, line: 0, detail: `${row.exercise}: the key ${row.key} stands ${row.units} unit(s) of the last place from the source’s ${JSON.stringify(row.sourcePrint)}, and ${DATA_REGISTER} does not list it — check the key against this book’s periodic table, then run verify-source-keys with --write-register` });
+    }
+  }
+  for (const [key, row] of recorded) {
+    if (!computed.has(key)) {
+      failures.push({ page: row.page, line: 0, detail: `${DATA_REGISTER} lists ${row.exercise} (key ${row.key}, source ${JSON.stringify(row.sourcePrint)}) but the page no longer differs from the source that way — rewrite the register with --write-register` });
+    }
+  }
+  return failures;
+}
+
+/** A deviation of a page that was read and that no item used: stale. */
+export function staleDeviations(deviations, used, pagesRead) {
+  const failures = [];
+  // Only a page that was actually read against its module can prove an entry
+  // stale; a deviation on a skipped bundle's page is neither used nor stale.
+  for (const deviation of deviations) {
+    if (!used.has(deviation) && pagesRead.includes(deviation.page)) {
+      failures.push({
+        page: deviation.page,
+        line: 0,
+        detail: `DISCLOSED_DEVIATIONS lists ${deviation.exercise} (erratum ${deviation.erratum}) but the page now agrees with the source there — drop the stale entry`,
+      });
+    }
+  }
+  return failures;
+}
+
+export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose = false, register = 'check', deviations = DISCLOSED_DEVIATIONS } = {}) {
+  const lock = loadSourceLock(repositoryRoot);
+  const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
+  const prefix = contentRoot.replace(/\/+$/, '') + '/';
+  const sections = map.sections.filter((section) => (section.localPath + '/').startsWith(prefix) || contentRoot === 'content');
+
+  const state = gateState(repositoryRoot, deviations);
+  const { counts, failures, notes, verdicts, used, differences, undisclosed, addedCount } = state;
 
   // A bundle with no checkout directory at all is skipped wholesale (see the
   // header); its sections are tallied here, keyed by bundle, so the caller can
@@ -5758,296 +6084,13 @@ export function checkCorpus(repositoryRoot, { contentRoot = 'content', verbose =
       continue;
     }
     const moduleXml = readFileSync(modulePath, 'utf8');
-    const source = readModule(moduleXml);
-    // A keyed-only book's items are read against the unit each transcribes
-    // first (an exercise part and its own answer segment); only an item that
-    // transcribes no unit falls through to the ordinary judges below.
-    const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml) : null;
-    const aliases = units ? moduleAliases(moduleXml) : [];
-    const abbreviations = units ? printedAbbreviations(moduleXml) : [];
-    const elements = ELEMENT_DATA_BOOKS.includes(section.book) ? (elementData ??= loadElements(repositoryRoot)) : null;
     const pageMarkdown = readFileSync(pagePath, 'utf8');
-    const differencesBefore = differences.length;
-    // This page's items by the unit each transcribes, for `conditionalUnwrapped`.
-    const shape = [];
-    // The exercises whose expression a `mass-action` text-in on this page
-    // keys: a self-check of the same exercise may leave it out
-    // (`swapsBesideExpression`, 13.4's [1]).
-    const expressed = !units ? new Set() : expressedGroups(pageMarkdown, units, { aliases, elements, abbreviations });
-    for (const item of pageItems(pageMarkdown)) {
-      const where = `${section.localPath}:${item.line}`;
-      // A sortbins that sorts a lettered exercise's parts is read against
-      // that exercise (`judgeKeyedSortbins`); any other falls through to
-      // `judgeSortbins`'s table reading below.
-      let keyedVerdict = !units ? null
-        : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
-          : judgeKeyedUnit(item, units, { aliases, elements, abbreviations });
-      // A sample that leaves out the expression (`omits`) stands only beside
-      // the text-in that keys it; with none on the page, it diverges.
-      if (keyedVerdict?.omits && !expressed.has(keyedVerdict.exercise.group)) {
-        keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, coverage: keyedVerdict.coverage, detail: `the sample leaves out the expression ${keyedVerdict.omits.join(', ')}, and no mass-action text-in of the exercise on this page keys it` };
-      }
-      if (keyedVerdict?.swaps && item.type === 'selfcheck' && expressed.has(keyedVerdict.exercise.group)) {
-        const own = units.find((unit) => unit.id === keyedVerdict.exercise.id);
-        if (own && !swapsBesideExpression(item.model, own.answer).length) {
-          const { swaps, edits, ...rest } = keyedVerdict;
-          keyedVerdict = rest;
-        }
-      }
-      if (keyedVerdict) {
-        // A key the book corrects on purpose stays a disclosed correction,
-        // with its erratum, however near the source's print it lands.
-        // A deviation filed on a lettered exercise (or a Check Your
-        // Learning with parts) covers its parts: 10.6's silver radius,
-        // part (a) of fs-idp79703472#check, is filed on the #check (3297).
-        // A `key` deviation wins over the data-differs reading — a
-        // misrounded key is a correction, never a register row.
-        const unitDeviation = (kind) => deviationFor(section.localPath, keyedVerdict.exercise.id, kind, item.type)
-          ?? deviationFor(section.localPath, keyedVerdict.exercise.group, kind, item.type);
-        const status = keyedVerdict.status === 'data-differs' && unitDeviation('key')?.kind === 'key'
-          ? 'key-differs' : keyedVerdict.status;
-        shape.push({
-          group: keyedVerdict.exercise.group, unit: keyedVerdict.exercise.id,
-          type: item.type, line: item.line, options: item.options, followup: Boolean(item.followup),
-        });
-        verdicts.push({ page: section.localPath, line: item.line, type: item.type, status });
-        // The page's own sentences in a model answer, listed for the checker
-        // (never a failure): added ones, and a drawing's describing ones.
-        // An added sentence under a filed `solution` entry is that entry's
-        // correction (it is in use, below), and says so.
-        const filedSolution = unitDeviation('solution');
-        for (const sentence of keyedVerdict.addedSentences ?? []) {
-          addedCount.added += 1;
-          notes.push(`${where} added sentence (${filedSolution ? `disclosed, erratum ${filedSolution.erratum}` : 'read it against the source'}): ${sentence}`);
-        }
-        for (const sentence of keyedVerdict.describing ?? []) {
-          addedCount.describing += 1;
-          notes.push(`${where} drawing's describing sentence (beside the source's image): ${sentence}`);
-        }
-        // A model answer that changes the source's words, or adds words
-        // beside its image (`judgeKeyedUnit`'s `swaps`, `added`): a `solution`
-        // deviation for the exercise (or its whole lettered exercise) is the
-        // disclosure, and is in use; a word changed with none is reported.
-        if ((keyedVerdict.swaps || keyedVerdict.edits || keyedVerdict.added || keyedVerdict.addedSentences) && ['confirmed', 'verbatim', 'reworded'].includes(status)) {
-          const deviation = unitDeviation('solution');
-          const solution = deviation?.kind === 'solution' ? deviation : null;
-          if (solution) {
-            used.add(solution);
-            counts.selfcheck.disclosed += 1;
-            notes.push(`${where} model answer corrects the source solution on purpose (erratum ${solution.erratum})`);
-            continue;
-          }
-          if (keyedVerdict.swaps) {
-            const swapped = keyedVerdict.swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
-            undisclosed.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, swaps: keyedVerdict.swaps });
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${keyedVerdict.exercise.id}: the selfcheck's model answer changes a word of the source's answer (${swapped}) with no DISCLOSED_DEVIATIONS line (kind "solution")\n    a correction needs an errata entry and that line; otherwise restore the source's words`,
-            });
-          }
-        }
-        if (status === 'table-differs' || status === 'wrong-option') {
-          failures.push({ page: section.localPath, line: item.line, detail: keyedVerdict.detail });
-        } else if (status === 'data-differs') {
-          counts.fillin.dataDiffers = (counts.fillin.dataDiffers ?? 0) + 1;
-          differences.push({
-            page: section.localPath, exercise: keyedVerdict.exercise.id, key: item.answer,
-            sourcePrint: keyedVerdict.sourcePrint, units: keyedVerdict.units,
-          });
-          notes.push(`${where} fillin keys ${item.answer} from this book’s atomic masses; the source prints ${keyedVerdict.sourcePrint}`);
-        } else if (['key-differs', 'figures-differ', 'diverges', 'unkeyed-unit'].includes(status)) {
-          const wanted = status === 'diverges' ? 'solution' : 'key';
-          const deviation = status === 'unkeyed-unit' ? null : unitDeviation(wanted);
-          if (deviation && deviation.kind === wanted) {
-            used.add(deviation);
-            // A text-in's tally is summed whole into the confirmed count, so
-            // its disclosed corrections are counted beside it, not in it.
-            if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
-            else counts[item.type].disclosed += 1;
-            notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
-          } else {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: status === 'unkeyed-unit' ? keyedVerdict.detail
-                : `${keyedVerdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind ${JSON.stringify(wanted)})`,
-            });
-          }
-        } else {
-          counts[item.type][status] = (counts[item.type][status] || 0) + 1;
-          if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
-        }
-        continue;
-      }
-      if (item.type === 'multiplechoice') {
-        const verdict = judgeMultipleChoice(item, source);
-        if (verdict.status === 'key-differs' || verdict.status === 'options-differ') {
-          const wanted = verdict.status === 'key-differs' ? 'key' : 'options';
-          const deviation = deviationFor(section.localPath, verdict.exercise.id, wanted);
-          if (deviation && deviation.kind === wanted) {
-            used.add(deviation);
-            // A text-in's tally is summed whole into the confirmed count, so
-            // its disclosed corrections are counted beside it, not in it.
-            if (item.type === 'textin') counts.textinDisclosed = (counts.textinDisclosed ?? 0) + 1;
-            else counts[item.type].disclosed += 1;
-            notes.push(`${where} keys against the source on purpose (erratum ${deviation.erratum})`);
-          } else {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind ${JSON.stringify(wanted)})`,
-            });
-          }
-        } else {
-          counts[item.type][verdict.status] += 1;
-          if (verdict.status !== 'confirmed') notes.push(`${where} ${item.type} ${verdict.status}: ${item.question.slice(0, 80)}`);
-        }
-      } else if (item.type === 'fillin') {
-        const verdict = judgeFillin(item, source);
-        verdicts.push({ page: section.localPath, line: item.line, type: 'fillin', status: verdict.status });
-        if (verdict.status === 'key-differs') {
-          const deviation = deviationFor(section.localPath, verdict.exercise.id, 'key');
-          if (deviation && deviation.kind === 'key') {
-            used.add(deviation);
-            counts.fillin.disclosed += 1;
-            notes.push(`${where} keys against the source solution on purpose (erratum ${deviation.erratum})`);
-          } else {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "key")`,
-            });
-          }
-        } else {
-          counts.fillin[verdict.status] += 1;
-          if (verdict.status !== 'confirmed') notes.push(`${where} fillin ${verdict.status}: ${item.question.slice(0, 80)}`);
-        }
-      } else if (item.type === 'textin') {
-        const verdict = judgeTextin(item, source);
-        if (verdict.status === 'unsourced') failures.push({ page: section.localPath, line: item.line, detail: verdict.detail });
-        else counts.textin[verdict.status] += 1;
-        // Life-sciences only (content/life-health-sciences/…): a textin keyed
-        // to a source Fill in the Blank whose word the module BODY never
-        // prints — only the exercise's own <solution> does — leaves a
-        // body-reading learner with no way to recover it. See
-        // docs/subjects/life-sciences.md, "Text recall" ("A `textin` key is
-        // printed in the module's BODY") and tools/verify/measure-body-keys.mjs,
-        // whose corpus measurement this promotes.
-        if (isLifeSciencesPage(section.localPath)) {
-          const badExercise = unprintableFillInTheBlank(item, source);
-          if (badExercise) {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `textin keys ${JSON.stringify(item.answer)} to Fill in the Blank ${badExercise.id}, whose word the module body never prints (only its own <solution> does)`
-                + '\n    render as multiplechoice, see the playbook (docs/subjects/life-sciences.md, "Text recall")',
-            });
-          }
-        }
-      } else if (item.type === 'sortbins') {
-        const verdict = judgeSortbins(item, source);
-        if (verdict.status === 'assignment-differs') {
-          const deviation = deviationFor(section.localPath, verdict.table.id, 'assignment');
-          if (deviation && deviation.kind === 'assignment') {
-            used.add(deviation);
-            counts.sortbins.disclosed += 1;
-            notes.push(`${where} bins against the source table on purpose (erratum ${deviation.erratum})`);
-          } else {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "assignment")`,
-            });
-          }
-        } else {
-          counts.sortbins[verdict.status] += 1;
-          if (verdict.status !== 'confirmed') notes.push(`${where} sortbins ${verdict.status}: ${item.question.slice(0, 80)}`);
-        }
-      } else {
-        const verdict = judgeSelfcheck(item, source, { leadIn: Boolean(units) });
-        // A keyed-only book's self-check read against a WHOLE exercise (a
-        // lettered exercise's answer carried whole under its lead-in, 11.2)
-        // is held to the source's words as a unit's is (`judgeKeyedUnit`'s
-        // `swaps`): "high conductivity" printed for (d)'s "low
-        // conductivity" shares every word with the source.
-        if (units && ['verbatim', 'reworded'].includes(verdict.status)) {
-          const swaps = swappedWords(item.model, verdict.exercise.solution);
-          if (swaps.length && deviationFor(section.localPath, verdict.exercise.id, 'solution')?.kind !== 'solution') {
-            const swapped = swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
-            undisclosed.push({ page: section.localPath, line: item.line, exercise: verdict.exercise.id, swaps });
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${verdict.exercise.id}: the selfcheck's model answer changes a word of the source's answer (${swapped}) with no DISCLOSED_DEVIATIONS line (kind "solution")\n    a correction needs an errata entry and that line; otherwise restore the source's words`,
-            });
-            continue;
-          }
-        }
-        if (verdict.status === 'diverges') {
-          const deviation = deviationFor(section.localPath, verdict.exercise.id, 'solution');
-          if (deviation && deviation.kind === 'solution') {
-            used.add(deviation);
-            counts.selfcheck.disclosed += 1;
-            notes.push(`${where} model answer corrects the source solution on purpose (erratum ${deviation.erratum})`);
-          } else {
-            failures.push({
-              page: section.localPath,
-              line: item.line,
-              detail: `${verdict.detail}\n    an intended correction needs an errata entry and a DISCLOSED_DEVIATIONS line (kind "solution")`,
-            });
-          }
-        } else {
-          counts.selfcheck[verdict.status] += 1;
-          if (verdict.status !== 'verbatim') notes.push(`${where} selfcheck ${verdict.status}${verdict.coverage != null ? ` (coverage ${verdict.coverage.toFixed(2)})` : ''}: ${item.question.slice(0, 80)}`);
-        }
-      }
-    }
-    for (const offender of conditionalUnwrapped(shape)) {
-      failures.push({ page: section.localPath, line: offender.line, detail: offender.detail });
-    }
-    // A page whose keys part from the source's print by the data says so,
-    // once, and a page that says so has such keys.
-    if (elements) {
-      const rows = differences.length - differencesBefore;
-      const says = pageMarkdown.includes(DATA_SOURCE_NOTE);
-      if (rows && !says) {
-        failures.push({ page: section.localPath, line: 0, detail: `${rows} key(s) differ from the source’s print by the atomic masses behind them, and the page does not say so — under \`## Practice\`, a paragraph opening ${JSON.stringify(DATA_SOURCE_NOTE)}` });
-      } else if (!rows && says) {
-        failures.push({ page: section.localPath, line: 0, detail: 'the page carries the Source note on atomic masses under `## Practice`, but no key of the page differs from the source’s print that way — drop the paragraph' });
-      }
-    }
+    judgeSectionPage(state, section, pageMarkdown, moduleXml);
   }
 
-  // The register: every data difference a run computes is a reviewed row,
-  // and every row on a page that was read is one the run computed.
-  if (register === 'check') {
-    const pagesRead = new Set(checked.map((section) => section.localPath));
-    const recorded = new Map(readDataRegister(repositoryRoot).filter((row) => pagesRead.has(row.page)).map((row) => [registerKey(row), row]));
-    const computed = new Map(differences.map((row) => [registerKey(row), row]));
-    for (const [key, row] of computed) {
-      if (!recorded.has(key)) {
-        failures.push({ page: row.page, line: 0, detail: `${row.exercise}: the key ${row.key} stands ${row.units} unit(s) of the last place from the source’s ${JSON.stringify(row.sourcePrint)}, and ${DATA_REGISTER} does not list it — check the key against this book’s periodic table, then run verify-source-keys with --write-register` });
-      }
-    }
-    for (const [key, row] of recorded) {
-      if (!computed.has(key)) {
-        failures.push({ page: row.page, line: 0, detail: `${DATA_REGISTER} lists ${row.exercise} (key ${row.key}, source ${JSON.stringify(row.sourcePrint)}) but the page no longer differs from the source that way — rewrite the register with --write-register` });
-      }
-    }
-  }
-
-  // Only a page that was actually read against its module can prove an entry
-  // stale; a deviation on a skipped bundle's page is neither used nor stale.
-  for (const deviation of deviations) {
-    if (!used.has(deviation) && checked.some((section) => section.localPath === deviation.page)) {
-      failures.push({
-        page: deviation.page,
-        line: 0,
-        detail: `DISCLOSED_DEVIATIONS lists ${deviation.exercise} (erratum ${deviation.erratum}) but the page now agrees with the source there — drop the stale entry`,
-      });
-    }
-  }
+  const pagesRead = checked.map((section) => section.localPath);
+  if (register === 'check') failures.push(...registerFailures(repositoryRoot, differences, pagesRead));
+  failures.push(...staleDeviations(deviations, used, pagesRead));
 
   const confirmed = counts.multiplechoice.confirmed
     + Object.values(counts.textin).reduce((a, b) => a + b, 0)

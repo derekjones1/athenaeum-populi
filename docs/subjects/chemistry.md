@@ -149,7 +149,9 @@ differences:
    the landing, is the exception). Where the reference already stands
    inside a parenthesis, the link follows a comma instead of a second
    parenthesis ("(an exothermic change, as discussed in the chapter on
-   thermochemistry, [Section 5.1 Energy Basics](…))").
+   thermochemistry, [Section 5.1 Energy Basics](…))"). "Later in this
+   chapter" and its like are resolved the same way, and to "(earlier in
+   this section)" where the passage is on the page (lint).
 
    **Where the content asks the learner to consult what an appendix
    holds, the words are linked to that appendix even where the source
@@ -769,7 +771,9 @@ finished page; an author still lists only the first two kinds.
   two temperatures has the figures its last place gives (110 °C − 100 °C
   is 10 °C, two figures), also where the two enter as 1/T₁ − 1/T₂ (12.5:
   37 °C − 30 °C, one figure), and a result worked through a logarithm keeps
-  the fewest figures of its data (12.4: 17 days from 90%).
+  the fewest figures of its data (12.4: 17 days from 90%). The 14.00 of
+  pH + pOH = 14.00 has two decimal places, and a pH or pOH worked from it
+  has at most two (14.2: 14.00 − 3.587 is 10.41).
 - **Water's normal freezing and boiling points are exact**: 0 °C and
   100 °C add no uncertainty, so a boiling or freezing point of an aqueous
   solution keeps the decimal places of its temperature change (0.512
@@ -918,7 +922,7 @@ finished page; an author still lists only the first two kinds.
 - **A keyed `selfcheck` whose reveal answers a LATER keyed item of the
   group goes after that item**, and the footer says so (4.2: the silver
   exercise's model answer names the type the next exercise's first part
-  asks).
+  asks) (lint: a key the reveal prints, an equation either way round).
 - **A Check Your Learning item is not repeated in `## Practice`** — unless
   a keyed exercise of the source repeats it (4.4's Freon-12 exercise):
   every keyed exercise reaches the page, and the footer says the source
@@ -1262,7 +1266,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   item".** The hyphenated adjective ("a multiple-choice stem") is not an
   item's name.
 - It names every departure from the source in one clause each: restated
-  lead-ins, a datum added to a stem, a dropped cross-reference, an alt
+  lead-ins, a sentence added after a stem, in Practice and under a worked
+  example alike (lint: a closing "Enter …"), a datum added to a stem, a
+  dropped cross-reference, an alt
   rewritten against a wrong source alt, a Key equation set in the body's
   form, "capitals and periods added", "unit cancellation set with a
   diagonal strike".

@@ -8,9 +8,9 @@ order, and restates no rule. It descends from
 `docs/briefs/anatomy-physiology/kc-run.md`, whose §0 — what nineteen
 life-sciences check runs measured — binds here for every WRITTEN item
 (recall items and selfchecks): read it once. `docs/briefs/chemistry/run.md`
-§0 binds too (the parent's notes in `$SP/parent-only/`, a ruling checked
-against the lints and the errata log before it is sent, the ledger snapshot
-before any edit that follows the solve, no git from an agent).
+binds too: its §0 (the parent's notes in `$SP/parent-only/`), "Before a
+ruling is sent" (a ruling tried with `npm run ruling:try`), "Edits after
+the solve" (the ledger snapshot first), and no git from an agent.
 
 ## 0. What is different on this book
 

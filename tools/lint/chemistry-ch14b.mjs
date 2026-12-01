@@ -1,0 +1,354 @@
+/**
+ * Chemistry lints for the end-of-page rules the chapter 14 authors dropped
+ * (November 30, 2026): rules that hold of the FINISHED page, which no gate
+ * read, so each reader found them late. The same shape as the sibling
+ * modules: each lint is a function of one page's text and its items
+ * (`kind`, `params`, `inner`, `closed`, `index`, as lints-leaks.mjs
+ * collects them) returning `[{ index, message }]`, and `CH14B_LINTS` names
+ * each; `CH14B_LINTS_ON` lists the ones lints-leaks.mjs runs, each measured
+ * on the whole book before it went on.
+ *
+ *   1. added-closing-undisclosed — a stem closing with an added "Enter …" or
+ *      "Type …" sentence, under a footer that names no such departure for
+ *      its part of the page (14.2's sixteen Practice fill-ins).
+ *   2. selfcheck-answers-later-item — a keyed `selfcheck` whose reveal
+ *      prints the key of a LATER graded item of its `###` group, beyond the
+ *      one directly after it, which lints-leaks.mjs already holds, by that
+ *      rule's matching and, for an equation key, the equation or its
+ *      reverse (14.1's acid self-checks above the base fields).
+ *   3. in-chapter-reference-without-section — "later in this chapter",
+ *      "another chapter", "a later chapter", … with no section after it in
+ *      its sentence (14.1's "later in this chapter", the chapter 14
+ *      landing's "another chapter of this text"); chemistry-notation.mjs's
+ *      `chapterWithoutSection` holds "the chapter on …" and "the
+ *      earlier / later chapter".
+ */
+import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
+import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
+import { selfcheckForwardLeak } from './lints-leaks.mjs';
+import { unresolvedReferences } from './chemistry-notation.mjs';
+
+const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
+const isKnowledgeCheckText = (text) => /^## Chapter \d+:/m.test(text) && !/^## Practice[ \t]*$/m.test(text);
+
+/** The Practice block's offsets (`## Practice` to the next `## `), or null. */
+function practiceRange(text) {
+  const heading = /^## Practice[ \t]*$/m.exec(text);
+  if (!heading) return null;
+  const after = heading.index + heading[0].length;
+  const next = /^## /m.exec(text.slice(after));
+  return [heading.index, next ? after + next.index : text.length];
+}
+
+// ---- 1. a sentence added to a stem, named by the footer ---------------------
+
+/**
+ * A sentence added after a source stem: one that opens "Enter …" or
+ * "Type …" (the closing that says what to enter, `CHARGE_CLOSING`,
+ * `ORDERING_CLOSING`, `CONFIGURATION_CLOSING`, `QUANTUM_CLOSING`,
+ * `HYBRID_CLOSING`, `LOGARITHM_CLOSING`'s "Enter the pH."). The source never
+ * writes either (no CNXML module of the pinned bundle has a sentence that
+ * opens with "Enter"), so the sentence is the page's. The stem's first
+ * sentence is the source's and is not read.
+ */
+export function addedClosing(question) {
+  const sentences = String(question ?? '').trim().split(/(?<=[.?!])\s+/);
+  return sentences.slice(1).find((s) => /^(?:Enter|Type) [a-z$“"]/.test(s)) ?? null;
+}
+
+/**
+ * Does a footer clause (one `;`-separated clause of `Changes:`) name added
+ * closing sentences? The book's words, tallied on the 58 pages that carry
+ * one (November 30, 2026): "with a sentence added after each fill-in stem
+ * saying what to enter", "each stem closed by a sentence naming what to
+ * enter", "each stem closing with a sentence that names the unit to
+ * enter", "each stem followed by a sentence naming the quantity and unit to
+ * enter", "a sentence naming what to enter added where a stem leaves it
+ * open", "each closing with a sentence on how to type the order", "each with
+ * the sentence “Enter the reaction quotient.” added", "closing with the
+ * comparison it asks for", "a sentence or question added naming what it
+ * asks". So: a sentence or question, added (or closing, closed by, followed
+ * by, ending with), saying what is asked (enter, name, ask, type, unit,
+ * quantity, "says what"); or a quoted "Enter …" sentence.
+ */
+export function disclosesAddedClosing(clause) {
+  const c = String(clause);
+  if (/“(?:Enter|Type) [^”]*”/.test(c)) return true;
+  if (/\b(?:closing|closes|closed) with the [^;,]{0,40}\b(?:it asks|asked)\b/.test(c)) return true;
+  // The sentence and the word that adds it stand together: "a sentence
+  // [naming what to enter] added", "added sentences", "closing with a
+  // sentence", "closed by a sentence" — not "a closing period added to the
+  // sentence that introduces the table" or "each bare value set in a
+  // sentence that names the quantity" (9.1, 1.4), which add no sentence.
+  return /\b(?:a|an|one|the|each) (?:closing )?(?:sentence|question)s?\b[^;,.]{0,60}?\badded\b|\badded (?:closing )?(?:sentence|question)s?\b|\b(?:closed|closing|closes|ending|ends|followed|given) (?:by|with|a|an) (?:(?:a|an|one|the) )?(?:added )?(?:closing )?(?:sentence|question)\b/.test(c)
+    && /\benter\b|\bnam(?:e|es|ing)\b|\bask(?:s|ing)?\b|\btype\b|\bunits?\b|\bquantit(?:y|ies)\b|\b(?:says|saying) (?:what|which|how)\b/i.test(c);
+}
+
+/**
+ * Which items a disclosing clause speaks of: 'practice' (it names the
+ * Practice block, the end-of-section exercises, an exercise, or a part),
+ * 'body' (a Check Your Learning or a worked example, and none of those), or
+ * 'both' (neither, or both — "a sentence added after each stem that leaves
+ * it open", 13.4).
+ */
+export function clauseScope(clause) {
+  const practice = /\bPractice\b|end-of-section|\bexercises?\b|\bknowledge check\b|\bevery fill-in\b|\b(?:lettered )?parts?\b/i.test(clause);
+  const body = /Check Your Learning|\bworked examples?\b|\bthe (?:\w+ )?example\b/i.test(clause);
+  if (practice && !body) return 'practice';
+  if (body && !practice) return 'body';
+  return 'both';
+}
+
+/** The `Changes:` clauses of the page's footer, each `;`-separated clause on its own. */
+export function footerClauses(text) {
+  const footer = [...String(text).matchAll(/<small>[\s\S]*?<\/small>/g)].map((m) => m[0]).join(' ');
+  const changes = footer.indexOf('Changes:');
+  return changes === -1 ? [] : footer.slice(changes + 'Changes:'.length).split(';').map((c) => c.replace(/\s+/g, ' ').trim()).filter(Boolean);
+}
+
+/*
+ * 1. A stem that closes with an added sentence is a departure, and the
+ * footer names it (playbook "The footer", "It names every departure from
+ * the source in one clause each"; "Stems", "The source stem stays
+ * verbatim. What an item adds goes after it"). Read by part of the page:
+ * the body's items (a worked example's Check Your Learning) and the
+ * Practice block's (a Knowledge Check is all Practice) each need a clause
+ * that names the sentences and speaks of that part, or of both (14.2's
+ * clause sat inside the Check Your Learning clause and its sixteen Practice
+ * fill-ins had none). One hit per part, at its first such item. The footer
+ * is read clause by clause, not item by item: a clause that names the
+ * sentences of some items of a part is taken for all of that part's.
+ */
+export function addedClosingUndisclosed(text, items) {
+  const src = String(text);
+  if (!/<small>/.test(src)) return [];
+  const range = practiceRange(src);
+  const kc = isKnowledgeCheckText(src);
+  const partOf = (index) => (kc || (range && index > range[0] && index < range[1]) ? 'practice' : 'body');
+  const first = {};
+  for (const item of items) {
+    if (!addedClosing(item.params.question)) continue;
+    const part = partOf(item.index);
+    first[part] ??= item;
+  }
+  const scopes = footerClauses(src).filter(disclosesAddedClosing).map(clauseScope);
+  const NAME = { body: 'the Check Your Learning items in the body', practice: kc ? 'the items' : 'the Practice items' };
+  const CLAUSE = { body: '"with a sentence added after each stem naming the quantity to enter" in the Check Your Learning clause', practice: '"with a sentence added after each fill-in stem saying what to enter" in the Practice clause' };
+  return Object.entries(first)
+    .filter(([part]) => !scopes.some((s) => s === 'both' || s === part))
+    .map(([part, item]) => ({
+      index: item.index,
+      message: `${labelOf(item)}: ${NAME[part]} close with an added sentence (${JSON.stringify(addedClosing(item.params.question).slice(0, 50))}) and the footer names no such departure for them — add ${CLAUSE[part]} (playbook "The footer", "It names every departure from the source in one clause each")`,
+    }));
+}
+
+// ---- 2. a reveal that answers a later item of its group ---------------------
+
+/** The offset each item's `###` group starts at (the nearest `##` or `###` heading above it). */
+function groupStarts(text) {
+  return [...String(text).matchAll(/^#{2,3} [^\n]*$/gm)].map((m) => m.index);
+}
+const groupOf = (starts, index) => {
+  let at = -1;
+  for (const s of starts) if (s < index) at = s; else break;
+  return at;
+};
+
+/** The normalized key and options of a graded item: a textin's members, a multiple choice's options. */
+function labelsOf(item) {
+  if (item.kind === 'textin') return [item.params.answer, ...String(item.params.accept ?? '').split('|')].map((s) => normalizeText(String(s ?? ''))).filter(Boolean);
+  if (item.kind === 'multiplechoice') return String(item.inner ?? '').split('\n').map((s) => normalizeText(s.replace(/\.$/, ''))).filter(Boolean);
+  return [];
+}
+
+/**
+ * Is `later`'s key a label of a closed set its group asks again — the key
+ * or an option of ANOTHER graded item of the group ("bent", "tetrahedral",
+ * "sp³", "left")? Such a key is a word of the group's vocabulary: a reveal
+ * that prints it of one molecule or one system ("the HOH molecule is bent")
+ * does not answer the item that asks it of another (7.6's VSEPR group,
+ * 8.2's hybridization group, 13.2's direction items: 41 of the 42 first
+ * hits). Read against the group's other items, never the page's.
+ */
+function isGroupLabel(later, others) {
+  const key = normalizeText(String(later.params.answer ?? '').replace(/\.$/, ''));
+  return Boolean(key) && others.some((other) => other !== later && labelsOf(other).includes(key));
+}
+
+/** The reveal of a selfcheck — its model answer and its rubric clauses — normalized, one line apart. */
+function revealOf(sc) {
+  return String(sc.inner ?? '').replace(/^[ \t]*===CHECKS===[ \t]*$/m, '').split('\n').map((line) => normalizeText(line)).join(' \n ');
+}
+
+/**
+ * Does the reveal print, beside `later`'s key, the key of another graded
+ * item of the group that differs from it? Then it lists the set's members —
+ * 8.2's AB₃ self-check, "Trigonal planar, sp²; trigonal pyramidal … sp³;
+ * T-shaped … sp³d" — and singles no item out: the textin form of the
+ * distractor exception ("a reveal that prints a distractor beside the key is
+ * a contrast and stands").
+ */
+function isContrast(sc, later, others) {
+  const key = normalizeText(String(later.params.answer ?? '').replace(/\.$/, ''));
+  const reveal = ` ${revealOf(sc)} `;
+  return others.some((other) => {
+    if (other === later || other.kind !== later.kind) return false;
+    const otherKey = normalizeText(String(other.params.answer ?? '').replace(/\.$/, ''));
+    return otherKey.length > 1 && otherKey !== key && reveal.includes(` ${otherKey} `);
+  });
+}
+
+/** An equation's canonical form (`chemCanon`, states dropped), with either arrow read as one. */
+const equationCanon = (text) => {
+  const canon = chemCanon(String(text ?? ''), 'equation');
+  return canon ? canon.replace(' <=> ', ' -> ') : null;
+};
+const reversed = (canon) => canon.split(' -> ').reverse().join(' -> ');
+
+/**
+ * The equations a selfcheck's reveal prints: each `\ce{…}` span that reads
+ * as an equation, and each clause of plain text with a reaction arrow.
+ */
+function revealEquations(sc) {
+  const inner = String(sc.inner ?? '');
+  const spans = [...inner.matchAll(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g)].map((m) => equationCanon(m[1]));
+  const plain = inner.replace(/\$[^$]*\$/g, ' ').split(/[;.]\s|\n/).filter((s) => /[⟶⇌→]|->/.test(s))
+    .map((s) => equationCanon(s.replace(/^[^:]*:\s*/, '')));
+  return [...spans, ...plain].filter(Boolean);
+}
+
+/**
+ * Does the reveal print the equation `later` (an equation text-recall item)
+ * is keyed to, either way round? 14.1: the H₃O⁺-acid self-check's sample
+ * `H₃O⁺ ⟶ H⁺ + H₂O` above the H₂O-base field keyed `H₂O + H⁺ ⟶ H₃O⁺` — the
+ * same reaction read backwards, which whole-word matching cannot see. Its
+ * species, coefficients, and sides are compared; states are not. Returns
+ * null or `{ field, member, norm }`.
+ */
+export function equationLeak(sc, later) {
+  if (later.kind !== 'textin' || later.params.answerForm !== 'equation') return null;
+  const key = equationCanon(later.params.answer);
+  if (!key) return null;
+  const hit = revealEquations(sc).find((eq) => eq === key || eq === reversed(key));
+  return hit ? { field: 'model answer', member: later.params.answer, norm: hit === key ? 'the same equation' : 'its reverse' } : null;
+}
+
+/**
+ * Every pair (keyed `selfcheck`, later graded item) whose reveal prints the
+ * later item's key, by `selfcheckForwardLeak`'s matching and exceptions (a
+ * textin's graded spellings; a multiple choice's keyed option, not a count,
+ * not printed by its own stem, and not beside a distractor the reveal also
+ * prints), less a key that is a label of its group (`isGroupLabel`) and a
+ * reveal that lists the group's keys (`isContrast`).
+ * `scope`: 'group' — Practice (or a Knowledge Check) only, the same `###`
+ * group; for the item directly after the self-check only the equation
+ * reading is made, since lints-leaks.mjs's rule already holds its key as
+ * words; 'page' — any later item of the page,
+ * any group, body included (the measurement, not a lint; its labels are
+ * read against the later item's own group). `labels: false` keeps the
+ * label keys and the contrasts (the measurement before the narrowing).
+ */
+export function selfcheckLaterLeaks(text, items, { scope = 'group', labels = true } = {}) {
+  const src = String(text);
+  const range = isKnowledgeCheckText(src) ? [-1, src.length] : practiceRange(src);
+  const inPractice = (index) => Boolean(range) && index > range[0] && index < range[1];
+  const starts = groupStarts(src);
+  const groupItems = (index) => items.filter((item) => groupOf(starts, item.index) === groupOf(starts, index));
+  const hits = [];
+  for (let k = 0; k < items.length; k += 1) {
+    const sc = items[k];
+    if (sc.kind !== 'selfcheck' || !sc.closed) continue;
+    if (scope === 'group' && !inPractice(sc.index)) continue;
+    for (let j = k + 1; j < items.length; j += 1) {
+      const later = items[j];
+      if (scope === 'group' && (!inPractice(later.index) || groupOf(starts, later.index) !== groupOf(starts, sc.index))) break;
+      // The item directly after the self-check: lints-leaks.mjs holds its
+      // key as words; it does not read an equation backwards, so that
+      // reading is made here for the next item too.
+      const nextInGroup = scope === 'group' && j === k + 1;
+      const leak = (nextInGroup ? null : selfcheckForwardLeak(sc, later)) ?? equationLeak(sc, later);
+      if (!leak) continue;
+      if (labels && (isGroupLabel(later, groupItems(later.index)) || isContrast(sc, later, groupItems(later.index)))) continue;
+      hits.push({ sc, later, between: j - k - 1, ...leak });
+    }
+  }
+  return hits;
+}
+
+/*
+ * 2. A keyed `selfcheck` whose reveal answers a LATER keyed item of the
+ * group goes after that item, and the footer says so (playbook "Added
+ * items", "A keyed `selfcheck` whose reveal answers a LATER keyed item of
+ * the group goes after that item"; chemistry-inherited.md "A `selfcheck`'s
+ * reveal never prints the key of the graded item after it").
+ */
+export function selfcheckAnswersLaterItem(text, items) {
+  return selfcheckLaterLeaks(text, items).map((hit) => ({
+    index: hit.later.index,
+    message: `${labelOf(hit.later)}: its key ${JSON.stringify(hit.member)} is printed (as ${JSON.stringify(hit.norm)}) in the ${hit.field} of the selfcheck ${hit.between} item${hit.between === 1 ? '' : 's'} above it in its group — move the selfcheck to after this item and say so in the footer (playbook "Added items", "A keyed \`selfcheck\` whose reveal answers a LATER keyed item of the group goes after that item")`,
+  }));
+}
+
+// ---- 3. a reference to another part of the book, resolved --------------------
+
+/**
+ * The references rule 9 resolves that `chapterWithoutSection` does not read:
+ * "later in this chapter", "earlier in this chapter", "previously in this
+ * chapter" ("… in the chapter", 2's landing); "another chapter" (13.1, the
+ * chapter 14 landing); "a later / previous / preceding / next chapter"
+ * (singular; `chapterWithoutSection` reads "an" and "the"); and "a later
+ * section / module / part / topic of this chapter" (singular). Not read —
+ * no one section to name: "later chapters", "subsequent chapters", "other
+ * chapters", "this and subsequent chapters", "preceding sections of this
+ * chapter", "previous modules of this chapter", "thus far in this chapter",
+ * "throughout this chapter", "for most of this chapter", "later in the
+ * text" (no chapter named).
+ */
+export const IN_CHAPTER_REFERENCE = /\b(?:later|earlier|previously)\s+in\s+(?:this|the)\s+chapter\b|\banother\s+(?:text\s+)?chapter\b(?!s)|\ba\s+(?:later|previous|preceding|next)\s+(?:text\s+)?chapter\b(?!s)|\b(?:a|an|the)\s+(?:later|earlier|previous|preceding|next|last|final)\s+(?:section|module|part|topic)\s+of\s+(?:this|the)\s+chapter\b/gi;
+
+/*
+ * 3. A reference to a whole chapter is resolved to the section meant: the
+ * source's words stay and the section follows in parentheses, a link where
+ * the page exists, "Section 14.4 Hydrolysis of Salts" in plain text where
+ * it does not (playbook, "The section page, in order", rule 9, "A reference
+ * to a whole chapter is resolved to the section meant"). Body, stems,
+ * hints, model answers, captions, Source notes, and landings are read; the
+ * footer, alts, and longdescs are not (`unresolvedReferences`).
+ */
+export function inChapterReferenceWithoutSection(text) {
+  const src = String(text);
+  // A reference resolved to this page — 13.2's "mentioned previously in this
+  // chapter (earlier in this section)" — names the passage meant: it is on
+  // the page. Read in the rest of the reference's sentence, as
+  // `unresolvedReferences` reads "Section N.M".
+  const sameSection = (index) => {
+    const rest = src.slice(index);
+    const end = rest.search(/[.?!](?=["”’)]?(?:\s|$))|\n/);
+    return /\bthis section\b/i.test(end === -1 ? rest : rest.slice(0, end + 1));
+  };
+  return unresolvedReferences(text, IN_CHAPTER_REFERENCE).filter((hit) => !sameSection(hit.index)).map((hit) => ({
+    index: hit.index,
+    message: `"${hit.written}": a reference to another part of the book names the section meant — the source's words, then the section in parentheses, "later in this chapter ([Section 12.7 Catalysis](…))", or "(Section 14.4 Hydrolysis of Salts)" in plain text for a page not yet written (playbook "The section page, in order", rule 9, "A reference to a whole chapter is resolved to the section meant")`,
+  }));
+}
+
+export const CH14B_LINTS = Object.freeze({
+  'added-closing-undisclosed': addedClosingUndisclosed,
+  'selfcheck-answers-later-item': selfcheckAnswersLaterItem,
+  'in-chapter-reference-without-section': inChapterReferenceWithoutSection,
+});
+
+/*
+ * Measured November 30, 2026 on the whole book (103 files: sections,
+ * landings, Knowledge Checks, appendices). added-closing-undisclosed: 15
+ * hits (14 a body's Check Your Learning closings the footer never named,
+ * chapters 1–11, and 12.7's Practice), cleared by footer clauses, then 0.
+ * selfcheck-answers-later-item: 42 before the label and contrast narrowing
+ * (7.6's VSEPR group, 8.2's hybridization groups, 13.2's direction items),
+ * 0 after; its equation-or-reverse reading 2 (14.1, the acid self-checks
+ * above the base fields), cleared by moving them, then 0.
+ * in-chapter-reference-without-section: 12 ("later / earlier / previously in
+ * this chapter" on chapters 1–8 and 13 and the chapter 2 landing), cleared
+ * by naming the sections, then 0. All three on.
+ */
+export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section']);

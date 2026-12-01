@@ -1117,6 +1117,55 @@ export function cancelShortfall(xml, markdown) {
 
 /* ---- corpus walk ---------------------------------------------------------- */
 
+/**
+ * Judge one mapped section's page (`markdown`) against its module
+ * (`moduleXml`): the rows and failures `checkCoverage` adds for it.
+ */
+export function checkCoveragePage(section, markdown, moduleXml) {
+  const results = [];
+  const failures = [];
+  const source = sourceExercises(moduleXml);
+  // Chemistry: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
+  const strokes = section.book === 'chemistry' ? cancelShortfall(moduleXml, markdown) : null;
+  if (strokes) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${strokes}` });
+  const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
+  const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
+  for (const verdict of verdicts) {
+    const row = { page: section.localPath, section: section.sourceSection, module: section.moduleId, ...verdict };
+    results.push(row);
+    if (verdict.status === 'missing') {
+      failures.push({
+        page: section.localPath,
+        detail: `${section.sourceSection} ${section.moduleId} ${verdict.id} (${verdict.cls}) has no rendered counterpart${verdict.detail ? ` for every unit: ${verdict.detail}` : ''}: ${JSON.stringify(verdict.stem.slice(0, 160))}`,
+      });
+    }
+    if (verdict.status === 'unkeyed-rendered') {
+      failures.push({
+        page: section.localPath,
+        detail: `${section.sourceSection} ${section.moduleId} ${verdict.id} is UNKEYED in the source, and line ${verdict.line} renders it: this book builds no item on an answer the source does not print — remove the item: ${JSON.stringify(verdict.stem.slice(0, 160))}`,
+      });
+    }
+  }
+  // A listed entry must still be needed and still true: the exercise must
+  // exist and not be rendered by an item of its own (else the entry is
+  // stale), and every page question the entry names must still be there.
+  const { items } = pageTexts(markdown);
+  for (const entry of listed) {
+    const mine = verdicts.filter((candidate) => candidate.group === entry.exercise);
+    if (!mine.length) {
+      failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, which ${section.moduleId} does not print — drop the stale entry` });
+    } else if (!mine.some((candidate) => candidate.status === 'listed')) {
+      failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, but the page now renders it itself — drop the stale entry` });
+    }
+    for (const question of entry.questions || []) {
+      if (!items.some((item) => plain(item.question) === plain(question))) {
+        failures.push({ page: section.localPath, detail: `LISTED_EXERCISES says ${entry.exercise} is carried by the item ${JSON.stringify(question)}, which the page no longer has` });
+      }
+    }
+  }
+  return { results, failures };
+}
+
 export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) {
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
@@ -1135,45 +1184,9 @@ export function checkCoverage(repositoryRoot, { contentRoot = 'content' } = {}) 
     if (!existsSync(modulePath)) { failures.push({ page: section.localPath, detail: `pinned module ${section.moduleId} is not checked out` }); continue; }
     const markdown = readFileSync(pagePath, 'utf8');
     const moduleXml = readFileSync(modulePath, 'utf8');
-    const source = sourceExercises(moduleXml);
-    // Chemistry: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
-    const strokes = section.book === 'chemistry' ? cancelShortfall(moduleXml, markdown) : null;
-    if (strokes) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${strokes}` });
-    const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
-    const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
-    for (const verdict of verdicts) {
-      const row = { page: section.localPath, section: section.sourceSection, module: section.moduleId, ...verdict };
-      results.push(row);
-      if (verdict.status === 'missing') {
-        failures.push({
-          page: section.localPath,
-          detail: `${section.sourceSection} ${section.moduleId} ${verdict.id} (${verdict.cls}) has no rendered counterpart${verdict.detail ? ` for every unit: ${verdict.detail}` : ''}: ${JSON.stringify(verdict.stem.slice(0, 160))}`,
-        });
-      }
-      if (verdict.status === 'unkeyed-rendered') {
-        failures.push({
-          page: section.localPath,
-          detail: `${section.sourceSection} ${section.moduleId} ${verdict.id} is UNKEYED in the source, and line ${verdict.line} renders it: this book builds no item on an answer the source does not print — remove the item: ${JSON.stringify(verdict.stem.slice(0, 160))}`,
-        });
-      }
-    }
-    // A listed entry must still be needed and still true: the exercise must
-    // exist and not be rendered by an item of its own (else the entry is
-    // stale), and every page question the entry names must still be there.
-    const { items } = pageTexts(markdown);
-    for (const entry of listed) {
-      const mine = verdicts.filter((candidate) => candidate.group === entry.exercise);
-      if (!mine.length) {
-        failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, which ${section.moduleId} does not print — drop the stale entry` });
-      } else if (!mine.some((candidate) => candidate.status === 'listed')) {
-        failures.push({ page: section.localPath, detail: `LISTED_EXERCISES names ${entry.exercise}, but the page now renders it itself — drop the stale entry` });
-      }
-      for (const question of entry.questions || []) {
-        if (!items.some((item) => plain(item.question) === plain(question))) {
-          failures.push({ page: section.localPath, detail: `LISTED_EXERCISES says ${entry.exercise} is carried by the item ${JSON.stringify(question)}, which the page no longer has` });
-        }
-      }
-    }
+    const page = checkCoveragePage(section, markdown, moduleXml);
+    results.push(...page.results);
+    failures.push(...page.failures);
   }
   const tally = {};
   for (const row of results) tally[row.status] = (tally[row.status] || 0) + 1;

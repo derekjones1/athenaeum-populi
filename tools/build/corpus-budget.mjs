@@ -22,11 +22,22 @@
  *              author still be reading at the end": a document can hold
  *              form sections an author opens only when the run facts name
  *              them, and those count against the document, not the reader.
+ *   headroom   the playbooks of the book being written, and the readers
+ *              that read them, keep a standing margin: each budget stands
+ *              `words` above the consolidated size, a run spends the margin
+ *              on a rule a reader asked for without asking Derek, and the
+ *              run that would go over cuts the document back to its FULL
+ *              margin (docs/briefs/consolidate.md). At no margin, a needed
+ *              sentence became a decision for Derek and the budget, not the
+ *              lesson, chose where a lesson went (chapter 14, November 30,
+ *              2026). `--tighten` keeps the margin above the words in use.
  *
  * Usage:
  *   node tools/build/corpus-budget.mjs              print both tables; exit 1 over budget
  *   node tools/build/corpus-budget.mjs --tighten    lower each budget to the words now used
- *                                                   (rounded up to the next hundred); never raises one
+ *                                                   (rounded up to the next hundred; a budget with
+ *                                                   headroom to the words plus its headroom); never
+ *                                                   raises one
  *   node tools/build/corpus-budget.mjs --json       the same numbers as JSON
  *
    * A budget is raised by hand, by Derek's decision, never by this tool. One
@@ -144,6 +155,7 @@ export function measure(budget, {
   const problems = [];
   const documents = budget.documents || {};
   const unbudgeted = budget.unbudgeted || {};
+  const margin = headroomOf(budget);
   const isExempt = (file) => Object.keys(unbudgeted).some((pattern) => (
     pattern.endsWith('/') ? file.startsWith(pattern) : file === pattern));
 
@@ -156,9 +168,13 @@ export function measure(budget, {
     }
     const words = countWords(readText(file));
     const limit = documents[file];
-    documentRows.push({ file, words, limit });
+    const headroom = margin.documents.has(file) ? margin.words : 0;
+    documentRows.push({ file, words, limit, headroom });
     if (words > limit) {
-      problems.push(`${file} is ${words} words, ${words - limit} over its budget of ${limit}: consolidate it (docs/briefs/consolidate.md) before committing — only a new form section or shape row Derek approved raises a budget, by its own words`);
+      const cut = headroom
+        ? `its ${headroom} words of headroom are spent: cut it back to ${limit - headroom} words, its full headroom (docs/briefs/consolidate.md), before committing`
+        : 'consolidate it (docs/briefs/consolidate.md) before committing';
+      problems.push(`${file} is ${words} words, ${words - limit} over its budget of ${limit}: ${cut} — only a new form section or shape row Derek approved raises a budget, by its own words`);
     }
   }
   for (const file of Object.keys(documents)) {
@@ -187,28 +203,52 @@ export function measure(budget, {
         problems.push(`reader "${name}": ${error.message}`);
       }
     }
-    readerRows.push({ name, words, limit: reader.words, parts });
+    readerRows.push({ name, words, limit: reader.words, parts, headroom: margin.readers.has(name) ? margin.words : 0 });
     if (words > reader.words) {
       problems.push(`reader "${name}" reads ${words} words, ${words - reader.words} over its budget of ${reader.words}: an agent of this kind reads all of it before it writes — consolidate (docs/briefs/consolidate.md); a section read on demand belongs in the entry's "except"; the one raise is the table line of a new shape row Derek approved`);
     }
   }
+  for (const file of margin.documents) {
+    if (!Object.hasOwn(documents, file)) problems.push(`${BUDGET_FILE} gives headroom to ${file}, which has no budget`);
+  }
+  for (const name of margin.readers) {
+    if (!Object.hasOwn(budget.readers || {}, name)) problems.push(`${BUDGET_FILE} gives headroom to reader "${name}", which is not a reader`);
+  }
   return { documentRows, readerRows, problems };
 }
 
-/** A budget lowered to the words in use, rounded up to the next hundred; never raised. */
+/**
+ * The standing margin: `{ words, documents, readers }` in the budget file's
+ * `headroom`. A budget with headroom is the consolidated size plus `words`;
+ * what a run has spent of it is `words − (budget − words in use)`.
+ */
+export function headroomOf(budget) {
+  const { words = 0, documents = [], readers = [] } = budget.headroom || {};
+  if (!Number.isInteger(words) || words < 0) throw new Error(`${BUDGET_FILE}: "headroom.words" must be a whole number of words`);
+  return { words, documents: new Set(documents), readers: new Set(readers) };
+}
+
+/** Words of a row's headroom a run has spent (0 for a row with none). */
+export const headroomSpent = ({ words, limit, headroom = 0 }) => Math.max(0, Math.min(headroom, headroom - (limit - words)));
+
+/**
+ * A budget lowered to the words in use, rounded up to the next hundred — or,
+ * for a budget with headroom, to the words in use plus the headroom, so a
+ * consolidation restores the margin and does not take it; never raised.
+ */
 export function tightened(budget, { documentRows, readerRows }) {
-  const roundUp = (words) => Math.ceil(words / 100) * 100;
+  const roundUp = (words, headroom = 0) => (headroom ? words + headroom : Math.ceil(words / 100) * 100);
   const next = structuredClone(budget);
   const changes = [];
-  for (const { file, words, limit } of documentRows) {
-    const target = roundUp(words);
+  for (const { file, words, limit, headroom } of documentRows) {
+    const target = roundUp(words, headroom);
     if (target < limit) {
       next.documents[file] = target;
       changes.push(`${file}: ${limit} → ${target}`);
     }
   }
-  for (const { name, words, limit } of readerRows) {
-    const target = roundUp(words);
+  for (const { name, words, limit, headroom } of readerRows) {
+    const target = roundUp(words, headroom);
     if (target < limit) {
       next.readers[name].words = target;
       changes.push(`reader "${name}": ${limit} → ${target}`);
@@ -223,7 +263,8 @@ function table(rows, label) {
   return rows.map((row) => {
     const over = row.words > row.limit;
     const room = row.limit - row.words;
-    return `  ${row[label].padEnd(width)} ${number(row.words)} / ${number(row.limit)}  ${over ? `OVER by ${-room}` : `${room} left`}`;
+    const margin = row.headroom ? ` (${headroomSpent(row)} of ${row.headroom} headroom spent)` : '';
+    return `  ${row[label].padEnd(width)} ${number(row.words)} / ${number(row.limit)}  ${over ? `OVER by ${-room}` : `${room} left`}${margin}`;
   }).join('\n');
 }
 

@@ -344,12 +344,21 @@ export function plainAnswerDisplays(text) {
  * and an alt, longdesc, or title attribute. A Source note IS read.
  */
 export function chapterWithoutSection(text) {
+  return unresolvedReferences(text, /\bchapter on\b|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi);
+}
+
+/**
+ * Each match of `reference` (a global pattern) in the page's prose with no
+ * "Section N.M" after it in its sentence: `[{ index, written }]`. What is
+ * read and what passes are `chapterWithoutSection`'s, above; the in-chapter
+ * references of chemistry-ch14b.mjs use the same reading.
+ */
+export function unresolvedReferences(text, reference) {
   const prose = body(text).replace(/\b(?:alt|longdesc|title|aria-label)="[^"]*"/g, blankPreservingOffsets)
     // The footer quotes the source's words to say what changed ("“the next chapter on liquids” followed by a link").
     .replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
   const hits = [];
-  const REFERENCE = /\bchapter on\b|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi;
-  for (const match of prose.matchAll(REFERENCE)) {
+  for (const match of prose.matchAll(reference)) {
     const rest = prose.slice(match.index + match[0].length);
     // The rest of the sentence: up to a sentence's end (a period, question
     // mark, or exclamation mark before a space, a quotation mark, or the

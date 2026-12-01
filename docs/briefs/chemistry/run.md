@@ -26,10 +26,8 @@ context stays small (notes to `$SP/PARENT-NOTES.md`, long output to a file
 and its tail read, ten-line agent reports); prompts are files; agents name
 their helper files by unit; a rolling window of ten to twelve live agents;
 a killed agent is resumed by `SendMessage` to its raw id, and a NEW session
-cannot resume the old session's ids. The rules below are grouped by when
-the parent acts on them.
-
-### The run's shape, the parent's notes, and its agents
+cannot resume the old session's ids. Every other rule stands under the step
+that triggers it.
 
 - **The parent's notes live in `$SP/parent-only/PARENT-NOTES.md`**, with
   its list of suspected claims, and every reader's brief forbids the
@@ -74,334 +72,6 @@ the parent acts on them.
   tool's defect until shown otherwise: an example with two Check Your
   Learning items was once read only for the first.
 
-### Ranges, values, and the run facts (before the wave)
-
-- **The PDF range is checked as INDEXES, to the last exercise page; the
-  answer-key range to its LAST page; a section's range to its body's LAST
-  page, which is the next section's first** (9.1 ends on p-0428, where 9.2
-  begins). `ls` the last page and open it before the wave, and give each
-  author the shared page (§1 step 3).
-- **A values agent runs before the run facts are written** (Author kind,
-  one report): every key, example number, and constant by the one method,
-  each stem datum beside the appendix that prints it, a proposed ruling
-  for every flagged row of the figure screen. Its proposals are not
-  rulings: the run facts say which stand.
-- **The table's values are computed before the wave, by the one method,
-  and the parent's own table is recomputed so before it is sent**: every mass-dependent key AND
-  every body number downstream of an atomic mass, each molar mass by
-  `node tools/verify/molar-mass.mjs "<formula>"` (playbook "Numeric keys",
-  "A numeric key is what this book's own data give: one data set, one
-  right answer"). The run facts list each value as this book's periodic
-  table gives it, with the source's print beside it where the two differ,
-  and the list goes to the authors with the run facts.
-- **Every numeric key is run, not read, before the run facts are
-  written, and run-fact values are written with two digits beyond the
-  key's**, so a double rounding shows ("269.5 → 270" stood for a value
-  that is 269.46 by one route and 269.64 by the other).
-- **A "moved" example result is re-run from the source's OWN printed
-  numbers before the run facts say why it moved** (the source's own
-  2.70 × 10⁵ m² s⁻² gives 9.5's 520 m/s; 273.15 was not the cause).
-- **The run facts list every CONSTANT a key uses, not only the ones the
-  page states** (6.1's Avogadro's number), and each stated constant is set
-  against Appendix D before the wave.
-- **The run facts screen EVERY numeric key for its figure count and its
-  sign against the question's verb before the wave**, not a list of
-  candidates from a first read. The screen is `node
-  tools/source/chemistry-shapes.mjs <chapter> --figures`, and the parent
-  rules on every row it flags:
-  - the screen reads Celsius digits: the parent converts every
-    temperature to kelvin before ruling on its rows (−196 °C is 77 K, two
-    figures);
-  - a row whose key comes from a DIFFERENCE is ruled by the difference's
-    last place, not by counting the digits of the result: subtract first,
-    with the data's decimal places written beside each number (1.00 −
-    0.625 is 0.38, two figures);
-  - a stem with two data for one quantity is checked for whether they
-    agree (9.1's 29.97 in. Hg beside 1013.9 mbar): the screen shows one.
-- **A key that depends on a table of values is re-derived from the
-  page's own table before the wave** — comparisons, orderings, polarity —
-  ties included; the run facts list each key the table decides against
-  the source and each it ties.
-- **A module whose keys split between two readings of one datum is a
-  decision for Derek before the wave**, asked while the gate agent is
-  still building forms (water's 0.0 and 100.0 °C: three keys at tenths,
-  four exact). The values agent sets every key that shares the cause side
-  by side; the parent does not rule a split by picking the larger group.
-- **An appendix whose value an example fetches is read for that value
-  before the wave, and an appendix row a reader leans on is set beside its
-  sister appendix** (ΔG°f against Appendix J's K_sp). A corrected appendix
-  cell is a `deviations` entry in `tools/verify/verify-source-tables.mjs`,
-  a Source note under the table that cites an authority, and an erratum;
-  a row that fails is not cited in a Source note but listed for the
-  appendix's own correction.
-- **A figure the page calls "to scale" is read against the page's own
-  table before a ruling leans on it**, and the ruling says which is the
-  authority for what (10.4's carbon dioxide diagram for a reading off it;
-  the module's table for its critical point).
-- **A source ANSWER IMAGE is opened by the parent before the wave**, with
-  the images inside exercise stems (chapter 8's "chlorate ion" drawing has
-  a carbon atom at its centre).
-- **The parent measures every graph-reading key on the largest image before
-  ruling it** (pixels: the axis's ticks give the scale, the stroke's two
-  edges the value) and works the same point from the figure's labeled
-  points or table; playbook "Graph readings" says which of the two is the
-  key.
-
-### Rulings and decisions
-
-- **A decision that names a playbook rule is written with the rule open**,
-  and a source's markup or another page with that open too:
-  - a decision that prints a stem: "Stems" and "Notation" open (a lone
-    formula in a stem is Unicode, not `$\ce{…}$`);
-  - a decision that names the source's markup (bold or underline, a colon,
-    a closing period): the CNXML open;
-  - a ruling that gives an exercise "the form of page X": page X open;
-  - a ruling that states a FORM for worked steps: "A worked example never
-    reuses a value it has rounded" open, and it goes no further than the
-    rule;
-  - a decision that makes a source-keyed item a `multiplechoice`:
-    "Multiple choice stays open" open. A new row — its shape in the "Exercises" table
-    and its rules under "Shape rows" — is Derek's to approve, and so is a
-    new form section; the words of either raise the playbook's budget
-    (`consolidate.md`, close-out step 3).
-- **A ruling is checked against the house lints and the errata log before
-  it is sent** (`\dfrac` is banned; a four-digit number in math is
-  grouped). Grep `tools/lint/` for the token, or lint a three-line scratch
-  file that follows the ruling, and `grep -n -i '<the word>'
-  docs/openstax-errata.md` (an `accept` member can be a word the book's own
-  erratum calls a misprint). **A lint written during the run is run
-  against the ruling it enforces before either is sent**: a new lint can
-  require a sentence an older lint refuses.
-- **A ruling that asks for a FORM** (a link, a closing sentence, a rubric,
-  a hint in math, an `accept` member) **is tried on a scratch item through
-  `verify-section` before it is sent; a ruling that changes the FORM of a
-  stem is also run through both source gates on one real item** — the lint
-  is not enough ("a reaction in a stem is `$\ce{}$`, split after its
-  arrow" passed the lint and lost six items in the coverage gate).
-- **A ruling that fixes a WORDING is counted across the book before it is
-  sent** (`grep -rhoE` the two forms, `sort | uniq -c`).
-- **One rule for one cause**: a token ruling made for one item is checked
-  against every item with the same cause, and a token is tested for what
-  else it grades right before it is sent —
-  - a `last-digit` exception is set beside the page's other items on the
-    same table (decision 8's `0` beside exercise 16's `1`);
-  - a token table is run through `verify:replay`: a `last-digit:1` on a
-    key one unit from a datum of its own stem (1.08 beside a density of
-    1.09) grades the stem's number right, and a `last-digit` can take the
-    reading the closing sentence rules out.
-- **A ruling that corrects a key waits for the consistency reader**, who
-  sets the item beside the module's other exercises (3.59's "wrong" key
-  was the next exercise's given datum). A ruling made earlier is sent
-  marked provisional, and says what would overturn it.
-- **A ruling that corrects a model answer files its `DISCLOSED_DEVIATIONS`
-  line BEFORE the ruling is sent**, and says the gate script will read
-  "diverges" until the real gate is run: an author told to leave an item
-  alone when a gate refuses a ruling will, rightly, revert it.
-  `$SP/engine-gate.mjs` does not read the deviations; `node
-  tools/verify/verify-source-keys.mjs <page> --verbose` does, and the
-  parent runs it on the first page that lands with an entry.
-- **A ruling that moves an item for a leak is read against the page's
-  other items of the same shape** before it is sent: a fix for one pair
-  must not make a second form.
-- **Every distractor of a math choice is tested for being TRUE**: the
-  parent works each distractor as an equation before the forms file goes
-  to the author (a chain of rate expressions with every sign exchanged is
-  the key times −1).
-- **A link ruled into a stem is opened by the parent** (the landing's
-  caption answered the balloon exercise's part (b)).
-- **The landing is a page of the chapter**: every general ruling of the
-  rulings round is applied to it by the parent, who wrote it.
-- **Stem data that are not the substance's real value are found by the
-  claim pass, not the checker**: the parent expects them and rules by
-  playbook "Source defects", "A stem datum that is physically off is not
-  changed".
-- **A key ruled after the blind solve has its figure count read again
-  against the solver's note**, not by the parent alone (playbook "Numeric
-  keys", "Figure counts of a key").
-
-### Gates, forms, and grader changes
-
-- **The automatic gate probe is not the probe.** It builds one item per
-  keyed unit from the bare source stem; an agent builds every NEW shape as
-  the page will carry it — the page's real stem, its link and closing
-  sentence — right key and wrong key, before the wave (§1 step 6a). A part
-  that is corrected is probed with its deviation filed, since "stale
-  entry" is how a missed binding reads. **The probe's finding can be the
-  probe's own defect**: the gate agent reads the CNXML before the parent
-  rules.
-- **A new answer form is built before the wave by one Author-kind agent
-  from a written specification** (the forms, what is free, each message,
-  the closing sentence, every caller), and the same agent is resumed for
-  each gate finding as pages land: it holds the gates' code in its
-  context. **Its own change is re-run on the whole corpus each time.**
-- **The gate agent's forms files go to the authors** (`engine-forms/`):
-  every decided shape as a passing item; an author who departs from one
-  runs `engine-gate.mjs` read-only on the page. **A forms file that
-  departs from a playbook rule says so and why**, and the parent reads
-  each forms file against "Notation", "Stems", and "Hints" before the
-  authors get it: a form that passes the gates is not thereby right, and
-  three authors copy what one forms file carries.
-- **The parent runs both source gates on each page as it lands** —
-  `build-map`, then `npm run verify:source-keys` and
-  `verify:source-coverage` — not after the last author, so a gate that
-  must be taught a form is taught it, with a test, while the authors are
-  still working.
-- **The source-keys gate reads a correction in a model answer** — a
-  corrected word, number, or sentence, the first and last word, a single
-  letter, a state symbol, the words added beside a drawing: an undisclosed
-  change FAILS, and a filed entry the page no longer needs is stale.
-  **An addition to a self-check's model answer goes through the real gate
-  before it is kept**: an addition is disclosed, not trimmed. The checker
-  reads each added sentence `--verbose` lists (`checker.md` §3).
-- **A grader change is retested against every caller of the function it
-  touches** (`chemCanon` is read by the Knowledge Check sources gate): run
-  `tools/source`, `tools/verify`, `tools/lib`, and `tools/lint` tests, not
-  only the grader's. **It is probed on the cases beside it, and the
-  playbook's worked tables are its test** (`tools/build/documentation.test.mjs`
-  reads every row).
-- **`verify:typed` types what a learner types, so a new answer shape is
-  given its writings in `tools/build/typed-keys.mjs` before the close-out
-  run is believed.** It takes a route filter ("06-electronic"), not a
-  content path, and reads `BASE_URL`, not `PORT`.
-- **The lints the readings ask for are written while the solve runs** (no
-  content edits), **measured on the whole book, and turned on with their
-  hits fixed in the same run** — swept after the solve's records are
-  merged, from a snapshot — or left off with the count in the playbook's
-  open list; never an exemption list. A stricter check found in a book
-  goes on for that book.
-- **A rule promoted mid-run is swept across every page on disk before
-  close-out**, the earlier chapters by its lint's own list, the hint-only
-  edits carried with `ledger-carry.mjs plan`.
-- **A lint's fixes are read before they are kept.** After any sweep, diff
-  the content with the swept character folded: what is left is what the
-  sweep really changed.
-- **The browser tests that a kit note says "this chapter moves to a real
-  item" are moved as soon as the pages verify, not at close-out.**
-- **A sentence about how a page looks is written after looking**
-  (measure a line before writing that it fits at phone width).
-- **A shape no form reads is settled at the gate probe (step 6a) of the
-  first chapter that meets it, before any such item is keyed** (chapter
-  14's logarithms: `decimal-places:<n>`): a nuclear equation with both
-  numbers on every nuclide (chapter 21) and a condensed structural formula
-  with its bonds drawn (chapter 20) need a form. Until then such an item is
-  a `selfcheck` (playbook "Formulas and equations", "Not read by these
-  forms"). **An old row on a new source layout is probed too**: one real
-  item per row the section's reading list names, through the real gate.
-
-### The readings
-
-- **The site is built once before the first reading is launched**, not
-  first for the tiles: `verify-section` passes a page the build refuses.
-- **A question string is looked at rendered**: the tiles are the only
-  reading of what `mathtext` makes of a string (`$P$-$V$` in a stem was an
-  empty bullet). **A rendered-page reader's "clean" is spot-checked on one
-  tile**, and the readers compare the page's displays with the print's
-  cancel strokes.
-- **A reader's finding "from memory" is not a correction, and "kept as
-  printed" is not where it ends.** It goes to a second reader who greps
-  the book's own later chapters first (one grep of the pinned checkout),
-  then opens a public agency or a paper with a DOI; a PDF the fetch tool
-  cannot read is read with `mdimport` from the saved file. The parent
-  reads each saved page, and opens a source for every such finding before
-  close-out. Only a claim no source could be found for goes to "Reviewed
-  and not errata".
-- **A source page the parent cannot open is saved to `$SP/fetch/` by the
-  reader that opened it, with its address**; the parent reads the file,
-  then opens the address itself.
-- **An example a sentence gives for a MECHANISM is checked against the
-  mechanism, not only against its class** (claim pass): calcium carbonate
-  is insoluble, and not because its dissolution is endothermic. Where the
-  claim is energetic, the reader computes it from Appendix G and opens an
-  outside value.
-- **A hint is read against what it points at, for THIS item**, by the
-  checker, by the parent when it rules, and by the fix check:
-  - a hint that names a body passage or a figure, against what that
-    passage or figure says of this item's species (three hints pointed at
-    the one figure or sentence that prints the answer);
-  - a hint that points at a figure, with the figure as the learner has it
-    at that item (10.4's carbon diagram is unlabeled until the drawing
-    parts that follow);
-  - a hint shared by the parts of an exercise, against the part whose
-    answer the page does not teach (11.1's first force-name item is keyed
-    to an attraction Section 11.2 defines).
-- **An added recall item's key is read against the BODY headings and every
-  hint on the page**, not only the objective headings the lint reads
-  ("catalyst" under "The Presence of a Catalyst").
-- **A lettered part that needs an earlier part's GIVEN data is checked by
-  reading each item alone**; no gate holds it (playbook: a part restates
-  that part's given data).
-- **Where a caption contrasts two panels, the alt says what differs between
-  them in the image** (the wave-addition figure draws its two cases
-  alike). **A round that rewrites alts reopens the images, or a reader
-  does**: one Author-kind verifier, every figure, appended in batches.
-- **A footer-audit question about an image is answered with the image
-  open**: say "re-open the image and quote what you see" and read the tool
-  count of the reply.
-- **An item that names a marked atom in words is read by the parent
-  against the marked symbol**: `verify:source-keys` finds each value of an
-  answer that tells atoms apart by marking a symbol inside the formula, and
-  does not hold a value to its atom (the playbook's `marked-atoms` row).
-
-### Fixes, hashes, and the ledger
-
-- **Every edit to an item re-hashes it — a hint-only edit included.**
-  Before any round of edits that follows the blind solve, take
-  `node tools/verify/ledger-carry.mjs snapshot content > $SP/ledger-before.json`;
-  after it, `ledger-carry.mjs plan` carries what the solver's answer still
-  covers and lists what must be re-solved. A round run without the
-  snapshot is paid for with a remap script or a second solve. **Merge the
-  run's author results and solve results first**: `plan` carries ledger
-  records, and before the merge the run's items have none.
-- **Fixers are told which edits change a hash honestly**: "list every item
-  you touched, hint-only ones too".
-- **The fix check's accepted old→new text is applied by the parent**, ledger
-  snapshot first, **and a parent who edits an item files its record**:
-  `rebuild-ledger-results.py` then stops ("N stale — map by hand"); drop
-  the stale hashes from the authors' results and add a parent results file
-  for the re-hashed items.
-- **A key the solve changes is carried to its new hash only when the stem
-  is byte-for-byte unchanged**; say so in the record's note.
-- **Re-hashed items `ledger-carry plan` refuses are carried by a script
-  that asserts what did not change.** `plan` carries hint, accept, and form
-  edits only. A lint sweep's items assert the question and the key byte for
-  byte; an `answerDisplay` or a model answer's spacing is carried by hand
-  from the snapshot. A sweep that restores a sentence to a choice's stem
-  asserts the key and options byte for byte and the old question's
-  sentences all present in the new: a re-solve of an unchanged question is
-  waste. A self-check whose question changed takes a parent record that
-  carries the old note.
-
-### Source notes and errata
-
-- **The parent opens every quotation a Source note prints, and every
-  outside page it cites**, whatever the claim pass says it opened: a
-  reader's "opened" is not the parent's "seen". No words seen, no
-  quotation marks — paraphrase or leave it out; where a site refuses the
-  parent's own request, the note quotes nothing.
-- **A Source note the parent words is read before it is sent**: as the
-  learner meets it (playbook "Source defects": it says that the answer
-  differs, never what the corrected fact is); against the page's own
-  numbers; and, beside an unanswered self-check, for its answer like any
-  other text.
-- **A Source note copied from another item's is re-read against its own
-  item**: "does not follow from the stem's data" was true where it was
-  written and false where it was pasted.
-- **A value no single source replaces is kept as printed with a Source
-  note** that prints only a number the parent has opened.
-- **The errata drafter starts after the blind solve's edits are in**, or is
-  told to re-read the pages.
-- **The errata numbers a deviation entry cites are reserved in the
-  parent's notes as they are filed**, and the drafter numbers the rest
-  after them.
-
-### Earlier pages
-
-- **A run that lands a section re-reads the earlier pages' words for it**,
-  across the whole book: the placeholders (`grep -rn "not yet on this
-  site\|later section of this chapter" content/physical-sciences/chemistry`)
-  and the chapter's topic (`grep -rn -i "chapter on <topic>"
-  content/physical-sciences/chemistry`). The parent corrects those.
-
 ## 1. Before the wave
 
 `SP` is this session's scratchpad. Never a git command from an agent — say
@@ -419,7 +89,7 @@ the parent acts on them.
 3. **PDF pages.** Find the chapter's PDF index range with `pdftotext`
    (printed folio = index − 14 held for chapter 1; re-check), then
    `pdftoppm -f A -l B -r 110 -png sources/chemistry-2e_-_WEB.pdf $SP/pdf/chNN/p`.
-   The range is checked as indexes to the last exercise page (§0). The
+   The
    chapter's end matter is pooled after its last section (Key Terms,
    Key Equations, Summary, Exercises numbered through the chapter); the
    answer key is at the back of the book (open its LAST page: a chapter's
@@ -428,6 +98,11 @@ the parent acts on them.
    run facts carry this chapter's). A section's range ends on the next
    section's first page. **Every module was corrected upstream after
    the PDF was made**: where they differ, the CNXML is the text.
+   - **The PDF range is checked as INDEXES, to the last exercise page; the
+     answer-key range to its LAST page; a section's range to its body's LAST
+     page, which is the next section's first** (9.1 ends on p-0428, where 9.2
+     begins). `ls` the last page and open it before the wave, and give each
+     author the shared page.
 4. **Extraction** (`tools/source/chemistry-prep.py`):
    `inventory N > $SP/chN-inventory.txt` (per module: objectives, keyed and
    unkeyed exercises, Check Your Learning, figures, tables, feature boxes)
@@ -457,7 +132,7 @@ the parent acts on them.
 6. **Run facts** — copy `run-facts-template.md` to `$SP/run-facts.md`. A
    Clerk fills the facts from the inventory and the raw CNXML (every count
    an element count); the parent writes the decisions, each naming the
-   playbook rule it applies, with that rule open (§0). A shape the
+   playbook rule it applies, checked as a ruling is (§2). A shape the
    playbook already fixes is not re-decided. Decisions the parent should
    expect to make: any keyed-answer
    shape the playbook's "Exercises" table lacks; a key whose word is not
@@ -467,8 +142,8 @@ the parent acts on them.
    gates before the wave** (step 6a). Every numeric key's figures and
    sign come from `node tools/source/chemistry-shapes.mjs <chapter>
    --figures`; the Clerk pastes its section into the facts, and the
-   parent rules on each flagged row (§0, "The run facts screen EVERY
-   numeric key"). The facts
+   parent rules on each flagged row ("The run facts screen EVERY
+   numeric key", below). The facts
    also list **every appendix the chapter's modules link**
    (`grep -oE 'document="m688(59|6[0-9]|7[01])"'` over the modules;
    `m68859` is Appendix A … `m68871` Appendix M — the bare `m688[5-7][0-9]`
@@ -501,6 +176,71 @@ the parent acts on them.
    target the book has not reached is plain text, and the run that writes
    that page links what points to it (`grep -rn 'Section N\.' content/physical-sciences/chemistry`
    at close-out).
+   - **A values agent runs before the run facts are written** (Author kind,
+     one report): every key, example number, and constant by the one method,
+     each stem datum beside the appendix that prints it, a proposed ruling
+     for every flagged row of the figure screen. Its proposals are not
+     rulings: the run facts say which stand.
+   - **The table's values are computed before the wave, by the one method,
+     and the parent's own table is recomputed so before it is sent**: every mass-dependent key AND
+     every body number downstream of an atomic mass, each molar mass by
+     `node tools/verify/molar-mass.mjs "<formula>"` (playbook "Numeric keys",
+     "A numeric key is what this book's own data give: one data set, one
+     right answer"). The run facts list each value as this book's periodic
+     table gives it, with the source's print beside it where the two differ,
+     and the list goes to the authors with the run facts.
+   - **Every numeric key is run, not read, before the run facts are
+     written, and run-fact values are written with two digits beyond the
+     key's**, so a double rounding shows ("269.5 → 270" stood for a value
+     that is 269.46 by one route and 269.64 by the other).
+   - **A "moved" example result is re-run from the source's OWN printed
+     numbers before the run facts say why it moved** (the source's own
+     2.70 × 10⁵ m² s⁻² gives 9.5's 520 m/s; 273.15 was not the cause).
+   - **The run facts list every CONSTANT a key uses, not only the ones the
+     page states** (6.1's Avogadro's number), and each stated constant is set
+     against Appendix D before the wave.
+   - **The run facts screen EVERY numeric key for its figure count and its
+     sign against the question's verb before the wave**, not a list of
+     candidates from a first read. The screen is `node
+     tools/source/chemistry-shapes.mjs <chapter> --figures`, and the parent
+     rules on every row it flags:
+     - the screen reads Celsius digits: the parent converts every
+       temperature to kelvin before ruling on its rows (−196 °C is 77 K, two
+       figures);
+     - a row whose key comes from a DIFFERENCE is ruled by the difference's
+       last place, not by counting the digits of the result: subtract first,
+       with the data's decimal places written beside each number (1.00 −
+       0.625 is 0.38, two figures);
+     - a stem with two data for one quantity is checked for whether they
+       agree (9.1's 29.97 in. Hg beside 1013.9 mbar): the screen shows one.
+   - **A key that depends on a table of values is re-derived from the
+     page's own table before the wave** — comparisons, orderings, polarity —
+     ties included; the run facts list each key the table decides against
+     the source and each it ties.
+   - **A module whose keys split between two readings of one datum is a
+     decision for Derek before the wave**, asked while the gate agent is
+     still building forms (water's 0.0 and 100.0 °C: three keys at tenths,
+     four exact). The values agent sets every key that shares the cause side
+     by side; the parent does not rule a split by picking the larger group.
+   - **An appendix whose value an example fetches is read for that value
+     before the wave, and an appendix row a reader leans on is set beside its
+     sister appendix** (ΔG°f against Appendix J's K_sp). A corrected appendix
+     cell is a `deviations` entry in `tools/verify/verify-source-tables.mjs`,
+     a Source note under the table that cites an authority, and an erratum;
+     a row that fails is not cited in a Source note but listed for the
+     appendix's own correction.
+   - **A figure the page calls "to scale" is read against the page's own
+     table before a ruling leans on it**, and the ruling says which is the
+     authority for what (10.4's carbon dioxide diagram for a reading off it;
+     the module's table for its critical point).
+   - **A source ANSWER IMAGE is opened by the parent before the wave**, with
+     the images inside exercise stems (chapter 8's "chlorate ion" drawing has
+     a carbon atom at its centre).
+   - **The parent measures every graph-reading key on the largest image before
+     ruling it** (pixels: the axis's ticks give the scale, the stroke's two
+     edges the value) and works the same point from the figure's labeled
+     points or table; playbook "Graph readings" says which of the two is the
+     key.
 6a. **Gate probe.** `node tools/source/chemistry-gate-probe.mjs N >
    $SP/chN-probe.txt`. The source gates were written from the shapes of
    the chapters already on the site, and a shape they have not met fails
@@ -526,6 +266,48 @@ the parent acts on them.
    right key and wrong key. The probe is the only early reading the gates
    give: `verify-section` does not run them, so an author never sees a
    gate failure, and the parent first sees one after `build-map`.
+   - **The automatic gate probe is not the probe.** It builds one item per
+     keyed unit from the bare source stem; an agent builds every NEW shape as
+     the page will carry it — the page's real stem, its link and closing
+     sentence — right key and wrong key, before the wave. A part
+     that is corrected is probed with its deviation filed, since "stale
+     entry" is how a missed binding reads. **The probe's finding can be the
+     probe's own defect**: the gate agent reads the CNXML before the parent
+     rules.
+   - **A shape no form reads is settled at the gate probe (step 6a) of the
+     first chapter that meets it, before any such item is keyed** (chapter
+     14's logarithms: `decimal-places:<n>`): a nuclear equation with both
+     numbers on every nuclide (chapter 21) and a condensed structural formula
+     with its bonds drawn (chapter 20) need a form. Until then such an item is
+     a `selfcheck` (playbook "Formulas and equations", "Not read by these
+     forms"). **An old row on a new source layout is probed too**: one real
+     item per row the section's reading list names, through the real gate.
+   - **A new answer form is built before the wave by one Author-kind agent
+     from a written specification** (the forms, what is free, each message,
+     the closing sentence, every caller), and the same agent is resumed for
+     each gate finding as pages land: it holds the gates' code in its
+     context. **Its own change is re-run on the whole corpus each time.**
+   - **A grader change is retested against every caller of the function it
+     touches** (`chemCanon` is read by the Knowledge Check sources gate): run
+     `tools/source`, `tools/verify`, `tools/lib`, and `tools/lint` tests, not
+     only the grader's. **It is probed on the cases beside it, and the
+     playbook's worked tables are its test** (`tools/build/documentation.test.mjs`
+     reads every row).
+   - **`verify:typed` types what a learner types, so a new answer shape is
+     given its writings in `tools/build/typed-keys.mjs` before the close-out
+     run is believed.** It takes a route filter ("06-electronic"), not a
+     content path, and reads `BASE_URL`, not `PORT`.
+   - **The gate agent's forms files go to the authors** (`engine-forms/`):
+     every decided shape as a passing item; an author who departs from one
+     runs `engine-gate.mjs` read-only on the page. **A forms file that
+     departs from a playbook rule says so and why**, and the parent reads
+     each forms file against "Notation", "Stems", and "Hints" before the
+     authors get it: a form that passes the gates is not thereby right, and
+     three authors copy what one forms file carries.
+   - **Every distractor of a math choice is tested for being TRUE**: the
+     parent works each distractor as an equation before the forms file goes
+     to the author (a chain of rate expressions with every sign exchanged is
+     the key times −1).
 7. Copy the briefs unchanged to `$SP/` (`author.md`, `checker.md`,
    `claim-pass.md`, `consistency.md`, `render-reader.md`, `fix-check.md`). A run-specific
    correction to a brief is an edit to the repo copy, then the scratchpad
@@ -550,9 +332,27 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `SendMessage`.
 - **As soon as the first author reports**, and again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
-  gates on the page (§0): `verify:source-coverage`
+  gates on the page: `verify:source-coverage`
   and `verify:source-keys` skip a chapter with no map rows, and a checker's
   `npm run source:diff` skips a page the map lacks.
+  - **The parent runs both source gates on each page as it lands** —
+    `build-map`, then `npm run verify:source-keys` and
+    `verify:source-coverage` — not after the last author, so a gate that
+    must be taught a form is taught it, with a test, while the authors are
+    still working.
+  - **The source-keys gate reads a correction in a model answer** — a
+    corrected word, number, or sentence, the first and last word, a single
+    letter, a state symbol, the words added beside a drawing: an undisclosed
+    change FAILS, and a filed entry the page no longer needs is stale.
+    **An addition to a self-check's model answer goes through the real gate
+    before it is kept**: an addition is disclosed, not trimmed. The checker
+    reads each added sentence `--verbose` lists (`checker.md` §3).
+  - **An item that names a marked atom in words is read by the parent
+    against the marked symbol**: `verify:source-keys` finds each value of an
+    answer that tells atoms apart by marking a symbol inside the formula, and
+    does not hold a value to its atom (the playbook's `marked-atoms` row).
+  - **The browser tests that a kit note says "this chapter moves to a real
+    item" are moved as soon as the pages verify, not at close-out.**
 - **When the checker fixes are in**, launch together: the **claim pass**
   (one Author-kind agent for the chapter, the pages and the landing with
   their module ids, "read `$SP/claim-pass.md`", report
@@ -562,6 +362,13 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `$SP/consistency-chNN.md` — never `$SP/consistency.md`, which is the
   brief). Do not tell the claim pass what the parent already
   suspects; compare afterwards.
+  - **The site is built once before the first reading is launched**, not
+    first for the tiles: `verify-section` passes a page the build refuses.
+  - **An example a sentence gives for a MECHANISM is checked against the
+    mechanism, not only against its class** (claim pass): calcium carbonate
+    is insoluble, and not because its dissolution is endothermic. Where the
+    claim is energetic, the reader computes it from Appendix G and opens an
+    outside value.
 - **The rendered-page reading** runs for a chapter that renders a shape no
   earlier chapter did — the first Lewis structures, the first table
   transcribed from an image, a new shortcode use.
@@ -573,9 +380,14 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `$SP/render-reader.md`", with the section's PDF range, report
   `$SP/render-N.M.md` (the first section it reads). What it finds that
   a test can hold becomes a test.
+  - **A question string is looked at rendered**: the tiles are the only
+    reading of what `mathtext` makes of a string (`$P$-$V$` in a stem was an
+    empty bullet). **A rendered-page reader's "clean" is spot-checked on one
+    tile**, and the readers compare the page's displays with the print's
+    cancel strokes.
 - **The parent rules on the three reports in one round** — a rulings file
   (`$SP/rulings.md`: general rulings, then a list per page), each ruling
-  checked as §0 "Rulings and decisions" says, sent to the page's author. A
+  checked as "Before a ruling is sent" says, sent to the page's author. A
   ruling that overturns an earlier one says so. A parent ruling that a
   source key stands is provisional until the claim pass, the consistency
   reader, and the solver have read the module. **A Source note prints no
@@ -584,10 +396,39 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   with no quotation is opened by the parent or left out of the note.
   A reason the parent gives from memory ("earlier editions print…") is
   checked the same way before it goes into a ruling or an erratum.
+  - **A reader's finding "from memory" is not a correction, and "kept as
+    printed" is not where it ends.** It goes to a second reader who greps
+    the book's own later chapters first (one grep of the pinned checkout),
+    then opens a public agency or a paper with a DOI; a PDF the fetch tool
+    cannot read is read with `mdimport` from the saved file. The parent
+    reads each saved page, and opens a source for every such finding before
+    close-out. Only a claim no source could be found for goes to "Reviewed
+    and not errata".
+  - **A source page the parent cannot open is saved to `$SP/fetch/` by the
+    reader that opened it, with its address**; the parent reads the file,
+    then opens the address itself.
+  - **An added recall item's key is read against the BODY headings and every
+    hint on the page**, not only the objective headings the lint reads
+    ("catalyst" under "The Presence of a Catalyst").
+  - **A lettered part that needs an earlier part's GIVEN data is checked by
+    reading each item alone**; no gate holds it (playbook: a part restates
+    that part's given data).
+  - **Where a caption contrasts two panels, the alt says what differs between
+    them in the image** (the wave-addition figure draws its two cases
+    alike). **A round that rewrites alts reopens the images, or a reader
+    does**: one Author-kind verifier, every figure, appended in batches.
+  - **A footer-audit question about an image is answered with the image
+    open**: say "re-open the image and quote what you see" and read the tool
+    count of the reply.
 - **Rewritten hints and replaced items are read once more** by a checker
   that did not write them (one Author-kind agent for the chapter, "read
   `$SP/fix-check.md`", report `$SP/fix-check-chNN.md`; it proposes exact
   old→new text), before the solve.
+  - **The fix check's accepted old→new text is applied by the parent**, ledger
+    snapshot first, **and a parent who edits an item files its record**:
+    `rebuild-ledger-results.py` then stops ("N stale — map by hand"); drop
+    the stale hashes from the authors' results and add a parent results file
+    for the re-hashed items.
 - **`npm run verify:replay` before the solve**: an item whose stem prints
   its key by the definition it tests (a proton count beside the atomic
   number; a formula that is its own empirical formula) is recorded in
@@ -595,6 +436,96 @@ author reads only those items of a chapter 2 page (`author.md` §1).
 
 All of this is before the blind solve, so the solve reads the pages that
 ship.
+
+### Before a ruling is sent
+
+- **A ruling that asks for a FORM, changes a stem, moves an item, or
+  fixes a WORDING is tried with `npm run ruling:try` before it is sent, by
+  the gate agent or a Clerk, and its output goes under the ruling in the
+  rulings file** — never by the parent, whose context the trial would
+  fill, and never from memory: the item as ruled through `verify-section`
+  and both source gates on its real page, set beside the page's other
+  items of its shape; `--wording` counts a form across the book and
+  `--errata` greps the errata log (an `accept` member can be a word the
+  book's own erratum calls a misprint). A new failure, a second form for
+  one shape, or a wording the book writes otherwise is settled before the
+  ruling goes. **A lint written during the run is run against the ruling
+  it enforces before either is sent**: a new lint can require a sentence
+  an older lint refuses.
+- **A decision that names a playbook rule is written with the rule open**,
+  and a source's markup or another page with that open too:
+  - a decision that prints a stem: "Stems" and "Notation" open (a lone
+    formula in a stem is Unicode, not `$\ce{…}$`);
+  - a decision that names the source's markup (bold or underline, a colon,
+    a closing period): the CNXML open;
+  - a ruling that gives an exercise "the form of page X": page X open;
+  - a ruling that states a FORM for worked steps: "A worked example never
+    reuses a value it has rounded" open, and it goes no further than the
+    rule;
+  - a decision that makes a source-keyed item a `multiplechoice`:
+    "Multiple choice stays open" open. A new row — its shape in the "Exercises" table
+    and its rules under "Shape rows" — is Derek's to approve, and so is a
+    new form section; the words of either raise the playbook's budget
+    (`consolidate.md`, close-out step 3).
+- **One rule for one cause**: a token ruling made for one item is checked
+  against every item with the same cause, and a token is tested for what
+  else it grades right before it is sent —
+  - a `last-digit` exception is set beside the page's other items on the
+    same table (decision 8's `0` beside exercise 16's `1`);
+  - a token table is run through `verify:replay`: a `last-digit:1` on a
+    key one unit from a datum of its own stem (1.08 beside a density of
+    1.09) grades the stem's number right, and a `last-digit` can take the
+    reading the closing sentence rules out.
+- **A ruling that corrects a key waits for the consistency reader**, who
+  sets the item beside the module's other exercises (3.59's "wrong" key
+  was the next exercise's given datum). A ruling made earlier is sent
+  marked provisional, and says what would overturn it.
+- **A ruling that corrects a model answer files its `DISCLOSED_DEVIATIONS`
+  line BEFORE the ruling is sent**, and says the gate script will read
+  "diverges" until the real gate is run: an author told to leave an item
+  alone when a gate refuses a ruling will, rightly, revert it.
+  `$SP/engine-gate.mjs` does not read the deviations; `node
+  tools/verify/verify-source-keys.mjs <page> --verbose` does, and the
+  parent runs it on the first page that lands with an entry.
+- **The errata numbers a deviation entry cites are reserved in the
+  parent's notes as they are filed**, and the drafter numbers the rest
+  after them.
+- **A link ruled into a stem is opened by the parent** (the landing's
+  caption answered the balloon exercise's part (b)).
+- **The landing is a page of the chapter**: every general ruling of the
+  rulings round is applied to it by the parent, who wrote it.
+- **Stem data that are not the substance's real value are found by the
+  claim pass, not the checker**: the parent expects them and rules by
+  playbook "Source defects", "A stem datum that is physically off is not
+  changed".
+- **A hint is read against what it points at, for THIS item**, by the
+  checker, by the parent when it rules, and by the fix check:
+  - a hint that names a body passage or a figure, against what that
+    passage or figure says of this item's species (three hints pointed at
+    the one figure or sentence that prints the answer);
+  - a hint that points at a figure, with the figure as the learner has it
+    at that item (10.4's carbon diagram is unlabeled until the drawing
+    parts that follow);
+  - a hint shared by the parts of an exercise, against the part whose
+    answer the page does not teach (11.1's first force-name item is keyed
+    to an attraction Section 11.2 defines).
+- **The parent opens every quotation a Source note prints, and every
+  outside page it cites**, whatever the claim pass says it opened: a
+  reader's "opened" is not the parent's "seen". No words seen, no
+  quotation marks — paraphrase or leave it out; where a site refuses the
+  parent's own request, the note quotes nothing.
+- **A Source note the parent words is read before it is sent**: as the
+  learner meets it (playbook "Source defects": it says that the answer
+  differs, never what the corrected fact is); against the page's own
+  numbers; and, beside an unanswered self-check, for its answer like any
+  other text.
+- **A Source note copied from another item's is re-read against its own
+  item**: "does not follow from the stem's data" was true where it was
+  written and false where it was pasted.
+- **A value no single source replaces is kept as printed with a Source
+  note** that prints only a number the parent has opened.
+- **A sentence about how a page looks is written after looking**
+  (measure a line before writing that it fits at phone width).
 
 ## 3. The blind solve
 
@@ -625,7 +556,7 @@ the data does not reach, a stem that does not say what place to enter, a
 unit item that does not say "no prefix added". So read every answer's
 `note`, not only the disagreements, and every note that names the form,
 whatever the tally says. A stem clarified after the solve is re-solved
-(one-item packets) or carried (§0). `docs/briefs/anatomy-physiology/run.md`
+(one-item packets) or carried (below). `docs/briefs/anatomy-physiology/run.md`
 §3 has the mechanics of remaps and one-item answers files.
 
 **What the solve does not read, and who does.** The solver answers the
@@ -640,6 +571,48 @@ item to the number its closing sentence asks for by name, so that sentence
 names one ("Enter the number of neutrons."). A drawing answer is held to
 its picture: the `selfcheck` must show the source's image, and the words
 under it are the checker's.
+
+### Edits after the solve
+
+- **Every edit to an item re-hashes it — a hint-only edit included.**
+  Before any round of edits that follows the blind solve, take
+  `node tools/verify/ledger-carry.mjs snapshot content > $SP/ledger-before.json`;
+  after it, `ledger-carry.mjs plan` carries what the solver's answer still
+  covers and lists what must be re-solved. A round run without the
+  snapshot is paid for with a remap script or a second solve. **Merge the
+  run's author results and solve results first**: `plan` carries ledger
+  records, and before the merge the run's items have none.
+- **Fixers are told which edits change a hash honestly**: "list every item
+  you touched, hint-only ones too".
+- **A key the solve changes is carried to its new hash only when the stem
+  is byte-for-byte unchanged**; say so in the record's note.
+- **Re-hashed items `ledger-carry plan` refuses are carried by a script
+  that asserts what did not change.** `plan` carries hint, accept, and form
+  edits only. A lint sweep's items assert the question and the key byte for
+  byte; an `answerDisplay` or a model answer's spacing is carried by hand
+  from the snapshot. A sweep that restores a sentence to a choice's stem
+  asserts the key and options byte for byte and the old question's
+  sentences all present in the new: a re-solve of an unchanged question is
+  waste. A self-check whose question changed takes a parent record that
+  carries the old note.
+- **A key ruled after the blind solve has its figure count read again
+  against the solver's note**, not by the parent alone (playbook "Numeric
+  keys", "Figure counts of a key").
+
+### Lints the readings asked for
+
+- **The lints the readings ask for are written while the solve runs** (no
+  content edits), **measured on the whole book, and turned on with their
+  hits fixed in the same run** — swept after the solve's records are
+  merged, from a snapshot — or left off with the count in the playbook's
+  open list; never an exemption list. A stricter check found in a book
+  goes on for that book.
+- **A rule promoted mid-run is swept across every page on disk before
+  close-out**, the earlier chapters by its lint's own list, the hint-only
+  edits carried with `ledger-carry.mjs plan`.
+- **A lint's fixes are read before they are kept.** After any sweep, diff
+  the content with the swept character folded: what is left is what the
+  sweep really changed.
 
 ## 4. Close-out, in this order
 
@@ -668,6 +641,8 @@ is the surest way.
    `package.json`'s `verify:source-keys` drops by each key that leaves
    the source's print: trace each one to its row or its correction before
    lowering it.
+   - **The errata drafter starts after the blind solve's edits are in**, or is
+     told to re-read the pages.
 2. `node tools/source/openstax-source.mjs build-map` (again, after the last
    page edit).
 3. **Pins.** `tools/source/openstax-source.test.mjs` hard-codes the corpus
@@ -678,6 +653,11 @@ is the surest way.
    gains the chapter's row. `AGENTS.md`'s Chemistry sentence names no
    chapter — it points at the cover — so it changes only when the book's
    status does; read it, and correct anything the chapter made false.
+   - **A run that lands a section re-reads the earlier pages' words for it**,
+     across the whole book: the placeholders (`grep -rn "not yet on this
+     site\|later section of this chapter" content/physical-sciences/chemistry`)
+     and the chapter's topic (`grep -rn -i "chapter on <topic>"
+     content/physical-sciences/chemistry`). The parent corrects those.
 4. `npm run source:history -- --output docs/source/openstax-upstream-history-audit.md`.
 5. **Ledger.** Merge the authors' results and the solve results, prune,
    then provenance (`docs/briefs/anatomy-physiology/run.md` §4 step 5, with
@@ -709,7 +689,7 @@ is the surest way.
 7. **Lessons and consolidation** (`docs/briefs/consolidate.md`, "At every
    close-out"): each lesson placed on its rung — a lint or test, one rule
    merged into the playbook section it belongs to (and both briefs when it
-   is a hint or leak rule), a parent rule under its heading of §0, or
+   is a hint or leak rule), a parent rule under the step that triggers it, or
    history only; the narrative into `docs/history/chemistry.md`, with the
    words of each document the run changed, before and after. Every
    fraction an author or checker reported under the `\dfrac` watch goes

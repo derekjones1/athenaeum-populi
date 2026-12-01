@@ -10788,3 +10788,265 @@ Salts” are plain text until those pages exist; 2.7, 4.2, and 4.5 point at
 14.3 and 14.7. Block 5’s Knowledge Check (chapters 12–15) follows chapter
 15.
 
+## Derek's rulings on the chapter 14 report, applied: four fixes and the 14.00 (November 30, 2026)
+
+Derek, on the observer's report above: “apply your recommended fixes here,
+and the best option for the 14.0 self check”. That is fixes 1–4 of the
+report and item 2 of “For Derek”. Fixes 5–7 and items 1 and 3–14 are as
+they were. One main session did the design, the two documents, the budget
+tool, and the 14.2 item; two Author-kind agents built the tools from written
+specifications (`$SP/lints/SPEC.md`, `$SP/ruling/SPEC.md`), and one fresh
+Blind solver answered the re-keyed item.
+
+### Fix 1: `run.md` §0 by stage
+
+§0 was lines 21–404 of 733: about seventy lessons read before the steps
+began, each triggering inside a later step. It is now nine bullets, the ones
+about the run as a whole (the notes, a split chapter, a small run, limits,
+ports, counts). Every other lesson moved, word for word, under the step that
+triggers it:
+
+| Where | Lessons |
+|---|---|
+| §1 step 3, PDF pages | the ranges as indexes |
+| §1 step 6, run facts | the values agent, the one method, the figure screen, tables, a split datum, appendices, “to scale”, answer images, graph readings (12) |
+| §1 step 6a, gate probe | the probe is not the probe, a shape no form reads, a new answer form, grader changes, `verify:typed`, the forms files, true distractors (7) |
+| §2, as each page lands | both gates per page, corrections in a model answer, marked atoms, browser tests moved (4) |
+| §2, the claim pass and consistency launch | the site built first, a mechanism's example (2) |
+| §2, the rendered-page reading | a question string rendered (1) |
+| §2, the rulings round | a finding from memory, a saved source page, recall keys against headings, given data, alts, a footer-audit question (6) |
+| §2, the fix check | the accepted text applied by the parent (1) |
+| §2, “Before a ruling is sent” (new heading) | the tool's line (below), then the rule open, one rule for one cause, the consistency reader, the deviation filed first, errata numbers, links, the landing, stem data, hints, the four Source-note rules, a sentence about looks (15) |
+| §3, “Edits after the solve” (new heading) | hashes, fixers, carried keys, carry scripts, a key ruled after the solve (5) |
+| §3, “Lints the readings asked for” (new heading) | written during the solve, a promoted rule swept, a sweep's fixes read (3) |
+| §4 step 1, errata | the drafter starts after the solve's edits (1) |
+| §4 step 3, pins | the earlier pages' words (1) |
+
+A script moved the blocks (`$SP/reorg-run.py`) and counted every word
+before and after: nothing was lost but the eight old `###` headings, the
+cross-references that said “(§0)”, and the four bullets fix 2 replaces.
+`kc-run.md` names the new headings where it said “§0 binds too”. Bold
+openings that tools and tests cite keep their words.
+
+### Fix 2: `npm run ruling:try`
+
+`tools/verify/ruling-try.mjs`, ten tests. A ruling's items, written as a
+Markdown fragment, are put on their real page in memory (`--page`,
+`--fragment`, `--replace <line>` or a range, `--after <line>`, or appended
+to the last Practice group) and judged by the gates' own code: every
+`verify-section` problem the ruling adds or removes, each fragment item's
+verdict from the keys gate with `DISCLOSED_DEVIATIONS` read, every source
+unit the coverage gate gains or loses, and the page's other items of the
+same form with their closing sentences. `--module` and `--book` try a
+fragment before its page exists; `--wording` counts a form across the book
+and `--errata` greps the errata log. It writes nothing, prints forty lines
+at most, and exits 1 on a new failure.
+
+To call the gates and not copy them, three functions came out of their
+`main`s with no change to what they decide: `verifySection` in
+`verify-section.mjs`; `gateState`, `judgeSectionPage`, `registerFailures`,
+and `staleDeviations` in `verify-source-keys.mjs`; `checkCoveragePage` in
+`verify-source-coverage.mjs`. The agent ran the old `checkCorpus` beside the
+new one on the same tree: counts, failures, notes, and verdicts identical.
+
+Replayed on the ruling that cost chapter 14 a round (six equation fields of
+14.1 turned into self-checks): 7 new failures, the empty objective group
+first. Tried on the other reading of the 14.00 (10.413 at three places): 1
+new failure, the stale deviation. Sabotaged once by the agent (blind to
+added keys-gate failures: two tests red).
+
+`run.md`'s four bullets on testing a ruling (the lints and the errata log, a
+FORM through `verify-section` and both gates, a WORDING counted, a moved
+item beside its siblings) are one bullet that names the tool and says who
+runs it: the gate agent or a Clerk, the output under the ruling in the
+rulings file, never the parent.
+
+The parent's two changes to the agent's work: the command-line guard of
+`verify-section.mjs` compared a URL path with a file path, so a checkout
+under a folder with a space in its name would have verified nothing and
+exited 0 (now `fileURLToPath`); and siblings were matched on the exact
+`answerForm`, so a `decimal-places:3` ruling was shown none of the page's
+twelve other `decimal-places` items (now matched by the form with its
+counts taken out, with a test).
+
+Open in the tool, none blocking: the before-the-page mode lints the
+fragment without its page, so a lint that needs the page's figure can fire;
+a source exercise answered by two items reads “covered in part” when the
+fragment holds one; the paired exercise is printed for Chemistry only.
+
+### Fix 3: three lints for the finished page
+
+`tools/lint/chemistry-ch14b.mjs`, Chemistry only, 15 tests, all on, each
+sabotaged by the agent and two of them again by the parent.
+
+- **`added-closing-undisclosed`**: a stem that closes with an added “Enter
+  …” (or “Type …”) sentence and a footer that names no added sentence for
+  that part of the page (Practice, or the Check Your Learning items under
+  the worked examples). 15 hits, all true: 14 pages of chapters 1–11 whose
+  footers named the Practice closings and not the Check Your Learning ones,
+  and 12.7's activation-energy items. Each footer gained one clause in the
+  book's own words. The restated-lead-in half was not built: from the page
+  alone a repeated opening sentence cannot be told from a stem repeated per
+  quantity.
+- **`selfcheck-answers-later-item`**: a self-check whose reveal prints the
+  key of a later graded item of its group, by `selfcheckForwardLeak`'s
+  matching. 42 first hits were all false (a label such as “bent”, “sp³”, or
+  “left” printed of another molecule: 7.6, 8.2, 13.2), narrowed twice with
+  tests. As specified it missed the defect it was written for, an equation
+  printed backwards, so it also reads an equation field's key either way
+  round, states dropped; the parent extended that reading to the field
+  directly below the self-check, which the older next-item rule reads only
+  as words. 2 hits, both 14.1 and both made by the chapter 14 run's own
+  second ruling: the acid exercise's samples H₃O⁺ ⟶ H⁺ + H₂O and NH₄⁺ ⟶ H⁺
+  + NH₃ stood above the base exercise's fields keyed to the reverse. The six
+  self-checks moved below the six fields, with a footer clause. Measured
+  across the whole page and not turned on: 5 pairs (2.1, 6.3, 8.1, 9.6,
+  12.3), each in another group, where the rule's remedy, a move, is not
+  open.
+- **`in-chapter-reference-without-section`**: “later in this chapter”,
+  “earlier in this chapter”, “another chapter” and their like with no
+  “Section N.M” in the sentence, sharing its reader with the older
+  `chapterWithoutSection`. 12 hits in chapters 1–8 and 13 and the chapter 2
+  landing; each got its section in parentheses, linked, and a footer
+  clause. Two were judged, not read off the source: 8.1's “these bonds are
+  described in more detail later in this chapter” is Section 8.3 Multiple
+  Bonds, and 13.4's “as shown earlier in this chapter” is Section 13.2,
+  whose figure shows an equilibrium reached from reactants only and from
+  products only (the source shows no ammonia equilibrium that way). 13.2's
+  “mentioned previously in this chapter” points at 13.2's own note, so it
+  reads “(earlier in this section)” and the lint takes “this section” as
+  resolved. Left out as naming no one section: “later chapters”,
+  “subsequent chapters”, “later in this text”, and 4.2's “a full chapter is
+  devoted to this topic later in the text”.
+
+The 38 fixes came as exact old→new text and were read by the parent before
+a script applied them; the footer clauses for the references were placed
+before each footer's first clause about references. No item was edited:
+`ledger-carry plan` from a snapshot carried 0 and left 0 to re-read. 22
+finished pages changed in body text or footer only.
+
+### Fix 4: headroom
+
+`data/corpus-budget.json` gains `headroom`: 150 words for
+`docs/subjects/chemistry.md`, `docs/subjects/chemistry-inherited.md`,
+`docs/knowledge-check-playbook-chemistry.md`, and `docs/subjects/math.md`
+(the token table a documentation test makes a Chemistry run write to), and
+for the two readers that read them. Each budget was set to the words in use
+plus 150. `corpus:budget` prints what is spent; `--tighten` keeps the margin
+above the words in use; a document over budget is told to cut back to its
+full margin, not to the budget. The rule is one sentence in
+`consolidate.md` step 3 and a clause in `AGENTS.md`. When the next book
+starts its playbooks take the list.
+
+This pass spent 86 of chemistry.md's 150: the 14.00 sentence (30) and three
+lint marks (56).
+
+### The 14.00 of pH + pOH = 14.00
+
+Two decimal places. pK_w is the logarithm of a two-figure constant; the
+module's own example rounds 14.00 − 1.903 to 12.10; and the same exercise's
+other three parts print two places. 14.2's perchloric acid pOH is a
+`fillin` keyed 10.41 at `decimal-places:2 last-digit:1` (10.40–10.42 right;
+a typed 10.413 is told to round to two places), where it was a self-check
+showing the source's 10.413. The exercise's two corrected parts share one
+plural note after the last of them (“the answers graded for the pOH of the
+HClO₄ solution and the pH of the KOH solution above are written to the
+number of significant figures their data give…”), which replaces the
+singular note. Footer census 16 fill-ins and 2 self-checks → 17 and 1;
+`DISCLOSED_DEVIATIONS` `fs-idm78388032(a)`; erratum 3688; a decisions entry;
+the “Reviewed and not errata” line for it removed. Playbook, “Figure counts
+of a key”: “The 14.00 of pH + pOH = 14.00 has two decimal places, and a pH
+or pOH worked from it has at most two.” The blind solver, from the masked
+page, answered 10.41 and counted two places by both routes.
+
+### What the process got wrong
+
+1. The lint specification said “the same matching” for the reveal lint,
+   which could not see the reversed equation the lint was for. The agent
+   said so and measured the fix; it cost a second round.
+2. Both tool agents were refused a `report.md` in the scratchpad by the
+   harness; the detail came in their final messages and in `hits.md`.
+3. The parent ran `node --test tools/build tools/source`; Node read the
+   folders as files and “failed” in 20 ms. Globs, quoted.
+
+### Words
+
+| | Before | After | Budget |
+|---|---|---|---|
+| `docs/briefs/chemistry/run.md` | 7,357 | 7,236 | 7,400 |
+| `docs/briefs/consolidate.md` | 1,000 | 1,034 | 1,000 → 1,034 |
+| `docs/subjects/chemistry.md` | 34,117 | 34,203 | 34,116 → 34,266 |
+| `docs/briefs/chemistry/kc-run.md` | 3,172 | 3,170 | 3,200 |
+| `AGENTS.md` | 5,123 | 5,198 | 5,200 |
+| reader: Chemistry parent | 15,092 | 15,080 | 15,100 |
+| reader: Chemistry section author | 24,372 | 24,458 | 24,385 → 24,522 |
+| reader: Chemistry section checker | 24,401 | 24,487 | 24,454 → 24,551 |
+
+The other three headroom budgets: `chemistry-inherited.md` 2,500 → 2,524,
+the Knowledge Check playbook 3,400 → 3,504, `math.md` 15,330 → 15,473.
+Lessons: 3 lints, 1 tool, 2 tool fixes with tests, 0 new rules (one
+sentence and three lint marks in the playbook), the rest history only.
+
+### What the pass cost
+
+Agent tokens in thousands: the lint agent, two rounds, 307; the
+`ruling:try` agent 194; the blind solver 57.
+
+### Close-out
+
+- `npm test`: 12,732 tests, 12,730 pass, 0 fail (12,705 and 12,703 before:
+  27 new tests — 15 lints, 10 `ruling:try`, 2 budget); `corpus:budget`
+  inside every budget.
+- `verify:replay` green (9,997 spans replayed, none accepted);
+  `source:verify` green; build and `check:build` green (7,950 of 20,000
+  files); the browser suite 203 of 203.
+- `verify:typed` on the chapter: 73 items, 0 not graded correct;
+  `--variants`: 73 items, 0 refused. The new key under its form: 10.40,
+  10.41, 10.42, and “pOH=10.41” correct; 10.413 and 10.4 answered with the
+  form sentence; 10.39 and 10.43 incorrect.
+- Floors moved by `baseline:update -- --allow-decrease`:
+  `verify:source-keys --min-confirmed` 8,518 → 8,517 (14.2's pOH left the
+  source's print: a self-check the source confirmed is a disclosed key
+  correction, 277 → 278). Ledger 19,518 records before and after (one
+  self-check's record pruned, one fill-in's added, solved blind); coverage
+  5,463 unchanged.
+- Erratum 3688; one decisions entry; one `DISCLOSED_DEVIATIONS` entry.
+- Committed by the main session; not pushed.
+
+### For Derek
+
+1. **`consolidate.md`'s budget rose by 34 words (1,000 → 1,034)** for the
+   headroom rule's own sentence; 11 of its 45 words were paid for by
+   tightening the file. The parent reader is still inside its budget (the
+   recipe lost 121 words). **Recommendation:** confirm, as the token's
+   words were confirmed.
+2. **Which playbooks keep headroom.** The four a Chemistry run writes to,
+   and the two Chemistry readers; not the finished books' playbooks, the
+   core playbook, the briefs, or `run.md`. **Recommendation:** keep the
+   list to the book being written.
+3. **The 14.1 reorder.** The acid exercise's six self-checks now stand
+   after the base exercise's six equation fields, out of source order,
+   because two samples were the reverse of two keys. It goes away if item 5
+   of the chapter 14 list (a proton-transfer reading, the self-checks
+   converted to graded fields) is built. **Recommendation:** accept.
+4. **Two cross-references resolved by judgment**: 8.1 → Section 8.3 and
+   13.4 → Section 13.2 (above). **Recommendation:** accept both.
+5. **The reveal lint across groups.** Five pairs on finished pages where a
+   reveal prints the key of an item in a later group (2.1 the law of
+   multiple proportions, 6.3 “2p”, 8.1 “no”, 9.6 *b*, 12.3 a rate law).
+   The rule's remedy is a move inside a group and does not reach them.
+   **Recommendation:** leave the lint at the group, and read the five by
+   hand in a fix pass; 8.1's “no” and 9.6's *b* look like chance matches.
+6. **Still open from the chapter 14 list**: items 1 and 3–14, and fixes
+   5–7 of the report. Items 3 (K_w), 5 (the proton-transfer reading), 7
+   and 8 (two playbook sentences, which now fit the headroom: 64 words
+   left) gate Sections 14.3–14.7. The Boyle date is not logged as an
+   erratum.
+
+### Next
+
+Chapter 14, Sections 14.3–14.7, after Derek's rulings on items 3, 5, 7, and
+8 of the chapter 14 list. The next run is the first to use `run.md` by
+stage and `ruling:try`: measure it the same way (the parent's friction log,
+the readers' cause tags) and set the counts beside chapter 14's 14 unread
+rules and 10 author misses.
