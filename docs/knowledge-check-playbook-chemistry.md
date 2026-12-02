@@ -31,8 +31,7 @@ location, frontmatter, non-overlapping ranges, the numeric-prefix exemption,
 live in `docs/authoring-playbook.md` §3 "Knowledge Checks (every edition)".
 What is specific to this book:
 
-- **One page per block of chapters, seven pages** *(decided November 9,
-  2026)*. The book is flat — it has no units — so blocks follow the content,
+- **One page per block of chapters, seven pages**. The book is flat — it has no units — so blocks follow the content,
   and uneven blocks are accepted where chapters belong together. A check
   renders flat in the sidebar, after its block's last chapter.
 - Title: `Knowledge Check: Chapters 1–3` (the validator reads the range).
@@ -64,7 +63,7 @@ content tree implies before it starts.
   those chapters and its other questions are written from the chapters' own
   text, and that there are no hints.
 - **Two or three items per section, at least one of them auto-graded**
-  *(Derek, November 10, 2026)* — `fillin`, `multiplechoice`, `textin`, or
+  — `fillin`, `multiplechoice`, `textin`, or
   `sortbins`; a section of only `selfcheck`s is not tested. Three where the
   section's content supports three; two is not a shortfall. The lint holds
   the range and the floor (the `knowledgeCheck` profile in `BOOK_RULES`,
@@ -74,7 +73,7 @@ content tree implies before it starts.
 
 ### Where the items come from
 
-*(Derek, November 11, 2026.)* A graded item needs a source key
+A graded item needs a source key
 (`docs/subjects/chemistry.md`, "Graded items"), and every keyed exercise
 and every Check Your Learning is already on a section page. What is left
 that the source answers is the worked example: its question is asked, its
@@ -127,16 +126,16 @@ an item. So:
     included: an example that sends the reader to an appendix other than A
     is not used, and the rule costs little — 18 of the book's 289 worked
     examples do (one in chapter 5, five in chapter 16), counted from the
-    CNXML's links and its "Appendix X" on November 11, 2026. **A constant
+    CNXML's links and its "Appendix X". **A constant
     or a measured factor the section states in its text or its own table
-    counts the same** (block 2): all five worked examples of 5.2 and the
+    counts the same**: all five worked examples of 5.2 and the
     first of 5.1 need the specific heat of water, and 4.3's propane example
     needs Avogadro's number; none prints it in its question, so none is
     used, and 5.2 is written items only. That count is not in the 18. A
     set of RULES the section teaches — the solubility guidelines, the
     guidelines for oxidation numbers — is not such a table: the learner is
     asked to know them, and 4.2's examples are used. **Neither is the
-    kelvin offset or a metric prefix** *(block 4)*: $T_\text{K} =
+    kelvin offset or a metric prefix**: $T_\text{K} =
     T_{°\text{C}} + 273.15$ and 1 kg = 1000 g are exact definitions the
     learner is asked to know, so 9.2's Charles's-law example and 11.4's
     3.0 *m* sodium chloride example are used, while the gas constant, a
@@ -157,11 +156,10 @@ an item. So:
     the example's working carries unrounded digits, where the answer the
     item keys is the value the section page prints — Knowledge Check 1's
     chlorine-35 item on 2.3's example and Knowledge Check 2's ozone item
-    on 5.3's, each of which gained such a note after the item was written
-    *(November 24, 2026)*; and the same holds for the note that a section's
+    on 5.3's; and the same holds for the note that a section's
     examples convert to kelvin with 273.15 where the source adds 273, where
     the answer the item keys did not move — Knowledge Check 4's carbon
-    dioxide item on 9.2's example *(block 4)*);
+    dioxide item on 9.2's example);
     **is not one
     a section-page item already asks again** — the same substance or data
     and the same answer, as the source's own exercises sometimes do (2.4
@@ -197,7 +195,7 @@ an item. So:
   as the odd one out; and option names must not answer the stem by their
   own prefixes (protium, deuterium, tritium under "hydrogen-2" — asked as
   a `textin` instead). **An `accept` member may be a name another section
-  of the same block prints for the same thing** *(block 3)*: 8.1's `node`
+  of the same block prints for the same thing**: 8.1's `node`
   takes "nodal plane", which Section 8.4 prints for that plane of a π
   orbital and which the author, the checker, and the blind solver each
   typed.
@@ -227,10 +225,7 @@ an item. So:
   self-checks — and then every section page of the book, for the key, its
   defining fact, and every distractor. This book's pages already carry
   glossary recalls and summary clozes as fillers, so the unspent terms
-  are fewer than the glossary suggests, and on block 1 every hard finding
-  was a page already printing a written item's fact: an objective heading
-  that pairs the key with it, a self-check stem that rules out the
-  distractors, a rubric, a hint.
+  are fewer than the glossary suggests.
 - **A section stands at two items rather than take a third that leaks.**
   When a module's unspent sentences run out (block 1: six sections of
   seventeen), the section keeps two; where both then serve one objective

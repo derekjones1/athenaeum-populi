@@ -1668,7 +1668,7 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
   const MARKS = [
     [new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:[–-]\\d{1,2})?(?:,\\s+20\\d\\d)?`, 'g'), 'a date'],
-    [/\*\((?:chapters?\s+\d|pilot)[^)]*\)\*/g, 'a "(chapter N)" tag'],
+    [/\*\((?:chapters?\s+\d|pilot|blocks?\s+\d)[^)]*\)\*/g, 'a "(chapter N)" tag'],
     // "(Derek, …)" says who ruled; "a decision for Derek" is a rule about who decides.
     [/\(Derek\b|\bDerek,\s/g, 'the name of who ruled'],
   ];
@@ -1677,8 +1677,13 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   const source = sectionNamed(playbook, 'Source and authority', 'docs/subjects/chemistry.md').text;
   const rules = playbook.slice(firstHeading).replace(source, '');
   assert.ok(rules.length < playbook.length - source.length + 1 && rules.includes('## Exercises'), 'the rules are read, without the source facts');
+  // The 12–15 block's consolidation (December 2, 2026) cut the same marks
+  // from the briefs and the Knowledge Check edition, and they are held too.
+  const briefs = ['author.md', 'checker.md', 'solve.md', 'fix-check.md', 'run-facts-template.md', 'kc-run.md', 'kc-prompts/author.md']
+    .map((name) => [`docs/briefs/chemistry/${name}`, read(`docs/briefs/chemistry/${name}`)]);
   for (const [name, text] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
-    ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')]]) {
+    ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')], ...briefs,
+    ['docs/knowledge-check-playbook-chemistry.md', read('docs/knowledge-check-playbook-chemistry.md')]]) {
     for (const [pattern, what] of MARKS) {
       const found = [...text.matchAll(pattern)].map((match) => {
         const line = text.slice(0, match.index).split('\n').length;

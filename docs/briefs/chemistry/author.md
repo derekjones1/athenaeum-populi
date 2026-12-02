@@ -300,8 +300,7 @@ goes wrong.
   digit here is significant"), the shape of its result, the observation
   that settles a judgment, or the construction of a unit. Read the
   allowed/forbidden table in playbook "Hints" before you write the first
-  one: the pilot's authors wrote its forbidden column, some of them after
-  the rule existed. A hint points only at a table or equation that is on
+  one. A hint points only at a table or equation that is on
   the page and holds what the learner needs — and never at the one row or
   sentence that prints the whole answer ("Find lithium in the table" under
   an item that asks for lithium-6's symbol and counts). **A hint shared by
@@ -326,7 +325,7 @@ goes wrong.
   `selfcheck` whose model answer prints its key).
 - **Source notes and the footer never give a key away.** A Source note
   beside an unanswered item says THAT the source's answer differs, never
-  what the corrected fact is *(chapter 7)*, and prints no source value and
+  what the corrected fact is, and prints no source value and
   no direction of the error; the footer names a corrected value without giving it and names an
   added item by where its sentence is, never "(blank: …)" (lint) and never
   a quoted sentence that holds the answer.

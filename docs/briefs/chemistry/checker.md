@@ -47,7 +47,7 @@ catch.
   table of values** (electronegativities, bond energies, radii), ties
   included: where two members tie, both orders must be graded right (an
   ordering's `accept`), and a yes-or-no that turns on the tie is a defect
-  to report *(chapter 7)*.
+  to report.
 - **A graph reading (`reading:<division>`):** open the figure itself. Read
   the value off it yourself BEFORE looking at the key; then check that the
   key is what the figure's labeled points or table give at the point asked
@@ -114,7 +114,7 @@ catch.
   sentence a model answer adds to the source's must be true, must not
   contradict the sentence beside it, and is named in the footer — the gate
   counts shared words and cannot tell an addition that contradicts the
-  source from one that explains it *(chapter 10)*. A gate that crashes
+  source from one that explains it. A gate that crashes
   inside tool code while another session is editing the tools is re-run
   once before it is reported.
 - **Every display equation and every inline math span against its MathML**:
@@ -150,7 +150,7 @@ catch.
 
 - **Zoom before reporting a missing lone pair** (or bond, or charge) in a
   Lewis structure: open the image at full size; a pair of dots at the
-  drawing's edge is easy to miss at page scale *(chapter 7)*.
+  drawing's edge is easy to miss at page scale.
 Open every vendored image the page uses. The alt and any `longdesc` say what
 is drawn — counts, labels, directions read off the image, not the source
 alt — and print no answer of an item beside it. Recount every number an alt
@@ -164,7 +164,7 @@ its neighbour's figure is keyed to the wrong structure, and nothing in the
 stem shows it.
 
 - **Read every caption against its image, and every figure label that
-  states a physical value** *(chapter 10)*: a caption stays verbatim, so
+  states a physical value**: a caption stays verbatim, so
   what it says of the drawing — a colour, "the spheres are in contact", a
   count — is checked against the picture, and a label's value against the
   page's own text and tables (10.6's fluoride ions "red" in an all-green
@@ -172,7 +172,7 @@ stem shows it.
   centres; 10.4's critical point drawn off its own table). Report each
   mismatch as a suspected source defect; the alt says what is drawn.
 - **A model for a molecule is read by its sticks**, not by the formula's
-  bond orders: count the sticks drawn between two atoms *(chapter 10)*.
+  bond orders: count the sticks drawn between two atoms.
 
 ## 4a. Hints, text answers, taught rules
 
@@ -289,8 +289,7 @@ stem shows it.
   discloses an overlap it cannot move.
 - A Source note beside an unanswered item: could a learner work the key
   out from it (the source's value, "truncated rather than rounded")? It says
-  THAT the source's answer differs, never what the corrected fact is
-  *(chapter 7)*.
+  THAT the source's answer differs, never what the corrected fact is.
 - A select-the-term multiple choice under an objective heading that names
   its key: does the heading name at least one other option too? (No lint
   reads this; the heading-word lint is for `textin`.) A stem or model
@@ -328,8 +327,7 @@ stem shows it.
   periodic table." is one (the lint refuses it).
 - `npm run verify-section -- <page>` prints `verified`.
 - `node tools/verify/verify-replay.mjs <page>` accepts no printed number:
-  a stem's own number typed back must not grade correct (chapter 3: two
-  items of one page failed it after `verify-section` passed).
+  a stem's own number typed back must not grade correct.
 
 ## 6. Report
 

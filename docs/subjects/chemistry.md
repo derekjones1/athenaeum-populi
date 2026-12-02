@@ -450,8 +450,9 @@ finished page; an author still lists only the first two kinds.
   question, with `\frac`, and ends its sentence with a period before the
   part's text begins (lint).
 - **An item identified only by formatting is also named in words.** A stem
-  that asks about "the underlined item" keeps the `<u>` and ends with the
-  sentence "(The underlined item is “Ni powder”.)".
+  that asks about "the underlined item" keeps the `<u>` and closes its question with the
+  sentence "(The underlined item is “Ni powder”.)", before any "Enter …" sentence (lint: the underlined
+  words named in a parenthesis of the stem).
 - **A stem that asks about each part of ANOTHER exercise** ("Determine
   the number of moles and the mass requested for each reaction in
   [Exercise 4.40]"; "…each cell in the previous exercise") and is answered
@@ -834,7 +835,7 @@ finished page; an author still lists only the first two kinds.
   - **Where no cloze is unique, a select-the-term `multiplechoice`** whose
     options are all terms one module sentence or list itself prints, the
     key position varied. It is a question and never opens with a blank
-    ("________ discovered that…" reads aloud as nothing): the stem either
+    ("________ discovered that…" reads aloud as nothing; lint): the stem either
     quotes the module's sentence after "Which … does the following
     statement describe?" or asks a direct "Which …?" question — one form
     on a page. Under a heading that names its key it stands only if the
@@ -1401,7 +1402,8 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
 - **A micro prefix inside math is `\mu` before the unit**, `\mu\text{g}`,
   never `\text{µg}` (lint); prose keeps µ (U+00B5).
 - **A tilde that means "about" before a math span goes inside the span**,
-  `(${\sim}10^{-3}$ mol)`.
+  `(${\sim}10^{-3}$ mol)` (lint: `~` or `∼` directly before a `$`; a tilde
+  in a span of its own is read).
 - **A dollar sign inside math is `\text{\textdollar}`**; `\$` is for
   prose only (lint).
 - **Life-sciences "Display chemical equations are text, not KaTeX" does not
@@ -2268,7 +2270,7 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `2Na(s) + C(s) + 3/2O2(g) -> Na2CO3(s)` | `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | `(s, graphite)` is a state: `(s)` typed for it is right, since a response with no states at all is right; an allotrope typed is compared |
 | `2Na(s) + C(s, diamond) + 3/2O2(g) -> Na2CO3(s)` | the same key | form | the state-symbol sentence above |
 | `(3/2)O2`, `1 1/2 O2`, `C(graphite)`, `Fe^(3+)`, `NO3^(-)`, `=>` or `==>` for the arrow | the keys above; `Fe(NO₃)₃(s) ⟶ Fe³⁺(aq) + 3NO₃⁻(aq)` | correct | A fraction in parentheses, a mixed number with a space, an allotrope named alone (read as `(s, graphite)`; `C(diamond)` gets the state sentence), a charge in parentheses after the caret, and the arrows `=>`, `==>` are read |
-| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect (round 2); it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first *(audit G8)*. An equation's `accept` holds no other formula, so the book's is the one asked for |
+| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect; it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first. An equation's `accept` holds no other formula, so the book's is the one asked for |
 | `H+ -> H+`, `H3O+ -> H3O+`, `H3O+ -> H2O + H+` | `H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)` | incorrect | A key that is itself the exchange of H⁺ and H₃O⁺ is compared as typed, H₃O⁺ and H⁺ two species and no water cancelled; the same species on both sides is never right |
 | `NH3 + H+ <=> NH4+`, `NH3 + H2O -> NH4+ + OH-`, `NH3 + H3O+ -> NH4+ + H2O` | `NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)` with its `accept` (below) | correct | Each `accept` member is graded as a key is; `NH3 + HCl -> NH4+ + Cl-` stays incorrect |
 

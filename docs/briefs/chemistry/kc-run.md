@@ -165,14 +165,7 @@ All of this is before the blind solve.
 
 ## 5. What the runs measured
 
-**Block 1, chapters 1–3 (November 11, 2026;
-`docs/history/chemistry.md`, "Knowledge Check 1").** Three authors wrote 50
-items; 45 landed (11 fill-ins, 11 text-ins, 18 multiple choices, 5
-selfchecks; 17 of them worked-example items), six sections at two items.
-The three chapter checkers answered every item key-covered with no
-disagreement and found 2 hard (both the twins below, which the parent's
-read also found) and 17 soft; the sweep found 6 hard and 13 soft, five of
-the six accepted; the second checker failed 5 of 14 replacements.
+**Block 1, chapters 1–3 (`docs/history/chemistry.md`, "Knowledge Check 1").**
 
 - **The keys were never the problem; the page was.** No reader disagreed
   with a key or a Solution. Every hard finding was a section page already
@@ -213,28 +206,11 @@ the six accepted; the second checker failed 5 of 14 replacements.
   rounds of fixes, three checkers 140–170, the sweep 195 (22 minutes — the
   slowest single agent), the second checker 150.
 
-**Block 5, chapters 12–15 (December 2, 2026;
-`docs/history/chemistry.md`, "Knowledge Check 5").** Four authors wrote 56
-items and 54 landed (12 fill-ins, 15 text-ins, 14 multiple choices, 13
-selfchecks; 17 of them worked-example items); nine sections stand at two.
-The checkers disagreed with no key and found 2 hard; the parent's read
-found 3 two-option coin flips; the two sweeps 0 hard; the second checker
-failed 1 of 19; the solver agreed on 35 of 41 and flagged 6, none a wrong
-key.
+**Block 5, chapters 12–15 (`docs/history/chemistry.md`, "Knowledge Check 5").**
 
-- **A chapter of constants again**: 32 of 63 examples were proposed usable
-  and eleven sections of twenty-one are written items only — $K_\text{w}$,
-  a $K_\text{a}$, $K_\text{sp}$, or $K_\text{f}$ the question does not
-  print rules out most of 14.6, 14.7, 15.2, and 15.3.
 - **No data table on a check.** 12.3's initial-rates examples read a table
   of nine and fifteen values and are not used; 13.4's change-in-x row is
   asked in words with no table, which the gates accept.
-- **The probe found the gate confirming wrong keys in five ways** on this
-  block's shapes, and reading no multiple choice at all: a sibling part's
-  equation, an equation cut short, another case's Q, a Solution's
-  intermediate under a closing that names its quantity, a prefix of a
-  $K_P$ chain. All fixed before the wave, with one test; `kc sources` now
-  judges a multiple choice that re-asks a worked example.
 - **Three gate limits left standing**: 15.1's "effect on" choice is not
   judged (the Solution names its ions in words); an intermediate under a
   closing that names no symbol ("Enter [PCl₃] in mol/L.") is confirmed;
@@ -258,13 +234,7 @@ key.
   fixes, four checkers 165–210, two sweeps 210–240, the second checker
   203, the solver 93.
 
-**Block 3, chapters 6–8 (November 17, 2026;
-`docs/history/chemistry.md`, "Knowledge Check 3").** Three authors wrote 42
-items and 39 landed (2 fill-ins, 2 configurations, 1 ordering, 1 set of
-quantum numbers, 16 plain text-ins, 9 multiple choices, 8 selfchecks; 10 of
-them worked-example items); six sections stand at two. The checkers
-disagreed with no key and found 6 hard; the sweep 0 hard; the second
-checker failed 1 of 8; the solver agreed on 26 and flagged 5 forms.
+**Block 3, chapters 6–8 (`docs/history/chemistry.md`, "Knowledge Check 3").**
 
 - **The gate probe (§1 step 7) is not optional on a block of new shapes.**
   On hand-built items `kc sources` CONFIRMED wrong keys for three of the
@@ -299,14 +269,7 @@ checker failed 1 of 8; the solver agreed on 26 and flagged 5 forms.
   about 25 minutes of agent wall time to the solve once the gates read the
   block's shapes.
 
-**Block 2, chapters 4–5 (November 15, 2026;
-`docs/history/chemistry.md`, "Knowledge Check 2").** Two authors wrote 22
-items and 22 landed (9 fill-ins, 5 equation text-ins, 1 formula text-in, 3
-recall text-ins, 4 multiple choices, no selfcheck; 15 of them
-worked-example items); 4.3 and 5.2 stand at two. Both checkers answered
-every item key-covered with no disagreement, 0 hard and 6 soft; the sweep
-0 hard and 5 soft; nothing was replaced; the solver agreed on 21 and
-flagged one form (Δ beside "delta").
+**Block 2, chapters 4–5 (`docs/history/chemistry.md`, "Knowledge Check 2").**
 
 - **Ruling the examples before the wave is what kept the block clean.**
   The run facts ruled 11 of 31 examples out — six for a constant no stem
@@ -337,14 +300,7 @@ flagged one form (Δ beside "delta").
   about 150 each, the sweep 175, the second checker 80, the solver 82;
   about 25 minutes of agent wall time to the solve.
 
-**Block 4, chapters 9–11 (November 25, 2026;
-`docs/history/chemistry.md`, "Knowledge Check 4").** Three authors wrote 50
-items and 49 landed (10 fill-ins, 19 text-ins, 9 multiple choices, 11
-selfchecks; 11 of them worked-example items); 9.6 and 10.1 stand at two.
-The checkers disagreed with no key and found 2 hard; the parent's read
-added 2 (coin-flip multiple choices); the sweep 3 hard, one of them ruled
-not a defect; the second checker failed 3 of 11; the solver agreed on 33
-and flagged 5 forms the grader already takes.
+**Block 4, chapters 9–11 (`docs/history/chemistry.md`, "Knowledge Check 4").**
 
 - **A chapter of constants is a chapter of written items.** 18 of 56
   examples were usable: the gas constant, a $K_\text{f}$ or

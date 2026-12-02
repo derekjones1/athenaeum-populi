@@ -81,10 +81,56 @@ export function firstFigureNotEager(text, items, filename = '') {
   return hits;
 }
 
+/*
+ * 4. An item identified only by formatting is also named in words ("Stems"):
+ *    a stem that underlines its item keeps the `<u>` and names the words the
+ *    `<u>` holds in a sentence of its own — 1.1's "(The underlined item is
+ *    “Ni powder”.)", 4.2's "(The underlined atom is N.)" before the closing.
+ */
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export function underlinedItemUnnamed(text, items) {
+  const hits = [];
+  for (const item of items) {
+    const question = String(item.params?.question ?? '').trim();
+    for (const [, inner] of question.matchAll(/<u>(.*?)<\/u>/g)) {
+      if (!new RegExp(String.raw`\(The underlined \w+ is “?${escape(inner)}”?\.\)`).test(question)) {
+        hits.push({ index: item.index, message: `${item.kind}: its stem underlines "${inner}" and does not name it in words — add "(The underlined item is “${inner}”.)"` });
+      }
+    }
+  }
+  return hits;
+}
+
+/*
+ * 5. A select-the-term multiple choice is a question and never opens with a
+ *    blank ("Added items", "Where no cloze is unique"): "________ discovered
+ *    that…" reads aloud as nothing.
+ */
+export function choiceOpensWithBlank(text, items) {
+  return items.filter((item) => item.kind === 'multiplechoice' && /^\s*_{2,}/.test(String(item.params?.question ?? '')))
+    .map((item) => ({ index: item.index, message: 'multiplechoice: its stem opens with a blank — a select-the-term item is a question ("Which … does the following statement describe?" or "Which …?"), never opened by a blank' }));
+}
+
+/*
+ * 6. A tilde that means "about" before a math span goes inside the span
+ *    ("Notation"): `(${\sim}10^{-3}$ mol)`, never `(~$10^{-3}$ mol)`, where
+ *    the line can break between them. `~~` (struck text) is not read.
+ */
+export function tildeOutsideMath(text) {
+  const hits = [];
+  for (const match of String(text).matchAll(/(?<!~)[~∼] ?\$(?!\$)/g)) {
+    hits.push({ index: match.index, message: `"${String(text).slice(match.index, match.index + 16)}…": a tilde that means "about" goes inside the math span, \`\${\\sim}10^{-3}$\`` });
+  }
+  return hits;
+}
+
 export const PAGE_LINTS = Object.freeze({
   'stem-unpunctuated': stemUnpunctuated,
   'description-ending': descriptionEnding,
   'first-figure-not-eager': firstFigureNotEager,
+  'underlined-item-unnamed': underlinedItemUnnamed,
+  'choice-opens-with-blank': choiceOpensWithBlank,
+  'tilde-outside-math': tildeOutsideMath,
 });
 
 /*
@@ -98,5 +144,12 @@ export const PAGE_LINTS = Object.freeze({
  * as 15.1's were ruled) — each page's footer says so; 1.5's 26 bare numbers
  * are the exception; then 0. description-ending 0. first-figure-not-eager
  * 0, no page with a second eager figure. All three on.
+ *
+ * Measured December 2, 2026, the 12–15 block's consolidation, on the 78
+ * section pages and five Knowledge Checks: underlined-item-unnamed 0 (1.1's
+ * four underlined items and 4.2's four underlined atoms each name it in
+ * words), choice-opens-with-blank
+ * 0, tilde-outside-math 0. All three on.
  */
-export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager']);
+export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
+  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math']);

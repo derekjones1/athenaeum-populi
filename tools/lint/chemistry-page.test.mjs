@@ -66,7 +66,35 @@ test('a section page\'s description names its section, and its first figure is e
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('')}\n`, [], PAGE).length, 0);
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('eager="true" ')}\n`, [], PAGE).length, 1, 'only the first is eager');
   assert.equal(eager('Body with no figure.\n', [], PAGE).length, 0);
-  assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager']);
+  assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
+    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math']);
+});
+
+test('an underlined item is named in words, a select-the-term choice never opens with a blank, and "about" goes inside its math', () => {
+  const underlined = PAGE_LINTS['underlined-item-unnamed'];
+  const lead = 'Identify the underlined item as a part of the macroscopic, the microscopic, or the symbolic domain.';
+  for (const question of [
+    `${lead} The bottle contains 15 grams of <u>Ni powder</u>.`,
+    `${lead} The bottle contains 15 grams of <u>Ni powder</u>. (The underlined item is “Ni”.)`,
+    'Assign the oxidation state to the element whose atom is underlined: K<u>N</u>O₃. Enter the oxidation state of N.',
+  ]) assert.equal(underlined('', [item('multiplechoice', { question })]).length, 1, question);
+  for (const question of [
+    `${lead} The bottle contains 15 grams of <u>Ni powder</u>. (The underlined item is “Ni powder”.)`,
+    'Assign the oxidation state to the element whose atom is underlined: K<u>N</u>O₃. (The underlined atom is N.) Enter the oxidation state of N as a signed number, the sign first, as +2 or −1.',
+    'A question with nothing underlined.',
+  ]) assert.equal(underlined('', [item('fillin', { question })]).length, 0, question);
+
+  const blank = PAGE_LINTS['choice-opens-with-blank'];
+  assert.equal(blank('', [item('multiplechoice', { question: '________ discovered that atoms are mostly empty space.' })]).length, 1);
+  assert.equal(blank('', [item('multiplechoice', { question: ' ____ is the study of matter.' })]).length, 1, 'after a space too');
+  assert.equal(blank('', [item('multiplechoice', { question: 'Which scientist does the following statement describe? He discovered that atoms are mostly empty space.' })]).length, 0);
+  assert.equal(blank('', [item('textin', { question: '________ is the study of matter.' })]).length, 0, 'a cloze text-in is not a choice');
+
+  const tilde = PAGE_LINTS['tilde-outside-math'];
+  assert.equal(tilde('a dose of (~$10^{-3}$ mol) here').length, 1);
+  assert.equal(tilde('a dose of (∼ $10^{-3}$ mol) here').length, 1, 'U+223C, and a space between');
+  assert.equal(tilde('a dose of (${\\sim}10^{-3}$ mol) here').length, 0);
+  assert.equal(tilde('struck ~~$5$~~ text, and about ~5 g').length, 0, 'struck text, and a tilde before no math');
 });
 
 test('the three are on for a Chemistry section page and off for another book\'s', () => {

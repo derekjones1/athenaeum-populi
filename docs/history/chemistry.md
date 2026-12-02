@@ -13725,3 +13725,270 @@ control, a pH, a reaction quotient expression, a text answer).
 
 The 12–15 block's consolidation (`docs/briefs/consolidate.md`,
 "Consolidating a whole document"), in this session; then chapter 16.
+
+## The 12–15 block's consolidation: three lints, provenance to history, and two cuts the second reader sent back (December 2, 2026)
+
+The first consolidation under the meter rule (`docs/briefs/consolidate.md`,
+"Consolidating a whole document"), run in the session of Knowledge Check 5
+because Derek asked for it there. Two agents: a rewriter, and a second
+reader that had not seen the rewriter's notes. No page, key, or pin
+changed.
+
+### What was cut, by class
+
+Eleven documents the block's runs changed were read; six changed.
+
+- **Class 1, a rule becomes a lint: three**, in
+  `tools/lint/chemistry-page.mjs`, each with a test seen to fail with its
+  signal taken out. `underlined-item-unnamed` ("An item identified only by
+  formatting is also named in words"; its first draft refused 4.2's four
+  sound stems and was loosened to a parenthesis that names the underlined
+  words), `choice-opens-with-blank` ("It is a question and never opens
+  with a blank"), `tilde-outside-math` ("A tilde that means "about" before
+  a math span goes inside the span"). None finds a breach on the 78 section
+  pages and five checks.
+- **Class 2, a rule moved on demand: none.** Class 3, a sentence a row or
+  a gate already states: none.
+- **Class 4, provenance to history: eighteen passages** — dates, "*(chapter
+  N)*" and "*(block N)*" tags, attributions, three clauses of story, and in
+  `kc-run.md` §5 each block's date and opening paragraph of counts with two
+  of block 5's bullets. Every bold lesson and every Costs line of §5 stays
+  whole. The text is below, verbatim.
+- `tools/build/documentation.test.mjs`, "rules, not their history", now
+  also reads the six briefs and the Knowledge Check playbook and refuses
+  "*(block N)*"; a plain "block 4" in a rule's sentence, or a section
+  number, passes.
+
+### What the second reader found
+
+It ran its own diff of all eleven pairs: 32 hunks, each with a ledger row,
+each removed passage verbatim in the rewriter's file; no reader anywhere
+is still sent to a changed phrase. What it sent back, each fixed:
+
+- **One act survived only in history.** In the Knowledge Check playbook's
+  "A usable example", the cut clause "counted from the CNXML's links and
+  its "Appendix X" on November 11, 2026" was the one place that says how to
+  find an example that sends the reader to an appendix other than A; `kc
+  examples` does not read appendices, and block 6 holds chapter 16's five.
+  The clause is back, without its date.
+- **"measured and rejected as a rule"** ("What is still open") tells a
+  later consolidation not to propose that lint again. Restored.
+- **The tilde line's bare "(lint)" claimed more than the lint holds**: a
+  tilde in a math span of its own passes. The line now names the part:
+  "(lint: `~` or `∼` directly before a `$`; a tilde in a span of its own is
+  read)".
+- **The underline rule said the stem "ends with" the naming parenthesis**,
+  and 4.2's four stems put it before "Enter …", as the lint allows. The
+  sentence now reads "closes its question with the sentence …, before any
+  "Enter …" sentence". This predates the consolidation.
+
+One thing left as found: `docs/briefs/chemistry/pass-reader.md` opens
+"Written for the pass of November 14, 2026" and is outside the eleven.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,390 → 34,423 (three gate parentheses and
+the two restored clauses; nothing left it but tags). `kc-run.md`, 3,658 →
+3,169. `docs/knowledge-check-playbook-chemistry.md`, 3,398 → 3,322.
+`author.md`, 4,565 → 4,549; `checker.md`, 3,715 → 3,691; `solve.md`, 1,382
+→ 1,368. What a section author always reads, 24,055 → 24,076; a checker,
+24,060 → 24,073. Each is recorded (`corpus:words -- --record`), with the
+documents the two entries before this one changed.
+
+What this consolidation shows: with the playbook consolidated the day
+before, the lossless cuts left were provenance in the briefs and the
+recipe's measured blocks; the playbook itself grew by the lines that name
+three new gates.
+
+### Close-out
+
+`npm test` green (12,859 tests, none failing). The build and the browser suite were not
+run: no page, template, or script the site ships was touched.
+
+### For Derek
+
+1. **`kc-run.md` §5 keeps each block's bold lessons whole, story sentences
+   inside them included** (about 2,400 words the Knowledge Check parent
+   reads each run). **Recommendation:** leave them: each is a lesson a
+   later run acts on, and separating a lesson from the instance that shows
+   it is the rewording the rule forbids.
+2. **`pass-reader.md` carries a date in its first line.**
+   **Recommendation:** take it in the next consolidation, when the file is
+   among the documents a block changed.
+
+### Next
+
+Chapter 16, from `docs/briefs/chemistry/run.md`.
+
+### Text removed, verbatim
+
+> # Text removed by the 12–15 block's consolidation, verbatim
+>
+> Diff base: the copies in `scratchpad/consol/old/`.
+>
+> ## docs/subjects/chemistry.md
+>
+> **Graded items → Formulas and equations**, the table row whose typed column
+> opens `4C + 5H2 + 1/2O2 -> (C2H5)2O` (provenance tags):
+>
+> - " (round 2)" (after "or the response is plainly incorrect")
+> - " *(audit G8)*" (after "with H⁺ and H₃O⁺ read as one ion first")
+>
+> **What is still open**, the "No lint reads:" item:
+>
+> - "measured and rejected as a rule; " (inside "(… the checker's to catch)")
+>
+> ## docs/briefs/chemistry/author.md
+>
+> **§4 The exercises — what bites**, "Source notes and the footer never give a key away":
+>
+> - " *(chapter 7)*" (after "never what the corrected fact is")
+>
+> **§4**, "Hints":
+>
+> - ": the pilot's authors wrote its forbidden column, some of them after
+>   the rule existed" (after "Read the allowed/forbidden table in playbook
+>   "Hints" before you write the first one"; the sentence now ends there)
+>
+> ## docs/briefs/chemistry/checker.md
+>
+> **§2 Answer every graded item yourself**, "A comparison or an ordering key":
+>
+> - " *(chapter 7)*" (after "is a defect to report")
+>
+> **§3 Source fidelity**, the `--verbose` "added sentence" bullet:
+>
+> - " *(chapter 10)*" (after "cannot tell an addition that contradicts the
+>   source from one that explains it")
+>
+> **§4 Figures**:
+>
+> - " *(chapter 7)*" (after "Zoom before reporting a missing lone pair … easy
+>   to miss at page scale")
+> - " *(chapter 10)*" (after "**Read every caption against its image, and
+>   every figure label that states a physical value**")
+> - " *(chapter 10)*" (after "count the sticks drawn between two atoms")
+>
+> **§5 Leaks, hints, footer**:
+>
+> - " *(chapter 7)*" (after "A Source note beside an unanswered item: … never
+>   what the corrected fact is")
+> - " (chapter 3: two items of one page failed it after `verify-section`
+>   passed)" (after "a stem's own number typed back must not grade correct",
+>   the `verify-replay` bullet)
+>
+> ## docs/briefs/chemistry/solve.md
+>
+> **Method**, the bullet on anything wrong outside the item:
+>
+> - " The first Knowledge Check's solver found eight that way, and the
+>   masking was fixed." (after "say which lines, and do not use what they
+>   print.")
+>
+> ## docs/briefs/chemistry/kc-run.md
+>
+> **§5 What the runs measured** — each block's date, and its opening
+> paragraph of counts (the block's label and its history pointer stay, as
+> "**Block N, chapters X–Y (`docs/history/chemistry.md`, "Knowledge Check
+> N").**"):
+>
+> > **Block 1, chapters 1–3 (November 11, 2026;
+> > `docs/history/chemistry.md`, "Knowledge Check 1").** Three authors wrote 50
+> > items; 45 landed (11 fill-ins, 11 text-ins, 18 multiple choices, 5
+> > selfchecks; 17 of them worked-example items), six sections at two items.
+> > The three chapter checkers answered every item key-covered with no
+> > disagreement and found 2 hard (both the twins below, which the parent's
+> > read also found) and 17 soft; the sweep found 6 hard and 13 soft, five of
+> > the six accepted; the second checker failed 5 of 14 replacements.
+>
+> > **Block 5, chapters 12–15 (December 2, 2026;
+> > `docs/history/chemistry.md`, "Knowledge Check 5").** Four authors wrote 56
+> > items and 54 landed (12 fill-ins, 15 text-ins, 14 multiple choices, 13
+> > selfchecks; 17 of them worked-example items); nine sections stand at two.
+> > The checkers disagreed with no key and found 2 hard; the parent's read
+> > found 3 two-option coin flips; the two sweeps 0 hard; the second checker
+> > failed 1 of 19; the solver agreed on 35 of 41 and flagged 6, none a wrong
+> > key.
+>
+> > **Block 3, chapters 6–8 (November 17, 2026;
+> > `docs/history/chemistry.md`, "Knowledge Check 3").** Three authors wrote 42
+> > items and 39 landed (2 fill-ins, 2 configurations, 1 ordering, 1 set of
+> > quantum numbers, 16 plain text-ins, 9 multiple choices, 8 selfchecks; 10 of
+> > them worked-example items); six sections stand at two. The checkers
+> > disagreed with no key and found 6 hard; the sweep 0 hard; the second
+> > checker failed 1 of 8; the solver agreed on 26 and flagged 5 forms.
+>
+> > **Block 2, chapters 4–5 (November 15, 2026;
+> > `docs/history/chemistry.md`, "Knowledge Check 2").** Two authors wrote 22
+> > items and 22 landed (9 fill-ins, 5 equation text-ins, 1 formula text-in, 3
+> > recall text-ins, 4 multiple choices, no selfcheck; 15 of them
+> > worked-example items); 4.3 and 5.2 stand at two. Both checkers answered
+> > every item key-covered with no disagreement, 0 hard and 6 soft; the sweep
+> > 0 hard and 5 soft; nothing was replaced; the solver agreed on 21 and
+> > flagged one form (Δ beside "delta").
+>
+> > **Block 4, chapters 9–11 (November 25, 2026;
+> > `docs/history/chemistry.md`, "Knowledge Check 4").** Three authors wrote 50
+> > items and 49 landed (10 fill-ins, 19 text-ins, 9 multiple choices, 11
+> > selfchecks; 11 of them worked-example items); 9.6 and 10.1 stand at two.
+> > The checkers disagreed with no key and found 2 hard; the parent's read
+> > added 2 (coin-flip multiple choices); the sweep 3 hard, one of them ruled
+> > not a defect; the second checker failed 3 of 11; the solver agreed on 33
+> > and flagged 5 forms the grader already takes.
+>
+> **§5, Block 5**, two bullets of count and story:
+>
+> > - **A chapter of constants again**: 32 of 63 examples were proposed usable
+> >   and eleven sections of twenty-one are written items only — $K_\text{w}$,
+> >   a $K_\text{a}$, $K_\text{sp}$, or $K_\text{f}$ the question does not
+> >   print rules out most of 14.6, 14.7, 15.2, and 15.3.
+>
+> > - **The probe found the gate confirming wrong keys in five ways** on this
+> >   block's shapes, and reading no multiple choice at all: a sibling part's
+> >   equation, an equation cut short, another case's Q, a Solution's
+> >   intermediate under a closing that names its quantity, a prefix of a
+> >   $K_P$ chain. All fixed before the wave, with one test; `kc sources` now
+> >   judges a multiple choice that re-asks a worked example.
+>
+> ## docs/knowledge-check-playbook-chemistry.md
+>
+> **Placement**, "One page per block of chapters, seven pages":
+>
+> - " *(decided November 9, 2026)*"
+>
+> **Content rules**, "Two or three items per section, at least one of them auto-graded":
+>
+> - " *(Derek, November 10, 2026)*"
+>
+> **Content rules → Where the items come from**, the opening paragraph:
+>
+> - "*(Derek, November 11, 2026.)* "
+>
+> **Where the items come from**, "A usable example":
+>
+> - ", counted from the CNXML's links and its "Appendix X" on November 11,
+>   2026" (after "18 of the book's 289 worked examples do (one in chapter 5,
+>   five in chapter 16)")
+> - " (block 2)" (after "**A constant or a measured factor the section
+>   states in its text or its own table counts the same**")
+> - " *(block 4)*" (after "**Neither is the kelvin offset or a metric
+>   prefix**")
+> - ", each of which gained such a note after the item was written
+>   *(November 24, 2026)*" (after "Knowledge Check 2's ozone item on 5.3's")
+> - " *(block 4)*" (after "Knowledge Check 4's carbon dioxide item on 9.2's
+>   example")
+>
+> **Where the items come from**, "A recall item is written from the module":
+>
+> - " *(block 3)*" (after "**An `accept` member may be a name another
+>   section of the same block prints for the same thing**")
+>
+> **Which items a section gets**, "A check item may not duplicate a section item":
+>
+> - ", and on block 1 every hard finding was a page already printing a
+>   written item's fact: an objective heading that pairs the key with it, a
+>   self-check stem that rules out the distractors, a rubric, a hint" (after
+>   "so the unspent terms are fewer than the glossary suggests"; the places
+>   it names are each in the grep list two sentences before it: "objective
+>   headings and the objectives callout, Practice stems (self-check stems
+>   included), options, hints and rubrics")
