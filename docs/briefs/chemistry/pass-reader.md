@@ -1,12 +1,6 @@
 <!-- The brief every reader of a consistency pass receives, whole, with a
-scope file beside it. Written for the pass of November 14, 2026
-(docs/history/chemistry.md, "Seven decisions and a consistency pass"): six
-Opus readers on a snapshot of HEAD while the parent edited the live tree —
-one per chapter, one across the book, one for the kit. Forty-eight
-findings, no wrong key; about a tenth re-raised something ruled, against a
-third on the pass before it, whose readers had no "what is NOT a finding"
-section. The parent fills the angle-bracket places and writes the scopes
-(below, after the brief). -->
+scope file beside it. The parent fills the angle-bracket places and writes
+the scopes (below, after the brief). -->
 
 # Consistency reader — a pass over finished Chemistry pages (read-only)
 

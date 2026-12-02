@@ -27031,6 +27031,14 @@
     "result": "agrees"
    }
   },
+  "30e3ae2f9f294878": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp171180224 part (b) | carried 2026-12-02 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "30e7cfa5d8a89875": {
    "verdict": "ok",
    "note": "author-built from § Chaparral: \"The chaparral vegetation, shown in , is dominated by shrubs adapted to periodic fires, with some plants producing seeds that only germinate…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -36187,14 +36195,6 @@
     "result": "agrees"
    }
   },
-  "420b8d420194e58a": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp171180224 part (a)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "420dc59dd1d783fe": {
    "verdict": "ok",
    "note": "KC 3 16.6 § The Initiation Complex and Translation Rate, m66508 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -41697,14 +41697,6 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "4c92ade5d84f4680": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp171180224 part (b)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -102331,6 +102323,14 @@
   "bf5578bfacf66db2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bf588b235664f905": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp171180224 part (a) | carried 2026-12-02 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

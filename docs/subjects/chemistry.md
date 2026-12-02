@@ -2292,6 +2292,12 @@ Rules for the key and the stem:
   "MgC1₂", a digit for the letter. The author reports it, and the page
   keys the parent's corrected formula or equation with the "the answer
   graded …" Source note.
+- **An equation key printed with ⇌ whose reactants hold a strong acid or
+  the hydroxide ion lists its one-way writing in `accept`** (lint): the
+  feedback for a one-way arrow on a ⇌ key, "this reaction does not go to
+  completion", is false of a proton transfer from HBr or to OH⁻. The strong
+  acids are the six of 14.3's table; a solid hydroxide that dissolves is an
+  equilibrium and takes no second arrow.
 - **An equation key keeps the source's state symbols**; a response may
   leave them out, and a state the learner types is compared. No stem adds
   a sentence about states: the field's guide and its feedback say it.

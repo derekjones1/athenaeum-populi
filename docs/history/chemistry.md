@@ -13992,3 +13992,49 @@ Chapter 16, from `docs/briefs/chemistry/run.md`.
 >   it names are each in the grep list two sentences before it: "objective
 >   headings and the objectives callout, Practice stems (self-check stems
 >   included), options, hints and rubrics")
+
+## Five recommendations applied: 14.3's carried value, the one-way arrow as a lint, and pass-reader's date (December 2, 2026)
+
+Derek asked for the open recommendations of the two entries above to be
+applied, before chapter 16. Run as a re-review row
+(`docs/re-review/README.md`) from commit 613d3342, by the parent alone:
+three one-line edits to finished pages, no fixer.
+
+- **14.3's percent-ionization example** now prints the carried value where
+  it is first used, `[H₃O⁺] = 10^{-2.09} = 8.128 × 10⁻³ M`, as the page's
+  Source note says its intermediate values are printed; the next line
+  divides the same number. No item changed.
+- **The one-way arrow.** Of the section pages' equation keys printed with
+  ⇌, two have a strong acid or the hydroxide ion among their reactants:
+  14.1's "reaction of H₂PO₄⁻ as a base with HBr" and "as an acid with
+  OH⁻". Each now lists its key with ⟶ in `accept`. The other ⇌ keys are
+  15.1's dissolution equilibria, which keep the one arrow. Both records
+  carried (`ledger:carry plan`: carried 2, left to re-read 0).
+  **The rule is a lint**, `strong-reactant-arrow`
+  (`tools/lint/chemistry-page.mjs`): an equation key with ⇌ whose
+  reactants hold HClO₄, HCl, HBr, HI, HNO₃, H₂SO₄, or OH⁻ lists its
+  one-way writing in `accept`. Measured on the 78 section pages and five
+  checks: 2 before the fix (both seen to fail on the page as committed),
+  0 after; the 12–15 check's HSO₃⁻-with-HI item already had its arrow. The
+  playbook's "Formulas and equations" states the rule in one bullet.
+- **The three gate limits and `kc-run.md` §5's lessons** are left as they
+  stand, as recommended.
+- **`pass-reader.md`'s opening comment** lost its date and story; the test
+  "rules, not their history" now reads the file too (seen to fail on the
+  date). The text removed, verbatim:
+
+  > Written for the pass of November 14, 2026
+  > (docs/history/chemistry.md, "Seven decisions and a consistency pass"): six
+  > Opus readers on a snapshot of HEAD while the parent edited the live tree —
+  > one per chapter, one across the book, one for the kit. Forty-eight
+  > findings, no wrong key; about a tenth re-raised something ruled, against a
+  > third on the pass before it, whose readers had no "what is NOT a finding"
+  > section.
+
+Words: `docs/subjects/chemistry.md` 34,423 → 34,497 (the one bullet);
+`pass-reader.md` 1,519 → 1,448, recorded. One lesson became a gate with its
+rule. `npm test` green (12,862 tests); no baseline moved; no erratum.
+
+### Next
+
+Chapter 16, from `docs/briefs/chemistry/run.md`.

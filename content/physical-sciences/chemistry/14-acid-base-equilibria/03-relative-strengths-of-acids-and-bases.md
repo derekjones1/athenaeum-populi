@@ -60,7 +60,7 @@ $$\frac{[\ce{H3O+}]_\text{eq}}{[\ce{HNO2}]_0} \times 100$$
 
 Converting the provided pH to hydronium ion molarity yields
 
-$$[\ce{H3O+}] = 10^{-2.09} = 0.0081\ M$$
+$$[\ce{H3O+}] = 10^{-2.09} = 8.128 \times 10^{-3}\ M$$
 
 Substituting this value and the provided initial acid concentration into the percent ionization equation gives
 

@@ -130,6 +130,7 @@ $$K_\text{w} = [\ce{H3O+}][\ce{OH-}] = (2.0 \times 10^{-6})(5.0 \times 10^{-9}) 
 {{< textin
   question="Write an equation representing the reaction of H₂PO₄⁻ as a base with HBr."
   answer="H₂PO₄⁻(aq) + HBr(aq) ⇌ H₃PO₄(aq) + Br⁻(aq)"
+  accept="H₂PO₄⁻(aq) + HBr(aq) ⟶ H₃PO₄(aq) + Br⁻(aq)"
   answerForm="equation"
   hint="Transfer one proton from the species acting as the acid to the one acting as the base, as the hydrogen sulfite example above does."
 >}}
@@ -137,6 +138,7 @@ $$K_\text{w} = [\ce{H3O+}][\ce{OH-}] = (2.0 \times 10^{-6})(5.0 \times 10^{-9}) 
 {{< textin
   question="Write an equation representing the reaction of H₂PO₄⁻ as an acid with OH⁻."
   answer="H₂PO₄⁻(aq) + OH⁻(aq) ⇌ HPO₄²⁻(aq) + H₂O(l)"
+  accept="H₂PO₄⁻(aq) + OH⁻(aq) ⟶ HPO₄²⁻(aq) + H₂O(l)"
   answerForm="equation"
   hint="Transfer one proton from the species acting as the acid to the one acting as the base, as the hydrogen sulfite example above does."
 >}}

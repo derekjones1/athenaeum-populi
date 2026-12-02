@@ -67,7 +67,24 @@ test('a section page\'s description names its section, and its first figure is e
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('eager="true" ')}\n`, [], PAGE).length, 1, 'only the first is eager');
   assert.equal(eager('Body with no figure.\n', [], PAGE).length, 0);
   assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math']);
+    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow']);
+});
+
+test('an equation key with ⇌ and a strong acid or hydroxide among its reactants lists its one-way writing', () => {
+  const arrow = PAGE_LINTS['strong-reactant-arrow'];
+  const equation = (answer, accept) => item('textin', { question: 'Write an equation.', answer, answerForm: 'equation', ...(accept ? { accept } : {}) });
+  const hbr = 'H₂PO₄⁻(aq) + HBr(aq) ⇌ H₃PO₄(aq) + Br⁻(aq)';
+  const oh = 'H₂PO₄⁻(aq) + OH⁻(aq) ⇌ HPO₄²⁻(aq) + H₂O(l)';
+  assert.equal(arrow('', [equation(hbr)]).length, 1, 'HBr, no accept');
+  assert.equal(arrow('', [equation(oh)]).length, 1, 'hydroxide, no accept');
+  assert.equal(arrow('', [equation(hbr, 'H₂PO₄⁻ + HBr ⟶ H₃PO₄ + Br⁻')]).length, 1, 'another writing is not the key with its arrow changed');
+  assert.equal(arrow('', [equation('2HNO₃(aq) + CO₃²⁻(aq) ⇌ H₂CO₃(aq) + 2NO₃⁻(aq)')]).length, 1, 'behind a coefficient');
+  assert.equal(arrow('', [equation(hbr, hbr.replace('⇌', '⟶'))]).length, 0);
+  assert.equal(arrow('', [equation(oh, `OH⁻(aq) + H₂PO₄⁻(aq) ⇌ HPO₄²⁻(aq) + H₂O(l)|${oh.replace('⇌', '⟶')}`)]).length, 0, 'among other members');
+  assert.equal(arrow('', [equation('HF(aq) + H₂O(l) ⇌ H₃O⁺(aq) + F⁻(aq)')]).length, 0, 'a weak acid');
+  assert.equal(arrow('', [equation('Mg(OH)₂(s) ⇌ Mg²⁺(aq) + 2OH⁻(aq)')]).length, 0, 'hydroxide as a product; a solid hydroxide dissolving is an equilibrium');
+  assert.equal(arrow('', [equation('HCl(aq) ⟶ H⁺(aq) + Cl⁻(aq)')]).length, 0, 'a one-way key');
+  assert.equal(arrow('', [item('textin', { question: 'Name it.', answer: 'HBr(aq) ⇌ x' })]).length, 0, 'no equation field');
 });
 
 test('an underlined item is named in words, a select-the-term choice never opens with a blank, and "about" goes inside its math', () => {

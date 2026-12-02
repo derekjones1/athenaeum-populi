@@ -124,6 +124,33 @@ export function tildeOutsideMath(text) {
   return hits;
 }
 
+/*
+ * 7. An equation key printed with ⇌ whose reactants hold a strong acid or
+ *    the hydroxide ion lists its one-way writing in `accept` ("Formulas and
+ *    equations"): the grader answers a one-way arrow on a ⇌ key with "this
+ *    reaction does not go to completion", which is false of a proton
+ *    transfer from HBr or to OH⁻ (14.1's two H₂PO₄⁻ items). The six strong
+ *    acids are the ones 14.3's table lists; a solid hydroxide is no
+ *    reactant here — its dissolution is an equilibrium (15.1).
+ */
+const STRONG_REACTANTS = new Set(['HClO₄', 'HCl', 'HBr', 'HI', 'HNO₃', 'H₂SO₄', 'OH⁻']);
+export function strongReactantArrow(text, items) {
+  const hits = [];
+  for (const item of items) {
+    const answer = String(item.params?.answer ?? '');
+    if (item.kind !== 'textin' || item.params?.answerForm !== 'equation' || !answer.includes('⇌')) continue;
+    const strong = answer.split('⇌')[0].split(' + ')
+      .map((species) => species.trim().replace(/^\d+/, '').replace(/\((?:s|l|g|aq)\)$/, ''))
+      .find((species) => STRONG_REACTANTS.has(species));
+    if (!strong) continue;
+    const oneWay = answer.replace('⇌', '⟶');
+    if (!String(item.params?.accept ?? '').split('|').map((member) => member.trim()).includes(oneWay)) {
+      hits.push({ index: item.index, message: `textin: its equation key is printed with ⇌ and ${strong} is a reactant — list the one-way writing in accept ("${oneWay}"), or the grader tells a learner who types it that the reaction does not go to completion` });
+    }
+  }
+  return hits;
+}
+
 export const PAGE_LINTS = Object.freeze({
   'stem-unpunctuated': stemUnpunctuated,
   'description-ending': descriptionEnding,
@@ -131,6 +158,7 @@ export const PAGE_LINTS = Object.freeze({
   'underlined-item-unnamed': underlinedItemUnnamed,
   'choice-opens-with-blank': choiceOpensWithBlank,
   'tilde-outside-math': tildeOutsideMath,
+  'strong-reactant-arrow': strongReactantArrow,
 });
 
 /*
@@ -150,6 +178,11 @@ export const PAGE_LINTS = Object.freeze({
  * four underlined items and 4.2's four underlined atoms each name it in
  * words), choice-opens-with-blank
  * 0, tilde-outside-math 0. All three on.
+ *
+ * Measured December 2, 2026, with chapter 16's first run, on the same pages
+ * before the fix: strong-reactant-arrow 2 (14.1's H₂PO₄⁻ with HBr and with
+ * OH⁻; the 12–15 check's HSO₃⁻ with HI already listed its one-way arrow);
+ * both given the arrow in accept, then 0. On.
  */
 export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math']);
+  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow']);
