@@ -171,8 +171,7 @@ worktree), and has its agent append its report as it goes.
    behaviour goes in the `docs/subjects/math.md` token table, a new item
    ruling in its "Rulings on item shapes" — for Chemistry, in the verdict
    tables, the "Exercises" table, and "Shape rows" of `docs/subjects/chemistry.md`. Each
-   is written and placed as `docs/briefs/consolidate.md` says, and
-   `npm run corpus:budget` stays inside every budget.
+   is written and placed as `docs/briefs/consolidate.md` says.
 
 ## Budget (Opus tokens unless noted, measured on the campaign)
 

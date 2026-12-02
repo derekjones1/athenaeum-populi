@@ -78,9 +78,7 @@ that triggers it.
 `SP` is this session's scratchpad. Never a git command from an agent — say
 "not even a read-only one" in every prompt; the parent runs them.
 
-1. **Baseline.** `npm run corpus:budget -- --due`: a document it names is
-   consolidated first, in its own session (`consolidate.md`). Then
-   `npm test > $SP/test-baseline.log 2>&1; tail -3 …` on the
+1. **Baseline.** `npm test > $SP/test-baseline.log 2>&1; tail -3 …` on the
    tree as it stands. Note HEAD and the last erratum number in
    PARENT-NOTES (`grep -n '^### [0-9]' docs/openstax-errata.md | sort -t' ' -k2 -n | tail -1`;
    the file is gitignored and never shows in `git status`).
@@ -466,8 +464,8 @@ ship.
   - a decision that makes a source-keyed item a `multiplechoice`:
     "Multiple choice stays open" open. A new row — its shape in the "Exercises" table
     and its rules under "Shape rows" — is Derek's to approve, and so is a
-    new form section; the words of either raise the playbook's budget
-    (`consolidate.md`, close-out step 3).
+    new form section; either is read on demand (`consolidate.md`,
+    close-out step 3).
 - **One rule for one cause**: a token ruling made for one item is checked
   against every item with the same cause, and a token is tested for what
   else it grades right before it is sent —
@@ -690,9 +688,9 @@ is the surest way.
    words of each document the run changed, before and after. Every
    fraction an author or checker reported under the `\dfrac` watch goes
    into "The `\dfrac` watch list" there, with its page and line — an empty
-   report is written as "none this chapter". Then `npm run corpus:budget`,
-   inside every budget before the commit; a document it marks due goes
-   under "Next". No memory file for the run.
+   report is written as "none this chapter". No close-out cuts a rule
+   for room: `npm run corpus:words` only counts. No memory file for the
+   run.
 8. **Commit** the run's own files at a green close-out, leaving unrelated
    uncommitted work and saying what was left.
 9. **The next run.** If the chapter just finished closes a Knowledge Check
@@ -701,7 +699,9 @@ is the surest way.
    check, not the next chapter: say so in the history entry. The check is
    run from `kc-run.md` beside this file,
    with the prompts in `kc-prompts/`, under
-   `docs/knowledge-check-playbook-chemistry.md`.
+   `docs/knowledge-check-playbook-chemistry.md`. After the check comes the
+   block's consolidation, in its own session (`consolidate.md`,
+   "Consolidating a whole document"), and then the next chapter.
 
 ## What a chapter cost
 

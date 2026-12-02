@@ -46,8 +46,7 @@ the solve" (the ledger snapshot first), and no git from an agent.
 
 `SP` is this session's scratchpad.
 
-1. **Baseline.** `npm run corpus:budget -- --due`, as `run.md` §1 step 1;
-   `npm test > $SP/test-baseline.log 2>&1` on the tree as it
+1. **Baseline.** `npm test > $SP/test-baseline.log 2>&1` on the tree as it
    stands; note HEAD and the last erratum number in
    `$SP/parent-only/PARENT-NOTES.md`.
 2. **Scope.** The block's chapters from the playbook's table; count the
@@ -155,10 +154,14 @@ All of this is before the blind solve.
 4. **Records**: the landed check and its narrative in `docs/history/chemistry.md`
    ("Knowledge Check N"); each lesson placed as `docs/briefs/consolidate.md`
    "At every close-out" says — a lint or test, one rule in the playbook
-   edition, a measured lesson in §5 below, or history only — and
-   `npm run corpus:budget` inside every budget. No memory file for the run.
+   edition, a measured lesson in §5 below, or history only. No memory file
+   for the run.
 5. **Commit** the run's own files at a green close-out, the check and the
    weight changes together.
+6. **The next session is the block's consolidation**
+   (`docs/briefs/consolidate.md`, "Consolidating a whole document"), of
+   each document the block's runs changed: name it under the history
+   entry's "Next", before the next chapter.
 
 ## 5. What the runs measured
 

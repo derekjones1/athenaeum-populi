@@ -823,14 +823,23 @@ const UNDOCUMENTED_BY_DESIGN = new Set([
   'preview',
 ]);
 
+// A history file is a dated narrative and names the command of its day. A
+// command renamed since is listed here with its successor, and is refused
+// everywhere an agent is told what to run now.
+const RENAMED_SCRIPTS = { 'corpus:budget': 'corpus:words' };
+
 test('every npm command named in the docs exists in package.json', () => {
   const scripts = packageJson.scripts;
+  for (const [was, now] of Object.entries(RENAMED_SCRIPTS)) {
+    assert.ok(!Object.hasOwn(scripts, was) && Object.hasOwn(scripts, now), `\`${was}\` was renamed \`${now}\``);
+  }
   for (const path of PROSE_DOCS) {
     const text = read(path);
     for (const match of text.matchAll(/npm run ([a-z0-9:-]+)/g)) {
+      if (path.startsWith('docs/history/') && Object.hasOwn(RENAMED_SCRIPTS, match[1])) continue;
       assert.ok(
         Object.hasOwn(scripts, match[1]),
-        `${path} tells the reader to run \`npm run ${match[1]}\`, which package.json does not define`,
+        `${path} tells the reader to run \`npm run ${match[1]}\`, which package.json does not define${RENAMED_SCRIPTS[match[1]] ? ` (it is \`npm run ${RENAMED_SCRIPTS[match[1]]}\` now)` : ''}`,
       );
     }
     if (/\bnpm test\b/.test(text)) {
@@ -1655,7 +1664,7 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   // (when it was pinned, the PDF's date, the baseline commit) are facts an
   // author acts on, so the playbook's introduction and "Source and
   // authority" are not read here.
-  const { sectionNamed } = await import('./corpus-budget.mjs');
+  const { sectionNamed } = await import('./corpus-words.mjs');
   const MONTH = '(?:January|February|March|April|May|June|July|August|September|October|November|December)';
   const MARKS = [
     [new RegExp(`\\b${MONTH}\\s+\\d{1,2}(?:[–-]\\d{1,2})?(?:,\\s+20\\d\\d)?`, 'g'), 'a date'],

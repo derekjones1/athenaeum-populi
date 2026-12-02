@@ -3,12 +3,12 @@
  *
  *   node tools/build/reader-measure.mjs <transcript.jsonl | directory> […]
  *
- * `corpus:budget` counts the words of the fixed documents a reader is told
+ * `corpus:words` counts the words of the fixed documents a reader is told
  * to read. That is not what the agent holds when it starts to write: the run
  * facts, the keys file, the listed shape rows and forms, the source module,
  * and the tool definitions are all in its context too (the chapter 14
  * observer's report, November 30, 2026: an author held about 117 thousand
- * tokens before its first line, where the budget's 24,400 words had been
+ * tokens before its first line, where the count's 24,400 words had been
  * read as about 40 thousand). This tool reads the number off the transcript
  * the harness keeps for every agent:
  *

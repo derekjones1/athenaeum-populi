@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { FORM_SECTIONS, chapters, figureRows, formSections, quantitySplit, rowsCited, rowsFor, rowsToRead, shapeIndex, shapeOf, shapeRows, sortsIntoBins, stemData, twoValues, unitPart } from './chemistry-shapes.mjs';
-import { sectionNamed, sections } from '../build/corpus-budget.mjs';
+import { sectionNamed, sections } from '../build/corpus-words.mjs';
 import { keyedUnits, twoUnitAnswer } from '../lib/keyed-units.mjs';
 
 const unit = (stem, answer) => ({ keyed: true, stem, answer });
@@ -216,22 +216,21 @@ test('a row the section reads brings the form section it names', () => {
   assert.deepEqual(formSections({ sentence: 4 }, rowsToRead(['explanation'], shapeRows(PLAYBOOK))), []);
 });
 
-// The budget (docs/briefs/consolidate.md, close-out step 3): what is read on
-// demand counts against the playbook and never against the author or the
-// checker, so a form section added to the playbook must be left out of both
-// readers — and then the playbook is over budget by that section's own
-// words, which is the one raise Derek has approved in advance.
+// The count (docs/briefs/consolidate.md, close-out step 3): what is read on
+// demand counts for the playbook and never for the author or the checker,
+// so a form section added to the playbook must be left out of both readers
+// — or the number that says what an author always reads is wrong.
 test('every form section, and "Shape rows", is left out of what the Chemistry author and checker are counted as reading', () => {
-  const budget = JSON.parse(readFileSync(new URL('../../data/corpus-budget.json', import.meta.url), 'utf8'));
+  const counts = JSON.parse(readFileSync(new URL('../../data/corpus-words.json', import.meta.url), 'utf8'));
   const graded = sectionNamed(PLAYBOOK, 'Graded items', 'docs/subjects/chemistry.md');
   const forms = sections(graded.text).filter((section) => section.level === 3).map((section) => section.title);
   assert.ok(forms.length >= 6, `the form sections are read (${forms.length})`);
   for (const reader of ['Chemistry section author', 'Chemistry section checker']) {
-    const entry = budget.readers[reader].reads.find((read) => read.file === 'docs/subjects/chemistry.md');
+    const entry = counts.readers[reader].reads.find((read) => read.file === 'docs/subjects/chemistry.md');
     assert.ok(entry?.except, `${reader} reads the playbook less the sections it names`);
     assert.ok(entry.except.includes('Shape rows'), `${reader}: "Shape rows" is read on demand — list it in "except"`);
     for (const title of forms) {
-      assert.ok(entry.except.some((name) => title.startsWith(name)), `${reader}: the form section "${title}" is read on demand — list it in "except" in data/corpus-budget.json`);
+      assert.ok(entry.except.some((name) => title.startsWith(name)), `${reader}: the form section "${title}" is read on demand — list it in "except" in data/corpus-words.json`);
     }
   }
 });

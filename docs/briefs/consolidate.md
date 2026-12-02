@@ -2,7 +2,7 @@
 
 Every run teaches rules, and a rule only added is one the next agent reads
 later and obeys less. This file says how a rule is written, where a lesson
-goes, and how each playbook, recipe, and brief is kept inside its budget.
+goes, and when and how a playbook, recipe, or brief is consolidated.
 
 ## How a rule is written
 
@@ -64,16 +64,13 @@ exception.
    understood: make it a lint if a script can hold it; otherwise rewrite its
    sentence and move it up its section. A rule the next chapter's shapes
    cannot meet stays: the run facts name the forms and rows an author reads.
-3. **Run `npm run corpus:budget`** (`npm test` runs it): every document
-   and reader keeps headroom above its consolidated size in
-   `data/corpus-budget.json`, and a run spends it without asking. **A
-   document the tool marks due is consolidated before the next run
-   opens**: the history's "Next" names it, not "For Derek". A size is
-   lowered by `-- --tighten` and raised only by Derek, with one allowance:
-   **a new form section or shape row he approves raises its playbook's
-   size by its words**, and a reader's only by a row's line in the table of
-   shapes; the rest, read on demand, is in each reader's `except` list
-   (test).
+3. **Run `npm run corpus:words`** (`npm test` runs it): the words of
+   every document, and of what each reader reads, beside the words each had
+   at its last consolidation. **No count is a limit**: a rule a reader
+   needs is written whatever the count, and no close-out cuts for room.
+   The tool fails only on a document it has no entry for or a reader's
+   section that is gone. A new form section or shape row is read on
+   demand and goes in each reader's `except` list (test).
 4. **Record one line in the run's history entry**: the words of each
    document the run changed, before and after, and how many lessons became
    gates, rules, or history only.
@@ -83,18 +80,35 @@ exception.
 
 ## Consolidating a whole document
 
-A due document is cut as one job, in its own session between runs
-(`-- --due` fails while one is; a recipe opens with it). The cut returns it
-to its size by the rules above; before any rewording, a rule a script
-could hold becomes a lint and a rule only one form or shape meets moves to
-that form's on-demand section, once the reading-list tool lists it for
-every page with the form. The rewriter of a section also writes two
-files: the text moved to history, verbatim, and a ledger with one row per
-rule of the old section saying where it went — kept, merged into a named
-rule, cut to one line with its gate named, moved to a named file, or to
-history. A second agent that has not seen the rewriter's notes reads the
-old section against the new one and the ledger and reports every rule an
-agent could act on that is now nowhere. Headings, and bold openings
-another document cites by name, keep their words. **A document a
-consolidation leaves due is Derek's**: the item says what a larger size, a
-section moved on demand, or a gate would each take.
+**A document is consolidated at a block's end, in its own session**: after
+the block's Knowledge Check in a book that has them, after a chapter group
+in one that does not, or when Derek asks. It is never a run's close-out
+step and never done to reach a number of words; the history's "Next" names
+it, and it covers each document the block's runs changed.
+
+**A consolidation takes only the cuts that cannot lose a rule**, in this
+order:
+
+1. A rule a script could hold becomes a lint, and its line names the gate.
+2. A rule only one form or shape meets moves to that form's on-demand
+   section, once the reading-list tool lists it for every page with the
+   form (test) and every brief that sent a reader to the old section sends
+   it to the new one.
+3. A sentence that repeats what a row, a form section, or a gate's message
+   already states is cut.
+4. Provenance and superseded text go to history (rules 4 and 5 above).
+
+**No sentence is reworded to make it shorter, and no rule is cut or merged
+for room.** A rule its readers broke is rewritten for them, as close-out
+step 2 says; that is the only rewording.
+
+The rewriter also writes two files: the text moved to history, verbatim,
+and a ledger with one row per rule changed, saying where it went — a lint
+named, a section named, cut as stated by a named row or gate, or history.
+A second agent that has not seen the rewriter's notes reads the old text
+against the new and the ledger, with its own search of the pages, and
+reports every rule an agent could act on that is now nowhere and every
+reader still sent to the old place. Headings, and bold openings another
+document cites by name, keep their words. Afterwards
+`npm run corpus:words -- --record <document>` records the document's
+words and those of each reader of it.

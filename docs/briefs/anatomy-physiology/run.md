@@ -596,8 +596,8 @@ the session.
 7. **Lessons and consolidation** (`docs/briefs/consolidate.md`, "At every
    close-out"): each lesson placed on its rung — a lint or test, one rule
    in the playbook section it belongs to, or history only — the narrative
-   into `docs/history/anatomy-physiology.md`, then `npm run corpus:budget`
-   inside every budget. No memory file for the run.
+   into `docs/history/anatomy-physiology.md`. No close-out cuts a rule for
+   room: `npm run corpus:words` only counts. No memory file for the run.
 8. Commit the run's own files at a green close-out (`AGENTS.md`
    "Commits"; Derek, October 24, 2026), leaving unrelated uncommitted work
    and saying what was left; push only when asked. A large push used to

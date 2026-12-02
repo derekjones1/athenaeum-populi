@@ -13372,3 +13372,140 @@ or script the site ships was touched.
 
 Unchanged: Knowledge Check 5 (chapters 12–15), from
 `docs/briefs/chemistry/kc-run.md`.
+
+## The word budget becomes a meter: no count is a limit, and a document is consolidated at a block's end by the cuts that cannot lose a rule (December 1, 2026)
+
+Derek, with the two-units move above: “should we remove the budjet for
+words in the playbook? And instead just try to consolidate every now and
+then, I don't want to be too restrictive to where things are getting missed
+for the sake of consolidation”. Asked which shape and which documents, he
+chose a meter in place of the gate, for every document. One main session,
+no agents. No page, key, or pin changed.
+
+### What the record said
+
+- **Every cut made to reach a number came close to losing a rule.** On
+  November 30, 213 words were cut in 24 edits and the second reader found
+  two losses. On December 1, three of four moves were not safe at the
+  first reading and two were sent back. Each was caught, by the second
+  reader, after the cut.
+- **The cuts that were safe gave few words, and the next would not have
+  been safe.** The first consolidation under the headroom rule took
+  duplicates and gate internals, and its entry ends “the next
+  consolidation will have to reword”.
+- **The limit bought little.** What an author always reads gained about
+  600 words over Sections 12.3–15.3, 2.5%; chapters 16–21 at that rate add
+  under 1,000 to 24,000.
+- **What stopped the growth was not the limit.** The playbook reached
+  37,900 words by narrative and provenance appended to rules. How a rule
+  is written and where a lesson goes (`consolidate.md`) stop that where it
+  starts, and neither removes a rule.
+
+### What changed
+
+- **`npm run corpus:words` counts and does not gate**
+  (`tools/build/corpus-words.mjs`, `data/corpus-words.json`; they were
+  `corpus:budget`, `corpus-budget.mjs`, `corpus-budget.json`). It prints
+  each document's words, and each reader's, beside the words recorded at
+  its last consolidation: “+90 since 7,062 (+1.3%)”. It fails only on a
+  broken map: a document with no entry, an entry for a file that is gone,
+  a reader's section that no longer exists. `headroom`, `--due`, and
+  `--tighten` are gone; `--record <document>` records a consolidated
+  document's words and those of every reader of it, up or down.
+- **A document is consolidated at a block's end, in its own session**:
+  after the block's Knowledge Check, after a chapter group in a book
+  without them, or when Derek asks. `kc-run.md` §4 step 6 and `run.md` §4
+  step 9 name it; no recipe opens with a check for a due document, and no
+  close-out cuts for room.
+- **A consolidation takes only the cuts that cannot lose a rule**, in
+  order: a rule that becomes a lint; a rule moved to its form's on-demand
+  section, once the reading-list tool lists the row for every page with
+  the form and every brief that sent a reader to the old section sends it
+  to the new one; a sentence that repeats what a row or a gate already
+  states; provenance to history. No sentence is reworded to make it
+  shorter and no rule is cut or merged for room. The second reader stays,
+  and now also searches the pages itself and reports every reader still
+  sent to the old place — the two things the reader of the two-units move
+  did beyond its brief.
+- **The recorded counts are left as they stood**, so the table shows what
+  has been added since each document's last consolidation.
+
+`AGENTS.md`, `docs/authoring-playbook.md` (its bullet “The rules are
+consolidated at every close-out” is now “A lesson is placed at every
+close-out, and a document is consolidated at a block's end”), both books'
+`run.md` and `kc-run.md`, and `docs/re-review/README.md` say the same;
+none names a budget.
+
+Tests (`tools/build/corpus-words.test.mjs`): a count far above the
+recorded one is no problem, for a document and for a reader; a broken map
+fails five ways; recording touches the named document and its readers
+only; the committed file has no key a limit could return through. In
+`documentation.test.mjs`, a history file may name a command since renamed,
+and no other document may.
+
+### Words
+
+`docs/briefs/consolidate.md`, 1,070 → 1,182. `docs/briefs/chemistry/run.md`,
+7,158 → 7,152; `kc-run.md`, 3,170 → 3,193. `AGENTS.md`, 5,196 → 5,218.
+`docs/authoring-playbook.md`, 7,600 → 7,620.
+`docs/briefs/anatomy-physiology/run.md`, 6,523 → 6,528; its `kc-run.md`,
+3,243 → 3,236. `docs/re-review/README.md`, 1,826 → 1,818. The Chemistry
+parent's reading, 15,042 → 15,164.
+
+### Close-out
+
+`npm test` green (12,853 tests, none failing). The build and the browser suite were not
+run: no page, template, or script the site ships was touched.
+
+### Text removed from `consolidate.md`, verbatim
+
+> 3. **Run `npm run corpus:budget`** (`npm test` runs it): every document
+>    and reader keeps headroom above its consolidated size in
+>    `data/corpus-budget.json`, and a run spends it without asking. **A
+>    document the tool marks due is consolidated before the next run
+>    opens**: the history's "Next" names it, not "For Derek". A size is
+>    lowered by `-- --tighten` and raised only by Derek, with one allowance:
+>    **a new form section or shape row he approves raises its playbook's
+>    size by its words**, and a reader's only by a row's line in the table of
+>    shapes; the rest, read on demand, is in each reader's `except` list
+>    (test).
+
+> A due document is cut as one job, in its own session between runs
+> (`-- --due` fails while one is; a recipe opens with it). The cut returns it
+> to its size by the rules above; before any rewording, a rule a script
+> could hold becomes a lint and a rule only one form or shape meets moves to
+> that form's on-demand section, once the reading-list tool lists it for
+> every page with the form. The rewriter of a section also writes two
+> files: the text moved to history, verbatim, and a ledger with one row per
+> rule of the old section saying where it went — kept, merged into a named
+> rule, cut to one line with its gate named, moved to a named file, or to
+> history. A second agent that has not seen the rewriter's notes reads the
+> old section against the new one and the ledger and reports every rule an
+> agent could act on that is now nowhere. Headings, and bold openings
+> another document cites by name, keep their words. **A document a
+> consolidation leaves due is Derek's**: the item says what a larger size, a
+> section moved on demand, or a gate would each take.
+
+### For Derek
+
+1. **Nothing forces a consolidation now.** If the session after a
+   Knowledge Check is skipped, the documents only grow, and the one sign is
+   the table. **Recommendation:** keep it so, and read the table at each
+   block's end with the consolidation's entry. To take the other side: a
+   line the tool prints, never a failure, once a reader has grown by some
+   share since its last consolidation.
+2. **“No rule is cut or merged for room” leaves rewording for clarity
+   alone**: a rule its readers broke is still rewritten, and a new lesson
+   is still merged into the rule on its subject when it is placed.
+   **Recommendation:** keep the line there; say so if the consolidation
+   should also be free to merge two rules that say one thing.
+3. **A new form section or shape row is still yours to approve**
+   (`run.md` §2). Only the clause about raising a size is gone.
+4. **Item 4 of the list before the two-units entry is closed by this**:
+   the next consolidation does not have to reword.
+
+### Next
+
+Knowledge Check 5 (chapters 12–15), from `docs/briefs/chemistry/kc-run.md`;
+then the 12–15 block's consolidation, the first under this rule, in its own
+session; then chapter 16.

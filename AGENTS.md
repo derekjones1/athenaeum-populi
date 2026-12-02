@@ -96,17 +96,17 @@ campaign, the figure-alt passes, and their kit — are archived under
   left running on 1315 never blocks it)
 - `npm test` — unit tests, content validation, per-page verification, the
   answer cross-check, the source-key and answer-ledger gates, math lint,
-  figure label readability, the documents' word budget; stays offline and never fetches upstream — in
+  figure label readability, the documents' word count; stays offline and never fetches upstream — in
   CI, the source gates (`verify:source-keys`, `verify:fillin-residual`) run
   strict against the fetched checkouts instead of skipping
-- `npm run corpus:budget` — the words of every document an agent reads,
-  and of what one agent of each kind reads before it writes, against
-  `data/corpus-budget.json`; fails over budget (part of `npm test`).
-  Each number there is a consolidated size, which `-- --tighten` lowers
-  and only Derek raises; every document keeps headroom above it that a run
-  spends without asking, and `-- --due` fails while a document is due for
-  consolidation. The close-out step it enforces is
-  `docs/briefs/consolidate.md`
+- `npm run corpus:words` — the words of every document an agent reads,
+  and of what one agent of each kind reads before it writes, beside the
+  words each had at its last consolidation (`data/corpus-words.json`;
+  part of `npm test`). A meter, not a gate: no count is a limit, and it
+  fails only on a document with no entry or a reader's section that is
+  gone. A document is consolidated at a block's end, in its own session,
+  by the cuts that cannot lose a rule, and `-- --record <document>` then
+  records its words: `docs/briefs/consolidate.md`
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
 - `npm run figures:status -- <dir>` — the figure-engine conversion check:

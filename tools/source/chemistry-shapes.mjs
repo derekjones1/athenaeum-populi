@@ -17,7 +17,7 @@
 // section's author opens, decided by the shapes the section keys, with the
 // words they come to. An author reads the rest of the playbook whole and
 // these on demand, so a chapter with no electron configuration reads neither
-// that form nor its rows (docs/briefs/consolidate.md; data/corpus-budget.json
+// that form nor its rows (docs/briefs/consolidate.md; data/corpus-words.json
 // counts them against the document, not against the author). `--rows` prints
 // a section's rows as the playbook has them, each under its shape and with
 // every row it cites: what the author of that section reads.
@@ -38,7 +38,7 @@ import { iceRow, keyedUnits, labelledQuantities, listMembers, printedNumerals, q
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 import { REAGENT_ADDED, answerEquations, answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
-import { countWords, sectionNamed, sections } from '../build/corpus-budget.mjs';
+import { countWords, sectionNamed, sections } from '../build/corpus-words.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const PLAYBOOK = 'docs/subjects/chemistry.md';

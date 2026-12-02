@@ -1,5 +1,5 @@
 {
-  "//": "Word budgets of the documents agents read (tools/build/corpus-budget.mjs; docs/briefs/consolidate.md). Each number under `documents`, and each reader's `words`, is a CONSOLIDATED SIZE: the words the document came to when it was last consolidated. Its budget is that size plus its headroom — `headroom.percent` of the size, rounded up to the next `headroom.roundTo` words — which a run spends on a rule a reader asked for without asking Derek. A document with `headroom.duePercent` of its headroom spent is due: it is consolidated back to its size before the next run opens (`npm run corpus:budget -- --due`). A size is lowered by `npm run corpus:budget -- --tighten` and raised only by Derek. One raise stands approved: a new form section or shape row he approves raises its playbook's size by the words it lands with, and a reader's only by a row's line in the table of shapes. Built December 1, 2026, when Derek asked for something more permanent than another raise; it replaces the 150 words four playbooks kept from November 30.",
+  "//": "The words of the documents agents read (tools/build/corpus-words.mjs; docs/briefs/consolidate.md). A meter, not a gate: no number here is a limit, and nothing fails when a document grows past one. Each number under `documents`, and each reader's `words`, is the count RECORDED at the document's last consolidation; `npm run corpus:words` prints the words now in use beside it. A document is consolidated in its own session at a block's end, by the cuts that cannot lose a rule, and `npm run corpus:words -- --record <document>` then records its words and those of every reader of it. A new document is added to `documents` at the words it lands with, or to `uncounted` with the reason no agent reads it before working. Built December 1, 2026, when Derek asked that consolidation not be so restrictive that things are missed for its sake; it replaces the word budget of November 26 and its 3% headroom.",
   "documents": {
     "AGENTS.md": 5196,
     "CLAUDE.md": 301,
@@ -57,7 +57,7 @@
     "docs/subjects/math.md": 15323,
     "docs/subjects/microbiology.md": 4550
   },
-  "unbudgeted": {
+  "uncounted": {
     "docs/history/": "the dated narrative of each run; no agent reads it before working, and text cut from an operative document lands here",
     "docs/archive/": "closed campaigns, kept for the record",
     "docs/openstax-errata.md": "a gitignored local log of source defects, absent in CI",
@@ -66,11 +66,6 @@
     "docs/source/openstax-existing-biology-audit.md": "generated report",
     "docs/source/openstax-upstream-history-audit.md": "generated report",
     "docs/source/claim-pass-ledger.md": "a ledger with one row per chapter; it grows with the books, not with the rules"
-  },
-  "headroom": {
-    "percent": 3,
-    "roundTo": 50,
-    "duePercent": 50
   },
   "readers": {
     "Chemistry section author": {
