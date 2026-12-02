@@ -13509,3 +13509,76 @@ run: no page, template, or script the site ships was touched.
 Knowledge Check 5 (chapters 12–15), from `docs/briefs/chemistry/kc-run.md`;
 then the 12–15 block's consolidation, the first under this rule, in its own
 session; then chapter 16.
+
+## The printed-twice gate, and 21.6's lettered units ruled by the row (December 1, 2026)
+
+Derek, on the three open items of the two entries above: “Apply your
+recommendations then start the knowledge check, then consolidation”. One
+main session, no agents. No page, key, or pin changed.
+
+### The gate (item 1 of the two-units entry)
+
+`heldNumber` (`tools/verify/verify-source-keys.mjs`) now reads one value
+printed twice — “or” (10.3's “41,360 J/mol or 41.4 kJ/mol”, 12.5's “1.1 ×
+10^{5} J mol^{−1} or 110 kJ mol^{−1}”), a parenthesis (3.1's “1.235 ×
+10^{6} g (1235 kg)”), an opening “=” (6.1's “0.353 m = 35.3 cm”) — as two
+prints, each with its unit (`printedTwice`; `foldUnit` reads “kJ mol^{−1}”,
+“kJ/mol”, and “kilojoules per mole” as one unit). Where the item's last
+sentence names the unit of one print (`unitsAsked`: “in kJ/mol”, “in
+grams”, “as a percent”) and the key is the OTHER print's number, the item
+is `key-differs`. A closing that names neither unit is read as before, and
+so is a key that is neither print (a figure-count correction stays
+`figures-differ`: 12.5's 1.8 × 10⁸ h).
+
+Nine fill-ins of the book reach the reading (3.1 twice, 6.1, 9.3, 10.3,
+11.3, 12.5 twice, 14.6); every one keys the print its closing names. The
+full gate confirms 8,821 before and after.
+
+Tests (`tools/verify/verify-source-keys.printed-twice.test.mjs`): the
+fold, the two prints with their nearest sound cases, the unit asked, and
+on the pinned modules 10.3, 12.5, 6.1, and 3.1 — the right key confirmed,
+the other print's number refused, the same number confirmed under the
+closing that names its own unit, and a closing with no unit read. With the
+gate's branch taken out, three of the six fail.
+
+**An older test asserted the gap.** `verify-source-keys.chapter-12c.test.mjs`
+held that 12.5's 7.6 × 10⁶ — the days — was “confirmed” under “Enter the
+time in hours.” It now expects `key-differs` there and `confirmed` under
+“Enter the time in days.”
+
+The row's sentence gained its gate: “…is one item, keyed with either, its
+closing naming the unit of the print it keys (gate: `verify:source-keys`:
+the other print's number under a closing that names one print's unit; a
+closing that names neither is read).”
+
+### 21.6 (item 2)
+
+Ruled by the row, as recommended, and written there, since chapter 21's
+run facts do not exist yet and `chemistry-shapes` already lists the row
+for 21.6 (`unitPart`): “Lettered parts that are only the units of one
+sentence ("…(a) in Bq and (b) in Ci?", 21.6) are that one part asked in
+two units: each item's stem is the sentence without the lettered units,
+then its closing.” Chapter 21's run facts cite it.
+
+### Consolidation is not forced (item 1 of the meter entry)
+
+Left as it stands, as recommended: nothing fails or prints when a block's
+consolidation is skipped; the table of `corpus:words` is read with each
+consolidation's entry.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,320 → 34,390 (+70 in “Shape
+rows”, read on demand; what an author or a checker always reads is
+unchanged). Lessons: one a gate with a test, one a sentence in a row, one
+history only.
+
+### Close-out
+
+`npm test` green (12,857 tests, none failing). The build and the browser suite were not
+run: no page, template, or script the site ships was touched.
+
+### Next
+
+Knowledge Check 5 (chapters 12–15), in this session; then the block's
+consolidation.

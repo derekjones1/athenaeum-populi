@@ -1485,7 +1485,12 @@ capacity in J/°C.", "Enter the heat in calories." (gates:
 `verify:source-keys`, `verify:source-coverage`: energy units the stem
 names each after "in"; any other pair is read). One value printed twice
 under a stem that asks it once ("41,360 J/mol or 41.4 kJ/mol") is one item,
-keyed with either.
+keyed with either, its closing naming the unit of the print it keys (gate:
+`verify:source-keys`: the other print's number under a closing that names
+one print's unit; a closing that names neither is read). Lettered parts
+that are only the units of one sentence ("…(a) in Bq and (b) in Ci?", 21.6)
+are that one part asked in two units: each item's stem is the sentence
+without the lettered units, then its closing.
 
 ### `choice-with-reason`
 

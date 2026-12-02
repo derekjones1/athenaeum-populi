@@ -3969,7 +3969,78 @@ export function roleLabelOption(answer, item) {
   return item.options.filter((option) => labelled.some((entry) => entry.roles.includes(role) && entry.canon === chemCanon(option, 'formula')));
 }
 
+/*
+ * One value printed twice under a stem that asks it once — "41,360 J/mol or
+ * 41.4 kJ/mol" (10.3), "1.235 × 10^{6} g (1235 kg)" (3.1), "0.353 m = 35.3
+ * cm" (6.1), "0.973 or 97.3%" (21.3) — is one fill-in keyed with either
+ * (playbook `two-units`). Each print with the unit written after it:
+ * [{ numeral, unit }], the unit folded by `foldUnit`, or [] where the answer
+ * is no such pair.
+ */
+const TWICE_VALUE = String.raw`[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?`;
+const TWICE_ABOUT = String.raw`(?:(?:about|approximately|roughly)\s+|[~≈]\s*)?`;
+const TWICE_UNIT = String.raw`(?:\s*%|\s+[^;,()=]{1,30}?)?`;
+const TWICE_FORMS = [
+  new RegExp(String.raw`^\s*(?:[^;,()=\d]{0,20}=\s*)?(${TWICE_VALUE})(${TWICE_UNIT}),?\s+or\s+${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)?\s*(?:[;.]|$)`),
+  new RegExp(String.raw`^\s*(${TWICE_VALUE})(\s+[^;,()=]{1,30}?)\s*\(\s*${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)\s*\)\s*\.?\s*$`),
+  new RegExp(String.raw`^\s*(${TWICE_VALUE})(\s+[^;,()=]{1,24}?)\s*=\s*${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)\s*\.?\s*$`),
+];
+const UNIT_NAMES = [
+  [/\bkilojoules?\b/gi, 'kJ'], [/\bjoules?\b/gi, 'J'], [/\bkilocalories?\b/gi, 'kcal'], [/\bcalories?\b/g, 'cal'],
+  [/\bkilograms?\b/gi, 'kg'], [/\bmilligrams?\b/gi, 'mg'], [/\bgrams?\b/gi, 'g'], [/\bmoles?\b/gi, 'mol'],
+  [/\bkilometers?\b/gi, 'km'], [/\bcentimeters?\b/gi, 'cm'], [/\bmillimeters?\b/gi, 'mm'], [/\bnanometers?\b/gi, 'nm'], [/\bpicometers?\b/gi, 'pm'], [/\bmeters?\b/gi, 'm'],
+  [/\bmilliliters?\b/gi, 'mL'], [/\bliters?\b/gi, 'L'], [/\bpercent\b/gi, '%'], [/\bseconds?\b/gi, 's'], [/\bminutes?\b/gi, 'min'], [/\bhours?\b/gi, 'h'], [/\bdays\b/gi, 'day'],
+  [/\batmospheres?\b/gi, 'atm'], [/\bkilopascals?\b/gi, 'kPa'], [/\bpascals?\b/gi, 'Pa'], [/\bkelvins?\b/gi, 'K'],
+];
+/** A unit as one token: "kJ mol^{−1}", "kJ/mol", and "kilojoules per mole" are all "kJ/mol". */
+export function foldUnit(text) {
+  let unit = String(text ?? '').replace(/\*/g, '').trim().replace(/[.?]+$/, '');
+  for (const [pattern, symbol] of UNIT_NAMES) unit = unit.replace(pattern, symbol);
+  return unit
+    .replace(/\s+per\s+/g, '/')
+    .replace(/\s*([A-Za-zµμ°]+)\s*\^\s*\{?\s*[−–-]\s*1\s*\}?/g, '/$1')
+    .replace(/\^\s*\{?\s*([23])\s*\}?/g, '$1').replace(/²/g, '2').replace(/³/g, '3')
+    .replace(/\s+/g, '');
+}
+/** Which of `units` (folded) a sentence asks its number in: "Enter the mass in grams." → ["g"]. */
+export function unitsAsked(sentence, units) {
+  let text = String(sentence ?? '').replace(/\*/g, '');
+  for (const [pattern, symbol] of UNIT_NAMES) text = text.replace(pattern, symbol);
+  text = text.replace(/\s+per\s+/g, '/').replace(/\s*([A-Za-zµμ°]+)\s*\^\s*\{?\s*[−–-]\s*1\s*\}?/g, '/$1')
+    .replace(/([A-Za-z])⁻¹/g, '$1^-1').replace(/\s*([A-Za-zµμ°]+)\^-1/g, '/$1');
+  const escaped = (unit) => unit.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+  return [...new Set(units)].filter((unit) => unit && new RegExp(`\\b(?:in|as an?)\\s+${escaped(unit)}(?![A-Za-z/0-9^])`).test(text));
+}
+export function printedTwice(answer) {
+  const text = String(answer ?? '').replace(/\s+/g, ' ').trim();
+  for (const form of TWICE_FORMS) {
+    const match = form.exec(text);
+    if (!match) continue;
+    const entries = [[match[1], match[2]], [match[3], match[4]]]
+      .map(([value, unit]) => ({ numeral: printedNumerals(value)[0], unit: foldUnit(unit) }));
+    if (entries.every((entry) => entry.numeral) && entries[0].unit !== entries[1].unit) return entries;
+  }
+  return [];
+}
+
 function heldNumber(answer, question, key) {
+  // One value printed twice ("41,360 J/mol or 41.4 kJ/mol", 10.3) under a
+  // closing that names the unit of one print ("Enter … in kJ/mol."): the
+  // number printed with the OTHER unit is refused — 41,360 there is a
+  // thousand times the answer the item asks. A closing that names neither
+  // unit is read, as before.
+  const twice = printedTwice(answer);
+  if (twice.length) {
+    const last = String(question).split(/(?<=[.?!][)”’"]?)\s+/).pop();
+    const asks = unitsAsked(last, twice.map((entry) => entry.unit));
+    if (asks.length === 1) {
+      const under = twice.filter((entry) => entry.unit === asks[0]).map((entry) => entry.numeral);
+      const other = twice.filter((entry) => entry.unit !== asks[0]).map((entry) => entry.numeral);
+      if (!under.some((numeral) => sameNumeral(numeral, key)) && other.some((numeral) => sameNumeral(numeral, key))) {
+        return { what: `the value in ${asks[0]} (the key is the number the source prints in ${twice.find((entry) => entry.unit !== asks[0]).unit || 'the other form'})`, numerals: under };
+      }
+    }
+  }
   const closing = String(question).split(/(?<=[.?!][)”’"]?)\s+/).pop();
   // An oxidation number stated in words beside another quantity — "59.95%;
   // The oxidation number of titanium is +4." (10.6's rutile, one fill-in

@@ -171,7 +171,11 @@ test('12.5: the sucrose answer letters every part but (a); (a)\'s three quantiti
   held(12.5, K47, ['2.0\\times10^{8}', '2.1\\times10^{-11}'], 'fs-idm167771040(a)');
   const B = fillin(B15, '1.81\\times10^{8}', 'sig-figs:3 last-digit:1');
   held(12.5, B, ['108', '2.0\\times10^{8}'], 'fs-idm167771040(b)');
-  assert.deepEqual(read(12.5, { ...B, answer: '7.6\\times10^{6}', form: 'sig-figs:2 last-digit:1' }), ['fs-idm167771040(b)', 'confirmed'], 'one value printed twice: keyed with either');
+  // One value printed twice ("1.81 × 10^{8} h or 7.6 × 10^{6} day"): keyed
+  // with either, under the closing that names its unit — the days' number
+  // under "in hours" is refused.
+  assert.deepEqual(read(12.5, { ...B, answer: '7.6\\times10^{6}', form: 'sig-figs:2 last-digit:1' }), ['fs-idm167771040(b)', 'key-differs'], 'the days under a closing that asks hours');
+  assert.deepEqual(read(12.5, { ...B, question: B.question.replace('Enter the time in hours.', 'Enter the time in days.'), answer: '7.6\\times10^{6}', form: 'sig-figs:2 last-digit:1' }), ['fs-idm167771040(b)', 'confirmed'], 'one value printed twice: keyed with either');
   // The data give two figures (k = 2.1 × 10⁻¹¹): 1.8 × 10⁸ is the source's
   // 1.81 × 10⁸ to fewer figures — a figure-count correction, not another number.
   assert.deepEqual(read(12.5, { ...B, answer: '1.8\\times10^{8}', form: 'sig-figs:2 last-digit:1' }), ['fs-idm167771040(b)', 'figures-differ']);
