@@ -1498,7 +1498,10 @@ without the lettered units, then its closing.
 
 The choice as a `multiplechoice` first, then a `selfcheck` for the
 explanation with the source's answer as the model — in that order, so the
-reveal does not hand over the key.
+reveal does not hand over the key. The choice adds a closing question
+only where the stem does not print the options: "Predict the sign of the
+entropy change …" closes "Is the entropy change positive or negative?";
+"…C₂H₅OH(*l*) or C₃H₇OH(*l*)" adds nothing.
 
 ### `two-categories`
 

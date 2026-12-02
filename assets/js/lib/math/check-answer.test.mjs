@@ -5215,3 +5215,19 @@ test('a variable typed under a fraction bar is told so, only where the fraction 
   assert.equal(checkAnswer('\\frac{4}{3x}', '\\frac{4}{3x}'), 'correct');
   assert.doesNotMatch(said, /\d/, 'the sentence prints no number, so no key');
 });
+
+// Chemistry 16.2 (December 2, 2026): against a key of exactly 0 (the
+// entropy change of 0 J/K, `whole-number`), a tiny nonzero constant fell
+// inside the engine's absolute tolerance and graded as the right value.
+test('a nonzero constant is never the value of a zero key, however small; the writings of zero grade as before', () => {
+  for (const form of ['whole-number', undefined]) {
+    for (const typed of ['1.38\\times10^{-23}', '2.47\\times10^{-23}', '10^{-10}', '-10^{-12}', '0.00001']) {
+      assert.equal(checkAnswer(typed, '0', { form }), 'incorrect', `${typed} under ${form}`);
+    }
+    assert.equal(checkAnswer('0', '0', { form }), 'correct');
+    assert.equal(checkAnswer('-0', '0', { form }), 'correct');
+  }
+  assert.equal(checkAnswer('0.0', '0', { form: 'whole-number' }), 'form');
+  assert.equal(checkAnswer('0.0', '0', {}), 'correct');
+  assert.equal(checkAnswer('\\tan\\pi', '0', {}), 'correct', 'an exact zero the engine numericizes as noise');
+});

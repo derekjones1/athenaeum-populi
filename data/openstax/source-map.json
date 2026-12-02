@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 15,
-      "mappedSections": 78,
+      "localChapters": 16,
+      "mappedSections": 80,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7970,6 +7970,24 @@
       "moduleId": "m68814",
       "sourceTitle": "Coupled Equilibria",
       "moduleSha256": "a2bfc865961ec627899f054236c269ac45a1117aa7d0b45a807e46c8f2f89469"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/01-spontaneity.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "16.1",
+      "moduleId": "m68816",
+      "sourceTitle": "Spontaneity",
+      "moduleSha256": "098684e9fae60894a971dd2e0147cf782f729eebdd7082be9c451fc637678d43"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "16.2",
+      "moduleId": "m68817",
+      "sourceTitle": "Entropy",
+      "moduleSha256": "43ae001071c4abd58439db6a749a004535cc6cdd530782c9cab8f60eb35ae19b"
     }
   ],
   "appendices": [

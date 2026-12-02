@@ -52,6 +52,13 @@ def inventory_text(fragment):
     return collapse_space(fragment)
 
 
+def title_text(fragment):
+    """A <title>'s text with its inline markup dropped: 16.2's "Predicting
+    the Sign of Δ<emphasis effect="italics">S</emphasis>" is "Predicting the
+    Sign of ΔS" (a title read as [^<]* was dropped whole)."""
+    return inventory_text(re.sub(r"</?(?:emphasis|sub|sup)\b[^>]*>", "", fragment))
+
+
 def chapter_modules(bundle, chapter):
     """Return (section index, module id, chapter title) for one chapter."""
     with open(f"{bundle}/collections/chemistry-2e.collection.xml") as handle:
@@ -98,7 +105,7 @@ def inventory(bundle, chapter, json_path):
         # extractor, matching it exactly, did not.
         check_your_learning = [example for example in examples for _ in re.findall(r"<title>(?i:Check Your Learning)\.?</title>", example)]
         notes = collections.Counter(re.findall(r'<note[^>]*class="([^"]*)"', source))
-        headings = re.findall(r"<section[^>]*>\s*<title>([^<]*)</title>", source)
+        headings = [title_text(title) for title in re.findall(r"<section[^>]*>\s*<title>(.*?)</title>", source, flags=re.S)]
         info = dict(
             module=module_id,
             title=module_title,
@@ -179,8 +186,8 @@ def keys(bundle, module_id):
         emit(" -", keys_text(objective))
 
     emit("\n## SECTION TITLES, in order")
-    for match in re.finditer(r"<section([^>]*)>\s*<title>([^<]*)</title>", source):
-        emit(" -", match.group(2), "|", re.sub(r"\s+", " ", match.group(1)).strip())
+    for match in re.finditer(r"<section([^>]*)>\s*<title>(.*?)</title>", source, flags=re.S):
+        emit(" -", title_text(match.group(2)), "|", re.sub(r"\s+", " ", match.group(1)).strip())
 
     emit("\n## FEATURE BOXES (<note class>)")
     for match in re.finditer(r'<note([^>]*class="[^"]*"[^>]*)>(.*?)</note>', source, flags=re.S):

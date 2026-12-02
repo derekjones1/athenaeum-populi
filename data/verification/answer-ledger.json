@@ -11500,6 +11500,10 @@
     "result": "agrees"
    }
   },
+  "149431762e255a02": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (a): model answer the source segment verbatim"
+  },
   "149514c9f8e14fb0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -13931,6 +13935,14 @@
   "18b121aab296fdcc": {
    "verdict": "ok",
    "note": "body cloze from § Viral Adhesins: \"The first interaction involves binding between gp120 and the CD4 cellular marker that is found on some essential immune system cells.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "18b352283cfe7c4f": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm1359840 \"...it is always at equilibrium and its direction can be changed...\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -21665,6 +21677,14 @@
     "result": "agrees"
    }
   },
+  "26d51e31691bd0de": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (c): source 2H(g)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "26d78a506e54c356": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: phototroph (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -24158,6 +24178,14 @@
   "2b7f80394dc4e242": {
    "verdict": "ok",
    "note": "KC 3 13.2 § Cerebral Cortex, m46533"
+  },
+  "2b8500fe3ea718cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (a): source C3H7OH(l)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2b861c00df53c042": {
    "verdict": "ok",
@@ -27015,6 +27043,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "30d575572f412ed6": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp106049744 (answer note fs-idp37406832), model answer verbatim; hint rewritten (checker concern 1)"
+  },
   "30d852301e2ce883": {
    "verdict": "ok",
    "note": "key polar body; re-read against the module sentence named in ledger-27.2.md; key printed in the body",
@@ -28607,6 +28639,10 @@
     "result": "agrees"
    }
   },
+  "33ffe1521310d586": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (b): model answer corrected three -> one and a half moles of gas (ruling 14, provisional), Source note after"
+  },
   "3401fc7c6e0d2885": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -30155,6 +30191,14 @@
   "36bdf970f42c3fc8": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "36bf6375b7e7e8fc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (b): source Negative; stem corrected Fe2O2 -> Fe2O3 (ruling 14, provisional)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "36c541dac7e5f6f3": {
    "verdict": "ok",
@@ -39749,6 +39793,14 @@
     "result": "agrees"
    }
   },
+  "48c410cf6cf270a7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (a): source Negative",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "48c86ea06cabf33d": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -40236,6 +40288,10 @@
   },
   "49adf389f02ce0ad": {
    "verdict": "ok"
+  },
+  "49bca126c9996ca8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp114103472 (printed 1), solution fs-idm37608304 verbatim"
   },
   "49bef6d436700b8a": {
    "verdict": "ok",
@@ -41621,6 +41677,14 @@
   "4c616f059e57e355": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4c6749cba68dfce5": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (d): source Positive",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4c6b1dadc8851f30": {
    "verdict": "ok"
@@ -48359,6 +48423,14 @@
     "result": "agrees"
    }
   },
+  "58f76d1b1ded8149": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (f): spontaneous",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "58f7eb96f2c53055": {
    "verdict": "ok",
    "note": "differential: fs-id2581982 'the differential counts of the types and percentages of leukocytes'",
@@ -54034,6 +54106,14 @@
     "result": "agrees"
    }
   },
+  "63ce1cd5da29711f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp19392560 (printed 19), sign: source positive (7.5 -> 9 mol gas)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "63dd548c0e47b81a": {
    "verdict": "ok"
   },
@@ -54442,6 +54522,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "64ce730efb07a34b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm72753056 (printed 9): whole stem and whole source solution"
   },
   "64d064b25ac9eacc": {
    "verdict": "ok",
@@ -57520,6 +57604,10 @@
    "verdict": "ok",
    "note": "unkeyed CNXML exercise fs-id1167662418534 (section class=critical-thinking, no <solution>). Stays a selfcheck: the module never discusses minimal-glucose vs. trypticase-soy media, so the answer requires applying the genotype/phenotype/environment principle (fs-id1167662406607) to a new scenario the module does not itself describe — an inference, not a single named artifact. Model answer and rubric built only from that paragraph's sentences plus the question's own scenario terms. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "6b12ff2fb74f7964": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (b): model answer the source segment verbatim"
+  },
   "6b14f17b1af4b1c9": {
    "verdict": "ok",
    "note": "Review fs-id2267142, source key A; fs-id2251383 tubercle 'articulates with the facet located on the transverse process'",
@@ -59826,6 +59914,14 @@
     "result": "agrees"
    }
   },
+  "6f8e65759ecad458": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (b): source C2H5OH(g)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6f9202f0f871f3f7": {
    "verdict": "ok",
    "note": "m66648 exercise fs-idp32317168; model answer matches the CNXML solution verbatim: 'Carbon monoxide has a higher affinity for hemoglobin than oxygen. This means that carbon monoxide will preferentially bind to hemoglobin over oxygen. Administration of 100 percent oxygen is an effective therapy because at that concentration, oxygen will displace the carbon monoxide from the hemoglobin.' | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -61900,6 +61996,14 @@
   "7356f718a43eac8c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "735702bd683fae36": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (a): spontaneous",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -66232,6 +66336,14 @@
     "result": "agrees"
    }
   },
+  "7b1e38406338294a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (e): spontaneous",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7b1e6252e5861100": {
    "verdict": "ok",
    "note": "glossary recall: cation (fs-id1488068) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -67338,6 +67450,15 @@
   "7d0041e2de703ea0": {
    "verdict": "ok",
    "note": "f(x)={1/x,x<=2; 9x-11.5,x>2}. f(2)=1/2 exists (Condition 1 holds). left-limit=1/2, right-limit=9*2-11.5=6.5. Unequal -> Condition 2 fails -> not continuous. Matches source Try It 2 solution text (left-hand limit 1/2, right-hand limit 6.5). | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "7d09803ecf094e0a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp19392560 (printed 19), equation: source C6H6 + 7.5O2 -> 3H2O + 6CO2, keyed in lowest whole numbers (ruling 6); balance C12 H12 O30 both sides",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source answer writes the equation per mole of benzene with 7.5 O2; the key is that equation in lowest whole numbers (playbook \"An equation key balances … in lowest terms\"; a combustion is no formation equation), and the per-mole writing is answered by the grader as a form reply asking for whole-number coefficients, not as wrong."
+   }
   },
   "7d0c85cff5ab2e9d": {
    "verdict": "ok",
@@ -72471,6 +72592,14 @@
     "result": "agrees"
    }
   },
+  "86e8a7f0bb4dfff3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (c): spontaneous",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "86e967b66724ebc7": {
    "verdict": "ok",
    "note": "source exercise fs-id971341 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -72776,6 +72905,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "8791c2dc05412e91": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (c): model answer the source segment verbatim"
   },
   "87920c12c3eed5e4": {
    "verdict": "ok",
@@ -74462,6 +74595,14 @@
     "result": "agrees"
    }
   },
+  "8abebf5f1529011c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (a): source Positive",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8ac5911bbd599ded": {
    "verdict": "ok",
    "note": "Critical Thinking fs-id2119483: model answer is the source solution reformatted into complete sentences with no new claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -75060,6 +75201,14 @@
   "8bfca75948b83db5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8c07781f4ac0ddc7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (d): nonspontaneous",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -86790,6 +86939,10 @@
   "a223090bd608e728": {
    "verdict": "ok"
   },
+  "a224b816e7d38002": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (c): model answer the source answer segment verbatim"
+  },
   "a22b94a518d9cb59": {
    "verdict": "ok"
   },
@@ -93138,6 +93291,14 @@
     "result": "agrees"
    }
   },
+  "ae0c7e34dad48ef7": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm194920048 \"Similar to other thermodynamic properties, this new quantity is a state function, ...\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ae0e73c656fd8acc": {
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -94875,6 +95036,10 @@
     "result": "agrees"
    }
   },
+  "b18af54b2bb828c4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136809856 part (a): model answer the source segment verbatim"
+  },
   "b18c259e65064855": {
    "verdict": "ok",
    "note": "-300 + 360 = 60 deg, within [0,360)"
@@ -95227,6 +95392,10 @@
   },
   "b23ce77f3d198368": {
    "verdict": "ok"
+  },
+  "b23ecfaf28e662eb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (c): model answer the source segment verbatim"
   },
   "b23f4e485c8c6b1a": {
    "verdict": "ok",
@@ -96103,6 +96272,14 @@
   "b3d602cc92a7843e": {
    "verdict": "ok",
    "note": "source exercise fs-idp165789584 part (b) Si: 14 e; source key matches",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b3d69b32bddd6aea": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (c): source Positive",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97047,6 +97224,14 @@
   "b57f010305034a90": {
    "verdict": "ok",
    "note": "body selfcheck; model answer (toxicity/allergic reactions, liver/kidney dysfunction, half-life) traces to the same section's sentences. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "b57fc1f2d8c9df03": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm145774432 (printed 7): k ln(4/4) = 0, source answer = 0 (whole-number, ruling 9)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b580897d422dbf54": {
    "verdict": "ok",
@@ -99172,6 +99357,15 @@
    "verdict": "ok",
    "note": "source exercise fs-idp116788016; re-derived against the CNXML"
   },
+  "b94b7491dc7a9070": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18362192 (printed 11): 1.38e-23 x ln(4/1) = 1.9131e-23 -> 1.91e-23 J/K, source 1.91e-23 J/K; sig-figs:3 last-digit:1 (k fetched) ; stem adds the source reading in parentheses (one unit on A, one on B)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "First solve, on the source stem alone, read \"initially associated with particles A and B\" as distribution (a), W = 3, and answered k ln(4/3) = 3.97e-24; the source answer (m68817 fs-idm18362192) says \"There is only one initial state\" and keys k ln(4/1) = 1.91e-23. The stem was given a parenthesis naming that state and re-solved blind by a fresh solver, who answers the key; the other reading is ruled out by the parenthesis."
+   }
+  },
   "b955da3e6206f57e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -99299,6 +99493,14 @@
   "b997fb8dab2df5bd": {
    "verdict": "ok",
    "note": "source exercise fs-idp24074624 part (e); key from solution fs-idp74376528; significant digits preserved, recomputed [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b9a042aff57a8798": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm141128112: source answer 0 J/K; k ln(3/3) = 0 exact (whole-number, ruling 9)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -99936,6 +100138,14 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-id2718727, model answer is the source solution verbatim; rubric decomposes its two clauses, no new claim. | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged"
   },
+  "bada8996de261b8b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp1018800 part (b): nonspontaneous",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bae48cf9488ed28f": {
    "verdict": "ok",
    "note": "source Multiple Choice fs-id1167662515860, key A (Acanthamoeba keratitis) verbatim | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -100420,6 +100630,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "bba58fb1e0edb6dd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm215000480 (printed 13): model answer the source solution verbatim"
   },
   "bba5f1cbd54da563": {
    "verdict": "ok",
@@ -101026,6 +101240,14 @@
   "bcb9c5cd28d68dd4": {
    "verdict": "ok",
    "note": "body cloze from § Leaf Adaptations: \"Carnivorous plants, such as the Venus flytrap and the pitcher plant ( ), grow in bogs where the soil is low in nitrogen.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bcbbfefc3d364584": {
+   "verdict": "ok",
+   "note": "cloze from body sentence in fs-idp148339312: \"...note that no work has been done because the pressure in a vacuum is zero.\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -102284,6 +102506,10 @@
     "by": "fable-solver-2",
     "result": "agrees"
    }
+  },
+  "bf333c41a484522d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (b): model answer the source answer segment verbatim"
   },
   "bf34b559dea4fc4a": {
    "verdict": "ok",
@@ -106758,6 +106984,14 @@
     "result": "agrees"
    }
   },
+  "c7a9557e89aa4509": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (b): source Negative",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c7adb701e32a26c2": {
    "verdict": "ok",
    "note": "RQ3 fs-id1468981, key A",
@@ -109000,6 +109234,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "cbc11a8f63720063": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm103719792 (printed 5), solution fs-idp119412752 verbatim"
   },
   "cbcddaacf0fd1777": {
    "verdict": "ok",
@@ -111786,6 +112024,10 @@
   "d14012b608ad162f": {
    "verdict": "ok",
    "note": "body selfcheck; model answer reassembles the module's separate male- and female-symptom sentences, no new claim"
+  },
+  "d141d13d3e2df031": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (d): model answer the source answer segment verbatim"
   },
   "d1436d64f3987343": {
    "verdict": "ok",
@@ -123281,6 +123523,14 @@
     "result": "agrees"
    }
   },
+  "e7863e5830083238": {
+   "verdict": "ok",
+   "note": "select-the-term from body fs-idm47467840: \"Instead, the driving force appears to be related to the greater, more uniform dispersal of matter\"; distractors the work (fs-idm38278672, w = 0), heat (fs-idm42330576, q = 0) shown zero, and \"a more uniform dispersal of energy\" (fs-idp120750768, the heat-flow case, not the gas expansion)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e786faaec90a202e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -127203,6 +127453,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "ef115fca60a13b0c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm151499136 part (a): model answer the source answer segment verbatim"
   },
   "ef17668c710c2c6e": {
    "verdict": "ok",
@@ -133303,6 +133557,14 @@
    "verdict": "ok",
    "note": "Body selfcheck, CYU box2 bullet1 (viral HA mechanism) — model answer from the hemagglutinin-binds/cross-links-RBCs/diffuse-mat sentences; kept as selfcheck rather than converted because it would otherwise re-ask the same fact as the source-keyed MC fs-id1167661643289."
   },
+  "fa46a791ba0d5495": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203140096 part (c): source Positive",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fa49239b65e69237": {
    "verdict": "ok",
    "note": "source exercise fs-idm53911232 part (d), conjugate acid",
@@ -134375,6 +134637,14 @@
   "fc1add073ae42424": {
    "verdict": "ok",
    "note": "Practice #37 (CNXML fs-id1165137462829, (4x^2+5x+3)/(x^3-1), source solution 1/(x^2+x+1)+4/(x-1)). Independently solved: x^3-1=(x-1)(x^2+x+1); 4x^2+5x+3=A(x^2+x+1)+(Bx+C)(x-1); x=1 gives A=4; expand/compare gives B=0, C=1, i.e. numerator over quadratic is 1; matches source. Cross-checked as exact-rational identity via node. Grader: self=correct, retype-of-printed=form. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "fc1c90008077da3a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm72753056 (printed 9), first question: 2/2^6 = 1/32 = 0.03125, source 1/32 (decimal-or-fraction, ruling 5)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "fc28feadcf09f77b": {
    "verdict": "ok",

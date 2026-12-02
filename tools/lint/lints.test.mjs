@@ -4056,3 +4056,16 @@ test('a text-in\'s question may print a power of ten in Unicode; nothing else of
   assert.equal(sup(textin('The rate is k(RT)⁻¹. Enter the expression.')).length, 1, 'another superscript minus in the question is still held');
   assert.equal(sup('{{< fillin question="Ksp = 7.1 × 10⁻¹². Enter the mass." answer="1" hint="h" >}}\n').length, 1, 'a fill-in\'s question takes math: still held');
 });
+
+// Chemistry 16.2 (December 2, 2026): "Enter the probability … as a fraction
+// or a decimal." names both shapes, and `decimal-or-fraction` grades both.
+test('an ask for "a fraction or a decimal" (either order) is answered by decimal-or-fraction; "as a fraction" alone is not', () => {
+  const lint = (source) => lintHugo(source, 'content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md').errors;
+  const named = (errors) => errors.filter((error) => error.includes('the question asks for'));
+  const fillin = (closing, form = '') => `{{< fillin question="What is the probability of having all six particles in only one of the two boxes? ${closing}" answer="0.03125"${form ? ` answerForm="${form}"` : ''} hint="Count the microstates." >}}`;
+  assert.deepEqual(named(lint(fillin('Enter the probability for the six-particle system as a fraction or a decimal.', 'decimal-or-fraction'))), []);
+  assert.deepEqual(named(lint(fillin('Enter the probability as a decimal or a fraction.', 'decimal-or-fraction'))), []);
+  assert.equal(named(lint(fillin('Enter the probability as a fraction or a decimal.'))).length, 1, 'no form: still fires');
+  assert.equal(named(lint(fillin('Enter the probability as a fraction.', 'decimal-or-fraction'))).length, 1, 'a fraction alone: decimal-or-fraction does not answer it');
+  assert.equal(named(lint(fillin('Enter the probability as a decimal.', 'decimal-or-fraction'))).length, 1, 'a decimal alone: decimal-or-fraction does not answer it');
+});

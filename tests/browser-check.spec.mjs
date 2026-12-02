@@ -3802,7 +3802,8 @@ test('the Chemistry Knowledge Check for chapters 12–15 follows chapter 15, has
   const at = book.findIndex((href) => href.endsWith('/chemistry/knowledge-check-12-15/'));
   expect(at, 'the check is in the sidebar').toBeGreaterThan(0);
   expect(book[at - 1]).toMatch(/^\/physical-sciences\/chemistry\/15-[^/]+\/\d\d-[^/]+\/$/);
-  expect(book[at + 1]).toMatch(/^\/physical-sciences\/chemistry\/appendices\//);
+  // The check sits between its block's last section and the next chapter's landing.
+  expect(book[at + 1]).toMatch(/^\/physical-sciences\/chemistry\/16-[^/]+\/$/);
 
   await expect(page.locator('[class*="hint"]')).toHaveCount(0);
   await expect(page.locator('nav#ap-toc a.ap-reference-figure')).toHaveText('Periodic table');

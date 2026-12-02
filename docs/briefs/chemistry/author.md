@@ -322,13 +322,16 @@ goes wrong.
   a `followup`.
 - **Order inside a Practice group:** the source's keyed items first, in
   source order, then your added items (an added item goes above a keyed
-  `selfcheck` whose model answer prints its key).
+  `selfcheck` whose model answer prints its key, and re-asks no
+  `selfcheck` of the page, the body's Check Your Learning included).
 - **Source notes and the footer never give a key away.** A Source note
   beside an unanswered item says THAT the source's answer differs, never
   what the corrected fact is, and prints no source value and
   no direction of the error; the footer names a corrected value without giving it and names an
   added item by where its sentence is, never "(blank: …)" (lint) and never
-  a quoted sentence that holds the answer.
+  a quoted sentence that holds the answer — nor anything a key follows
+  from: the source's coefficient where the key is its multiple, an added
+  choice's other options.
 - **A display equation row fits the column** — about 60 rendered
   characters. Put a result and its "(round to …)" parenthetical on their
   own aligned row. A browser test measures every row; you cannot see it in

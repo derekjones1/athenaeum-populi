@@ -84,7 +84,9 @@ catch.
   item that declares either is a defect. Grade through the real grader
   (`node -e 'import("./assets/js/lib/math/check-answer.mjs").then(m=>console.log(m.checkAnswer("<typed>","<key>",{form:"<form>"})))'`):
   your own answer, the key, the unrounded readout, the answer with its
-  unit, and every number the stem prints. Your answer and the key must be
+  unit, and every number the stem prints (a power of ten is typed with
+  braces, `1.91\times10^{-23}`: a plain `x 10^-23` string is not what the
+  field sends). Your answer and the key must be
   `correct`; a number retyped from the stem must never be. A count ("how
   many significant figures") declares `whole-number`, never `decimal`: type
   the stem's own numbers with their decimal points against it.
@@ -282,7 +284,13 @@ stem shows it.
   you take yourself — its REASONS too ("the source alt omits…" is a claim
   about the source alt: open it). It prints no item's key: check each added
   item it names against that item's answer (a quoted sentence that holds
-  the answer is a key printed), and each corrected value it mentions.
+  the answer is a key printed), and each corrected value it mentions — and
+  ask of each clause whether a key follows from it (the source's
+  coefficient where the key is its multiple; an added choice's other
+  options).
+- An added item's key is read against EVERY `selfcheck` model answer and
+  rubric on the page, not only the item above it: an added choice that
+  re-asks a Check Your Learning is answered by that item's reveal.
 - Read each equation item's stem against every OTHER item's key and
   against the body's displays: the source's own exercises overlap (4.1: one
   exercise's stem prints the product another asks for), and the footer

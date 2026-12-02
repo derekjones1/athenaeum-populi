@@ -448,7 +448,9 @@ ship.
   `--errata` greps the errata log (an `accept` member can be a word the
   book's own erratum calls a misprint). A new failure, a second form for
   one shape, or a wording the book writes otherwise is settled before the
-  ruling goes. **A lint written during the run is run against the ruling
+  ruling goes. **`lintLeaks` alone is no trial**: `verify-section`'s
+  other lints refuse what it passes (an equation `accept` at another
+  scale; a closing that names a fraction). **A lint written during the run is run against the ruling
   it enforces before either is sent**: a new lint can require a sentence
   an older lint refuses.
 - **A decision that names a playbook rule is written with the rule open**,

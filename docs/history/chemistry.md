@@ -14038,3 +14038,193 @@ rule. `npm test` green (12,862 tests); no baseline moved; no erratum.
 ### Next
 
 Chapter 16, from `docs/briefs/chemistry/run.md`.
+
+## Chapter 16 begun: Sections 16.1 and 16.2, a zero key that took any small number, and a stem two solvers read two ways (December 2, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit 6dfb6cc1, as the first
+of the chapter's two runs (16.1 Spontaneity, m68816; 16.2 Entropy, m68817);
+the landing says 16.3 and 16.4 are being written. Prep was done for the
+whole chapter: media (16 figures), PDF pages (indexes 781–814; folio =
+index − 14; the chapter's Exercises end on 813 and 814 is blank; answer key
+1176–1177), inventory, shapes, the automatic probe (0 lines in 99 units).
+Offsets: +0, +5, +19, +29. 16.4 begins on index 794.
+
+16.1: five figures, one body self-check, ten Practice items (7 choices, 1
+cloze, 2 self-checks); all 3 keyed exercises, 2 unkeyed omitted. 16.2: six
+figures, 30 items (5 in the body's two Check Your Learnings and their
+self-checks, 21 in Practice); all 7 keyed exercises, 7 unkeyed omitted.
+
+### Agents
+
+A small run by the recipe's table, with one change: an Author-kind prep
+agent drafted the run facts, the values, and the hand-built gate items in
+one pass (24 proposals, each quoting its rule; five gate findings), and the
+parent ruled. Then a gate agent, two authors, two checkers, the claim pass,
+the consistency reader, the fix check, an errata Clerk, and two blind
+solvers (the second for one item). The parent wrote the landing and its
+alt, did the pins, and read three tiles. About 2.1M subagent tokens:
+prep 282k, gate 240k, authors 219k and 294k, checkers 163k and 208k, claim
+pass 121k, consistency 250k, fix check 165k, errata 72k, solves 74k and
+55k. At first write the authors held 156k (16.1) and 213k (16.2). The 16.1
+author left playbook lines 521–807 ("Numeric keys") unread on its first
+pass and read them when sent back; both checkers read the required part
+whole.
+
+### Gates taught, each with a test seen to fail first
+
+- **A fill-in keyed with the result of a chain** ("… = k × ln 4/4 = 0") is
+  held to the value after the last "=", not the first value with a unit
+  (16.2 printed 7 and 11); a key equal to k is refused.
+- **`decimal-or-fraction` keyed 0.03125 is confirmed against a source
+  fraction 1/32**; 0.125, 0.0625, and 0.0312 are refused.
+- **A two-option choice between formulas that differ by a subscript or a
+  state** (C₂H₅OH(l) / C₃H₇OH(l)) is confirmed when the source answer opens
+  with the keyed formula followed by "as", "since", or "because" — the
+  narrowing after the first rule also confirmed the 9–11 check's N₂/CO item.
+- **`answerEquations` reads an equation followed by a sentence** in a
+  one-equation answer, and **a key in lowest whole numbers is confirmed
+  against a source equation with a decimal or fractional coefficient**
+  (benzene: 2C₆H₆ + 15O₂ against the source's 7.5 O₂). This loosens the
+  gate for a formation equation keyed in whole numbers, which the playbook
+  keys per mole; no page moved.
+- **The grader: a key of exactly 0 took any tiny nonzero number as "the
+  right value"** — 1.38 × 10⁻²³, the constant itself, on both zero-keyed
+  ΔS items; the 16.2 author found it by typing the stem's numbers. Fixed in
+  `assets/js/lib/math/check-answer.mjs`; the corpus's 82 zero-keyed
+  fill-ins change only for such responses; `verify:answers` unchanged.
+- **The fraction-form lint** takes `decimal-or-fraction` as answering a
+  closing that asks for "a fraction or a decimal".
+- `tools/source/chemistry-prep.py` listed no heading whose `<title>` holds
+  `<emphasis>`: 16.2's "Predicting the Sign of ΔS" and 16.4's "What’s
+  “Free” about ΔG?" — **the 16.4 author needs the second**.
+- `tools/source/chemistry-shapes.mjs` no longer flags the benzene unit, nor
+  4.2's "(in base)" equation.
+- The browser test of the 12–15 check pinned the appendices as the page
+  after it; it now expects chapter 16's landing.
+
+### Rulings
+
+- **Forms.** The two zero ΔS keys are `whole-number` with `answerDisplay`
+  "0 J/K"; the probability 1/32 is `decimal-or-fraction` keyed 0.03125 with
+  a self-check for the comparison; every "Predict the sign" part (seven)
+  and every "which has the higher entropy" part (three) is a choice then a
+  self-check; the benzene equation is keyed in lowest whole numbers with no
+  `accept`, and a sign choice follows it.
+- **Two parent rulings were refused by lints the parent had not run**
+  (an equation `accept` at another scale; a closing naming a fraction). The
+  author set both aside and said why; the checker, reading the rulings,
+  called both defects; the parent's own trial used `lintLeaks` alone and
+  saw nothing. The first ruling was amended, the second kept and its lint
+  narrowed. `run.md` now says `lintLeaks` alone is no trial.
+- **16.2 printed 17(b)** prints Fe₂O₂ and "three moles of gas": the page
+  prints Fe₂O₃ and "one and a half moles", one `solution` deviation
+  (erratum 3823); the consistency reader confirmed it (the "three" is what
+  16.4's 4Fe + 3O₂ equation would give). The gate has no `stem` kind: a
+  stem entry reads as stale because the choice's key is unchanged.
+- **Claim pass, 16.2**: "dissolution therefore involves an increase in
+  entropy" became "usually involves", in the body and the Summary, with a
+  Source note citing Appendix G (CaSO₄, −141.6 J/K, run by the parent
+  against the appendix page); "the most probable configuration is one of
+  the six microstates" became the distribution, with a Source note;
+  ΔS = q_rev/T "for any process" stands.
+- **16.1's decay graph**: the Tc-99m curve halves in a little under one
+  hour (measured by the parent: 69 px to the hour, about 45% on the 1-hour
+  tick) against the text's six hours, on a 7-hour axis under a caption that
+  says a week. Image kept, Source note, erratum 3824.
+- **The Carnot caption's "Nicholas"** prints "Nicolas", the section's own
+  spelling, with a Source note that cites the section's text.
+
+### The blind solve
+
+26 items: 24 agreed, one flag, **one disagreement that was the stem's**.
+16.2 printed 11 asks the entropy change when "the energy is initially
+associated with particles A and B"; the solver read the body's
+distribution (a), three microstates, and answered k ln(4/3) = 3.97 × 10⁻²⁴;
+the source counts one initial state, k ln 4 = 1.91 × 10⁻²³. The prep agent
+had raised the two readings and the parent had ruled "the key stands, no
+note". The stem now carries "(one unit of energy on particle A and one on
+particle B)", disclosed in the footer; a fresh solver, given the one item,
+answered the key. The flag: the benzene equation's per-mole writing, which
+the page's own Example 2(c) prints, is answered with the grader's
+whole-number form reply.
+
+### Errata
+
+3823–3831: 17(b); the decay graph; dissolution; the most probable
+configuration; "Nicholas"; the source alts of m68816 and of m68817 (the
+Carnot alt names one portrait of two, and "Clasius"; the entropy graph's
+alt describes another graph); wording slips; the glossary's "spontaneous
+change". Four decisions entries. "Reviewed and not errata" gained a
+chapter 16 block of four.
+
+### Lessons, and where each went
+
+- **A lint**: none new from the pages; the fraction-form lint was narrowed.
+- **Rules**: the `choice-with-reason` row says when the choice takes a
+  closing question (only where the stem does not print the options);
+  `author.md` and `checker.md` say the footer prints nothing a key follows
+  from (16.2's footer printed the source's 7.5 beside a key of 15; 16.1's
+  listed an added choice's other options) and that an added item re-asks no
+  self-check of the page (16.1's first filler was answered by the Check
+  Your Learning's reveal); `checker.md`'s grader recipe types a power of
+  ten with braces; `run.md`, the trial above.
+- **History only**: a parent ruling of "no note" on a two-reading stem was
+  the one item the solve overturned — the prep agent's finding 15 was
+  right to raise it.
+- The earlier pages' words for the new sections: 11.1 (three places) and
+  11.4 (one) now link Sections 16.1 and 16.2, their footers corrected.
+- The `\dfrac` watch list: none this run.
+
+Words: `docs/subjects/chemistry.md` 34,497 → 34,533; `run.md` 7,152 →
+7,176; `author.md` 4,549 → 4,583; `checker.md` 3,691 → 3,775. Four lessons
+became rules, six findings became gates, one is history only.
+
+### Close-out
+
+`npm test` green (12,871 tests); `verify:replay`, `source:verify`, the
+build, `check:build` green; the browser suite 206 passed and one failed on
+the stale pin above, which passes after its fix; `verify:typed` on chapter
+16, 26 items and their variants, 0 not graded correct, and on 14.1, 57
+items. Baselines: `--min-replayed` 10,225 → 10,228; `--min-exercises`
+19,952 → 19,993; `--min-confirmed` 8,821 → 8,860; `--min-covered` 5,686 →
+5,711. Both pages measure 390 px at phone width (16.2 after Example 2(c)'s
+equation was split at its arrow). `check:external-links` was not run; the
+prep agent opened the one new address, the Link to Learning, and it
+answered.
+
+### For Derek
+
+1. **Two forms are used for quantities no shape row names**: a zero ΔS as
+   `whole-number` with a unit in its display, and a probability as
+   `decimal-or-fraction` (the bond-order form). **Recommendation:** approve
+   both as rows before 16.3–16.4 are written — "an exact zero from counts"
+   under `count`, and "a probability counted from microstates" beside
+   `bond-order`. To take the other side, each becomes a `selfcheck` with
+   the source answer as its model (the forms that passed before the gate
+   was taught are in the run's `engine-forms/16.2.md`; the item text is in
+   the commit).
+2. **The benzene equation is keyed in whole numbers, and the source's
+   per-mole writing — which the page's own example prints — gets a form
+   reply, not "correct".** The checker and the solver both raised it.
+   **Recommendation:** keep it: the lowest-terms rule is the book's, and
+   the reply tells the learner what to change. The other side is a fourth
+   kind of equation `accept` (the key at the source's scale) in the lint.
+3. **The gate now confirms a whole-number key against a fractional source
+   equation, formation equations included.** **Recommendation:** leave it;
+   the playbook's per-mole rule and its lint still hold a formation key.
+4. **The playbook has no rule for a typo in a source stem or caption**
+   (Fe₂O₂; "Nicholas"), and the consistency reader found two sentences of
+   "Source defects" that word the note after a corrected model answer
+   differently. **Recommendation:** settle both in the 16–17 block's
+   consolidation, from the two cases this run ruled.
+5. **A page-wide lint — an added item's key against every self-check
+   answer on its page — was asked for by the 16.1 checker.**
+   **Recommendation:** measure it on the book in the next run before
+   deciding; the rule is in both briefs meanwhile.
+
+### Next
+
+Sections 16.3 and 16.4, from `docs/briefs/chemistry/run.md`, which finish
+the chapter; prep is done (the run facts' table, pages, offsets, and
+inventory stand; re-run `chemistry-prep.py inventory 16` for the corrected
+headings). Chapter 17 then closes the 16–17 block.

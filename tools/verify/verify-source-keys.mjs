@@ -2457,6 +2457,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3765,
     reason: '17(c): the source prints [Mg²⁺] = 0.0244 M, three figures where the data (2.250 L, 8.156 g) give four; the fill-in keys 0.02444 (figures)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md',
+    exercise: 'fs-idm203140096(b)',
+    kind: 'solution',
+    erratum: 3823,
+    reason: 'the exercise prints 2Fe(s) + 3/2O₂(g) ⟶ Fe₂O₂(s), which does not balance in oxygen, and its answer says "a net loss of three moles of gas"; with iron(III) oxide, Fe₂O₃, the equation balances and loses the 3/2 mol of O₂ it consumes, so the page prints the equation with Fe₂O₃ and the model answer reads "a net loss of one and a half moles of gas" (the sign, negative, is the source\'s)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3753,6 +3760,21 @@ export function answerEquations(answer) {
         .replace(/([⇌⟶].*?)\s+[KQ]\s*_?\s*\{?\s*(?:sp|c|p|P|eq|a|b|w|f|d)?\s*\}?\s*=\s*\[.*$/, '$1').trim();
       const canon = printed ? chemCanon(printed, 'equation') : null;
       if (canon) { entries.push({ label: (after || before).toLowerCase(), canon, printed }); continue; }
+      // A sentence printed after the equation on a line of its own — "C 6 H
+      // 6 ( l ) + 7.5 O 2 ( g ) ⟶ 3H 2 O( g ) + 6CO 2 ( g ) There are 7.5
+      // moles of gas initially, …" (16.2's printed 19; the CNXML's
+      // <newline/> is flattened to a space) — is no part of it: the
+      // equation is read up to the first word of three letters or more (no
+      // element's symbol) that opens a run of words. Only in an answer of ONE
+      // equation: where a sentence introduces a second ("… + H 2 O ( l )
+      // Excess base is removed by the reaction: OH^{−} …", 14.3's
+      // fs-idm81726160), the sentence is that equation's label, and the
+      // pair stays unread as before.
+      const arrow = (text.match(/[⟶⇌→]|->|<=>/g) || []).length === 1 ? printed.search(/[⟶⇌→]|->|<=>/) : -1;
+      const opens = arrow === -1 ? -1 : printed.slice(arrow).search(/\s[A-Z][a-z]{2,}\s+[a-z]{2,}\b/);
+      const head = opens === -1 ? '' : printed.slice(0, arrow + opens).trim();
+      const cut = head ? chemCanon(head, 'equation') : null;
+      if (cut) { entries.push({ label: (after || before).toLowerCase(), canon: cut, printed: head }); continue; }
       // Two equations to one part separated by a comma (14.1's 13(a): "NH₃ +
       // H₃O⁺ ⟶ …, NH₃ + OCH₃⁻ ⟶ …"): each comma piece read, where every
       // one is an equation (a state's comma, "(s, graphite)", splits none).
@@ -3772,6 +3794,62 @@ export function answerEquations(answer) {
   }
   push(text.slice(at), '');
   return entries;
+}
+
+/** An equation's canonical reading ("15O2 + 2C6H6 -> 12CO2 + 6H2O") as its two sides, each species → coefficient; null if unread. */
+function equationSides(canon) {
+  const sides = String(canon ?? '').split(/\s+(?:->|<=>)\s+/);
+  if (sides.length !== 2) return null;
+  return sides.map((side) => new Map(side.split(/\s+\+\s+/).map((term) => {
+    const match = /^(\d+(?:\.\d+)?)(.+)$/.exec(term.trim());
+    return match ? [match[2], Number(match[1])] : [term.trim(), 1];
+  })));
+}
+
+/**
+ * Whether one equation's canonical reading is another's with every
+ * coefficient multiplied by one factor other than 1 (`2C6H6 + 15O2 ->
+ * 12CO2 + 6H2O` of `1C6H6 + 7.5O2 -> 3H2O + 6CO2`): the same species on the
+ * same sides, under the same arrow.
+ */
+export function scaledEquation(a, b) {
+  if (!a || !b || a === b || /<=>/.test(a) !== /<=>/.test(b)) return false;
+  const [x, y] = [equationSides(a), equationSides(b)];
+  if (!x || !y) return false;
+  let factor = null;
+  for (const at of [0, 1]) {
+    if (x[at].size !== y[at].size) return false;
+    for (const [species, coef] of x[at]) {
+      if (!y[at].has(species)) return false;
+      const ratio = coef / y[at].get(species);
+      if (factor === null) factor = ratio;
+      else if (Math.abs(ratio - factor) > 1e-9) return false;
+    }
+  }
+  return factor !== null && Math.abs(factor - 1) > 1e-9;
+}
+
+/**
+ * Whether `key` (a canonical reading) is the equation `source` with every
+ * coefficient multiplied by the one factor that makes them the smallest
+ * whole numbers, where `source` prints a coefficient that is not whole.
+ */
+export function lowestWholeOf(key, source) {
+  const [k, s] = [equationSides(key), equationSides(source)];
+  if (!k || !s || !scaledEquation(key, source)) return false;
+  const sourceCoefficients = s.flatMap((side) => [...side.values()]);
+  const coefficients = k.flatMap((side) => [...side.values()]);
+  const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+  return sourceCoefficients.some((coef) => !Number.isInteger(coef))
+    && coefficients.every(Number.isInteger) && coefficients.reduce(gcd) === 1;
+}
+
+/** Each side's species with its printed state, coefficients dropped: "2C₆H₆(l) + 15O₂(g) ⟶ …" and "C₆H₆(l) + 15⁄2O₂(g) ⟶ …" agree. */
+export function sameSpeciesStates(a, b) {
+  const read = (text) => String(text).normalize('NFKC').replace(/\s+/g, '').replace(/\*/g, '').split(/⟶|⇌|→|->|<=>/)
+    .map((side) => side.split(/\+(?![^()]*\))(?=[^+]|$)/).filter(Boolean).map((term) => term.replace(/^[\d.]+(?:[⁄/]\d+)?/, '')).sort().join(' + '));
+  const [x, y] = [read(a), read(b)];
+  return x.length === 2 && x.length === y.length && x.every((side, at) => side === y[at]);
 }
 
 /**
@@ -4067,6 +4145,20 @@ function heldNumber(answer, question, key) {
       return unitText.startsWith(wanted) && !/^[0-9]/.test(unitText.slice(wanted.length));
     });
     if (numerals.length >= 2 && under.length) {
+      // A chain that closes the answer on its result — "Δ S = k ln ( W f
+      // )/( W i ) = 1.38 × 10^{−23} J/K × ln ( 4 )/( 4 ) = 0" (16.2's
+      // printed 7), "… = 1.91 × 10^{−23} J/K" (its printed 11): the key is
+      // the value after the last "=", printed in the asked unit or bare (the
+      // chain's own unit, which it prints before) — never a constant the
+      // chain multiplies by, though that is printed in the unit too.
+      const last = /=([^=]*)$/.exec(String(answer).trim().replace(/\s*\.\s*$/, ''));
+      const result = last ? printedNumerals(last[1]) : [];
+      if (result.length === 1) {
+        const rest = last[1].slice(last[1].indexOf(result[0].printed) + result[0].printed.length);
+        if (!/[^\s]/.test(last[1].slice(0, last[1].indexOf(result[0].printed))) && (!rest.trim() || unitOf(rest) === wanted)) {
+          return sameNumeral(result[0], key) ? null : { what: `the result in ${quotient[1]} the chain closes on`, numerals: result };
+        }
+      }
       return under.some((numeral) => sameNumeral(numeral, key)) ? null : { what: `the value in ${quotient[1]}`, numerals: under };
     }
   }
@@ -5385,6 +5477,22 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
           if (read) pieces.push(read);
         }
       }
+      // An equation the source prints with a fractional or decimal
+      // coefficient that is no formation equation, keyed in lowest whole
+      // numbers (16.2's printed 19: the source's "C 6 H 6 ( l ) + 7.5 O 2 ( g
+      // ) ⟶ 3H 2 O( g ) + 6CO 2 ( g )", a combustion, keyed "2C₆H₆(l) +
+      // 15O₂(g) ⟶ 6H₂O(g) + 12CO₂(g)" — playbook "Formulas and equations":
+      // an equation key balances in lowest terms): the same reaction, held
+      // as the source's own equation is (states, the one the closing asks).
+      // Only that one scale: a key at any other multiple, or of a source
+      // equation already in whole numbers, is refused as before.
+      if (item.form === 'equation' && key && !pieces.includes(key) && !linkedItem.scaledFrom) {
+        const source = equations.find((entry) => lowestWholeOf(key, entry.canon) && sameSpeciesStates(item.answer, entry.printed));
+        if (source) {
+          const verdict = judgeKeyedUnit({ ...linkedItem, answer: source.printed, accept: '', scaledFrom: item.answer }, units, { aliases, elements, abbreviations });
+          return verdict?.detail ? { ...verdict, detail: `textin keys ${JSON.stringify(item.answer)}, the source's ${JSON.stringify(source.printed)} in lowest whole numbers: ${verdict.detail}` } : verdict;
+        }
+      }
       if (!key || !pieces.includes(key)) return differs;
       // The canonical reading drops state symbols, and the grader compares
       // every one a learner types: a key whose state is not the one the
@@ -5939,6 +6047,23 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         : optionsNamedIn(` ${foldedPlain(opening)} `, item.options);
       if (opening !== unit.answer.trim() && hit.length === 1) named = hit;
     }
+    // …or a formula the answer OPENS with, the reason running on in the same
+    // sentence — "C _3 H _7 OH( l ) as it is a larger molecule …", "C _2 H
+    // _5 OH( g ) as it is in the gaseous state." (16.2's printed 15(a),
+    // (b)): options that differ only by a subscript or a state symbol fold
+    // to one word run, so the choice is the one option whose characters —
+    // subscripts and state included — are a whole leading run of the
+    // answer's words.
+    if (named.length > 1 && said === unit.answer && item.options.every((option) => chemCanon(option.replace(/\*/g, ''), 'formula'))) {
+      const chars = (text) => formulaChars(String(text).replace(/\*/g, ''));
+      const words = unit.answer.trim().split(/\s+/);
+      // The run must close on the word that opens the reason ("as",
+      // "since", "because"): "CO and N₂ are both diatomic …" (10.1's
+      // Example 3) opens with a formula too, and is no choice.
+      const leading = new Set(words.map((_, at) => (/^(?:as|since|because)$/i.test(words[at + 1] ?? '') ? chars(words.slice(0, at + 1).join(' ')) : null)).filter(Boolean));
+      const hit = item.options.filter((option) => leading.has(chars(option)));
+      if (hit.length === 1) named = hit;
+    }
     // A choice among values the stem offers, answered by weighing each —
     // "Would you expect … to be 28 kJ/mol, 9.8 kJ/mol, or −8.4 kJ/mol?
     // Discuss the plausibility of each …" → "… A value of 28 kJ/mol would
@@ -6260,6 +6385,19 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
       const spelled = numberWords(said);
       if (spelled.includes(value)) return { status: 'confirmed', exercise };
+      // A fraction the source prints — "( 1 )/( 32 )" (16.2's printed 9, a
+      // probability counted from microstates) — under a `decimal-or-fraction`
+      // key written as the decimal that equals it EXACTLY (0.03125): the
+      // fraction is the key. One the stem prints too (the "1/8" it compares
+      // with) is a datum, never the answer.
+      if (/(?:^|\s)decimal-or-fraction(?:\s|$)/.test(String(item.form || '')) && key.mantissa !== 0n) {
+        const fractions = [...String(said).matchAll(/\(\s*(\d+)\s*\)\s*\/\s*\(\s*(\d+)\s*\)/g)]
+          .map((match) => [BigInt(match[1]), BigInt(match[2])])
+          .filter(([num, den]) => den > 0n && !new RegExp(`(?<![\\d.])\\(?\\s*${num}\\s*\\)?\\s*/?\\s*\\(?\\s*${den}(?![\\d.])`).test(String(unit.stem ?? '')));
+        const scale = 10n ** BigInt(Math.max(0, -key.exponent));
+        const keyed = key.mantissa * (key.exponent > 0 ? 10n ** BigInt(key.exponent) : 1n);
+        if (!key.negative && fractions.some(([num, den]) => num * scale === keyed * den)) return { status: 'confirmed', exercise };
+      }
       if (!printed.length && !spelled.length) return { status: 'unkeyed', exercise };
       const differs = dataDiffers(printed);
       if (differs) return differs;

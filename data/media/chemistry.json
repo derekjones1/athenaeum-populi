@@ -16838,6 +16838,366 @@
       "caption": "",
       "scale": "scaled-down"
     },
+    "CNX_Chem_16_00_Geyser": {
+      "source": "media/CNX_Chem_16_00_Geyser.jpg",
+      "sourceSha256": "bcf754c6e7794273b2260b6a98bdf4d5d39408bfb5d68024a91d77321c09edf9",
+      "module": "m68815",
+      "kind": "photo",
+      "width": 1300,
+      "height": 600,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_Chem_16_00_Geyser-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 600,
+          "file": "CNX_Chem_16_00_Geyser-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph shows an aerial view of buildings, trees and a large area clear of vegetation, above which rises a plume of steam.",
+      "caption": "Geysers are a dramatic display of thermodynamic principles in nature. Water deep within the underground channels of the geyser is under high pressure and heated to high temperature by magma. When a pocket of water near the surface reaches boiling point and is expelled, the resulting drop in pressure causes larger volumes of water to flash boil, forcefully ejecting steam and water in an impressive eruption. (credit: modification of work by Yellowstone National Park)"
+    },
+    "CNX_Chem_16_01_carbon": {
+      "source": "media/CNX_Chem_16_01_carbon.jpg",
+      "sourceSha256": "2b172399421fcd6b64e843dfd3ef5ddf50cf13d036f51f7e33f1cd53c04f940a",
+      "module": "m68816",
+      "kind": "photo",
+      "width": 975,
+      "height": 656,
+      "variants": [
+        {
+          "width": 800,
+          "height": 538,
+          "file": "CNX_Chem_16_01_carbon-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 656,
+          "file": "CNX_Chem_16_01_carbon-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two pairs of images are shown. The left pair, labeled, “C, ( diamond ),” has a picture of a diamond held by a pair of plyers and a diagram of the molecular arrangement. The second pair, labeled, “C ( graphite ),” has a picture of a large, black, slightly shiny rock and a diagram of four sheets composed of many atoms arranged in large squares in a stacked arrangement with space between each.",
+      "caption": "The conversion of carbon from the diamond allotrope to the graphite allotrope is spontaneous at ambient pressure, but its rate is immeasurably slow at low to moderate temperatures. This process is known as graphitization , and its rate can be increased to easily measurable values at temperatures in the 1000–2000 K range. (credit \"diamond\" photo: modification of work by \"Fancy Diamonds\"/Flickr; credit \"graphite\" photo: modification of work by images-of-elements.com/carbon.php)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_01_decayrates": {
+      "source": "media/CNX_Chem_16_01_decayrates.jpg",
+      "sourceSha256": "400d2828cf6ac02b2d845d8ef33c6af16494597f1d8ee7854e113ccc1a441692",
+      "module": "m68816",
+      "kind": "photo",
+      "width": 650,
+      "height": 571,
+      "variants": [
+        {
+          "width": 650,
+          "height": 571,
+          "file": "CNX_Chem_16_01_decayrates-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph of two lines is shown where the y-axis is labeled, “amount of isotope remaining ( percent sign ),” and has values zero through one hundred, in increments of ten, written along the axis. The x-axis is labeled, “time ( hours )” and has values zero through seven, in increments of one, written along the axis. The first graph, drawn with a blue line, begins at the top left value of one hundred on the y-axis and zero on the x-axis and falls steeply over the first three minutes, then the graphed line becomes almost horizontal until it reaches seven minutes on the x-axis. The second graph, drawn in red, begins at the same point as the first, but remains perfectly horizontal with no change along the y-axis. A legend labels the red line as, 'U dash 238,' and the blue line as, 'T c dash 99 m'.",
+      "caption": "Both U-238 and Tc-99m undergo spontaneous radioactive decay, but at drastically different rates. Over the course of one week, essentially all of a Tc-99m sample and none of a U-238 sample will have decayed.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_02_EntGraph": {
+      "source": "media/CNX_Chem_16_02_EntGraph.jpg",
+      "sourceSha256": "92c8dab4b0314ae4dceaa0395d27d9379775bec783cbd724ce8a5c562589415f",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 1300,
+      "height": 515,
+      "variants": [
+        {
+          "width": 800,
+          "height": 317,
+          "file": "CNX_Chem_16_02_EntGraph-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 515,
+          "file": "CNX_Chem_16_02_EntGraph-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two graphs are shown. The y-axis of the left graph is labeled, “Fraction of molecules,” while the x-axis is labeled, “Velocity, v ( m / s ),” and has values of 0 through 1,500 along the axis with increments of 500. Four lines are plotted on this graph. The first, labeled, “100 K,” peaks around 200 m / s while the second, labeled, “200 K,” peaks near 300 m / s and is slightly lower on the y-axis than the first. The third line, labeled, “500 K,” peaks around 550 m / s and is lower than the first two on the y-axis. The fourth line, labeled, “1000 K,” peaks around 750 m / s and is the lowest of the four on the y-axis. Each line get increasingly broad. The second graph has a y-axis labeled, “Entropy, S,” with an upward-facing arrow and an x-axis labeled, “Temperature ( K ),” and a right-facing arrow. The graph has three equally spaced columns in the background, labeled, “Solid,” “Liquid,” and, “Gas,” from left to right. A line extends slightly upward through the first column in a slight upward direction, then goes straight up in the transition between the first two columns. In then progresses in a slight upward direction through the second column, then goes up dramatically between the second and third columns, then continues in a slight upward direction once more. The first vertical region of this line is labeled, “Melting,” and the second is labeled, “Boiling.”",
+      "caption": "Entropy increases as the temperature of a substance is raised, which corresponds to the greater spread of kinetic energies. When a substance undergoes a phase transition, its entropy changes significantly."
+    },
+    "CNX_Chem_16_02_Gas": {
+      "source": "media/CNX_Chem_16_02_Gas.jpg",
+      "sourceSha256": "f70dbccd5b01cda463192d5f16857360c99ffb838eb6205dee86212cf9ef339d",
+      "module": "m68816",
+      "kind": "photo",
+      "width": 1300,
+      "height": 259,
+      "variants": [
+        {
+          "width": 800,
+          "height": 159,
+          "file": "CNX_Chem_16_02_Gas-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 259,
+          "file": "CNX_Chem_16_02_Gas-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows two two-sided flasks connected by a right-facing arrow labeled “Spontaneous” and a left-facing arrow labeled “Nonspontaneous.” Each pair of flasks are connected to one another by a tube with a stopcock. In the left pair of flasks, the left flask contains thirty particles evenly dispersed while the right flask contains nothing and the stopcock is closed. The right pair of flasks has an open stopcock and equal numbers of particles in both flasks.",
+      "caption": "An isolated system consists of an ideal gas in one flask that is connected by a closed valve to a second flask containing a vacuum. Once the valve is opened, the gas spontaneously becomes evenly distributed between the flasks."
+    },
+    "CNX_Chem_16_02_Microstates": {
+      "source": "media/CNX_Chem_16_02_Microstates.jpg",
+      "sourceSha256": "92d73b2f7ce507f5e0b348514da490f842f34356c12829ad5c12837061bfe281",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 1300,
+      "height": 580,
+      "variants": [
+        {
+          "width": 800,
+          "height": 357,
+          "file": "CNX_Chem_16_02_Microstates-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 580,
+          "file": "CNX_Chem_16_02_Microstates-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Five rows of diagrams that look like dominoes are shown and labeled a, b, c, d, and e. Row a has one “domino” that has four dots on the left side, red, green, blue and yellow in a clockwise pattern from the top left, and no dots on the right. Row b has four “dominos,” each with three dots on the left and one dot on the right. The first shows a “domino” with green, yellow and blue on the left and red on the right. The second “domino” has yellow, blue and red on the left and green on the right. The third “domino” has red, green and yellow on the left and blue on the right while the fourth has red, green and blue on the left and yellow on the right. Row c has six “dominos”, each with two dots on either side. The first has a red and green on the left and a blue and yellow on the right. The second has a red and blue on the left and a green and yellow on the right while the third has a yellow and red on the left and a green and blue on the right. The fourth has a green and blue on the left and a red and yellow on the right. The fifth has a green and yellow on the left and a red and blue on the right. The sixth has a blue and yellow on the left and a green and red on the right. Row d has four “dominos,” each with one dot on the left and three on the right. The first “domino” has red on the left and a blue, green and yellow on the right. The second has a green on the left and a red, yellow and blue on the right. The third has a blue on the left and a red, green and yellow on the right. The fourth has a yellow on the left and a red, green and blue on the right. Row e has 1 “domino” with no dots on the left and four dots on the right that are red, green, blue and yellow.",
+      "caption": "The sixteen microstates associated with placing four particles in two boxes are shown. The microstates are collected into five distributions—(a), (b), (c), (d), and (e)—based on the numbers of particles in each box."
+    },
+    "CNX_Chem_16_02_Process": {
+      "source": "media/CNX_Chem_16_02_Process.jpg",
+      "sourceSha256": "a6ed68b23aa53406941411a1fff7db378c0cddab774586c2ef09242216743a10",
+      "module": "m68816",
+      "kind": "photo",
+      "width": 975,
+      "height": 343,
+      "variants": [
+        {
+          "width": 800,
+          "height": 281,
+          "file": "CNX_Chem_16_02_Process-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 343,
+          "file": "CNX_Chem_16_02_Process-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure has three photos labeled, “a,” “b,” and “c.” Photo a shows a glass with a solid in water. There is steam or smoke coming from the top of the glass. Photo b shows the bottom half of a glass with water sticking to its outside surface. Photo c shows three images of the same container. The first shows a clear liquid in the container. The second shows a red liquid mixing with the clear liquid in the container. The third shows a red liquid.",
+      "caption": "(credit a: modification of work by Jenny Downing; credit b: modification of work by “Fuzzy Gerdes”/Flickr; credit c: modification of work by Paul A. Flowers)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_02_Temperature": {
+      "source": "media/CNX_Chem_16_02_Temperature.jpg",
+      "sourceSha256": "7a889745bd72ec1a448f971c3a74268bb59ec96b50e1e9ded6a3c81f2335f8ba",
+      "module": "m68816",
+      "kind": "photo",
+      "width": 975,
+      "height": 188,
+      "variants": [
+        {
+          "width": 800,
+          "height": 154,
+          "file": "CNX_Chem_16_02_Temperature-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 188,
+          "file": "CNX_Chem_16_02_Temperature-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two diagrams are shown. The left diagram is comprised of two separated squares; the left is red and labeled “X” and the right is blue and labeled “Y.” Below this diagram is the label “T subscript X, a greater than sign, T subscript Y.” The right diagram shows the boxes next to one another, shaded red on the left, blue on the right, and blended red and blue together in the middle. The left box is red and labeled “X,” the right is blue and labeled “Y” and a right-facing arrow labeled “Heat” is written above them. Below this diagram is the label “X and Y in contact.",
+      "caption": "When two objects at different temperatures come in contact, heat spontaneously flows from the hotter to the colder object.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_03_Carnot": {
+      "source": "media/CNX_Chem_16_03_Carnot.jpg",
+      "sourceSha256": "61adf963f43ccc51e7fc8f6aad1943f8b955ddc65739304bd09b36bb3c284885",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 975,
+      "height": 626,
+      "variants": [
+        {
+          "width": 800,
+          "height": 513,
+          "file": "CNX_Chem_16_03_Carnot-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 626,
+          "file": "CNX_Chem_16_03_Carnot-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A portrait of Rudolf Clasius is shown.",
+      "caption": "(a) Nicholas Léonard Sadi Carnot’s research into steam-powered machinery and (b) Rudolf Clausius’s later study of those findings led to groundbreaking discoveries about spontaneous heat flow processes.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_03_Energy": {
+      "source": "media/CNX_Chem_16_03_Energy.jpg",
+      "sourceSha256": "ab586c83af21427853765045a3df8ed075fafa26dc007bb216d1979e94d5af8e",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 975,
+      "height": 376,
+      "variants": [
+        {
+          "width": 800,
+          "height": 308,
+          "file": "CNX_Chem_16_03_Energy-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 376,
+          "file": "CNX_Chem_16_03_Energy-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three rows labeled a, b, and c are shown and each contains rectangles with two sides where the left side is labeled, “A,” and “B,” and the right is labeled, “C,” and “D.” Row a has three rectangles where the first has a dot above and below the letter A, the second has a dot above the A and B, and the third which has a dot above and below the letter B. Row b has four rectangles; the first has a dot above A and C, the second has a dot above A and D, the third has a dot above B and C and the fourth has a dot above B and D. Row c has three rectangles; the first has a dot above and below the letter C, the second has a dot above C and D and the third has a dot above and below the letter D.",
+      "caption": "This shows a microstate model describing the flow of heat from a hot object to a cold object. (a) Before the heat flow occurs, the object comprised of particles A and B contains both units of energy and as represented by a distribution of three microstates. (b) If the heat flow results in an even dispersal of energy (one energy unit transferred), a distribution of four microstates results. (c) If both energy units are transferred, the resulting distribution has three microstates.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_03_Entropies": {
+      "source": "media/CNX_Chem_16_03_Entropies.jpg",
+      "sourceSha256": "9f7438c1cf19c08a394addc8ec3c3a98aae5bbce8db3888ef8d23b27f9c6a8f5",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 1300,
+      "height": 594,
+      "variants": [
+        {
+          "width": 800,
+          "height": 365,
+          "file": "CNX_Chem_16_03_Entropies-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 594,
+          "file": "CNX_Chem_16_03_Entropies-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three stoppered flasks are shown with right and left-facing arrows in between each; the first is labeled above as, “delta S greater than 0,” and below as, “delta S less than 0,” while the second is labeled above as, “delta S greater than 0,” and below as, “delta S less than 0.” A long, right-facing arrow is drawn above all the flasks and labeled, “Increasing entropy.” The left flask contains twenty-seven particles arranged in a cube in the bottom of the flask and is labeled, “Crystalline solid,” below. The middle flask contains twenty-seven particles dispersed randomly in the bottom of the flask and is labeled, “Liquid,” below. The right flask contains twenty-seven particles dispersed inside of the flask and moving rapidly and is labeled, “Gas,” below.",
+      "caption": "The entropy of a substance increases (Δ S > 0) as it transforms from a relatively ordered solid, to a less-ordered liquid, and then to a still less-ordered gas. The entropy decreases (Δ S < 0) as the substance transforms from a gas to a liquid and then to a solid."
+    },
+    "CNX_Chem_16_03_Matter_img": {
+      "source": "media/CNX_Chem_16_03_Matter_img.jpg",
+      "sourceSha256": "228924f8b1a392d45a325fd5f8d0fb4bb7cc6c6a0120d5a6dc85bc195575fc97",
+      "module": "m68817",
+      "kind": "photo",
+      "width": 1150,
+      "height": 101,
+      "variants": [
+        {
+          "width": 800,
+          "height": 70,
+          "file": "CNX_Chem_16_03_Matter_img-800.webp"
+        },
+        {
+          "width": 1150,
+          "height": 101,
+          "file": "CNX_Chem_16_03_Matter_img-1150.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows one rectangle with two sides that has four dots, red, green, yellow and blue written on the left side. A right-facing arrow leads to six more two-sided rectangles, each with two dots on the left and right sides. The first rectangle has a red and green dot on the left and a blue and yellow on the right, while the second shows a red and blue on the left and a green and yellow on the right. The third rectangle has a red and yellow dot on the left and a blue and green on the right, while the fourth shows a green and blue on the left and a red and yellow on the right. The fifth rectangle has a yellow and green dot on the left and a blue and red on the right, while the sixth shows a yellow and blue on the left and a green and red on the right.",
+      "caption": ""
+    },
+    "CNX_Chem_16_04_Gibbs-1aa8": {
+      "source": "media/CNX_Chem_16_04_Gibbs-1aa8.jpg",
+      "sourceSha256": "b567ac16684ff14fde9542ad54b1955bd714b757befd2223bf092198f451b855",
+      "module": "m68819",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1302,
+      "variants": [
+        {
+          "width": 800,
+          "height": 801,
+          "file": "CNX_Chem_16_04_Gibbs-1aa8-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1302,
+          "file": "CNX_Chem_16_04_Gibbs-1aa8-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three graphs, labeled, “a,” “b,” and “c” are shown where the y-axis is labeled, “Gibbs free energy ( G ),” and, “G superscript degree sign ( reactants ),” while the x-axis is labeled, “Reaction progress,” and “Reactants,” on the left and, “Products,” on the right. In graph a, a line begins at the upper left side and goes steadily down to a point about halfway up the y-axis and two thirds of the way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is slightly higher than halfway up the y-axis. The distance between the beginning and ending points of the graph is labeled as, “delta G less than 0,” while the lowest point on the graph is labeled, “Q equals K greater than 1.” In graph b, a line begins at the middle left side and goes steadily down to a point about two fifths up the y-axis and one third of the way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is near the top of the y-axis. The distance between the beginning and ending points of the graph is labeled as, “delta G greater than 0,” while the lowest point on the graph is labeled, “Q equals K less than 1.” In graph c, a line begins at the upper left side and goes steadily down to a point near the bottom of the y-axis and half way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is equal to the starting point on the y-axis which is labeled, “G superscript degree sign ( reactants ).” The lowest point on the graph is labeled, “Q equals K equals 1.” At the top of the graph is the label, “Delta G superscript degree sign equals 0.”",
+      "caption": "These plots show the free energy versus reaction progress for systems whose standard free energy changes are (a) negative, (b) positive, and (c) zero. Nonequilibrium systems will proceed spontaneously in whatever direction is necessary to minimize free energy and establish equilibrium."
+    },
+    "CNX_Chem_16_04_Scenarios": {
+      "source": "media/CNX_Chem_16_04_Scenarios.jpg",
+      "sourceSha256": "90f72dcc0967dec898ffc006a9a63a7e148a05cb2bf004bf16e555a896210def",
+      "module": "m68819",
+      "kind": "photo",
+      "width": 1300,
+      "height": 474,
+      "variants": [
+        {
+          "width": 800,
+          "height": 291,
+          "file": "CNX_Chem_16_04_Scenarios-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 474,
+          "file": "CNX_Chem_16_04_Scenarios-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A table with three columns and four rows is shown. The first column has the phrase, “Delta S greater than zero ( increase in entropy ),” in the third row and the phrase, “Delta S less than zero ( decrease in entropy),” in the fourth row. The second and third columns have the phrase, “Summary of the Four Scenarios for Enthalpy and Entropy Changes,” written above them. The second column has, “delta H greater than zero ( endothermic ),” in the second row, “delta G less than zero at high temperature, delta G greater than zero at low temperature, Process is spontaneous at high temperature,” in the third row, and “delta G greater than zero at any temperature, Process is nonspontaneous at any temperature,” in the fourth row. The third column has, “delta H less than zero ( exothermic ),” in the second row, “delta G less than zero at any temperature, Process is spontaneous at any temperature,” in the third row, and “delta G less than zero at low temperature, delta G greater than zero at high temperature, Process is spontaneous at low temperature.”",
+      "caption": "There are four possibilities regarding the signs of enthalpy and entropy changes."
+    },
+    "CNX_Chem_16_04_TempSpont-d7b9": {
+      "source": "media/CNX_Chem_16_04_TempSpont-d7b9.jpg",
+      "sourceSha256": "52f9be6804a33532246596c259ec0344e9aa75d4dd277de5b5cf2cb17c334b13",
+      "module": "m68819",
+      "kind": "photo",
+      "width": 650,
+      "height": 850,
+      "variants": [
+        {
+          "width": 650,
+          "height": 850,
+          "file": "CNX_Chem_16_04_TempSpont-d7b9-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown where the y-axis is labeled, “Free energy,” and the x-axis is labeled, “Increasing temperature ( K ).” The value of zero is written midway up the y-axis with the label, “delta G greater than 0,” written above this line and, “delta G less than 0,” written below it. The bottom half of the graph is labeled on the right as, “Spontaneous,” and the top half is labeled on the right as, “Nonspontaneous.” A green line labeled, “delta H less than 0, delta S greater than 0,” extends from a quarter of the way up the y-axis to the bottom right of the graph. A yellow line labeled, “delta H less than 0, delta S less than 0,” extends from a quarter of the way up the y-axis to the middle right of the graph. A second yellow line labeled, “delta H greater than 0, delta S greater than 0,” extends from three quarters of the way up the y-axis to the middle right of the graph. A red line labeled, “delta H greater than 0, delta S less than 0,” extends from three quarters of the way up the y-axis to the top right of the graph.",
+      "caption": "These plots show the variation in Δ G with temperature for the four possible combinations of arithmetic sign for Δ H and Δ S .",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_16_04_aceticdimr_img": {
+      "source": "media/CNX_Chem_16_04_aceticdimr_img.jpg",
+      "sourceSha256": "47ccdab0316eebd75216b1ba8e77a68ecd150491d73697a86f38fce783248ac6",
+      "module": "m68819",
+      "kind": "photo",
+      "width": 650,
+      "height": 131,
+      "variants": [
+        {
+          "width": 650,
+          "height": 131,
+          "file": "CNX_Chem_16_04_aceticdimr_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a six-sided ring structure composed of a methyl group single bonded to a carbon, which is double bonded to an oxygen atom in an upward position and single bonded to an oxygen atom in a downward position. The lower oxygen is single bonded to a hydrogen, which is connected by a dotted line to an oxygen that is double bonded to a carbon in an upward position. This carbon is single bonded to a methyl group to its right and to an oxygen in the upward position that is single bonded to a hydrogen that is connected by a dotted line to the double bonded oxygen on the left.",
+      "caption": ""
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",

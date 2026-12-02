@@ -64,3 +64,25 @@ test('keys reads a Check Your Learning whose title ends with a period (14.3\'s E
     rmSync(bundle, { recursive: true, force: true });
   }
 });
+
+// December 2, 2026: 16.2's "Predicting the Sign of Δ<emphasis>S</emphasis>"
+// (and 16.4's "What’s “Free” about ΔG?") hold markup, and the inventory's
+// headings list, reading a title as [^<]*, dropped them whole.
+test('inventory and keys list a section title that holds markup (16.2\'s "Predicting the Sign of ΔS")', () => {
+  const bundle = mkdtempSync(path.join(tmpdir(), 'chemistry-prep-'));
+  try {
+    mkdirSync(path.join(bundle, 'modules', 'm00001'), { recursive: true });
+    mkdirSync(path.join(bundle, 'collections'), { recursive: true });
+    writeFileSync(path.join(bundle, 'collections', 'chemistry-2e.collection.xml'),
+      '<col:collection><col:content><col:subcollection><md:title>Thermodynamics</md:title><col:module document="m00001"/></col:subcollection></col:content></col:collection>', 'utf8');
+    writeFileSync(path.join(bundle, 'modules', 'm00001', 'index.cnxml'), MODULE.replace('<section class="exercises">',
+      '<section id="s1"><title>Entropy and Microstates</title></section>\n<section id="s2">\n<title>Predicting the Sign of Δ<emphasis effect="italics">S</emphasis></title></section>\n<section class="exercises">'), 'utf8');
+    const env = { ...process.env, CHEM_BUNDLE: bundle };
+    const inventory = execFileSync('python3', [SCRIPT, 'inventory', '1'], { encoding: 'utf8', env });
+    assert.match(inventory, /headings: \['Entropy and Microstates', 'Predicting the Sign of ΔS', 'Exercises'\]/);
+    const keys = execFileSync('python3', [SCRIPT, 'keys', 'm00001'], { encoding: 'utf8', env });
+    assert.match(keys, / - Predicting the Sign of ΔS \| id="s2"/);
+  } finally {
+    rmSync(bundle, { recursive: true, force: true });
+  }
+});

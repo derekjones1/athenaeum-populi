@@ -82,6 +82,8 @@ chemistry, and nuclear chemistry.
   polyprotic acids, buffers, and acid-base titrations.
 - **Equilibria of Other Reaction Classes** — precipitation and dissolution,
   Lewis acids and bases, and coupled equilibria.
+- **Thermodynamics** — spontaneity and entropy; The Second and Third Laws
+  of Thermodynamics and Free Energy are being written.
 
 ## Appendices
 
@@ -95,8 +97,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Thermodynamics** — spontaneity, entropy, the second and third laws of
-  thermodynamics, and free energy.
 - **Electrochemistry** — redox chemistry, galvanic cells, electrode and
   cell potentials, potential, free energy, and equilibrium, batteries and
   fuel cells, corrosion, and electrolysis.

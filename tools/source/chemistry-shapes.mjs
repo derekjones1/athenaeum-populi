@@ -306,6 +306,15 @@ export function shapeOf(answer, stem = '') {
       const quantity = /\]\s*(?:\^\{\d+\})?\s+[−–-]?\d/.test(text);
       return { shape: 'equation+', rows: ['equation', 'mass-action', 'several-at-once', ...(quantity ? ['number'] : [])], component: `textin answerForm="equation" for the equation, then textin answerForm="mass-action" for the expression${quantity ? ', then a fillin for the quantity' : ''}, each closing with the one it asks` };
     }
+    // One equation and the sentences printed after it on a line of their own
+    // ("C 6 H 6 ( l ) + 7.5 O 2 ( g ) ⟶ … There are 7.5 moles of gas
+    // initially, …", 16.2's printed 19): the equation reads, the sentences
+    // are what the stem asks besides it — read by `answerEquations`, as the
+    // keys gate reads it.
+    if (equations.length === 1 && arrows === 1 && text.trim().startsWith(equations[0].printed)) {
+      const problem = chemKeyProblem(equations[0].printed, 'equation', '', { written: false });
+      return { shape: 'equation+', rows: ['equation', 'several-at-once'], component: 'textin answerForm="equation" for the equation, then an item for what the sentences after it answer (a multiplechoice for a sign the stem names, else a selfcheck)', ...(problem ? { flag: problem } : {}) };
+    }
     return { shape: 'equation+', rows: ['open-equation', 'equation'], component: 'selfcheck, or split by hand', flag: 'the equation does not read (a condition over the arrow, a nuclide, a structural formula, or a source typo)' };
   }
   // A reagent after the ions it separates ("Hg 2^{2+} and Cu^{2+} : Add SO

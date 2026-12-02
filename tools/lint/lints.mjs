@@ -2729,8 +2729,14 @@ export function lintHugo(src, filename = '', options = {}) {
     // would have re-created the same exemption one layer down.
     {
       const declared = parseAnswerForm(params.answerForm ?? '').tokens;
+      // A question that names BOTH shapes — "…as a fraction or a decimal."
+      // (Chemistry 16.2's probability), either order — is answered by the
+      // one token that grades both; "as a fraction" or "as a decimal" alone
+      // still demands its own.
+      const bothShapes = /\bas a (?:fraction,? or (?:as )?a decimal|decimal,? or (?:as )?a fraction)\b/i.test(q);
       for (const { ask, name, tokens } of NAMED_FORM_ASKS) {
-        if (ask.test(q) && !tokens.some((token) => declared.includes(token))) {
+        const answered = bothShapes && (tokens.includes('fraction') || tokens.includes('decimal')) && declared.includes('decimal-or-fraction');
+        if (ask.test(q) && !answered && !tokens.some((token) => declared.includes(token))) {
           err(index, `${where}: the question asks for ${name}, but value grading accepts a right value in any shape — add answerForm ${tokens.map((t) => JSON.stringify(t)).join(' or ')} so the wrong form reports 'form' instead of 'correct'`);
         }
       }

@@ -1604,9 +1604,19 @@ function tinyConstantsDisagree(studentExpr, answerExpr) {
   // An exact zero the engine numericizes as float noise (`\tan\pi`,
   // −3.8e-25) is a zero key. Read through simplify(): `is(0)` chops too, and
   // called `e^{-50}` zero.
-  if (answerExpr.simplify().isSame(ce.number(0))) return false;
-  const [student, answer] = [studentExpr, answerExpr].map(unchoppedValue);
   const real = (v) => Number.isFinite(v?.re) && Math.abs(v.im ?? 0) === 0;
+  // …and against a zero key every constant response the engine's absolute
+  // tolerance chops to 0 equalled it: `1.38\times10^{-23}` and
+  // `2.47\times10^{-23}` graded "That value is right" against 16.2's keyed
+  // 0 J/K, `10^{-10}` too, where `10^{-5}` was refused (Chemistry 16.2,
+  // December 2, 2026). A response that is itself an exact zero (`0`, `0.0`,
+  // `-0`, `\tan\pi`) still is one; any other real value is not.
+  if (answerExpr.simplify().isSame(ce.number(0))) {
+    if (studentExpr.simplify().isSame(ce.number(0))) return false;
+    const typed = unchoppedValue(studentExpr);
+    return real(typed) && typed.re !== 0;
+  }
+  const [student, answer] = [studentExpr, answerExpr].map(unchoppedValue);
   if (!real(answer) || !real(student) || answer.re === 0 || Math.abs(answer.re) >= 1) return false;
   return Math.abs(student.re - answer.re)
     > SAMPLE_TOLERANCE * Math.max(Math.abs(student.re), Math.abs(answer.re));

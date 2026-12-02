@@ -11749,6 +11749,51 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3816,
       "rationale": "The answer to the calcium hydrogen phosphate exercise heads its first column “amount of solid CaHPO₄” where the stem asks the amount that dissolves, and its third “[OH⁻]” where the stem asks [HPO₄²⁻]. The page asks three items per addition and keys the first for the stem’s quantity (the inverse of the source’s first column), so parts (a), (b), (d), and (e) each have a `DISCLOSED_DEVIATIONS` key entry, with one visible Source note (“the answers graded for the four items above that ask about the amount that dissolves are not the ones the source prints for this exercise; the source’s values answer a different quantity than the question’s words ask for.” and the misprint of the second concentration’s label) and a footer clause. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68817",
+      "sourceElementIds": [
+        "fs-idm203140096"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3823,
+      "rationale": "Printed exercise 17(b) writes 2Fe(s) + 3⁄2O₂(g) ⟶ Fe₂O₂(s), which does not balance in oxygen, and its answer says “a net loss of three moles of gas”. The page prints the equation with Fe₂O₃ and the model answer reads “one and a half moles of gas”; the choice keeps the source’s key, negative. One `DISCLOSED_DEVIATIONS` entry of kind `solution`, a Source note after the self-check, and a footer clause. Confirmed by the consistency reader. Found in the §16.2 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68817",
+      "sourceElementIds": [
+        "fs-idm96833856",
+        "fs-idm1916912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3825,
+      "rationale": "The body says “The process of dissolution therefore involves an increase in entropy” and the Summary “Entropy increases … when solutions form”; Appendix G gives ΔS° = −141.6 J/K for CaSO₄(s) ⟶ Ca²⁺(aq) + SO₄²⁻(aq). The page prints both with “usually”, with a Source note after the body paragraph that cites Appendix G, and a footer clause. No key changes. Found by the claim pass in the §16.2 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68817",
+      "sourceElementIds": [
+        "fs-idm104062656"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3826,
+      "rationale": "The four-particle paragraph calls the most probable configuration “one of the six microstates associated with distribution (c)”; every microstate is equally probable, and 3/8 is the probability of the distribution. The page prints the paragraph about the distribution, with a Source note and a footer clause. Found by the claim pass in the §16.2 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/02-entropy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68817",
+      "sourceElementIds": [
+        "CNX_Chem_16_03_Carnot"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3827,
+      "rationale": "The Carnot figure’s caption spells “Nicholas” where the module’s text spells “Nicolas”. The page’s caption prints “Nicolas”, with a Source note after the figure and a footer clause. Found in the §16.2 run, December 2, 2026."
     }
   ]
 }
