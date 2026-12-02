@@ -357,3 +357,79 @@ test('leaks read an equation field\'s accept member as an equation, either way r
   const leaks = findLeaks(page).map((leak) => [leak.key, leak.as, leak.part, leak.printedLine]);
   assert.deepEqual(leaks.filter(([key]) => key.includes('OH⁻(aq)')), [['NH₃(aq) + H₂O(l) ⟶ NH₄⁺(aq) + OH⁻(aq)', 'its reverse', 'stem', 5]], 'found as an equation, and never as its words');
 });
+
+{
+  // The gate probe of Knowledge Check block 5 (December 2, 2026): one item of
+  // each shape new to a check, with its right key and a wrong one — a sibling
+  // part's or experiment's answer, a number the Solution substitutes on the
+  // way, an equation cut short, a distractor keyed. Each refusal below was a
+  // confirmation, and each right key of a mass-action item a refusal.
+  const CHEM = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules');
+  const ids = { '12.1': 'm68786', '13.2': 'm68798', '13.4': 'm68801', '14.1': 'm68803', '14.2': 'm68804', '14.3': 'm68805', '14.4': 'm68806', '15.1': 'm68811' };
+  const skip = !Object.values(ids).every((id) => existsSync(path.join(CHEM, id, 'index.cnxml')));
+  const realModule = (section) => (ids[section] ? readFileSync(path.join(CHEM, ids[section], 'index.cnxml'), 'utf8') : null);
+  const one = (section, item) => checkSources(['## Chapter N: Title', '', `### ${section} Title`, '', item, ''].join('\n'), realModule);
+  const textin = (question, answer, form) => `{{< textin question="${question}" answer="${answer}" answerForm="${form}" >}}`;
+  const fillin = (question, answer, form) => `{{< fillin question="${question}" answer="${answer}"${form ? ` answerForm="${form}"` : ''} >}}`;
+  const choice = (question, answer, options) => `{{< multiplechoice question="${question}" answer="${answer}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
+  const term = (coefficient, species) => `${coefficient}\\frac{\\Delta[\\ce{${species}}]}{\\Delta t}`;
+  const chain = (c) => `$${term(c[0], 'NH3')} = ${term(c[1], 'O2')} = ${term(c[2], 'NO')} = ${term(c[3], 'H2O')}$`;
+  const CHAINS = [chain(['-4', '-5', '4', '6']), chain(['-\\frac{1}{4}', '-\\frac{1}{5}', '\\frac{1}{4}', '\\frac{1}{6}']),
+    chain(['\\frac{1}{4}', '\\frac{1}{5}', '\\frac{1}{4}', '\\frac{1}{6}']), chain(['-', '-', '', ''])];
+  const RATES = 'The first step in the production of nitric acid is the combustion of ammonia: $\\ce{4NH3(g) + 5O2(g) -> 4NO(g) + 6H2O(g)}$. Write the equations that relate the rates of consumption of the reactants and the rates of formation of the products. Which equations relate them?';
+  const QC = 'Write the concentration-based reaction quotient expression for the following reaction: 3O₂(g) ⇌ 2O₃(g). Write it as Qc.';
+  const KP = 'Write the equation relating Kc to KP for the following reaction: N₂(g) + 3H₂(g) ⇌ 2NH₃(g). Write KP in terms of Kc, R, and T.';
+  const EXPERIMENT = 'Given here are the starting concentrations of reactants and products for an experiment involving this reaction: $\\ce{CO(g) + H2O(g) <=> CO2(g) + H2(g)}$, $K_c$ = 0.64 ([CO]ᵢ = 0.020 *M*, [H₂O]ᵢ = 0.020 *M*, [CO₂]ᵢ = 0.0040 *M*, [H₂]ᵢ = 0.0040 *M*). Determine in which direction the reaction proceeds as it goes to equilibrium.';
+  const TRIIODIDE = 'Iodine molecules react reversibly with iodide ions to produce triiodide ions: $\\ce{I2(aq) + I-(aq) <=> I3-(aq)}$. If a solution with the concentrations of I₂ and I⁻ both equal to $1.000 \\times 10^{-3}$ *M* before reaction gives an equilibrium concentration of I₂ of $6.61 \\times 10^{-4}$ *M*, what is the equilibrium constant for the reaction? Enter the value of $K_c$.';
+  const SULFITE = 'Write an equation representing the reaction of HSO₃⁻ as a base with HI.';
+  const STOMACH = 'What is the pH of stomach acid, a solution of HCl with a hydronium ion concentration of $1.2 \\times 10^{-3}$ *M*? Enter the pH.';
+  const NITROUS = 'Calculate the percent ionization of a 0.125-*M* solution of nitrous acid (a weak acid), with a pH of 2.09. Enter the percent ionization as a number, without the percent sign.';
+  const KBR = 'Determine whether an aqueous solution of the following salt is acidic, basic, or neutral: KBr.';
+  const STRUVITE = 'Write the dissolution equation and the solubility product expression for the following slightly soluble ionic compound: Mg(NH₄)PO₄, magnesium ammonium phosphate, an essentially insoluble substance used in tests for magnesium.';
+  const SEA_WATER = 'The first step in the preparation of magnesium metal is the precipitation of Mg(OH)₂ from sea water by the addition of lime, Ca(OH)₂, a readily available inexpensive source of OH⁻ ion: $\\ce{Mg(OH)2(s) <=> Mg^2+(aq) + 2OH-(aq)}$, $K_\\text{sp}$ = $8.9 \\times 10^{-12}$. The concentration of Mg²⁺(*aq*) in sea water is 0.0537 *M*. Will Mg(OH)₂ precipitate when enough Ca(OH)₂ is added to give a [OH⁻] of 0.0010 *M*?';
+
+  test('sources read Knowledge Check block 5\'s shapes, each part and case of a worked Solution apart, and refuse its working (Chemistry 2e chapters 12–15)', { skip }, () => {
+    const ok = (section, item) => assert.deepEqual(one(section, item), { confirmed: 1, failures: [] }, item);
+    const refused = (section, item, pattern) => assert.match(one(section, item).failures[0]?.detail ?? '(confirmed)', pattern, item);
+    // A chain of rate expressions after the Solution's lead-in: the source's chain, never a confusion.
+    ok('12.1', choice(RATES, CHAINS[1], CHAINS));
+    for (const distractor of [0, 2, 3]) refused('12.1', choice(RATES, CHAINS[distractor], CHAINS), /wrong-option/);
+    // A mass-action expression in the source's spaced MathML, and a link of a chain.
+    ok('13.2', textin(QC, 'Qc = [O₃]²/[O₂]³', 'mass-action'));
+    refused('13.2', textin(QC, 'Qc = [O₂]³/[O₃]²', 'mass-action'), /does not print as one mass-action/);
+    ok('13.2', textin(KP, 'KP = Kc(RT)⁻²', 'mass-action'));
+    refused('13.2', textin(KP, 'KP = Kc', 'mass-action'), /does not print as one mass-action/);
+    refused('13.2', textin(KP, 'KP = Kc(RT)⁻¹', 'mass-action'), /does not print as one mass-action/);
+    // One experiment of three: its own quotient and direction, not the next one's.
+    ok('13.2', fillin(`${EXPERIMENT} Enter the reaction quotient, $Q_c$.`, '0.040', 'sig-figs:2 last-digit:0'));
+    refused('13.2', fillin(`${EXPERIMENT} Enter the reaction quotient, $Q_c$.`, '1.4\\times10^{2}', 'sig-figs:2 last-digit:0'), /does not print/);
+    ok('13.2', choice(EXPERIMENT, 'forward', ['forward', 'reverse']));
+    refused('13.2', choice(EXPERIMENT, 'reverse', ['forward', 'reverse']), /key-differs/);
+    // The constant the closing asks, never the concentration substituted on the way.
+    ok('13.4', fillin(TRIIODIDE, '776', 'sig-figs:3 last-digit:0'));
+    refused('13.4', fillin(TRIIODIDE, '3.39\\times10^{-4}', 'sig-figs:3 last-digit:0'), /on the way to the quantity the closing asks/);
+    // A lettered part's equation, whole.
+    ok('14.1', textin(SULFITE, 'HSO₃⁻(aq) + HI(aq) ⇌ H₂SO₃(aq) + I⁻(aq)', 'equation'));
+    refused('14.1', textin(SULFITE, 'HSO₃⁻(aq) + HI(aq) ⇌ H₂SO₃(aq)', 'equation'), /does not print as one equation/);
+    refused('14.1', textin(SULFITE, 'HSO₃⁻(aq) + OH⁻(aq) ⇌ SO₃²⁻(aq) + H₂O(l)', 'equation'), /does not print as one equation/);
+    // A pH, not the logarithm with its sign; a percent, not the [H₃O⁺] before it.
+    ok('14.2', fillin(STOMACH, '2.92', 'decimal-places:2 last-digit:0'));
+    refused('14.2', fillin(STOMACH, '-2.92', 'decimal-places:2 last-digit:0'), /on the way to the quantity the closing asks/);
+    ok('14.3', fillin(NITROUS, '6.5', 'sig-figs:2 last-digit:0'));
+    refused('14.3', fillin(NITROUS, '0.0081', 'sig-figs:2 last-digit:0'), /on the way to the quantity the closing asks/);
+    // A closed set.
+    ok('14.4', choice(KBR, 'neutral', ['acidic', 'basic', 'neutral']));
+    refused('14.4', choice(KBR, 'basic', ['acidic', 'basic', 'neutral']), /key-differs/);
+    // A part whose Solution prints every part in one block: its own, never a sibling's.
+    ok('15.1', textin(`${STRUVITE} Enter the solubility product expression, written as Ksp.`, 'Ksp = [Mg²⁺][NH₄⁺][PO₄³⁻]', 'mass-action'));
+    refused('15.1', textin(`${STRUVITE} Enter the solubility product expression, written as Ksp.`, 'Ksp = [Ag⁺][I⁻]', 'mass-action'), /does not print as one mass-action/);
+    ok('15.1', textin(`${STRUVITE} Enter the dissolution equation.`, 'Mg(NH₄)PO₄(s) ⇌ Mg²⁺(aq) + NH₄⁺(aq) + PO₄³⁻(aq)', 'equation'));
+    refused('15.1', textin(`${STRUVITE} Enter the dissolution equation.`, 'AgI(s) ⇌ Ag⁺(aq) + I⁻(aq)', 'equation'), /does not print as one equation/);
+    refused('15.1', textin(`${STRUVITE} Enter the dissolution equation.`, 'Mg(NH₄)PO₄(s) ⇌ Mg²⁺(aq) + NH₄⁺(aq)', 'equation'), /does not print as one equation/);
+    // A yes or no the Solution says in the question's verb, the question holding a decimal point.
+    ok('15.1', choice(SEA_WATER, 'yes', ['yes', 'no']));
+    refused('15.1', choice(SEA_WATER, 'no', ['yes', 'no']), /key-differs/);
+    // A written multiple choice re-asks no example and is left to readers.
+    assert.deepEqual(one('14.4', choice('Which term names a salt of a weak acid?', 'basic', ['acidic', 'basic'])), { confirmed: 0, failures: [] });
+  });
+}

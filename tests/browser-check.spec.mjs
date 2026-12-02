@@ -3791,6 +3791,63 @@ test('the Chemistry Knowledge Check for chapters 9–11 follows chapter 11, has 
   await expect.poll(status).toBe('correct');
 });
 
+// The fifth Chemistry Knowledge Check (December 2, 2026): the first with a
+// logarithm keyed by its decimal places and a reaction quotient expression.
+test('the Chemistry Knowledge Check for chapters 12–15 follows chapter 15, has no hints, and grades a pH, a reaction quotient expression, and a text answer', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/knowledge-check-12-15/');
+
+  const book = await page.locator('aside a[href^="/physical-sciences/chemistry/"]').evaluateAll(
+    (links) => [...new Set(links.map((a) => a.getAttribute('href')))],
+  );
+  const at = book.findIndex((href) => href.endsWith('/chemistry/knowledge-check-12-15/'));
+  expect(at, 'the check is in the sidebar').toBeGreaterThan(0);
+  expect(book[at - 1]).toMatch(/^\/physical-sciences\/chemistry\/15-[^/]+\/\d\d-[^/]+\/$/);
+  expect(book[at + 1]).toMatch(/^\/physical-sciences\/chemistry\/appendices\//);
+
+  await expect(page.locator('[class*="hint"]')).toHaveCount(0);
+  await expect(page.locator('nav#ap-toc a.ap-reference-figure')).toHaveText('Periodic table');
+
+  const upgraded = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-check'));
+  const typeInto = async (item, typed, wanted) => {
+    const field = item.locator('.ap-textin-field');
+    await field.fill(typed);
+    await field.press('Enter');
+    await expect.poll(() => item.evaluate((el) => el.status)).toBe(wanted);
+  };
+
+  // A text answer: the order of a reaction is not the count of its reactant entities.
+  const molecularity = page.locator('text-in[data-answer="molecularity"]');
+  await expect(molecularity).toHaveCount(1);
+  await waitForUpgrade(molecularity, upgraded);
+  await molecularity.scrollIntoViewIfNeeded();
+  await typeInto(molecularity, 'order', 'incorrect');
+  await typeInto(molecularity, 'molecularity', 'correct');
+
+  // A reaction quotient expression: products over reactants, not the reverse.
+  const quotient = page.locator('text-in[data-answer^="Qc ="]');
+  await expect(quotient).toHaveCount(1);
+  await waitForUpgrade(quotient, upgraded);
+  await quotient.scrollIntoViewIfNeeded();
+  await typeInto(quotient, 'Qc = [O2]^3/[O3]^2', 'incorrect');
+  await typeInto(quotient, 'Qc = [O3]^2/[O2]^3', 'correct');
+
+  // A pH: the concentration's mantissa retyped from the stem is not the answer.
+  const stomach = page.locator('fill-in[data-question^="What is the pH of stomach acid"]');
+  await expect(stomach).toHaveCount(1);
+  const field = stomach.locator('math-field');
+  const status = () => stomach.evaluate((el) => el.status);
+  const check = async (keys) => {
+    await clearMathField(field);
+    await focusMathField(page, field);
+    await page.keyboard.type(keys, { delay: 15 });
+    await stomach.getByRole('button', { name: /check/i }).click();
+  };
+  await check('1.2');
+  await expect.poll(status).toBe('incorrect');
+  await check('2.92');
+  await expect.poll(status).toBe('correct');
+});
+
 // A measured quantity does not tell on its own stem (Chemistry 2e 12.5,
 // November 29, 2026): the alkaline phosphatase stem's 37 °C rounds to the
 // one-figure key 40 and was answered "That value is right — now round it to

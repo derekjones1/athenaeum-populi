@@ -2036,6 +2036,14 @@
     "result": "agrees"
    }
   },
+  "0370e4e99b37b233": {
+   "verdict": "ok",
+   "note": "KC 5 12.7 § Heterogeneous Catalysts, m68795",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0372b45ae45c45d1": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -3823,6 +3831,14 @@
   "06d5e243774c0924": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "06d66b3ad2dab246": {
+   "verdict": "ok",
+   "note": "KC 5 14.7 § Titration Curves (fs-idm84795552), weak-acid titration example fs-idm99459616, solution (c) paragraph fs-idm42058672; distractors from Acid-Base Indicators paragraph fs-idm188576256 (pH > pKa, pH < pKa), m68809",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -9646,6 +9662,14 @@
     "result": "agrees"
    }
   },
+  "1181c2c79e133248": {
+   "verdict": "ok",
+   "note": "KC 5 14.5 § body introduction, acetic-acid paragraph (fs-idp136804288), m68807",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "118345a84d15a4e0": {
    "verdict": "ok",
    "note": "KC 5 23.6 § Protozoan Infections of the Urogenital System (body), m58922",
@@ -14228,6 +14252,10 @@
    "verdict": "ok",
    "note": "KC 4 21.7 § module introduction (untitled, before The Rh Factor), m46583"
   },
+  "19352b8a4b7a8227": {
+   "verdict": "ok",
+   "note": "KC 5 13.2 § Equilibrium Constants (magnitude paragraph, fs-idm80100288), m68798"
+  },
   "1937c2a65b0cff96": {
    "verdict": "ok",
    "note": "source CT fs-id2059606, solution fs-id1632351 with the pitocin correction (erratum 2845)"
@@ -15304,6 +15332,14 @@
   "1afd94c716a5231d": {
    "verdict": "ok",
    "note": "Review fs-id1288730, source key C fertilization; fs-id1481899 pronuclei intermingle 'completes the process of fertilization'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1b01a373bb395308": {
+   "verdict": "ok",
+   "note": "KC 5 12.2 § The Physical States of the Reactants, m68787",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -18301,6 +18337,14 @@
     "result": "agrees"
    }
   },
+  "209345b90af59991": {
+   "verdict": "ok",
+   "note": "KC 5 13.3 § Effect of a Change in Temperature, m68799",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2095bf37f4da85f1": {
    "verdict": "ok"
   },
@@ -19157,6 +19201,14 @@
   "2233ba2dd8d73b2f": {
    "verdict": "ok",
    "note": "KC 2 11.2 § Termination, m58841",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2235db073e934929": {
+   "verdict": "ok",
+   "note": "KC 5 13.4 § Example: Calculation of Equilibrium Concentrations, m68801",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -26436,6 +26488,14 @@
   "2fc611620d5a6f54": {
    "verdict": "ok"
   },
+  "2fc6fe0b89ca9538": {
+   "verdict": "ok",
+   "note": "KC 5 12.1 § Example: Expressions for Relative Reaction Rates, m68786",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2fc986714af15f64": {
    "verdict": "ok",
    "note": "Short Answer fs-id1172096159006 ('Which groups contain the multicellular algae?'), unkeyed. Stays a selfcheck: no single sentence fixes the whole answer — model answer and rubric assemble fs-id1172100986894 ('Brown algae...are multicellular marine seaweeds'), fs-id1172100550862 ('The red algae are mainly multicellular but include some unicellular forms'), and fs-id1172100550862's Chlorophyta clause ('from unicellular to various levels of coloniality to multicellular forms'). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -29644,6 +29704,10 @@
     "result": "agrees"
    }
   },
+  "35fac3af1bba2f66": {
+   "verdict": "ok",
+   "note": "KC 5 12.5 § module introduction (untitled, before Activation Energy and the Arrhenius Equation), m68793"
+  },
   "35fb335d425e46c4": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -30465,6 +30529,15 @@
     "result": "agrees"
    }
   },
+  "377a0e5e6d081901": {
+   "verdict": "ok",
+   "note": "KC 5 15.3 § body, m68814",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68814 prints \"calcium hydroxyapatite\" and, in its fluoride box, \"hydroxylapatite\"; the key is `hydroxyapatite` and both are in accept — all grade correct. The two spellings are the source's."
+   }
+  },
   "377b46ef3ccf8dda": {
    "verdict": "ok",
    "note": "source exercise fs-idm62873376: computed 1.08119 m (K2CO3 138.204); source 1.08 m; last-digit:0 because 1 would grade the stem's density 1.09 (re-derived after rulings round)",
@@ -30727,6 +30800,10 @@
     "result": "agrees"
    }
   },
+  "382dacc6516c3102": {
+   "verdict": "ok",
+   "note": "KC 5 15.2 § body, m68813"
+  },
   "3832a3faa0df9ee8": {
    "verdict": "ok",
    "note": "selfcheck C. acnes role — needs the infection sentence plus the enzyme/lesion sentence, stays selfcheck. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -30881,6 +30958,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "3883bf700a9ddce0": {
+   "verdict": "ok",
+   "note": "KC 5 14.6 § How Buffers Work (fs-idm112960288), paragraph fs-idp41915456, m68808"
   },
   "388508be33c62a3a": {
    "verdict": "ok",
@@ -33932,6 +34013,14 @@
     "result": "agrees"
    }
   },
+  "3e6b8eb3ceebc0b2": {
+   "verdict": "ok",
+   "note": "KC 5 14.1 § body introduction, acid-ionization paragraph (fs-idm59705584); distractors base ionization (fs-idm185234272) and autoionization (fs-idm114594272), m68803",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3e6da0f0367dbdd2": {
    "verdict": "ok",
    "note": "KC 5 25.10 § Vitamin D Synthesis, m46446",
@@ -35947,6 +36036,14 @@
     "result": "agrees"
    }
   },
+  "41c08616701e2b1b": {
+   "verdict": "ok",
+   "note": "KC 5 14.7 § Titration Curves (fs-idm84795552), initial-state paragraph fs-idm201863856, m68809",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "41c2a0d6cba88115": {
    "verdict": "ok",
    "note": "TryIt5 (source ti_08_01_06, beta=42,a=7.2,c=3.4): Area=0.5*a*c*sin(beta)=0.5*7.2*3.4*sin(42)=8.190 -> 8.2 sq ft. Matches CNXML 'about 8.2 square feet'."
@@ -36427,6 +36524,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "42a7058d9142a633": {
+   "verdict": "ok",
+   "note": "KC 5 12.1 § module introduction (untitled, before Relative Rates of Reaction), m68786"
   },
   "42a75090db70eb92": {
    "verdict": "ok",
@@ -37554,6 +37655,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "44c2ee0d679ec97b": {
+   "verdict": "ok",
+   "note": "KC 5 15.2 § body, m68813",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68813 prints \"A coordinate covalent bond (or dative bond)\"; the key is `coordinate covalent` and `dative` is in accept — both grade correct."
    }
   },
   "44c5755de6aae2d2": {
@@ -40185,6 +40295,14 @@
   "49e352c1521717a8": {
    "verdict": "ok",
    "note": "CT fs-id1288186, model answer = solution fs-id2602543 verbatim; rubric clauses copied"
+  },
+  "49e78c5516813530": {
+   "verdict": "ok",
+   "note": "KC 5 15.2 § glossary, m68813",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "49e87789d35d8b78": {
    "verdict": "ok",
@@ -45791,6 +45909,14 @@
     "result": "agrees"
    }
   },
+  "545d16c773d4d781": {
+   "verdict": "ok",
+   "note": "KC 5 13.1 § Chemical Equilibria (paragraph after the rate laws, fs-idm379766304), m68797",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "545ef4229622a754": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -47350,6 +47476,14 @@
   "575a0330ee7f8c49": {
    "verdict": "ok",
    "note": "selfcheck, Practice filler (source Short Answer fs-id1172100965672, unkeyed upstream). Stays a selfcheck: the module states the general packaging/accessibility principle for chromosomal DNA in § Organization of Prokaryotic Chromosomes, not specifically for eukaryotic chromatin; the model answer applies that stated principle to the eukaryotic case the question asks and discloses the extension in the footer/ledger rather than treating it as a directly fixed answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "575a3c11aeb7f3c9": {
+   "verdict": "ok",
+   "note": "KC 5 14.2 § Example: Calculation of pH from [H₃O⁺], m68804",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "575e36187244b1de": {
    "verdict": "ok",
@@ -49886,6 +50020,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "5bd0adb4855d4b5e": {
+   "verdict": "ok",
+   "note": "KC 5 13.1 § Chemical Equilibria (opening paragraph, fs-idp222368384), m68797"
   },
   "5bd60418a64e0661": {
    "verdict": "ok",
@@ -53438,6 +53576,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "62bcf52f83ff04c9": {
+   "verdict": "ok",
+   "note": "KC 5 15.3 § body, m68814"
   },
   "62c22b35198052e8": {
    "verdict": "ok"
@@ -57430,6 +57572,14 @@
    "verdict": "ok",
    "note": "IL fs-id1906424 graded selfcheck; model = source solution verbatim; fixed by Summary fs-id2237266 and body fs-id1761752"
   },
+  "6b324d3a93cc49cc": {
+   "verdict": "ok",
+   "note": "KC 5 14.1 § body introduction, ion-product paragraph (fs-idp31161136), m68803",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6b4299091a487d01": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -58921,6 +59071,14 @@
   "6e1f6154b31ff3cc": {
    "verdict": "ok",
    "note": "Microbiology 9.6 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the fastidious-organism definition plus the stem's growth factors, scope decision disclosed in the footer)"
+  },
+  "6e21359df2aa527c": {
+   "verdict": "ok",
+   "note": "KC 5 12.6 § module introduction (untitled, before Unimolecular Elementary Reactions), m68794",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6e23db7c1d761937": {
    "verdict": "ok",
@@ -62409,6 +62567,14 @@
     "result": "agrees"
    }
   },
+  "749b7097a849f59f": {
+   "verdict": "ok",
+   "note": "KC 5 14.5 § Example: Ionization of a Diprotic Acid, m68807",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "749b96044b87822a": {
    "verdict": "ok"
   },
@@ -62609,6 +62775,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "74d7f3b0ff43b0ad": {
+   "verdict": "ok",
+   "note": "KC 5 12.4 § summary, m68791"
   },
   "74d895733355fb27": {
    "verdict": "ok",
@@ -63729,6 +63899,14 @@
     "result": "agrees"
    }
   },
+  "76f79a03d2c700a9": {
+   "verdict": "ok",
+   "note": "KC 5 12.6 § Unimolecular Elementary Reactions, m68794",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "76fb9ec34b1af943": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -63792,6 +63970,14 @@
   "77085a57f7f4932f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7708ca7ef89f30df": {
+   "verdict": "ok",
+   "note": "KC 5 14.7 § Acid-Base Indicators (fs-idp22610576), paragraph fs-idm224614176 and the second titration figure's caption, m68809",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -64603,6 +64789,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "7893440a746487ae": {
+   "verdict": "ok",
+   "note": "KC 5 12.4 § module introduction (untitled, before First-Order Reactions), m68791"
   },
   "78a271238fd2bec6": {
    "verdict": "ok",
@@ -67485,6 +67675,15 @@
   "7dab69f82c7eb094": {
    "verdict": "ok"
   },
+  "7daedf45f122c98b": {
+   "verdict": "ok",
+   "note": "KC 5 15.1 § Example: Writing Equations and Solubility Products, m68811",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68811's Solution prints the dissolution with ⇌, the key; the compound is slightly soluble, so the one-way arrow is not right, and the grader answers it with the form message that asks for the equilibrium arrow, not with \"incorrect\"."
+   }
+  },
   "7db320430d9165c9": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -69064,6 +69263,14 @@
   "80c1b65b3304e6fb": {
    "verdict": "ok",
    "note": "author-built from § Crenarchaeota: \"Most, but not all, Crenarchaeota are hyperthermophiles; some of them (notably, the genus Pyrolobus ) are able to grow at temperatures up to…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "80cfb5e4dc832fcc": {
+   "verdict": "ok",
+   "note": "KC 5 12.1 § module introduction (untitled, before Relative Rates of Reaction), m68786",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -77190,6 +77397,14 @@
     "result": "agrees"
    }
   },
+  "9091cdfaafb9ef3a": {
+   "verdict": "ok",
+   "note": "KC 5 13.2 § Example: Writing Reaction Quotient Expressions, m68798",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9092108d71ffbe22": {
    "verdict": "ok",
    "note": "body CYU, unmatched (note, not exercise); model answer assembled from the extravasation paragraph's own sentences (adhesion-molecule upregulation, rolling, junction binding). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -77425,6 +77640,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "9103dffa3d16a77a": {
+   "verdict": "ok",
+   "note": "KC 5 13.4 § Example: Calculation of an Equilibrium Constant, m68801",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -78045,6 +78268,14 @@
     "result": "agrees"
    }
   },
+  "9222df40c71cfca7": {
+   "verdict": "ok",
+   "note": "KC 5 12.3 § module introduction (untitled, before Reaction Order and Rate Constant Units), m68789",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "92254b7dec830d69": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -78471,6 +78702,14 @@
   "92caab4cabd35baf": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "92cdcb48a410ddbb": {
+   "verdict": "ok",
+   "note": "KC 5 14.6 § Buffer Capacity (fs-idp107911744), paragraph fs-idm103629216, m68808",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "92cfb9d1a4842c05": {
    "verdict": "ok",
@@ -82049,6 +82288,14 @@
     "result": "agrees"
    }
   },
+  "9973b16810e8c8dd": {
+   "verdict": "ok",
+   "note": "KC 5 12.3 § Reaction Order and Rate Constant Units, m68789",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "997a6ce78f090d56": {
    "verdict": "ok",
    "note": "key-term recall: transcription; printed in § introduction: \"A gene is composed of DNA that is “read” or transcribed to produce an RNA molecule during the process of transcription .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -84522,6 +84769,14 @@
     "result": "agrees"
    }
   },
+  "9e6d92f95aaa241f": {
+   "verdict": "ok",
+   "note": "KC 5 13.3 § Effect of a Change in Concentration, m68799",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9e6e2f60b7047d53": {
    "verdict": "ok"
   },
@@ -85831,6 +86086,14 @@
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a1163b8e8a3ac604": {
+   "verdict": "ok",
+   "note": "KC 5 15.1 § Example: Calculation of Ksp from Equilibrium Concentrations, m68811",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -90540,6 +90803,14 @@
     "result": "agrees"
    }
   },
+  "a94f86ac8a63f3ee": {
+   "verdict": "ok",
+   "note": "KC 5 12.5 § Activation Energy and the Arrhenius Equation, m68793",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a95061b1f1def70f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -90774,6 +91045,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "a9f01dd8ce09401c": {
+   "verdict": "ok",
+   "note": "KC 5 14.4 § The Ionization of Hydrated Metal Ions (fs-idm108915120), paragraph fs-idm167123728 (second sentence), m68806"
   },
   "a9fa1567c68279a9": {
    "verdict": "ok",
@@ -94073,6 +94348,10 @@
     "result": "agrees"
    }
   },
+  "b0618647c1251a41": {
+   "verdict": "ok",
+   "note": "KC 5 13.3 § Effect of a Catalyst (Haber-Bosch list, fs-idp274375376), m68799"
+  },
   "b064d892d67e225b": {
    "verdict": "ok",
    "note": "author-built from § Exoenzymes: \"Some pathogens produce extracellular enzymes, or exoenzyme s , that enable them to invade host cells and deeper tissues.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -97249,6 +97528,15 @@
     "result": "agrees"
    }
   },
+  "b66c7a8bb5758f53": {
+   "verdict": "ok",
+   "note": "KC 5 12.5 § module introduction (untitled, before Activation Energy and the Arrhenius Equation), m68793",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68793 prints \"an activated complex or a transition state\"; the key is `transition state` and `activated complex` is in accept — both grade correct."
+   }
+  },
   "b66ce828a65efe7e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98717,6 +99005,14 @@
   "b9099a2bcb6865b5": {
    "verdict": "ok",
    "note": "re-read against CNXML m46023 and current page"
+  },
+  "b90a574d1fc3082f": {
+   "verdict": "ok",
+   "note": "KC 5 12.4 § Example: The Integrated Rate Law for a First-Order Reaction, m68791",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b90c8cb4dbcbb1ac": {
    "verdict": "ok",
@@ -104249,6 +104545,14 @@
    "verdict": "ok",
    "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass"
   },
+  "c38aee930170e585": {
+   "verdict": "ok",
+   "note": "KC 5 14.3 § Example: Calculation of Percent Ionization from pH, m68805",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c38cef516640783f": {
    "verdict": "ok",
    "note": "source key confirmed against CNXML",
@@ -105672,6 +105976,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "c631caba35d384f0": {
+   "verdict": "ok",
+   "note": "KC 5 15.1 § Example: Common Ion Effect, m68811",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -108963,6 +109275,14 @@
     "result": "agrees"
    }
   },
+  "cc708659907d6fe4": {
+   "verdict": "ok",
+   "note": "KC 5 14.3 § Example: Calculating Equilibrium Concentrations without Simplifying Assumptions, m68805",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cc70dc1b48f6fe92": {
    "verdict": "ok",
    "note": "source exercise fs-id1172098581098 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -110630,6 +110950,10 @@
     "result": "agrees"
    }
   },
+  "cf8db80751355a6e": {
+   "verdict": "ok",
+   "note": "KC 5 14.3 § Ternary Acids and Bases (fs-idm222426752), paragraph fs-idm107870208, m68805"
+  },
   "cf91e600c0c835d6": {
    "verdict": "ok",
    "note": "Unkeyed Short Answer fs-id1172100492389, selfcheck. Model answer assembled from the mixed-infection sentence ('facultative anaerobes use up the oxygen, creating an environment for the obligate anaerobes to flourish') plus a light connective clause applying it to the stem's gum-pocket example; § Oxygen Requirements of Microorganisms. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -110748,6 +111072,14 @@
   "cfc3c3ca24783136": {
    "verdict": "ok",
    "note": "body cloze from § HGT in Eukaryotes: \"After all, prokaryotes are but single cells exposed directly to their environment; whereas, the multicellular organisms' sex cells are usua…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cfc6eaf50849fad3": {
+   "verdict": "ok",
+   "note": "KC 5 14.4 § Example: Determining the Acidic or Basic Nature of Salts, m68806",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -115711,6 +116043,15 @@
     "result": "agrees"
    }
   },
+  "d993ee487ca2bd2d": {
+   "verdict": "ok",
+   "note": "KC 5 14.1 § Example: Representing the Acid-Base Behavior of an Amphoteric Substance, m68803",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68803's Solution prints the equation with ⇌, the key. HI is a strong acid, so either arrow is right: the one-way arrow was added to accept after the solve (playbook, \"An equation's accept\": the key under its other arrow), and the item re-hashed d993ee487ca2bd2d with its stem unchanged."
+   }
+  },
   "d9972ba63dafa1c3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -116137,6 +116478,14 @@
   "da8042f7215bf259": {
    "verdict": "ok",
    "note": "source exercise fs-idp12990000 part (b) HCl, [Ca2+]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "da817ac3d0b15cdc": {
+   "verdict": "ok",
+   "note": "KC 5 13.4 § Example: Determining Relative Changes in Concentration, m68801",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -117701,6 +118050,14 @@
    "note": "KC 3 14.2 § body DNA structure and base pairing (fs-id2317138), m66387 — parent re-read against the module; replaced in the September 5, 2026 reverse-recall sweep (the earlier item re-asked a section Practice fact); re-solved cold by the orchestrator (Fable) on September 5, 2026 after the sweep replacements — the September 5 sweep solve had been run by a Sonnet agent",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "ddb59cfc40d9408c": {
+   "verdict": "ok",
+   "note": "KC 5 14.2 § Example: Calculation of Hydronium Ion Concentration from pH, m68804",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -120186,6 +120543,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "e23135ffa7b7126d": {
+   "verdict": "ok",
+   "note": "KC 5 12.2 § The Chemical Nature of the Reacting Substances, m68787"
   },
   "e23451d502d19355": {
    "verdict": "ok",
@@ -132053,6 +132414,14 @@
     "note": "key stands: m66646 \"The inspiratory capacity (IC) is the amount of air that can be inhaled after the end of a normal expiration\" — the stem verbatim; IRV is measured after a normal inspiration"
    }
   },
+  "f89fdc06cd9b6630": {
+   "verdict": "ok",
+   "note": "KC 5 13.2 § Example: Evaluating a Reaction Quotient, m68798",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f8a897a9df700aa0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -132314,6 +132683,14 @@
   "f9215053048c62d2": {
    "verdict": "ok",
    "note": "glossary recall fs-id2147580 hyperplasia, stem reworded to contrast hypertrophy (size) with hyperplasia (number of cells) per body fs-id2166530, so 'cell division' does not fit",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f9252a8ab46cd8ef": {
+   "verdict": "ok",
+   "note": "KC 5 12.7 § Heterogeneous Catalysts, table (fs-idm184565904), m68795",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -132859,6 +133236,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "fa23a1609cf673c1": {
+   "verdict": "ok",
+   "note": "KC 5 12.6 § Relating Reaction Mechanisms to Rate Laws, m68794",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "m68794 prints \"the rate-limiting step (or rate-determining step)\"; the key is `rate-determining` and `rate-limiting` is in accept — both grade correct."
    }
   },
   "fa240757eb1d25fc": {

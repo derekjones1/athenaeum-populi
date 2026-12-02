@@ -178,7 +178,10 @@ an item. So:
     the checker does.
 - **A recall item is written from the module**, as in the life-sciences
   checks: a glossary definition, a summary sentence, a body sentence, or a
-  clean categorical table. It follows this book's "Added items" — one
+  clean categorical table. **A general statement in the Solution of an
+  example that is not usable is a body sentence like any other** (14.7:
+  "pH = p*K*a at the half-equivalence point", from an example whose numbers
+  need a $K_\text{a}$): what is ruled out is the example's numbers. It follows this book's "Added items" — one
   answer fits, never one half of a contrast pair, a select-the-term
   `multiplechoice` whose options are all terms one module sentence or list
   prints — and the life-sciences edition's "Content rules" for a written

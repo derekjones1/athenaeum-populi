@@ -5780,7 +5780,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // printed 23): no where a "not" or "no" stands before the verb in the
     // answer's clause that holds it, yes where none does. Every clause that
     // holds the verb must agree.
-    const askedSentence = (String(item.question).match(/[^.?!]*\?/g) || []).pop() ?? '';
+    // (A decimal point is no sentence's end: "Will Mg(OH)₂ precipitate when
+    // … a [OH⁻] of 0.0010 M?", 15.1's Precipitation of Mg(OH)₂ on a check.)
+    const askedSentence = (String(item.question).match(/(?:[^.?!]|\.(?=\d))*\?/g) || []).pop() ?? '';
     const judged = yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no') ? judgedVerdict(askedSentence, unit.answer) : null;
     if (judged) {
       return foldedPlain(item.answer) === judged.verdict ? { status: 'confirmed', exercise }
@@ -5955,6 +5957,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     return {
       status: 'key-differs',
       exercise,
+      // (A worked Solution's prose names several options as it reasons: the
+      // check's gate reads this verdict as no reading at all.)
+      ...(named.length > 1 ? { severalNamed: true } : {}),
       detail: named.length > 1
         ? `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}, which names more than one of the options (${named.join(', ')}) — the answer is not one choice; page keys ${JSON.stringify(item.answer)}`
         : `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}; page keys ${JSON.stringify(item.answer)}`,

@@ -66,7 +66,7 @@ import { parseCliArgs } from '../lib/cli.mjs';
 import { bookKeyOf, parseFrontmatter, shortcodes } from '../lib/content.mjs';
 import { KEYED_ONLY_BOOKS, moduleAliases, printedNumerals, unitFor, unlinked, workedExampleUnits, workedExamples } from '../lib/keyed-units.mjs';
 import { bundleSourceDirectory, loadSourceLock } from '../lib/openstax-source.mjs';
-import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, keyNumeral, pageItems, sameNumeral } from '../verify/verify-source-keys.mjs';
+import { ELEMENT_DATA_BOOKS, askedConfigurations, judgeKeyedUnit, keyNumeral, pageItems, rateChain, sameNumeral, sourceMassActions } from '../verify/verify-source-keys.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { normalizeStem } from '../lib/practice-index.mjs';
 import { extractExercises, readLedger } from '../verify/answer-ledger.mjs';
@@ -337,6 +337,15 @@ const WINDOW = { formula: 14, equation: 48, configuration: 48, ordering: 24, 'qu
  * each run read by the grader's own parser (`chemCanon`), which reads the
  * source's spaced subscripts and the page's print as one formula.
  */
+/** The index after a state symbol that opens at `at` — "( a q )", "(aq)", "( s )" — or `at` where none does. */
+function stateEnd(words, at) {
+  if (/^\((?:aq|s|l|g)\)$/.test(words[at] ?? '')) return at + 1;
+  if (words[at] !== '(') return at;
+  let end = at + 1;
+  while (end < words.length && /^[aqslg]$/.test(words[end])) end += 1;
+  return words[end] === ')' && end > at + 1 ? end + 1 : at;
+}
+
 export function solutionPrints(solution, key, form) {
   const wanted = chemCanon(key, form);
   if (!wanted) return false;
@@ -348,11 +357,16 @@ export function solutionPrints(solution, key, form) {
     // whole: the first subshells of a longer configuration, the first
     // members of a longer ranking, or four values of a longer run of
     // numbers (a table of several sets) are not one the Solution prints.
-    const goesOn = { configuration: /^(?:[1-7]|[1-7]?[spdf]\^)/, ordering: /^[<>]/, 'quantum-numbers': /^[+−–-]?(?:\d|\.\d|\(|½)/, 'rate-law': /^(?:\[|\^)/ }[form];
+    // An equation is read whole too: "HSO 3^{−} ( a q ) + HI ( a q ) ⇌ H 2 SO
+    // 3 ( a q )" is no equation 14.1's Solution prints, which goes on "+ I^{−}
+    // ( a q )".
+    const goesOn = { configuration: /^(?:[1-7]|[1-7]?[spdf]\^)/, ordering: /^[<>]/, 'quantum-numbers': /^[+−–-]?(?:\d|\.\d|\(|½)/, 'rate-law': /^(?:\[|\^)/, equation: /^(?:\+|⇌|⟶|→|⇄|<=>|->)$/ }[form];
     if (goesOn && form !== 'rate-law' && from > 0 && (goesOn.test(words[from - 1]) || /^[spdf]\^/.test(words[from - 1]))) continue;
     for (let to = from + 1; to <= Math.min(words.length, from + WINDOW[form]); to += 1) {
       // (A set ends with its spin, so a number after it starts the next row.)
       if (goesOn && form !== 'quantum-numbers' && to < words.length && !/[.,;:]$/.test(words[to - 1]) && goesOn.test(words[to])) continue;
+      // (…nor where a state symbol the window leaves out stands before the "+".)
+      if (form === 'equation' && to < words.length && !/[.,;:]$/.test(words[to - 1]) && goesOn.test(words[stateEnd(words, to)] ?? '')) continue;
       if (chemCanon(words.slice(from, to).join(' ').replace(/[.,;:]+$/, ''), form) === wanted) return true;
     }
   }
@@ -442,6 +456,133 @@ export function proseQuantumSets(solution) {
   return [...new Set(ml)].map((value) => chemCanon(`${n} ${l} ${value} ${ms}`, 'quantum-numbers')).filter(Boolean);
 }
 
+/* ---- a worked Solution read for the one thing the item asks ---------------- */
+
+/**
+ * A lettered part's own answer, where the Solution prints every part in one
+ * block: "( a ) AgI ( s ) ⇌ … K sp = [ Ag^{+} ] [ I^{−} ] ( b ) … ( d ) Mg (
+ * NH 4 ) PO 4 ( s ) ⇌ … ( e ) …" (15.1's Writing Equations and Solubility
+ * Products). The labels are read in order, each the first "( x )" after the
+ * one before, so a state symbol before its part's label is passed over. An
+ * answer without the sequence up to the part's label is returned whole.
+ */
+export function partAnswer(answer, label) {
+  const text = String(answer ?? '');
+  if (!label || !/^[a-z]$/.test(label)) return text;
+  const mark = (letter, from) => {
+    const found = new RegExp(`\\(\\s*${letter}\\s*\\)`).exec(text.slice(from));
+    return found ? { start: from + found.index, end: from + found.index + found[0].length } : null;
+  };
+  let at = null;
+  for (let code = 'a'.charCodeAt(0); code <= label.charCodeAt(0); code += 1) {
+    at = mark(String.fromCharCode(code), at ? at.end : 0);
+    if (!at) return text;
+  }
+  const next = mark(String.fromCharCode(label.charCodeAt(0) + 1), at.end);
+  return text.slice(at.end, next ? next.start : text.length).trim();
+}
+
+/**
+ * The case of a Solution the item's stem restates, where the Solution works
+ * several cases one after another under labels — "Experiment 1: Q c = … =
+ * 0.040 … forward direction. Experiment 2: … = 1.4 × 10^{2} … reverse
+ * direction." (13.2's Predicting the Direction of Reaction, asked on a check
+ * for one experiment with its data inline): the one case whose numbers the
+ * stem prints most of. Several cases tied, or none labelled, and the
+ * Solution is returned whole.
+ */
+const CASE_LABEL = /(?=\b(?:Experiment|Trial|Mixture|Sample|Case)\s+\d+\s*:)/;
+export function caseSegment(answer, question) {
+  const text = String(answer ?? '');
+  const cases = text.split(CASE_LABEL).filter((piece) => /^(?:Experiment|Trial|Mixture|Sample|Case)\s+\d+\s*:/.test(piece));
+  if (cases.length < 2) return text;
+  const given = printedNumerals(numeralText(question));
+  const scores = cases.map((piece) => {
+    const printed = printedNumerals(piece);
+    return given.filter((numeral, index) => given.findIndex((other) => sameNumeral(other, numeral)) === index
+      && printed.some((other) => sameNumeral(other, numeral))).length;
+  });
+  const best = Math.max(...scores);
+  return best > 0 && scores.filter((score) => score === best).length === 1 ? cases[scores.indexOf(best)].trim() : text;
+}
+
+/**
+ * Every mass-action expression a worked Solution prints, read as the
+ * section pages' gate reads one (`sourceMassActions`), with each link of a
+ * chain read against the chain's left side: "K _P = K _c ( RT )^{Δn} = K _c
+ * ( RT )^{−2} = ( K c )/( ( R T )^{2} )" (13.2's Calculation of K_P (c))
+ * prints K_P = K_c(RT)⁻², and no shorter run of its words is an expression
+ * it prints — "K _P = K _c" is (b)'s, not (c)'s.
+ */
+const MASS_ACTION_LEFT = /(?<![\w\]^])(?:[KQ]\s*(?:_\s*)?\{?\s*(?:c|p|P|C|eq|sp|a|b|w|f)?\s*\}?|\[[^\][]*\])\s*=(?!=)/g;
+export function printedMassActions(answer) {
+  const text = String(answer ?? '');
+  const found = [...sourceMassActions(text)];
+  for (const left of text.matchAll(MASS_ACTION_LEFT)) {
+    const links = text.slice(left.index + left[0].length).split(/=/);
+    for (const link of links.slice(0, 6)) {
+      found.push(...sourceMassActions(`${left[0]} ${link.trim()}`));
+      // A link that runs into prose ends the chain.
+      if (/[A-Za-z]{3,}\s+[a-z]{2,}/.test(link)) break;
+    }
+  }
+  return found;
+}
+
+/**
+ * The values a worked Solution gives the quantity an item's closing asks for
+ * by its symbol — "Enter the value of $K_c$.", "Enter the reaction quotient,
+ * $Q$.", "Enter the pH." — each the number that opens a link of a chain whose
+ * left side is that symbol ("K c = ( … )/( … ) = ( 3.39 × 10^{−4} M )/( … ) =
+ * 776" gives 776, never the 3.39 × 10⁻⁴ it substitutes; "pH = … = − ( −2.92 )
+ * = 2.92" gives 2.92); or, under a closing that asks a percent, the numbers
+ * the Solution prints before "%". Null when the closing names no such
+ * quantity or the Solution gives it no value: the item is then held as
+ * before, to any number the Solution prints.
+ */
+export function askedQuantityValues(answer, question) {
+  const text = String(answer ?? '');
+  const closing = String(question ?? '').split(/(?<=[.?!])\s+/).filter((sentence) => /^Enter\b/.test(sentence)).at(-1) ?? '';
+  if (/\bpercent\b/i.test(closing)) {
+    const values = [...text.matchAll(/(-?\d[\d.]*)\s*%/g)].flatMap((match) => printedNumerals(match[1]));
+    return values.length ? values : null;
+  }
+  let left = null;
+  const log = /\bEnter the (pH|pOH)\b/.exec(closing);
+  const symbol = /\$\s*([KQ])\s*(?:_\s*\{?\s*(?:\\text\s*\{\s*)?([A-Za-z]{1,3})\s*\}?\s*\}?)?\s*\$/.exec(closing);
+  if (log) left = new RegExp(`(?<![\\w])${log[1]}\\s*=(?!=)`, 'g');
+  else if (symbol && /\b(?:value of|reaction quotient|constant)\b/i.test(closing)) {
+    const sub = symbol[2] ? `\\s*(?:_\\s*)?\\{?\\s*${symbol[2]}\\s*\\}?` : '(?:\\s*(?:_\\s*)?\\{?\\s*[A-Za-z]{1,3}\\s*\\}?)?';
+    left = new RegExp(`(?<![\\w^])${symbol[1]}${sub}\\s*=(?!=)`, symbol[2] ? 'gi' : 'g');
+  }
+  if (!left) return null;
+  const values = [];
+  for (const match of text.matchAll(left)) {
+    for (const link of text.slice(match.index + match[0].length).split('=')) {
+      const lead = /^\s*([−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\s*\{\s*[−–-]?\s*\d+\s*\})?)(?![\d^])/.exec(link);
+      if (lead) values.push(...printedNumerals(lead[1].replace(/\s+/g, ' ')).slice(0, 1));
+      if (/[A-Za-z]{3,}\s+[a-z]{2,}/.test(link)) break;
+    }
+  }
+  return values.length ? values : null;
+}
+
+/**
+ * The part of a worked Solution an item is held to: its lettered part's own
+ * answer, then the case its stem restates; for a multiple choice whose
+ * options are rate chains, the chain after the Solution's lead-in ("… the
+ * rates for the consumption of reactants and formation of products are: −
+ * ( 1 )/( 4 ) ( Δ [ NH 3 ] )/( Δ t ) = …", 12.1).
+ */
+function heldUnit(unit, item) {
+  let answer = caseSegment(partAnswer(unit.answer, unit.label), item.question);
+  if (item.type === 'multiplechoice' && answer.includes(':')) {
+    const tail = answer.slice(answer.lastIndexOf(':') + 1).trim();
+    if (rateChain(tail)) answer = tail;
+  }
+  return answer === unit.answer ? unit : { ...unit, answer };
+}
+
 /** A page's prose with every shortcode tag taken out: what its body prints, without its items' parameters. */
 const bodyOf = (markdown) => String(markdown).replace(/\{\{<[\s\S]*?>\}\}/g, ' ');
 
@@ -471,21 +612,43 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
   };
   const failures = [];
   let confirmed = 0;
-  for (const item of pageItems(markdown).filter(mustBeSourced).sort((a, b) => a.line - b.line)) {
+  const sorted = pageItems(markdown).filter((item) => mustBeSourced(item) || item.type === 'multiplechoice').sort((a, b) => a.line - b.line);
+  for (const item of sorted) {
     const section = sectionOf(item.line);
     const what = `${item.type}${item.form ? ` (${item.form})` : ''} "${item.question.slice(0, 70)}…"`;
     const source = section ? unitsOf(section) : null;
+    // A multiple choice that re-asks a worked example (a direction, a closed
+    // set, a chain of rate expressions) is held to what its Solution says;
+    // any other multiple choice is a written item, a reader's to check.
+    if (item.type === 'multiplechoice') {
+      const own = source ? unitFor(unlinked(item.question), source.units, item) : null;
+      if (!own) continue;
+      const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === own ? heldUnit(unit, item) : unit)), { aliases: source.aliases, elements });
+      // A Solution whose prose names several of the options as it reasons
+      // gives no one choice to hold the key to: the item is left to readers.
+      if (verdict?.status === 'confirmed') confirmed += 1;
+      else if (['key-differs', 'wrong-option', 'figures-differ'].includes(verdict?.status) && !verdict.severalNamed) {
+        failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer.slice(0, 80))}, which is not the answer the Solution of worked example ${verdict.exercise.id} gives (${verdict.status}${verdict.detail ? `: ${verdict.detail.slice(0, 240)}` : ''})` });
+      }
+      continue;
+    }
     if (!source) {
       failures.push({ line: item.line, detail: `${what} sits under ${section ? `Section ${section}, which the source map does not hold` : 'no "### N.M" heading'}` });
       continue;
     }
     const notAnExample = `${what} is not the question of a worked example of Section ${section} — on this book's checks a fill-in, a formula, or an equation re-asks a worked example and keys what its Solution prints`;
     if (item.type === 'textin') {
-      const unit = unitFor(unlinked(item.question), source.units, item);
-      if (!unit) { failures.push({ line: item.line, detail: notAnExample }); continue; }
+      const found = unitFor(unlinked(item.question), source.units, item);
+      if (!found) { failures.push({ line: item.line, detail: notAnExample }); continue; }
+      // The lettered part's own answer, and the case the stem restates.
+      const unit = heldUnit(found, item);
       const key = chemCanon(item.answer, item.form);
+      // A mass-action expression is read as the section pages' gate reads
+      // one, link by link of its chain; any other form as a run of words.
       // A set given one label at a time in prose (6.4) is a set the Solution prints.
-      const printed = solutionPrints(unit.answer, item.answer, item.form)
+      const printed = (item.form === 'mass-action'
+        ? Boolean(key) && printedMassActions(unit.answer).some((entry) => entry.canon === key)
+        : solutionPrints(unit.answer, item.answer, item.form))
         || (item.form === 'quantum-numbers' && Boolean(key) && proseQuantumSets(unit.answer).includes(key));
       if (!printed) {
         failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, which the Solution of worked example ${unit.id} does not print as one ${item.form}` });
@@ -519,7 +682,9 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
       confirmed += 1;
       continue;
     }
-    const verdict = judgeKeyedUnit(item, source.units, { aliases: source.aliases, elements });
+    const found = unitFor(unlinked(item.question), source.units, item);
+    const held = found ? heldUnit(found, item) : null;
+    const verdict = judgeKeyedUnit(item, source.units.map((unit) => (unit === found ? held : unit)), { aliases: source.aliases, elements });
     if (!verdict) {
       failures.push({ line: item.line, detail: notAnExample });
       continue;
@@ -546,6 +711,16 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     const given = unit ? printedNumerals(unit.label == null && unit.stemPrint ? unit.stemPrint : unit.stem) : [];
     if (key && given.some((numeral) => sameNumeral(numeral, key))) {
       failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, a number worked example ${unit.id}'s own question prints — choose an example whose answer its question does not give` });
+      continue;
+    }
+    // A worked Solution prints its working too: where the closing asks a
+    // quantity by its symbol (K_c, Q, pH) or asks a percent, the key is a
+    // value the Solution gives THAT quantity — never a number it substitutes
+    // on the way (13.4's 3.39 × 10⁻⁴ before K_c = 776, 14.3's [H₃O⁺] =
+    // 0.0081 before 6.5%, 14.2's −2.92 before pH = 2.92).
+    const values = key && held && verdict.status === 'confirmed' ? askedQuantityValues(held.answer, item.question) : null;
+    if (values && !values.some((numeral) => sameNumeral(numeral, key))) {
+      failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, which the Solution of worked example ${unit?.id ?? verdict.exercise.id} prints on the way to the quantity the closing asks; it gives that quantity as ${values.map((numeral) => numeral.printed).join(' or ')}` });
       continue;
     }
     confirmed += 1;

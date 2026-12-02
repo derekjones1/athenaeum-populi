@@ -94,6 +94,12 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/chemistry/knowledge-check-09-11/',
   },
   {
+    // The first check with a logarithm (`decimal-places`), a reaction
+    // quotient expression, an equation with ⇌, and a change in x.
+    name: 'chemistry block 5 knowledge check (chapters 12–15)',
+    path: '/physical-sciences/chemistry/knowledge-check-12-15/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

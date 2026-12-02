@@ -213,6 +213,51 @@ the six accepted; the second checker failed 5 of 14 replacements.
   rounds of fixes, three checkers 140–170, the sweep 195 (22 minutes — the
   slowest single agent), the second checker 150.
 
+**Block 5, chapters 12–15 (December 2, 2026;
+`docs/history/chemistry.md`, "Knowledge Check 5").** Four authors wrote 56
+items and 54 landed (12 fill-ins, 15 text-ins, 14 multiple choices, 13
+selfchecks; 17 of them worked-example items); nine sections stand at two.
+The checkers disagreed with no key and found 2 hard; the parent's read
+found 3 two-option coin flips; the two sweeps 0 hard; the second checker
+failed 1 of 19; the solver agreed on 35 of 41 and flagged 6, none a wrong
+key.
+
+- **A chapter of constants again**: 32 of 63 examples were proposed usable
+  and eleven sections of twenty-one are written items only — $K_\text{w}$,
+  a $K_\text{a}$, $K_\text{sp}$, or $K_\text{f}$ the question does not
+  print rules out most of 14.6, 14.7, 15.2, and 15.3.
+- **No data table on a check.** 12.3's initial-rates examples read a table
+  of nine and fifteen values and are not used; 13.4's change-in-x row is
+  asked in words with no table, which the gates accept.
+- **The probe found the gate confirming wrong keys in five ways** on this
+  block's shapes, and reading no multiple choice at all: a sibling part's
+  equation, an equation cut short, another case's Q, a Solution's
+  intermediate under a closing that names its quantity, a prefix of a
+  $K_P$ chain. All fixed before the wave, with one test; `kc sources` now
+  judges a multiple choice that re-asks a worked example.
+- **Three gate limits left standing**: 15.1's "effect on" choice is not
+  judged (the Solution names its ions in words); an intermediate under a
+  closing that names no symbol ("Enter [PCl₃] in mol/L.") is confirmed;
+  and an example that leans on an earlier one ("the reaction described in
+  …", 12.4's half-life) cannot be held when its data are restated — that
+  example was not used. Teach it when a block needs such an example.
+- **A coin flip becomes a three-way comparison.** Three two-option choices
+  (13.1, 14.6, 14.7) passed their checkers; the parent's count per chapter
+  found them, and each took a third option the module's sentence makes
+  wrong. `kc-prompts/author.md` now says so.
+- **The lint that reads a key in another item's stem fires only on the
+  assembled page**: 14.6's "the negative of the ________" printed 12.3's
+  key `negative`, and each chapter's scratch page was clean. The trial
+  assembly is where it shows; the item was dropped.
+- **A replacement can leave the subject**: 12.7's nickel text-in was
+  replaced, for the section spread, by one keyed `Montreal Protocol`. The
+  second checker failed it — a treaty is not catalysis — and 12.7 stands
+  at two.
+- **Costs**: run-facts drafter 82 thousand tokens (13 minutes), probe and
+  gate fixes 277 (15 minutes), four authors 270–345 each with one round of
+  fixes, four checkers 165–210, two sweeps 210–240, the second checker
+  203, the solver 93.
+
 **Block 3, chapters 6–8 (November 17, 2026;
 `docs/history/chemistry.md`, "Knowledge Check 3").** Three authors wrote 42
 items and 39 landed (2 fill-ins, 2 configurations, 1 ordering, 1 set of

@@ -13582,3 +13582,146 @@ run: no page, template, or script the site ships was touched.
 
 Knowledge Check 5 (chapters 12–15), in this session; then the block's
 consolidation.
+
+## Knowledge Check 5: chapters 12–15 (December 2, 2026)
+
+Run from `docs/briefs/chemistry/kc-run.md` from commit 9d921030.
+`knowledge-check-12-15.md`: 54 items over 21 sections — 12 fill-ins, 15
+text-ins (one reaction quotient expression, two equations with ⇌, 12
+recall), 14 multiple choices, 13 self-checks; 17 are worked-example items
+(the twelve fill-ins, the expression, the two equations, 12.1's rate chain,
+and 14.4's KBr choice). Nine sections stand at two items: 12.2, 12.3, 12.7,
+13.1, 14.2, 14.4, 14.5, 14.6, 15.3. Weight 20; the appendices moved to 21.
+No new erratum: the last is still 3822.
+
+### Before the wave
+
+- **Run facts by an Author-kind drafter, ruled by the parent.** Of the
+  block's 63 worked examples the drafter proposed 32 usable and asked
+  fourteen rulings. The parent ruled: no data table on a check (12.3's two
+  initial-rates examples out; 13.2's direction example for one experiment
+  with its values inline; 13.4's change in x in words only); a Source note
+  on a question's data rules the example out (13.4 NO, 14.3 caffeine, 12.3
+  ozone); so does a correction in the working (13.4 HCN, 14.3 formic acid,
+  where the page filled an ICE cell the source left blank) and an erratum
+  on the printed value (15.1 calomel, 3749); Appendix B named in a Solution
+  rules nothing out (it is mathematics); 12.1's hydrogen peroxide example
+  is not used, its question's subject being a graph; 13.2's $K_P$ example
+  for part (c) only; 14.7's strong-acid part (a) is an echo of the page's
+  Check Your Learning. The drafter recommended formic acid, calomel, and
+  the hydrogen peroxide example as usable; the parent was stricter on all
+  three.
+- **The gate probe.** Sixteen hand-built items over ten shapes, each with
+  its right key and wrong ones. `kc sources` refused all three right keys
+  of a mass-action expression (the CNXML spaces "Q c" and "K _P") and
+  confirmed: `KP = Kc`, a prefix of part (c)'s chain; parts (a) and (c)'s
+  equations for part (d), since 15.1's Solution prints all five in one
+  block; an equation cut short before "+ I⁻(aq)"; Experiment 2's Q for
+  Experiment 1; the intermediates 3.39 × 10⁻⁴, 0.0081, and −2.92. And no
+  multiple choice on a check was read at all, so a keyed distractor
+  passed. Fixed in `tools/source/knowledge-check.mjs` (`printedMassActions`,
+  `partAnswer`, `solutionPrints` with `stateEnd`, `caseSegment`,
+  `askedQuantityValues`, and `checkSources` judging a multiple choice that
+  re-asks a worked example through `judgeKeyedUnit`), with two lines in
+  `verify-source-keys.mjs`: a yes/no question is no longer cut at the
+  decimal point of "0.0010 M?", and a Solution that names several options
+  gives no verdict (`severalNamed`). One test in
+  `tools/source/knowledge-check.test.mjs`, seen to fail against the old
+  gate. The full source-keys gate confirms 8,821 before and after; the
+  four landed checks 45.
+
+### The readings
+
+Four authors wrote 56 items. The four checkers answered every item
+key-covered with no disagreement and found 2 hard: 13.3's catalyst
+self-check, whose two rubric clauses are the rubric of a Practice
+self-check on Section 12.7's page (replaced by one on the Haber-Bosch
+passage), and 14.4's self-check on hydrated metal ions, whose first clause
+a Practice stem prints and whose stem printed that item's key `complex`
+(narrowed to the charge and the size). The parent's read found three
+two-option coin flips — 13.1's "speeds it / slows it", 14.6's buffer
+capacity, 14.7's initial pH — and each became a three-way comparison. Other
+changes from the checkers: 15.3's hydroxide-or-phosphate choice, whose
+distractor is chemically defensible, became a text-in keyed
+`hydroxyapatite`; 12.6's termolecular self-check re-asked an unkeyed
+exercise of the module and became a text-in keyed `molecularity`; 14.7's
+equivalence-point self-check, which handed the indicator choice below it
+its answer, became a choice on the pH at the half-equivalence point; 13.4's
+change in x is keyed for Br₂ (`2x`), which tests the coefficient; 12.2's
+sawdust choice lost the option that printed the section's self-check
+answer. The two sweeps found 0 hard and 25 soft; three were applied: 12.5's
+Arrhenius choice offers bare symbols, 14.6's self-check lost a clause its
+stem does not ask, and 14.7's indicator stem lost the worked example's
+numbers, its fact being the figure caption's. The trial assembly's lint
+refused 14.6's `logarithm` text-in, whose stem printed 12.3's key
+`negative`; it was dropped. The second checker read 19 replacements and
+rewrites and failed 1: 12.7's `Montreal Protocol` text-in, a treaty where
+the section teaches catalysis; dropped. The blind solver worked all twelve
+fill-ins before opening a page and agreed with every section page's
+printed value; it agreed on 35 of 41 and flagged 6 — four names the items
+already accept, 15.1's dissolution under a one-way arrow (the grader
+answers with the form message), and 14.1's HSO₃⁻ + HI under a one-way
+arrow, which is right for a strong acid: the key's other arrow was added
+to `accept` after the solve and the item carried to its new hash.
+
+### Rulings recorded
+
+- 15.3 stands at two items, both on its first objective: the second is
+  calculation, with no usable example, and its term is the section's
+  title. 12.3 and 14.6 the same.
+- 12.4's half-life example is not used: the gate cannot hold an example
+  that leans on an earlier one once its data are restated. Its objective
+  is a self-check.
+- 14.7's half-equivalence choice stands on the Solution of an example
+  ruled not usable: the ruling covers the example's numbers, not the
+  Solution's general statement. The playbook edition says so.
+- `apatite` and `hydroxylapatite` are accepted for 15.3's key: 15.1 and
+  15.3 print them for the same mineral.
+
+### Lessons placed
+
+Six became gate changes with one test (the probe's). Two became rules:
+the three-way comparison, one clause in `kc-prompts/author.md`; a written
+item on a not-usable example's general statement, one sentence in the
+playbook edition. The rest are measured lessons in `kc-run.md` §5 or this
+entry.
+
+### Words
+
+`docs/briefs/chemistry/kc-run.md`, 3,193 → 3,658; `kc-prompts/author.md`,
+1,782 → 1,821; `docs/knowledge-check-playbook-chemistry.md`, 3,354 →
+3,398.
+
+### Close-out
+
+`npm test` green (12,858 tests, none failing); `verify:replay` 10,225 spans;
+`npm run build` and `check:build` clean, the check's page 471,212 bytes;
+the accessibility route added; the browser suite green (207 passed, 2 skipped), with a new test
+of the check (its place after chapter 15, no hints, the periodic-table
+control, a pH, a reaction quotient expression, a text answer).
+`--min-replayed` 10,194 → 10,225; `--min-exercises` 19,898 → 19,952.
+
+### For Derek
+
+1. **14.3's percent-ionization example prints [H₃O⁺] = 0.0081 M and then
+   divides 8.128 × 10⁻³**, a carried value the page does not introduce
+   (the blind solver's note; the answer, 6.5%, is the same either way).
+   **Recommendation:** a one-line re-review fix of the section page under
+   `docs/re-review/README.md` — print the carried value where it is first
+   used — in the next session that touches chapter 14.
+2. **The grader tells a learner who types 14.1-style equations with a
+   one-way arrow that "this reaction does not go to completion".** For a
+   reaction with a strong acid that sentence is wrong, and the check's
+   item now accepts the one-way arrow. **Recommendation:** in the next
+   gate pass, list the section pages' equation keys printed with ⇌ whose
+   reactant is a strong acid or base, and give each its other arrow in
+   `accept`.
+3. **Three gate limits stand** (`kc-run.md` §5, block 5).
+   **Recommendation:** leave them until a block needs one; block 6's
+   examples send the reader to Appendix G and will mostly be ruled out
+   before the gate is asked.
+
+### Next
+
+The 12–15 block's consolidation (`docs/briefs/consolidate.md`,
+"Consolidating a whole document"), in this session; then chapter 16.
