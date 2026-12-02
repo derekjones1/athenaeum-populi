@@ -80,8 +80,8 @@ chemistry, and nuclear chemistry.
 - **Acid-Base Equilibria** — Brønsted-Lowry acids and bases, pH and pOH,
   the relative strengths of acids and bases, the hydrolysis of salts,
   polyprotic acids, buffers, and acid-base titrations.
-- **Equilibria of Other Reaction Classes** — precipitation and dissolution
-  and Lewis acids and bases; Coupled Equilibria is being written.
+- **Equilibria of Other Reaction Classes** — precipitation and dissolution,
+  Lewis acids and bases, and coupled equilibria.
 
 ## Appendices
 

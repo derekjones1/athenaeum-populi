@@ -1058,6 +1058,31 @@ export function speciesClauses(answer) {
   return new Set(clauses.map((clause) => clause.species)).size === clauses.length ? clauses : [];
 }
 
+/**
+ * A lettered answer whose lead names its columns and each part answers one
+ * word per column — "Effect on amount of solid CaHPO _4 , [Ca^{2+} ], [OH^{–}
+ * ]: (a) increase, increase, decrease; … (e) increase, no effect, no effect"
+ * (15.3's printed 105) — as `speciesClauses` reads clauses: one
+ * `{ species, printed, said }` per column, the solid's amount its `mass:`
+ * column, or [] unless the part's words stand one to a column. The column is
+ * paired with the item by the closing's quantity (`askedSpecies`), never by
+ * the part's own compound: part (e) adds the solid itself.
+ */
+export function effectColumns(lead, text) {
+  const head = /^\s*Effect on\s+(.+?)\s*:\s*$/i.exec(String(lead ?? ''));
+  if (!head) return [];
+  const columns = head[1].split(/\s*,\s*(?:and\s+)?/).map((piece) => {
+    const bracketed = /^\[([^\][]+)\]$/.exec(piece.trim());
+    if (bracketed) return { species: tight(bracketed[1]), printed: `[${bracketed[1].replace(/[\s_]/g, '')}]` };
+    const solid = /^(?:the\s+)?(?:amount|mass) of\s+(?:solid\s+)?(.+?)\s*(?:\(\s*s\s*\))?$/i.exec(piece.trim());
+    return solid ? { species: `mass:${tight(solid[1])}`, printed: `amount of solid ${solid[1].replace(/[\s_]/g, '')}` } : null;
+  });
+  const words = String(text ?? '').trim().replace(/[;,.]\s*$/, '').split(/\s*,\s*/);
+  if (columns.length < 2 || !columns.every(Boolean) || words.length !== columns.length
+    || !words.every((word) => /^(?:increases?|decreases?|no (?:effect|change))$/i.test(word))) return [];
+  return columns.map((column, at) => ({ ...column, said: words[at] }));
+}
+
 /** The one of `speciesClauses` whose concentration a closing sentence asks, or null. */
 export function askedSpecies(clauses, closing) {
   // (The solid's amount, "What is the effect on the amount of solid NiCO₃?", is its `mass:` clause.)
@@ -1424,6 +1449,8 @@ function splitUnits(whole) {
         answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : unit.answer,
         // The category head its letter stands under (`categoryHeadParts`).
         ...(categories ? { category: categories.get(part.label) } : {}),
+        // One word per column the answer's lead names (`effectColumns`).
+        ...(segment && effectColumns(answers.lead, segment.text).length ? { columns: effectColumns(answers.lead, segment.text) } : {}),
         // False when the solution letters its parts and prints none for this
         // one (8.4 answers (a)–(c) of five parts): a part the source leaves
         // unkeyed inside a keyed exercise. `chemistry-shapes` flags it.

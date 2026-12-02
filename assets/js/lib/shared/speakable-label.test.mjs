@@ -110,6 +110,7 @@ test('Markdown emphasis in a stem is spoken as its words, never as asterisks', a
   assert.equal(plainMathText('Find $a*b*c$ when *a* is 2.'), 'Find a*b*c when a is 2.');
   // A blank's underscores are untouched.
   assert.equal(unemphasized('an ________ property'), 'an ________ property');
+  assert.equal(unemphasized('a 1.0-*M* solution \\[Ni(NH₃)₆](NO₃)₂'), 'a 1.0-M solution [Ni(NH₃)₆](NO₃)₂', 'a Markdown-escaped bracket is spoken without its backslash');
 });
 
 test('a \\ce inside a fraction reaches the serializer in place, so the fraction is read whole', async (t) => {

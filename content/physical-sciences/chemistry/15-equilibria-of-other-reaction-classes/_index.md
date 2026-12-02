@@ -27,8 +27,7 @@ coupled equilibrium reactions.
 
 - **Precipitation and Dissolution** — writing chemical equations and equilibrium expressions that represent solubility equilibria; and carrying out equilibrium computations involving solubility, equilibrium expressions, and solute concentrations.
 - **Lewis Acids and Bases** — explaining the Lewis model of acid-base chemistry; writing equations for the formation of adducts and complex ions; and performing equilibrium calculations involving formation constants.
-
-The chapter’s remaining section, Coupled Equilibria, is being written and will appear here when it is finished and verified.
+- **Coupled Equilibria** — describing examples of systems involving two (or more) coupled chemical equilibria; and calculating reactant and product concentrations for coupled equilibrium systems.
 
 ---
 

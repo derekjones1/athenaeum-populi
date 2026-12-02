@@ -183,7 +183,11 @@ export const unlinked = (text) => text.replace(/\[([^\]\n]+)\]\((?:\/|https?:\/\
  */
 export const unemphasized = (prose) => prose
   .replace(/\*\*(?=\S)([^*\n]*?\S)\*\*/g, '$1')
-  .replace(/(?<!\*)\*(?=[^\s*])([^*\n]*?[^\s*])\*(?!\*)/g, '$1');
+  .replace(/(?<!\*)\*(?=[^\s*])([^*\n]*?[^\s*])\*(?!\*)/g, '$1')
+  // A Markdown escape before a bracket (`\[Ni(NH₃)₆](NO₃)₂`, Chemistry 2e
+  // 15.3: the one escaped bracket that stops a complex salt reading as a
+  // link) is markup too: the label says the bracket, not the backslash.
+  .replace(/\\([[\]()])/g, '$1');
 
 /** The text with math delimiters stripped — the pre-engine accessible name. */
 export function plainMathText(text) {

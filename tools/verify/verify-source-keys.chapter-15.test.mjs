@@ -13,7 +13,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DISCLOSED_DEVIATIONS, answerEquations, judgeKeyedUnit, judgedVerdict, keylessDeviations, pageItems, sourceMassActions, speciesValues } from './verify-source-keys.mjs';
 import { coverage, sourceExercises } from './verify-source-coverage.mjs';
-import { iceRow, keyedUnits, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
+import { askedSpecies, effectColumns, iceRow, keyedUnits, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
 import { probeModule } from '../source/chemistry-gate-probe.mjs';
 import { shapeOf } from '../source/chemistry-shapes.mjs';
 
@@ -289,4 +289,50 @@ test('a key entry with no `key` that excuses two differently keyed items is refu
     seen.set(id, [...(seen.get(id) ?? []), deviation]);
   }
   for (const [id, entries] of seen) if (entries.length > 1) assert.ok(entries.every((d) => d.key !== undefined), `${id}: several key entries, each must name its key`);
+});
+
+// Chemistry 2e Section 15.3 (m68814): three readings the gate pass before the
+// wave taught the gate (December 1, 2026). Each item is the page's own.
+const xml153 = existsSync(moduleFile('m68814')) ? readFileSync(moduleFile('m68814'), 'utf8') : null;
+const units153 = xml153 ? keyedUnits(xml153) : [];
+const read153 = (item) => {
+  const verdict = judgeKeyedUnit(item, units153);
+  return verdict ? [verdict.exercise.id, verdict.status] : null;
+};
+const held153 = (item, wrongs, id) => {
+  assert.deepEqual(read153(item), [id, 'confirmed'], `${String(item.question).slice(-70)} keyed ${item.answer}`);
+  for (const wrong of wrongs) assert.deepEqual(read153({ ...item, answer: wrong }), [id, 'key-differs'], `${String(item.question).slice(-70)} keyed ${wrong}`);
+};
+
+test('15.3 printed 103: the list ends at the semicolon before its reason — ZnS is listed, AgBr and PbI₂ are not', { skip: !xml153 }, () => {
+  const lead = 'Does the following compound, when dissolved in a 0.01-*M* solution of HClO₄, have a solubility greater than in pure water?';
+  const ask = (compound, answer) => choice(`${lead} ${compound}.`, YES_NO, answer);
+  held153(ask('ZnS', 'yes'), ['no'], 'fs-idp12972608');
+  held153(ask('BaF₂', 'yes'), ['no'], 'fs-idp12972608');
+  held153(ask('AgBr', 'no'), ['yes'], 'fs-idp12972608');
+  held153(ask('PbI₂', 'no'), ['yes'], 'fs-idp12972608');
+});
+
+test('15.3 printed 105: one word per column the answer\'s lead names, held by the closing\'s quantity — part (e) adds the solid itself', { skip: !xml153 }, () => {
+  const lead = 'What is the effect on the amount of CaHPO₄ that dissolves and the concentrations of Ca²⁺ and HPO₄²⁻ when the following is added to a mixture of solid CaHPO₄ and water at equilibrium?';
+  const options = ['increases', 'decreases', 'no effect'];
+  const ask = (added, closing, answer) => choice(`${lead} ${added}. What is the effect on ${closing}?`, options, answer);
+  held153(ask('CaHPO₄', 'the amount of solid CaHPO₄', 'increases'), ['no effect', 'decreases'], 'fs-idp12990000(e)');
+  held153(ask('CaHPO₄', 'the concentration of Ca²⁺', 'no effect'), ['increases'], 'fs-idp12990000(e)');
+  held153(ask('CaCl₂', 'the amount of solid CaHPO₄', 'increases'), ['decreases'], 'fs-idp12990000(a)');
+  held153(ask('HCl', 'the concentration of Ca²⁺', 'increases'), ['decreases'], 'fs-idp12990000(b)');
+  held153(ask('NaOH', 'the amount of solid CaHPO₄', 'decreases'), ['increases'], 'fs-idp12990000(d)');
+  // The source heads its third column [OH⁻], not the [HPO₄²⁻] the stem asks:
+  // no column is read for HPO₄²⁻, and the item is not confirmed through one.
+  const e = units153.find((unit) => unit.id === 'fs-idp12990000(e)');
+  assert.deepEqual(e.columns.map((column) => column.said), ['increase', 'no effect', 'no effect']);
+  assert.equal(askedSpecies(e.columns, 'What is the effect on the concentration of HPO₄²⁻?'), null);
+  assert.deepEqual(read153(ask('CaCl₂', 'the concentration of HPO₄²⁻', 'decreases')), ['fs-idp12990000(a)', 'prose-key']);
+  assert.deepEqual(effectColumns('Effect on amount of solid X, [Y]:', 'increase, increase, decrease'), [], 'three words to two columns');
+});
+
+test('15.3 printed 101(a): a K_sp expression followed by its arithmetic in one chain is the expression', { skip: !xml153 }, () => {
+  assert.deepEqual(sourceMassActions('K _sp = [Mg^{2+} ][F^{–} ]^{2} = (1.21 × 10^{–3} )(2 × 1.21 × 10^{–3} )^{2} = 7.09 × 10^{–9}').map((entry) => entry.canon), ['K:sp^1 = [F^-]^2 [Mg^2+]^1']);
+  const stem = 'The following question is taken from a Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. Solve the following problem: MgF₂(*s*) ⇌ Mg²⁺(*aq*) + 2F⁻(*aq*). In a saturated solution of MgF₂ at 18 °C, the concentration of Mg²⁺ is 1.21 × 10⁻³ *M*. The equilibrium is represented by the preceding equation. Write the expression for the solubility-product constant, Ksp, and calculate its value at 18 °C. Enter the expression for Ksp.';
+  held153(textin(stem, 'Ksp = [Mg²⁺][F⁻]²', 'mass-action'), ['Ksp = [Mg²⁺][F⁻]', 'Ksp = [Mg²⁺]²[F⁻]'], 'fs-idp11595856(a)');
 });

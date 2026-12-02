@@ -385,7 +385,7 @@ goes wrong.
   names only exercises the page renders.
 - **Every item needs a `hint`** that names the method or the place to look,
   never the result.
-- **A `textin` question takes no math and no power of ten** (playbook
+- **A `textin` question takes no math; a power of ten is Unicode** (playbook
   "Notation").
 - At most 2–3 interactive items in a row in the BODY; a Check Your Learning
   with more parts than that is split by a sentence of the source's own text

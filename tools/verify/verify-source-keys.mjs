@@ -116,7 +116,7 @@ import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/m
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -2388,6 +2388,66 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 3797,
     reason: '78(a): the source\'s answer drawing for HCl + PH₃ draws its second row with a flaw the model answer names in one sentence after the image, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp135248',
+    kind: 'key',
+    key: '4\\times10^{-21}',
+    erratum: 3806,
+    reason: 'printed 90: the source prints 4.4 × 10⁻²² M; Appendix K\'s K_f for Fe(CN)₆³⁻, 2 × 10⁴³ (one figure), gives 0.0888/(2 × 10⁴³ × (1.0 × 10⁻⁴)⁶) = 4.44 × 10⁻²¹, keyed 4 × 10⁻²¹; no route through this book\'s data reproduces the print (decision 8)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idm235264',
+    kind: 'key',
+    key: '7.63',
+    erratum: 3807,
+    reason: 'printed 99: the stem prints K = 1.0 × 10⁻²⁶ for H₂S and the source\'s 7.66 was worked from 8.9 × 10⁻²⁷ (Appendix H\'s K_a1 K_a2); the stem stands and its constant gives pH 7.63 (decision 10)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp11595856(c)',
+    kind: 'key',
+    key: '1.78\\times10^{-9}',
+    erratum: 3808,
+    reason: 'printed 101(c): the source\'s ion product 1.77 × 10⁻⁹ squares [F⁻] rounded to 1.33 × 10⁻³; carried, 1.00 × 10⁻³ × (1.3333 × 10⁻³)² = 1.78 × 10⁻⁹ (decision 11)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp12990000(a)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    key: 'decreases',
+    erratum: 3816,
+    reason: 'printed 105(a), CaCl₂: the source answers under the heading "amount of solid CaHPO₄" where the stem asks "the amount of CaHPO₄ that dissolves", the inverse quantity; the first choice of the part asks the stem\'s quantity and is keyed for it (ruled after the blind solve, which read the item two ways); the source prints increase',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp12990000(b)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    key: 'increases',
+    erratum: 3816,
+    reason: 'printed 105(b), HCl: the source answers under the heading "amount of solid CaHPO₄" where the stem asks "the amount of CaHPO₄ that dissolves", the inverse quantity; the first choice of the part asks the stem\'s quantity and is keyed for it (ruled after the blind solve, which read the item two ways); the source prints decrease',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp12990000(d)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    key: 'increases',
+    erratum: 3816,
+    reason: 'printed 105(d), NaOH: the source answers under the heading "amount of solid CaHPO₄" where the stem asks "the amount of CaHPO₄ that dissolves", the inverse quantity; the first choice of the part asks the stem\'s quantity and is keyed for it (ruled after the blind solve, which read the item two ways); the source prints decrease',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md',
+    exercise: 'fs-idp12990000(e)',
+    kind: 'key',
+    itemType: 'multiplechoice',
+    key: 'no effect',
+    erratum: 3816,
+    reason: 'printed 105(e), CaHPO₄: the source answers under the heading "amount of solid CaHPO₄" where the stem asks "the amount of CaHPO₄ that dissolves", the inverse quantity; the first choice of the part asks the stem\'s quantity and is keyed for it (ruled after the blind solve, which read the item two ways); the source prints increase',
   },
   {
     page: 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md',
@@ -4895,6 +4955,11 @@ export function sourceMassActions(answer) {
     .replace(new RegExp(`^[^=]*[⇌⟶][^=]*?\\s(?=${EXPRESSION_LEFT})`), '')
     .replace(/(\]\s*(?:\^\s*\{?\s*-?\d+\s*\}?)?)\s+-?\d[\d.]*(?:\s*[×x]\s*10\s*\^\s*\{?-?\d+\}?)?\s+[A-Za-z].*$/, '$1')
     .replace(new RegExp(`^(?:[A-Z]?[a-z]+,?\\s+)+(?=${EXPRESSION_LEFT})`), '')
+    // An expression followed by its arithmetic in one chain — "K _sp =
+    // [Mg^{2+} ][F^{–} ]^{2} = (1.21 × 10^{–3} )(2 × 1.21 × 10^{–3} )^{2} =
+    // 7.09 × 10^{–9}" (15.3's printed 101(a)): the expression alone, cut at
+    // the first "= (" of numbers after its last bracket.
+    .replace(/^([KQ][A-Za-z]{0,3}\s*=\s*[^=]*\](?:\s*\^\s*\{?\s*-?\d+\s*\}?)?)\s*=\s*\(\s*-?\d.*$/, '$1')
     .replace(/^([KQ][A-Za-z]{0,3}\s*=[^=]+?)\s*=\s*-?[\d.]+(?:\s*[×x]\s*10\s*\^\s*\{?-?\d+\}?)?\s*[A-Za-z]*\s*$/, '$1')
     .trim())
     .filter((piece) => piece.includes('='))
@@ -5411,7 +5476,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   if (member) {
     // A bracketed concentration ends at its bracket: "[H _3 O^{+} ] and [
     // HCO 3^{−} ] are practically equal" (14.5's printed 72) lists [HCO₃⁻].
-    const listed = unit.answer.split(/,|\s(?:and|or)\s/).map((piece) => tightMember(piece.replace(/^(\s*\[[^\]]*\]).*$/s, '$1'))).filter(Boolean);
+    // The list ends at a semicolon before its reason: "BaF _2 , Ca _3 (PO _4 )
+    // _2 , ZnS; each is a salt of a weak acid" (15.3's printed 103) lists ZnS.
+    const listed = unit.answer.split(/[,;]|\s(?:and|or)\s/).map((piece) => tightMember(piece.replace(/^(\s*\[[^\]]*\]).*$/s, '$1'))).filter(Boolean);
     const wanted = listed.includes(tightMember(member)) ? 'yes' : 'no';
     if (foldedPlain(item.answer) === wanted) return { status: 'confirmed', exercise };
     return { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}, which ${wanted === 'yes' ? 'lists' : 'does not list'} ${JSON.stringify(member)}; page keys ${JSON.stringify(item.answer)}` };
@@ -5494,6 +5561,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
     const species = speciesClause(unit.answer, askedClosing(item.question));
     if (species) said = species;
+    // One word per column of the answer's lead — "Effect on amount of solid
+    // CaHPO _4 , [Ca^{2+} ], …: (e) increase, no effect, no effect" (15.3's
+    // printed 105, keyed-units `effectColumns`): the word under the column the
+    // closing asks, said as the option that is it or its plural.
+    const column = unit.columns ? askedSpecies(unit.columns, askedClosing(item.question)) : null;
+    if (column) said = item.options.find((option) => foldedPlain(option) === foldedPlain(`${column.said}s`)) ?? column.said;
     // "no effect except to increase the amount of solid NiCO _3" (15.1's
     // Example 12 Check Your Learning, part (c)): the solid's amount
     // increases, and every concentration the part asks has no effect.

@@ -11638,6 +11638,117 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3792,
       "rationale": "The glossary entry for “complex ion” says the central atom is “surrounding” the ligands. The page prints “surrounded by”, with a visible Source note after the glossary (“the wording of the Key-terms entry for complex ion differs from the source’s, which is at odds with the section’s own sentence on complex ions.”) and a footer clause (“‘surrounding’ corrected to ‘surrounded by’ in the Key-terms entry for complex ion, against the body’s own sentence, with a Source note”). A `reconciliation-decisions.json` entry. Found by the claim pass (Finding 15.2-A), ruled by the parent (rulings, 15.2 #6), December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idp135248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3806,
+      "rationale": "The answer to the iron cyanide exercise prints 4.4 × 10⁻²² M, ten times the value Appendix K’s formation constant gives (4 × 10⁻²¹ M at one figure), and its stem gives an amount of complex and no volume. The page keys 4 × 10⁻²¹ and ends the stem “(Assume the volume is 1.00 L.)”, with a visible Source note (“the answer graded here is not the one the source prints for the iron(III) ion concentration; the source’s value does not follow from the stem’s data and the formation constant Appendix K lists.”) and a footer clause for the key and for the added sentence. A `DISCLOSED_DEVIATIONS` line (kind `key`, with the key). Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idm235264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3807,
+      "rationale": "The manganese sulfide exercise prints K = 1.0 × 10⁻²⁶ for hydrogen sulfide, where its answer, pH 7.66, follows from 8.9 × 10⁻²⁷ (the product of the Appendix H constants, printed by the preceding exercise). The page keeps the stem as printed and keys 7.63, the pH its data give, with two visible Source notes (“the answer graded here is not the one the source prints for the pH; the source’s value does not follow from the stem’s data.” and “the equilibrium constant in the stem is not the one that follows from the ionization constants this book’s Appendix H lists for hydrogen sulfide. The answer graded here follows the stem as printed.”). A `DISCLOSED_DEVIATIONS` line (kind `key`, with the key). Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idp11595856"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3808,
+      "rationale": "The magnesium fluoride exercise prints the ion product as 1.77 × 10⁻⁹, squaring a fluoride concentration already rounded to 1.33 × 10⁻³; carried, it is 1.78 × 10⁻⁹, and the judgment (no precipitate) is unchanged. The page keys 1.78 × 10⁻⁹ with a visible Source note (“the answer graded here is not the one the source prints for the reaction quotient; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.”). A `DISCLOSED_DEVIATIONS` line (kind `key`, with the key). Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idm386291088"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3809,
+      "rationale": "The coral-reef passage prints K = K_sp/K_a2 = 180, two figures from two-figure constants whose quotient is 185, or 1.9 × 10² to two figures. The page prints $1.9 \\times 10^{2}$ with a visible Source note (“the source prints this equilibrium constant as 180. The two constants it is computed from have two significant figures each, and their quotient is printed here to two, $1.9 \\times 10^{2}$.”) and a footer clause shared with the aluminum hydroxide constant. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idp25643760"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3810,
+      "rationale": "The aluminum hydroxide passage prints K = K_sp K_f = 22, two figures from a K_sp of one. The page prints $2 \\times 10^{1}$ with a visible Source note (“the source prints this equilibrium constant as 22. The solubility product of aluminum hydroxide has one significant figure, and the product is printed here to one, $2 \\times 10^{1}$.”) under the same footer clause as the coral-reef constant. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idm596544"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3811,
+      "rationale": "The first example, part (b), prints [OH⁻] = 5.5 × 10⁻¹⁰ from a pOH rounded to 9.26 and a molar solubility of 1.2 × 10⁻⁴ M, two figures from a one-figure K_sp. The page prints the carried values under the standing Source note on rounded intermediates and the result $1 \\times 10^{-4}$ *M* with a second Source note (“the source prints this molar solubility as $1.2 \\times 10^{-4}$ *M*, with two significant figures. The solubility product of aluminum hydroxide has one, and the molar solubility is printed here to that one figure.”) and a footer clause. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idm596544"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3812,
+      "rationale": "The first example closes that the solubility in the buffer is “approximately ten million times greater” than in pure water, where its own two results differ by about twenty thousand (part (a) ignores the hydroxide ion of pure water). The page keeps the sentence as printed, with a visible Source note (“the two molar solubilities this example computes differ by a factor of about twenty thousand ($1 \\times 10^{-4}$ *M* against $5 \\times 10^{-9}$ *M*), not ten million.” followed by the hydroxide ion of pure water and the several-million ratio it gives) and a footer clause. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idm329760",
+        "fs-idp15140704"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3813,
+      "rationale": "The answer to the first example’s Check Your Learning, 0.1 M, follows the example’s method but dissolves more aluminum hydroxide than the 0.100 M formic acid buffer can neutralize. The page keys 0.1 and keeps the stem as printed, with a visible Source note after the item (“this item is answered by the example’s method, which takes the buffer’s pH as unchanged however much of the solid dissolves.”) and a footer clause. No deviation line. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idp14732576"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3814,
+      "rationale": "The silver bromide example prints [Br⁻] = 0.00532 M, where 1.00 g ÷ 187.77 g/mol in 1.00 L is 0.00533 M, and a total mass of 1.85 g summed from two rounded masses, where the carried sum is 1.86 g. The page prints 0.00533 M and 1.86 g with a visible Source note (“the source prints the bromide ion concentration as 0.00532 *M*, which does not follow from 1.00 g of AgBr and its molar mass, and the total mass of Na₂S₂O₃ as 1.85 g, the sum of the two masses after each was rounded. Here both are worked with the digits that are carried.”) and a footer clause. Found in the §15.3 run, December 1, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68814",
+      "sourceElementIds": [
+        "fs-idp12990000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3816,
+      "rationale": "The answer to the calcium hydrogen phosphate exercise heads its first column “amount of solid CaHPO₄” where the stem asks the amount that dissolves, and its third “[OH⁻]” where the stem asks [HPO₄²⁻]. The page asks three items per addition and keys the first for the stem’s quantity (the inverse of the source’s first column), so parts (a), (b), (d), and (e) each have a `DISCLOSED_DEVIATIONS` key entry, with one visible Source note (“the answers graded for the four items above that ask about the amount that dissolves are not the ones the source prints for this exercise; the source’s values answer a different quantity than the question’s words ask for.” and the misprint of the second concentration’s label) and a footer clause. Found in the §15.3 run, December 1, 2026."
     }
   ]
 }

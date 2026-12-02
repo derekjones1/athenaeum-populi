@@ -658,7 +658,9 @@ finished page; an author still lists only the first two kinds.
     masses moved, "*Source note:* the molar masses in this section’s
     examples are computed from this book’s periodic table (Appendix A), so
     they differ in their last digits from the ones the source prints; the
-    examples’ results are the same." The footer says so in one clause.
+    examples’ results are the same." — closing ", except where a note below
+    says otherwise." where a result moved for another reason. The
+    footer says so in one clause.
     Data an example or a stem GIVES is never changed.
   - **A worked example never reuses a value it has rounded.** A value that
     answers a question the example asks is printed at its figures (1.31 ×
@@ -672,7 +674,9 @@ finished page; an author still lists only the first two kinds.
     value is printed with the digits that are carried, and only the result
     is rounded; the results are the same, except where a note below says
     otherwise." — a footer clause, and one
-    erratum per module.
+    erratum per module. A carried value is a digit more of a number the
+    example prints, or of an appendix constant named in its linked
+    parenthesis (15.3's p$K_\text{a}$, 4.745).
   - **A molar mass a stem states for a named compound** prints the table's
     value at the stem's own count of figures, with an item-level Source
     note, when the table gives another (3.4: ethanol 46.07 where the
@@ -798,7 +802,8 @@ finished page; an author still lists only the first two kinds.
   for the 273. A result that moves is a correction (9.2's gas thermometer,
   −33.3 °C for the source's −33.4).
 - **A worked example's result with more figures than its data give, or
-  FEWER, is corrected as a key is**, with a Source note directly after the
+  FEWER, is corrected as a key is** — a constant the body computes too —
+  with a Source note after the
   display that says what the source prints: 9.3's propane example prints
   14 L of O₂ from 2.7 L of propane for the source's 13.5 L.
 - **Where two routes of this book end one unit apart, the key is the ideal
@@ -810,6 +815,8 @@ finished page; an author still lists only the first two kinds.
   the small-$x$ approximation and the exact root (14.7: 2.50 beside 2.51).
   More than two units apart, the stem names the approximation: "Assume
   that the change in concentration is small compared with 0.0325 *M*."
+  Where the approximation fails the 5% test the key is the exact root, no
+  sentence is added, and the hint names the test, never its verdict.
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -1148,6 +1155,11 @@ digits, never states the shape of the result. The line is drawn by pairs:
   but the erratum says "the book's table against the source's factor",
   not a slip, and the note says "does not follow from the stem's pressure
   and the table's factor".
+- **A source answer that gives another quantity than the question's words
+  ask** (the solid left, for "the amount that dissolves") is not the key:
+  the item asks the stem's quantity and is keyed for it, a correction whose
+  note closes "the source’s value answers a different quantity than the
+  question’s words ask for."
 - **A key widened to accept a second answer the page's own data or a
   measurement supports** (6.5: hydrogen; barium) carries the note
   "*Source note:* the answer graded for this exercise is not only the one
@@ -1187,7 +1199,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
   does not say which option the measured value favours. A constant a
   stem prints that Appendix J or K lists differently stands the same way;
   its note links the appendix and cites nothing else (15.1's
-  CaSO₄·2H₂O).
+  CaSO₄·2H₂O); a key that moves with it takes its "the answer graded …"
+  note first.
 - **A part that leans on an earlier part restates that part's GIVEN data,
   never its result — and not a datum that answers an earlier part** (9.5's
   balloon: parts (d)–(f) restate the cool air's density and the hot air's
@@ -1437,11 +1450,10 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
 - **Accessible names.** `assets/js/lib/shared/speakable-label.mjs` spells
   each `\ce{…}` in the prose Unicode for MathLive, so a compound sounds the
   same in a sentence and in a label.
-- **A `textin` question cannot print a power of ten** (lint: no `$…$`, no
-  Unicode exponent such as `10²³`). Word the stem without the number, write
-  the number out in digits with a footer clause (10.4: "a constant pressure
-  of 1,000,000 Pa" for the source's 10⁶ Pa), or use `multiplechoice` where
-  the stem names a set — never options the author invents.
+- **A `textin` question prints a power of ten in Unicode** (`7.1 × 10⁻¹²`;
+  lint: no `$…$`).
+- **A bracketed complex salt in a stem escapes ONE bracket**:
+  `\[Ni(NH₃)₆](NO₃)₂` (lint: a `\[…\]` pair is the site's display math).
 
 ## Shape rows
 
@@ -1480,7 +1492,10 @@ shift ("no effect"), and then in every part of it. A stem that asks no
 direction in its own words closes "In which direction will the system
 proceed to reach equilibrium?" After a quotient the key prints, the
 `judgment-with-number` row; where the quotient is no number ("undefined"),
-the choice first, then a `selfcheck` for the quotient.
+the choice first, then a `selfcheck` for the quotient. An "effect on" each
+of several quantities is one choice per quantity, the options increases,
+decreases, no effect, each closing with the stem's own words for its
+quantity.
 
 ### `judgment-with-number`
 

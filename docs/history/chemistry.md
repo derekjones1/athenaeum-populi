@@ -12611,3 +12611,209 @@ suite was not re-run for these edits; the 15.3 run's close-out runs it.
 
 Section 15.3 Coupled Equilibria, run now as the test of the consolidated
 playbook and recipe, and measured against the 15.1–15.2 run.
+
+## Section 15.3, which finishes chapter 15: the test of the consolidated playbook and recipe (December 1, 2026)
+
+Derek: “author another section as a test to make sure what we've done with
+the playbook and instructions is sound and produces similar or better
+results.” One parent session from `docs/briefs/chemistry/run.md` as
+consolidated and amended the same day; one section, so by the recipe's
+table no Clerk for the facts, the landing line, or the pins.
+
+### The section
+
+15.3 Coupled Equilibria (m68814): 5 figures (3 captioned, 2 drawings), 1 key
+term, 2 worked examples each with a Check Your Learning fill-in, and the 10
+keyed exercises as 37 Practice items (12 fill-ins, 22 choices, 1 expression
+text-in, 2 self-checks); 12 unkeyed omitted. 39 items, 37 auto-graded. The
+landing lists the three sections and the cover's clause is gone; chapter 15
+is complete.
+
+### Rulings before the wave (run facts decisions 1–16)
+
+A values agent ran 37 printed values: 28 agree with the source, 9 do not.
+
+- **Keys corrected**: printed 90, 4 × 10⁻²¹ for the source's 4.4 × 10⁻²²
+  (Appendix K's one-figure K_f; no route through this book's data gives the
+  print), with "(Assume the volume is 1.00 L.)" added, the next exercise's
+  words; printed 99, pH 7.63 from the K the stem prints, where the source's
+  7.66 was worked from Appendix H's 8.9 × 10⁻²⁷ — the stem stands, as 15.1
+  and 15.2 ruled five times; printed 101(c), 1.78 × 10⁻⁹ for a 1.77 that
+  squares a rounded intermediate.
+- **Body and example numbers**: K = 1.9 × 10² for the coral-reef passage's
+  180; 2 × 10¹ for the aluminum hydroxide passage's 22 (a one-figure K_sp);
+  Example 1 carried through pK_a 4.745 to 1 × 10⁻⁴ *M*; Example 2's bromide
+  0.00533 *M* and total 1.86 g, and four misprints set right.
+- **The exact root where the approximation fails the 5% test** (printed 95,
+  97): the source keys the root, the stem takes no sentence, and the
+  approximation two units away is not graded right.
+- **Printed 105's third column** is headed [OH⁻] in the source's answer and
+  is HPO₄²⁻'s in every part; the page asks what the stem asks.
+
+### What each reading found
+
+- **Author** (Opus, one round, then three resumes for rulings): the page
+  verified on its first round. It found five source defects the run facts
+  had not: Example 2's conversion factor printed upside down, the glossary's
+  missing "by", "solublities", the carbonate charge "−2", and printed 105's
+  first column.
+- **Gate agent** (Opus, one round): three readings taught with tests — a
+  list member before a semicolon, the answer's column heads for an "effect
+  on" exercise (`effectColumns`), an expression followed by its arithmetic.
+  Nine more items confirmed on the page; no other page moved.
+- **Checker** (Opus; it opened the playbook from the top through "Notation",
+  measured before its report was used): 3 defects, no wrong key or example
+  number. The worst no gate could see: `\[Ni(NH₃)₆\]` in a stem is the
+  site's display-math delimiter and rendered as a centered block with the
+  brackets gone. Also the wrong variant of the molar-mass note, and Example
+  1 not retracing from what it printed.
+- **Claim pass**: 4 findings, and it overturned the parent. Decision 5 had
+  corrected Example 1's "ten million times greater" to "twenty thousand",
+  the ratio of the example's own two results. The reader showed part (a)
+  ignores the 1.0 × 10⁻⁷ *M* hydroxide ion of pure water; with it the
+  solubility in water is 2 × 10⁻¹¹ *M* and the source's sentence is the right
+  size. The sentence is back as printed with a Source note that gives both.
+  It also found the first Check Your Learning's 0.1 *M* needs more acid than
+  its buffer holds (a note names the method's assumption).
+- **Consistency reading**: 10 findings. Ruled: a key that moves under a stem
+  constant takes both notes, as 15.1's do; the small-change hints name the
+  test, not its verdict; "Enter the reaction quotient, $Q$." as 15.1 closes;
+  the Link to Learning anchors cover the words that describe the
+  destination.
+- **Fix check**: 2 changes, 5 judgments; it caught a note that said "third
+  concentration" for the second.
+- **Blind solve** (a fresh Fable agent, 37 items): 30 agree, 0 disagree, 7
+  flagged. Five flags were one finding: printed 105's first choice asked
+  "the amount of solid CaHPO₄" under a stem that asks "the amount of CaHPO₄
+  that dissolves" — opposite directions, and the solver could not tell
+  which was wanted. Ruled by the book's own precedent (5.3): the item asks
+  the stem's quantity and is keyed for it, the inverse of the source's
+  column, four key deviations and one note. A second fresh solver given the
+  five new stems answered all five as keyed and read none two ways.
+
+### Rulings reversed in the run
+
+- **Decision 5** ("twenty thousand"), by the claim pass, above.
+- **Decision 13 and a round-1 ruling** (printed 105 asks "the amount of
+  solid"), by the blind solve, above.
+- **Decision 4's carried 4.745** stood, but the example now shows where it
+  comes from: the Appendix H parenthesis the playbook gives a worked example
+  that uses a constant it does not print.
+
+### The test: this run against 15.1–15.2
+
+| | 15.1–15.2 (two sections, 173 items) | 15.3 (one section, 39 items) |
+|---|---|---|
+| Author rounds | resumed 7 and 6 times | one round, 3 resumes for rulings |
+| Author's first round verified | after rework of the forms files' stems | yes |
+| Gate agent | resumed 10 times, peak 754k | one round, peak 110k |
+| Checker defects | 7 and 7, no wrong key | 3, no wrong key |
+| Checker read the playbook | 15.2 yes; 15.1 240 of 3,140 lines | yes, measured |
+| Blind solve | 132 agree, 2 disagree, 20 flagged | 30 agree, 0 disagree, 7 flagged |
+| Parent rulings reversed | 6 | 2 |
+| Author held at first write / peak | 279k, 310k / 370k, 488k | 297k / 355k |
+| Subagent tokens | about 5.0 million | about 1.75 million |
+
+Read with care: one section is not two, and 15.3 has no new shape and a
+third of 15.1's items. What the comparison supports: the consolidated
+playbook and recipe were followed without a rule being missed that an
+earlier run would have caught — the three readers after the author found
+judgments and one rendering bug, not dropped rules; no pre-built page went
+to the author and its first round verified; the gate agent finished in one
+round. What it does not show: a saving in what an author reads. The author
+held 297 thousand tokens before its first write, the same as before; the
+playbook's 337 words are a rounding error beside the run facts, the keys,
+the values, the source, and the exemplar pages. And the two most serious
+findings of the run — the "ten million" sentence and the two-way stem —
+were the parent's rulings, caught by the claim pass and the blind solve as
+designed.
+
+### What the process got wrong
+
+- **The parent corrected a body claim against the example's own numbers
+  before the claim pass had read it.** A claim is the claim pass's; a
+  ruling on one is provisional until then, as a key ruling waits for the
+  consistency reader.
+- **The parent ruled a closing that asked a different quantity than its
+  stem** (twice: decision 13 and round 1). The solver found it; the playbook
+  now has the rule.
+- **The parent told the gate agent fourteen items were confirmed when
+  eight were prose-keyed**; the agent read the gate and said so.
+- **A stale sentence in "Notation" and in `author.md`** said a text-in
+  question cannot print a power of ten, against the rule and lint the
+  previous run added; the checker found the contradiction. Both corrected.
+
+### Lessons, placed
+
+A lint (`passthrough-delimiter-in-item`, on, measured 0 after the page's
+fix); a grader-side fix with a test (the accessible name drops a Markdown
+escape before a bracket); three gate readings with tests; eight playbook
+sentences (the molar-mass note's third case; a carried value comes from a
+number the example prints; the "effect on" choices of the `direction` row;
+one escaped bracket; both notes under a stem constant; the hint where the
+approximation fails the 5% test; a constant the body computes is held as an
+example's result is; a source answer that gives another quantity than the
+question asks). `docs/subjects/chemistry.md`, 34,309 → 34,457 (budget
+34,459: 148 of its 150 words of headroom spent, so the next run
+consolidates it). `docs/briefs/chemistry/author.md`, 4,564 → 4,565.
+
+### The `\dfrac` watch list
+
+None reported on 15.3.
+
+### What the run cost
+
+Twelve agents: values 0.11 million tokens, author 0.36, gate 0.11, checker
+0.28, claim pass 0.13, consistency 0.28, fix check 0.16, two solvers 0.15,
+errata drafter 0.12, decisions Clerk 0.06 — about 1.75 million.
+
+### Close-out
+
+Errata 3806–3822 (17 entries) with a "Reviewed and not errata" section of
+three. Seven `DISCLOSED_DEVIATIONS` lines (printed 90, 99, 101(c), and four
+parts of 105); ten decisions entries. No register row. Pins: 856 mapped
+sections, Chemistry 78; `--min-confirmed` 8,792 → 8,821; `--min-covered`
+5,667 → 5,686; `--min-replayed` 10,182 → 10,194; `--min-exercises` 19,859 →
+19,898. `npm test`, `verify:replay`, `source:verify`, the build, `check:build`,
+and the browser suite (204 passed, 2 skipped) green; `check:external-links` reports no
+dead link on the page; `verify:typed` on chapter 15: 194 items, 0 not graded correct, and 37
+variant writings on 15.3 with none refused; the page measured at 390 px
+(`scrollWidth` equal to `clientWidth`) and read in three tiles by the
+parent. `corpus:budget` inside every budget.
+
+### For Derek
+
+1. **Example 1's "ten million times greater" is kept, with a Source note
+   that says its part (a) leaves out water's own hydroxide ion.** The
+   example's 5 × 10⁻⁹ *M* stays as the source works it.
+   **Recommendation:** keep — the note gives the learner both numbers and
+   the reason. To take the other side: correct part (a) to 2 × 10⁻¹¹ *M*,
+   which rewrites a worked example the source teaches by "the dissolution
+   equilibrium only".
+2. **Printed 105's first choice is keyed against the source's column**
+   (four keys), because the stem asks what dissolves and the answer gives
+   the solid left. **Recommendation:** keep; it is 5.3's precedent and the
+   second solver read it one way. To take the other side: ask "the amount
+   of solid CaHPO₄" in a restated lead-in, with the source's keys.
+3. **The two body constants (1.9 × 10² and 2 × 10¹)** are corrected as an
+   example's result is, under a clause this run added to that rule.
+   **Recommendation:** keep the clause; say if a constant in running text
+   should stand as printed.
+4. **The playbook's headroom is spent again (2 words left)**, by eight
+   sentences the readings asked for. **Recommendation:** the Knowledge
+   Check run opens with the consolidation the headroom rule prescribes.
+5. **`run.md` has no room for the lesson this run taught the parent** ("a
+   ruling on a body claim waits for the claim pass"). **Recommendation:**
+   raise its budget from 7,100 to 7,250, as recommended above, and add the
+   sentence beside "A ruling that corrects a key waits for the consistency
+   reader".
+6. **What an author holds did not fall** (297 thousand tokens before its
+   first write). The measured reading is run facts, keys, values, source,
+   and exemplars, in that order after the playbook. **Recommendation:**
+   leave it; you asked for accuracy over savings, and nothing it read was
+   idle.
+
+### Next
+
+Chapter 15 closes Knowledge Check block 5 (chapters 12–15): the next run is
+that block's check, from `docs/briefs/chemistry/kc-run.md`.

@@ -2238,6 +2238,14 @@
   "03c7fe66d4d23048": {
    "verdict": "ok"
   },
+  "03cf300626705805": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11209952, [Ba2+] 2.2e-9 (exact root, decision 9); round-2 edit (old hash 2dd936ed9835fcc8, new 03cf300626705805)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "03d0b3222b9bd3b9": {
    "verdict": "ok",
    "note": "glossary recall: nonparental type — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -5038,6 +5046,15 @@
     "result": "agrees"
    }
   },
+  "09054e51e727fce2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp510128, [Pb2+] molar solubility 2.1e-11; round-2 edit (old hash ccaa6d223dda7fe3, new 09054e51e727fce2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is the exact root's 2.1 × 10⁻¹¹, the source's (fs-idp510128); the approximation's 2.0 × 10⁻¹¹ is one unit away and inside last-digit:1, which the item carries for the fetched constants — two routes one unit apart (playbook Numeric keys)."
+   }
+  },
   "0906a56acf82b423": {
    "verdict": "ok",
    "note": "re-read against CNXML m46023 and current page",
@@ -5759,6 +5776,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "0a649acf8b22d17b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608 solution, carried whole as model answer"
   },
   "0a66bf2402a9c2f0": {
    "verdict": "ok",
@@ -7532,6 +7553,14 @@
   "0d8b5bdf31077fff": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0d8c997a0a9a0541": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608, compound Ca3(PO4)2 (answer lists BaF2, Ca3(PO4)2, ZnS)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -11463,6 +11492,14 @@
     "result": "agrees"
    }
   },
+  "14a64fb4aaaaf162": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608, compound BaF2 (answer lists BaF2, Ca3(PO4)2, ZnS)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "14a7e72978e8d7cf": {
    "verdict": "ok",
    "note": "Review fs-id1059498 key C; body fs-id1331361",
@@ -11786,6 +11823,14 @@
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "1535d70d80668f18": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (d) NaOH, amount that dissolves — keyed for the stem's quantity (source column gives amount of solid), blind-solve ruling; old hash d6825d29a46ca192, new 1535d70d80668f18",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -25387,6 +25432,14 @@
     "result": "agrees"
    }
   },
+  "2e24f7ba35de4cc8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (e) CaHPO4, amount that dissolves — keyed for the stem's quantity (source column gives amount of solid), blind-solve ruling; old hash 0f7b59d680eacefe, new 2e24f7ba35de4cc8",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2e25abd781b297d9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): No damping, raised 5cm (max at t=0 -> cosine), first returns to highest position after one full period T=1/3s -> omega=2*pi/(1/3)=6*pi; y=5cos(6*pi t). Matches CNXML Try It solution.",
@@ -28115,6 +28168,14 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): parent: r=5sqrt2/sqrt2=5, theta=pi-2pi/3=pi/3",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "33337c26e654feb9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (b) HCl, amount that dissolves — keyed for the stem's quantity (source column gives amount of solid), blind-solve ruling; old hash a1a64898d96c6e50, new 33337c26e654feb9",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -30916,6 +30977,14 @@
    "verdict": "ok",
    "note": "Source fs-id1205466; model answer is solution fs-id1374247 verbatim; checks are its clauses."
   },
+  "38bc48d55fb2309a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (d) NaOH, [HPO4 2-] (source column headed [OH-], decision 13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "38bd07fe12e1151f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -33435,6 +33504,14 @@
   "3d7e2fe126bcda68": {
    "verdict": "ok",
    "note": "KC 2 8.6 § Oxygenic and Anoxygenic Photosynthesis, m58824",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3d7fab1a339f2e1b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (b) HCl, [HPO4 2-] (source column headed [OH-], decision 13)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -40717,6 +40794,14 @@
     "result": "agrees"
    }
   },
+  "4b16fc2767849431": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (c) KClO4, [HPO4 2-] (source column headed [OH-], decision 13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4b18784170ca6bb8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -41213,6 +41298,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "4c035677bde8b21c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (d) NaOH, [Ca2+]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is the source's (fs-idp12990000(d): [Ca²⁺] increase) and the section's reasoning: hydroxide takes HPO₄²⁻, the dissolution shifts right. A second solid, Ca₃(PO₄)₂, is outside the exercise, which asks about the one equilibrium of solid CaHPO₄ and water; the values agent recorded the same caveat."
    }
   },
   "4c03b0833d7d6a69": {
@@ -44985,6 +45079,14 @@
   "532eec19a1da1a85": {
    "verdict": "ok",
    "note": "glossary recall internuclear ophthalmoplegia fs-id2002281, stem from the corrected definition (claim correction)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5334d758edbeab14": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp457072 (7.2e-15 M; recomputed 7.18e-15)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -49224,6 +49326,14 @@
   "5aea2a3b4c0e40a5": {
    "verdict": "ok",
    "note": "source exercise fs-idm62322112 part (c) mass; 2.197 kg -> 2.20, source 2.20 kg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5aec536b603bac6e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (c) KClO4, [Ca2+]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53928,6 +54038,14 @@
    "verdict": "ok",
    "note": "sec t/csc t=(1/cos t)/(1/sin t)=sin t/cos t=tan t; matches CNXML solution exactly, single-trig-function form appropriate"
   },
+  "642f15c83a1a59aa": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (c) KClO4, amount that dissolves — keyed for the stem's quantity (source column gives amount of solid), blind-solve ruling; old hash 8460b372060149c4, new 642f15c83a1a59aa",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6430dbf56ccbefc8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -54765,6 +54883,14 @@
   "662c05df9d78ff42": {
    "verdict": "ok",
    "note": "source exercise fs-idm102500528; selfcheck keyed model answer; re-derived against the pinned CNXML"
+  },
+  "662d5742d5e067e4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608, compound PbI2 (answer lists BaF2, Ca3(PO4)2, ZnS)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "662dfe7dfe70d632": {
    "verdict": "ok",
@@ -59881,6 +60007,14 @@
     "result": "agrees"
    }
   },
+  "7035eca94bd657fb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (c), judgment: no precipitation; round-2 edit (old hash ba4cd40323bc99f7, new 7035eca94bd657fb)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "70366dffd23d33b0": {
    "verdict": "ok",
    "note": "KC 7 43.2 § The Evolution of Reproduction, m66671 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -61835,6 +61969,14 @@
   "73d253b6df1b0175": {
    "verdict": "ok",
    "note": "key-term recall: meningoencephalitis; printed in § Meningitis and Encephalitis: \"When inflammation affects both the meninges and the brain tissue, the condition is called meningoencephalitis .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "73d6973e9b541831": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (c), ion product corrected 1.78e-9 (source 1.77e-9 squares rounded 1.33e-3), decision 11; round-2 edit (old hash d655d1deda36f847, new 73d6973e9b541831)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -66193,6 +66335,14 @@
    "verdict": "ok",
    "note": "Critical Thinking Q (fs-idm124909392), model answer matches source solution verbatim; checkpoints decompose it with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "7bae116ae77f9fa5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (a), Ksp value 7.09e-9",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7bb1e9b6e2fa9755": {
    "verdict": "ok",
    "note": "textin 'endergonic' — prompt paraphrases the glossary definition ('describes chemical reactions that require energy input') without using the answer word. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -67986,6 +68136,14 @@
    "verdict": "ok",
    "note": "m66469 critical-thinking solution fs-id1798390 (fermentation = glycolysis only vs. anaerobic respiration = full pathway + alternate final electron acceptor) matches the page's model answer verbatim; all three checks restate it faithfully. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "7f0e1109ff5b1f04": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (a), Ksp expression",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7f0e13ef076748d7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -69022,6 +69180,14 @@
   "80fb6e8ea282e225": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "80ffcb6fb8f79ec3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (a) CaCl2, [Ca2+]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -71992,6 +72158,14 @@
    "note": "textin recall of glossary term 'growth factor' (fs-id1702829); meaning transcribed verbatim, answer matches term.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "86b5101cde0fbea1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (e) CaHPO4, [Ca2+]",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -78262,6 +78436,14 @@
     "result": "agrees"
    }
   },
+  "92bf4cc8f9f9b652": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14750992, [OH-] 4.5e-6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "92c2c7b780c40d78": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm38560; key Ksp = [Ag⁺]²[SO₄²⁻]",
@@ -78437,6 +78619,14 @@
   "933aa7373022b2af": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "933da0300bf50113": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608, compound ZnS (answer lists BaF2, Ca3(PO4)2, ZnS)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -80561,6 +80751,14 @@
   "970fea9f8e5bd700": {
    "verdict": "ok",
    "note": "source exercise fs-idm14870688, Gas A. key no",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9711b9ba10990607": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp14732576 (key 5.0 g NH3; recomputed 5.03 g with tool masses AgCl 143.32, NH3 17.031)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -107228,6 +107426,14 @@
     "result": "agrees"
    }
   },
+  "c987f99f9378c237": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (d), exothermic",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c9883993a6c7c726": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -108984,6 +109190,14 @@
   "cceb9891ee7528a8": {
    "verdict": "ok",
    "note": "Whispering chamber 480x320: a=240,a^2=57600; b=160,b^2=25600; x^2/57600+y^2/25600=1 matches CNXML fs-id1403957 part (a)."
+  },
+  "ccecb0ab893d26c9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (a) CaCl2, [HPO4 2-] (source column headed [OH-], decision 13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "cced2ce8310f5ec8": {
    "verdict": "ok",
@@ -114800,6 +115014,14 @@
     "result": "agrees"
    }
   },
+  "d80d26383e9abd3c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (b), 7.09e-7 M",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d80f833166be5350": {
    "verdict": "ok",
    "note": "6.4 author reading: source fs-id1491618 key D; fs-id691904: they will ultimately be spread out by the formation of bone tissue (early osteoblasts in the ossification center)",
@@ -114991,6 +115213,14 @@
   "d8766b05192a6c92": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Organotrophs use organic molecules, and lithotrophs use inorganic chemicals.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d8772e6fab2d2478": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (a) CaCl2, amount that dissolves — keyed for the stem's quantity (source column gives amount of solid), blind-solve ruling; old hash 21770bef75e60f80, new d8772e6fab2d2478",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -115898,6 +116128,14 @@
   "da7e42fc3a33b903": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "da8042f7215bf259": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (b) HCl, [Ca2+]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -122512,6 +122750,14 @@
     "result": "agrees"
    }
   },
+  "e72c2c180e4a51e1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp135248 — corrected key 4e-21 from Appendix K Kf 2e43 (source 4.4e-22), decision 8",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e72e6068c48b4b81": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -122624,6 +122870,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "e76af4a09da79971": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp11595856 part (d), solution carried whole as model answer"
   },
   "e76c7b5d21b96347": {
    "verdict": "ok",
@@ -125266,6 +125516,14 @@
     "result": "agrees"
    }
   },
+  "ec91c1928f3badc2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14750992, [Al3+] molar solubility 2e-16",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ec936728671d278c": {
    "verdict": "ok",
    "note": "Slope 4/3 through (2,-2) means y = (4/3)x - 14/3, rising steeply; option 1 draws slope 1.3333333333333333 intercept -4.666666666666667. Option 0 is the sign-inverted -4/3 and option 2 the reciprocal 3/4. All three mark (2,-2), so only the slope differs. Rendered and inspected. | carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -126291,6 +126549,14 @@
   "ee6d0aa7a9613bd6": {
    "verdict": "ok"
   },
+  "ee6e8c86cbe5b965": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm596544 (key 0.1 M; recomputed 0.117 → 0.1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ee73702eab3871be": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663959876 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -127262,6 +127528,14 @@
     "result": "agrees"
    }
   },
+  "f075891e03985ee2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12972608, compound AgBr (answer lists BaF2, Ca3(PO4)2, ZnS)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f07697a987b60a14": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -127794,6 +128068,14 @@
    "verdict": "ok",
    "note": "matches CNXML CT fs-idp72621264 solution verbatim (van Helmont) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "f1698b52fa22811e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm299312 (0.014 M; recomputed 0.0140); edited after checker (old hash 3b188440f85babdc, new f1698b52fa22811e)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f17736ee9160f4b3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -127836,6 +128118,14 @@
   "f18d12482f4e68cf": {
    "verdict": "ok",
    "note": "eip-541, source solution used verbatim in substance as model answer (Gardasil vs. anti-HPV medication). Confirmed against the section's HPV/Gardasil discussion; no numeric or factual conflict found. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "f1a2d7cafd24c316": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp12990000 part (e) CaHPO4, [HPO4 2-] (source column headed [OH-], decision 13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f1a4739a617dbf61": {
    "verdict": "ok",
@@ -133804,6 +134094,14 @@
     "result": "agrees"
    }
   },
+  "fc5faac5411c07d2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm235264 — key 7.63 from stem's K 1.0e-26 (source 7.66 from 8.9e-27), decision 10",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fc636ed23284cd1d": {
    "verdict": "ok",
    "note": "Summary-derived cloze textin from the section summary's opening sentence ('Viruses cause a variety of diseases in humans.'). Disclosed in footer. | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -134110,6 +134408,15 @@
   "fce704d399673be1": {
    "verdict": "ok",
    "note": "135 deg is between 90 and 180, terminal side in QII | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "fce76a09806fd6a8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp510128, [OH-] 7.6e-3 (exact root); round-2 edit (old hash b438cb67e441882c, new fce76a09806fd6a8)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is the exact root, the source's 7.6 × 10⁻³ (fs-idp510128). The approximation's 7.8 × 10⁻³ fails the 5% test (5.6% of 0.138 M), which the hint tells the learner to apply (Section 14.3); it is two units away and is not graded right (run-facts decision 9)."
+   }
   },
   "fce7b610a8c09608": {
    "verdict": "ok",

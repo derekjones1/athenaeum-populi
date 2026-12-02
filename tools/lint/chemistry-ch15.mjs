@@ -64,11 +64,36 @@ export function concentrationFromLogarithmExact(text, items) {
   }).map((item) => ({ index: item.index, message: 'fillin: a concentration worked through K_w from the logarithm the stem gives (a pH to [OH⁻], a pOH to [H₃O⁺]) is keyed last-digit:1 — the subtraction from 14.00 adds its own rounding' }));
 }
 
+/*
+ * 5. The site's own passthrough delimiters in an item's prose. `hugo.toml`
+ *    passes `\[`…`\]` through as a display-math block and `\(`…`\)` as
+ *    inline math, and a question, hint, or option goes through
+ *    `markdownify`: a complex salt whose brackets are both escaped
+ *    (`\[Ni(NH₃)₆\](NO₃)₂`, 15.3 as first written) is set as a centered
+ *    block with its brackets gone and the stem split in three. No other
+ *    gate reads it. One bracket escaped is enough to stop the Markdown link
+ *    and renders inline: `\[Ni(NH₃)₆](NO₃)₂`.
+ */
+const withoutMath = (s) => String(s ?? '').replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, ' ');
+const PASSTHROUGH = /\\\[[^\n]*?\\\]|\\\([^\n]*?\\\)/;
+export function passthroughDelimiterInItem(text, items) {
+  const hits = [];
+  for (const item of items) {
+    const fields = [['question', item.params?.question], ['hint', item.params?.hint], ['inner', item.inner]];
+    for (const [name, value] of fields) {
+      const match = PASSTHROUGH.exec(withoutMath(value));
+      if (match) hits.push({ index: item.index, message: `${item.kind}: its ${name === 'inner' ? 'content' : name} holds ${JSON.stringify(match[0].slice(0, 30))} — a backslash-bracket pair is the site's math delimiter and renders as math: escape ONE bracket (\\[Ni(NH₃)₆](NO₃)₂)` });
+    }
+  }
+  return hits;
+}
+
 export const CH15_LINTS = Object.freeze({
   'sub-in-textin-question': subInTextinQuestion,
   'selfcheck-question-unpunctuated': selfcheckQuestionUnpunctuated,
   'unbraced-exponent': unbracedExponent,
   'concentration-from-logarithm-exact': concentrationFromLogarithmExact,
+  'passthrough-delimiter-in-item': passthroughDelimiterInItem,
 });
 
 /*
@@ -81,6 +106,7 @@ export const CH15_LINTS = Object.freeze({
  * logarithm-exact 2 as first written (14.2's pH −1.07 and pH 6.52 items,
  * each a [H₃O⁺] read straight from its pH), narrowed the same day to a key
  * through K_w, then 0. All four on (a stricter check found in a book goes on
- * for that book).
+ * for that book). passthrough-delimiter-in-item (the 15.3 run): 1, the page
+ * that taught it, fixed by its author, then 0; on.
  */
-export const CH15_LINTS_ON = Object.freeze(['sub-in-textin-question', 'selfcheck-question-unpunctuated', 'unbraced-exponent', 'concentration-from-logarithm-exact']);
+export const CH15_LINTS_ON = Object.freeze(['sub-in-textin-question', 'selfcheck-question-unpunctuated', 'unbraced-exponent', 'concentration-from-logarithm-exact', 'passthrough-delimiter-in-item']);
