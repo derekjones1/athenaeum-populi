@@ -1728,7 +1728,7 @@ function ownScore(unit, question, item = {}) {
       }
       // A part that is a list of formulas, re-listed in another order — an
       // ordering's stem never lists its members in the key's order or its
-      // reverse (docs/subjects/chemistry.md "Stems"), so 10.1's "CH 4 , C 2
+      // reverse (docs/subjects/chemistry.md, the `ordering` row), so 10.1's "CH 4 , C 2
       // H 6 , C 3 H 8" is printed "C₂H₆, C₃H₈, CH₄": the part is the item's
       // when the question's list after a colon holds the same members, under
       // a lead-in it reads like.

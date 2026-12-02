@@ -87,7 +87,8 @@ A due document is cut as one job, in its own session between runs
 (`-- --due` fails while one is; a recipe opens with it). The cut returns it
 to its size by the rules above; before any rewording, a rule a script
 could hold becomes a lint and a rule only one form or shape meets moves to
-that form's on-demand section. The rewriter of a section also writes two
+that form's on-demand section, once the reading-list tool lists it for
+every page with the form. The rewriter of a section also writes two
 files: the text moved to history, verbatim, and a ledger with one row per
 rule of the old section saying where it went — kept, merged into a named
 rule, cut to one line with its gate named, moved to a named file, or to

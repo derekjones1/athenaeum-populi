@@ -291,7 +291,7 @@ that triggers it.
      an author who departs from one
      runs `engine-gate.mjs` read-only on the page. **A forms file that
      departs from a playbook rule says so and why**, and the parent reads
-     each forms file against "Notation", "Stems", and "Hints" before the
+     each forms file against "Notation", "Stems", "Hints", and its shapes' rows before the
      authors get it: a form that passes the gates is not thereby right.
    - **Every distractor of a math choice is tested for being TRUE**: the
      parent works each distractor as an equation before the forms file goes
@@ -455,7 +455,7 @@ ship.
   an older lint refuses.
 - **A decision that names a playbook rule is written with the rule open**,
   and a source's markup or another page with that open too:
-  - a decision that prints a stem: "Stems" and "Notation" open (a lone
+  - a decision that prints a stem: "Stems", "Notation", and the shape's row open (a lone
     formula in a stem is Unicode, not `$\ce{…}$`);
   - a decision that names the source's markup (bold or underline, a colon,
     a closing period): the CNXML open;

@@ -4,8 +4,7 @@ This file records the source, the page skeleton,
 the exercise rules, the notation and grading rules the engine enforces, and
 the figure rules. Every rule here is operative as written and is stated
 once; "What is still open" lists what a later chapter settles. A chapter is
-run from `docs/briefs/chemistry/run.md`; the pilot's narrative is in
-`docs/history/chemistry.md`.
+run from `docs/briefs/chemistry/run.md`.
 
 `docs/authoring-playbook.md` is the shared core. Chemistry's prose, key
 terms, feature boxes, and figures are shaped like the life-sciences books',
@@ -24,7 +23,7 @@ this file wins.
   (`moduleScope: "mapped-collections"`, 149 modules);
   `npm run source:fetch -- --bundle chemistry-bundle` materializes it.
 - **Visual authority:** `sources/chemistry-2e_-_WEB.pdf` (generated
-  2026-04-20, 1,203 pages). The baseline is the last upstream commit before
+  2026-04-20). The baseline is the last upstream commit before
   that date, `7d41ed00`.
 - **The pin postdates the PDF.** Where the PDF and the CNXML disagree in a
   module the commits since `7d41ed00` touch, run
@@ -110,9 +109,9 @@ differences:
 8. **The pooled end matter of the PDF** (Key Terms, Key Equations, Summary,
    and Exercises printed once at the chapter's end) is each module's own in
    the CNXML, and that is where the page takes it from.
-9. **Small conventions every page follows** — no lint holds them. The
-   frontmatter description ends "— adapted from OpenStax Chemistry 2e,
-   Section N.M."; the page's first figure is `eager="true"`; a reference to
+9. **Small conventions every page follows.** The frontmatter description
+   ends "— adapted from OpenStax Chemistry 2e, Section N.M." and the page's
+   first figure, and only it, is `eager="true"` (lint); a reference to
    a numbered figure or table in running text becomes a describing phrase
    ("the table of densities of common substances"), and a bare
    parenthetical one — the source's "(Figure 2.16)" — is "(shown in the
@@ -165,9 +164,7 @@ differences:
    it, never alone. A worked example using an unprinted constant takes
    the parenthesis too (14.6).
    **The periodic table is on every page of the book, so no sentence is
-   added for it**: the page rail carries a "Periodic table" control (the
-   book's `reference` entry in its `_index.md`;
-   `layouts/_partials/utils/reference-figure.html`) that opens the table in
+   added for it**: the page rail carries a "Periodic table" control that opens the table in
    the figure viewer without leaving the page, and a link to Appendix A in
    a section's body or stems opens the same viewer. So where a stem names
    no table — 2.3's "the ion with 54 electrons, 53 protons, and 74
@@ -183,14 +180,14 @@ differences:
    **A link to a table appendix opens the table over the page**:
    Appendices C–M declare `lookup: true`, and on a section page a body link
    to one of them opens it in a dialog with a "Filter rows" field
-   (`assets/js/reference-lookup.js`; "Appendices" below). The stem takes
+   ("Appendices" below). The stem takes
    the link, in the source's words, and no sentence is added about the
    dialog or the filter. Appendix B is prose and stays a page the reader
    goes to. The footer says where the words were linked: "the words
    “periodic table” linked to Appendix A …, the source linking nothing
    there".
    A link is not a word of the stem: the source gates read the stem
-   without it (`unlinked`, `tools/lib/keyed-units.mjs`; a test holds it).
+   without it (test).
 10. **What the page adds to the source's body.** The body is the source's
     text, and three things only are added to it, each named in the footer:
     - a `*Source note:*` paragraph ("Source defects and Source notes");
@@ -386,8 +383,6 @@ finished page; an author still lists only the first two kinds.
   `verify:source-keys`, `verify:source-coverage`). One value printed twice
   under a stem that asks it once ("41,360 J/mol or 41.4 kJ/mol") is one
   item, keyed with either.
-- **An equation key with a fractional coefficient closes "Type a fraction as 1/2."**
-  and **a half-reaction item closes "Type an electron as e-."** (lint).
 - **A lettered part that names an earlier part by what it produced**
   ("(b) Perform the calculations outlined.") keeps the source's order, the
   earlier part first, when that part's answer holds no key of the later
@@ -401,9 +396,6 @@ finished page; an author still lists only the first two kinds.
   delocalized"; its hybridization field closes "Enter the hybridization.
   …", and the choice after it closes "Are the electrons delocalized or
   localized?"
-- **A charge's closing asks the number first**, "Enter the charge with its
-  number first and then its sign, as 1+ or 1−." (lint), and an oxidation
-  state's and a formal charge's ask the sign first.
 - **"with its sign" is never written** (lint).
 - **A stem that cannot name its unit without answering** (convert to the SI
   base unit) says "Enter the value without its unit", and the footer says
@@ -434,7 +426,7 @@ finished page; an author still lists only the first two kinds.
   restated VERBATIM in the same question — whole, with its letters, where
   the answer is one paragraph; its set-up sentences in a closing
   parenthesis, "(The exercise: …)", where this exercise has parts of its
-  own (gate: `keyed-units.mjs`, `refersTo`). The footer says the reference
+  own (gate). The footer says the reference
   was replaced by the omitted exercise's text.
 - **A datum the source assumes and neither the stem nor the module states**
   (1.6's short ton of 2,000 lb) is added to the stem in parentheses and
@@ -444,8 +436,7 @@ finished page; an author still lists only the first two kinds.
   linked by page-skeleton rule 9 ("the example “Heat Flow in an
   Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
   then restates in one parenthesis every GIVEN datum the key depends on —
-  never the example's result or the exercise's answer (gate:
-  `withoutCrossReference`). A table of another section is named by its
+  never the example's result or the exercise's answer (gate). A table of another section is named by its
   describing phrase and section, never by a table number. "Table N.M" and
   "Figure N.M" are refused everywhere but the footer and the Source notes
   (lint).
@@ -510,16 +501,9 @@ finished page; an author still lists only the first two kinds.
   feedback on the quantity names the count.
 - **Every stem ends with its punctuation.** A part that closes the stem
   takes a period — "…the following molecule? CH₄." — and an added "Enter
-  …" sentence comes after it. The one exception is a part that is a bare
-  number to be rounded or counted (1.5), where a period would read as part
-  of the numeral.
-- **An ordering stem never lists its members in the key's order or its
-  reverse** (6.5's "Mg, Ca, Rb, Cs" for the key Mg < Ca < Rb < Cs). The
-  members are re-listed alphabetically by symbol (by element name where
-  that reproduces the key), with a footer clause (lint). Where both
-  alphabetical orders give the key or its reverse — a homologous series,
-  the halogens (10.1: F₂, Cl₂, Br₂) — the middle member is moved to the
-  front, which is neither.
+  …" sentence comes after it (lint: the stem's end, and the period
+  before "Enter", "Type", or "Sort"; a bare number to be rounded or
+  counted, 1.5, takes none).
 - **The closing sentence of a name or symbol item says whose**: "Enter the
   element’s name." and "Enter the element’s symbol." for an element;
   "Enter the ion’s symbol.", "Enter the ion’s name.", "Enter the symbol of
@@ -621,7 +605,7 @@ finished page; an author still lists only the first two kinds.
     count: 60.055, not 60.05.
   - **Where the key stands a unit or two of its last place from the
     source's print, the gate reads a data difference** (gate:
-    verify:source-keys, `data-differs`, `dataDifference`): the item carries
+    verify:source-keys, `data-differs`): the item carries
     `last-digit:1` or `2`, and the source's number is within 0.1 percent of
     its print plus one unit of the last place, and never more than two
     units, counted at the coarser of the two last places. Every such item
@@ -696,7 +680,7 @@ finished page; an author still lists only the first two kinds.
     carrying values unrounded (Section 3.3), so a response that rounds each
     step and lands a unit away is graded by the same `last-digit` as any
     other — `0` when every number is in the stem. **A step-rounder is told,
-    not accepted** (grader: `compareMeasured`'s `near`): no key or token
+    not accepted** (grader): no key or token
     changes for it, and no hint needs a sentence about rounding.
   - **A key the source's own rounded stem misses is a corrected key.**
     Printed 3.59 dilutes 0.1718 L of 0.3556 M propanol to 0.1222 M and
@@ -753,8 +737,7 @@ finished page; an author still lists only the first two kinds.
   one erratum for the constant), and its item note reads "*Source note:*
   the answer graded for this exercise is worked with this book’s value of
   $k$; the source’s answer was worked with another value." — true whether
-  or not the source's print still falls inside `last-digit:1` (test:
-  `verify-source-keys.test.mjs`).
+  or not the source's print still falls inside `last-digit:1` (test).
 - **Figure counts of a key**: an exact divisor or multiplier keeps every
   figure of the table value (−1387.83 kJ for 3 Mn is 462.610 per mole of
   Mn, six figures; (66.4 + 114.1) ÷ 2 is 90.25, four), a difference
@@ -826,8 +809,7 @@ finished page; an author still lists only the first two kinds.
   written the same way (lint: "Enter … in feet." over a display of
   ft/cubit); a bare power-of-ten factor shows `$10^{-2}$` with no leading
   ×. **Every `answerDisplay` is math** (lint), so the house lint groups its
-  digits ("Notation"); a charge is written as the book prints it, number
-  first: `$2+$`, `$3-$`.
+  digits ("Notation").
 
 ### Added items
 
@@ -864,8 +846,7 @@ finished page; an author still lists only the first two kinds.
     statement describe?" or asks a direct "Which …?" question — one form
     on a page. Under a heading that names its key it stands only if the
     heading names at least one other option too — a heading may narrow the
-    choice, never make it (no lint: the heading-word lint reads `textin`
-    only).
+    choice, never make it (no lint).
   - **A two-option select-the-term item** stands only where the module's
     sentence or list prints exactly two terms of the kind (atomic masses
     and atomic numbers; ionic and covalent bonds); otherwise the options
@@ -1002,10 +983,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **A hint that sends the learner to read small print in a RASTER figure**
   (a name or a value in a photograph or a scanned chart) also names the
   table that lists it, in plain words. **The periodic table is not such a
-  figure**: it is the book's own drawing, opened at full size from the
-  "Periodic table" control on every page, with the table of the elements
-  under it in Appendix A — so a hint says "the periodic table" and nothing
-  more.
+  figure** — the book's own drawing, opened at full size from every page:
+  a hint says "the periodic table" and nothing more.
 - **A hint that sends the learner to a figure is checked against the
   image, not its description**: it stands only where the value can be read
   off the image itself — a scale, marked where the answer falls (6.1's
@@ -1043,8 +1022,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
     **And for a question that asks for one of many answers by its own
     words** — "Identify a molecule with …" (7.6), "there may be more than
     one correct answer" (4.2), "Explain how you could …" (1.1): the
-    source's one answer is the sample (gate: `verify:source-keys`,
-    `ASKS_FOR_A_SET_RE`).
+    source's one answer is the sample (gate: `verify:source-keys`).
 - **A "write a set of …" answer** for ONE orbital or electron is a graded
   `textin` with `answerForm="quantum-numbers"` ("Sets of quantum numbers"),
   which takes any correct set. A set for SEVERAL electrons at once (6.3's
@@ -1082,8 +1060,6 @@ digits, never states the shape of the result. The line is drawn by pairs:
   - **a source sentence that gives one subject two predicates** leaves the
     second clause starting at its verb ("is worthless", 4.4); the subject
     is not supplied again.
-
-  The reading is `tools/lib/rubric-run.mjs`.
 
 - **A model answer that does not answer what the question asks, stops
   short of it, or states something false is completed or corrected**. The
@@ -1649,8 +1625,17 @@ A configuration `textin` keyed `[Ar]`: the core alone in brackets is a key
 
 ### `ordering`
 
-`textin` with `answerForm="ordering"`, the stem closing "Type the symbols in
-the order you rank them, separated by <." (lint)
+`textin` with `answerForm="ordering"` ("Electron configurations and
+orderings"), the stem closing "Type the symbols in the order you rank them,
+separated by <." (lint)
+
+- **An ordering stem never lists its members in the key's order or its
+  reverse** (6.5's "Mg, Ca, Rb, Cs" for the key Mg < Ca < Rb < Cs). The
+  members are re-listed alphabetically by symbol (by element name where
+  that reproduces the key), with a footer clause (lint). Where both
+  alphabetical orders give the key or its reverse — a homologous series,
+  the halogens (10.1: F₂, Cl₂, Br₂) — the middle member is moved to the
+  front, which is neither.
 
 ### `comma-ordering`
 
@@ -1691,7 +1676,7 @@ A plain `textin` keyed `2p` — no form.
 A plain `textin` keyed with the label in print, Unicode superscripts — `sp`,
 `sp²`, `sp³`, `sp³d`, `sp³d²` — no `accept`, no `answerForm`, the stem
 closing LAST, word for word, "Type any superscript as an ordinary number."
-(lint `HYBRID_CLOSING`; "Graded items", "Hybridization labels")
+(lint; "Graded items", "Hybridization labels")
 
 - Where the part must say whose, that sentence comes before the closing:
   "Enter the hybridization of sulfur." The key is one WHOLE label the answer
@@ -1898,8 +1883,7 @@ following molecule or ion have a dipole moment? ClF₅"): yes for the parts
 listed by the answer's sentence that the question repeats.
 
 - A `selfcheck` with the answer whole comes last, its question the lead-in
-  ALONE: listing the parts binds it to one part (gate:
-  `conditionalUnwrapped`).
+  ALONE: listing the parts binds it to one part (gate).
 
 ### `role`
 
@@ -1931,11 +1915,11 @@ words need none.
 `fillin` with `answerForm="whole-number charge"`, keyed as a signed number
 (`4`, `-3`), `answerDisplay` as the book prints a charge (`$4+$`, `$3-$`),
 the stem closing word for word "Enter the charge with its number first and
-then its sign, as 1+ or 1−." (lint `CHARGE_CLOSING`)
+then its sign, as 1+ or 1−." (lint)
 
 - The token and the closing each require the other, and the sign-first
   closing ("…as a signed number, the sign first, …") is refused under it
-  (lint `CHARGE_CLOSING`). The field takes `4+`, `3-`, `3−` as right; `+4`
+  (lint). The field takes `4+`, `3-`, `3−` as right; `+4`
   is `form`, told it is an oxidation number's writing; a bare `4` is `form`,
   told to add the sign after the number; the other sign in either order is
   incorrect, told the size is right ("Measured quantities"). The example
@@ -1951,7 +1935,7 @@ One `fillin` `whole-number` per element, keyed as a signed number (`5`,
 word "Enter the oxidation state of P as a signed number, the sign first, as
 +2 or −1." — the element's SYMBOL, one the stem prints (a lone formula in a
 stem is Unicode, "Notation"), and an example pair that is no key of the page
-(lint `OXIDATION_STATE_CLOSING`; "oxidation number" is the same closing)
+(lint; "oxidation number" is the same closing)
 
 ### `formal-charge`
 
@@ -1959,8 +1943,7 @@ The `oxidation-state` row: one `fillin` `whole-number` per element, keyed as a
 signed number, `answerDisplay` as the source prints it, the stem closing
 word for word "Enter the formal charge of Cl as a signed number, the sign
 first, as +2 or −2." — the element's SYMBOL, one the stem prints in a
-formula or names ("the carbon monoxide molecule"; lint
-`FORMAL_CHARGE_CLOSING`)
+formula or names ("the carbon monoxide molecule"; lint)
 
 - A figure the answer adds after the numbers is required by no gate; a
   `selfcheck` that shows it carries the numbers whole, after the fill-ins.
@@ -2243,8 +2226,9 @@ and it shows what it has read in the book's print as the learner types
 with a hydrate's formula closes "Type the dot as a period, as in
 Na2CO3.10H2O." (lint), the example a hydrate the page's body prints whose
 formula holds no key of the page (2.7: CuSO4.5H2O held the key of the item
-that asks copper(II) sulfate's formula). A fractional-coefficient key and a
-half-reaction key close their stems too ("Stems").
+that asks copper(II) sulfate's formula). **An equation key with a
+fractional coefficient closes "Type a fraction as 1/2."** and **a
+half-reaction item closes "Type an electron as e-."** (lint).
 
 | Typed | Against | Verdict | Feedback |
 |---|---|---|---|
@@ -2454,8 +2438,7 @@ Rules for the key and the stem:
   print is a different key (refused), as a wrong subshell or count is; an
   ordering is confirmed member for member, in order, and the source's
   hyphen-minus or en dash in a charge is a minus.
-- **The closing sentences** (lint, `CONFIGURATION_CLOSING` and
-  `ORDERING_CLOSING` in `tools/lint/lints-leaks.mjs`): "Type each subshell
+- **The closing sentences** (lint): "Type each subshell
   followed by its number of electrons, with a space between subshells." and
   "Type the symbols in the order you rank them, separated by <." Neither
   prints a key, and no example is added to them: "Type each subshell as 1s2
@@ -2467,8 +2450,7 @@ Rules for the key and the stem:
   (6.4's "Using complete subshell notation (1s²2s²2p⁶, and so forth)" is
   neon's, so it answers no atom of that exercise but neon) and the list of
   members an ordering's stem prints, as a list — which the field refuses,
-  having no sign. The order of that list is set in "Stems" (**An ordering
-  stem never lists its members in the key's order or its reverse**).
+  having no sign. The order of that list is the `ordering` row's.
 
 ### Sets of quantum numbers: `answerForm="quantum-numbers"`
 
@@ -2529,14 +2511,12 @@ Rules for the key and the stem:
   same n and l is a different key (refused). Where the answer prints one
   set per label ("x. … , y. … , z. …"), the item is held to the set of the
   label its closing sentence names.
-- **The closing sentence** (lint, `QUANTUM_CLOSING` in
-  `tools/lint/lints-leaks.mjs`): "Type the four values in the order n, l,
+- **The closing sentence** (lint): "Type the four values in the order n, l,
   mₗ, mₛ, separated by spaces." — plain letters, since a `textin` stem takes
   no `$` math. An item that says which orbital puts that sentence before
   the typing one. The hint, in words, says where to look and what is free,
   never the l.
-- **The stem prints no set of the key's n and l**, bare or labelled (lint,
-  `quantumStemAnswers`; gate: `verify:replay`). A later item's reveal that
+- **The stem prints no set of the key's n and l**, bare or labelled (lint; gate: `verify:replay`). A later item's reveal that
   prints l per orbital type (6.3's "possible l and mₗ values" self-check)
   sits AFTER the sets.
 
@@ -2688,8 +2668,7 @@ Rules for the key and the stem:
   `sp^3d` are refused as keys), and takes no `accept` and no `answerForm`
   (lint): every writing a learner types is folded, and the module prints no
   second writing of a label (never `dsp³`).
-- **The closing sentence** (lint, `HYBRID_CLOSING` in
-  `tools/lint/lints-leaks.mjs`): "Type any superscript as an ordinary
+- **The closing sentence** (lint): "Type any superscript as an ordinary
   number." — LAST. A part that must say whose puts that sentence first:
   "Enter the hybridization of sulfur. Type any superscript as an ordinary
   number." The closing uses the stem's own noun, as the `geometry` row does:

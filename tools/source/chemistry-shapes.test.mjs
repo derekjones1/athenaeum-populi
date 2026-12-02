@@ -279,3 +279,12 @@ test('14.5: a list of concentrations answered by naming two is one yes or no per
   assert.deepEqual(shapeOf('[H _3 O^{+} ] and [ Na^{+} ] are practically equal', stem).rows, ['explanation']);
   assert.deepEqual(shapeOf('[H _3 O^{+} ] and [ HCO 3^{−} ] are practically equal because the second ionization is negligible and leaves both unchanged', stem).rows, ['explanation']);
 });
+
+test('an order stated among an answer\'s words, or asked by the stem, brings the `ordering` row (14.3, 10.1)', () => {
+  const sentence = { stem: 'Rank the compounds in each of the following groups in order of increasing acidity or basicity, as indicated, and explain the order you assign. acidity: NaHSO₃, NaHSeO₃, NaHSO₄', answer: 'NaHSeO _3 < NaHSO _3 < NaHSO _4 ; in polyoxy acids, the more electronegative central element—S, in this case—forms the stronger acid.' };
+  assert.ok(rowsFor(sentence).includes('ordering'), 'an ordering and its reason');
+  assert.ok(rowsFor({ stem: 'Which is larger?', answer: 'HF > HCl > HBr, since the bond weakens down the group.' }).includes('ordering'), 'a > chain');
+  assert.ok(rowsFor({ stem: 'Arrange the following in order of increasing boiling point: CH₄, C₂H₆, C₃H₈.', answer: 'The boiling point rises with molar mass.' }).includes('ordering'), 'the stem asks an order');
+  assert.ok(!rowsFor({ stem: 'What is the pH of the solution?', answer: 'pH = 3.2, where [H₃O⁺]<[OH⁻] is false.' }).includes('ordering'), 'a comparison with no spaces round its sign is no ordering');
+  assert.ok(!rowsFor({ stem: 'Calculate the mass.', answer: '4.2 g' }).includes('ordering'));
+});

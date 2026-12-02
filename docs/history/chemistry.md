@@ -12980,3 +12980,249 @@ no page, template, or script the site ships was touched.
 
 Unchanged: Knowledge Check 5 (chapters 12–15), from
 `docs/briefs/chemistry/kc-run.md`. No document is due.
+
+## The first consolidation under the headroom rule: the playbook back to its size, three lints, and two moves the second reader sent back (December 1, 2026)
+
+Derek, on items 2 and 3 of the list above: “Let's apply your
+reccomendations here”, and on item 5: “then process the first
+consolidation”. One main session, the rewriter; one agent, a second reader
+that had not seen the rewriter's notes, in two rounds. Six pages changed by
+a period each in 28 stems; no key, option, or pin changed.
+
+### Items 2 and 3
+
+- **Every document keeps headroom, the finished books' included.**
+  Confirmed; the tool already gives it, and the November 30 list stays
+  gone.
+- **`docs/briefs/consolidate.md` has a size of 1,058** (from 1,034). The
+  parent's reading is raised by the same 24 words, 14,904 → 14,928: it
+  reads the file whole, and no cut of its own could have returned them.
+
+### What the consolidation was asked to show
+
+Whether `docs/subjects/chemistry.md` can return to 34,309 words, with the
+two cuts `consolidate.md` now puts ahead of rewording. It can: 34,457 →
+34,304. What each cut gave:
+
+- **A rule turned into a lint gives almost no words.** A rule a script can
+  hold is already close to one line. Three became lints
+  (`tools/lint/chemistry-page.mjs`): the description's ending and the
+  first figure, and only it, `eager="true"` (rule 9, which said "no lint
+  holds them"), and "Every stem ends with its punctuation". Together they
+  took three words off the playbook. What they gave instead: 28 stems on
+  six finished pages that broke the rule, and two ticks off the checker
+  brief.
+- **A rule moved to its on-demand row gives the reader words, not the
+  document** (21 here, the pointers the two moves replaced), and it is
+  only as safe as the tool that lists the row. Four were moved; the
+  second reader sent two back.
+- **A rule its row already states, cut from the always-read section**: 46
+  words (the charge closings, and a charge's `answerDisplay`).
+- **The name of a file, a function, or a lint's constant inside a gate's
+  parenthesis**, and two clauses of provenance: 80 words.
+  `consolidate.md` rule 3 already says how a gate works is in the gate.
+  This class is now nearly spent in the always-read sections.
+
+No sentence was reworded for length.
+
+### The lints
+
+`stem-unpunctuated`, `description-ending`, `first-figure-not-eager`, on
+for the book, with tests (`tools/lint/chemistry-page.test.mjs`) and each
+seen to fire on a real page altered in memory. Measured on the 78 section
+pages and four Knowledge Checks: the description and the figure, 0. The
+stems, 28, each given its period:
+
+- 6.5: the six "Is the following atom or ion isoelectronic with Br⁺?"
+  choices; 9.4: the seven "diffuse more slowly than oxygen" choices; 14.5:
+  the five "Is the following concentration one of them?" choices — a part
+  that closes its stem.
+- 14.7: two select-the-term stems that end in a quoted statement; the
+  period goes inside the closing quotation mark.
+- 1.5: four stems ending "(to two significant figures)"; 1.6: four whose
+  closing parenthesis ran into the added "Enter …" sentence — a period
+  after the parenthesis, as 15.1's printed 57 was ruled.
+
+1.5's 26 bare numbers are the rule's exception and pass. Each of the six
+footers says what was added. The 28 ledger records were carried by a
+script that asserts the page, kind, options, key, every other parameter,
+and the bound block byte for byte, and the new question equal to the old
+one with one period added; ledger 19,898 before and after.
+
+The lint holds the stem's end and the period before an added "Enter",
+"Type", or "Sort" sentence, and the playbook names that part. An added
+question ("…adding heat. In which direction …?") is read by the checker,
+whose brief says so.
+
+### What the second reader found
+
+Round one, on the first draft (11 hunks, all read): nothing lost, and
+three of the four moves not safe.
+
+- **Two units.** `chemistry-shapes` lists the `two-units` row only for a
+  pair joined by a semicolon: 3.4's "9.6 ppm, 9600 ppb" and 1.6's five
+  comma pairs get `number` alone. The rule is back in "Stems", whole.
+- **Sets of quantum numbers.** With the rule gone, "Selfchecks" read alone
+  made a one-orbital "write a set of …" item a sample self-check (its
+  "one of many answers" paragraph matches the words). Back in
+  "Selfchecks", whole.
+- **Orderings.** 14.3 has six ordering items and its reading list had no
+  `ordering` row: an answer that states an order and then a reason reads
+  as an explanation. `rowsFor` now adds the row for an order stated among
+  an answer's words (" < ", " > ") or asked by the stem ("in order of
+  increasing", "arrange", "rank"), with a test; 6.5, 7.2, 10.1, and 14.3 —
+  every page with an ordering item — list it. The move stands. The row
+  now names "Electron configurations and orderings", so the list brings
+  the form section too.
+- **The stem lint passed three breaches**: a bare closing parenthesis, a
+  number followed by more ("0.10 M HCl", "3d"), and a part with no period
+  before the added sentence. Tightened; that found the eight chapter 1
+  stems.
+
+Round two (22 hunks, all read): nothing lost; the reinstated rules byte
+for byte as before.
+
+- A bare "(lint)" beside "The question's words decide a heat key's sign"
+  claimed more than `heat-ask.mjs` holds; the file's name is back.
+- The stem lint still passed a lone symbol in math, "1 butene", and an
+  added sentence that opens with neither "Enter" nor "Type". The first two
+  are refused now, "Sort" is read, and the rest is the part the playbook
+  names and the checker reads.
+- `checker.md`: its heading "no lint holds" was stale; `run.md` sent two
+  stem checks to "Stems" alone. Both name the shape's row now.
+
+After round two, ten names of lint constants were cut from parentheses in
+the on-demand rows and form sections ("(lint `CHARGE_CLOSING`)" → "(lint)")
+to pay for what the round put back. They are the class the reader had
+judged in the round ("an agent told "(gate)" or "(grader)" acts the
+same") and were not read a third time.
+
+One cut was refused by a test: `tools/build/documentation.test.mjs` holds
+the playbook to naming `speakable-label.mjs`, so "Accessible names" stays.
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,457 → 34,304; its size 34,309 → 34,304
+(`--tighten`). By section: the top through rule 9, −22; "Stems", −150;
+"Numeric keys", −17; "Added items", −6; "Hints", −19; "Selfchecks", −5;
+"Shape rows", +80; "Graded items", −14.
+
+What an author always reads, 24,336 → 24,117; a checker, 24,373 → 24,122;
+their sizes are lowered to those. `docs/briefs/chemistry/checker.md`,
+3,747 → 3,715, and its size with it. `docs/briefs/chemistry/run.md`, 7,152
+→ 7,158 (96 of 250 spent). `docs/briefs/consolidate.md`, 1,058 → 1,070
+(12 of 50 spent): a rule moves on demand "once the reading-list tool lists
+it for every page with the form". The parent's reading, 15,024 → 15,042
+against 14,928 (114 of 450 spent). Nothing is due.
+
+Lessons: three became lints, one a change to `chemistry-shapes`, one a
+clause of `consolidate.md`, the rest this entry.
+
+### Close-out
+
+`npm test`, `verify:replay`, the build, and `check:build` green. The
+browser suite was not run: 28 stems gained a period and six footers a
+clause.
+
+### For Derek
+
+1. **The parent's reading was raised with `consolidate.md`**, by the same
+   24 words, without being asked. **Recommendation:** keep it; otherwise
+   the reader carries 24 words that only cutting `run.md` or `AGENTS.md`
+   below their sizes could return. To take the other side: `"words":
+   14904` under "Chemistry parent" in `data/corpus-budget.json`.
+2. **Two moves were sent back, and one is worth making.** The two-units
+   rule is 46 words of every author's reading and only pages with such an
+   answer need it. **Recommendation:** teach `rowsFor` the comma pair
+   ("9.6 ppm, 9600 ppb") in the next gate pass, then move it. Leave the
+   quantum-numbers rule where it is: no later chapter meets it.
+3. **14.7's two quoted statements end with a period the source's table
+   does not print**, inside the closing quotation mark, and the footer
+   says so. **Recommendation:** keep; the other form, a period after the
+   mark, is not the house's.
+4. **The next consolidation will have to reword.** This one took the
+   duplicates and the gate internals, which do not grow back at the rate
+   rules arrive; the 213 and 337 words of the two before it were
+   rewording. **Recommendation:** no action; read the table after the
+   16–17 block, as item 1 of the list above says.
+
+### Next
+
+Unchanged: Knowledge Check 5 (chapters 12–15), from
+`docs/briefs/chemistry/kc-run.md`. No document is due.
+
+### Text removed from the playbook, verbatim
+
+Diff base: the playbook at commit `4777d63c`.
+
+**The opening paragraph**: "; the pilot's narrative is in
+`docs/history/chemistry.md`".
+
+**Source and authority**, Visual authority: ", 1,203 pages".
+
+**The section page, in order**, rule 9:
+
+- "— no lint holds them" (after "Small conventions every page follows").
+- "(the book's `reference` entry in its `_index.md`;
+  `layouts/_partials/utils/reference-figure.html`)" (after "a "Periodic
+  table" control").
+- "`assets/js/reference-lookup.js`;" (before ""Appendices" below").
+- "(`unlinked`, `tools/lib/keyed-units.mjs`; a test holds it)" (now
+  "(test)").
+
+**Stems**:
+
+- "- **An equation key with a fractional coefficient closes "Type a
+  fraction as 1/2."** and **a half-reaction item closes "Type an electron
+  as e-."** (lint)." — moved to "Formulas and equations", where "A
+  fractional-coefficient key and a half-reaction key close their stems too
+  ("Stems")." stood.
+- "- **A charge's closing asks the number first**, "Enter the charge with
+  its number first and then its sign, as 1+ or 1−." (lint), and an
+  oxidation state's and a formal charge's ask the sign first." — the
+  `charge`, `oxidation-state`, and `formal-charge` rows state each.
+- "- **An ordering stem never lists its members in the key's order or its
+  reverse** …" — moved whole to the `ordering` row; in "Electron
+  configurations and orderings", "The order of that list is set in "Stems"
+  (**An ordering stem never lists its members in the key's order or its
+  reverse**)." is now "The order of that list is the `ordering` row's."
+- "The one exception is a part that is a bare number to be rounded or
+  counted (1.5), where a period would read as part of the numeral." (now
+  the parenthesis that names the lint's part).
+- "(gate: `keyed-units.mjs`, `refersTo`)" and "(gate:
+  `withoutCrossReference`)" (each now "(gate)").
+
+**Numeric keys**: "; a charge is written as the book prints it, number
+first: `$2+$`, `$3-$`" (the `charge` row states it); "`dataDifference`";
+"(grader: `compareMeasured`'s `near`)" (now "(grader)"); "(test:
+`verify-source-keys.test.mjs`)" under "A constant is data like an atomic
+mass" (now "(test)").
+
+**Added items**: "(no lint: the heading-word lint reads `textin` only)"
+(now "(no lint)").
+
+**Hints**: "it is the book's own drawing, opened at full size from the
+"Periodic table" control on every page, with the table of the elements
+under it in Appendix A — so" (now "the book's own drawing, opened at full
+size from every page:").
+
+**Selfchecks**: "The reading is `tools/lib/rubric-run.mjs`."; "`ASKS_FOR_A_SET_RE`".
+
+**Shape rows and Graded items**, the names inside a lint's or a gate's
+parenthesis: `HYBRID_CLOSING` (twice), `conditionalUnwrapped`,
+`CHARGE_CLOSING` (twice), `OXIDATION_STATE_CLOSING`,
+`FORMAL_CHARGE_CLOSING`, "`CONFIGURATION_CLOSING` and `ORDERING_CLOSING` in
+`tools/lint/lints-leaks.mjs`", "`QUANTUM_CLOSING` in
+`tools/lint/lints-leaks.mjs`", `quantumStemAnswers`.
+
+### Text removed from `checker.md`, verbatim
+
+> - **The small conventions no lint holds** (playbook "The section page, in
+>   order", rule 9), ticked one by one: the frontmatter description ends
+>   "— adapted from OpenStax Chemistry 2e, Section N.M."; the first figure,
+>   and only it, is `eager="true"`; a numbered figure or table in running
+>   text is a describing phrase; …
+> - **Does every stem end with its punctuation?** No lint holds it: a part
+>   that closes the stem takes a period, an added "Enter …" sentence comes
+>   after it, and only a bare number to be rounded or counted (1.5) goes
+>   without (playbook "Stems", "Every stem ends with its punctuation").

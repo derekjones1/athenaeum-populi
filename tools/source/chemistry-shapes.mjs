@@ -663,6 +663,11 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // A datum the stem gives approximately ("is approximately 0.1 M", 14.5's
   // Check Your Learning) asks no estimate: "approximate" before a number is not read.
   if (/\d/.test(answer) && (READS_A_GRAPH.test(stem) || /\bestimate\b|\bapproximate(?:ly)?\b(?!\s*[−–-]?\d)/i.test(stem) ||/^(?:about|approximately|~|≈)\s*[−–-]?\d/i.test(answer))) add('graph-reading');
+  // An order the answer states among its words ("NaHSeO₃ < NaHSO₃ < NaHSO₄;
+  // in polyoxy acids …", 14.3; "CH₄ < C₂H₆ < C₃H₈" with a reason, 10.1), or
+  // the stem asks ("in order of increasing …", "arrange", "rank"): the
+  // `ordering` row, which holds how the stem lists its members.
+  if (/\S\s[<>]\s\S/.test(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
   if (sourceRateLaws(answer).length) add('rate-law');

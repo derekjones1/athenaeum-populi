@@ -128,17 +128,15 @@ catch.
   examples (title, problem, every solution step), tables cell by cell
   against the PDF, summary, key equations, key terms against the
   `<glossary>` one for one.
-- **The small conventions no lint holds** (playbook "The section page, in
-  order", rule 9), ticked one by one: the frontmatter description ends
-  "— adapted from OpenStax Chemistry 2e, Section N.M."; the first figure,
-  and only it, is `eager="true"`; a numbered figure or table in running
+- **The small conventions of rule 9** (playbook "The section page, in
+  order"), ticked one by one: a numbered figure or table in running
   text is a describing phrase; a reference to another section is a
   link to its page (plain text only in a hint, or while that page is not
   written), and the footer says so.
-- **Does every stem end with its punctuation?** No lint holds it: a part
-  that closes the stem takes a period, an added "Enter …" sentence comes
-  after it, and only a bare number to be rounded or counted (1.5) goes
-  without (playbook "Stems", "Every stem ends with its punctuation").
+- **A part takes its period before an added question too** ("…adding
+  heat. In which direction …?"): the lint reads only the stem's end and an
+  added "Enter", "Type", or "Sort" sentence (playbook "Stems", "Every stem
+  ends with its punctuation").
 - **A key word the module glossary does not pair with the stem's word**
   ("(also, …)") is a prose key the source gate cannot confirm: tick it
   against the section's own text (playbook "Stems", "A key whose word is

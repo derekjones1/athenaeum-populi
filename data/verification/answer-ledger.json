@@ -188,14 +188,6 @@
     "result": "agrees"
    }
   },
-  "0051bbe5393b8cfb": {
-   "verdict": "ok",
-   "note": "(50−32)×5/9=10.0→10 (2 sf)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "0054c5b94752765a": {
    "verdict": "ok",
    "note": "source exercise fs-idp65024704 part (a), keyed with the CNXML solution’s expression; hint in the G2 form naming the subsection of Section 13.2",
@@ -3228,6 +3220,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp89395536 part (c) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer)"
   },
+  "0590fc660780c398": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member C₂H₂: 26.038 < 31.998, no; source omits C₂H₂ | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "05a1584889aba4bf": {
    "verdict": "ok",
    "note": "7.5 Critical Thinking fs-id1416796; model answer = solution fs-id1933674 verbatim; checkpoints copied from it."
@@ -3515,6 +3515,14 @@
   "06299dc1b6f3f375": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0635b5655ee6f8fd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [HCO3−]: yes | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -4037,14 +4045,6 @@
   "0733653dbda100d8": {
    "verdict": "ok",
    "note": "source exercise fs-idm4750352, second comparison: √(48/32) = 1.225 → 1.2; source 1.2",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "07363f7600ce82cc": {
-   "verdict": "ok",
-   "note": "50e12 Å×1e-10 m/Å/10900=0.4587→0.46 m",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -5063,6 +5063,14 @@
     "result": "agrees"
    }
   },
+  "0908a97ad33a551d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member Cl⁻; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "090ce86aa846bdc6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -5424,6 +5432,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver (blind, masked pages)",
+    "result": "agrees"
+   }
+  },
+  "09bc51c36bbce4b4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [OH−]: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -6305,14 +6321,6 @@
   "0b4fc1549bfeb551": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "0b578478abefb665": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member Se; solution \"Se, As-\" lists it: yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "0b57a04f063ef210": {
    "verdict": "ok",
@@ -11503,14 +11511,6 @@
   "14a7e72978e8d7cf": {
    "verdict": "ok",
    "note": "Review fs-id1059498 key C; body fs-id1331361",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "14ac629b57e1029b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [OH−]: no",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -19213,14 +19213,6 @@
     "result": "agrees"
    }
   },
-  "2245cbbecb308814": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member Ne: 20.180 < 31.998, no; source omits Ne",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "2250a540e38c6aab": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -21267,6 +21259,14 @@
   "262e774ef8a6641e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "262f7b8a9ebc6c0e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member Se; solution \"Se, As-\" lists it: yes | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -26820,6 +26820,14 @@
     "result": "agrees"
    }
   },
+  "30971e6917f52643": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm311640624, second quantity (key 1.5 ft/cubit); computed 1.505 [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | display re-read 2026-11-16: the answer display's unit changed from ft/cubit to ft to match the closing; stem, key, form, and hint unchanged | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "309821b3f1f66ab2": {
    "verdict": "ok",
    "note": "source exercise fs-idp1683696; key 1.8\\times10^{-3}",
@@ -27976,14 +27984,6 @@
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "32d6ca14f07fd31e": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [H2CO3]: no",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -29451,14 +29451,6 @@
   "359e5aeb18221e2f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "359ec2463042770f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member Ga³⁺; solution \"Se, As-\" lists it: no",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -33597,6 +33589,14 @@
     "result": "agrees"
    }
   },
+  "3da9b259b8a0897c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [H3O+]: yes | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3dab8cabe1fad1ec": {
    "verdict": "ok",
    "note": "KC 3 17.4 § Pharmacogenomics and Toxicogenomics, m66514 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | parent re-read 2026-09-24 (Biology re-review ch46–47 + KC 1–17): model answer from the module's own sentences, rubric clauses decompose it with no new claim, no nearby key printed"
@@ -33963,6 +33963,14 @@
   "3e72f2ff118e72b9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3e73688424cd8413": {
+   "verdict": "ok",
+   "note": "select-the-term from body paragraph fs-idm444217232 (pre-equivalence point); options the four stage paragraphs | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -44977,14 +44985,6 @@
     "result": "agrees"
    }
   },
-  "52f99887ee12d9d8": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (b); key 0.00387 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "52f9ddfc63c4b4f4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -45016,6 +45016,14 @@
   "53150ab51b492997": {
    "verdict": "ok",
    "note": "summary cloze fs-id2463231 main clause 'the tissue that forms the internal reproductive structures stems from ducts that will develop into only male (Wolffian) or female (Müllerian) structures' (Whereas clause dropped); accept 'Wolffian duct'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "53180adb4d031015": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -47136,6 +47144,14 @@
     "result": "agrees"
    }
   },
+  "570d32d789366841": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [CO3 2−]: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "570e33b2e1ce3674": {
    "verdict": "ok",
    "note": "T_8 = 10+4(8) = 42. | carried Oct 12 2026 (Precalculus ch11–12 re-review): re-hashed by a form, stem, or hint edit, key unchanged; re-solved blind (fable-solver, 77/77)",
@@ -48987,14 +49003,6 @@
     "result": "agrees"
    }
   },
-  "5a59937945de6ae4": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [H3O+]: yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5a632d1a78ec996f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -50004,14 +50012,6 @@
    "note": "Review Question fs-id2315550 / solution fs-id1813148 (answer C). 'Gene mutations' matches the section's opening definition; no distractor is also true. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "5c15eb71764e3819": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member N₂O: 44.013 > 31.998, yes; source lists N₂O",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -52622,14 +52622,6 @@
    "note": "m66405 eip-172 keyed C (foods that might contain essential amino acids); module text: umami is 'attributable to the taste of the amino acid L-glutamate' and 'savory substances tend to be high in protein'. No departure. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "610cca3f65bbaf64": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member Kr; solution \"Se, As-\" lists it: no",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -58149,6 +58141,14 @@
    "verdict": "ok",
    "note": "Practice (Remainder Theorem). Evaluated 3x^3-2x^2+x-4 at x=-3 via node: -106. Matches CNXML solution for fs-id1165134152708. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "6cb9d68fc95aa56c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member Ga³⁺; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6cbf8ebfc64cebc3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -59947,6 +59947,14 @@
     "result": "agrees"
    }
   },
+  "700a15d64d45d56b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member Cl₂: 70.90 > 31.998, yes; source lists Cl₂ | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "700ba44556303831": {
    "verdict": "ok",
    "note": "glossary recall: micropyle (fs-idm247068400) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -61632,6 +61640,14 @@
     "result": "agrees"
    }
   },
+  "731a00c95f8bc682": {
+   "verdict": "ok",
+   "note": "select-the-term from body paragraph fs-idm183509856 (postequivalence point); options the four stage paragraphs | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "731d3ffc42531296": {
    "verdict": "ok",
    "note": "parent re-read after a checker-driven edit (accept list, wording, or description); key unchanged and re-checked against the CNXML solution/glossary — 34.01 line 329 | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -61787,14 +61803,6 @@
     "result": "agrees"
    }
   },
-  "7372587b3ea5b53d": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (c); key 421.2 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "73743ee0cd84a8b2": {
    "verdict": "ok",
    "note": "CT model answer = source solution verbatim; checks are its clauses."
@@ -61837,14 +61845,6 @@
   "7396d8f367716dde": {
    "verdict": "ok",
    "note": "Critical Thinking eip-843, model answer is the source solution verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
-  "7396ef57a298107a": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member H₂S: 34.08 > 31.998, yes; source lists H₂S",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "7396f00f84591929": {
    "verdict": "ok",
@@ -62697,14 +62697,6 @@
    "verdict": "ok",
    "note": "parent: 5^3=125, 45*3=135 (De Moivre) | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "74f6fa4e9a859a8f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member F₂: 37.996 > 31.998, yes; source lists F₂",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "74f78c8b6dff8eda": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -63552,14 +63544,6 @@
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "769791663bfc1cbf": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member C₂H₂: 26.038 < 31.998, no; source omits C₂H₂",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -64872,6 +64856,14 @@
     "result": "agrees"
    }
   },
+  "79093da5f2356858": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [H2CO3]: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "790fcf58cece5490": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -65487,14 +65479,6 @@
   "7a12ec7140976308": {
    "verdict": "ok",
    "note": "source exercise fs-idp1466960(d); key yes | re-solved December 1, 2026 after the completing check reworded the stem (a lead-in turned into one question, or a period added)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "7a1399a7d33d1e69": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [CO3 2−]: no",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -68492,14 +68476,6 @@
    "note": "Review Question fs-id2310536; CNXML solution fs-id1602684 keys D, the 4th option 'all of the above' — matches. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "7fb4286a5fffbb7b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (a); key 0.42 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -72438,6 +72414,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "873674c0b95ee2dc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member Ne: 20.180 < 31.998, no; source omits Ne | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "873b16b1ffc249d9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -74002,6 +73986,14 @@
   "8a2d510e4fb656b5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8a3204f7f2a7ffb8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (c); key 421.2 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -77444,6 +77436,14 @@
    "verdict": "ok",
    "note": "ln(w)=n converts to e^n=w by definition; matches CNXML Section Exercise 15 (fs-id1165137735890)."
   },
+  "910a5fb97e966d02": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (b); key 0.00387 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "910de9e98d2b2037": {
    "verdict": "ok",
    "note": "RE#7 m49353 (fs-id1165137477136, multipart standard-form/vertex/intercepts/graph -> graph part): a=1,b=-4,c=-5; vertex (2,-9), zeros 5,-1, y-int -5 all re-derived; key p1297 #7 graph matches exactly; 9 reachable lattice points on -7..7 x -10..7"
@@ -77547,6 +77547,14 @@
    "note": "source exercise fs-idm109687888 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "91323b12cc4535d1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member H₂S: 34.08 > 31.998, yes; source lists H₂S | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -78467,6 +78475,14 @@
   "92cfb9d1a4842c05": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "92d0fbea917fc9c1": {
+   "verdict": "ok",
+   "note": "50e12 Å×1e-10 m/Å/10900=0.4587→0.46 m | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -80203,14 +80219,6 @@
   "961139625af1c46b": {
    "verdict": "ok",
    "note": "source exercise fs-id1167660190718 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "96132d6bb9cace04": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member NO: 30.006 < 31.998, no; source omits NO",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -86975,6 +86983,14 @@
     "result": "agrees"
    }
   },
+  "a2e185a16f840b38": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member Se²⁺; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a2e69c3d3569b3b0": {
    "verdict": "ok",
    "note": "IL fs-id1387510 key Cortisol; fixed by zona fasciculata paragraph (fs-id1474330)"
@@ -87070,14 +87086,6 @@
   "a3172ad1b57ab0f8": {
    "verdict": "ok",
    "note": "tangent is odd: tan(-x)=-tan(x)=-(-1.5)=1.5; matches source's printed solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "a31873b7a1950a17": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp94973072 (answer \"[H3O+] and [HCO3−] are practically equal\"), list member [HCO3−]: yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "a322005636680c2f": {
    "verdict": "ok",
@@ -88607,6 +88615,15 @@
   "a5c1c9a70ef8d1b9": {
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "a5ceb1a448d76cf8": {
+   "verdict": "ok",
+   "note": "10+273.15=283.15→280 (2 sf) | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key stands: the source answer is 280 K and the stem asks for two significant figures, as the section's worked example reports 505.4 K as 5.1 x 10^2 K. A typed 283 is graded form (\"round it to 2 significant figures\"), not incorrect."
+   }
   },
   "a5cf42acb57633b3": {
    "verdict": "ok",
@@ -92555,6 +92572,14 @@
   "ad9d3f3e4db86fb3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ad9ddd58c3d88189": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member F₂: 37.996 > 31.998, yes; source lists F₂ | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97513,6 +97538,14 @@
     "result": "agrees"
    }
   },
+  "b70fae2f81c09c19": {
+   "verdict": "ok",
+   "note": "(50−32)×5/9=10.0→10 (2 sf) | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b710cfa793695929": {
    "verdict": "ok",
    "note": "KC 5 22.1 § Bronchial Tree, m46548",
@@ -99843,14 +99876,6 @@
   "bb2cd189b8f25675": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "bb2dda9cdcac1ebf": {
-   "verdict": "ok",
-   "note": "select-the-term from body paragraph fs-idm444217232 (pre-equivalence point); options the four stage paragraphs",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -104738,14 +104763,6 @@
   "c48866e77a5dc5fb": {
    "verdict": "ok"
   },
-  "c48a170abb56580c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member Se²⁺; solution \"Se, As-\" lists it: no",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c48a5d6f5bc1a5e5": {
    "verdict": "ok",
    "note": "selfcheck line 184 (According to this section, how do the USDA’s MyPlate guideli): model answer read against the source solution or module paragraph"
@@ -106763,14 +106780,6 @@
     "result": "agrees"
    }
   },
-  "c8501aff69aafaac": {
-   "verdict": "ok",
-   "note": "select-the-term from body paragraph fs-idm183509856 (postequivalence point); options the four stage paragraphs",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c856f44ac3de2534": {
    "verdict": "ok",
    "note": "source exercise fs-idp40492096 part (AlPO4 Al mass); key computed from Appendix A at the stem data's three figures (parent ruling: source values 26.98/53.74/80.94 a confirmed defect), Source note after the third item",
@@ -106933,6 +106942,14 @@
   "c8af3d4633fb009e": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "c8b0de8fb4721d0f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member Kr; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "c8c3b1e72ee404cd": {
    "verdict": "ok",
@@ -110396,14 +110413,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "cf1eb2a4ff122bf3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm311640624, second quantity (key 1.5 ft/cubit); computed 1.505 [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | display re-read 2026-11-16: the answer display's unit changed from ft/cubit to ft to match the closing; stem, key, form, and hint unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "cf257b34f79737b0": {
    "verdict": "ok"
   },
@@ -110476,14 +110485,6 @@
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "cf422b46f7a7e3f3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member Cl⁻; solution \"Se, As-\" lists it: no",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -116970,15 +116971,6 @@
    "verdict": "ok",
    "note": "Critical Thinking selfcheck, m66411 exercise fs-idp14281392. Model answer is the CNXML solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "dbfd4159d5e90e8f": {
-   "verdict": "ok",
-   "note": "10+273.15=283.15→280 (2 sf)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Key stands: the source answer is 280 K and the stem asks for two significant figures, as the section's worked example reports 505.4 K as 5.1 x 10^2 K. A typed 283 is graded form (\"round it to 2 significant figures\"), not incorrect."
-   }
-  },
   "dbffdf8ad00000f8": {
    "verdict": "ok",
    "note": "source exercise fs-idm152914064 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -117561,14 +117553,6 @@
    "verdict": "ok",
    "note": "Matches m66449 exercise fs-id909432, solution fs-id1433806 (mitochondria vs. chloroplasts). 'Stacks (grana) surrounded by the stroma' is not an added claim: the same section's Chloroplasts prose states 'We call the fluid enclosed by the inner membrane that surrounds the grana the stroma.' 'own DNA' likewise grounded in the section's own 'chloroplasts have their own DNA and ribosomes.' All six CHECKS restate solution/section content. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "dd5e76ce03dd7c91": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm119922592 (printed 79), member As⁻; solution \"Se, As-\" lists it: yes",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "dd64e0d37908683a": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -117644,14 +117628,6 @@
   "dd974ab4948d75e6": {
    "verdict": "ok",
    "note": "source exercise fs-idm238094880: rate = k[NO]^2[Cl2]",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "dd97eb9a0d129433": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm14659040 member Cl₂: 70.90 > 31.998, yes; source lists Cl₂",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -120347,6 +120323,14 @@
     "result": "agrees"
    }
   },
+  "e27696687b440c5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm119922592 (printed 79), member As⁻; solution \"Se, As-\" lists it: yes | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e27960c5dc4d5ca3": {
    "verdict": "ok",
    "note": "KC 2 4.6 § body Extracellular Matrix of Animal Cells (fs-id1671786), m66455 — parent re-read against the module"
@@ -122742,6 +122726,14 @@
     "result": "agrees"
    }
   },
+  "e7289228b943f39c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member N₂O: 44.013 > 31.998, yes; source lists N₂O | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e72a6c9fa3179e69": {
    "verdict": "ok",
    "note": "glossary recall fs-id2229918 mesangial; body fs-id2789714 mesangial cells.",
@@ -123856,6 +123848,14 @@
   "e98b2c66eee50566": {
    "verdict": "ok",
    "note": "author-built from § introduction: \"An interesting variant of the allograft is an isograft , in which tissue from one twin is transplanted to another.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e98cae483ae3b7c0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm14659040 member NO: 30.006 < 31.998, no; source omits NO | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -132319,6 +132319,14 @@
     "result": "agrees"
    }
   },
+  "f927c4ea13df4dc8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp40552528 part (a); key 0.42 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried December 1, 2026: the stem gained only a period — at its end, or after the closing parenthesis before its added sentence (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f929d1ad510d3b2b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -135021,14 +135029,6 @@
    "note": "parent re-read after a checker-driven edit (accept list, wording, or description); key unchanged and re-checked against the CNXML solution/glossary — 33.03 line 216; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "fe094d37f4d22aa9": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp40552528 part (d); key 28684 from note fs-idm155369456; recomputed with round-half-even (Decimal ROUND_HALF_EVEN) agrees [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },

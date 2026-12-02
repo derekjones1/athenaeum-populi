@@ -21,7 +21,7 @@
     "docs/briefs/anatomy-physiology/run.md": 6523,
     "docs/briefs/anatomy-physiology/solve.md": 436,
     "docs/briefs/chemistry/author.md": 4565,
-    "docs/briefs/chemistry/checker.md": 3747,
+    "docs/briefs/chemistry/checker.md": 3715,
     "docs/briefs/chemistry/claim-pass.md": 837,
     "docs/briefs/chemistry/consistency.md": 573,
     "docs/briefs/chemistry/fix-check.md": 490,
@@ -37,7 +37,7 @@
     "docs/briefs/chemistry/run-facts-template.md": 1013,
     "docs/briefs/chemistry/run.md": 7062,
     "docs/briefs/chemistry/solve.md": 1382,
-    "docs/briefs/consolidate.md": 1034,
+    "docs/briefs/consolidate.md": 1058,
     "docs/knowledge-check-playbook-chemistry.md": 3354,
     "docs/knowledge-check-playbook-life-sciences.md": 3767,
     "docs/knowledge-check-playbook-math.md": 884,
@@ -52,7 +52,7 @@
     "docs/subjects/anatomy-physiology.md": 6492,
     "docs/subjects/biology.md": 1239,
     "docs/subjects/chemistry-inherited.md": 2374,
-    "docs/subjects/chemistry.md": 34309,
+    "docs/subjects/chemistry.md": 34304,
     "docs/subjects/life-sciences.md": 12257,
     "docs/subjects/math.md": 15323,
     "docs/subjects/microbiology.md": 4550
@@ -75,7 +75,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 24215,
+      "words": 24117,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -104,7 +104,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 24236,
+      "words": 24122,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"
@@ -139,7 +139,7 @@
     },
     "Chemistry parent": {
       "note": "The orchestrating session at the start of a chapter run: the recipe, the run-facts template, the Anatomy and Physiology recipe's §0 that binds here, the consolidation brief, and AGENTS.md.",
-      "words": 14904,
+      "words": 14928,
       "reads": [
         {
           "file": "docs/briefs/chemistry/run.md"
