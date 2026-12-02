@@ -233,7 +233,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | Row | The keyed answer is |
 |---|---|
 | `number` | one measured or computed number |
-| `count` | a count ("how many significant figures", "how many protons") |
+| `count` | a count ("how many significant figures", "how many protons"), or an exact zero the answer reaches from counts ("ΔS = k ln 4/4 = 0", "0 J/K") |
 | `named-notation` | a number in a named notation ("in exponential notation") |
 | `closed-set` | one of a closed set the stem or its figure names (physical or chemical; element, compound, or mixture; exact or uncertain; an inch, a foot, a yard, or a mile; Archer W, X, Y, or Z) |
 | `direction` | the direction a reaction proceeds or an equilibrium shifts ("proceeds left", "forward", "shift toward the reactants") |
@@ -259,6 +259,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `hybridization` | a hybridization ("sp³d", "The selenium atom is sp³d hybridized.") |
 | `bond-order` | a bond order, or one per species ("H₂ bond order = 1, H₂⁺ bond order = 0.5, …"; "N₂ has a bond order of 3") |
 | `strongest-bond` | bond orders of a group and its member with "the strongest bond" ("…, strongest bond is O₂²⁺") |
+| `probability` | a probability counted from microstates, printed as a fraction ("The probability for all the particles to be on one side is 1/32") |
 | `one-sentence-several-parts` | one sentence answering several lettered parts ("(a) is a π bond with a node along the axis connecting the nuclei while (b) and (c) are σ bonds that overlap along the axis.") |
 | `values-by-atom` | values sorted by atom, each segment opening with its symbol ("P atoms, trigonal pyramidal; S atoms, bent, with two lone pairs; Cl atoms, trigonal pyramidal") |
 | `yes-or-no` | a yes or no that opens the answer ("No, two of the p orbitals …"; "Yes, fluorine is …") |
@@ -1444,6 +1445,12 @@ keys", "A numeric key is what this book's own data give")
 `fillin` with `whole-number`, which refuses the stem's own `2.0` retyped
 against the key `2`.
 
+- **An exact zero from counts** (16.2: four microstates before and four
+  after, ΔS = k ln 4/4 = 0) is the same `fillin` keyed `0`: the stem closes
+  with the unit ("Enter the entropy change in J/K.") and `answerDisplay`
+  prints it (`$0\ \text{J/K}$`). The key is the value after the answer's
+  last "=" (gate), and a zero key takes no other number, however small.
+
 ### `named-notation`
 
 `fillin` adding `scientific-notation`.
@@ -1717,6 +1724,23 @@ exact)
 The bond-order fill-ins in the group's order, then ONE `multiplechoice`
 whose options are the group's members in its order, written in print (`O₂`,
 `O₂²⁺`, `O₂²⁻`)
+
+### `probability`
+
+A `fillin` keyed as the decimal that equals the source's fraction exactly
+(`0.03125` for 1/32) with `answerForm="decimal-or-fraction"`, no significant
+figures (a counted probability is exact), and `answerDisplay` the fraction
+as the source prints it; the field reads as the `bond-order` row says.
+
+- The stem closes "Enter the probability … as a fraction or a decimal."
+  (lint: a closing that names one of the two is refused).
+- The key is the fraction the ANSWER prints, never one the stem prints to
+  compare with (16.2: 1/32, beside the stem's 1/8; gate).
+- A fraction with no exact decimal (1/3) has no key the gate confirms: a
+  `selfcheck` until a chapter that meets one settles a form.
+- What the exercise asks beyond the number (a comparison, a conclusion) is
+  a `selfcheck` after the fill-in, carrying the whole exercise and the
+  source's answer as its model.
 
 ### `one-sentence-several-parts`
 

@@ -14228,3 +14228,57 @@ Sections 16.3 and 16.4, from `docs/briefs/chemistry/run.md`, which finish
 the chapter; prep is done (the run facts' table, pages, offsets, and
 inventory stand; re-run `chemistry-prep.py inventory 16` for the corrected
 headings). Chapter 17 then closes the 16–17 block.
+
+## The five recommendations of 16.1–16.2 applied: two shape rows approved, and three items left or carried (December 2, 2026)
+
+Derek asked for the five recommendations of the entry above to be applied,
+before 16.3–16.4. From commit 3cc1ebc6, by the parent alone; no page
+changed.
+
+1. **Both forms are rows** (`docs/subjects/chemistry.md`, the table in
+   "Exercises" and "Shape rows"). The `count` row takes "an exact zero the
+   answer reaches from counts": a `whole-number` fill-in keyed `0`, the
+   unit in the stem's closing and in `answerDisplay`. A new `probability`
+   row sits after `strongest-bond`, the bond-order pair kept together: the
+   decimal that equals the source's fraction exactly, under
+   `decimal-or-fraction`, the fraction in `answerDisplay`, the closing
+   "as a fraction or a decimal", and a self-check after it for what the
+   exercise asks beyond the number. 16.2's three items already have these
+   forms. `tools/source/chemistry-shapes.mjs` cites both rows (tests seen
+   to fail first): `count` for an answer that is a zero or ends "= 0",
+   `probability` for a stem that asks a probability over an answer that
+   prints a fraction. Across the book four units gain a row, 16.2's three
+   and 17's "0 kJ/mol" from a cell potential of 0.000 V; 16.4's reading
+   list gains `count` for an answer that closes "ΔG = 0."
+   **One sentence of the `probability` row is the parent's, not a ruling
+   of the run**: a fraction with no exact decimal (1/3) is a self-check
+   until a chapter that meets one settles a form — the gate confirms a
+   decimal key only where it equals the fraction exactly.
+2. **The benzene equation stays keyed in whole numbers**, the per-mole
+   writing answered with the form reply. No change.
+3. **The gate's loosening stays**: a whole-number key is confirmed against
+   a fractional source equation, formation equations included. No change.
+4. **A typo in a source stem or caption, and the two wordings of the note
+   after a corrected model answer, go to the 16–17 block's
+   consolidation**, from 16.2's Fe₂O₂ and "Nicholas".
+5. **The page-wide lint** (an added item's key against every self-check
+   answer on its page) **is measured on the book in the next run**, then
+   decided.
+
+Words: `docs/subjects/chemistry.md` 34,533 → 34,789. `npm test` green
+(12,871 tests); no baseline moved; no erratum.
+
+### For Derek
+
+1. **17's "0 kJ/mol" is a zero computed from a datum (0.000 V), not from
+   counts**, and the row as written does not name it; every zero key of
+   the book that is not a bond order is `whole-number` (22). **Recommendation:** rule it in
+   chapter 17's run facts as the same form, and widen the row's words
+   then; the other side is a self-check.
+
+### Next
+
+Sections 16.3 and 16.4, from `docs/briefs/chemistry/run.md`, as the entry
+above says; re-run `chemistry-shapes.mjs 16` for the reading lists, which
+the two rows change. In that run, measure the page-wide lint of item 5.
+The 16–17 consolidation takes item 4.

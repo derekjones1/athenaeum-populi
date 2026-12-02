@@ -182,6 +182,15 @@ test('the rows of a keyed unit: what the answer\'s shape gives, and what its ste
   const rows = (stem, answer, extra = {}) => rowsFor({ keyed: true, stem, answer, ...extra }).sort();
   assert.deepEqual(rows('What is the density of the liquid?', '0.789 g/mL'), ['number']);
   assert.deepEqual(rows('How many significant figures are in 0.0450?', '3'), ['count', 'number']);
+  // An exact zero from counts, bare or at the end of a chain (16.2): the `count` row; a value that only ends in a zero is none.
+  assert.deepEqual(rows('What is the change in entropy for the process?', '0 J/K'), ['count', 'number']);
+  assert.ok(rows('Determine the entropy change.', 'There are four initial microstates and four final microstates. Δ S = k ln ( W f )/( W i ) = 1.38 × 10^{−23} J/K × ln ( 4 )/( 4 ) = 0').includes('count'));
+  assert.ok(!rows('What is the change in entropy?', 'Δ S = 1.38 × 10^{−23} J/K × ln ( 4 )/( 1 ) = 1.91 × 10^{−23} J/K').includes('count'));
+  assert.ok(!rows('What is the mass?', '10 g').includes('count'));
+  assert.ok(!rows('What is the pH?', 'pH = 0.50').includes('count'));
+  // A probability the answer prints as a fraction (16.2): the `probability` row; a fraction under another ask is none.
+  assert.ok(rows('What is the probability of having all the particles in only one of the two boxes?', 'The probability for all the particles to be on one side is ( 1 )/( 32 ) .').includes('probability'));
+  assert.ok(!rows('What is the entropy change?', 'Δ S = k ln ( 4 )/( 1 )').includes('probability'));
   // A number a sentence states is still a numeric key (13.2: "K _c = 4.3").
   assert.ok(rows('What is the value of the equilibrium constant?', 'K _c = 4.3').includes('number'));
   // "Only (b)" reaches each part as a yes or a no (keyed-units `namedParts`).

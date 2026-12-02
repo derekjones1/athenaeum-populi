@@ -728,6 +728,10 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   if (/^(?:yes|no) — the source answers /.test(answer)) { rows.delete('yes-or-no'); add('names-parts'); }
   if (wordy && keyNumerals(answer, read).length) add('number');
   if (read.shape === 'number' && /^\d+$/.test(answer)) add('count');
+  // An exact zero the answer reaches from counts ("0 J/K"; "… × ln ( 4 )/( 4 ) = 0", 16.2): the `count` row's zero.
+  if (/(?:^|=\s*)0(?:\s+[^\s\d.,;=]\S*)?\s*\.?$/.test(answer)) add('count');
+  // A probability the answer prints as a fraction ("( 1 )/( 32 )", 16.2).
+  if (/\bprobabilit(?:y|ies)\b/i.test(stem) && /\(\s*\d+\s*\)\s*\/\s*\(\s*\d+\s*\)/.test(answer)) add('probability');
   if (/^[×x]\s*10\b/.test(answer) || /\bprefix(?:es)?\b/i.test(stem)) add('prefix-factor', 'unit-name');
   if (/\b(?:exponential|scientific) notation\b/i.test(stem)) add('named-notation');
   if (/\b\d+\s+(?:protons|neutrons|electrons)\b/i.test(answer)) add('particle-counts');
