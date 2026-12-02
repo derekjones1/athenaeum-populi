@@ -1,9 +1,8 @@
 # Consolidating the rules — the close-out step of every run
 
-Every run teaches rules, and a rule only added is a rule the next agent
-reads later and obeys less. This file says how a rule is written, where a
-lesson goes, and what every close-out does to keep the documents an agent
-reads inside their budget, for every playbook, run recipe, and brief.
+Every run teaches rules, and a rule only added is one the next agent reads
+later and obeys less. This file says how a rule is written, where a lesson
+goes, and how each playbook, recipe, and brief is kept inside its budget.
 
 ## How a rule is written
 
@@ -65,18 +64,16 @@ exception.
    understood: make it a lint if a script can hold it; otherwise rewrite its
    sentence and move it up its section. A rule the next chapter's shapes
    cannot meet stays: the run facts name the forms and rows an author reads.
-3. **Run `npm run corpus:budget`** (`npm test` runs it). It fails a
-   document or a reader over budget: cut before committing by the seven
-   rules above, the sections the run touched, then the file's largest. A
-   budget in `data/corpus-budget.json` is lowered when a document shrinks
-   (`-- --tighten`) and raised only by Derek. Two allowances stand. **A
-   new form section or shape row he approves raises its playbook's budget
-   by its words**, and a reader's only by a row's line in the table of
+3. **Run `npm run corpus:budget`** (`npm test` runs it): every document
+   and reader keeps headroom above its consolidated size in
+   `data/corpus-budget.json`, and a run spends it without asking. **A
+   document the tool marks due is consolidated before the next run
+   opens**: the history's "Next" names it, not "For Derek". A size is
+   lowered by `-- --tighten` and raised only by Derek, with one allowance:
+   **a new form section or shape row he approves raises its playbook's
+   size by its words**, and a reader's only by a row's line in the table of
    shapes; the rest, read on demand, is in each reader's `except` list
-   (test). **The playbooks of the book being written keep 150 words of
-   headroom** (`headroom` there; the tool prints what is spent): a run
-   spends it on a rule a reader asked for, and the run that would go over
-   cuts the playbook back to its full headroom.
+   (test).
 4. **Record one line in the run's history entry**: the words of each
    document the run changed, before and after, and how many lessons became
    gates, rules, or history only.
@@ -86,12 +83,17 @@ exception.
 
 ## Consolidating a whole document
 
-When a document is cut as one job (a new budget, a finished book, spent
-headroom), the agent that rewrites a section also writes two files: the
-text moved to history, verbatim, and a ledger with one row per rule of the
-old section saying where it went — kept, merged into a named rule, cut to
-one line with its gate named, moved to a named file, or to history. A
-second agent that has not seen the rewriter's notes reads the old section
-against the new one and the ledger and reports every rule an agent could
-act on that is now nowhere. Headings, and bold openings another document
-cites by name, keep their words.
+A due document is cut as one job, in its own session between runs
+(`-- --due` fails while one is; a recipe opens with it). The cut returns it
+to its size by the rules above; before any rewording, a rule a script
+could hold becomes a lint and a rule only one form or shape meets moves to
+that form's on-demand section. The rewriter of a section also writes two
+files: the text moved to history, verbatim, and a ledger with one row per
+rule of the old section saying where it went — kept, merged into a named
+rule, cut to one line with its gate named, moved to a named file, or to
+history. A second agent that has not seen the rewriter's notes reads the
+old section against the new one and the ledger and reports every rule an
+agent could act on that is now nowhere. Headings, and bold openings
+another document cites by name, keep their words. **A document a
+consolidation leaves due is Derek's**: the item says what a larger size, a
+section moved on demand, or a gate would each take.

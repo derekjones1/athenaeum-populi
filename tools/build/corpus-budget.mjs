@@ -22,30 +22,44 @@
  *              author still be reading at the end": a document can hold
  *              form sections an author opens only when the run facts name
  *              them, and those count against the document, not the reader.
- *   headroom   the playbooks of the book being written, and the readers
- *              that read them, keep a standing margin: each budget stands
- *              `words` above the consolidated size, a run spends the margin
- *              on a rule a reader asked for without asking Derek, and the
- *              run that would go over cuts the document back to its FULL
- *              margin (docs/briefs/consolidate.md). At no margin, a needed
- *              sentence became a decision for Derek and the budget, not the
- *              lesson, chose where a lesson went (chapter 14, November 30,
- *              2026). `--tighten` keeps the margin above the words in use.
+ *   headroom   every budget is a CONSOLIDATED SIZE plus a headroom the
+ *              tool works out from it: `percent` of the size, rounded up to
+ *              the next `roundTo` words. The numbers under `documents` and
+ *              each reader's `words` are the sizes. A run spends headroom
+ *              on a rule a reader asked for without asking Derek. A
+ *              document with `duePercent` of its headroom spent is DUE: it
+ *              is consolidated back to its size between runs, before the
+ *              next one opens (`--due` exits 1 for a recipe's first step).
+ *              Only past the whole headroom does the gate fail, and then
+ *              the run consolidates before it commits.
+ *
+ *              Why a share and not a number of words: from November 26 to
+ *              December 1, 2026 every budget stood at the words in use, and
+ *              then four playbooks kept 150 words. One section (15.3) spent
+ *              148 of them; the recipe, which kept none, was at its budget
+ *              twice in a day; the playbook was consolidated twice in two
+ *              days, for 213 and 337 words; and eight "For Derek" items
+ *              were about room. Sections 12.3–15.3 put about 600 words into
+ *              what an author always reads and about 270 into the recipe:
+ *              three percent of either is one Knowledge Check block of
+ *              lessons, and the half that makes a document due is about two
+ *              chapters.
  *
  * Usage:
  *   node tools/build/corpus-budget.mjs              print both tables; exit 1 over budget
- *   node tools/build/corpus-budget.mjs --tighten    lower each budget to the words now used
- *                                                   (rounded up to the next hundred; a budget with
- *                                                   headroom to the words plus its headroom); never
- *                                                   raises one
+ *   node tools/build/corpus-budget.mjs --due        the same, and exit 1 when a document or a
+ *                                                   reader is due for consolidation
+ *   node tools/build/corpus-budget.mjs --tighten    lower each consolidated size to the words now
+ *                                                   in use (after a consolidation); never raises one
  *   node tools/build/corpus-budget.mjs --json       the same numbers as JSON
  *
-   * A budget is raised by hand, by Derek's decision, never by this tool. One
- * raise stands approved (docs/briefs/consolidate.md, close-out step 3): a new
- * form section or shape row he approves raises its playbook's budget by the
- * words it lands with, and a reader's only by a row's line in the table of
- * shapes — the rest is read on demand, in each reader's `except` list
- * (tools/source/chemistry-shapes.test.mjs holds the lists to the playbook).
+ * A consolidated size is raised by hand, by Derek's decision, never by this
+ * tool. One raise stands approved (docs/briefs/consolidate.md, close-out
+ * step 3): a new form section or shape row he approves raises its playbook's
+ * size by the words it lands with, and a reader's only by a row's line in the
+ * table of shapes — the rest is read on demand, in each reader's `except`
+ * list (tools/source/chemistry-shapes.test.mjs holds the lists to the
+ * playbook).
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -155,7 +169,7 @@ export function measure(budget, {
   const problems = [];
   const documents = budget.documents || {};
   const unbudgeted = budget.unbudgeted || {};
-  const margin = headroomOf(budget);
+  const rule = headroomRule(budget);
   const isExempt = (file) => Object.keys(unbudgeted).some((pattern) => (
     pattern.endsWith('/') ? file.startsWith(pattern) : file === pattern));
 
@@ -166,15 +180,10 @@ export function measure(budget, {
       problems.push(`${file} has no budget: add it to "documents" in ${BUDGET_FILE} at the words it has now, or to "unbudgeted" with the reason no agent reads it before working`);
       continue;
     }
-    const words = countWords(readText(file));
-    const limit = documents[file];
-    const headroom = margin.documents.has(file) ? margin.words : 0;
-    documentRows.push({ file, words, limit, headroom });
-    if (words > limit) {
-      const cut = headroom
-        ? `its ${headroom} words of headroom are spent: cut it back to ${limit - headroom} words, its full headroom (docs/briefs/consolidate.md), before committing`
-        : 'consolidate it (docs/briefs/consolidate.md) before committing';
-      problems.push(`${file} is ${words} words, ${words - limit} over its budget of ${limit}: ${cut} — only a new form section or shape row Derek approved raises a budget, by its own words`);
+    const row = budgetRow({ file, words: countWords(readText(file)), size: documents[file] }, rule);
+    documentRows.push(row);
+    if (row.over) {
+      problems.push(`${file} is ${row.words} words, ${row.words - row.limit} over its budget of ${row.limit} (${row.size} consolidated + ${row.headroom} of headroom): consolidate it back to ${row.size} words (docs/briefs/consolidate.md, "Consolidating a whole document") before committing — only Derek raises a consolidated size, and a new form section or shape row he approved raises it by its own words`);
     }
   }
   for (const file of Object.keys(documents)) {
@@ -203,55 +212,75 @@ export function measure(budget, {
         problems.push(`reader "${name}": ${error.message}`);
       }
     }
-    readerRows.push({ name, words, limit: reader.words, parts, headroom: margin.readers.has(name) ? margin.words : 0 });
-    if (words > reader.words) {
-      problems.push(`reader "${name}" reads ${words} words, ${words - reader.words} over its budget of ${reader.words}: an agent of this kind reads all of it before it writes — consolidate (docs/briefs/consolidate.md); a section read on demand belongs in the entry's "except"; the one raise is the table line of a new shape row Derek approved`);
+    const row = budgetRow({ name, words, size: reader.words, parts }, rule);
+    readerRows.push(row);
+    if (row.over) {
+      problems.push(`reader "${name}" reads ${words} words, ${words - row.limit} over its budget of ${row.limit} (${row.size} consolidated + ${row.headroom} of headroom): an agent of this kind reads all of it before it writes — consolidate what it reads (docs/briefs/consolidate.md); a section read on demand belongs in the entry's "except"; the one raise is the table line of a new shape row Derek approved`);
     }
   }
-  for (const file of margin.documents) {
-    if (!Object.hasOwn(documents, file)) problems.push(`${BUDGET_FILE} gives headroom to ${file}, which has no budget`);
-  }
-  for (const name of margin.readers) {
-    if (!Object.hasOwn(budget.readers || {}, name)) problems.push(`${BUDGET_FILE} gives headroom to reader "${name}", which is not a reader`);
-  }
-  return { documentRows, readerRows, problems };
+  const due = [...documentRows, ...readerRows].filter((row) => row.due);
+  return { documentRows, readerRows, problems, due, rule };
 }
 
 /**
- * The standing margin: `{ words, documents, readers }` in the budget file's
- * `headroom`. A budget with headroom is the consolidated size plus `words`;
- * what a run has spent of it is `words − (budget − words in use)`.
+ * The headroom rule of a budget file: `{ percent, roundTo, duePercent }`
+ * under `headroom`. A file with no `headroom` gives none, and every size is
+ * then a hard limit.
  */
-export function headroomOf(budget) {
-  const { words = 0, documents = [], readers = [] } = budget.headroom || {};
-  if (!Number.isInteger(words) || words < 0) throw new Error(`${BUDGET_FILE}: "headroom.words" must be a whole number of words`);
-  return { words, documents: new Set(documents), readers: new Set(readers) };
+export function headroomRule(budget) {
+  if (!budget.headroom) return { percent: 0, roundTo: 1, duePercent: 100 };
+  const { percent, roundTo = 1, duePercent = 50 } = budget.headroom;
+  const whole = (n, least) => Number.isInteger(n) && n >= least;
+  if (!(typeof percent === 'number' && percent >= 0 && percent <= 25)) {
+    throw new Error(`${BUDGET_FILE}: "headroom.percent" must be a share of a document's size from 0 to 25`);
+  }
+  if (!whole(roundTo, 1)) throw new Error(`${BUDGET_FILE}: "headroom.roundTo" must be a whole number of words, 1 or more`);
+  if (!(whole(duePercent, 1) && duePercent <= 100)) throw new Error(`${BUDGET_FILE}: "headroom.duePercent" must be a whole number from 1 to 100`);
+  return { percent, roundTo, duePercent };
 }
 
-/** Words of a row's headroom a run has spent (0 for a row with none). */
-export const headroomSpent = ({ words, limit, headroom = 0 }) => Math.max(0, Math.min(headroom, headroom - (limit - words)));
+/**
+ * The headroom of one consolidated size: `percent` of it, rounded up to the
+ * next `roundTo` words, so a short brief still has room for a sentence.
+ */
+export function headroomFor(size, { percent, roundTo }) {
+  if (!percent) return 0;
+  return Math.max(roundTo, Math.ceil((size * percent) / 100 / roundTo) * roundTo);
+}
 
 /**
- * A budget lowered to the words in use, rounded up to the next hundred — or,
- * for a budget with headroom, to the words in use plus the headroom, so a
- * consolidation restores the margin and does not take it; never raised.
+ * One row of either table: the words in use against a consolidated size and
+ * its headroom. `spent` is what stands above the size (never more than the
+ * headroom), `due` says the consolidation falls before the next run, `over`
+ * that the gate fails.
+ */
+export function budgetRow({ words, size, ...rest }, rule) {
+  const headroom = headroomFor(size, rule);
+  const limit = size + headroom;
+  const spent = Math.max(0, Math.min(headroom, words - size));
+  const over = words > limit;
+  const due = !over && headroom > 0 && spent * 100 >= headroom * rule.duePercent;
+  return { ...rest, words, size, headroom, limit, spent, due, over };
+}
+
+/**
+ * Each consolidated size lowered to the words in use, where a consolidation
+ * (or a rule become a gate) took the document under it; never raised. The
+ * headroom follows the size.
  */
 export function tightened(budget, { documentRows, readerRows }) {
-  const roundUp = (words, headroom = 0) => (headroom ? words + headroom : Math.ceil(words / 100) * 100);
   const next = structuredClone(budget);
   const changes = [];
-  for (const { file, words, limit, headroom } of documentRows) {
-    const target = roundUp(words, headroom);
-    if (target < limit) {
-      next.documents[file] = target;
-      changes.push(`${file}: ${limit} → ${target}`);
+  for (const { file, words, size } of documentRows) {
+    if (words < size) {
+      next.documents[file] = words;
+      changes.push(`${file}: ${size} → ${words}`);
     }
   }
-  for (const { name, words, limit, headroom } of readerRows) {
-    const target = roundUp(words, headroom);
-    if (target < limit) {
-      next.readers[name].words = target;
-      changes.push(`reader "${name}": ${limit} → ${target}`);
+  for (const { name, words, size } of readerRows) {
+    if (words < size) {
+      next.readers[name].words = words;
+      changes.push(`reader "${name}": ${size} → ${words}`);
     }
   }
   return { next, changes };
@@ -261,15 +290,14 @@ function table(rows, label) {
   const width = Math.max(...rows.map((row) => row[label].length), 10);
   const number = (n) => n.toLocaleString('en-US').padStart(7);
   return rows.map((row) => {
-    const over = row.words > row.limit;
-    const room = row.limit - row.words;
-    const margin = row.headroom ? ` (${headroomSpent(row)} of ${row.headroom} headroom spent)` : '';
-    return `  ${row[label].padEnd(width)} ${number(row.words)} / ${number(row.limit)}  ${over ? `OVER by ${-room}` : `${room} left`}${margin}`;
+    const state = row.over ? `OVER by ${row.words - row.limit}` : `${row.limit - row.words} left`;
+    const spent = row.headroom ? `${row.spent} of ${row.headroom} headroom spent` : 'no headroom';
+    return `  ${row[label].padEnd(width)} ${number(row.words)} / ${number(row.size)} + ${row.headroom.toLocaleString('en-US').padStart(5)}  ${state.padEnd(11)} (${spent})${row.due ? '  DUE' : ''}`;
   }).join('\n');
 }
 
 function main() {
-  const cli = parseCliArgs(process.argv.slice(2), { boolFlags: ['tighten', 'json'], positional: { max: 0 } });
+  const cli = parseCliArgs(process.argv.slice(2), { boolFlags: ['tighten', 'json', 'due'], positional: { max: 0 } });
   const budgetPath = path.join(root, BUDGET_FILE);
   const budget = JSON.parse(readFileSync(budgetPath, 'utf8'));
   const result = measure(budget);
@@ -277,9 +305,9 @@ function main() {
     console.log(JSON.stringify(result, null, 2));
   } else {
     const total = result.documentRows.reduce((sum, row) => sum + row.words, 0);
-    console.log(`Operative documents: ${result.documentRows.length} files, ${total.toLocaleString('en-US')} words (words / budget)`);
+    console.log(`Operative documents: ${result.documentRows.length} files, ${total.toLocaleString('en-US')} words (words / consolidated size + headroom)`);
     console.log(table([...result.documentRows].sort((a, b) => b.words - a.words), 'file'));
-    console.log('\nReaders: what one agent reads before it writes (words / budget)');
+    console.log('\nReaders: what one agent reads before it writes (words / consolidated size + headroom)');
     console.log(table(result.readerRows, 'name'));
   }
   if (cli.bool('tighten')) {
@@ -289,7 +317,7 @@ function main() {
       const { next, changes } = tightened(budget, result);
       if (changes.length) {
         writeFileSync(budgetPath, `${JSON.stringify(next, null, 2)}\n`);
-        console.log(`\nTightened ${changes.length} budget(s):\n  ${changes.join('\n  ')}`);
+        console.log(`\nTightened ${changes.length} consolidated size(s):\n  ${changes.join('\n  ')}`);
       } else {
         console.log('\nNothing to tighten.');
       }
@@ -300,7 +328,17 @@ function main() {
     for (const problem of result.problems) console.error(`  ✗ ${problem}`);
     process.exit(1);
   }
-  if (!cli.bool('json')) console.log('\ncorpus:budget — every document and every reader is inside its budget.');
+  const names = result.due.map((row) => row.file || `reader "${row.name}"`);
+  if (!cli.bool('json')) {
+    console.log('\ncorpus:budget — every document and every reader is inside its budget.');
+    if (names.length) {
+      console.log(`\nDue for consolidation — ${result.rule.duePercent}% or more of the headroom is spent. Name each under the history's "Next", not "For Derek", and consolidate it in its own session before the next run opens (docs/briefs/consolidate.md, "Consolidating a whole document"):\n  ${names.join('\n  ')}`);
+    }
+  }
+  if (cli.bool('due') && names.length) {
+    console.error(`\ncorpus:budget --due — ${names.length} due: consolidate before this run adds a word.`);
+    process.exit(1);
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

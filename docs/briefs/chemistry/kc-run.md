@@ -46,7 +46,8 @@ the solve" (the ledger snapshot first), and no git from an agent.
 
 `SP` is this session's scratchpad.
 
-1. **Baseline.** `npm test > $SP/test-baseline.log 2>&1` on the tree as it
+1. **Baseline.** `npm run corpus:budget -- --due`, as `run.md` §1 step 1;
+   `npm test > $SP/test-baseline.log 2>&1` on the tree as it
    stands; note HEAD and the last erratum number in
    `$SP/parent-only/PARENT-NOTES.md`.
 2. **Scope.** The block's chapters from the playbook's table; count the

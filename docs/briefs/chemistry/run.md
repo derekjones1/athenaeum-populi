@@ -78,7 +78,9 @@ that triggers it.
 `SP` is this session's scratchpad. Never a git command from an agent — say
 "not even a read-only one" in every prompt; the parent runs them.
 
-1. **Baseline.** `npm test > $SP/test-baseline.log 2>&1; tail -3 …` on the
+1. **Baseline.** `npm run corpus:budget -- --due`: a document it names is
+   consolidated first, in its own session (`consolidate.md`). Then
+   `npm test > $SP/test-baseline.log 2>&1; tail -3 …` on the
    tree as it stands. Note HEAD and the last erratum number in
    PARENT-NOTES (`grep -n '^### [0-9]' docs/openstax-errata.md | sort -t' ' -k2 -n | tail -1`;
    the file is gitignored and never shows in `git status`).
@@ -477,8 +479,10 @@ ship.
     reading the closing sentence rules out.
 - **A ruling that corrects a key waits for the consistency reader**, who
   sets the item beside the module's other exercises (3.59's "wrong" key
-  was the next exercise's given datum). A ruling made earlier is sent
-  marked provisional, and says what would overturn it.
+  was the next exercise's given datum). **A ruling that corrects a body
+  claim waits for the claim pass**, even where the page's own numbers
+  contradict the claim (15.3's "ten million times greater"). A ruling
+  made earlier is sent marked provisional, and says what would overturn it.
 - **A ruling that corrects a key or a model answer has its
   `DISCLOSED_DEVIATIONS` line drafted before it is sent**, in a scratch
   register (the tests refuse an entry whose page, note, or erratum is
@@ -687,7 +691,8 @@ is the surest way.
    fraction an author or checker reported under the `\dfrac` watch goes
    into "The `\dfrac` watch list" there, with its page and line — an empty
    report is written as "none this chapter". Then `npm run corpus:budget`,
-   inside every budget before the commit. No memory file for the run.
+   inside every budget before the commit; a document it marks due goes
+   under "Next". No memory file for the run.
 8. **Commit** the run's own files at a green close-out, leaving unrelated
    uncommitted work and saying what was left.
 9. **The next run.** If the chapter just finished closes a Knowledge Check

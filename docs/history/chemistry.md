@@ -12817,3 +12817,166 @@ parent. `corpus:budget` inside every budget.
 
 Chapter 15 closes Knowledge Check block 5 (chapters 12–15): the next run is
 that block's check, from `docs/briefs/chemistry/kc-run.md`.
+
+## The word budget becomes a consolidated size and a headroom every document keeps (December 1, 2026)
+
+Derek, on items 4 and 5 of the list above: “Let's find a more permanent
+solution to these issues”. One main session, no agents. No page, key, or
+pin changed.
+
+### What kept happening
+
+The gate was built on November 26 with every budget at the words in use.
+Read from the commits since (Sections 12.3–15.3, nineteen sections):
+
+- **Eight “For Derek” items were about room**: the budgets starting with
+  none; the 150 words asked for; `consolidate.md` raised by 34 words for
+  the headroom rule's own sentence; which playbooks keep headroom; the
+  playbook one word from its budget; `run.md` at its budget; the headroom
+  spent again; `run.md` with no room for a lesson.
+- **The playbook was consolidated twice in two days**, for 213 words
+  (November 30) and 337 (December 1), and a third consolidation was the
+  next run's first step.
+- **The 150 words were about one section's lessons**: 15.3 spent 148.
+- **`run.md` kept none by design** (“never a brief or a recipe, whose rules
+  a tool or a step holds”, the test said), and took 266 words in the
+  block: 84 across four runs and 182 from the chapter 14 report's fixes.
+- **What an author always reads gained about 600 words in the block and
+  lost about 550 to the two consolidations**: 24,292 on November 26,
+  24,336 now.
+
+Three causes. The budget was a line drawn at the present size, so every
+sentence was an event. The margin was smaller than one run's inflow, so the
+consolidation fell at every close-out, when the parent's context is
+largest. And the only relief was a raise, which is Derek's, so each
+exhaustion became a decision for him though nothing was to be decided.
+
+### What changed
+
+- **Each number in `data/corpus-budget.json` is now a consolidated size**,
+  and the tool works out a headroom from it: 3% of the size, rounded up to
+  the next 50 words (`headroom`: `percent`, `roundTo`, `duePercent`). Every
+  document and every reader has it; the list of four playbooks and two
+  readers is gone, and with it the step of moving the list when a book
+  starts. The playbook has 1,050 words, what an author reads 750, `run.md`
+  250, a short brief 50. Three percent of what an author reads, or of the
+  recipe, is about what the 12–15 block taught.
+- **A document with half its headroom spent is due.** The gate still
+  passes; the tool names the document, the history's “Next” carries it, and
+  it is consolidated in its own session before the next run opens.
+  `npm run corpus:budget -- --due` exits 1 while a document is due, and is
+  the first command of `run.md` §1 and `kc-run.md` §1. Half the headroom is
+  about two chapters, so a run that opens with nothing due should not reach
+  the limit at its own close-out.
+- **Past the whole headroom the gate fails**, as before, and the message
+  names the size to return to.
+- **`--tighten` lowers a size to the words in use**, exactly, and leaves a
+  document with headroom spent alone. The rounding up to the next hundred
+  is gone: it gave each document between 0 and 99 words by accident.
+- **What is Derek's**: a size, and a document a consolidation leaves due.
+  `consolidate.md` says the item names what a larger size, a section moved
+  on demand, or a gate would each take.
+- **The order of a cut** (`consolidate.md`, “Consolidating a whole
+  document”): before any rewording, a rule a script could hold becomes a
+  lint and a rule only one form or shape meets moves to that form's
+  on-demand section. The two consolidations so far were rewording only.
+- **The lesson that had no room**: `run.md`, “Before a ruling is sent”:
+  “**A ruling that corrects a body claim waits for the claim pass**, even
+  where the page's own numbers contradict the claim (15.3's "ten million
+  times greater").”
+
+Seen to fire, on the committed file with one number changed and then put
+back: `run.md` at a size of 7,000 is due, and `--due` exits 1 naming it; at
+6,800 the gate fails with “102 over its budget of 7050 (6800 consolidated +
+250 of headroom): consolidate it back to 6800 words”. Ten unit tests in
+`tools/build/corpus-budget.test.mjs`: four new, in place of the three that
+held the list and the rounding.
+
+### The sizes
+
+`docs/subjects/chemistry.md` 34,309 and `docs/briefs/chemistry/run.md`
+7,062, the sizes this morning's consolidation reached; the readers 24,215
+(author), 24,236 (checker), and 14,904 (parent), the same. Every other
+document: the words in use, which is at or under the budget it had. The 55
+sizes come to 163,971 words and their headroom to 6,400; the budgets they
+replace came to 166,794, which stood 2,637 above the words in use.
+
+### Words
+
+`docs/briefs/chemistry/run.md`, 7,100 → 7,152 (90 of 250 spent).
+`docs/briefs/chemistry/kc-run.md`, 3,170 → 3,180. `AGENTS.md`, 5,196 →
+5,202. `docs/briefs/consolidate.md`, 1,034 → 1,058 (24 of 50 spent, one
+word short of due). `docs/subjects/chemistry.md` unchanged at 34,457 (148
+of 1,050 spent). Nothing is due. Lessons: one gate changed, one recipe
+sentence, the rest is this entry.
+
+### Text removed from `consolidate.md`, verbatim
+
+Close-out step 3:
+
+> 3. **Run `npm run corpus:budget`** (`npm test` runs it). It fails a
+>    document or a reader over budget: cut before committing by the seven
+>    rules above, the sections the run touched, then the file's largest. A
+>    budget in `data/corpus-budget.json` is lowered when a document shrinks
+>    (`-- --tighten`) and raised only by Derek. Two allowances stand. **A
+>    new form section or shape row he approves raises its playbook's budget
+>    by its words**, and a reader's only by a row's line in the table of
+>    shapes; the rest, read on demand, is in each reader's `except` list
+>    (test). **The playbooks of the book being written keep 150 words of
+>    headroom** (`headroom` there; the tool prints what is spent): a run
+>    spends it on a rule a reader asked for, and the run that would go over
+>    cuts the playbook back to its full headroom.
+
+“Consolidating a whole document”:
+
+> When a document is cut as one job (a new budget, a finished book, spent
+> headroom), the agent that rewrites a section also writes two files: the
+> text moved to history, verbatim, and a ledger with one row per rule of the
+> old section saying where it went — kept, merged into a named rule, cut to
+> one line with its gate named, moved to a named file, or to history. A
+> second agent that has not seen the rewriter's notes reads the old section
+> against the new one and the ledger and reports every rule an agent could
+> act on that is now nowhere. Headings, and bold openings another document
+> cites by name, keep their words.
+
+### Close-out
+
+`npm test` green (12,848 tests, none failing), with `corpus:budget` inside
+every budget and nothing due. The build and the browser suite were not run:
+no page, template, or script the site ships was touched.
+
+### For Derek
+
+1. **The share is 3%, in steps of 50 words, and a document is due at
+   half.** It is sized to one Knowledge Check block as chapters 12–15
+   measured it. What it permits: an author's reading of at most 24,965
+   words before a consolidation is forced, against 24,365 until today.
+   **Recommendation:** keep it through the 16–17 block and read the tool's
+   table then. To take the other side: `headroom.percent` in
+   `data/corpus-budget.json` is the one number, and 2 gives the author's
+   reading 500 words and `run.md` 150.
+2. **Every document keeps headroom, the finished books' included.** On
+   November 30 the list was kept to the book being written, and that stood
+   without an answer; outside it, `run.md`, the core playbook, and
+   `consolidate.md` had no word left today and `AGENTS.md` had four. A
+   finished book's documents change only in a re-review.
+   **Recommendation:** keep one rule for all. To take the other side: a
+   list of path prefixes under `headroom`, which a new book is added to.
+3. **`consolidate.md` stands 24 words above its size**, for the rule it
+   now states, after the old step 3 was cut to a line naming its gate.
+   **Recommendation:** confirm its size at 1,058, as the 34 words of
+   November 30 were confirmed; otherwise its next sentence makes it due.
+4. **Items 4 and 5 of the 15.3 list are closed by this**: no consolidation
+   opens the Knowledge Check run (nothing is due), and the body-claim
+   sentence is in `run.md` with no raise.
+5. **What this does not settle: whether a consolidation can return the
+   playbook to 34,309.** The two so far found 213 and 337 words by
+   rewording, and rewording gives less each time. The first consolidation
+   under this rule is the test; if it leaves the playbook due, the item
+   comes with the three options and their costs. **Recommendation:** no
+   action now.
+
+### Next
+
+Unchanged: Knowledge Check 5 (chapters 12–15), from
+`docs/briefs/chemistry/kc-run.md`. No document is due.

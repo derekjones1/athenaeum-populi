@@ -102,9 +102,10 @@ campaign, the figure-alt passes, and their kit — are archived under
 - `npm run corpus:budget` — the words of every document an agent reads,
   and of what one agent of each kind reads before it writes, against
   `data/corpus-budget.json`; fails over budget (part of `npm test`).
-  `-- --tighten` lowers a budget to the words in use; only Derek raises
-  one, and the playbooks of the book being written keep 150 words of
-  headroom a run spends without asking. The close-out step it enforces is
+  Each number there is a consolidated size, which `-- --tighten` lowers
+  and only Derek raises; every document keeps headroom above it that a run
+  spends without asking, and `-- --due` fails while a document is due for
+  consolidation. The close-out step it enforces is
   `docs/briefs/consolidate.md`
 - `npm run check:figures` — build every spec-first figure and fail on any
   label printed across other ink (part of `npm test`)
