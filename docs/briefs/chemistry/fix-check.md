@@ -15,8 +15,10 @@ authors' ledgers (`$SP/ledger-*`), or the other readers' reports.
 
 Read first: `$SP/checker.md` (the hint, leak, and Source-note checks — you
 do NOT redo the whole checker pass), `$SP/rulings.md`, then in
-`docs/subjects/chemistry.md` "Stems", "Hints", "Selfchecks", "Source
-defects and Source notes", and "The footer".
+`docs/subjects/chemistry.md` "Stems" (with the table of shapes in
+"Exercises" and, under "Shape rows", the row of each shape a stem you read
+takes), "Hints", "Selfchecks", "Source defects and Source notes", and "The
+footer".
 
 ## What to read, on every page
 

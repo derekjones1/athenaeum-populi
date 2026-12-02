@@ -7,9 +7,10 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { FORM_SECTIONS, figureRows, formSections, rowsCited, rowsFor, rowsToRead, shapeIndex, shapeOf, shapeRows, sortsIntoBins, stemData } from './chemistry-shapes.mjs';
+import { existsSync, readFileSync } from 'node:fs';
+import { FORM_SECTIONS, chapters, figureRows, formSections, quantitySplit, rowsCited, rowsFor, rowsToRead, shapeIndex, shapeOf, shapeRows, sortsIntoBins, stemData, twoValues, unitPart } from './chemistry-shapes.mjs';
 import { sectionNamed, sections } from '../build/corpus-budget.mjs';
+import { keyedUnits, twoUnitAnswer } from '../lib/keyed-units.mjs';
 
 const unit = (stem, answer) => ({ keyed: true, stem, answer });
 const BENZENE = 'When 0.963 g of benzene, C 6 H 6 , is burned in a bomb calorimeter, the temperature of the calorimeter increases by 8.39 °C. The bomb has a heat capacity of 784 J/°C and is submerged in 925 mL of water.';
@@ -287,4 +288,96 @@ test('an order stated among an answer\'s words, or asked by the stem, brings the
   assert.ok(rowsFor({ stem: 'Arrange the following in order of increasing boiling point: CH₄, C₂H₆, C₃H₈.', answer: 'The boiling point rises with molar mass.' }).includes('ordering'), 'the stem asks an order');
   assert.ok(!rowsFor({ stem: 'What is the pH of the solution?', answer: 'pH = 3.2, where [H₃O⁺]<[OH⁻] is false.' }).includes('ordering'), 'a comparison with no spaces round its sign is no ordering');
   assert.ok(!rowsFor({ stem: 'Calculate the mass.', answer: '4.2 g' }).includes('ordering'));
+});
+
+/*
+ * The `two-units` row holds a rule every author once read under "Stems":
+ * one fill-in per unit a part asks, and one item for a value printed twice.
+ * It is read on demand, so the reading list must name it wherever an answer
+ * prints two values — joined by a semicolon, a comma, "and", "or", a
+ * parenthesis, or "=".
+ */
+test('a comma pair is two quantities, each read: the `two-units` row, and both keys screened (3.4, 1.6)', () => {
+  const ppm = unit('A 50.0-g sample of industrial wastewater was determined to contain 0.48 mg of mercury. Express the mercury concentration of the wastewater in ppm and ppb units.', '9.6 ppm, 9600 ppb');
+  const read = shapeOf(ppm.answer, ppm.stem);
+  assert.equal(read.shape, 'number');
+  assert.equal(read.quantities, 2);
+  assert.match(read.component, /one fillin per quantity \(2\)/);
+  assert.ok(rowsFor(ppm).includes('two-units'));
+  assert.deepEqual(figureRows(ppm).map((row) => row.key), ['9.6', '9600'], 'the second key is screened too');
+  for (const answer of ['5371 °F, 3239 K', '−23 °C, 250 K', '−33.4 °C, 239.8 K', '354.07 K, 177.66 °F', '10 °C, 280 K']) {
+    assert.equal(shapeOf(answer).quantities, 2, answer);
+    assert.ok(rowsFor(unit('Convert the temperature into the two other scales.', answer)).includes('two-units'), answer);
+  }
+  // A thousands comma is no break, a comma before a number is.
+  assert.deepEqual(quantitySplit('141 atm, 107,000 torr, 14,300 kPa'), ['141 atm', '107,000 torr', '14,300 kPa']);
+  assert.deepEqual(quantitySplit('12.1% C, 16.1% O, 71.79% Cl'), ['12.1% C', '16.1% O', '71.79% Cl']);
+  assert.equal(shapeOf('16.31 mol BaO _2 , 2762 g BaO _2').quantities, 2, 'a formula after each unit (4.3)');
+  // The nearest sound cases: a locant is no number, a change in x no quantity, a label no value.
+  assert.deepEqual(quantitySplit('2,2,3-trimethylpentane, 2,3,4-trimethylpentane, and 2,3,3-trimethylpentane:'), ['2,2,3-trimethylpentane, 2,3,4-trimethylpentane, and 2,3,3-trimethylpentane:']);
+  assert.equal(shapeOf('2,2,3-trimethylpentane, 2,3,4-trimethylpentane, and 2,3,3-trimethylpentane:').shape, 'drawing');
+  assert.equal(shapeOf('4 x , 7 x , −4 x , −6 x or −4 x , −7 x , 4 x , 6 x').shape, 'sentence');
+  assert.equal(shapeOf('standard cell potential: 1.50 V, spontaneous').quantities, undefined);
+  assert.deepEqual(rowsFor(unit('What is the density of the liquid?', '0.789 g/mL')), ['number']);
+});
+
+test('one value printed twice brings the `two-units` row: "or", a parenthesis, an opening "="', () => {
+  const listed = (answer, stem = 'Calculate the quantity.') => rowsFor(unit(stem, answer)).includes('two-units');
+  assert.ok(listed('41,360 J/mol or 41.4 kJ/mol'), '10.3');
+  assert.ok(listed('1.81 × 10^{8} h or 7.6 × 10^{6} day'), '12.5');
+  assert.ok(listed('1.1 × 10^{5} J mol^{−1} or 110 kJ mol^{−1}'), '12.5, a unit of two words');
+  assert.ok(listed('7.25 × 10^{−3} in 100.0 mL or 0.0725 g/L'), '11.3');
+  assert.ok(listed('( ( 1 )/( 2 ) )^{0.04} = 0.973 or 97.3%'), '21.3');
+  assert.ok(listed('1.34 × 10^{3} kJ, or 1.34 kJ; assume no heat is absorbed by the calorimeter, no heat is exchanged between the calorimeter and its surroundings, and that the specific heat and mass of the solution are the same as those for water'), '5.2, before a long sentence');
+  assert.ok(listed('1.235 × 10^{6} g (1235 kg)'), '3.1');
+  assert.ok(listed('37 g (0.27 mol)'), '14.6');
+  assert.ok(listed('0.353 m = 35.3 cm'), '6.1');
+  assert.ok(listed('62.6 in (about 5 ft 3 in.) and 101 lb'), '1.6, "and"');
+  assert.ok(listed('37.0 mol H _2 SO _4 , 3.63 × 10^{3} g H _2 SO _4'), '3.3, which the shape reads as a sentence');
+  // A word before the second value, and a pair in one piece of a longer answer.
+  assert.ok(listed('0.865 servings, or about 1 serving.'), '3.1');
+  assert.ok(listed('about 3350 years ago, or approximately 1340 BC'), '21.3');
+  assert.ok(listed('rate = k ; k = 2.0 × 10^{−2} mol L^{−1} h^{−1} (about 0.9 g L^{−1} h^{−1} for the average male); The reaction is zero order.'), '12.3');
+  assert.ok(listed('Al^{3+} ( a q ) + 3 e^{−} ⟶ Al ( s ) ; 0.0777 mol Al = 2.10 g Al.'), '17.7');
+  // A lettered part that is only a unit of the sentence (21.6); a part that names a condition is none.
+  const part = (partText, answer) => ({ keyed: true, label: 'a', stem: 'What is the quantity', partText, answer });
+  assert.ok(rowsFor(part('in Bq and', '3.56 × 10^{11} Bq')).includes('two-units'));
+  assert.ok(rowsFor(part('in Ci?', '9.62 Ci')).includes('two-units'));
+  assert.ok(!unitPart(part('in pure water', '1.2 × 10^{−3} M')));
+  assert.ok(!unitPart(part('mm Hg', '623 mm Hg')), '9.1, whose parts are the lettered-part rule\'s');
+  // The nearest sound cases.
+  assert.ok(!listed('P H 2 O = 3.64 × 10^{−3} atm'), 'a label\'s "=" (13.4)');
+  assert.ok(!listed('instantaneous rate, 15 s = 0.023 mol L^{−1} s^{−1}'), 'a time in a label (12.1)');
+  assert.ok(!listed('313 K (accepted value 319 K)'), 'a value the parenthesis introduces in words (16.4)');
+  assert.ok(!listed('−2 x , 3 x'), 'a row of changes in x (13.4)');
+  assert.ok(!twoValues('The standard free energy change is 4.84 kJ/mol . When reactants and products are in their standard states (1 bar or 1 atm), Q = 1.'), '"or" deep in an explanation (16.4)');
+  assert.ok(!twoValues('The 3 d and 4 s orbitals are close in energy, so an electron moves from one to the other and the configuration is an exception to the order of filling'), 'a pair in a sentence that explains');
+  assert.ok(!twoValues('The enthalpy change of the indicated reaction is for exactly 1 mol HCL and 1 mol NaOH; the heat in the example is produced by 0.0500 mol HCl and 0.0500 mol NaOH.'), 'a pair in one piece of an explanation (5.3)');
+  assert.ok(!listed('4.2 g'));
+});
+
+test('every part the source gates hold to two units, and every page that has met the form, lists the `two-units` row', { skip: !existsSync(new URL('../../sources/openstax/osbooks-chemistry-bundle/modules', import.meta.url)) && 'the chemistry bundle is not checked out' }, () => {
+  const modules = new URL('../../sources/openstax/osbooks-chemistry-bundle/modules/', import.meta.url);
+  const listing = new Map();
+  let held = 0;
+  chapters().forEach((chapter, c) => chapter.modules.forEach((moduleId, index) => {
+    const file = new URL(`${moduleId}/index.cnxml`, modules);
+    if (index === 0 || !existsSync(file)) return;
+    for (const keyed of keyedUnits(readFileSync(file, 'utf8'))) {
+      if (!keyed.keyed || keyed.choices) continue;
+      const lists = rowsFor(keyed).includes('two-units');
+      if (lists) listing.set(`${c + 1}.${index}`, (listing.get(`${c + 1}.${index}`) || 0) + 1);
+      if (twoUnitAnswer(keyed.answer, keyed.stem).length) {
+        held += 1;
+        assert.ok(lists, `${c + 1}.${index} ${keyed.id}: the gates require one item per unit of ${JSON.stringify(keyed.answer)}, and the reading list does not name the row that says so`);
+      }
+    }
+  }));
+  assert.ok(held >= 3, `the gates' two-unit parts are read (${held})`);
+  // The pairs of each finished page, by how they are joined: 1.6 (two with a
+  // semicolon, five with a comma, one with "and"), 3.4 (a comma), 5.1 (three
+  // with a semicolon), 10.3 ("or", a parenthesis), 12.5 (two with "or").
+  for (const [section, least] of [['1.6', 8], ['3.1', 2], ['3.3', 4], ['3.4', 1], ['4.3', 12], ['5.1', 3], ['10.3', 2], ['11.3', 1], ['12.5', 2], ['17.7', 1], ['21.3', 2], ['21.6', 2]]) {
+    assert.ok((listing.get(section) || 0) >= least, `${section} lists the row for ${listing.get(section) || 0} keyed units, of at least ${least}`);
+  }
 });

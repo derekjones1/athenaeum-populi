@@ -3,7 +3,7 @@
 You are a fresh second checker. Replacements repeat the tells of the items they replace, so every replaced or rewritten item gets this read. **Report only; edit nothing but your report.** Name helpers `second-*.py`. **Never run a git command, not even a read-only one.** Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. Do not read `$SP/parent-only/` or any earlier report.
 
 ## Read first
-`docs/knowledge-check-playbook-chemistry.md` "Content rules"; `docs/subjects/chemistry.md` "Exercises" ("Stems", "Numeric keys", "Added items"); `docs/knowledge-check-playbook-life-sciences.md` "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check".
+`docs/knowledge-check-playbook-chemistry.md` "Content rules"; `docs/subjects/chemistry.md` in "Exercises": the table of shapes (under "Shape rows", the row of each shape the listed items take), "Stems", "Numeric keys", "Added items"; `docs/knowledge-check-playbook-life-sciences.md` "Content rules" from "A stem stands alone" to "No item may print another item's key on the same check".
 
 ## The set
 `$SP/kc/replacements.md` lists every item to read: section, kind, the stem's first words, why it was replaced, and the example or subsection the replacement claims. The page is the trial assembly `$SP/kc/trial/content/physical-sciences/chemistry/__FILE__`. CNXML: `sources/openstax/osbooks-chemistry-bundle/modules/<id>/index.cnxml`; section pages: `content/physical-sciences/chemistry/<chapter dir>/`; the periodic table: `content/physical-sciences/chemistry/appendices/a-the-periodic-table.md`.

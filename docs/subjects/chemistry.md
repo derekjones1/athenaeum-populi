@@ -239,7 +239,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `direction` | the direction a reaction proceeds or an equilibrium shifts ("proceeds left", "forward", "shift toward the reactants") |
 | `judgment-with-number` | a judgment the key supports with a number ("yes; weight = 89.4 kg") |
 | `thermochemical` | a thermochemical equation and its ΔH ("For the reaction H₂(g) + Cl₂(g) ⟶ 2HCl(g) ΔH° = −184.6 kJ") under a stem that asks a number ("What is the enthalpy change …?") |
-| `two-units` | a number in each of two units the stem asks ("1310 J; 313 cal") |
+| `two-units` | a number in each of two units the stem asks ("1310 J; 313 cal"), or one value printed twice ("41,360 J/mol or 41.4 kJ/mol", "37 g (0.27 mol)") |
 | `choice-with-reason` | a choice from the stem's set with a reason ("law (states a consistently observed phenomenon…)"; "increased, because…") |
 | `two-categories` | a choice that can name two of the stem's categories ("symbolic, microscopic") |
 | `prefix-factor` | an SI prefix's factor ("× 10⁻²") |
@@ -376,13 +376,6 @@ finished page; an author still lists only the first two kinds.
   $\ce{SbCl3(s) + Cl2(g) -> SbCl5(s)}$ $\Delta H^\circ$ = −80 kJ`." — each
   reaction and its ΔH, a semicolon between the pairs. Body display math
   keeps the Notation table's `\ce{…} \qquad \Delta H = -92.2\ \text{kJ}`.
-- **One part asked in two units and answered in both** ("How much heat, in
-  joules and in calories, …" → "1310 J; 313 cal", 5.1) is one fill-in per
-  unit, each closing with a sentence that names its unit: "Enter the heat
-  capacity in J/°C.", "Enter the heat in calories." (gates:
-  `verify:source-keys`, `verify:source-coverage`). One value printed twice
-  under a stem that asks it once ("41,360 J/mol or 41.4 kJ/mol") is one
-  item, keyed with either.
 - **A lettered part that names an earlier part by what it produced**
   ("(b) Perform the calculations outlined.") keeps the source's order, the
   earlier part first, when that part's answer holds no key of the later
@@ -1485,7 +1478,14 @@ Under a stem that asks the equation as well, an equation `textin` and a ΔH
 
 ### `two-units`
 
-One `fillin` per unit, each closing with its unit ("Stems")
+**One part asked in two units and answered in both** ("How much heat, in
+joules and in calories, …" → "1310 J; 313 cal", 5.1) is one fill-in per
+unit, each closing with a sentence that names its unit: "Enter the heat
+capacity in J/°C.", "Enter the heat in calories." (gates:
+`verify:source-keys`, `verify:source-coverage`: energy units the stem
+names each after "in"; any other pair is read). One value printed twice
+under a stem that asks it once ("41,360 J/mol or 41.4 kJ/mol") is one item,
+keyed with either.
 
 ### `choice-with-reason`
 

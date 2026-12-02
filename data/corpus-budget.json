@@ -75,7 +75,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 24117,
+      "words": 24055,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -104,7 +104,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 24122,
+      "words": 24060,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"

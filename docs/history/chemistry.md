@@ -13226,3 +13226,149 @@ parenthesis: `HYBRID_CLOSING` (twice), `conditionalUnwrapped`,
 >   that closes the stem takes a period, an added "Enter …" sentence comes
 >   after it, and only a bare number to be rounded or counted (1.5) goes
 >   without (playbook "Stems", "Every stem ends with its punctuation").
+
+## The two-units rule moved on demand, once the reading list names its row for a pair joined any way (December 1, 2026)
+
+Derek, on item 2 of the list above: “Let's apply this reccommendation.” One
+main session; one agent, a second reader that had not seen the session's
+notes. No page, key, or pin changed.
+
+### The tool first
+
+`consolidate.md` moves a rule on demand “once the reading-list tool lists
+it for every page with the form”, and the first try was sent back because
+`chemistry-shapes` listed the `two-units` row only for a pair joined by a
+semicolon. Read over every keyed answer of the book, before the change:
+
+- **A comma pair was one number.** 3.4's “9.6 ppm, 9600 ppb”, 1.6's five
+  temperatures (“5371 °F, 3239 K”), 14.3's “7.56 × 10⁻⁴ M, 2.33%”: shape
+  `number`, component “fillin”, row `number` alone — and `--figures`
+  screened only the first key of each.
+- **A comma pair with a formula after its units was a sentence**, so the
+  list said `selfcheck`: 3.3's three and 4.3's twelve (“16.31 mol BaO₂,
+  2762 g BaO₂”), 2.3's particle counts, 3.2's “12.1% C, 16.1% O, 71.79%
+  Cl”, 9.3's “141 atm, 107,000 torr, 14,300 kPa”.
+- **A value printed twice listed no row**: “or” with a unit of more than
+  one word (10.3's “41,360 J/mol or 41.4 kJ/mol”, the rule's own instance;
+  12.5; 11.3; 21.3's “0.973 or 97.3%”), a parenthesis (3.1's “1.235 × 10⁶
+  g (1235 kg)”, 14.6), an opening “=” (6.1's “0.353 m = 35.3 cm”).
+
+What changed in `tools/source/chemistry-shapes.mjs`:
+
+- `quantitySplit`: a comma before a number ends a quantity where every
+  piece it makes is a number and its unit. A thousands comma is no break,
+  a locant no number (20.1's “2,2,3-trimethylpentane, 2,3,4-…” stays a
+  drawing's label), a change in x no quantity (13.4). `shapeOf` and the
+  `--figures` screen both read it, so a comma pair is “one fillin per
+  quantity (2)” and both its keys are screened.
+- `twoValues`, read by `rowsFor`: the row for a value printed twice (“or”
+  near the answer's opening; a parenthesis or an opening “=” in a piece of
+  twenty words or fewer) and for a pair joined by a comma or “and” that the
+  shape still reads as words, in an answer that short.
+- `unitPart`: a lettered part that is only one of the units its sentence
+  asks (21.6's “(a) in Bq and (b) in Ci?”).
+
+Twenty-one keyed answers changed shape, each from `words` or `sentence` to
+`number`: 2.3 (5), 3.2 (1), 3.3 (3), 4.3 (11), 9.3 (1). No other shape in
+the book moved. Sections whose list names the row: 19 before, 33 after;
+new are 2.3, 3.2, 3.3, 3.4, 4.3, 5.2, 10.3, 11.3, 13.2, 14.3, 14.6, 17.7,
+21.3, and 21.6. In chapters 16–21 the row is listed for 17.4, 17.7, 18.11,
+21.3, and 21.6.
+
+Tests (`tools/source/chemistry-shapes.test.mjs`), each seen to fail with
+its signal taken out: the comma pair and its nearest sound cases; the value
+printed twice and its nearest sound cases; and, over the whole bundle,
+every part the source gates hold to two units lists the row, and each
+finished page that has met the form lists it for at least the pairs
+counted on it.
+
+### The move
+
+The bullet “**One part asked in two units and answered in both**” left
+“Stems” for the `two-units` row, its words whole, in place of the row's
+“One `fillin` per unit, each closing with its unit ("Stems")”. Two changes
+of wording, both additions:
+
+- **The gates' parenthesis names the part they hold.** `twoUnitAnswer`
+  reads energy units only (J, kJ, cal, kcal, Cal), and only where the stem
+  writes “in” before each: the three parts of 5.1. The row now says
+  “(gates: `verify:source-keys`, `verify:source-coverage`: energy units the
+  stem names each after "in"; any other pair is read)”, as `consolidate.md`
+  rule 3 asks of a gate that holds part.
+- **The table of shapes, which every author reads, names the second
+  case**: “…, or one value printed twice ("41,360 J/mol or 41.4 kJ/mol",
+  "37 g (0.27 mol)")”. An author whose list missed the row still meets its
+  name.
+
+### What the second reader found
+
+It read the pages with its own parse (2,599 items of the 78 section pages
+and four Knowledge Checks) and the source through three filters of its
+own, none of them the tool's. **No finished section with the form lacks
+the row** (14 sections have it), and nothing of the old bullet is lost.
+What it sent back, each fixed:
+
+- **A word before the second value defeated the signals**: 12.3's “k = 2.0
+  × 10⁻² mol L⁻¹ h⁻¹ (about 0.9 g L⁻¹ h⁻¹ for the average male)”, listed
+  only because two answers of orders brought the row; 3.1's “0.865
+  servings, or about 1 serving”; 21.3's “about 3350 years ago, or
+  approximately 1340 BC”. “about”, “approximately”, “roughly”, “~”, and
+  “≈” are read now, and a parenthesis or “=” in one piece of a longer
+  answer (17.7's “…; 0.0777 mol Al = 2.10 g Al”).
+- **21.6's lettered units were not listed**: `unitPart`, above.
+- **Two briefs sent a reader to "Stems" without the rows**, so a rule moved
+  to a row was lost to them — this one, and the `ordering` rule moved in
+  the entry above: `fix-check.md` and `kc-prompts/second-checker.md` now
+  read the table of shapes and the row of each shape their items take, as
+  the Knowledge Check author and checker already did.
+- **The gates clause** said “joules and calories” in the first draft: the
+  gates hold kJ and kcal too, and not a stem that writes “in joules and
+  calories”. Reworded as above. No stem of the book falls in the gap.
+- The table's line had one example, a unit pair; it has the parenthesis
+  form too.
+
+Left as found: 17.4 and 18.11 list the row for two quantities joined by a
+semicolon, as they did before; 9.3's “141 atm, 107,000 torr, 14,300 kPa”
+under a stem that asks atmospheres now reads “one fillin per quantity
+(3)”, a wrong first reading beside the right row (it read “textin” before).
+
+### Words
+
+`docs/subjects/chemistry.md`, 34,304 → 34,320: −76 in “Stems”, +13 in the
+table of shapes, +79 in “Shape rows”. What an author always reads, 24,117
+→ 24,055; a checker, 24,122 → 24,060; their sizes are lowered to those
+(`--tighten`). The first try's estimate was 46 words; the bullet is 76, and
+the table's clause takes back 13. `fix-check.md`, 490 → 511;
+`kc-prompts/second-checker.md`, 447 → 464.
+
+Lessons: one became a change to `chemistry-shapes` with three tests, one a
+line in each of two briefs, the rest this entry.
+
+### Close-out
+
+`npm test` green (12,855 tests, none failing). The build and the browser suite were not run: no page, template,
+or script the site ships was touched.
+
+### For Derek
+
+1. **The second sentence of the row has no gate.** “One value printed
+   twice … is one item, keyed with either” is read, and nothing checks
+   that the closing names the unit of the value keyed: 41,360 under “Enter
+   … in kJ/mol.” matches a printed number. **Recommendation:** in the next
+   gate pass, hold a fill-in under an “or” pair to the number printed with
+   the unit its closing names, as the gates do for 5.1.
+2. **21.6's “(a) in Bq and (b) in Ci?” is read by the row or by the
+   lettered-part rule**, which carried 9.1's manometers with no closing.
+   **Recommendation:** the row — one question twice, each closing with its
+   unit — because the parts here are fragments of one sentence; rule it in
+   chapter 21's run facts.
+3. **17.7's “0.0777 mol Al = 2.10 g Al” answers “What mass …?”**, so only
+   the grams are a key and “keyed with either” does not apply; 18.1 asks a
+   mass in kilograms and in pounds and the source answers in pounds alone.
+   **Recommendation:** no rule now; each is one item, ruled in its
+   chapter's run facts.
+
+### Next
+
+Unchanged: Knowledge Check 5 (chapters 12–15), from
+`docs/briefs/chemistry/kc-run.md`.

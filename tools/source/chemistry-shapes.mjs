@@ -269,9 +269,9 @@ export function shapeOf(answer, stem = '') {
     return { shape: 'number', rows: ['count', 'rate-law', 'explanation'], component: `one whole-number fillin per order (${stated.map((entry) => entry.printed.replace(/\s*_\s*/g, '')).join(', ')}), each closing "Enter the order with respect to X.", then a selfcheck for the reasoning` };
   }
   // One value printed in two units, "or" between ("1.81 × 10^{8} h or 7.6 ×
-  // 10^{6} day", 12.5): one item, keyed with either ("Stems").
+  // 10^{6} day", 12.5): one item, keyed with either (the `two-units` row).
   if (/^[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?\s+[A-Za-z]+\s+or\s+[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?\s+[A-Za-z]+$/.test(text)) {
-    return { shape: 'number', rows: ['number'], component: 'one fillin, keyed with either value, its closing naming the unit it keys' };
+    return { shape: 'number', rows: ['number', 'two-units'], component: 'one fillin, keyed with either value, its closing naming the unit it keys' };
   }
   const words = text.split(' ').length;
   // A thermochemical equation: an equation and its ΔH ("For the reaction
@@ -371,15 +371,33 @@ export function shapeOf(answer, stem = '') {
   return { shape: 'sentence', rows: ['explanation'], component: 'selfcheck' };
 }
 
+/*
+ * Where one quantity of an answer ends and the next begins: a semicolon or a
+ * sentence's end, and a comma before a number where every piece it makes is
+ * a number and its unit ("9.6 ppm, 9600 ppb", 3.4; "5371 °F, 3239 K", 1.6;
+ * "12.1% C, 16.1% O, 71.79% Cl", 3.2). A thousands comma has a digit
+ * directly after it ("107,000 torr") and is no break; a locant is no number
+ * ("2,2,3-trimethylpentane, 2,3,4-trimethylpentane", 20.1), and neither is a
+ * change in x ("4 x , 7 x , −4 x", 13.4).
+ */
+const QUANTITY_LABEL = /^(?:[A-Za-zνλ][\w\s^{}−–-]*?\s*[:=]\s*)(?=[−–-]?\d)/;
+const COMMA_QUANTITY = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?)?(?:\s*%|\s+(?!x\b)\S|\s*$)/;
+export function quantitySplit(text) {
+  return String(text).split(/;|\.\s+(?=[A-Z])/).flatMap((piece) => {
+    const parts = piece.split(/\s*,\s+(?=[−–-]?\d)/);
+    return parts.length > 1 && parts.every((part) => COMMA_QUANTITY.test(part.trim().replace(QUANTITY_LABEL, ''))) ? parts : [piece];
+  });
+}
+
 /** `{ numbers, judgments }` when every piece of an answer is a measured quantity or a yes/no, else null. */
 export function quantityPieces(text) {
-  const pieces = String(text).split(/;|\.\s+(?=[A-Z])/).map((piece) => piece.trim().replace(/\.$/, '')).filter(Boolean);
+  const pieces = quantitySplit(text).map((piece) => piece.trim().replace(/\.$/, '')).filter(Boolean);
   let numbers = 0;
   let judgments = 0;
   for (const raw of pieces) {
     if (/^(?:yes|no)$/i.test(raw)) { judgments += 1; continue; }
     // A label before the number: "ν =", "Energy mol^{−1} =", "Red:".
-    const piece = raw.replace(/^(?:[A-Za-zνλ][\w\s^{}−–-]*?\s*[:=]\s*)(?=[−–-]?\d)/, '');
+    const piece = raw.replace(QUANTITY_LABEL, '');
     if (!NUMBER.test(piece)) return null;
     if (piece.replace(NUMBER, '').trim().split(' ').length > 4) return null;
     numbers += 1;
@@ -522,8 +540,8 @@ function keyNumerals(answer, read) {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim();
   if (read.shape === 'number') {
     if (read.key !== undefined) return printedNumerals(String(read.key)).slice(0, 1);
-    const pieces = read.quantities ? text.split(/;|\.\s+(?=[A-Z])/) : [text];
-    return pieces.map((piece) => printedNumerals(piece.replace(/^(?:[A-Za-zνλ][\w\s^{}−–-]*?\s*[:=]\s*)(?=[−–-]?\d)/, ''))[0]).filter(Boolean);
+    const pieces = read.quantities ? quantitySplit(text) : [text];
+    return pieces.map((piece) => printedNumerals(piece.trim().replace(QUANTITY_LABEL, ''))[0]).filter(Boolean);
   }
   if (read.shape !== 'sentence' && read.shape !== 'words') return [];
   const opening = LEADING_NUMERAL.exec(text);
@@ -626,6 +644,62 @@ const HYBRIDIZATION = /hybridi[sz]|(?<!\bK\s*_?\s*)\bsp[²³23]?d?[²2]?\b/;
 const READS_A_GRAPH = /\b(?:graphs?|plots?|plotted|curves?|(?:phase|heating|cooling|reaction) diagrams?)\b/i;
 
 /*
+ * Two values in one answer, where `shapeOf` read one number or words: the
+ * `two-units` row, which says when they are one item and when one per unit.
+ *   EITHER_VALUE  one value printed twice, "or" between, whatever its unit
+ *                 is written with ("41,360 J/mol or 41.4 kJ/mol", 10.3; "1.1
+ *                 × 10^{5} J mol^{−1} or 110 kJ mol^{−1}", 12.5; "0.973 or
+ *                 97.3%", 21.3; "1.34 × 10^{3} kJ, or 1.34 kJ; assume …", 5.2).
+ *   SECOND_VALUE  …or the second in parentheses ("1.235 × 10^{6} g (1235
+ *                 kg)", 3.1), or after "=" where the piece opens with the
+ *                 first ("0.353 m = 35.3 cm", 6.1; "…; 0.0777 mol Al = 2.10
+ *                 g Al", 17.7 — never a label's "=").
+ *   VALUE_PAIR    a number and its unit, then a comma or "and", then a number
+ *                 and its unit, a formula after either ("16.31 mol BaO _2 ,
+ *                 2762 g BaO _2", 4.3; "62.6 in (about 5 ft 3 in.) and 101
+ *                 lb", 1.6).
+ * "about" or "approximately" may stand before a second value ("0.865
+ * servings, or about 1 serving", 3.1; "k = 2.0 × 10^{−2} mol L^{−1} h^{−1}
+ * (about 0.9 g L^{−1} h^{−1} for the average male)", 12.3; "about 3350 years
+ * ago, or approximately 1340 BC", 21.3).
+ * The first is read where the answer opens with it (within EITHER_WITHIN
+ * characters: "…in their standard states (1 bar or 1 atm), Q = 1", deep in
+ * 16.4's explanation, is no key); the second in a piece of the answer,
+ * between semicolons, of PAIR_WORDS words or fewer; the third in an answer
+ * that short (a sentence that explains holds such pairs by chance: "…for
+ * exactly 1 mol HCl and 1 mol NaOH; the heat …", 5.3); and none in a row
+ * of changes in x ("−2 x , 3 x", 13.4).
+ */
+const VALUE = String.raw`[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–-]?\d+\})?`;
+const UNIT_AFTER = String.raw`(?:\s+[A-Za-zµμ°]|\s*%)`;
+const ABOUT = String.raw`(?:(?:about|approximately|roughly)\s+|[~≈]\s*)?`;
+const EITHER_VALUE = new RegExp(String.raw`\d[^;,]{0,30}?,?\s+or\s+${ABOUT}${VALUE}`);
+const SECOND_VALUE = new RegExp(String.raw`${VALUE}\s+[^;,()=]{1,30}?\s*\(\s*${ABOUT}${VALUE}${UNIT_AFTER}|^${VALUE}\s+[^;,()=]{1,24}?\s*=\s*${ABOUT}${VALUE}${UNIT_AFTER}`);
+const VALUE_PAIR = new RegExp(String.raw`${VALUE}${UNIT_AFTER}[^;]{0,40}?(?:,|\s+and)\s+${VALUE}${UNIT_AFTER}`);
+const EITHER_WITHIN = 40;
+const PAIR_WORDS = 20;
+const CHANGES_IN_X = /\d\s+x\s*(?:,|$)/;
+/** Whether an answer prints two values the `two-units` row decides between. */
+export function twoValues(answer, rows = new Set()) {
+  if (rows.has('change-in-x') || CHANGES_IN_X.test(answer)) return false;
+  const either = EITHER_VALUE.exec(answer);
+  if (either && either.index < EITHER_WITHIN) return true;
+  const short = (text) => text.split(' ').length <= PAIR_WORDS;
+  return (short(answer) && VALUE_PAIR.test(answer))
+    || String(answer).split(';').map((piece) => piece.trim()).some((piece) => short(piece) && SECOND_VALUE.test(piece));
+}
+/**
+ * A lettered part that is only one of the units a sentence asks ("…of
+ * tritium (a) in Bq and (b) in Ci?" → "(a) 3.56 × 10^{11} Bq; (b) 9.62 Ci",
+ * 21.6): its text is "in" and the unit its answer ends with. A part that
+ * names a condition ("in pure water", answered in M) is none.
+ */
+export function unitPart(unit) {
+  const part = /^in\s+(.+?)(?:\s+and)?\s*[?.]?$/i.exec(String(unit.partText ?? '').trim());
+  return Boolean(part) && String(unit.answer ?? '').replace(/\s+/g, ' ').trim().replace(/\.$/, '').endsWith(` ${part[1]}`);
+}
+
+/*
  * The rows of the playbook's "Shape rows" one keyed unit's author opens.
  * `shapeOf` names the rows the answer's shape points to; this adds what the
  * stem and the unit show: the quantity the stem asks (a charge, a bond
@@ -668,6 +742,7 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // the stem asks ("in order of increasing …", "arrange", "rank"): the
   // `ordering` row, which holds how the stem lists its members.
   if (/\S\s[<>]\s\S/.test(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
+  if (twoValues(answer, rows) || unitPart(unit)) add('two-units');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
   if (sourceRateLaws(answer).length) add('rate-law');
