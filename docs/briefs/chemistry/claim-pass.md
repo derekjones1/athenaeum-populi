@@ -55,6 +55,12 @@ columns under a figure of 15; "a charge equal to the group number" under
 a figure that shows Al³⁺ in group 13). A body definition is also read
 against the glossary's definition of the same bold term.
 
+**Three more:** an industrial or technological process named in passing
+(read it against the book's descriptive chapter for it); a universal
+("any", "all", "always") about a class of reactions (test it on two rows
+of the book's own table); and the same reaction at the same temperature
+given two constants on one page.
+
 ## Evidence rules
 
 1. **The same book first:** another module of

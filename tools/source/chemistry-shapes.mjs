@@ -444,6 +444,7 @@ const DATA_UNIT = String.raw`(?:°\s?[CF]|º\s?[CF]|K\b(?!\s*[[(])|kWh\b|k?J\b|k
 const FOLLOWED_BY_UNIT = new RegExp(String.raw`^[\s-]*${DATA_UNIT}`);
 const MOLE_COUNT = /^[\s-]*(?:mol(?:es?)?\b|M\b)/;
 const TEMPERATURE_UNIT = /^[\s-]*(°\s?[CF]|º\s?[CF]|K\b(?!\s*[[(]))/;
+const STANDARD_CONDITIONS_BEFORE = /\bstandard(?: state)? conditions,? and\s*$/i;
 const LABEL_BEFORE = /\b(?:Example|Figure|Table|Exercise|Section|Appendix|Chapter|Equation|exactly)\s*$/i;
 // keyedUnits flattens a stem's superscript: "1.28 × 10 5 kJ/gal".
 const flatPower = (text) => String(text ?? '').replace(/([×x])\s*10\s+([−–-]?\d+)\b/g, '$1 10^{$2}');
@@ -519,6 +520,10 @@ function taggedStemData(stem) {
   const data = [];
   for (const { numeral, before, after } of placed) {
     if (LABEL_BEFORE.test(before)) continue;
+    // A condition, not a measurement: "All the processes occur at the
+    // standard conditions and 25 °C." (16.3's printed 29), whose keys are
+    // sums of Appendix G values.
+    if (STANDARD_CONDITIONS_BEFORE.test(before) && TEMPERATURE_UNIT.test(after)) continue;
     const integer = !numeral.scientific && !/\./.test(numeral.printed);
     if (integer) {
       if (!FOLLOWED_BY_UNIT.test(after) || MOLE_COUNT.test(after)) continue;
@@ -754,7 +759,9 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // in polyoxy acids …", 14.3; "CH₄ < C₂H₆ < C₃H₈" with a reason, 10.1), or
   // the stem asks ("in order of increasing …", "arrange", "rank"): the
   // `ordering` row, which holds how the stem lists its members.
-  if (/\S\s[<>]\s\S/.test(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
+  // (A sign condition, "As Δ S _univ < 0 at each of these temperatures"
+  // (16.3's printed 27), compares with a number and orders nothing.)
+  if (/\S\s[<>]\s(?![−–-]?\d+(?:\.\d+)?(?:[\s.,;]|$))\S/.test(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
   if (twoValues(answer, rows) || unitPart(unit)) add('two-units');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").

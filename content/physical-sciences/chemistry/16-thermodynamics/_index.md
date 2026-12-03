@@ -24,8 +24,8 @@ conditions.
 
 - **Spontaneity** — distinguishing between spontaneous and nonspontaneous processes; and describing the dispersal of matter and energy that accompanies certain spontaneous processes.
 - **Entropy** — defining entropy; explaining the relationship between entropy and the number of microstates; and predicting the sign of the entropy change for chemical and physical processes.
-
-The chapter’s remaining sections, The Second and Third Laws of Thermodynamics and Free Energy, are being written and will appear here when they are finished and verified.
+- **The Second and Third Laws of Thermodynamics** — stating and explaining the second and third laws of thermodynamics; and calculating entropy changes for phase transitions and chemical reactions under standard conditions.
+- **Free Energy** — defining Gibbs free energy, and describing its relation to spontaneity; calculating free energy change for a process using free energies of formation for its reactants and products; calculating free energy change for a process using enthalpies of formation and the entropies for its reactants and products; explaining how temperature affects the spontaneity of some processes; and relating standard free energy changes to equilibrium constants.
 
 ---
 

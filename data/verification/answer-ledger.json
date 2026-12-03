@@ -1449,6 +1449,14 @@
     "result": "agrees"
    }
   },
+  "028bdf790afc87db": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (b): 421.6 − 396.8 = 24.8, source 24.8",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "028f8fa9e874fda8": {
    "verdict": "ok",
    "note": "cloze of fs-id2454712; key glycoproteins as printed",
@@ -2327,6 +2335,14 @@
   "03f79428d369629e": {
    "verdict": "ok",
    "note": "CT fs-id2570954; model answer corrected per claim pass F8 (20-fold unsupported; fig 2324 P50 19 vs 26.8); rest verbatim"
+  },
+  "03f898134535c604": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm114483936; ΔG negative per source answer [multiplechoice L452: negative]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "03f9ea3cd86177f3": {
    "verdict": "ok",
@@ -5963,6 +5979,14 @@
     "result": "agrees"
    }
   },
+  "0aa394cf90ac1c16": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203633872; 1.29e-5 atm = source [fillin L923: 1.29\\times10^{-5}]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0aaa6ec85c6ea193": {
    "verdict": "ok",
    "note": "lim_{x->4}(x^3-5) = 64-5 = 59; matches CNXML Try It 2 solution."
@@ -6337,6 +6361,14 @@
   "0b4fc1549bfeb551": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "0b555b49a720de58": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm208071680 part (b); 0.0313 at the data’s three figures; source 0.031 (P-6) [fillin L977: 0.0313]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0b57a04f063ef210": {
    "verdict": "ok",
@@ -6834,6 +6866,14 @@
   "0c34116fbc17b221": {
    "verdict": "ok",
    "note": "source exercise fs-idm38653920 (answer Percent yield = 31%); 25/81*100 = 30.86 -> 31",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0c38fcc382fb1373": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (e); spontaneous = source [multiplechoice L622: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -7566,6 +7606,15 @@
     "result": "agrees"
    }
   },
+  "0d805fd27d28c0cb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm182192304 part (d); 0.229 from Appendix G; source 0.219 (P-10) [fillin L714: 0.229] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged; note opener G3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The value agrees (0.2292); the count is the question. The key keeps three figures: the source prints three for this part (0.219) and for its siblings (a) 1.07 × 10⁻¹³ and (e) 16.1, whose free energy changes are differences of the same kind, and the run's rule counts the data (ΔH° 39.7, three figures), as the source does. The Check Your Learning the solver compares (0.32) has two figures in the source's own key. The solver's count is recorded for Derek in the run's history."
+   }
+  },
   "0d8a808f8de18a94": {
    "verdict": "ok",
    "note": "source exercise fs-idm94727984 (printed 5) part (b): Mg²⁺ as printed",
@@ -7825,6 +7874,15 @@
   "0df1b1dc63d0a584": {
    "verdict": "ok",
    "note": "KC 1 4.6 § body (introduction, before Crenarchaeota), m58800"
+  },
+  "0df21d241bd43ae6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm64731488; key the source’s 1.0e-8, sig-figs:2 (parent ruling 2): ΔG°f route 1.0425e-8 at 298 K, ΔH°−TΔS° route 1.0028e-8 — the data support two figures [fillin L911: 1.0\\times10^{-8}]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key 1.0 × 10⁻⁸ atm is the source's (m68819, two figures); this book's data give 1.04–1.05 × 10⁻⁸ by the free energies of formation and 1.00 × 10⁻⁸ by the enthalpy and entropy route, so two figures and last-digit:1 take every route: the solver's 1.1 × 10⁻⁸ grades correct (the ≈ row), read against Appendix G by both routes at 298 and 298.15 K."
+   }
   },
   "0df2327663abdf9e": {
    "verdict": "ok",
@@ -8532,6 +8590,14 @@
   "0f485bf0e8093df6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0f4b54fef192aaf4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (d); key −83.4 from Appendix G ΔG°f [fillin L598: -83.4]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -9592,6 +9658,14 @@
     "result": "agrees"
    }
   },
+  "115e6598d5402099": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175070256 part (b): 355.7 − 704.6 = −348.9, source −348.9",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "115f7f3a7a80a6a4": {
    "verdict": "ok",
    "note": "Reduced (x+3)/(x+1), both degree 1, ratio of leading coeffs 1/1=1; matches CNXML source answer. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -10398,6 +10472,14 @@
   "12c551da954504f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "12c76def14410284": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm128725552 part (a); 41 = source (stem ΔG° stands, Source note) [fillin L823: 41]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -11511,6 +11593,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "1498cf0ace2a20dd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm217271728; self-check, source answer with 287 corrected to the page key 286 K (parent ruling; solution deviation, erratum 3841) [selfcheck L758: ]"
   },
   "149e04d2dc9b3548": {
    "verdict": "ok",
@@ -14343,6 +14429,14 @@
     "result": "agrees"
    }
   },
+  "194fa60596472990": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp194136688 (printed 27), 500 °C: answer 'melting is not spontaneous at either of them'; ΔS_univ = −13.2 J/K",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1950af54efb5c216": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -14402,6 +14496,15 @@
   "195e342020bc4bbb": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "195f25af84fdba5a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (a); 1.5e2 kJ = source [fillin L779: 1.5\\times10^{2}] | round 3: K_P symbol (16.4-5); closing names the quantity (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Solver and key agree (1.5 × 10² kJ, two figures from the stem's 4.1 × 10⁻⁴); a typed 150 grades correct (tried)."
+   }
   },
   "1968d003e0cfe21d": {
    "verdict": "ok"
@@ -15284,6 +15387,14 @@
   "1ae4e23034feb797": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1ae5abb61424ee0c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203151232; 400 K = source, stem data only [fillin L734: 400] | round 3: stem unit J/(mol K) (G1, 16.4-8); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -16621,6 +16732,15 @@
    "verdict": "ok",
    "note": "m66374 solution fs-id1777919 (normal saline/lactated Ringer's isotonicity importance): model answer verbatim match. Two CHECKS clauses restate no osmotic-balance perturbation and no water taken from/added to tissues. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "1d5d6e72c7796ac3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113450896; 6.2979e18 at 298.15 K (stem states 298.15 K); 6.4366e18 at 298 K; source 5.35e15 (P-10) [fillin L902: 6.30\\times10^{18}] | round 3: fill-in stops at the K question (16.4-3); key unchanged; note opener G3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The value agrees (6.298 × 10¹⁸ → 6.30 × 10¹⁸); the count is the question. The key keeps three figures, the count the source prints for this constant (5.35 × 10¹⁵) and the fewest of the cells (−33.4); a fourth figure moves with the gas constant's digits (6.283 against 6.298 × 10¹⁸), which is why the form is last-digit:2. Recorded for Derek in the run's history."
+   }
+  },
   "1d640ca6937119ee": {
    "verdict": "ok",
    "note": "KC 3 8.1 § Valence Bond Theory, m68744",
@@ -17207,6 +17327,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "1e9ac3b3c7921ac0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm114483936; self-check, source answer whole [selfcheck L476: ] | round 3: model answer last clause \"many soluble ionic compounds\" (16.4-12), Source note follows; rubric unchanged"
   },
   "1e9cd2e4a2a6a462": {
    "verdict": "ok",
@@ -20377,6 +20501,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "249775a616e38ef9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm104559776; self-check, source answer whole [selfcheck L886: ]"
   },
   "2498f823818c3ad8": {
    "verdict": "ok",
@@ -24674,6 +24802,14 @@
     "result": "agrees"
    }
   },
+  "2c847146b0557a3d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm217271728; 286 K from Appendix G (286.38); source 287 (P-10); closing as printed 31 (parent ruling 5) [fillin L750: 286]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2c88f71663963877": {
    "verdict": "ok"
   },
@@ -27432,6 +27568,14 @@
     "result": "agrees"
    }
   },
+  "3193dd87131fbdff": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm230037264; −0.16 = source number, unit kJ/K (P-12) [fillin L934: -0.16]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "31a2c6e8ca29c808": {
    "verdict": "ok",
    "note": "source exercise fs-idm187202528 part (a) (number of neutrons); key 32 | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
@@ -28003,6 +28147,14 @@
     "result": "agrees"
    }
   },
+  "32b5b63bac934b98": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm347838176 \"If the process somehow could be made to take place under conditions of thermodynamic reversibility…\" (subsection What’s Free about ΔG, no source item touches it) [textin L537: reversibility]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "32bb2182b48b152c": {
    "verdict": "ok",
    "note": "cloze sterile; fs-id2101775 \"In stark contrast, the fetal intestine is sterile\", referent added",
@@ -28164,6 +28316,14 @@
    "note": "glossary recall: monoecious (fs-idp21537072) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "32fc6722aa0e9945": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm15206896 'the entropy of a pure, perfect crystalline substance at 0 K is zero'",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -28561,6 +28721,14 @@
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "33e0e3b8f22307c6": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm348331936; −199.7 = source [fillin L234: -199.7] | round 4: fill-in stops at its first question (spontaneity question left to the choice after it); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -29685,6 +29853,14 @@
     "note": "adjudicated: source key stands — m46487 says \"A bipennate muscle has fascicles on both sides of the tendon\", the key verbatim; option D adds \"at the opposite angle\", wording the module never states, so it is the source distractor, not a second key."
    }
   },
+  "35d7558bb32a3ff2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (f): 266.7 − 438.61 = −171.91 → −171.9 (App G HCl 186.9; Table 16.2's 186.8 gives −171.7, last-digit:2), source −171.9",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "35d88cea9805c343": {
    "verdict": "ok"
   },
@@ -30000,6 +30176,14 @@
   "3665a169ce7d0f1c": {
    "verdict": "ok",
    "note": "parent: option order set for position balance; answer re-derived in this session (conic type from A,C / discriminant B^2-4AC; rotation effect; theta from cot 2theta) — Without rotating axes, identify the conic for $10x^2-9xy+4y^ | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "36678331996d3494": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm192477856; no = source [multiplechoice L372: no] | round 3: closing \"Is the reaction spontaneous under these conditions?\" after the reaction (16.4-1); key no unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "366a504efdc4c45d": {
    "verdict": "ok",
@@ -30898,6 +31082,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "3840aa7e026baf10": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm182192304 part (e); 16.1 = source [fillin L724: 16.1] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Solver and key agree (16.1, the source's key for part (e)); the 473 K value 16.0: the item's last-digit:1 accepts both (tried: the alternative grades correct); the key is the value at 273.15 K, the conversion the page's worked examples use, and it is the source's own key."
    }
   },
   "38437d57db3a703f": {
@@ -36728,6 +36921,14 @@
     "result": "agrees"
    }
   },
+  "42f31c88f537edaa": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (a); nonspontaneous = source [multiplechoice L552: nonspontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "42fa33bd5350dc82": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -37213,6 +37414,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "43d7a2cac6c16e62": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (f); key −154.2 (tie −154.25, half-to-even; source −154.3, P-5) from Appendix G ΔG°f [fillin L631: -154.2] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A tie at the tenths place: the key is round-half-to-even (Section 1.5), the Source note under the item says so, and the half-up −154.3 grades correct inside last-digit:1 (tried)."
    }
   },
   "43e28480ea976686": {
@@ -38267,6 +38477,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm167771040 part (c), solution carried verbatim; 'part (b)' named as the previous item"
   },
+  "45db328b51525a48": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm260990256 part (a); −1124.3 = source, stem data only [fillin L651: -1124.3]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "45dc21944e6c6443": {
    "verdict": "ok",
    "note": "source exercise fs-id2914799 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -38479,6 +38697,14 @@
   "4639f870e83b4460": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "463a05808719f0b9": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm202485584 part (b); 141.5 = source; hint covers both routes [fillin L183: 141.5] | round 4: fill-in stops at its first question (spontaneity question left to the choice after it); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "463b937be7309e8d": {
    "verdict": "ok",
@@ -38876,6 +39102,14 @@
     "result": "agrees"
    }
   },
+  "46f15b0f9685c3d6": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp34274768: 38.1 + 70.0 − 83.4 = 24.7 (Appendix G), source 24.7 J/K",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "46f23dc967752386": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp85049088 part (c): answer note '(b) and (c) are σ bonds'; drawing (c) shows end-to-end overlap of unequal orbitals on the axis",
@@ -39038,6 +39272,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "47557a5dad196856": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (b); self-check, source segment [selfcheck L521: ]"
   },
   "4755f0e48e243dcd": {
    "verdict": "ok",
@@ -39372,6 +39610,14 @@
   "47ffc167934d48c4": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "480925b03db7d5c1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm182192304 part (b); 2.421e-3 from Appendix G; source 2.51e-3 (P-10) [fillin L696: 2.421\\times10^{-3}] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged; note opener G3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4809c495ec333fd6": {
    "verdict": "ok",
@@ -41482,6 +41728,14 @@
     "result": "agrees"
    }
   },
+  "4c03151a4133a5f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm182192304 part (c); 2.73e4 = source [fillin L707: 2.73\\times10^{4}]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4c035677bde8b21c": {
    "verdict": "ok",
    "note": "source exercise fs-idp12990000 part (d) NaOH, [Ca2+]",
@@ -42819,6 +43073,14 @@
     "result": "agrees"
    }
   },
+  "4e8783b10430d826": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm207879392 part (a); nonspontaneous = source [multiplechoice L669: nonspontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4e8b5dad00fba60f": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -43017,6 +43279,14 @@
   "4ee64c8d515a0a02": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4ee9841ef8b0a317": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp33042160: 'At −10.00 °C spontaneous'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -48768,6 +49038,14 @@
     "result": "agrees"
    }
   },
+  "598b616f086e967b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (a); key 465.1 from Appendix G ΔG°f [fillin L544: 465.1] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5993841a259f59d0": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -50121,6 +50399,15 @@
     "result": "agrees"
    }
   },
+  "5be69551d5fd753d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm128725552 part (c); 6.9e13 = source [fillin L841: 6.9\\times10^{13}]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Solver and key agree (6.9 × 10¹³ at 298.15 K); the 298 K value 7.0 × 10¹³ grades correct inside last-digit:1 (tried)."
+   }
+  },
   "5bedebbb8eace3e4": {
    "verdict": "ok",
    "note": "source exercise fs-idp41635696 part (a), complete ionic equation; re-derived (atoms and charge balanced, lowest terms) against raw CNXML m68709 | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -50707,6 +50994,14 @@
   "5cf7f65a5f8219bd": {
    "verdict": "ok",
    "note": "source fs-id2521627 key A; fs-id2347724 inner cell mass fated to become the embryo",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5cfa80d15a918ba7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (g): 143.65 − 150.8 = −7.15 → −7.2 (half-even), source −7.2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -52671,6 +52966,14 @@
     "result": "agrees"
    }
   },
+  "60bca7554e7257c3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm348331936; spontaneous = source [multiplechoice L242: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "60be4679184420ef": {
    "verdict": "ok",
    "note": "KC 4 18.6 § Rh Blood Groups, m46708",
@@ -52777,6 +53080,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "60e99ba014de16ca": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm193107712; 90 = source [fillin L960: 90]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key 90 kJ/mol is the source's own (m68819, one figure from the solubility product's one figure), and the solver's value (92.24) rounds to it. By the logarithm rule the one-figure Ksp leaves ln K good to its first decimal, so the sum is not known only to the hundreds place; 1 × 10² is not keyed. The stem's −39.5 against Appendix G's −40.7 is logged as an erratum; the item follows its stem."
    }
   },
   "60ebe2195203ab67": {
@@ -55274,6 +55586,14 @@
     "result": "agrees"
    }
   },
+  "666ff2dedfd7ee4b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm222211904 part (a); nonspontaneous = source [multiplechoice L1003: nonspontaneous]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "66738060cab36e4d": {
    "verdict": "ok",
    "note": "source exercise fs-idp107697296; model = source solution fs-idm61224992 verbatim | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
@@ -55723,6 +56043,14 @@
    "note": "source exercise fs-id1168328248091 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "674c191495181e30": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm128725552 part (b); 0.053 = source [fillin L833: 0.053]",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -57093,6 +57421,14 @@
     "result": "agrees"
    }
   },
+  "6a1b9a5e5a336bf7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm128725552 part (e); 0.040 at the data’s two figures; source 0.04; stem product (g) (P-6) [fillin L857: 0.040]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6a1bb169f6b56432": {
    "verdict": "ok",
    "note": "body CYU 2, selfcheck; TSI/TSH-receptor mechanism for Graves vs TH1 cell-mediated attack for Hashimoto, both from m58893's own Disorders of the Thyroid subsection. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -58370,6 +58706,14 @@
   "6cb12c4b7e2837e6": {
    "verdict": "ok",
    "note": "Practice (Remainder Theorem). Evaluated 3x^3-2x^2+x-4 at x=-3 via node: -106. Matches CNXML solution for fs-id1165134152708. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "6cb17d972d76c645": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm300346368; 0.32 = source, display turned to the dissociation (P-14) [fillin L418: 0.32]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6cb9d68fc95aa56c": {
    "verdict": "ok",
@@ -63678,6 +64022,14 @@
     "result": "agrees"
    }
   },
+  "76337cc52ae1ec37": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (a); more negative = source [multiplechoice L487: more negative]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7633c72d53519af9": {
    "verdict": "ok",
    "note": "5x+2=0 at x=-2/5; matches CNXML source answer. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -65475,6 +65827,14 @@
   "7992da2a37fbe3fd": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "79938cfeac521d34": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm208071680 part (c); spontaneous = source [multiplechoice L993: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7997daf2fef59f11": {
    "verdict": "ok",
@@ -67472,6 +67832,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "7d1581b7fb292f19": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (b); more negative = source [multiplechoice L496: more negative]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7d1740a33035fe5e": {
    "verdict": "ok",
    "note": "Practice #35: log_6(5.38)=ln(5.38)/ln(6)=0.939131... (node), rounds to 0.93913. Matches CNXML solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -67897,6 +68265,14 @@
     "result": "agrees"
    }
   },
+  "7dea5c747f2b49df": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm202485584, last sentence (one judgment of both results); nonspontaneous = source [multiplechoice L191: nonspontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7dedc70cc3611e32": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -68075,6 +68451,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "7e4009013d4f4f7f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (c); key −291.8 (tie −291.85, half-to-even; source −291.9, P-5) from Appendix G ΔG°f [fillin L578: -291.8] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A tie at the tenths place: the key is round-half-to-even (Section 1.5), the Source note under the item says so, and the half-up −291.9 grades correct inside last-digit:1 (tried)."
    }
   },
   "7e41bc8cbce00743": {
@@ -72033,6 +72418,14 @@
     "result": "agrees"
    }
   },
+  "85b7dd993d21e821": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm222211904 part (b); −2.1 kJ = source [fillin L1018: -2.1] | round 3: fill-in ends before \"and discuss the spontaneity\" (16.4-3); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "85b8255600153a0f": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm99459616, 30.0 mL: 12.10 (source 12.097; decision 21)",
@@ -72672,6 +73065,14 @@
    "note": "author-built from § Discovery and Characterization of DNA: \"In the last two decades of the 19th century, German biochemist Albrecht Kossel (1853–1927) isolated and characterized the five different nu…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "87134b9f6e88d771": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (f): 484.1 − 194.14 = 289.96 → 290.0, source 290.0",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -74730,6 +75131,14 @@
     "result": "agrees"
    }
   },
+  "8b0c156aefdf8539": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (c); spontaneous = source [multiplechoice L586: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8b0f23661d5c062e": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -76116,6 +76525,14 @@
    "verdict": "ok",
    "note": "KC 7 43.1 § Hermaphroditism, m66668 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology knowledge check 33-43 author (KC) selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the hermaphroditism paragraph, Section 43.1)"
   },
+  "8dc01555ddc2cfc7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (e): 140.0 − 466.6 = −326.6, source −326.6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8dc3c7aa962f92c0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -76544,6 +76961,14 @@
     "result": "agrees"
    }
   },
+  "8e8e104bc058e9bc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (c): 166.38 − 33.15 = 133.23; source 133.2, figures corrected (ruling 4, erratum 3832)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8e8e275056ede713": {
    "verdict": "ok",
    "note": "model answer assembles the IHC-definition sentence and the ICC-contrast sentence, both fs-id1167662791403/fs-id1167662674522 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -76871,6 +77296,14 @@
   "8f27665bf8e36429": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (carried by hand, October 4, 2026 re-review): Least-squares regression on the table (x=8,15,26,31,56; y=23,41,53,72,103) gives slope 1.6397... which rounds to 1.640, matching the declared answer.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8f2894dc5de26473": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (b); key −106.86 from Appendix G ΔG°f [fillin L561: -106.86] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -77362,6 +77795,14 @@
     "result": "agrees"
    }
   },
+  "9030b7a7520582f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (c): 120.9 − 234.12 = −113.22 → −113.2, source −113.2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9034064b2c42695d": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -77401,6 +77842,14 @@
   "903fa9886b309e87": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "90410d12646224bf": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp173892208: corrected key −120.8 from Table 16.2 (229.2 − 130.7 − 219.3); source −120.6 (ruling 5, erratum 3834)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -78477,11 +78926,27 @@
     "result": "agrees"
    }
   },
+  "924060a20d6bec16": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (a): 213.8 − 210.94 = 2.86 → 2.9 (tenths); source 2.86, figures corrected (ruling 1, erratum 3833)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "92411b37debff7cd": {
    "verdict": "ok",
    "note": "m66378 exercise fs-id1584266: keyed B, 'Ions are charged particles and cannot diffuse through the hydrophobic interior of the membrane,' matches the source solution. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "924336b152bf3881": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm232248480; 314 K by ΔH°/ΔS° from S° (313.87); 316 K by ΔS° derived from ΔG°f (315.92); source 313 (P-4) [fillin L322: 314]",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -78939,6 +79404,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "9305ddb85c494b71": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp33042160, source answer whole (S_univ read as ΔS_univ in the stem, ruling 14)"
   },
   "9319343da83e01b5": {
    "verdict": "ok",
@@ -86107,6 +86576,14 @@
     "result": "agrees"
    }
   },
+  "a0d38ade495bb39d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm114483936; ΔS positive per source answer [multiplechoice L470: positive]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a0d5561c48c0b60b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): 2 sin theta=sqrt3 -> sin theta=sqrt3/2 -> theta=pi/3,2pi/3 on [0,2pi); standard.",
@@ -87015,6 +87492,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "a244d7ddc06f2b25": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm208071680 part (d); self-check, source segment whole [selfcheck L1002: ] | round 3: model answer K_P symbol (16.4-5); rubric KP; key unchanged"
   },
   "a2480a49a1cd62ce": {
    "verdict": "ok",
@@ -88487,6 +88968,10 @@
     "result": "agrees"
    }
   },
+  "a4d9d63af48ce0e1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (c); self-check, source segment [selfcheck L528: ]"
+  },
   "a4da093880149ed3": {
    "verdict": "ok",
    "note": "glossary recall: gastric phase (fs-idp236661648) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -89020,6 +89505,14 @@
     "result": "agrees"
    }
   },
+  "a5b91d01e761e5d8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm222211904 part (b); spontaneous = source [multiplechoice L1020: spontaneous]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a5c1c9a70ef8d1b9": {
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -89114,6 +89607,22 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: Shoe-loan system: x+y+z=1,500,000; z=4x; 0.07x+0.08y+0.10z=130,500. Substituting z=4x and y=1,500,000-5x gives 0.47x+0.08(1,500,000-5x)=130,500 -> 0.07x=10,500 -> x=150,000. Matches CNXML ti_09_06_06's $150,000 at 7%.",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "a5ebefe1233facfa": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm208071680 part (a); nonspontaneous = source [multiplechoice L974: nonspontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a5ecb90e0d3b570e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62833440 part (b); 98.9 = source via K_c (P-7) [fillin L956: 98.9] | round 3: closing names the quantity in kJ/mol (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -89943,6 +90452,14 @@
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 602): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "a7a75ebf81d4e5f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (e); 18 kJ = source [fillin L811: 18] | round 3: closing names the quantity (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a7ae56a68ecdc231": {
    "verdict": "ok",
    "note": "Critical Thinking eip-513/eip-211. Model answer's 'gametotangia' corrected to 'gametangia' (a one-off misspelling; the module spells the term 'gametangia' five other times and never 'gametotangia' anywhere) — reported as a source defect, no claim added or removed. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -90424,6 +90941,14 @@
   "a877fbaf268d377c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a87cee8c3b66157e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm114483936; ΔH positive per source answer [multiplechoice L461: positive]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -92311,6 +92836,10 @@
     "result": "agrees"
    }
   },
+  "ac38102f8c34a002": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (a); self-check, source segment [selfcheck L514: ]"
+  },
   "ac391f7d1b053e7b": {
    "verdict": "ok",
    "note": "RQ fs-id2016044 key A adrenal medulla; fs-id2525262 hormones from adrenal medulla",
@@ -94022,6 +94551,14 @@
     "note": "Key stands as the source's approximation: four turns make 8 G3P (only option (c) has that count); the export count only closes at three turns (6 made, 1 exported) — logged as erratum 124."
    }
   },
+  "af425f8190825b5f": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm202485584, last sentence (one judgment of both results); nonspontaneous = source [multiplechoice L124: nonspontaneous]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "af47cf7e2bd198b7": {
    "verdict": "ok",
    "note": "author-built from § DNA-Level Control, Check Your Understanding: \"What determines the state of a riboswitch?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -95657,6 +96194,15 @@
     "result": "agrees"
    }
   },
+  "b292f00a473e1744": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm182192304 part (a); 1.07e-13 = source [fillin L688: 1.07\\times10^{-13}] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Solver and key agree (1.07 × 10⁻¹³, the source's key for part (a), m68819); the 373 K value 1.06 × 10⁻¹³: the item's last-digit:1 accepts both (tried: the alternative grades correct); the key is the value at 273.15 K, the conversion the page's worked examples use, and it is the source's own key."
+   }
+  },
   "b294de60e19d3d9b": {
    "verdict": "ok",
    "note": "body cloze from § Blood Typing and Cross-Matching: \"Indirect Coombs’ test (IAT): Screens an individual for antibodies against red blood cell antigens (other than the A and B antigens) that ar…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -96137,6 +96683,14 @@
     "result": "agrees"
    }
   },
+  "b376f7f7dbed2169": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (b): 151.34 − 238.0 = −86.66 → −86.7, source −86.7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b37792d19be59efe": {
    "verdict": "ok",
    "note": "KC 4 10.2 § body (capillary action in plants), m68764",
@@ -96196,6 +96750,14 @@
   "b3992bcf122b10de": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b3a58c1c721820b4": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp33042160: −0.9 J/K at +10.00 °C; −22.1 + 6000/283.15 = −0.9098",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -96506,6 +97068,14 @@
   "b438d9d015a470f2": {
    "verdict": "ok",
    "note": "KC 4 19.1 § Type II (Cytotoxic) Hypersensitivities > ABO Blood Group Incompatibility, m58892",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b4398ee21694198e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm207879392 part (b); 566.2 °C at the data’s four figures; source 566 (P-9) [fillin L679: 566.2]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -99576,6 +100146,14 @@
     "result": "agrees"
    }
   },
+  "b9d555ae8f9e6319": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203151232; nonspontaneous = source; stem whole [multiplechoice L742: nonspontaneous] | round 3: stem unit J/(mol K); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b9d5e62876a2f74f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -100078,6 +100656,14 @@
   "babd5ace85b24eca": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "babdcfd779b614ab": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm192477856; 45.1 = source under ruled stem datum 33.0 (P-13) [fillin L364: 45.1] | round 4: fill-in stops at its first question (spontaneity question left to the choice after it); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -102278,6 +102864,14 @@
     "note": "The item is graded as a reading (reading:5.4, 7.1 to 9.3 mg/L); the solver's 8.3 (curve read at 1.52 × 10⁻³) and the source's 8.2 (read at 1.5 × 10⁻³) are both inside it. The key stays the source's 8.2: the measured reading and the source's value agree within a tenth of the division (playbook, Graph readings)."
    }
   },
+  "beb7d0339658e708": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (c); −5.34 kJ = source [fillin L795: -5.34] | round 3: K_P symbol (16.4-5); closing names the quantity (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bebe7a57c0d66096": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -104388,6 +104982,14 @@
     "result": "agrees"
    }
   },
+  "c2d53ab880559ad6": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm202485584 part (a); 140.8 = source; hint covers both routes [fillin L175: 140.8] | round 4: fill-in stops at its first question (spontaneity question left to the choice after it); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c2d542ad69ba665e": {
    "verdict": "ok",
    "note": "source exercise fs-idm139949520 part (d), type (z): 3",
@@ -104568,6 +105170,14 @@
    "note": "source exercise fs-idm20960192 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c333eb602c44009d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (b); −21.9 kJ = source [fillin L787: -21.9] | round 3: K_P symbol (16.4-5); closing names the quantity (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -109505,6 +110115,10 @@
     "result": "agrees"
    }
   },
+  "cc6ecd8e6f6b53d7": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm299243200; self-check, source answer whole [selfcheck L286: ]"
+  },
   "cc706bbe99f73653": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -109526,6 +110140,14 @@
    "note": "source exercise fs-id1172098581098 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "cc73fded007e0fc1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (d): 83.4 − 108.1 = −24.7, source −24.7",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -109552,6 +110174,14 @@
   "cc7df0a347bc4edc": {
    "verdict": "ok",
    "note": "glossary recall: web of life (fs-idp26484048) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cc7e0415e0df8bcc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm128725552 part (d); 1.9 = source [fillin L849: 1.9]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -110050,6 +110680,10 @@
     "result": "agrees"
    }
   },
+  "cd61e4eca1724723": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203151232; self-check, source answer whole [selfcheck L751: ] | round 3: stem unit J/(mol K); model unchanged"
+  },
   "cd66ceb3a1dac8e3": {
    "verdict": "ok",
    "note": "Section exercise fs-id1165135176447: k=80/4^2=5, so y=5x^2. Verified with node arithmetic; matches CNXML solution. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -110225,6 +110859,14 @@
   "cd9f1780c4d9ff2c": {
    "verdict": "ok",
    "note": "ILQ fs-id1173409 (solution fs-id1187632) verbatim minus leading figure link; fixed by fs-id1689574 spiny ... desmosome | re-bound to the picture its stem names (named picture above, November 30, 2026); question and key unchanged"
+  },
+  "cda138df17600000": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm153799616 part (c); more positive = source; equation balanced (P-15) [multiplechoice L505: more positive]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "cda76b46574d12af": {
    "verdict": "ok",
@@ -112773,6 +113415,14 @@
   "d2dc0553926817b3": {
    "verdict": "ok"
   },
+  "d2dc92829b4343b4": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm117444432; number 100.4 from Appendix G (both routes), source prints 102.0 — ruled correction (P-4) [fillin L116: 100.4] | round 4: fill-in stops at its first question (spontaneity question left to the choice after it); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d2e183297248c3a2": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661616954 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -113186,6 +113836,14 @@
   "d3b6288db6ef85cb": {
    "verdict": "ok",
    "note": "source exercise fs-idm150122880 part (b): less than",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d3ba6a4db0e6f4f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (b); spontaneous = source [multiplechoice L569: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -113792,6 +114450,14 @@
   "d4c315b4f4b9effc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d4c82f215e3526bd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113450896; exothermic = source [multiplechoice L910: exothermic] | round 3: stem whole plus closing (16.4-3/1); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -115128,6 +115794,14 @@
   "d72c928f54a13eb7": {
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "d72debc432b12bc7": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp33042160: 'at +10.00 °C nonspontaneous'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "d7331354cf21a1d7": {
    "verdict": "ok",
@@ -116645,6 +117319,14 @@
    "verdict": "ok",
    "note": "KC 5 26.4 § Respiratory Regulation of Acid-Base Balance, m46409"
   },
+  "da56226e8acdb936": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (e); key −406.7 from Appendix G ΔG°f [fillin L614: -406.7] | round 3: Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "da5b5257cadce5ca": {
    "verdict": "ok",
    "note": "Glossary recall, term-00019/fs-id2989543 'biochemistry'. Locally authored recall item; meaning matches the glossary definition exactly. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -117184,6 +117866,14 @@
     "result": "agrees"
    }
   },
+  "db51c09dfd6846e6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm104559776; 4.84 kJ/mol = source [fillin L875: 4.84] | round 3: fill-in drops the \"Describe...\" sentence (16.4-3); key unchanged; Source note on K_P after self-check (16.4-15)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db53f4478e26a4ad": {
    "verdict": "ok",
    "solved": {
@@ -117409,6 +118099,14 @@
     "result": "agrees"
    }
   },
+  "dbcaf2a53af92e38": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm62833440 part (a); 22.1 = source via K_c (P-7); 22.13 by this book’s masses [fillin L948: 22.1] | round 3: closing names the quantity in kilojoules (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dbcd6aaf13d2368b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -117507,6 +118205,15 @@
     "by": "orchestrator",
     "result": "adjudicated",
     "note": "Flag withdrawn: the module says the ER attaches a carbohydrate and the Golgi's 'most frequent modification is adding short sugar molecule chains', so the Golgi is the module's answer to 'most commonly involved'; the RER is involved but not most."
+   }
+  },
+  "dbe9f93f927909c4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (d); −0.383 kJ = source [fillin L803: -0.383] | round 3: K_P symbol (16.4-5); closing names the quantity (16.4-4); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Solver and key agree (−0.383 kJ); the 1173 K value −0.382: the item's last-digit:1 accepts both (tried: the alternative grades correct)."
    }
   },
   "dbea4bc01d2340fa": {
@@ -118031,6 +118738,14 @@
     "result": "agrees"
    }
   },
+  "dd207ca8646487a1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (a): 365.8 − 258.6 = 107.2 (Appendix G); source 107, figures corrected (ruling 3, erratum 3832)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dd25a19a887a8935": {
    "verdict": "ok"
   },
@@ -118211,6 +118926,14 @@
   "dd866c61c91f3845": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "dd960ff180d4def5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp33735696 part (d): 188.8 − 70.0 = 118.8, source 118.8",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -118612,6 +119335,14 @@
   "de46d107c1d2a3ee": {
    "verdict": "ok",
    "note": "glossary recall fs-id1053044 stratum lucidum; body prints key fs-id1511323/fs-id1330935",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "de4fd7ff878004a0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm21106912 part (f); 71 kJ = source [fillin L819: 71] | round 3: closing names the quantity (16.4-4); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -121604,6 +122335,14 @@
     "result": "agrees"
    }
   },
+  "e3d08a81af3c5b5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm104559776; left = source (shifts left) [multiplechoice L877: left]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e3d6918a515f4981": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -122143,6 +122882,14 @@
     "result": "agrees"
    }
   },
+  "e4cbada2d10a93e2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp170448352 (printed 23): with H2O(g) 100.3, source 100.3 J/K",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e4cc53494907367d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -122576,6 +123323,14 @@
    "verdict": "ok",
    "note": "KC 5 22.2 § Pleura of the Lungs, m46551"
   },
+  "e58706eef6f6794b": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp33042160 (answer fs-idp105321744): +0.7 J/K at −10.00 °C; −22.1 + 6000/263.15 = +0.7007",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e587c1f42dfc1f5b": {
    "verdict": "ok",
    "note": "glossary recall: megasporangium (fs-idm31511152) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -122905,6 +123660,14 @@
   "e6259042a64b2b00": {
    "verdict": "ok",
    "note": "filler select-the-term MC (question form, \"this scientist\") from summary sentence fs-idp1682080 'Soddy demonstrated that atoms of the same element can differ in mass; these are called isotopes.'; body fs-idp40043728 agrees; options = the five scientists the summary names",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e626733d6c867de9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (d); spontaneous = source [multiplechoice L605: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged (LiOH item keeps hint clause)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123790,6 +124553,22 @@
   "e831ba2a226f2f87": {
    "verdict": "ok",
    "note": "Model answer paraphrases the electrolyte sentence in fs-id2103101 with no new claim."
+  },
+  "e83401a4975186ce": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm195989408 part (f); spontaneous = source [multiplechoice L639: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e83adfcfda4618f8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp127896592 part (e): 696.0 − 680.5 = 15.5, source 15.5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e83d73ca529af1ec": {
    "verdict": "ok",
@@ -128435,6 +129214,10 @@
    "verdict": "ok",
    "note": "KC 7-12 (multiplechoice, line 495): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
   },
+  "f102e38f875c9670": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm260990256 part (b); self-check, source answer whole plus the parent-worded added sentence (P-8) [selfcheck L658: ] | round 3: Appendix G unlinked in stem; model answer first sentence replaced per 16.4-13, state-function sentence source wording; rubric run 1 capitalized to match"
+  },
   "f105e9c6bb283c29": {
    "verdict": "ok",
    "note": "KC 1 4.2 § body The Epithelial Cell (fs-id1168010), m46048",
@@ -129128,6 +129911,14 @@
   "f2514f6822aae190": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "f2530fd7711f88b0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp194136688 (printed 27), 700 °C: same answer; ΔS_univ = −5.8 J/K",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f25ab3ecc7d6da67": {
    "verdict": "ok",
@@ -130789,6 +131580,14 @@
   "f52c35a50413a732": {
    "verdict": "ok",
    "note": "KC 2 5.3 § Thermoregulation, m46064",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f52cf4c4901a02a5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175070256 part (a): 385.6 − 583.7 = −198.1, source −198.1",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -136144,6 +136943,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "fee0d23487e0601d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp194136688 (printed 27), solution fs-idp13901792 whole"
   },
   "fee3407b00094f02": {
    "verdict": "ok",

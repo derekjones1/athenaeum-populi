@@ -33,6 +33,9 @@ or serve the site. Do not spawn sub-agents.**
   the minus sign, digit grouping, `\ce{…}` against Unicode formulas.
 - Item form for the same keyed-answer shape. Same shape, two forms on two
   pages, is a finding.
+- A choice's closing question and option set across the chapter's items of
+  one shape; a unit or symbol written two ways across pages; a stem link
+  whose target page prints the item's key.
 - Stem wording for what to type; `last-digit` choices for like cases; a
   phrase that appears only on items with one kind of key (a contrast leak);
   further items under only some parts of an exercise, not held in a

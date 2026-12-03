@@ -341,11 +341,16 @@ export function sequentialParts(whole, { answer = false } = {}) {
   // energies." (6.3) — ends that sentence in its last part; a sentence after
   // it belongs to the whole question, and every part shares it (`shared`).
   // Each part is the list item, without the comma and "and" that join it.
-  if (!answer && !closing && lead && !/[.?!:]$/.test(lead) && parts.slice(0, -1).every((part) => /,(?:\s+(?:and|or))?$/.test(part.text))) {
+  // …and a pair joined by "and" alone: "Calculate Δ G ° using (a) free
+  // energies of formation and (b) enthalpies of formation and entropies
+  // (Appendix G). Do the results indicate …?" (16.4's Example 2 Check Your
+  // Learning).
+  const JOINED = /(?:,(?:\s+(?:and|or))?|\s+(?:and|or))$/;
+  if (!answer && !closing && lead && !/[.?!:]$/.test(lead) && parts.slice(0, -1).every((part) => JOINED.test(part.text))) {
     const last = parts.at(-1);
     const end = /^(.*?[.?!])\s+(?=[A-Z])/.exec(last.text);
     if (end) {
-      for (const part of parts.slice(0, -1)) part.text = part.text.replace(/,(?:\s+(?:and|or))?$/, '');
+      for (const part of parts.slice(0, -1)) part.text = part.text.replace(JOINED, '');
       const shared = last.text.slice(end[0].length).trim();
       last.text = end[1];
       return { lead, parts, closing: shared, shared: true };
@@ -1759,10 +1764,26 @@ function ownScore(unit, question, item = {}) {
   // the sign first, as +2 or −2."): fourteen words of closing put a nine-word
   // Check Your Learning ("Calculate the formal charge for each atom in the
   // carbon monoxide molecule:", 7.4) under the floor of its own stem.
-  const bare = question.replace(/(?:\s+(?:Enter|Type)\b[^.?!]*[.?!])+\s*$/, '');
+  // (A decimal point is no sentence's end: "Enter ΔS_univ for the freezing
+  // at −10.00 °C in J/K.", 16.3.)
+  const bare = question.replace(/(?:\s+(?:Enter|Type)\b(?:[^.?!]|\.(?=\d))*[.?!])+\s*$/, '');
   const unclosed = bare !== question && bare.trim()
     ? Math.max(tokenSimilarity(bare, unit.stem), configured ? tokenSimilarity(plain(bare), plain(unit.stem)) : 0) : 0;
-  const score = Math.max(near, own === null ? 0 : tokenSimilarity(own, unit.stem), unclosed);
+  // …and read from the sentence that opens as the unit's stem opens, where
+  // the page first restates the example's given data a Check Your Learning
+  // leans on ("Stems": a part restates its given data) — 16.3's Example
+  // 16.4: "The entropy change for the process H₂O(s) ⟶ H₂O(l) is 22.1 J/K
+  // and … . Using this information, determine if liquid water will
+  // spontaneously freeze at the same temperatures. …": the example's
+  // sentence is no word of the Check Your Learning's stem. Only after a
+  // whole sentence, and only where the stem's first RESTATED_WORDS words
+  // open that sentence.
+  const opening = plain(String(unit.stem ?? '')).split(' ').slice(0, RESTATED_WORDS).join(' ');
+  const sentences = bare.split(/(?<=[.?!])\s+/);
+  const from = opening.split(' ').length === RESTATED_WORDS
+    ? sentences.findIndex((sentence, at) => at > 0 && padded(plain(sentence)).startsWith(padded(opening).trimEnd())) : -1;
+  const restated = from > 0 ? tokenSimilarity(sentences.slice(from).join(' '), unit.stem) : 0;
+  const score = Math.max(near, own === null ? 0 : tokenSimilarity(own, unit.stem), unclosed, restated);
   return { score: score >= WHOLE_FLOOR ? score : 0, words: 0, near: Math.max(near, score), exact: 0 };
 }
 

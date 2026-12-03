@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 16,
-      "mappedSections": 80,
+      "mappedSections": 82,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -7988,6 +7988,24 @@
       "moduleId": "m68817",
       "sourceTitle": "Entropy",
       "moduleSha256": "43ae001071c4abd58439db6a749a004535cc6cdd530782c9cab8f60eb35ae19b"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "16.3",
+      "moduleId": "m68818",
+      "sourceTitle": "The Second and Third Laws of Thermodynamics",
+      "moduleSha256": "9254a7ba684cd6ffa064b6271ceacf98349221097d2188f42589c81031e484ff"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "16.4",
+      "moduleId": "m68819",
+      "sourceTitle": "Free Energy",
+      "moduleSha256": "cbc33604cd408750562b60077e08a75a58c575e98b3e8b51f8bf28322d36968c"
     }
   ],
   "appendices": [

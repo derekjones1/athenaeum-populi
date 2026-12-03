@@ -384,12 +384,11 @@ finished page; an author still lists only the first two kinds.
 - **A plain-text address in a stem that no longer answers** is printed
   without its scheme; the footer
   says what it returned and when, and the erratum the same.
-- **A `multiplechoice` that follows a typed field under one shared stem
-  closes with the question it keys**: 8.3's printed 29 asks "indicate the
-  hybridization requested and whether or not the electrons will be
-  delocalized"; its hybridization field closes "Enter the hybridization.
-  …", and the choice after it closes "Are the electrons delocalized or
-  localized?"
+- **A `multiplechoice` closes with the question it keys, after any
+  parenthesis, when it follows a typed field under one shared stem or when
+  its stem does not print both of its options**: "Is the reaction
+  spontaneous?" prints one, and closes "Is the reaction spontaneous or
+  nonspontaneous?" (16.4).
 - **"with its sign" is never written** (lint).
 - **A stem that cannot name its unit without answering** (convert to the SI
   base unit) says "Enter the value without its unit", and the footer says
@@ -424,7 +423,10 @@ finished page; an author still lists only the first two kinds.
   was replaced by the omitted exercise's text.
 - **A datum the source assumes and neither the stem nor the module states**
   (1.6's short ton of 2,000 lb) is added to the stem in parentheses and
-  named in the footer; a hint is not where a needed number lives.
+  named in the footer; a hint is not where a needed number lives. **An
+  added datum and the appendix parenthesis (page-skeleton rule 9) are one
+  parenthesis, the datum first**: "(The water forms as a gas. Standard
+  entropies are in Appendix G.)".
 - **A stem that needs an example or an exercise of another section** keeps
   the source's words with the reference named by title and section and
   linked by page-skeleton rule 9 ("the example “Heat Flow in an
@@ -486,7 +488,12 @@ finished page; an author still lists only the first two kinds.
   inconsistency is an erratum. The section's own text must make the two
   words one (2.6 calls covalent compounds molecular compounds); where it
   does not, the parent rules (gate: `verify:source-keys` reads the module
-  glossary's "(also, …)" pairs; any other pair is a prose key). **An
+  glossary's "(also, …)" pairs; any other pair is a prose key). **A
+  yes-or-no stem about one word of a pair the section defines takes the
+  pair as its options and keys the source's "no" or "not …" as the pair's
+  other word** — "Is the reaction spontaneous?" keys "nonspontaneous" —
+  while a yes-or-no question about a stated condition, answered "no", may
+  stay `yes`/`no` (16.4's Example 6). **An
   option the stem prints with its second name in parentheses** — 2.5's
   "main-group (representative) element", answered "representative
   element" — is written as the stem writes it and is named by either
@@ -755,7 +762,9 @@ finished page; an author still lists only the first two kinds.
 - **A kelvin temperature has the figures its last place gives**: every key
   is worked with $T_\text{K} = T_{°\text{C}} + 273.15$, exact, and a
   Celsius temperature to the units place gives a kelvin temperature to the
-  units place — two figures from −196 °C (77 K).
+  units place — two figures from −196 °C (77 K). **A stem whose key moves
+  in its last figure between 298 K and 298.15 K states the temperature** in
+  the added parenthesis ("Stems": **A datum the source assumes**).
 - **A whole-number key whose trailing zeros hide its count is written
   plain, and so is its display** (`35200` at `sig-figs:3`,
   `$35{,}200\ \text{Pa}$`; `10` at `sig-figs:2`); the declared count is
@@ -795,6 +804,11 @@ finished page; an author still lists only the first two kinds.
   that the change in concentration is small compared with 0.0325 *M*."
   Where the approximation fails the 5% test the key is the exact root, no
   sentence is added, and the hint names the test, never its verdict.
+  **A key from Appendix G is computed by every route its data offer (the
+  free energies of formation, and $\Delta H^\circ - T\Delta S^\circ$)
+  before it is ruled, and where the routes disagree in the key's last
+  figure the source's key stands if either route gives it** (16.4's
+  printed 51: 1.04 and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -959,7 +973,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
   formula or number field before its self-check may drop
   "Explain your answer." with a footer clause, since its closing
   sentence follows; a number field stops at its part's first question
-  (gate) and never says "Explain", "Discuss", "Justify" (lint).
+  (gate) and never says "Explain", "Discuss", "Justify", or "Describe", in
+  any case (lint), while the choice or self-check after it keeps the stem
+  whole.
 - Several items may share one hint — and **a shared hint is read, key
   covered, against every item it serves**, the module's own named
   exceptions first ("ask whether a metal is combined with nonmetals" gives
@@ -1063,7 +1079,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   correction. The rubric clauses are runs of the new model answer; a
   Source note directly after the block says what the source's answer
   prints or leaves out; the footer names it; an erratum and a
-  `DISCLOSED_DEVIATIONS` `solution` entry follow. A defective rubric over
+  `DISCLOSED_DEVIATIONS` `solution` entry follow. **A universal in a model
+  answer ("any", "all", "always") that this book's own table refutes is
+  narrowed to the word the table supports**, with a Source note naming the
+  rows. A defective rubric over
   a sound model answer is ours: it is fixed with no note. A clause that
   would need math or a superscript names the quantity in words: a
   checkpoint renders neither (the lint refuses `$` math and HTML tags
@@ -1180,13 +1199,20 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **A stem's link never leads to a page that prints the item's key**: 9.5's
   "the hot-air balloon shown at the opening of this chapter" is left
   unlinked, because the landing's caption answers part (b); the footer says
-  the reference is left unlinked and why, without the caption's words.
+  the reference is left unlinked and why, without the caption's words. An
+  appendix's own Source note or footer that prints the key counts, and the
+  appendix reference is then left unlinked with a footer clause (16.4's
+  printed 35(b)).
 - **On a page that teaches a rule, every "reason" a worked example gives,
   and every intermediate value it prints, is a claim to test against that
   rule.** 1.5 states the round-half-to-even rule and then gives "the
   retained digit is even" as the reason for rounding 31.57 to 32: the
   result is right and the working is not, and it is corrected on the page
   with a Source note, as a wrong key is.
+- **A tabulated standard entropy written $\Delta S^\circ$, or a sum of
+  tabulated $\Delta G^\circ_\text{f}$ written $\Delta G^\circ$, is a
+  notation slip corrected in the display**, with one Source note and a
+  footer clause.
 - **A body fact corrected against an outside source** is printed corrected,
   with an italic `*Source note:*` paragraph directly after the corrected
   paragraph that says what the source prints and cites the authority — or
@@ -1283,9 +1309,11 @@ where the source prints mol L⁻¹ s⁻¹; only a bare reciprocal keeps its
 exponent, as its own math span (`$\text{s}^{-1}$`, `$\text{m}^{-1}$`). Body
 display math keeps the source's form, and each change from the source's
 form is a footer clause. The gas constant in prose, hints, stems, and Key
-terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K)
-(lint); display
-math keeps the source's mol⁻¹ K⁻¹. **A subshell label with a variable shell
+terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K),
+and an entropy or molar heat capacity is in J/(mol K) in the prose, stems,
+hints, and table headings of section pages and Knowledge Checks (lint);
+the appendices keep the source's exponent form, and display math keeps the
+source's mol⁻¹ K⁻¹. **A subshell label with a variable shell
 number is one upright Unicode token**, n included: "ns", "(n − 1)d",
 "ns²np³" (lint). **"Wave–particle" takes an en dash**, and a source hyphen
 that stands for a dash ("wave-they", "range-wavelengths") is set as the
@@ -1368,7 +1396,10 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   `$\Delta H^\circ_\text{f}$`, `$P_1V_1 = P_2V_2$`, `$d = \frac{m}{V}$` —
   italic whatever the source's markup (1.3 prints d, m, and V upright), and
   the same symbol named in a prose parenthetical is math too: "its mass
-  ($m$)", and in a table heading or a caption (lint). **An unnamed species
+  ($m$)", and in a table heading or a caption (lint). **The book's
+  equilibrium symbols are $K_c$, $K_P$, $Q_c$, $Q_P$ (Section 13.2),
+  whatever case a module prints** (lint), with a footer clause where the
+  page changes the source's. **An unnamed species
   (A, BC) is upright in an item and its table's headings** (lint), italic
   in the body. A word equation keeps its words upright:
   `$\text{density} = \frac{\text{mass}}{\text{volume}}$`. A numeric
@@ -1505,10 +1536,10 @@ without the lettered units, then its closing.
 
 The choice as a `multiplechoice` first, then a `selfcheck` for the
 explanation with the source's answer as the model — in that order, so the
-reveal does not hand over the key. The choice adds a closing question
-only where the stem does not print the options: "Predict the sign of the
-entropy change …" closes "Is the entropy change positive or negative?";
-"…C₂H₅OH(*l*) or C₃H₇OH(*l*)" adds nothing.
+reveal does not hand over the key. The choice's closing question is the
+one "Stems" gives (**A `multiplechoice` closes with the question it
+keys**): "Predict the sign of the entropy change …" closes "Is the entropy
+change positive or negative?"; "…C₂H₅OH(*l*) or C₃H₇OH(*l*)" adds nothing.
 
 ### `two-categories`
 

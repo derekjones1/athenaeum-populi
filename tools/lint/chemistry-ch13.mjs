@@ -10,6 +10,10 @@
  * (`decimalBand` in lints.mjs).
  */
 import { blankPreservingOffsets, mathSpans, parseFrontmatter, shortcodes } from '../lib/content.mjs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mappedCnxml } from './chemistry-ch14c.mjs';
 
 const labelOf = (item) => `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…)`;
 /** `s` with every math span (inline and display) blanked, offsets kept: `\ce{…}` is always inside one. */
@@ -37,10 +41,39 @@ const STEM_KINDS = ['fillin', 'textin', 'multiplechoice', 'selfcheck', 'sortbins
  * solubility products for calcium salts.": refused until December 1, 2026,
  * the page had moved the link off the words the source links); "Using" is a
  * participle, not an imperative.
+ * …and an imperative that is the SOURCE's own clause before its own link to
+ * that appendix passes (16.3's printed 29, "Use the standard entropy data in
+ * <link>Appendix G</link> to determine …"; 16.4's "Use the standard free
+ * energy of formation data in Appendix G …"): the clause and "Appendix X"
+ * stand together in the pinned CNXML, read through the source map
+ * (`mappedCnxml`), or — for a page not yet mapped — in any module of the
+ * book's bundle. Read so only with the page's filename; without it, refused.
  */
 const APPENDIX_LINK = /\[(Appendix [A-Z])\]\(\/physical-sciences\/chemistry\/appendices\/[^)]*\)/g;
 const IMPERATIVE = /^(?:use|look\s+up|look|find|consult|take|get|obtain|check)\b/i;
-export function appendixLinkImperative(text, items) {
+const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
+const flatSource = (cnxml) => String(cnxml).replace(/<[^>]+>/g, ' ').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').toLowerCase();
+let bookText;
+/** Every module of the Chemistry bundle, flattened (a page not yet in the source map). */
+function chemistryBookText() {
+  if (bookText !== undefined) return bookText;
+  const modules = path.join(repositoryRoot, 'sources/openstax/osbooks-chemistry-bundle/modules');
+  bookText = existsSync(modules) ? readdirSync(modules).map((id) => path.join(modules, id, 'index.cnxml')).filter(existsSync).map((file) => flatSource(readFileSync(file, 'utf8'))).join(' \n ') : '';
+  return bookText;
+}
+const sourceText = new Map();
+/** Whether the source prints `clause` directly before "Appendix X" (its own link's text). */
+function sourcePrintsBefore(clause, appendix, filename) {
+  if (!filename || !/\/chemistry\//.test(String(filename))) return false;
+  if (!sourceText.has(filename)) {
+    let mapped = null;
+    try { mapped = mappedCnxml(filename); } catch { mapped = null; }
+    sourceText.set(filename, mapped ? flatSource(mapped) : chemistryBookText());
+  }
+  const words = clause.replace(/\$[^$]*\$/g, ' ').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+  return Boolean(words) && sourceText.get(filename).includes(`${words} ${appendix.toLowerCase()}`);
+}
+export function appendixLinkImperative(text, items, filename = '') {
   const hits = [];
   for (const item of items.filter((entry) => STEM_KINDS.includes(entry.kind))) {
     const q = String(item.params.question ?? '');
@@ -48,7 +81,7 @@ export function appendixLinkImperative(text, items) {
       const before = q.slice(0, m.index);
       const start = Math.max(...['(', '.', '?', '!', ';', ':'].map((mark) => before.lastIndexOf(mark))) + 1;
       const clause = before.slice(start).trim();
-      if (IMPERATIVE.test(clause)) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sends the learner to ${m[1]} with an added imperative ("${clause.slice(0, 40)} [${m[1]}]") — link the source's own words, or add one parenthesis naming the thing: "(The gas constant is in [${m[1]}](…).)" (playbook page-skeleton rule 9)` });
+      if (IMPERATIVE.test(clause) && !sourcePrintsBefore(clause, m[1], filename)) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sends the learner to ${m[1]} with an added imperative ("${clause.slice(0, 40)} [${m[1]}]") — link the source's own words, or add one parenthesis naming the thing: "(The gas constant is in [${m[1]}](…).)" (playbook page-skeleton rule 9)` });
     }
   }
   return hits;

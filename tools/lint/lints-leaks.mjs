@@ -103,6 +103,7 @@ import { CH14_LINTS, CH14_LINTS_ON } from './chemistry-ch14.mjs';
 import { CH14B_LINTS, CH14B_LINTS_ON } from './chemistry-ch14b.mjs';
 import { CH15_LINTS, CH15_LINTS_ON } from './chemistry-ch15.mjs';
 import { CH14C_LINTS, CH14C_LINTS_ON } from './chemistry-ch14c.mjs';
+import { CH16_LINTS, CH16_LINTS_ON } from './chemistry-ch16.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
@@ -954,7 +955,17 @@ export function lintLeaks(src, filename = '') {
   // they are what a learner types, and math spans are TeX.
   if (lifeSciences || chemistry) {
     const visible = notationText(src);
+    // An abbreviation the page defines in parentheses after the name whose
+    // initials it is — "glucose-6-phosphate (G6P)", "fructose-6-phosphate
+    // (F6P)" (16.4's printed 62) — is a name, not a formula, wherever the
+    // page prints it. "carbon dioxide (CO2)" defines nothing: CO2 is no
+    // initials of "carbon dioxide".
+    const defined = new Set([...src.matchAll(/([A-Za-z0-9]+(?:-[A-Za-z0-9]+)+|[A-Za-z]+(?: [A-Za-z0-9]+)+)\s+\(([A-Z][A-Za-z0-9]{1,7})\)/g)]
+      .filter((match) => match[1].split(/[-\s]+/).map((piece) => (/^\d+$/.test(piece) ? piece : piece[0])).join('').toUpperCase() === match[2].toUpperCase()
+        || match[1].split(/[-\s]+/).slice(-match[2].replace(/\d+/g, 'D').length).map((piece) => (/^\d+$/.test(piece) ? piece : piece[0])).join('').toUpperCase() === match[2].toUpperCase())
+      .map((match) => match[2]));
     for (const m of visible.matchAll(FORMULA_RE)) {
+      if (defined.has(m[0])) continue;
       // A token wrapped whole in quotation marks is a quotation of the
       // string itself (a Source note naming the printed "N2N2"), and one
       // wrapped in asterisks is an italic gene symbol (*USP14*).
@@ -1754,7 +1765,7 @@ export function lintLeaks(src, filename = '') {
     // And those the 12.5–12.6 reading asked for (chemistry-ch12c.mjs).
     for (const name of CH12C_LINTS_ON) for (const hit of CH12C_LINTS[name](text, items)) err(hit.index, hit.message);
     // And those the 12.7–13.2 readings asked for (chemistry-ch13.mjs).
-    for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items)) err(hit.index, hit.message);
+    for (const name of CH13_LINTS_ON) for (const hit of CH13_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the 13.3–13.4 readings asked for (chemistry-ch13b.mjs).
     for (const name of CH13B_LINTS_ON) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
     // And chapter 14's: a logarithm's answer is not asked by `sig-figs` (chemistry-ch14.mjs).
@@ -1765,6 +1776,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH14C_LINTS_ON) for (const hit of CH14C_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the 15.1–15.2 readings asked for (chemistry-ch15.mjs).
     for (const name of CH15_LINTS_ON) for (const hit of CH15_LINTS[name](text, items)) err(hit.index, hit.message);
+    // And those the 16.3–16.4 readings asked for (chemistry-ch16.mjs).
+    for (const name of CH16_LINTS_ON) for (const hit of CH16_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
     for (const name of PAGE_LINTS_ON) for (const hit of PAGE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times

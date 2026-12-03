@@ -374,6 +374,11 @@ test('the Chemistry book reads the whole periodic table as formulas in prose', (
   assert(hasError('The Fe3+ ion and SO42- are common.\n', /ASCII chemistry `Fe3\+` — write `Fe³⁺`/, CHEM));
   assert(!hasError('Stibnite is Sb2S3.\n', /ASCII chemistry/), 'the life-sciences set is unchanged');
   assert(!hasError('Stibnite is Sb2S3.\n', /ASCII chemistry/, MATH), 'math books are out of scope');
+  // GF-6 (16.4's printed 62): an abbreviation the text defines in parentheses after the name whose initials it is — "glucose-6-phosphate (G6P)" — is no formula, in prose or in `\\text{}`; a formula after a name it does not abbreviate is still refused.
+  const glycolysis = 'The reaction of glucose-6-phosphate (G6P) to form fructose-6-phosphate (F6P): $\\text{G6P} \\rightleftharpoons \\text{F6P}$. G6P becomes F6P.\n';
+  assert.deepEqual(errorsOf(glycolysis, CHEM).filter((e) => /ASCII chemistry/.test(e)), []);
+  assert(hasError('Breathing gives off carbon dioxide (CO2).\n', /ASCII chemistry `CO2`/, CHEM));
+  assert(hasError('The reaction of glucose-6-phosphate (G6P) gives F6P.\n', /ASCII chemistry `F6P`/, CHEM), 'F6P is not defined on this page');
   const clean = 'Water (H₂O), sulfate (SO₄²⁻), the hydrate CuSO₄·5H₂O, carbon-14 (¹⁴C), and $\\ce{H2SO4}$ in math.\n';
   assert.deepEqual(errorsOf(clean, CHEM).filter((e) => /ASCII chemistry|set by hand/.test(e)), []);
 });

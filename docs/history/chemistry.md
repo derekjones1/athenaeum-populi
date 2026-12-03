@@ -14282,3 +14282,518 @@ Sections 16.3 and 16.4, from `docs/briefs/chemistry/run.md`, as the entry
 above says; re-run `chemistry-shapes.mjs 16` for the reading lists, which
 the two rows change. In that run, measure the page-wide lint of item 5.
 The 16–17 consolidation takes item 4.
+
+## Chapter 16 finished: Sections 16.3 and 16.4, sixteen keys corrected from Appendix G, one correction of the parent's overturned, and four lints from the readings (December 2, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit b919c020, the second of
+the chapter's two runs (16.3 The Second and Third Laws of Thermodynamics,
+m68818; 16.4 Free Energy, m68819). The first run's prep stood (pages,
+offsets +19 and +29, inventory, probe: 0 lines in 99 units).
+
+16.3: no figure, three tables, one body self-check, four body fill-ins, 20
+Practice items (16 fill-ins, 2 choices, 1 cloze, 1 self-check); all 5 keyed
+exercises, 5 unkeyed omitted. 16.4: three figures (the four-scenarios
+figure is printed as a table), seven body fill-ins, 66 Practice items (36
+fill-ins, 20 choices, 1 cloze, 9 self-checks); all 19 keyed exercises, 18
+unkeyed omitted. The landing lost its "being written" paragraph; the cover
+names the chapter whole.
+
+### Agents
+
+Two Author-kind prep agents (run facts, values, hand-built gate items; 17
+and 30 proposals, the parent ruled), a gate agent in two rounds and a fresh
+one for a third, two authors, two checkers, the claim pass, the consistency
+reader, the fix check, one blind solver, a lint agent, and Clerks for the
+errata and the decisions. About 3.6M subagent tokens: prep 296k and 146k,
+gate 317k and 106k, authors 255k and 358k, checkers 202k and 306k, the
+lint measurement 111k, claim pass 176k, consistency 297k, fix check 209k,
+solve 127k, lints 137k, errata 355k, decisions 86k, lessons 111k. The
+errata Clerk was the costliest reader of the run: 41 entries, each number
+re-run. Both prep agents left parts of the playbook unread (506 and 366
+lines); both checkers read the required part whole.
+
+### Gates taught, each with a test seen to fail first
+
+`tools/verify/verify-source-keys.chapter-16b.test.mjs` and
+`chapter-16c.test.mjs`:
+
+- an item binds to its exercise without the appendix parenthesis the page
+  adds; a mass "enters" only where the stem asks for one;
+- options X / nonX: an answer's "not X" names nonX, and a yes-or-no whose
+  asked sentence the answer denies keys "no";
+- an answer of "At T₁ …; at T₂ …" clauses is cut to the clause of the
+  item's temperature, and one of sentences each opening ΔG, ΔH, ΔS to the
+  sentence of the item's quantity;
+- a quotient-unit chain is read in the one sentence that prints the value;
+  a pair joined by "and" alone is a list of parts;
+- `\ln`, `\log`, `\exp` and the trigonometric names read as words, so
+  "−RT ln K" matches the source's "R T ln";
+- a fill-in its part's stem asks for, set before the part's choice, is not
+  a further item of that choice (the records are read in line order).
+
+Lints: an imperative clause the pinned source prints is not an "added
+imperative"; a token the page defines in parentheses after its name is not
+ASCII chemistry.
+
+### Rulings
+
+- **Sixteen keys leave the source's print for this book's Appendix G**,
+  each with the fixed Source note and a `DISCLOSED_DEVIATIONS` entry: 16.3's
+  21(a) 107.2, 21(c) 133.23, 29(a) 2.9, and the ethane Check Your Learning
+  −120.8 (the source's −120.6 is what the table's `summary` attribute
+  gives: its older values); 16.4's ethane 100.4, CS₂ 314 K, the two exact
+  ties 33(c) −291.8 and 33(f) −154.2 (round-half-to-even), 37(b) 566.2,
+  41(e) 0.040, 43(b) 2.421 × 10⁻³, 43(d) 0.229 with 47's 286 K (key and
+  model answer), 49's 6.30 × 10¹⁸, 60(b) 0.0313.
+- **The parent's pre-wave correction of printed 51 was wrong and the
+  author overturned it.** The values file gave 1.04 × 10⁻⁸ atm from the
+  free energies of formation; ΔH° − TΔS° gives 1.00 × 10⁻⁸. The source's
+  two-figure 1.0 × 10⁻⁸ stands, no note; erratum number 3843 is unused.
+- **Stems that cannot be answered as printed keep the source's key with
+  the assumption stated**: Example 6's Check Your Learning ("Take the
+  standard free energy change to be the example's 33.0 kJ/mol"), printed
+  56 ("Use the equilibrium constant in terms of concentrations"), printed
+  49 ("Take the temperature as 298.15 K"), printed 23 ("The water forms as
+  a gas").
+- **Body claims kept with a Source note**: "standard conditions (… 298.15
+  K)"; the zinc "industrial process" (the note gives Section 18.2's
+  roast-then-reduce); case 2's "less than ΔH"; printed 45's K_P of 0.142
+  beside the 0.32 Appendix G gives for the same reaction. **Corrected**: a
+  standard entropy written ΔS° (two examples), ΔG° for ΔG°_f, S_univ for
+  ΔS_univ, a display beginning with a bare "=", K_p and Q_C, a unit printed
+  twice.
+- **Model answers changed**: printed 64 "many soluble ionic compounds"
+  (the source: "any"; Appendix G gives −110.6 J/K for ZnCl₂); printed
+  35(b)'s first sentence (this book's Appendix G prints no ΔG°_f for
+  H₃PO₄(l)), and its "Appendix G" left unlinked because the appendix's own
+  note prints part (a)'s key.
+- From the consistency reading: every choice that follows a field or whose
+  stem prints one option closes with its question; number fields stop at
+  their first question; the entropy unit is J/(mol K); an added datum and
+  the appendix parenthesis are one parenthesis.
+
+### The blind solve
+
+93 items: **82 agreed, none disagreed, 11 flagged**, each adjudicated. Six
+flags were a second value at 273 or 298 K against 273.15 or 298.15, or a
+tie rounded half up; the parent put each alternative through
+`solve:compare` and each grades correct inside `last-digit:1`. A typed 150
+for 1.5 × 10² grades correct. Printed 51's 1.1 × 10⁻⁸ agrees inside the
+allowance, as the two routes predict. The solver counted two figures for
+43(d) and four for 49 where the page has three; both stand on the source's
+own count (items 3 and 4 below). The S²⁻ free-energy exercise's "1 × 10²" for 90 is not
+keyed: the logarithm rule leaves the sum its units place.
+
+### Errata
+
+3832–3873 (3843 unused), 41 entries: the sixteen keys; 35(b), 56, Example
+6's and Example 7's Check Your Learnings, 66(c) unbalanced, 64's "any";
+the table's HCl and H₂S cells against Appendix G, S_univ, the bare "=",
+standard conditions, printed 23's water, the table's `summary` values;
+zinc, ΔS°/S°, case 2, 0.142 against 0.32, units, carried values, printed
+55's unit, 41's stems, symbol case, the glossary's "Gibbs free energy
+change (G)", an alt, the scenarios figure, two typos; and two for Appendix
+G itself (N₂O₄(g)'s ΔH°_f, 11.1 against NIST–JANAF's 9.08 kJ/mol; CCl₄(g)'s
+ΔG°_f against its own ΔH°_f and S°). 28 decisions entries.
+
+### Lints from the readings, measured on all 118 Chemistry pages
+
+On, with zero hits (`tools/lint/chemistry-ch16.mjs`, and the widened
+`writtenAskOverNumberField`): a number field carries no written ask in any
+case, "describe" included; a plain "Section N.M" in a stem or a plural in
+the body whose page exists; the equilibrium symbols' case; the entropy
+unit outside display math, every page but the appendices (one hit fixed:
+5.1's NIST Source note). Measured only: a fill-in key printed on a page its
+stem links to (195 links, one false hit — 9.5's key 270 against a
+temperature in a 9.2 alt). **The page-wide lint asked for in 16.1–16.2**
+(an added item's key against every self-check answer) was measured: 12
+hits in Chemistry, one real (2.1, line 194), and it does not catch the
+16.1 case it was asked for, which was a paraphrase (item 6 below).
+
+### Lessons, and where each went
+
+- **Lints and gates**: the four above and the gate findings.
+- **Rules** (`docs/subjects/chemistry.md`): one rule for a choice's closing
+  question, replacing two that disagreed; the spontaneous / nonspontaneous
+  pair under "A key whose word is not in the stem's own set"; the four
+  verbs a number field never carries; the merged parenthesis; the entropy
+  unit and the equilibrium symbols under Notation; a notation slip in a
+  display; a universal in a model answer; every route of an Appendix G
+  key, and the temperature stated where the key moves with it; an
+  appendix's own note counts as "a page that prints the item's key".
+- **Briefs**: `claim-pass.md` — an industrial process named in passing is
+  read against the descriptive chapter, a universal is tested on two rows,
+  one reaction with two constants; `checker.md` — a corrected key is
+  searched for in the self-check under it, and a gate run that overlaps an
+  edit to the gate is run again; `run.md` — the values file prints every
+  route and both temperatures, a key that does not follow from a table is
+  recomputed from the table's `summary`, the solver's alternatives are
+  graded through `solve:compare`; `consistency.md` — three axes.
+- **Not placed**: "a closing sentence names the quantity in words" — it
+  conflicts with "Enter the value of $K$" on about 60 items (item 5).
+- **History only**: the prep agents' unread playbook parts; cloze hints
+  point at the sentence that holds the answer, the book's pattern.
+- The earlier pages' words for the new sections: 16.1 and 5.3 now link
+  Section 16.4, their footers corrected. Appendix G's three malformed
+  state symbols (H₃PO₄(*l*), the two SiC rows) were repaired.
+- The `\dfrac` watch list: none this run.
+
+Words: `docs/subjects/chemistry.md` 34,789 → 35,123; `run.md` 7,176 →
+7,247; `checker.md` 3,775 → 3,820; `claim-pass.md` 837 → 890;
+`consistency.md` 573 → 607. The before-and-after text of each is below.
+
+### Close-out
+
+`npm test` green (12,891 tests); `verify:replay`, `source:verify`, the
+build, `check:build` (8,063 files) green; the browser suite 207 passed;
+`verify:typed` on chapter 16, 119 items and their variants, 0 not graded
+correct. Baselines: `--min-replayed` 10,228 → 10,286; `--min-exercises`
+19,993 → 20,098; `--min-confirmed` 8,860 → 8,949; `--min-covered` 5,711 →
+5,785. Both pages measured 390 px at phone width before the rulings round
+and were not measured again after it; the browser suite's row-width test
+passed on the final build. `check:external-links` ran: no dead address on a chapter 16 page. The four-scenarios figure's two WebP files are still in
+`static/media/chemistry/` though no page shows them.
+
+### For Derek
+
+1. **Example 6's Check Your Learning keeps the source's key (45.1 kJ/mol,
+   "no") with the assumption stated**, though Appendix G gives −123.6
+   kJ/mol and "yes" at 875 °C. **Recommendation:** keep it — the example
+   teaches RT ln Q, and the Source note says what is carried. The other
+   side keys −123.6 and "yes" and drops the parenthesis.
+2. **Printed 56 states K_c**, which the source's keys (22.1, 98.9 kJ/mol)
+   follow. **Recommendation:** keep; the other side keys the K_P values,
+   −2.33 and 63.4 kJ/mol, as corrections.
+3. **Printed 43(d) is keyed 0.229 at three figures; the blind solver
+   counts two (ΔG° = 3.2 kJ).** The source prints three for every part.
+   **Recommendation:** keep three with the source; the other side is 0.23
+   at two, and the same count would then be read through 43(a)–(e).
+4. **Printed 49 is 6.30 × 10¹⁸ at three figures with `last-digit:2`**
+   (two values of R); the solver counts four. Printed 43(b) carries four
+   figures and 16.3's 21(c) five, by the data's places. **Recommendation:**
+   keep all three as they are.
+5. **"A closing sentence names the quantity in words" was applied on 16.4
+   but not written as a rule**, because about 60 items close "Enter the
+   value of $K$". **Recommendation:** write it with a carve-out for a
+   unitless constant, at the 16–17 consolidation.
+6. **The page-wide lint of the last run's item 5** is not worth turning
+   on. **Recommendation:** leave the rule in the briefs, and fix 2.1 line
+   194 at the 16–17 consolidation.
+7. **16.3's printed 21(f) is `last-digit:2`** because the section's table
+   and Appendix G differ by 0.1 in two cells (−171.7 or −171.9), with a
+   Source note under the table. **Recommendation:** keep.
+8. **16.3's freezing Check Your Learning is four graded items** (a value
+   and a choice per temperature) and a self-check. **Recommendation:**
+   keep.
+9. **The four-scenarios WebP files are unused.** **Recommendation:**
+   delete them and their `data/media/chemistry.json` entry at the 16–17
+   consolidation, after checking how chapters 13–15 left their ICE-table
+   images.
+
+Carried: chapter 17's "0 kJ/mol" form (rule it in that run's facts), and
+the stem-or-caption typo rule (the 16–17 consolidation).
+
+### Next
+
+Chapter 17 (Electrochemistry), from `docs/briefs/chemistry/run.md`; it
+closes the 16–17 block, so Knowledge Check 6 (chapters 16–17) and the
+block's consolidation follow it.
+
+### Rule text, before and after
+
+**1. docs/subjects/chemistry.md — "Stems" + shape row `choice-with-reason`**
+
+Stems BEFORE:
+- **A `multiplechoice` that follows a typed field under one shared stem
+  closes with the question it keys**: 8.3's printed 29 asks "indicate the
+  hybridization requested and whether or not the electrons will be
+  delocalized"; its hybridization field closes "Enter the hybridization.
+  …", and the choice after it closes "Are the electrons delocalized or
+  localized?"
+
+Stems AFTER:
+- **A `multiplechoice` closes with the question it keys, after any
+  parenthesis, when it follows a typed field under one shared stem or when
+  its stem does not print both of its options**: "Is the reaction
+  spontaneous?" prints one, and closes "Is the reaction spontaneous or
+  nonspontaneous?" (16.4).
+
+Row BEFORE:
+reveal does not hand over the key. The choice adds a closing question
+only where the stem does not print the options: "Predict the sign of the
+entropy change …" closes "Is the entropy change positive or negative?";
+"…C₂H₅OH(*l*) or C₃H₇OH(*l*)" adds nothing.
+
+Row AFTER:
+reveal does not hand over the key. The choice's closing question is the
+one "Stems" gives (**A `multiplechoice` closes with the question it
+keys**): "Predict the sign of the entropy change …" closes "Is the entropy
+change positive or negative?"; "…C₂H₅OH(*l*) or C₃H₇OH(*l*)" adds nothing.
+
+(8.3's instance replaced by 16.4's: at most one instance.)
+
+**2. docs/subjects/chemistry.md — "Stems", "A key whose word is not in the stem's own set"**
+
+BEFORE:
+  glossary's "(also, …)" pairs; any other pair is a prose key). **An
+  option the stem prints
+
+AFTER:
+  glossary's "(also, …)" pairs; any other pair is a prose key). **A
+  yes-or-no stem about one word of a pair the section defines takes the
+  pair as its options and keys the source's "no" or "not …" as the pair's
+  other word** — "Is the reaction spontaneous?" keys "nonspontaneous" —
+  while a yes-or-no question about a stated condition, answered "no", may
+  stay `yes`/`no` (16.4's Example 6). **An
+  option the stem prints
+
+**3. docs/subjects/chemistry.md — "Hints", "A choice and the self-check under it are one question"**
+
+BEFORE:
+  sentence follows; a number field stops at its part's first question
+  (gate) and never says "Explain", "Discuss", "Justify" (lint).
+
+AFTER:
+  sentence follows; a number field stops at its part's first question
+  (gate) and never says "Explain", "Discuss", "Justify", or "Describe", in
+  any case (lint), while the choice or self-check after it keeps the stem
+  whole.
+
+**4. docs/subjects/chemistry.md — "Stems", "A datum the source assumes"**
+
+BEFORE:
+  (1.6's short ton of 2,000 lb) is added to the stem in parentheses and
+  named in the footer; a hint is not where a needed number lives.
+
+AFTER:
+  (1.6's short ton of 2,000 lb) is added to the stem in parentheses and
+  named in the footer; a hint is not where a needed number lives. **An
+  added datum and the appendix parenthesis (page-skeleton rule 9) are one
+  parenthesis, the datum first**: "(The water forms as a gas. Standard
+  entropies are in Appendix G.)".
+
+(No pointer added at page-skeleton rule 9: the Stems sentence names that rule.)
+
+**5. docs/subjects/chemistry.md — "Notation", quotient-unit paragraph (gas constant sentence)**
+
+BEFORE:
+form is a footer clause. The gas constant in prose, hints, stems, and Key
+terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K)
+(lint); display
+math keeps the source's mol⁻¹ K⁻¹.
+
+AFTER:
+form is a footer clause. The gas constant in prose, hints, stems, and Key
+terms is `$R$` = 0.08206 L atm/(mol K), 8.314 kPa L/(mol K), and 8.314 J/(mol K),
+and an entropy or molar heat capacity is in J/(mol K) in the prose, stems,
+hints, and table headings of section pages and Knowledge Checks (lint);
+the appendices keep the source's exponent form, and display math keeps the
+source's mol⁻¹ K⁻¹.
+
+**6. docs/subjects/chemistry.md — "Notation", bullet "Symbols for quantities are ordinary math"**
+
+BEFORE:
+  ($m$)", and in a table heading or a caption (lint). **An unnamed species
+
+AFTER:
+  ($m$)", and in a table heading or a caption (lint). **The book's
+  equilibrium symbols are $K_c$, $K_P$, $Q_c$, $Q_P$ (Section 13.2),
+  whatever case a module prints** (lint), with a footer clause where the
+  page changes the source's. **An unnamed species
+
+**7. NOT PLACED — conflict**
+
+"Stems", bullet "**"Enter the … in …" is added only where the source stem
+leaves the unit open**; a unitless constant closes "Enter the value of
+$K_\text{sp}$."" — a closing that names the quantity by its symbol. The
+pages follow it ~60 times where the stem names the constant in words
+("What is the solubility product for Mg(OH)₂? … Enter the value of
+$K_\text{sp}$."; "Calculate the equilibrium constant … Enter the value of
+$K$."). The proposed rule (name the quantity in the stem's words, not by
+symbol) contradicts that. Recommendation: place it with the carve-out "a
+unitless constant keeps 'Enter the value of $K$'", i.e. the rule governs
+closings that carry a unit ("Enter the standard free energy change in
+kilojoules."), which is what 16.4 already does.
+
+**8. docs/subjects/chemistry.md — "Source defects and Source notes" (a); "Selfchecks" (c)**
+
+(a) No existing rule on correcting a display's notation (grep "notation"
+in the section: none). New bullet after "On a page that teaches a rule…".
+
+BEFORE:
+  with a Source note, as a wrong key is.
+- **A body fact corrected against an outside source** is printed corrected,
+
+AFTER:
+  with a Source note, as a wrong key is.
+- **A tabulated standard entropy written $\Delta S^\circ$, or a sum of
+  tabulated $\Delta G^\circ_\text{f}$ written $\Delta G^\circ$, is a
+  notation slip corrected in the display**, with one Source note and a
+  footer clause.
+- **A body fact corrected against an outside source** is printed corrected,
+
+(b) nothing added (already there).
+
+(c) Selfchecks, bullet "A model answer that does not answer what the question asks…"
+
+BEFORE:
+  `DISCLOSED_DEVIATIONS` `solution` entry follow. A defective rubric over
+
+AFTER:
+  `DISCLOSED_DEVIATIONS` `solution` entry follow. **A universal in a model
+  answer ("any", "all", "always") that this book's own table refutes is
+  narrowed to the word the table supports**, with a Source note naming the
+  rows. A defective rubric over
+
+**9. docs/subjects/chemistry.md — "Numeric keys"**
+
+(a) merged into "Where two routes of this book end one unit apart…"
+
+BEFORE:
+  Where the approximation fails the 5% test the key is the exact root, no
+  sentence is added, and the hint names the test, never its verdict.
+
+AFTER:
+  Where the approximation fails the 5% test the key is the exact root, no
+  sentence is added, and the hint names the test, never its verdict.
+  **A key from Appendix G is computed by every route its data offer (the
+  free energies of formation, and $\Delta H^\circ - T\Delta S^\circ$)
+  before it is ruled, and where the routes disagree in the key's last
+  figure the source's key stands if either route gives it** (16.4's
+  printed 51: 1.04 and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
+
+(b) merged into "A kelvin temperature has the figures its last place gives"
+
+BEFORE:
+  units place — two figures from −196 °C (77 K).
+
+AFTER:
+  units place — two figures from −196 °C (77 K). **A stem whose key moves
+  in its last figure between 298 K and 298.15 K states the temperature** in
+  the added parenthesis ("Stems": **A datum the source assumes**).
+
+**10. docs/subjects/chemistry.md — "Source defects", "A stem's link never leads to a page that prints the item's key"**
+
+BEFORE:
+  unlinked, because the landing's caption answers part (b); the footer says
+  the reference is left unlinked and why, without the caption's words.
+
+AFTER:
+  unlinked, because the landing's caption answers part (b); the footer says
+  the reference is left unlinked and why, without the caption's words. An
+  appendix's own Source note or footer that prints the key counts, and the
+  appendix reference is then left unlinked with a footer clause (16.4's
+  printed 35(b)).
+
+**11. docs/briefs/chemistry/claim-pass.md — the claim-kind lists**
+
+BEFORE:
+a figure that shows Al³⁺ in group 13). A body definition is also read
+against the glossary's definition of the same bold term.
+
+AFTER:
+a figure that shows Al³⁺ in group 13). A body definition is also read
+against the glossary's definition of the same bold term.
+
+**Three more:** an industrial or technological process named in passing
+(read it against the book's descriptive chapter for it); a universal
+("any", "all", "always") about a class of reactions (test it on two rows
+of the book's own table); and the same reaction at the same temperature
+given two constants on one page.
+
+**12. docs/briefs/chemistry/checker.md**
+
+(a) §5, the Source-note-on-a-corrected-key bullet
+
+BEFORE:
+  THAT the source's answer differs, never what the corrected fact is.
+
+AFTER:
+  THAT the source's answer differs, never what the corrected fact is.
+  **A corrected key is searched for in the self-check under it and in every
+  model answer of the page that repeats the source's value.**
+
+(b) §3, the re-run-once sentence
+
+BEFORE:
+  inside tool code while another session is editing the tools is re-run
+  once before it is reported.
+
+AFTER:
+  inside tool code while another session is editing the tools is re-run
+  once before it is reported, and **a gate run that overlaps an edit to the
+  gate's own file is run again before its result is read**.
+
+**13. docs/briefs/chemistry/run.md**
+
+(a) §1, "A values agent runs before the run facts are written"
+
+BEFORE:
+     row of the figure screen. Its proposals are not
+     rulings: the run facts say which stand.
+
+AFTER:
+     row of the figure screen, every route for each Appendix G key, and
+     each equilibrium constant at both 298 and 298.15 K. Its proposals are
+     not rulings: the run facts say which stand.
+
+(b) §1, "A key that depends on a table of values…"
+
+BEFORE:
+     ties included; the run facts list each key the table decides against
+     the source and each it ties.
+
+AFTER:
+     ties included; the run facts list each key the table decides against
+     the source and each it ties. **A source key that does not follow from
+     the module's table is recomputed from the table's `summary` attribute
+     before it is called an arithmetic slip** (16.3: −120.6 from the
+     summary's older values).
+
+(c) §3 "The blind solve"
+
+BEFORE:
+`note`, whatever the tally says. A stem clarified after the solve is re-solved
+
+AFTER:
+`note`, whatever the tally says. **The parent grades each answer the
+solver calls also defensible by putting it through `solve:compare` in a
+copy of the answers file.** A stem clarified after the solve is re-solved
+
+(d) no list of the consistency reader's findings conflicts with (a)–(c):
+nothing added.
+
+**14. docs/briefs/chemistry/consistency.md — "Axes"**
+
+BEFORE:
+- Stem wording for what to type; `last-digit` choices for like cases; a
+
+AFTER:
+- A choice's closing question and option set across the chapter's items of
+  one shape; a unit or symbol written two ways across pages; a stem link
+  whose target page prints the item's key.
+- Stem wording for what to type; `last-digit` choices for like cases; a
+
+**Word counts (npm run corpus:words; "since" = last consolidation; before = this step's start)**
+
+| document | since | before this step | after |
+|---|---|---|---|
+| docs/subjects/chemistry.md | 34,423 | 34,789 | 35,123 |
+| docs/briefs/chemistry/run.md | 7,152 | 7,176 | 7,247 |
+| docs/briefs/chemistry/checker.md | 3,691 | 3,775 | 3,820 |
+| docs/briefs/chemistry/claim-pass.md | 837 | 837 | 890 |
+| docs/briefs/chemistry/consistency.md | 573 | 573 | 607 |
+
+Readers block (after):
+Readers: what one agent reads before it writes
+  Chemistry section author   24,486  +410 since 24,076 (+1.7%)
+  Chemistry section checker  24,578  +505 since 24,073 (+2.1%)
+  Chemistry parent           15,259  +95 since 15,164 (+0.6%)
+
+corpus:words exit 0.
+
+**Tests**
+
+tools/docs/ does not exist. Tests that read docs/subjects/chemistry.md:
+`node --test tools/source/chemistry-shapes.test.mjs tools/build/documentation.test.mjs tools/build/reader-measure.test.mjs`
+— 86 pass, 0 fail.

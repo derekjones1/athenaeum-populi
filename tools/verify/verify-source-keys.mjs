@@ -2464,6 +2464,133 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3823,
     reason: 'the exercise prints 2Fe(s) + 3/2O₂(g) ⟶ Fe₂O₂(s), which does not balance in oxygen, and its answer says "a net loss of three moles of gas"; with iron(III) oxide, Fe₂O₃, the equation balances and loses the 3/2 mol of O₂ it consumes, so the page prints the equation with Fe₂O₃ and the model answer reads "a net loss of one and a half moles of gas" (the sign, negative, is the source\'s)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md',
+    exercise: 'fs-idp33735696(a)',
+    kind: 'key',
+    key: '107.2',
+    erratum: 3832,
+    reason: 'printed 21(a): the source prints 107 J/K, three figures where Appendix G\'s entropies (SnCl₄(l) 258.6, SnCl₄(g) 365.8) give 107.2 to the tenths place; the fill-in keys 107.2 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md',
+    exercise: 'fs-idp33735696(c)',
+    kind: 'key',
+    key: '133.23',
+    erratum: 3832,
+    reason: 'printed 21(c): the source prints 133.2 J/K, four figures where Appendix G\'s entropies (Cu(s) 33.15, Cu(g) 166.38) give 133.23 to the hundredths place; the fill-in keys 133.23 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md',
+    exercise: 'fs-idp127896592(a)',
+    kind: 'key',
+    key: '2.9',
+    erratum: 3833,
+    reason: 'printed 29(a): the source prints 2.86 J/K, to the hundredths place where Appendix G\'s entropies O₂(g) 205.2 and CO₂(g) 213.8 end at the tenths (213.8 − (5.740 + 205.2) = 2.86, 2.9 at the tenths); the fill-in keys 2.9 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md',
+    exercise: 'fs-idp173892208#check',
+    kind: 'key',
+    key: '-120.8',
+    erratum: 3834,
+    reason: 'Example 16.5\'s Check Your Learning: the source prints −120.6 J K⁻¹ mol⁻¹ for H₂(g) + C₂H₄(g) ⟶ C₂H₆(g); Table 16.2 and Appendix G (H₂ 130.7, C₂H₄ 219.3, C₂H₆ 229.2) give 229.2 − 350.0 = −120.8 J/K, which the fill-in keys; the source\'s value does not follow from the table\'s data',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm117444432#check',
+    kind: 'key',
+    key: '100.4',
+    erratum: 3835,
+    reason: 'Example 1\'s Check Your Learning: the source prints ΔG° = 102.0 kJ/mol for C₂H₆(g) ⟶ H₂(g) + C₂H₄(g); Appendix G gives 100.4 by both routes (ΔH° − TΔS° at 298 K, 136.4 − 36.0; and ΔG°f, 68.4 − (−32.0)), which the fill-in keys; no route through this book\'s data reaches 102.0',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm232248480#check',
+    kind: 'key',
+    key: '314',
+    erratum: 3836,
+    reason: 'Example 5\'s Check Your Learning: the source prints 313 K for the boiling point of CS₂; Appendix G gives ΔH°/ΔS° = 313.87 K, 314 K at the three figures of 27.2 kJ/mol — the print is the quotient truncated; the fill-in keys 314',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm195989408(c)',
+    kind: 'key',
+    key: '-291.8',
+    erratum: 3837,
+    reason: 'printed 33(c): Appendix G gives −53.6 − 238.25 = −291.85 kJ exactly, a tie at the tenths; Section 1.5\'s round-half-to-even gives −291.8, which the fill-in keys; the source rounds half up to −291.9',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm195989408(f)',
+    kind: 'key',
+    key: '-154.2',
+    erratum: 3837,
+    reason: 'printed 33(f): Appendix G gives −58.2 − 29.25 − 66.8 = −154.25 kJ exactly, a tie at the tenths; Section 1.5\'s round-half-to-even gives −154.2, which the fill-in keys; the source prints −154.3',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm207879392(b)',
+    kind: 'key',
+    key: '566.2',
+    erratum: 3838,
+    reason: 'printed 37(b): the source prints 566 °C, three figures where the data give T = 839.4 K (four figures), 566.2 °C; the fill-in keys 566.2 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm128725552(e)',
+    kind: 'key',
+    key: '0.040',
+    erratum: 3839,
+    reason: 'printed 41(e): the source prints K = 0.04, one figure where the given 8.0 kJ gives two; the fill-in keys 0.040 (figures); the stem prints SnCl₄(l) ⟶ SnCl₄(g) where the source prints (l) on both sides (the footer says so)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm182192304(b)',
+    kind: 'key',
+    key: '2.421\\times10^{-3}',
+    erratum: 3840,
+    reason: 'printed 43(b): the source prints K = 2.51 × 10⁻³; Appendix G\'s data give 2.421 × 10⁻³ (four figures), which the fill-in keys',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm182192304(d)',
+    kind: 'key',
+    key: '0.229',
+    erratum: 3841,
+    reason: 'printed 43(d): the source prints K = 0.219; Appendix G\'s data give 0.229, which the fill-in keys (one cause with printed 47)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm217271728',
+    kind: 'key',
+    key: '286',
+    erratum: 3841,
+    reason: 'printed 47: the source prints 287 K; Appendix G\'s data give 286 K, which the fill-in keys (one cause with printed 43(d))',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm113450896',
+    kind: 'key',
+    key: '6.30\\times10^{18}',
+    erratum: 3842,
+    reason: 'printed 49: the source prints K = 5.35 × 10¹⁵; Appendix G\'s free energies of formation at 25 °C give 6.30 × 10¹⁸ (8.314 J/(mol K); Appendix D\'s R gives 6.28, hence last-digit:2), which the fill-in keys; the stem adds the temperature and the appendix parenthesis (the footer says so)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm208071680(b)',
+    kind: 'key',
+    key: '0.0313',
+    erratum: 3844,
+    reason: 'printed 60(b): the source prints K_p = 0.031, two figures where the data (8.58 kJ/mol, 298 K) give three; the fill-in keys 0.0313 (figures); 60(d)\'s model answer keeps the source\'s 0.031 atm',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm260990256(b)',
+    kind: 'solution',
+    erratum: 3845,
+    reason: 'printed 35(b): the source\'s model answer says the calculation agrees with the value in Appendix G, and this book\'s Appendix G prints no standard free energy of formation for liquid phosphoric acid; the model answer\'s first sentence is replaced by one saying so, the state-function sentence stays the source\'s, and the Source note after the block says which sentence is not the source\'s',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4151,7 +4278,14 @@ function heldNumber(answer, question, key) {
       // the value after the last "=", printed in the asked unit or bare (the
       // chain's own unit, which it prints before) — never a constant the
       // chain multiplies by, though that is printed in the unit too.
-      const last = /=([^=]*)$/.exec(String(answer).trim().replace(/\s*\.\s*$/, ''));
+      // The chain is the one sentence that prints a value in the asked unit,
+      // where the answer runs on past it: 16.4's printed 45, "… Δ G^{°} = − R
+      // T ln K = 4.84 kJ/mol . When reactants … Q = 1. … At equilibrium, Q =
+      // K , and Δ G = 0." closes its chain on 4.84, not on the later "= 0".
+      const sentences = String(answer).trim().split(/(?<=[.!?])\s+(?=[A-Z])|\s+\.\s+(?=[A-Z])/);
+      const holding = sentences.filter((sentence) => under.some((numeral) => sentence.includes(numeral.printed)));
+      const chain = holding.length === 1 ? holding[0] : String(answer);
+      const last = /=([^=]*)$/.exec(chain.trim().replace(/\s*\.\s*$/, ''));
       const result = last ? printedNumerals(last[1]) : [];
       if (result.length === 1) {
         const rest = last[1].slice(last[1].indexOf(result[0].printed) + result[0].printed.length);
@@ -4544,7 +4678,14 @@ export function swappedWords(model, solution, { all = false } = {}) {
   const signed = (text) => text.replace(/(^|[\s,;(])([+−–-]?)\s*(?:\(\s*(\d+)\s*\)\s*\/\s*\(\s*(\d+)\s*\)|(\d+(?:\.\d+)?))?\s*\*?(x)\*?(?![A-Za-z0-9.])/g,
     (match, lead, sign, top, bottom, whole, variable) => ((sign || top || whole)
       ? `${lead} ${/[−–-]/.test(sign) ? 'neg' : 'pos'}${top ? `${top}over${bottom}` : whole ?? ''}${variable} ` : match));
-  const words = (text) => foldedPlain(signed(texAsText(String(text ?? '')))).split(' ').filter(Boolean);
+  // A function's name the page sets as a TeX operator prints as its word:
+  // `$-RT \ln K$` reads "rt ln k", as the source's MathML "− R T ln K"
+  // (16.4's printed 45) — `texAsText` drops every control word, which
+  // would leave the source's "ln" a word the page changed. The product's
+  // "rt" for the source's two identifiers "r t" is then the same letters
+  // spaced otherwise (`joined` below); "rs" or `\log` is still a change.
+  const operators = (text) => String(text ?? '').replace(/\\(ln|log|exp|sin|cos|tan)(?![A-Za-z])/g, ' \\text{$1} ');
+  const words = (text) => foldedPlain(signed(texAsText(operators(text)))).split(' ').filter(Boolean);
   const a = words(solution);
   const b = words(model);
   if (!a.length || !b.length || a.length * b.length > 4e6) return [];
@@ -5311,12 +5452,67 @@ export const ASKS_YES_NO = /\bwhether\b|(?:^|[.?!]\s+)(?:Does|Do|Will|Is|Are|Can
  * clauses disagree ("If this value is larger than K _sp , precipitation will
  * occur. … so no precipitation will occur.", 15.3).
  */
-export function judgedVerdict(question, answer) {
-  const verb = JUDGED_VERBS.find((candidate) => new RegExp(`\\b${candidate}`, 'i').test(String(question ?? '')));
+export function judgedVerdict(question, answer, verbs = JUDGED_VERBS) {
+  const verb = verbs.find((candidate) => new RegExp(`\\b${candidate}`, 'i').test(String(question ?? '')));
   if (!verb || /^\s*(?:yes|no)\s*[.,;:!]/i.test(String(answer ?? ''))) return null;
-  const clauses = String(answer ?? '').split(/[;.](?:\s|$)|,\s+(?=[“"]?[A-Za-z])/).filter((clause) => new RegExp(`\\b${verb}`, 'i').test(clause));
-  const verdicts = [...new Set(clauses.map((clause) => (new RegExp(`\\b(?:not|no|cannot|never)\\b[^,;]*?\\b${verb}`, 'i').test(clause) ? 'no' : 'yes')))];
+  // "nonX" is "not X" (16.3: "At +10.00 °C nonspontaneous").
+  const clauses = String(answer ?? '').split(/[;.](?:\s|$)|,\s+(?=[“"]?[A-Za-z])/).filter((clause) => new RegExp(`\\b(?:non-?)?${verb}`, 'i').test(clause));
+  const verdicts = [...new Set(clauses.map((clause) => (new RegExp(`\\b(?:not|no|cannot|never)\\b[^,;]*?\\b${verb}|\\bnon-?${verb}`, 'i').test(clause) ? 'no' : 'yes')))];
   return verdicts.length === 1 ? { verb, verdict: verdicts[0], clause: clauses[0] } : null;
+}
+
+/**
+ * Judgments a yes-or-no multiple choice is read in by the keys gate alone
+ * (`judgedVerdict` with these): "Is the melting spontaneous at 500 °C?" →
+ * "melting is not spontaneous at either of them" (16.3's printed 27) is a
+ * no. Not in `JUDGED_VERBS`, which the coverage gate reads to REQUIRE a
+ * yes/no item: the chapter's ruled form for spontaneity is the pair
+ * spontaneous / nonspontaneous.
+ */
+export const JUDGED_STATES = Object.freeze(['spontaneous']);
+
+/**
+ * The clause of an answer said at the one temperature a closing names —
+ * "At −10.00 °C spontaneous, +0.7 J/K; at +10.00 °C nonspontaneous, −0.9
+ * J/K." under "Enter ΔS_univ for the freezing at −10.00 °C in J/K." is
+ * "spontaneous, +0.7 J/K" (16.3's Example 16.4 Check Your
+ * Learning, one fill-in and one choice per temperature), read without its
+ * "At −10.00 °C" — a temperature is no value the item keys. Each clause runs
+ * from its "at <T> °C" (or K) to the next; the sign is read, so −10.00 °C
+ * and +10.00 °C are two temperatures. Null unless the answer says two or
+ * more temperatures so and the closing names exactly one of them.
+ */
+/**
+ * The sentence of an answer said of the one state function a closing names —
+ * "Δ G is negative as the process is spontaneous. Δ H is positive as … Δ S
+ * must be positive as …" under "Is $\\Delta H$ positive or negative?" is
+ * the sentence that opens "Δ H" (16.4's printed 64, one choice per quantity).
+ * Null unless two or more sentences each open with a different ΔG, ΔH, or
+ * ΔS and the closing names exactly one of them.
+ */
+const QUANTITY_OPENING = /^\s*Δ\s*([GHS])\b/;
+const QUANTITY_NAMED = /(?:Δ|\\Delta)\s*\{?\s*([GHS])\b/g;
+export function quantityClause(answer, closing) {
+  const sentences = String(answer ?? '').split(/(?<=[.!?])\s+/);
+  const opened = sentences.map((sentence) => QUANTITY_OPENING.exec(sentence)?.[1] ?? null);
+  const symbols = opened.filter(Boolean);
+  if (symbols.length < 2 || new Set(symbols).size !== symbols.length) return null;
+  const named = [...new Set([...String(closing ?? '').matchAll(QUANTITY_NAMED)].map((match) => match[1]))];
+  if (named.length !== 1 || !symbols.includes(named[0])) return null;
+  return sentences[opened.indexOf(named[0])].trim();
+}
+
+const AT_TEMPERATURE = /\bat\s+([+−–-]?)\s*(\d+(?:\.\d+)?)\s*(°\s*C|K)\b/gi;
+const temperatureOf = (match) => `${/[−–-]/.test(match[1]) ? '-' : ''}${Number(match[2])} ${match[3].replace(/\s/g, '')}`;
+export function temperatureClause(answer, closing) {
+  const text = String(answer ?? '');
+  const marks = [...text.matchAll(AT_TEMPERATURE)];
+  const temperatures = marks.map(temperatureOf);
+  if (new Set(temperatures).size < 2) return null;
+  const named = [...new Set([...String(closing ?? '').matchAll(AT_TEMPERATURE)].map(temperatureOf))];
+  if (named.length !== 1 || temperatures.filter((temperature) => temperature === named[0]).length !== 1) return null;
+  const at = temperatures.indexOf(named[0]);
+  return text.slice(marks[at].index + marks[at][0].length, marks[at + 1]?.index ?? text.length).replace(/^[\s,]+|[\s;,.]+$/g, '');
 }
 
 /** A mass a data-difference reading needs to enter the item (`judgeKeyedUnit`'s `massEnters`). */
@@ -5324,6 +5520,18 @@ const MASS_ENTERS = /\d\s*(?:mg|kg|g)\b(?!\s*\/\s*(?:L|mL)\b)|\d\s*g\s*\/\s*100\
 
 /** A reagent after the ions it separates ("… and … : Add SO 4^{2−} .", 15.1's printed 45): the added species. */
 export const REAGENT_ADDED = /:\s*Add\s+(.+?)(?:\s+until\b.*)?\s*\.?\s*$/;
+
+/**
+ * A stem without the parenthesis a page adds to send the learner to an
+ * appendix (page-skeleton rule 9): "(Standard entropies are in [Appendix
+ * G](…).)", "(Planck's constant … are in [Appendix D](…), the electron volt
+ * is in [Appendix C](…).)" — one parenthesis, of plain words and links, that
+ * says a thing "is in" or "are in" a linked appendix. A source's own words
+ * around its own link ("Using the data in [Appendix G](…)") are kept.
+ */
+const APPENDIX_PARENTHESIS = /\s*\((?:[^()[\]]|\[[^\]]*\]\([^)]*\))*\)/g;
+export const withoutAppendixParenthesis = (question) => String(question ?? '')
+  .replace(APPENDIX_PARENTHESIS, (match) => (/\b(?:is|are) in \[Appendix [A-Z]\]\(/.test(match) ? '' : match));
 
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
@@ -5338,7 +5546,12 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     question: greek(unlinked(linkedItem.question)),
     ...(linkedItem.type === 'multiplechoice' ? { answer: greek(linkedItem.answer), options: (linkedItem.options || []).map(greek) } : {}),
   };
-  const unit = unitFor(item.question, units, item);
+  // …nor is the parenthesis the page adds around one (page-skeleton rule 9,
+  // the form `appendixLinkImperative` passes: "(Standard entropies are in
+  // [Appendix G](…).)"): the item is bound to its unit without it. Its
+  // "standard" tied 16.3's printed 21(d) and (e) to Example 16.6's Check
+  // Your Learning, "Calculate the standard entropy change …".
+  const unit = unitFor(greek(unlinked(withoutAppendixParenthesis(linkedItem.question))), units, item);
   if (!unit) return null;
   const exercise = { id: unit.id, group: unit.group };
   if (!unit.keyed) {
@@ -5740,6 +5953,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (stressed) said = /^\s*no effect\s*$/i.test(stressed) && item.options.some((option) => foldedPlain(option) === 'no shift') ? 'no shift' : stressed;
     const species = speciesClause(unit.answer, askedClosing(item.question));
     if (species) said = species;
+    // One temperature of several — "At −10.00 °C spontaneous, +0.7 J/K; at
+    // +10.00 °C nonspontaneous, −0.9 J/K." (16.3's Example 16.4 Check Your
+    // Learning, one choice per temperature): the clause of the temperature
+    // the closing names (`temperatureClause`).
+    const atTemperature = temperatureClause(unit.answer, askedClosing(item.question));
+    if (atTemperature) said = atTemperature;
+    // One state function of several, each its own sentence (16.4's printed
+    // 64): the sentence of the one the closing names (`quantityClause`).
+    const ofQuantity = quantityClause(unit.answer, askedClosing(item.question));
+    if (ofQuantity) said = ofQuantity;
     // One word per column of the answer's lead — "Effect on amount of solid
     // CaHPO _4 , [Ca^{2+} ], …: (e) increase, no effect, no effect" (15.3's
     // printed 105, keyed-units `effectColumns`): the word under the column the
@@ -5891,7 +6114,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // (A decimal point is no sentence's end: "Will Mg(OH)₂ precipitate when
     // … a [OH⁻] of 0.0010 M?", 15.1's Precipitation of Mg(OH)₂ on a check.)
     const askedSentence = (String(item.question).match(/(?:[^.?!]|\.(?=\d))*\?/g) || []).pop() ?? '';
-    const judged = yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no') ? judgedVerdict(askedSentence, unit.answer) : null;
+    // …and a judgment of state ("Is the melting spontaneous at 500 °C?",
+    // `JUDGED_STATES`), read in the clause the item asks (`said`: one
+    // temperature's, where the answer says several).
+    const judged = yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no')
+      ? judgedVerdict(askedSentence, unit.answer) ?? judgedVerdict(askedSentence, said, JUDGED_STATES) : null;
     if (judged) {
       return foldedPlain(item.answer) === judged.verdict ? { status: 'confirmed', exercise }
         : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(judged.clause.trim().slice(0, 120))}, a ${judged.verdict} to the question the item asks in its verb "${judged.verb}"; page keys ${JSON.stringify(item.answer)}` };
@@ -5982,7 +6209,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
           : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(said.slice(0, 140))}, whose clause on what the closing asks names ${wanted}; page keys ${JSON.stringify(item.answer)}` };
       }
     }
-    const said1 = ` ${foldedPlain(said)} `;
+    // An option "nonX" beside the option "X" — spontaneous / nonspontaneous
+    // (16.1, 16.3's printed 27) — is named by the answer's "not X" ("melting
+    // is not spontaneous at either of them"), which then names no "X".
+    let said1 = ` ${foldedPlain(said)} `;
+    for (const option of item.options) {
+      const negated = /^non-?\s?([a-z]{4,})$/.exec(foldedPlain(option).trim());
+      if (negated && item.options.some((other) => foldedPlain(other).trim() === negated[1])) {
+        said1 = said1.split(` not ${negated[1]} `).join(` ${foldedPlain(option).trim()} `);
+      }
+    }
     let named = optionsNamedIn(said1, item.options);
     // An element the answer prints as its formula and the options name in
     // words: "The limiting reactant is Cl2." to the stem's "sodium" or
@@ -6238,7 +6474,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // and iodine), with the labels that are no numbers taken out — a
     // subshell's shell number ("The five degenerate 3d orbitals", 6.3) and
     // an old group label ("15 (5A)", 6.5).
-    const said = numbersOnly(elementSegment(unit.answer, askedClosing(item.question)));
+    // …and the clause of the one temperature it names, where the answer
+    // speaks of several (`temperatureClause`, 16.3's Example 16.4 Check
+    // Your Learning).
+    const said = numbersOnly(elementSegment(temperatureClause(unit.answer, askedClosing(item.question)) ?? unit.answer, askedClosing(item.question)));
     // Several counts to one part, each after a letter label ("x. 2, y. 2,
     // z. 2", 6.3's three orbitals): the item whose closing sentence names
     // one label ("Enter the number for the orbital of type (x).") is held to
@@ -6340,7 +6579,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // (A stem with no number whose data are a constant fetched from an
     // appendix other than the periodic table — 27(b)'s K_sp from Appendix J
     // — is no formula mass.)
-    const fetchesConstant = /\/appendices\/[c-m]-/.test(String(item.question)) || /\bAppendix [C-M]\b/.test(String(unit.stem ?? ''));
+    // (`item.question` is unlinked: the link's path is read on the linked
+    // stem, its text "Appendix G" on either.) Nor is a change of a state
+    // function worked from tabulated standard values — 16.3's printed 21
+    // ("Calculate ΔS° for the following changes: SnCl₄(l) ⟶ SnCl₄(g)") and
+    // Example 16.5's Check Your Learning (the standard entropy change of
+    // H₂ + C₂H₄ ⟶ C₂H₆), whose digits are Appendix G's, not a formula mass.
+    const thermoChange = /\b(?:entropy|enthalpy|free energy)\b|(?:Δ|\\Delta)\s*\{?\s*[SHG]\b/i;
+    const fetchesConstant = /\/appendices\/[c-m]-/.test(String(linkedItem.question))
+      || /\bAppendix [C-M]\b/.test(`${item.question} ${unit.stem ?? ''}`)
+      || thermoChange.test(`${item.question} ${unit.stem ?? ''}`);
     const massEnters = MASS_ENTERS.test(`${item.question} ${unit.stem ?? ''}`) || (statesNoNumber(item.question) && !fetchesConstant);
     const dataDiffers = (numerals) => {
       const near = elements && allowance && !logarithmKey && massEnters ? dataDifference(key, numerals) : null;
@@ -6633,7 +6881,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
  */
 export function conditionalUnwrapped(records) {
   const groups = new Map();
-  for (const record of records) {
+  // In page order: `pageItems` lists the items type by type, so a part's
+  // fill-in comes after every multiple choice of the page.
+  for (const record of [...records].sort((a, b) => (a.line ?? 0) - (b.line ?? 0))) {
     if (!groups.has(record.group)) groups.set(record.group, new Map());
     const parts = groups.get(record.group);
     if (!parts.has(record.unit)) parts.set(record.unit, { choices: [], further: [] });
@@ -6641,7 +6891,16 @@ export function conditionalUnwrapped(records) {
     // item after it is further — a followup may hold a multiple choice of its
     // own ("Which reactant is oxidized?" under 4.2's redox parts).
     const part = parts.get(record.unit);
-    (record.type === 'multiplechoice' && !part.choices.length ? part.choices : part.further).push(record);
+    // A fill-in BEFORE the part's choice is the number the part itself asks
+    // for, the judgment then read from it (the `judgment-with-number` row:
+    // 16.4's printed 62(b) "Calculate ΔG … discuss the spontaneity", beside
+    // (a)'s choice alone): it stands whatever the choice's answer, so its
+    // presence gives nothing away. Only a fill-in, and only before the choice.
+    // It still counts as the part's own item when every part has one (13.2's
+    // printed 29: a Q fill-in before each part's choice, (c)'s self-check
+    // "Q undefined" after it), as it did before it was read so.
+    const asked = record.type === 'fillin' && !part.choices.length;
+    (record.type === 'multiplechoice' && !part.choices.length ? part.choices : part.further).push(asked ? { ...record, asked } : record);
   }
   const offenders = [];
   for (const [group, byPart] of groups) {
@@ -6653,7 +6912,7 @@ export function conditionalUnwrapped(records) {
     if (withFurther.length === 0 || withFurther.length === parts.length) continue;
     for (const part of withFurther) {
       for (const item of part.further) {
-        if (item.followup) continue;
+        if (item.followup || item.asked) continue;
         offenders.push({
           line: item.line,
           detail: `this ${item.type} stands under only ${withFurther.length} of the ${parts.length} parts of source ${group} that the page asks the same multiple choice of, so its presence gives that multiple choice away`

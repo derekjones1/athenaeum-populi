@@ -171,8 +171,9 @@ that triggers it.
      a constants file and one per section; an author reads its own): every key, example number, and constant by the one method,
      each stem datum beside the appendix that prints it, every cell of a
      computed table worked unrounded, a proposed ruling for every flagged
-     row of the figure screen. Its proposals are not
-     rulings: the run facts say which stand.
+     row of the figure screen, every route for each Appendix G key, and
+     each equilibrium constant at both 298 and 298.15 K. Its proposals are
+     not rulings: the run facts say which stand.
    - **The table's values are computed before the wave, by the one method,
      and the parent's own table is recomputed so before it is sent**: every mass-dependent key AND
      every body number downstream of an atomic mass, each molar mass by
@@ -210,7 +211,10 @@ that triggers it.
    - **A key that depends on a table of values is re-derived from the
      page's own table before the wave** — comparisons, orderings, polarity —
      ties included; the run facts list each key the table decides against
-     the source and each it ties.
+     the source and each it ties. **A source key that does not follow from
+     the module's table is recomputed from the table's `summary` attribute
+     before it is called an arithmetic slip** (16.3: −120.6 from the
+     summary's older values).
    - **A module whose keys split between two readings of one datum is a
      decision for Derek before the wave**, asked while the gate agent is
      still building forms (water's 0.0 and 100.0 °C: three keys at tenths,
@@ -556,7 +560,9 @@ figure-count disagreement as agreement (an answer one figure short
 most useful disagreements are about FORM: a `sig-figs:<n>` its own count of
 the data does not reach, a stem that does not say what place to enter, a
 unit item that does not say "no prefix added". So read every answer's
-`note`, whatever the tally says. A stem clarified after the solve is re-solved
+`note`, whatever the tally says. **The parent grades each answer the
+solver calls also defensible by putting it through `solve:compare` in a
+copy of the answers file.** A stem clarified after the solve is re-solved
 (one-item packets) or carried (below). `docs/briefs/anatomy-physiology/run.md`
 §3 has the mechanics of remaps and one-item answers files.
 

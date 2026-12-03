@@ -11794,6 +11794,371 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3827,
       "rationale": "The Carnot figure’s caption spells “Nicholas” where the module’s text spells “Nicolas”. The page’s caption prints “Nicolas”, with a Source note after the figure and a footer clause. Found in the §16.2 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idp181091744",
+        "fs-idp90404752",
+        "fs-idp33735696"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3832,
+      "rationale": "Printed exercise 21(a) and 21(c) print 107 and 133.2 J/K, where the data of Appendix G give 365.8 − 258.6 = 107.2 and 166.38 − 33.15 = 133.23; each print is rounded to fewer figures than its data give. The page keys 107.2 and 133.23, each with a Source note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and a footer clause. Found in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idp209528688",
+        "fs-idp209528944",
+        "fs-idp127896592"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3833,
+      "rationale": "Printed exercise 29(a) prints 2.86 J/K, a hundredths digit that 213.8 and 205.2, both good to the tenths, cannot support; the figures the data give are 2.9. The page keys 2.9 with a Source note and a footer clause. Found in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idp173892208",
+        "fs-idp34672944",
+        "fs-idm48282704",
+        "fs-idm78597984"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3834,
+      "rationale": "The Check Your Learning of the second standard-entropy example prints −120.6 J K⁻¹ mol⁻¹, which follows the older values that survive only in the table’s summary attribute; the table’s cells give 229.2 − (130.7 + 219.3) = −120.8 J/K, and the unit of a reaction’s entropy change is J/K. The page keys −120.8 and asks for J/K, with a Source note (“the answer graded here is not the one the source prints for the standard entropy change; the source’s value does not follow from the table’s data.”) and a footer clause. Found in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm117444432",
+        "fs-idm97664544",
+        "fs-idm157144416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3835,
+      "rationale": "The Check Your Learning of the vaporization example prints ΔG° = 102.0 kJ/mol for C₂H₆ ⟶ H₂ + C₂H₄; both routes from Appendix G give 100.4 kJ, and the judgment, nonspontaneous, stands. The page keys 100.4 and the choice, with a Source note (“the answer graded here is not the one the source prints for the standard free energy change; the source’s value does not follow from Appendix G’s data.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm232248480",
+        "fs-idm230494144",
+        "fs-idm181951344"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3836,
+      "rationale": "The Check Your Learning of the boiling-point example prints 313 K for CS₂, the truncation of 313.87 K, where the example’s method and three figures give 314 K. The page keys 314 and prints “314 K (accepted value 319 K)”, with a Source note (“the answer graded here is not the one the source prints for the boiling point; the source’s value does not follow from Appendix G’s data.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm210142176",
+        "fs-idm353662112",
+        "fs-idm195989408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3837,
+      "rationale": "Printed exercise 33(c) and 33(f) are exact ties at the tenths, −291.85 and −154.25 kJ, which Section 1.5’s rule rounds to the even digit as −291.8 and −154.2; the source rounds both half up in magnitude to −291.9 and −154.3. The page keys −291.8 and −154.2 with an allowance of one unit in the last place, each with a Source note and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm185328064",
+        "fs-idm286778336",
+        "fs-idm207879392"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3838,
+      "rationale": "Printed exercise 37(b) prints 566 °C, three figures, where 181.66 × 10³ / 216.42 = 839.39 K = 566.2 °C at the four figures the data give. The page keys 566.2 with a Source note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm246730112",
+        "fs-idm235430432",
+        "fs-idm128725552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3839,
+      "rationale": "Printed exercise 41(e) writes SnCl₄(l) ⟶ SnCl₄(l), an identity reaction that cannot have ΔG° = 8.0 kJ, and keys K = 0.04, one figure where 8.0 kJ gives 0.040. The page prints SnCl₄(g) as the product, keys 0.040 with a Source note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”, which does not name the stem’s state symbol), and names both changes in the footer. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm266744016",
+        "fs-idm266743760",
+        "fs-idm182192304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3840,
+      "rationale": "The answer to printed exercise 43(b) prints K = 2.51 × 10⁻³ for I₂(s) + Br₂(l) ⟶ 2IBr(g) at 0.0 °C, where Appendix G gives ΔG° = 13.68 kJ and K = 2.421 × 10⁻³; no reading of its cells gives 2.51 × 10⁻³. The page keys 2.421 × 10⁻³ with a Source note (“the answer graded here is not the one the source prints for the equilibrium constant; the source’s value does not follow from Appendix G’s data.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm182192304",
+        "fs-idm266743760",
+        "fs-idm217271728",
+        "fs-idm38082624"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3841,
+      "rationale": "The answers to printed exercises 43(d) and 47 print K = 0.219 and “greater than 287 K” for N₂O₃(g) ⟶ NO(g) + NO₂(g); Appendix G gives ΔH° = 39.73 kJ and ΔS° = 138.73 J/K, so K = 0.229 and 286 K. The page keys 0.229 and 286, with a Source note after each, and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm120385312",
+        "fs-idm96721232",
+        "fs-idm96720976"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3842,
+      "rationale": "The answer to printed exercise 49 prints K = 5.35 × 10¹⁵ for the hydrogen sulfide reaction with liquid water, where Appendix G gives ΔG° = −107.3 kJ and K = 6.30 × 10¹⁸, and the stem names no temperature. The page adds the temperature 298.15 K to the stem, keys 6.30 × 10¹⁸ with a Source note, and says so in the footer. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm150009408",
+        "fs-idm150009152",
+        "fs-idm208071680"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3844,
+      "rationale": "The answer to printed exercise 60(b) prints K_p = 0.031, two figures, where exp(−8580 / (8.314 × 298)) = 0.0313 at the three figures of 8.58 kJ. The page keys 0.0313 with a Source note (“the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.”) and a footer clause; the model answer of part (d) keeps the source’s 0.031 atm. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm175857088",
+        "fs-idm175856832",
+        "fs-idm260990256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3845,
+      "rationale": "The answer to printed exercise 35(b) says the calculated free energy of formation of phosphoric acid “agrees with the value in Appendix G”, and this book’s Appendix G prints no such value (erratum 3388). The page replaces the first sentence of the model answer to say the source’s Appendix G printed it and this book’s omits it, leaves “Appendix G” unlinked in the stem, and adds a Source note and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm62833440",
+        "fs-idm12494992",
+        "fs-idm12494736",
+        "fs-idm192589168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3846,
+      "rationale": "The keys of printed exercise 56, 22.1 kJ and 98.9 kJ/mol, are worked from the concentration constant K_c, while the stem names no constant and the section teaches the pressure-based quotient for gas-phase equilibria; the K_P route gives −2.33 kJ and 63.4 kJ/mol. The page keeps the source’s keys and adds a parenthesis asking for K_c to each part, with a Source note after part (b) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm192477856",
+        "fs-idm150306224",
+        "fs-idm329579920",
+        "fs-idm247369440"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3847,
+      "rationale": "The Check Your Learning of the nonstandard-conditions example prints ΔG = 45.1 kJ/mol and “no” at 875 °C, which carries the 25 °C value ΔG° = 33.0 kJ/mol to a temperature where Appendix G’s data give ΔG° = −135.6 kJ and ΔG = −123.6 kJ/mol, “yes”. The page keeps the source’s key and adds a parenthesis taking ΔG° to be the example’s 33.0 kJ/mol to each of the two items, with a Source note and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm300346368",
+        "fs-idm284201456",
+        "fs-idm193826960",
+        "fs-idm197604384",
+        "fs-idm135514416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3848,
+      "rationale": "The Check Your Learning of the AgCl example asks for “the dissociation of dinitrogen tetroxide” and displays 2NO₂(g) ⇌ N₂O₄(g), the reverse, while its answer, K = 0.32, is the dissociation’s. The page displays N₂O₄(g) ⇌ 2NO₂(g) and keys 0.32, with a Source note (“the source prints this equation in the other direction; it is written here as the dissociation the question names.”) and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm153799616",
+        "fs-idm218762400"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3849,
+      "rationale": "Printed exercise 66(c) writes HgO(s) ⟶ Hg(l) + O₂(g), which does not balance in oxygen; the key, that ΔG becomes more positive, holds for the balanced equation. The page prints ½O₂(g) and keeps the key, with a Source note and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm114480672",
+        "fs-idm114480416",
+        "fs-idm114483936"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3850,
+      "rationale": "The model answer to printed exercise 64 calls a positive entropy change “expected for the dissolution of any soluble ionic compound”; Appendix G gives negative values for ZnCl₂, AlCl₃ and CuSO₄. The page prints “many soluble ionic compounds” with a Source note and a footer clause. No key changes. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idm78597984"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3851,
+      "rationale": "The table of standard entropies prints 186.8 for HCl(g) and 205.7 for H₂S(g), where Appendix G prints 186.9 and 205.8; with 186.8 the entropy change of printed exercise 21(f) is −171.7, not the source’s −171.9. The page prints the cells as the source has them, with a Source note under the table, and keys 21(f) at −171.9 with an allowance of two units in the last place. Found in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idp12220368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3854,
+      "rationale": "The paragraph gives standard conditions a temperature of 298.15 K, where Section 5.3 and this module’s own glossary say the standard state specifies a pressure and no temperature. The page prints the sentence with a Source note after its display and a footer clause. Found by the claim pass in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68818",
+      "sourceElementIds": [
+        "fs-idp170448352",
+        "fs-idp87090368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3855,
+      "rationale": "Printed exercise 23 does not say whether the water formed is a gas, and its key, 100.3 J/K, is right only for gaseous water (−374.9 J/K with liquid). The page adds “(The water forms as a gas. Standard entropies are in Appendix G.)” to the stem and keeps the key, with a footer clause and no Source note. Found in the §16.3 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm350667184",
+        "fs-idm343614160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3858,
+      "rationale": "The zinc paragraph calls the coupled reaction ZnS + O₂ ⟶ Zn + SO₂ “the industrial process for production of zinc”, where this book’s Section 18.2 roasts the sulfide to the oxide and reduces it with carbon. The page prints the sentence with a Source note after the equation and a footer clause. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm124567280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3860,
+      "rationale": "In the second of the four cases, “the magnitude of the TΔS term is less than ΔH” compares a magnitude with a negative number; the comparison is with the magnitude of ΔH. The page keeps the source’s words with a Source note after the list and a footer clause. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm104559776",
+        "fs-idm104559264",
+        "fs-idm165690912",
+        "fs-idm165690656",
+        "fs-idm197604384"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3861,
+      "rationale": "Printed exercise 45 gives K_P = 0.142 for N₂O₄ ⇌ 2NO₂ at 298 K, where Appendix G’s data, and the Check Your Learning of the AgCl example, give 0.32. The page prints the stem as the source has it and keys 4.84 kJ/mol, with a Source note under the item’s self-check and a footer clause. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm232248480",
+        "fs-idm159129872",
+        "fs-idm230329280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3863,
+      "rationale": "The boiling-point example prints −286.83 kJ/mol for the enthalpy of formation of liquid water, where Appendix G gives −285.83 and the line’s result of 44.01 kJ follows from it. The page prints −285.83 with a Source note after the line and a footer clause. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm150025600",
+        "fs-idm246654432",
+        "fs-idm135070448",
+        "fs-idm131288608",
+        "fs-idm153411216",
+        "fs-idm190648624",
+        "fs-idm250608432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3864,
+      "rationale": "Three worked results print more figures than their data give or reuse a rounded value: 9680 J/mol where the sum is good to 9.7 kJ/mol, 35.4 kJ and 107.4 J/K where the carried values are 35.40 kJ and 107.37 J/K, and 97.3 °C from 370.5 K where the carried 370.45 K gives it. The page prints 9.7 kJ/mol with a Source note and the carried digits with a second one, and says so in the footer. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm35600032",
+        "fs-idm35599776",
+        "fs-idm230037264"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3865,
+      "rationale": "The answer to printed exercise 55 gives ΔS° as “−0.16 kJ”, which is not a unit of entropy; the number is right as kJ/K. The page asks for the entropy change in kJ/K and keys −0.16, with a footer clause and no Source note. Found in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68819",
+      "sourceElementIds": [
+        "fs-idm128725552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3866,
+      "rationale": "The free energy changes printed exercise 41 gives for (a) and (c) do not agree with Appendix G (+83.8 kJ and −83.4 kJ against −9.2 and −79). The page prints the stems as the source has them and keys the printed values, with a Source note after part (a) only and a footer clause; parts (c) and (d) have none. Found by the claim pass in the §16.4 run, December 2, 2026."
     }
   ]
 }

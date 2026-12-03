@@ -111,3 +111,20 @@ test('symbol-given-number-in-math reads ≪ and ≫ (\\ll, \\gg) against a numbe
   assert.equal(symbolGivenNumberInMath('Since $x \\ll 0.25$, the change is neglected.\n').length, 1);
   assert.deepEqual(symbolGivenNumberInMath('Since $x$ ≪ 0.25, the change is neglected.\n'), []);
 });
+
+test('L1 (16.3, 16.4): the source\'s own "Use … in Appendix G" before its own link passes; an added imperative is still refused', () => {
+  const S163 = 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md';
+  const S164 = 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md';
+  const lint = (text, filename) => appendixLinkImperative(text, itemsOf(text), filename);
+  // 16.3's printed 29 (CNXML line 301), and 16.4's printed 33 lead-in and the Check Your Learnings of Examples 1, 5, 7.
+  assert.deepEqual(lint(fillin(`Use the standard entropy data in ${G} to determine the change in entropy for the following reaction. The process occurs at the standard conditions and 25 °C: $\\ce{C(s, graphite) + O2(g) -> CO2(g)}$. Enter the entropy change in J/K.`), S163), []);
+  for (const own of ['Use the standard free energy of formation data in', 'Use standard enthalpy and entropy data from', 'Use the information in', 'Use the thermodynamic data provided in']) {
+    assert.deepEqual(lint(fillin(`${own} ${G} to calculate it. Enter the value.`), S164), [], own);
+  }
+  // An imperative the page adds, on the same page, is still refused…
+  assert.equal(lint(fillin(`What is $\\Delta S^\\circ$? Use the values in ${G}. Enter the entropy change in J/K.`), S163).length, 1);
+  // …and the source's words before ANOTHER appendix than the one it links are no licence.
+  assert.equal(lint(fillin(`Use the standard entropy data in ${D} to determine it.`), S163).length, 1);
+  // With no page to read the source through, the lint refuses as before.
+  assert.equal(lint(fillin(`Use the standard entropy data in ${G} to determine it.`)).length, 1);
+});

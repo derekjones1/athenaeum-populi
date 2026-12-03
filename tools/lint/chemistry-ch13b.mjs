@@ -199,12 +199,19 @@ export function sourceNoteSplitsLeadIn(text) {
  * determine the identity of the metal)"; 10.6's nickel: "… simple cubic
  * structure? Explain."). The fill-in's stem stops before the ask, with a
  * footer clause, and the self-check beside it prints the part whole. Read
- * as the capitalized word, which opens a sentence. "Compare" is not read:
+ * in any case, "Describe" too (December 2, 2026, the 16.3–16.4 readings),
+ * as an imperative: the verb opening a sentence, a parenthesis, or a clause
+ * after "and", "or", "then", or a comma — "Describe what…", "and discuss
+ * the…" — never "described", "description", "can you justify", or "To
+ * describe" (an infinitive). "Compare" is not read:
  * the source answers 9.1's "Compare that pressure in psi to …" with the two
  * numbers alone, and they are its two fill-ins.
  */
 const FILLIN = /\{\{<\s*fillin\b[\s\S]*?>\}\}/g;
-const WRITTEN_ASK = /\b(Explain|Discuss|Justify)\b/;
+// The verb as an imperative, in any case: opening a sentence, a parenthesis,
+// or a clause ("…, and discuss the…", "then justify"), never "can you
+// justify" or "To describe to a European" (1.6's lumber, an infinitive).
+const WRITTEN_ASK = /(?:^|[.?!:;(—–"“]\s*|,\s*|\b(?:and|or|then)\s+)(explain|discuss|justify|describe)\b/i;
 export function writtenAskOverNumberField(text) {
   const hits = [];
   for (const m of String(text).matchAll(FILLIN)) {
@@ -232,6 +239,9 @@ export const CH13B_LINTS = Object.freeze({
  * the same day, after Derek's ruling on parallel clauses: read by place in
  * the model answer it found two rubrics (10.6's silicon density, 11.4's
  * beef), both recut. written-ask-over-number-field went on November 30,
- * 2026, silent after 5.2's and 10.6's stems were cut.
+ * 2026, silent after 5.2's and 10.6's stems were cut; widened December 2,
+ * 2026 to any case and "describe", read as an imperative, and silent (the
+ * five lowercase uses on disk, 1.6's "can you justify" and "To describe",
+ * are no imperative).
  */
 export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in', 'written-ask-over-number-field']);

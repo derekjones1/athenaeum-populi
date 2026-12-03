@@ -101,3 +101,22 @@ test('a written ask over a number field is an error; a self-check and a "Compare
   assert.equal(writtenAskOverNumberField('{{< selfcheck question="Does nickel crystallize in a simple cubic structure? Explain." >}}\nNo.\n{{< /selfcheck >}}\n').length, 0);
   assert.ok(CH13B_LINTS_ON.includes('written-ask-over-number-field'));
 });
+
+test('a written ask is read in any case, "describe" too, as an imperative only (December 2, 2026)', () => {
+  const fillin = (question) => `{{< fillin\n  question="${question}"\n  answer="2.227"\n>}}\n`;
+  for (const q of [
+    'Describe what happens to the entropy. Enter ΔS in J/K.',
+    'Calculate ΔG° and discuss the sign. Enter ΔG° in kJ.',
+    'Calculate ΔG°, then justify the choice. Enter ΔG° in kJ.',
+    'Calculate ΔG°; explain. Enter ΔG° in kJ.',
+    'Calculate ΔG° (describe the trend). Enter ΔG° in kJ.',
+    'Calculate ΔG°, and describe the trend. Enter ΔG° in kJ.',
+  ]) assert.equal(writtenAskOverNumberField(fillin(q)).length, 1, q);
+  for (const q of [
+    'How many significant figures can you justify in your conversion factor? Enter the count.',
+    'To describe to a European how houses are constructed, convert the lumber dimensions. Enter the width in cm.',
+    'The process described above releases heat. Enter q in kJ.',
+    'Use the description of the cell. Enter E° in V.',
+    'The models explain the trend. Enter the value.',
+  ]) assert.equal(writtenAskOverNumberField(fillin(q)).length, 0, q);
+});

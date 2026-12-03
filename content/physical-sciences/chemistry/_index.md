@@ -82,8 +82,8 @@ chemistry, and nuclear chemistry.
   polyprotic acids, buffers, and acid-base titrations.
 - **Equilibria of Other Reaction Classes** — precipitation and dissolution,
   Lewis acids and bases, and coupled equilibria.
-- **Thermodynamics** — spontaneity and entropy; The Second and Third Laws
-  of Thermodynamics and Free Energy are being written.
+- **Thermodynamics** — spontaneity, entropy, the second and third laws
+  of thermodynamics, and free energy.
 
 ## Appendices
 

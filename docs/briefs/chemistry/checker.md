@@ -118,7 +118,8 @@ catch.
   counts shared words and cannot tell an addition that contradicts the
   source from one that explains it. A gate that crashes
   inside tool code while another session is editing the tools is re-run
-  once before it is reported.
+  once before it is reported, and **a gate run that overlaps an edit to the
+  gate's own file is run again before its result is read**.
 - **Every display equation and every inline math span against its MathML**:
   each number, exponent, unit, and struck-through unit. A dropped
   cancellation or a unit moved across a fraction bar is a defect.
@@ -298,6 +299,8 @@ stem shows it.
 - A Source note beside an unanswered item: could a learner work the key
   out from it (the source's value, "truncated rather than rounded")? It says
   THAT the source's answer differs, never what the corrected fact is.
+  **A corrected key is searched for in the self-check under it and in every
+  model answer of the page that repeats the source's value.**
 - A select-the-term multiple choice under an objective heading that names
   its key: does the heading name at least one other option too? (No lint
   reads this; the heading-word lint is for `textin`.) A stem or model
