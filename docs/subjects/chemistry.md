@@ -355,7 +355,11 @@ finished page; an author still lists only the first two kinds.
   chemical: condensation of steam". The footer says the lead-ins were
   restated in the singular.
 - **"Enter the … in …" is added only where the source stem leaves the unit
-  open**; a unitless constant closes "Enter the value of $K_\text{sp}$." One named unit is spelled out ("grams", "liters", "kelvin",
+  open**; a unitless constant closes "Enter the value of $K_\text{sp}$."
+  **A closing that carries a unit names its quantity in words, as the page
+  names it, never by its symbol alone** — "Enter the standard free energy
+  change in kilojoules." — and a symbol may follow its words ("Enter the
+  heat, $q$, in kilojoules."; lint: a closing that opens "Enter $…$"). One named unit is spelled out ("grams", "liters", "kelvin",
   "degrees Celsius"); a quotient or product unit is its symbol ("g/mL",
   "m/s", "kJ/mol", "mol/L/s"). A unit the book itself prints only as a
   symbol (amu) is named by that symbol: "Enter the average atomic mass in

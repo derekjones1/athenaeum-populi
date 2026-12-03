@@ -14797,3 +14797,51 @@ corpus:words exit 0.
 tools/docs/ does not exist. Tests that read docs/subjects/chemistry.md:
 `node --test tools/source/chemistry-shapes.test.mjs tools/build/documentation.test.mjs tools/build/reader-measure.test.mjs`
 — 86 pass, 0 fail.
+
+## Two recommendations of 16.3–16.4 applied: the closing sentence names its quantity in words (a lint), and 2.1's leaked filler replaced (December 3, 2026)
+
+Derek asked for items 5 and 6 of the entry above to be applied now, before
+chapter 17, not at the 16–17 consolidation. From commit ace06acc, by the
+parent alone, with one fresh blind solver for the four items re-worded.
+
+1. **The closing-sentence rule is written, with its carve-out, and is a
+   lint.** `docs/subjects/chemistry.md` "Stems", in the bullet that begins
+   "**"Enter the … in …" is added only where the source stem leaves the
+   unit open**": a closing that carries a unit names its quantity in
+   words, as the page names it, never by its symbol alone; a symbol may
+   follow its words ("Enter the heat, $q$, in kilojoules."); the unitless
+   constant keeps "Enter the value of $K_\text{sp}$." Measured on the book
+   first: 58 closings "Enter the value of $K…$" (the carve-out), 34 with
+   math elsewhere in the sentence (a symbol after its words, a unit set as
+   math, "in terms of $x$" — all allowed), and two that open "Enter $…$":
+   16.3's two freezing items, "Enter $\Delta S_\text{univ}$ for the
+   freezing at …", now "Enter the entropy change of the universe for the
+   freezing at …". The lint is `closing-names-symbol`
+   (`tools/lint/chemistry-ch16.mjs`, test seen to fail first), on with
+   zero hits.
+2. **The page-wide lint stays off; 2.1's one real hit is fixed.** The
+   last filler of 2.1 (a select-the-term choice keyed "the law of multiple
+   proportions", its stem the Summary's "small, whole-number ratio"
+   sentence) was answered by the Check Your Learning self-check higher on
+   the page ("This small, whole-number ratio supports the law of multiple
+   proportions"). No item keyed to that law can stand on the page, and the
+   Practice block is at its floor of five, so the group was reworked, not
+   shortened: the choice now quotes the body sentence on what Proust
+   demonstrated and keys "the law of definite proportions"; the text-recall
+   item after it, which had printed that statement beside the law's name,
+   now reads "The law of definite proportions is also called the law of
+   ________." (key unchanged). The footer says so. Two forms tried first
+   and refused by the lints: a cloze on the second postulate keyed "mass"
+   (printed by the choice above it and by the other cloze).
+
+The blind solve: 4 items, 4 agreed. The solver remarked that 16.3's
+solution prints "−10.0 °C" once beside the stem's −10.00 °C; that is the
+source's print (m68818) and stands.
+
+Words: `docs/subjects/chemistry.md` 35,123 → 35,174. `npm test` green
+(12,892 tests); no baseline moved; no erratum.
+
+### Next
+
+Chapter 17, as the entry above says, begun with Sections 17.1 and 17.2.
+The 16–17 consolidation no longer carries items 5 and 6.

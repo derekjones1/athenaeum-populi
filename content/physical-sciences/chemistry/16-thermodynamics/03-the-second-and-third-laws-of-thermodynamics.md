@@ -81,7 +81,7 @@ $$\begin{aligned} \Delta S_\text{univ} &= \Delta S_\text{sys} + \frac{q_\text{su
 $\Delta S_\text{univ}$ > 0, so melting *is* spontaneous at 10.00 °C.
 
 {{< fillin
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter $\Delta S_\text{univ}$ for the freezing at −10.00 °C in J/K."
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at −10.00 °C in J/K."
   answer="0.7"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$+0.7\ \text{J/K}$"
@@ -98,7 +98,7 @@ nonspontaneous
 {{< /multiplechoice >}}
 
 {{< fillin
-  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter $\Delta S_\text{univ}$ for the freezing at +10.00 °C in J/K."
+  question="The entropy change for the process $\ce{H2O(s) -> H2O(l)}$ is 22.1 J/K and requires that the surroundings transfer 6.00 kJ of heat to the system, at −10.00 °C and at +10.00 °C. Using this information, determine if liquid water will spontaneously freeze at the same temperatures. What can you say about the values of $\Delta S_\text{univ}$? Enter the entropy change of the universe for the freezing at +10.00 °C in J/K."
   answer="-0.9"
   answerForm="sig-figs:1 last-digit:0"
   answerDisplay="$-0.9\ \text{J/K}$"

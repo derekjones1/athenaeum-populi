@@ -198,7 +198,26 @@ export function keyOnLinkedPage(text, items, filename = '', { read = (file) => r
   return hits;
 }
 
+/*
+ * A closing sentence names its quantity in words: "Enter the standard free
+ * energy change in kilojoules.", never "Enter $\\Delta G^\\circ$ in
+ * kilojoules." (playbook "Stems", "**"Enter the … in …" is added only where
+ * the source stem leaves the unit open**"). A symbol after its words ("the
+ * heat, $q$,"), a unit set as math, and the unitless constant's "Enter the
+ * value of $K$." are not read.
+ */
+export function closingNamesSymbol(text, items) {
+  const hits = [];
+  for (const item of items) {
+    if (item.kind !== 'fillin' && item.kind !== 'textin') continue;
+    const symbol = /\bEnter \$[^$]+\$/.exec(String(item.params?.question ?? ''));
+    if (symbol) hits.push({ index: item.index, message: `${item.kind} (${String(item.params.question).slice(0, 40)}…): the closing \`${symbol[0]}\` names its quantity by a symbol — a closing names its quantity in words ("Enter the standard free energy change in kilojoules."); only a unitless constant closes "Enter the value of $K$." (playbook "Stems")` });
+  }
+  return hits;
+}
+
 export const CH16_LINTS = Object.freeze({
+  'closing-names-symbol': closingNamesSymbol,
   'unlinked-section-in-stem': unlinkedSectionInStem,
   'entropy-unit-form': entropyUnitForm,
   'equilibrium-symbol-case': equilibriumSymbolCase,
@@ -216,5 +235,7 @@ export const CH16_LINTS = Object.freeze({
  * 9.5, 10.3, 12.5, and 16.4 all in displays), then on, silent. Measured,
  * awaiting a sweep: key-on-linked-page, 1 false (9.5's balloon key
  * 270 against 270 K in 9.2's Charles's-law figure alt) — it stays measured.
+ * closing-names-symbol, December 3, 2026: 2 (16.3's two freezing items,
+ * "Enter $\\Delta S_\\text{univ}$ for the freezing …"), fixed, then on.
  */
-export const CH16_LINTS_ON = Object.freeze(['unlinked-section-in-stem', 'equilibrium-symbol-case', 'entropy-unit-form']);
+export const CH16_LINTS_ON = Object.freeze(['unlinked-section-in-stem', 'equilibrium-symbol-case', 'entropy-unit-form', 'closing-names-symbol']);

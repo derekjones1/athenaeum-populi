@@ -35749,6 +35749,14 @@
   "40ddc17efd595415": {
    "verdict": "ok"
   },
+  "40e234cca6130d59": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "40e5493ab15ef56e": {
    "verdict": "ok",
    "note": "author sortbins from image table 1127 (fig-ch11_03_05): Tongue=genioglossus, styloglossus, hyoglossus, palatoglossus; Swallowing and speaking=geniohyoid, stylohyoid, mylohyoid, digastric, omohyoid — read off the image's group rows",
@@ -38341,6 +38349,14 @@
   "45a81275017b71f6": {
    "verdict": "ok",
    "note": "KC 7 41.5 § Mineralocorticoids, m66661 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "45a8c64eb4b804a4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -45353,14 +45369,6 @@
   },
   "52d0c0bcb86a6379": {
    "verdict": "ok"
-  },
-  "52d115e27be839b8": {
-   "verdict": "ok",
-   "note": "select-the-term filler from summary sentence fs-idm8092064 'When two elements form different compounds, a given mass of one element will combine with masses of the other element in a small, whole-number ratio.'; law of multiple proportions per body fs-idp113358288 and glossary fs-idp47442976",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "52d8d95e98d2b336": {
    "verdict": "ok",
@@ -65370,6 +65378,14 @@
    "verdict": "ok",
    "note": "CYU § Cell Morphologies — Identify two differences: nucleus/nuclear membrane and membrane-bound organelles/cytoskeleton, from the intro paragraph. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "78c40a16305b98b1": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "78c4e6e1647508f8": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -77439,6 +77455,14 @@
   "8f6759855a8a2757": {
    "verdict": "ok",
    "note": "Model answer combines the rapid-spread sentence with the SIRS/sepsis sentence, both from this module. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "8f6bd274a073bb27": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "8f6fe55cf7159fd9": {
    "verdict": "ok",
@@ -96750,14 +96774,6 @@
   "b3992bcf122b10de": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "b3a58c1c721820b4": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp33042160: −0.9 J/K at +10.00 °C; −22.1 + 6000/283.15 = −0.9098",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123323,14 +123339,6 @@
    "verdict": "ok",
    "note": "KC 5 22.2 § Pleura of the Lungs, m46551"
   },
-  "e58706eef6f6794b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp33042160 (answer fs-idp105321744): +0.7 J/K at −10.00 °C; −22.1 + 6000/263.15 = +0.7007",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "e587c1f42dfc1f5b": {
    "verdict": "ok",
    "note": "glossary recall: megasporangium (fs-idm31511152) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -125630,14 +125638,6 @@
   "ea442d17ba3f65de": {
    "verdict": "ok",
    "note": "source exercise fs-idp62207184: Mn₂O₃",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "ea499c065b6dca5c": {
-   "verdict": "ok",
-   "note": "glossary recall: law of constant composition (definition fs-idm56716560, '(also, law of definite proportions) all samples of a pure compound contain the same elements in the same proportions by mass'); body sentence in fs-idp28034944 prints the term",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

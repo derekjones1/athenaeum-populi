@@ -5,7 +5,7 @@ import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { shortcodes } from '../lib/content.mjs';
-import { CH16_LINTS, CH16_LINTS_ON, entropyUnitForm, equilibriumSymbolCase, keyNumbers, keyOnLinkedPage, linkedChemistryFile, texAsText, unlinkedSectionInStem } from './chemistry-ch16.mjs';
+import { CH16_LINTS, CH16_LINTS_ON, closingNamesSymbol, entropyUnitForm, equilibriumSymbolCase, keyNumbers, keyOnLinkedPage, linkedChemistryFile, texAsText, unlinkedSectionInStem } from './chemistry-ch16.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CHEM = 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md';
@@ -77,7 +77,7 @@ test('a fill-in\'s key printed on a page its stem links to (outside its tables)'
 
 test('the lints that are on run on a Chemistry page and nowhere else; the measured ones do not run', () => {
   for (const name of CH16_LINTS_ON) assert.ok(CH16_LINTS[name], name);
-  assert.deepEqual([...CH16_LINTS_ON].sort(), ['entropy-unit-form', 'equilibrium-symbol-case', 'unlinked-section-in-stem']);
+  assert.deepEqual([...CH16_LINTS_ON].sort(), ['closing-names-symbol', 'entropy-unit-form', 'equilibrium-symbol-case', 'unlinked-section-in-stem']);
   const page = 'At equilibrium $K_p$ holds, and S° is 188.8 J/mol·K.\n';
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /the book's symbol is/.test(e)).length, 1);
   assert.deepEqual(lintLeaks(page, 'content/math/precalculus/01-x/01-x.md').errors.filter((e) => /the book's symbol is/.test(e)), []);
@@ -90,4 +90,19 @@ test('entropy-unit-form reads every Chemistry page but an appendix', () => {
   assert.equal(entropyUnitForm(heading, [], 'content/physical-sciences/chemistry/knowledge-check-12-15.md').length, 1, 'a Knowledge Check is read');
   assert.deepEqual(entropyUnitForm(heading, [], 'content/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances.md'), []);
   assert.deepEqual(lintLeaks(heading, 'content/physical-sciences/chemistry/appendices/d-fundamental-physical-constants.md').errors.filter((e) => /writes the unit/.test(e)), []);
+});
+
+test('a closing names its quantity in words: "Enter $…$" is refused, a unitless constant keeps "Enter the value of $K$"', () => {
+  const run = (text) => closingNamesSymbol(text, itemsOf(text));
+  assert.equal(run(fillin('What can you say about $\\Delta S_\\text{univ}$? Enter $\\Delta S_\\text{univ}$ for the freezing at −10.00 °C in J/K.')).length, 1, 'a symbol alone, a decimal inside the sentence');
+  assert.match(run(fillin('Calculate the change. Enter $\\Delta G^\\circ$ in kilojoules.'))[0].message, /names its quantity in words/);
+  assert.deepEqual(run([
+    fillin('Calculate the constant. Enter the value of $K_\\text{sp}$.'),
+    fillin('Calculate the heat. Enter the heat, $q$, in kilojoules.'),
+    fillin('Find the frequency. Enter the frequency in $\\text{s}^{-1}$.'),
+    fillin('Fill the row. Enter the change for SO₂ in terms of $x$.'),
+    fillin('Enter the entropy change of the universe for the freezing at −10.00 °C in J/K.'),
+  ].join('\n')), [], 'the constant, a symbol after its words, a unit in math, a change in x, and words');
+  assert.ok(CH16_LINTS_ON.includes('closing-names-symbol'), 'on');
+  assert.equal(lintLeaks(`---\ntitle: X\n---\n${fillin('Enter $\\Delta G^\\circ$ in kilojoules.')}`, CHEM).errors.filter((e) => /names its quantity in words/.test(e)).length, 1);
 });
