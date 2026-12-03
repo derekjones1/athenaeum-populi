@@ -191,7 +191,7 @@ it stays constant
 ### 13.2 Equilibrium Constants
 
 {{< textin
-  question="Write the concentration-based reaction quotient expression for the following reaction: 3O₂(g) ⇌ 2O₃(g). Write it as Qc."
+  question="Write the concentration-based reaction quotient expression for the following reaction: 3O₂(*g*) ⇌ 2O₃(*g*). Write it as Qc."
   answer="Qc = [O₃]²/[O₂]³"
   answerForm="mass-action"
 >}}

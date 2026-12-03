@@ -519,7 +519,9 @@ ship.
   outside page it cites**, whatever the claim pass says it opened; an attribution is
   copied from the saved file. No words seen, no
   quotation marks — paraphrase or leave it out; where a site refuses the
-  parent's own request, the note quotes nothing.
+  parent's own request, the note quotes nothing. **Each clause a citation
+  covers is read against the saved passage**: a clause the passage states
+  otherwise (a symbol it draws another way) says so or loses the citation.
 - **A Source note the parent words is read before it is sent**: as the
   learner meets it (playbook "Source defects": it says that the answer
   differs, never what the corrected fact is); against the page's own
@@ -615,6 +617,9 @@ under it are the checker's.
 - **A rule promoted mid-run is swept across every page on disk before
   close-out**, the earlier chapters by its lint's own list, the hint-only
   edits carried with `ledger-carry.mjs plan`.
+- **After a sweep of stems, both source gates are run before the
+  baselines move**: a gate that reads a stem's text can lose an item to the
+  swept character.
 - **A lint's fixes are read before they are kept.** After any sweep, diff
   the content with the swept character folded: what is left is what the
   sweep really changed.

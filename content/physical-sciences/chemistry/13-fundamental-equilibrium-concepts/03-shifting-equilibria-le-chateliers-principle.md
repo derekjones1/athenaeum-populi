@@ -360,7 +360,7 @@ no shift
 #### Concentrations at equilibrium
 
 {{< textin
-  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. Write the expression for the equilibrium constant (Kc) for the reversible reaction 2H₂(g) + CO(g) ⇌ CH₃OH(g) ΔH = −90.2 kJ."
+  question="Methanol can be prepared from carbon monoxide and hydrogen at high temperature and pressure in the presence of a suitable catalyst. Write the expression for the equilibrium constant (Kc) for the reversible reaction 2H₂(*g*) + CO(*g*) ⇌ CH₃OH(*g*) ΔH = −90.2 kJ."
   answer="Kc = [CH₃OH]/([H₂]²[CO])"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation, as the Homogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes."
@@ -517,7 +517,7 @@ no change
 {{< /multiplechoice >}}
 
 {{< textin
-  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. Write the expression for the equilibrium constant for the reversible reaction C(s) + H₂O(g) ⇌ CO(g) + H₂(g) ΔH = 131.30 kJ. Write it as Kc."
+  question="Water gas, a mixture of H₂ and CO, is an important industrial fuel produced by the reaction of steam with red hot coke, essentially pure carbon. Write the expression for the equilibrium constant for the reversible reaction C(*s*) + H₂O(*g*) ⇌ CO(*g*) + H₂(*g*) ΔH = 131.30 kJ. Write it as Kc."
   answer="Kc = [CO][H₂]/[H₂O]"
   answerForm="mass-action"
   hint="Recall which species the Heterogeneous Equilibria subsection of Section 13.2 Equilibrium Constants leaves out of an equilibrium constant expression; each other concentration takes the power of its coefficient."

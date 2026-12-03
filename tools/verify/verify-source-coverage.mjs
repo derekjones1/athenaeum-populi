@@ -1119,9 +1119,17 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       // is that part's: 4.3's (2) borrows the parts of the unkeyed (1) it refers to,
       // and carries each as two items (the moles, then the mass), the second
       // of which no unit owns — it is still (2)'s, not (1) rendered.
+      // …and an item a keyed WHOLE exercise reads strictly better than this
+      // unkeyed one's whole stem is that exercise's: 17.2's printed 19 ("…found
+      // to lose mass…") carried as a choice and its self-check leaves the
+      // second unowned, and its unkeyed twin ("…found to gain mass…", every
+      // other word the same) reads it at 0.96 to the keyed one's 1. An even
+      // twin transcribed whole (1.6) still reads 1 and is still caught.
       const claim = unit.partText !== undefined ? anyKeyedClaim : keyedClaim;
+      const claimed = (item, itemIndex) => claim.get(itemIndex) >= wholeStem(item)
+        || (unit.partText === undefined && anyKeyedClaim.get(itemIndex) > wholeStem(item));
       const rendered = items.findIndex((item, itemIndex) => !itemOwner.has(itemIndex) && wholeStem(item) >= UNKEYED_RENDERED_FLOOR
-        && !(claim.get(itemIndex) >= wholeStem(item)));
+        && !claimed(item, itemIndex));
       return rendered === -1
         ? { ...verdict, status: 'omitted', how: 'unkeyed' }
         : { ...verdict, status: 'unkeyed-rendered', how: 'item', line: items[rendered].line };

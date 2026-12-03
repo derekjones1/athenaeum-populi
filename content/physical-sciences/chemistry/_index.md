@@ -84,6 +84,9 @@ chemistry, and nuclear chemistry.
   Lewis acids and bases, and coupled equilibria.
 - **Thermodynamics** — spontaneity, entropy, the second and third laws
   of thermodynamics, and free energy.
+- **Electrochemistry** — redox chemistry and galvanic cells; electrode and
+  cell potentials, potential, free energy, and equilibrium, batteries and
+  fuel cells, corrosion, and electrolysis are being written.
 
 ## Appendices
 
@@ -97,9 +100,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Electrochemistry** — redox chemistry, galvanic cells, electrode and
-  cell potentials, potential, free energy, and equilibrium, batteries and
-  fuel cells, corrosion, and electrolysis.
 - **Representative Metals, Metalloids, and Nonmetals** — periodicity, the
   representative metals, the metalloids, the nonmetals, and the occurrence,
   preparation, and properties of hydrogen, carbonates, nitrogen, phosphorus,

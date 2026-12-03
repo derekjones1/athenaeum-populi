@@ -14845,3 +14845,212 @@ Words: `docs/subjects/chemistry.md` 35,123 → 35,174. `npm test` green
 
 Chapter 17, as the entry above says, begun with Sections 17.1 and 17.2.
 The 16–17 consolidation no longer carries items 5 and 6.
+
+## Chapter 17 begun: Sections 17.1 and 17.2 — a gate that confirmed the wrong oxidizing agent, cell schematics as self-checks, and a state-symbol sweep of 77 stems (December 3, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit f63f7b76, the first of
+the chapter's runs (17.1 Review of Redox Chemistry, m68821; 17.2 Galvanic
+Cells, m68822). Prep was done once for the whole chapter: media (20
+images), PDF pages (indexes 815–852; folio = index − 14; Key Terms 846,
+Key Equations and Summary 847, Exercises 848–852; answer key 1177–1178),
+inventory, shapes, the automatic probe (3 lines in 67 units, all cell
+schematics). Offsets: +0, +10, +20, +26, +31, +36, +42. Section starts:
+815, 819, 822, 828, 832, 838, 841.
+
+17.1: no figure, two Key terms, two body Check Your Learnings (equation
+text-entry items), 16 Practice items (11 choices, 4 equation items, 1
+self-check); all 5 keyed exercises, 5 unkeyed omitted; no filler. 17.2:
+three figures, seven Key terms, one body Check Your Learning (a
+self-check), 13 Practice items (5 choices, 2 equation items, 6
+self-checks); all 5 keyed exercises, 5 unkeyed omitted; no filler. No key
+of either section is numeric, so no values agent ran. The landing lists
+the two sections and says in one paragraph that the other five are being
+written; the cover says the same.
+
+### Agents
+
+A landing Clerk and a run-facts Clerk, a gate agent in two rounds and a
+fresh one for a third, two authors, two checkers, the claim pass, a second
+reader for one outside source, the consistency reader, the fix check, one
+blind solver and a second for two re-worded stems, a lints agent, and an
+errata Clerk. About 2.3M subagent tokens: landing 57k, run facts 70k, gate
+275k and 102k, authors 219k and 251k, checkers 186k and 193k, claim pass
+119k, the outside source 55k, consistency 215k, fix check 121k, lints
+182k, solves 67k and 48k, errata 109k. Both checkers read the required
+part of the playbook whole (`reader:measure`); the authors each left lines
+531–826 unread; the gate agent opened the playbook's rows through
+`chemistry-shapes --rows` and read none of the file itself. One author's
+report file was refused by the harness ("subagents must return findings
+as text") and came back as its message; later launch prompts said so.
+
+### Gates taught, each with a test seen to fail first
+
+`tools/verify/verify-source-keys.chapter-17.test.mjs` (7 tests):
+
+- **The role choice on "Oxidized = reducing agent: …" confirmed the wrong
+  reactant and refused the right one** (17.1 printed 7, 17.2 printed 15):
+  each head is split on "=" before it is folded.
+- A `selfcheck` whose model answer is a cell schematic is held to the
+  source's schematic, species for species, charge for charge, bar for bar
+  (`cellSchematics`, `schematicCarried`): the half-cells swapped, the bars
+  exchanged, or a charge changed is `key-differs`.
+- `roleFirstParts` drops the "; and" before a last part (a swapped
+  oxidized/reduced passed on 17.2 printed 15 (c)).
+- The coverage gate read the self-check of a choice-with-reason pair as
+  the exercise's UNKEYED twin ("gain mass" for "lose mass"): a keyed whole
+  exercise that reads the item strictly better claims it.
+- An italic state symbol in a stem reads as the plain one
+  (`plainStateSymbols`, applied where every stem reader reads a stem), and
+  `verify:replay` copies the span a learner copies, without the asterisks.
+
+`tools/source/chemistry-shapes.mjs` (5 tests): `role` for an answer that
+opens "Species oxidized"; `amounts-per-part` no longer fires on a
+coefficient or a bare formula (two 15.2 rows lose it too, rightly);
+`ordering` not on "[OH⁻] > … > [H⁺]"; `choice-with-reason` for "an anode or
+a cathode? Explain."; a new column `cell-schematic`, not flagged.
+
+### Rulings
+
+- **A cell schematic is read by no answer form**: each of 17.2's five
+  (printed 11 (a)–(d), the Check Your Learning) is a `selfcheck` whose
+  model answer is the source's schematic, written as one `$\ce{…}$` with
+  `\mid\ ` and `\parallel\ `; outside math the bars are `|` and `‖`. The
+  authors first wrote ∣ and ∥ there; the body-font coverage test refused
+  them (Inter 4.1 has neither), and the two typed stems they sat in were
+  solved again.
+- **The source's cell-notation guideline never says what the single and
+  the double line mean.** Kept, with a Source note. The parent's first
+  wording credited IUPAC with the double line as printed; the fix check,
+  from memory, said IUPAC draws it dashed, and the saved passage (Green
+  Book, 3rd ed., §2.13, opened and re-extracted by the parent) says so.
+  The note now says how IUPAC draws it.
+- **17.1's copper Check Your Learning accepted only the source's writing**
+  (2H⁺ + 2HNO₃); the ionic and the molecular equations graded wrong with
+  no message. Its stem closes with the form to enter.
+- **Exercises that point at an omitted exercise restate it**: 17.1 printed
+  5 and 7, 17.2 printed 13 and 15, one item per reaction or cell.
+- **Key terms are the module's glossary as it stands**: 17.1's two entries
+  (electrode potential, half cell) are terms the section does not teach,
+  and 17.2's has no salt bridge or half-cell; no item is keyed to an entry
+  the body does not teach. Errata 3880, 3881, 3885.
+- Kept with a Source note: nitrate called a molecule (17.1). Kept as
+  printed: step 7's unstruck water, "Cu(0)/Cu(II)".
+- "…whose net cell reaction is shown below." reads "…is the following:":
+  the context lint binds "shown below" to a figure.
+- From the consistency reading: one closing for every role item of the
+  chapter ("Which reactant is the oxidizing agent?"), one hint wording for
+  them on both pages, one phrase for the copper–silver figure, the footer
+  census in the house wording.
+
+### The blind solve
+
+24 items: **24 agreed, none disagreed, none flagged**; then 2 of 2 for the
+two stems whose bars changed glyph. The solver's page remarks were all
+already ruled (the glossaries, the choice that keeps "Explain.", the
+skeleton reactions of the omitted exercises).
+
+### The state-symbol sweep
+
+The consistency reader found the playbook ("State symbols … a `textin`'s
+too") and the lint (`chemistry-ch13.mjs`, which exempted `textin` stems as
+"rendering no italics") in disagreement; `textin.html` renders Markdown.
+Measured: 77 stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge
+Check 12–15) and six options of 16.2 with their three `answer`s. All
+swept; 80 records carried by a script that asserts the page, kind, key,
+options, and every other parameter unchanged but for the asterisks. The
+lint is `upright-state-in-textin-stem` (`tools/lint/chemistry-ch17.mjs`),
+on with zero hits; it reads a formula after a coefficient, which the
+chapter 13 lint does not. The sweep dislodged one item in the source-keys
+gate (13.4 printed 37 (a)), which is the fifth gate fix above.
+
+### Errata
+
+3874–3886, 13 entries: 17.1's four typos, the em dash in printed 3 (d)'s
+answer, nitrate as a molecule, the two glossary entries and "acts as a
+cathode", step 7's strike; 17.2's "others symbols", the guideline, the
+glossary, the alts. Two decisions entries (3879, 3884). Three "Reviewed
+and not errata".
+
+### Lessons, and where each went
+
+- **Gates and lints**: the ten above.
+- **Rules** (`docs/subjects/chemistry.md`): a cell schematic under "Not
+  read by these forms", with its writing; a redox equation whose acid can
+  be written two ways closes with the form (under "An equation's
+  `accept`"); the `role` row's options and one closing; the state-symbol
+  rule names its lint and the options.
+- **Parent rules** (`run.md`): each clause a citation covers is read
+  against the saved passage; both source gates run after a sweep of stems,
+  before the baselines move.
+- **History only**: the harness refused one report file; `node --test`
+  takes globs, not directories, on Node 24.
+- The earlier pages' words for the new sections: 4.2's Source note now
+  links Section 17.1. 1.3 and 15.1 name Sections 17.6 and 17.7, not yet on
+  the site.
+- The `\dfrac` watch list: none this run.
+
+Words: `docs/subjects/chemistry.md` 35,174 → 35,316; `run.md` 7,247 →
+7,306. Five lessons became gates, two lints or lint changes, four rules,
+two parent rules, two history only.
+
+### Close-out
+
+`npm test` green (12,906 tests); `verify:replay`, `source:verify`, the
+build, `check:build` (8,104 files) green. Baselines: `--min-replayed`
+10,286 → 10,290; `--min-exercises` 20,098 → 20,130; `--min-confirmed`
+8,949 → 8,981; `--min-covered` 5,785 → 5,816. `check:external-links`: no
+dead address on a chapter 17 page.
+The browser suite: 207 passed, 2 skipped. `verify:typed` on chapter 17: 24
+items and their variants, 0 not graded correct. The pages were read as
+tiles by the parent (the worked examples' struck terms, the schematics
+before and after the bars were evened); no rendered-page reader ran, and
+neither page was measured at 390 px other than by the browser suite's
+row-width test.
+
+### For Derek
+
+1. **A typed form for cell schematics.** 17.2's five are self-checks, and
+   17.3 and 17.4 key three more. A form would split at ‖, then at |, then
+   at commas, and read each member as a formula with its state.
+   **Recommendation:** build `answerForm="cell"` before the run of
+   17.3–17.7 (one Author-kind agent from a written specification, as
+   `run.md` step 6a says) and convert 17.2's five in that run; it needs a
+   decision on what is free — the order of two species in one phase
+   (Cu⁺, Cu²⁺), the state symbols, a concentration. The other side leaves
+   all eight as self-checks, which is what the playbook now says.
+2. **A hint's "above" flips a stem's "shown below"**
+   (`tools/lib/exercise-context.mjs` reads question and hint together), so
+   an item can bind to the figure above it and the lint passes. Taking the
+   direction from the question moves one binding in the corpus: Precalculus
+   3.4, line 384, from the degree-6 figure above it to the figure at line
+   395, which the lints agent judged the right one. The change is written
+   and not applied (`lints17-exercise-context.proposed.mjs`, in a
+   scratchpad that will not outlive the session — the diff is small and is
+   described in this item). **Recommendation:** apply it as a re-review
+   row of Precalculus 3.4 (one item re-hashed and re-solved), not inside a
+   Chemistry run.
+3. **The copper Check Your Learning names the form to enter** ("…with
+   HNO₃(*aq*) and H⁺(*aq*) among the reactants"), which shows two of the
+   key's reactants; the example above it shows the same two.
+   **Recommendation:** keep. The other side is a self-check, or a grader
+   that takes a strong acid as its ions.
+4. **17.1's Key terms are two terms the section does not teach**, as the
+   module's glossary has them. **Recommendation:** keep the rule (the
+   module's glossary, as it stands) and let 17.2 and 17.3 teach them; the
+   other side moves entries between pages against the source.
+5. **The chapter 13 state-symbol lint does not read a formula after a
+   coefficient** ("2B(g)"); the new chapter 17 lint does, and widening the
+   older one adds no hit today. **Recommendation:** widen it at the 16–17
+   consolidation, where the two lints become one.
+
+Carried: chapter 17's "0 kJ/mol" form (17.4, the next run's facts), the
+stem-or-caption typo rule and the unused four-scenarios images (the 16–17
+consolidation).
+
+### Next
+
+Sections 17.3–17.7, from `docs/briefs/chemistry/run.md`; prep stands
+(pages, offsets, inventory; re-run `chemistry-shapes.mjs 17` for the
+reading lists, which the new column changes). That run removes the
+landing's "being written" paragraph and closes the 16–17 block, so
+Knowledge Check 6 and the block's consolidation follow it.

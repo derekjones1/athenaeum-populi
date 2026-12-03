@@ -217,21 +217,21 @@ Finally, identify the spectator ion(s), in this case Na⁺(*aq*), and remove it 
 $$\begin{aligned} &\ce{CO2(aq)} + \cancel{\ce{2Na+(aq)}} + \ce{2OH-(aq)} \\ &\quad \ce{->}\; \cancel{\ce{2Na+(aq)}} + \ce{CO3^2-(aq) + H2O(l)} \\[6pt] &\ce{CO2(aq) + 2OH-(aq) -> CO3^2-(aq) + H2O(l)} \end{aligned}$$
 
 {{< textin
-  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(aq) + H₂O(l) ⟶ NaOH(aq) + H₂(g) + Cl₂(g) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the molecular equation."
+  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(*aq*) + H₂O(*l*) ⟶ NaOH(*aq*) + H₂(*g*) + Cl₂(*g*) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the molecular equation."
   answer="2NaCl(aq) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g) + Cl₂(g)"
   answerForm="equation"
   hint="Balance by inspection, changing only the coefficients."
 >}}
 
 {{< textin
-  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(aq) + H₂O(l) ⟶ NaOH(aq) + H₂(g) + Cl₂(g) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the complete ionic equation."
+  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(*aq*) + H₂O(*l*) ⟶ NaOH(*aq*) + H₂(*g*) + Cl₂(*g*) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the complete ionic equation."
   answer="2Na⁺(aq) + 2Cl⁻(aq) + 2H₂O(l) ⟶ 2Na⁺(aq) + 2OH⁻(aq) + H₂(g) + Cl₂(g)"
   answerForm="equation"
   hint="Start from the balanced molecular equation and write each dissolved ionic compound as its dissociated ions, as the example above does."
 >}}
 
 {{< textin
-  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(aq) + H₂O(l) ⟶ NaOH(aq) + H₂(g) + Cl₂(g) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the net ionic equation."
+  question="Diatomic chlorine and sodium hydroxide (lye) are commodity chemicals produced in large quantities, along with diatomic hydrogen, via the electrolysis of brine, according to the following unbalanced equation: NaCl(*aq*) + H₂O(*l*) ⟶ NaOH(*aq*) + H₂(*g*) + Cl₂(*g*) (the source writes “electricity” over the arrow). Write balanced molecular, complete ionic, and net ionic equations for this process. Enter the net ionic equation."
   answer="2Cl⁻(aq) + 2H₂O(l) ⟶ 2OH⁻(aq) + H₂(g) + Cl₂(g)"
   answerForm="equation"
   hint="Compare each species on the two sides of the complete ionic equation, and remove any that appear unchanged on both."
@@ -346,21 +346,21 @@ equations must be balanced to accurately reflect the law of conservation of matt
 {{< /selfcheck >}}
 
 {{< textin
-  question="Balance the following equation: PCl₅(s) + H₂O(l) ⟶ POCl₃(l) + HCl(aq)."
+  question="Balance the following equation: PCl₅(*s*) + H₂O(*l*) ⟶ POCl₃(*l*) + HCl(*aq*)."
   answer="PCl₅(s) + H₂O(l) ⟶ POCl₃(l) + 2HCl(aq)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: Cu(s) + HNO₃(aq) ⟶ Cu(NO₃)₂(aq) + H₂O(l) + NO(g)."
+  question="Balance the following equation: Cu(*s*) + HNO₃(*aq*) ⟶ Cu(NO₃)₂(*aq*) + H₂O(*l*) + NO(*g*)."
   answer="3Cu(s) + 8HNO₃(aq) ⟶ 3Cu(NO₃)₂(aq) + 4H₂O(l) + 2NO(g)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: H₂(g) + I₂(s) ⟶ HI(s)."
+  question="Balance the following equation: H₂(*g*) + I₂(*s*) ⟶ HI(*s*)."
   answer="H₂(g) + I₂(s) ⟶ 2HI(s)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
@@ -369,35 +369,35 @@ equations must be balanced to accurately reflect the law of conservation of matt
 *Source note:* the source writes hydrogen iodide as a solid, HI(*s*). Hydrogen iodide melts at −51 °C ([NIST Chemistry WebBook](https://webbook.nist.gov/cgi/cbook.cgi?ID=C10034852&Mask=4): 222.15 K) and boils at −35 °C ([PubChem](https://pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/24841/JSON?heading=Boiling+Point): −35.1 °C at 760 mm Hg), so above that temperature it is a gas, HI(*g*), as [Section 2.7 Chemical Nomenclature](/physical-sciences/chemistry/02-atoms-molecules-and-ions/07-chemical-nomenclature/) writes it. The answer graded here follows the stem as printed.
 
 {{< textin
-  question="Balance the following equation: Fe(s) + O₂(g) ⟶ Fe₂O₃(s)."
+  question="Balance the following equation: Fe(*s*) + O₂(*g*) ⟶ Fe₂O₃(*s*)."
   answer="4Fe(s) + 3O₂(g) ⟶ 2Fe₂O₃(s)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: Na(s) + H₂O(l) ⟶ NaOH(aq) + H₂(g)."
+  question="Balance the following equation: Na(*s*) + H₂O(*l*) ⟶ NaOH(*aq*) + H₂(*g*)."
   answer="2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: (NH₄)₂Cr₂O₇(s) ⟶ Cr₂O₃(s) + N₂(g) + H₂O(g)."
+  question="Balance the following equation: (NH₄)₂Cr₂O₇(*s*) ⟶ Cr₂O₃(*s*) + N₂(*g*) + H₂O(*g*)."
   answer="(NH₄)₂Cr₂O₇(s) ⟶ Cr₂O₃(s) + N₂(g) + 4H₂O(g)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: P₄(s) + Cl₂(g) ⟶ PCl₃(l)."
+  question="Balance the following equation: P₄(*s*) + Cl₂(*g*) ⟶ PCl₃(*l*)."
   answer="P₄(s) + 6Cl₂(g) ⟶ 4PCl₃(l)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
 >}}
 
 {{< textin
-  question="Balance the following equation: PtCl₄(s) ⟶ Pt(s) + Cl₂(g)."
+  question="Balance the following equation: PtCl₄(*s*) ⟶ Pt(*s*) + Cl₂(*g*)."
   answer="PtCl₄(s) ⟶ Pt(s) + 2Cl₂(g)"
   answerForm="equation"
   hint="Count each element’s atoms on both sides and change only the coefficients, never the subscripts."
@@ -425,42 +425,42 @@ equations must be balanced to accurately reflect the law of conservation of matt
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: K₂C₂O₄(aq) + Ba(OH)₂(aq) ⟶ 2KOH(aq) + BaC₂O₄(s). Enter the complete ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: K₂C₂O₄(*aq*) + Ba(OH)₂(*aq*) ⟶ 2KOH(*aq*) + BaC₂O₄(*s*). Enter the complete ionic equation."
   answer="2K⁺(aq) + C₂O₄²⁻(aq) + Ba²⁺(aq) + 2OH⁻(aq) ⟶ 2K⁺(aq) + 2OH⁻(aq) + BaC₂O₄(s)"
   answerForm="equation"
   hint="Write every dissolved compound the molecular equation marks (aq) as its dissociated ions, and keep each solid, liquid, and gas as its formula."
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: K₂C₂O₄(aq) + Ba(OH)₂(aq) ⟶ 2KOH(aq) + BaC₂O₄(s). Enter the net ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: K₂C₂O₄(*aq*) + Ba(OH)₂(*aq*) ⟶ 2KOH(*aq*) + BaC₂O₄(*s*). Enter the net ionic equation."
   answer="Ba²⁺(aq) + C₂O₄²⁻(aq) ⟶ BaC₂O₄(s)"
   answerForm="equation"
   hint="Compare each species on the two sides of the complete ionic equation, and remove any that appear unchanged on both."
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: Pb(NO₃)₂(aq) + H₂SO₄(aq) ⟶ PbSO₄(s) + 2HNO₃(aq). Enter the complete ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: Pb(NO₃)₂(*aq*) + H₂SO₄(*aq*) ⟶ PbSO₄(*s*) + 2HNO₃(*aq*). Enter the complete ionic equation."
   answer="Pb²⁺(aq) + 2NO₃⁻(aq) + 2H⁺(aq) + SO₄²⁻(aq) ⟶ PbSO₄(s) + 2H⁺(aq) + 2NO₃⁻(aq)"
   answerForm="equation"
   hint="Write every dissolved compound the molecular equation marks (aq) as its dissociated ions, and keep each solid, liquid, and gas as its formula."
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: Pb(NO₃)₂(aq) + H₂SO₄(aq) ⟶ PbSO₄(s) + 2HNO₃(aq). Enter the net ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: Pb(NO₃)₂(*aq*) + H₂SO₄(*aq*) ⟶ PbSO₄(*s*) + 2HNO₃(*aq*). Enter the net ionic equation."
   answer="Pb²⁺(aq) + SO₄²⁻(aq) ⟶ PbSO₄(s)"
   answerForm="equation"
   hint="Compare each species on the two sides of the complete ionic equation, and remove any that appear unchanged on both."
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: CaCO₃(s) + H₂SO₄(aq) ⟶ CaSO₄(s) + CO₂(g) + H₂O(l). Enter the complete ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: CaCO₃(*s*) + H₂SO₄(*aq*) ⟶ CaSO₄(*s*) + CO₂(*g*) + H₂O(*l*). Enter the complete ionic equation."
   answer="CaCO₃(s) + 2H⁺(aq) + SO₄²⁻(aq) ⟶ CaSO₄(s) + CO₂(g) + H₂O(l)"
   answerForm="equation"
   hint="Write every dissolved compound the molecular equation marks (aq) as its dissociated ions, and keep each solid, liquid, and gas as its formula."
 >}}
 
 {{< textin
-  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: CaCO₃(s) + H₂SO₄(aq) ⟶ CaSO₄(s) + CO₂(g) + H₂O(l). Enter the net ionic equation."
+  question="From the balanced molecular equation, write the complete ionic and net ionic equations for the following: CaCO₃(*s*) + H₂SO₄(*aq*) ⟶ CaSO₄(*s*) + CO₂(*g*) + H₂O(*l*). Enter the net ionic equation."
   answer="CaCO₃(s) + 2H⁺(aq) + SO₄²⁻(aq) ⟶ CaSO₄(s) + CO₂(g) + H₂O(l)"
   answerForm="equation"
   hint="Compare each species on the two sides of the complete ionic equation, and remove any that appear unchanged on both."

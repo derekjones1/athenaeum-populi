@@ -153,7 +153,7 @@ Determine the values of $m$, $n$, and $k$ from the experimental data using the f
 | 3 | $7.00 \times 10^{-3}$ | $3.30 \times 10^{-10}$ |
 
 {{< textin
-  question="Acetaldehyde decomposes when heated to yield methane and carbon monoxide according to the equation: CH₃CHO(g) ⟶ CH₄(g) + CO(g). Determine the rate law and the rate constant for the reaction from the following experimental data, shown in the table above."
+  question="Acetaldehyde decomposes when heated to yield methane and carbon monoxide according to the equation: CH₃CHO(*g*) ⟶ CH₄(*g*) + CO(*g*). Determine the rate law and the rate constant for the reaction from the following experimental data, shown in the table above."
   answer="rate = k[CH₃CHO]²"
   answerForm="rate-law"
   hint="Compare the rates of two trials and how the concentration changes between them, as the solution above does for nitric oxide and ozone."
@@ -247,7 +247,7 @@ As in the example “Determining a Rate Law from Initial Rates” above, approac
 | 3 | 0.0020 | 0.0020 | 0.00046 |
 
 {{< textin
-  question="Use the provided initial rate data, shown in the table above, to derive the rate law for the reaction whose equation is: OCl⁻(aq) + I⁻(aq) ⟶ OI⁻(aq) + Cl⁻(aq). Determine the rate law expression and the value of the rate constant k with appropriate units for this reaction."
+  question="Use the provided initial rate data, shown in the table above, to derive the rate law for the reaction whose equation is: OCl⁻(*aq*) + I⁻(*aq*) ⟶ OI⁻(*aq*) + Cl⁻(*aq*). Determine the rate law expression and the value of the rate constant k with appropriate units for this reaction."
   answer="rate = k[OCl⁻]²[I⁻]"
   answerForm="rate-law"
   hint="Compare two trials in which only one concentration changes, as the solution above does."
@@ -449,7 +449,7 @@ the rate is not affected
 | Rate (mol/L/h) | $8.0 \times 10^{-10}$ | $3.2 \times 10^{-9}$ | $7.2 \times 10^{-9}$ |
 
 {{< textin
-  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂. 2NOCl(g) ⟶ 2NO(g) + Cl₂(g). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."
+  question="Nitrosyl chloride, NOCl, decomposes to NO and Cl₂. 2NOCl(*g*) ⟶ 2NO(*g*) + Cl₂(*g*). Determine the rate law, the rate constant, and the overall order for this reaction from the following data, shown in the table above."
   answer="rate = k[NOCl]²"
   answerForm="rate-law"
   hint="Compare how the rate changes from one column of the table to the next with how the concentration changes, as the method of initial rates does."
@@ -477,7 +477,7 @@ the rate is not affected
 | 1.00 | 1.00 | 9.12 |
 
 {{< textin
-  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(g) + Cl₂(g) ⟶ 2NOCl(g). The following initial rates of reaction have been observed for certain reactant concentrations, shown in the table above. What is the rate law that describes the rate’s dependence on the concentrations of NO and Cl₂? What is the rate constant? What are the orders with respect to each reactant?"
+  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(*g*) + Cl₂(*g*) ⟶ 2NOCl(*g*). The following initial rates of reaction have been observed for certain reactant concentrations, shown in the table above. What is the rate law that describes the rate’s dependence on the concentrations of NO and Cl₂? What is the rate constant? What are the orders with respect to each reactant?"
   answer="rate = k[NO]²[Cl₂]"
   answerForm="rate-law"
   hint="Compare two rows of the table in which only one concentration changes, as the method of initial rates does."

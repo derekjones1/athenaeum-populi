@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 16,
-      "mappedSections": 82,
+      "localChapters": 17,
+      "mappedSections": 84,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8006,6 +8006,24 @@
       "moduleId": "m68819",
       "sourceTitle": "Free Energy",
       "moduleSha256": "cbc33604cd408750562b60077e08a75a58c575e98b3e8b51f8bf28322d36968c"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/01-review-of-redox-chemistry.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.1",
+      "moduleId": "m68821",
+      "sourceTitle": "Review of Redox Chemistry",
+      "moduleSha256": "990645483d507b5218ff279e67605a8c8a6bb8af995df7110f3df807892c8bf5"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/02-galvanic-cells.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.2",
+      "moduleId": "m68822",
+      "sourceTitle": "Galvanic Cells",
+      "moduleSha256": "738c5b8ecc4ae7ea2438afb601f588452848c2b02553a86151a06e6e3bf63322"
     }
   ],
   "appendices": [

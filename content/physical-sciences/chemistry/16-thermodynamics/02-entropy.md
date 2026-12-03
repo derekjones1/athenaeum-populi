@@ -275,11 +275,11 @@ at room temperature, I₂ is a solid, Br₂ is a liquid, and Cl₂ is a gas
 
 {{< multiplechoice
   question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₃H₇OH(*l*)."
-  answer="C₃H₇OH(l)"
+  answer="C₃H₇OH(*l*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
-C₂H₅OH(l)
-C₃H₇OH(l)
+C₂H₅OH(*l*)
+C₃H₇OH(*l*)
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₃H₇OH(*l*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
@@ -292,11 +292,11 @@ more microstates describing its motions are available at any given temperature
 
 {{< multiplechoice
   question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₂H₅OH(*g*)."
-  answer="C₂H₅OH(g)"
+  answer="C₂H₅OH(*g*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
-C₂H₅OH(l)
-C₂H₅OH(g)
+C₂H₅OH(*l*)
+C₂H₅OH(*g*)
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: C₂H₅OH(*l*) or C₂H₅OH(*g*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}
@@ -308,11 +308,11 @@ it is in the gaseous state
 
 {{< multiplechoice
   question="Indicate which substance in the following pair has the higher entropy value and explain your choice: 2H(*g*) or H(*g*)."
-  answer="2H(g)"
+  answer="2H(*g*)"
   hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is."
 >}}
-2H(g)
-H(g)
+2H(*g*)
+H(*g*)
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Indicate which substance in the following pair has the higher entropy value and explain your choice: 2H(*g*) or H(*g*)." hint="Weigh the factors that affect entropy in the subsection on predicting its sign — the physical state and the size and complexity of the particles — and ask whether entropy depends on how much substance there is." >}}

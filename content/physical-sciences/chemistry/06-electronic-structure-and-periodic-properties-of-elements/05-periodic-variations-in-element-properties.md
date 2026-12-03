@@ -312,7 +312,7 @@ Te
 {{< /multiplechoice >}}
 
 {{< textin
-  question="Of the five elements Sn, Si, Sb, O, Te, which has the most endothermic reaction? (E represents an atom.) What name is given to the energy for the reaction? E(g) ⟶ E⁺(g) + e⁻. Enter the name of the energy."
+  question="Of the five elements Sn, Si, Sb, O, Te, which has the most endothermic reaction? (E represents an atom.) What name is given to the energy for the reaction? E(*g*) ⟶ E⁺(*g*) + e⁻. Enter the name of the energy."
   answer="first ionization energy"
   accept="IE1|first ionisation energy|first ionization potential|1st ionization energy"
   hint="Ask what particle the reaction starts from and how many electrons it removes."

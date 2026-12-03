@@ -389,3 +389,49 @@ test('every part the source gates hold to two units, and every page that has met
     assert.ok((listing.get(section) || 0) >= least, `${section} lists the row for ${listing.get(section) || 0} keyed units, of at least ${least}`);
   }
 });
+
+// The five misreadings of chapter 17 (December 3, 2026), each from the source's own text.
+test('chapter 17: a role answer opening "Species oxidized" reads the role row', () => {
+  const stem = 'Identify the oxidant and reductant in each reaction of the previous exercise. Al ( s ) + Zr 4+ ( a q ) ⟶ Al 3+ ( a q ) + Zr ( s )';
+  const rows = rowsFor({ keyed: true, stem, answer: 'Species oxidized = reducing agent: Al( s ); Species reduced = oxidizing agent: Zr^{4+} ( aq )', label: 'a' });
+  assert.ok(rows.includes('role'), rows.join(', '));
+  assert.ok(rowsFor({ keyed: true, stem, answer: 'Oxidized = reducing agent: SO 3^{2−}; reduced = oxidizing agent: Cu(OH) _2', label: 'a' }).includes('role'), '17.1 still');
+});
+
+test('chapter 17: amounts-per-part reads an amount, not an equation\'s coefficient or a formula\'s subscript', () => {
+  const refersStem = 'Balance each reaction below. (a) …';
+  const rows = (answer) => rowsFor({ keyed: true, stem: 'Identify the oxidant and reductant in each reaction of the previous exercise.', answer, label: 'b', refersStem });
+  assert.ok(!rows('2 Ag^{+} ( a q ) + Ni ( s ) ⟶ Ni^{2+} ( a q ) + 2Ag ( s )').includes('amounts-per-part'), 'a coefficient');
+  assert.ok(!rows('Oxidized: Al; reduced: Cr 2 O 7^{2−}; oxidizing agent: Cr 2 O 7^{2−}; reducing agent: Al').includes('amounts-per-part'), 'a formula');
+  assert.ok(!rows('Species oxidized = reducing agent: MnO _2 ( s ); Species reduced = oxidizing agent: ClO 3^{−} ( aq )').includes('amounts-per-part'), 'a subscript');
+  assert.ok(rows('0.435 mol Na, 0.217 mol Cl _2 , 15.4 g Cl _2').includes('amounts-per-part'), '4.3\'s amounts');
+  assert.ok(rows('mass Ca = 69.1 g mass Cl 2 = 122 g').includes('amounts-per-part'), '17.7\'s masses');
+  assert.ok(rows('1665 mol CO _2 , 73.3 kg CO _2').includes('amounts-per-part'), 'an integer before its unit');
+});
+
+test('chapter 17: a comparison chained through a number orders nothing', () => {
+  const stem = 'Why is it not possible for hydroxide ion (OH⁻) to appear in either of the half-reactions or the overall equation when balancing oxidation-reduction reactions in acidic solution?';
+  const answer = 'In basic solution, [OH^{−} ] > 1 × 10^{−7} M > [H^{+} ]. Hydrogen ion cannot appear as a reactant because its concentration is essentially zero.';
+  assert.ok(!rowsFor({ keyed: true, stem, answer }).includes('ordering'));
+  assert.ok(rowsFor({ keyed: true, stem: 'Explain.', answer: 'NaHSeO 3 < NaHSO 3 < NaHSO 4; in polyoxy acids the more electronegative central atom …' }).includes('ordering'), '14.3 still');
+});
+
+test('chapter 17: "an anode or a cathode? Explain." answered in sentences is a choice with its reason', () => {
+  const stem = 'An active (metal) electrode was found to lose mass as the oxidation-reduction reaction was allowed to proceed. Was the electrode an anode or a cathode? Explain.';
+  const answer = 'Active electrodes participate in the oxidation-reduction reaction. Since metals form cations, the electrode would lose mass if metal atoms in the electrode were to oxidize and go into solution. Oxidation occurs at the anode.';
+  const read = shapeOf(answer, stem);
+  assert.equal(read.shape, 'sentence');
+  assert.ok(rowsFor({ keyed: true, stem, answer }, read).includes('choice-with-reason'));
+  assert.ok(!rowsFor({ keyed: true, stem: 'Explain why the electrode loses mass.', answer }).includes('choice-with-reason'), 'no alternatives asked');
+});
+
+test('chapter 17: a cell schematic is its own shape, unflagged', () => {
+  for (const answer of ['Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni ( s )', 'Pt ( s ) │ Cu^{+} ( a q ), Cu^{2+} ( a q ) ║ Au^{3+} ( a q ) │ Au ( s )']) {
+    const read = shapeOf(answer, 'Write cell schematics for the following cell reactions.');
+    assert.equal(read.shape, 'cell-schematic', answer);
+    assert.equal(read.flag, undefined);
+    assert.ok(!read.rows.includes('nuclide') && !read.rows.includes('formula'));
+    assert.match(read.component, /no answer form reads it: a selfcheck with the source's schematic \(playbook, Formulas and equations, Not read by these forms\)/);
+  }
+  assert.deepEqual(formSections({ 'cell-schematic': 1 }), ['Formulas and equations']);
+});

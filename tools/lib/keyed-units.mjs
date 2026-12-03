@@ -97,8 +97,14 @@ const padded = (value) => ` ${value} `;
  * stem (docs/subjects/chemistry.md, page skeleton rule 9), and its path is
  * six words no source stem prints — enough to take an unlettered exercise
  * carried one member at a time (2.6's six chlorides) under the floor.
+ * …nor is the italic the book sets a state symbol in (docs/subjects/
+ * chemistry.md "State symbols"): the page's "4NO₂(*g*)" is the source's
+ * "4 NO 2 ( g )", read as the plain "4NO₂(g)" by every reader of the stem —
+ * the asterisks kept 13.4's printed 37(a) from printing its own lead-in
+ * character for character, and its key fell to the unmatched.
  */
-export const unlinked = (value) => cePrinted(String(value ?? '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1'));
+export const plainStateSymbols = (value) => String(value ?? '').replace(/\(\s*\*(s|l|g|aq)\*\s*\)/g, '($1)');
+export const unlinked = (value) => plainStateSymbols(cePrinted(String(value ?? '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')));
 
 const SUB_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
 const SUP_CHARS = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '−': '⁻' };
@@ -1318,7 +1324,9 @@ export function roleFirstParts(answer) {
   heads.forEach((head, index) => {
     const body = text.slice(head.index + head[0].length, index + 1 < heads.length ? heads[index + 1].index : text.length);
     for (const part of sequentialParts(body, { answer: true })?.parts ?? []) {
-      const value = part.text.replace(/[;,.]\s*$/, '').trim();
+      // The series' "and" before the last part ("(c) Mg(s); and (d) MnO₂(s)",
+      // 17.2's printed 5) belongs to the series, not to part (c)'s value.
+      const value = part.text.replace(/[;,.]?\s*\band\s*$/, '').replace(/[;,.]\s*$/, '').trim();
       byPart.set(part.label, [...(byPart.get(part.label) || []), `${head[1].trim()}: ${value}`]);
     }
   });

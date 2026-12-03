@@ -48,21 +48,21 @@ Note that the reaction quotient equations above are a simplification of more rig
 (c) $Q_c = \frac{[\ce{NO2}]^4[\ce{H2O}]^6}{[\ce{NH3}]^4[\ce{O2}]^7}$
 
 {{< textin
-  question="Write the concentration-based reaction quotient expression for the following reaction: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)."
+  question="Write the concentration-based reaction quotient expression for the following reaction: 2SO₂(*g*) + O₂(*g*) ⇌ 2SO₃(*g*)."
   answer="Qc = [SO₃]²/([SO₂]²[O₂])"
   answerForm="mass-action"
   hint="Use the general reaction quotient expression at the start of the section: each concentration takes the power of its coefficient in the balanced equation."
 >}}
 
 {{< textin
-  question="Write the concentration-based reaction quotient expression for the following reaction: C₄H₈(g) ⇌ 2C₂H₄(g)."
+  question="Write the concentration-based reaction quotient expression for the following reaction: C₄H₈(*g*) ⇌ 2C₂H₄(*g*)."
   answer="Qc = [C₂H₄]²/[C₄H₈]"
   answerForm="mass-action"
   hint="Use the general reaction quotient expression at the start of the section: each concentration takes the power of its coefficient in the balanced equation."
 >}}
 
 {{< textin
-  question="Write the concentration-based reaction quotient expression for the following reaction: 2C₄H₁₀(g) + 13O₂(g) ⇌ 8CO₂(g) + 10H₂O(g)."
+  question="Write the concentration-based reaction quotient expression for the following reaction: 2C₄H₁₀(*g*) + 13O₂(*g*) ⇌ 8CO₂(*g*) + 10H₂O(*g*)."
   answer="Qc = [CO₂]⁸[H₂O]¹⁰/([C₄H₁₀]²[O₂]¹³)"
   answerForm="mass-action"
   hint="Use the general reaction quotient expression at the start of the section: each concentration takes the power of its coefficient in the balanced equation."
@@ -350,21 +350,21 @@ $$
 *Source note:* the source converts 900 °C to kelvin by adding 273 and prints the temperature in this calculation as 1173. Here the temperature is converted with 273.15 ([Section 1.6 Mathematical Treatment of Measurement Results](/physical-sciences/chemistry/01-essential-ideas/06-mathematical-treatment-of-measurement-results/)) and printed with the digits that are carried, and only the result is rounded; the result is the same.
 
 {{< textin
-  question="Write the equation relating Kc to KP for the following reaction: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g). Write KP in terms of Kc, R, and T."
+  question="Write the equation relating Kc to KP for the following reaction: 2SO₂(*g*) + O₂(*g*) ⇌ 2SO₃(*g*). Write KP in terms of Kc, R, and T."
   answer="KP = Kc(RT)⁻¹"
   answerForm="mass-action"
   hint="Find Δn, the difference in the molar amounts of gaseous product and reactant, and use the relationship between Kc and KP above."
 >}}
 
 {{< textin
-  question="Write the equation relating Kc to KP for the following reaction: N₂O₄(g) ⇌ 2NO₂(g). Write KP in terms of Kc, R, and T."
+  question="Write the equation relating Kc to KP for the following reaction: N₂O₄(*g*) ⇌ 2NO₂(*g*). Write KP in terms of Kc, R, and T."
   answer="KP = Kc(RT)"
   answerForm="mass-action"
   hint="Find Δn, the difference in the molar amounts of gaseous product and reactant, and use the relationship between Kc and KP above."
 >}}
 
 {{< textin
-  question="Write the equation relating Kc to KP for the following reaction: C₃H₈(g) + 5O₂(g) ⇌ 3CO₂(g) + 4H₂O(g). Write KP in terms of Kc, R, and T."
+  question="Write the equation relating Kc to KP for the following reaction: C₃H₈(*g*) + 5O₂(*g*) ⇌ 3CO₂(*g*) + 4H₂O(*g*). Write KP in terms of Kc, R, and T."
   answer="KP = Kc(RT)"
   answerForm="mass-action"
   hint="Find Δn, the difference in the molar amounts of gaseous product and reactant, and use the relationship between Kc and KP above."
@@ -545,56 +545,56 @@ more liquid would evaporate than can condense back from the gas phase to the liq
 {{< /selfcheck >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CH₄(g) + Cl₂(g) ⇌ CH₃Cl(g) + HCl(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CH₄(*g*) + Cl₂(*g*) ⇌ CH₃Cl(*g*) + HCl(*g*)."
   answer="Qc = [CH₃Cl][HCl]/([CH₄][Cl₂])"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: N₂(g) + O₂(g) ⇌ 2NO(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: N₂(*g*) + O₂(*g*) ⇌ 2NO(*g*)."
   answer="Qc = [NO]²/([N₂][O₂])"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: 2SO₂(g) + O₂(g) ⇌ 2SO₃(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: 2SO₂(*g*) + O₂(*g*) ⇌ 2SO₃(*g*)."
   answer="Qc = [SO₃]²/([SO₂]²[O₂])"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: BaSO₃(s) ⇌ BaO(s) + SO₂(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: BaSO₃(*s*) ⇌ BaO(*s*) + SO₂(*g*)."
   answer="Qc = [SO₂]"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: P₄(g) + 5O₂(g) ⇌ P₄O₁₀(s)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: P₄(*g*) + 5O₂(*g*) ⇌ P₄O₁₀(*s*)."
   answer="Qc = 1/([P₄][O₂]⁵)"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: Br₂(g) ⇌ 2Br(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: Br₂(*g*) ⇌ 2Br(*g*)."
   answer="Qc = [Br]²/[Br₂]"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CH₄(g) + 2O₂(g) ⇌ CO₂(g) + 2H₂O(l)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CH₄(*g*) + 2O₂(*g*) ⇌ CO₂(*g*) + 2H₂O(*l*)."
   answer="Qc = [CO₂]/([CH₄][O₂]²)"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
 >}}
 
 {{< textin
-  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CuSO₄·5H₂O(s) ⇌ CuSO₄(s) + 5H₂O(g)."
+  question="Write the mathematical expression for the reaction quotient, Qc, for the following reaction: CuSO₄·5H₂O(*s*) ⇌ CuSO₄(*s*) + 5H₂O(*g*)."
   answer="Qc = [H₂O]⁵"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species a reaction quotient includes."
@@ -912,7 +912,7 @@ no
 ### Relate the magnitude of an equilibrium constant to properties of the chemical system
 
 {{< textin
-  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation AgCl(s) ⇌ Ag⁺(aq) + Cl⁻(aq). Is Kc > 1, < 1, or ≈ 1? Explain your answer. Write the expression for the equilibrium constant, Kc."
+  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation AgCl(*s*) ⇌ Ag⁺(*aq*) + Cl⁻(*aq*). Is Kc > 1, < 1, or ≈ 1? Explain your answer. Write the expression for the equilibrium constant, Kc."
   answer="Kc = [Ag⁺][Cl⁻]"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species an equilibrium constant expression includes."
@@ -936,7 +936,7 @@ the concentrations of ions are much less than 1 M
 {{< /selfcheck >}}
 
 {{< textin
-  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation Pb²⁺(aq) + 2Cl⁻(aq) ⇌ PbCl₂(s). Is Kc > 1, < 1, or ≈ 1? Explain your answer. Write the expression for the equilibrium constant, Kc."
+  question="Among the solubility rules previously discussed ([Section 4.2 Classifying Chemical Reactions](/physical-sciences/chemistry/04-stoichiometry-of-chemical-reactions/02-classifying-chemical-reactions/)) is the statement: All chlorides are soluble except Hg₂Cl₂, AgCl, PbCl₂, and CuCl. Write the expression for the equilibrium constant for the reaction represented by the equation Pb²⁺(*aq*) + 2Cl⁻(*aq*) ⇌ PbCl₂(*s*). Is Kc > 1, < 1, or ≈ 1? Explain your answer. Write the expression for the equilibrium constant, Kc."
   answer="Kc = 1/([Pb²⁺][Cl⁻]²)"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation; the Homogeneous Equilibria subsection says which species an equilibrium constant expression includes."

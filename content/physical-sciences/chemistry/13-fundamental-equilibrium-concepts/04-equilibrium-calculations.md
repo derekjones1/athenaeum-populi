@@ -522,7 +522,7 @@ the mass of Ni does change
 {{< /selfcheck >}}
 
 {{< textin
-  question="Consider the equilibrium 4NO₂(g) + 6H₂O(g) ⇌ 4NH₃(g) + 7O₂(g). What is the expression for the equilibrium constant (Kc) of the reaction?"
+  question="Consider the equilibrium 4NO₂(*g*) + 6H₂O(*g*) ⇌ 4NH₃(*g*) + 7O₂(*g*). What is the expression for the equilibrium constant (Kc) of the reaction?"
   answer="Kc = [NH₃]⁴[O₂]⁷/([NO₂]⁴[H₂O]⁶)"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation, as the Homogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes."
@@ -555,7 +555,7 @@ including NO₂
 #### Equilibrium constants
 
 {{< textin
-  question="A reaction is represented by this equation: A(aq) + 2B(aq) ⇌ 2C(aq). Write the mathematical expression for the equilibrium constant. Write it as Kc."
+  question="A reaction is represented by this equation: A(*aq*) + 2B(*aq*) ⇌ 2C(*aq*). Write the mathematical expression for the equilibrium constant. Write it as Kc."
   answer="Kc = [C]²/([A][B]²)"
   answerForm="mass-action"
   hint="Each concentration takes the power of its coefficient in the balanced equation, as the Homogeneous Equilibria subsection of Section 13.2 Equilibrium Constants describes."

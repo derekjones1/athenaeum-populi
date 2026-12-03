@@ -33,6 +33,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
+import { plainStateSymbols } from '../lib/keyed-units.mjs';
 import {
   SKIP_CLASSES, SOUND_COINCIDENCES, chemSpans, mathliveSpelling, parseReplayArgs,
 } from './verify-replay.mjs';
@@ -118,7 +119,7 @@ test('every sound-coincidence entry names one real fillin and one printed span',
         .filter(([rel]) => rel.endsWith(file))
         .flatMap(([, list]) => list);
       assert.ok(fillins.length > 0, `${file} has no fillins — the entry names a file that is not in the corpus`);
-      const matched = fillins.filter((params) => params.question.startsWith(prefix));
+      const matched = fillins.filter((params) => plainStateSymbols(params.question).startsWith(plainStateSymbols(prefix)));
       assert.equal(matched.length, 1,
         `the question prefix must name exactly ONE fillin, matched ${matched.length}`);
       const printed = matched[0].answerForm && /^(?:formula|equation)$/.test(matched[0].answerForm)

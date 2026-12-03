@@ -315,14 +315,14 @@ Therefore, $\Delta H^\circ_\text{f}[\ce{O3(g)}]$ = +143 kJ/mol.
 Note: The standard state of carbon is graphite, and phosphorus exists as P₄.
 
 {{< textin
-  question="Write the heat of formation reaction equation for: C₂H₅OC₂H₅(l). Type a fraction as 1/2."
+  question="Write the heat of formation reaction equation for: C₂H₅OC₂H₅(*l*). Type a fraction as 1/2."
   answer="4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)"
   answerForm="equation"
   hint="Form one mole of the compound from its elements in their standard states, as the example above does."
 >}}
 
 {{< textin
-  question="Write the heat of formation reaction equation for: Na₂CO₃(s). Type a fraction as 1/2."
+  question="Write the heat of formation reaction equation for: Na₂CO₃(*s*). Type a fraction as 1/2."
   answer="2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)"
   answerForm="equation"
   hint="Form one mole of the compound from its elements in their standard states, as the example above does."

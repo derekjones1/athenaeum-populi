@@ -527,7 +527,7 @@ A final check of atom and charge balance confirms the equation is balanced.
 | H | 4 | 4 |
 | charge | 2− | 2− |
 
-*Source note:* this example is not part of the source’s Section 4.2. It is the book’s own worked example from Section 17.1 Review of Redox Chemistry, placed here because the question below and four of this section’s exercises ask for an equation balanced in basic solution, which the source’s Section 4.2 lists as step 8 and does not work.
+*Source note:* this example is not part of the source’s Section 4.2. It is the book’s own worked example from [Section 17.1 Review of Redox Chemistry](/physical-sciences/chemistry/17-electrochemistry/01-review-of-redox-chemistry/), placed here because the question below and four of this section’s exercises ask for an equation balanced in basic solution, which the source’s Section 4.2 lists as step 8 and does not work.
 
 {{< textin
   question="In basic solution, molecular chlorine, Cl₂, reacts with hydroxide ions, OH⁻, to yield chloride ions, Cl⁻, and chlorate ions, ClO₃⁻. HINT: This is a *disproportionation reaction* in which the element chlorine is both oxidized and reduced. Write a balanced equation for this reaction."
@@ -738,28 +738,28 @@ oxidation-reduction
 #### Completing and balancing equations
 
 {{< textin
-  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Al(s) + F₂(g) ⟶."
+  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Al(*s*) + F₂(*g*) ⟶."
   answer="2Al(s) + 3F₂(g) ⟶ 2AlF₃(s)"
   answerForm="equation"
   hint="Find the oxidized element’s oxidation number from the electrons its atom loses to match the preceding noble gas, as in Section 2.6 Ionic and Molecular Compounds; give the other elements theirs from the guidelines for assigning oxidation numbers; then balance by inspection."
 >}}
 
 {{< textin
-  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Al(s) + CuBr₂(aq) ⟶ (single displacement)."
+  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Al(*s*) + CuBr₂(*aq*) ⟶ (single displacement)."
   answer="2Al(s) + 3CuBr₂(aq) ⟶ 3Cu(s) + 2AlBr₃(aq)"
   answerForm="equation"
   hint="Find the oxidized element’s oxidation number from the electrons its atom loses to match the preceding noble gas, as in Section 2.6 Ionic and Molecular Compounds; give the other elements theirs from the guidelines for assigning oxidation numbers; then balance by inspection."
 >}}
 
 {{< textin
-  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: P₄(s) + O₂(g) ⟶."
+  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: P₄(*s*) + O₂(*g*) ⟶."
   answer="P₄(s) + 5O₂(g) ⟶ P₄O₁₀(s)"
   answerForm="equation"
   hint="Find the oxidized element’s oxidation number from the electrons its atom loses to match the preceding noble gas, as in Section 2.6 Ionic and Molecular Compounds; give the other elements theirs from the guidelines for assigning oxidation numbers; then balance by inspection."
 >}}
 
 {{< textin
-  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Ca(s) + H₂O(l) ⟶ (products are a strong base and a diatomic gas)."
+  question="Complete and balance the following oxidation-reduction reaction, which gives the highest possible oxidation state for the oxidized atoms: Ca(*s*) + H₂O(*l*) ⟶ (products are a strong base and a diatomic gas)."
   answer="Ca(s) + 2H₂O(l) ⟶ Ca(OH)₂ + H₂(g)"
   answerForm="equation"
   hint="Find the oxidized element’s oxidation number from the electrons its atom loses to match the preceding noble gas, as in Section 2.6 Ionic and Molecular Compounds; give the other elements theirs from the guidelines for assigning oxidation numbers; then balance by inspection."
@@ -808,7 +808,7 @@ ZnS(s) + 2HCl(aq) ⟶ ZnCl₂(aq) + H₂S(g)
 ### Identify common acids and bases
 
 {{< textin
-  question="Complete and balance the following acid-base equation: HCl gas reacts with solid Ca(OH)₂(s)."
+  question="Complete and balance the following acid-base equation: HCl gas reacts with solid Ca(OH)₂(*s*)."
   answer="2HCl(g) + Ca(OH)₂(s) ⟶ CaCl₂(s) + 2H₂O(l)"
   answerForm="equation"
   hint="Identify the acid and the base, write the salt and water they form, and balance by inspection."
@@ -853,7 +853,7 @@ SrSO₄(s) + H₂O
 >}}
 
 {{< textin
-  question="Complete and balance the equation of the following reaction, which could be used to remove hydrogen sulfide from natural gas: Ca(OH)₂(s) + H₂S(g) ⟶."
+  question="Complete and balance the equation of the following reaction, which could be used to remove hydrogen sulfide from natural gas: Ca(OH)₂(*s*) + H₂S(*g*) ⟶."
   answer="Ca(OH)₂(s) + H₂S(g) ⟶ CaS(s) + 2H₂O(l)"
   answerForm="equation"
   hint="Identify the acid and the base, write the salt and the other products they form, and balance by inspection."
@@ -1016,56 +1016,56 @@ soluble
 #### Balancing half-reactions
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Sn⁴⁺(aq) ⟶ Sn²⁺(aq). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Sn⁴⁺(*aq*) ⟶ Sn²⁺(*aq*). Type an electron as e-."
   answer="Sn⁴⁺(aq) + 2e⁻ ⟶ Sn²⁺(aq)"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): [Ag(NH₃)₂]⁺(aq) ⟶ Ag(s) + NH₃(aq). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): [Ag(NH₃)₂]⁺(*aq*) ⟶ Ag(*s*) + NH₃(*aq*). Type an electron as e-."
   answer="[Ag(NH₃)₂]⁺(aq) + e⁻ ⟶ Ag(s) + 2NH₃(aq)"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Hg₂Cl₂(s) ⟶ Hg(l) + Cl⁻(aq). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Hg₂Cl₂(*s*) ⟶ Hg(*l*) + Cl⁻(*aq*). Type an electron as e-."
   answer="Hg₂Cl₂(s) + 2e⁻ ⟶ 2Hg(l) + 2Cl⁻(aq)"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): H₂O(l) ⟶ O₂(g) (in acidic solution). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): H₂O(*l*) ⟶ O₂(*g*) (in acidic solution). Type an electron as e-."
   answer="2H₂O(l) ⟶ O₂(g) + 4H⁺(aq) + 4e⁻"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): IO₃⁻(aq) ⟶ I₂(s) (in basic solution). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): IO₃⁻(*aq*) ⟶ I₂(*s*) (in basic solution). Type an electron as e-."
   answer="6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq)"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method, with step 5 balancing the charge by adding electrons, then carry out step 8, the additional steps for reactions in basic media."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): SO₃²⁻(aq) ⟶ SO₄²⁻(aq) (in acidic solution). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): SO₃²⁻(*aq*) ⟶ SO₄²⁻(*aq*) (in acidic solution). Type an electron as e-."
   answer="H₂O(l) + SO₃²⁻(aq) ⟶ SO₄²⁻(aq) + 2H⁺(aq) + 2e⁻"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): MnO₄⁻(aq) ⟶ Mn²⁺(aq) (in acidic solution). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): MnO₄⁻(*aq*) ⟶ Mn²⁺(*aq*) (in acidic solution). Type an electron as e-."
   answer="8H⁺(aq) + MnO₄⁻(aq) + 5e⁻ ⟶ Mn²⁺(aq) + 4H₂O(l)"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method; step 5 balances the charge by adding electrons."
 >}}
 
 {{< textin
-  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Cl⁻(aq) ⟶ ClO₃⁻(aq) (in basic solution). Type an electron as e-."
+  question="Complete and balance the following half-reaction (steps 2–5 in half-reaction method): Cl⁻(*aq*) ⟶ ClO₃⁻(*aq*) (in basic solution). Type an electron as e-."
   answer="Cl⁻(aq) + 6OH⁻(aq) ⟶ ClO₃⁻(aq) + 3H₂O(l) + 6e⁻"
   answerForm="equation"
   hint="Follow steps 2 to 5 of the half-reaction method, with step 5 balancing the charge by adding electrons, then carry out step 8, the additional steps for reactions in basic media."
@@ -1074,56 +1074,56 @@ soluble
 #### Balancing equations by the half-reaction method
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: Sn²⁺(aq) + Cu²⁺(aq) ⟶ Sn⁴⁺(aq) + Cu⁺(aq)."
+  question="Balance the following equation according to the half-reaction method: Sn²⁺(*aq*) + Cu²⁺(*aq*) ⟶ Sn⁴⁺(*aq*) + Cu⁺(*aq*)."
   answer="Sn²⁺(aq) + 2Cu²⁺(aq) ⟶ Sn⁴⁺(aq) + 2Cu⁺(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: H₂S(g) + Hg₂²⁺(aq) ⟶ Hg(l) + S(s) (in acid)."
+  question="Balance the following equation according to the half-reaction method: H₂S(*g*) + Hg₂²⁺(*aq*) ⟶ Hg(*l*) + S(*s*) (in acid)."
   answer="H₂S(g) + Hg₂²⁺(aq) + 2H₂O(l) ⟶ 2Hg(l) + S(s) + 2H₃O⁺(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: CN⁻(aq) + ClO₂(aq) ⟶ CNO⁻(aq) + Cl⁻(aq) (in acid)."
+  question="Balance the following equation according to the half-reaction method: CN⁻(*aq*) + ClO₂(*aq*) ⟶ CNO⁻(*aq*) + Cl⁻(*aq*) (in acid)."
   answer="5CN⁻(aq) + 2ClO₂(aq) + 3H₂O(l) ⟶ 5CNO⁻(aq) + 2Cl⁻(aq) + 2H₃O⁺(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: Fe²⁺(aq) + Ce⁴⁺(aq) ⟶ Fe³⁺(aq) + Ce³⁺(aq)."
+  question="Balance the following equation according to the half-reaction method: Fe²⁺(*aq*) + Ce⁴⁺(*aq*) ⟶ Fe³⁺(*aq*) + Ce³⁺(*aq*)."
   answer="Fe²⁺(aq) + Ce⁴⁺(aq) ⟶ Fe³⁺(aq) + Ce³⁺(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: HBrO(aq) ⟶ Br⁻(aq) + O₂(g) (in acid)."
+  question="Balance the following equation according to the half-reaction method: HBrO(*aq*) ⟶ Br⁻(*aq*) + O₂(*g*) (in acid)."
   answer="2HBrO(aq) + 2H₂O(l) ⟶ 2H₃O⁺(aq) + 2Br⁻(aq) + O₂(g)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: MnO₄⁻(aq) + NO₂⁻(aq) ⟶ MnO₂(s) + NO₃⁻(aq) (in base)."
+  question="Balance the following equation according to the half-reaction method: MnO₄⁻(*aq*) + NO₂⁻(*aq*) ⟶ MnO₂(*s*) + NO₃⁻(*aq*) (in base)."
   answer="2MnO₄⁻(aq) + 3NO₂⁻(aq) + H₂O(l) ⟶ 2MnO₂(s) + 3NO₃⁻(aq) + 2OH⁻(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions, follow the steps of the half-reaction method, and finish with the additional steps for basic media."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: MnO₄²⁻(aq) ⟶ MnO₄⁻(aq) + MnO₂(s) (in base)."
+  question="Balance the following equation according to the half-reaction method: MnO₄²⁻(*aq*) ⟶ MnO₄⁻(*aq*) + MnO₂(*s*) (in base)."
   answer="3MnO₄²⁻(aq) + 2H₂O(l) ⟶ 2MnO₄⁻(aq) + 4OH⁻(aq) + MnO₂(s)"
   answerForm="equation"
   hint="Write one half-reaction for manganate becoming permanganate and one for manganate becoming MnO₂, follow the half-reaction method, and finish with the additional steps for basic media."
 >}}
 
 {{< textin
-  question="Balance the following equation according to the half-reaction method: Br₂(l) + SO₂(g) ⟶ Br⁻(aq) + SO₄²⁻(aq) (in acid)."
+  question="Balance the following equation according to the half-reaction method: Br₂(*l*) + SO₂(*g*) ⟶ Br⁻(*aq*) + SO₄²⁻(*aq*) (in acid)."
   answer="Br₂(l) + SO₂(g) + 2H₂O(l) ⟶ 4H⁺(aq) + 2Br⁻(aq) + SO₄²⁻(aq)"
   answerForm="equation"
   hint="Split the reaction into its two half-reactions and follow the steps of the half-reaction method."

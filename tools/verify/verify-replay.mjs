@@ -75,6 +75,7 @@ import { fileURLToPath } from 'node:url';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { checkAnswer, checkFormAsGraded, describeFormFeedback } from '../../assets/js/lib/math/check-answer.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
+import { plainStateSymbols } from '../lib/keyed-units.mjs';
 
 // file (repo-relative) + a question prefix that names ONE fillin + the exact
 // printed SPAN that coincides + why that coincidence is sound.
@@ -84,7 +85,11 @@ import { checkText } from '../../assets/js/lib/text/check-text.mjs';
  * dropped), and for an equation every run around an arrow, cut at the colon,
  * semicolon, or sentence end before it.
  */
-export function chemSpans(question, form) {
+export function chemSpans(printedQuestion, form) {
+  // A state symbol the book sets italic ("Fe²⁺(*aq*)", docs/subjects/
+  // chemistry.md "State symbols") is copied as the learner sees it,
+  // "Fe²⁺(aq)": the asterisks are markup, not a span's characters.
+  const question = plainStateSymbols(printedQuestion);
   // A configuration the stem prints ("Using complete subshell notation
   // (1s²2s²2p⁶, and so forth)", 6.4; "Which atom has the electron
   // configuration 1s²…4d²?"): each run of subshells, a core included.
@@ -289,7 +294,7 @@ function replayFile(file) {
     // Allowlist entries are read per SPAN, so a fillin with one sound
     // coincidence still has every other span it prints replayed.
     const exempt = new Set(SOUND_COINCIDENCES
-      .filter(([f, prefix]) => rel.endsWith(f) && q.startsWith(prefix))
+      .filter(([f, prefix]) => rel.endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
       .map(([, , span]) => span));
     const spans = [];
     let prose = q;
@@ -368,7 +373,7 @@ function replayFile(file) {
       // formula or equation is replayed; a sound one is listed like a
       // fill-in's.
       const exempt = new Set(SOUND_COINCIDENCES
-        .filter(([f, prefix]) => rel.endsWith(f) && q.startsWith(prefix))
+        .filter(([f, prefix]) => rel.endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
         .map(([, , span]) => span));
       for (const span of chemSpans(q, form)) {
         if (exempt.has(span)) { skipped['allowlisted span'] += 1; continue; }

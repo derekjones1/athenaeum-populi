@@ -5533,6 +5533,57 @@ const APPENDIX_PARENTHESIS = /\s*\((?:[^()[\]]|\[[^\]]*\]\([^)]*\))*\)/g;
 export const withoutAppendixParenthesis = (question) => String(question ?? '')
   .replace(APPENDIX_PARENTHESIS, (match) => (/\b(?:is|are) in \[Appendix [A-Z]\]\(/.test(match) ? '' : match));
 
+/* ---- cell schematics ------------------------------------------------------ */
+
+const SCHEMATIC_SUBSCRIPTS = '₀₁₂₃₄₅₆₇₈₉';
+
+/**
+ * A text with every writing of a cell schematic's bars made one: math read
+ * as it prints (`\ce{…}` unwrapped, `\parallel` and `||` the double bar,
+ * `\mid` and `|` the single), ∥ and ‖ read as ║, ∣ and | as │; then folded
+ * so the source's "Mg^{2+} ( a q )" and the page's "Mg²⁺(*aq*)" and
+ * `Mg^2+(aq)` are one string — no spaces, markup, or carets, sub- and
+ * superscript digits and signs as plain characters.
+ */
+export function foldedSchematicText(text) {
+  return String(text ?? '')
+    .replace(/\$+([^$]*)\$+/g, (match, tex) => ` ${tex
+      .replace(/\\ce\{((?:[^{}]|\{[^{}]*\})*)\}/g, ' $1 ')
+      .replace(/\\parallel|\\Vert|\|\|/g, ' ║ ')
+      .replace(/\\mid|\\vert|\|/g, ' │ ')} `)
+    .replace(/[∥‖]/g, '║').replace(/[∣|]/g, '│')
+    .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (digit) => String(SUPERSCRIPT_DIGITS[digit]))
+    .replace(/[₀₁₂₃₄₅₆₇₈₉]/g, (digit) => String(SCHEMATIC_SUBSCRIPTS.indexOf(digit)))
+    .replace(/⁺/g, '+').replace(/[⁻−–—]/g, '-')
+    .replace(/\\text\b|[\s*_^{}\\]/g, '');
+}
+
+/**
+ * The cell schematics a source answer prints, each folded
+ * (`foldedSchematicText`): every sentence or clause — split at ".", ";", or
+ * ":" — that holds a │ or ║, its closing punctuation dropped.
+ */
+export function cellSchematics(text) {
+  return String(text ?? '').split(/[;:]|\.(?=\s|$)/)
+    .filter((clause) => /[│║]/.test(clause))
+    .map((clause) => foldedSchematicText(clause).replace(/[.,;]+$/, ''))
+    .filter(Boolean);
+}
+
+/**
+ * Whether a folded model answer carries `schematic` whole: present, and not
+ * the inside of a longer schematic (no bar or comma directly before or after
+ * it, so "…│Ni(s)│Pt(s)" does not carry "…│Ni(s)").
+ */
+export function schematicCarried(carried, schematic) {
+  for (let at = carried.indexOf(schematic); at !== -1; at = carried.indexOf(schematic, at + 1)) {
+    const before = carried[at - 1] ?? '';
+    const after = carried[at + schematic.length] ?? '';
+    if (!/[│║,]/.test(before) && !/[│║,]/.test(after)) return true;
+  }
+  return false;
+}
+
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
@@ -5926,7 +5977,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     //   the one its question closes with ("…covalent network solid: X.").
     const segments = unit.answer.split(';').map((segment) => /^\s*([^:]+):\s*(.+)$/s.exec(segment)
       ?? /^\s*([A-Z][A-Za-z0-9]{0,3})\s*=\s*([a-z].*)$/s.exec(segment)).filter(Boolean)
-      .map((match) => ({ head: foldedPlain(match[1]), body: match[2].trim() }));
+      // A head that names two roles with "=" ("Oxidized = reducing agent",
+      // 17.1's printed 7; "Species oxidized = reducing agent", 17.2's printed
+      // 5) is split BEFORE folding, which drops the "=": each side is a role,
+      // "Species oxidized" read as "oxidized".
+      .map((match) => ({ head: foldedPlain(match[1]), roles: match[1].split(/\s*=\s*/).map((role) => foldedPlain(role).replace(/^species /, '')).filter(Boolean), body: match[2].trim() }));
     let said = unit.answer;
     // …and a list sorted into the options by SENTENCES, each listing its
     // members and then their category: "P, I, Cl, and O would form anions
@@ -6064,7 +6119,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const holding = sorted.filter((segment) => segment.body.split(/,|\sand\s/).map((member) => foldedPlain(member)).filter(Boolean)
         .some((member) => asked.includes(` ${member} `)));
       const closing = ` ${foldedPlain(item.question.split(/(?<=[.?!:])\s+/).pop())} `;
-      const roles = segments.filter((segment) => segment.head.split(/\s*=\s*|\s{2,}/).concat(segment.head)
+      const roles = segments.filter((segment) => segment.head.split(/\s*=\s*|\s{2,}/).concat(segment.head, segment.roles)
         .some((role) => role && closing.includes(` ${role} `)));
       if (sorted.length === segments.length && holding.length === 1) said = holding[0].head;
       else if (!sorted.length && roles.length === 1) said = roles[0].body;
@@ -6746,6 +6801,23 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // [11], H₂O(aq) printed H₂O(l)): `sampleChanges`, as above.
     if (folded.status === 'verbatim' || folded.status === 'reworded') {
       judged = /\bSample answer:/.test(String(item.model ?? '')) ? { ...folded, ...sampleChanges(unit.answer, item.model) } : folded;
+    }
+  }
+  // A cell schematic ("Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni ( s )",
+  // 17.2): no answer form reads one, so it is a selfcheck whose model answer
+  // is the source's schematic. Its words are a handful of symbols the
+  // reversed cell shares, so the word judge reads the half-cells swapped,
+  // the two bars exchanged, or a charge changed as the source's answer. Held
+  // to the schematic itself instead: every schematic the source prints is
+  // carried, species for species, bar for bar, in any of its writings —
+  // `$\ce{… \mid … \parallel …}$`, `|` and `||` inside \ce, or Unicode
+  // text with │ and ║ (`cellSchematics`).
+  if (item.type === 'selfcheck' && (judged.status === 'verbatim' || judged.status === 'reworded')) {
+    const printed = cellSchematics(unit.answer);
+    const carried = foldedSchematicText(item.model);
+    const missing = printed.filter((schematic) => !schematicCarried(carried, schematic));
+    if (missing.length) {
+      return { status: 'key-differs', exercise, detail: `the model answer does not carry the cell schematic source ${unit.id} prints (${JSON.stringify(unit.answer.slice(0, 120))}), half-cell for half-cell and bar for bar` };
     }
   }
   // The WORD of an answer whose other pieces are quantities the fill-ins

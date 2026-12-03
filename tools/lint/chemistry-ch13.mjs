@@ -92,19 +92,19 @@ export function appendixLinkImperative(text, items, filename = '') {
  * "Notation", state symbols): a parenthesized g, l, s, or aq directly after
  * a Unicode formula — "NO(g)", "Cl₂(g)", "Mg(OH)₂(s)", "E⁺(g)" — outside
  * math (so outside `\ce{…}`) in the question of a fill-in, multiple choice,
- * or self-check is `NO(*g*)`. A `textin` stem is exempt (it renders no
- * italics), and an alt or longdesc is never read. `uprightStateSymbolsInBody`
+ * or self-check is `NO(*g*)`. A `textin` stem is read by chemistry-ch17.mjs
+ * (`uprightStateInTextinStem`: it renders Markdown too), and an alt or longdesc is never read. `uprightStateSymbolsInBody`
  * reads the body prose the same way (items, shortcode tags, the footer, the
  * frontmatter, code, and math blanked).
  */
 const UPRIGHT_STATE = /(?<![\p{L}\d*])((?:[A-Z][a-z]?|[₀-₉⁰-⁹⁺⁻]|\((?:[A-Z][a-z]?[₀-₉]*)+\)[₀-₉]*)+)\((g|l|s|aq)\)/gu;
 const uprightStates = (s) => [...blankMath(s).matchAll(UPRIGHT_STATE)];
-const stateFix = (m) => `${m[1]}(*${m[2]}*)`;
+export const stateFix = (m) => `${m[1]}(*${m[2]}*)`;
 export function uprightStateSymbolsInStems(text, items) {
   const hits = [];
   for (const item of items.filter((entry) => ['fillin', 'multiplechoice', 'selfcheck'].includes(entry.kind))) {
     const found = uprightStates(item.params.question ?? '');
-    if (found.length) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sets the state symbol${found.length > 1 ? 's' : ''} of ${found.map((m) => m[0]).join(', ')} upright — a state symbol in prose is italic, ${stateFix(found[0])} (playbook "Notation"; a \`textin\` stem stays upright)` });
+    if (found.length) hits.push({ index: item.index, message: `${labelOf(item)}: its stem sets the state symbol${found.length > 1 ? 's' : ''} of ${found.map((m) => m[0]).join(', ')} upright — a state symbol in prose is italic, ${stateFix(found[0])} (playbook "Notation")` });
   }
   return hits;
 }

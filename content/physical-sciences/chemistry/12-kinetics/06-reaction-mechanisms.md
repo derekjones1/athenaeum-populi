@@ -212,7 +212,7 @@ Substituting this expression into the rate law for step 2 yields:
 $$\text{rate}_2 = \text{rate}_\text{overall} = \left(\frac{k_2k_1}{k_{-1}}\right)[\ce{NO}]^2[\ce{Cl2}]$$
 
 {{< textin
-  question="The first step of a proposed multistep mechanism is: F₂(g) ⇌ 2F(g) (fast). Derive the equation relating atomic fluorine concentration to molecular fluorine concentration. Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the step’s forward and reverse reactions."
+  question="The first step of a proposed multistep mechanism is: F₂(*g*) ⇌ 2F(*g*) (fast). Derive the equation relating atomic fluorine concentration to molecular fluorine concentration. Write [F] in terms of [F₂] and the rate constants k₁ and k₋₁ of the step’s forward and reverse reactions."
   answer="[F] = (k₁[F₂]/k₋₁)¹⁄²"
   answerForm="mass-action"
   hint="Assume the fast step is at equilibrium, as the example assumes for its first step, and set the rates of its forward and reverse reactions equal."
@@ -302,7 +302,7 @@ if the reaction is an elementary reaction, then doubling the concentration of A 
 >}}
 
 {{< textin
-  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. 2NO(g) + 2H₂(g) ⟶ N₂(g) + 2H₂O(g). Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Write the overall rate law for the reaction."
+  question="Experiments were conducted to study the rate of the reaction represented by this equation. This question is taken from the Chemistry Advanced Placement Examination and is used with the permission of the Educational Testing Service. 2NO(*g*) + 2H₂(*g*) ⟶ N₂(*g*) + 2H₂O(*g*). Initial concentrations and rates of reaction are given here, in the table above. Consider the following question: Write the overall rate law for the reaction."
   answer="rate = k[NO]²[H₂]"
   answerForm="rate-law"
   hint="Compare two experiments of the table in which only one concentration changes, as the method of initial rates does."

@@ -266,52 +266,52 @@ T-shaped (two lone pairs on A) sp³d
 {{< /selfcheck >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: circular S₈ molecule. Enter the molecular geometry about each sulfur atom."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: circular S₈ molecule. Enter the molecular geometry about each sulfur atom."
   answer="bent"
   accept="angular"
   hint="Count the bonding pairs and lone pairs around a sulfur atom in the Lewis structure, then apply VSEPR theory as in Section 7.6 Molecular Structure and Polarity."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: circular S₈ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: circular S₈ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
   answer="sp³"
   hint="Count the regions of electron density around a sulfur atom in its Lewis structure."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₂ molecule. Enter the molecular geometry."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₂ molecule. Enter the molecular geometry."
   answer="bent"
   accept="angular"
   hint="Count the bonding pairs and lone pairs around a sulfur atom in the Lewis structure, then apply VSEPR theory as in Section 7.6 Molecular Structure and Polarity."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₂ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₂ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
   answer="sp²"
   hint="Count the regions of electron density around a sulfur atom in its Lewis structure."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₃ molecule. Enter the molecular geometry."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₃ molecule. Enter the molecular geometry."
   answer="trigonal planar"
   hint="Count the bonding pairs and lone pairs around a sulfur atom in the Lewis structure, then apply VSEPR theory as in Section 7.6 Molecular Structure and Polarity."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₃ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₃ molecule. Enter the hybridization of sulfur. Type any superscript as an ordinary number."
   answer="sp²"
   hint="Count the regions of electron density around a sulfur atom in its Lewis structure."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: H₂SO₄ molecule (the hydrogen atoms are bonded to oxygen atoms). Enter the molecular geometry."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: H₂SO₄ molecule (the hydrogen atoms are bonded to oxygen atoms). Enter the molecular geometry."
   answer="tetrahedral"
   accept="tetrahedron|tetrahedral geometry"
   hint="Count the bonding pairs and lone pairs around a sulfur atom in the Lewis structure, then apply VSEPR theory as in Section 7.6 Molecular Structure and Polarity."
 >}}
 
 {{< textin
-  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(s) + 8O₂(g) ⟶ 8SO₂(g); 2SO₂(g) + O₂(g) ⟶ 2SO₃(g); SO₃(g) + H₂O(l) ⟶ H₂SO₄(l). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: H₂SO₄ molecule (the hydrogen atoms are bonded to oxygen atoms). Enter the hybridization of sulfur. Type any superscript as an ordinary number."
+  question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: H₂SO₄ molecule (the hydrogen atoms are bonded to oxygen atoms). Enter the hybridization of sulfur. Type any superscript as an ordinary number."
   answer="sp³"
   hint="Count the regions of electron density around a sulfur atom in its Lewis structure."
 >}}

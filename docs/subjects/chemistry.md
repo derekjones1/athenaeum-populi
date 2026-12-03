@@ -1446,7 +1446,8 @@ one line each, "name, formula", in Unicode.) KaTeX's mhchem is built in:
   apply to this book**: its reactions are `$$\ce{…}$$`.
 - **State symbols** are upright inside `\ce{…}` and
   italic in prose as the book prints them, `H₂O(*l*)`, an item's stem
-  included (lint), a `textin`'s too.
+  included, a `textin`'s too (lint), and a `multiplechoice` option with
+  its `answer`.
 - **A cancelled unit is `\cancel{\text{…}}`**:
   `$$4.7\ \cancel{\text{g K}} \times \frac{1\ \text{mol K}}{39.098\ \cancel{\text{g K}}} = 0.12\ \text{mol K}$$`.
   The footer of a page that uses it says "unit cancellation set with a
@@ -1962,6 +1963,8 @@ words ("Which reactant is the oxidizing agent?"). One item, not one per
 role: with two reactants the second role is the first one's remainder. A
 second item where a second role is chosen among the products (14.1's
 conjugate base). Not a formula `textin`: the stem prints both candidates.
+The options carry a state symbol only where the source's answer prints it,
+and a chapter's role items close with one question.
 
 - **Where the source prints a role's answer as an ion inside a reactant**
   ("P³⁻ is oxidized, O₂ is reduced" for K₃P + O₂), the item asks the role
@@ -2392,7 +2395,7 @@ Rules for the key and the stem:
   H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
   of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
   A substance the module prints under two formulas adds each such writing of the key
-  (`B(OH)₃` for `H₃BO₃`, 15.2).
+  (`B(OH)₃` for `H₃BO₃`, 15.2). **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1).
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a
@@ -2405,7 +2408,13 @@ Rules for the key and the stem:
 - **Not read by these forms**, and a `selfcheck` until the chapter that
   meets them first settles a form: a nuclear equation with both numbers on
   every nuclide (chapter 21), a condensed structural formula with its bonds
-  drawn (chapter 20). An electron configuration and an ordering have their
+  drawn (chapter 20). **A cell schematic is one of them** (gate:
+  `verify:source-keys` holds the model answer to the source's schematic,
+  species, charge, and bar): one `selfcheck` per part, the schematic one
+  `$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$`, in the body
+  too, a `1\ \mathit{M}\ ` before a solute; outside math — a `textin`
+  stem, a rubric checkpoint — the bars are `|` and `‖` (U+2016), which the
+  site's face draws (test: `body-font-coverage`). An electron configuration and an ordering have their
   own forms (next section).
 - **A logarithm's answer is not asked rightly by `sig-figs:<n>`** — a pH,
   a pK, a ln k. The figures of a logarithm are its decimal places (pH 4.74

@@ -12159,6 +12159,29 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3866,
       "rationale": "The free energy changes printed exercise 41 gives for (a) and (c) do not agree with Appendix G (+83.8 kJ and −83.4 kJ against −9.2 and −79). The page prints the stems as the source has them and keys the printed values, with a Source note after part (a) only and a footer clause; parts (c) and (d) have none. Found by the claim pass in the §16.4 run, December 2, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/01-review-of-redox-chemistry.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68821",
+      "sourceElementIds": [
+        "fs-idm244057120",
+        "fs-idm254531968"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3879,
+      "rationale": "The module calls the nitrate ion a molecule (“the 1− charge on the molecule”) and states the oxidation-number sum rule for a molecule only, where m68710 (Section 4.2) states it for a molecule or polyatomic ion. The page prints both sentences as the source has them and adds a Source note after the display of the nitrate ion's charge sum, with a footer clause. Found by the claim pass in the §17.1 run, December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/02-galvanic-cells.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68822",
+      "sourceElementIds": [
+        "fs-idm66905104"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3884,
+      "rationale": "The cell-notation guideline says interfaces are “represented by vertical parallel lines” and never says what the single and the double line each mean, though every schematic of the module uses both. The page prints the guideline as the source has it and adds a Source note after the list (a single line marks a phase boundary, the double line the junction between the half-cells, here the salt bridge, citing IUPAC, Quantities, Units and Symbols in Physical Chemistry, 3rd ed., Section 2.13), with a footer clause. Found by the claim pass in the §17.2 run, December 3, 2026."
     }
   ]
 }

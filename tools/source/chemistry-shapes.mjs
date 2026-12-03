@@ -67,7 +67,8 @@ const NUMBER = /^[−–-]?\d[\d,.]*(?:\s*[×x]\s*10\s*\^?\s*\{?[−–-]?\d+\}?
  * names the rows of the playbook's "Shape rows" the shape alone points to
  * (`rowsFor` adds what the stem and the unit show).
  * Shapes: number, formula, equation, equation+, configuration, ordering,
- * quantum-numbers, rate-law, mass-action, subshell, words, sentence, drawing.
+ * quantum-numbers, rate-law, mass-action, subshell, words, sentence, drawing,
+ * cell-schematic.
  */
 /** A bracketed species squashed for comparison: "[ HCO 3 − ]" and "[ HCO 3^{−} ]" both "HCO3−". */
 export const squashSpecies = (text) => String(text).replace(/^\s*\[|\]\s*$/g, '').replace(/[\s_^{}]/g, '').replace(/[–-]/g, '−');
@@ -80,6 +81,9 @@ export function listConcentrations(stem) {
 export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
   if (!text) return { shape: 'drawing', rows: ['drawing'], component: 'selfcheck with the figure as the model answer' };
+  // A cell schematic ("Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni (
+  // s )", 17.2): no answer form reads one, and it is no defect of the source.
+  if (/║/.test(text) && /│|\|/.test(text)) return { shape: 'cell-schematic', rows: [], component: 'no answer form reads it: a selfcheck with the source\'s schematic (playbook, Formulas and equations, Not read by these forms)' };
   // Chapter 6's shapes (docs/subjects/chemistry.md "Exercises").
   //   An electron configuration, alone or after a colon in each element's
   //   sentence ("Co has 27 protons, …: 1s²…3d⁷. I has …: …").
@@ -640,7 +644,7 @@ export function figureRows(unit) {
 export const FORM_SECTIONS = [
   { heading: 'Measured quantities', when: (counts) => counts.number + counts['equation+'] > 0 },
   { heading: 'Graph readings', when: (counts) => counts.graph > 0 },
-  { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] > 0 },
+  { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] + counts['cell-schematic'] > 0 },
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
   { heading: 'Rate laws', when: (counts) => counts['rate-law'] > 0 },
@@ -648,7 +652,7 @@ export const FORM_SECTIONS = [
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
 export function formSections(counts, rows = []) {
-  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
+  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, 'cell-schematic': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
   // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
@@ -713,6 +717,18 @@ export function unitPart(unit) {
   return Boolean(part) && String(unit.answer ?? '').replace(/\s+/g, ' ').trim().replace(/\.$/, '').endsWith(` ${part[1]}`);
 }
 
+/** Whether an answer states an order among its members: a `<` or `>` chain none of whose terms is a number. */
+const ORDER_SIGN = /\S\s[<>]\s(?![−–-]?\d+(?:\.\d+)?(?:[\s.,;]|$))\S/;
+const statesAnOrder = (answer) => String(answer).split(/;|\.\s+(?=[A-Z])/).some((piece) => ORDER_SIGN.test(piece)
+  && !piece.split(/\s[<>]\s/).slice(1).some((term) => /^[−–-]?\d/.test(term.trim())));
+/*
+ * An amount a part's answer prints (the `amounts-per-part` row): a number
+ * with a decimal point or a power of ten, or an integer before its unit
+ * ("0.435 mol Na", "122 g", "1665 mol CO _2"). A coefficient ("2 Ag^{+}"),
+ * a subscript ("Cr 2 O 7^{2−}", "MnO _2"), and a charge are none (17.1,
+ * 17.2: the roles of each reaction of another exercise).
+ */
+const AMOUNT = new RegExp(String.raw`(?<![\w^{.])(?:\d*\.\d+|\d[\d,]*\s*[×x]\s*10\s*\^|\d[\d,]*\s*${DATA_UNIT})`);
 /*
  * The rows of the playbook's "Shape rows" one keyed unit's author opens.
  * `shapeOf` names the rows the answer's shape points to; this adds what the
@@ -761,7 +777,9 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // `ordering` row, which holds how the stem lists its members.
   // (A sign condition, "As Δ S _univ < 0 at each of these temperatures"
   // (16.3's printed 27), compares with a number and orders nothing.)
-  if (/\S\s[<>]\s(?![−–-]?\d+(?:\.\d+)?(?:[\s.,;]|$))\S/.test(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
+  // (A chain through a number, "[OH⁻] > 1 × 10⁻⁷ M > [H⁺]" (17.1's printed
+  // 5), bounds each side by the number and orders no members either.)
+  if (statesAnOrder(answer) || /\bin (?:the )?order of (?:increasing|decreasing)\b|\b(?:arrange|rank)\b/i.test(stem)) add('ordering');
   if (twoValues(answer, rows) || unitPart(unit)) add('two-units');
   if (/^rate\s*=/i.test(answer) && (answer.match(/=/g) || []).length >= 3) add('rate-chain');
   // A rate law anywhere in the answer ("… is written as rate = k[A]²"; a derivation's "rate = k[OCl⁻]²[I⁻]¹").
@@ -782,8 +800,13 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
     // "Is NO a catalyst for the decomposition? Explain your answer." → "NO
     // is a catalyst for the same reason …" (12.7): a yes or no said in words.
     const isAsked = /\bIs\s+([^?.]{1,40}?)\s+(an?|the)\s+([a-z]+)\b[^?]*\?/.exec(stem);
+    // "Was the electrode an anode or a cathode? Explain." answered in
+    // sentences that name one (17.2): one of the two, then why.
+    const either = /\b([a-z]{3,})\s+or\s+(?:an?\s+|the\s+)?([a-z]{3,})\s*\?\s*(?:Explain|Why|Justify)\b/i.exec(stem);
+    if (either && new RegExp(`\\b(?:${either[1]}|${either[2]})\\b`, 'i').test(answer)) add('choice-with-reason');
     if (isAsked && new RegExp(`^${isAsked[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+is\\s+(?:not\\s+)?${isAsked[2]}\\s+${isAsked[3]}\\b`).test(answer)) add('yes-or-no', 'choice-with-reason');
-    if (/^(?:oxidized|reduced|oxidizing agent|reducing agent)\b/i.test(answer)) add('role');
+    // …"Species oxidized = reducing agent: Al( s ); …" (17.2) too.
+    if (/^(?:species\s+)?(?:oxidized|reduced|oxidizing agent|reducing agent)\b/i.test(answer)) add('role');
     else if (!unit.label && /^[A-Za-z][\w\s-]{0,30}:\s*[^;.]+;\s*[A-Za-z][\w\s-]{0,30}:/.test(answer)) add('sorted-list');
   }
   if (answer && (unit.answerMedia || []).length) add('drawing-and-words');
@@ -794,7 +817,7 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   // another exercise's part — answers no amount.)
   const referred = answer.replace(/ — the source answers .*$/, '');
   const onlyOne = printedNumerals(referred).every((numeral) => numeral.printed.trim() === '1') && referred.split(' ').length > 8;
-  if (unit.refersStem && /\d/.test(referred) && !onlyOne) add('amounts-per-part');
+  if (unit.refersStem && AMOUNT.test(referred) && !onlyOne) add('amounts-per-part');
   // One response per species of the part ("[H _2 ] increases, [CO] decreases,
   // …"), or the part asks after several ("…the concentrations of H 2 , CO, and
   // CH 3 OH…" answered "no changes."; 13.3's [10], [12]): one choice per species.
@@ -872,7 +895,7 @@ function main(argv) {
   const known = new Set(allRows.map((row) => row.key));
   const bySection = new Map();
   const figureLines = [];
-  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing'];
+  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing', 'cell-schematic'];
   const flags = [];
   const notes = [];
   const reading = [];

@@ -17198,6 +17198,453 @@
       "alt": "This Lewis structure shows a six-sided ring structure composed of a methyl group single bonded to a carbon, which is double bonded to an oxygen atom in an upward position and single bonded to an oxygen atom in a downward position. The lower oxygen is single bonded to a hydrogen, which is connected by a dotted line to an oxygen that is double bonded to a carbon in an upward position. This carbon is single bonded to a methyl group to its right and to an oxygen in the upward position that is single bonded to a hydrogen that is connected by a dotted line to the double bonded oxygen on the left.",
       "caption": ""
     },
+    "CNX_Chem_17_00_EVCharging": {
+      "source": "media/CNX_Chem_17_00_EVCharging.jpg",
+      "sourceSha256": "1013cf03727ffc92f0f239a3e57fa6490a13be80c1b0d6f94d54f0ce04d741f1",
+      "module": "m68820",
+      "kind": "photo",
+      "width": 1300,
+      "height": 600,
+      "variants": [
+        {
+          "width": 800,
+          "height": 369,
+          "file": "CNX_Chem_17_00_EVCharging-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 600,
+          "file": "CNX_Chem_17_00_EVCharging-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph is shown of a parked car plugged into a charging station in a paved parking area. The parking area is situated in a wooded area. People are walking in the background in the park-like atmosphere.",
+      "caption": "Electric vehicles are powered by batteries, devices that harness the energy of spontaneous redox reactions. (credit: modification of work by Robert Couse-Baker)"
+    },
+    "CNX_Chem_17_02_CuAg": {
+      "source": "media/CNX_Chem_17_02_CuAg.jpg",
+      "sourceSha256": "1f04a14b651605d6da5a938249f17fd303b6a0f7464c6a4814ae97db59c93eb7",
+      "module": "m68822",
+      "kind": "photo",
+      "width": 975,
+      "height": 184,
+      "variants": [
+        {
+          "width": 800,
+          "height": 151,
+          "file": "CNX_Chem_17_02_CuAg-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 184,
+          "file": "CNX_Chem_17_02_CuAg-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes three photographs. In the first, a test tube containing a clear, colorless liquid is shown with a loosely coiled copper wire outside the test tube to its right. In the second, the wire has been submerged in the clear colorless liquid in the test tube and the surface of the wire is darkened. In the third, the liquid in the test tube is bright blue-green, the wire in the solution appears dark near the top, and a gray “fuzzy” material is present at the bottom of the test tube on the lower portion of the copper coil, giving a murky appearance to the liquid near the bottom of the test tube.",
+      "caption": "A copper wire and an aqueous solution of silver nitrate (left) are brought into contact (center) and a spontaneous transfer of electrons occurs, creating blue Cu 2+ ( aq ) and gray Ag( s ) (right).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_02_Galvanicel": {
+      "source": "media/CNX_Chem_17_02_Galvanicel.jpg",
+      "sourceSha256": "fff06df6aad5acc2d6e412f13ed8f8bf9975cf9449761290f28499c62c997490",
+      "module": "m68822",
+      "kind": "photo",
+      "width": 975,
+      "height": 879,
+      "variants": [
+        {
+          "width": 800,
+          "height": 721,
+          "file": "CNX_Chem_17_02_Galvanicel-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 879,
+          "file": "CNX_Chem_17_02_Galvanicel-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains a diagram of an electrochemical cell. Two beakers are shown. Each is just over half full. The beaker on the left contains a blue solution and is labeled below as “1 M solution of copper (II) nitrate ( C u ( N O subscript 3 ) subscript 2 ).” The beaker on the right contains a colorless solution and is labeled below as “1 M solution of silver nitrate ( A g N O subscript 3 ).” A glass tube in the shape of an inverted U connects the two beakers at the center of the diagram. The tube contents are colorless. The ends of the tubes are beneath the surface of the solutions in the beakers and a small gray plug is present at each end of the tube. The plug in the left beaker is labeled “Porous plug.” At the center of the diagram, the tube is labeled “Salt bridge ( N a N O subscript 3 ). Each beaker shows a metal strip partially submerged in the liquid. The beaker on the left has an orange-brown strip that is labeled “C u anode negative” at the top. The beaker on the right has a silver strip that is labeled “A g cathode positive” at the top. A wire extends from the top of each of these strips to a rectangle indicating “external circuit” that is labeled “flow of electrons” with an arrow pointing to the right following. A curved arrow extends from the C u strip into the surrounding solution. The tip of this arrow is labeled “C u superscript 2 plus.” A curved arrow extends from the salt bridge into the beaker on the left into the blue solution. The tip of this arrow is labeled “N O subscript 3 superscript negative.” A curved arrow extends from the solution in the beaker on the right to the A g strip. The base of this arrow is labeled “A g superscript plus.” A curved arrow extends from the colorless solution to salt bridge in the beaker on the right. The base of this arrow is labeled “N O subscript 3 superscript negative.” Just right of the salt bridge in the colorless solution is the label “N a superscript plus.” Just above this region of the tube appears the label “Flow of cations.” Just left of the salt bridge in the blue solution is the label “N O subscript 3 superscript negative.” Just above this region of the tube appears the label “Flow of anions.”",
+      "caption": "A galvanic cell based on the spontaneous reaction between copper and silver(I) ions.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_02_Oxidareduc": {
+      "source": "media/CNX_Chem_17_02_Oxidareduc.jpg",
+      "sourceSha256": "b049a20844357a38133dd5365403775e2e8e0bce597d0ce44075c9b13422c1d2",
+      "module": "m68822",
+      "kind": "photo",
+      "width": 1300,
+      "height": 863,
+      "variants": [
+        {
+          "width": 800,
+          "height": 531,
+          "file": "CNX_Chem_17_02_Oxidareduc-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 863,
+          "file": "CNX_Chem_17_02_Oxidareduc-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains a diagram of an electrochemical cell. Two beakers are shown. Each is just over half full. The beaker on the left contains a colorless solution. The beaker on the right also contains a colorless solution. A glass tube in the shape of an inverted U connects the two beakers at the center of the diagram. The tube contents are colorless. The ends of the tubes are beneath the surface of the solutions in the beakers and a small gray plug is present at each end of the tube. At the center of the diagram, the tube is labeled “Salt bridge.” Each beaker shows a metal coils submerged in the liquid. The beaker on the left has a thin, gray, coiled strip that is labeled “M g anode.” The beaker on the right has a black wire that is oriented horizontally and coiled up in a spring-like appearance that is labeled “P t cathode.” Below the coil is the label “F e superscript 3 plus” with a curved right arrowing pointing from that to the label “F e superscript 2 plus.” A wire extends across the top of the diagram that connects the ends of the M g strip and P t cathode just above the opening of each beaker. At the center of the wire above the two beakers is a rectangle labeled “external circuit.” Above the rectangle is the label “flow of electrons” followed by a right pointing arrow. An arrow points down and to the right from the label “N a superscript plus” at the upper right region of the salt bride. An arrow points down and to the left from the label “C l superscript negative” at the upper left region of the salt bride. Below the graylug at the left end of the salt bridge in the surrounding solution in the left beaker is the label “C l superscript negative.” Below the coil on this side is a right arrow and the label “M g superscript 2 plus.” The label “0.1 M M g C l subscript 2” appears beneath the left beaker. The label “0.2 M F e C l subscript 3 and 0.3 M F e C l subscript 2.” appears beneath the right beaker.",
+      "caption": "A galvanic cell based on the spontaneous reaction between magnesium and iron(III) ions."
+    },
+    "CNX_Chem_17_03_GalvanCu": {
+      "source": "media/CNX_Chem_17_03_GalvanCu.jpg",
+      "sourceSha256": "3de4f44622eff6fd65e92520c93577d690887cf7bd279d145e5facd30d036173",
+      "module": "m68823",
+      "kind": "photo",
+      "width": 975,
+      "height": 809,
+      "variants": [
+        {
+          "width": 800,
+          "height": 663,
+          "file": "CNX_Chem_17_03_GalvanCu-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 809,
+          "file": "CNX_Chem_17_03_GalvanCu-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains a diagram of an electrochemical cell. Two beakers are shown. Each is just over half full. The beaker on the left contains a clear, colorless solution and is labeled below as “1 M H superscript plus.” The beaker on the right contains a blue solution and is labeled below as “1 M C u superscript 2 plus.” A glass tube in the shape of an inverted U connects the two beakers at the center of the diagram. The tube contents are colorless. The ends of the tubes are beneath the surface of the solutions in the beakers and a small graylug is present at each end of the tube. The beaker on the left has a glass tube partially submersed in the liquid. Bubbles are rising from the gray square, labeled “Standard hydrogen electrode” at the bottom of the tube. A curved arrow points up to the right, indicating the direction of the bubbles. A black wire extends from the gray square up the interior of the tube through a small port at the top to a rectangle with a digital readout of “positive 0.337 V,” which is labeled “Voltmeter.” A second small port extends out the top of the tube to the left. An arrow points to the port opening from the left. The base of this arrow is labeled “1 a t m H subscript 2 ( g ).” The beaker on the right has an orange-brown strip that is labeled “C u electrode” at the top. A wire extends from the top of this strip to the voltmeter. An arrow points toward the voltmeter from the left which is labeled “e superscript negative flow.” Similarly, an arrow points away from the voltmeter to the right. A curved arrow extends from the surrounding solution to the standard hydrogen electrode in the beaker. The end of the arrow is labeled “H subscript 2” and tip of this arrow is labeled “2 H superscript plus.” A curved arrow extends from the “C u superscript 2 plus” label in the solution to a “C u” label at the lower edge of the C u electrode. Between the two beakers is the label “T equals 298 K.”",
+      "caption": "A cell permitting experimental measurement of the standard electrode potential for the half-reaction Cu 2+ ( a q ) + 2 e − ⟶ Cu ( s )",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_03_SHE": {
+      "source": "media/CNX_Chem_17_03_SHE.jpg",
+      "sourceSha256": "6f374608b2114cfbca5a5b4131c0f574b5e95f1a9122e8967c9a2e8af3012dd7",
+      "module": "m68823",
+      "kind": "photo",
+      "width": 1300,
+      "height": 742,
+      "variants": [
+        {
+          "width": 800,
+          "height": 456,
+          "file": "CNX_Chem_17_03_SHE-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 742,
+          "file": "CNX_Chem_17_03_SHE-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The figure shows a beaker just over half full of a blue liquid. A glass tube is partially submerged in the liquid. Bubbles, which are labeled “H subscript 2 ( g )” are rising from the dark grayquare, labeled “P t electrode” at the bottom of the tube. Below the bottom of the tube pointing to the solution in the beaker is the label “ 1 M H superscript plus ( a q).” A curved arrow points up to the right, indicating the direction of the bubbles. A black wire which is labeled “P t wire” extends from the dark grgrayare up the interior of the tube through a small port at the top. A second small port extends out the top of the tube to the left. An arrow points to the port opening from the left. The base of this arrow is labeled “H subscript 2 ( g ) at 1 a t m.” A light greygray points to a diagram in a circle at the right that illustrates the surface of the P t electrode in a magnified view. P t atoms are illustrated as a uniform cluster of grey sgray which are labeled “P t electrode atoms.” On the grey atograyace, the label “e superscript negative” is shown 4 times in a nearly even vertical distribution to show electrons on the P t surface. A curved arrow extends from a white sphere labeled “H superscript plus” at the right of the P t atoms to the uppermost electron shown. Just below, a straight arrow extends from the P t surface to the right to a pair of linked white spheres which are labeled “H subscript 2.” A curved arrow extends from a second white sphere labeled “H superscript plus” at the right of the P t atoms to the second electron shown. A curved arrow extends from the third electron on the P t surface to the right to a white sphere labeled “H superscript plus.” Just below, an arrow points left from a pair of linked white spheres which are labeled “H subscript 2” to the P t surface. A curved arrow extends from the fourth electron on the P t surface to the right to a white sphere labeled “H superscript plus.”",
+      "caption": "A standard hydrogen electrode (SHE)."
+    },
+    "CNX_Chem_17_04_Relation": {
+      "source": "media/CNX_Chem_17_04_Relation.jpg",
+      "sourceSha256": "caef173282760bcd87da2e832aa2f37531ccb74cbf67a21fd7c970dd90bda55e",
+      "module": "m68824",
+      "kind": "photo",
+      "width": 650,
+      "height": 373,
+      "variants": [
+        {
+          "width": 650,
+          "height": 373,
+          "file": "CNX_Chem_17_04_Relation-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown that involves three double headed arrows positioned in the shape of an equilateral triangle. The vertices are labeled in red. The top vertex is labeled “K.“ The vertex at the lower left is labeled “delta G superscript degree symbol.” The vertex at the lower right is labeled “E superscript degree symbol subscript cell.” The right side of the triangle is labeled “E superscript degree symbol subscript cell equals ( R T divided by n F ) l n K.” The lower side of the triangle is labeled “delta G superscript degree symbol equals negative n F E superscript degree symbol subscript cell.” The left side of the triangle is labeled “delta G superscript degree symbol equals negative R T l n K.”",
+      "caption": "Graphic depicting the relation between three important thermodynamic properties.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_05_AlkalineBat": {
+      "source": "media/CNX_Chem_17_05_AlkalineBat.jpg",
+      "sourceSha256": "d1602323f4a0edaf1b8a6c3a119b568937fe65aecb2dd653ad2f59a6cff22ab0",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 650,
+      "height": 642,
+      "variants": [
+        {
+          "width": 650,
+          "height": 642,
+          "file": "CNX_Chem_17_05_AlkalineBat-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of a cross section of an alkaline battery is shown. The overall shape of the cell is cylindrical. The lateral surface of the cylinder, indicated as a thin red line, is labeled “Outer casing.” Just beneath this is a thin, light grey surface that covers the lateral surface and top of the battery. Inside is a blue region with many evenly spaced small darker dots, labeled “M n O subscript 2 (cathode).” A thin dark grey layer is just inside, which is labeled “Ion conducting separator.” A purple region with many evenly spaced small darker dots fills the center of the battery and is labeled “ zinc (anode).” The very top of the battery has a thin grey curved surface over the central purple region. The curved surface above is labeled “Positive connection (plus).” At the base of the battery, an orange structure, labeled “Protective cap,” is located beneath the purple and blue central regions. This structure holds a grey structure that looks like a nail with its head at the bottom and pointed end extending upward into the center of the battery. This nail-like structure is labeled “Current pick up.” At the very bottom of the battery is a thin grey surface that is held by the protective cap. This surface is labeled “Negative terminal (negative).”",
+      "caption": "Alkaline batteries were designed as improved replacements for zinc-carbon (dry cell) batteries.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_05_DryCell": {
+      "source": "media/CNX_Chem_17_05_DryCell.jpg",
+      "sourceSha256": "06c13dd14e524f625d310c9415e5f0317e4d73ddc5bb4c47cac75da3b5296992",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 650,
+      "height": 642,
+      "variants": [
+        {
+          "width": 650,
+          "height": 642,
+          "file": "CNX_Chem_17_05_DryCell-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of a cross section of a dry cell battery is shown. The overall shape of the cell is cylindrical. The lateral surface of the cylinder, indicated as a thin red line, is labeled “zinc can (electrode).” Just beneath this is a slightly thicker dark grey surface that covers the lateral surface, top, and bottom of the battery, which is labeled “Porous separator.” Inside is a purple region with many evenly spaced small darker purple dots, labeled “Paste of M n O subscript 2, N H subscript 4 C l, Z n C l subscript 2, water (cathode).” A dark grey rod, labeled “Carbon rod (electrode),” extends from the top of the battery, leaving a gap of less than one-fifth the height of the battery below the rod to the bottom of the cylinder. A thin grey line segment at the very bottom of the cylinder is labeled “Metal bottom cover (negative).” The very top of the cylinder has a thin grey surface that curves upward at the center over the top of the carbon electrode at the center of the cylinder. This upper surface is labeled “Metal top cover (positive).” A thin dark grey line just below this surface is labeled “Insulator.” Below this, above the purple region, and outside of the carbon electrode at the center is an orange region that is labeled “Seal.”",
+      "caption": "A schematic diagram shows a typical dry cell.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_05_FuelCell": {
+      "source": "media/CNX_Chem_17_05_FuelCell.jpg",
+      "sourceSha256": "5cb5073bcd16cc077463967aefd737c6a0305f25bff87de87e1e7578e548f82e",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 975,
+      "height": 731,
+      "variants": [
+        {
+          "width": 800,
+          "height": 599,
+          "file": "CNX_Chem_17_05_FuelCell-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 731,
+          "file": "CNX_Chem_17_05_FuelCell-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown of a hydrogen fuel cell. At the center is a vertical rectangle which is shaded dark gray and labeled “Electrolyte.” This region has two labels for H superscript plus in it. To the right and left are narrow vertical rectangles shaded light gray. The one to the right is labeled “Cathode” and the one to the left is labeled “Anode.” To the left of the left-most light gray region is a white region shaped like a closed left bracket. A yellow arrow points in to the white region with the label to show “Fuel In.” In the middle of the white area are two yellow arrows pointing toward the gray shading labeled “H subscript 2.” At the bottom of the white region is a yellow arrow pointing out that is labeled “Excess Fuel.” On the right side is another white region that makes a right closed bracket shape. There are two arrows with the label “Air In” and “H subscript 2 O” in the upper left side of this area pointing in. One arrow is light blue and one is dark blue. In the middle to the white area is a light blue arrow pointing toward the gray shading. The arrow is labeled “O subscript 2.” Below that are two dark blue arrows pointing out from the gray shading to the white area labeled “H subscript 2 O.” At the bottom of the white region are the light blue arrow for O subscript 2 and the dark blue arrow for H subscript 2 O pointing out. This is labeled “Unused Gases Out.” Black line segments extend upward from the light gray shaded regions. These line segments are connected by a horizontal segment that has a curly shape in a circle at the center. This shape is labeled “Electric Current.” In the left light gray shaded region above the yellow arrows is a red arrow pointing up, the label e superscript minus above it, and then another red arrow. The black line segment above this area also has the label e superscript minus. Where the line turns right to connect to the Electric Current shape is a right-facing red arrow. On the other side of the shape where the line turns downward to connect to the other light gray shaded region is a red downward-facing arrow. Below that arrow in the light gray region is the label e superscript minus, followed by a red down arrow, followed by another e superscript minus label that stops before the light blue arrow pointing in to the shaded area.",
+      "caption": "In this hydrogen fuel cell, oxygen from the air reacts with hydrogen, producing water and electricity."
+    },
+    "CNX_Chem_17_05_Lead": {
+      "source": "media/CNX_Chem_17_05_Lead.jpg",
+      "sourceSha256": "df2d56c5229ae3e802e4672d95fde23b88e7c27dff44a4657b5fe3459f64f2bc",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 975,
+      "height": 614,
+      "variants": [
+        {
+          "width": 800,
+          "height": 503,
+          "file": "CNX_Chem_17_05_Lead-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 614,
+          "file": "CNX_Chem_17_05_Lead-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of a lead acid battery is shown. A black outer casing, which is labeled “Protective casing” is in the form of a rectangular prism. Grey cylindrical projections extend upward from the upper surface of the battery in the back left and back right corners. At the back right corner, the projection is labeled “Positive terminal.” At the back right corner, the projection is labeled “Negative terminal.” The bottom layer of the battery diagram is a dark green color, which is labeled “Dilute H subscript 2 S O subscript 4.” A blue outer covering extends upward from this region near the top of the battery. Inside, alternating grey and white vertical “sheets” are packed together in repeating units within the battery. The battery has the sides cut away to show three of these repeating units which are separated by black vertical dividers, which are labeled as “cell dividers.” The grey layers in the repeating units are labeled “Negative electrode (lead).” The white layers are labeled “Postive electrode (lead dioxide).”",
+      "caption": "The lead acid battery in your automobile consists of six cells connected in series to give 12 V.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_05_LiIon": {
+      "source": "media/CNX_Chem_17_05_LiIon.jpg",
+      "sourceSha256": "a921948c1f5b0f61cf920f261b5edf692bc242f23874b72992197fc91f7a985e",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 1300,
+      "height": 485,
+      "variants": [
+        {
+          "width": 800,
+          "height": 298,
+          "file": "CNX_Chem_17_05_LiIon-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 485,
+          "file": "CNX_Chem_17_05_LiIon-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a model of the flow of charge in a lithium ion battery. At the left, an approximately cubic structure formed by alternating red, grey, and purple spheres is labeled below as “Positive electrode.” The purple spheres are identified by the label “lithium.” The grey spheres are identified by the label “Metal.” The red spheres are identified by the label “oxygen.” Above this structure is the label “Charge” followed by a right pointing green arrow. At the right is a figure with layers of black interconnected spheres with purple spheres located in gaps between the layers. The black layers are labeled “Graphite layers.” Below the purple and black structure is the label “Negative electrode.” Above is the label “Discharge,” which is preceded by a blue arrow which points left. At the center of the diagram between the two structures are six purple spheres which are each labeled with a plus symbol. Three curved green arrows extend from the red, purple, and grey structure to each of the three closest purple plus labeled spheres. Green curved arrows extend from the right side of the upper and lower of these three purple plus labeled spheres to the black and purple layered structure. Three blue arrows extend from the purple and black layered structure to the remaining three purple plus labeled spheres at the center of the diagram. The base of each arrow has a circle formed by a dashed curved line in the layered structure. The lowest of the three purple plus marked spheres reached by the blue arrows has a second blue arrow extending from its left side which points to a purple sphere in the purple, green, and grey structure.",
+      "caption": "In a lithium ion battery, charge flows as the lithium ions are transferred between the anode and cathode."
+    },
+    "CNX_Chem_17_05_NiCd": {
+      "source": "media/CNX_Chem_17_05_NiCd.jpg",
+      "sourceSha256": "e918293e3a7f05d68eb66c7251f2959e47c5692f7bcf46bcb6c3ad62ccb07924",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 1300,
+      "height": 825,
+      "variants": [
+        {
+          "width": 800,
+          "height": 507,
+          "file": "CNX_Chem_17_05_NiCd-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 825,
+          "file": "CNX_Chem_17_05_NiCd-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown of a cross section of a nickel cadmium battery. This battery is in a cylindrical shape. An outer red layer is labeled “case.” Just inside this layer is a thin, dark grey layer which is labeled at the bottom of the cylinder as “Negative electrode collector.” A silver rod extends upward through the center of the battery, which is surrounded by alternating layers, shown as vertical repeating bands, of yellow, purple, yellow, and blue. A slightly darker grey narrow band extends across the top of these alternating bands, which is labeled “Positive electrode collector.” A thin light grey band appears at the very bottom of the cylinder, which is labeled “Metal bottom cover (negative).” A small grey and white striped rectangular structure is present at the top of the central silver cylinder, which is labeled “Safety valve.” Above this is an orange layer that curves upward over the safety valve, which is labeled “Insulation ring.” Above this is a thin light grey layer that projects upward slightly at the center, which is labeled “Metal top cover (plus).” A light grey arrow points to a rectangle to the right that illustrates the layers at the center of the battery under magnification. From the central silver rod, the layers shown repeat the alternating pattern yellow, blue, yellow, and purple three times, with a final yellow layer covering the last purple layer. The outermost purple layer is labeled “Negative electrode.” The yellow layer beneath it is labeled “Separator.” The blue layer just inside is labeled “Positive electrode.”",
+      "caption": "NiCd batteries use a “jelly-roll” design that significantly increases the amount of current the battery can deliver as compared to a similar-sized alkaline battery."
+    },
+    "CNX_Chem_17_06_Protect": {
+      "source": "media/CNX_Chem_17_06_Protect.jpg",
+      "sourceSha256": "b64e0d67f126d86e3960c6d711b81ecb9ea9800bc5aa67b8f24931d43ee85314",
+      "module": "m68826",
+      "kind": "photo",
+      "width": 975,
+      "height": 472,
+      "variants": [
+        {
+          "width": 800,
+          "height": 387,
+          "file": "CNX_Chem_17_06_Protect-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 472,
+          "file": "CNX_Chem_17_06_Protect-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown of an underground storage tank system. Underground is a metal tank-like structure, labeled “Sacrificial anode” which is vertically oriented. M g is on the tank, followed by a right arrow, followed by M g superscript 2 plus. A black line extends upward from the center of the tank, but stays underground. A horizontal black line segment continues right underground. 2 e superscript minus is followed by an arrow that points right below the line segment. A vertical black line segment leads downward to a horizontal grey tank which is labeled “Object to be protected (cathode).” 2 e subscript minus is on the tank with an arrow pointing from it to the ground below the tank. Below that arrow is “2 H superscript plus plus O subscript 2 arrow 2 H subscript 2 O.”",
+      "caption": "Cathodic protection is a useful approach to electrochemically preventing corrosion of underground storage tanks.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_06_Rust": {
+      "source": "media/CNX_Chem_17_06_Rust.jpg",
+      "sourceSha256": "c60c89e980c875696934fe0ac1176e2bf27ae06525ae33a82c357adf701257da",
+      "module": "m68826",
+      "kind": "photo",
+      "width": 975,
+      "height": 500,
+      "variants": [
+        {
+          "width": 800,
+          "height": 410,
+          "file": "CNX_Chem_17_06_Rust-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 500,
+          "file": "CNX_Chem_17_06_Rust-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A grey rectangle, labeled “iron,” is shown with thin purple layers, labeled “Paint layer,” at its upper and lower surfaces. A gap in the upper purple layer at the upper left of the diagram is labeled “Cathodic site.” A blue droplet labeled “water” is positioned on top of the gap. A curved arrow extends from a space above the droplet to the surface of the grey region and into the water droplet. The base of the arrow is labeled “O subscript 2” and the tip of the arrow is labeled “H subscript 2 O.” A gap to the right and on the bottom side of the grey region shows that some of the grey region is gone from the region beneath the purple layer. A water droplet covers this gap and extends into the open space in the grey rectangle. The label “F e superscript 2 positive” is at the center of the droplet. A curved arrow points from the edge of the grey area below to the label. A second curved arrow extends from the F e superscript 2 positive arrow to a rust brown chunk on the lower surface of the purple layer at the edge of the water droplet. A curved arrow extends from O subscript 2 outside the droplet into the droplet to the rust brown chunk. The grey region at the lower right portion of the diagram is labeled “Anodic site.” An arrow extends from the anodic site toward the cathodic site, which is labeled “e superscript negative.”",
+      "caption": "Corrosion can occur when a painted iron or steel surface is exposed to the environment by a scratch through the paint. A galvanic cell results that may be approximated by the simplified cell schematic Fe( s ) | Fe 2+ ( aq ) ||O 2 ( aq ), H 2 O( l ) | Fe( s ).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_06_Statue": {
+      "source": "media/CNX_Chem_17_06_Statue.jpg",
+      "sourceSha256": "aa21e9f923a008b6e4abbbf55e14f4a71f078100d94a6ab06555c1283b87be4a",
+      "module": "m68826",
+      "kind": "photo",
+      "width": 975,
+      "height": 658,
+      "variants": [
+        {
+          "width": 800,
+          "height": 540,
+          "file": "CNX_Chem_17_06_Statue-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 658,
+          "file": "CNX_Chem_17_06_Statue-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains two photos of the Statue of Liberty. Photo a appears to be an antique photo which shows the original brown color of the copper covered statue. Photo b shows the blue-green appearance of the statue today. In both photos, the statue is shown atop a building, with a body of water in the background.",
+      "caption": "(a) The Statue of Liberty is covered with a copper skin, and was originally brown, as shown in this painting. (b) Exposure to the elements has resulted in the formation of the blue-green patina seen today."
+    },
+    "CNX_Chem_17_07_Electroplate": {
+      "source": "media/CNX_Chem_17_07_Electroplate.jpg",
+      "sourceSha256": "37c4ff6b1b078c48f15f9669d96746cac53135c971aad523bbffb4b67a705329",
+      "module": "m68827",
+      "kind": "photo",
+      "width": 650,
+      "height": 516,
+      "variants": [
+        {
+          "width": 650,
+          "height": 516,
+          "file": "CNX_Chem_17_07_Electroplate-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains a diagram of an electrochemical cell. One beakers is shown that is just over half full. The beaker contains a clear, colorless solution that is labeled “A g N O subscript 3 ( a q ).” A silver strip is mostly submerged in the liquid on the left. This strip is labeled “Silver (anode).” The top of the strip is labeled with a red plus symbol. An arrow points right from the surface of the metal strip into the solution to the label “A g superscript plus” to the right. A spoon is similarly suspended in the solution and is labeled “Spoon (cathode).” It is labeled with a black negative sign on the tip of the spoon’s handle above the surface of the liquid. An arrow extends from the label “A g superscript plus” to the spoon on the right. A wire extends from the top of the spoon and the strip to a rectangle labeled “Voltage source.” An arrow points upward from silver strip which is labeled “e superscript negative.” Similarly, an arrow points down at the right to the surface of the spoon which is also labeled “e superscript negative.” A plus sign is shown just outside the voltage source to the left and a negative is shown to its right.",
+      "caption": "This schematic shows an electrolytic cell for silver plating eating utensils.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_07_NaCl": {
+      "source": "media/CNX_Chem_17_07_NaCl.jpg",
+      "sourceSha256": "c03745736511140c167df6fcb63cfbf07eac3782667c0ab2835a7c07fa532204",
+      "module": "m68827",
+      "kind": "photo",
+      "width": 975,
+      "height": 696,
+      "variants": [
+        {
+          "width": 800,
+          "height": 571,
+          "file": "CNX_Chem_17_07_NaCl-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 696,
+          "file": "CNX_Chem_17_07_NaCl-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This diagram shows a tank containing a light blue liquid, labeled “Molten N a C l.” A vertical dark grey divider with small, evenly distributed dark dots, labeled “Porous screen” is located at the center of the tank dividing it into two halves. Dark grey bars are positioned at the center of each of the halves of the tank. The bar on the left, which is labeled “Anode” has green bubbles originating from it. The bar on the right which is labeled “Cathode” has light grey bubbles originating from it. An arrow points left from the center of the tank toward the anode, which is labeled “C l superscript negative.” An arrow points right from the center of the tank toward the cathode, which is labeled “N a superscript plus.” A line extends from the tops of the anode and cathode to a rectangle centrally placed above the tank which is labeled “Voltage source.” An arrow extends upward above the anode to the left of the line which is labeled “e superscript negative.” A plus symbol is located to the left of the voltage source and a negative sign it located to its right. An arrow points downward along the line segment leading to the cathode. This arrow is labeled “e superscript negative.” The left side of below the diagram is the label “2 C l superscript negative right pointing arrow C l subscript 2 ( g ) plus 2 e superscript negative.” At the right, below the diagram is the label “2 N a superscript plus plus 2 e superscript negative right pointing arrow 2 N a ( l ).”",
+      "caption": "Cells of this sort (a cell for the electrolysis of molten sodium chloride) are used in the Downs process for production of sodium and chlorine, and they typically use iron cathodes and carbon anodes.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_07_Water": {
+      "source": "media/CNX_Chem_17_07_Water.jpg",
+      "sourceSha256": "cee4e0feca930b40417604ec418d8e4f02195fc4656685ef10b7572c6835019b",
+      "module": "m68827",
+      "kind": "photo",
+      "width": 650,
+      "height": 1043,
+      "variants": [
+        {
+          "width": 650,
+          "height": 1043,
+          "file": "CNX_Chem_17_07_Water-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows an apparatus used for electrolysis. A central chamber with an open top has a vertical column extending below that is nearly full of a clear, colorless liquid, which is labeled “H subscript 2 O plus H subscript 2 S O subscript 4.” A horizontal tube in the apparatus connects the central region to vertical columns to the left and right, each of which has a valve or stopcock at the top and a stoppered bottom. On the left, the stopper at the bottom has a small brown square connected just above it in the liquid. The square is labeled “Anode plus.” A black wire extends from the stopper at the left to a rectangle which is labeled “Voltage source” on to the stopper at the right. The left side of the rectangle is labeled with a plus symbol and the right side is labeled with a negative sign. The stopper on the right also has a brown square connected to it which is in the liquid in the apparatus. This square is labeled “Cathode negative.” The level of the solution on the left arm or tube of the apparatus is significantly higher than the level of the right arm. Bubbles are present near the surface of the liquid on each side of the apparatus, with the bubbles labeled as “O subscript 2 ( g )” on the left and “H subscript 2 ( g )” on the right.",
+      "caption": "The electrolysis of water produces stoichiometric amounts of oxygen gas at the anode and hydrogen at the cathode.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_17_08_Daniell": {
+      "source": "media/CNX_Chem_17_08_Daniell.jpg",
+      "sourceSha256": "d98f97478ca77552adb7378f2255c3ed007ba3a5c42455dc3f0c02ee4068e37f",
+      "module": "m68825",
+      "kind": "photo",
+      "width": 1300,
+      "height": 652,
+      "variants": [
+        {
+          "width": 800,
+          "height": 401,
+          "file": "CNX_Chem_17_08_Daniell-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 652,
+          "file": "CNX_Chem_17_08_Daniell-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains a patent drawing for an electrochemical cell on the left labelled Element Daniell and a diagram of an electrochemical cell on the right. In the diagram, two beakers are shown. Each is just over half full. The beaker on the left contains a blue solution. The beaker on the right contains a colorless solution. A glass tube in the shape of an inverted U connects the two beakers at the center of the diagram. The tube contents are colorless. The ends of the tubes are beneath the surface of the solutions in the beakers and a small grey plug is present at each end of the tube. The plug in the left beaker is labeled “Porous plug.” Each beaker shows a metal strip partially submerged in the liquid. The beaker on the left has a silver strip that is labeled “Z n anode” at the top. The beaker on the right has an orange brown strip that is labeled “C u cathode” at the top. A wire extends up and toward the center from the top of each of these strips before stopping. The end of the left wire points up to a negative sign. The end of the right wire points up to a positive sign. An arrow points toward the left wire which is labeled “Flow of e superscript negative.” A curved arrow extends from the Z n strip into the surrounding solution. The tip of this arrow is labeled “Z n superscript 2 plus.” A curved arrow extends from the salt bridge into the beaker on the left into the blue solution. The tip of this arrow is labeled “S O subscript 4 superscript 2 negative.” A curved arrow extends from the solution in the beaker on the right to the C u strip. The base of this arrow is labeled “C u superscript 2 plus.” A curved arrow extends from the colorless solution to salt bridge in the beaker on the right. The base of this arrow is labeled “S O subscript 4 superscript 2 negative.” Just right of the center of the salt bridge on the tube an arrow is placed on the salt bridge that points down and to the right. The base of this arrow is labeled “Z n superscript 2 plus.” Just above this region of the tube appears the label “Flow of cations.” Just left of the center of the salt bridge on the tube an arrow is placed on the salt bridge that points down and to the left. The base of this arrow is labeled “S O subscript 4 superscript 2 negative.” Just above this region of the tube appears the label “Flow of anions.”",
+      "caption": "Illustration of a Daniell cell taken from a 1904 journal publication (left) along with a simplified illustration depicting the electrochemistry of the cell (right). The 1904 design used a porous clay pot to both contain one of the half-cell’s content and to serve as a salt bridge to the other half-cell."
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",
