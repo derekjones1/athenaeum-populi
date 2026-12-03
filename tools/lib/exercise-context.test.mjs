@@ -211,3 +211,14 @@ test('"from the data given" is the stem\'s own data, no picture (Chemistry 15.1,
   assert.ok(referencesContext({ kind: 'fillin', params: { question: 'Using the data above, find the order.' } }), 'the data above still binds');
   assert.ok(referencesContext({ kind: 'fillin', params: { question: 'Determine the order from the data in the table above.' } }), 'a table named beside it still binds');
 });
+
+test('the direction comes from the question when it says one, the hint only when it says none (Chemistry 17.2, December 3, 2026)', () => {
+  const item = (question, hint) => ({ kind: 'selfcheck', params: { question, ...(hint ? { hint } : {}) }, inner: '' });
+  // "shown below" in the stem, "above" in the hint: the stem's word decides.
+  assert.equal(referencesContext(item('The cell reaction shown below is spontaneous. Write its schematic.', 'Use the example above.')).direction, 'below');
+  // The stem says no direction: the hint's decides, as before.
+  assert.equal(referencesContext(item('Use the data in the table to find ΔH°.', 'The table above lists the values below the line.')).direction, 'above');
+  assert.equal(referencesContext(item('According to the graph, what is the rate?', 'The graph is below.')).direction, 'below');
+  // Both words in the stem: "below" still wins only when nothing in it says "above".
+  assert.equal(referencesContext(item('The table above lists the values shown below.', 'Read it.')).direction, 'above');
+});

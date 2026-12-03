@@ -150,8 +150,14 @@ export function referencesContext({ kind, params = {}, inner = '' }, { legacy = 
   // A figure or table named with a describing phrase says its own direction,
   // whatever else the text says ("…, below" beside a hint's "the value of k given above").
   const named = /^(?:the|this) \S+ of .*?(above|below)$/i.exec(m[0]);
+  // Otherwise the QUESTION's own direction word decides, and the hint (and
+  // the inner text) only when the question has none: "is shown below" in a
+  // stem beside "the example above" in its hint bound the figure above
+  // (Chemistry 17.2's Example 1 Check Your Learning, December 3, 2026).
+  const question = params.question || '';
+  const said = /\b(?:above|below)\b/i.test(question) ? question : text;
   const direction = named ? named[1].toLowerCase()
-    : /\bbelow\b/i.test(text) && !/\babove\b/i.test(text) ? 'below' : 'above';
+    : /\bbelow\b/i.test(said) && !/\babove\b/i.test(said) ? 'below' : 'above';
   return { phrase: m[0], direction };
 }
 

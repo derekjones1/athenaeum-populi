@@ -816,3 +816,26 @@ Nine objective headings under `## Practice` in Precalculus ended with a period, 
 period, so every `#…` link is what it was, and the ledger is untouched. The
 rule (`practicePeriodHeadings` in `tools/lint/lints-leaks.mjs`) left the
 Chemistry block the same day and is an error in every book.
+
+## Precalculus 3.4: an item bound to the figure above it by its hint's "above" (December 3, 2026)
+
+A re-review row of one item, from `docs/re-review/README.md`, raised by
+the lints agent of Chemistry 17.1–17.2. `referencesContext`
+(`tools/lib/exercise-context.mjs`) read the question and the hint as one
+text, and "below" won only when nothing said "above": a stem's "The graph
+below shows a degree-9 polynomial function" beside its hint's "Follow the
+How To above" bound the item at line 384 to the degree-6 example's figure
+above it (line 366), and the context lint passed. The direction now comes
+from the question when the question says one, and from the hint and the
+inner text only when it says none (one test, in
+`exercise-context.test.mjs`). Measured on the corpus before and after:
+one binding moves, this one, to the degree-9 figure at line 395.
+
+No word of the page changed. The item's dependency changed, so it was
+re-hashed (`ledger:carry`: carried 0, left to re-read 1) and solved blind
+by a fresh Fable agent on the masked page: agreed with the key, no second
+defensible option; the solver expanded 0.001(x+5)³(x+1)²(x−3)⁴ and got the
+figure's ten coefficients. Its one page remark — the degree-6 example's
+solution says "of degree n" under a stem that says degree 6 — is the
+source's wording (m49347) and stays. No erratum, no baseline moved.
+`verify-section` and `npm test` green. Cost: one solver, 68k tokens.

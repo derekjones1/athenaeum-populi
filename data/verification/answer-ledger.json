@@ -26621,15 +26621,6 @@
     "result": "agrees"
    }
   },
-  "2f9fbd57f7fd8b8c": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Parent, October 4, 2026: the stem says degree 9 and multiplicities 3, 2, 2 sum to 7, so the source's printed answer is not defensible; the drawing (Figure_03_04_010-2698, flat zero at 3, peaks 42 and 15 fit only by (x-3)^4) and the pinned prompt agree on multiplicity 4 (erratum 33 as amended). Key stands. The callout the solver read has been reworded to name no values."
-   }
-  },
   "2fa033cfb58a367d": {
    "verdict": "ok",
    "note": "Bio 37.4 oral-contraceptive selfcheck: hint now points to 37.3 feedback passage; model answer = source solution (m66630); parent re-read Sep 23 2026"
@@ -48114,6 +48105,14 @@
   "57c7ccd0a4dcb484": {
    "verdict": "ok",
    "note": "summary cloze fs-id2299103; acetabulum printed in body fs-id2352177",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "57c7d186fb6f7eca": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
