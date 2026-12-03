@@ -433,3 +433,11 @@ test('leaks read an equation field\'s accept member as an equation, either way r
     assert.deepEqual(one('14.4', choice('Which term names a salt of a weak acid?', 'basic', ['acidic', 'basic'])), { confirmed: 0, failures: [] });
   });
 }
+
+test('a cell schematic a worked Solution prints is read as the section pages\' gate reads one (answerForm="cell", 17.2)', () => {
+  const solution = 'The schematic is Zn ( s ) │ Zn^{2+} ( a q ) ║ Sn^{4+} ( a q ), Sn^{2+} ( a q ) │ Pt ( s ) .';
+  assert.equal(solutionPrints(solution, 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)', 'cell'), true);
+  assert.equal(solutionPrints(solution, 'Pt(s) | Sn⁴⁺(aq), Sn²⁺(aq) ‖ Zn²⁺(aq) | Zn(s)', 'cell'), false, 'the half-cells exchanged');
+  // The worked example prints a concentration before each solute: no key of the form carries one, so it is not that schematic.
+  assert.equal(solutionPrints('Cr ( s ) │ 1 M CrCl 3 ( a q ) ║ 1 M CuCl 2 ( a q ) │ Cu ( s )', 'Cr(s) | CrCl₃(aq) ‖ CuCl₂(aq) | Cu(s)', 'cell'), false);
+});

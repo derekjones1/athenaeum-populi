@@ -425,13 +425,14 @@ test('chapter 17: "an anode or a cathode? Explain." answered in sentences is a c
   assert.ok(!rowsFor({ keyed: true, stem: 'Explain why the electrode loses mass.', answer }).includes('choice-with-reason'), 'no alternatives asked');
 });
 
-test('chapter 17: a cell schematic is its own shape, unflagged', () => {
+test('chapter 17: a cell schematic is its own shape, unflagged, and names its form (answerForm="cell", December 3, 2026)', () => {
   for (const answer of ['Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni ( s )', 'Pt ( s ) │ Cu^{+} ( a q ), Cu^{2+} ( a q ) ║ Au^{3+} ( a q ) │ Au ( s )']) {
     const read = shapeOf(answer, 'Write cell schematics for the following cell reactions.');
     assert.equal(read.shape, 'cell-schematic', answer);
     assert.equal(read.flag, undefined);
     assert.ok(!read.rows.includes('nuclide') && !read.rows.includes('formula'));
-    assert.match(read.component, /no answer form reads it: a selfcheck with the source's schematic \(playbook, Formulas and equations, Not read by these forms\)/);
+    assert.match(read.component, /^textin answerForm="cell"/);
+    assert.doesNotMatch(read.component, /no answer form reads it/);
   }
-  assert.deepEqual(formSections({ 'cell-schematic': 1 }), ['Formulas and equations']);
+  assert.deepEqual(formSections({ 'cell-schematic': 1 }), ['Formulas and equations', 'Cell schematics']);
 });

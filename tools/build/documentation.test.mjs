@@ -1552,6 +1552,47 @@ test('the playbook\'s mass-action table is what the grader does, and the table o
   for (const printed of [...keys, ...contentKeys]) for (const guide of Object.values(guides)) for (const example of examplesOf(guide)) assert.notEqual(checkChem(example, printed, { form: 'mass-action' }).status, 'correct', `${printed} is answered by the guide's ${example}`);
 });
 
+test('the playbook\'s cell-schematic table is what the grader does, its keys are keys, and its closing sentences are the lint\'s', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const { CELL_CLOSING, CELL_CLOSING_LONG } = await import('../lint/lints-leaks.mjs');
+  const heading = chem.indexOf('### Cell schematics: `answerForm="cell"`');
+  assert.ok(heading > 0, 'the section is found');
+  const section = chem.slice(heading, chem.indexOf('\n### ', heading + 10));
+  const after = section.slice(section.indexOf('| Typed | Against | Verdict | Feedback |')).split('\n').slice(2);
+  const rows = after.slice(0, after.findIndex((line) => !line.startsWith('|')));
+  assert.ok(rows.length >= 11, `the table's rows are read (${rows.length})`);
+  // A line inside a table cell is escaped, \|; the grader reads it as typed.
+  const unescape = (text) => text.replace(/\\\|/g, '|');
+  let key = null;
+  let typedRead = 0;
+  for (const row of rows) {
+    const [typedCell, againstCell, verdictCell, feedbackCell] = row.split(/(?<!\\)\|/).slice(1, -1).map((cell) => unescape(cell.trim()));
+    const named = /^`([^`]+)`$/.exec(againstCell);
+    if (named) key = named[1];
+    else assert.equal(againstCell, 'the same key', row.slice(0, 60));
+    assert.equal(chemKeyProblem(key, 'cell'), null, key);
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      const verdict = checkChem(typed, key, { form: 'cell' });
+      assert.equal(verdict.status, verdictCell, `${typed} against ${key}`);
+      if (verdict.message) assert.ok(feedbackCell.includes(verdict.message), `the row quotes the feedback for ${typed}: ${verdict.message}`);
+      else assert.ok(!/^"/.test(feedbackCell), `${typed} gets no message, and the row quotes none`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 24, `the table's typed responses are read (${typedRead})`);
+  const keys = [...section.matchAll(/answer="([^"]+)"\n\s*answerForm="cell"/g)].map((match) => match[1]);
+  assert.ok(keys.length >= 1);
+  for (const printed of keys) assert.equal(chemKeyProblem(printed, 'cell'), null, printed);
+  const flat = section.replace(/\s+/g, ' ');
+  assert.ok(flat.includes(`"${CELL_CLOSING_LONG}"`) && flat.includes(`"${CELL_CLOSING}"`), 'the closing sentences the lint enforces are the ones the playbook quotes');
+  // "Not read by these forms" no longer lists it, and sends the reader here; the body-writing rule stays there.
+  const notRead = /\*\*Not read by these forms\*\*[^\n]*(?:\n {2}[^\n]*)*/.exec(chem)[0].replace(/\s+/g, ' ');
+  assert.doesNotMatch(notRead, /cell schematic is one of them|one `selfcheck` per part/);
+  assert.match(notRead, /a cell schematic \("Cell schematics"\)/);
+  assert.match(notRead, /\*\*A schematic in the body is math\*\*/);
+});
+
 test('the playbook\'s rate-law table is what the grader does, and the Exercises table names the form', async () => {
   const chem = read('docs/subjects/chemistry.md');
   const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');

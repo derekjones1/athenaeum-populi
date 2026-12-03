@@ -79,12 +79,12 @@ Adding the half-reaction equations and simplifying yields an equation for the ce
 
 $$\ce{2Cr(s) + 3Cu^2+(aq) -> 2Cr^3+(aq) + 3Cu(s)}$$
 
-{{< selfcheck question="Omitting solute concentrations and spectator ion identities, write the schematic for a galvanic cell whose net cell reaction is the following: $\ce{Sn^4+(aq) + Zn(s) -> Sn^2+(aq) + Zn^2+(aq)}$." hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in this subsection." >}}
-$\ce{Zn(s) \mid\ Zn^2+(aq) \parallel\ Sn^4+(aq), Sn^2+(aq) \mid\ Pt(s)}$.
-===CHECKS===
-Zn(s) | Zn²⁺(aq)
-Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)
-{{< /selfcheck >}}
+{{< textin
+  question="Omitting solute concentrations and spectator ion identities, write the schematic for a galvanic cell whose net cell reaction is the following, using platinum as an inert electrode as needed: Sn⁴⁺(*aq*) + Zn(*s*) ⟶ Sn²⁺(*aq*) + Zn²⁺(*aq*). Type | for a single line and || for the double line."
+  answer="Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in this subsection."
+>}}
 
 ## Summary
 
@@ -165,33 +165,33 @@ oxidation occurs at the anode
 
 ### Use cell notation to symbolize the composition and construction of galvanic cells
 
-{{< selfcheck question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: $\ce{Mg(s) + Ni^2+(aq) -> Mg^2+(aq) + Ni(s)}$." hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection." >}}
-$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$.
-===CHECKS===
-Mg(s) | Mg²⁺(aq)
-Ni²⁺(aq) | Ni(s)
-{{< /selfcheck >}}
+{{< textin
+  question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*). Type | for a single line and || for the double line, and leave out concentrations."
+  answer="Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection."
+>}}
 
-{{< selfcheck question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: $\ce{2Ag+(aq) + Cu(s) -> Cu^2+(aq) + 2Ag(s)}$." hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection." >}}
-$\ce{Cu(s) \mid\ Cu^2+(aq) \parallel\ Ag+(aq) \mid\ Ag(s)}$.
-===CHECKS===
-Cu(s) | Cu²⁺(aq)
-Ag⁺(aq) | Ag(s)
-{{< /selfcheck >}}
+{{< textin
+  question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: 2Ag⁺(*aq*) + Cu(*s*) ⟶ Cu²⁺(*aq*) + 2Ag(*s*). Type | for a single line and || for the double line, and leave out concentrations."
+  answer="Cu(s) | Cu²⁺(aq) ‖ Ag⁺(aq) | Ag(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection."
+>}}
 
-{{< selfcheck question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: $\ce{Mn(s) + Sn(NO3)2(aq) -> Mn(NO3)2(aq) + Sn(s)}$." hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection." >}}
-$\ce{Mn(s) \mid\ Mn^2+(aq) \parallel\ Sn^2+(aq) \mid\ Sn(s)}$.
-===CHECKS===
-Mn(s) | Mn²⁺(aq)
-Sn²⁺(aq) | Sn(s)
-{{< /selfcheck >}}
+{{< textin
+  question="Omitting spectator ion identities, write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mn(*s*) + Sn(NO₃)₂(*aq*) ⟶ Mn(NO₃)₂(*aq*) + Sn(*s*). Type | for a single line and || for the double line, and leave out concentrations."
+  answer="Mn(s) | Mn²⁺(aq) ‖ Sn²⁺(aq) | Sn(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection."
+>}}
 
-{{< selfcheck question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: $\ce{3CuNO3(aq) + Au(NO3)3(aq) ->}$ $\ce{3Cu(NO3)2(aq) + Au(s)}$." hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection." >}}
-$\ce{Pt(s) \mid\ Cu+(aq), Cu^2+(aq) \parallel\ Au^3+(aq) \mid\ Au(s)}$.
-===CHECKS===
-Pt(s) | Cu⁺(aq), Cu²⁺(aq)
-Au³⁺(aq) | Au(s)
-{{< /selfcheck >}}
+{{< textin
+  question="Omitting spectator ion identities, write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: 3CuNO₃(*aq*) + Au(NO₃)₃(*aq*) ⟶ 3Cu(NO₃)₂(*aq*) + Au(*s*). Type | for a single line and || for the double line, and leave out concentrations."
+  answer="Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection."
+>}}
 
 {{< textin
   question="Write a balanced equation for the cell reaction of the following cell: Mg(*s*) | Mg²⁺(*aq*) ‖ Cu²⁺(*aq*) | Cu(*s*)."
@@ -209,4 +209,4 @@ Au³⁺(aq) | Au(s)
 
 ---
 
-<small>This section is adapted from [Chemistry 2e, Section 17.2: Galvanic Cells](https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three figures re-encoded as WebP, the set of photographs marked as a photo and the drawings of the two cells as diagrams, and every alt text written from the image (among other differences, the source alt of the copper–silver cell labels the anode negative and the cathode positive and has an arrow carry nitrate ions from the right beaker’s solution into the salt bridge, none of which the drawing shows, and the source alts call the solutions of the silver half-cell and of both magnesium–iron half-cells colorless, where the drawings tint them pale blue), with an extended description added to each cell drawing; references to numbered figures replaced by describing phrases (“the set of photographs below”, “the figure below”, “the figure of the galvanic cell based on copper and silver(I) ions above”); the source’s equations typeset as KaTeX math, the cell schematics written with a single and a double vertical bar, typeset in math, and printed as | and ‖ in the two equation text-recall stems and the rubric checkpoints, the magnesium–iron cell schematic broken after its double bar to fit the column, and the two three-line blocks of the copper–silver and magnesium–iron reactions set with each label on its own row above its equation, to fit the column; the molar unit after a number in the worked example’s problem set in italics; the worked example set as prose, followed by its Check Your Learning as a self-check whose model answer is the printed answer, with rubric checkpoints, its stem’s “whose net cell reaction is shown below.” written “whose net cell reaction is the following:” with the reaction set inline after it; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items (5 multiple-choice items, 2 equation text-recall items, and 6 self-checks): 4 self-checks, one per part of the cell-schematic exercise, its lead-in restated in the singular for one reaction, the last part’s reaction set on two lines; 2 equation text-recall items, one per cell of the balanced-equation exercise, whose reference to the previous exercise, which this page omits, is replaced by that exercise’s two schematics, the lead-in restated for one cell; 4 multiple-choice items, one per reaction of the oxidant-and-reductant exercise, whose reference to the previous exercise, which this page omits, is replaced by that exercise’s four reactions, each with its “(acidic solution)” or “(basic solution)”, the options the reaction’s two reactants with the states the source’s answer prints, and the question “Which reactant is the oxidizing agent?” added after the stem; a self-check for the salt-bridge exercise, its reference to the copper–silver cell figure written as a describing phrase; and a multiple-choice item followed by a self-check on the same stem for the exercise on the electrode that loses mass; a Source note after the cell-notation guidelines on what the single and the double vertical line each mark, which the guidelines do not say; “others symbols” in the Summary corrected to “other symbols”; capitals and periods added to the model answers; and the 5 exercises the source prints no answer for are omitted.</small>
+<small>This section is adapted from [Chemistry 2e, Section 17.2: Galvanic Cells](https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Changes: the three figures re-encoded as WebP, the set of photographs marked as a photo and the drawings of the two cells as diagrams, and every alt text written from the image (among other differences, the source alt of the copper–silver cell labels the anode negative and the cathode positive and has an arrow carry nitrate ions from the right beaker’s solution into the salt bridge, none of which the drawing shows, and the source alts call the solutions of the silver half-cell and of both magnesium–iron half-cells colorless, where the drawings tint them pale blue), with an extended description added to each cell drawing; references to numbered figures replaced by describing phrases (“the set of photographs below”, “the figure below”, “the figure of the galvanic cell based on copper and silver(I) ions above”); the source’s equations typeset as KaTeX math, the cell schematics written with a single and a double vertical bar, typeset in math in the body, and printed as | and ‖ in the two equation text-recall stems, the magnesium–iron cell schematic broken after its double bar to fit the column, and the two three-line blocks of the copper–silver and magnesium–iron reactions set with each label on its own row above its equation, to fit the column; the molar unit after a number in the worked example’s problem set in italics; the worked example set as prose, followed by its Check Your Learning as a schematic text-recall item keyed with the printed answer, its stem’s “whose net cell reaction is shown below.” written “whose net cell reaction is the following:” with the reaction set inline after it in text, its state symbols in italics, the phrase “using platinum as an inert electrode as needed” added from the cell-schematic exercise so that the graded answer’s electrode is named, and the sentence “Type | for a single line and || for the double line.” added after it; the 5 end-of-section exercises the source keys adapted into the interactive Practice block as 13 items (5 multiple-choice items, 4 schematic text-recall items, 2 equation text-recall items, and 2 self-checks): 4 schematic text-recall items, one per part of the cell-schematic exercise, its lead-in restated in the singular for one reaction, each reaction set in text with its state symbols in italics, the phrase “Omitting spectator ion identities,” added before the two reactions written with whole nitrate salts, whose printed answers show only the ions, and the sentence “Type | for a single line and || for the double line, and leave out concentrations.” added after it; 2 equation text-recall items, one per cell of the balanced-equation exercise, whose reference to the previous exercise, which this page omits, is replaced by that exercise’s two schematics, the lead-in restated for one cell; 4 multiple-choice items, one per reaction of the oxidant-and-reductant exercise, whose reference to the previous exercise, which this page omits, is replaced by that exercise’s four reactions, each with its “(acidic solution)” or “(basic solution)”, the options the reaction’s two reactants with the states the source’s answer prints, and the question “Which reactant is the oxidizing agent?” added after the stem; a self-check for the salt-bridge exercise, its reference to the copper–silver cell figure written as a describing phrase; and a multiple-choice item followed by a self-check on the same stem for the exercise on the electrode that loses mass; a Source note after the cell-notation guidelines on what the single and the double vertical line each mark, which the guidelines do not say; “others symbols” in the Summary corrected to “other symbols”; capitals and periods added to the model answers; and the 5 exercises the source prints no answer for are omitted.</small>

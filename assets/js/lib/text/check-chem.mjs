@@ -60,6 +60,9 @@
  * check-rate.mjs, whose factors are formulas read by `readSpecies`.
  * And one more (Section 12.6): a MASS-ACTION EXPRESSION (`[F] =
  * (k₁[F₂]/k₋₁)¹⁄²`, `Kc = [NH₃]²/([N₂][H₂]³)`), read by check-mass.mjs.
+ * And one more (Section 17.2): a CELL SCHEMATIC (`Mg(s) | Mg²⁺(aq) ‖
+ * Ni²⁺(aq) | Ni(s)`), read by check-cell.mjs, whose species are formulas
+ * read by `readSpecies`.
  *
  * Not read here: a nuclear equation with both numbers on every nuclide, a
  * condensed structural formula with bonds drawn. docs/subjects/chemistry.md
@@ -71,6 +74,7 @@ import {
 import { checkQuantum, previewQuantum, quantumCanon, quantumKeyProblem } from './check-quantum.mjs';
 import { checkRateLaw, previewRateLaw, rateLawCanon, rateLawKeyProblem } from './check-rate.mjs';
 import { checkMassAction, massActionCanon, massActionKeyProblem, previewMassAction } from './check-mass.mjs';
+import { cellCanon, cellKeyProblem, checkCell, isCellSchematic, previewCell } from './check-cell.mjs';
 
 export const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr '
   + 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg '
@@ -86,7 +90,7 @@ const ARROW = /<=>|<->|⇌|⇄|⟷|↔|-->|->|==>|=>|→|⟶|=/g;
 const EQUILIBRIUM = /<=>|<->|⇌|⇄|⟷|↔/;
 const STATES = new Set(['s', 'l', 'g', 'aq']);
 
-export const CHEM_FORMS = Object.freeze(['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action']);
+export const CHEM_FORMS = Object.freeze(['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell']);
 
 /*
  * A fractional coefficient (Chemistry 2e 5.3: a formation equation is
@@ -1206,6 +1210,7 @@ export function checkChem(input, answer, { accept = '', form } = {}) {
   if (form === 'quantum-numbers') return checkQuantum(typed, answer);
   if (form === 'rate-law') return checkRateLaw(typed, answer);
   if (form === 'mass-action') return checkMassAction(typed, answer);
+  if (form === 'cell') return checkCell(typed, answer);
   return form === 'equation' ? checkEquation(typed, answer, { accept }) : checkFormula(typed, answer, { accept });
 }
 
@@ -1217,6 +1222,7 @@ export function previewChem(rawInput, form) {
   if (form === 'quantum-numbers') return previewQuantum(input);
   if (form === 'rate-law') return previewRateLaw(input);
   if (form === 'mass-action') return previewMassAction(input);
+  if (form === 'cell') return previewCell(input);
   if (form === 'equation') {
     const equation = readEquation(input)[0];
     if (!equation) return '';
@@ -1249,12 +1255,14 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
   }
   if (form === 'rate-law') return rateLawKeyProblem(answer, accept);
   if (form === 'mass-action') return massActionKeyProblem(answer, accept);
+  if (form === 'cell') return cellKeyProblem(answer, accept);
   if (form === 'quantum-numbers') {
     if (accept) return 'a set of quantum numbers takes no accept list: mₗ and mₛ are already free';
     return quantumKeyProblem(answer);
   }
   if (form === 'formula') {
     if (isConfiguration(answer)) return `${JSON.stringify(answer)} is an electron configuration — declare answerForm="configuration"`;
+    if (isCellSchematic(answer)) return `${JSON.stringify(answer)} is a cell schematic — declare answerForm="cell"`;
     if (/</.test(String(answer)) && orderingKey(answer)) return `${JSON.stringify(answer)} is an ordering — declare answerForm="ordering"`;
     for (const member of [answer, ...String(accept || '').split('|').map((m) => m.trim()).filter(Boolean)]) {
       const readings = readSpecies(member);
@@ -1424,6 +1432,7 @@ export function chemCanon(text, form) {
   if (form === 'quantum-numbers') return quantumCanon(text);
   if (form === 'rate-law') return rateLawCanon(text);
   if (form === 'mass-action') return massActionCanon(text);
+  if (form === 'cell') return cellCanon(text);
   if (form === 'ordering') {
     // An ordering printed with > is the same order read from the other end.
     const members = orderingKey(String(text ?? '').replace(/\s*\.\s*$/, ''));

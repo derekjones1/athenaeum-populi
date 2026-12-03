@@ -37,6 +37,13 @@
  *                   a whole power as a plain number straight after its
  *                   bracket and a fraction as a decimal
  *                   ("(k1[F2]/k-1)^0.5", "[NH3]2/([N2][H2]3)") — right.
+ *   cell            pass A: the key as the stem's closing says, | and ||,
+ *                   each charge after ^, the states kept ("Mg(s) |
+ *                   Mg^2+(aq) || Ni^2+(aq) | Ni(s)"). --variants: no spaces,
+ *                   no states, bare charges, the species of each phase in
+ *                   reverse order ("Pt|Cu2+,Cu+||Au3+|Au") — right; and "1 M"
+ *                   before the first solute, which the grader refuses (a
+ *                   concentration is form): typed so its message is seen.
  */
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const LETTERS = 'spdf';
@@ -159,4 +166,27 @@ export function rateLawWritings(key, { variants = false } = {}) {
   }));
   if (!variants) return [{ typed: `rate = k${factors.map((f) => `[${f.inner}]${f.order ? `^${f.order}` : ''}`).join('')}`, kind: 'guide' }];
   return [{ typed: `k${[...factors].reverse().map((f) => `[${f.inner}]${f.order}`).join('')}`, kind: 'reversed-plain-order' }];
+}
+
+/** `[{ typed, kind }]` for a cell-schematic key ("Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)"), pass A or B. */
+export function cellWritings(key, { variants = false } = {}) {
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const plainSpecies = (text) => text.replace(/[₀-₉]/g, (c) => SUB.indexOf(c)).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻]+/g, (run) => `^${plainSup(run)}`);
+  const halves = String(key).split(' ‖ ').map((half) => half.split(' | ').map((phase) => phase.split(', ')));
+  const write = (list, species, phaseJoin, lineJoin, doubleJoin) => list.map((half) => half.map((phase) => phase.map(species).join(phaseJoin)).join(lineJoin)).join(doubleJoin);
+  const guide = write(halves, plainSpecies, ', ', ' | ', ' || ');
+  if (!variants) return [{ typed: guide, kind: 'closing' }];
+  const bare = (text) => plainSpecies(text.replace(/\((?:s|l|g|aq)\)$/, '')).replace(/\^/g, '');
+  const reversed = halves.map((half) => half.map((phase) => [...phase].reverse()));
+  // "1 M" before the first species that is an ion (a solute): the first in its half-cell otherwise.
+  let concentrated = false;
+  const marked = halves.map((half) => half.map((phase) => phase.map((species) => {
+    if (concentrated || !/[⁺⁻]/.test(species)) return species;
+    concentrated = true;
+    return `1 M ${species}`;
+  })));
+  return [
+    { typed: write(reversed, bare, ',', '|', '||'), kind: 'bare-reversed-in-phase' },
+    { typed: write(marked, plainSpecies, ', ', ' | ', ' || '), kind: 'wrong-concentration' },
+  ];
 }

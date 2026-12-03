@@ -140,6 +140,27 @@ export function chemSpans(printedQuestion, form) {
     }
     return [...new Set([...runs.map((run) => run.trim()), question])];
   }
+  // A cell schematic the stem prints (a cell-schematic item's stem prints
+  // the cell's reaction, 17.2, and no schematic): each clause that holds a
+  // line — the closing "Type | for a single line and || for the double
+  // line." among them — and the whole stem, which the reader must refuse.
+  if (form === 'cell') {
+    const LINE = /[|‖│║∥∣]/;
+    const runs = [];
+    for (const clause of question.split(/[:;?]|\.(?=\s|$)/).map((piece) => piece.trim()).filter((piece) => LINE.test(piece))) {
+      runs.push(clause);
+      // …and the schematic alone, from the phase before its first line to
+      // the phase after its last ("The cell Mg(s) | … | Ni(s) is built").
+      const words = clause.split(/\s+/);
+      const lines = words.map((word, at) => (LINE.test(word) ? at : -1)).filter((at) => at >= 0);
+      let from = Math.max(0, lines[0] - (/^[|‖│║∥∣]/.test(words[lines[0]]) ? 1 : 0));
+      while (from > 0 && /,$/.test(words[from - 1])) from -= 1;
+      let to = Math.min(words.length - 1, lines[lines.length - 1] + (/[|‖│║∥∣]$/.test(words[lines[lines.length - 1]]) ? 1 : 0));
+      while (to < words.length - 1 && /,$/.test(words[to])) to += 1;
+      runs.push(words.slice(from, to + 1).join(' '));
+    }
+    return [...new Set([...runs, question])];
+  }
   if (form === 'equation') {
     return [...question.matchAll(/[^:;?]*(?:⟶|→|⇌|->)[^;?]*/g)]
       .map((m) => m[0].trim().replace(/\.$/, '')).filter(Boolean);

@@ -5652,6 +5652,20 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return key && laws.some((law) => law.canon === key) ? { status: 'confirmed', exercise }
           : { ...differs, detail: `textin keys the rate law ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${laws.map((law) => JSON.stringify(law.printed)).join(' or ')}` };
       }
+      // A cell schematic (17.2, `answerForm="cell"`): the key is a schematic
+      // the answer prints, half-cell for half-cell, phase for phase, species
+      // for species, charge for charge, and bar for bar — read by the
+      // grader's own reader, so the source's "Mg^{2+} ( a q ) ║" and the
+      // key's "Mg²⁺(aq) ‖" are one. The order of two species in one phase is
+      // free (Derek, December 3, 2026), as the field grades it; the two
+      // half-cells exchanged are another key.
+      if (item.form === 'cell') {
+        const printed = String(unit.answer).split(/[;:]|\.(?=\s|$)/).filter((clause) => /[│║|‖∥]/.test(clause))
+          .map((clause) => ({ printed: clause.trim(), canon: chemCanon(clause.replace(/[.,;]+\s*$/, ''), 'cell') })).filter((entry) => entry.canon);
+        if (!printed.length) return { ...differs, detail: `textin keys the cell schematic ${JSON.stringify(item.answer)}, but source ${unit.id} prints no schematic (${JSON.stringify(unit.answer.slice(0, 120))})` };
+        return key && printed.some((entry) => entry.canon === key) ? { status: 'confirmed', exercise }
+          : { ...differs, detail: `textin keys the cell schematic ${JSON.stringify(item.answer)}, which source ${unit.id} prints as ${printed.map((entry) => JSON.stringify(entry.printed)).join(' or ')}, half-cell for half-cell and bar for bar` };
+      }
       // A mass-action expression (12.6): the key is an expression the answer
       // prints with its left side, symbol for symbol and power for power.
       if (item.form === 'mass-action') {

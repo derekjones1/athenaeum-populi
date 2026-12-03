@@ -35,7 +35,10 @@
                "mass-action" — concentrations, pressures, and constants
                multiplied, divided, and raised to powers (`[F] =
                (k₁[F₂]/k₋₁)¹⁄²`, `Kc = [NH₃]²/([N₂][H₂]³)`,
-               check-mass.mjs), in any algebraic writing; no `accept`
+               check-mass.mjs), in any algebraic writing; no `accept`;
+               "cell" — a cell schematic (`Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) |
+               Ni(s)`, check-cell.mjs), the half-cells and phases in order,
+               the species of one phase in either order; no `accept`
     hint       optional hint
 
   Nothing else: `answerDisplay` and `placeholder` were accepted for a year
@@ -54,8 +57,8 @@
   {{- errorf "textin does not take \"answerMode\" — it grades words, not values; use fillin for a math answer (%s)" $.Position -}}
 {{- end -}}
 {{- $answerForm := .Get "answerForm" | default "" -}}
-{{- if and $answerForm (not (in (slice "formula" "equation" "configuration" "ordering" "quantum-numbers" "rate-law" "mass-action") $answerForm)) -}}
-  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", \"rate-law\", or \"mass-action\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
+{{- if and $answerForm (not (in (slice "formula" "equation" "configuration" "ordering" "quantum-numbers" "rate-law" "mass-action" "cell") $answerForm)) -}}
+  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", \"rate-law\", \"mass-action\", or \"cell\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
 {{- end -}}
 {{- if and (eq $answerForm "quantum-numbers") (.Get "accept") -}}
   {{- errorf "textin answerForm \"quantum-numbers\" takes no accept list — mₗ and mₛ are already free (%s)" .Position -}}
@@ -65,6 +68,9 @@
 {{- end -}}
 {{- if and (eq $answerForm "mass-action") (.Get "accept") -}}
   {{- errorf "textin answerForm \"mass-action\" takes no accept list — the factors' order and grouping and each power's writing are already free (%s)" .Position -}}
+{{- end -}}
+{{- if and (eq $answerForm "cell") (.Get "accept") -}}
+  {{- errorf "textin answerForm \"cell\" takes no accept list — the order of the species within a phase and the state symbols are already free (%s)" .Position -}}
 {{- end -}}
 {{- range (slice "answerDisplay" "placeholder") -}}
   {{- with $.Get . -}}

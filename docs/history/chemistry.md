@@ -15054,3 +15054,90 @@ Sections 17.3–17.7, from `docs/briefs/chemistry/run.md`; prep stands
 reading lists, which the new column changes). That run removes the
 landing's "being written" paragraph and closes the 16–17 block, so
 Knowledge Check 6 and the block's consolidation follow it.
+
+## The recommendations of 17.1–17.2 applied: a typed form for cell schematics, five items converted (December 3, 2026)
+
+From commit 5ead687f. Of the five recommendations, Derek took up the
+first three; 4 and 5 stand as written.
+
+1. **`answerForm="cell"` is built, and 17.2's five schematics are graded**
+   (the Check Your Learning, printed 11 (a)–(d)). The recommendation said
+   17.3 and 17.4 key three more: they do not. The source prints four more
+   schematics there, in two stems and two examples, and keys none; the
+   form serves five items. Derek built it for the five and ruled what is
+   free: the order of two species in one phase is free; state symbols are
+   optional as in the equation form; a typed concentration is refused
+   with a message. The half-cells' order and the phases' order are fixed.
+2. **The hint's "above"** is fixed as a Precalculus re-review row
+   (`docs/history/math.md`, commit 5ead687f).
+3. **The copper Check Your Learning's closing** is kept.
+
+### The form
+
+`assets/js/lib/text/check-cell.mjs` (11 tests), on `check-chem.mjs`'s own
+species reader: split at the double line, at single lines, at commas
+outside parentheses. Four messages, none naming a species, a half-cell, or
+an electrode: one double line; leave the concentrations out; a state
+differs; a piece that does not read. The half-cells exchanged is
+`incorrect` with no sentence. One Author-kind agent built it from a
+written specification and visited every caller of `mass-action`: the
+shortcode, the field's read-back, the key lint (print, one ‖, no
+concentration, no `accept`), the closing-sentence lint, `verify:source-keys`
+(a `cell` key is held to the source's schematic as the self-check was),
+`verify:replay`, the gate probe and the shapes tool (which now build and
+name the form), the Knowledge Check sources tool, `typed-keys` and
+`typed-writings` (the "1 M" writing is an expected refusal), the browser
+suite, `solve.md`, and the playbook ("Cell schematics", whose verdict
+table `documentation.test.mjs` replays).
+
+Left as built, no item meeting them yet: H₃O⁺ typed for a key's H⁺ is
+incorrect (the equation form folds it); a pressure, `H2(g, 1 atm)`, gets
+the unread-piece message; a Knowledge Check cannot key 17.2's worked
+example as a `cell` item, since its Solution prints "1 M CrCl₃".
+
+### What the parent and the blind solve changed
+
+- **The Check Your Learning keyed Pt(s) under a stem that named no
+  electrode** — sound for a self-check, a guess for a graded item. Its
+  stem takes the exercise's "using platinum as an inert electrode as
+  needed". Lint: an element of a `cell` key that the stem never prints or
+  names (`cellUnnamedElement`, test seen to fail first).
+- **Printed 11 (c) and (d) had a second right answer.** The first blind
+  solve (5 of 5 agreed) flagged both: the reaction is written with whole
+  nitrate salts, the page's own schematics write whole salts, and nothing
+  said to drop the nitrate. Both stems open "Omitting spectator ion
+  identities," as the Check Your Learning does; solved again by a fresh
+  agent, 2 of 2, the salt form no longer defensible. A rule, not a lint.
+- The solvers' other flag, the two ions of one phase in the other order,
+  is what the form already grades correct; adjudicated on three items.
+- Their page remarks were all ruled in the last run (the choice that
+  keeps "Explain.", the glossary's "voltaic").
+
+The footer discloses the three stem changes and counts 13 items: 5
+multiple-choice, 4 schematic text-recall, 2 equation text-recall, 2
+self-checks.
+
+### Close-out
+
+`npm test` green; `--min-replayed` 10,290 → 10,305 (no other floor
+moved: five self-checks became five confirmed text-ins). `verify:typed`
+on chapter 17: 29 keys, 0 not graded correct (the builder's run, before
+the two stem edits; the browser test for the field and the mass-action
+one were re-run after them on a fresh build, 2 passed). The whole browser
+suite was not re-run. Cost: the builder 317k (Opus), three blind solves
+68k, 51k, 49k (the first was the Precalculus item).
+
+### For Derek
+
+1. **Two stems now say "Omitting spectator ion identities," where the
+   source's exercise does not** (printed 11 (c), (d)), and the Check Your
+   Learning names platinum. **Recommendation:** keep; the other side
+   takes the whole-salt schematic as a second key, against the source's
+   printed answer.
+2. **H₃O⁺ for H⁺ in a schematic.** **Recommendation:** decide it at
+   17.3's gate probe, where the standard hydrogen electrode first
+   appears, though no item there keys a schematic.
+
+### Next
+
+Unchanged: Sections 17.3–17.7 from `docs/briefs/chemistry/run.md`.

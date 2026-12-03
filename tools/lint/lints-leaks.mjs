@@ -89,6 +89,7 @@ import { strictTextProblems } from '../lib/katex.mjs';
 import { foldedForms, matchesForm, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import { chemCanon, hasFractionalCoefficient, readSpecies } from '../../assets/js/lib/text/check-chem.mjs';
 import { isConfiguration } from '../../assets/js/lib/text/check-config.mjs';
+import { isCellSchematic } from '../../assets/js/lib/text/check-cell.mjs';
 import { isPossibleSet, isQuantumSet, readQuantum } from '../../assets/js/lib/text/check-quantum.mjs';
 import { chemSpans } from '../verify/verify-replay.mjs';
 import { amountHintProblem, heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
@@ -133,6 +134,36 @@ export function orderingStemAnswers(question, answer) {
 export const CONFIGURATION_CLOSING = 'Type each subshell followed by its number of electrons, with a space between subshells.';
 /** The sentence an ordering's stem closes with (Chemistry 6.5; lint). */
 export const ORDERING_CLOSING = 'Type the symbols in the order you rank them, separated by <.';
+/**
+ * The sentence a cell schematic's stem closes with (Chemistry 17.2; lint):
+ * this one where the stem already omits concentrations ("Omitting solute
+ * concentrations …"), and otherwise `CELL_CLOSING_LONG`.
+ */
+export const CELL_CLOSING = 'Type | for a single line and || for the double line.';
+export const CELL_CLOSING_LONG = 'Type | for a single line and || for the double line, and leave out concentrations.';
+/** Why a cell schematic's stem does not close as the lint asks, or null. */
+export function cellClosingProblem(question) {
+  const text = String(question ?? '').trim();
+  const long = text.endsWith(CELL_CLOSING_LONG);
+  const short = text.endsWith(CELL_CLOSING);
+  if (!long && !short) return `close the stem "${CELL_CLOSING_LONG}" (or "${CELL_CLOSING}" where the stem already says to omit concentrations)`;
+  if (short && !/concentration/i.test(text.slice(0, -CELL_CLOSING.length))) return `the stem says nothing of concentrations — close it "${CELL_CLOSING_LONG}"`;
+  return null;
+}
+/**
+ * An element of a cell schematic's key that the stem never prints, or null.
+ * A graded schematic whose key carries an inert electrode the reaction does
+ * not show (17.2's Check Your Learning keyed Pt(s) under a stem that named
+ * no electrode) asks the learner to guess it: the stem names it, as the
+ * source's exercise does ("using platinum as an inert electrode as needed").
+ */
+const ELEMENT_NAMES = { Pt: /\bplatinum\b/i, C: /\b(?:graphite|carbon)\b/i, Au: /\bgold\b/i, Pd: /\bpalladium\b/i };
+export function cellUnnamedElement(question, answer) {
+  const stem = String(question ?? '').replace(/\((?:s|l|g|aq)\)/g, '');
+  const printed = new Set(stem.match(/[A-Z][a-z]?/g) || []);
+  const keyed = String(answer ?? '').replace(/\((?:s|l|g|aq)\)/g, '').match(/[A-Z][a-z]?/g) || [];
+  return keyed.find((symbol) => !printed.has(symbol) && !(ELEMENT_NAMES[symbol] && ELEMENT_NAMES[symbol].test(stem))) || null;
+}
 /**
  * The sentence a set of quantum numbers' stem closes with (Chemistry 6.3;
  * lint). Plain letters, not math: a `textin` stem takes no `$` (the
@@ -781,7 +812,7 @@ export function footerKeySpellings(item) {
   const form = String(item.params.answerForm ?? '');
   if (!answer) return [];
   if (item.kind === 'textin') {
-    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action'].includes(form) ? [{ kind: form, text: answer }] : [];
+    return ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'].includes(form) ? [{ kind: form, text: answer }] : [];
   }
   if (item.kind !== 'fillin' || /\bwhole-number\b/.test(form)) return [];
   const declared = /\bsig-figs:(\d+)/.exec(form);
@@ -1097,7 +1128,11 @@ export function lintLeaks(src, filename = '') {
       const question = String(item.params.question ?? '');
       const marked = /[\d₀-₉⁰¹²³⁴-⁹⁺⁻()[\]·^]/.test(key) || (key.match(/[A-Z]/g) || []).length >= 2;
       const symbol = /^[A-Z][a-z]?$/.test(key) && /\b(?:symbol|formula)/i.test(question);
-      if (/^rate\s*=\s*k\b/i.test(key)) {
+      if (/[‖║∥]|\|\|/.test(key) && isCellSchematic(key)) {
+        // The word grader drops the lines and the charges: the two half-cells
+        // exchanged would pass, and so would a line for a comma.
+        err(item.index, `${where}: its key ${JSON.stringify(key)} is a cell schematic graded as words — declare answerForm="cell"`);
+      } else if (/^rate\s*=\s*k\b/i.test(key)) {
         // The word grader drops the brackets and the superscripts: k[NO]²[Cl₂]
         // would pass for k[NO][Cl₂]², and the factors in another order fail.
         err(item.index, `${where}: its key ${JSON.stringify(key)} is a rate law graded as words — declare answerForm="rate-law"`);
@@ -1162,6 +1197,15 @@ export function lintLeaks(src, filename = '') {
     if (chemistry && item.params.answerForm === 'ordering'
       && !String(item.params.question ?? '').includes(ORDERING_CLOSING)) {
       err(item.index, `${where}: an ordering's field has no typing guide — close the stem "${ORDERING_CLOSING}"`);
+    }
+    // A cell schematic's field has no guide either (Chemistry 17.2): the stem
+    // closes with how the two lines are typed, and with "leave out
+    // concentrations" unless it already says to omit them.
+    if (chemistry && item.params.answerForm === 'cell') {
+      const problem = cellClosingProblem(item.params.question);
+      if (problem) err(item.index, `${where}: a cell schematic's field has no typing guide — ${problem}`);
+      const unnamed = cellUnnamedElement(item.params.question, item.params.answer);
+      if (unnamed) err(item.index, `${where}: the key's ${unnamed} is nowhere in the stem — name the electrode the learner is to use ("using platinum as an inert electrode as needed")`);
     }
     // ---- a hybridization label (Chemistry chapter 8) ------------------------
     // A plain text-in whose grader folds the label's writings (`sp3d`,

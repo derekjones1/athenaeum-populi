@@ -37,8 +37,8 @@ exercises reach the page), the notation, measured-quantity grading
 one right answer per item: a key that depends on an atomic mass is what
 the book's own periodic table, `data/chemistry/elements.json`, gives), typed
 formulas, equations, electron configurations, orderings, sets of quantum
-numbers, rate laws, and mass-action expressions (`textin` with `answerForm="formula"`, `"equation"`,
-`"configuration"`, `"ordering"`, `"quantum-numbers"`, `"rate-law"`, or `"mass-action"`), hybridization
+numbers, rate laws, mass-action expressions, and cell schematics (`textin` with `answerForm="formula"`, `"equation"`,
+`"configuration"`, `"ordering"`, `"quantum-numbers"`, `"rate-law"`, `"mass-action"`, or `"cell"`), hybridization
 labels (a plain `textin` keyed `sp³d`) and bond orders (a `fillin` with
 `answerForm="decimal-or-fraction"`),
 the appendix rules, and

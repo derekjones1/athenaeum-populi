@@ -941,6 +941,44 @@ test('Chemistry 12.3: a rate law declares its form; declared, it needs no closin
   assert.equal(keyRule('rate = k[NOCl]²', 'k[NOCl]^2', /no accept list/), 1);
 });
 
+test('Chemistry 17.2: a cell schematic declares its form, closes with how the lines are typed, and is linted as a key', async () => {
+  const { CELL_CLOSING } = await import('./lints-leaks.mjs');
+  const ASK = 'Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*).';
+  const KEY = 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)';
+  const item = (question, answer, form = 'cell', accept = '') => `Body text.\n\n{{< textin\n  question="${question}"\n  answer="${answer}"${form ? `\n  answerForm="${form}"` : ''}${accept ? `\n  accept="${accept}"` : ''}\n  hint="Find the species oxidized and the species reduced."\n>}}\n`;
+  const errors = (src) => errorsOf(src, CHEM);
+  const LONG = `${ASK} Type | for a single line and || for the double line, and leave out concentrations.`;
+  const SHORT = `Omitting solute concentrations and spectator ion identities, write the schematic for a galvanic cell whose net cell reaction is the following: Sn⁴⁺(*aq*) + Zn(*s*) ⟶ Sn²⁺(*aq*) + Zn²⁺(*aq*). ${CELL_CLOSING}`;
+  assert.equal(CELL_CLOSING, 'Type | for a single line and || for the double line.');
+  const closingRule = (src) => errors(src).filter((e) => /cell schematic's field has no typing guide/.test(e));
+  assert.deepEqual(closingRule(item(LONG, KEY)), []);
+  assert.deepEqual(closingRule(item(SHORT, 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)')), [], 'a stem that already omits concentrations closes with the short sentence');
+  assert.equal(closingRule(item(ASK, KEY)).length, 1, 'no closing');
+  assert.equal(closingRule(item(`${ASK} ${CELL_CLOSING}`, KEY)).length, 1, 'a stem that says nothing of concentrations closes with the long sentence');
+  assert.equal(closingRule(item(`${ASK} Type | for a single line and || for the double line, and leave out concentrations. Enter the schematic.`, KEY)).length, 1, 'the sentence closes the stem');
+  // An element of the key the stem never prints (an inert electrode) is named in the stem.
+  const inertRule = (src) => errors(src).filter((e) => /the key's Pt is nowhere in the stem/.test(e));
+  assert.equal(inertRule(item(SHORT, 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)')).length, 1, 'platinum keyed, never named');
+  assert.deepEqual(inertRule(item(SHORT.replace('is the following:', 'is the following, using platinum as an inert electrode as needed:'), 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)')), []);
+  assert.deepEqual(errors(item(LONG, KEY)).filter((e) => /is nowhere in the stem/.test(e)), [], 'every element of the key is in the reaction');
+  // Graded as words, or under the formula form: an error.
+  assert.equal(errors(item(LONG, KEY, '')).filter((e) => /is a cell schematic graded as words — declare answerForm="cell"/.test(e)).length, 1);
+  const { lintHugo } = await import('./lints.mjs');
+  const keyRule = (answer, form, accept, pattern) => lintHugo(item(LONG, answer, form, accept), CHEM).errors.filter((e) => pattern.test(e)).length;
+  assert.equal(keyRule(KEY, 'formula', '', /is a cell schematic — declare answerForm="cell"/), 1);
+  assert.equal(keyRule(KEY, 'cell', '', /schematic|print|accept|concentration|double line/), 0);
+  assert.equal(keyRule('Mg(s) | Mg²⁺(aq) || Ni²⁺(aq) | Ni(s)', 'cell', '', /not written in print/), 1);
+  assert.equal(keyRule('Mg(s) | 1 M Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)', 'cell', '', /concentration/), 1);
+  assert.equal(keyRule('Mg(s) | Mg²⁺(aq) | Ni²⁺(aq) | Ni(s)', 'cell', '', /exactly one double line/), 1);
+  assert.equal(keyRule(KEY, 'cell', 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)', /no accept list/), 1);
+  // The footer never prints the key.
+  const footer = `${item(LONG, KEY)}\n<small>This section is adapted. Changes: the schematic ${KEY} keyed.</small>\n`;
+  assert.equal(errors(footer).filter((e) => /the footer prints/.test(e)).length, 1);  // The footer counts them as "schematic text-recall items" (lints.mjs, one phrase per kind).
+  const census = (phrase) => lintHugo(`${item(LONG, KEY)}\n<small>This section is adapted: 5 ${phrase}.</small>\n`, CHEM).errors.filter((e) => /footer names a kind of item/.test(e)).length;
+  assert.equal(census('schematic text-recall items'), 0);
+  for (const slip of ['schematic items', 'cell-schematic items', 'cell text-recall items', 'cell-schematic text-recall items']) assert.equal(census(slip), 1, slip);
+});
+
 test('Chemistry 12.3: a rate law the body prints above a rate-law item is named in the footer ("prints the rate law")', async () => {
   const { bodyRateLaws } = await import('./lints-leaks.mjs');
   const item = (answer) => `{{< textin\n  question="Nitrogen monoxide reacts with chlorine according to the equation: 2NO(g) + Cl₂(g) ⟶ 2NOCl(g). What is the rate law?"\n  answer="${answer}"\n  answerForm="rate-law"\n  hint="Compare two trials in which only one concentration changes."\n>}}`;

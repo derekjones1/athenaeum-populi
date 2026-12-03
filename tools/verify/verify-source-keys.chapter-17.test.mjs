@@ -84,6 +84,28 @@ test('17.2 printed 1 and Example 1\'s Check Your Learning (GF-2): a cell schemat
   assert.ok(!PASSING.includes(read(selfcheck(question, '$\\ce{Cu(s) \\mid Cu^2+(aq) \\parallel Ag+(aq) \\mid Ag(s)}$.'), galvanic)?.[1]));
 });
 
+test('17.2 printed 11 and Example 1\'s Check Your Learning (answerForm="cell", December 3, 2026): a cell-schematic text-in\'s key is held to the source\'s schematic, half-cell for half-cell and bar for bar, as the self-check was', { skip }, () => {
+  const lead = 'Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed:';
+  const close = 'Type | for a single line and || for the double line, and leave out concentrations.';
+  const textin = (question, answer) => ({ type: 'textin', question, answer, form: 'cell', accept: [] });
+  const cases = [
+    ['fs-idm154595184(a)', `${lead} Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*). ${close}`, 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)',
+      ['Ni(s) | Ni²⁺(aq) ‖ Mg²⁺(aq) | Mg(s)', 'Mg(s) ‖ Mg²⁺(aq) | Ni²⁺(aq) | Ni(s)', 'Mg(s) | Mg³⁺(aq) ‖ Ni²⁺(aq) | Ni(s)', 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s) | Pt(s)']],
+    ['fs-idm154595184(b)', `${lead} 2Ag⁺(*aq*) + Cu(*s*) ⟶ Cu²⁺(*aq*) + 2Ag(*s*). ${close}`, 'Cu(s) | Cu²⁺(aq) ‖ Ag⁺(aq) | Ag(s)',
+      ['Ag(s) | Ag⁺(aq) ‖ Cu²⁺(aq) | Cu(s)']],
+    ['fs-idm154595184(c)', `${lead} Mn(*s*) + Sn(NO₃)₂(*aq*) ⟶ Mn(NO₃)₂(*aq*) + Sn(*s*). ${close}`, 'Mn(s) | Mn²⁺(aq) ‖ Sn²⁺(aq) | Sn(s)',
+      ['Sn(s) | Sn²⁺(aq) ‖ Mn²⁺(aq) | Mn(s)']],
+    ['fs-idm154595184(d)', `${lead} 3CuNO₃(*aq*) + Au(NO₃)₃(*aq*) ⟶ 3Cu(NO₃)₂(*aq*) + Au(*s*). ${close}`, 'Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)',
+      ['Au(s) | Au³⁺(aq) ‖ Cu⁺(aq), Cu²⁺(aq) | Pt(s)', 'Pt(s) | Cu²⁺(aq), Cu³⁺(aq) ‖ Au³⁺(aq) | Au(s)', 'Cu(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)', 'Pt(s) | Cu⁺(aq) | Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)']],
+    ['fs-idm168909584#check', 'Omitting solute concentrations and spectator ion identities, write the schematic for a galvanic cell whose net cell reaction is the following: Sn⁴⁺(*aq*) + Zn(*s*) ⟶ Sn²⁺(*aq*) + Zn²⁺(*aq*). Type | for a single line and || for the double line.', 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)',
+      ['Pt(s) | Sn⁴⁺(aq), Sn²⁺(aq) ‖ Zn²⁺(aq) | Zn(s)', 'Zn(s) | Zn³⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)']],
+  ];
+  for (const [id, question, right, wrongs] of cases) {
+    assert.deepEqual(read(textin(question, right), galvanic), [id, 'confirmed'], `${id} keyed ${right}`);
+    for (const wrong of wrongs) assert.deepEqual(read(textin(question, wrong), galvanic), [id, 'key-differs'], `${id} keyed ${wrong}`);
+  }
+});
+
 test('17.2 printed 5(c) (GF-3): a part regrouped from a role-first answer keeps no "and" of the series, so a swapped role is a swap', { skip }, () => {
   const unit = galvanic.find((entry) => entry.id === 'fs-idm20230112(c)');
   assert.doesNotMatch(unit.answer, /\band\b/, unit.answer);

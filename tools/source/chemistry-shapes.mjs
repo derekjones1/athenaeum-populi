@@ -82,8 +82,9 @@ export function shapeOf(answer, stem = '') {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
   if (!text) return { shape: 'drawing', rows: ['drawing'], component: 'selfcheck with the figure as the model answer' };
   // A cell schematic ("Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni (
-  // s )", 17.2): no answer form reads one, and it is no defect of the source.
-  if (/║/.test(text) && /│|\|/.test(text)) return { shape: 'cell-schematic', rows: [], component: 'no answer form reads it: a selfcheck with the source\'s schematic (playbook, Formulas and equations, Not read by these forms)' };
+  // s )", 17.2): a `cell` text-in (check-cell.mjs, December 3, 2026), and no
+  // defect of the source.
+  if (/║/.test(text) && /│|\|/.test(text)) return { shape: 'cell-schematic', rows: [], component: 'textin answerForm="cell", keyed with the source\'s schematic in print, the stem closing with how the lines are typed (playbook, Cell schematics)' };
   // Chapter 6's shapes (docs/subjects/chemistry.md "Exercises").
   //   An electron configuration, alone or after a colon in each element's
   //   sentence ("Co has 27 protons, …: 1s²…3d⁷. I has …: …").
@@ -646,6 +647,7 @@ export const FORM_SECTIONS = [
   { heading: 'Graph readings', when: (counts) => counts.graph > 0 },
   { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] + counts['cell-schematic'] > 0 },
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
+  { heading: 'Cell schematics', when: (counts) => counts['cell-schematic'] > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
   { heading: 'Rate laws', when: (counts) => counts['rate-law'] > 0 },
   { heading: 'Mass-action expressions', when: (counts) => counts['mass-action'] > 0 },

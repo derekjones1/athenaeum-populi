@@ -277,6 +277,18 @@ test('a mass-action expression a text-in stem prints is a span a learner can cop
   assert.deepEqual(replays('The fast step gives [F₂] = k₋₁[F]²/k₁. Write the equation for [F].', KEY), [], 'another expression of the stem is not the key');
 });
 
+test('a cell schematic a text-in stem prints is a span a learner can copy (Chemistry 2e 17.2)', async () => {
+  const { checkText } = await import('../../assets/js/lib/text/check-text.mjs');
+  const KEY = 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)';
+  const replays = (question, key) => chemSpans(question, 'cell').filter((span) => checkText(span, key, { form: 'cell' }) === 'correct');
+  const ASKS = 'Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*). Type | for a single line and || for the double line, and leave out concentrations.';
+  assert.deepEqual(chemSpans(ASKS, 'cell'), ['Type | for a single line and || for the double line, and leave out concentrations', 'Type | for a single line and || for', 'Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mg(s) + Ni²⁺(aq) ⟶ Mg²⁺(aq) + Ni(s). Type | for a single line and || for the double line, and leave out concentrations.']);
+  assert.deepEqual(replays(ASKS, KEY), [], 'the stem prints the reaction and the closing, and no schematic');
+  assert.deepEqual(replays('Mg(*s*) | Mg²⁺(*aq*) ‖ Ni²⁺(*aq*) | Ni(*s*). Write it again.', KEY), ['Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)'], 'a stem that prints its own key answers itself');
+  assert.deepEqual(replays('The cell Mg(*s*) | Mg²⁺(*aq*) ‖ Ni²⁺(*aq*) | Ni(*s*) is built. Write its schematic.', KEY), ['Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)'], '…inside a sentence too');
+  assert.deepEqual(replays('The cell Ni(*s*) | Ni²⁺(*aq*) ‖ Mg²⁺(*aq*) | Mg(*s*) is built. Write the other.', KEY), [], 'the reversed cell is not the key');
+});
+
 test('a sig-figs fill-in that answers its own stem number "that value is right" fails replay (Chemistry 2e 12.5)', async () => {
   const { tellsOnStem } = await import('./verify-replay.mjs');
   const question = 'The rate of the reaction increases 1.47 times if the temperature changes from 30 °C to 37 °C. Enter the activation energy in kJ/mol.';

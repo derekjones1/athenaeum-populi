@@ -8943,6 +8943,14 @@
     "result": "agrees"
    }
   },
+  "0fe165a93b6eb69e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm154595184 part (c) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0fe29c1fdcffb8d0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -9126,10 +9134,6 @@
   "103b41c362e48131": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "103b7bddd44c3b91": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm154595184 part (b); model = solution (b) Cu(s)|Cu2+(aq)||Ag+(aq)|Ag(s) [rehashed after checker fixes: hint/stem glyphs] [fix-check round: was 7824cb21bad430a8] [font round: was 255b9288377f2a9e]"
   },
   "103dd685aca68f5a": {
    "verdict": "ok",
@@ -38643,6 +38647,14 @@
     "result": "agrees"
    }
   },
+  "461ad61e6db74c8b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm154595184 part (b) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "461b6a2c1808f5ca": {
    "verdict": "ok",
    "note": "source exercise fs-idm29887312 (selfcheck), key (b) high temperature, low pressure; ruling 5 form edit | carried December 1, 2026 (chapter 15 lint sweep): the question re-hashed by a notation-only edit (closing period added); key, hint, accept, form, and model answer asserted byte for byte unchanged"
@@ -66120,10 +66132,6 @@
    "verdict": "ok",
    "note": "model answer is CNXML solution fs-id1760576 (m66480) verbatim; rubric checkpoints are clauses of that solution | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "7a0d1fd25c70f2c0": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm154595184 part (c); model = solution (c) Mn(s)|Mn2+(aq)||Sn2+(aq)|Sn(s) [rehashed after checker fixes: hint/stem glyphs] [fix-check round: was b2a138530a01a84d] [font round: was 74ecbe5499d202e1]"
-  },
   "7a0e02acc0346e2a": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Hormonal cues help the kidneys synchronize the osmotic needs of the body.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -80317,6 +80325,14 @@
     "result": "agrees"
    }
   },
+  "9499c0914fa59433": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm154595184 part (a) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "94a3e93bd58feb4f": {
    "verdict": "ok",
    "note": "unkeyed Short Answer fs-id1167661539049, kept as selfcheck (not graded) because its fact — LPS outer membrane / polymyxins — duplicates the CYU3 graded item; model answer traces to the polymyxin paragraph. Reworded post-checker to drop the unsupported 'unique to gram-negative bacteria' framing (hash changed from f37420f68dee7752) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -87524,6 +87540,15 @@
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm151499136 part (c): model answer the source answer segment verbatim"
   },
+  "a22504fc64dc609e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm168909584 (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The second writing is the same schematic with the two tin ions of one phase in the other order, which answerForm=\"cell\" grades correct by ruling (the order of species within a phase is free; December 3, 2026); the key is the source's printed order (m68822)."
+   }
+  },
   "a22b94a518d9cb59": {
    "verdict": "ok"
   },
@@ -91872,10 +91897,6 @@
     "result": "agrees"
    }
   },
-  "a9fc74888bf331c7": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm154595184 part (d); model = solution (d) Pt(s)|Cu+(aq), Cu2+(aq)||Au3+(aq)|Au(s) [rehashed after checker fixes: hint/stem glyphs] [fix-check round: was ca0d2fc154ca1495] [font round: was ed145b6924cea72a]"
-  },
   "a9fdb03e471b58e4": {
    "verdict": "ok",
    "note": "source exercise fs-idp3008704, part \"0\"; fillin keyed 0.0810; re-derived against the pinned CNXML",
@@ -92261,10 +92282,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "aabd312ad641b81b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm154595184 part (a); model = solution (a) Mg(s)|Mg2+(aq)||Ni2+(aq)|Ni(s) [rehashed after checker fixes: hint/stem glyphs] [fix-check round: was 6f27edaa3698fb7b] [font round: was 6b9513fe894af1e7]"
   },
   "aac4326bf61745c1": {
    "verdict": "ok",
@@ -98892,10 +98909,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "b75464e5f2bb7c2b": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm168909584; model answer = source Answer note fs-idm479605136 (Zn|Zn2+||Sn4+,Sn2+|Pt), stem 'shown below' -> 'the following:' per parent ruling 3 [fix-check round: was 4befc03f19e405fa] [font round: was a7da83a4144d35ae]"
   },
   "b7549f37c15f65c5": {
    "verdict": "ok",
@@ -130343,6 +130356,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "f2b23529a5921660": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm154595184 part (d) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The second writing is the same schematic with the two copper ions of one phase in the other order, which answerForm=\"cell\" grades correct by ruling (the order of species within a phase is free; December 3, 2026); the key is the source's printed order (m68822)."
    }
   },
   "f2b354d52ca1975b": {

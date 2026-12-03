@@ -73,7 +73,7 @@ function guideFor(form, answer = '') {
   return GUIDE[form];
 }
 // Every form whose field reads back what it has read ("Read as: 1s²2s²2p⁶").
-const READ_BACK = ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action'];
+const READ_BACK = ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'];
 // The pieces of a guide a line must not break inside: the arrow as typed,
 // and each example (what follows the colon, up to its comma or period; a
 // rate constant typed with its subscript, k-1, is one too).
@@ -142,10 +142,11 @@ class TextInElement extends HTMLElement {
 
     wrap.append(form);
     if (READ_BACK.includes(this.form) && !this.guideText) {
-      // A configuration, an ordering, or a set of quantum numbers has no
-      // guide: its stem closes with how to type it (the lint holds the
-      // sentence), and the field reads back what it has read, as a formula
-      // field does ("Read as: n = 4, l = 0, mₗ = 0, mₛ = +1/2").
+      // A configuration, an ordering, a set of quantum numbers, or a cell
+      // schematic has no guide: its stem closes with how to type it (the
+      // lint holds the sentence), and the field reads back what it has
+      // read, as a formula field does ("Read as: n = 4, l = 0, mₗ = 0,
+      // mₛ = +1/2", "Read as: Mg | Mg²⁺ ‖ Ni²⁺ | Ni").
       field.autocorrect = 'off';
       const reading = document.createElement('p');
       reading.className = 'ap-textin-reading';

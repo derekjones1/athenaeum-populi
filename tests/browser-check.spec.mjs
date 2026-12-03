@@ -3968,3 +3968,38 @@ test('a mass-action field reads back the expression, says when the relation is n
   await expect.poll(status, { timeout: 5000 }).toBe('correct');
   await expect(feedback).toHaveText('Correct!');
 });
+
+// A cell schematic is typed into a text field (Chemistry 2e 17.2): the field
+// has no guide (the stem closes with how the lines are typed), reads back
+// the schematic in the book's print, refuses a concentration, says nothing
+// of the half-cells exchanged, and takes the species of a phase in either
+// order.
+test('a cell-schematic field reads back the schematic, refuses a concentration, and takes the answer', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/17-electrochemistry/02-galvanic-cells/');
+  const card = page.locator('text-in[data-answer-form="cell"][data-answer="Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)"]');
+  await expect(card).toHaveCount(1);
+  await waitForUpgrade(card, (el) => (
+    Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-check'))
+  ));
+  await card.scrollIntoViewIfNeeded();
+  await expect(card.locator('.ap-textin-guide')).toHaveCount(0);
+  const field = card.locator('.ap-textin-field');
+  const feedback = card.locator('.ap-textin-feedback');
+  const status = () => card.evaluate((el) => el.status);
+
+  await field.fill('Pt | 1 M Cu+, Cu2+ || Au3+ | Au');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('form');
+  await expect(feedback).toHaveText(/Leave the concentrations out: write each species as its formula alone\./);
+
+  await field.fill('Au|Au3+||Cu+,Cu2+|Pt');
+  await expect(card.locator('.ap-textin-reading')).toHaveText('Read as: Au | Au³⁺ ‖ Cu⁺, Cu²⁺ | Pt');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('incorrect');
+  await expect(feedback).not.toContainText(/anode|cathode|half-cell/);
+
+  await field.fill('Pt(s) | Cu2+(aq), Cu+(aq) || Au3+(aq) | Au(s)');
+  await field.press('Enter');
+  await expect.poll(status, { timeout: 5000 }).toBe('correct');
+  await expect(feedback).toHaveText('Correct!');
+});

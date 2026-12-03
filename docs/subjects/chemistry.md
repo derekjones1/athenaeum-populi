@@ -1258,7 +1258,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   `answerForm="equation"` item is counted as an "equation text-recall
   item", an `answerForm="rate-law"` item as a "rate-law text-recall
   item", an `answerForm="mass-action"` item as an "expression text-recall
-  item".** The hyphenated adjective ("a multiple-choice stem") is not an
+  item", an `answerForm="cell"` item as a "schematic text-recall item".** The hyphenated adjective ("a multiple-choice stem") is not an
   item's name.
 - It names every departure from the source in one clause each: restated
   lead-ins, a sentence added after a stem, in Practice and under a worked
@@ -2408,14 +2408,13 @@ Rules for the key and the stem:
 - **Not read by these forms**, and a `selfcheck` until the chapter that
   meets them first settles a form: a nuclear equation with both numbers on
   every nuclide (chapter 21), a condensed structural formula with its bonds
-  drawn (chapter 20). **A cell schematic is one of them** (gate:
-  `verify:source-keys` holds the model answer to the source's schematic,
-  species, charge, and bar): one `selfcheck` per part, the schematic one
-  `$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$`, in the body
-  too, a `1\ \mathit{M}\ ` before a solute; outside math — a `textin`
-  stem, a rubric checkpoint — the bars are `|` and `‖` (U+2016), which the
-  site's face draws (test: `body-font-coverage`). An electron configuration and an ordering have their
-  own forms (next section).
+  drawn (chapter 20). An electron configuration and an ordering have their
+  own forms (next section), and so does a cell schematic ("Cell
+  schematics"). **A schematic in the body is math**,
+  `$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$`, a
+  `1\ \mathit{M}\ ` before a solute; outside math — a `textin` stem, a
+  rubric checkpoint — the bars are `|` and `‖` (U+2016), which the site's
+  face draws (test: `body-font-coverage`).
 - **A logarithm's answer is not asked rightly by `sig-figs:<n>`** — a pH,
   a pK, a ln k. The figures of a logarithm are its decimal places (pH 4.74
   from 1.8 × 10⁻⁵ has two), so it declares `decimal-places:<n>` ("Measured
@@ -2535,6 +2534,80 @@ Rules for the key and the stem:
   neon's, so it answers no atom of that exercise but neon) and the list of
   members an ordering's stem prints, as a list — which the field refuses,
   having no sign. The order of that list is the `ordering` row's.
+
+### Cell schematics: `answerForm="cell"`
+
+A cell schematic is a `textin` read by `assets/js/lib/text/check-cell.mjs`,
+whose formula reader (`check-chem.mjs`) reads each species:
+
+```
+{{</* textin
+  question="Write a cell schematic for the following cell reaction, using platinum as an inert electrode as needed: Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*). Type | for a single line and || for the double line, and leave out concentrations."
+  answer="Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)"
+  answerForm="cell"
+  hint="Find the species oxidized and the species reduced, then follow the guidelines for cell notation in the Cell Notation subsection."
+*/>}}
+```
+
+**What is free, and what is not.** Two half-cells joined by one double
+line; each half-cell is phases separated by single lines; each phase is
+species separated by commas. A single line may be typed `|`, `│`, or `∣`,
+the double line `||`, `‖`, `║`, or `∥`, spaced or not, and each species in
+any writing the formula field takes (`Mg2+`, `Mg^2+`, `Mg²⁺`).
+
+| | |
+|---|---|
+| The order of the two half-cells (the anode on the left) | fixed |
+| The order of the phases within a half-cell | fixed |
+| The order of two species in one phase (`Cu⁺, Cu²⁺`) | free |
+| State symbols | optional, as in the equation form: a state typed is compared |
+| A concentration typed (`1 M Cu²⁺(aq)`, `Cu²⁺(aq, 0.15 M)`, `Cu²⁺(1 M)`) | refused, whether or not the rest is right |
+
+The field carries no typing guide, so the stem closes with the sentence
+that says how (lint), and the field reads back what it has read in the
+book's print, in the order typed ("Read as: Mg | Mg²⁺ ‖ Ni²⁺ | Ni"). No
+message names a species or a half-cell, or says which electrode is the
+anode or that one is missing.
+
+| Typed | Against | Verdict | Feedback |
+|---|---|---|---|
+| `Pt(s) \| Cu+(aq), Cu2+(aq) \|\| Au3+(aq) \| Au(s)`, `Pt\|Cu2+,Cu+\|\|Au^3+\|Au`, `Pt(s) │ Cu⁺(aq), Cu²⁺(aq) ║ Au³⁺(aq) │ Au(s)`, `Pt ∣ Cu^+, Cu^2+ ∥ Au^3+ ∣ Au` | `Pt(s) \| Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) \| Au(s)` | correct | the lines in any glyph, spaces free, the species of a phase in either order, states left out or matching |
+| `Pt(aq) \| Cu+, Cu2+ \|\| Au3+ \| Au` | the same key | form | "The species and lines are right. A state symbol you typed differs from the answer’s: check each one, or leave them out — state symbols are optional." |
+| `Pt \| 1 M Cu+, Cu2+ \|\| Au3+ \| Au`, `Pt \| Cu+(aq, 0.15 M), Cu2+ \|\| Au3+ \| Au`, `Pt \| Cu+(1 M), Cu2+ \|\| Au3+ \| Au`, `Au \| 1 M Au3+ \|\| Cu+, Cu2+ \| Pt` | the same key | form | "Leave the concentrations out: write each species as its formula alone." — whether or not the rest is right |
+| `Pt \| Cu+, Cu2+ \| Au3+ \| Au`, `Pt \| Cu+, Cu2+ \|\| Au3+ \|\| Au`, `Pt, Cu+, Cu2+, Au3+, Au` | the same key | form | "A schematic has one double line, between its two half-cells. Type it as \|\|." — no double line, more than one, or a list of species with no line |
+| `Pt \| cu+, Cu2+ \|\| Au3+ \| Au` | the same key | form | "“cu+” does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2." — the formula field's sentence, naming the piece as typed |
+| `Au \| Au3+ \|\| Cu+, Cu2+ \| Pt` | the same key | incorrect | No message: that the half-cells are exchanged is the answer |
+| `Pt \| Cu+ \| Cu2+ \|\| Au3+ \| Au`, `Pt \| Cu+, Cu2+ \|\| Au3+, Au`, `Pt \| Cu+ \|\| Au3+ \| Au`, `Pt \| Cu+, Cu2+ \|\| Au3+ \| Au \| Pt`, `Pt \| Cu+, Cu3+ \|\| Au3+ \| Au` | the same key | incorrect | No message: a line for a comma or a comma for a line, a species missing or extra, a charge wrong |
+| `the anode is gold` | the same key | incorrect | "That does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2." — what the formula field says of prose |
+| `Pt \| H2(g) \| H+(aq) \|\| Cu2+ \| Cu`, `Pt\|H2\|H+\|\|Cu2+\|Cu` | `Pt(s) \| H₂(g) \| H⁺(aq) ‖ Cu²⁺(aq) \| Cu(s)` | correct | three phases in a half-cell, a gas |
+| `Pt \| H+(aq) \| H2(g) \|\| Cu2+ \| Cu`, `Pt \| H2(g) \| H3O+(aq) \|\| Cu2+ \| Cu` | the same key | incorrect | No message: the phases in another order; H₃O⁺ is not read as H⁺ in a schematic |
+| `Pt \| H2(g, 1 atm) \| H+ \|\| Cu2+ \| Cu` | the same key | form | "“H2(g, 1 atm)” does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2." — a pressure is not read |
+
+Rules for the key and the stem:
+
+- **The key is the schematic in print** (lint): each species in the book's
+  Unicode with its state, `, ` between the species of a phase, ` | `
+  between phases, ` ‖ ` (U+2016) between the half-cells, exactly one double
+  line, every species a formula that reads one way, no concentration, the
+  species in the source's order: `Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) |
+  Au(s)`. No `accept`, no `answerDisplay`.
+- **The key is the schematic the source prints** (gate:
+  `verify:source-keys`), half-cell for half-cell, phase for phase, species,
+  charge, and bar.
+- **The stem is prose**: the cell's reaction in Unicode with italic state
+  symbols, `Mg(*s*) + Ni²⁺(*aq*) ⟶ Mg²⁺(*aq*) + Ni(*s*)`.
+- **The stem names what the key cannot be read from**: an inert electrode
+  the reaction does not print ("using platinum as an inert electrode as
+  needed"; lint, any element of the key absent from the stem), and, where
+  the reaction is written with whole salts and the key shows only the ions,
+  "Omitting spectator ion identities," — the page's own schematics write
+  whole salts, so without it the salt form is a second right answer (the
+  blind solve of 17.2 printed 11 (c) and (d)).
+- **The closing sentence** (lint): "Type | for a single line and || for
+  the double line, and leave out concentrations." — "Type | for a single
+  line and || for the double line." where the stem already says to omit
+  concentrations. A stem that prints a schematic is replayed
+  (`verify:replay`).
 
 ### Sets of quantum numbers: `answerForm="quantum-numbers"`
 

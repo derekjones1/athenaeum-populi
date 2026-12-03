@@ -323,12 +323,12 @@ function sectionAtLine(markdown) {
   return (line) => at[line - 1] ?? '';
 }
 
-const SOURCED_FORMS = /^(?:formula|equation|configuration|ordering|quantum-numbers|rate-law|mass-action)$/;
+const SOURCED_FORMS = /^(?:formula|equation|configuration|ordering|quantum-numbers|rate-law|mass-action|cell)$/;
 /** The items of a keyed-only book's check that must re-ask a worked example. */
 const mustBeSourced = (item) => item.type === 'fillin' || (item.type === 'textin' && SOURCED_FORMS.test(item.form || ''));
 
 /** The longest run of a Solution's words read as one formula, and as one equation. */
-const WINDOW = { formula: 14, equation: 48, configuration: 48, ordering: 24, 'quantum-numbers': 32, 'rate-law': 40, 'mass-action': 40 };
+const WINDOW = { formula: 14, equation: 48, configuration: 48, ordering: 24, 'quantum-numbers': 32, 'rate-law': 40, 'mass-action': 40, cell: 48 };
 
 /**
  * Whether a worked Solution prints a formula or an equation. A Solution is
@@ -360,7 +360,8 @@ export function solutionPrints(solution, key, form) {
     // An equation is read whole too: "HSO 3^{−} ( a q ) + HI ( a q ) ⇌ H 2 SO
     // 3 ( a q )" is no equation 14.1's Solution prints, which goes on "+ I^{−}
     // ( a q )".
-    const goesOn = { configuration: /^(?:[1-7]|[1-7]?[spdf]\^)/, ordering: /^[<>]/, 'quantum-numbers': /^[+−–-]?(?:\d|\.\d|\(|½)/, 'rate-law': /^(?:\[|\^)/, equation: /^(?:\+|⇌|⟶|→|⇄|<=>|->)$/ }[form];
+    // A cell schematic is read whole: one that goes on past a line is longer.
+    const goesOn = { cell: /^[│║|‖∥,]/, configuration: /^(?:[1-7]|[1-7]?[spdf]\^)/, ordering: /^[<>]/, 'quantum-numbers': /^[+−–-]?(?:\d|\.\d|\(|½)/, 'rate-law': /^(?:\[|\^)/, equation: /^(?:\+|⇌|⟶|→|⇄|<=>|->)$/ }[form];
     if (goesOn && form !== 'rate-law' && from > 0 && (goesOn.test(words[from - 1]) || /^[spdf]\^/.test(words[from - 1]))) continue;
     for (let to = from + 1; to <= Math.min(words.length, from + WINDOW[form]); to += 1) {
       // (A set ends with its spin, so a number after it starts the next row.)

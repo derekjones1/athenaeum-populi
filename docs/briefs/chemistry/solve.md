@@ -94,6 +94,7 @@ those places.
   When it is `ordering`, write the answer string as the members from first to last with `<` between them, each charge after `^`: `Si^4+ < Al^3+ < Ca^2+ < K^+` (a list without `<` or `>` is graded wrong).
   When it is `rate-law`, write the law as a learner types it, each concentration in square brackets with its order after `^`: `rate = k[X]^3[Y]` (a zero-order law is `rate = k`).
   When it is `mass-action`, write the expression with its left side, each concentration in square brackets, a power after `^`, and a quotient with `/`, its denominator in parentheses: `[X] = (k1[Y]/k-1)^(1/2)`, `Kc = [X]^3/([Y][Z]^2)`.
+  When it is `cell`, write the schematic anode first, `|` between phases, `||` between the half-cells, `, ` between two species in one phase, each charge after `^`, and no concentration: `Pt(s) | X^2+(aq), X^3+(aq) || Y^+(aq) | Y(s)` (the half-cells exchanged are graded wrong).
   When it is `quantum-numbers`, write the answer string as one set, the four values n, l, mₗ, mₛ in that order with a space between them: `3 1 -1 -1/2` (any correct set of the shell and subshell asked is graded right).
 - **A `sortbins`:** the packet lists its `bins` and its `items` (the labels);
   the masked page prints neither. `answer` is a JSON object mapping EVERY

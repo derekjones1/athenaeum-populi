@@ -3672,6 +3672,7 @@ export function lintHugo(src, filename = '', options = {}) {
   // "fill-ins", "text-recall items", "formula text-recall items",
   // "equation text-recall items", "rate-law text-recall items",
   // "expression text-recall items" (a mass-action expression's field, 12.6),
+  // "schematic text-recall items" (a cell schematic's field, 17.2),
   // "self-checks", "sort-into-bins items". Nine footers of chapters 1, 2, and
   // 4 — the pilot's, and pages written before the rule — said "multiple
   // choices", "recall items (textin)", and "formula items" until the
@@ -3681,10 +3682,10 @@ export function lintHugo(src, filename = '', options = {}) {
     // A rate law's field (12.3) is a "rate-law text-recall item", as an
     // equation's is an "equation text-recall item": never "rate-law items",
     // "rate law items", or "rate law text-recall items".
-    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b/g;
+    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b|\b(?:cell[- ])?schematic items?\b|\bcell[- ]schematic text-recall items?\b|\bcell text-recall items?\b/g;
     for (const m of mediaSrc.matchAll(/<small>This\b[\s\S]*?<\/small>/g)) {
       for (const hit of m[0].matchAll(ITEM_KIND_SLIP)) {
-        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "self-checks", "sort-into-bins items"`);
+        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "schematic text-recall items", "self-checks", "sort-into-bins items"`);
       }
     }
   }

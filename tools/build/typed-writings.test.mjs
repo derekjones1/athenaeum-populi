@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { changeInXWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { cellWritings, changeInXWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -74,6 +74,23 @@ test('a mass-action key is typed as the guide says, and in a second ordinary wri
   for (const key of ['[F] = (k₁[F₂]/k₋₁)¹⁄²', 'Kc = [NH₃]²/([N₂][H₂]³)', 'KP = P(NH₃)²/(P(N₂)P(H₂)³)', 'Ksp = [Ag⁺]²[CrO₄²⁻]', 'Ka = [H₃O⁺][A⁻]/[HA]', '[A] = [B]¹⁄³']) {
     for (const { typed } of [...massActionWritings(key), ...massActionWritings(key, { variants: true })]) {
       assert.equal(checkChem(typed, key, { form: 'mass-action' }).status, 'correct', `${key}: ${typed}`);
+    }
+  }
+});
+
+test('a cell schematic is typed as its stem asks, then bare, with the species of a phase reversed, and with a concentration (Chemistry 2e 17.2)', async () => {
+  const { CELL_CONCENTRATION } = await import('../../assets/js/lib/text/check-cell.mjs');
+  const AU = 'Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)';
+  assert.deepEqual(cellWritings(AU), [{ typed: 'Pt(s) | Cu^+(aq), Cu^2+(aq) || Au^3+(aq) | Au(s)', kind: 'closing' }]);
+  assert.deepEqual(cellWritings(AU, { variants: true }), [
+    { typed: 'Pt|Cu2+,Cu+||Au3+|Au', kind: 'bare-reversed-in-phase' },
+    { typed: 'Pt(s) | 1 M Cu^+(aq), Cu^2+(aq) || Au^3+(aq) | Au(s)', kind: 'wrong-concentration' },
+  ]);
+  for (const key of [AU, 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)', 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)', 'Pt(s) | H₂(g) | H⁺(aq) ‖ Cu²⁺(aq) | Cu(s)']) {
+    for (const { typed, kind } of [...cellWritings(key), ...cellWritings(key, { variants: true })]) {
+      const verdict = checkChem(typed, key, { form: 'cell' });
+      if (kind.startsWith('wrong-')) assert.deepEqual(verdict, { status: 'form', message: CELL_CONCENTRATION }, `${key}: ${typed}`);
+      else assert.equal(verdict.status, 'correct', `${key}: ${typed}`);
     }
   }
 });

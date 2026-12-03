@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquations, answerOrders, judgeKeyedUnit, judgedVerdict, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
-import { CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
+import { CELL_CLOSING_LONG, CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
 import { chapters, panelLetter, shapeOf } from './chemistry-shapes.mjs';
 
@@ -533,6 +533,9 @@ function itemFor(unit, answer, base) {
   }
   if (shape === 'formula' && !/[,;]|\s(?:and|or)\s/.test(answer)) return { ...base, type: 'textin', answer, form: 'formula' };
   if (shape === 'equation') return { ...base, type: 'textin', answer, form: 'equation' };
+  // A cell schematic (17.2): a `cell` text-in keyed with the source's
+  // schematic in print, its stem closing with how the lines are typed.
+  if (shape === 'cell-schematic') return { ...base, question: closed(base.question, CELL_CLOSING_LONG), type: 'textin', answer: previewChem(answer, 'cell') || answer, form: 'cell' };
   return null;
 }
 

@@ -150,3 +150,17 @@ test('chapter 7\'s configuration pairs and comma-list orderings are built as the
   // Every item confirmed, and every swapped sibling refused: no finding.
   assert.deepEqual(probeModule(xml).findings, []);
 });
+
+test('chapter 17\'s cell schematics are built as a `cell` text-in keyed in print, its stem closing with how the lines are typed, and the gates read every one (17.2, December 3, 2026)', () => {
+  const xml = cnxml(exercise('c1', ['Write cell schematics for the following cell reactions, using platinum as an inert electrode as needed.',
+    '(a) Mg(s) + Ni<sup>2+</sup>(aq) ⟶ Mg<sup>2+</sup>(aq) + Ni(s)', '(b) 3CuNO<sub>3</sub>(aq) + Au(NO<sub>3</sub>)<sub>3</sub>(aq) ⟶ 3Cu(NO<sub>3</sub>)<sub>2</sub>(aq) + Au(s)'],
+  '(a) Mg(s) │ Mg<sup>2+</sup>(aq) ║ Ni<sup>2+</sup>(aq) │ Ni(s); (b) Pt(s) │ Cu<sup>+</sup>(aq), Cu<sup>2+</sup>(aq) ║ Au<sup>3+</sup>(aq) │ Au(s)'));
+  const units = keyedUnits(xml);
+  const built = units.filter((unit) => unit.keyed).map((unit) => itemsFor(unit, units)[0]);
+  assert.deepEqual(built.map((item) => [item.type, item.form, item.answer]), [
+    ['textin', 'cell', 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)'],
+    ['textin', 'cell', 'Pt(s) | Cu⁺(aq), Cu²⁺(aq) ‖ Au³⁺(aq) | Au(s)'],
+  ]);
+  for (const item of built) assert.match(item.question, /Type \| for a single line and \|\| for the double line, and leave out concentrations\.$/);
+  assert.deepEqual(probeModule(xml).findings, []);
+});
