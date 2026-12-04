@@ -839,3 +839,46 @@ figure's ten coefficients. Its one page remark — the degree-6 example's
 solution says "of degree n" under a stem that says degree 6 — is the
 source's wording (m49347) and stays. No erratum, no baseline moved.
 `verify-section` and `npm test` green. Cost: one solver, 68k tokens.
+
+## Intermediate Algebra and Precalculus: seven answer displays grouped, and the display rule on for every book (December 4, 2026)
+
+Two re-review rows, one per book, from `docs/re-review/README.md`, raised
+by the Chemistry 17.4 run (its "For Derek" item 6) and approved by Derek.
+The digit-grouping lint exempted every bare number from 1000 to 2099 in an
+`answerDisplay` as a possible year; on Chemistry the exemption had been
+narrowed the day before. Measured on the math books before any edit: 12
+values on 9 displays — the seven below and two Precalculus displays that
+are years (1.2's domain read off a year axis, 2.1's `2012-2009`), no other.
+
+- **Intermediate Algebra**: 4.7 twice (`\geq1000` → `\geq1{,}000`;
+  `\geq1500` → `\geq1{,}500`), 11.3 (`\tfrac{x^2}{1225}+\tfrac{y^2}{1000}`
+  → grouped), Knowledge Check 7–12 (`\tfrac{x^2}{2025}+\tfrac{y^2}{1400}`
+  → grouped).
+- **Precalculus**: 4.1 (`2000(0.1)^x` → `2{,}000(0.1)^x`), 4.7
+  (`1350e^{0.03466t}` → `1{,}350e^{0.03466t}`), 10.3 (`y^2=1280x` →
+  `y^2=1{,}280x`).
+
+Each was read against `docs/subjects/math.md` "Writing patterns" (every
+number of four or more digits is grouped; a calendar year is the
+exception) and its page's sibling displays, which already group. Only the
+`answerDisplay` changed: `ledger:carry` carried all 7 records, none
+re-solved, and the 7 stranded records were pruned (20,183 remain).
+
+The rule (`DISPLAY_YEAR_BAND_ON` in `tools/lint/lints.mjs`, which retires
+the Chemistry-only switch) now holds in every book, with no marker on any
+item. A band value in a display is a year when the closing asks a year;
+when the stem prints it in prose after "in", "from", "to", "between" and
+the like ("by" is not one: "grew by 1400" is a quantity) — Precalculus
+2.1; or when the item reads a figure whose axis is drawn ungrouped and
+the value lies on that axis — Precalculus 1.2. One test, on the real
+stems, each reading seen to fail first. 0 hits in every book.
+
+Left as found, for the next rows: Precalculus 1.2's "Using the World
+Population Increase graph above" binds no figure (the phrase is not one
+`exercise-context.mjs` reads), so a blind solver is not handed the graph;
+the lint's grouped-number skip runs across braces (`1{,}442}{2012` is read
+as one number; a strict pattern uncovers one more value, a year);
+Precalculus 4.1's stem prints `$(0,2000)$` ungrouped in math, which the
+prose year exemption lets through — a stem edit re-hashes the item. No
+erratum, no baseline moved. `verify-section` on the six pages and
+`npm test` green. Cost: one Author-kind agent, 105k tokens.

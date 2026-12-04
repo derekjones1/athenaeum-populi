@@ -15837,3 +15837,51 @@ Sections 17.5–17.7, from `docs/briefs/chemistry/run.md`; prep stands
 landing's "being written" paragraph and closes the 16–17 block; then the
 Knowledge Check for chapters 16–17, then the block's consolidation in its
 own session, which Derek starts.
+
+
+## The recommendations of 17.4 applied (December 4, 2026)
+
+Derek, on the seven "For Derek" items of the Section 17.4 entry: "apply
+your recommendations". From commit 00d703bf.
+
+1. **An equilibrium constant keyed to two figures** — kept, as written
+   under "Numeric keys". No edit.
+2. **Printed 31 (a) at `last-digit:1`** — kept. No edit.
+3. **Printed 31 (b) and Check Your Learning 1, corrected from E° carried
+   unrounded** — kept. No edit.
+4. **A zero key under `whole-number`** — done. `wholeNumeralVerdict` in
+   `assets/js/lib/math/check-answer.mjs`: against a key of exactly zero a
+   zero typed with decimals (`0.000`, `−0.00`, `+0.000`) is correct, and
+   `2.0` against `2` is still a form error; the right number typed with
+   its unit (`0 V`, `6 V`, `0 kJ/mol`) gets the measured-quantity forms'
+   own answer, "Right number — enter it without the unit.", through the
+   existing `readMeasuredWriting` (`5 V` against 6 is incorrect, `6.0 V`
+   form; `whole-number charge` untouched; `0\ V` with a LaTeX space is
+   refused as `0.674\ M` is). Two tests, each seen to fail, five
+   sabotages caught; one older assertion (`0.0` against `0` → form)
+   changed to the approved behaviour. **A gate gap found on the way**:
+   `verify:replay`'s form filter (`checkFormAsGraded`) refused `0.000`
+   before the grader saw it, so the grader change alone moved nothing; the
+   filter now admits what the grader grades correct, replay then failed on
+   17.4's printed 27 (a) ("accepts its own printed 0.000"), and the item
+   is recorded in `SOUND_COINCIDENCES` (ΔG° = −nFE°cell at 0.000 V is the
+   exact zero the stem's datum gives). `tools/build/typed-keys.mjs` types
+   `0.000` as the second writing of a whole-number zero. Playbook
+   (`docs/subjects/chemistry.md`): the `count` row's first paragraph and
+   its zero bullet say so, and the learner table gains two rows, which
+   `documentation.test.mjs` reads.
+5. **The four wordings of the corrected-key Source note** — at the 16–17
+   consolidation, as recommended. Carried.
+6. **Ungrouped four-digit displays on finished math pages** — done: two
+   re-review rows and the rule on for every book
+   (`docs/history/math.md`, December 4, 2026).
+7. **The work-sign wording** — at the consolidation, with 16.4. Carried.
+
+`npm test` green (12,969 tests: 12,967 passed, 2 todo); `verify:replay`
+green (10,316 spans, 75 recorded coincidences, one more than before). No
+baseline moved. Agents: the grader agent 114k tokens, the math agent
+105k. Words: `docs/subjects/chemistry.md` 37,307 → 37,466.
+
+### Next
+
+Sections 17.5–17.7, in the same session.

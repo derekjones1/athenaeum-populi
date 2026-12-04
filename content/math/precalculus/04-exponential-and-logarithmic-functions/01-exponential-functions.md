@@ -913,7 +913,7 @@ neither, this is linear
   question="Find the formula for an exponential function that passes through the two points $(0,2000)$ and $(2,20)$."
   answer="2000(0.1)^x"
   answerForm="exponential-model"
-  answerDisplay="$f(x)=2000(0.1)^x$"
+  answerDisplay="$f(x)=2{,}000(0.1)^x$"
   hint="One point is the $y$-intercept, so it gives the initial value $a$; substitute the other point into $f(x)=ab^x$ and solve for $b$."
 >}}
 

@@ -445,7 +445,7 @@ The dish is about $0.74$ inches deep.
   question="Balcony-sized solar cookers have been designed for families living in India. The top of a dish has a diameter of $1{,}600$ mm. The sun's rays reflect off the parabolic mirror toward the \"cooker,\" which is placed $320$ mm from the base. Find an equation that models a cross-section of the solar cooker. Assume that the vertex of the parabolic mirror is the origin of the coordinate plane, and that the parabola opens to the right (i.e., has the $x$-axis as its axis of symmetry). Write the equation in standard form."
   answer="y^2=1280x"
   answerForm="parabola-standard-form no-like-terms"
-  answerDisplay="$y^2=1280x$"
+  answerDisplay="$y^2=1{,}280x$"
   hint="The cooker sits at the focus, so its distance from the vertex is $p$; substitute it into $y^2=4px$."
 >}}
 

@@ -1531,7 +1531,12 @@ keys", "A numeric key is what this book's own data give")
 ### `count`
 
 `fillin` with `whole-number`, which refuses the stem's own `2.0` retyped
-against the key `2`.
+against the key `2`. Against a key of `0` a zero typed with decimals
+(`0.000`, `-0.00`) is correct — the same exact zero the page prints as
+0.000 V — and the right number typed with a unit after it (`0 V`, `6 V`)
+is told "Right number — enter it without the unit.", as a measured
+quantity is (grader). A stem that prints the zero it is keyed with is a
+sound coincidence, recorded in `SOUND_COINCIDENCES` (17.4 exercise 27 (a)).
 
 - **An exact zero from counts** (16.2: four microstates before and four
   after, ΔS = k ln 4/4 = 0) is the same `fillin` keyed `0`: the stem closes
@@ -1541,7 +1546,8 @@ against the key `2`.
   **A zero that a datum of zero or a definition gives** is the same item
   (17.4: the free energy change for a cell potential of 0.000 V,
   `$0\ \text{kJ/mol}$`; a cell potential at equilibrium, `$0\ \text{V}$`):
-  no sign in the display.
+  no sign in the display, and the stem's 0.000 typed back is correct
+  (above).
 
 ### `named-notation`
 
@@ -2965,6 +2971,8 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
 | `1.31` against `1310`; `1310` against `1.31` | incorrect | "The digits are right, but the value is a thousand times off. Check the unit the question asks for." Exactly 10³ or 10⁻³ times a right value (J typed where kJ is asked); never for 10¹, 10², or 10⁶, nor a value merely near |
 | `3` against `-3`; `-1` against `1`, under `whole-number` (an oxidation state, a formal charge) | incorrect | "The size is right, but the sign is not. Check whether the value should be positive or negative." — never against a key of 0 |
 | `3-` against `-3`; `4+` against `4`, under `whole-number` (an oxidation state, a formal charge) — the sign typed after the number, as a charge is written | form | "That has its sign after the number. Type the sign first." A sign typed last on another size is plainly incorrect |
+| `0.000`, `-0.00` against `0`, under `whole-number` (a zero from a datum of zero or a definition, 17.4) | correct | the page's own 0.000 V; a nonzero key still refuses `2.0` (form) |
+| `0 V` against `0`; `6 V` against `6`, under `whole-number` | unit | "Right number — enter it without the unit." Read as a measured quantity reads its unit; `6.0 V` against `6` is form, `5 V` incorrect |
 | `4+` against `4`; `3-`, `3−` against `-3`, under `whole-number charge` | correct | a charge written number first, as Section 4.2 writes it |
 | `+4` against `4`; `-3` against `-3`, under `whole-number charge` | form | "That is how an oxidation number is written. A charge is written with its number first, then its sign." |
 | `4` against `4`; `3` against `-3`, under `whole-number charge` | form | "A charge carries its sign: type + or - after its number." — the ion-symbol field's sentence |

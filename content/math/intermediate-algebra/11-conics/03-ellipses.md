@@ -524,7 +524,7 @@ $$
   question="A planet moves in an elliptical orbit around its sun. The closest the planet gets to the sun is approximately 20 AU and the furthest is approximately 50 AU. The sun is one of the foci of the elliptical orbit. Letting the ellipse center at the origin and labeling the axes in AU, the orbit has vertices $(-35,0),(35,0)$ and the sun at $(15,0)$. Write an equation for the elliptical orbit of the planet."
   answer="\frac{x^2}{1225}+\frac{y^2}{1000}=1"
   answerForm="conic-standard-form"
-  answerDisplay="$\tfrac{x^2}{1225}+\tfrac{y^2}{1000}=1$"
+  answerDisplay="$\tfrac{x^2}{1{,}225}+\tfrac{y^2}{1{,}000}=1$"
   hint="Use $b^2=a^2-c^2$."
 >}}
 

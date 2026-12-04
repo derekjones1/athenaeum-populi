@@ -801,7 +801,7 @@ exponential decay
   question="A research student is working with a culture of bacteria that doubles in size every twenty minutes. The initial population count was 1,350 bacteria. Rounding to five decimal places, write an exponential equation, in minutes, representing this situation. Write it in the form $f(t)=A_0e^{kt}$."
   answer="1350e^{0.03466t}"
   answerForm="exponential-model"
-  answerDisplay="$f(t)=1350e^{0.03466t}$"
+  answerDisplay="$f(t)=1{,}350e^{0.03466t}$"
   hint="Use the doubling-time formula $t=\tfrac{\ln2}{k}$ with a doubling time of 20 minutes to solve for $k$."
 >}}
 

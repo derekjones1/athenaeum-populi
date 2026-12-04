@@ -1218,22 +1218,44 @@ const groupDigits = (n) => n.replace(/\B(?=(\d{3})+$)/g, '{,}');
 const DECIMAL_YEAR_BAND_ON = true;
 
 /**
- * Whether a Chemistry answerDisplay loses the year exemption unless its
- * item's closing asks a year (`asksYear`). A checker found
+ * Whether an answerDisplay loses the year exemption unless its item reads the
+ * value as a year (`displayYearReading`). A checker found
  * `answerDisplay="$1400$"` (an electrolysis time) by eye on Chemistry 17.4,
- * December 3, 2026. Measured that day over all 6,436 displays: no Chemistry
- * hit (17.4's was already swept); the math books hold 10 measured band values
- * on 7 displays that should be grouped (Intermediate Algebra 4.7, 11.3,
- * Knowledge Check 7–12; Precalculus 4.1, 4.7, 10.3) and two displays that are
- * rightly years under closings that ask no year (Precalculus 1.2's domain
- * `[1950,2000]`, 2.1's `2012-2009`) — so the rule is Chemistry's only until
- * those books are swept and the closing test is taught their year readings.
+ * December 3, 2026, and the rule went on for Chemistry. Measured that day
+ * over every other book: 12 band values on 9 math displays — 7 that should
+ * be grouped (Intermediate Algebra 4.7 twice, 11.3, Knowledge Check 7–12;
+ * Precalculus 4.1, 4.7, 10.3; swept the same day) and two that are years
+ * under closings that ask none: Precalculus 2.1's `2012-2009` (the stem prints
+ * "between 2009 and 2012") and 1.2's domain `[1950,2000]` (read off a graph
+ * whose x-axis is years). Taught those two readings, it is on for every book.
  */
-const CHEMISTRY_DISPLAY_YEAR_BAND_ON = true;
+const DISPLAY_YEAR_BAND_ON = true;
 // A closing asks a calendar year: "In what year …", "Enter the year …". Not
 // a rate ("per year"), a duration ("how many years"), or "light-year".
 const ASKS_YEAR = /(?<!\b(?:per|a|an|each|every|one|light)[\s-])\byear\b(?![s-])/i;
+const EXERCISE_KIND_NAMES = ['fillin', 'multiplechoice', 'graphplot', 'textin', 'selfcheck', 'sortbins'];
 const asksYear = (question) => ASKS_YEAR.test(closingOf(question));
+// A stem prints a year in prose after a time preposition: "between 2009 and
+// 2012", "from 2009 to 2012", "in 1807". A prose quantity is grouped
+// ("1,442"), so a bare band number in prose is a year the item names. Math
+// spans are blanked first — `$(0,2000)$` is a point, not a year. Not "by":
+// "grew by 1400" is a quantity.
+const stemPrintsYear = (question, value) => new RegExp(
+  String.raw`\b(?:in|from|to|between|and|since|until|through|after|before)\s+(?:the\s+year\s+)?${value}(?!\d|[,.]\d)`, 'i',
+).test(mathSpans(question, { allowNewlines: true }).reduce((text, { index, length }) => text.slice(0, index) + ' '.repeat(length) + text.slice(index + length), question));
+// The item reads a graph whose axis is years — the spec's own mark is
+// `xTickGrouping: false` (or `yTickGrouping`), the figure-axis form of the
+// year exemption — and the value lies on that axis (Precalculus 1.2's domain
+// `[1950,2000]` read off a 1950–2000 year axis).
+function figureYearAxisHolds(block, value) {
+  if (!block || block.kind !== 'apfigure') return false;
+  const json = /\{[\s\S]*\}/.exec(block.raw.replace(/^\{\{<[\s\S]*?>\}\}/, '').replace(/\{\{<\s*\/apfigure\s*>\}\}\s*$/, ''));
+  let spec;
+  try { spec = JSON.parse(json?.[0] ?? ''); } catch { return false; }
+  const v = +value;
+  return (spec.xTickGrouping === false && v >= spec.xMin && v <= spec.xMax)
+    || (spec.yTickGrouping === false && v >= spec.yMin && v <= spec.yMax);
+}
 
 /**
  * Blank fenced/inline code and HTML comments — documentation, not authored
@@ -1401,8 +1423,8 @@ function maskMathSpans(source, blank) {
  * pages it finds are swept — `DECIMAL_YEAR_BAND_ON`.
  *
  * `yearBand: false` drops the year exemption: a bare four-digit 1000–2099
- * number is read like any other (a Chemistry answerDisplay whose closing asks
- * no year, `CHEMISTRY_DISPLAY_YEAR_BAND_ON`).
+ * number is read like any other (an answerDisplay whose item reads
+ * no year, `DISPLAY_YEAR_BAND_ON`).
  */
 function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON, yearBand = true } = {}) {
   const runs = [];
@@ -1980,17 +2002,30 @@ export function lintHugo(src, filename = '', options = {}) {
     err(index, `ungrouped ${value.length}-digit number ${value} in math — write it as ${grouped} (four-digit years are the exception; a number with a decimal part is no year)`);
   }
   // An answerDisplay is the answer to its item's closing, so a four-digit
-  // 1000–2099 number there is a year only when the closing asks one
-  // (Chemistry 17.4's `$1400$` seconds passed as a year). Chemistry only —
-  // `CHEMISTRY_DISPLAY_YEAR_BAND_ON`.
-  if (CHEMISTRY_DISPLAY_YEAR_BAND_ON && bookKeyOf(filename) === 'physical-sciences/chemistry') {
+  // 1000–2099 number there is a year only when the item reads one
+  // (Chemistry 17.4's `$1400$` seconds passed as a year) —
+  // `DISPLAY_YEAR_BAND_ON`, every book.
+  if (DISPLAY_YEAR_BAND_ON) {
+    let yearBlocks = null;
     for (const name of Object.keys(PAIRED_SHORTCODES)) {
       for (const sc of shortcodes(mediaSrc, name)) {
         const display = shortcodeParamSpans(sc.open).answerDisplay;
-        if (!display || asksYear(sc.params.question ?? '')) continue;
+        const question = sc.params.question ?? '';
+        if (!display || asksYear(question)) continue;
         for (const { index, value, grouped } of ungroupedDigitRuns(display.raw, blank, { decimalBand: false, yearBand: false })) {
           if (value.length !== 4 || +value < 1000 || +value > 2099) continue;
-          err(sc.openIndex + display.index + index, `ungrouped 4-digit number ${value} in an answerDisplay — write it as ${grouped}; the year exemption holds only when the item's closing asks a year`);
+          if (stemPrintsYear(question, value)) continue;
+          // The graph the item reads: its bound dependency, or — where the
+          // stem names a graph the binder does not read ("Using the World
+          // Population Increase graph above", Precalculus 1.2) — the nearest
+          // figure above it.
+          const reference = referencesContext({ kind: name, ...sc });
+          if (reference || /\b(?:graph|figure|chart|plot)\b/i.test(question)) {
+            yearBlocks ??= figureLikeBlocks(mediaSrc, { exerciseSpans: EXERCISE_KIND_NAMES.flatMap((kind) => [...shortcodes(mediaSrc, kind)]) });
+            const read = reference ? dependencyOf(sc, yearBlocks, reference) : yearBlocks.filter((block) => block.end <= sc.index).at(-1);
+            if (figureYearAxisHolds(read, value)) continue;
+          }
+          err(sc.openIndex + display.index + index, `ungrouped 4-digit number ${value} in an answerDisplay — write it as ${grouped}; the year exemption holds only when the item reads a year (its closing asks one, its stem prints it as a year, or it lies on the year axis of the graph the item reads)`);
         }
       }
     }

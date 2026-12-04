@@ -2127,14 +2127,17 @@ test('four or more digits are grouped, and four-digit years are not', () => {
   assert.equal(lintHugo('$1173.15$', 'content/test.md', { decimalBand: false }).errors.filter((w) => w.includes('ungrouped')).length, 0, 'and can be turned off');
 });
 
-// The year exemption does not reach a Chemistry answerDisplay unless the
-// item's closing asks a year: a checker found `answerDisplay="$1400$"` (an
-// electrolysis time in seconds) by eye on Chemistry 17.4, December 3, 2026.
-// Scoped to Chemistry: the math books carry such displays (measured the same
-// day, 10 measured values on 7 displays) and are not swept.
-test('a Chemistry answerDisplay groups a four-digit number unless its closing asks a year', () => {
+// The year exemption does not reach an answerDisplay unless the item reads a
+// year: a checker found `answerDisplay="$1400$"` (an electrolysis time in
+// seconds) by eye on Chemistry 17.4, December 3, 2026, and the math books held
+// seven such displays (swept that day). A band value in a display is a year
+// when the closing asks one ("In what year …"), when the stem prints it in
+// prose as a year ("between 2009 and 2012"), or when the item reads a graph
+// whose axis is years (`xTickGrouping: false`) and the value lies on that axis.
+test('an answerDisplay groups a four-digit number unless the item reads it as a year', () => {
   const CHEM = 'content/physical-sciences/chemistry/17-electrochemistry/04-section.md';
-  const item = (question, display) => `{{< fillin question="${question}" answer="1" answerForm="decimal" answerDisplay="${display}" hint="Use $t = q/I$." >}}\n`;
+  const MATH = 'content/math/precalculus/01-functions/02-domain-and-range.md';
+  const item = (question, display, hint = 'Use $t = q/I$.') => `{{< fillin question="${question}" answer="1" answerForm="decimal" answerDisplay="${display}" hint="${hint}" >}}\n`;
   const ungrouped = (src, file = CHEM) => lintHugo(src, file).errors.filter((e) => e.includes('ungrouped'));
   const seconds = item('A current runs through a cell. How many seconds does it run?', '$1400$');
   assert(ungrouped(seconds).some((e) => e.includes('1{,}400')), 'a measured value in the year band is grouped in a Chemistry answerDisplay');
@@ -2142,8 +2145,26 @@ test('a Chemistry answerDisplay groups a four-digit number unless its closing as
   assert.equal(ungrouped(item('Enter the year the cell was first built.', '$1836$')).length, 0, 'an "Enter the year" closing too');
   assert(ungrouped(item('A sample decays by 1.2% per year. How many years until half remains?', '$1400$')).length === 1, '"per year" and "how many years" ask a duration, not a year');
   assert.equal(ungrouped(item('How many seconds does it run?', '$1{,}400$')).length, 0, 'grouped as written');
-  assert.equal(ungrouped(seconds, 'content/math/precalculus/01-functions/01-section.md').length, 0, 'not turned on for the math books');
   assert.equal(ungrouped(`The year is $1400$.\n\n${item('How many seconds does it run?', '$1{,}400$')}`).length, 0, 'prose math outside a display keeps the exemption');
+
+  // On for the math books (Intermediate Algebra 11.3's display, Precalculus 4.1's).
+  const ellipse = item('Write an equation for the elliptical orbit of the planet.', '$\\tfrac{x^2}{1225}+\\tfrac{y^2}{1000}=1$', 'Use $b^2=a^2-c^2$.');
+  assert.equal(ungrouped(ellipse, MATH).length, 2, 'a math display $\\tfrac{x^2}{1225}+\\tfrac{y^2}{1000}$ is hit twice');
+  assert(ungrouped(item('Find the formula for an exponential function that passes through the two points $(0,2000)$ and $(2,20)$.', '$f(x)=2000(0.1)^x$'), MATH).some((e) => e.includes('2{,}000')), 'a value the stem prints only inside math is no year');
+  assert.equal(ungrouped(item('Find the formula.', '$f(x)=2{,}000(0.1)^x$'), MATH).length, 0, 'grouped as written, in a math book');
+  assert.equal(ungrouped(item('In which year did the population peak?', '$1988$'), MATH).length, 0, '"which year" asks a year');
+
+  // Precalculus 2.1: the stem prints the two years in prose.
+  const town = item('The population of a small town increased from 1,442 to 1,868 between 2009 and 2012. Find the change of population per year, in people per year, if we assume the change was constant from 2009 to 2012.', '$m=\\tfrac{1{,}868-1{,}442}{2012-2009}=\\tfrac{426}{3}=142$ people per year', 'Divide the change in population by the number of years between the two counts.');
+  assert.equal(ungrouped(town, 'content/math/precalculus/02-linear-functions/01-linear-functions.md').length, 0, 'Precalculus 2.1: the years the stem prints');
+  assert.equal(ungrouped(item('The town grew by 1400 people between 2009 and 2012. How many people per year?', '$\\tfrac{1400}{3}$'), MATH).length, 1, 'a stem year does not exempt another band value');
+
+  // Precalculus 1.2: the item reads a graph whose x-axis is years.
+  const yearGraph = (xMin, xMax, grouping = '"xTickGrouping":false,') => `{{< apfigure kind="graph" >}}\n{"ariaLabel":"A line graph titled World Population Increase.","xMin":${xMin},"xMax":${xMax},"yMin":0,"yMax":100,${grouping}"xLabel":"Year","smoothCurves":[{"freeform":true,"through":[[${xMin},47],[${xMax},76.2]]}]}\n{{< /apfigure >}}\n\n`;
+  const domain = item('Using the World Population Increase graph above, identify the domain in interval notation.', '$[1950,2000]$', 'The domain is the horizontal extent of the graph: read the first and last years the curve reaches.');
+  assert.equal(ungrouped(yearGraph(1950, 2000) + domain, MATH).length, 0, 'Precalculus 1.2: a domain read off a year axis');
+  assert.equal(ungrouped(yearGraph(1950, 2000, '') + domain, MATH).length, 2, 'an axis with grouped ticks is no year axis');
+  assert.equal(ungrouped(yearGraph(1960, 1990) + domain, MATH).length, 2, 'a value off the year axis is no year');
 });
 
 // ---- math span cut by a table cell boundary --------------------------------

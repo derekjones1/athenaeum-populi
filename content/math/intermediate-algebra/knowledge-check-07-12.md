@@ -748,7 +748,7 @@ hyperbola
   question="A comet moves in an elliptical orbit around a sun. The closest the comet gets to the sun is approximately 20 AU and the furthest is approximately 70 AU. The sun is one of the foci of the elliptical orbit. Letting the ellipse center at the origin and labeling the axes in AU, the orbit has vertices $(-45,0)$ and $(45,0)$, and the sun is at the focus $(25,0)$. Write an equation for the elliptical orbit of the comet."
   answer="\frac{x^2}{2025}+\frac{y^2}{1400}=1"
   answerForm="conic-standard-form"
-  answerDisplay="$\tfrac{x^2}{2025}+\tfrac{y^2}{1400}=1$"
+  answerDisplay="$\tfrac{x^2}{2{,}025}+\tfrac{y^2}{1{,}400}=1$"
 >}}
 
 ### 11.4 Hyperbolas

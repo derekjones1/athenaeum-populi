@@ -7869,6 +7869,14 @@
     "result": "agrees"
    }
   },
+  "0de5ba52085b3b0a": {
+   "verdict": "ok",
+   "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | answerDisplay digit grouping only (math sweep, December 4, 2026)",
+   "solved": {
+    "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
   "0de81c279fa49e7d": {
    "verdict": "ok",
    "note": "EA KC 01-05 §4.2, Ch.4 Review Exercise 581 (m82488) 'Graph Vertical and Horizontal lines: x = 3'; Answer Key p. 1220 prints the answer graph (visually inspected: a vertical line at x=3). Re-derived: x=3 is satisfied by every point with x-coordinate 3 and by no other, so the graph is the vertical line through (3,0). Authored {x:3,plotPoints:3}; on -12..12 that column holds 25 snap-1 lattice points."
@@ -19509,14 +19517,6 @@
     "result": "agrees"
    }
   },
-  "226b1d287c6edaab": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "2273f769b6a99637": {
    "verdict": "ok",
    "note": "source exercise fs-id1167584016952 (prose-key) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -27813,14 +27813,6 @@
    "note": "glossary recall fs-id2517227 red blood cells (RBCs), also erythrocytes; RBCs and erythrocytes accepted",
    "solved": {
     "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "31b83ab031f614df": {
-   "verdict": "ok",
-   "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
   },
@@ -39618,6 +39610,14 @@
     "result": "agrees"
    }
   },
+  "47b292308d088d27": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | answerDisplay digit grouping only (math sweep, December 4, 2026)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "47b7fbf79b427115": {
    "verdict": "ok",
    "note": "Review fs-id1247068 key C kidneys; body fs-id1381419",
@@ -42986,10 +42986,6 @@
   "4de0aea017da87f9": {
    "verdict": "ok"
   },
-  "4de4bf7ed0d107a7": {
-   "verdict": "ok",
-   "note": "Opens right y^2=4px with p=320 (focus distance from vertex) -> y^2=1280x; matches source TI6(a) exactly. Exact, no rounding. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
   "4de512049ed20c27": {
    "verdict": "ok"
   },
@@ -44357,14 +44353,6 @@
    }
   },
   "505d460d2d53ce12": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "50631a70b7c742b6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -53377,6 +53365,10 @@
    "verdict": "ok",
    "note": "(6+4i)/i * (-i/-i) = (-6i-4i^2)/(-i^2) = (4-6i)/1 = 4-6i; recomputed independently with node, matches CNXML end-of-section answer key. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "60f86504d0466ed2": {
+   "verdict": "ok",
+   "note": "Opens right y^2=4px with p=320 (focus distance from vertex) -> y^2=1280x; matches source TI6(a) exactly. Exact, no rounding. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | answerDisplay digit grouping only (math sweep, December 4, 2026)"
+  },
   "60f9b5fc76e3f68b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: cramer2(6,-3,2,-8,9,-1): D=30,Dx=15,Dy=10 -> (1/2,1/3), run in Node; matches CNXML solution (1/2,1/3) (fs-id1704920).",
@@ -57836,14 +57828,6 @@
     "result": "agrees"
    }
   },
-  "6a506253cc2300f7": {
-   "verdict": "ok",
-   "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
   "6a515406e34bcd7b": {
    "verdict": "ok",
    "note": "Glossary recall fs-id1753899 vasomotion; body fs-id2462183.",
@@ -58828,14 +58812,6 @@
     "result": "agrees"
    }
   },
-  "6c5da754cda70eb9": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "6c608cdf5dfb85d2": {
    "verdict": "ok",
    "note": "author-built from § Nutritional Requirements: \"It contains bile salts and crystal violet, which interfere with the growth of many gram-positive bacteria and favor the growth of gram-nega…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -58863,10 +58839,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "6c6ba93b280641f4": {
-   "verdict": "ok",
-   "note": "a=2000 from (0,2000); b^2=20/2000=0.01 so b=0.1 exactly; matches CNXML solution f(x)=2000(0.1)^x. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "6c6e44466379a60a": {
    "verdict": "ok",
@@ -86257,6 +86229,14 @@
     "result": "agrees"
    }
   },
+  "9f4f2068c28b5824": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | answerDisplay digit grouping only (math sweep, December 4, 2026)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9f4f5a79b4f3d145": {
    "verdict": "ok",
    "note": "KC 2 12.2 § DNA Sequencing, m58849 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -91507,6 +91487,10 @@
   "a89e5724b53dcdb6": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "a89e8f47950fd7f5": {
+   "verdict": "ok",
+   "note": "a=2000 from (0,2000); b^2=20/2000=0.01 so b=0.1 exactly; matches CNXML solution f(x)=2000(0.1)^x. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | answerDisplay digit grouping only (math sweep, December 4, 2026)"
   },
   "a89ecbff3f906d29": {
    "verdict": "ok",
@@ -109882,6 +109866,14 @@
     "result": "agrees"
    }
   },
+  "caad93dd69e10028": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | answerDisplay digit grouping only (math sweep, December 4, 2026)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cab08d58875b3d84": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): Circle parametrization, radius 5, ccw, form pinned to x(t)=5cos t: standard construction, matches source's own printed solution x(t)=5cos t, y(t)=5sin t exactly. Ordered comma answer since question states the order explicitly.",
@@ -116956,6 +116948,14 @@
    "note": "source exercise fs-idp215824208 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "d82f2f256d25c7d2": {
+   "verdict": "ok",
+   "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | answerDisplay digit grouping only (math sweep, December 4, 2026)",
+   "solved": {
+    "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
   },

@@ -4951,6 +4951,44 @@ test('whole-number: a count refuses a decimal point, and so the stem\'s own 2.0 
   assert.equal(describeFormFeedback('2.0', 'whole-number', '2'), 'That value is right — now write it as a whole number, with no decimal point.');
 });
 
+test('whole-number: a zero key takes a zero typed with decimals, as the page prints 0.000 V (Chemistry 17.4)', () => {
+  // The concentration cell at equilibrium keyed 0 V, printed exercise 27 (a)
+  // keyed 0 kJ/mol from "0.000 V": a zero has no tenths to round away, so its
+  // decimal zeros are the same exact zero, not a count written as a decimal.
+  for (const typed of ['0.0', '0.000', '-0.00', '+0.000', '−0.00', '0.', '.0']) {
+    assert.equal(checkAnswer(typed, '0', { form: 'whole-number' }), 'correct', typed);
+  }
+  // A nonzero key keeps the count's refusal of a decimal point.
+  assert.equal(checkAnswer('2.0', '2', { form: 'whole-number' }), 'form');
+  assert.equal(checkAnswer('6.000', '6', { form: 'whole-number' }), 'form');
+  // A zero key does not take a nonzero decimal, nor anything not a numeral.
+  assert.equal(checkAnswer('0.001', '0', { form: 'whole-number' }), 'incorrect');
+  assert.equal(checkAnswer('0.0\\times10^{3}', '0', { form: 'whole-number' }), 'form');
+  assert.equal(checkAnswer('0-0', '0', { form: 'whole-number' }), 'form');
+  // The replay's form pre-filter admits what the grader now grades, so a stem's
+  // printed "0.000" reaches the grader (and is caught) against a zero key only.
+  assert.equal(checkFormAsGraded('0.000', 'whole-number', '0'), true);
+  assert.equal(checkFormAsGraded('2.0', 'whole-number', '2'), false);
+  assert.equal(checkFormAsGraded('0.000', 'whole-number', '2'), false);
+});
+
+test('whole-number: the right number typed with a unit after it is read as a measured quantity reads it, \'unit\' (Chemistry 17.4)', () => {
+  // "Enter the cell potential in volts." keyed 0; "Enter the value of n." keyed 6.
+  for (const typed of ['0 V', '0V', '0\\text{ V}', '0\\,\\mathrm{V}', '0 kJ/mol', '\\frac{0kJ}{mol}', '0.000 V', '-0.0 V']) {
+    assert.equal(checkAnswer(typed, '0', { form: 'whole-number' }), 'unit', typed);
+  }
+  for (const typed of ['6 V', '6V', '6\\text{ electrons}']) {
+    assert.equal(checkAnswer(typed, '6', { form: 'whole-number' }), 'unit', typed);
+  }
+  assert.equal(checkAnswer('-3 V', '-3', { form: 'whole-number' }), 'unit');
+  // A unit never rescues a wrong number, nor a nonzero key written as a decimal.
+  assert.equal(checkAnswer('5 V', '6', { form: 'whole-number' }), 'incorrect');
+  assert.equal(checkAnswer('1 V', '0', { form: 'whole-number' }), 'incorrect');
+  assert.equal(checkAnswer('6.0 V', '6', { form: 'whole-number' }), 'form');
+  // A single letter that is no unit ink stays as before: not a unit reading of a list or a pair.
+  assert.equal(checkAnswer('2,5', '2,5', { form: 'whole-number' }), 'correct');
+});
+
 test('an SI prefix factor is keyed as the bare power of ten and typed any of the ways the book prints it', () => {
   // Chemistry 2e 1.4: "centi-, × 10⁻²". The key is `10^{-2}`; one significant
   // figure, the last digit determined.
@@ -5227,7 +5265,9 @@ test('a nonzero constant is never the value of a zero key, however small; the wr
     assert.equal(checkAnswer('0', '0', { form }), 'correct');
     assert.equal(checkAnswer('-0', '0', { form }), 'correct');
   }
-  assert.equal(checkAnswer('0.0', '0', { form: 'whole-number' }), 'form');
+  // A zero with decimals is the same exact zero under whole-number too (17.4,
+  // Derek's recommendation 4, December 3, 2026): it was 'form' before.
+  assert.equal(checkAnswer('0.0', '0', { form: 'whole-number' }), 'correct');
   assert.equal(checkAnswer('0.0', '0', {}), 'correct');
   assert.equal(checkAnswer('\\tan\\pi', '0', {}), 'correct', 'an exact zero the engine numericizes as noise');
 });

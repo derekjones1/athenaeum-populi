@@ -8416,6 +8416,9 @@ export function checkFormAsGraded(raw, spec, answerRaw) {
   // can submit, so the replay grades a printed "1+" rather than calling it a
   // shape the form refuses.
   if (answerRaw !== undefined && chargeVerdict(raw, answerRaw, spec)) return /^\s*[+\-−–]?\s*\d+\s*[+\-−–]?\s*$/.test(String(raw ?? ''));
+  // A zero typed with decimals against a `whole-number` zero key is graded
+  // (wholeNumeralVerdict), so a stem's printed "0.000" reaches the grader.
+  if (answerRaw !== undefined && wholeNumeralVerdict(raw, answerRaw, { form: spec }) === 'correct') return true;
   return formAcceptedAsWritten(preprocess(raw ?? ''), spec, answerRaw);
 }
 
@@ -8871,6 +8874,42 @@ function placesReadout(value, places) {
 }
 
 /**
+ * A `whole-number` key that is one numeral, answered with one numeral
+ * (Chemistry 17.4, December 3, 2026; Derek's recommendation 4):
+ *
+ * - against a key of ZERO, a zero written with decimals (`0.000`, `-0.00`)
+ *   is the same exact zero — the page prints "0.000 V" and keys 0 V, and a
+ *   zero has no tenths a count could be refusing. 'correct'. A nonzero key
+ *   keeps the count's refusal of a decimal point (`2.0` against 2 is 'form').
+ * - the right number with a unit typed after it (`0 V`, `6 V`, `0 kJ/mol`)
+ *   is read by readMeasuredWriting, the measured-quantity reader, and told
+ *   'unit' as a measured quantity is; a nonzero key written as a decimal
+ *   with its unit is 'form', a wrong number with its unit 'incorrect'.
+ *
+ * Null for anything else (a list, an expression, `whole-number charge`), so
+ * the ordinary grading applies.
+ */
+const ZERO_WITH_DECIMALS = /^[+\-−–]?(?:0+\.0*|\.0+)$/;
+const WHOLE_NUMERAL_WRITTEN = /^[+\-−–]?\d+$/;
+function wholeNumeralVerdict(studentRaw, answerRaw, options = {}) {
+  const { tokens } = parseAnswerForm(options.form);
+  if (!tokens.includes('whole-number') || tokens.includes('charge')) return null;
+  if (options.unordered === true || options.mode === 'unordered') return null;
+  const key = readNumeral(bareLatex(answerRaw ?? ''));
+  if (key === null || key.rest.trim() !== '' || key.scientific || !WHOLE_NUMERAL_WRITTEN.test(key.written.trim())) return null;
+  const typed = bareLatex(String(studentRaw ?? '')).replace(/\s+/g, '');
+  if (key.mantissa === 0n && ZERO_WITH_DECIMALS.test(typed)) return 'correct';
+  if (!/[A-Za-zµμΩÅ°]/.test(typed)) return null;
+  const writing = readMeasuredWriting(studentRaw);
+  if (!writing.numeral || !writing.unit || writing.numeral.scientific) return null;
+  const numeral = writing.numeral;
+  const zero = numeral.mantissa === 0n && key.mantissa === 0n;
+  if (!zero && !sameNumber(numeral, key)) return 'incorrect';
+  if (zero || WHOLE_NUMERAL_WRITTEN.test(numeral.written.trim())) return 'unit';
+  return 'form';
+}
+
+/**
  * The verdict for a response to a measured-quantity key, as
  * `{ verdict, reason? }`, or null when the form declares no `sig-figs`, or
  * the key is not one nonzero numeral (then the ordinary grading applies).
@@ -9130,6 +9169,8 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (charge) return charge.verdict;
   const signLast = signLastVerdict(studentRaw, answerRaw, options.form);
   if (signLast !== null) return signLast;
+  const wholeNumeral = wholeNumeralVerdict(studentRaw, answerRaw, options);
+  if (wholeNumeral !== null) return wholeNumeral;
   const measured = measuredVerdict(studentRaw, answerRaw, options);
   if (measured !== null) return stemEcho(measured, studentRaw, options) ? 'incorrect' : measured.verdict;
   const reading = readingVerdict(studentRaw, answerRaw, options);
