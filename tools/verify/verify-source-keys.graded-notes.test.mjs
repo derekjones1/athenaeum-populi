@@ -37,7 +37,7 @@ test('a corrected-key note is counted; a fixed "for this exercise" sentence and 
     '*Source note:* the answer graded above is not the one the source prints for this exercise.',
     '*Source note:* the answer graded for one of the equation items of this exercise is not the one the source prints.',
     '*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.',
-    '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table.',
+    '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through.',
   ].join('\n\n');
   assert.equal(correctedKeyNotes(page), 3);
   const rows = notesOverDeviations([{ page: 'p.md', text: page }], [{ page: 'p.md' }, { page: 'p.md' }]);

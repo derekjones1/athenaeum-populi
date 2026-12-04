@@ -3451,3 +3451,676 @@ three accept members became duplicates and were removed: `α-adrenergic`
 `β-oxidation`), and `β-hydroxy-β-methylglutaryl CoA` (24.3, beside its
 spelled-out form). The records carried. 17.9's `delta cell` and 24.5's
 `alpha cells` and `beta cells` now grade the letter typed for the name.
+
+## The run recipe and the Knowledge Check recipe consolidated (December 4, 2026)
+
+With the Chemistry 16–17 block (`docs/history/chemistry.md`, same date): `docs/briefs/anatomy-physiology/run.md` 6,528 → 6,304 words (64 cuts: `*(chapter N)*` tags, dates, two stories) and `kc-run.md` 3,236 → 2,778 (24 cuts: the opening paragraph's per-run tallies for Units 2–6 and every "(Unit N, date)" tag). Only provenance moved; every rule and its instance stays, and a second reader that read every hunk found nothing lost. `kc-prompts/closeout-clerk.md` now asks for an untagged lesson bullet and sends a run's counts to this file only; "(Unit 4)" stays on "The sweeps carried the hard yield". The "rules, not their history" test reads `kc-run.md`. The text removed, verbatim:
+
+### Text removed from docs/briefs/anatomy-physiology/run.md, verbatim
+
+Diff base: `the document as it stood at commit a7e57e21`. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### Running an Anatomy and Physiology chapter — the parent's recipe
+
+**1. line 9 — This is the orchestrator's checklist for "author chapter N …** (history)
+
+````
+ (Derek kept them, September 23, 2026)
+````
+
+**2. line 13 — This kit descends from the Microbiology kit ( …** (history)
+
+````
+retired September 26, 2026,
+with that book complete
+````
+
+In its place:
+
+````
+retired
+with that book complete
+````
+
+#### 0. Shape, and why
+
+**3. line 41 — **Work from the packet list, not an agent's totals**** (history)
+
+````
+ *(September 23,
+  2026)*
+````
+
+**4. line 46 — **Agents sharing `$SP` name their helper files by unit**** (history)
+
+````
+ *(September 23, 2026)*
+````
+
+**5. line 63 — **Launch in a rolling window, about ten to twelve agents live**** (history)
+
+````
+ (chapter 13: a 2:30 am reset killed four checkers and the
+  claim pass at once; all five resumed by `SendMessage` and lost
+  nothing)
+````
+
+**6. line 80 — **Scripts that edit a page or data file**** (history)
+
+````
+ *(chapter 24)*
+````
+
+#### 1. Before the wave
+
+**7. line 124 — **Delegated:**** (history)
+
+````
+ *(chapter 13)*
+````
+
+**8. line 128 — **Delegated:**** (history)
+
+````
+ *(chapter 27)*
+````
+
+**9. line 131 — **Delegated:**** (history)
+
+````
+ *(chapter 16)*
+````
+
+**10. line 136 — **Interactive Link**** (history)
+
+````
+ *(chapter 25)*
+````
+
+**11. line 173 — **Disorders of the Joints.**** (history)
+
+````
+ *(chapter 15)*
+````
+
+**12. line 177 — **Disorders of the Joints.**** (history)
+
+````
+ *(chapter 16)*
+````
+
+**13. line 183 — **Disorders of the Joints.**** (history)
+
+````
+ *(chapter 16, two items)*
+````
+
+**14. line 191 — **Disorders of the Joints.**** (history)
+
+````
+, *chapter 4*)
+````
+
+In its place:
+
+````
+)
+````
+
+**15. line 205 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 6)*
+````
+
+**16. line 212 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 12)*
+````
+
+**17. line 217 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 9)*
+````
+
+**18. line 226 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 14)*
+````
+
+**19. line 234 — **and never Part B's inference about the image either**** (history)
+
+````
+
+   *(chapter 18)*
+````
+
+**20. line 240 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 18)*
+````
+
+**21. line 247 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 14)*
+````
+
+**22. line 253 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 17)*
+````
+
+**23. line 256 — **and never Part B's inference about the image either**** (history)
+
+````
+
+   *(chapter 25)*
+````
+
+**24. line 262 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 28)*
+````
+
+**25. line 267 — **and never Part B's inference about the image either**** (history)
+
+````
+ *(chapter 27)*
+````
+
+**26. line 277 — The parent's own prep work is then: the baseline, …** (history)
+
+````
+ *(September 12, 2026)*
+````
+
+#### 2. The wave
+
+**27. line 295 — As each author reports: launch its checker (one Author-kind …** (history)
+
+````
+ *(chapter 7)*
+````
+
+**28. line 308 — **A prompt line naming one item for "specific attention" narrows a check**** (history)
+
+````
+
+*(chapter 16)*
+````
+
+**29. line 313 — **A prompt line naming one item for "specific attention" narrows a check**** (history)
+
+````
+ *(chapter 26)*
+````
+
+**30. line 317 — **A prompt line naming one item for "specific attention" narrows a check**** (history)
+
+````
+ *(chapter 16)*
+````
+
+**31. line 317 — **A prompt line naming one item for "specific attention" narrows a check**** (history)
+
+````
+ *(chapter 22)*
+````
+
+**32. line 317 — **A prompt line naming one item for "specific attention" narrows a check**** (history)
+
+````
+ *(chapter 23)*
+````
+
+**33. line 323 — After the last author reports, run `node tools/source/openstax-source.mjs build-map` …** (history)
+
+````
+ *(chapter 9)*
+````
+
+**34. line 334 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter
+10)*
+````
+
+**35. line 344 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 14)*
+````
+
+**36. line 348 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 25)*
+````
+
+**37. line 350 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 6; the author caught it)*
+````
+
+**38. line 354 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 6,
+three of seven authors)*
+````
+
+**39. line 359 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter
+19)*
+````
+
+**40. line 364 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 20)*
+````
+
+**41. line 369 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 20)*
+````
+
+**42. line 371 — Checker defects go back to the page's author by …** (history)
+
+````
+
+*(chapter 23)*
+````
+
+**43. line 375 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 26)*
+````
+
+**44. line 380 — Checker defects go back to the page's author by …** (history)
+
+````
+
+*(chapter 21)*
+````
+
+**45. line 383 — Checker defects go back to the page's author by …** (history)
+
+````
+ *(chapter 21)*
+````
+
+**46. line 400 — **Read every author's report for the words "dropped", "omitted", "duplic**** (history)
+
+````
+ *(chapter 26)*
+````
+
+**47. line 405 — A verifier "page wording" verdict (28.2's "surface view" for …** (history)
+
+````
+ *(chapter 28)*
+````
+
+**48. line 409 — A verifier "page wording" verdict (28.2's "surface view" for …** (history)
+
+````
+, *chapter 13*;
+````
+
+In its place:
+
+````
+;
+````
+
+**49. line 418 — A verifier "page wording" verdict (28.2's "surface view" for …** (history)
+
+````
+ *(chapter 3)*
+````
+
+**50. line 422 — A verifier "page wording" verdict (28.2's "surface view" for …** (history)
+
+````
+
+*(chapter 15)*
+````
+
+**51. line 424 — A verifier "page wording" verdict (28.2's "surface view" for …** (history)
+
+````
+resumable (chapter 4), else
+````
+
+In its place:
+
+````
+resumable, else
+````
+
+#### 3. The blind solve
+
+**52. line 454 — Every disagreement or flag gets an `adjudicated` note settled …** (history)
+
+````
+ *(chapter 25)*
+````
+
+**53. line 476 — Every disagreement or flag gets an `adjudicated` note settled …** (history)
+
+````
+ *(chapter 7: two of 63)*
+````
+
+**54. line 485 — Every disagreement or flag gets an `adjudicated` note settled …** (history)
+
+````
+
+*(chapter 17)*
+````
+
+**55. line 489 — Every disagreement or flag gets an `adjudicated` note settled …** (history)
+
+````
+ *(chapter 8: 44 for 42)*
+````
+
+#### 4. Close-out, in this order
+
+**56. line 502 — **on Opus**** (history)
+
+````
+ — Derek, September 23, 2026)
+````
+
+In its place:
+
+````
+)
+````
+
+**57. line 532 — Pins: chapter and section counts are NOT restated in …** (history)
+
+````
+ *(chapter 9)*
+````
+
+**58. line 535 — Pins: chapter and section counts are NOT restated in …** (history)
+
+````
+ *(chapter 5)*
+````
+
+**59. line 545 — Pins: chapter and section counts are NOT restated in …** (history)
+
+````
+ *(chapter 28, the book's last)*
+````
+
+**60. line 562 — `python3 tools/verify/rebuild-ledger-results.py --results $SP/ledger-results --out $SP/ledger-results-fixed --book life-health-sciences/anatomy-physiology` (rebuilds …** (history)
+
+````
+(Chapters 1–2 lost every graded item's author note to a compare merged
+   last, before merges were order-independent; their notes were
+   regenerated this way on September 26, 2026.) 
+````
+
+**61. line 575 — `python3 tools/verify/rebuild-ledger-results.py --results $SP/ledger-results --out $SP/ledger-results-fixed --book life-health-sciences/anatomy-physiology` (rebuilds …** (history)
+
+````
+
+   *(chapter 28, resumed after a pause)*
+````
+
+**62. line 582 — `npm run check:external-links` BEFORE the errata drafter (step 0b), …** (history)
+
+````
+ *(chapter 7: the printed URL
+   answered 200; the References link was the dead one)*
+````
+
+**63. line 602 — Commit the run's own files at a green close-out …** (history)
+
+````
+; Derek, October 24, 2026)
+````
+
+In its place:
+
+````
+)
+````
+
+**64. line 607 — Commit the run's own files at a green close-out …** (history)
+
+````
+(set October 20, 2026; the one-off form
+````
+
+In its place:
+
+````
+(the one-off form
+````
+
+### Text removed from docs/briefs/anatomy-physiology/kc-run.md, verbatim
+
+Diff base: `the document as it stood at commit a7e57e21`. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### Running an Anatomy and Physiology unit Knowledge Check — the parent's recipe
+
+**1. line 13 — The orchestrator's checklist for "author the Unit N Knowledge …** (history)
+
+````
+(October 14, 2026,
+`docs/history/anatomy-physiology.md` "Knowledge Check 1")
+````
+
+In its place:
+
+````
+(`docs/history/anatomy-physiology.md` "Knowledge Check 1")
+````
+
+**2. line 24 — It is distilled from the thirteen life-sciences check runs … (the opening paragraph)** (history)
+
+````
+ The second run, Unit 2 (October 20, 2026, 43 sections,
+129 items, "Knowledge Check 2" in the history), measured: checkers 12 hard
+and about 45 soft across seven chapters, sweeps 4 hard, the parent read 1
+(a cross-chapter twin), second checker 4 of 40 then 1 of 9 soft, blind solve
+87/87 with 0 alsoDefensible, no errata; the sweep and cross-block lessons
+below come from it. The third run, Unit 3 (October 25, 2026, 32 sections,
+96 items, "Knowledge Check 3" in the history), measured: checkers 6 hard and
+about 27 soft across six chapters, sweeps 10 hard, eight items replaced and
+two rewritten in place, second checker 6 of 24 failed (all applied by the parent), blind solve 65/65 with
+0 alsoDefensible, no errata, about 2 h 15 min wall. The fourth run, Unit 4
+(October 27, 2026, 24 sections, 72 items, "Knowledge Check 4" in the
+history), measured: checkers 0 hard and 19 soft across four chapters, sweeps
+2 hard and 8 soft, seven items replaced and three rewritten in place, second
+checker 1 of 10 failed (then the re-read of its replacement passed), blind
+solve 48/48 with 0 alsoDefensible, two errata (2577, 2578), about 45 minutes
+wall. The fifth run, Unit 5 (November 1, 2026, 36 sections, 108 items,
+"Knowledge Check 5" in the history), measured: checkers 8 hard and 32 soft
+across five chapters, sweeps 17 hard and 46 soft, sixteen items replaced
+(25.10 twice more) and twelve rewritten in place, second checker 3 of 30
+failed (two on 25.10, one on 24.3, all applied), blind solve 70/70 with 0
+alsoDefensible, one erratum (2827), about 48 minutes wall. The sixth run,
+Unit 6 (November 2, 2026, 10 sections, 30 items, "Knowledge Check 6" in the
+history), measured: checkers 0 hard and 13 soft across two chapters, sweep 1
+hard and 8 soft, three items replaced and four rewritten in place, second
+checker 1 of 8 reads failed (then the re-read passed), blind solve 20/20 with 1
+alsoDefensible (kept), no new errata, about 28 minutes wall to the solve compared.
+````
+
+#### 0. What the runs measured
+
+**3. line 78 — **Grep the page's frontmatter `description` and objective headings first**** (history)
+
+````
+ (Unit 2, October 20, 2026)
+````
+
+**4. line 104 — **Checkers and sweeps converge; the sweeps' margin is page-side**** (history)
+
+````
+
+  (Unit 3, October 25, 2026)
+````
+
+**5. line 109 — **A feature box sits in its host subsection for the spread rule**** (history)
+
+````
+ (Unit 3,
+  October 25, 2026: 15.4, 13.3)
+````
+
+In its place:
+
+````
+ (15.4, 13.3)
+````
+
+**6. line 112 — **A descriptive key's stem must not paraphrase the name**** (history)
+
+````
+ (Unit 3,
+  October 25, 2026)
+````
+
+**7. line 116 — **The second checker reads the neighbours of a replacement**** (history)
+
+````
+ (Unit 3,
+  October 25, 2026)
+````
+
+**8. line 121 — **A replacement's spread is checked against the CNXML nesting of the hos**** (history)
+
+````
+ (Unit 4, October 27, 2026)
+````
+
+**9. line 125 — **A key reused for a second fact is a double key, not a twin**** (history)
+
+````
+ (Unit 4,
+  October 27, 2026)
+````
+
+**10. line 129 — **The sweeps carried the hard yield**** (history)
+
+````
+ (Unit 4, October 27, 2026)
+````
+
+**11. line 134 — **An accept member that is an ordinary word grades a guess correct**** (history)
+
+````
+ (Unit
+  4, October 27, 2026)
+````
+
+**12. line 138 — **A replacement built on the sentence a page item already uses, with the**** (history)
+
+````
+ (Unit 5, November 1, 2026)
+````
+
+**13. line 144 — **An upstream step is not a distractor for an effect**** (history)
+
+````
+ (Unit 5, November 1,
+  2026)
+````
+
+**14. line 150 — **"Elimination by the page" is a tell the item-by-item checkers under-re**** (history)
+
+````
+
+  (Unit 5, November 1, 2026)
+````
+
+**15. line 158 — **A sibling section page's rubric printing the fact is a reverse recall **** (history)
+
+````
+ (Unit 5, November 1, 2026)
+````
+
+**16. line 163 — **Sort numeric options**** (history)
+
+````
+ (Unit 5, November 1, 2026)
+````
+
+**17. line 167 — **Prefix-flip mirrors recur**** (history)
+
+````
+ (Unit 5, November 1, 2026; Unit 4's
+  hypervolemia lesson)
+````
+
+**18. line 172 — **Numbers stated in the stem must not bracket the key**** (history)
+
+````
+ (Unit 5, November
+  1, 2026)
+````
+
+**19. line 177 — **The sweeps out-yielded the checkers four to one on the margin**** (history)
+
+````
+ (Unit 5,
+  November 1, 2026)
+````
+
+**20. line 184 — **Cross-unit twins exist and the unit-scoped sweep cannot see them**** (history)
+
+````
+ (Unit 6,
+  November 2, 2026)
+````
+
+**21. line 190 — **A section page's footer can rule a sortbins out**** (history)
+
+````
+ (Unit 6, November 2,
+  2026)
+````
+
+**22. line 195 — **A distractor must be printed in the item's own module**** (history)
+
+````
+ (Unit 6, November
+  2, 2026)
+````
+
+**23. line 200 — **Three readers converge on a rubric clause that restates its stem**** (history)
+
+````
+ (Unit 6,
+  November 2, 2026)
+````
+
+#### 2. The wave
+
+**24. line 232 — The prompt files below live in `kc-prompts/` beside this …** (history)
+
+````
+ (Unit 5, November 1, 2026)
+````
+

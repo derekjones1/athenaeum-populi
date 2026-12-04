@@ -1720,17 +1720,22 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   assert.ok(rules.length < playbook.length - source.length + 1 && rules.includes('## Exercises'), 'the rules are read, without the source facts');
   // The 12–15 block's consolidation (December 2, 2026) cut the same marks
   // from the briefs and the Knowledge Check edition, and they are held too.
-  const briefs = ['author.md', 'checker.md', 'solve.md', 'fix-check.md', 'run-facts-template.md', 'kc-run.md', 'kc-prompts/author.md', 'pass-reader.md']
+  // The 16–17 block's consolidation (December 4, 2026) adds the claim-pass
+  // and consistency briefs, and the Anatomy and Physiology Knowledge Check
+  // recipe, which lost its 26 dated "(Unit N, <date>)" tags then.
+  const briefs = ['author.md', 'checker.md', 'solve.md', 'fix-check.md', 'run-facts-template.md', 'kc-run.md', 'kc-prompts/author.md', 'pass-reader.md',
+    'claim-pass.md', 'consistency.md']
     .map((name) => [`docs/briefs/chemistry/${name}`, read(`docs/briefs/chemistry/${name}`)]);
-  for (const [name, text] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
+  const otherKits = [['docs/briefs/anatomy-physiology/kc-run.md', read('docs/briefs/anatomy-physiology/kc-run.md'), 'docs/history/anatomy-physiology.md']];
+  for (const [name, text, history = 'docs/history/chemistry.md'] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],
     ['docs/subjects/chemistry-inherited.md', read('docs/subjects/chemistry-inherited.md')], ...briefs,
-    ['docs/knowledge-check-playbook-chemistry.md', read('docs/knowledge-check-playbook-chemistry.md')]]) {
+    ['docs/knowledge-check-playbook-chemistry.md', read('docs/knowledge-check-playbook-chemistry.md')], ...otherKits]) {
     for (const [pattern, what] of MARKS) {
       const found = [...text.matchAll(pattern)].map((match) => {
         const line = text.slice(0, match.index).split('\n').length;
         return `${match[0]} (near "${text.split('\n')[line - 1].trim().slice(0, 60)}")`;
       });
-      assert.deepEqual(found, [], `${name} holds ${what}: state the rule, and move the story to docs/history/chemistry.md`);
+      assert.deepEqual(found, [], `${name} holds ${what}: state the rule, and move the story to ${history}`);
     }
   }
 });

@@ -85,3 +85,220 @@ form. All 11 records carried (`ledger:carry`), none re-solved; no floor
 moved. `life-sciences.md` "Greek nomenclature prefixes are prose" said to
 list the spelled-out forms in `accept`; it now says the grader reads them.
 The per-book lists are in each book's history.
+
+## AGENTS.md and the core playbook consolidated (December 4, 2026)
+
+With the Chemistry 16–17 block (`docs/history/chemistry.md`, same date): `AGENTS.md` 5,245 → 5,215 words (9 cuts) and `docs/authoring-playbook.md` 7,620 → 7,575 (8 cuts), all dates and who ruled; a second reader found nothing lost. One correction beside the cuts: `baseline:update` runs five counting gates, with `--min-covered`, where the playbook said four. The text removed, verbatim:
+
+### Text removed from AGENTS.md, verbatim
+
+Diff base: the document as it stood at commit a7e57e21. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### The answer ledger
+
+**1. line 296 — The three readings prove keys; nothing mechanical reads what …** (history)
+
+````
+ *(September 22,
+2026)*
+````
+
+**2. line 323 — (start of paragraph)** (history)
+
+````
+**Re-solving after a sweep** *(September 23, 2026)*:
+````
+
+In its place:
+
+````
+**Re-solving after a sweep**:
+````
+
+**3. line 328 — **Re-solving after a sweep**** (history)
+
+````
+or since October 27, 2026 a hyphenated or closed
+````
+
+In its place:
+
+````
+or a hyphenated or closed
+````
+
+**4. line 331 — **Re-solving after a sweep**** (history)
+
+````
+stem (November 14, 2026);
+````
+
+In its place:
+
+````
+stem;
+````
+
+**5. line 333 — **Re-solving after a sweep**** (history)
+
+````
+judges a solver on value, not form (October 4, 2026);
+````
+
+In its place:
+
+````
+judges a solver on value, not form;
+````
+
+**6. line 335 — **Re-solving after a sweep**** (history)
+
+````
+no grader reads it (December 3, 2026);
+````
+
+In its place:
+
+````
+no grader reads it;
+````
+
+**7. line 346 — A hint that points by position is not in …** (history)
+
+````
+considered and deferred (October 2026) until
+````
+
+In its place:
+
+````
+considered and deferred until
+````
+
+#### Which model runs which agent
+
+**8. line 422 — The parent (orchestrator) session runs on Fable. Every subagent …** (history)
+
+````
+never left to default. Set October 15, 2026 (Derek);
+every run recipe
+````
+
+In its place:
+
+````
+never left to default.
+Every run recipe
+````
+
+#### Commits
+
+**9. line 538 — **A run commits its own files at a green close-out, without asking**** (history)
+
+````
+
+*(Derek, October 24, 2026)*.
+````
+
+In its place:
+
+````
+.
+````
+
+### Text removed from docs/authoring-playbook.md, verbatim
+
+Diff base: `the document as it stood at commit a7e57e21`. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### 0. Source-first workflow (required for AI agents)
+
+**1. line 91 — **A corrected claim, value, answer, or figure label**** (history)
+
+````
+nested `*` closes the italics *(September 23, 2026)*.
+````
+
+In its place:
+
+````
+nested `*` closes the italics.
+````
+
+#### 3. Exercises and components (shortcodes)
+
+**2. line 447 — Three neighbour and hint rules …** (history)
+
+````
+are lint errors since September 22, 2026
+(`tools/lint/lints-leaks.mjs`)
+````
+
+In its place:
+
+````
+are lint errors
+(`tools/lint/lints-leaks.mjs`)
+````
+
+**3. line 464 — Three neighbour and hint rules are lint errors since …** (history)
+
+````
+ *(October 16, 2026; 12 shipped
+pages reordered)*
+````
+
+**4. line 555 — **Follow-up (`followup`)**** (history)
+
+````
+answers the first *(Chemistry chapter 4)*.
+````
+
+In its place:
+
+````
+answers the first.
+````
+
+**5. line 610 — A shortcode param never holds an HTML character reference …** (history)
+
+````
+Lint error since September 22, 2026.
+````
+
+In its place:
+
+````
+Lint error.
+````
+
+**6. line 614 — **Never a straight `"` inside a double-quoted param**** (history)
+
+````
+not once at the end *(September 23, 2026)*.
+````
+
+In its place:
+
+````
+not once at the end.
+````
+
+#### The section-final `## Practice` block
+
+**7. line 632 — **term**** (history)
+
+````
+ (the math books' glossaries
+were one run-on paragraph each until October 27, 2026, when 181 pages were
+split)
+````
+
+#### 5. Working rules
+
+**8. line 870 — **A decision left to Derek is shown, not only described**** (history)
+
+````
+ *(Derek,
+  November 15, 2026)*
+````
+

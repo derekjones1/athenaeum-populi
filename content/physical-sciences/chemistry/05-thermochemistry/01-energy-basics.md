@@ -330,7 +330,7 @@ heat capacity is an extensive property, and specific heat is an intensive one
   hint="Compare the definitions of heat capacity and specific heat; take the specific heat from the table above and the calorie’s value in joules from the body."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
   question="Calculate the heat capacity, in joules and in calories per degree, of the following: 1.00 [pound](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/) of aluminum metal. Enter the heat capacity in J/°C."
@@ -404,7 +404,7 @@ gold
   hint="Liters to grams with the density, each temperature to degrees Celsius with the Fahrenheit–Celsius equation of Section 1.6 Mathematical Treatment of Measurement Results, then the equation for heat with the specific heat of liquid water from the table above, then joules to kilowatt-hours."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the source’s value does not follow from the stem’s data, and the graded answer is written to the figures its data give.
+*Source note:* the answer graded here is not the one the source prints for this exercise; the source’s value does not follow from the stem’s data.
 
 {{< selfcheck question="Most people find waterbeds uncomfortable unless the water temperature is maintained at about 85 °F. Unless it is heated, a waterbed that contains 892 L of water cools from 85 °F to 72 °F in 24 hours. Estimate the amount of electrical energy required over 24 hours, in kWh, to keep the bed from cooling. Note that 1 kilowatt-hour (kWh) = $3.6 \times 10^{6}$ J, and assume that the density of water is 1.0 g/mL (independent of temperature). What other assumptions did you make? How did they affect your calculated result (i.e., were they likely to yield “positive” or “negative” errors)?" hint="List what you had to take as given beyond the stated density to finish the estimate, and for each, compare the heat the real bed loses with the heat the calculation counts." >}}
 We assume that the density of water is 1.0 g/cm³(1 g/mL) and that it takes as much energy to keep the water at 85 °F as to heat it from 72 °F to 85 °F. We also assume that only the water is going to be heated. Energy required = 7.5 kWh. The last two assumptions both make the estimate low, a negative error: a bed held at 85 °F loses heat faster than one cooling toward 72 °F, and the mattress and frame lose heat too.

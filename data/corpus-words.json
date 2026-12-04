@@ -1,10 +1,10 @@
 {
   "//": "The words of the documents agents read (tools/build/corpus-words.mjs; docs/briefs/consolidate.md). A meter, not a gate: no number here is a limit, and nothing fails when a document grows past one. Each number under `documents`, and each reader's `words`, is the count RECORDED at the document's last consolidation; `npm run corpus:words` prints the words now in use beside it. A document is consolidated in its own session at a block's end, by the cuts that cannot lose a rule, and `npm run corpus:words -- --record <document>` then records its words and those of every reader of it. A new document is added to `documents` at the words it lands with, or to `uncounted` with the reason no agent reads it before working. Built December 1, 2026, when Derek asked that consolidation not be so restrictive that things are missed for its sake; it replaces the word budget of November 26 and its 3% headroom.",
   "documents": {
-    "AGENTS.md": 5196,
+    "AGENTS.md": 5215,
     "CLAUDE.md": 301,
     "docs/architecture.md": 3191,
-    "docs/authoring-playbook.md": 7600,
+    "docs/authoring-playbook.md": 7575,
     "docs/briefs/anatomy-physiology/author.md": 2920,
     "docs/briefs/anatomy-physiology/checker.md": 2354,
     "docs/briefs/anatomy-physiology/claim-pass.md": 780,
@@ -16,14 +16,14 @@
     "docs/briefs/anatomy-physiology/kc-prompts/second-checker.md": 332,
     "docs/briefs/anatomy-physiology/kc-prompts/solver.md": 90,
     "docs/briefs/anatomy-physiology/kc-prompts/sweep.md": 383,
-    "docs/briefs/anatomy-physiology/kc-run.md": 3243,
+    "docs/briefs/anatomy-physiology/kc-run.md": 2778,
     "docs/briefs/anatomy-physiology/run-facts-template.md": 644,
-    "docs/briefs/anatomy-physiology/run.md": 6523,
+    "docs/briefs/anatomy-physiology/run.md": 6304,
     "docs/briefs/anatomy-physiology/solve.md": 436,
-    "docs/briefs/chemistry/author.md": 4549,
-    "docs/briefs/chemistry/checker.md": 3691,
-    "docs/briefs/chemistry/claim-pass.md": 837,
-    "docs/briefs/chemistry/consistency.md": 573,
+    "docs/briefs/chemistry/author.md": 4583,
+    "docs/briefs/chemistry/checker.md": 3820,
+    "docs/briefs/chemistry/claim-pass.md": 878,
+    "docs/briefs/chemistry/consistency.md": 607,
     "docs/briefs/chemistry/fix-check.md": 511,
     "docs/briefs/chemistry/kc-prompts/README.md": 237,
     "docs/briefs/chemistry/kc-prompts/author.md": 1821,
@@ -35,13 +35,13 @@
     "docs/briefs/chemistry/pass-reader.md": 1448,
     "docs/briefs/chemistry/render-reader.md": 862,
     "docs/briefs/chemistry/run-facts-template.md": 1013,
-    "docs/briefs/chemistry/run.md": 7152,
-    "docs/briefs/chemistry/solve.md": 1368,
-    "docs/briefs/consolidate.md": 1058,
+    "docs/briefs/chemistry/run.md": 7371,
+    "docs/briefs/chemistry/solve.md": 1413,
+    "docs/briefs/consolidate.md": 1182,
     "docs/knowledge-check-playbook-chemistry.md": 3322,
     "docs/knowledge-check-playbook-life-sciences.md": 3767,
     "docs/knowledge-check-playbook-math.md": 884,
-    "docs/re-review/README.md": 1826,
+    "docs/re-review/README.md": 1818,
     "docs/re-review/brief-figure-check-math.md": 878,
     "docs/re-review/brief-knowledge-check-math.md": 897,
     "docs/re-review/brief-knowledge-check.md": 585,
@@ -52,7 +52,7 @@
     "docs/subjects/anatomy-physiology.md": 6492,
     "docs/subjects/biology.md": 1239,
     "docs/subjects/chemistry-inherited.md": 2374,
-    "docs/subjects/chemistry.md": 34423,
+    "docs/subjects/chemistry.md": 37804,
     "docs/subjects/life-sciences.md": 12257,
     "docs/subjects/math.md": 15323,
     "docs/subjects/microbiology.md": 4550
@@ -70,7 +70,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 24076,
+      "words": 25574,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -100,7 +100,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 24073,
+      "words": 25666,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"
@@ -136,7 +136,7 @@
     },
     "Chemistry parent": {
       "note": "The orchestrating session at the start of a chapter run: the recipe, the run-facts template, the Anatomy and Physiology recipe's §0 that binds here, the consolidation brief, and AGENTS.md.",
-      "words": 15164,
+      "words": 15349,
       "reads": [
         {
           "file": "docs/briefs/chemistry/run.md"

@@ -73,7 +73,7 @@ $$\begin{aligned} &\frac{35.23\ \text{mL}\ \ce{NaOH} \times \frac{0.250\ \text{m
   hint="Volume of permanganate solution to moles of permanganate to moles of oxalic acid, with the mole ratio from the net ionic equation, then the definition of molarity."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this item; the source rounds an intermediate value before it is used in the next step, as in this section’s examples, and the answer graded here is worked with the digits carried.
+*Source note:* the answer graded here is not the one the source prints for this item; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.
 
 ## Gravimetric Analysis
 
@@ -114,7 +114,7 @@ $$\begin{aligned} &\text{percent}\ \ce{MgSO4} = \frac{\text{mass}\ \ce{MgSO4}}{\
   hint="Grams of AgCl to moles of AgCl to moles of chloride ion to grams of chloride ion, then the definition of percent by mass."
 >}}
 
-*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table. The answers here are worked from this book’s table (Appendix A), so some differ from the source’s in their last digits.
+*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.
 
 The elemental composition of hydrocarbons and related compounds may be determined via a gravimetric method known as **combustion analysis**. In a combustion analysis, a weighed sample of the compound is heated to a high temperature under a stream of oxygen gas, resulting in its complete combustion to yield gaseous products of known identities. The complete combustion of hydrocarbons, for example, will yield carbon dioxide and water as the only products. The gaseous combustion products are swept through separate, preweighed collection devices containing compounds that selectively absorb each product (shown in the figure below). The mass increase of each device corresponds to the mass of the absorbed product and may be used in an appropriate stoichiometric calculation to derive the mass of the relevant element.
 

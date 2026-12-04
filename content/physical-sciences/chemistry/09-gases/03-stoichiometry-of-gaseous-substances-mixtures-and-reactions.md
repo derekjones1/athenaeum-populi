@@ -281,7 +281,7 @@ $$P_{\ce{Ar}} = 750\ \text{torr} - 25.2\ \text{torr} = 725\ \text{torr}$$
   hint="Use Dalton’s law with the vapor pressure of water from the table of vapor pressures of ice and water above, then Boyle’s law."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s data and the table’s vapor pressure.
+*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s and the table’s data.
 
 ## Chemical Stoichiometry and Gases
 
@@ -496,7 +496,7 @@ from the ideal gas law, convert moles of H₂ into volume
   hint="Convert the mass of CCl₂F₂ to moles with a molar mass computed from the formula, use the equation’s mole ratio, then the ideal gas law."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source prints this exercise’s equation with 4H₂, which does not balance (eight hydrogen atoms on the left, four on the right), and the two items above print it balanced.
+*Source note:* the answer graded here is not the one the source prints. The source prints this exercise’s equation with 4H₂, which does not balance (eight hydrogen atoms on the left, four on the right), and the two items above print it balanced.
 
 {{< selfcheck question="Lime, CaO, is produced by heating calcium carbonate, CaCO₃; carbon dioxide is the other product. Outline the steps necessary to answer the following question: What volume of carbon dioxide at 875 K and 0.966 atm is produced by the decomposition of 1 ton ($1.000 \times 10^{3}$ kg) of calcium carbonate?" hint="Start from the balanced equation, then trace the path from the mass of the reactant to the volume of the gas." >}}
 Balance the equation. Determine the grams of CO₂ produced and the number of moles. From the ideal gas law, determine the volume of gas.

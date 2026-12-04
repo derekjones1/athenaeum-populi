@@ -640,7 +640,7 @@ the heat in the example is produced by 0.0500 mol HCl and 0.0500 mol NaOH
   hint="Use the relation of heat, specific heat, mass, and temperature change from Section 5.1 Energy Basics, taking the solution’s mass as the mass of the water and the dissolved solid together, and the moles of NH₄NO₃ with a molar mass computed from the periodic table."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the source works it from the example’s heat after rounding that heat, where the graded answer carries it unrounded.
+*Source note:* the answer graded here is not the one the source prints for this exercise; the source’s value is worked from a rounded intermediate result, not from the stem’s data carried unrounded.
 
 {{< fillin
   question="Calculate the enthalpy of solution ($\Delta H$ for the dissolution) per mole of CaCl₂ (refer to the calcium chloride calorimetry exercise in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)). (In that exercise, 3.0 g of CaCl₂(*s*) dissolves in 150.0 g of water in a calorimeter at 22.4 °C, the temperature rises to 25.8 °C, and the specific heat of the resulting solution is 4.18 J/g °C.) Enter the enthalpy of solution in kJ/mol."
@@ -662,7 +662,7 @@ the heat in the example is produced by 0.0500 mol HCl and 0.0500 mol NaOH
   hint="Use the enthalpy of combustion of acetylene in the table of standard molar enthalpies of combustion; the heat produced is the size of that enthalpy change."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
   question="How many moles of isooctane must be burned to produce 100 kJ of heat under standard state conditions?"
@@ -696,7 +696,7 @@ the heat in the example is produced by 0.0500 mol HCl and 0.0500 mol NaOH
   hint="Use the relation of heat, specific heat, mass, and temperature change from Section 5.1 Energy Basics for each, with the specific heats in its table of specific heats of common substances."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 #### Standard enthalpy of formation
 
@@ -725,7 +725,7 @@ its ΔH° is twice the standard enthalpy of formation of H₂O(g)
   hint="Find the standard enthalpy of formation of Mn₃O₄(s) in Appendix G, and recall what amount of substance it refers to; the heat released is the size of the enthalpy change."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the source works it from −1378.83 kJ/mol, the enthalpy of formation its Appendix G prints for Mn₃O₄(*s*) with two digits exchanged, where the graded answer is worked from the corrected −1387.83 kJ/mol that Appendix G of this book prints, and is written to the figures that value gives.
+*Source note:* the answer graded here is not the one the source prints for this exercise. The source works it from −1378.83 kJ/mol, the enthalpy of formation its Appendix G prints for Mn₃O₄(*s*) with two digits exchanged, where the graded answer is worked from the corrected −1387.83 kJ/mol that Appendix G of this book prints, and is written to the figures that value gives.
 
 {{< fillin
   question="From the molar heats of formation in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), determine how much heat is required to evaporate one mole of water: $\ce{H2O(l) -> H2O(g)}$. Enter the heat in kJ/mol."
@@ -785,7 +785,7 @@ its ΔH° is twice the standard enthalpy of formation of H₂O(g)
   hint="Write the balanced combustion equation, then use the form of Hess’s law that sums enthalpies of formation, with values from Appendix G."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
   question="The white pigment TiO₂ is prepared by the reaction of titanium tetrachloride, TiCl₄, with water vapor in the gas phase: $\ce{TiCl4(g) + 2H2O(g) -> TiO2(s) + 4HCl(g)}$. How much heat is evolved in the production of exactly 1 mole of TiO₂(*s*) under standard state conditions? (Standard enthalpies of formation are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the heat in kilojoules."
@@ -918,7 +918,7 @@ N₂H₄ releases about 16.7 kJ per gram
   hint="Use Hess’s law: arrange the given equations so that they add up to the reaction asked for, changing each $\Delta H$ as its equation is multiplied or reversed."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 ---
 

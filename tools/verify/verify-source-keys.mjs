@@ -5096,7 +5096,7 @@ export const DATA_DISTANCE_UNITS = 2n;
 export const DATA_DISTANCE_PERCENT = '0.1';
 export const DATA_REGISTER = 'data/verification/source-print-differences.json';
 /** The opening of the one paragraph a page with register rows carries under `## Practice`. */
-export const DATA_SOURCE_NOTE = '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table.';
+export const DATA_SOURCE_NOTE = '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through.';
 
 /** A numeral's magnitude rounded half up to the power of ten `place` (unchanged when it is no finer). */
 function magnitudeAt(numeral, place) {

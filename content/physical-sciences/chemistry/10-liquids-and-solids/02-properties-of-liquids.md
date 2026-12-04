@@ -106,7 +106,7 @@ $$\begin{aligned} h &= \frac{2\left(0.07199\ \text{kg/s}^{2}\right)}{\left(0.000
   hint="Solve the capillary-rise equation for $r$, with the example’s values for water’s surface tension and density, its contact angle in glass, and $g$, then find the diameter of the tube from its radius."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the height given and the values of the example above.
+*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s and the example’s data.
 
 {{< callout type="info" >}}
 **Chemistry in Everyday Life.** *Biomedical Applications of Capillary Action.*

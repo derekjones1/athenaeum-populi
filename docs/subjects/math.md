@@ -22,7 +22,10 @@ Precalculus 2e re-reviewed to the A&P standard, completed October 12, 2026.
   tables too, with an ordinary comma (`2,160`). An ungrouped run of
   four or more digits inside math is a lint error, but the lint skips values in
   the 1000–2099 band (it cannot tell a year from a quantity), so that case is
-  on the author.
+  on the author — except that a band value an exercise or a paragraph prints
+  grouped once is grouped everywhere that exercise or paragraph prints it in
+  math (lint: unless its closing asks a year or its prose prints the value as
+  a year).
   Plain prose numbers need no `$`. A literal dollar sign (money) is `\$`, and
   it only works in prose or inside a `$$…$$` block — inside inline `$…$`
   Hugo's passthrough ends the run at the escaped dollar. Write money amounts

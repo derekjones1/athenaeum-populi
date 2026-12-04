@@ -895,3 +895,51 @@ graph above" where the name picks out one block: Elementary Algebra 2.7
 are bound to their block, their ledger records carried by
 `ledger:carry rebind`; the Precalculus item's key was not re-solved (its
 hash and key are unchanged).
+
+## Precalculus 4.1: a stem coordinate grouped, and an item that groups a value groups it everywhere (December 4, 2026)
+
+A re-review row of one item, from `docs/re-review/README.md`, carried from
+the entry two above and from item 7 of the Chemistry 17.5–17.7 run. The
+stem "passes through the two points `$(0,2000)$` and `$(2,20)$`" printed a
+quantity bare: 2000 is the $y$-coordinate of a point, the initial value
+$a$ of the model, and the item's own display has read `2{,}000` since the
+display sweep; nothing in the stem names a date. It now reads
+`$(0,2{,}000)$`, as the page's sibling stems write a grouped number in
+math (`$j(x)=1{,}095.6^{-2x}$`). The key, the hint, and the display hold
+no other four-digit number. One body line of the same page had the same
+defect and no item on it: the continuous-compounding example's
+"\$1{,}000, so `$P=1000$`" is now `$P=1{,}000$`, as the page's other
+example writes `$P=3{,}000$`.
+
+A stem edit is not a carry: `ledger:carry plan` carried 0 and left 1 to
+re-read, so the item (`a89e8f47950fd7f5` → `44d1a4afd4374a46`) was solved
+blind by a fresh Fable agent on the masked page — agreed with the key, no
+second defensible value ($b=-0.1$ is excluded by the page's $b>0$) — and
+its derivation note was carried by hand. The stranded record was pruned
+(20,217 remain).
+
+The lint (`tools/lint/lints.mjs`, beside `DISPLAY_YEAR_BAND_ON`): a
+1000–2099 value an exercise prints bare in math — stem, hint, or option —
+while the same exercise prints that value grouped is an error, unless the
+closing asks a year or the stem prints the value in prose as a year. The
+same reading is taken by paragraph over body prose (exercises and figure
+specs left out), which is what the `$P=1000$` line was. Two tests, on the
+real stem and the real body line, each seen to fail first. 0 hits in
+every book after this page's two fixes. `docs/subjects/math.md` "Writing
+patterns" names the reading in the sentence on the 1000–2099 band.
+
+The solver's page remark was read against the pinned CNXML (m49361): the
+India example's "At the beginning of this section, we learned that the
+population of India was about $1.25$ billion in the year 2013"
+(`fs-id1165135541867`) stands beside an opening that gives $1.39$ billion
+in 2021 (`fs-id1165137640062`, its footnote still "Accessed February 24,
+2014"). The page prints both as the source has them, so it is the
+source's stale back-reference: erratum 3923, the page left as printed
+(the example is sound on its own data, $1.25(1.012)^{18}\approx1.549$,
+and the China Try It is built on the same 2013 base; no key or item
+depends on the phrase; the math playbook prescribes no note for it).
+
+One erratum (3923), no baseline moved. `verify-section` on the page,
+`tools/lint/lints.test.mjs` (152 pass), and `npm test` green before the
+follow-ups; after them `verify-section`, the lint test file, and the
+content lint (1,092 files, 0 errors). Cost: one solver, 57k tokens.

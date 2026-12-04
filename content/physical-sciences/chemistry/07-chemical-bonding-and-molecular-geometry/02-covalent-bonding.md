@@ -284,7 +284,7 @@ K
   hint="Recall how electronegativity changes across a period and down a group, and check each value in the periodic table of electronegativities above."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source’s order does not follow from the electronegativity values in the periodic table of electronegativities above.
+*Source note:* the answer graded here is not the one the source prints; the source’s order does not follow from the figure’s data.
 
 {{< selfcheck question="Which atoms can bond to sulfur so as to produce a positive partial charge on the sulfur atom?" hint="Recall which atom of a polar bond carries the partial negative charge, and compare sulfur’s electronegativity with the other elements’ in the periodic table of electronegativities." >}}
 The atoms that can bond to sulfur so as to produce a positive partial charge on the sulfur atom are N, O, F, Cl, and Br.

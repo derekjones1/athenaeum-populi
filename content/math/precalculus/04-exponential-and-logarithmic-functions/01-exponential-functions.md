@@ -793,7 +793,7 @@ end of one year?
 
 **Solution.** Since the account is growing in value, this is a continuous
 compounding problem with growth rate $r=0.10$. The initial investment was
-\$1{,}000, so $P=1000$. We use the continuous compounding formula to find the
+\$1{,}000, so $P=1{,}000$. We use the continuous compounding formula to find the
 value after $t=1$ year:
 
 $$
@@ -910,7 +910,7 @@ neither, this is linear
 ### Find the equation of an exponential function
 
 {{< fillin
-  question="Find the formula for an exponential function that passes through the two points $(0,2000)$ and $(2,20)$."
+  question="Find the formula for an exponential function that passes through the two points $(0,2{,}000)$ and $(2,20)$."
   answer="2000(0.1)^x"
   answerForm="exponential-model"
   answerDisplay="$f(x)=2{,}000(0.1)^x$"

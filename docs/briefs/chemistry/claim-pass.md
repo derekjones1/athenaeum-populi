@@ -44,7 +44,7 @@ experiment's or today's?); a sum printed to more figures than its rounded
 terms carry. For each, say whether the page's own data reproduce the
 printed value: one that does is a convention the parent may keep.
 
-**Five more, from Sections 2.5–2.6:** a glossary range against its
+**Five more:** a glossary range against its
 synonym's entry and the body ("12–18" beside "13–18"); a caption that says
 "the first …" against the date the image itself shows (read the picture
 for its values, and the credit's file title); a discovery credited in the
@@ -79,10 +79,7 @@ given two constants on one page.
    **A reference you did not open is not evidence**: every outside
    source in a finding or a corrected sentence comes with the words you
    read in it, quoted, and a finding that rests on a rule you remember
-   says "from memory, not opened". Section 2.7's reading cited IUPAC's
-   2005 element sequence for the order that sequence reverses (it ranks
-   the halogens after oxygen); the citation was printed in a Source note
-   and the blind solver caught it.
+   says "from memory, not opened".
 4. A claim that is defensible as printed — a rounded constant, a
    simplification the book flags, an older but once-standard value — is NOT
    a finding; list it under "Reviewed, stands" with one line.

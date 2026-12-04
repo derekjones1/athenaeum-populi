@@ -151,7 +151,46 @@ export function strongReactantArrow(text, items) {
   return hits;
 }
 
+/*
+ * 8. A formula key that carries a mass number closes its stem with the
+ *    sentence that says how the numbers are typed ("Shape rows", the
+ *    `nuclide` row): with its atomic number, "Type the mass number, then the
+ *    atomic number after an underscore, before the symbol: ^14_6C."; with
+ *    the mass number alone, "Type the mass number before the symbol, as in
+ *    14C." Where carbon-14 is the key, the example is another nuclide in
+ *    the same writing. Read: a `textin` with `answerForm="formula"` whose
+ *    key opens with superscript digits.
+ */
+const NUCLIDE_BOTH = 'Type the mass number, then the atomic number after an underscore, before the symbol: ^14_6C.';
+const NUCLIDE_MASS = 'Type the mass number before the symbol, as in 14C.';
+const NUCLIDE_KEY = /^([⁰¹²³⁴-⁹]+)([₀-₉]*)([A-Z][a-z]?)/;
+const plainDigits = (digits) => [...digits].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d) !== -1 ? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d) : '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).join('');
+export function nuclideClosing(text, items) {
+  const hits = [];
+  for (const item of items) {
+    if (item.kind !== 'textin' || item.params?.answerForm !== 'formula') continue;
+    const key = NUCLIDE_KEY.exec(String(item.params?.answer ?? ''));
+    if (!key) continue;
+    const [mass, atomic, symbol] = [plainDigits(key[1]), plainDigits(key[2]), key[3]];
+    const question = String(item.params?.question ?? '').trim();
+    const sentence = atomic ? NUCLIDE_BOTH : NUCLIDE_MASS;
+    let sound = question.endsWith(sentence);
+    if (mass === '14' && symbol === 'C') {
+      // The example would print the key: another nuclide, in the same writing.
+      const other = atomic
+        ? /Type the mass number, then the atomic number after an underscore, before the symbol: \^(\d+)_(\d+)([A-Z][a-z]?)\.$/.exec(question)
+        : /Type the mass number before the symbol, as in (\d+)()([A-Z][a-z]?)\.$/.exec(question);
+      sound = Boolean(other) && !(other[1] === '14' && other[3] === 'C');
+    }
+    if (!sound) {
+      hits.push({ index: item.index, message: `textin: its key ${item.params.answer} carries a mass number${atomic ? ' and an atomic number' : ''}, and its stem does not end "${sentence}"${mass === '14' && symbol === 'C' ? ' with another nuclide as the example (carbon-14 is the key)' : ''}` });
+    }
+  }
+  return hits;
+}
+
 export const PAGE_LINTS = Object.freeze({
+  'nuclide-closing': nuclideClosing,
   'stem-unpunctuated': stemUnpunctuated,
   'description-ending': descriptionEnding,
   'first-figure-not-eager': firstFigureNotEager,
@@ -183,6 +222,11 @@ export const PAGE_LINTS = Object.freeze({
  * before the fix: strong-reactant-arrow 2 (14.1's H₂PO₄⁻ with HBr and with
  * OH⁻; the 12–15 check's HSO₃⁻ with HI already listed its one-way arrow);
  * both given the arrow in accept, then 0. On.
+ *
+ * Measured December 4, 2026, the 15–17 block's consolidation, on every page
+ * of the book: nuclide-closing 0 (2.3's four ions keyed with a mass number
+ * and 2.5's four isotopes keyed with both numbers each close with their
+ * sentence). On.
  */
 export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow']);
+  'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);

@@ -88,7 +88,7 @@ Before writing:
        stem: a noted stem no longer matches the source exercise, so
        `verify-source-keys` reports the item `unmatched` and stops checking
        its key. Inside an italic note, write a species name plain — a
-       nested `*` closes the italics *(September 23, 2026)*.
+       nested `*` closes the italics.
      - **A one-word typo** — a misspelling, a malformed binomial, a wrong
        journal volume — is corrected in place with no inline note and no
        decisions entry (a mid-sentence note costs the reader more than it
@@ -444,7 +444,7 @@ singular in `accept` is a lint error. A prompt or hint that prints a
 member's regular plural or singular is the same retype hazard as one that
 prints the member.
 
-Three neighbour and hint rules are lint errors since September 22, 2026
+Three neighbour and hint rules are lint errors
 (`tools/lint/lints-leaks.mjs`). In a Practice group or a Knowledge Check
 section, the item directly above a `textin` — its stem, its options, or its
 hint — may not print the textin's key, an accept member, or a plural or
@@ -461,8 +461,7 @@ model answer or a rubric clause may not print the key of the graded item
 that follows it (a Critical Thinking answer naming the condyles and the
 talus above the Review items keyed to them, *Anatomy and Physiology 8.4*);
 `selfcheckForwardLeak` rejects it, and a reveal that prints a distractor
-beside the key is a contrast and exempt *(October 16, 2026; 12 shipped
-pages reordered)*. A section page's closing `<small>` footer must be the
+beside the key is a contrast and exempt. A section page's closing `<small>` footer must be the
 real attribution — the OpenStax link, the licence link, at least 200
 characters — a `FOOTER` placeholder once passed `verify-section`. A hint says where to look — a subsection, figure, or
 table — and a subsection whose title IS the key is named by position ("the
@@ -552,7 +551,7 @@ six compounds classed ionic or covalent, the ion symbols asked of the four
 ionic ones), or a yes/no question whose source asks a further question
 only "if so" (*Chemistry 4.2*: "Is this a redox reaction? If so, …
 identify the oxidant"), where the further item standing in the open
-answers the first *(Chemistry chapter 4)*. The items inside are ordinary items — every gate, the lint and
+answers the first. The items inside are ordinary items — every gate, the lint and
 the practice counts read them as if the wrapper were not there — and each
 still carries its whole stem. It holds items and nothing else: prose inside
 would vanish with them. The lint refuses a followup that is unclosed,
@@ -607,11 +606,11 @@ link (`docs/subjects/chemistry.md`, appendix links).
 A shortcode param never holds an HTML character reference (`&quot;`,
 `&amp;`, `&#39;`): the template escapes attribute text, so it ships
 double-escaped and a screen reader reads the entity's letters. Quote inside a
-param with '…' or "…". Lint error since September 22, 2026. **Never a
+param with '…' or "…". Lint error. **Never a
 straight `"` inside a double-quoted param**: it ends the attribute, and the
 shortcode parser then misreads everything after it on the page. Use single or
 curly quotes, or Hugo's `\"` escape, and run `npm run lint` after every page
-you edit, not once at the end *(September 23, 2026)*.
+you edit, not once at the end.
 
 ### The section-final `## Practice` block
 
@@ -629,9 +628,7 @@ matter — before `## Practice`.
 
 A `## Key terms` glossary is a bullet list, one `- **term** — meaning` per
 bullet, so a reader can scan it. Two or more such entries run together in
-one paragraph or one bullet is a lint error (the math books' glossaries
-were one run-on paragraph each until October 27, 2026, when 181 pages were
-split). A block written as prose sentences ("A **linear inequality** is
+one paragraph or one bullet is a lint error. A block written as prose sentences ("A **linear inequality** is
 …") is not a glossary paragraph and is left as prose.
 
 Inside it, **one `### ` group per section objective, in the order the
@@ -850,9 +847,9 @@ grandfather. The working rules:
 - **A rule that fires on sound content is a bug in the rule.** Narrow it, with
   a test for the case it was wrong about — do not add an exemption for the
   page.
-- **End the session with `npm run baseline:update`.** It runs the four
+- **End the session with `npm run baseline:update`.** It runs the five
   counting gates, recounts `--min-verified`, `--min-confirmed`,
-  `--min-replayed`, and `--min-exercises`, rewrites each in place in
+  `--min-replayed`, `--min-exercises`, and `--min-covered`, rewrites each in place in
   `package.json`, and refuses to lower any of them without
   `--allow-decrease`. Commit its rewrite with the content. The baselines
   ratchet differently: `--min-verified` and `--min-confirmed` are exact (a
@@ -867,8 +864,7 @@ grandfather. The working rules:
   `npm run corpus:words`, part of `npm test`, prints the words of every
   document and reader beside those at its last consolidation; no count is
   a limit, and a consolidation takes only the cuts that cannot lose a rule.
-- **A decision left to Derek is shown, not only described** *(Derek,
-  November 15, 2026)*. Whenever a handoff says something is "up to Derek",
+- **A decision left to Derek is shown, not only described**. Whenever a handoff says something is "up to Derek",
   "for Derek", "needs review", or a ruling he may want to overrule, the
   same message shows him an example of it:
   - **On the page**: build, serve the build (`PORT=1315 npm run

@@ -16097,3 +16097,339 @@ Words: `docs/subjects/chemistry.md` 37,466 → 37,659; `run.md` 7,353 →
 The Knowledge Check for chapters 16–17
 (`docs/briefs/chemistry/kc-run.md`), then the block consolidation in its
 own session.
+
+## The recommendations of 17.5–17.7 applied, and the 16–17 block's documents consolidated (December 4, 2026)
+
+Derek, on the seven "For Derek" items of the entry above: "We're at the
+consolidation point so let's apply the recommendations here then
+consolidate". From commit a7e57e21. The Knowledge Check for chapters
+16–17 has not been written: the consolidation ran before it, at Derek's
+word, and the check is next.
+
+### The seven items
+
+1. **The standing atomic-mass paragraph** — reworded on the nine pages
+   that carry it (3.1, 4.3, 4.5, 10.6, 11.4, 13.2, 15.1, 15.2, 17.7), in
+   `DATA_SOURCE_NOTE`, in the two tests that quote it, and in the
+   playbook: "*Source note:* the source’s answer key for some exercises
+   of this section was worked from atomic masses other than the ones in
+   this book’s periodic table, or from a value rounded partway through.
+   The answers here are worked from this book’s table (Appendix A), and
+   only the final result is rounded, so some differ from the source’s in
+   their last digits." No item touched.
+2. **Printed 48 at 0.83 L** — kept. No edit.
+3. **"Flow battery"** — kept in the source's words with its Source note.
+   No edit.
+4. **`electrodeProducts` pairs through a binary salt only** — left until
+   a page needs more.
+5. **The `list-members` row** — kept; not written further into "Shape
+   rows" until chapter 18 uses it.
+6. **Microbiology 11.4's sort item bound to the picture of its table** —
+   accepted (`docs/history/microbiology.md`, December 4, 2026).
+7. **Carried items**:
+   - *17.4 item 5, the corrected-key Source note.* The note has one
+     opening and fixed cause sentences: none, or "; " and one of "the
+     source’s value does not follow from the stem’s data." / "the
+     source’s value is worked from a rounded intermediate result, not
+     from the stem’s data carried unrounded." / "the source’s printed
+     answer is not rounded by the significant-figure rules of [Section
+     1.5 …]." / "the source’s value answers a different quantity than the
+     question’s words ask for." / "the source’s equation does not
+     balance." / "the source’s answer misprints one letter of an element
+     symbol." ("the stem" is the one slot: the table, the figure, the
+     example, a linked appendix). Before: 82 notes on 36 pages, the data
+     cause in 18 wordings and the rounded intermediate in 6. 30 notes on
+     18 pages moved (2.7, 3.1, 3.3, 4.1, 4.5, 5.1, 5.2, 5.3, 6.2, 7.2,
+     9.1, 9.3, 9.5, 10.2, 10.3, 14.3, 14.7, 15.3), each read against its
+     item and its `DISCLOSED_DEVIATIONS` reason. Causes that changed:
+     14.3's HSO₃⁻ K_b is a tie (6.25 → 6.2) and takes the Section 1.5
+     sentence; 9.5 and 10.3's acetone lose "by the conversion this book
+     uses"; 5.2's ice pack takes the different-quantity sentence; 2.7 and
+     4.1 the misprint sentence; eight figures-count notes and 6.2's moved
+     to the fixed `DATA_FIGURES_NOTE`. Four one-item causes (3.1's three
+     masses, 5.2's kJ/J, 5.3's Mn₃O₄, 9.3's 4H₂) are the cause-free
+     sentence followed by a sentence of their own. Lint
+     `corrected-key-note-template` (`tools/lint/chemistry-source-note.mjs`),
+     test seen to fail first, 30 hits → 0, on for Chemistry; the other
+     books carry no such note.
+   - *17.4 item 7, the work-sign wording.* 16.4 and 17.4 read together
+     against m68819 and m68824: both print the source word for word, the
+     two agree, and by Section 5.3's convention (work done by the system
+     is negative) ΔG = w_max = −nFE_cell is consistent. "Defined … as the
+     maximum work" is loose, not wrong — 16.4 defines ΔG as ΔH − TΔS and
+     reads w_max as its interpretation, and says a rigorous treatment is
+     beyond its scope. Nothing changed, no erratum. IUPAC's Gold Book
+     refused the fetch, so the reading rests on the book's own
+     convention.
+   - *Precalculus 4.1's `$(0,2000)$`.* Grouped, with a lint and an
+     erratum for a stale back-reference the source prints
+     (`docs/history/math.md`, December 4, 2026).
+
+### The consolidation
+
+By `docs/briefs/consolidate.md`, "Consolidating a whole document": four
+rewriters (the recipe and briefs with the cross-book documents; the
+playbook in three parts), two second readers that had not seen the
+rewriters' notes and read every hunk from their own diff. Only the four
+cuts; no sentence reworded, no rule cut or merged.
+
+| Document | Before | After | What was cut |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 37,827 | 37,804 | 12 hunks: 6 instances and one-item rulings to history, 3 sentences a form section or Notation states, 3 lines that now name a lint |
+| `docs/briefs/chemistry/run.md` | 7,391 | 7,371 | 1: the 17.7 story after "A returning author is measured the same way" |
+| `docs/briefs/chemistry/claim-pass.md` | 915 | 878 | 2: provenance |
+| `AGENTS.md` | 5,245 | 5,215 | 9: dates and who ruled |
+| `docs/authoring-playbook.md` | 7,620 | 7,575 | 8: provenance (and one correction, below) |
+| `docs/briefs/anatomy-physiology/run.md` | 6,528 | 6,304 | 64: `*(chapter N)*` tags, dates, two stories |
+| `docs/briefs/anatomy-physiology/kc-run.md` | 3,236 | 2,778 | 24: the opening's per-run tallies for Units 2–6 and every "(Unit N, date)" tag |
+
+(The playbook's 37,827 includes the 153 words of the corrected-key
+templates and the reworded paragraph, added earlier in this session to
+37,659.) Unchanged, read whole: `author.md`, `checker.md`, `solve.md`,
+`consistency.md`, `consolidate.md`, `docs/re-review/README.md`. Words
+recorded for all thirteen and the three readers (author 25,574, checker
+25,666, parent 15,349).
+
+**Lints built** (cut 1), each with a test seen to fail first and 0 hits:
+a Key term's "(also, …)" inside the bold or in emphasis
+(`lints-leaks.mjs`); `source-note-before-display` — the rule the 17.5 and
+17.7 pages broke; `nuclide-closing` (`chemistry-page.mjs`); and the
+"rules, not their history" test now reads `claim-pass.md`,
+`consistency.md`, and the Anatomy and Physiology `kc-run.md`.
+
+**What the second readers found.** Nothing lost in any document. One
+reader left at an old place: `kc-prompts/closeout-clerk.md` of Anatomy
+and Physiology sent its clerk to the opening paragraph's Unit 4 sentence
+and asked for dated bullets; it now asks for an untagged bullet and sends
+the counts to history. "(Unit 4)" restored on "The sweeps carried the
+hard yield", which without it read as contradicting Unit 1's 72 items.
+Two `(lint)` claims said more than their lints hold and now name the
+part: the Key-term alias (a starred headword, an alias after another
+parenthesis, and an alias in other words are read) and
+`source-note-before-display` (a list-item lead and two notes in a row are
+read).
+
+**A correction, not a cut**: `docs/authoring-playbook.md` said
+`baseline:update` runs four counting gates; it runs five, with
+`--min-covered`, as `AGENTS.md` says.
+
+**Lint candidates named and not built**: a corrected key's source value
+printed in another model answer; a stem link whose target prints the
+key; "the figure below" twice in a paragraph naming two figures (7.6's
+two paragraphs to be read); the footer's diagonal-strike clause (9.4 and
+13.2 lack it and strike non-units — a ruling first); the closing
+sentences of `bond-order`, `graph-reading`, `two-geometries`, and
+`rate-chain`; one option list on every part of a `two-categories` item;
+`*M*` outside hints; a lowercase particle in `nuclide-closing`, for
+chapter 21.
+
+**Moves named and not made** (a verbatim move would break the sentence):
+"A logarithm's answer is not asked rightly by `sig-figs:<n>`" to
+"Measured quantities"; the cell-schematic sentence of "An equation's
+`accept`" to "Cell schematics".
+
+### Close-out
+
+`npm test` green (exit 0) after the rewriters; the documentation, lint,
+and Source-note tests again after the last two playbook lines (157
+pass); `verify-section` on the 18 pages of the template sweep and on
+Precalculus 4.1; content lint 1,092 files, 0 errors. No baseline moved;
+one ledger record re-solved (Precalculus 4.1, in agreement). Agents:
+templates 173k tokens, work-sign 61k, Precalculus 124k and its solver
+57k, rewriters 245k / 114k / 124k / 158k, second readers 90k / 88k.
+Lessons: seven became gates (three lints, the template lint, two math
+readings, the history test's three files), two became rule sentences
+(the templates; the math grouping clause), the rest is this entry.
+
+### For Derek
+
+1. **The consolidation ran before the 16–17 Knowledge Check.**
+   *Recommendation:* run the check next and place its lessons at its
+   close-out; no second consolidation for the block.
+2. **The work-sign wording is left as printed with no note.** The other
+   side: a learner who reads "work performed by a system" as a positive
+   magnitude sees it set equal to a negative ΔG; that would be one
+   loose-claim Source note on 17.4 after its second display, and a
+   footer clause. *Recommendation:* leave it; nothing false is taught.
+3. **Four notes carry the Section 1.5 rounding sentence where the
+   figures sentence would also fit** (1.6's 177.7 °F, 4.3's CO₂ and
+   GaCl₃, 4.5's 35.0 mL). *Recommendation:* leave; they are true as
+   written.
+4. **5.3's Mn₃O₄ note prints the source's and this book's enthalpy of
+   formation** beside the item (not its answer). *Recommendation:* keep;
+   the values are data the item fetches from Appendix G.
+5. **The corrected-key lint reads a note's first sentence only**; a
+   second sentence is free. *Recommendation:* keep — the second
+   sentences are one-item causes.
+6. **"Knowledge checks" in the playbook restates the quota and source
+   rules of `docs/knowledge-check-playbook-chemistry.md`.**
+   *Recommendation:* leave; `run.md` step 9 cites the section.
+7. **Anatomy and Physiology's `run.md` states most of §1 step 6 and §2 as
+   chapter stories**; only their tags came out, since restating them is
+   a rewording. *Recommendation:* rewrite them as rules when that kit is
+   next used as a template, as a pass of its own.
+8. **The lint candidates and the two moves above.** *Recommendation:*
+   build the first two candidates (both read data a gate already holds)
+   with chapter 18's gate work; split "An equation's `accept`" into its
+   four rules then, which also frees the move.
+
+Carried, unchanged: 14.3's conjugate-acid choice, "how much heat is
+required", the table parenthesis after a reaction, the stem-or-caption
+typo rule, the unused four-scenarios images, and the two state-symbol
+lints to merge.
+
+### Next
+
+The Knowledge Check for chapters 16–17
+(`docs/briefs/chemistry/kc-run.md`), then chapter 18.
+
+### Text removed, verbatim
+
+### Removed — docs/subjects/chemistry.md, part 1 (top of file through "### Added items")
+
+Text removed from the playbook, verbatim, by section. Before-copy:
+`the document as it stood at commit a7e57e21`.
+
+#### The section page, in order — rule 4, **Tables.** (before-copy line 93)
+
+From the sentence "A cell the source sets on two lines keeps them with `<br>` (9.1, 17.4)." the second instance:
+
+> , 17.4
+
+(The sentence now ends "(9.1)." The second page that keeps a two-line cell is Section 17.4.)
+
+Nothing else was removed from this part.
+
+### docs/subjects/chemistry.md, part 2 — text removed, verbatim
+
+Part 2 is "### Hints" through the end of "## Notation", and "## Figures"
+to the end of the file. Line numbers are the before-copy's
+(`consolidate/before/chemistry-playbook.md`).
+
+#### Exercises → Source defects and Source notes
+
+**"A body fact corrected against an outside source"**, the sentence "A note
+never stands between a sentence that runs into a display and that display:
+it follows the display" (lines 1300–1301) — the two pages of the 17.5–17.7
+run that broke the rule, replaced by the gate's name:
+
+> (17.5's fuel cell reactions, 17.7's $Q = It$)
+
+**"Every disclosed key deviation of this book carries a "the answer graded
+…" Source note"** (line 1211) — the second instance of "a misprinted letter
+in a formula":
+
+> , 4.1's "MgC1₂"
+
+#### Hints, Selfchecks, The footer, Notation, Figures, Appendices, Knowledge checks, What is still open
+
+Nothing removed.
+
+### Chemistry playbook, part 3 ("Shape rows", "Graded items") — text removed, verbatim
+
+Line numbers are those of the before-copy,
+`the document as it stood at commit a7e57e21`.
+
+#### To history (provenance; a ruling on one item)
+
+##### Shape rows — `oxidation-states-and-formal-charges` (2127–2128)
+
+> On 8.2's matches exercise both closings take "+3 or −3": no number its answer prints.
+
+(A ruling on one item, after the rule "**The example pair of a signed closing is the author's to choose** … **and neither is a key of a whole-number fill-in on the page**", which keeps its lint and its instance.)
+
+##### Shape rows — `name-or-level-per-part` (2153)
+
+> (10.1, 11.1, 11.2)
+
+(From "— so two exercises may spell one force two ways (10.1, 11.1, 11.2) —": the pages on which it was met.)
+
+##### Graded items — Cell schematics, "**The stem names what the key cannot be read from**" (2703–2704)
+
+> (the blind solve of 17.2 printed 11 (c) and (d))
+
+(Who found it and where: the blind solve of 17.2, printed exercise 11 parts (c) and (d), answered with the salt form.)
+
+##### Graded items — Graph readings, "**The key is what the curve AS DRAWN shows**" (3110)
+
+> ; erratum 3234
+
+(From "(9.2's upper graph draws (15.0, 13.0) at 15.8 mL, so its curve reads 18.4 mL at 11.0 psi where the labels give 17.7; erratum 3234)": the number of the erratum logged for 9.2's upper graph.)
+
+#### Cut as stated elsewhere (not history: the rule stands where named)
+
+##### Shape rows — `quantum-numbers` (1807–1808)
+
+> Any mₗ and either spin of the key's n and l is graded right.
+
+Stated by "Sets of quantum numbers", "**What is free, and what is not.**": "The key fixes the shell and the subshell: n and l must be the key's. mₗ is free from −l to +l, and mₛ is +1/2 or −1/2, so against `2 1 0 +1/2` all six of `2 1 −1 ±1/2`, `2 1 0 ±1/2`, `2 1 +1 ±1/2` are right." The row names that form section in its first sentence, so the reading-list tool brings it.
+
+##### Shape rows — `hybridization` (1827–1828)
+
+> Where the part must say whose, that sentence comes before the closing: "Enter the hybridization of sulfur."
+
+Stated by "Hybridization labels", "**The closing sentence**": "A part that must say whose puts that sentence first: "Enter the hybridization of sulfur. Type any superscript as an ordinary number."" The row names that form section in its first sentence.
+
+##### Shape rows — `one-sentence-several-parts` (1881–1882, and the blank line after)
+
+> - A bare σ or π in a `multiplechoice` or `fillin` question, option, or hint
+>   is `$\sigma$`, `$\pi$` (lint; "Notation", "σ and π").
+
+Stated by the lint `greekOutsideMathInGradedItems` (`tools/lint/chemistry-notation.mjs`, run by `lints-leaks.mjs`: every Greek letter outside math in a `multiplechoice` or `fillin` question, hint, key, shown answer, or option line) and by "Notation", "**In items every Greek letter is written one way**: … math (`$\sigma$`, `$\alpha$`) in a `multiplechoice` or `fillin` question, option, hint, or key … (lint)", which every author and checker reads.
+
+#### Changed, nothing removed
+
+##### Shape rows — `nuclide` (1991)
+
+"…— with another nuclide where carbon-14 is the answer." now ends "(lint)": `nuclide-closing`, `tools/lint/chemistry-page.mjs` lint 8, test `tools/lint/chemistry-page.nuclide.test.mjs`.
+
+### Text removed from docs/briefs/chemistry/run.md, verbatim
+
+Diff base: `the document as it stood at commit a7e57e21`. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### 2. The wave
+
+**1. line 332 — **A returning author is measured the same way**** (history)
+
+````
+before its checker's
+  findings go back to it: 17.7's author wrote its page having read 290 of
+  the required 1,517 lines, and reading the rest replaced two items.
+````
+
+In its place:
+
+````
+before its checker's
+  findings go back to it.
+````
+
+### Text removed from docs/briefs/chemistry/claim-pass.md, verbatim
+
+Diff base: `the document as it stood at commit a7e57e21`. Each entry: the ledger row, the old line, the text taken out (between the fences, exactly, leading whitespace and line breaks included) and, where the cut left a seam, what stands in its place.
+
+#### What to read
+
+**1. line 47 — (start of paragraph)** (history)
+
+````
+**Five more, from Sections 2.5–2.6:**
+````
+
+In its place:
+
+````
+**Five more:**
+````
+
+#### Evidence rules
+
+**2. line 82 — **A reference you did not open is not evidence**** (history)
+
+````
+ Section 2.7's reading cited IUPAC's
+   2005 element sequence for the order that sequence reverses (it ranks
+   the halogens after oxygen); the citation was printed in a Source note
+   and the blind solver caught it.
+````
+

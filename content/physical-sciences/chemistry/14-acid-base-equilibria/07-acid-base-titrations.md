@@ -193,7 +193,7 @@ $$\begin{aligned}
   hint="Find the amounts of acid and base present at this volume, decide which stage of the titration it is, and work as the example above does for that stage, with the ionization constant of formic acid from Appendix H; for the acid alone, use the x-is-small approximation or the quadratic formula."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for the pH at 25.0 mL of added base; the source’s value does not follow from the stem’s data and Appendix H’s constant.
+*Source note:* the answer graded here is not the one the source prints for the pH at 25.0 mL of added base; the source’s value does not follow from the stem’s and [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/)’s data.
 
 {{< fillin
   question="Calculate the pH for the weak acid/strong base titration between 50.0 mL of 0.100 *M* HCOOH(*aq*) (formic acid) and 0.200 *M* NaOH (titrant) at the listed volumes of added base: 0.00 mL, 15.0 mL, 25.0 mL, and 30.0 mL. (The ionization constants of weak acids are in [Appendix H](/physical-sciences/chemistry/appendices/h-ionization-constants-of-weak-acids/).) Enter the pH at 30.0 mL of added base."

@@ -493,7 +493,7 @@ from the number of moles and the volume of solution, determine the molarity
   hint="Use the dilution equation, rearranged for the volume after dilution."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the source’s printed answer does not follow from the stem’s numbers, and the answer here is worked from them.
+*Source note:* the answer graded here is not the one the source prints for this exercise; the source’s value does not follow from the stem’s data.
 
 {{< fillin
   question="What volume of a 0.33-*M* C₁₂H₂₂O₁₁ solution can be diluted to prepare 25 mL of a solution with a concentration of 0.025 *M*? Enter the volume in milliliters."

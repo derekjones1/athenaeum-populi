@@ -137,7 +137,7 @@ $$\begin{aligned} T_2 &= \left(\frac{-R \cdot \ln\left(\frac{P_2}{P_1}\right)}{\
   hint="Use the two-point form of the Clausius-Clapeyron equation, with the normal boiling point as the known point and the temperatures in kelvin."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s temperatures by the conversion this book uses.
+*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s data.
 
 ## Enthalpy of Vaporization
 
@@ -401,7 +401,7 @@ is removed from the skin
   hint="Break the change into heating the liquid, boiling it, and heating the steam, with water’s specific heats and its enthalpy of vaporization at the boiling point from Appendix E."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s data and the properties of water in [Appendix E](/physical-sciences/chemistry/appendices/e-water-properties/).
+*Source note:* the answer graded here is not the one the source prints; the source’s value does not follow from the stem’s and [Appendix E](/physical-sciences/chemistry/appendices/e-water-properties/)’s data.
 
 {{< fillin
   question="Titanium tetrachloride, TiCl₄, has a melting point of −23.2 °C and has a $\Delta H_\text{fusion}$ = 9.37 kJ/mol. How much energy is required to melt 263.1 g TiCl₄? Enter the energy in kilojoules."

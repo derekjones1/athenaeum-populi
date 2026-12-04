@@ -202,7 +202,7 @@ reverse
   hint="Find each species’ molar concentration from its amount and the flask’s volume (a mass first converted to moles with a molar mass computed from the formula), then evaluate the reaction quotient expression."
 >}}
 
-*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table. The answers here are worked from this book’s table (Appendix A), so some differ from the source’s in their last digits.
+*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.
 
 {{< multiplechoice
   question="Calculate the reaction quotient and determine the direction in which the following reaction will proceed to reach equilibrium. A 5.0-L flask containing 17 g of NH₃, 14 g of N₂, and 12 g of H₂: $\ce{N2(g) + 3H2(g) <=> 2NH3(g)}$ $K_c$ = 0.060. In which direction will the system proceed to reach equilibrium?"

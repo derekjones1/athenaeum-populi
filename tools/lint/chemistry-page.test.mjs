@@ -67,7 +67,7 @@ test('a section page\'s description names its section, and its first figure is e
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('eager="true" ')}\n`, [], PAGE).length, 1, 'only the first is eager');
   assert.equal(eager('Body with no figure.\n', [], PAGE).length, 0);
   assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
-    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow']);
+    'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);
 });
 
 test('an equation key with ⇌ and a strong acid or hydroxide among its reactants lists its one-way writing', () => {

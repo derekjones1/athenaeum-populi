@@ -677,7 +677,7 @@ $[\ce{H2O}] > [\ce{C6H4OH(CO2H)}] > [\ce{H+}] > [\ce{C6H4OH(CO2)-}] \gg [\ce{C6H
   hint="Use the relation between the ionization constants of a conjugate acid-base pair, with the constant of the conjugate partner from the appendix tables."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for the base constant of HSO₃⁻; the source’s value does not follow from Appendix H’s constant.
+*Source note:* the answer graded here is not the one the source prints for the base constant of HSO₃⁻; the source’s printed answer is not rounded by the significant-figure rules of [Section 1.5 Measurement Uncertainty, Accuracy, and Precision](/physical-sciences/chemistry/01-essential-ideas/05-measurement-uncertainty-accuracy-and-precision/).
 
 ### Rationalize trends in acid–base strength in relation to molecular structure
 

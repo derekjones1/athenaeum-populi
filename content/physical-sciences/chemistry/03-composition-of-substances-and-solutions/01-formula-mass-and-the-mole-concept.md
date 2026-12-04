@@ -359,7 +359,7 @@ Significant progress has been made recently in directly measuring the number of 
 
 ## Practice
 
-*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table. The answers here are worked from this book’s table (Appendix A), so some differ from the source’s in their last digits.
+*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.
 
 ### Calculate formula masses for covalent and ionic compounds
 
@@ -778,7 +778,7 @@ its formula has twice as many oxygen atoms as the other two compounds
   hint="Grams of compound to moles of compound, with its molar mass from the formula, then to moles of aluminum atoms with the formula’s subscript, then to grams of aluminum."
 >}}
 
-*Source note:* the answers graded for the three items above are not the ones the source prints; the source’s values carry more figures than the stem’s data give and do not all follow from them.
+*Source note:* the answers graded for the three items above are not the ones the source prints. The source’s values carry more figures than the stem’s data give and do not all follow from them.
 
 {{< multiplechoice
   question="Determine which of the following contains the greatest mass of aluminum: 122 g of AlPO₄, 266 g of Al₂Cl₆, or 225 g of Al₂S₃."

@@ -108,6 +108,7 @@ import { CH16_LINTS, CH16_LINTS_ON } from './chemistry-ch16.mjs';
 import { CH17_LINTS, CH17_LINTS_ON } from './chemistry-ch17.mjs';
 import { CH17B_LINTS, CH17B_LINTS_ON, CH17B_LINTS_EVERY_BOOK } from './chemistry-ch17b.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
+import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
@@ -1835,6 +1836,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH17B_LINTS_ON) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
     for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And the templates of a corrected key's Source note (chemistry-source-note.mjs).
+    for (const name of SOURCE_NOTE_LINTS_ON) for (const hit of SOURCE_NOTE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
     for (const name of PAGE_LINTS_ON) for (const hit of PAGE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times
@@ -1863,6 +1866,14 @@ export function lintLeaks(src, filename = '') {
       for (const bullet of block.matchAll(/^- [^\n]*(?:\n(?!- |\n)[^\n]+)*/gm)) {
         if (!/[.!?][)”"*]*\s*$/.test(bullet[0])) {
           err(after + bullet.index, `Key terms: the entry ${JSON.stringify(bullet[0].slice(0, 40))}… does not end with a period — every definition closes with one`);
+        }
+        // An alias — the glossary's "(also, …)" — is roman and outside the
+        // bold: `- **solution** — (also, homogeneous mixture) combination of …`.
+        const entry = /^- \*\*([^*]*)\*\*\s*—\s*([*_]*\(also\b[^)]*\)[*_]*)?/.exec(bullet[0]);
+        if (entry && /\(also\b/.test(entry[1])) {
+          err(after + bullet.index, `Key terms: the alias of ${JSON.stringify(bullet[0].slice(0, 40))}… is inside the bold — an alias is roman and outside the bold: \`- **solution** — (also, homogeneous mixture) combination of …\``);
+        } else if (entry?.[2] && /[*_]/.test(entry[2])) {
+          err(after + bullet.index, `Key terms: the alias of ${JSON.stringify(bullet[0].slice(0, 40))}… is set in italics or bold — an alias is roman and outside the bold: \`- **solution** — (also, homogeneous mixture) combination of …\``);
         }
       }
     }

@@ -1257,6 +1257,10 @@ function figureYearAxisHolds(block, value) {
     || (spec.yTickGrouping === false && v >= spec.yMin && v <= spec.yMax);
 }
 
+// `text` prints the grouped number `grouped` (`1{,}000`) as a number of its
+// own, not as the tail of a longer one (`11{,}000`).
+const printsGrouped = (text, grouped) => new RegExp(String.raw`(?<![\d.]|\{,\})${grouped.replace(/[{}]/g, '\\$&')}(?!\d|\{,\}\d)`).test(text);
+
 /**
  * Blank fenced/inline code and HTML comments — documentation, not authored
  * page content — without changing string offsets, so a diagnostic still points
@@ -2030,6 +2034,44 @@ export function lintHugo(src, filename = '', options = {}) {
           }
           err(sc.openIndex + display.index + index, `ungrouped 4-digit number ${value} in an answerDisplay — write it as ${grouped}; the year exemption holds only when the item reads a year (its closing asks one, its stem prints it as a year, or it lies on the year axis of the graph the item reads)`);
         }
+      }
+    }
+  }
+  // A band value an item prints bare in math — a stem coordinate, a hint, an
+  // option — while the same item prints that value grouped is a quantity by
+  // the item's own reading (Precalculus 4.1's "$(0,2000)$" above the display
+  // "$f(x)=2{,}000(0.1)^x$", December 4, 2026). The year readings above still
+  // hold: a closing that asks a year, a year the stem prints in prose. The
+  // answerDisplay itself is the rule above's, so it is not read twice.
+  for (const name of EXERCISE_KIND_NAMES) {
+    for (const sc of shortcodes(mediaSrc, name)) {
+      const question = sc.params.question ?? '';
+      if (asksYear(question)) continue;
+      const text = mediaSrc.slice(sc.openIndex, sc.end);
+      const display = shortcodeParamSpans(sc.open).answerDisplay;
+      for (const { index, value, grouped } of ungroupedDigitRuns(text, blank, { decimalBand: false, yearBand: false })) {
+        if (value.length !== 4 || +value < 1000 || +value > 2099) continue;
+        if (display && index >= display.index && index < display.index + display.raw.length) continue;
+        if (!printsGrouped(text, grouped)) continue;
+        if (stemPrintsYear(question, value)) continue;
+        err(sc.openIndex + index, `ungrouped 4-digit number ${value} in math — write it as ${grouped}, as the same item prints it elsewhere (a value an item groups once is a quantity, not a year)`);
+      }
+    }
+  }
+  // The same reading over body prose, by paragraph: "\$1{,}000, so $P=1000$"
+  // (Precalculus 4.1's continuous-compounding example). Exercises are the
+  // rule above's and figure specs are not prose, so neither is read here.
+  {
+    const body = withoutFigureSpecs(mediaSrc, blank);
+    const itemSpans = EXERCISE_KIND_NAMES.flatMap((kind) => [...shortcodes(mediaSrc, kind)].map((sc) => [sc.index, sc.end]));
+    for (const para of body.matchAll(/(?:[^\n]+\n?)+/g)) {
+      if (!para[0].includes('{,}')) continue;
+      for (const { index, value, grouped } of ungroupedDigitRuns(para[0], blank, { decimalBand: false, yearBand: false })) {
+        if (value.length !== 4 || +value < 1000 || +value > 2099) continue;
+        const at = para.index + index;
+        if (itemSpans.some(([from, to]) => at >= from && at < to)) continue;
+        if (!printsGrouped(para[0], grouped) || stemPrintsYear(para[0], value)) continue;
+        err(at, `ungrouped 4-digit number ${value} in math — write it as ${grouped}, as the same paragraph prints it elsewhere (a value a paragraph groups once is a quantity, not a year)`);
       }
     }
   }

@@ -141,7 +141,7 @@ The concentration of free silver ion in the solution is 0.0011 *M*.
 
 ## Practice
 
-*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table. The answers here are worked from this book’s table (Appendix A), so some differ from the source’s in their last digits.
+*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.
 
 ### Explain the Lewis model of acid-base chemistry
 

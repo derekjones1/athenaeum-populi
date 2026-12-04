@@ -588,6 +588,23 @@ test('in the Chemistry book the footer never prints a blank\'s key and every Key
   assert.deepEqual(period(page(open, 'Footer.'), BIO), []);
 });
 
+test('in the Chemistry book a Key term\'s alias is roman and outside the bold', () => {
+  const page = (keyTerms) => `Body text.\n\n## Summary\n\n- Text.\n\n## Key terms\n\n${keyTerms}\n\n## Practice\n\n### Explain the thing\n\n${textin('The force that ________ exerts on an object is its weight.', 'gravity')}\n\n---\n\n<small>Footer.</small>\n`;
+  const alias = (src, file = CHEM) => errorsOf(src, file).filter((e) => /Key terms: the alias/.test(e));
+  assert.deepEqual(alias(page('- **solution** — (also, homogeneous mixture) combination of substances.')), []);
+  // A symbol or an abbreviation in the bold is the term's own print, not an alias.
+  assert.deepEqual(alias(page('- **cubic centimeter (cm³ or cc)** — volume of a cube with an edge length of exactly 1 cm.')), []);
+  // An "(also, …)" later in the definition is the definition's own.
+  assert.deepEqual(alias(page('- **liter (L)** — unit of volume (also, cubic decimeter.)')), []);
+  const inBold = '- **solution (also, homogeneous mixture)** — combination of substances.';
+  assert.equal(alias(page(inBold)).length, 1);
+  assert.match(alias(page(inBold))[0], /is inside the bold/);
+  assert.equal(alias(page('- **solution** — *(also, homogeneous mixture)* combination of substances.')).length, 1);
+  assert.equal(alias(page('- **solution** — (also, *homogeneous mixture*) combination\n  of substances.')).length, 1);
+  assert.equal(alias(page('- **solution** — (also, **homogeneous mixture**) combination of substances.')).length, 1);
+  assert.deepEqual(alias(page(inBold), BIO), []);
+});
+
 // ---- Chemistry chapter 4: what its readers found ----------------------------
 
 test('in the Chemistry book the footer never prints a graded item\'s key', () => {

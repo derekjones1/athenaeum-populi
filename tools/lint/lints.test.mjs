@@ -2167,6 +2167,44 @@ test('an answerDisplay groups a four-digit number unless the item reads it as a 
   assert.equal(ungrouped(yearGraph(1960, 1990) + domain, MATH).length, 2, 'a value off the year axis is no year');
 });
 
+// A stem (or hint, or option) that prints a year-band number bare in math while
+// the same item prints that value grouped reads it as a quantity twice over:
+// Precalculus 4.1's "$(0,2000)$" above a display "$f(x)=2{,}000(0.1)^x$"
+// (December 4, 2026). The general lint skips the band (it cannot tell a year
+// from a quantity); the item's own grouped copy is what tells it here.
+test('an item that groups a four-digit value groups it everywhere it prints it', () => {
+  const MATH = 'content/math/precalculus/04-exponential-and-logarithmic-functions/01-exponential-functions.md';
+  const item = (question, display, hint = 'The $y$-intercept gives $a$.') => `{{< fillin question="${question}" answer="1" answerForm="decimal" answerDisplay="${display}" hint="${hint}" >}}\n`;
+  const ungrouped = (src) => lintHugo(src, MATH).errors.filter((e) => e.includes('ungrouped'));
+  const stem = 'Find the formula for an exponential function that passes through the two points $(0,2000)$ and $(2,20)$.';
+  const hits = ungrouped(item(stem, '$f(x)=2{,}000(0.1)^x$'));
+  assert.equal(hits.length, 1, 'Precalculus 4.1: the stem coordinate its display groups');
+  assert(hits[0].includes('2{,}000') && hits[0].includes('the same item'), 'and the message names the grouped form');
+  assert.equal(ungrouped(item(stem.replace('2000', '2{,}000'), '$f(x)=2{,}000(0.1)^x$')).length, 0, 'grouped as written');
+  assert.equal(ungrouped(item(stem, '$f(x)=12{,}000(0.1)^x$')).length, 0, 'a longer grouped number that ends in the value is another number');
+  assert.equal(ungrouped(item(stem, '$b=0.1$')).length, 0, 'an item that groups it nowhere keeps the band exemption');
+  assert.equal(ungrouped(item('Find $a$ for the points $(0,2{,}000)$ and $(2,20)$.', '$a=2{,}000$', 'Substitute $x=0$ to get $a=2000$.')).length, 1, 'a hint is read too');
+  assert.equal(ungrouped(item('A town had 2{,}000 people in 2000. Find $P(t)$ with $t$ in years since $2000$.', '$P(t)=2{,}000(1.1)^t$')).length, 0, 'a value the stem prints in prose as a year stays bare');
+  assert.equal(ungrouped(item('The model is $y=2{,}000+3(x-2000)$. In what year does $y$ reach 2{,}030?', '$2010$')).length, 0, 'a closing that asks a year keeps the year bare');
+  const choice = `{{< multiplechoice question="Which point is the $y$-intercept?" answer="$(0,1{,}500)$" hint="Set $x=0$." >}}\n$(0,1{,}500)$\n$(1500,0)$\n{{< /multiplechoice >}}\n`;
+  assert.equal(ungrouped(choice).length, 1, 'a multiple-choice option against its siblings');
+});
+
+// The same reading over body prose, by paragraph: Precalculus 4.1's
+// continuous-compounding example wrote "\$1{,}000, so $P=1000$".
+test('a paragraph that groups a four-digit value groups it everywhere it prints it', () => {
+  const MATH = 'content/math/precalculus/04-exponential-and-logarithmic-functions/01-exponential-functions.md';
+  const ungrouped = (src) => lintHugo(src, MATH).errors.filter((e) => e.includes('ungrouped'));
+  const solution = (p) => '**Solution.** Since the account is growing in value, this is a continuous\ncompounding problem with growth rate $r=0.10$. The initial investment was\n\\$1{,}000, so ' + p + '. We use the continuous compounding formula to find the\nvalue after $t=1$ year:\n';
+  const hits = ungrouped(solution('$P=1000$'));
+  assert.equal(hits.length, 1, 'Precalculus 4.1: $P=1000$ beside \\$1{,}000');
+  assert(hits[0].includes('1{,}000') && hits[0].includes('the same paragraph'), 'and the message names the grouped form');
+  assert.equal(ungrouped(solution('$P=1{,}000$')).length, 0, 'grouped as written');
+  assert.equal(ungrouped('The year is $1000$.\n\n' + solution('$P=1{,}000$')).length, 0, 'another paragraph keeps the band exemption');
+  assert.equal(ungrouped('A town of $2{,}000$ people in 2000 grows by $3\\%$ a year, so $t$ counts years after $2000$.\n').length, 0, 'a value the paragraph prints in prose as a year stays bare');
+  assert.equal(ungrouped('The account holds $11{,}000$ dollars, so $P=1000$ is too small.\n').length, 0, 'a longer grouped number that ends in the value is another number');
+});
+
 // ---- math span cut by a table cell boundary --------------------------------
 // Goldmark splits table rows on `|` before inline math is parsed, so a pipe
 // used as an absolute-value bar silently reshapes the table.

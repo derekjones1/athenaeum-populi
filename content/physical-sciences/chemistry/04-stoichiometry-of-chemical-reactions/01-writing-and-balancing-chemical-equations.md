@@ -278,7 +278,7 @@ $$\begin{aligned} &\ce{CO2(aq)} + \cancel{\ce{2Na+(aq)}} + \ce{2OH-(aq)} \\ &\qu
   hint="Write the formula and state symbol of each substance the description names, then balance by inspection."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this reaction; the source’s equation misprints one character of a formula.
+*Source note:* the answer graded here is not the one the source prints for this reaction; the source’s answer misprints one letter of an element symbol.
 
 {{< textin
   question="Write a balanced molecular equation describing the following chemical reaction. Water vapor reacts with sodium metal to produce solid sodium hydroxide and hydrogen gas."

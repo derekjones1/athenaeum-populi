@@ -16,7 +16,7 @@ for (const name of CH17B_LINTS_ON) test(`${name} is a lint`, () => assert.ok(CH1
 // the body (4.5)."
 test('the atomic-mass Source note sits directly under ## Practice (17.7)', () => {
   const run = CH17B_LINTS['atomic-mass-note-placement'];
-  const note = '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table. The answers here are worked from this book’s table (Appendix A), so some differ from the source’s in their last digits.\n';
+  const note = '*Source note:* the source’s answer key for some exercises of this section was worked from atomic masses other than the ones in this book’s periodic table, or from a value rounded partway through. The answers here are worked from this book’s table (Appendix A), and only the final result is rounded, so some differ from the source’s in their last digits.\n';
   const fillin = '{{< fillin\n  question="Enter the mass in grams."\n  answer="2.0"\n  answerForm="sig-figs:2 last-digit:1"\n>}}\n';
   const page = (practice) => `Body.\n\n## Practice\n\n${practice}`;
   assert.deepEqual(run(page(`${note}\n### Objective\n\n${fillin}`), []), [], 'directly under the heading');

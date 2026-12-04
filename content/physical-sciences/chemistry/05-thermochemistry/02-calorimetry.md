@@ -81,7 +81,7 @@ Solving this gives $T_\text{i,rebar}$ = 248 °C, so the initial temperature of t
   hint="Write $q = c \times m \times \Delta T$ for the copper and for the water, and use $q_\text{copper} = -q_\text{water}$."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
   question="A 248-g piece of copper initially at 314 °C is dropped into 390 mL of water initially at 22.6 °C. Assuming that all heat transfer occurs between the copper and the water, calculate the final temperature. (Specific heats are in the table of specific heats of common substances in [Section 5.1 Energy Basics](/physical-sciences/chemistry/05-thermochemistry/01-energy-basics/).) Enter the temperature in degrees Celsius."
@@ -186,7 +186,7 @@ no heat is exchanged between the calorimeter and its surroundings
 the specific heat and density of the solution are the same as those for water
 {{< /selfcheck >}}
 
-*Source note:* the answer graded above is not the one the source prints; the graded answer and the model answer are written to the figures their data give, and the source’s answer prints kilojoules as the unit of the first of its two values, where the model answer prints joules.
+*Source note:* the answer graded above is not the one the source prints. The graded answer and the model answer are written to the figures their data give, and the source’s answer prints kilojoules as the unit of the first of its two values, where the model answer prints joules.
 
 {{< callout type="info" >}}
 **Chemistry in Everyday Life.** *Thermochemistry of Hand Warmers.*
@@ -379,7 +379,7 @@ will yield a greater value for the heat of the dissolution
   hint="Use $q_\text{coffee} = -q_\text{spoon}$, with $q = c \times m \times \Delta T$ for each."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 {{< fillin
   question="The temperature of the cooling water as it leaves the hot engine of an automobile is 240 °F. After it passes through the radiator it has a temperature of 175 °F. Calculate the amount of heat transferred from the engine to the surroundings by [one gallon](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/) of water with a specific heat of 4.184 J/g °C. Enter the heat in kilojoules."
@@ -438,7 +438,7 @@ the mass and the heat capacity of the solution is approximately equal to that of
 the two-fold increase in the amount of water leads to a two-fold decrease of the temperature change
 {{< /selfcheck >}}
 
-*Source note:* the answer graded above is not the one the source prints for this exercise; the source answers with a temperature the solution reaches, not the change the question asks for.
+*Source note:* the answer graded above is not the one the source prints for this exercise; the source’s value answers a different quantity than the question’s words ask for.
 
 {{< fillin
   question="When a 0.740-g sample of trinitrotoluene (TNT), C₇H₅N₃O₆, is burned in a bomb calorimeter, the temperature increases from 23.4 °C to 26.9 °C. The heat capacity of the calorimeter is 534 J/°C, and it contains 675 mL of water. How much heat was produced by the combustion of the TNT sample? Enter the heat in kilojoules."
@@ -448,7 +448,7 @@ the two-fold increase in the amount of water leads to a two-fold decrease of the
   hint="Use $q_\text{rxn} = -(q_\text{water} + q_\text{bomb})$, with the calorimeter’s heat capacity for the bomb’s share; the heat produced is the size of $q_\text{rxn}$."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this exercise; the graded answer is written to the figures its data give.
+*Source note:* the answer graded for this exercise is written to the number of significant figures its data give, which is not the number the source prints.
 
 *Source note:* the source prints the formula of trinitrotoluene as C₇H₅N₂O₆.
 

@@ -454,7 +454,7 @@ For example, consider H₂CO₃ (which you might be tempted to call “hydrogen 
   hint="For a molecular compound, read the Greek prefixes with the table of nomenclature prefixes as numbers of atoms. For an ionic compound, combine the ions in the smallest ratio that makes the total charge zero, and write a hydrate’s water molecules after a centered dot."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for this compound; the source’s formula misprints one letter of an element symbol.
+*Source note:* the answer graded here is not the one the source prints for this compound; the source’s answer misprints one letter of an element symbol.
 
 {{< textin
   question="Write the formula of the following compound: silicon dioxide."

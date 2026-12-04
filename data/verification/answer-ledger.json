@@ -38158,6 +38158,14 @@
    "verdict": "ok",
    "note": "Practice #21 (CNXML fs-id1165133001904, x/(x-2)^2, source solution 1/(x-2)+2/(x-2)^2). Independently solved: x=A(x-2)+B; x=2 gives B=2, coefficient of x gives A=1; matches source. Cross-checked as exact-rational identity via node. Grader: self=correct, retype-of-printed=form. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "44d1a4afd4374a46": {
+   "verdict": "ok",
+   "note": "a=2000 from (0,2000); b^2=20/2000=0.01 so b=0.1 exactly; matches CNXML solution f(x)=2000(0.1)^x. | derivation note carried by hand from a89e8f47950fd7f5: the stem coordinate was grouped, $(0,2000)$ → $(0,2{,}000)$, key unchanged (re-review row, December 4, 2026); solved blind again on the masked page, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "44d2fd674cc00771": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -91660,10 +91668,6 @@
   "a89e5724b53dcdb6": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "a89e8f47950fd7f5": {
-   "verdict": "ok",
-   "note": "a=2000 from (0,2000); b^2=20/2000=0.01 so b=0.1 exactly; matches CNXML solution f(x)=2000(0.1)^x. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | answerDisplay digit grouping only (math sweep, December 4, 2026)"
   },
   "a89ecbff3f906d29": {
    "verdict": "ok",

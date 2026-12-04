@@ -1620,3 +1620,13 @@ members it made duplicates were removed from six items: `beta-oxidation`
 and on 18.2 `β 2 microglobulin` was removed and `beta-2 microglobulin`
 replaced by `beta 2 microglobulin`, the one spelling the key `β₂
 microglobulin` and the hyphen fold do not reach. All records carried.
+
+## 11.4's sort item reads the picture of its table (December 4, 2026)
+
+`exercise-context.mjs` now reads "using the <name> table above" where the
+name picks out one block (`docs/history/chemistry.md`, Sections
+17.5–17.7), so two 11.4 items are bound to the block their stems name;
+for the sort item that is the picture of the table, not the Markdown copy
+directly above it, which holds the same rows. Derek accepted the binding
+on December 4. The records were carried by `ledger:carry rebind`; no key
+changed.

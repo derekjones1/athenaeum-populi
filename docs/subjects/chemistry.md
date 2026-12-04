@@ -90,7 +90,7 @@ differences:
    table footnote is a sentence directly below it, marked `*`, `†`, `‡`,
    `§` in the order the notes first appear (written `\*` for the first).
    The source's numbered markers are not kept. A cell the source sets on
-   two lines keeps them with `<br>` (9.1, 17.4).
+   two lines keeps them with `<br>` (9.1).
 5. **`## Summary`** is the module's "Key Concepts and Summary" section, one
    bullet per source paragraph.
 6. **`## Key equations`** — the module's `key-equations` section, one
@@ -105,7 +105,10 @@ differences:
    source's punctuation.
 7. **`## Key terms`** is the module's glossary in its CNXML order, every
    definition ending with a period (lint; the footer does not disclose the
-   added periods), an alias roman and outside the bold:
+   added periods), an alias roman and outside the bold (lint: an
+   "(also, …)" inside the bold, or set in `*`/`_` emphasis where it
+   directly follows the dash; a starred headword's entry, an alias after
+   another parenthesis, and an alias in other words are read):
    `- **solution** — (also, homogeneous mixture) combination of …`.
 8. **The pooled end matter of the PDF** (Key Terms, Key Equations, Summary,
    and Exercises printed once at the chapter's end) is each module's own in
@@ -628,9 +631,10 @@ finished page; an author still lists only the first two kinds.
     with at least one row carries ONE paragraph, and a page with none
     carries none (gate): "*Source note:* the source’s answer key for some
     exercises of this section was worked from atomic masses other than the
-    ones in this book’s periodic table. The answers here are worked from
-    this book’s table (Appendix A), so some differ from the source’s in
-    their last digits." It sits directly under `## Practice`, before the
+    ones in this book’s periodic table, or from a value rounded partway
+    through. The answers here are worked from this book’s table (Appendix
+    A), and only the final result is rounded, so some differ from the
+    source’s in their last digits." It sits directly under `## Practice`, before the
     first objective heading — or directly after the item, when the page's
     only such key is a Check Your Learning in the body (4.5). This is not a
     correction of the source: no `DISCLOSED_DEVIATIONS` line, and one
@@ -1165,10 +1169,25 @@ digits, never states the shape of the result. The line is drawn by pairs:
   out**: no source value, no arithmetic, no direction of the error ("the
   product truncated rather than rounded" told the learner to round up).
   Form: "*Source note:* the answer graded here is not the one the source
-  prints for the smallest circumference; the source's value does not follow
-  from the stem's data." The erratum holds the numbers. This is the ONE
+  prints for the smallest circumference; the source’s value does not follow
+  from the stem’s data." The erratum holds the numbers. This is the ONE
   opening for a corrected key ("the answer graded here is not the one the
-  source prints"); "for this exercise" opens only the fixed sentences this
+  source prints"). **After it the note closes with a period, or names one
+  cause after a semicolon in one of six sentences** (lint
+  `corrected-key-note-template`): the form's own, where "the stem" is the
+  data's home — the stem, the table, the figure, the example, or an
+  appendix by its link, two joined "the stem’s and [Appendix K](…)’s data"
+  — and "value" is "order" or "unit" where the item asks one; "the
+  source’s value is worked from a rounded intermediate result, not from
+  the stem’s data carried unrounded."; where Section 1.5's rules round
+  another way (a tie rounded half up), "the source’s printed answer is not
+  rounded by the significant-figure rules of [Section 1.5 Measurement
+  Uncertainty, Accuracy, and Precision](…)."; "the source’s value answers
+  a different quantity than the question’s words ask for."; "the source’s
+  equation does not balance."; and "the source’s answer misprints one
+  letter of an element symbol." ("of the name", for a name). A cause none
+  of them names is a sentence of its own after the cause-free one.
+  "For this exercise" opens only the fixed sentences this
   section gives word for word — a key worked with this book's constant, a
   key widened, and a key written to its data's figures, which is always
   "*Source note:* the answer graded for this exercise is written to the
@@ -1192,7 +1211,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   value, an erratum, and the "figures its data give" Source note above.
 - **Every disclosed key deviation of this book carries a "the answer
   graded …" Source note** — a misprinted letter in a formula included
-  (2.7's "AIF₃", 4.1's "MgC1₂") (test: `verify-source-keys.test.mjs`
+  (2.7's "AIF₃") (test: `verify-source-keys.test.mjs`
   counts them). **Corrected parts of one exercise that share a reason and
   stand together take ONE note, plural, after the last of them**
   ("*Source note:* the answers graded for the two items above are written
@@ -1206,13 +1225,12 @@ digits, never states the shape of the result. The line is drawn by pairs:
   exact factor's product, on the rounding edge, can give), the key is still
   the book's table's, with the deviation, the note, and `last-digit:1` —
   but the erratum says "the book's table against the source's factor",
-  not a slip, and the note says "does not follow from the stem's pressure
-  and the table's factor".
+  not a slip, and the note names both homes ("the stem’s and the table’s
+  data").
 - **A source answer that gives another quantity than the question's words
   ask** (the solid left, for "the amount that dissolves") is not the key:
-  the item asks the stem's quantity and is keyed for it, a correction whose
-  note closes "the source’s value answers a different quantity than the
-  question’s words ask for."
+  the item asks the stem's quantity and is keyed for it, a correction with
+  the different-quantity sentence above.
 - **A key widened to accept a second answer the page's own data or a
   measurement supports** (6.5: hydrogen; barium) carries the note
   "*Source note:* the answer graded for this exercise is not only the one
@@ -1282,8 +1300,11 @@ digits, never states the shape of the result. The line is drawn by pairs:
   directly after the figure or table, when the paragraph introduces one
   (lint). A corrected Key-terms definition takes its note directly after
   the list. A note never stands between a sentence that runs into a
-  display and that display: it follows the display (17.5's fuel cell
-  reactions, 17.7's $Q = It$). **A reaction a drawing prints unbalanced**
+  display and that display: it follows the display (lint
+  `source-note-before-display`: a paragraph that does not close its
+  sentence, the note, then display math; a display that a closed sentence
+  introduces, a lead that is a list item, and two notes in a row are
+  read). **A reaction a drawing prints unbalanced**
   (17.6's cathodic-protection figure: "2H⁺ + O₂ → 2H₂O") stays in the alt
   as the drawing prints it, with a Source note directly after the figure
   that says the label is not balanced as printed and points to where the
@@ -1789,8 +1810,7 @@ the page's print, `4 0 0 +1/2` ("Sets of quantum numbers"), the stem closing
 
 - One item per label, each closing first with the label it asks — "Enter the
   set for the orbital of type (x) shown in the figure above." — which the
-  gate holds to that label's set. Any mₗ and either spin of the key's n and
-  l is graded right. The sets of SEVERAL electrons at once (6.3's selenium)
+  gate holds to that label's set. The sets of SEVERAL electrons at once (6.3's selenium)
   stay a `selfcheck` ("Selfchecks").
 
 ### `subshell`
@@ -1809,8 +1829,7 @@ A plain `textin` keyed with the label in print, Unicode superscripts — `sp`,
 closing LAST, word for word, "Type any superscript as an ordinary number."
 (lint; "Graded items", "Hybridization labels")
 
-- Where the part must say whose, that sentence comes before the closing:
-  "Enter the hybridization of sulfur." The key is one WHOLE label the answer
+- The key is one WHOLE label the answer
   prints (`sp³` is no reading of "sp³d hybridized"); where the answer prints
   two labels, the one in the clause whose own words the closing names
   ("Enter the hybrid orbitals used by the terminal carbon atom." → "The
@@ -1862,9 +1881,6 @@ One `multiplechoice` per part, as the `closed-set` row: a part whose own
 segment is only a joining word ("and") is read with the next part's ("are σ
 bonds"), and an option printed in the plural ("σ bonds" for `$\sigma$ bond`)
 names it.
-
-- A bare σ or π in a `multiplechoice` or `fillin` question, option, or hint
-  is `$\sigma$`, `$\pi$` (lint; "Notation", "σ and π").
 
 ### `values-by-atom`
 
@@ -1973,7 +1989,7 @@ ONE formula `textin`, keyed in print with every number the source prints
 - The stem ends "Type the mass number, then the atomic number after an
   underscore, before the symbol: ^14_6C." (or, for a mass number alone,
   "Type the mass number before the symbol, as in 14C.") — with another
-  nuclide where carbon-14 is the answer. Never a fill-in for a number the
+  nuclide where carbon-14 is the answer (lint). Never a fill-in for a number the
   stem itself gives.
 
 ### `sorted-list`
@@ -2109,8 +2125,7 @@ is a symbol its list gives no whole number for (S −1⅓)
   positive number and one negative, "as +3 or −3." — **and neither is a key
   of a whole-number fill-in on the page** (lint, every signed closing: the
   formal-charge default "+2 or −2" beside an oxidation state keyed −2 prints
-  that key). On 8.2's matches exercise both closings take "+3 or −3": no
-  number its answer prints.
+  that key).
 
 ### `several-equations`
 
@@ -2135,7 +2150,7 @@ footer says where the options come from.
 
 One `multiplechoice` per part, the SAME options on every part: the
 exercise's OWN answer set, written as that exercise's key writes it — so two
-exercises may spell one force two ways (10.1, 11.1, 11.2) — the forces in
+exercises may spell one force two ways — the forces in
 the order the book introduces them (dispersion, dipole-dipole, hydrogen
 bonding, ion-dipole); the footer says where the options come from.
 
@@ -2685,8 +2700,7 @@ Rules for the key and the stem:
   needed"; lint, any element of the key absent from the stem), and, where
   the reaction is written with whole salts and the key shows only the ions,
   "Omitting spectator ion identities," — the page's own schematics write
-  whole salts, so without it the salt form is a second right answer (the
-  blind solve of 17.2 printed 11 (c) and (d)).
+  whole salts, so without it the salt form is a second right answer.
 - **The closing sentence** (lint): "Type | for a single line and || for
   the double line, and leave out concentrations." — "Type | for a single
   line and || for the double line." where the stem already says to omit
@@ -3092,7 +3106,7 @@ A value the question asks the learner to read off a graph is graded in a
   defective and the key is the measured reading, with an erratum, a Source
   note after the item that prints no value, and a disclosed deviation
   (9.2's upper graph draws (15.0, 13.0) at 15.8 mL, so its curve reads
-  18.4 mL at 11.0 psi where the labels give 17.7; erratum 3234). Never the
+  18.4 mL at 11.0 psi where the labels give 17.7). Never the
   source's printed estimate, and never a calculation alone.
 - **`reading:<division>` is a fact about the figure**: the smallest MARKED
   division — a gridline or a tick, labeled or not — of the axis the answer

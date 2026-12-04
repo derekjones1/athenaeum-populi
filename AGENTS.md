@@ -293,8 +293,7 @@ adjudicated against the CNXML, and recorded as `solved`;
 three. `data/verification/answer-ledger.json` makes the result durable.
 
 The three readings prove keys; nothing mechanical reads what surrounds
-them. So a life-sciences per-section checker runs on Opus *(September 22,
-2026)*, and the hint, leak, footer, and figure-inventory rules live in
+them. So a life-sciences per-section checker runs on Opus, and the hint, leak, footer, and figure-inventory rules live in
 `docs/subjects/life-sciences.md` ("Text recall", "Each thing once",
 "Independent checker", "Completion audit") and in each book's
 `docs/briefs/<book>/` kit.
@@ -320,19 +319,19 @@ that resolves to no block on the page is a lint error. The key is the hash
 alone, so an exercise duplicated across books is verified once and moving
 one between files costs nothing.
 
-**Re-solving after a sweep** *(September 23, 2026)*: an edit re-hashes the
+**Re-solving after a sweep**: an edit re-hashes the
 item, but not every re-hash needs a new solve. A record carries to the new
 hash when the stem, options, and key are unchanged and every previously
 graded form still grades correct (so `accept` ADDITIONS carry, and a
 removal carries only when the grader still reads the removed spelling —
-a regular plural, or since October 27, 2026 a hyphenated or closed
+a regular plural, or a hyphenated or closed
 respelling — while a new key does not); a link to a page of this site put
 around a stem's unchanged words, or taken off them, is not a change to the
-stem (November 14, 2026); a fill-in's `answerForm` change carries
+stem; a fill-in's `answerForm` change carries
 while the key still grades correct under the new form, since `solve:compare`
-judges a solver on value, not form (October 4, 2026); an `answerDisplay`
+judges a solver on value, not form; an `answerDisplay`
 edit alone carries, since a solve packet masks the display with the key and
-no grader reads it (December 3, 2026); an item whose `dependency` block — the
+no grader reads it; an item whose `dependency` block — the
 figure or table it names — changed is re-solved, since the solver read
 that block. The rule is `tools/verify/ledger-carry.mjs`: take
 `npm run ledger:carry --silent -- snapshot content > $SP/ledger-before.json` BEFORE
@@ -343,7 +342,7 @@ re-read. (Its snapshot holds each dependency block's hash; `ledger:list`
 output does not, so it cannot stand in for one.)
 
 A hint that points by position is not in its item's hash; hashing the page
-body around an item was considered and deferred (October 2026) until pages
+body around an item was considered and deferred until pages
 are revised routinely — re-read positional hints by hand after a reorder.
 
 Three verdicts: `ok`, `defect` (fails the gate — a known-wrong answer must not
@@ -419,8 +418,8 @@ method changes.
 
 The parent (orchestrator) session runs on Fable. Every subagent it launches
 is one of three kinds, and the kind fixes the model — the `model` argument
-of the Agent tool, never left to default. Set October 15, 2026 (Derek);
-every run recipe and brief names the kind, not a model, so a change is made
+of the Agent tool, never left to default.
+Every run recipe and brief names the kind, not a model, so a change is made
 here once.
 
 | Kind | Model | `model:` | What it covers |
@@ -535,8 +534,7 @@ the shim's candidate list or an executable path — never an install.
 
 ## Commits
 
-**A run commits its own files at a green close-out, without asking**
-*(Derek, October 24, 2026)*. A run is anything a recipe here closes out — a chapter, a
+**A run commits its own files at a green close-out, without asking**. A run is anything a recipe here closes out — a chapter, a
 Knowledge Check, a re-review row, a fix pass over finished pages — and green
 means that recipe's own gates (`npm test` at least; `npm run ci` where the
 change reaches the build or the browser). Stage the files the run changed

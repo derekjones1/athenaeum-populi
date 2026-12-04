@@ -478,7 +478,7 @@ no effect
   hint="Write the formation constant expression of the complex, and solve it for the metal ion concentration with the complex and the free ligand at the concentrations the solution holds."
 >}}
 
-*Source note:* the answer graded here is not the one the source prints for the iron(III) ion concentration; the source’s value does not follow from the stem’s data and the formation constant [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/) lists.
+*Source note:* the answer graded here is not the one the source prints for the iron(III) ion concentration; the source’s value does not follow from the stem’s and [Appendix K](/physical-sciences/chemistry/appendices/k-formation-constants-for-complex-ions/)’s data.
 
 {{< fillin
   question="Calculate the molar solubility of Al(OH)₃ in a buffer solution with 0.100 *M* NH₃ and 0.400 *M* NH₄⁺. (Solubility products are in [Appendix J](/physical-sciences/chemistry/appendices/j-solubility-products/), and ionization constants of weak bases in [Appendix I](/physical-sciences/chemistry/appendices/i-ionization-constants-of-weak-bases/).) Enter the hydroxide ion concentration in mol/L."
