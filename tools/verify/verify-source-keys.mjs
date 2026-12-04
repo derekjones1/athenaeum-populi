@@ -2591,6 +2591,21 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3845,
     reason: 'printed 35(b): the source\'s model answer says the calculation agrees with the value in Appendix G, and this book\'s Appendix G prints no standard free energy of formation for liquid phosphoric acid; the model answer\'s first sentence is replaced by one saying so, the state-function sentence stays the source\'s, and the Source note after the block says which sentence is not the source\'s',
   },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md',
+    exercise: 'fs-idm2030592(b)',
+    kind: 'key',
+    key: '0.46',
+    erratum: 3887,
+    reason: 'printed 21(b): the source prints +0.4626 V, worked with copper\'s +0.337 V (the module\'s body text, its figure, Appendix L); the page\'s table prints +0.34 V, from which Example 1 works this same reaction to +0.46 V, which the fill-in keys',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md',
+    exercise: 'fs-idm226975904#check',
+    kind: 'solution',
+    erratum: 3888,
+    reason: 'Example 2\'s Check Your Learning: the source\'s model answer prints Br₂(l) in the first equation and Br₂(s) in the second; the table\'s half-reaction, whose +1.0873 V the answer uses, is Br₂(aq), which the model answer writes in both (an item Source note)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -5515,6 +5530,37 @@ export function temperatureClause(answer, closing) {
   return text.slice(marks[at].index + marks[at][0].length, marks[at + 1]?.index ?? text.length).replace(/^[\s,]+|[\s;,.]+$/g, '');
 }
 
+/**
+ * The segment of an answer said of the one reaction a closing names — 17.3's
+ * Example 2 Check Your Learning asks of "the oxidation of bromide ion by
+ * molecular iodine" and then "Repeat for the oxidation of iodide ion by
+ * molecular bromine", and answers "I₂ + 2Br⁻ ⟶ … E° = –0.5518 V
+ * (nonspontaneous) Br₂ + 2I⁻ ⟶ … E° = +0.5518 V (spontaneous)": one
+ * potential fill-in and one verdict choice per reaction, each closing naming
+ * its reaction ("Enter the standard cell potential of the oxidation of
+ * bromide ion by molecular iodine in volts."). Each segment runs to its
+ * verdict word; the stem's reactions are matched to them in order, and the
+ * segment must hold the oxidant the phrase names on its left side. Null
+ * unless the stem names two or more reactions so, the answer has as many
+ * segments, and the closing names exactly one of them.
+ */
+const REACTION_NAMED = /\bthe (oxidation|reduction) of ((?:[a-z]+ )?[a-z]+(?: ions?)?) by ((?:molecular |aqueous )?[a-z]+)\b/gi;
+const reactionsNamed = (text) => [...String(text ?? '').matchAll(REACTION_NAMED)]
+  .map((match) => ({ key: `${match[1]}|${match[2]}|${match[3]}`.toLowerCase().replace(/\s+/g, ' '), by: match[3].toLowerCase().split(' ').pop() }));
+export function reactionClause(answer, stem, closing) {
+  const named = [...new Map(reactionsNamed(stem).map((entry) => [entry.key, entry])).values()];
+  if (named.length < 2) return null;
+  const segments = String(answer ?? '').split(/(?<=\((?:non-?)?spontaneous\))\s*;?\s*/).map((segment) => segment.trim()).filter(Boolean);
+  if (segments.length !== named.length) return null;
+  const asked = [...new Set(reactionsNamed(closing).map((entry) => entry.key))].filter((key) => named.some((entry) => entry.key === key));
+  if (asked.length !== 1) return null;
+  const at = named.findIndex((entry) => entry.key === asked[0]);
+  const symbol = ELEMENT_BY_NAME.get(named[at].by);
+  const left = segments[at].split('⟶')[0];
+  if (symbol && !new RegExp(`(?<![A-Za-z])${symbol}(?![a-z])`).test(left)) return null;
+  return segments[at];
+}
+
 /** A mass a data-difference reading needs to enter the item (`judgeKeyedUnit`'s `massEnters`). */
 const MASS_ENTERS = /\d\s*(?:mg|kg|g)\b(?!\s*\/\s*(?:L|mL)\b)|\d\s*g\s*\/\s*100\s*mL|\bgrams?\b|\bmilligrams?\b|\bkilograms?\b|\bmolar mass\b|\bg\/mol\b|\bmass(?:es)?\b|\bppm\b|\bparts per million\b|\bpercent by mass\b|\bamu\b|\bdensity\b|\bg\/(?:cm|mL|L)\b/i;
 
@@ -6032,6 +6078,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // 64): the sentence of the one the closing names (`quantityClause`).
     const ofQuantity = quantityClause(unit.answer, askedClosing(item.question));
     if (ofQuantity) said = ofQuantity;
+    // One reaction of several, each segment closed by its verdict (17.3's
+    // Example 2 Check Your Learning): the segment of the reaction the
+    // closing names (`reactionClause`).
+    const ofReaction = reactionClause(unit.answer, unit.stem, askedClosing(item.question));
+    if (ofReaction) said = ofReaction;
     // One word per column of the answer's lead — "Effect on amount of solid
     // CaHPO _4 , [Ca^{2+} ], …: (e) increase, no effect, no effect" (15.3's
     // printed 105, keyed-units `effectColumns`): the word under the column the
@@ -6546,7 +6597,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // …and the clause of the one temperature it names, where the answer
     // speaks of several (`temperatureClause`, 16.3's Example 16.4 Check
     // Your Learning).
-    const said = numbersOnly(elementSegment(temperatureClause(unit.answer, askedClosing(item.question)) ?? unit.answer, askedClosing(item.question)));
+    // …or of the one reaction it names (`reactionClause`, 17.3's Example 2
+    // Check Your Learning).
+    const said = numbersOnly(elementSegment(temperatureClause(unit.answer, askedClosing(item.question))
+      ?? reactionClause(unit.answer, unit.stem, askedClosing(item.question)) ?? unit.answer, askedClosing(item.question)));
     // Several counts to one part, each after a letter label ("x. 2, y. 2,
     // z. 2", 6.3's three orbitals): the item whose closing sentence names
     // one label ("Enter the number for the orbital of type (x).") is held to
@@ -6813,8 +6867,15 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     });
     // A sample read so keeps what it changes in the source's words (14.1's
     // [11], H₂O(aq) printed H₂O(l)): `sampleChanges`, as above.
+    // A model read so that is not a sample keeps what it changes too: 17.3's
+    // Example 2 Check Your Learning, its equations in `\ce{…}` with Br₂(aq)
+    // for the source's Br₂(l) and Br₂(s) (a disclosed correction), read
+    // verbatim with no change before (December 3, 2026). Only where the
+    // source answers with a reaction (⟶): a derivation's number the page
+    // works from this book's atomic masses (11.4's HgCl₂, 271.49 for the
+    // source's 271.496, a page Source note) is no change of the source's words.
     if (folded.status === 'verbatim' || folded.status === 'reworded') {
-      judged = /\bSample answer:/.test(String(item.model ?? '')) ? { ...folded, ...sampleChanges(unit.answer, item.model) } : folded;
+      judged = /\bSample answer:/.test(String(item.model ?? '')) || /[⟶→⇌]/.test(unit.answer) ? { ...folded, ...sampleChanges(unit.answer, item.model) } : folded;
     }
   }
   // A cell schematic ("Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni ( s )",

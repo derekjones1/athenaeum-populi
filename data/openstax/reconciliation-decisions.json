@@ -12182,6 +12182,61 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3884,
       "rationale": "The cell-notation guideline says interfaces are “represented by vertical parallel lines” and never says what the single and the double line each mean, though every schematic of the module uses both. The page prints the guideline as the source has it and adds a Source note after the list (a single line marks a phase boundary, the double line the junction between the half-cells, here the salt bridge, citing IUPAC, Quantities, Units and Symbols in Physical Chemistry, 3rd ed., Section 2.13), with a footer clause. Found by the claim pass in the §17.2 run, December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm2030592"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3887,
+      "rationale": "The key to exercise 21 (b), +0.4626 V, is worked from +0.337 V for the copper half-reaction; the module's own table prints +0.34 V and its first example works the same reaction to +0.46 V. The page keys +0.46 V, the value its table gives, with an item Source note (Derek's decision: the section table is the datum where a stem names no other). Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm226975904"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3888,
+      "rationale": "The answer to the second example's Check Your Learning writes bromine as Br₂(l) in one equation and Br₂(s) in the other; the table's half-reaction, whose +1.0873 V the answer uses, is Br₂(aq). The page's model answer writes Br₂(aq) in both, with a Source note. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm42585168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3889,
+      "rationale": "The table prints the magnesium ion without the plus sign of its charge, and the Zn²⁺/Zn row (−0.7618) out of the numerical order the text says the table has and teaches prediction from. The page restores the plus sign and prints the row in its numerical place, between Cr³⁺/Cr and Mn²⁺/Mn, with a Source note under the table. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm42585168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3890,
+      "rationale": "The table prints +0.558 V for MnO₄⁻ + 2H₂O + 3e⁻ ⟶ MnO₂ + 4OH⁻, the value erratum 3496 corrected in Appendix L. The page prints +0.595 V, as this book's Appendix L does, with a Source note under the table that links the appendix. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm226975904"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3891,
+      "rationale": "The second example's equation, Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, is not balanced, and its lead-in says “the equations below” for one equation. The page prints 2Cr + 3Fe²⁺ ⟶ 2Cr³⁺ + 3Fe and “the equation below”, with a Source note after the Solution; the cell potential is unchanged. Decided December 3, 2026."
     }
   ]
 }

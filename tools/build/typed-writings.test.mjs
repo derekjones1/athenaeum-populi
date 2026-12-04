@@ -86,6 +86,12 @@ test('a cell schematic is typed as its stem asks, then bare, with the species of
     { typed: 'Pt|Cu2+,Cu+||Au3+|Au', kind: 'bare-reversed-in-phase' },
     { typed: 'Pt(s) | 1 M Cu^+(aq), Cu^2+(aq) || Au^3+(aq) | Au(s)', kind: 'wrong-concentration' },
   ]);
+  // A key that holds H⁺ is also typed with H₃O⁺ in its place, graded right
+  // (December 3, 2026); no key on disk holds H⁺ yet, so this is the only
+  // place the variant is exercised.
+  assert.deepEqual(cellWritings('Pt(s) | H₂(g) | H⁺(aq) ‖ Cu²⁺(aq) | Cu(s)', { variants: true }).find((w) => w.kind === 'hydronium-for-proton'),
+    { typed: 'Pt(s) | H2(g) | H3O^+(aq) || Cu^2+(aq) | Cu(s)', kind: 'hydronium-for-proton' });
+  assert.equal(cellWritings(AU, { variants: true }).some((w) => w.kind === 'hydronium-for-proton'), false, 'only a key that holds H⁺');
   for (const key of [AU, 'Mg(s) | Mg²⁺(aq) ‖ Ni²⁺(aq) | Ni(s)', 'Zn(s) | Zn²⁺(aq) ‖ Sn⁴⁺(aq), Sn²⁺(aq) | Pt(s)', 'Pt(s) | H₂(g) | H⁺(aq) ‖ Cu²⁺(aq) | Cu(s)']) {
     for (const { typed, kind } of [...cellWritings(key), ...cellWritings(key, { variants: true })]) {
       const verdict = checkChem(typed, key, { form: 'cell' });

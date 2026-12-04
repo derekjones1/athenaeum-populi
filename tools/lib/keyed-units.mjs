@@ -515,9 +515,15 @@ const UNIT_EXPONENT = /(?<!(?:^|[\s×x(])10\s*)\^\{[^}]*\}/g;
  * reads it (exact value, and the figures the writing shows): plain decimals,
  * thousands-grouped whole numbers, and `a × 10^{n}`.
  */
+/**
+ * A stray space after the decimal point of a leading zero — 17.3's "−0. 47
+ * V" — closed up: one numeral, since no sentence ends at "0." before a digit.
+ */
+export const strayPointSpace = (text) => String(text ?? '').replace(/(?<![\d.])([−–-]?0)\.\s+(?=\d)/g, '$1.');
+
 export function printedNumerals(text) {
   const numerals = [];
-  for (const match of String(text).replace(UNIT_EXPONENT, ' ').matchAll(NUMERAL_IN_TEXT)) {
+  for (const match of strayPointSpace(text).replace(UNIT_EXPONENT, ' ').matchAll(NUMERAL_IN_TEXT)) {
     const written = match[0]
       .replace(/[−–]/g, '-')
       .replace(/,(?=\d{3})/g, '')
@@ -1933,8 +1939,11 @@ export function memberAfterColon(unit, question) {
 // Fraction and Molality” above", whose given data the item restates in the
 // same "(In that example, …)" parenthesis (11.4's antifreeze Check Your
 // Learning, fs-idp5504000#check: a seventeen-word stem under a thirty-word
-// parenthesis).
-const CROSS_REFERENCE = /\bthe (?:example|exercise|figure|table) “[^”]*” in Section \d+\.\d+|\bthe [^,.;()“”]{1,60}? (?:example|exercise) in Section \d+\.\d+|\bthe (?:figure|photograph|photo|graph|table|diagram|drawing|image)\b[^,.;()“”]{0,80}? in Section \d+\.\d+|\bthe (?:example|exercise) “[^”]*” above\b/g;
+// parenthesis). A phrase may hold a short parenthesis of its own — "the
+// figure of the galvanic cell based on copper and silver(I) ions in [Section
+// 17.2 Galvanic Cells](…)" (17.3's Example 1 Check Your Learning) — and the
+// restating parenthesis may open "(That cell has …" as well as "(In that …".
+const CROSS_REFERENCE = /\bthe (?:example|exercise|figure|table) “[^”]*” in Section \d+\.\d+|\bthe [^,.;()“”]{1,60}? (?:example|exercise) in Section \d+\.\d+|\bthe (?:figure|photograph|photo|graph|table|diagram|drawing|image)\b(?:[^,.;()“”]|\([A-Za-z0-9]{1,4}\)){0,80}? in Section \d+\.\d+|\bthe (?:example|exercise) “[^”]*” above\b/g;
 /**
  * A question without what the page adds when it names another section's
  * example, exercise, figure, or table: the reference itself, the parenthesis that restates
@@ -1946,7 +1955,7 @@ export function withoutCrossReference(question) {
   const text = String(question ?? '');
   if (!text.match(CROSS_REFERENCE)) return null;
   return text.replace(CROSS_REFERENCE, ' ')
-    .replace(/\s*\(In th(?:at|is|ose) [^()]*(?:\([^()]*\)[^()]*)*\)/g, '')
+    .replace(/\s*\((?:In th(?:at|is|ose)|Th(?:at|is|ose) [a-z]+) [^()]*(?:\([^()]*\)[^()]*)*\)/g, '')
     .replace(/(?:^|\s)Enter [^.]*\.\s*$/, '')
     .replace(/\s+/g, ' ').trim();
 }

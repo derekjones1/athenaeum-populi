@@ -336,6 +336,186 @@ export function compareTables(moduleXml, markdown, notes = {}) {
   return { cells, errors, usedDeviations: used };
 }
 
+/*
+ * A SECTION page's tables (the readings of 17.3, December 3, 2026). The
+ * author dropped the last of the 37 rows of 17.3's table of reduction
+ * potentials and every gate passed: the reading above holds appendix pages
+ * only, and `source:diff` strips table rows. A section page reorders rows,
+ * rewords cells, and folds tables into prose and worked layouts far more
+ * freely than an appendix, so it is held to less — to what a dropped or
+ * drifted row breaks:
+ *   - each source table is paired with the page table that carries its
+ *     printed title, or else the one carrying the most of its rows (whole,
+ *     or by first cell; at least half), the best pairs first;
+ *   - the page has at least the source's data rows (a row of two or more
+ *     filled cells; a cell a `morerows` span carries is the page's to leave
+ *     blank; a row the page sets as its header, or that prints the page
+ *     header's first cell and no number, is the header);
+ *   - every source data row is a page row — matched whole, by its first
+ *     cell, by its number, or else in order among the rows left — whose
+ *     last NUMERIC cell (one that opens with a number) prints the source's
+ *     numbers.
+ * The rows are a set: a page may move a row (17.3 moves Zn²⁺ to its
+ * numerical place) and correct a formula (17.3's Mg²⁺), since neither
+ * changes a number. A number the page corrects is listed in
+ * `SECTION_TABLE_NOTES` as [source numbers, page numbers, reason] and needs
+ * a `*Source note:*` under its table (before the next heading); a deviation
+ * no row uses fails as stale.
+ */
+export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry']);
+// Each entry is a correction the page's Source note under the table states
+// (measured December 3, 2026: these fifteen, and no other difference).
+export const SECTION_TABLE_NOTES = Object.freeze({
+  'chemistry-bundle:m68724': {
+    deviations: [
+      ['2.376', '2.440', '5.1: ethanol, computed from the NIST Chemistry WebBook heat capacity (Source note)'],
+      ['2.093 -10', '2.093 0', '5.1: the ice value is labeled near 0 °C, not at −10 °C (Source note)'],
+      ['0.853', '0.844', '5.1: carbon dioxide, from the NIST Chemistry WebBook (Source note)'],
+      ['0.522', '0.520', '5.1: argon, from the NIST Chemistry WebBook (Source note)'],
+    ],
+  },
+  'chemistry-bundle:m68727': { deviations: [['-5465.5', '-5461.3', '5.3: isooctane, the measured enthalpy of combustion in the NIST Chemistry WebBook (Source note)']] },
+  'chemistry-bundle:m68764': { deviations: [['458.48', '485.48', '10.2: mercury, two digits exchanged (Jasper, 1972; Source note)']] },
+  'chemistry-bundle:m68769': { deviations: [['7800', '7900', '10.4: the critical pressure of sulfur dioxide (Source note)']] },
+  'chemistry-bundle:m68783': { deviations: [['8.1', '6.90', '11.4: nitrobenzene\'s freezing point depression constant (Kaye and Laby; Source note)']] },
+  'chemistry-bundle:m68791': {
+    deviations: [
+      ['-2.772', '-2.773', '12.4: ln 0.0625 to three decimal places (Source note)'],
+      ['-5.289', '-5.290', '12.4: ln[C₄H₆] at 1600 s, computed from the table\'s concentration (Source note)'],
+      ['-5.692', '-5.693', '12.4: ln[C₄H₆] at 3200 s (Source note)'],
+      ['-5.978', '-5.980', '12.4: ln[C₄H₆] at 4800 s (Source note)'],
+    ],
+  },
+  'chemistry-bundle:m68809': {
+    deviations: [
+      ['6.13', '6.12', '14.7: acetic acid at 24.0 mL, worked with the pKa unrounded (Source note)'],
+      ['6.44', '6.43', '14.7: acetic acid at 24.5 mL (Source note)'],
+    ],
+  },
+  // 17.3 prints Appendix L's corrected value for permanganate in base.
+  'chemistry-bundle:m68823': {
+    deviations: [['+0.558', '+0.595', '17.3: erratum 3496, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)']],
+  },
+});
+
+const NUMERIC_CELL = /^[~≈<>±+-]?\d/;
+/** The numbers of a row's last numeric cell, signs as printed, or null. */
+export const rowNumbers = (cells) => {
+  const cell = [...cells].reverse().find((text) => NUMERIC_CELL.test(text));
+  return cell ? cell.match(/[+-]?\d+(?:\.\d+)?/g).join(' ') : null;
+};
+const unsigned = (numbers) => numbers.split(' ').map((number) => number.replace(/^\+/, '')).join(' ');
+const sameNumbers = (a, b) => a !== null && b !== null && unsigned(a) === unsigned(b);
+const KEY = '\u0001';
+
+/** Hold a section page's tables to its module's (see above). Returns `{ tables, rows, errors, usedDeviations }`. */
+export function compareSectionTables(moduleXml, markdown, notes = {}) {
+  const errors = [];
+  const used = new Set();
+  const deviations = notes.deviations || [];
+  const images = notes.images || {};
+  let tables = 0;
+  let rowsHeld = 0;
+  const page = pageTables(markdown).tables;
+  const lines = markdown.split('\n');
+  const pageRows = page.map((local) => local.rows.map((cells) => cells.filter((text) => text.trim()).map((text) => pageSkeleton(text))));
+  const pageHeaders = page.map((local) => local.header.filter((text) => text.trim()).map((text) => pageSkeleton(text)));
+  const source = moduleTables(parseXml(moduleXml)).map((table) => {
+    const titleRow = table.head.find((head) => head.spanning);
+    const minimum = table.columns > 1 ? 2 : 1;
+    // A source row is one row however many lines its cells break into: a
+    // section page writes those lines with <br> as often as it splits them.
+    const rows = table.body.map((row) => row.cells.map((cell) => (cell?.node && !cell.carried ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean))
+      .filter((cells) => cells.length >= minimum);
+    return { title: titleRow?.cells[0]?.node ? sourceSkeleton(titleRow.cells[0].node) : '', minimum, rows };
+  }).filter((table) => table.rows.length);
+  // Pair the tables: by title, then by the rows they share, best first.
+  const score = (table, index) => {
+    const whole = new Set(pageRows[index].map((cells) => cells.join(KEY)));
+    const firsts = new Set(pageRows[index].map((cells) => cells[0]));
+    return Math.max(table.rows.filter((cells) => whole.has(cells.join(KEY))).length, table.rows.filter((cells) => firsts.has(cells[0])).length) / table.rows.length
+      + table.rows.filter((cells) => whole.has(cells.join(KEY))).length / table.rows.length / 100;
+  };
+  const pairOf = new Map();
+  const taken = new Set();
+  source.forEach((table, tableIndex) => {
+    const index = table.title ? page.findIndex((local, at) => !taken.has(at) && pageSkeleton(local.title) === table.title) : -1;
+    if (index !== -1) { pairOf.set(tableIndex, index); taken.add(index); }
+  });
+  const candidates = [];
+  source.forEach((table, tableIndex) => {
+    if (pairOf.has(tableIndex)) return;
+    page.forEach((local, index) => { if (!taken.has(index)) candidates.push({ tableIndex, index, score: score(table, index) }); });
+  });
+  for (const { tableIndex, index, score: value } of candidates.sort((a, b) => b.score - a.score)) {
+    if (value < 0.5 || pairOf.has(tableIndex) || taken.has(index)) continue;
+    pairOf.set(tableIndex, index);
+    taken.add(index);
+  }
+  source.forEach((table, tableIndex) => {
+    if (!pairOf.has(tableIndex)) {
+      if (table.title) errors.push(`the source's table ${JSON.stringify(table.title)} is not on the page (no page table carries its title or half its rows)`);
+      return;
+    }
+    const index = pairOf.get(tableIndex);
+    const local = page[index];
+    tables += 1;
+    const header = pageHeaders[index];
+    // A source body row that repeats the page's header — whole, or holding
+    // its cells and no number (4.2's "contain these ions | exceptions" under
+    // each group) — is the header.
+    const isHeader = (cells) => cells.join(KEY) === header.join(KEY)
+      || (rowNumbers(cells) === null && (cells[0] === header[0] || header.filter(Boolean).every((text) => cells.includes(text))));
+    const expected = table.rows.filter((cells) => !isHeader(cells));
+    const localRows = pageRows[index].filter((cells) => cells.length >= table.minimum);
+    const where = `table ${JSON.stringify(table.title || pageSkeleton(local.title) || local.header.join(' | '))} (page line ${local.line})`;
+    if (localRows.length < expected.length) errors.push(`${where}: the source has ${expected.length} data row(s), the page ${localRows.length}`);
+    const left = new Set(localRows.keys());
+    const pairs = new Map();
+    const pairBy = (same) => expected.forEach((cells, at) => {
+      if (pairs.has(at)) return;
+      const match = [...left].find((candidate) => same(localRows[candidate], cells));
+      if (match !== undefined) { left.delete(match); pairs.set(at, match); }
+    });
+    // Punctuation is a page's to set ("NH₄⁺; group I cations: Li⁺, Na⁺").
+    const loose = (text) => text.replace(/[,;:.]/g, '');
+    pairBy((a, b) => a.join(KEY) === b.join(KEY));
+    pairBy((a, b) => a[0] === b[0]);
+    pairBy((a, b) => loose(a.join(KEY)) === loose(b.join(KEY)));
+    pairBy((a, b) => sameNumbers(rowNumbers(a), rowNumbers(b)));
+    // In order among the rows left, when as many are left on each side: a
+    // reworded row (8.4's "forms σ or π bonds").
+    const sourceLeft = expected.keys().filter((at) => !pairs.has(at)).toArray();
+    if (sourceLeft.length === left.size) sourceLeft.forEach((at, position) => pairs.set(at, [...left][position]));
+    // Under the table, before the next heading: its Source note.
+    let noted = false;
+    for (let line = local.line + 1 + local.rows.length; line < lines.length && !/^#{1,6}\s/.test(lines[line]); line += 1) {
+      if (lines[line].includes('*Source note:*')) { noted = true; break; }
+    }
+    expected.forEach((cells, at) => {
+      const want = rowNumbers(cells);
+      if (!pairs.has(at)) {
+        errors.push(`${where}: the source's row ${JSON.stringify(cells.join(' | ').slice(0, 80))} (${want ?? 'no number'}) is not on the page`);
+        return;
+      }
+      const got = rowNumbers(localRows[pairs.get(at)]);
+      if (want === null || sameNumbers(want, got)) { rowsHeld += 1; return; }
+      const deviation = deviations.findIndex(([from, to]) => sameNumbers(from, want) && sameNumbers(to, got ?? ''));
+      if (deviation === -1) {
+        errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))} — the source prints ${want}, the page ${got ?? 'no number'}`);
+        return;
+      }
+      used.add(deviation);
+      rowsHeld += 1;
+      if (!noted) errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))} corrects ${want} to ${got}, and there is no Source note under the table`);
+    });
+  });
+  deviations.forEach(([from, to], index) => {
+    if (!used.has(index)) errors.push(`stale deviation ${JSON.stringify(from)} → ${JSON.stringify(to)}: no row of the page differs that way`);
+  });
+  return { tables, rows: rowsHeld, errors, usedDeviations: used };
+}
+
 function main(argv) {
   const cli = parseCliArgs(argv, { valueFlags: ['min-cells'] });
   const minCells = integerFlag(cli, 'min-cells');
@@ -376,6 +556,27 @@ function main(argv) {
       for (const error of table.errors) failures.push(`${entry.localPath}: table of constants, ${error} (node tools/source/constants-table.mjs --write)`);
     }
   }
+  // The section pages' tables (SECTION_TABLE_BOOKS): counted apart, so the
+  // appendix floor keeps its meaning.
+  let sectionTables = 0;
+  let sectionRows = 0;
+  for (const entry of (map.sections || []).filter((section) => SECTION_TABLE_BOOKS.includes(section.book))) {
+    const sourceRoot = path.resolve(repositoryRoot, lock.bundles[entry.bundle].sourceDir);
+    const modulePath = path.join(sourceRoot, 'modules', entry.moduleId, 'index.cnxml');
+    const pagePath = path.join(repositoryRoot, entry.localPath);
+    if (!existsSync(modulePath)) { skipped.add(entry.bundle); continue; }
+    if (!existsSync(pagePath)) continue;
+    const result = compareSectionTables(readFileSync(modulePath, 'utf8'), readFileSync(pagePath, 'utf8'), SECTION_TABLE_NOTES[`${entry.bundle}:${entry.moduleId}`] || {});
+    sectionTables += result.tables;
+    sectionRows += result.rows;
+    for (const error of result.errors) failures.push(`${entry.localPath}: ${error}`);
+  }
+  for (const key of Object.keys(SECTION_TABLE_NOTES)) {
+    const [bundle, moduleId] = key.split(':');
+    if (!(map.sections || []).some((entry) => entry.bundle === bundle && entry.moduleId === moduleId)) {
+      failures.push(`SECTION_TABLE_NOTES names ${key}, which no mapped section page uses`);
+    }
+  }
   for (const key of Object.keys(TABLE_NOTES)) {
     const [bundle, moduleId] = key.split(':');
     if (!(map.appendices || []).some((entry) => entry.bundle === bundle && entry.moduleId === moduleId)) {
@@ -398,7 +599,7 @@ function main(argv) {
     console.error(`✖ ${cells} table cells confirmed, below the floor of ${minCells} — the gate has stopped reading something`);
     process.exit(1);
   }
-  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s) match the pinned CNXML`
+  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s) match the pinned CNXML; ${sectionRows} rows of ${sectionTables} section-page table(s) keep the source's rows and numbers`
     + (skipped.size ? ` (${skipped.size} bundle(s) not fetched, no floor applied)` : ''));
 }
 

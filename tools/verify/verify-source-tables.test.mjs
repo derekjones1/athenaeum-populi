@@ -155,3 +155,43 @@ test('the draft writes the house notation from the CNXML', () => {
   assert.match(draft, /^\\\* in kJ$/m);
   assert.deepEqual(compareTables(SOURCE, draft).errors, [], 'what the draft writes, the gate accepts');
 });
+
+// A section page's table (17.3, December 3, 2026): its author dropped the
+// last of 37 rows, and nothing read a section page's table against its
+// module. Held: the data rows, each by its last number, in any order.
+test('a section page\'s table keeps every source row and each row\'s last number (17.3)', async () => {
+  const { compareSectionTables } = await import('./verify-source-tables.mjs');
+  const potentials = table(
+    row('F<sub>2</sub>(<emphasis effect="italics">g</emphasis>) + 2e<sup>−</sup> ⟶ 2F<sup>−</sup>(<emphasis effect="italics">aq</emphasis>)', '+2.866')
+    + row('Cu<sup>2+</sup>(<emphasis effect="italics">aq</emphasis>) + 2e<sup>−</sup> ⟶ Cu(<emphasis effect="italics">s</emphasis>)', '+0.34')
+    + row('Zn(OH)<sub>2</sub>(<emphasis effect="italics">s</emphasis>) + 2e<sup>−</sup> ⟶ Zn(<emphasis effect="italics">s</emphasis>) + 2OH<sup>−</sup>(<emphasis effect="italics">aq</emphasis>)', '−1.245')
+    + row('Zn<sup>2+</sup>(<emphasis effect="italics">aq</emphasis>) + 2e<sup>−</sup> ⟶ Zn(<emphasis effect="italics">s</emphasis>)', '−0.7618')
+    + row('Mg<sup>2</sup>(<emphasis effect="italics">aq</emphasis>) + 2e<sup>−</sup> ⟶ Mg(<emphasis effect="italics">s</emphasis>)', '−2.372')
+    + row('Li<sup>+</sup>(<emphasis effect="italics">aq</emphasis>) + e<sup>−</sup> ⟶ Li(<emphasis effect="italics">s</emphasis>)', '−3.04'),
+    { head: row('<entry namest="c1" nameend="c2">Selected Potentials</entry>') + row('Half-Reaction', 'E° (V)') },
+  );
+  const rows = [
+    '| $\\ce{F2(g) + 2e^- -> 2F^-(aq)}$ | +2.866 |',
+    '| $\\ce{Cu^2+(aq) + 2e^- -> Cu(s)}$ | +0.34 |',
+    '| $\\ce{Zn^2+(aq) + 2e^- -> Zn(s)}$ | −0.7618 |',
+    '| $\\ce{Zn(OH)2(s) + 2e^- -> Zn(s) + 2OH^-(aq)}$ | −1.245 |',
+    '| $\\ce{Mg^2+(aq) + 2e^- -> Mg(s)}$ | −2.372 |',
+    '| $\\ce{Li^+(aq) + e^- -> Li(s)}$ | −3.04 |',
+  ];
+  const page = (body, after = '') => ['## Body', '', '**Selected Potentials**', '', '| Half-Reaction | $E^\\circ$ (V) |', '|---|---|', ...body, '', after, '', '## Next', ''].join('\n');
+  // A row moved and a charge restored: the rows are a set, held by number.
+  assert.deepEqual(compareSectionTables(potentials, page(rows)).errors, []);
+  // The last row dropped (17.3 as first authored).
+  const dropped = compareSectionTables(potentials, page(rows.slice(0, -1))).errors.join('\n');
+  assert.match(dropped, /the source has 6 data row\(s\), the page 5/);
+  assert.match(dropped, /Li\+\(aq\)\+e-→Li\(s\).*-3\.04.*not on the page/);
+  // A number changed: a defect unless a deviation and a Source note under the table say so.
+  const changed = rows.map((line) => line.replace('+0.34', '+0.337'));
+  assert.match(compareSectionTables(potentials, page(changed)).errors.join('\n'), /the source prints \+0\.34, the page \+0\.337/);
+  const notes = { deviations: [['+0.34', '+0.337', 'a test correction']] };
+  assert.match(compareSectionTables(potentials, page(changed), notes).errors.join('\n'), /no Source note under the table/);
+  assert.deepEqual(compareSectionTables(potentials, page(changed, '*Source note:* the copper value is corrected.'), notes).errors, []);
+  assert.match(compareSectionTables(potentials, page(rows, '*Source note:* x.'), notes).errors.join('\n'), /stale deviation/);
+  // A titled source table the page does not carry.
+  assert.match(compareSectionTables(potentials, '## Body\n\nNo table.\n').errors.join('\n'), /"SelectedPotentials" is not on the page/);
+});

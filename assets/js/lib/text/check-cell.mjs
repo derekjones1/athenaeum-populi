@@ -21,7 +21,10 @@
  *                the order of the phases within a half-cell
  *   free         the order of the species within one phase (`Cu⁺, Cu²⁺` or
  *                `Cu²⁺, Cu⁺`); state symbols, left out anywhere, compared
- *                only where typed, as in the equation form
+ *                only where typed, as in the equation form; H⁺ or H₃O⁺
+ *                for the hydrogen ion, each H₃O⁺ of the response and of
+ *                the key read as H⁺ (check-chem's `asHydrogenIon`; the
+ *                rename alone — a schematic has no water to add or cancel)
  *   refused      a concentration typed anywhere (`1 M Cu²⁺(aq)`,
  *                `Cu²⁺(aq, 0.15 M)`), whether or not the rest is right
  *
@@ -34,7 +37,7 @@
  *
  * Nothing here names a species, a half-cell, or an electrode of the key.
  */
-import { checkFormula, prettySpecies, readSpecies } from './check-chem.mjs';
+import { asHydrogenIon, checkFormula, prettySpecies, readSpecies } from './check-chem.mjs';
 
 export const CELL_DOUBLE = 'A schematic has one double line, between its two half-cells. Type it as ||.';
 export const CELL_CONCENTRATION = 'Leave the concentrations out: write each species as its formula alone.';
@@ -120,7 +123,7 @@ function phaseMatch(typed, key) {
     let verdict = 'same';
     for (let at = 0; at < key.length && verdict; at += 1) {
       const wanted = key[at][0];
-      const readings = typed[order[at]].filter((reading) => reading.canon === wanted.canon);
+      const readings = typed[order[at]].filter((reading) => asHydrogenIon(reading.canon) === asHydrogenIon(wanted.canon));
       if (!readings.length) verdict = null;
       else if (!readings.some((reading) => !reading.state || !wanted.state || (reading.state === wanted.state && (!reading.allotrope || !wanted.allotrope || reading.allotrope === wanted.allotrope)))) verdict = 'state';
     }

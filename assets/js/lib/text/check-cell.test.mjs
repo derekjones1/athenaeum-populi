@@ -41,6 +41,22 @@ test('three phases in a half-cell, a gas, a neutral aqueous species, an insolubl
   all('Ag(s) | AgCl(s) | Cl⁻(aq) ‖ Fe³⁺(aq), Fe²⁺(aq) | Pt(s)', 'correct', ['Ag|AgCl|Cl-||Fe3+,Fe2+|Pt']);
 });
 
+test('H⁺ and H₃O⁺ are one hydrogen ion, as in the equation form: a rename of one species, in both directions (Derek, December 3, 2026)', () => {
+  all(H2, 'correct', ['Pt | H2(g) | H3O+(aq) || Cu2+ | Cu', 'Pt|H2|H3O+||Cu2+|Cu', 'Pt | H_2(g) | H_3O^+(aq) || Cu^{2+} | Cu']);
+  const hydronium = 'Pt(s) | H₂(g) | H₃O⁺(aq) ‖ Cu²⁺(aq) | Cu(s)';
+  all(hydronium, 'correct', ['Pt | H2(g) | H+(aq) || Cu2+ | Cu', 'Pt | H2 | H3O+ || Cu2+ | Cu']);
+  // The state typed on the ion is still compared.
+  all(H2, 'form', ['Pt | H2(g) | H3O+(l) || Cu2+ | Cu'], CELL_STATE);
+  all(hydronium, 'form', ['Pt | H2(g) | H+(s) || Cu2+ | Cu'], CELL_STATE);
+  // Both ions typed where the key has one is a species extra; the phases in
+  // another order are still wrong; the water is not added or cancelled.
+  all(H2, 'incorrect', ['Pt | H2(g) | H+, H3O+ || Cu2+ | Cu', 'Pt | H3O+ | H2 || Cu2+ | Cu', 'Pt | H2(g) | H3O+, H2O || Cu2+ | Cu'], undefined);
+  all(hydronium, 'incorrect', ['Pt | H2(g) | H+, H2O || Cu2+ | Cu'], undefined);
+  // The read-back prints what was typed, and the key's spelling still holds the ion as printed.
+  assert.equal(previewCell('Pt | H2 | H3O+ || Cu2+ | Cu'), 'Pt | H₂ | H₃O⁺ ‖ Cu²⁺ | Cu');
+  assert.notEqual(cellCanon(hydronium), cellCanon(H2));
+});
+
 test('a state typed that differs is form, with the equation form\'s sentence', () => {
   all(AU, 'form', ['Pt(aq) | Cu+, Cu2+ || Au3+ | Au', 'Pt | Cu+(s), Cu2+(aq) || Au3+(aq) | Au(s)'], CELL_STATE);
   assert.match(CELL_STATE, /state symbols are optional\.$/);

@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 17,
-      "mappedSections": 84,
+      "mappedSections": 85,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8024,6 +8024,15 @@
       "moduleId": "m68822",
       "sourceTitle": "Galvanic Cells",
       "moduleSha256": "738c5b8ecc4ae7ea2438afb601f588452848c2b02553a86151a06e6e3bf63322"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.3",
+      "moduleId": "m68823",
+      "sourceTitle": "Electrode and Cell Potentials",
+      "moduleSha256": "cf9b40f762afd5c3061730739a027f609bf7048701faf15a55d22c996d1e2b85"
     }
   ],
   "appendices": [

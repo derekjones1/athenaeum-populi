@@ -112,7 +112,7 @@ $$(\ce{CH2})_3 = \ce{C3H6}$$
   question="Acetylene, a fuel used in welding torches, is composed of 92.3% C and 7.7% H by mass. Find the empirical formula. If 1.10 g of acetylene occupies a volume of 1.00 L at 1.15 atm and 59.5 °C, what is the molecular formula for acetylene? Enter the molecular formula."
   answer="C₂H₂"
   answerForm="formula"
-  hint="Find the molar mass from the ideal gas law, then divide it by the mass of one empirical-formula unit."
+  hint="Find the molar mass from the ideal gas law, then ask how many empirical-formula units make up one molecule."
 >}}
 
 **Example.** *Determining the Molar Mass of a Volatile Liquid.* The approximate molar mass of a volatile liquid can be determined by:
@@ -138,7 +138,7 @@ $$\begin{aligned} \mathscr{M} &= \frac{mRT}{PV} \\[6pt] &= \frac{0.494\ \text{g}
   answer="124"
   answerForm="sig-figs:3 last-digit:1"
   answerDisplay="$124\ \text{g/mol}$"
-  hint="Find the moles of vapor with the ideal gas law and the value of $R$ in kPa L/(mol K) from Section 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law, each quantity in that value’s units, then divide the mass by the moles."
+  hint="Find the moles of vapor with the ideal gas law and the value of $R$ in kPa L/(mol K) from Section 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law, each quantity in that value’s units, then use the definition of molar mass."
 >}}
 
 {{< textin

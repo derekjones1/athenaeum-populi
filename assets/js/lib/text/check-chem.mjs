@@ -499,6 +499,16 @@ function readEquation(raw) {
   return out;
 }
 
+/**
+ * A printed equation's balance, for a lint (chemistry-ch17.mjs): `read` when
+ * the text is one equation every species of which reads, `balanced` when some
+ * reading of it balances in atoms and charge.
+ */
+export function equationBalance(raw) {
+  const equations = readEquation(raw);
+  return { read: equations.length > 0, balanced: equations.some((equation) => balances(equation)) };
+}
+
 /** Assign each key species one response species that can be read as it; null when the side differs. */
 function matchSide(keySide, responseSide, id = (species) => species.loose ?? species.canon) {
   if (keySide.length !== responseSide.length) return null;
@@ -588,10 +598,18 @@ function asProtons(equation) {
   return { ...equation, sides: sides.map((side) => side.filter((readings) => readings[0].coef > 1e-9)) };
 }
 
+/**
+ * One species' spelling with H₃O⁺ read as H⁺, nothing else changed — the
+ * rename alone, with no water added or cancelled. A cell schematic reads its
+ * species through it (check-cell.mjs, December 3, 2026): a schematic has no
+ * water to balance.
+ */
+export const asHydrogenIon = (canon) => (canon === HYDRONIUM ? PROTON : canon);
+
 /** The equation with H₃O⁺ renamed H⁺ and no water added or cancelled: the substances as typed, in one notation. */
 const renamedProtons = (equation) => ({
   ...equation,
-  sides: equation.sides.map((side) => side.map((readings) => readings.map((r) => (r.canon === HYDRONIUM ? { ...r, canon: PROTON, loose: PROTON } : r)))),
+  sides: equation.sides.map((side) => side.map((readings) => readings.map((r) => (r.canon === HYDRONIUM ? { ...r, canon: asHydrogenIon(r.canon), loose: PROTON } : r)))),
 });
 
 /** Whether some reading of each species makes the response balance as typed. */

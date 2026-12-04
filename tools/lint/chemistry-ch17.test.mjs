@@ -33,3 +33,159 @@ test('upright-state-in-textin-stem is measured, not on', () => {
   const page = textin('In the cell Al(s) │ Al³⁺(aq), which species is oxidized?');
   assert.deepEqual(lintLeaks(page, CHEM).errors.filter((e) => /textin stem sets/.test(e)), []);
 });
+
+test('a number or equation field stops at its part\'s first question: a question the choice after it answers is not printed over it (gate round 2, 17.3)', async () => {
+  const { numberFieldAsksChoice } = await import('./chemistry-ch17.mjs');
+  const stem = 'Determine the cell reaction and standard cell potential at 25 °C for a cell made from an anode half-cell containing a cadmium electrode. Is the reaction spontaneous at standard conditions?';
+  const fillin = (question) => `{{< fillin\n  question="${question}"\n  answer="-1.259"\n  answerForm="sig-figs:4 last-digit:1"\n>}}\n`;
+  const equation = (question) => `{{< textin\n  question="${question}"\n  answer="3Cd(s) + 2Al³⁺(aq) ⟶ 3Cd²⁺(aq) + 2Al(s)"\n  answerForm="equation"\n>}}\n`;
+  const choice = (question) => `{{< multiplechoice\n  question="${question}"\n  answer="nonspontaneous"\n>}}\nspontaneous\nnonspontaneous\n{{< /multiplechoice >}}\n`;
+  const run = (text) => numberFieldAsksChoice(text, itemsOf(text));
+  const kept = [equation(`${stem} Enter the cell reaction.`), fillin(`${stem} Enter the standard cell potential in volts.`), choice(`${stem} Is the reaction spontaneous or nonspontaneous at standard conditions?`)].join('\n');
+  assert.equal(run(kept).length, 2, 'the equation field and the number field, not the choice');
+  const cut = 'Determine the cell reaction and standard cell potential at 25 °C for a cell made from an anode half-cell containing a cadmium electrode.';
+  assert.deepEqual(run([equation(`${cut} Enter the cell reaction.`), fillin(`${cut} Enter the standard cell potential in volts.`), choice(`${stem} Is the reaction spontaneous or nonspontaneous at standard conditions?`)].join('\n')), [], 'stopped before the question');
+  // A question the number itself answers (16.3: "What can you say about the values of ΔS_univ?") is not the choice's.
+  const sixteen = 'Determine if liquid water will spontaneously freeze. What can you say about the values of the entropy change?';
+  assert.deepEqual(run([fillin(`${sixteen} Enter the entropy change in J/K.`), choice(`${sixteen} At −10.00 °C, is the freezing spontaneous or nonspontaneous?`)].join('\n')), []);
+  assert.ok(CH17_LINTS['number-field-asks-choice']);
+});
+
+test('number-field-asks-choice is on (six stems swept December 3, 2026)', () => {
+  assert.ok(CH17_LINTS_ON.includes('number-field-asks-choice'));
+});
+
+// 17.3's table printed +0.558 for MnO₄⁻ + 2H₂O + 3e⁻ ⟶ MnO₂ + 4OH⁻ where
+// Appendix L had already been corrected to +0.595.
+test('a section table that reprints an Appendix L half-reaction prints the appendix value, rounded to its own decimals (17.3)', async () => {
+  const { sectionPotentialAgreesWithAppendix } = await import('./chemistry-ch17.mjs');
+  const appendix = '| Half-Reaction | $E^\\circ$ (V) |\n|---|---|\n| $\\ce{Cu^2+ + 2e^- -> Cu}$ | +0.337 |\n| $\\ce{MnO4^- + 2H2O + 3e^- -> MnO2 + 4OH^-}$ | +0.595 |\n| $\\ce{Li^+ + e^- -> Li}$ | −3.04 |\n';
+  const page = (rows) => `**Selected Standard Reduction Potentials at 25 °C**\n\n| Half-Reaction | $E^\\circ$ (V) |\n|---|---|\n${rows.join('\n')}\n`;
+  const run = (rows) => sectionPotentialAgreesWithAppendix(page(rows), [], 'content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md', { appendix });
+  const good = ['| $\\ce{Cu^2+(aq) + 2e^- -> Cu(s)}$ | +0.34 |', '| $\\ce{MnO4^-(aq) + 2H2O(l) + 3e^- -> MnO2(s) + 4OH^-(aq)}$ | +0.595 |', '| $\\ce{Li^+(aq) + e^- -> Li(s)}$ | −3.04 |', '| $\\ce{Na^+(aq) + e^- -> Na(s)}$ | −2.71 |'];
+  assert.deepEqual(run(good), [], 'rounded (+0.34 for +0.337), equal, and a row the appendix lacks');
+  const hits = run(good.map((row) => row.replace('+0.595', '+0.558')));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /\+0\.558.*Appendix L prints \+0\.595/);
+  assert.equal(run(['| $\\ce{Cu^2+(aq) + 2e^- -> Cu(s)}$ | +0.3370 |']).length, 1, 'more decimals than the appendix prints');
+  assert.equal(run(['| $\\ce{Cu^2+(aq) + 2e^- -> Cu(s)}$ | +0.33 |']).length, 1, 'misrounded');
+  assert.deepEqual(sectionPotentialAgreesWithAppendix(page(good), [], 'content/physical-sciences/chemistry/appendices/l-standard-electrode-half-cell-potentials.md', { appendix }), [], 'the appendix itself is not read');
+});
+
+test('section-potential-agrees-with-appendix is on (0 hits on the book, December 3, 2026)', () => {
+  assert.ok(CH17_LINTS_ON.includes('section-potential-agrees-with-appendix'));
+  const page = '**Potentials**\n\n| Half-Reaction | $E^\\circ$ (V) |\n|---|---|\n| $\\ce{MnO4^-(aq) + 2H2O(l) + 3e^- -> MnO2(s) + 4OH^-(aq)}$ | +0.558 |\n';
+  assert.equal(lintLeaks(page, 'content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md').errors.filter((e) => /Appendix L prints/.test(e)).length, 1, 'read against the repository\'s Appendix L');
+});
+
+// 17.3's second example printed Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, unbalanced (the
+// source's print); the page now writes it balanced, with a Source note.
+test('a displayed equation in a section page\'s body balances in atoms and charge (17.3)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const run = (text) => bodyEquationBalances(text, [], CHEM);
+  const unbalanced = 'The reaction is\n\n$$\\ce{Cr(s) + Fe^2+(aq) -> Cr^3+(aq) + Fe(s)}$$\n\nwhich is spontaneous.\n';
+  const hits = run(unbalanced);
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /does not balance/);
+  assert.deepEqual(run(unbalanced.replace('Cr(s) + Fe^2+(aq) -> Cr^3+(aq) + Fe(s)', '2Cr(s) + 3Fe^2+(aq) -> 2Cr^3+(aq) + 3Fe(s)')), [], 'balanced');
+  assert.equal(run('Inline: $\\ce{H2 + O2 -> H2O}$ is printed in a sentence.\n').length, 1, 'inline math is read too');
+  assert.deepEqual(run('$$\\begin{aligned} &\\ce{Cu(s) -> Cu^2+(aq) + 2e-} \\\\ &\\ce{2Ag+(aq) + 2e- -> 2Ag(s)} \\end{aligned}$$\n'), [], 'half-reactions balance with their electrons');
+  assert.deepEqual(run('{{< textin\n  question="Balance $\\ce{H2 + O2 -> H2O}$."\n  answer="2H2 + O2 -> 2H2O"\n  answerForm="equation"\n>}}\n'), [], 'an item is not the body');
+  assert.deepEqual(run('## Practice\n\nBalance: $\\ce{H2 + O2 -> H2O}$\n'), [], 'the Practice block is not the body');
+});
+
+test('body-equation-balances reads what the page says an equation is, and an equation printed across groups is not read alone; on', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const run = (text) => bodyEquationBalances(text, [], CHEM);
+  assert.deepEqual(run('$$\\ce{H2O -> H2 + O2} \\qquad \\text{(unbalanced)}$$\n'), [], '4.1');
+  assert.deepEqual(run('The unbalanced equation below describes it:\n\n$$\\ce{NaCl(l) -> Na(l) + Cl2(g)}$$\n'), [], '17.1');
+  assert.deepEqual(run('**Example.** Write a balanced equation for the reaction in acidic solution.\n\n$$\\ce{Cr2O7^2- + Fe^2+ -> Cr^3+ + Fe^3+}$$\n'), [], '4.2');
+  assert.deepEqual(run('$$HA(\\text{aq}) + \\ce{H2O(l) <=> H3O+(aq)} + A^-(\\text{aq})$$\n'), [], '14.3');
+  assert.deepEqual(run('$$\\ce{C2H6} + \\frac{7}{2}\\,\\ce{O2 -> 3H2O + 2CO2}$$\n'), [], '4.1, a fraction outside');
+  assert.deepEqual(run('$$\\ce{3Cu(s) -> 3Cu^2+(aq)} + 6\\,\\ce{e-}$$\n'), [], '17.1, electrons outside');
+  assert.equal(run('The reaction below is spontaneous.\n\n$$\\ce{Cr(s) + Fe^2+(aq) -> Cr^3+(aq) + Fe(s)} \\qquad E^\\circ = +0.30\\ \\text{V}$$\n').length, 1, 'text after the group is not a species');
+  assert.ok(CH17_LINTS_ON.includes('body-equation-balances'));
+});
+
+// 17.3: "Find which species is oxidized …, then subtract the anode's … from
+// the cathode's" passed — the hint lint reads a hint's opening word only.
+test('a hint that names an arithmetic operation and both its operands, after its first word (17.3)', async () => {
+  const { hintNamesOperation } = await import('./chemistry-ch17.mjs');
+  const fillin = (hint) => `{{< fillin\n  question="Determine the standard cell potential. Enter it in volts."\n  answer="0.46"\n  answerForm="sig-figs:2"\n  hint="${hint}"\n>}}\n`;
+  const run = (hint) => { const text = fillin(hint); return hintNamesOperation(text, itemsOf(text), CHEM); };
+  assert.equal(run('Find which species is oxidized and which is reduced, then subtract the anode’s standard reduction potential from the cathode’s.').length, 1, '17.3');
+  assert.equal(run('Use the definition of density: divide the mass by the volume.').length, 1);
+  assert.equal(run('Write the cell reaction, then add the two half-cell potentials together and multiply the moles by the molar mass.').length, 1);
+  for (const hint of ['Use the equation for the standard cell potential above.', 'Name the anode and the cathode first.',
+    'Add the protons and the neutrons.', // the opening-word lint's (lints-leaks.mjs), not reported twice
+    'Balance each half-reaction, then add electrons to the side that needs them.', // balancing, not arithmetic
+    'Find the moles, then divide.', // no operands named
+    'Fill the atom’s subshells in order; for the ion, add the electrons that fill its valence s and p orbitals.']) { // one operand (7.1)
+    assert.deepEqual(run(hint), [], hint);
+  }
+  assert.match(run('Find the anode, then subtract its potential from the cathode’s.')[0].message, /subtract its potential from the cathode’s/);
+});
+
+test('hint-names-operation is on (two 9.3 hints swept December 3, 2026), and the swept hints pass', async () => {
+  const { hintNamesOperation } = await import('./chemistry-ch17.mjs');
+  assert.ok(CH17_LINTS['hint-names-operation']);
+  assert.ok(CH17_LINTS_ON.includes('hint-names-operation'));
+  const fillin = (hint) => `{{< fillin\n  question="Enter the molar mass in g/mol."\n  answer="124"\n  answerForm="sig-figs:3"\n  hint="${hint}"\n>}}\n`;
+  const run = (hint) => { const text = fillin(hint); return hintNamesOperation(text, itemsOf(text), CHEM); };
+  assert.equal(run('Find the moles of vapor with the ideal gas law, then divide the mass by the moles.').length, 1, '9.3 before');
+  assert.deepEqual(run('Find the moles of vapor with the ideal gas law, then use the definition of molar mass.'), [], '9.3 after');
+  assert.deepEqual(run('Find the molar mass from the ideal gas law, then ask how many empirical-formula units make up one molecule.'), [], '9.3 after');
+});
+
+// 17.3's footer quoted "the difference in potential between", which holds
+// the key ("difference") and the accept ("difference in potential") of a
+// cloze on the page; the playbook: a footer prints no key.
+test('a footer quotation that prints a textin\'s plain-word key or accept (17.3)', async () => {
+  const { footerQuotesTextinKey } = await import('./chemistry-ch17.mjs');
+  const cloze = '{{< textin\n  question="Complete the sentence: “It is only the ________ in potential between two half-cells that may be measured.”"\n  answer="difference"\n  accept="difference in potential"\n>}}\n';
+  const page = (footer, items = cloze) => `Body.\n\n## Practice\n\n${items}\n---\n\n<small>This section is adapted from … Changes: ${footer}</small>\n`;
+  const run = (text) => footerQuotesTextinKey(text, itemsOf(text), CHEM);
+  const hits = run(page('a cloze text-recall item on the sentence “the difference in potential between two half-cells”.'));
+  assert.equal(hits.length, 1, 'one item, its key and accept both inside');
+  assert.match(hits[0].message, /difference/);
+  assert.deepEqual(run(page('a cloze text-recall item on the second body paragraph’s sentence about what may be measured between two half-cells.')), [], 'named by where it is');
+  assert.deepEqual(run(page('the word difference appears outside any quotation.')), [], 'outside a quotation: not read here');
+  const short = '{{< textin\n  question="Name the element."\n  answer="iron"\n>}}\n';
+  assert.deepEqual(run(page('“iron and steel” as the source prints it', short)), [], 'one word of fewer than six letters');
+  const two = '{{< textin\n  question="Name the electrode."\n  answer="salt bridge"\n>}}\n';
+  assert.equal(run(page('the phrase “a salt bridge connects them”', two)).length, 1, 'two words');
+  const formula = '{{< textin\n  question="Enter the formula."\n  answer="Cu(NO₃)₂"\n  answerForm="formula"\n>}}\n';
+  assert.deepEqual(run(page('“Cu(NO₃)₂” is printed', formula)), [], 'a formula key is the footer-key lint\'s (lints-leaks.mjs)');
+});
+
+test('footer-quotes-textin-key is on (six quotations on four pages swept December 3, 2026)', () => {
+  assert.ok(CH17_LINTS['footer-quotes-textin-key']);
+  assert.ok(CH17_LINTS_ON.includes('footer-quotes-textin-key'));
+});
+
+// Coordinator's correction (December 3, 2026): 1.6's two stems hold ONE
+// source question, the yes-or-no one the choice answers, and the number is
+// the working behind it — a stem cannot stop before its only question. The
+// lint fires only when the stem also holds an ask the field answers.
+test('number-field-asks-choice: a stem whose only ask is the choice\'s question is left; one with an ask of its own is a hit', async () => {
+  const { numberFieldAsksChoice } = await import('./chemistry-ch17.mjs');
+  const fillin = (question) => `{{< fillin\n  question="${question}"\n  answer="1"\n  answerForm="sig-figs:3"\n>}}\n`;
+  const choice = (question, answer = 'yes') => `{{< multiplechoice\n  question="${question}"\n  answer="${answer}"\n>}}\nyes\nno\n{{< /multiplechoice >}}\n`;
+  const run = (field, mc) => { const text = [fillin(field), choice(mc)].join('\n'); return numberFieldAsksChoice(text, itemsOf(text)).length; };
+  // 1.6, as restored: one question, then the closing.
+  const lifter = 'Is a 197-lb weight lifter light enough to compete in a class limited to those weighing 90 kg or less?';
+  assert.equal(run(`${lifter} Enter the weight lifter’s weight in kilograms.`, lifter), 0, '1.6 weight lifter');
+  const flask = 'As an instructor is preparing for an experiment, he requires 225 g phosphoric acid. The only container readily available is a 150-mL Erlenmeyer flask. Is it large enough to contain the acid, whose density is 1.83 g/mL?';
+  assert.equal(run(`${flask} Enter the acid’s volume in milliliters.`, flask), 0, '1.6 Erlenmeyer');
+  // The four swept stems as they were: an ask of the field's own, and the choice's question.
+  const calcium = 'Dissolving 3.0 g of CaCl₂(*s*) in 150.0 g of water at 22.4 °C causes the temperature to rise to 25.8 °C. What is the approximate amount of heat involved in the dissolution, assuming the specific heat of the resulting solution is 4.18 J/g °C? Is the reaction exothermic or endothermic?';
+  assert.equal(run(`${calcium} Enter the heat, $q$, in kilojoules.`, calcium), 1, '5.2');
+  const sodium = 'What is the threshold frequency for sodium metal if a photon with frequency $6.66 \\times 10^{14}$ $\\text{s}^{-1}$ ejects an electron with $7.74 \\times 10^{-20}$ J kinetic energy? Will the photoelectric effect be observed if sodium is exposed to orange light?';
+  assert.equal(run(`${sodium} Enter the threshold frequency in $\\text{s}^{-1}$.`, sodium), 1, '6.1');
+  const beryllium = 'How many unpaired electrons would be present on a Be₂²⁻ ion? Would it be paramagnetic or diamagnetic?';
+  assert.equal(run(`${beryllium} Enter the number of unpaired electrons.`, beryllium), 1, '8.4');
+  const reaction = 'A reaction has $\\Delta H^\\circ$ = 100 kJ/mol and $\\Delta S^\\circ$ = 250 J/(mol K). Is the reaction spontaneous at room temperature? If not, under what temperature conditions will it become spontaneous?';
+  assert.equal(run(`${reaction} Enter the temperature, in kelvin, at which the free energy change is zero.`, `${reaction} At room temperature, is the reaction spontaneous or nonspontaneous?`), 1, '16.4: its own ask follows the choice\'s question');
+  // An imperative is an ask too.
+  assert.equal(run('Calculate the heat released. Is the reaction exothermic or endothermic? Enter the heat in kilojoules.', 'Calculate the heat released. Is the reaction exothermic or endothermic?'), 1, 'an imperative ask');
+});

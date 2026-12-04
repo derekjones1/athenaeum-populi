@@ -185,8 +185,12 @@ export function cellWritings(key, { variants = false } = {}) {
     concentrated = true;
     return `1 M ${species}`;
   })));
+  // H₃O⁺ typed for the key's H⁺ (December 3, 2026: one hydrogen ion, as in the equation form).
+  const holdsProton = halves.flat(2).some((species) => /^H⁺(?:\((?:s|l|g|aq)\))?$/.test(species));
+  const hydronium = halves.map((half) => half.map((phase) => phase.map((species) => species.replace(/^H⁺(?=\(|$)/, 'H₃O⁺'))));
   return [
     { typed: write(reversed, bare, ',', '|', '||'), kind: 'bare-reversed-in-phase' },
     { typed: write(marked, plainSpecies, ', ', ' | ', ' || '), kind: 'wrong-concentration' },
+    ...(holdsProton ? [{ typed: write(hydronium, plainSpecies, ', ', ' | ', ' || '), kind: 'hydronium-for-proton' }] : []),
   ];
 }

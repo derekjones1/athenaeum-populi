@@ -370,7 +370,11 @@ finished page; an author still lists only the first two kinds.
   stays Unicode (it cannot hold math), a condition over its arrow written
   after the reaction, "(in sunlight)" (gate). **One too long for the item's card
   is split after its arrow into two math spans**, `$\ce{… ->}$ $\ce{…}$`
-  (browser test; the source gates read either form).
+  (browser test; the source gates read either form). **A cell schematic
+  in a `fillin` or `multiplechoice` stem is math too**,
+  `$\ce{Cu(s) \mid\ Cu^2+(aq) \parallel\ Au^3+(aq) \mid\ Au(s)}$`, as in
+  the body; the `textin` that shares the stem keeps the typed bars (17.3
+  printed 23).
 - **A symbol with its value in a stem is the symbol in math and the value
   and unit in prose**, the minus sign U+2212: `$\Delta H^\circ$ = −314 kJ`,
   `($d$ = 0.7134 g/mL)` — the form of all running text ("Notation"). A unit
@@ -431,7 +435,7 @@ finished page; an author still lists only the first two kinds.
   added datum and the appendix parenthesis (page-skeleton rule 9) are one
   parenthesis, the datum first**: "(The water forms as a gas. Standard
   entropies are in Appendix G.)".
-- **A stem that needs an example or an exercise of another section** keeps
+- **A stem that needs an example, an exercise, or a figure of another section** keeps
   the source's words with the reference named by title and section and
   linked by page-skeleton rule 9 ("the example “Heat Flow in an
   Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
@@ -733,7 +737,22 @@ finished page; an author still lists only the first two kinds.
   there is not a defect ("Appendices"). $K_\text{w}$ is the exception: the
   chapters’ 1.0 × 10⁻¹⁴ at 25 °C (p$K_\text{w}$ = 14.00) stands over
   Appendix E’s 0.991 × 10⁻¹⁴, with no note, and a key worked from it takes
-  `last-digit:1`.
+  `last-digit:1`. **Where a section's table and an appendix print one
+  datum to different figures** (17.3's table gives Cu²⁺/Cu as +0.34 V,
+  Appendix L and the section's own body +0.337): a stem that names a table
+  is worked with that table's value; a stem that names none takes the
+  table on its own page, and where the page has none, the appendix. Each
+  item that uses such a datum names its table in the stem's parenthesis
+  ("(Standard reduction potentials are in the table of selected standard
+  reduction potentials above.)"), so the other print is not a second
+  right answer, and a source key worked from the other table is a
+  corrected key, its item note reading "*Source note:* the answer graded
+  for this exercise is worked with this page’s table value of $E^\circ$
+  for the copper half-reaction; the source’s answer was worked with
+  another value." — it names the half-reaction, never a value. A section
+  table that reprints appendix rows carries the appendix's corrections
+  (lint `section-potential-agrees-with-appendix`: 17.3's table printed
+  +0.558 where Appendix L had been corrected to +0.595).
 - **A constant is data like an atomic mass.** A constant the page states
   that Appendix D's value does not round to is replaced on the page by
   Appendix D's value at the page's figures, with one Source note where it
@@ -2041,7 +2060,11 @@ with the sentence that says which: "Enter the complete ionic equation.",
 "Enter the net ionic equation.", "Enter the equation for the reaction of
 magnesium." Two of them may share one key (4.1: a reaction with no spectator
 ion); both stand, and the footer does NOT say so — it would hand over the
-second key.
+second key. **Equations the stem does not ask for are not items**: where
+the answer prints equations as its working and the stem asks for a
+prediction and a value (17.3's second Check Your Learning), the value and
+the verdict are graded and the equations are the checks of the
+`selfcheck` that closes the unit.
 
 ### `reaction-type`
 
@@ -2395,7 +2418,7 @@ Rules for the key and the stem:
   H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
   of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
   A substance the module prints under two formulas adds each such writing of the key
-  (`B(OH)₃` for `H₃BO₃`, 15.2). **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1).
+  (`B(OH)₃` for `H₃BO₃`, 15.2). **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1). **An equation item whose stem names whole salts and whose key shows ions closes "…, omitting spectator ions."** ("Enter the cell reaction, omitting spectator ions.", 17.3 printed 25): without it the salt form is a second right answer the grader refuses. A cell schematic's "Omitting spectator ion identities," opens its stem instead — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a
@@ -2561,6 +2584,7 @@ any writing the formula field takes (`Mg2+`, `Mg^2+`, `Mg²⁺`).
 | The order of the phases within a half-cell | fixed |
 | The order of two species in one phase (`Cu⁺, Cu²⁺`) | free |
 | State symbols | optional, as in the equation form: a state typed is compared |
+| H⁺ or H₃O⁺ for the hydrogen ion | free: H₃O⁺, typed or keyed, is read as H⁺, as in the equation form (a rename alone; its state is compared, and both typed where the key has one is a species extra) |
 | A concentration typed (`1 M Cu²⁺(aq)`, `Cu²⁺(aq, 0.15 M)`, `Cu²⁺(1 M)`) | refused, whether or not the rest is right |
 
 The field carries no typing guide, so the stem closes with the sentence
@@ -2580,7 +2604,8 @@ anode or that one is missing.
 | `Pt \| Cu+ \| Cu2+ \|\| Au3+ \| Au`, `Pt \| Cu+, Cu2+ \|\| Au3+, Au`, `Pt \| Cu+ \|\| Au3+ \| Au`, `Pt \| Cu+, Cu2+ \|\| Au3+ \| Au \| Pt`, `Pt \| Cu+, Cu3+ \|\| Au3+ \| Au` | the same key | incorrect | No message: a line for a comma or a comma for a line, a species missing or extra, a charge wrong |
 | `the anode is gold` | the same key | incorrect | "That does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2." — what the formula field says of prose |
 | `Pt \| H2(g) \| H+(aq) \|\| Cu2+ \| Cu`, `Pt\|H2\|H+\|\|Cu2+\|Cu` | `Pt(s) \| H₂(g) \| H⁺(aq) ‖ Cu²⁺(aq) \| Cu(s)` | correct | three phases in a half-cell, a gas |
-| `Pt \| H+(aq) \| H2(g) \|\| Cu2+ \| Cu`, `Pt \| H2(g) \| H3O+(aq) \|\| Cu2+ \| Cu` | the same key | incorrect | No message: the phases in another order; H₃O⁺ is not read as H⁺ in a schematic |
+| `Pt \| H2(g) \| H3O+(aq) \|\| Cu2+ \| Cu` | the same key | correct | H₃O⁺ read as H⁺, as in the equation form |
+| `Pt \| H+(aq) \| H2(g) \|\| Cu2+ \| Cu` | the same key | incorrect | No message: the phases in another order |
 | `Pt \| H2(g, 1 atm) \| H+ \|\| Cu2+ \| Cu` | the same key | form | "“H2(g, 1 atm)” does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2." — a pressure is not read |
 
 Rules for the key and the stem:

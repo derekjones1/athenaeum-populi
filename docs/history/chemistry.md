@@ -15141,3 +15141,240 @@ suite was not re-run. Cost: the builder 317k (Opus), three blind solves
 ### Next
 
 Unchanged: Sections 17.3–17.7 from `docs/briefs/chemistry/run.md`.
+
+## Section 17.3, and H₃O⁺ read as H⁺ in a schematic: two prints of one potential, a table no gate read, and six checks from the readings (December 3, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit bcddb82e, one section
+(17.3 Electrode and Cell Potentials, m68823; PDF indexes 822–828,
+exercises 849–850, offset +20). Derek asked for "the next section" and for
+the open question of the last entry; the parent read that as 17.3 alone.
+A one-section run: the parent wrote the run facts and the landing line
+itself, and no values agent ran (every key is one subtraction of two table
+values, worked in the facts to two digits beyond the key).
+
+17.3: two figures, the table of 37 potentials, two worked examples, three
+Key terms, one Key equation; six body items from the two Check Your
+Learnings (3 fill-ins, 2 choices, 1 self-check); 18 Practice items (6
+fill-ins, 7 choices, 5 text-recall items, of which 4 are fillers for the
+two objectives the source keys nothing under); all 3 keyed exercises, 3
+unkeyed omitted.
+
+### Derek's two decisions, before the wave
+
+1. **H₃O⁺ typed for a key's H⁺ grades correct in a cell schematic**, both
+   directions (`asHydrogenIon`, exported from `check-chem.mjs`, used by
+   `check-cell.mjs`'s phase comparison; three cases seen to fail first).
+   Unchanged, and confirmed by reading: the key lint, `cellUnnamedElement`,
+   and `verify:source-keys`, which holds a key to the source's own
+   writing. No key on disk holds H⁺, so the `hydronium-for-proton` typed
+   writing is unit-tested only.
+2. **Copper's potential is the section table's +0.34 V.** The module
+   prints +0.337 in its body and figure and Appendix L prints +0.337; its
+   table prints +0.34, and its first example, both ±0.47 V results, and
+   printed 23 are worked from +0.34. Printed 21 (b) — the reaction the
+   first example works — is keyed +0.46 V against the source's +0.4626.
+
+### Agents
+
+A gate agent in three rounds, the author, the checker, the claim pass, the
+consistency reader, the fix check, a lints agent, a sweep agent, an errata
+Clerk, and three blind solvers. About 2.2M subagent tokens: gate 356k,
+author 308k, checker 219k, claim pass 128k, consistency 245k, fix check
+124k, lints 228k, sweep 97k, errata (Sonnet) 127k, solves 61k, 191k, 75k.
+The author and the checker each read the required part of the playbook
+whole (`reader:measure`).
+
+### Gates taught, each with a test seen to fail first
+
+`tools/verify/verify-source-keys.chapter-17b.test.mjs`:
+
+- The source's "−0. 47 V" was read as −0 and 47 (`strayPointSpace`,
+  `keyed-units.mjs`).
+- A potential fill-in passed with either sign, and both verdict choices
+  failed, under a stem that asks two reactions: each is held to the
+  reaction its closing names (`reactionClause`).
+- A state symbol changed in a self-check's equation read `verbatim`, so
+  the Br₂ correction's deviation entry would have failed as stale; a model
+  answer's word changes are now reported where the source answers with a
+  reaction.
+- A stem that keeps the source's reference to another section's figure,
+  with the cell restated in a parenthesis, fell below the match floor
+  (`withoutCrossReference`). One verdict moved in the corpus, this item's.
+
+### What the readings found
+
+- **Checker** (4 defects, 8 concerns): the table's last row, Li⁺/Li, was
+  dropped at assembly and every gate passed; printed 25's equation item
+  refused the whole-salt equation under a stem that names the salts (it
+  closes "…, omitting spectator ions."); the footer's leak clause missed a
+  choice's key; hints that said "subtract the anode's … from the
+  cathode's" — the forms file's wording, which the parent had passed
+  against "Hints" without seeing it.
+- **Claim pass** (5 findings): the table's basic permanganate row at
+  +0.558, which erratum 3496 had corrected in Appendix L and had said this
+  module carries — the parent had not grepped the log (now a parent rule);
+  PbSO₄/Pb at −0.3505, the CRC's lead-amalgam value; the second example's
+  unbalanced Cr + Fe²⁺ ⟶ Cr³⁺ + Fe; two wordings kept as printed.
+- **Consistency reader** (17 items): no rule said which table wins; a
+  schematic in a fill-in stem was Unicode where a reaction would be math;
+  printed 25's fill-in kept the source's yes-or-no question where 16.4
+  drops it; the first Check Your Learning had lost the source's sentence.
+- **Fix check**: two footer misstatements, and a hint that handed over the
+  reading that decides a sign.
+- The author overturned one ruling, rightly: blanking "hydrogen" in a
+  cloze is given away by the glossary-recall stem on the same page.
+
+### Rulings
+
+- The Zn²⁺/Zn row stands in its numerical place and Mg²⁺ has its plus
+  sign, with a Source note under the table; the permanganate row prints
+  Appendix L's +0.595, in the same note.
+- The second Check Your Learning writes Br₂(*aq*) in both equations (the
+  source: Br₂(*l*), Br₂(*s*)); the second example's equation is printed
+  balanced. Each with a Source note.
+- A potential is keyed bare when positive, displayed with its sign, and
+  closes "Enter the standard cell potential in volts."; each part is a
+  fill-in then a choice, not a `followup`.
+- Kept as printed: PbSO₄/Pb (Appendix L prints the same), "the definition
+  of cell potential", the Summary's potential "is the energy", 1 bar
+  beside 1 atm, 298 K beside 298.15 K.
+
+### The blind solve
+
+23 items: **23 agreed, none disagreed, none flagged, no row inside an
+allowance.** After the sweep: 8 of the 10 re-hashed items solved again
+(7 agreed; 5.2's calorimeter item flagged unsigned 2.2 as also defensible,
+adjudicated by the sign rule), then 16.4's item once more after its stem
+was corrected, 1 of 1. Two hint-only edits (9.3) carried by
+`ledger-carry plan`.
+
+### Lints and gates from the readings, and the sweep
+
+All on, zero hits:
+
+- `compareSectionTables` (`verify-source-tables.mjs`): a section page's
+  table against the CNXML's rows and each row's last numeric cell. The
+  book's 15 differences are corrections that carry a Source note; they are
+  registered in `SECTION_TABLE_NOTES`, where an entry without its note, or
+  a stale one, fails.
+- `section-potential-agrees-with-appendix`, `body-equation-balances` (577
+  of the book's 703 body equations read; skeletons the page calls
+  unbalanced are skipped), in `tools/lint/chemistry-ch17.mjs`.
+- `hint-names-operation`: 2 hints of 9.3 rewritten.
+- `footer-quotes-textin-key`: six quotations on 6.1, 6.5, 7.6, and 11.5
+  reworded.
+- `number-field-asks-choice`: the playbook's "a number field stops at its
+  part's first question (gate)" had no check behind it. Four fill-ins
+  fixed (5.2, 6.1, 8.4, 16.4), each with its footer clause.
+
+**Two of the sweep's fixes were wrong, and the parent's first diagnosis of
+them was wrong too.** The lint first fired on 1.6's two yes-or-no
+exercises, whose stems hold one question; the fix rewrote the source's
+sentence. The parent restored both and the lint now fires only when the
+stem also asks something of its own. On 16.4 the fix removed the
+fill-in's own question with the choice's, and the keys gate stopped
+pairing the item (word overlap 0.435 against a floor of 0.5; the confirmed
+count fell by one with no failure). The stem now keeps its own question.
+The parent had read the lost item off the gate agent's scratch
+`engine-gate.mjs`, which judged every page as 17.3 and printed "unmatched"
+for all of them; the count, not the script, was the evidence.
+
+Also in the sweep: printed 21 (c) and (d) split after the arrow, as
+"Stems" already requires of a reaction too long for its card.
+
+### Errata
+
+3887–3896, ten entries: the key of 21 (b); the bromine states; the table's
+Mg²⁺ and zinc row; the permanganate row; the unbalanced equation; four
+typos; "definition of cell potential"; the Summary's "energy"; the alts
+and the table's `summary` attribute; PbSO₄/Pb in the table and Appendix L
+(the two CRC rows read by the parent in the saved file). Two deviation
+entries (3887 key, 3888 solution), five decisions entries. One "Reviewed
+and not errata" block.
+
+### Lessons, and where each went
+
+- **Gates and lints**: the four gate fixes and six checks above.
+- **Rules** (`docs/subjects/chemistry.md`): which table keys an item when
+  a section table and an appendix print one datum differently, with the
+  item note's wording; a schematic in a `fillin` or `multiplechoice` stem
+  is math; a figure of another section is referenced as an example of one
+  is; equations a stem does not ask for are a self-check's checks; an
+  equation item whose stem names whole salts closes "…, omitting
+  spectator ions.", the cell form's prefix being the named exception; H⁺
+  or H₃O⁺ free in a schematic (the verdict table's row split).
+- **Parent rule** (`run.md`): the errata log is grepped for the run's
+  module ids before the run facts are written.
+- **History only**: a forms file's hints are read against "Hints" word by
+  word (the rule exists; the parent skimmed); a scratch gate script is
+  tried on a second page before its verdicts on other pages are believed;
+  a drop in a gate's confirmed count with no failure is a finding.
+- The earlier pages' words for the new section: none found. The landing
+  and the cover list 17.3 and name the four sections still being written.
+- The `\dfrac` watch list: none this run.
+
+Words: `docs/subjects/chemistry.md` 36,414 → 36,804; `run.md` 7,306 →
+7,353.
+
+### Close-out
+
+`npm test` green (12,945 tests); `verify:replay`, `source:verify`, the
+build, `check:build` (8,107 files) green. Baselines: `--min-replayed`
+10,305 → 10,309; `--min-exercises` 20,130 → 20,154; `--min-confirmed`
+8,981 → 9,002; `--min-covered` 5,816 → 5,824. `verify:typed` on chapter
+17: 52 keys, 0 not graded correct; the variants' five refusals are the
+"1 M" writings on 17.2, as expected. At 390 px the page's `scrollWidth`
+equals its `clientWidth` (measured before the rulings round); three tiles
+read by the parent; no rendered-page reader ran. The browser
+suite: 208 passed, 2 skipped.
+
+### For Derek
+
+1. **PbSO₄ + 2e⁻ ⟶ Pb + SO₄²⁻ at −0.3505 V** is the CRC's value for the
+   lead-amalgam electrode; solid lead is −0.3588. Appendix L and 17.3's
+   table both print −0.3505, kept under "a stale value is not a defect".
+   **Recommendation:** correct both pages together before 17.5 is
+   written, as the permanganate row was corrected (it is a sibling
+   reaction's value, not a stale one), after reading 17.5's lead-acid
+   numbers for which value they use. The other side keeps it, with
+   erratum 3896 as the record.
+2. **A plus sign on a positive signed display.** 17.3 prints it on every
+   potential, as the source does; chapter 16 prints it on one ΔS and no
+   ΔG; 17.4's source keys mix the two. **Recommendation:** every signed
+   quantity's display prints "+" when positive, whatever the source
+   prints, written under `answerDisplay` and swept through chapter 16 at
+   the 16–17 consolidation (displays only; no key or hash moves). The
+   other side follows the source's print item by item.
+3. **`last-digit:1` on a two-figure potential** grades 0.45 and 0.47
+   right for +0.46 V. It is the house form for a key fetched from a
+   table (chapter 16), and on the first Check Your Learning it also takes
+   the −0.46 that +0.337 gives. **Recommendation:** keep. The other side
+   is `last-digit:0` where both data are on the page.
+4. **The parenthesis naming the page's own table follows the reaction**
+   in 16 stems, where "Stems" says binding words come "never after an
+   equation"; the ledger binds it correctly there. **Recommendation:**
+   keep, and say at the consolidation that a table parenthesis is not a
+   binding phrase.
+5. **Three things the gate agent met and did not change**: 11.4's
+   271.496 → 271.49 carries a Source note and no deviation entry, and the
+   keys gate does not see it; a potential key one unit from the source's
+   print would be routed to the atomic-mass register rather than refused;
+   a minus typed as an en dash reads `invalid` in a fill-in.
+   **Recommendation:** the first is a re-review row of 11.4; the second
+   and third are one grader-and-gate task before 17.4, whose keys are
+   signed and table-fetched.
+6. **Remarks on finished pages, not acted on**: 6.1's footer prints
+   "blackbody", a key of that page, unquoted (the new lint reads
+   quotations only); 8.4 has two choices with one stem word for word;
+   5.2's calorimeter alt omits the picture's "Thermometer" label.
+   **Recommendation:** one re-review row each.
+
+Carried: chapter 17's "0 kJ/mol" form (17.4), the stem-or-caption typo
+rule, the unused four-scenarios images, and the two state-symbol lints to
+merge (the 16–17 consolidation).
+
+### Next
+
+Sections 17.4–17.7, from `docs/briefs/chemistry/run.md`; prep stands
+(media, PDF pages 828–852, inventory, offsets). That run removes the
+landing's "being written" paragraph and closes the 16–17 block.

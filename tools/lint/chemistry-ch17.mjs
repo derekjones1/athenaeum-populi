@@ -5,7 +5,10 @@
  * on a Chemistry page. A lint is on only where the whole book was measured
  * clean; the counts are recorded below `CH17_LINTS_ON`.
  */
+import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
+import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
+import { equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
 import { stateFix } from './chemistry-ch13.mjs';
 
 /*
@@ -46,8 +49,231 @@ export function uprightStateInTextinStem(text, items) {
   return hits;
 }
 
+/*
+ * 2. A number field stops at its part's first question (playbook, "A choice
+ *    and the self-check under it are one question"; gate round 2, 17.3). The
+ *    "(gate)" there was the keys gate's reading allowance (keyed-units.mjs
+ *    `firstAsk`: a fill-in that prints a lettered part only to its first
+ *    question is still that part's) — nothing refused a field that printed
+ *    the question on: 17.3's printed 25 kept "Is the reaction spontaneous at
+ *    standard conditions?" over its fill-in and its equation field, the
+ *    choice after them the item that answers it. Read: a fill-in, or a
+ *    `textin` with answerForm equation or formula, whose stem holds a
+ *    question sentence before its closing sentence, where a later
+ *    multiple choice prints the same sentence and closes with a question
+ *    that asks it (four in five of its content words). A question the
+ *    number itself answers (16.3's "What can you say about the values of
+ *    ΔS_univ?" over its fill-in, a choice per temperature after it) is not
+ *    the choice's, and is left.
+ */
+const sentencesOf = (text) => String(text ?? '').split(/(?<=[.?!][)”’"]?)\s+(?=[A-Z(¿$])/).map((sentence) => sentence.trim()).filter(Boolean);
+const STOP = new Set(['the', 'and', 'are', 'for', 'was', 'were', 'what', 'this', 'that', 'with', 'from', 'does', 'will', 'its', 'not', 'nonspontaneous']);
+const contentWords = (text) => String(text ?? '').toLowerCase().replace(/\$[^$]*\$/g, ' ').match(/[a-z]{3,}/g)?.filter((word) => !STOP.has(word)) ?? [];
+const IMPERATIVE_ASK = /^(?:Calculate|Determine|Find|Compute|Predict|Estimate|Write|Identify|Give|State|Explain|Show|Name|Describe)\b/;
+export function numberFieldAsksChoice(text, items) {
+  const hits = [];
+  const fields = items.filter((item) => item.kind === 'fillin' || (item.kind === 'textin' && /^(?:equation|formula)$/.test(String(item.params.answerForm ?? ''))));
+  const choices = items.filter((item) => item.kind === 'multiplechoice');
+  for (const field of fields) {
+    const sentences = sentencesOf(field.params.question);
+    // The field's own ask: a question or an imperative of the stem, besides
+    // the choice's question. A stem whose only ask is the choice's (1.6's
+    // weight lifter and Erlenmeyer flask: the number is the working behind
+    // the yes-or-no question) cannot stop before it, and is left.
+    const asks = sentences.slice(0, -1).filter((sentence) => sentence.endsWith('?') || IMPERATIVE_ASK.test(sentence));
+    for (const asked of sentences.slice(0, -1).filter((sentence) => sentence.endsWith('?'))) {
+      if (!asks.some((ask) => ask !== asked)) continue;
+      const words = contentWords(asked);
+      if (!words.length) continue;
+      const answering = choices.find((choice) => {
+        if (choice.index <= field.index || !String(choice.params.question ?? '').includes(asked)) return false;
+        const closing = new Set(contentWords(sentencesOf(choice.params.question).pop()));
+        return words.filter((word) => closing.has(word)).length / words.length >= 0.8;
+      });
+      if (answering) hits.push({ index: field.index, message: `${field.kind} (${String(field.params.question).slice(0, 40)}…): its stem asks "${asked}" before its closing sentence, and the choice after it answers that question — a number or equation field stops at its part's first question (playbook, "A choice and the self-check under it are one question"); end this stem before it, and keep it in the choice's` });
+    }
+  }
+  return hits;
+}
+
+/*
+ * 3. A section table that reprints Appendix L's half-reactions prints its
+ *    values (readings of 17.3: its table printed +0.558 for MnO₄⁻ + 2H₂O +
+ *    3e⁻ ⟶ MnO₂ + 4OH⁻ where Appendix L had been corrected to +0.595,
+ *    erratum 3496). Read: every row of a Chemistry page's Markdown table
+ *    whose first cell is a half-reaction (an arrow and an electron) that
+ *    Appendix L also prints — the species matched, state symbols ignored —
+ *    prints in its last cell the appendix's value rounded to the row's own
+ *    decimals (17.3's +0.34 for copper, the appendix's +0.337). The appendix
+ *    is read from this repository's page.
+ */
+const APPENDIX_L = 'content/physical-sciences/chemistry/appendices/l-standard-electrode-half-cell-potentials.md';
+const halfReactionKey = (cell) => pageSkeleton(cell).replace(/\((?:aq|s|l|g)\)/g, '');
+const isHalfReaction = (key) => /→/.test(key) && /e-/.test(key);
+const potentialOf = (cell) => {
+  const match = /^([+-]?)(\d+)(?:\.(\d+))?$/.exec(pageSkeleton(cell));
+  return match ? { text: pageSkeleton(cell), value: Number(`${match[1]}${match[2]}.${match[3] ?? ''}`.replace(/\.$/, '')), decimals: (match[3] ?? '').length } : null;
+};
+let appendixCache = null;
+function appendixPotentials(appendix) {
+  if (appendix === undefined && appendixCache) return appendixCache;
+  const text = appendix ?? readFileSync(new URL(`../../${APPENDIX_L}`, import.meta.url), 'utf8');
+  const map = new Map();
+  for (const table of pageTables(text).tables) {
+    for (const row of table.rows) {
+      const key = halfReactionKey(row[0] ?? '');
+      const potential = potentialOf(row.at(-1) ?? '');
+      if (isHalfReaction(key) && potential && !map.has(key)) map.set(key, potential);
+    }
+  }
+  if (appendix === undefined) appendixCache = map;
+  return map;
+}
+export function sectionPotentialAgreesWithAppendix(text, items, filename = '', { appendix } = {}) {
+  if (String(filename).replace(/\\/g, '/').endsWith(APPENDIX_L)) return [];
+  const potentials = appendixPotentials(appendix);
+  const hits = [];
+  const lineStarts = [0];
+  for (let at = text.indexOf('\n'); at !== -1; at = text.indexOf('\n', at + 1)) lineStarts.push(at + 1);
+  for (const table of pageTables(text).tables) {
+    table.rows.forEach((row, index) => {
+      const key = halfReactionKey(row[0] ?? '');
+      const printed = potentialOf(row.at(-1) ?? '');
+      const listed = isHalfReaction(key) && printed && potentials.get(key);
+      if (!listed) return;
+      // Rounded half away from zero; a row that prints more decimals than
+      // the appendix claims a figure the appendix does not have.
+      const rounded = Math.sign(listed.value) * Math.round(Math.abs(listed.value) * 10 ** printed.decimals + 1e-9) / 10 ** printed.decimals;
+      const agrees = printed.decimals <= listed.decimals && Math.abs(printed.value - rounded) < 1e-12;
+      if (!agrees) hits.push({ index: lineStarts[table.line + 1 + index] ?? 0, message: `the table's row for ${String(row[0]).slice(0, 60)} prints ${printed.text} V, and Appendix L prints ${listed.text} V for the same half-reaction — a section table that reprints an appendix row prints the appendix's value, rounded to the row's decimals (17.3 printed +0.558 where Appendix L had been corrected to +0.595)` });
+    });
+  }
+  return hits;
+}
+
+/*
+ * 4. Every equation the body prints balances (readings of 17.3: its second
+ *    example printed Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, now written
+ *    balanced with a Source note). Read: every `\ce{…}` with one arrow in the
+ *    math of the page's body — before `## Practice`, items and the footer
+ *    blanked — that check-chem.mjs's equation reader reads (`equationBalance`:
+ *    one arrow, every species a formula); one that balances in no reading of
+ *    its species is a hit.
+ */
+const ceGroups = (tex) => {
+  const out = [];
+  for (const match of tex.matchAll(/\\ce\s*\{/g)) {
+    let depth = 1;
+    let at = match.index + match[0].length;
+    for (; at < tex.length && depth; at += 1) depth += tex[at] === '{' ? 1 : tex[at] === '}' ? -1 : 0;
+    out.push({ offset: match.index, body: tex.slice(match.index + match[0].length, at - 1) });
+  }
+  return out;
+};
+/** The page's body: before `## Practice`, every shortcode (an item's text included) and the footer blanked. */
+export function pageBody(text) {
+  const practice = String(text).search(/^##[ \t]+Practice\b/m);
+  let body = practice === -1 ? String(text) : String(text).slice(0, practice);
+  body = body.replace(/\{\{<\s*(selfcheck|multiplechoice|sortbins)\b[\s\S]*?\{\{<\s*\/\1\s*>\}\}/g, blankPreservingOffsets)
+    .replace(/\{\{<[\s\S]*?>\}\}/g, blankPreservingOffsets)
+    .replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
+  return body;
+}
+// What the page says an equation is not yet: a skeleton (4.1's "(unbalanced)",
+// 17.1's "unbalanced") or the start of a balancing (4.2's "Write a balanced
+// equation for …" over its skeleton), in the span or the paragraph above it.
+const UNBALANCED_SAID = /\bunbalanced\b|\bskeleton\b|\bwrite a balanced\b|\bbalanc(?:e|ing) (?:the|this|it)\b/i;
+export function bodyEquationBalances(text) {
+  const hits = [];
+  const body = pageBody(text);
+  for (const span of mathSpans(body, { allowNewlines: true })) {
+    const before = body.slice(0, span.index).trimEnd();
+    const paragraph = before.slice(before.lastIndexOf('\n\n') + 1);
+    if (UNBALANCED_SAID.test(span.tex) || UNBALANCED_SAID.test(paragraph.replace(/\$\$[\s\S]*?\$\$/g, ''))) continue;
+    for (const group of ceGroups(span.tex)) {
+      if (!/->|<=>|<-->|⟶|→|⇌/.test(group.body)) continue;
+      // A group that is part of an equation printed across several (14.3's
+      // "HA(aq) + \ce{H2O(l) <=> H3O+(aq)} + A⁻", 4.1's "\frac{7}{2}\,\ce{O2 -> …}",
+      // 17.1's "\ce{3Cu(s) -> 3Cu^2+(aq)} + 6e⁻") is not read alone.
+      const outsideBefore = span.tex.slice(0, group.offset).replace(/\\[,;:! ]|\\quad|\\qquad/g, ' ').trimEnd();
+      const outsideAfter = span.tex.slice(group.offset + group.body.length + 5).replace(/^\s*\}/, '').replace(/\\[,;:! ]/g, ' ').trimStart();
+      if (/[+}\d]$/.test(outsideBefore) || /^[+\d\\]/.test(outsideAfter) && !/^\\(?:\\|q?quad|text|end)/.test(outsideAfter)) continue;
+      const { read, balanced } = equationBalance(group.body);
+      if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in atoms and charge — a displayed reaction is printed balanced (17.3's Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, is written balanced with a Source note)` });
+    }
+  }
+  return hits;
+}
+
+/*
+ * 5. A hint that names the arithmetic after its first word (readings of
+ *    17.3: "Find which species is oxidized …, then subtract the anode’s …
+ *    from the cathode’s" passed, since lints-leaks.mjs reads a hint's
+ *    opening word only; playbook "Hints": "Divide the mass by the volume" is
+ *    the forbidden shape). Read: an imperative subtract, add, divide, or
+ *    multiply that opens a clause anywhere after the hint's first word and
+ *    names both operands — "subtract A from B", "add A to B", "add A and B",
+ *    "divide A by B", "divide A into B", "multiply A by B", "multiply A and
+ *    B". A hint whose opening word is the arithmetic is the opening-word
+ *    lint's. Adding a species "to the side" or "to both sides" balances an
+ *    equation and is not read.
+ */
+const OPERATION = /(?:^|[.;:]\s+|,\s*(?:then\s+|and\s+)?|\b(?:then|and)\s+)((subtract|add|divide|multiply)\s+((?:(?![.;:,]|\b(?:from|to|by|into|and)\b)\S+\s*){1,10}?)\b(from|to|by|into|and)\s+([^.;:,]+))/gi;
+const PAIRS = { subtract: ['from'], add: ['to', 'and'], divide: ['by', 'into'], multiply: ['by', 'and'] };
+const OPENING_ARITHMETIC = /^(?:first,?\s+)?(?:multiply|divide|add|subtract|cube|square)\b/i;
+export function hintNamesOperation(text, items) {
+  const hits = [];
+  for (const item of items.filter((entry) => entry.kind !== 'selfcheck')) {
+    const hint = String(item.params.hint ?? '');
+    if (!hint || OPENING_ARITHMETIC.test(hint)) continue;
+    for (const match of hint.matchAll(OPERATION)) {
+      const [, phrase, verb, , joint, second] = match;
+      if (!PAIRS[verb.toLowerCase()].includes(joint.toLowerCase())) continue;
+      if (/^(?:the|each|both|either)\s+sides?\b/i.test(second.trim())) continue;
+      // A relative clause is one operand's ("add the electrons that fill its valence s and p orbitals", 7.1).
+      if (/\b(?:that|which|who|whose)\b/i.test(match[3])) continue;
+      hits.push({ index: item.index, message: `${item.kind} (${String(item.params.question ?? '').slice(0, 40)}…): the hint ${JSON.stringify(phrase.trim())} names the arithmetic and both its operands — a hint names the tool (the equation by name, the rule, the table), never the operation on this item's quantities (playbook "Hints": "Divide the mass by the volume")` });
+    }
+  }
+  return hits;
+}
+
+/*
+ * 6. A footer quotation that prints a `textin`'s plain-word key (readings of
+ *    17.3: its footer quoted “the difference in potential between”, the key
+ *    and the accept of a cloze on the page; playbook: a footer prints no key,
+ *    and lints-leaks.mjs's footer-key rule reads numbers, formulas, and
+ *    equations only). Read: every quotation (“…”, "…") inside the footer
+ *    (`<small>…</small>`); a word `textin`'s key or accept member of two or
+ *    more words, or of one word of six or more letters, printed whole inside
+ *    it (case and the curly apostrophe folded) is a hit, once per quotation.
+ */
+const fold = (text) => String(text).toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
+export function footerQuotesTextinKey(text, items) {
+  const hits = [];
+  const words = items.filter((item) => item.kind === 'textin' && !item.params.answerForm);
+  for (const footer of String(text).matchAll(/<small>[\s\S]*?<\/small>/g)) {
+    const quotes = [...footer[0].matchAll(/“([^”]*)”|"([^"]*)"/g)].map((quote) => ({ text: fold(quote[1] ?? quote[2]), index: footer.index + quote.index }));
+    const spellingsOf = (item) => [item.params.answer, ...String(item.params.accept ?? '').split('|')].map(fold)
+      .filter((spelling) => spelling && (spelling.includes(' ') || /^\p{L}{6,}$/u.test(spelling)));
+    const holds = (quote, spelling) => new RegExp(`(?<![\\p{L}\\p{N}])${spelling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(quote);
+    for (const quote of quotes) {
+      const keyed = words.map((item) => ({ item, found: spellingsOf(item).find((spelling) => holds(quote.text, spelling)) })).filter((entry) => entry.found);
+      if (!keyed.length) continue;
+      const [{ item, found }] = keyed;
+      hits.push({ index: quote.index, message: `the footer quotes “${quote.text.slice(0, 60)}”, which prints ${JSON.stringify(found)}, the key or an accepted answer of the textin (${String(item.params.question ?? '').slice(0, 40)}…)${keyed.length > 1 ? ` and of ${keyed.length - 1} more` : ''} — name the item by where its sentence is ("a cloze on the second body paragraph's sentence about what may be measured"), never by its words` });
+    }
+  }
+  return hits;
+}
+
 export const CH17_LINTS = Object.freeze({
   'upright-state-in-textin-stem': uprightStateInTextinStem,
+  'number-field-asks-choice': numberFieldAsksChoice,
+  'section-potential-agrees-with-appendix': sectionPotentialAgreesWithAppendix,
+  'body-equation-balances': bodyEquationBalances,
+  'hint-names-operation': hintNamesOperation,
+  'footer-quotes-textin-key': footerQuotesTextinKey,
 });
 
 /**
@@ -55,4 +281,36 @@ export const CH17_LINTS = Object.freeze({
  * stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge Check 12–15),
  * swept the same day, then on.
  */
-export const CH17_LINTS_ON = Object.freeze(['upright-state-in-textin-stem']);
+export const CH17_LINTS_ON = Object.freeze(['upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
+/*
+ * Measured December 3, 2026 (whole book, gate round 2): number-field-asks-choice
+ * — 6 stems on 6 pages (1.6 L392 and L583, 5.2 L400, 6.1 L441, 8.4 L289,
+ * 16.4 L734), none on 17.3; swept the same day (each fill-in stops at the
+ * question it keys, a footer clause each), then on. Narrowed the same day:
+ * 1.6's two were not defects (each stem's only ask is the choice's yes-or-no
+ * question, the number its working; their stems are the source's again), so
+ * a hit needs an ask of the field's own beside the choice's question;
+ * re-measured with 1.6 restored, 0.
+ */
+/*
+ * Measured December 3, 2026 (whole book, readings of 17.3):
+ * section-potential-agrees-with-appendix — 0 hits (36 of 17.3's 37 rows are
+ * Appendix L rows and agree; the +0.558 replayed on 17.3 fails), on.
+ * body-equation-balances — 13 hits before the page's own words were read
+ * (six skeletons marked "unbalanced" in 4.1 and 17.1, 4.2's skeleton under
+ * "Write a balanced equation for", four groups of an equation printed across
+ * several \ce groups in 4.1, 14.3, 14.7, 17.1); 0 after; 577 of the book's
+ * 703 body equations read. On.
+ * hint-names-operation — 4 hits; two in 7.1 were one operand holding "and"
+ * ("the electrons that fill its valence s and p orbitals"), read out; 2
+ * remain, both 9.3 ("then divide the mass by the moles", "then divide it by
+ * the mass of one empirical-formula unit"); swept the same day (the
+ * definition of molar mass; how many empirical-formula units make one
+ * molecule), then on.
+ * footer-quotes-textin-key — 6 quotations on 4 pages (6.1 L460 “the
+ * blackbody figure above”; 6.5 L343 “first ionization potential” and “1st
+ * ionization energy”; 7.6 L990 “tetrahedral” and “tetrahedral geometry”, 11
+ * items; 11.5 L218 “(shown in the drawing of a Cottrell precipitator
+ * below)”); swept the same day (each clause describes the change without
+ * printing the key or accept), then on.
+ */

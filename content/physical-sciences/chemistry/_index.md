@@ -84,9 +84,9 @@ chemistry, and nuclear chemistry.
   Lewis acids and bases, and coupled equilibria.
 - **Thermodynamics** — spontaneity, entropy, the second and third laws
   of thermodynamics, and free energy.
-- **Electrochemistry** — redox chemistry and galvanic cells; electrode and
-  cell potentials, potential, free energy, and equilibrium, batteries and
-  fuel cells, corrosion, and electrolysis are being written.
+- **Electrochemistry** — redox chemistry, galvanic cells, and electrode
+  and cell potentials; potential, free energy, and equilibrium, batteries
+  and fuel cells, corrosion, and electrolysis are being written.
 
 ## Appendices
 

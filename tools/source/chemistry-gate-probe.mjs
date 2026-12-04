@@ -23,7 +23,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
+import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, strayPointSpace, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquations, answerOrders, judgeKeyedUnit, judgedVerdict, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CELL_CLOSING_LONG, CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
@@ -61,7 +61,8 @@ export const askOf = (unit, units = []) => {
  * options are the parts.
  */
 export function itemsFor(unit, units, { abbreviations = [] } = {}) {
-  const answer = unit.answer.replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
+  // "−0. 47 V" (17.3) is the numeral the gate reads, −0.47 (`strayPointSpace`).
+  const answer = strayPointSpace(unit.answer).replace(/\s+/g, ' ').trim().replace(/[.;]$/, '');
   const base = { question: askOf(unit, units), figure: figureOf(unit) };
   const chapterSix = chapterSixItems(unit, answer, base, abbreviations);
   if (chapterSix) return chapterSix;

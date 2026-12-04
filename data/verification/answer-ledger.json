@@ -3500,6 +3500,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "0612400e05353b22": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10353296 potential −1.259 V; hint now names the equation for the standard cell potential (checker round); stem stops at the first question (rulings round); hint reworded “as the stem assigns them” (fix check J2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "06178496ebd954b5": {
    "verdict": "ok",
    "note": "m66375 Visual Connection solution fs-id1451634/fs-id1645235 (potassium injection lethality, tied to fig-ch05_03_01): model answer verbatim match. Footer discloses the body note's question wording was used rather than the slightly longer end-of-section repeat. Four CHECKS clauses restate potassium/sodium concentration setup, gradient dissipation, heart-muscle signal transmission, and cardiac arrest. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -8097,6 +8105,14 @@
     "result": "agrees"
    }
   },
+  "0e534a1425ac8894": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (c) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0e543fcd3a74408d": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Electron microscopes provide higher magnification, higher resolution, and more detail than light microscopes.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -11740,6 +11756,14 @@
   "14c7d6c3d591e4e6": {
    "verdict": "ok",
    "note": "source MC fs-id1167661316152, key A (goblet cells), source order kept | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "14c8c6ba27b11b2e": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp207136496, molar mass; 8.314*823.15*0.03243/(31.89*0.0560)=124.28 -> 124, source 124 g/mol | carried across the December 3, 2026 lint sweep (hint-only edit)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -15394,14 +15418,6 @@
   "1ae4e23034feb797": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "1ae5abb61424ee0c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm203151232; 400 K = source, stem data only [fillin L734: 400] | round 3: stem unit J/(mol K) (G1, 16.4-8); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -22461,6 +22477,14 @@
     "result": "agrees"
    }
   },
+  "281535020e44bd00": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm226975904, first reaction verdict (nonspontaneous)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2818868022b579ba": {
    "verdict": "ok",
    "note": "glossary recall fs-id1526539 'neurotransmitter'; meaning verbatim; accept neuro-transmitter; placed before action potential | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -22751,6 +22775,14 @@
   "289ceebbc9ece458": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "28a16720c114d01c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp74274064, molecular formula; M = 26.11 g/mol / 13.019 = 2.006 -> C2H2, source C2H2 | carried across the December 3, 2026 lint sweep (hint-only edit)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -36655,6 +36687,14 @@
     "result": "agrees"
    }
   },
+  "426eb8b4835294c5": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm173091280 \"It is only the difference in potential between two half-cells that may be measured\"; accept \"difference in potential\" (the blank with its phrase, checker round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "426efa41642eae9f": {
    "verdict": "ok",
    "note": "24.3 CYU selfcheck; Sep 23 2026 close-out: hint replaced with a location; rubric lines rewritten as verbatim clauses of the model answer (Typhi \"but also Paratyphi\", not \"specifically ... Paratyphi A\"); model answer, rubric, and hint re-read against the module"
@@ -38989,14 +39029,6 @@
   "469d00294dea71c3": {
    "verdict": "ok",
    "note": "source exercise fs-id1172100928824 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "46a5276c64a6ff11": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp74274064, molecular formula; M = 26.11 g/mol / 13.019 = 2.006 -> C2H2, source C2H2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -44293,6 +44325,14 @@
     "result": "agrees"
    }
   },
+  "50941051592dcb1a": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm10620896 (−0. 47 V, stray space; table: −0.1262 − 0.34 = −0.4662); stem now keeps the source sentence with the figure named in it and one parenthesis restating the cell (rulings round); hint now points at the roles the question gives (fix check J1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5098b4c54bc13bb6": {
    "verdict": "ok",
    "note": "source RQ fs-id1481522, key D; REVISED parent ruling: keyed option corrected to \"primary visual perception\" (module fs-id1335742 attributes visual processing to the cerebrocerebellum), Source note on page, DISCLOSED_DEVIATIONS kind key, erratum 2316",
@@ -44901,6 +44941,14 @@
   "51d80d7b5c6a0bd6": {
    "verdict": "ok",
    "note": "fs-id1910316 'Its short length, about 4 cm'; distractors 20 cm male urethra, 30 cm ureters",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "51dc625bd757338b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10353296 equation; closing \"omitting spectator ions\" (checker round); hint now names the equation for the standard cell potential (checker round); stem stops at the first question (rulings round); hint reworded “as the stem assigns them” (fix check J2)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -50148,14 +50196,6 @@
     "result": "agrees"
    }
   },
-  "5b5a0d27196f140c": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idp207136496, molar mass; 8.314*823.15*0.03243/(31.89*0.0560)=124.28 -> 124, source 124 g/mol",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "5b687e96a9787d7f": {
    "verdict": "ok",
    "note": "Review Question fs-idp3290112: keyed 'decrease' matches the CNXML solution (A) and the section's own statement that acids increase H+ concentration, which lowers pH. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -54930,6 +54970,14 @@
     "result": "agrees"
    }
   },
+  "64ecc27d26304c73": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (b) potential, corrected key +0.46 V from the table’s +0.34 (source +0.4626; decision 1, key deviation pending); hint now names the equation for the standard cell potential (checker round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6505d9e74371aef7": {
    "verdict": "ok",
    "note": "Practice selfcheck, unkeyed SA fs-id1167663712531 — model answer assembles the direct-HA titer sentence and the HIA titer sentence, contrasting what is diluted (virus vs. antibody) in each. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -55971,6 +56019,14 @@
    "note": "Source True/False fs-id1167661268608, KEY False, rendered as two-option multiplechoice (True then False), stem not prefixed with 'True or false:'. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "670f3175d10ad85d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm226975904, second reaction potential (+0.5518)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -57271,6 +57327,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "69b77ede1e55eb90": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (d) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "69bf76f610a504fb": {
    "verdict": "ok",
    "note": "source exercise fs-idp17429552 part (a) explanation; model answer = solution part (a) verbatim | chapter 10 close-out sweep, November 19, 2026: a choice and the self-check under it share one hint (lint)"
@@ -57798,6 +57862,14 @@
   "6aa9a264a20d0462": {
    "verdict": "ok",
    "note": "Critical Thinking fs-id2200536: independently translated 5'-AUGGCCGGUUAUUAAGCA-3' codon by codon (AUG-GCC-GGU-UAU-UAA), confirming MAGY with a stop at the fifth codon, matching the source solution. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "6ab00e0aae925668": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm8651504 potential +1.16 V; hint now names the equation for the standard cell potential (checker round); stem “for the following cell schematic”, schematic in math (rulings round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6ab1029fbd8f9443": {
    "verdict": "ok"
@@ -58768,6 +58840,14 @@
   "6cbf8ebfc64cebc3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6cc29c8cde4ea464": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm183275696 \"…is a weaker oxidant than aqueous hydrogen ions\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -61389,6 +61469,14 @@
   "7160dcf6a7017fca": {
    "verdict": "ok",
    "note": "c+a=1650, 4c+12a=14200. Substituting a=1650-c: 4c+12(1650-c)=14200 -> -8c=14200-19800=-5600 -> c=700. Node-verified c=700,a=950 satisfy both equations. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "7163fec67607974d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (d) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "716a2107679b17e6": {
    "verdict": "ok",
@@ -75650,14 +75738,6 @@
     "result": "agrees"
    }
   },
-  "8bfa5476937f2ba9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm115982512 (printed 15) threshold frequency: 5.49e14; 6.66e14 - 7.74e-20/h = 5.49187e14",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "8bfca75948b83db5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -77466,6 +77546,14 @@
    "note": "local item (disclosed in footer + ledger): built strictly from the Vertebrate Axis Formation paragraph's Spemann and Mangold sentence ('This suggested that the dorsal cells were genetically programmed to form the notochord and define the axis.'); no new claim; needed because neither the 3-term glossary nor the summary otherwise covers the axis-formation objective enough to meet the 3-item/1-auto-graded floor. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "8f4ddf0280e083d7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm8651504 verdict spontaneous; hint now names the equation for the standard cell potential (checker round); stem “for the following cell schematic”, schematic in math (rulings round)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -80997,6 +81085,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "95c3c08d42d12b61": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm68277040 (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key, −2.2 kJ, is the solver's own answer. Unsigned 2.2 is not a second key: playbook “The question's words decide a heat key's sign” — “heat involved” is a signed quantity and the item closes “Enter the heat, $q$, in kilojoules.”; the source's printed answer is the heat of the solution with the reaction's sign taken. The water-alone mass (2.1) is not defensible: the stem gives the specific heat “of the resulting solution”. The December 3, 2026 lint sweep dropped only the stem's second question (“Is the reaction exothermic or endothermic?”, kept by the choice that follows); the data, the first question, the closing and the key are unchanged."
    }
   },
   "95c57f560f3fe675": {
@@ -87568,6 +87665,14 @@
     "result": "agrees"
    }
   },
+  "a22ef4694b277953": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (a) verdict spontaneous; hint now names the equation for the standard cell potential (checker round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a234bf8ccf31a9d0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -88401,6 +88506,10 @@
     "result": "adjudicated",
     "note": "source key stands (m46700 Review Question 1, keyed 'all of the above'): the solver's answer agrees with the key; its alsoDefensible flag only notes that the first option is true by the module ('located anterior to the trachea, just inferior to the larynx'), which is exactly why the all-of-the-above key is right — no disagreement."
    }
+  },
+  "a388371660bb46f9": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm226975904, model answer; Br₂(aq) in both equations (decision 3, solution deviation pending); checks now the two equations (checker round)"
   },
   "a38bd86a50910a42": {
    "verdict": "ok",
@@ -90082,6 +90191,14 @@
   "a6aaaf5467ac6620": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a6aff1005a46bd6d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm114393376 (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -92851,6 +92968,14 @@
     "result": "agrees"
    }
   },
+  "abdc22b85410aaef": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm226975904, first reaction potential (0.5355 − 1.0873 = −0.5518)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "abde96111d6afb1d": {
    "verdict": "ok",
    "note": "source exercise fs-idm32841312: rate = k (rate constant at every concentration)",
@@ -94899,6 +95024,14 @@
    "verdict": "ok",
    "note": "2pi/(pi/6)=12; key p1336 PT#17 | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "afbb9d1a3c173516": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (c) (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "afbed0237fe3d109": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95818,6 +95951,14 @@
   "b1b0932881c725ed": {
    "verdict": "ok",
    "note": "source exercise fs-idp16503888 — key tetrahedral; part: the carbon atom in Freon, CCl₂F₂. Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b1b4f3e55c0f900c": {
+   "verdict": "ok",
+   "note": "glossary recall: standard hydrogen electrode (SHE), accept SHE printed by the module; hint now points at the paragraph introducing the reference half-cell (checker round)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -96771,6 +96912,14 @@
   "b34c0f631f41352f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b34d4ea3fd0d19f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (b) verdict spontaneous; hint now names the equation for the standard cell potential (checker round)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -107881,6 +108030,14 @@
   "c7c83b8e19b1d446": {
    "verdict": "ok"
   },
+  "c7cd23ac3fb24e93": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm8651504 equation; hint now names the equation for the standard cell potential (checker round); stem “for the following cell schematic” (rulings round)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c7ce0ae735b36747": {
    "verdict": "ok",
    "note": "source exercise fs-idp67177072 — key square planar; part: TeCl₄²⁻. Enter the molecular structure.",
@@ -108231,6 +108388,14 @@
   "c887b20e2360de7a": {
    "verdict": "ok",
    "note": "source exercise fs-id1167660319505 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c8909ec73dbde805": {
+   "verdict": "ok",
+   "note": "filler multiple choice fixed by body sentences fs-idm199022000 and fs-idm183275696 (silver ion oxidized copper; stronger oxidant has greater E°) and the table (Ag⁺ +0.7996, Pb²⁺ −0.1262)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -113987,15 +114152,6 @@
     "result": "agrees"
    }
   },
-  "d393a5b8f7530054": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm68277040 (printed 25) heat; -2174 J -> -2.2 kJ | December 1, 2026: a hyphenated name word read as its parts (5.2, 8.4) and 9.6's hints naming the graph in its description's words; each move read against its page",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "m68726 fs-idm68277040 answers −2.2 kJ: 153.0 g of solution × 4.18 × 3.4 = 2174 J; −2.1 takes the water alone (the hint names the solution's mass), and the stem now closes “Enter the heat, q,” so the sign is asked."
-   }
-  },
   "d394aa1ce04cf637": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -116655,6 +116811,14 @@
   "d85af082e8ccafb1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d85f02dd2ada30b1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10353296 verdict nonspontaneous; hint now names the equation for the standard cell potential (checker round); hint reworded “as the stem assigns them” (fix check J2)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123893,6 +124057,14 @@
     "result": "agrees"
    }
   },
+  "e62e92906080ef55": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm203151232 (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e632ff10055950e8": {
    "verdict": "ok",
    "note": "source exercise fs-idp14208112(b); key 0.00133 (ruled deviation/row per run-facts decisions and re-rulings; see ledger-15.1.md)",
@@ -124347,6 +124519,14 @@
   "e72f342876f39b95": {
    "verdict": "ok",
    "note": "KC 2 10.2 § § DNA Nucleotides, m58836",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e732fa080bc13f83": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2030592 part (a) potential +2.115 V; hint now names the equation for the standard cell potential (checker round)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -125273,14 +125453,6 @@
   "e9453f64ea1acfee": {
    "verdict": "ok",
    "note": "KC 5 23.4 § Trypanosomes, m66556 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "e946d7f56e38eb86": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm114393376 (answer fs-idm171067584 “two, paramagnetic”): key 2",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -127281,6 +127453,14 @@
    "note": "source exercise fs-idp51217536 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "eccf3e8354266441": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm226975904, second reaction verdict (spontaneous)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -132820,6 +133000,14 @@
   "f72a6c653144e200": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f72d58c06881e9a5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm115982512 (confirmed) — provenance backfilled 2026-12-03 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

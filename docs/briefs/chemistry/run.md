@@ -227,6 +227,11 @@ that triggers it.
      a Source note under the table that cites an authority, and an erratum;
      a row that fails is not cited in a Source note but listed for the
      appendix's own correction.
+   - **The errata log is grepped for the run's module ids before the run
+     facts are written** (`grep -n 'm688NN' docs/openstax-errata.md`): an
+     earlier erratum can name this module as carrying the defect it fixed
+     elsewhere (3496 corrected Appendix L and said 17.3's table printed
+     the same +0.558).
    - **A figure the page calls "to scale" is read against the page's own
      table before a ruling leans on it**, and the ruling says which is the
      authority for what (10.4's carbon dioxide diagram for a reading off it;
