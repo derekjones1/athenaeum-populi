@@ -4119,3 +4119,14 @@ test('an ask for "a fraction or a decimal" (either order) is answered by decimal
   assert.equal(named(lint(fillin('Enter the probability as a fraction.', 'decimal-or-fraction'))).length, 1, 'a fraction alone: decimal-or-fraction does not answer it');
   assert.equal(named(lint(fillin('Enter the probability as a decimal.', 'decimal-or-fraction'))).length, 1, 'a decimal alone: decimal-or-fraction does not answer it');
 });
+
+// The grouped-number skip ran across braces: `\frac{1{,}442}{2012}` blanked
+// `1{,}442}{2012` as one number, so the run after the group was never read
+// (the December 4 display rows, Precalculus 2.1). A grouped number is
+// `\d{1,3}(?:\{,\}\d{3})+` and nothing more.
+test('the grouped-number skip stops at the number: a run after a closing brace is read', () => {
+  const ungrouped = (src, options) => lintHugo(src, 'content/test.md', options).errors.filter((e) => e.includes('ungrouped'));
+  assert(ungrouped('$\\frac{1{,}442}{20120}$').some((e) => e.includes('20{,}120')), 'a five-digit run after a grouped one in the next group');
+  assert.equal(ungrouped('$\\frac{1{,}442}{2012}$').length, 0, 'a year-band run still keeps the year exemption in prose math');
+  assert.equal(ungrouped('$\\frac{1{,}442}{2{,}012}$ and $12{,}345{,}678$').length, 0, 'grouped numbers on both sides');
+});

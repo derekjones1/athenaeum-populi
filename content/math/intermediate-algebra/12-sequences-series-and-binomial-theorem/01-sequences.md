@@ -302,8 +302,8 @@ The values of $n!$ for the first 5 positive integers are shown.
 
 $$
 \begin{array}{c|ccccc}
- &a_1&a_2&a_3&a_4&a_5\\ \hline
-\text{Substitute.}
+ &a_1&a_2&a_3&a_4&a_5\\[6pt] \hline
+\rule{0pt}{3ex}\text{Substitute.}
 &\tfrac1{1!}&\tfrac1{2!}&\tfrac1{3!}&\tfrac1{4!}&\tfrac1{5!}\\[10pt]
 \text{Expand the factorials.}
 &\tfrac11&\tfrac1{2\cdot1}&\tfrac1{3\cdot2\cdot1}
@@ -339,8 +339,8 @@ When there is a fraction with factorials in the numerator and denominator, we li
 
 $$
 \begin{array}{c|ccccc}
- &a_1&a_2&a_3&a_4&a_5\\ \hline
-\text{Substitute.}
+ &a_1&a_2&a_3&a_4&a_5\\[6pt] \hline
+\rule{0pt}{3ex}\text{Substitute.}
 &\tfrac{(1+1)!}{(1-1)!}&\tfrac{(2+1)!}{(2-1)!}
 &\tfrac{(3+1)!}{(3-1)!}&\tfrac{(4+1)!}{(4-1)!}
 &\tfrac{(5+1)!}{(5-1)!}\\[10pt]

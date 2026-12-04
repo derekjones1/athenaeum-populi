@@ -405,8 +405,8 @@ terms of any arithmetic series.
 $$
 \begin{array}{rrrrrrrrr}
 S_n&=&a_1&+&(a_1+d)&+&(a_1+2d)&+\cdots+a_n\\[4pt]
-+S_n&=&a_n&+&(a_n-d)&+&(a_n-2d)&+\cdots+a_1\\ \hline
-2S_n&=&(a_1+a_n)&+&(a_1+a_n)&+&(a_1+a_n)&+\cdots+(a_1+a_n)
++S_n&=&a_n&+&(a_n-d)&+&(a_n-2d)&+\cdots+a_1\\[6pt] \hline
+\rule{0pt}{3ex}2S_n&=&(a_1+a_n)&+&(a_1+a_n)&+&(a_1+a_n)&+\cdots+(a_1+a_n)
 \end{array}
 $$
 

@@ -4032,14 +4032,6 @@
     "result": "agrees"
    }
   },
-  "071641ee318d9b7d": {
-   "verdict": "ok",
-   "note": "author-built from § The Genetic Code, Check Your Understanding: \"What amino acid is coded for by the codon AAU?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
   "0717867f3a1e1cca": {
    "verdict": "ok"
   },
@@ -5388,6 +5380,14 @@
   "09981764fb73758a": {
    "verdict": "ok",
    "note": "re-hashed by the figure-alt pass: the mediafigure alt above it changed ('attached' -> 'sitting on the outside of the cell' so the alt no longer prints the stage name the check asks for); question, model answer, and ===CHECKS=== untouched and re-read against the image (five panels A-E: attachment, penetration, biosynthesis, maturation, lysis)"
+  },
+  "0998dbff84d8f34b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm171259104: n(H₂) 0.032811 mol, 298.15 K, P = 1 − 23.8/760 atm, R 0.08205737 (Appendix D, now linked in the stem) → 0.8287 L = 0.83; source 0.79 (correction, decision 8); stem parenthesis gains the Appendix D sentence, hint no longer names Section 9.2; hint (rulings 17.7-2) names the ideal gas law in Section 9.2 and Dalton’s law in Section 9.3, plain text",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "099c93674edff878": {
    "verdict": "ok",
@@ -7017,10 +7017,6 @@
     "result": "agrees"
    }
   },
-  "0c72782776eaae78": {
-   "verdict": "ok",
-   "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
   "0c76247e10bc9f52": {
    "verdict": "ok",
    "note": "source exercise fs-idp53124112 part (a), keyed left as the CNXML solution prints it; re-derived by Le Châtelier’s principle",
@@ -8142,6 +8138,14 @@
   "0e54f3a498e733a9": {
    "verdict": "ok",
    "note": "source exercise fs-idp23764656 (printed 13), assumptions; solution fs-idp23772560, last sentence corrected to 'Energy required = 7.5 kWh.' per ruling 5.1-3, Source note after the block | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
+  },
+  "0e55ce739a17f558": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm150150768 (printed 38), member Ag: not in key \"Mg and Zn\" -> no; Appendix L Ag+/Ag +0.7996 V above -0.447",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0e58554b3eb6e548": {
    "verdict": "ok",
@@ -11617,6 +11621,14 @@
    "verdict": "ok",
    "note": "m66624 fs-idm56364512 critical-thinking solution transcribed as the selfcheck model answer verbatim (disruptive memory loss, confusion about time or place, difficulties planning or executing tasks, poor judgment, personality changes); five checkpoints, each one clause. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "148251bc4813c531": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm33432704: 379 h; 180.19 mol Zn × 2 × 96,485 / 25.5 A = 378.78 h",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1486e3a447796e49": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp240638800; C2H4 + 3O2: 17.0*3 = 51.0, source 51.0 L",
@@ -12309,14 +12321,6 @@
     "result": "agrees"
    }
   },
-  "15dbd53cdf19c768": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "15dcdddfcdef22d9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12352,6 +12356,14 @@
   "15e6af3b42951fe2": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "15e901ab848314d2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (b) Li: × 6.94 = 23.952 g; source 23.9 (data-differs, rounded n(e⁻) 3.45)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "15e9a7cf78b5c2bd": {
    "verdict": "ok",
@@ -14655,6 +14667,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "19a53320c18b21f1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm100291296 part (a), anode half-reaction as the source prints it (potential not asked)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -17266,6 +17286,10 @@
    "verdict": "ok",
    "note": "KC 3 16.1 § introduction, m66503 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | parent re-read 2026-09-24 (Biology re-review ch46–47 + KC 1–17): model answer from the module's own sentences, rubric clauses decompose it with no new claim, no nearby key printed"
   },
+  "1e5bb2597517a892": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm59169968, solution verbatim"
+  },
   "1e60d1cbe8f6b541": {
    "verdict": "ok",
    "note": "KC 2 10.3 § § Functions of RNA in Protein Synthesis, m58837",
@@ -17771,6 +17795,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "1f3b305701b634b9": {
+   "verdict": "ok",
+   "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged"
   },
   "1f3c0c057d298743": {
    "verdict": "ok",
@@ -21976,6 +22004,14 @@
     "result": "agrees"
    }
   },
+  "27098ef3b1614bc0": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm63164944 (dry cells connected in series); Single-Use Batteries subsection filler",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2709c5876667b231": {
    "verdict": "ok",
    "note": "body cloze from § The Germ Theory of Disease: \"For example, the ancient Greeks proposed the miasma theory , which held that disease originated from particles emanating from decomposing m…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -22687,6 +22723,14 @@
   "2884ae20e9471dc4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "288710a717031f80": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm150150768 (printed 38), member Ni: not in key \"Mg and Zn\" -> no; Appendix L Ni2+/Ni -0.257",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -32779,6 +32823,14 @@
     "result": "agrees"
    }
   },
+  "3b3dbf7c46f21363": {
+   "verdict": "ok",
+   "note": "author-built from § Ribosomes: \"Eukaryote ribosomes have a small 40S subunit (which contains the 18S rRNA subunit) and a large 60S subunit (which contains the 5S, 5.8S and…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
+   "solved": {
+    "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
   "3b45a9eac77a9caa": {
    "verdict": "ok",
    "note": "P_5=293*1.026^5=333.1228... (node: 293*Math.pow(1.026,5)=333.1228506), rounds to 333. Matches CNXML solution 'about 333'."
@@ -33804,6 +33856,14 @@
   "3d3cb2dc3f8c38e8": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Eventually, all checkpoints become nonfunctional, and rapidly reproducing cells crowd out normal cells, resulting in a tumor or leukemia (b…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3d3cf7bc38bb1186": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm33432704: 11.8 kg Zn; 1650 cm³ × 7.140 = 11,781 g",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -40727,6 +40787,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp114103472 (printed 1), solution fs-idm37608304 verbatim"
   },
+  "49bd8506dff07f49": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm100291296 part (c); corrected key √(0.11/4.250 × 10¹⁵) = 5.088 × 10⁻⁹ mol/L; source 5.6 × 10⁻⁹ M; hint as (b) (ruling 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "49bef6d436700b8a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -42012,6 +42080,14 @@
     "result": "agrees"
    }
   },
+  "4c2c016188a24d0c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4c2c67e65a475c4f": {
    "verdict": "ok",
    "note": "author-built from § The lac Operon: Activation by Catabolite Activator Protein, Check Your Understanding: \"In addition to being repressible, how else is the lac operon regulated?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -43116,6 +43192,15 @@
   "4e11315e69b6fbaa": {
    "verdict": "ok",
    "note": "parent: option order rotated for position balance; answer re-derived earlier in this session (conic type from A,C / discriminant; rotation effect; theta from cot 2theta) — Identify the graph of the nondegenerate conic section $16y^2 | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "4e11b1bcf92e485a": {
+   "verdict": "ok",
+   "note": "body sentence fs-idm37680480: \"This electrolysis reaction is part of the chlor-alkali process used by industry to produce chlorine and sodium hydroxide (lye).\"; re-checked after the chlorine Source note (rulings 17.7-3): the note does not print the key",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is “chlor-alkali” with “chlor-alkali process” in accept, so both the solver's answer and its alternative grade correct (m68827: “the chlor-alkali process”). No change."
+   }
   },
   "4e1254bfd8e54c78": {
    "verdict": "ok",
@@ -44363,6 +44448,14 @@
   "50638b50bdfa5541": {
    "verdict": "ok",
    "note": "KC 2 11.3 § Muscles That Move the Tongue, m46484"
+  },
+  "50656507f115950f": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm34493360: 2.10 g Al; 25.0 A × 900 s / 96,485 / 3 × 26.982 = 2.0974 g",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "5068504007e51845": {
    "verdict": "ok",
@@ -63653,6 +63746,14 @@
     "result": "agrees"
    }
   },
+  "7503cd267f1fea35": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm133590080 (opening paragraph, sentence 3): \"… to drive an otherwise nonspontaneous reaction, a process known as electrolysis.\"; accept \"non spontaneous\" (open form of the key's compound word); replaces the \"surroundings\" cloze (fix-check J5)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7504d70a931aa9f0": {
    "verdict": "ok",
    "note": "model answer = source solution verbatim: Offer a theory to explain why segmentation occurs and peristalsis slows in the s"
@@ -66825,6 +66926,14 @@
    "verdict": "ok",
    "note": "KC 3 13.1 § body Mendel's Mapped Traits (fs-id1961794), m66491 — parent re-read against the module"
   },
+  "7ab07cab1528dd14": {
+   "verdict": "ok",
+   "note": "cloze from summary sentence fs-idp25116816 \"Fuel cells are typically much more efficient … in comparison to internal combustion engines.\"; replaces the 'flow' cloze (ruling 3); accept 'combustion engines' (head noun); hint now \"the paragraph on the voltage and efficiency of hydrogen fuel cells\"; accept combustion engines|internal combustion|internal combustion engines (fix check J2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7ab0e2dfe069f62c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -68499,6 +68608,14 @@
     "result": "agrees"
    }
   },
+  "7dc7877e91edbeb9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm150150768 (printed 38), member Mg: in key \"Mg and Zn\" -> yes; Appendix L Mg2+/Mg -2.372",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7dc9114ecf304027": {
    "verdict": "ok",
    "note": "source exercise fs-idm11103504; electron-typing sentence added; key 6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq) re-derived against the CNXML | carried Dec 3 2026 (state-symbol sweep): the state symbols of the stem set italic; every other character of the stem, the key, and every other parameter asserted unchanged",
@@ -68844,6 +68961,14 @@
   "7e81aec2b993883a": {
    "verdict": "ok",
    "note": "source exercise fs-idp78773232(b); re-derived against the CNXML; rulings round (rulings.md)"
+  },
+  "7e8595a69a78097a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (d) Br₂: /2 × 159.808 = 275.77 g; source 276",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7e87098335784b80": {
    "verdict": "ok",
@@ -69840,14 +69965,6 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "8060383a7ef7fe33": {
-   "verdict": "ok",
-   "note": "author-built from § Ribosomes: \"Eukaryote ribosomes have a small 40S subunit (which contains the 18S rRNA subunit) and a large 60S subunit (which contains the 5S, 5.8S and…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator",
     "result": "agrees"
    }
   },
@@ -77371,6 +77488,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "8ea6210e7f0e3766": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp87448896 \"Further reaction of the iron(II) product in humid air results in the production of an iron(III) oxide hydrate known as rust\" (filler, objective 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8ea7f73313ed5dd4": {
    "verdict": "ok",
    "note": "author-built from § Cytokines: \"Autocrine, paracrine, and endocrine actions describe which cells are targeted by cytokines and how far the cytokines must travel to bind to…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -77506,14 +77631,6 @@
   "8ee6aa5296a382a5": {
    "verdict": "ok",
    "note": "author-built from § Congenital Syphilis, Check Your Understanding: \"What aspect of tertiary syphilis can lead to death?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "8ee717c7252f8ad1": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -79492,6 +79609,14 @@
     "result": "agrees"
    }
   },
+  "927d858d7aedf562": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm133590080 (opening paragraph, sentence 4): \"… to drive the spontaneous (discharge) cell reaction in the reverse direction, …\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9280e6a4252b5ed3": {
    "verdict": "ok",
    "note": "source exercise fs-id1172099509038 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -80198,6 +80323,14 @@
   "93d58476a8a14735": {
    "verdict": "ok",
    "note": "source SA fs-id1167662446639, unchanged, stays selfcheck. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "93d678ca45deddc9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (a) Cl₂: /2 × 70.90 = 122.35 g; source 122",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "93deff0b77099ec1": {
    "verdict": "ok",
@@ -81093,6 +81226,14 @@
   "95505c26ca223abf": {
    "verdict": "ok",
    "note": "Try It 6. Computed sign changes via node: f(x)=2x^4-10x^3+11x^2-15x+12 has coefficient signs +,-,+,-,+ = 4 sign changes (4,2,or 0 positive); f(-x)=2x^4+10x^3+11x^2+15x+12 has all-positive coefficients = 0 sign changes (0 negative). Matches CNXML ti_03_06_06 solution ('4, 2, or 0 positive real roots and 0 negative real roots'). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "9553e55f335bba78": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (c) Al: /3 × 26.982 = 31.041 g; source 31.0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "9553fe5b324d180c": {
    "verdict": "ok",
@@ -82526,6 +82667,10 @@
   "97f3a9192f9b520d": {
    "verdict": "ok",
    "note": "Practice, objective 1; Critical Thinking fs-id1167793642166, unkeyed — model answer from the Micro Connection maintenance note and §Brightfield Microscopes oil-immersion paragraph | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "97f754cdbabdfcf8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm192431088, solution verbatim; hint now Section 12.5 Collision Theory; Source note after (ruling 5); note after the block now ends \"explains the other.\" (fix check J1; hash unchanged, the note is outside the block)"
   },
   "97f8817a5d9f618f": {
    "verdict": "ok",
@@ -84152,6 +84297,14 @@
   "9b20f4537269e252": {
    "verdict": "ok",
    "note": "KC 3 17.6 § Disorders Involving the Adrenal Glands, m46684",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9b236e68fb273768": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -86550,6 +86703,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9fdea0585edb89ad": {
+   "verdict": "ok",
+   "note": "author-built from § The Genetic Code, Check Your Understanding: \"What amino acid is coded for by the codon AAU?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
+   "solved": {
+    "by": "orchestrator",
     "result": "agrees"
    }
   },
@@ -89439,6 +89600,10 @@
     "result": "agrees"
    }
   },
+  "a4e5bdd12cf07bd5": {
+   "verdict": "ok",
+   "note": "m66487 solution fs-idp42026208 (white-eyed male x heterozygous red-eyed female X-linked cross) matches page model answer except for a disclosed typo fix (\"withe red yes\" -> \"with red eyes\", noted in the footer Changes clause and independently sensible given the surrounding sentence). Genetics itself unchanged and correct: female offspring 1/2 XW Xw (red)/1/2 Xw Xw (white); male offspring 1/2 XW Y (red)/1/2 Xw Y (white). CHECKS clauses restate the corrected model answer with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged"
+  },
   "a4e7f1ebb36b45f2": {
    "verdict": "ok",
    "note": "Review fs-id2623907, key D, options/order verbatim",
@@ -90755,6 +90920,14 @@
   "a75574a91440ec0a": {
    "verdict": "ok",
    "note": "source exercise fs-idp1744880; key 6.3\\times10^{-4}",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a755fe4a1bc2cdb8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (c) Cl₂: 122.35 g; source 122",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95562,6 +95735,14 @@
     "result": "agrees"
    }
   },
+  "b0845e3a77b10b6d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm150150768 (printed 38), member Zn: in key \"Mg and Zn\" -> yes; Appendix L Zn2+/Zn -0.7618",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b0864c908b29838b": {
    "verdict": "ok",
    "note": "Conservation of matter: oxygen gained = 24.1 g - 23.2 g = 0.9 g; tenths place obvious from the data; matches source key (b) 0.9 g. Grader: 0.9 correct, 0.90 form, 1.9 incorrect. | re-stemmed November 14, 2026: the closing sentence now says \"to the nearest tenth of a gram\", as its two sibling fill-ins do; key unchanged",
@@ -95963,6 +96144,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "b15c1a5648dc2e5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm80636048 (printed 42) solution fs-idm142231968, verbatim except 'this high potential' -> 'this very negative potential' (ruling 5; Appendix L Li+/Li -3.04 most negative), Source note after block; '?' added to stem; hint rewritten after checker; hint cut (fix check J3)"
   },
   "b15c3ab5bba62064": {
    "verdict": "ok",
@@ -103546,6 +103731,10 @@
    "verdict": "ok",
    "note": "author selfcheck paraphrasing fs-id1586933 sentences 2, 3, 5"
   },
+  "bf05ef34cce8eb8b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp47040832 (printed 40) solution fs-idp10809872, verbatim except copper 0.34 V -> +0.337 V (Appendix L, decision 1/4), Source note after block"
+  },
   "bf07f2fe6dfc28d0": {
    "verdict": "ok",
    "note": "source exercise fs-idm314038064 (printed 37) part (g); source key cubic meters; textin | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -106803,6 +106992,14 @@
   "c4f7c809ff378d06": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c4fcf34787582cd8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs) | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -111418,6 +111615,14 @@
     "result": "agrees"
    }
   },
+  "cd985481202f3ee9": {
+   "verdict": "ok",
+   "note": "body sentence of feature fs-idm153943488: \"Electroplating results in a thin coating of one metal on top of a conducting surface.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cd996d5619152ea2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -115911,6 +116116,14 @@
   "d65f72c486ac0f99": {
    "verdict": "ok"
   },
+  "d663c3d5760026be": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm100291296 part (b); corrected key: Appendix L 0.7996 − 0.337 = 0.4626 V, 10^(2×0.4626/0.0592) = 4.250 × 10¹⁵; source 3.5 × 10¹⁵ from E°cell rounded to 0.46 V; hint now ends 'worked from Appendix L’s values' (ruling 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d664166360f34cea": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -115981,6 +116194,14 @@
     "by": "fable-blind-solver",
     "result": "adjudicated",
     "note": "Solver agrees in value; the item is keyed to the source's x'^2+3y'^2-12=0 under expanded distributed no-like-terms, and scaled or rearranged equations grade correct."
+   }
+  },
+  "d68eda0c1b86a517": {
+   "verdict": "ok",
+   "note": "cloze from Statue of Liberty box sentence fs-idm141572624 \"The formation of the protective layer is called passivation\" (filler, objective 1); hint re-pointed past the patina Source note (fix check)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "d69199a33b70cb6d": {
@@ -116418,10 +116639,6 @@
     "by": "fable-blind-solver",
     "result": "agrees"
    }
-  },
-  "d73f40c72e1dbfca": {
-   "verdict": "ok",
-   "note": "m66487 solution fs-idp42026208 (white-eyed male x heterozygous red-eyed female X-linked cross) matches page model answer except for a disclosed typo fix (\"withe red yes\" -> \"with red eyes\", noted in the footer Changes clause and independently sensible given the surrounding sentence). Genetics itself unchanged and correct: female offspring 1/2 XW Xw (red)/1/2 Xw Xw (white); male offspring 1/2 XW Y (red)/1/2 Xw Y (white). CHECKS clauses restate the corrected model answer with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
   "d742ac9390052ebc": {
    "verdict": "ok",
@@ -118592,6 +118809,14 @@
     "result": "agrees"
    }
   },
+  "db8c5ffc69020936": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (b) H₂: /2 × 2.0160 = 3.4789 g; source 3.48",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db92cb4075f193c6": {
    "verdict": "ok",
    "note": "a=14,b=13,c=20, angle C: acos((14^2+13^2-20^2)/(2*14*13))=95.52deg -> 95.5, matches source key."
@@ -118927,6 +119152,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "dc2583466e34ef54": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm34493360: half-reaction Al³⁺(aq) + 3e⁻ ⟶ Al(s), as the source answer prints",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dc259580658e8986": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -119017,6 +119250,15 @@
   "dc5be9b7d433d54b": {
    "verdict": "ok",
    "note": "KC 2 10.2 § body The Mitotic Phase (fs-id2164207), m66478 — parent re-read against the module"
+  },
+  "dc5d8c545f514f35": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm100291296 part (a), cathode half-reaction, the source's 2 × (Ag⁺ + e⁻ ⟶ Ag) keyed once in lowest terms",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is the half-reaction once, in lowest terms (playbook, an equation key balances in lowest terms; m68825 fs-idm100291296 prints it as 2 × (Ag⁺ + e⁻ ⟶ Ag)). The doubled writing is not a second key: the grader answers it with the smallest-whole-number-coefficients form message, not as incorrect. No change."
+   }
   },
   "dc5f3527e3618208": {
    "verdict": "ok",
@@ -119309,6 +119551,14 @@
   "dd143f29500da171": {
    "verdict": "ok",
    "note": "Unkeyed Critical Thinking fs-id1167660309288 (antibiotics/vaginosis), kept as selfcheck since the module explains the general overgrowth mechanism but never discusses antibiotics; model answer says so and stops rather than inferring the missing mechanism. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "dd15050ca06d5d7f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm150150768 (printed 38), member Au: not in key \"Mg and Zn\" -> no; Appendix L Au3+/Au +1.498, Au+/Au +1.692",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "dd1559826c4e79d9": {
    "verdict": "ok",
@@ -122228,6 +122478,14 @@
   "e27960c5dc4d5ca3": {
    "verdict": "ok",
    "note": "KC 2 4.6 § body Extracellular Matrix of Animal Cells (fs-id1671786), m66455 — parent re-read against the module"
+  },
+  "e27a499072957df2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (d) Cr: /3 × 51.996 = 59.818 g; source 59.8",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e27bd55a862f0b6f": {
    "verdict": "ok",
@@ -134888,6 +135146,14 @@
     "result": "agrees"
    }
   },
+  "fa083ab1a935cac3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp30833248 part (a) Ca: 3.33e5/96,485/2 × 40.078 = 69.161 g; source 69.1 (data-differs, rounded n(e⁻) 3.45)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fa08bb80ef9aa452": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -135419,14 +135685,6 @@
    "verdict": "ok"
   },
   "faf625d36aaef75b": {
-   "verdict": "ok",
-   "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "fafcea5add9ba3e8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {

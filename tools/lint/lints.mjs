@@ -1439,7 +1439,10 @@ function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON,
     // {\smash{)}\,}}), so it needs brace matching rather than [^{}]*.
     const scan = blankBalancedMacro(span, /\\[hv]?phantom\s*\{/g, blank)
       .replace(/\\text(?:it|bf)?\{[^{}]*\}/g, blank)
-      .replace(/\d[\d{,}]*\{,\}[\d{,}]*\d/g, blank);
+      // A grouped number is itself and nothing more: read as `\d[\d{,}]*…`
+      // it ran across braces (`\frac{1{,}442}{2012}` blanked `1{,}442}{2012`,
+      // Precalculus 2.1, December 4, 2026).
+      .replace(/(?<![\d.])\d{1,3}(?:\{,\}\d{3})+/g, blank);
     for (const m of scan.matchAll(/(?<![\d.])\d{4,}(?![\d.])/g)) {
       const value = m[0];
       if (yearBand && value.length === 4 && +value >= 1000 && +value <= 2099) continue;
@@ -3145,7 +3148,14 @@ export function lintHugo(src, filename = '', options = {}) {
       .map((sc, i) => ({ ...sc, kind: ['fillin', 'multiplechoice', 'graphplot', 'textin', 'selfcheck', 'sortbins'][[fillins, multiplechoices, graphplots, textins, selfchecks, sortbins].findIndex((list) => list.includes(sc))] }));
     const blocks = figureLikeBlocks(mediaSrc, { exerciseSpans: exercisesOnPage });
     for (const sc of exercisesOnPage) {
-      const reference = referencesContext(sc);
+      let reference = referencesContext(sc);
+      // "Using the <name> graph above" (Precalculus 1.2, December 4, 2026)
+      // binds only where its name picks out one block; where it picks none
+      // the item is read as before the form was read, and this check says
+      // what it said then.
+      if (reference && /^(?:using|use|from|refer to|according to|based on) (?:the|this) /i.test(reference.phrase) && !dependencyOf(sc, blocks, reference)) {
+        reference = referencesContext(sc, { legacy: true });
+      }
       // A picture named by what it shows ("the figure of the speed
       // distributions of the noble gases above") binds nothing, by design,
       // when its name cannot tell it from its neighbours

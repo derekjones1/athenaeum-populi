@@ -12321,6 +12321,163 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3902,
       "rationale": "The table's row for K = 1 reads “Reactants and products equally abundant”, which holds only for some reactions (Example 1's K = [Fe²⁺]/[Ag⁺]² = 1 puts [Fe²⁺] at a tenth of [Ag⁺] when [Ag⁺] = 0.10 M); Section 16.4's table (m68819) reads “comparably abundant”. The page keeps the row as printed, with a Source note under the table citing Section 16.4. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68825",
+      "sourceElementIds": [
+        "fs-idm100291296",
+        "fs-idm99031616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3903,
+      "rationale": "The answer to printed exercise 33 (b) and (c) prints 3.5 × 10¹⁵ and 5.6 × 10⁻⁹ M, worked from the standard cell potential rounded to 0.46 V; with Appendix L's potentials carried unrounded (0.7996 − 0.337 = 0.4626 V) Q = K = 4.2 × 10¹⁵ (4.4 × 10¹⁵ by RT/nF) and [Ag⁺] = √(0.11/K) = 5.1 × 10⁻⁹ M (5.0 × 10⁻⁹). The page keys 4.2 × 10¹⁵ (`sig-figs:2 last-digit:2`) and 5.1 × 10⁻⁹ (`sig-figs:2 last-digit:1`), names Appendix L in both stems, and puts one plural Source note after the pair that prints neither the source's values nor the direction of the difference, with two `DISCLOSED_DEVIATIONS` entries (kind `key`). The answer's part (a) labels the copper oxidation with the reduction potential \"E°anode = 0.34 V\" (the table of Section 17.3's print; Appendix L +0.337); the page asks the half-reactions only and prints no potential. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68825",
+      "sourceElementIds": [
+        "fs-idm1074400",
+        "fs-idp25116816",
+        "fs-idm127587472"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3905,
+      "rationale": "The paragraph on fuel cells, the Summary, and the glossary call a flow battery an alternative name for a fuel cell; a redox flow battery is a different device, a rechargeable battery that stores its energy in electrolytes held in tanks (Sandia National Laboratories' energy storage handbook, Small and others, 2021). The page keeps the three passages as printed, with a Source note after the hydrogen fuel cell's reactions that cites the handbook. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68825",
+      "sourceElementIds": [
+        "fs-idm8272528"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3906,
+      "rationale": "The paragraph says prototypes of fuel cell vehicles have been developed; fuel cell passenger cars have been sold since (fueleconomy.gov lists fuel cell vehicles of three makes for model years from 2014 on, read December 2026). The page keeps the sentence as printed, with a Source note after the paragraph. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68825",
+      "sourceElementIds": [
+        "fs-idm192431088",
+        "fs-idp17014976",
+        "fs-idm171425232"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3907,
+      "rationale": "The answer to printed exercise 36 gives the decreased rate of collisions as the cause of slower reactions at low temperature; Section 12.5 of this book (m68793, fs-idm494984112) gives the greater fraction of molecules with enough energy to overcome the activation barrier, and the collision frequency changes only as √T. The page keeps the model answer and its checks verbatim, with a Source note after the block pointing to Section 12.5 Collision Theory for the other effect. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68826",
+      "sourceElementIds": [
+        "fs-idp93947408",
+        "fs-idp10809872"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3910,
+      "rationale": "The rusting display prints E°(Fe²⁺/Fe) = −0.44 V, E°(O₂/H₂O) = +1.23 V, and E°cell = +1.67 V; Appendix L prints −0.447 V and +1.229 V, so E°cell = +1.676 V, and the page's own stems and model answer print iron at −0.447 V. The page prints Appendix L's values with one Source note after the display that prints neither the source's values nor the direction of the difference. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68826",
+      "sourceElementIds": [
+        "fs-idm127994416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3912,
+      "rationale": "The cathodic-protection drawing prints the half-reaction 2H⁺ + O₂ → 2H₂O with 2e⁻, which is not balanced (H 2 on the left, 4 on the right; O₂ takes four electrons); the balanced reduction is O₂ + 4H⁺ + 4e⁻ → 2H₂O, the section's own cathode half-reaction. The page's alt keeps the label as the drawing prints it, with a Source note after the figure saying it is not balanced. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68826",
+      "sourceElementIds": [
+        "fs-idm141572624",
+        "fs-idm114745024",
+        "fs-idm80958384",
+        "fs-idm42442288"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3913,
+      "rationale": "The paragraph says three compounds, two basic copper carbonates and the basic copper sulfate brochantite, are responsible for the patina of the Statue of Liberty; an X-ray diffraction study of the statue's patina found it primarily brochantite and names neither carbonate (Matyi and Baboian, Powder Diffraction, 1986). The page keeps the sentence as printed, with a Source note after the paragraph, inside the callout. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68826",
+      "sourceElementIds": [
+        "fs-idm43841616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3914,
+      "rationale": "The paragraph says stainless steel is an alloy of iron containing a small amount of chromium; the British Stainless Steel Association defines it as an alloy of iron with a minimum of 10.5% chromium. The page keeps the sentence as printed, with a Source note after the paragraph. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68826",
+      "sourceElementIds": [
+        "fs-idp47040832",
+        "fs-idp10809872",
+        "fs-idm80636048",
+        "fs-idm142231968"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3915,
+      "rationale": "The answer to printed exercise 40 prints copper at 0.34 V (the table of Section 17.3) beside iron and zinc at Appendix L's figures; Appendix L prints Cu²⁺/Cu at +0.337 V, and the verdict is unchanged. The answer to printed exercise 42 calls lithium's reduction potential high; it is the most negative in Appendix L (−3.04 V). The page prints \"+0.337 V\" and \"this very negative potential\", each with a Source note after its block and a `DISCLOSED_DEVIATIONS` entry (kind `solution`); the checks are unchanged. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68827",
+      "sourceElementIds": [
+        "fs-idm171259104",
+        "fs-idm215823424"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3917,
+      "rationale": "The answer to printed exercise 48 prints 0.79 L, reached only with no water vapor at 20–22 °C, against the stem's own hint (Is hydrogen the only gas present above the water?); n(H₂) = 0.032811 mol at 25 °C under 760 − 23.8 torr gives 0.8287 L, and every reading that follows the hint gives 0.81–0.83 L. The page adds \"(Take room temperature as 25 °C. The vapor pressure of water is in Appendix E. The gas constant is in Appendix D.)\" to the stem, keys 0.83 L (`sig-figs:2 last-digit:1`), and puts an item Source note after it that prints neither the source's value nor the direction of the difference, with a `DISCLOSED_DEVIATIONS` entry (kind `key`). Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68827",
+      "sourceElementIds": [
+        "fs-idm33432704",
+        "fs-idm194820160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3918,
+      "rationale": "Example 2 prints t = 3.95 × 10⁴ s = 11.0 hr from a thickness (0.010 mm) and an area (3.3 m²) given to two figures; the carried result is 39,476 s = 10.97 hr, 3.9 × 10⁴ s and 11 hr at two figures. The page prints the result to two figures and puts a Source note after it that says what the source prints. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68827",
+      "sourceElementIds": [
+        "fs-idm157333328"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3920,
+      "rationale": "The paragraph says the industrial production of sodium and of chlorine relies on the electrolysis of molten sodium chloride; most commercial chlorine comes from the electrolysis of aqueous sodium chloride (Section 18.11 of the source, m68839, fs-idm16552608). The page keeps the sentence as printed, with a Source note after the figure of the molten sodium chloride cell. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68827",
+      "sourceElementIds": [
+        "fs-idp48850016"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3921,
+      "rationale": "The paragraph calls the ampere a composite unit; the ampere is one of the SI base units (NIST; Section 1.4 of this book lists it) and the coulomb is the unit derived from it. The page keeps the sentence as printed, with a Source note after the display that follows it. Decided December 4, 2026."
     }
   ]
 }

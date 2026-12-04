@@ -106,6 +106,7 @@ import { CH15_LINTS, CH15_LINTS_ON } from './chemistry-ch15.mjs';
 import { CH14C_LINTS, CH14C_LINTS_ON } from './chemistry-ch14c.mjs';
 import { CH16_LINTS, CH16_LINTS_ON } from './chemistry-ch16.mjs';
 import { CH17_LINTS, CH17_LINTS_ON } from './chemistry-ch17.mjs';
+import { CH17B_LINTS, CH17B_LINTS_ON, CH17B_LINTS_EVERY_BOOK } from './chemistry-ch17b.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
@@ -1039,9 +1040,13 @@ export function lintLeaks(src, filename = '') {
   // the rule is the unit lint further down; a stem's math is also spoken
   // whole). An `answerDisplay` is a math display, not a sentence, and
   // display math keeps `\Delta H = -92.2\ \text{kJ}`.
+  // An environment inside `$…$` (`\begin{array}` rows: 17.4's half-cell
+  // stacks, 17.5's "cell:" arrays) is a stacked display, not a sentence, and
+  // keeps display math's form; read whole, it was refused with one "=" and
+  // passed with two (the 17.5 gate run, December 4, 2026).
   if (chemistry) {
     for (const span of mathSpans(src, { maskCode: true })) {
-      if (span.display || !symbolValueUnit(span.tex)) continue;
+      if (span.display || /\\begin\s*\{/.test(span.tex) || !symbolValueUnit(span.tex)) continue;
       const lineStart = src.lastIndexOf('\n', span.index) + 1;
       const param = /(\w+)="(?:[^"\\]|\\.)*$/.exec(src.slice(lineStart, span.index))?.[1];
       if (param === 'answerDisplay' || param === 'answer' || param === 'question') continue;
@@ -1826,6 +1831,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH16_LINTS_ON) for (const hit of CH16_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the chapter 17 readings asked for (chemistry-ch17.mjs).
     for (const name of CH17_LINTS_ON) for (const hit of CH17_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 17.5–17.7 readings asked for (chemistry-ch17b.mjs).
+    for (const name of CH17B_LINTS_ON) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
     for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
@@ -1860,6 +1867,9 @@ export function lintLeaks(src, filename = '') {
       }
     }
   }
+
+  // The 17.5–17.7 lints that read every book's page (chemistry-ch17b.mjs).
+  for (const name of CH17B_LINTS_EVERY_BOOK) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
 
   if (lifeSciences) {
     const COUNT = /^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;

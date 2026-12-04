@@ -275,3 +275,36 @@ test('question-asked-twice: a closing that repeats the question before it, with 
   const page = `---\ntitle: T\n---\n\n## Practice\n\n${choice(`${cadmium} Is the reaction spontaneous at standard conditions? ${table} Is the reaction spontaneous or nonspontaneous at standard conditions?`, ['spontaneous', 'nonspontaneous'])}`;
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /asks one question twice/.test(e)).length, 1, 'lintLeaks runs it');
 });
+
+test('figure-below-resolves: a body sentence that points at a figure below has one after it (17.6\'s rust passage); on', () => {
+  const run = CH17_LINTS['figure-below-resolves'];
+  assert.ok(run, 'the lint exists');
+  const sentence = 'Rust formation involves the creation of a galvanic cell at an iron surface, as illustrated in the figure below. The relevant redox reactions are described by the following equations:\n\n';
+  const figure = '{{< mediafigure src="chemistry/CNX_Chem_17_06_Rust" kind="diagram" alt="A painted iron bar." >}}\nCorrosion can occur.\n{{< /mediafigure >}}\n';
+  assert.equal(run(`${sentence}${figure}`, []).length, 0, 'the figure follows');
+  assert.equal(run(sentence, []).length, 1, 'no figure after the sentence');
+  assert.equal(run(`${figure}\n${sentence}`, []).length, 1, 'the only figure is above it');
+  assert.equal(run(`Some text.\n\n## Practice\n\n{{< fillin question="Shown in the figure below." answer="1" >}}\n`, []).length, 0, 'an item\'s stem is the ledger\'s, not this lint\'s');
+  assert.ok(CH17_LINTS_ON.includes('figure-below-resolves'));
+});
+
+// Readings of 17.5–17.7 (December 4, 2026): 17.6's rust display printed
+// E°(Fe²⁺/Fe) = −0.44 V, Appendix L's −0.447 cut short, and the table lint
+// read only tables.
+test('section-potential-agrees-with-appendix reads a body display whose subscript names a couple (17.6)', async () => {
+  const { sectionPotentialAgreesWithAppendix } = await import('./chemistry-ch17.mjs');
+  const appendix = '| Half-Reaction | $E^\\circ$ (V) |\n|---|---|\n| $\\ce{Fe^2+ + 2e^- -> Fe}$ | −0.447 |\n| $\\ce{Fe(OH)2 + 2e^- -> Fe + 2OH^-}$ | −0.88 |\n| $\\ce{O2 + 2H2O + 4e^- -> 4OH^-}$ | +0.401 |\n| $\\ce{O2 + 4H^+ + 4e^- -> 2H2O}$ | +1.229 |\n| $\\ce{Co^2+ + 2e^- -> Co}$ | −0.28 |\n';
+  const run = (tex) => sectionPotentialAgreesWithAppendix(`Body.\n\n$$\\begin{aligned} &\\ce{Fe(s) -> Fe^2+(aq) + 2e-} \\\\ &${tex} \\end{aligned}$$\n`, [], 'content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md', { appendix });
+  const hits = run('E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.44\\ \\text{V}');
+  assert.equal(hits.length, 1, '17.6 before: −0.44 for −0.447');
+  assert.match(hits[0].message, /0\.44 V.*Appendix L prints [−-]0\.447/);
+  assert.deepEqual(run('E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.447\\ \\text{V}'), [], 'the appendix value');
+  assert.deepEqual(run('E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.4470\\ \\text{V}'), [], 'more figures, the same value');
+  assert.equal(run('E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.448\\ \\text{V}').length, 1, 'another value');
+  assert.deepEqual(run('E^\\circ_{\\ce{O2}/\\ce{H2O}} = +1.229\\ \\text{V}'), [], 'O₂/H₂O: the acid row, H⁺ a spectator; the OH⁻ row is not this couple');
+  assert.equal(run('E^\\circ_{\\ce{O2}/\\ce{H2O}} = +1.23\\ \\text{V}').length, 1, 'O₂/H₂O cut short');
+  assert.deepEqual(run('E^\\circ_{\\ce{Co^2+}/\\ce{Co}} = -0.28\\ \\text{V}'), [], '17.4\'s cobalt: the appendix prints two decimals');
+  assert.deepEqual(run('E^\\circ_{\\ce{Zn^2+}/\\ce{Zn}} = -0.76\\ \\text{V}'), [], 'no row for the couple: no hit');
+  assert.deepEqual(run('E^\\circ_\\text{cell} = +1.676\\ \\text{V}'), [], 'a cell potential names no couple');
+  assert.deepEqual(sectionPotentialAgreesWithAppendix('## Practice\n\n{{< fillin question="Given $E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.44\\ \\text{V}$, find it." answer="1" >}}\n', [], 'x.md', { appendix }), [], 'an item\'s stem is not the body');
+});

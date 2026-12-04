@@ -15885,3 +15885,215 @@ baseline moved. Agents: the grader agent 114k tokens, the math agent
 ### Next
 
 Sections 17.5–17.7, in the same session.
+
+## Sections 17.5–17.7: chapter 17 finished — four source keys corrected, two of the parent's rulings overturned by the readers, and the readings turned into seven lints (December 4, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit 0420fe18, three
+sections: 17.5 Batteries and Fuel Cells (m68825; PDF indexes 832–837),
+17.6 Corrosion (m68826; 838–840), 17.7 Electrolysis (m68827; 841–845);
+end matter 846–852, key 1178; offsets +31, +36, +42. Prep stood; PDF
+indexes 835–845 were rendered here. The run removes the landing's "being
+written" paragraph and the cover's clause, and closes the 16–17 block.
+
+17.5: seven figures (two with extended descriptions), seven Link to
+Learning notes, nine Key terms; 8 Practice items (2 equation text-ins, 2
+fill-ins, 2 self-checks, 2 added recall items); keyed 33, 34, 36, two
+unkeyed omitted. 17.6: three figures, one feature box, five Key terms; 9
+items (5 yes/no choices for printed 38's five metals, 2 self-checks, 2
+added recall items); keyed 38, 40, 42, three unkeyed omitted. 17.7: three
+figures, one feature box, two worked examples, one Key equation, two Key
+terms; 4 Check Your Learning items and 13 Practice items (9 fill-ins, 4
+text-ins); keyed 46, 48, five unkeyed omitted.
+
+### Agents
+
+A values agent, a run-facts Clerk, a gate agent (two rounds), three
+authors (four rounds each), three checkers, the claim pass, the
+consistency reader, two rendered-page readers, the fix check, a lints
+agent, a sweep fixer, an errata Clerk, and one blind solver. About 3.4M
+subagent tokens: values 150k, facts (Sonnet) 123k, gate 147k, authors
+270k / 233k / 273k, checkers 228k / 200k / 235k, claim pass 174k,
+consistency 272k, rendered 118k / 147k, fix check 140k, lints 237k, sweep
+122k, errata (Sonnet) 239k, solve 84k. The three checkers read the
+required part of the playbook whole (`reader:measure`); the authors did
+not — 17.7's had read 290 of 1,517 lines, was sent back to the rest with
+its checker's findings, and replaced two items on that reading. A usage
+limit killed the lints agent and the errata Clerk at the 2 am reset; both
+resumed by `SendMessage` and lost nothing.
+
+### The parent's rulings before the wave, and what became of them
+
+- **One method, as 17.4**: the three pages have no table of potentials,
+  so every potential is Appendix L's and every item that fetches one names
+  the appendix.
+- **Corrected keys**, each found by the values agent, recomputed by its
+  checker, the consistency reader, and the fix check, and reached by the
+  blind solver with the keys hidden: printed 33 (b) 4.2 × 10¹⁵
+  (`last-digit:2`; the source's 3.5 × 10¹⁵) and (c) 5.1 × 10⁻⁹ mol/L
+  (5.6 × 10⁻⁹); printed 48, 0.83 L (0.79 L, reached only with no water
+  vapor at 20–22 °C, against the stem's own hint — the stem takes "(Take
+  room temperature as 25 °C. The vapor pressure of water is in Appendix
+  E. The gas constant is in Appendix D.)"). Example 1 of 17.7 is 41.17 g
+  from this book's silver (41.19); Example 2 is 11 hr, two figures (11.0).
+  Printed 46's calcium 69.2 g and lithium 24.0 g are register rows (69.1,
+  23.9).
+- **Overturned by the consistency reader**: the Source note on printed
+  33's keys said the source worked with another copper value. The
+  source's keys come from E°cell rounded to 0.46 V with either table's
+  copper; +0.34 V carried unrounded gives 3.4, not 3.5. The note is
+  17.4's rounded-intermediate note.
+- **Overturned by the checker and the consistency reader**: the parent
+  kept 17.6's rusting display as the source prints it (−0.44 V, +1.23 V,
+  +1.67 V). The same page's five stems and a model answer print −0.447 V:
+  the display prints Appendix L's −0.447, +1.229, and +1.676 V with one
+  Source note in 17.3's form.
+- **Corrected by the print**: the run-facts Clerk reported that the PDF
+  points the rust passage at the rust diagram. It does not — print and
+  CNXML both cite the statue photograph; the page says "the figure
+  below" and erratum 3909 says what both print.
+- **An author right against the parent**: a hint takes no link; the
+  parent had asked for one.
+
+### Gates and lints taught, each with a test seen to fail first
+
+- The keys gate (`verify-source-keys.mjs`,
+  `verify-source-keys.chapter-17e.test.mjs`): a half-reaction with its
+  potential printed after it, and "2 × ( … )"; "mass Ca = 69.1 g mass Cl₂
+  = 122 g" read as a mass per formula; an amount set equal to its other
+  kind as two amounts; a time in hours; `electrodeProducts`, which holds
+  a cathode or anode closing to the binary salt's own element. Before:
+  the calcium/chlorine swap, the 11.8/379 swap, and 0.0777 under a mass
+  closing were all confirmed.
+- `keyed-units.mjs`: a member list ends at its own sentence
+  (`listMembers`); the coverage gate renders a list asked yes/no member
+  by member only when every member has its item (`membersLacking`).
+- Lints, on with 0 hits after their sweeps: `figure-below-resolves`;
+  `section-potential-agrees-with-appendix` reads a body display;
+  `atomic-mass-note-placement`; `array-subscript-before-hline` (every
+  book; 4 hits fixed — Chemistry 10.3, Intermediate Algebra 12.1 twice
+  and 12.2); `footer-prints-choice-key` (Chemistry; 5 footers reworded —
+  4.3, 9.4, 2.1, 4.2 twice — and one reading narrowed);
+  `list-members-key-in-body`; the value-in-inline-math lint no longer
+  reads an environment inside `$…$` (it had refused a one-row array and
+  passed 17.4's multi-row ones).
+- From the December 4 math rows: `exercise-context.mjs` reads "using the
+  <name> graph above" where the name picks out exactly one block — 7
+  items newly bound to their block (Biology 12.2; Microbiology 11.4
+  twice; Elementary Algebra 2.7 twice and 4.7; Precalculus 1.2), their
+  records carried by `ledger:carry rebind`; the grouped-number skip no
+  longer runs across braces (one value uncovered, a year).
+
+### What the readings found
+
+- **Checkers** (13 defects, 18 concerns): printed 38's answers printed by
+  the body, a Key term, and a figure with no footer clause; a long
+  description's count of arrows; an example line that did not retrace; a
+  hint naming an equation only Section 17.4 prints; two alts.
+- **Claim pass** (13 findings; the ledger row lists each): the most
+  material are "flow battery" as a name for a fuel cell, an unbalanced
+  half-reaction printed in the cathodic-protection drawing, the statue's
+  patina, and chlorine "from molten sodium chloride", which Section 18.11
+  of the source contradicts. Body claims kept in the source's words carry
+  Source notes; the parent read every quoted outside passage in the saved
+  page (not the live address).
+- **Consistency reader** (9): the two overturned rulings above; a hint
+  that used chapter 9's laws without naming their sections; the standing
+  atomic-mass paragraph, which attributes to masses what a rounded step
+  caused (For Derek).
+- **Rendered-page readers**: 17.5 and 17.6 clean; on 17.7 a rule drawn
+  on a subscript, now a lint.
+- **Fix check** (4 changes, 5 judgment calls): a Source note placed
+  between a sentence and its display, on two pages; two hints that
+  pointed at "the last paragraph" or "the paragraph after" once a note
+  had been added there. An accepted near-synonym ("environment") was
+  refused by the author with the rule open, and the item replaced.
+
+### The blind solve
+
+30 items: **28 agreed, none disagreed, 2 flagged**, both settled without
+a key change (the cathode half-reaction typed doubled is answered with
+the form message; "chlor-alkali process" is in the item's `accept`). Two
+rows inside the allowance, both printed 33's two-route keys (the solver
+took RT/nF: 4.4 × 10¹⁵ and 5.0 × 10⁻⁹).
+
+### Errata
+
+3903–3922, twenty entries (m68825 six, m68826 eight, m68827 six), with a
+"Reviewed and not errata" block of five. Five deviation entries (three
+keys, two model answers), thirteen decisions entries, two register rows.
+
+### Lessons, and where each went
+
+- **Gates and lints**: the list above.
+- **Rules** (`docs/subjects/chemistry.md`): under the body-fact bullet of
+  "Source defects" — a note never stands between a sentence and its
+  display; a reaction a drawing prints unbalanced; a model answer's one
+  word a table contradicts; under "Numeric keys" — a body display of a
+  couple's potential prints the appendix's value (the lint), and a
+  corrected key's Source note names a cause only where the arithmetic
+  shows it. `claim-pass.md`: an equation a drawing prints is a claim.
+  `run.md`: a returning author is measured as a checker is.
+- **History only**: a hint that points by position is re-read whenever a
+  Source note is added near it (twice here; AGENTS.md already says so for
+  reorders); a Clerk's statement about what the print says is opened
+  before a decision quotes it; the rulings of this run were tried by the
+  authors on their pages (`verify-section`, the engine gate), not by
+  `ruling:try` first — no wording was refused.
+- The earlier pages' words for the new sections: 1.3 and 15.1 each named
+  a section in plain text and now link it. No placeholder left.
+- The `\dfrac` watch list: 17.7 Example 1's C/s unit fraction nested in a
+  fraction — small but readable at normal size (rendered reading); no
+  other.
+
+### Gates at close-out
+
+`verify-section` on the three pages; `npm test` green (12,990 tests:
+12,988 passed, 2 todo) — its first run failed on one test: the
+two-amounts reading taught for 17.7 read the steps of three worked
+Solutions on Knowledge Check 1–3 as answers, and is now kept to an answer
+that prints no working. `verify:replay` (10,347 spans), `source:verify`,
+build and `check:build`, the browser suite (208 passed, 2 skipped),
+`verify:typed` (111 items, none refused) and its variants (5 refused, all
+17.2's concentration-in-a-schematic form message, as recorded). External
+links: none dead on the three pages. Baselines: exercises 20,183 → 20,217,
+confirmed 9,020 → 9,047, replayed 10,316 → 10,347, covered 5,837 → 5,852.
+Words: `docs/subjects/chemistry.md` 37,466 → 37,659; `run.md` 7,353 →
+7,391; `claim-pass.md` 890 → 915.
+
+### For Derek
+
+1. **The standing atomic-mass paragraph says more than is true on 17.7.**
+   It tells the learner a key may differ from the source "by the atomic
+   masses"; calcium's 69.2 g and lithium's 24.0 g differ because the
+   source rounded the moles of electrons to 3.45 first. The paragraph is
+   the same on every Chemistry page. *Recommendation:* reword it once,
+   book-wide, to "by the atomic masses or by a rounded step", at the
+   consolidation — a footer-level sweep that touches no item.
+2. **Printed 48 is keyed 0.83 L against the source's 0.79 L.** The other
+   side: the source's value is right for a learner who takes 20 °C and
+   ignores the vapor. *Recommendation:* keep 0.83 — the item's own hint
+   asks about the vapor, and the stem now states the temperature.
+3. **"Flow battery" is kept in the source's words with a Source note**
+   rather than corrected (a flow battery is a different device).
+   *Recommendation:* keep; it is a naming claim, and the note cites
+   Sandia.
+4. **Printed 46's closings are formula-labelled masses** read by a new
+   `electrodeProducts` form that pairs products through a binary salt.
+   An electrode item with no binary salt has no pairing. *Recommendation:*
+   leave it until a page needs it (chapter 18 or 19 may).
+5. **The `list-members` row**: printed 38's five metals are five yes/no
+   items placed where the source's list stands. *Recommendation:* keep;
+   write it into "Shape rows" at the consolidation if chapter 18 uses it
+   again.
+6. **Microbiology 11.4's sort item now binds the picture of the table**,
+   not the Markdown copy directly above it (the new "using the <name>
+   table above" reading; the two hold the same rows). *Recommendation:*
+   accept; the picture is the block the stem names.
+7. **Carried**: items 5 and 7 of the 17.4 entry, and the Precalculus 4.1
+   stem's `$(0,2000)$`, to the consolidation.
+
+### Next
+
+The Knowledge Check for chapters 16–17
+(`docs/briefs/chemistry/kc-run.md`), then the block consolidation in its
+own session.

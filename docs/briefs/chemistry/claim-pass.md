@@ -53,7 +53,9 @@ reason for "most" (test it on the page's own table for the exceptions);
 and a count or an "and so on" in prose against the figure beside it (14
 columns under a figure of 15; "a charge equal to the group number" under
 a figure that shows Al³⁺ in group 13). A body definition is also read
-against the glossary's definition of the same bold term.
+against the glossary's definition of the same bold term. An equation or
+half-reaction a drawing prints is a claim too: open the image and balance
+it (17.6's cathodic-protection drawing prints one that does not).
 
 **Three more:** an industrial or technological process named in passing
 (read it against the book's descriptive chapter for it); a universal

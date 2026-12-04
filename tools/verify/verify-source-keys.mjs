@@ -2690,6 +2690,44 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3899,
     reason: 'printed 31(c): the source prints 4.693 × 10²¹, four figures where 0.851 − 0.21 = 0.641 V is good to two; the RT/F route gives 4.680 × 10²¹ (4.7, the source\'s own value at two figures) and the 0.0592 V route 4.523 (4.5), taken by last-digit:2 (the standing figures note)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md',
+    exercise: 'fs-idm100291296(b)',
+    kind: 'key',
+    key: '4.2\\times10^{15}',
+    erratum: 3903,
+    reason: 'printed 33(b): the source prints Q = 3.5 × 10¹⁵ for the dead battery, worked from E°cell rounded to 0.46 V; Appendix L\'s 0.7996 − 0.337 = 0.4626 V carried unrounded with the 0.0592 V of Section 17.4 gives 10^(2 × 0.4626/0.0592) = 4.250 × 10¹⁵, 4.2 × 10¹⁵ (RT/F 4.356, 4.4, two units apart: last-digit:2); one plural Source note after the concentration item covers both',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md',
+    exercise: 'fs-idm100291296(c)',
+    kind: 'key',
+    key: '5.1\\times10^{-9}',
+    erratum: 3903,
+    reason: 'printed 33(c): the source prints [Ag⁺] = 5.6 × 10⁻⁹ M, from its 3.5 × 10¹⁵; with K carried unrounded, √(0.11/4.250 × 10¹⁵) = 5.088 × 10⁻⁹ M, 5.1 × 10⁻⁹ (RT/F 5.03, 5.0, inside last-digit:1); the plural Source note after this item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md',
+    exercise: 'fs-idp47040832',
+    kind: 'solution',
+    erratum: 3915,
+    reason: 'printed 40: the source\'s model answer gives copper as 0.34 V, the 17.3 table\'s print; the stem names Appendix L, whose Cu²⁺/Cu is +0.337 V, and the model answer prints +0.337 V, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md',
+    exercise: 'fs-idm80636048',
+    kind: 'solution',
+    erratum: 3915,
+    reason: 'printed 42: the source\'s model answer calls lithium\'s reduction potential “high”; Appendix L prints −3.04 V, the most negative of its table, and the model answer reads “this very negative potential”, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md',
+    exercise: 'fs-idm171259104',
+    kind: 'key',
+    key: '0.83',
+    erratum: 3917,
+    reason: 'printed 48: the source prints 0.79 L, reached only by ignoring the water vapor its own hint asks about, at 20–22 °C; n(H₂) = 2.345 × 2700/(2 × 96,485) = 0.032811 mol at 25 °C (298.15 K) under 760 − 23.8 torr gives 0.8287 L, 0.83 L (an item Source note)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4012,9 +4050,16 @@ export function answerEquations(answer) {
       // = [ La^{3+} ] [ F^{−} ]^{3}" (15.1's printed 9), "… K sp = [ Mg^{2+} ]
       // [ OH^{−} ]^{2} 1.23 × 10^{−3} g Mg(OH) _2" (its printed 57): the
       // expression is read by `sourceMassActions`.
+      // …nor is a half-reaction's standard potential printed after it, "…
+      // + 2e^{−} E anode ° = 0.34 V" (17.5's printed 33 (a)), and a
+      // half-reaction written as a multiple, "2 × ( Ag^{+} ( a q ) + e^{−} ⟶
+      // Ag ( s ) )", is that half-reaction: the multiple only matches the
+      // electrons of the cell, and a key is in lowest terms.
       const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')
         .replace(/(?:\s+(?:BA|BB|CA|CB)){2,}\s*$/, '')
-        .replace(/([⇌⟶].*?)\s+[KQ]\s*_?\s*\{?\s*(?:sp|c|p|P|eq|a|b|w|f|d)?\s*\}?\s*=\s*\[.*$/, '$1').trim();
+        .replace(/([⇌⟶].*?)\s+[KQ]\s*_?\s*\{?\s*(?:sp|c|p|P|eq|a|b|w|f|d)?\s*\}?\s*=\s*\[.*$/, '$1')
+        .replace(/([⇌⟶].*?)\s+E\s+(?:[a-z]+\s+)?°\s*(?:[a-z]+\s+)?=\s*[-−+]?\d[\d.]*\s*V\s*$/, '$1')
+        .replace(/^\d+\s*×\s*\(\s*(.*[⇌⟶].*?)\s*\)$/, '$1').trim();
       const canon = printed ? chemCanon(printed, 'equation') : null;
       if (canon) { entries.push({ label: (after || before).toLowerCase(), canon, printed }); continue; }
       // A sentence printed after the equation on a line of its own — "C 6 H
@@ -4119,7 +4164,9 @@ export function sameSpeciesStates(a, b) {
  */
 function askedEquations(equations, question) {
   // A sentence may close inside a parenthesis: "(Assume the iron oxide contains Fe³⁺ ions.) Enter …".
-  const closing = ` ${foldedPlain(String(question).split(/(?<=[.?!:][)”’"]?)\s+/).pop())} `;
+  // A typing sentence after the closing ("Type an electron as e-.", which a
+  // half-reaction item ends with) is no part of the ask (17.5's printed 33).
+  const closing = ` ${foldedPlain(String(question).split(/(?<=[.?!:][)”’"]?)\s+/).filter((sentence) => !/^Type\b/.test(sentence.trim())).pop() ?? '')} `;
   const labels = [...new Set(equations.map((entry) => entry.label).filter(Boolean))];
   const wordsOf = (label) => foldedPlain(label).split(' ').filter(Boolean);
   const unique = (label) => wordsOf(label).filter((word) => labels.filter((other) => wordsOf(other).includes(word)).length === 1);
@@ -4358,6 +4405,27 @@ export function printedTwice(answer) {
   return [];
 }
 
+/*
+ * The product a closing asks by its electrode — "CaCl₂. Enter the mass, in
+ * grams, of the product formed at the cathode." (17.7's printed 46, a trial
+ * form that names no product, so the closing does not hand over what each
+ * molten salt gives): the salt is the sentence before the closing, a binary
+ * formula alone; its first element is the cation, reduced to the metal at the
+ * cathode, and its second the anion, oxidized at the anode to the element
+ * (written bare and diatomic, "Cl" and "Cl2", so either label is matched).
+ * Read only for a binary salt; anything else names no product.
+ */
+export function electrodeProducts(question, closing) {
+  const electrode = /\bat the (cathode|anode)\b/i.exec(String(closing));
+  if (!electrode) return [];
+  const sentences = String(question).trim().split(/(?<=[.?!][)”’"]?)\s+/);
+  const salt = formulaChars(String(sentences.at(-2) ?? '').replace(/\.$/, ''));
+  const parts = /^([A-Z][a-z]?)\d*([A-Z][a-z]?)\d*$/.exec(salt);
+  if (!parts || parts[1] === parts[2]) return [];
+  const element = electrode[1].toLowerCase() === 'cathode' ? parts[1] : parts[2];
+  return [element, `${element}2`];
+}
+
 function heldNumber(answer, question, key) {
   // One value printed twice ("41,360 J/mol or 41.4 kJ/mol", 10.3) under a
   // closing that names the unit of one print ("Enter … in kJ/mol."): the
@@ -4493,10 +4561,16 @@ function heldNumber(answer, question, key) {
     if (held.length) return held.some((numeral) => sameNumeral(numeral, key)) ? null : { what: `the ${askedLogarithm[0]}`, numerals: held };
   }
   const perSpecies = speciesValues(answer);
-  for (const entries of [perFormula, fractions, perSpecies]) {
+  // A mass per product, each after "mass" and its formula — "mass Ca = 69.1
+  // g mass Cl 2 = 122 g" (17.7's printed 46, the `amounts-per-part` row):
+  // "Enter the mass of Cl₂ in grams." is keyed with chlorine's number.
+  const massLabels = [...String(answer).matchAll(/\bmass\s+([A-Z][A-Za-z0-9 _()]*?)\s*=\s*([−–-]?\d[\d.]*(?:\s*×\s*10\s*\^\{[−–-]?\d+\})?)/g)]
+    .map((match) => ({ formula: formulaChars(match[1]), numeral: printedNumerals(match[2])[0] })).filter((entry) => entry.numeral);
+  for (const entries of [perFormula, fractions, perSpecies, massLabels]) {
     if (entries.length < 2) continue;
     const words = new Set(String(closing).split(/\s+/).map((word) => formulaChars(word.replace(/[.,;:?]+$/, ''))));
     for (const formula of ionsNamedInWords(closing)) words.add(formula);
+    for (const formula of electrodeProducts(question, closing)) words.add(formula);
     let asked = entries.filter((entry) => words.has(entry.formula));
     // A label the source misprints with a capital I for the l of Cl — "X CH
     // 2 CI 2" for dichloromethane (11.4's (c)) — is read so only when no
@@ -4619,23 +4693,37 @@ function heldNumber(answer, question, key) {
     }
     return sameNumeral(asked.numeral, key) ? null : { what: `the quantity its closing sentence names (${JSON.stringify(asked.printed.slice(0, 60))})`, numerals: [asked.numeral] };
   }
-  const KINDS = { mol: 'moles', g: 'mass', kg: 'mass', mg: 'mass' };
+  const KINDS = { mol: 'moles', g: 'mass', kg: 'mass', mg: 'mass', hours: 'time', hour: 'time', hr: 'time', h: 'time' };
   const amounts = [];
   // …also an answer that is one amount and the same amount in parentheses in
   // the other kind, "37 g (0.27 mol)" (14.6's printed 62), and nothing else:
   // "Enter the mass in grams." is held to the 37. (Only so: a worked
   // Solution's "(…)" is no second amount.)
+  // An amount set equal to the other kind, "0.0777 mol Al = 2.10 g Al"
+  // (17.7's first Check Your Learning), is two amounts; so is a mass and the
+  // time it takes in one sentence, "11.8 kg Zn requires 379 hours" (its
+  // second): each number of a piece is read with the unit after it, and a
+  // formula ends where a word opens.
   const pair = /^\s*([^()]*\d[^()]*?\s(?:mol|g))\s*\(\s*([^()]*\d[^()]*?\s(?:mol|g))\s*\)\s*\.?\s*$/.exec(String(answer));
-  for (const piece of pair ? [pair[1], pair[2]] : String(answer).split(/[,;]/)) {
-    const [numeral] = printedNumerals(piece);
-    if (!numeral) continue;
-    const rest = /^\s*(mol|kg|mg|g)\b\s*(.*)$/.exec(piece.slice(piece.indexOf(numeral.printed) + numeral.printed.length));
-    if (rest) amounts.push({ numeral, kind: KINDS[rest[1]], formula: formulaChars(rest[2].replace(/[.;]\s*$/, '')) });
+  // Only an answer that prints no working: a worked Solution's "125 g × (1
+  // oz/28.349 g) = 4.41 oz" (Knowledge Check 1–3) holds two masses that are
+  // steps, not answers, and is read as before — a piece per comma, its first
+  // number.
+  const working = /×\s*(?!10\s*\^)|\//.test(String(answer));
+  for (const piece of pair ? [pair[1], pair[2]] : String(answer).split(working ? /[,;]/ : /[,;=]/)) {
+    let from = 0;
+    for (const numeral of working ? printedNumerals(piece).slice(0, 1) : printedNumerals(piece)) {
+      const at = piece.indexOf(numeral.printed, from);
+      if (at === -1) break;
+      from = at + numeral.printed.length;
+      const rest = /^\s*(mol|kg|mg|g|hours?|hr|h)\b\s*(.*)$/.exec(piece.slice(from));
+      if (rest) amounts.push({ numeral, kind: KINDS[rest[1]], formula: formulaChars(rest[2].split(/\s+(?=[a-z]{2,})/)[0].replace(/[.;]\s*$/, '')) });
+    }
   }
   if (amounts.length < 2) return null;
   // "Enter the mole fraction of …" asks no molar amount (11.4's 3.0 m NaCl,
   // re-asked on Knowledge Check 4): the 55 mol of its working is no key of it.
-  const kind = /\bmoles?\b(?!\s+fractions?\b)/i.test(closing) ? 'moles' : /\bmass\b/i.test(closing) ? 'mass' : null;
+  const kind = /\bmoles?\b(?!\s+fractions?\b)/i.test(closing) ? 'moles' : /\bmass\b/i.test(closing) ? 'mass' : /\btime\b|\bin hours\b/i.test(closing) ? 'time' : null;
   if (!kind) return null;
   const ofWhat = /.*\bof\s+(.+?)(?:\s+in\s+[a-z]+)?\.?$/i.exec(closing);
   const formula = ofWhat ? formulaChars(ofWhat[1]) : '';

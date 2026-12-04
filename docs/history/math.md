@@ -882,3 +882,16 @@ Precalculus 4.1's stem prints `$(0,2000)$` ungrouped in math, which the
 prose year exemption lets through — a stem edit re-hashes the item. No
 erratum, no baseline moved. `verify-section` on the six pages and
 `npm test` green. Cost: one Author-kind agent, 105k tokens.
+
+## Three displays and four bindings from the Chemistry 17.5–17.7 run (December 4, 2026)
+
+Found by lints written in that run (`docs/history/chemistry.md`), fixed
+with no item touched: a rule drawn on a row that ends in a subscript, in
+Intermediate Algebra 12.1 (two displays) and 12.2 (one), given the
+`\\[6pt] \hline \rule{0pt}{3ex}` form (lint `array-subscript-before-hline`,
+on for every book). `exercise-context.mjs` now reads "using the <name>
+graph above" where the name picks out one block: Elementary Algebra 2.7
+(two items) and 4.7 and Precalculus 1.2's World Population Increase item
+are bound to their block, their ledger records carried by
+`ledger:carry rebind`; the Precalculus item's key was not re-solved (its
+hash and key are unchanged).

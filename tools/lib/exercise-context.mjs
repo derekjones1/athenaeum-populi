@@ -82,7 +82,15 @@ export const CONTEXT_PHRASE_RE = new RegExp(
 // to bind the named picture or nothing, and the switch left on. Where the
 // name picks out no one picture, the item binds as it does without it.
 export const NAMED_PICTURE_ABOVE_ON = true;
-const NAMED_PHRASE_RE = new RegExp(CONTEXT_PHRASE_RE.source.replace(/\)$/, `${NAMED_PICTURE_ABOVE})`), 'i');
+// …and with the picture's or table's name between the article and the
+// noun, and a direction after it: "Using the World Population Increase graph
+// above" (Precalculus 1.2, December 4, 2026) bound nothing. Up to four words
+// of name, none a function word, no comma. Read with the named picture above
+// (not in the legacy reading), and bound only where the name picks out ONE
+// block (`dependencyOf`); otherwise the item binds as the legacy reading
+// binds it.
+const VERB_NAMED_PHRASE = `|(?:using|use|from|refer to|according to|based on) (?:the|this) (?:(?!(?:the|this|a|an|of|in|on|and|or|to|for|with)\\b)[\\w'’-]+ ){1,4}${CONTEXT_NOUN}s? (?:above|below)\\b`;
+const NAMED_PHRASE_RE = new RegExp(CONTEXT_PHRASE_RE.source.replace(/\)$/, `${VERB_NAMED_PHRASE}${NAMED_PICTURE_ABOVE})`), 'i');
 
 /** The kinds of block an exercise can depend on, in the order they are
  * searched for; a graphplot is a KEY the learner draws, never a figure. */
@@ -214,6 +222,17 @@ export function dependencyOf(exercise, blocks, reference) {
     }
     return found;
   };
+  // "Using the World Population Increase graph above": the name between the
+  // article and the noun picks the block, or nothing is bound — never the
+  // nearest, which on a page of several pictures or tables is a guess (the
+  // first reading bound three tables of Microbiology 15.3 to one).
+  const verbNamed = VERB_NAMED.exec(reference.phrase ?? '');
+  if (verbNamed) {
+    const [, words, noun] = verbNamed;
+    const picked = (/^(?:table|data)$/i.test(noun) ? onlyTableNamed(words, exercise, blocks, reference.direction) : null)
+      ?? (/^table$/i.test(noun) ? null : namedFigure(words, exercise, blocks, reference.direction));
+    return picked ?? dependencyOf(exercise, blocks, referencesContext(exercise, { legacy: true }));
+  }
   const name = TABLE_NAMED.exec(reference.phrase ?? '');
   const figureName = FIGURE_NAMED.exec(reference.phrase ?? '');
   if (figureName && reference.direction === 'above') {
@@ -242,6 +261,7 @@ export function dependencyOf(exercise, blocks, reference) {
  * re-hash the item.
  */
 const TABLE_NAMED = /^(?:the|this) table of (.+?),? (?:above|below)$/i;
+const VERB_NAMED = new RegExp(`^(?:using|use|from|refer to|according to|based on) (?:the|this) (.+?) (${CONTEXT_NOUN})s? (?:above|below)$`, 'i');
 
 /**
  * "The figure of the pH and pOH scales above" on a page with several
@@ -301,6 +321,18 @@ const NAME_STOP = new Set(['the', 'and', 'for', 'each', 'its', 'their', 'this', 
 // other item of any book moves (measured December 1, 2026).
 const nameWords = (text) => new Set((String(text).toLowerCase().replace(/[’']s\b/g, '').match(/[a-z]{3,}/g) || [])
   .map((word) => word.replace(/ies$/, 'y').replace(/s$/, '')).filter((word) => !NAME_STOP.has(word)));
+// The ONE table in that direction whose title and header row say every word
+// of the name — a Markdown table before a picture of one — or null.
+function onlyTableNamed(name, exercise, blocks, direction) {
+  const wanted = [...nameWords(name)];
+  if (!wanted.length) return null;
+  const saying = blocks.filter((block) => isTableBlock(block)
+    && (direction === 'below' ? block.index >= exercise.end : block.end <= exercise.index)
+    && wanted.every((word) => nameWords(`${block.title ?? ''} ${block.kind === 'table' ? block.raw.split('\n')[0] : pictureDescription(block)}`).has(word)));
+  const markdown = saying.filter((block) => block.kind === 'table');
+  if (markdown.length) return markdown.length === 1 ? markdown[0] : null;
+  return saying.length === 1 ? saying[0] : null;
+}
 function namedTable(name, exercise, blocks, direction) {
   const wanted = nameWords(name);
   const tables = blocks.filter((block) => isTableBlock(block)

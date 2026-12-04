@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 17,
-      "mappedSections": 86,
+      "mappedSections": 89,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8042,6 +8042,33 @@
       "moduleId": "m68824",
       "sourceTitle": "Potential, Free Energy, and Equilibrium",
       "moduleSha256": "4c392169a126c11f0da4d17270a455d3f6007c1b59c731dc42c748ff62bb6848"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/05-batteries-and-fuel-cells.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.5",
+      "moduleId": "m68825",
+      "sourceTitle": "Batteries and Fuel Cells",
+      "moduleSha256": "29f7071ff23a9f325bd8c7a6720fcf3c32bb197060e5c38ae77eec060a4cbd00"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/06-corrosion.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.6",
+      "moduleId": "m68826",
+      "sourceTitle": "Corrosion",
+      "moduleSha256": "f2ecab9e371167c9d93eadfa2dc3eac6c73dcf9546ec54d1b1537e7ab7928f28"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.7",
+      "moduleId": "m68827",
+      "sourceTitle": "Electrolysis",
+      "moduleSha256": "acf4e7701d4b06bf38e8c16a21343a22781b8eec5a78747ea061fdffeaba759a"
     }
   ],
   "appendices": [

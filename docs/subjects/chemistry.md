@@ -761,7 +761,14 @@ finished page; an author still lists only the first two kinds.
   another value." — it names the half-reaction, never a value. A section
   table that reprints appendix rows carries the appendix's corrections
   (lint `section-potential-agrees-with-appendix`: 17.3's table printed
-  +0.558 where Appendix L had been corrected to +0.595).
+  +0.558 where Appendix L had been corrected to +0.595), and so does a
+  body display that prints a couple's potential (the same lint: 17.6's
+  rusting display printed −0.44 V beside stems that use −0.447 V) — the
+  appendix's values, the cell potential computed from them, one Source
+  note after the display. **A corrected key's Source note names a cause
+  only where the arithmetic shows it**: a source key that E°cell rounded
+  first reproduces with either table's value takes the
+  rounded-intermediate note, not the table sentence (17.5's printed 33).
 - **A constant is data like an atomic mass.** A constant the page states
   that Appendix D's value does not round to is replaced on the page by
   Appendix D's value at the page's figures, with one Source note where it
@@ -1274,7 +1281,16 @@ digits, never states the shape of the result. The line is drawn by pairs:
   paragraph that says what the source prints and cites the authority — or
   directly after the figure or table, when the paragraph introduces one
   (lint). A corrected Key-terms definition takes its note directly after
-  the list.
+  the list. A note never stands between a sentence that runs into a
+  display and that display: it follows the display (17.5's fuel cell
+  reactions, 17.7's $Q = It$). **A reaction a drawing prints unbalanced**
+  (17.6's cathodic-protection figure: "2H⁺ + O₂ → 2H₂O") stays in the alt
+  as the drawing prints it, with a Source note directly after the figure
+  that says the label is not balanced as printed and points to where the
+  page gives the balanced reaction. **A model answer whose one word a
+  table of this book contradicts** (17.6: lithium's reduction potential
+  called "high") is changed in that word, a `solution` deviation, with a
+  Source note after the block that names no value.
 - **A claim that is loose rather than wrong keeps the source's words and
   takes a Source note that says what is missing** (2.5: "one of their
   discoveries" of Tacke and Noddack, of whose two reported elements one

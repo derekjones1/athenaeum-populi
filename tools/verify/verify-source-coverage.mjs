@@ -118,7 +118,7 @@ import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
-  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, keyedUnits, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
+  KEYED_EXERCISE_CLASS, KEYED_ONLY_BOOKS, answerText, askedChange, keyedUnits, listMembers, memberAsked, askedQuantity, askedSpecies, askedStress, checkYourLearning, iceRow, listedSpeciesClauses, closedSet, closingStem, closingUnit, labelledQuantities, letteredAnswer, plain, printedNumerals, quotientAndDirection, readingRank, sequentialParts, speciesClauses, splittingStem, stressClauses, texAsText, twoUnitAnswer, unitScore, unlinked,
 } from '../lib/keyed-units.mjs';
 import { ASKS_YES_NO, JUDGED_VERBS, MATCH_FLOOR, REAGENT_ADDED, answerEquations, judgedVerdict, askedClosing, askedQuestionOf, ionsNamedInWords, keyNumeral, lawsForReaction, questionReplies, sameNumeral, sourceMassActions, sourceRateLaws, speciesValues } from './verify-source-keys.mjs';
 
@@ -958,6 +958,17 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       && item.options.length === 2 && item.options.every((option) => ['yes', 'no'].includes(plain(option))));
     return read.questions.filter((question, at) => !own.some((item) => askedQuestionOf(read.questions, askedClosing(item.question)) === at));
   };
+  // …and an unlettered list asked member by member, yes or no (the
+  // `list-members` row: 6.5's isoelectronic species, 17.6's printed 38,
+  // keyed-units `memberAsked`), only when every member has its item: four of
+  // 17.6's five metals would leave the fifth unasked.
+  const membersLacking = (unit, unitIndex) => {
+    if (!keyedOnly || !unit.answer || (unit.partText !== null && unit.partText !== undefined)) return [];
+    const own = items.filter((item, itemIndex) => item.type === 'multiplechoice' && bestUnitOf.get(itemIndex)?.unitIndex === unitIndex);
+    const asked = own.map((item) => memberAsked(unit, item.question, item)).filter(Boolean);
+    if (!asked.length) return [];
+    return listMembers(unit.stem).filter((member) => !asked.includes(member));
+  };
   // …and a reaction quotient answered with the direction the system
   // proceeds ("Q _c 25 proceeds left", 13.2; keyed-units
   // `quotientAndDirection`), only when both have their item: a multiple
@@ -1164,6 +1175,10 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
       const unanswered = repliesLacking(unit, unitIndex);
       if (unanswered.length) {
         return { ...verdict, status: 'missing', how: 'yes-or-no', detail: `the source answers each of its questions yes or no, and no yes/no item closes asking ${unanswered.map((question) => JSON.stringify(question.slice(0, 80))).join(', ')} — one per question` };
+      }
+      const unlisted = membersLacking(unit, unitIndex);
+      if (unlisted.length) {
+        return { ...verdict, status: 'missing', how: 'list-members', detail: `the source answers which members of the stem's list qualify, and no yes/no item asks ${unlisted.map((member) => JSON.stringify(member)).join(', ')} — one per member` };
       }
       const undirected = directionLacking(unit, unitIndex);
       if (undirected.length) {

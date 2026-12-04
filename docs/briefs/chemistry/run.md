@@ -328,7 +328,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `SendMessage`. **A returning checker is measured before its report is
   used** (`npm run reader:measure -- <subagents folder> --coverage
   docs/subjects/chemistry.md --through Notation --require Checker`) and
-  resumed with the required ranges it left unread.
+  resumed with the required ranges it left unread. **A returning author
+  is measured the same way** (`--require Author`), before its checker's
+  findings go back to it: 17.7's author wrote its page having read 290 of
+  the required 1,517 lines, and reading the rest replaced two items.
 - **As soon as the first author reports**, and again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
   gates on the page: `verify:source-coverage`

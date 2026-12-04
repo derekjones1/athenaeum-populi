@@ -85,8 +85,8 @@ chemistry, and nuclear chemistry.
 - **Thermodynamics** — spontaneity, entropy, the second and third laws
   of thermodynamics, and free energy.
 - **Electrochemistry** — redox chemistry, galvanic cells, electrode
-  and cell potentials, and potential, free energy, and equilibrium;
-  batteries and fuel cells, corrosion, and electrolysis are being written.
+  and cell potentials, potential, free energy, and equilibrium,
+  batteries and fuel cells, corrosion, and electrolysis.
 
 ## Appendices
 

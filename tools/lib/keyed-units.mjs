@@ -1861,7 +1861,12 @@ export function listMembers(stem) {
   // question.", 14.5's printed 72).
   const tail = text.slice(at);
   const asked = tail.indexOf('?');
-  const members = (asked === -1 ? tail : tail.slice(0, asked)).replace(/[?.]\s*$/, '').split(/,|\s+or\s+/).map((member) => member.replace(/^\s*(?:or|and)\s+/, '').trim()).filter(Boolean);
+  // …and at its own sentence's period, where the question follows it ("…the
+  // following metals: Ag, Au, Mg, Ni, and Zn. Which of these metals could be
+  // used …?", 17.6's printed 38).
+  const listed = asked === -1 ? tail : tail.slice(0, asked);
+  const ends = listed.search(/\.\s+(?=[A-Z])/);
+  const members = (ends === -1 ? listed : listed.slice(0, ends)).replace(/[?.]\s*$/, '').split(/,|\s+or\s+/).map((member) => member.replace(/^\s*(?:or|and)\s+/, '').trim()).filter(Boolean);
   // A formula's subscripts are no words of it: the source's "C 2 H 2" is
   // one member, as "Se 2+" is; and a concentration's brackets are no words
   // ("[ H 3 O + ]", 14.5's printed 72).
@@ -1913,9 +1918,16 @@ export function memberAsked(unit, question, item = {}) {
   if (unit.partText !== null && unit.partText !== undefined) return null;
   const options = (item.options || []).map((option) => plain(option));
   if (options.length !== 2 || !options.includes('yes') || !options.includes('no')) return null;
-  const asked = String(question ?? '').split('?').pop().trim().replace(/\.$/, '');
-  if (!asked) return null;
-  return listMembers(unit.stem).find((member) => tight(member) === tight(asked)) ?? null;
+  const members = listMembers(unit.stem);
+  const after = String(question ?? '').split('?').pop().trim().replace(/\.$/, '');
+  const found = after ? members.find((member) => tight(member) === tight(after)) : null;
+  if (found) return found;
+  // …or the one member of the lead-in restated for it, "Consider the
+  // following metal: Ag. Could this metal be used …?" for the stem's
+  // "Consider the following metals: Ag, Au, Mg, Ni, and Zn. Which of these
+  // metals could be used …?" (17.6's printed 38).
+  const restated = /\bthe following [a-z]+:\s*([^.?:]+?)\.(?:\s|$)/.exec(String(question ?? ''))?.[1];
+  return restated ? members.find((member) => tight(member) === tight(restated)) ?? null : null;
 }
 
 /**

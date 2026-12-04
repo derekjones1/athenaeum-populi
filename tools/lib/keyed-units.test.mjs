@@ -1781,8 +1781,10 @@ test('9.4: a member of a list printed AFTER the stem\'s question mark is asked y
   assert.equal(yesNo(ask('C₂H₂'), 'no').status, 'confirmed');
   assert.equal(yesNo(ask('Cl₂'), 'no').status, 'key-differs', 'a member the answer lists is yes');
   assert.equal(yesNo(ask('Ne'), 'yes').status, 'key-differs', 'a member it does not list is no');
-  const page = ['F₂', 'Ne'].map((member) => `{{< multiplechoice question="${ask(member)}" answer="yes" hint="h" >}}\nyes\nno\n{{< /multiplechoice >}}\n`).join('\n');
-  assert.equal(coverage(page, sourceExercises(RUN_B), { keyedOnly: true }).find((verdict) => verdict.id === 'd5')?.status, 'rendered');
+  const page = (members) => members.map((member) => `{{< multiplechoice question="${ask(member)}" answer="yes" hint="h" >}}\nyes\nno\n{{< /multiplechoice >}}\n`).join('\n');
+  assert.equal(coverage(page(['F₂', 'Ne', 'N₂O', 'C₂H₂', 'NO', 'Cl₂', 'H₂S']), sourceExercises(RUN_B), { keyedOnly: true }).find((verdict) => verdict.id === 'd5')?.status, 'rendered');
+  // Every member has its item (17.6's printed 38): two of the seven leave the list missing.
+  assert.equal(coverage(page(['F₂', 'Ne']), sourceExercises(RUN_B), { keyedOnly: true }).find((verdict) => verdict.id === 'd5')?.status, 'missing');
 });
 
 test('9.6: a labelled panel of the stem\'s image asked yes or no is held to the labels the answer lists', () => {

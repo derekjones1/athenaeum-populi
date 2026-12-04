@@ -148,7 +148,54 @@ export function sectionPotentialAgreesWithAppendix(text, items, filename = '', {
       if (!agrees) hits.push({ index: lineStarts[table.line + 1 + index] ?? 0, message: `the table's row for ${String(row[0]).slice(0, 60)} prints ${printed.text} V, and Appendix L prints ${listed.text} V for the same half-reaction — a section table that reprints an appendix row prints the appendix's value, rounded to the row's decimals (17.3 printed +0.558 where Appendix L had been corrected to +0.595)` });
     });
   }
+  // A body display whose subscript names a couple (readings of 17.5–17.7:
+  // 17.6's rust display printed E°(Fe²⁺/Fe) = −0.44 V, Appendix L's −0.447
+  // cut short). Read in the body's math (`pageBody`): `E^\circ_{\ce{X}/\ce{Y}}
+  // = value`. The couple is the appendix row whose one species besides the
+  // electrons, H⁺ (H₃O⁺), H₂O, and OH⁻ is X on the left and Y on the right;
+  // a couple no row prints is not read. The value carries the appendix's
+  // figures or more — not rounded as a table row may be, since the display
+  // names the appendix's datum: −0.44 for −0.447 is a hit, −0.4470 is not.
+  // Where several rows print the couple, agreeing with one is enough.
+  const couples = appendixCouples(appendix);
+  const body = pageBody(text);
+  for (const span of mathSpans(body, { allowNewlines: true })) {
+    for (const match of span.tex.matchAll(COUPLE_DISPLAY)) {
+      const [, oxidized, reduced, sign, digits] = match;
+      const [whole, fraction = ''] = digits.split('.');
+      const printed = { text: `${sign === '+' ? '+' : sign ? '−' : ''}${digits}`, value: Number(`${sign && sign !== '+' ? '-' : ''}${whole}.${fraction}`.replace(/\.$/, '')), decimals: fraction.length };
+      const only = (side, name) => side.has(name) && [...side].every((other) => other === name || SPECTATORS.has(other));
+      const rows = couples.filter((row) => only(row.reactants, species(oxidized)) && only(row.products, species(reduced)));
+      if (!rows.length) continue;
+      if (rows.some((row) => printed.decimals >= row.potential.decimals && Math.abs(printed.value - row.potential.value) < 1e-12)) continue;
+      hits.push({ index: span.index + match.index, message: `the body prints E° for ${pageSkeleton(oxidized)}/${pageSkeleton(reduced)} as ${printed.text} V, and Appendix L prints ${rows.map((row) => `${row.potential.text}`).join(' or ')} V for that couple — a body display that names a couple prints the appendix's value at its figures or more (17.6 printed −0.44 for −0.447)` });
+    }
+  }
   return hits;
+}
+const COUPLE_DISPLAY = /E\^(?:\\circ|\{\\circ\})_\{\s*\\ce\{([^{}]*)\}\s*\/\s*\\ce\{([^{}]*)\}\s*\}\s*&?=\s*([+\-−]?)\s*(\d+(?:\.\d+)?)/g;
+const SPECTATORS = new Set(['e-', 'H+', 'H2O', 'OH-']);
+/** A `\ce` species as one spelling: no carets, braces, states, or coefficient; H₃O⁺ read as H⁺. */
+const species = (tex) => {
+  const out = String(tex).replace(/\((?:aq|s|l|g)\)/g, '').replace(/[\^{}\s]/g, '').replace(/^\d+(?=[A-Za-z[(])/, '');
+  return out === 'H3O+' ? 'H+' : out;
+};
+let couplesCache = null;
+function appendixCouples(appendix) {
+  if (appendix === undefined && couplesCache) return couplesCache;
+  const text = appendix ?? readFileSync(new URL(`../../${APPENDIX_L}`, import.meta.url), 'utf8');
+  const rows = [];
+  for (const table of pageTables(text).tables) {
+    for (const row of table.rows) {
+      const ce = /\\ce\{(.*)\}/.exec(row[0] ?? '');
+      const potential = potentialOf(row.at(-1) ?? '');
+      if (!ce || !potential || !/->/.test(ce[1])) continue;
+      const [left, right] = ce[1].split('->').map((side) => new Set(side.split(/\s\+\s/).map(species).filter((name) => name && name !== 'e-')));
+      rows.push({ reactants: left, products: right, potential });
+    }
+  }
+  if (appendix === undefined) couplesCache = rows;
+  return rows;
 }
 
 /*
@@ -381,7 +428,30 @@ export function questionAskedTwice(text, items) {
   return hits;
 }
 
+/*
+ * 9. A body sentence that points at a figure below it has a figure below it
+ *    (the 17.5–17.7 gate run, December 4, 2026: 17.6's rust passage, whose
+ *    source links the statue photograph, is written "as illustrated in the
+ *    figure below" for the rust diagram that follows; verify-section passed
+ *    the sentence with no figure after it at all). Read in the body only —
+ *    an item's stem is bound by the answer ledger — and a figure, photograph,
+ *    diagram, or image "below" needs a `mediafigure` after it on the page.
+ *    Which figure it is stays the reader's to check.
+ */
+const FIGURE_BELOW = /\b(?:the|a)\s+(?:figure|photograph|diagram|image)s?\b[^.\n]{0,80}?\bbelow\b/gi;
+export function figureBelowResolves(text) {
+  const raw = String(text);
+  const hits = [];
+  for (const match of pageBody(raw).matchAll(FIGURE_BELOW)) {
+    if (!/\{\{<\s*mediafigure\b/.test(raw.slice(match.index + match[0].length))) {
+      hits.push({ index: match.index, message: `"${match[0].slice(0, 60)}" points at a figure below, and no figure follows it on the page — put the figure after the sentence, or name the one it means by its place` });
+    }
+  }
+  return hits;
+}
+
 export const CH17_LINTS = Object.freeze({
+  'figure-below-resolves': figureBelowResolves,
   'question-asked-twice': questionAskedTwice,
   'repeated-stem': repeatedStem,
   'upright-state-in-textin-stem': uprightStateInTextinStem,
@@ -397,7 +467,7 @@ export const CH17_LINTS = Object.freeze({
  * stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge Check 12–15),
  * swept the same day, then on.
  */
-export const CH17_LINTS_ON = Object.freeze(['question-asked-twice', 'repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
+export const CH17_LINTS_ON = Object.freeze(['figure-below-resolves', 'question-asked-twice', 'repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
 /*
  * Measured December 3, 2026 (whole book, gate round 2): number-field-asks-choice
  * — 6 stems on 6 pages (1.6 L392 and L583, 5.2 L400, 6.1 L441, 8.4 L289,
@@ -456,4 +526,9 @@ export const CH17_LINTS_ON = Object.freeze(['question-asked-twice', 'repeated-st
  * whose words the later holds with nothing asked between: 4 (17.3 L356;
  * 16.4 L373, L670, L911). Swept the same day (the earlier sentence left
  * out, a footer clause each page), then on.
+ */
+/*
+ * Measured December 4, 2026 (whole book, the 17.5–17.7 gate run):
+ * figure-below-resolves — 0 hits on 123 pages (every body "figure … below"
+ * of the book has a figure after it); on.
  */

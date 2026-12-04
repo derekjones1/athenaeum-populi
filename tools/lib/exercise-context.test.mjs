@@ -222,3 +222,14 @@ test('the direction comes from the question when it says one, the hint only when
   // Both words in the stem: "below" still wins only when nothing in it says "above".
   assert.equal(referencesContext(item('The table above lists the values shown below.', 'Read it.')).direction, 'above');
 });
+
+// Precalculus 1.2 (the December 4 display rows): "Using the World Population
+// Increase graph above" bound no figure — the "using the … graph above" form
+// allowed no name between "the" and the noun.
+test('"using the <name> graph above" binds, the picture named between the article and the noun (Precalculus 1.2)', () => {
+  const read = (question) => referencesContext({ kind: 'fillin', params: { question } });
+  assert.deepEqual(read('Using the World Population Increase graph above, identify the domain in interval notation.'), { phrase: 'Using the World Population Increase graph above', direction: 'above' });
+  assert.equal(read('Use the bond energy table below to estimate the enthalpy.')?.direction, 'below');
+  assert.equal(read('Using the formula above, find the domain.'), null, 'a formula is no page block');
+  assert.equal(read('Using the values in the problem, sketch a graph above the axis.'), null, 'a sentence that only mentions a graph');
+});
