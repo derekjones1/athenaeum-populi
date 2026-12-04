@@ -16608,3 +16608,26 @@ Carried, unchanged: the items carried by the entry above.
 Chapter 18 (`docs/briefs/chemistry/run.md`), with the gate work deferred
 to it: the two lint candidates, the split of "An equation's `accept`",
 and the spectator-ions closing lint.
+
+## The four recommendations of Knowledge Check 6 accepted (December 4, 2026)
+
+Derek, on the four "For Derek" items of the entry above: "Apply your
+recommendations". Each was a recommendation to keep, leave, or defer, so
+no page and no document changed. From commit a7dee177.
+
+1. "A usable example" stays as written: no constant is printed in a
+   worked example's question, and the check keeps no calculation question.
+2. 17.2's restated stem stays. At the next consolidation the playbook
+   edition's sentence "gives one of them, the stem closing with the
+   sentence that says which"
+   (`docs/knowledge-check-playbook-chemistry.md`) gains "or its asks
+   restated for the one". Carried.
+3. The "omitting spectator ions" closing lint is built with chapter 18's
+   gate work, beside the two lint candidates and the split of "An
+   equation's `accept`".
+4. The five gate limits the probe met stand until a block needs one.
+
+### Next
+
+Chapter 18 (`docs/briefs/chemistry/run.md`), with the gate work of item 3;
+item 2 at the consolidation of the block chapter 18 opens.
