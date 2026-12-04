@@ -16433,3 +16433,178 @@ In its place:
    and the blind solver caught it.
 ````
 
+
+## The eight recommendations of the consolidation entry accepted (December 4, 2026)
+
+Derek, on the eight "For Derek" items of the entry above: "Apply your
+recommendations then run the next unit knowledge check". Each was a
+recommendation to leave, keep, or defer, so no page and no document
+changed:
+
+1. The check runs next (below); no second consolidation for the block.
+2. The work-sign wording of 16.4 and 17.4 stays as printed, with no note.
+3. The four Section 1.5 rounding sentences stay.
+4. 5.3's Mn₃O₄ note keeps both enthalpies of formation.
+5. The corrected-key lint reads a note's first sentence only.
+6. "Knowledge checks" in the playbook stays.
+7. Anatomy and Physiology's `run.md` is rewritten as rules when that kit
+   is next used as a template, as a pass of its own.
+8. The first two lint candidates (a corrected key's source value printed
+   in another model answer; a stem link whose target prints the key) are
+   built with chapter 18's gate work, and "An equation's `accept`" is
+   split into its four rules then.
+
+## Knowledge Check 6: chapters 16–17 (December 4, 2026)
+
+Run from `docs/briefs/chemistry/kc-run.md` from commit 69e4aa19.
+`knowledge-check-16-17.md`: 26 items over 11 sections — no fill-in, 12
+text-ins (two equations, ten recall), 7 multiple choices, 7 self-checks;
+five are worked-example items (17.1's redox equation in basic solution,
+17.2's overall cell reaction, 16.4's incomplete combustion of carbon, and
+the self-checks on 16.1's condensation and 16.2's melting ammonia). Seven
+sections stand at two items: 16.1, 16.3, 17.1, 17.2, 17.3, 17.4, 17.6.
+Weight 23; the appendices moved to 24. No new erratum: the last is still
+3922.
+
+### Before the wave
+
+- **Run facts by an Author-kind drafter, ruled by the parent.** Of the
+  block's 23 worked examples the drafter proposed four usable and asked
+  seven rulings. Nine need Appendix G or L or the section's own table;
+  seven need a constant no question prints (R, F, the 0.0592 V of the
+  Nernst equation, Boltzmann's k); two lean on a figure. The parent
+  ruled: 16.3's melting ice is out, its own Check Your Learning asking
+  the reverse process with the same data; 17.1's copper and nitric acid
+  is out, a 4.1 exercise keying the same reaction in molecular form;
+  16.2's sign example gives a self-check, not a two-option choice;
+  17.2's example is asked for its overall cell reaction, not its
+  schematic, whose printed form (concentrations and chloride salts) no
+  section item teaches a learner to type; a Source note is never the
+  source of a recall item, and a sentence a note qualifies is not used.
+  So the check has no calculation, and its callout and footer say so.
+- **The gate probe.** `kc sources` confirmed every equation a Solution
+  prints: the first line of 17.1's step 8 (H⁺ and OH⁻ both), step 7's
+  acid line, and each half-reaction of 17.2, ×1 and scaled, under the
+  overall-reaction closing. Fixed in `tools/source/knowledge-check.mjs`
+  (`printedSpans`, `lastEquationPrinted`: an equation key another printed
+  equation follows is "a step of the Solution"), with one test in
+  `tools/source/knowledge-check.test.mjs` seen to fail against the old
+  gate. The landed checks' confirmed count, 62, and the source-keys
+  gate's, 9,047, did not move. The probe had been launched on seven
+  shapes before the rulings and was narrowed to three by message; what it
+  met on the four dropped shapes is under "Gate limits" below.
+
+### The readings
+
+Two authors wrote 28 items. The two checkers answered every item
+key-covered with no disagreement and found 8 hard. Chapter 16: 16.3's
+`universe` text-in and its choice served one objective from one
+subsection; 16.3's `stoichiometric` cloze took only that word; 16.4's
+Hess's-law cloze also took "enthalpies of formation" — it became a "which
+law" question, and 16.3's two clozes one self-check on the third law.
+Chapter 17, every finding on the page side: 17.2's self-check on the
+schematic's order (two Practice hints print its rubric; dropped); 17.3's
+`volt` (ten Practice closings print "in volts"; now `voltmeter`); 17.4's
+`reaction quotient` (a Practice hint ties the Nernst equation to it; now
+a self-check on the concentration cell); 17.4's products choice (its
+third option stood on the K = 1 row's "equally abundant", which a Source
+note qualifies; re-asked through the K column); 17.6's `tarnish` choice
+(two Practice clozes leave it by elimination; now a text-in). The
+parent's read found nothing hard beyond the checkers'. The second checker
+read 8 replacements and rewrites and failed 2: the concentration-cell
+self-check, whose stem listed what to say, and 17.5's `primary cell`,
+whose accept member `single-use battery` restated its stem. The sweep
+found 1 hard — the same self-check, the term in its stem handing over
+"concentration" in its third clause — and 14 soft, one applied (16.3's
+second rubric clause cut to what the stem does not give). Three one-line
+fixes by the parent, each re-read by the second checker: pass. The blind
+solver balanced both equations before opening a page and agreed with the
+pages; it agreed on all 19 graded items and flagged four spellings the
+items already accept.
+
+### Rulings recorded
+
+- 16.3 stands at two items, both under its first objective (the second
+  law; the third law): its second objective is calculation from the
+  section's table, with no usable example and no unspent sentence.
+- 17.2's stem restates the example's four asks for the one ("write the
+  equation for the overall cell reaction") and closes "Enter the cell
+  reaction, omitting spectator ions." The sweep asked for the question
+  verbatim with a closing; a stem that asks four things and grades one
+  was judged worse.
+- 17.7's three items serve its first and third objectives; the second
+  (the products of an electrolysis) has no unspent sentence.
+- `Hess` alone is not accepted under "which law": the module prints no
+  such form, and "Hess law", "Hess’ law", and "Hess's law" all grade
+  correct.
+
+### Gate limits met by the probe and not taught
+
+On examples the parent ruled out, so no item needs them: 16.3's ice
+choice (the −10 °C right key refused, its wrong key confirmed) and
+fill-ins (the other temperature's ΔS_univ confirmed under each closing);
+16.4's nonstandard ΔG (the source's 9.68 confirmed where the page prints
+its corrected 9.7); 17.7's two answers (the source's MathML splits
+"0.381 7" and "4 1.19", so the right keys are refused); 17.2's schematic
+(never confirmed: the source prints "1 M"). And one on a landed item: no
+lint asks an equation item whose stem names a salt for the closing
+"omitting spectator ions".
+
+### Lessons placed
+
+One became a gate change with its test (the probe's). Three became rules
+in the playbook edition: the Faraday constant and the 0.0592 V named
+among the factors; an example whose own Check Your Learning asks the
+reverse process, or that a page item keys in another form, is an echo; a
+Source note is never a recall's source and a noted sentence is not used.
+One sentence there says what a block with no calculation prints in its
+callout and footer. One clause in `kc-prompts/author.md` names the
+Practice closing sentences. The rest are measured lessons in `kc-run.md`
+§5 ("Block 6") or this entry. The `\dfrac` watch: none this check.
+
+### Words
+
+`docs/briefs/chemistry/kc-run.md`, 3,169 → 3,653; `kc-prompts/author.md`,
+1,821 → 1,835; `docs/knowledge-check-playbook-chemistry.md`, 3,322 →
+3,465.
+
+### Close-out
+
+`npm test` green (13,009 tests, none failing); `verify:replay` 10,357
+spans; `npm run build` and `check:build` clean, the check's page 242,121
+bytes; the accessibility route added; the browser suite green (211
+passed, 2 skipped), with a new test of the check (its place after chapter
+17, no hints, no fill-in, the periodic-table control, the cell reaction,
+the redox equation, a text answer). `--min-replayed` 10,347 → 10,357;
+`--min-exercises` 20,217 → 20,243. Agents: run-facts drafter 280 thousand
+tokens, probe 189, authors 235 and 326, checkers 181 and 209, sweep 191,
+second checker 143, solver 177.
+
+### For Derek
+
+1. **The check has no calculation question.** By "A usable example"
+   every worked calculation of the block needs Appendix G or L or a
+   constant its question does not print. The other side: print the
+   constant in the stem's closing sentence ("Use F = 96,485 C/mol."),
+   which would admit 17.7's two examples, 17.4's concentration cell, and
+   16.4's two — but that changes a worked example's question, which the
+   rule forbids, and 17.7's and 16.4's answers are ones the pages
+   corrected. *Recommendation:* leave the rule.
+2. **17.2's stem restates the example's question for one of its four
+   asks**, where the playbook's words are "gives one of them, the stem
+   closing with the sentence that says which". *Recommendation:* keep the
+   restated stem and, at the next consolidation, add "or its asks
+   restated for the one" to that sentence.
+3. **No lint asks for "omitting spectator ions"** on an equation item
+   whose stem names a salt. *Recommendation:* build it with chapter 18's
+   gate work, beside the two candidates already deferred there.
+4. **Five gate limits stand** (above; `kc-run.md` §5, block 6).
+   *Recommendation:* leave them until a block needs one.
+
+Carried, unchanged: the items carried by the entry above.
+
+### Next
+
+Chapter 18 (`docs/briefs/chemistry/run.md`), with the gate work deferred
+to it: the two lint candidates, the split of "An equation's `accept`",
+and the spectator-ions closing lint.

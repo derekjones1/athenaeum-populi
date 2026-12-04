@@ -100,6 +100,12 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/chemistry/knowledge-check-12-15/',
   },
   {
+    // The first check with no fill-in: redox and cell-reaction equations,
+    // and the rest written items.
+    name: 'chemistry block 6 knowledge check (chapters 16–17)',
+    path: '/physical-sciences/chemistry/knowledge-check-16-17/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

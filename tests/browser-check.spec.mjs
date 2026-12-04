@@ -3849,6 +3849,58 @@ test('the Chemistry Knowledge Check for chapters 12–15 follows chapter 15, has
   await expect.poll(status).toBe('correct');
 });
 
+// The sixth Chemistry Knowledge Check (December 4, 2026): the first with no
+// fill-in — its worked-example items are a redox equation in basic solution
+// and an overall cell reaction.
+test('the Chemistry Knowledge Check for chapters 16–17 follows chapter 17, has no hints, and grades a cell reaction, a redox equation, and a text answer', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/knowledge-check-16-17/');
+
+  const book = await page.locator('aside a[href^="/physical-sciences/chemistry/"]').evaluateAll(
+    (links) => [...new Set(links.map((a) => a.getAttribute('href')))],
+  );
+  const at = book.findIndex((href) => href.endsWith('/chemistry/knowledge-check-16-17/'));
+  expect(at, 'the check is in the sidebar').toBeGreaterThan(0);
+  expect(book[at - 1]).toMatch(/^\/physical-sciences\/chemistry\/17-[^/]+\/\d\d-[^/]+\/$/);
+  // No chapter directory follows the check: the appendices do.
+  expect(book.slice(at + 1).some((href) => /\/chemistry\/\d\d-/.test(href))).toBe(false);
+
+  await expect(page.locator('[class*="hint"]')).toHaveCount(0);
+  await expect(page.locator('nav#ap-toc a.ap-reference-figure')).toHaveText('Periodic table');
+  await expect(page.locator('fill-in')).toHaveCount(0);
+
+  const upgraded = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-check'));
+  const typeInto = async (item, typed, wanted) => {
+    const field = item.locator('.ap-textin-field');
+    await field.fill(typed);
+    await field.press('Enter');
+    await expect.poll(() => item.evaluate((el) => el.status)).toBe(wanted);
+  };
+
+  // A text answer: the instrument, not the unit.
+  const voltmeter = page.locator('text-in[data-answer="voltmeter"]');
+  await expect(voltmeter).toHaveCount(1);
+  await waitForUpgrade(voltmeter, upgraded);
+  await voltmeter.scrollIntoViewIfNeeded();
+  await typeInto(voltmeter, 'ammeter', 'incorrect');
+  await typeInto(voltmeter, 'voltmeter', 'correct');
+
+  // The overall cell reaction: a half-reaction is not it.
+  const cell = page.locator('text-in[data-answer^="2Cr(s) + 3Cu"]');
+  await expect(cell).toHaveCount(1);
+  await waitForUpgrade(cell, upgraded);
+  await cell.scrollIntoViewIfNeeded();
+  await typeInto(cell, 'Cu2+ + 2e- -> Cu', 'incorrect');
+  await typeInto(cell, '2Cr + 3Cu2+ -> 2Cr3+ + 3Cu', 'correct');
+
+  // The redox equation in basic solution: the line before the water is cancelled is not it.
+  const redox = page.locator('text-in[data-answer^="OH⁻(aq) + Cr(OH)₃(s)"]');
+  await expect(redox).toHaveCount(1);
+  await waitForUpgrade(redox, upgraded);
+  await redox.scrollIntoViewIfNeeded();
+  await typeInto(redox, 'Cr(OH)3 + MnO4- -> CrO4^2- + MnO2 + H2O', 'incorrect');
+  await typeInto(redox, 'OH- + Cr(OH)3 + MnO4- -> CrO4^2- + MnO2 + 2H2O', 'correct');
+});
+
 // A measured quantity does not tell on its own stem (Chemistry 2e 12.5,
 // November 29, 2026): the alkaline phosphatase stem's 37 °C rounds to the
 // one-figure key 40 and was answered "That value is right — now round it to

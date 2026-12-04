@@ -441,3 +441,33 @@ test('a cell schematic a worked Solution prints is read as the section pages\' g
   // The worked example prints a concentration before each solute: no key of the form carries one, so it is not that schematic.
   assert.equal(solutionPrints('Cr ( s ) │ 1 M CrCl 3 ( a q ) ║ 1 M CuCl 2 ( a q ) │ Cu ( s )', 'Cr(s) | CrCl₃(aq) ‖ CuCl₂(aq) | Cu(s)', 'cell'), false);
 });
+
+test('sources hold an equation to the one the Solution reaches, never a step on the way: a half-reaction, a line before step 8 (Knowledge Check block 6, Chemistry 2e chapters 16–17)', () => {
+  const CHEM = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules');
+  const ids = { '16.4': 'm68819', '17.1': 'm68821', '17.2': 'm68822' };
+  if (!Object.values(ids).every((id) => existsSync(path.join(CHEM, id, 'index.cnxml')))) return;
+  const realModule = (section) => (ids[section] ? readFileSync(path.join(CHEM, ids[section], 'index.cnxml'), 'utf8') : null);
+  const one = (section, item) => checkSources(['## Chapter N: Title', '', `### ${section} Title`, '', item, ''].join('\n'), realModule);
+  const textin = (question, answer) => `{{< textin question="${question}" answer="${answer}" answerForm="equation" >}}`;
+  const choice = (question, answer, options) => `{{< multiplechoice question="${question}" answer="${answer}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
+  const ok = (section, item) => assert.deepEqual(one(section, item), { confirmed: 1, failures: [] }, item);
+  const refused = (section, item, pattern) => assert.match(one(section, item).failures[0]?.detail ?? '(confirmed)', pattern, item);
+  const BASIC = 'Write the balanced equation representing reaction between aqueous permanganate ion, MnO₄⁻, and solid chromium(III) hydroxide, Cr(OH)₃, to yield solid manganese(IV) oxide, MnO₂, and aqueous chromate ion, CrO₄²⁻. The reaction takes place in a basic solution.';
+  const CELL = 'A galvanic cell is fabricated by connecting two half-cells with a salt bridge, one in which a chromium wire is immersed in a 1 *M* CrCl₃ solution and another in which a copper wire is immersed in 1 *M* CuCl₂. Assuming the chromium wire functions as an anode, write the equation for the overall cell reaction.';
+  const CARBON = 'The incomplete combustion of carbon is described by the following equation: $\\ce{2C(s) + O2(g) -> 2CO(g)}$. How does the spontaneity of this process depend upon temperature?';
+  // 17.1: the last line of step 8, never the line before it or step 7's.
+  ok('17.1', textin(BASIC, 'OH⁻(aq) + Cr(OH)₃(s) + MnO₄⁻(aq) ⟶ CrO₄²⁻(aq) + MnO₂(s) + 2H₂O(l)'));
+  refused('17.1', textin(BASIC, 'OH⁻(aq) + Cr(OH)₃(s) + MnO₄⁻(aq) ⟶ CrO₄²⁻(aq) + H⁺(aq) + OH⁻(aq) + MnO₂(s) + H₂O(l)'), /a step of the Solution/);
+  refused('17.1', textin(BASIC, 'Cr(OH)₃(s) + MnO₄⁻(aq) ⟶ CrO₄²⁻(aq) + H⁺(aq) + MnO₂(s) + H₂O(l)'), /a step of the Solution/);
+  refused('17.1', textin(BASIC, '3e⁻ + 4H⁺(aq) + MnO₄⁻(aq) ⟶ MnO₂(s) + 2H₂O(l)'), /a step of the Solution/);
+  refused('17.1', textin(BASIC, 'OH⁻(aq) + Cr(OH)₃(s) + MnO₄⁻(aq) ⟶ CrO₄²⁻(aq) + MnO₂(s) + H₂O(l)'), /does not print as one equation/);
+  // 17.2: the cell reaction its closing asks, never a half-reaction, in either print.
+  ok('17.2', textin(CELL, '2Cr(s) + 3Cu²⁺(aq) ⟶ 2Cr³⁺(aq) + 3Cu(s)'));
+  for (const half of ['Cr(s) ⟶ Cr³⁺(aq) + 3e⁻', 'Cu²⁺(aq) + 2e⁻ ⟶ Cu(s)', '2Cr(s) ⟶ 2Cr³⁺(aq) + 6e⁻', '3Cu²⁺(aq) + 6e⁻ ⟶ 3Cu(s)']) {
+    refused('17.2', textin(CELL, half), /a step of the Solution/);
+  }
+  // 16.4: one of the four cases the section names.
+  const CASES = ['spontaneous at all temperatures', 'spontaneous at high temperatures and nonspontaneous at low temperatures', 'spontaneous at low temperatures and nonspontaneous at high temperatures', 'nonspontaneous at all temperatures'];
+  ok('16.4', choice(CARBON, CASES[0], CASES));
+  for (const wrong of CASES.slice(1)) refused('16.4', choice(CARBON, wrong, CASES), /key-differs|wrong-option/);
+});

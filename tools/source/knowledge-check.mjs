@@ -347,8 +347,17 @@ function stateEnd(words, at) {
 }
 
 export function solutionPrints(solution, key, form) {
+  return printedSpans(solution, key, form).length > 0;
+}
+
+/**
+ * Where a worked Solution prints a key: every run of its words, as
+ * `{ from, to }` word indices, that reads as the key (`solutionPrints`).
+ */
+export function printedSpans(solution, key, form) {
+  const spans = [];
   const wanted = chemCanon(key, form);
-  if (!wanted) return false;
+  if (!wanted) return spans;
   const words = String(solution).split(/\s+/).filter(Boolean);
   for (let from = 0; from < words.length; from += 1) {
     // A set of quantum numbers may open with its first label ("n = 4, l = 0, …").
@@ -368,10 +377,25 @@ export function solutionPrints(solution, key, form) {
       if (goesOn && form !== 'quantum-numbers' && to < words.length && !/[.,;:]$/.test(words[to - 1]) && goesOn.test(words[to])) continue;
       // (…nor where a state symbol the window leaves out stands before the "+".)
       if (form === 'equation' && to < words.length && !/[.,;:]$/.test(words[to - 1]) && goesOn.test(words[stateEnd(words, to)] ?? '')) continue;
-      if (chemCanon(words.slice(from, to).join(' ').replace(/[.,;:]+$/, ''), form) === wanted) return true;
+      if (chemCanon(words.slice(from, to).join(' ').replace(/[.,;:]+$/, ''), form) === wanted) { spans.push({ from, to, words }); break; }
     }
   }
-  return false;
+  return spans;
+}
+
+const ARROW = /^(?:⟶|→|⇌|⇄|<=>|->)$/;
+/**
+ * Whether an equation key is the last equation a worked Solution prints, not
+ * a step on the way to it. The half-reaction method prints every step as an
+ * equation — the skeletal half-reactions, step 7's sum with H⁺, step 8's line
+ * with H⁺ and OH⁻ both (17.1) — and a cell example its two half-reactions
+ * twice before the cell reaction (17.2): each is an equation the Solution
+ * prints, and none is the answer. The key is held to the last run that reads
+ * as it: no arrow may follow it in the part of the Solution the item asks.
+ */
+export function lastEquationPrinted(solution, key) {
+  const spans = printedSpans(solution, key, 'equation');
+  return spans.some(({ to, words }) => !words.slice(to).some((word) => ARROW.test(word)));
 }
 
 /**
@@ -671,6 +695,11 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
             : `${what}: the Solution of worked example ${unit.id} prints ${entries.length} configurations; the closing sentence must name the one it keys ("Enter the electron configuration of the chromium ion.")` });
           continue;
         }
+      }
+      // An equation is the one the Solution reaches, not a step toward it (17.1, 17.2).
+      if (item.form === 'equation' && !lastEquationPrinted(unit.answer, item.answer)) {
+        failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, a step of the Solution of worked example ${unit.id}, which prints another equation after it — key the equation the Solution reaches` });
+        continue;
       }
       // An ordering is the Solution's whole ranking, not a step toward it (6.5).
       if (item.form === 'ordering') {

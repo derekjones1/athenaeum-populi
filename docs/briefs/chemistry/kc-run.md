@@ -341,3 +341,47 @@ All of this is before the blind solve.
   authors 335–350 each over two or three rounds, three checkers 200–235,
   the sweep 266, the second checker 157, the solver 103.
 
+**Block 6, chapters 16–17 (`docs/history/chemistry.md`, "Knowledge Check 6").**
+
+- **A block of appendix data is a check with no calculation.** 4 of 23
+  examples were usable, none of them numeric: nine need Appendix G or L or
+  the section's own table, seven a constant no question prints (R, F,
+  0.0592 V, Boltzmann's k). The check carries no fill-in; its head and
+  footer say so, and the solver's pass one is empty — the launch note
+  then has it balance each equation before it opens a page.
+- **The probe found the gate confirming every equation a Solution
+  prints**: step 8's first line, step 7's acid line, and each
+  half-reaction under an overall-reaction closing. `kc sources` now
+  refuses an equation key that another printed equation follows
+  (`lastEquationPrinted`, with a test). Probe an equation item with the
+  Solution's own earlier lines as the wrong keys.
+- **Rule the examples, then tell the probe.** The probe was launched on
+  seven shapes while the run facts were being drafted and narrowed to
+  three by message once the parent had ruled; four of its shapes were
+  never needed. Launch it after the rulings.
+- **Every hard finding of the chapter 17 checker was a Practice hint, a
+  Practice closing sentence, or a Source note**: two hints that print a
+  rubric or tie a key to its fact (17.2, 17.4), ten closings that print
+  "in volts", two clozes that leave a key by elimination (17.6), a
+  distractor from a row a Source note qualifies (17.4). The author had
+  grepped stems, options, and rubrics. The author brief now names the
+  closings; the playbook edition now bars a noted sentence.
+- **A self-check's stem that lists what to say prints its rubric's
+  outline, and a term in the stem can hand over a clause** ("concentration
+  cell" → "varying only in the concentration"): found by the second
+  checker and the sweep both. The stem asks the one question; a clause
+  the stem's own words give is cut.
+- **An accept member can restate the stem**: 17.5's `single-use battery`
+  under "a nonrechargeable battery". Read each accept member against the
+  stem as if it were the key.
+- **A gate limit left standing**: the 17.2 stem names the chloride salts,
+  the grader marks a salt-form equation wrong with no message, and no lint
+  asks for the closing "omitting spectator ions" that the item carries.
+  Four more limits met by the probe on examples the parent ruled out (the
+  ice example's choice and fill-ins, 16.4's corrected 9.7 kJ/mol, 17.7's
+  numbers split by the source's MathML) are in the history entry.
+- **Costs**: run-facts drafter 280 thousand tokens (6 minutes), probe and
+  gate fix 189 (8 minutes), two authors 235 and 326 each with one round of
+  fixes, two checkers 181 and 209, the sweep 191, the second checker 143,
+  the solver 177; about 40 minutes of agent wall time from the first
+  author to the solve.

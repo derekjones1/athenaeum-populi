@@ -557,6 +557,14 @@
     "result": "agrees"
    }
   },
+  "01117ec1e739d11b": {
+   "verdict": "ok",
+   "note": "KC 6 17.2 § summary, m68822",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0111c6fa920c1591": {
    "verdict": "ok",
    "note": "glossary recall: Homo sapiens sapiens (fs-idp54635888) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -667,6 +675,14 @@
   "013301a2cfd6a39b": {
    "verdict": "ok",
    "note": "KC 6 30.2 § Vascular Tissue, m66597 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "013385c86ff5f63f": {
+   "verdict": "ok",
+   "note": "KC 6 17.1 § Oxidation Numbers, m68821",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -3501,6 +3517,10 @@
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "06114b923b54c0f3": {
+   "verdict": "ok",
+   "note": "KC 6 17.4 § Potentials at Nonstandard Conditions: The Nernst Equation (concentration cell paragraph, fs-idp264674608), m68824"
+  },
   "06178496ebd954b5": {
    "verdict": "ok",
    "note": "m66375 Visual Connection solution fs-id1451634/fs-id1645235 (potassium injection lethality, tied to fig-ch05_03_01): model answer verbatim match. Footer discloses the body note's question wording was used rather than the slightly longer end-of-section repeat. Four CHECKS clauses restate potassium/sodium concentration setup, gradient dissipation, heart-muscle signal transmission, and cardiac arrest. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -5292,6 +5312,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "095ceb7958b97aad": {
+   "verdict": "ok",
+   "note": "KC 6 17.7 § Quantitative Aspects of Electrolysis, m68827",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key is “electrical current”, accepts “current” and “electric current” (m68827 uses “current” for the same quantity in the next sentences). Agreement."
    }
   },
   "0962b0856d071812": {
@@ -9099,6 +9128,14 @@
     "result": "agrees"
    }
   },
+  "10137567355f2f42": {
+   "verdict": "ok",
+   "note": "KC 6 17.2 § Example: Writing Galvanic Cell Schematics, m68822",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1017553baef6d349": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -11032,6 +11069,14 @@
    "verdict": "ok",
    "note": "m66465 critical-thinking solution fs-id1380782 (ATP as energy currency vs. direct bond energy) matches the page's model answer verbatim; all four ===CHECKS=== clauses restate the model answer with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "13a448acb9a9c143": {
+   "verdict": "ok",
+   "note": "KC 6 17.5 § Fuel Cells, m68825",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "13a4bfb9c51ef388": {
    "verdict": "ok",
    "note": "aerobic metabolism: cloze key printed verbatim in the cited module sentence; grader-checked",
@@ -11600,6 +11645,14 @@
   "1473ab4c2b8b8e1d": {
    "verdict": "ok",
    "note": "KC 4 19.4 § Factors Decreasing Heart Rate, m46672",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1475c4ab9ce19cbb": {
+   "verdict": "ok",
+   "note": "KC 6 16.3 § The Second Law of Thermodynamics, m68818",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -12505,6 +12558,14 @@
   "161e349b11425bd6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "161e5173e01468bb": {
+   "verdict": "ok",
+   "note": "KC 6 16.4 § What’s “Free” about ΔG?, m68819",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -14568,6 +14629,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "1969f5945b6b06c3": {
+   "verdict": "ok",
+   "note": "KC 6 17.6 § Corrosion (paragraph on paint, fs-idm124143584), m68826"
   },
   "196afc14043e01ae": {
    "verdict": "ok",
@@ -18154,6 +18219,14 @@
   "1fcf141556575f1c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1fcfc82250e6f1be": {
+   "verdict": "ok",
+   "note": "KC 6 16.4 § Example: Predicting the Temperature Dependence of Spontaneity, m68819",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -24880,6 +24953,10 @@
     "result": "agrees"
    }
   },
+  "2c50b2fe6a9f49e5": {
+   "verdict": "ok",
+   "note": "KC 6 17.7 § The Electrolysis of Aqueous Sodium Chloride, m68827"
+  },
   "2c52f185e626ae44": {
    "verdict": "ok",
    "note": "|-7+i| = sqrt(49+1) = sqrt(50) = 5*sqrt(2), node Math.sqrt(50)=7.0710678118654755."
@@ -26155,6 +26232,14 @@
    "verdict": "ok",
    "note": "model answer is CNXML solution fs-id1305673 (m66487) with the page's disclosed erratum-134 correction (top axis t,t for the tt dwarf parent, where the source prints T,T); cross re-derived: tt × Tt gives Tt,Tt,tt,tt and 1 tall:1 dwarf; rubric checkpoints are clauses of the corrected model | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "2eb06fdfc06e83fd": {
+   "verdict": "ok",
+   "note": "KC 6 17.4 § E° and K, table (fs-idm241340256), m68824",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2eb2f3585c42095e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -27401,6 +27486,14 @@
   "30d852301e2ce883": {
    "verdict": "ok",
    "note": "key polar body; re-read against the module sentence named in ledger-27.2.md; key printed in the body",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "30d94b5cce434ea8": {
+   "verdict": "ok",
+   "note": "KC 6 17.6 § Corrosion (opening paragraph, fs-idm166398976), m68826",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -39232,6 +39325,14 @@
     "result": "agrees"
    }
   },
+  "46b879cbedb12520": {
+   "verdict": "ok",
+   "note": "KC 6 17.1 § Example: Balancing Equations for Redox Reactions in Basic Solutions, m68821",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "46baa455ef0e7468": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -40123,6 +40224,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "488346be7443eb92": {
+   "verdict": "ok",
+   "note": "KC 6 16.4 § Free Energy Changes for Coupled Reactions, m68819",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The module (m68819) prints “Hess’ Law”; the key “Hess’s law” and its accept “Hess’ law” both grade the solver's answer and its alternative correct. Agreement."
    }
   },
   "488351ffb22ffe9c": {
@@ -41366,6 +41476,15 @@
   "4accfb6f29ac6624": {
    "verdict": "ok",
    "note": "CYU body selfcheck, § Elements in Living Cells: 'The most abundant element in cells is hydrogen (H), followed by carbon (C), oxygen (O), nitrogen (N), phosphorous (P), and sulfur (S).' Model answer lists all six in source order; stays selfcheck because the answer is a six-item ordered list, longer than a textin/multiplechoice form holds cleanly. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "4acf5ab2e694591e": {
+   "verdict": "ok",
+   "note": "KC 6 17.7 § The Electrolysis of Molten Sodium Chloride (figure caption, CNX_Chem_17_07_NaCl), m68827",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key is “Downs”, accept “Downs process” (m68827, the figure caption). Agreement."
+   }
   },
   "4ad682e555511891": {
    "verdict": "ok",
@@ -48458,6 +48577,14 @@
   "57cd46714ea8a4e5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "57d22177eed7c437": {
+   "verdict": "ok",
+   "note": "KC 6 16.1 § introduction, m68816",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -58884,6 +59011,14 @@
   "6c4c37c910c5f5fc": {
    "verdict": "ok",
    "note": "author MC from fs-id2265115 'There are 126 bones in the appendicular skeleton of an adult.'; distractors 80, 206, 22 are the module's other counts",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6c515ca729174140": {
+   "verdict": "ok",
+   "note": "KC 6 16.2 § introduction, m68817",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -78618,6 +78753,10 @@
     "result": "agrees"
    }
   },
+  "90c6903dac44810b": {
+   "verdict": "ok",
+   "note": "KC 6 16.1 § Example: Redistribution of Matter during a Spontaneous Process, m68816"
+  },
   "90dfef982e43b21e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -85475,6 +85614,14 @@
     "result": "agrees"
    }
   },
+  "9d8528041f9bf332": {
+   "verdict": "ok",
+   "note": "KC 6 16.2 § Entropy and Microstates, m68817",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9d8952e3b23eb00e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -86614,6 +86761,14 @@
   "9fb4dddbbb92eb6f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9fb61b1bba42c56b": {
+   "verdict": "ok",
+   "note": "KC 6 17.3 § module introduction (untitled, before Interpreting Electrode and Cell Potentials; voltmeter paragraph, fs-idm167563696), m68823",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -94830,6 +94985,10 @@
   "aeba4af9e14eb9e7": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "aec1857417fc60fa": {
+   "verdict": "ok",
+   "note": "KC 6 17.3 § summary, m68823"
   },
   "aec2ff54271e5dae": {
    "verdict": "ok",
@@ -111108,6 +111267,15 @@
     "result": "agrees"
    }
   },
+  "ccd47a7d1862bcfe": {
+   "verdict": "ok",
+   "note": "KC 6 17.5 § glossary, m68825",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Key is “primary cell”; “primary battery” is an accept member (m68825 prints both). Agreement."
+   }
+  },
   "ccda2f662f196872": {
    "verdict": "ok",
    "note": "source exercise fs-idp75619248 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -115156,6 +115324,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "d47fda616f898530": {
+   "verdict": "ok",
+   "note": "KC 6 16.3 § The Third Law of Thermodynamics, m68818"
   },
   "d48221e616be5863": {
    "verdict": "ok",
@@ -132608,6 +132780,14 @@
     "result": "agrees"
    }
   },
+  "f584ea8d618f81aa": {
+   "verdict": "ok",
+   "note": "KC 6 17.5 § Rechargeable (Secondary) Batteries, m68825",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f588339bb90e6261": {
    "verdict": "ok"
   },
@@ -138474,6 +138654,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "ffe3f49e08133b0e": {
+   "verdict": "ok",
+   "note": "KC 6 16.2 § Example: Predicting the Sign of ΔS, m68817"
   },
   "ffe829bb8b67c7f2": {
    "verdict": "ok",

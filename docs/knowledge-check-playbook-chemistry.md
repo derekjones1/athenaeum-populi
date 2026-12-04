@@ -61,7 +61,10 @@ content tree implies before it starts.
   one-paragraph `callout` before the first chapter says which chapters the
   check covers, that its calculation questions re-ask worked examples from
   those chapters and its other questions are written from the chapters' own
-  text, and that there are no hints.
+  text, and that there are no hints. **A block with no usable calculation
+  says what it has**: the check for chapters 16–17 carries no fill-in, so
+  its callout names its equation questions and its footer says why no
+  question is a calculation.
 - **Two or three items per section, at least one of them auto-graded**
   — `fillin`, `multiplechoice`, `textin`, or
   `sortbins`; a section of only `selfcheck`s is not tested. Three where the
@@ -138,7 +141,8 @@ an item. So:
     kelvin offset or a metric prefix**: $T_\text{K} =
     T_{°\text{C}} + 273.15$ and 1 kg = 1000 g are exact definitions the
     learner is asked to know, so 9.2's Charles's-law example and 11.4's
-    3.0 *m* sodium chloride example are used, while the gas constant, a
+    3.0 *m* sodium chloride example are used, while the gas constant, the
+    Faraday constant, the 0.0592 V of the Nernst equation, a
     $K_\text{f}$ or $K_\text{b}$, a vapor pressure, and the section's
     table of pressure units are factors like any other (9.1's conversion
     example is not used; 9.5, 9.6, and most of 11.4 are written items). Is, **in the part the item asks**, as the
@@ -164,7 +168,12 @@ an item. So:
     a section-page item already asks again** — the same substance or data
     and the same answer, as the source's own exercises sometimes do (2.4
     asks glucose's empirical formula in its worked example and again in a
-    keyed exercise; 2.3 asks an iodine anion's particle counts in both);
+    keyed exercise; 2.3 asks an iodine anion's particle counts in both),
+    **nor one whose own Check Your Learning asks the reverse process with
+    the same data** (16.3's melting ice, whose check asks freezing: every
+    number and both verdicts are read off the page's item), nor one a page
+    item keys in another form (17.1's copper and nitric acid, balanced in
+    molecular form by a 4.1 exercise);
     does not answer with a number its own question gives; and
     does not give, or take, another check item's answer (3.3's vinegar
     example answers 0.839 *M*, and a later example takes 0.839 *M* as its
@@ -179,7 +188,10 @@ an item. So:
   clean categorical table. **A general statement in the Solution of an
   example that is not usable is a body sentence like any other** (14.7:
   "pH = p*K*a at the half-equivalence point", from an example whose numbers
-  need a $K_\text{a}$): what is ruled out is the example's numbers. It follows this book's "Added items" — one
+  need a $K_\text{a}$): what is ruled out is the example's numbers. **A
+  Source note is never the source of a recall item, and a module sentence a
+  Source note corrects or qualifies is not used at all** — as key, as
+  distractor, or as a rubric clause (17.4's "equally abundant" at $K$ = 1). It follows this book's "Added items" — one
   answer fits, never one half of a contrast pair, a select-the-term
   `multiplechoice` whose options are all terms one module sentence or list
   prints — and the life-sciences edition's "Content rules" for a written
