@@ -15541,3 +15541,94 @@ That run closes the 16–17 block; then the Knowledge Check for chapters
 16–17 (`kc-run.md`), then the block's consolidation in its own session,
 which Derek starts ("consolidate the Chemistry documents for chapters
 16–17 — follow `docs/briefs/consolidate.md`").
+
+## The three open recommendations of the 17.3 pass applied: a question asked once (17.3 and three choices of 16.4), `heat-ask.mjs` narrowed, and the model-answer deviation written into the atomic-mass rule (December 3, 2026)
+
+A fix pass under `docs/re-review/README.md`, items 1–3 of the "For Derek"
+list above, done now on Derek's word rather than in the 17.4–17.7 run.
+The parent's own edits; one fresh Fable solver (64k tokens).
+
+### What was applied
+
+1. **A stem asks its question once** (lint `question-asked-twice`,
+   `tools/lint/chemistry-ch17.mjs`, on). 17.3's cadmium–aluminum choice
+   no longer prints the source's "Is the reaction spontaneous at standard
+   conditions?" before its closing question. Measured on the whole book,
+   the lint found the same double in **three choices of 16.4**, the page
+   the recommendation named as the model: the nonstandard-conditions
+   Check Your Learning (the question word for word on both sides of the
+   equation), the mercury(II) oxide exercise, and the hydrogen sulfide
+   exercise ("Is the reaction endothermic or exothermic?" twice around
+   the parenthesis). Each lost the earlier sentence; a footer clause on
+   each page; a sentence under "A `multiplechoice` closes with the
+   question it keys".
+2. **`heat-ask.mjs` reads only what a stem asks as signed**
+   (`withoutData`): a parenthesis, and a signed quantity bound to its
+   value ("ΔH_vap = 43.46 kJ/mol", "its enthalpy of vaporization is 4.8
+   kJ/mol"), are read out first. The four named (10.3 L168 and L406, 9.5
+   L288, Knowledge Check 9–11 L210) are its tests. On the book the
+   "signed" verdicts go 121 → 55: 63 left, those four among them, all
+   stems that give an enthalpy and ask something else (13.3's 40
+   Le Châtelier items, 16.4's table parentheses), and 3 more were
+   **a reaction quotient read as a heat**, "Enter the reaction quotient,
+   $Q$" under a case-blind `q` (15.1 twice, 15.3). The nine "amount"
+   verdicts are unchanged; no lint hit moved, since only "amount" is acted
+   on.
+3. **11.4's `solution` deviation stays**, and the atomic-mass rule now
+   says a self-check's model answer has no register row and takes the
+   entry. Written now: it is one sentence added, not a cut, so it does not
+   wait for the consolidation.
+
+### What the parent changed in the recommendation
+
+- **"As 16.4 does" was wrong about 16.4**, which carried three of the
+  four doubles.
+- **The lint as recommended (two questions of the same words) flagged 17
+  stems, 13 of them sound**: a closing that says which of a stem's
+  several asks the item keys (12.6, 13.2 twice, 14.3 twice, 15.1, 15.2,
+  15.3 five times, 16.4's room-temperature choice). That is the house
+  form. The lint reads an earlier question whose every word the later
+  holds, with nothing but a parenthesis or an equation between: 4 hits,
+  swept, 0.
+- **"Required" is not made an amount.** The four stems now read as
+  neither; widening the amount verbs would turn the hint and negative-key
+  lints on for a new class of item, which nobody asked for.
+
+### The blind solve
+
+`ledger:carry plan`: 4 changed, none carried (a stem edit). **4 solved, 4
+agreed, none flagged.** The solver remarked that the hydrogen sulfide
+choice still opens with the exercise's question on the equilibrium
+constant: the shared stem, which its closing picks from.
+
+### Close-out
+
+`npm test` green (12,962 tests: 12,960 passed, 2 todo, none failed), both
+pages through `verify-section`. No baseline moved: `--min-exercises`
+20,154 (4 records re-solved, 4 stranded pruned). No erratum. Not re-run,
+since no key, form, or body text moved: `verify:replay`, the build, the
+browser suite.
+
+### For Derek
+
+1. **14.3's conjugate-acid choice** prints "Which conjugate acid,
+   (CH₃)₂NH₂⁺ or CH₃NH₃⁺, is the stronger acid?" and, after the table
+   parenthesis, "Which conjugate acid is the stronger acid?". The lint
+   leaves it (the closing is shorter than the question, as a closing that
+   picks one of two asks is). **Recommendation:** keep; its sibling needs
+   the closing, and the pair read alike.
+2. **"How much heat is required" could be an amount** in `heat-ask.mjs`,
+   which would put the negative-key and hint lints on those items.
+   **Recommendation:** leave until a page ships a negative key under
+   "required"; none does.
+
+Carried, unchanged: the table parenthesis after a reaction, chapter 17's
+"0 kJ/mol" form (17.4), the stem-or-caption typo rule, the unused
+four-scenarios images, and the two state-symbol lints to merge.
+
+### Next
+
+Sections 17.4–17.7, from `docs/briefs/chemistry/run.md`; prep stands.
+That run closes the 16–17 block; then the Knowledge Check for chapters
+16–17 (`kc-run.md`), then the block's consolidation in its own session,
+which Derek starts.

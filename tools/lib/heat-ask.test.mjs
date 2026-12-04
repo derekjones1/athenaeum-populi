@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { amountHintProblem, heatAsk, isNegativeKey } from './heat-ask.mjs';
+import { amountHintProblem, heatAsk, isNegativeKey, withoutData } from './heat-ask.mjs';
 
 test('"how much heat is produced / released / evolved / given off" asks an amount', () => {
   for (const question of [
@@ -54,4 +54,38 @@ test('an amount item\'s hint with a negative relation says the heat is the size 
   assert.match(amountHintProblem('The enthalpy of combustion is −1301.1 kJ/mol.'), /ends at a negative number/);
   assert.match(amountHintProblem('Scale $\\Delta H = -1301.1$'), /comes out negative|ends at a negative number/);
   assert.equal(amountHintProblem(''), null);
+});
+
+// Narrowed December 3, 2026: four amounts were read as signed for the words
+// of a datum (10.3 twice, Knowledge Check 9–11, 9.5), and a reaction
+// quotient for its letter.
+test('a stem that gives an enthalpy, or names a table of them, and asks an amount of heat is not signed', () => {
+  for (const question of [
+    // 10.3: the enthalpy of vaporization is the datum.
+    'How much heat is required to evaporate 100.0 g of liquid ammonia, NH₃, at its boiling point if its enthalpy of vaporization is 4.8 kJ/mol? Enter the heat in kilojoules.',
+    // 10.3: ΔH_fusion bound to its value.
+    'Titanium tetrachloride, TiCl₄, has a melting point of −23.2 °C and has a $\\Delta H_\\text{fusion}$ = 9.37 kJ/mol. How much energy is required to melt 263.1 g TiCl₄? Enter the energy in kilojoules.',
+    // Knowledge Check 9–11: the datum follows a semicolon in the asking sentence.
+    'How much heat is required to evaporate 1.5 L of water (1.5 kg) at $T$ = 37 °C (normal body temperature); $\\Delta H_\\text{vap}$ = 43.46 kJ/mol at 37 °C. Enter the heat in kilojoules.',
+    // 9.5: the parenthesis says where the data are.
+    'If all of the fuel is burned during this time, what is the approximate rate of heat loss (in kJ/min) from the hot air in the bag during the flight? (The factor for gallons is in [Appendix C](/physical-sciences/chemistry/appendices/c-units-and-conversion-factors/).) (Standard enthalpies of formation are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/); the water is formed as a gas.)',
+    // 10.3 and 13.3: an enthalpy given, something else asked.
+    'For acetone (CH₃)₂CO, the normal boiling point is 56.5 °C and the enthalpy of vaporization is 31.3 kJ/mol. What is the vapor pressure of acetone at 25.0 °C? Enter the vapor pressure in kilopascals.',
+    'How will an increase in temperature affect the following equilibrium? $\\ce{2NH3(g) <=> N2(g) + 3H2(g)}$ $\\Delta H$ = 92 kJ. In which direction will the system proceed to reach equilibrium?',
+    // 15.1: Q is a reaction quotient.
+    'Predict whether CaHPO₄ will precipitate from a solution with [Ca²⁺] = 0.0001 *M* and [HPO₄²⁻] = 0.001 *M*. Enter the reaction quotient, $Q$.',
+  ]) assert.equal(heatAsk(question), null, question);
+});
+
+test('a signed quantity asked beside a datum, or with its symbol in a parenthesis, stays signed', () => {
+  for (const question of [
+    // Knowledge Check 4–5: the given ΔH° is a datum and the enthalpy of formation is asked.
+    'Determine the standard enthalpy of formation, $\\Delta H^\\circ_\\text{f}$ of ozone from the following information: $\\ce{3O2(g) -> 2O3(g)}$ $\\Delta H^\\circ$ = +286 kJ. Enter the enthalpy of formation in kJ/mol.',
+    'The reaction has $\\Delta H^\\circ$ = −341.8 kJ. What is the enthalpy change for the reverse reaction?',
+    // 10.3: the enthalpy of vaporization is what is estimated.
+    'At 20.0 °C, the vapor pressure of ethanol is 5.95 kPa, and at 63.5 °C, its vapor pressure is 53.3 kPa. Use this information to estimate the enthalpy of vaporization for ethanol.',
+    'What is the enthalpy change for the reaction (the data are in the table above)?',
+    'What is q for the dissolution of 3.00 g of the salt?',
+  ]) assert.equal(heatAsk(question), 'signed', question);
+  assert.equal(withoutData('if its enthalpy of vaporization is 4.8 kJ/mol (see [Appendix G](/a/b/))').includes('enthalpy'), false);
 });

@@ -396,7 +396,11 @@ finished page; an author still lists only the first two kinds.
   parenthesis, when it follows a typed field under one shared stem or when
   its stem does not print both of its options**: "Is the reaction
   spontaneous?" prints one, and closes "Is the reaction spontaneous or
-  nonspontaneous?" (16.4).
+  nonspontaneous?" (16.4). **The question the closing repeats is not
+  printed before it**: where only a parenthesis or an equation stands
+  between the source's question and the closing that holds its words, the
+  source's sentence is left out and the footer says so (lint). A closing
+  that says which of a stem's several asks the item keys repeats nothing.
 - **"with its sign" is never written** (lint).
 - **A stem that cannot name its unit without answering** (convert to the SI
   base unit) says "Enter the value without its unit", and the footer says
@@ -629,7 +633,10 @@ finished page; an author still lists only the first two kinds.
     first objective heading — or directly after the item, when the page's
     only such key is a Check Your Learning in the body (4.5). This is not a
     correction of the source: no `DISCLOSED_DEVIATIONS` line, and one
-    erratum per module records the source's out-of-date masses.
+    erratum per module records the source's out-of-date masses. **A
+    self-check's model answer has no row**: a mass replaced in its
+    derivation takes a `solution` entry and a Source note after the item
+    (gate: verify:source-keys; 11.4's HgCl₂, 271.49 for 271.496).
   - **A row is not an attribution, and a correction is something else.**
     A unit or two of the last figure on an item that fetches a mass is a
     row, whatever mix of older masses and a step rounded on the way

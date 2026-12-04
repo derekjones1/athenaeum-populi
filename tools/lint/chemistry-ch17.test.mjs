@@ -237,3 +237,36 @@ test('repeated-stem: two items of one kind with one stem and one bound figure', 
   const footer = '<small>Changes: the exercise adapted as 4 multiple-choice items, its potassium carbonate part repeating the first part of the salts Check Your Learning, as the source does.</small>\n';
   assert.deepEqual(run([choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), 'Body.\n', choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), footer].join('\n')), [], '14.4: a keyed exercise that repeats a Check Your Learning as the source does, which the footer says, stands');
 });
+
+// Re-review of 17.3 (December 3, 2026): its last choice asked spontaneity
+// twice, the source's yes-or-no question and then the closing; three choices
+// of 16.4 did the same.
+test('question-asked-twice: a closing that repeats the question before it, with nothing asked between', async () => {
+  const { questionAskedTwice } = await import('./chemistry-ch17.mjs');
+  assert.ok(CH17_LINTS['question-asked-twice']);
+  assert.ok(CH17_LINTS_ON.includes('question-asked-twice'));
+  const choice = (question, options) => `{{< multiplechoice question="${question}" answer="${options[0]}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`;
+  const run = (question) => { const text = choice(question, ['spontaneous', 'nonspontaneous']); return questionAskedTwice(text, itemsOf(text), CHEM); };
+  const table = '(Standard reduction potentials are in the table of selected standard reduction potentials above.)';
+  const cadmium = 'Determine the cell reaction and standard cell potential at 25 °C for a cell made from a cadmium electrode and an aluminum electrode.';
+  // 17.3 before: a parenthesis between.
+  const hits = run(`${cadmium} Is the reaction spontaneous at standard conditions? ${table} Is the reaction spontaneous or nonspontaneous at standard conditions?`);
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /asks one question twice/);
+  // 16.4 before: an equation between, word for word; and a parenthesis after a second question.
+  assert.equal(run('Calculate the free energy change at 875 °C. Is the reaction spontaneous under these conditions? $\\ce{2NH3(g) -> 3H2(g) + N2(g)}$. Is the reaction spontaneous under these conditions?').length, 1);
+  assert.equal(run('What is the equilibrium constant for this reaction? Is the reaction endothermic or exothermic? (Standard enthalpies of formation are in [Appendix G](/a/b/).) Is the reaction endothermic or exothermic?').length, 1);
+  // After: the source's sentence left out.
+  assert.deepEqual(run(`${cadmium} ${table} Is the reaction spontaneous or nonspontaneous at standard conditions?`), []);
+  // The siblings: one question after "note whether".
+  assert.deepEqual(run(`Calculate the standard cell potential for the following reaction, and note whether the reaction is spontaneous under standard state conditions: $\\ce{Mg(s) + Ni^2+(aq) -> Mg^2+(aq) + Ni(s)}$. ${table} Is the reaction spontaneous or nonspontaneous under standard state conditions?`), []);
+  // A closing that says which of several asks the item keys repeats nothing.
+  assert.deepEqual(run('A reaction has $\\Delta H^\\circ$ = 100 kJ/mol. Is the reaction spontaneous at room temperature? If not, under what temperature conditions will it become spontaneous? At room temperature, is the reaction spontaneous or nonspontaneous?'), [], '16.4: another question between');
+  assert.deepEqual(run('Write the expression for the equilibrium constant. Is $K_c$ > 1, < 1, or ≈ 1? Explain your answer. Is $K_c$ > 1, < 1, or ≈ 1?'), [], '13.2: the self-check’s ask between');
+  assert.deepEqual(run('What is the effect on the amount of CaHPO₄ that dissolves and the concentrations of Ca²⁺ and HPO₄²⁻ when the following is added to a mixture of solid CaHPO₄ and water at equilibrium? CaCl₂. What is the effect on the amount of CaHPO₄ that dissolves?'), [], '15.3: the closing is narrower than the question it picks from');
+  assert.deepEqual(run('Which base, CH₃NH₂ or (CH₃)₂NH, is the stronger base? Which conjugate acid, (CH₃)₂NH₂⁺ or CH₃NH₃⁺, is the stronger acid? (The ionization constants of weak bases are in Appendix I.) Which conjugate acid is the stronger acid?'), [], '14.3: narrower');
+  assert.deepEqual(run('How many orbitals of type (x) are found in a shell with $n$ = 2? How many of type (y)? How many of type (z)?'), [], '6.3: three questions');
+  // The lint runs from lintLeaks on a Chemistry page.
+  const page = `---\ntitle: T\n---\n\n## Practice\n\n${choice(`${cadmium} Is the reaction spontaneous at standard conditions? ${table} Is the reaction spontaneous or nonspontaneous at standard conditions?`, ['spontaneous', 'nonspontaneous'])}`;
+  assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /asks one question twice/.test(e)).length, 1, 'lintLeaks runs it');
+});

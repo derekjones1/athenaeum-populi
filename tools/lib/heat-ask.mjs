@@ -18,6 +18,18 @@
  * Only a clause that ASKS for the heat is an amount. "…3.14 kJ of heat are
  * produced. Determine the enthalpy change…" states its heat and asks ΔH, and
  * "the energy … of the photon produced" asks about a photon.
+ *
+ * And only a clause that asks is signed (narrowed December 3, 2026). A stem
+ * that GIVES an enthalpy and asks how much heat a change requires was read
+ * as signed for the datum's words: 10.3's "How much heat is required to
+ * evaporate … if its enthalpy of vaporization is 4.8 kJ/mol?" and "has a
+ * ΔH_fusion = 9.37 kJ/mol. How much energy is required to melt …?", the
+ * sweat item of Knowledge Check 9–11 ("…; ΔH_vap = 43.46 kJ/mol"), and
+ * 9.5's rate of heat loss, whose parenthesis names the table of enthalpies
+ * of formation. Two things are read out before the signed words are looked
+ * for: a parenthesis (it says where the data are, or what a symbol is), and
+ * a signed quantity bound to its value ("ΔH = −92.2 kJ", "the enthalpy of
+ * vaporization is 31.3 kJ/mol").
  */
 
 const VERB = '(?:produced|released|evolved|given off|liberated)';
@@ -30,9 +42,27 @@ const AMOUNT = [
   new RegExp(`\\b(?:calculate|determine|find|estimate|compute)\\b[^.?!]{0,30}?\\b(?:the )?(?:(?:amount|quantity) of )?(?:heat|energy)\\b,? (?:that (?:is|was|will be) )?${VERB}\\b`, 'i'),
 ];
 // A source stem prints the symbol plain ("What is q for the reaction?"); a page sets it in math.
-const SIGNED = /\b(?:heat|energy)\b[^.?!]{0,25}\binvolved\b|\\Delta\s*H|Δ\s*H|\benthalp(?:y|ies) (?:change|of)\b|\bchange in enthalpy\b|\$q(?:_|\$|\b)|(?<![\w$])q(?![\w’'])/i;
+// The heat is a lowercase q: "Q" is a reaction quotient (15.1's "compare Q
+// with K_sp" was read as a heat).
+const SIGNED_WORDS = /\b(?:heat|energy)\b[^.?!]{0,25}\binvolved\b|\\Delta\s*H|Δ\s*H|\benthalp(?:y|ies) (?:change|of)\b|\bchange in enthalpy\b/i;
+const SIGNED_Q = /\$q(?:_|\$|\b)|(?<![\w$])q(?![\w’'])/;
+const SIGNED = { test: (text) => SIGNED_WORDS.test(text) || SIGNED_Q.test(text) };
+// A Markdown link's target, then every parenthesis, innermost first.
+const LINK_TARGET = /\]\([^()\s]*\)/g;
+const PARENTHESIS = /\([^()]*\)/g;
+// A signed quantity bound to its value is a datum: "$\Delta H_\text{vap}$ =
+// 43.46 kJ/mol", "its enthalpy of vaporization is 4.8 kJ/mol". The words
+// between the quantity and its value name it ("of vaporization", a
+// subscript), and no clause boundary falls among them.
+const DATUM = /(?:\\Delta\s*H|Δ\s*H|\benthalp(?:y|ies) (?:change|of)\b|\bchange in enthalpy\b|\bheats? of\b)[^.?!;:,]{0,40}?(?:=|\b(?:is|was|are|were|being)\b)\s*\$?\s*(?:about |approximately )?[+\-−–]?\s*\d/gi;
+/** `text` without what states a datum or says where one is: parentheses, and each signed quantity bound to a value. */
+export function withoutData(text) {
+  let out = String(text ?? '').replace(LINK_TARGET, ']');
+  for (let previous = null; previous !== out;) { previous = out; out = out.replace(PARENTHESIS, ' '); }
+  return out.replace(DATUM, ' ');
+}
 // The closing sentence a page adds says which of two asks this item is.
-const CLOSING_SIGNED = /^Enter\b[^.]*(?:\benthalpy\b|\\Delta\s*H|Δ\s*H|\$q(?:_|\$|\b))/i;
+const CLOSING_SIGNED = /^Enter\b[^.]*(?:\benthalpy\b|\\Delta\s*H|Δ\s*H|\$q(?:_|\$|\b))/;
 
 /**
  * `'amount'` when the question asks how much heat is produced, released,
@@ -45,7 +75,7 @@ export function heatAsk(question) {
   const closing = text.split(/(?<=[.?!][)”’"]?)\s+/).pop();
   if (CLOSING_SIGNED.test(closing)) return 'signed';
   if (AMOUNT.some((pattern) => pattern.test(text))) return 'amount';
-  return SIGNED.test(text) ? 'signed' : null;
+  return SIGNED.test(withoutData(text)) ? 'signed' : null;
 }
 
 /** Is this key, as a page or a source solution writes it, a negative number? */

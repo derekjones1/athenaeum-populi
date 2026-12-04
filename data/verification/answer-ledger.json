@@ -30233,14 +30233,6 @@
    "verdict": "ok",
    "note": "parent: option order set for position balance; answer re-derived in this session (conic type from A,C / discriminant B^2-4AC; rotation effect; theta from cot 2theta) — Without rotating axes, identify the conic for $10x^2-9xy+4y^ | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "36678331996d3494": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm192477856; no = source [multiplechoice L372: no] | round 3: closing \"Is the reaction spontaneous under these conditions?\" after the reaction (16.4-1); key no unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "366a504efdc4c45d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -43212,14 +43204,6 @@
     "result": "agrees"
    }
   },
-  "4e8783b10430d826": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm207879392 part (a); nonspontaneous = source [multiplechoice L669: nonspontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "4e8b5dad00fba60f": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -50525,6 +50509,14 @@
     "result": "agrees"
    }
   },
+  "5be65ff885aae776": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm192477856 (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5be69551d5fd753d": {
    "verdict": "ok",
    "note": "source exercise fs-idm128725552 part (c); 6.9e13 = source [fillin L841: 6.9\\times10^{13}]",
@@ -54986,6 +54978,14 @@
   "64e33f26e8d8a436": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "64e3851ebb2f9a4c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm207879392 part (a) (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "64ec574a7a360f55": {
    "verdict": "ok",
@@ -76203,6 +76203,14 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-idm132262912 — model answer is the source solution verbatim, decomposed into 2 checkpoints. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "8cb063c9757058eb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm113450896 (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8cb57aceb3d55cf4": {
    "verdict": "ok",
    "note": "glossary recall: osmotic pressure (fs-idm56512304) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -81915,14 +81923,6 @@
   "973464767cafff00": {
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 791): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "973b2f5b7e394e25": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm10353296 (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "973d3bc81e4764d0": {
    "verdict": "ok",
@@ -98423,6 +98423,14 @@
     "result": "agrees"
    }
   },
+  "b613da29c002f3b6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10353296 (confirmed) — provenance backfilled 2026-12-04 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b61744d88dd386a9": {
    "verdict": "ok",
    "note": "body cloze fs-id1448861 '(also called the subcutaneous layer or superficial fascia)'; accept adds 'subcutaneous tissue' (term printed in other chapters)",
@@ -114839,14 +114847,6 @@
   "d4c315b4f4b9effc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "d4c82f215e3526bd": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm113450896; exothermic = source [multiplechoice L910: exothermic] | round 3: stem whole plus closing (16.4-3/1); key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

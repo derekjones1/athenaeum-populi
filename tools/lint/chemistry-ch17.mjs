@@ -328,7 +328,53 @@ export function repeatedStem(text, items) {
   return hits;
 }
 
+/*
+ * 8. A stem asks its question once (re-review of 17.3, December 3, 2026: its
+ *    last choice kept the source's "Is the reaction spontaneous at standard
+ *    conditions?" and closed "Is the reaction spontaneous or nonspontaneous
+ *    at standard conditions?"; its five siblings print one question). Read:
+ *    two question sentences of one stem where every word of the EARLIER is a
+ *    word of the LATER (math blanked; four words or more) and nothing is
+ *    asked between them — only a parenthesis that says where the data are,
+ *    or an equation. The closing a page adds names its options
+ *    ("spontaneous or nonspontaneous") and so holds the words of the
+ *    yes-or-no question before it; the source's sentence is the one removed.
+ *    Not this: a closing that says WHICH of a stem's several asks the item
+ *    keys. It is narrower than the sentence it picks from (15.3's "What is
+ *    the effect on the amount of CaHPO₄ that dissolves?" after "…the amount
+ *    … and the concentrations …?"; 14.3's "Which conjugate acid is the
+ *    stronger acid?"), or another part's ask stands between (13.2's "Explain
+ *    your answer.", 16.4's "If not, under what temperature conditions …?").
+ */
+const wordsOfQuestion = (sentence) => blankMath(sentence).toLowerCase().match(/[\p{L}\p{N}₀-₉⁰-⁹⁺⁻]+/gu) ?? [];
+const ASKS_NOTHING = /^(?:\(.*\)|(?:\$[^$]*\$\s*)+)[.:;,]?$/;
+export function questionAskedTwice(text, items) {
+  const hits = [];
+  for (const item of items) {
+    const question = String(item.params.question ?? '').replace(/\s+/g, ' ').trim();
+    const sentences = question.split(/(?<=[.?!][)”’"]?)\s+/);
+    const isQuestion = (sentence) => /\?[)”’"]?$/.test(sentence) && !sentence.startsWith('(');
+    let found = null;
+    for (let i = 0; i < sentences.length && !found; i += 1) {
+      if (!isQuestion(sentences[i])) continue;
+      const earlier = wordsOfQuestion(sentences[i]);
+      if (earlier.length < 4) continue;
+      for (let j = i + 1; j < sentences.length; j += 1) {
+        if (isQuestion(sentences[j])) {
+          const later = new Set(wordsOfQuestion(sentences[j]));
+          if (earlier.every((word) => later.has(word))) found = { first: sentences[i], second: sentences[j] };
+          break;
+        }
+        if (!ASKS_NOTHING.test(sentences[j])) break;
+      }
+    }
+    if (found) hits.push({ index: item.index, message: `${item.kind} (${question.slice(0, 40)}…): its stem asks one question twice, with nothing asked between — “${found.first}” and then “${found.second}” — drop the earlier sentence, the source's, and keep the closing question, which names what the item keys (each thing once)` });
+  }
+  return hits;
+}
+
 export const CH17_LINTS = Object.freeze({
+  'question-asked-twice': questionAskedTwice,
   'repeated-stem': repeatedStem,
   'upright-state-in-textin-stem': uprightStateInTextinStem,
   'number-field-asks-choice': numberFieldAsksChoice,
@@ -343,7 +389,7 @@ export const CH17_LINTS = Object.freeze({
  * stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge Check 12–15),
  * swept the same day, then on.
  */
-export const CH17_LINTS_ON = Object.freeze(['repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
+export const CH17_LINTS_ON = Object.freeze(['question-asked-twice', 'repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
 /*
  * Measured December 3, 2026 (whole book, gate round 2): number-field-asks-choice
  * — 6 stems on 6 pages (1.6 L392 and L583, 5.2 L400, 6.1 L441, 8.4 L289,
@@ -392,4 +438,14 @@ export const CH17_LINTS_ON = Object.freeze(['repeated-stem', 'upright-state-in-t
  * exercise's K₂CO₃ part, which repeats the salts Check Your Learning's first
  * part, as the source does, with a footer clause). 14.4's repeat is the
  * playbook's own exception, so the lint reads the footer for it: 0, and on.
+ */
+/*
+ * Measured December 3, 2026 (whole book, re-review of 17.3):
+ * question-asked-twice — as first written (every word of the shorter of two
+ * questions in the longer) 17 stems, 13 of them a closing that says which
+ * of a stem's several asks the item keys (12.6, 13.2, 14.3, 15.1, 15.2,
+ * 15.3, 16.4), which is the house form; narrowed to an earlier question
+ * whose words the later holds with nothing asked between: 4 (17.3 L356;
+ * 16.4 L373, L670, L911). Swept the same day (the earlier sentence left
+ * out, a footer clause each page), then on.
  */
