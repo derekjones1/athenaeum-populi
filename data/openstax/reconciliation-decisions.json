@@ -12237,6 +12237,28 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3891,
       "rationale": "The second example's equation, Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, is not balanced, and its lead-in says “the equations below” for one equation. The page prints 2Cr + 3Fe²⁺ ⟶ 2Cr³⁺ + 3Fe and “the equation below”, with a Source note after the Solution; the cell potential is unchanged. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/03-electrode-and-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68823",
+      "sourceElementIds": [
+        "fs-idm42585168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3896,
+      "rationale": "The table prints −0.3505 V for PbSO₄ + 2e⁻ ⟶ Pb + SO₄²⁻, the CRC value for the lead-amalgam electrode, Pb(Hg). The page prints −0.3588 V, the CRC value for solid lead, as this book's Appendix L does, with the Source note under the table and a `SECTION_TABLE_NOTES` deviation. Section 17.5 (m68825) prints only “E cell ~ 2 V”, which either value gives, and no other module uses the row. Kept as printed in the 17.3 run; corrected by the December 3, 2026 fix pass (Derek)."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/appendices/l-standard-electrode-half-cell-potentials.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68870",
+      "sourceElementIds": [
+        "fs-idm126797824"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3896,
+      "rationale": "The table prints −0.3505 V for PbSO₄ + 2e⁻ ⟶ Pb + SO₄²⁻, the CRC value for the lead-amalgam electrode, Pb(Hg). The page prints −0.3588 V, the CRC value for solid lead, in the second Source note under the table, with the footer clause extended and a `TABLE_NOTES` deviation for m68870. Corrected together with Section 17.3's table by the December 3, 2026 fix pass (Derek)."
     }
   ]
 }

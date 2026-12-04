@@ -27,7 +27,7 @@ Calorimetry measurements are important in understanding the heat transferred in 
 
 Scientists use well-insulated calorimeters that all but prevent the transfer of heat between the calorimeter and its environment, which effectively limits the “surroundings” to the nonsystem components within the calorimeter (and the calorimeter itself). This enables the accurate determination of the heat involved in chemical processes, the energy content of foods, and so on. General chemistry students often use simple calorimeters constructed from polystyrene cups (shown in the figure below). These easy-to-use “coffee cup” calorimeters allow more heat exchange with the outside environment, and therefore produce less accurate energy values.
 
-{{< mediafigure src="chemistry/CNX_Chem_05_02_Calorim" kind="diagram" alt="A cutaway drawing of two nested polystyrene cups, labeled “Styrofoam cups”, holding a blue liquid labeled “Reaction mixture” under a lid labeled “Cover”. A thermometer and a thin rod labeled “Stirrer” pass through the cover into the liquid; the stirrer ends at the bottom in a ring around the thermometer’s bulb, and a double-headed arrow beside it points up and down." >}}
+{{< mediafigure src="chemistry/CNX_Chem_05_02_Calorim" kind="diagram" alt="A cutaway drawing of two nested polystyrene cups, labeled “Styrofoam cups”, holding a blue liquid labeled “Reaction mixture” under a lid labeled “Cover”. A thermometer, labeled “Thermometer”, and a thin rod labeled “Stirrer” pass through the cover into the liquid; the stirrer ends at the bottom in a ring around the thermometer’s bulb, and a double-headed arrow beside it points up and down." >}}
 A simple calorimeter can be constructed from two polystyrene cups. A thermometer and stirrer extend through the cover into the reaction mixture.
 {{< /mediafigure >}}
 
@@ -232,7 +232,7 @@ The positive sign for $q$ indicates that the dissolution is an endothermic proce
   question="When a 3.00-g sample of KCl was added to $3.00 \times 10^{2}$ g of water in a coffee cup calorimeter, the temperature decreased by 1.05 °C. How much heat is involved in the dissolution of the KCl? What assumptions did you make? Enter the heat, $q$, in kilojoules."
   answer="1.33"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$1.33\ \text{kJ}$"
+  answerDisplay="$+1.33\ \text{kJ}$"
   hint="Use $q_\text{rxn} = -q_\text{soln}$, with $q = c \times m \times \Delta T$ for the solution."
 >}}
 

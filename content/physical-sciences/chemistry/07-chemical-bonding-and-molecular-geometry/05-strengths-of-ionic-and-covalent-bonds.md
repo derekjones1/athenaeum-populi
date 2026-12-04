@@ -480,7 +480,7 @@ CaO
   question="Using the bond energies in the table of bond energies above, determine the approximate enthalpy change for the following reaction: $\ce{CH4(g) + I2(g) -> CH3I(g) + HI(g)}$. Enter the enthalpy change in kJ."
   answer="30"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$30\ \text{kJ}$"
+  answerDisplay="$+30\ \text{kJ}$"
   hint="Draw the Lewis structures, count each kind of bond broken and formed, and use the equation that relates the enthalpy change to bond energies."
 >}}
 

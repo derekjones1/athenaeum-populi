@@ -106,6 +106,7 @@ import { CH15_LINTS, CH15_LINTS_ON } from './chemistry-ch15.mjs';
 import { CH14C_LINTS, CH14C_LINTS_ON } from './chemistry-ch14c.mjs';
 import { CH16_LINTS, CH16_LINTS_ON } from './chemistry-ch16.mjs';
 import { CH17_LINTS, CH17_LINTS_ON } from './chemistry-ch17.mjs';
+import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
 import { bareGreekMath, bareProportionality, chapterWithoutSection, bareSigmaPi, crowdedFractionRows, ungroupedNumberBeforeUnit, britishSpellingAndStraightApostrophes, italicOrbitalLetters, minusAsBond, minusAsGroupBond, overlappingRubricClauses, plainAnswerDisplays, straightApostrophes, greekOutsideMathInGradedItems } from './chemistry-notation.mjs';
 import {
@@ -1825,6 +1826,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH16_LINTS_ON) for (const hit of CH16_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the chapter 17 readings asked for (chemistry-ch17.mjs).
     for (const name of CH17_LINTS_ON) for (const hit of CH17_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
+    for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the playbook rules a consolidation turned into gates (chemistry-page.mjs).
     for (const name of PAGE_LINTS_ON) for (const hit of PAGE_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // A unit inside a stem's math after a power of ten: "$1.00 \times

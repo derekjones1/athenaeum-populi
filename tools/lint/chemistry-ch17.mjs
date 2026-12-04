@@ -247,6 +247,12 @@ export function hintNamesOperation(text, items) {
  *    (`<small>…</small>`); a word `textin`'s key or accept member of two or
  *    more words, or of one word of six or more letters, printed whole inside
  *    it (case and the curly apostrophe folded) is a hit, once per quotation.
+ *    And unquoted: a footer clause (between semicolons) that names a single
+ *    recall or cloze item ("a recall", "a cloze", "a text-recall item", "the
+ *    added cloze") printing such a key outside its quotations is a hit, once
+ *    per clause. A key elsewhere in the footer is an ordinary word the
+ *    footer needs (a figure's name, 1.2's plasma torch, 2.2's electron) and
+ *    is not read.
  */
 const fold = (text) => String(text).toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 export function footerQuotesTextinKey(text, items) {
@@ -263,11 +269,67 @@ export function footerQuotesTextinKey(text, items) {
       const [{ item, found }] = keyed;
       hits.push({ index: quote.index, message: `the footer quotes “${quote.text.slice(0, 60)}”, which prints ${JSON.stringify(found)}, the key or an accepted answer of the textin (${String(item.params.question ?? '').slice(0, 40)}…)${keyed.length > 1 ? ` and of ${keyed.length - 1} more` : ''} — name the item by where its sentence is ("a cloze on the second body paragraph's sentence about what may be measured"), never by its words` });
     }
+    // Unquoted: a clause that names a single recall or cloze item prints no
+    // key outside its quotations either (6.3, 9.4, 10.4, 12.5, 12.7, 14.1,
+    // re-review of December 3, 2026: "a recall of the key terms definition
+    // of a reaction diagram"). Elsewhere a key is an ordinary word the
+    // footer needs (1.2's plasma torch, 7.6's seesaw figure) and is left.
+    let at = 0;
+    for (const clause of footer[0].split(';')) {
+      const start = footer.index + at;
+      at += clause.length + 1;
+      if (!RECALL_NAMED.test(clause)) continue;
+      const unquoted = fold(clause.replace(/“[^”]*”|"[^"]*"/g, ' '));
+      const keyed = words.map((item) => ({ item, found: spellingsOf(item).find((spelling) => holds(unquoted, spelling)) })).filter((entry) => entry.found);
+      if (!keyed.length) continue;
+      const [{ item, found }] = keyed;
+      hits.push({ index: start, message: `the footer clause “${fold(clause).slice(0, 60)}…” names a recall or cloze item and prints ${JSON.stringify(found)}, the key or an accepted answer of the textin (${String(item.params.question ?? '').slice(0, 40)}…)${keyed.length > 1 ? ` and of ${keyed.length - 1} more` : ''} — name the item by where its sentence is ("a recall of the Key terms definition of the plot of energy against reaction progress"), never by its key` });
+    }
+  }
+  return hits;
+}
+const RECALL_NAMED = /\b(?:a|one|the added|added)\s+(?:filler\s+)?(?:text-recall item|recall|cloze)\b/i;
+
+/*
+ * 7. Every item asks a different thing (chemistry-inherited.md "Leaks and
+ *    each thing once"; re-review of 8.4: two choices of one Check Your
+ *    Learning printed its stem word for word, one for σ or π and one for
+ *    bonding or antibonding, neither saying which it asked). Read: two items
+ *    of one kind whose questions are the same text (whitespace folded) with
+ *    no figure between them — "in the figure above" binds each to the
+ *    figure before it, so a figure between makes two asks (12.7's pairs of
+ *    reaction diagrams); a stem that names no figure binds none, so a
+ *    figure between does not part it (14.4's two K₂CO₃ choices). A choice
+ *    and its self-check share a stem by rule
+ *    and are different kinds. The later item is the hit. A keyed exercise
+ *    of the source that repeats a Check Your Learning stands where the
+ *    footer says it repeats (chemistry.md "A Check Your Learning item is
+ *    not repeated in `## Practice`"; 14.4's K₂CO₃ part, 4.4's Freon-12).
+ */
+const FIGURE = /\{\{<\s*mediafigure\b/g;
+export function repeatedStem(text, items) {
+  const hits = [];
+  if (/<small>[^\n]*\brepeat(?:s|ing)\b[^\n]*\bsource/.test(String(text))) return hits;
+  const figures = [...String(text).matchAll(FIGURE)].map((match) => match.index);
+  const figureBefore = (index) => figures.filter((at) => at < index).length;
+  const seen = new Map();
+  for (const item of [...items].sort((a, b) => a.index - b.index)) {
+    const question = String(item.params.question ?? '').replace(/\s+/g, ' ').trim();
+    if (!question) continue;
+    // Only a stem that names a figure binds one (14.4's hydronium drawing
+    // between its two K₂CO₃ choices binds neither).
+    const bound = /\b(?:figure|drawing|diagram|graph|photograph|image|shown)\b/i.test(question) ? figureBefore(item.index) : -1;
+    const key = `${item.kind}\u0000${bound}\u0000${question}`;
+    const first = seen.get(key);
+    if (first === undefined) { seen.set(key, item.index); continue; }
+    const line = String(text).slice(0, first).split('\n').length;
+    hits.push({ index: item.index, message: `${item.kind} (${question.slice(0, 50)}…): an earlier ${item.kind} (line ${line}) prints this stem word for word, bound to the same figure or to none — two parts of one exercise that ask different things each close with the question they key ("Is the orbital bonding or antibonding?"), and one ask twice is removed (each thing once)` });
   }
   return hits;
 }
 
 export const CH17_LINTS = Object.freeze({
+  'repeated-stem': repeatedStem,
   'upright-state-in-textin-stem': uprightStateInTextinStem,
   'number-field-asks-choice': numberFieldAsksChoice,
   'section-potential-agrees-with-appendix': sectionPotentialAgreesWithAppendix,
@@ -281,7 +343,7 @@ export const CH17_LINTS = Object.freeze({
  * stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge Check 12–15),
  * swept the same day, then on.
  */
-export const CH17_LINTS_ON = Object.freeze(['upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
+export const CH17_LINTS_ON = Object.freeze(['repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
 /*
  * Measured December 3, 2026 (whole book, gate round 2): number-field-asks-choice
  * — 6 stems on 6 pages (1.6 L392 and L583, 5.2 L400, 6.1 L441, 8.4 L289,
@@ -313,4 +375,21 @@ export const CH17_LINTS_ON = Object.freeze(['upright-state-in-textin-stem', 'sec
  * items; 11.5 L218 “(shown in the drawing of a Cottrell precipitator
  * below)”); swept the same day (each clause describes the change without
  * printing the key or accept), then on.
+ * Widened December 3, 2026 (re-review of 6.1, whose footer printed the
+ * cloze's key "blackbody" unquoted, in its figure-alt clause): a key printed
+ * as a whole word anywhere in a footer — 25 hits on 12 pages after 6.1's fix, most an
+ * ordinary word the footer needs (figure names, "the mass of the electron"),
+ * so the unquoted reading is narrowed to a clause naming a single recall or
+ * cloze item: 6 hits (6.3, 9.4, 10.4, 12.5, 12.7, 14.1), each a filler named
+ * by its key-term; swept the same day (each named by its definition's or
+ * sentence's subject), 0. 6.1's figure-alt clause is not such a clause and
+ * was rewritten by hand.
+ */
+/*
+ * Measured December 3, 2026 (whole book, re-review of 8.4): repeated-stem —
+ * 2 hits before 8.4 was fixed (8.4 L110, the bonding-or-antibonding choice,
+ * now closing with its question as the σ-or-π choice does; 14.4 L320, the
+ * exercise's K₂CO₃ part, which repeats the salts Check Your Learning's first
+ * part, as the source does, with a footer clause). 14.4's repeat is the
+ * playbook's own exception, so the lint reads the footer for it: 0, and on.
  */

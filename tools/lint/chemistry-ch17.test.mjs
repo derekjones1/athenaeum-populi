@@ -158,6 +158,30 @@ test('a footer quotation that prints a textin\'s plain-word key or accept (17.3)
   assert.deepEqual(run(page('“Cu(NO₃)₂” is printed', formula)), [], 'a formula key is the footer-key lint\'s (lints-leaks.mjs)');
 });
 
+// Re-review of 6.3, 9.4, 10.4, 12.5, 12.7, 14.1 (December 3, 2026): a
+// footer clause that names a recall or cloze item by its key-term ("a recall
+// of the key terms definition of a reaction diagram") prints the key with no
+// quotation marks. Read: a clause (between semicolons) that names a single
+// recall or cloze item; the key printed anywhere in it outside a quotation.
+test('a footer clause naming a single recall or cloze item prints no textin key, quoted or not', async () => {
+  const { footerQuotesTextinKey } = await import('./chemistry-ch17.mjs');
+  const recall = '{{< textin\n  question="Complete the sentence: a ________ is a plot of energy against reaction progress."\n  answer="reaction diagram"\n>}}\n';
+  const page = (footer, items = recall) => `Body.\n\n## Practice\n\n${items}\n---\n\n<small>This section is adapted from … Changes: ${footer}</small>\n`;
+  const run = (text) => footerQuotesTextinKey(text, itemsOf(text), CHEM);
+  const hits = run(page('the figures re-encoded as WebP; a recall of the key terms definition of a reaction diagram, written as a sentence; and the 8 exercises omitted.'));
+  assert.equal(hits.length, 1, '12.5 before');
+  assert.match(hits[0].message, /reaction diagram/);
+  assert.equal(run(page('one filler text-recall item added to the group on supercritical fluids, built on the key-terms definition of the reaction diagram.')).length, 1, '10.4\'s shape: the key in a later phrase of the clause');
+  const nickel = '{{< textin\n  question="Their target was a crystal of ________."\n  answer="nickel"\n>}}\n';
+  assert.equal(run(page('their nickel target described without the source\'s reason for choosing it (the added cloze on that sentence reworded to match)', nickel)).length, 1, '6.3 before');
+  assert.deepEqual(run(page('a recall of the Key terms definition of the plot of energy against reaction progress, written as a sentence.')), [], '12.5 after: named by where it is');
+  assert.deepEqual(run(page('the source alt of the reaction diagram calls the curve dashed before its peak; a recall added on the energy plot\'s definition.')), [], 'a clause that names no recall item (a figure) is not read');
+  const auto = '{{< textin\n  question="Name the process."\n  answer="autoionization"\n>}}\n';
+  assert.deepEqual(run(page('the summary\'s autoionization equation prints equations that formula text-recall items accept', auto)), [], '14.1\'s disclosure clause: plural formula items, not a single recall');
+  const bip = '{{< textin\n  question="Enter the electron-pair geometry."\n  answer="trigonal bipyramidal"\n>}}\n';
+  assert.deepEqual(run(page('the trigonal bipyramidal check given an added opening sentence', bip)), [], 'a self-check named by its own stem\'s words (7.6) is not a recall');
+});
+
 test('footer-quotes-textin-key is on (six quotations on four pages swept December 3, 2026)', () => {
   assert.ok(CH17_LINTS['footer-quotes-textin-key']);
   assert.ok(CH17_LINTS_ON.includes('footer-quotes-textin-key'));
@@ -188,4 +212,28 @@ test('number-field-asks-choice: a stem whose only ask is the choice\'s question 
   assert.equal(run(`${reaction} Enter the temperature, in kelvin, at which the free energy change is zero.`, `${reaction} At room temperature, is the reaction spontaneous or nonspontaneous?`), 1, '16.4: its own ask follows the choice\'s question');
   // An imperative is an ask too.
   assert.equal(run('Calculate the heat released. Is the reaction exothermic or endothermic? Enter the heat in kilojoules.', 'Calculate the heat released. Is the reaction exothermic or endothermic?'), 1, 'an imperative ask');
+});
+
+// Re-review of 8.4 (December 3, 2026): two choices of one Check Your Learning
+// printed one stem word for word, the σ-or-π choice and the bonding-or-
+// antibonding one, so neither said which it asked; and 14.4 asked K₂CO₃ twice.
+test('repeated-stem: two items of one kind with one stem and one bound figure', async () => {
+  const { repeatedStem } = await import('./chemistry-ch17.mjs');
+  assert.ok(CH17_LINTS['repeated-stem']);
+  assert.ok(CH17_LINTS_ON.includes('repeated-stem'));
+  const choice = (question, options) => `{{< multiplechoice question="${question}" answer="${options[0]}" >}}\n${options.join('\n')}\n{{< /multiplechoice >}}\n`;
+  const figure = (name) => `{{< mediafigure src="chemistry/${name}" kind="diagram" alt="A drawing." >}}\n{{< /mediafigure >}}\n`;
+  const run = (text) => repeatedStem(text, itemsOf(text), CHEM);
+  const stem = 'Label the molecular orbital shown in the figure above as σ or π, bonding or antibonding.';
+  const before = [figure('a'), choice(stem, ['σ', 'π']), choice(stem, ['bonding', 'antibonding'])].join('\n');
+  const hits = run(before);
+  assert.equal(hits.length, 1, '8.4 before: the second is the hit');
+  assert.match(hits[0].message, /multiplechoice/);
+  assert.deepEqual(run([figure('a'), choice(`${stem} Is the orbital σ or π?`, ['σ', 'π']), choice(`${stem} Is the orbital bonding or antibonding?`, ['bonding', 'antibonding'])].join('\n')), [], '8.4 after: each closes with its own question');
+  assert.deepEqual(run([figure('a'), choice('Which of the pair of reaction diagrams in the figure above is catalyzed?', ['(a)', '(b)']), figure('b'), choice('Which of the pair of reaction diagrams in the figure above is catalyzed?', ['(a)', '(b)'])].join('\n')), [], 'a figure between: each binds its own (12.7)');
+  assert.deepEqual(run([choice(stem, ['σ', 'π']), `{{< selfcheck question="${stem}" >}}\nModel.\n{{< /selfcheck >}}\n`].join('\n')), [], 'a choice and its self-check share a stem by rule');
+  assert.equal(run([choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), 'Body.\n', choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral'])].join('\n')).length, 1, 'no figure on the page: one ask twice');
+  assert.equal(run([choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), figure('hydronium'), choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral'])].join('\n')).length, 1, '14.4: a figure between that neither stem names binds neither');
+  const footer = '<small>Changes: the exercise adapted as 4 multiple-choice items, its potassium carbonate part repeating the first part of the salts Check Your Learning, as the source does.</small>\n';
+  assert.deepEqual(run([choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), 'Body.\n', choice('Is K₂CO₃(aq) acidic, basic, or neutral?', ['acidic', 'basic', 'neutral']), footer].join('\n')), [], '14.4: a keyed exercise that repeats a Check Your Learning as the source does, which the footer says, stands');
 });

@@ -24,6 +24,10 @@ test('b. a bare σ or π in math only inside a multiple choice, a fill-in, or a 
   const shared = '{{< selfcheck question="Is it $\\sigma$ or $\\pi$?" hint="h" >}}\nIt is a $\\pi$ bond.\n{{< /selfcheck >}}\n';
   assert.deepEqual(bareGreekMath(`${mc}\n${shared}`), []);
   assert.deepEqual(written(bareGreekMath('The $\\sigma$ bonds are stronger.\n')), ['$\\sigma$']);
+  const closing = '{{< multiplechoice question="Label the orbital as $\\sigma$ or $\\pi$, bonding or antibonding. Is the orbital $\\sigma$ or $\\pi$?" answer="$\\pi$" >}}\n$\\sigma$\n$\\pi$\n{{< /multiplechoice >}}\n';
+  const whole = '{{< selfcheck question="Label the orbital as $\\sigma$ or $\\pi$, bonding or antibonding." hint="h" >}}\nIt is a $\\pi$ orbital.\n{{< /selfcheck >}}\n';
+  assert.deepEqual(bareGreekMath(`${closing}\n${whole}`), [], 'a choice that is the self-check\'s stem and then the question it keys shares that stem (8.4)');
+  assert.equal(bareGreekMath(`${closing}\n${whole.replace('Label the orbital', 'Name the orbital')}`).length, 3, 'a stem no choice opens with is not shared');
   assert.deepEqual(written(bareGreekMath('{{< selfcheck question="Explain $\\pi$ bonds." hint="h" >}}\nM.\n{{< /selfcheck >}}\n')), ['$\\pi$'], 'a self-check that shares no stem');
   assert.deepEqual(bareGreekMath('The $\\sigma_{2\\text{s}}$ and $\\pi^*$ orbitals.\n'), [], 'an MO symbol with a subscript or star is math');
 });

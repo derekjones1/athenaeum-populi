@@ -234,3 +234,21 @@ test('an equation field\'s accept addition carries; its removal does not', () =>
   assert.equal(acceptNeutral(before, now), true, 'the key still grades correct');
   assert.equal(acceptNeutral(now, before), false, 'the water form no longer grades correct');
 });
+
+test('an answerDisplay edit carries, since no solver reads the display and no grader does; with a key edit it does not', () => {
+  const fill = ({ display = '$24.7\\ \\text{J/K}$', answer = '24.7' } = {}) => `---\ntitle: Sample\n---\n\n## Practice\n\n{{< fillin question="Calculate the entropy change. Enter the entropy change in J/K." answer="${answer}" answerForm="sig-figs:3 last-digit:1" answerDisplay="${display}" hint="Products minus reactants." >}}\n`;
+  const run = (edit) => {
+    const dir = site(fill());
+    const before = snapshot(join(dir, 'content'));
+    writeFileSync(join(dir, 'content', 'a.md'), fill(edit));
+    const now = snapshot(join(dir, 'content'));
+    assert.notEqual(now[0].hash, before[0].hash, 'the edit re-hashed the item');
+    return planCarry({ before, now, entries: recorded(before), note: 'carried by test' });
+  };
+  const signed = run({ display: '$+24.7\\ \\text{J/K}$' });
+  assert.equal(signed.results.length, 1);
+  assert.equal(signed.resolve.length, 0);
+  const rekeyed = run({ display: '$+24.8\\ \\text{J/K}$', answer: '24.8' });
+  assert.equal(rekeyed.results.length, 0);
+  assert.equal(rekeyed.resolve.length, 1);
+});

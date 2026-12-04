@@ -5231,3 +5231,24 @@ test('a nonzero constant is never the value of a zero key, however small; the wr
   assert.equal(checkAnswer('0.0', '0', {}), 'correct');
   assert.equal(checkAnswer('\\tan\\pi', '0', {}), 'correct', 'an exact zero the engine numericizes as noise');
 });
+
+test('An en dash (U+2013) in sign position is a minus, as U+2212 is; between two numbers it stays a dash (December 3, 2026)', () => {
+  const M = 'sig-figs:2 last-digit:1';
+  // a leading sign
+  assert.equal(checkAnswer('–0.46', '-0.46', { form: M }), 'correct');
+  assert.equal(checkAnswer(' – 0.46', '-0.46', { form: M }), 'correct');
+  assert.equal(checkAnswer('–0.46', '0.46', { form: M }), 'incorrect');
+  assert.equal(checkAnswer('–1.259', '-1.259', { form: 'sig-figs:4 last-digit:1' }), 'correct');
+  assert.equal(checkAnswer('–3', '-3', { form: 'whole-number' }), 'correct');
+  assert.equal(checkAnswer('–3', '-3', {}), 'correct');
+  // the sign of an exponent
+  assert.equal(checkAnswer('2.3\\times10^{–9}', '2.3\\times10^{-9}', { form: M }), 'correct');
+  // unbraced, TeX's superscript is the sign alone: read as U+2212 reads it
+  assert.equal(checkAnswer('2.3\\times10^–9', '2.3\\times10^{-9}', { form: M }), checkAnswer('2.3\\times10^−9', '2.3\\times10^{-9}', { form: M }));
+  assert.equal(checkAnswer('–2.3\\times10^{–9}', '-2.3\\times10^{-9}', { form: M }), 'correct');
+  // the sign after a charge's number, as before
+  assert.equal(checkAnswer('3–', '-3', { form: 'whole-number charge' }), 'correct');
+  // a range is not a subtraction
+  assert.equal(checkAnswer('3–5', '-2', {}), 'invalid');
+  assert.equal(checkAnswer('0.1–0.2', '-0.1', { form: 'sig-figs:1' }), 'invalid');
+});

@@ -37,7 +37,7 @@
  * number's writing (form).
  *
  * --variants: a second ordinary way of writing each answer instead — the
- * letter x for the times sign, a logarithm's name before it ("pH=4.74"), a leading "+" on an oxidation state, no
+ * letter x for the times sign, a logarithm's name before it ("pH=4.74"), an en dash for a negative key's minus, a leading "+" on an oxidation state, no
  * leading zero, a thousands comma, a charge typed bare with no state
  * symbols (and a fractional coefficient as its decimal, 1.5 for 3⁄2), a name in lower case (a sortbins has no second writing: it is
  * placed as keyed in both passes). Not every variant must be right (that is a
@@ -128,6 +128,9 @@ function variantFor(answer, question, form = '') {
   if (logarithm) return { keys: `${logarithm[1]}=${answer}`, kind: 'logarithm-label' };
   // A bond order's half typed as the fraction it is: 0.5 as 1/2, 2.5 as 5/2.
   if (/decimal-or-fraction/.test(form) && /^\d*\.5$/.test(answer)) return { keys: `${Math.round(Number(answer) * 2)}/2`, kind: 'fraction' };
+  // A negative key with its minus typed as an en dash (U+2013), which MathLive
+  // passes to the grader as typed.
+  if (/^-[\d.]+$/.test(answer)) return { keys: `–${answer.slice(1)}`, kind: 'en-dash-minus' };
   if (/^\d+$/.test(answer) && /oxidation/i.test(question)) return { keys: `+${answer}`, kind: 'plus-sign' };
   if (/^0\.\d+$/.test(answer)) return { keys: answer.slice(1), kind: 'no-leading-zero' };
   if (/^\d{5,}$/.test(answer)) return { keys: answer.replace(/\B(?=(\d{3})+$)/g, ','), kind: 'thousands-comma' };

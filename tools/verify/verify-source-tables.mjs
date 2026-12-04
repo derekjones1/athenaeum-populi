@@ -160,6 +160,7 @@ export const TABLE_NOTES = Object.freeze({
       ['Zr4+4e-→Zr', 'Zr4++4e-→Zr', 'erratum 2915: the ion is printed without its plus sign'],
       ['+0.558', '+0.595', 'erratum 3496 (November 24, 2026): 0.558 V is the CRC potential of MnO₄⁻ + e⁻ → MnO₄²⁻; the electrochemical series of the CRC Handbook of Chemistry and Physics (P. Vanýsek) gives 0.595 V for MnO₄⁻ + 2H₂O + 3e⁻ → MnO₂ + 4OH⁻'],
       ['+0.10', '+0.01', 'erratum 3496 (November 24, 2026): the CRC electrochemical series gives 0.01 V for NO₃⁻ + H₂O + 2e⁻ → NO₂⁻ + 2OH⁻'],
+      ['-0.3505', '-0.3588', 'erratum 3896 (December 3, 2026): −0.3505 V is the CRC potential of PbSO₄ + 2e⁻ → Pb(Hg) + SO₄²⁻, the lead-amalgam electrode; the electrochemical series of the CRC Handbook of Chemistry and Physics (P. Vanýsek) gives −0.3588 V for PbSO₄ + 2e⁻ → Pb + SO₄²⁻'],
       ['Co3++e-→Co2+(2mol//H2SO4)', 'Co3++e-→Co2+(2MH2SO4)', 'erratum 3496 (November 24, 2026): the CRC electrochemical series gives the condition as 2 molar H₂SO₄; “2 mol //” is garbled'],
       ['+0.76', '-0.83', 'erratum 3500 (November 25, 2026): NiS + 2e⁻ → Ni + S²⁻ is −0.83 V for α-NiS (Bard, Parsons & Jordan, Standard Potentials in Aqueous Solution, 1985; Latimer, Oxidation Potentials, 1952); a sulfide lies below its metal’s −0.257 V, and no reference prints 0.76 with either sign'],
     ],
@@ -364,7 +365,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  */
 export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry']);
 // Each entry is a correction the page's Source note under the table states
-// (measured December 3, 2026: these fifteen, and no other difference).
+// (measured December 3, 2026: these sixteen, and no other difference).
 export const SECTION_TABLE_NOTES = Object.freeze({
   'chemistry-bundle:m68724': {
     deviations: [
@@ -392,9 +393,13 @@ export const SECTION_TABLE_NOTES = Object.freeze({
       ['6.44', '6.43', '14.7: acetic acid at 24.5 mL (Source note)'],
     ],
   },
-  // 17.3 prints Appendix L's corrected value for permanganate in base.
+  // 17.3 prints Appendix L's corrected values for permanganate in base and
+  // for lead sulfate.
   'chemistry-bundle:m68823': {
-    deviations: [['+0.558', '+0.595', '17.3: erratum 3496, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)']],
+    deviations: [
+      ['+0.558', '+0.595', '17.3: erratum 3496, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)'],
+      ['-0.3505', '-0.3588', '17.3: erratum 3896, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)'],
+    ],
   },
 });
 

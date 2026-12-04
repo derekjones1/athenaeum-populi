@@ -330,7 +330,9 @@ respelling — while a new key does not); a link to a page of this site put
 around a stem's unchanged words, or taken off them, is not a change to the
 stem (November 14, 2026); a fill-in's `answerForm` change carries
 while the key still grades correct under the new form, since `solve:compare`
-judges a solver on value, not form (October 4, 2026); an item whose `dependency` block — the
+judges a solver on value, not form (October 4, 2026); an `answerDisplay`
+edit alone carries, since a solve packet masks the display with the key and
+no grader reads it (December 3, 2026); an item whose `dependency` block — the
 figure or table it names — changed is re-solved, since the solver read
 that block. The rule is `tools/verify/ledger-carry.mjs`: take
 `npm run ledger:carry --silent -- snapshot content > $SP/ledger-before.json` BEFORE
@@ -385,7 +387,7 @@ Commands that drive a re-run:
   the old key no longer exists, so the edit strands the record under its
   new key;
 - `npm run ledger:carry -- snapshot|plan` carries records across a
-  sweep's hint, accept-addition, and answerForm edits ("Re-solving after a sweep"
+  sweep's hint, accept-addition, answerForm, and answerDisplay edits ("Re-solving after a sweep"
   above) and lists what it would not carry.
 - `npm run ledger:carry -- rebind $SP/ledger-before.json content` is for a
   change to the binding rule itself, which re-hashes every item it moves

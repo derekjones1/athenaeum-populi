@@ -637,8 +637,9 @@ finished page; an author still lists only the first two kinds.
     key entry, an erratum, an item-level Source note ("Source defects") —
     when it is more than two units from the source's print, or when no
     atomic mass enters the item at all (3.3's dilution, below). **A
-    difference no atomic mass causes is a correction, never a row** (5.3's
-    ammonium nitrate, whose source key divides a heat it had rounded).
+    difference no atomic mass causes, a value fetched from any other table
+    included, is a correction, never a row** (`verify:source-keys` refuses
+    it; 5.3's ammonium nitrate, whose source key divides a heat it had rounded).
   - **The body's worked examples are recomputed from the table**: every
     molar mass an example prints is the tool's rounded sum (58.319 for
     Mg(OH)₂, not 58.3, whatever figures the example's data have) and every
@@ -841,7 +842,16 @@ finished page; an author still lists only the first two kinds.
   written the same way (lint: "Enter … in feet." over a display of
   ft/cubit); a bare power-of-ten factor shows `$10^{-2}$` with no leading
   ×. **Every `answerDisplay` is math** (lint), so the house lint groups its
-  digits ("Notation").
+  digits ("Notation"). **A signed quantity is keyed bare and its display
+  prints "+" when the value is positive, whatever the source prints; a
+  zero and an unsigned quantity print no sign** (lint `display-sign`:
+  `answer="24.7"`, `answerDisplay="$+24.7\ \text{J/K}$"`). The closing
+  decides what is signed: a change in enthalpy, entropy, or free energy,
+  an enthalpy, heat, or free energy of formation, combustion, solution, or
+  reaction, "the heat, $q$", a potential, an equilibrium table's change in
+  terms of $x$, and an ask "as a signed number"; never an amount of heat,
+  an enthalpy of vaporization or fusion, an activation energy, a photon's
+  energy, or a temperature.
 
 ### Added items
 
@@ -2022,7 +2032,7 @@ then its sign, as 1+ or 1−." (lint)
 ### `oxidation-state`
 
 One `fillin` `whole-number` per element, keyed as a signed number (`5`,
-`-2`), `answerDisplay` as the source prints it, the stem closing word for
+`-2`), `answerDisplay` signed (`$+5$`, `$-2$`, `$0$`), the stem closing word for
 word "Enter the oxidation state of P as a signed number, the sign first, as
 +2 or −1." — the element's SYMBOL, one the stem prints (a lone formula in a
 stem is Unicode, "Notation"), and an example pair that is no key of the page
@@ -2031,7 +2041,7 @@ stem is Unicode, "Notation"), and an example pair that is no key of the page
 ### `formal-charge`
 
 The `oxidation-state` row: one `fillin` `whole-number` per element, keyed as a
-signed number, `answerDisplay` as the source prints it, the stem closing
+signed number, `answerDisplay` signed, the stem closing
 word for word "Enter the formal charge of Cl as a signed number, the sign
 first, as +2 or −2." — the element's SYMBOL, one the stem prints in a
 formula or names ("the carbon monoxide molecule"; lint)
@@ -2957,6 +2967,9 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
   `-802`) gets the thousand sentence, not the sign sentence.
 - **`4+`** (`whole-number charge`): typed as the superscript the page
   prints, `4^{+}` or `^{4+}`, it is the same charge.
+- **`-802`**: a minus typed as an en dash or U+2212 in sign position — a
+  leading sign, an exponent's, a charge's — is the minus (`–802`,
+  `6.74×10^{–1}`); between two numbers (`3–5`) it is no minus (test).
 
 Against the pH `4.74` under `decimal-places:2 last-digit:0`:
 
@@ -3253,7 +3266,11 @@ else except what a rule below adds.
   each page's Source note and footer name the authority.
 - **In Appendices E through M a stale value is not a defect**: those tables
   are the data the later chapters' keys are worked from, so a value an
-  outside table now gives differently stays as the source prints it.
+  outside table now gives differently stays as the source prints it. **A
+  value that belongs to another reaction or electrode is a defect, not a
+  stale value**, and is corrected on every page that prints the row, with
+  a Source note (Appendix L and 17.3: −0.3505 V, the lead-amalgam
+  electrode's potential, printed for PbSO₄/Pb).
 
 ## Knowledge checks
 

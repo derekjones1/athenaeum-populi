@@ -206,7 +206,7 @@ $$\begin{aligned} &[2\ \text{mol} \times S^\circ(\ce{CO2(g)}) + 4\ \text{mol} \t
   question="Calculate the standard entropy change for the following reaction: $\ce{Ca(OH)2(s) -> CaO(s) + H2O(l)}$. (Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the standard entropy change in J/K."
   answer="24.7"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$24.7\ \text{J/K}$"
+  answerDisplay="$+24.7\ \text{J/K}$"
   hint="Use the equation for the standard entropy change above, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -270,7 +270,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Calculate $\Delta S^\circ$ for the following change: $\ce{SnCl4(l) -> SnCl4(g)}$. (Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the entropy change in J/K."
   answer="107.2"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$107.2\ \text{J/K}$"
+  answerDisplay="$+107.2\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -288,7 +288,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Calculate $\Delta S^\circ$ for the following change: $\ce{Cu(s) -> Cu(g)}$. (Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the entropy change in J/K."
   answer="133.23"
   answerForm="sig-figs:5 last-digit:1"
-  answerDisplay="$133.23\ \text{J/K}$"
+  answerDisplay="$+133.23\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -298,7 +298,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Calculate $\Delta S^\circ$ for the following change: $\ce{H2O(l) -> H2O(g)}$. (Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the entropy change in J/K."
   answer="118.8"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$118.8\ \text{J/K}$"
+  answerDisplay="$+118.8\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -330,7 +330,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Determine the entropy change for the combustion of gaseous propane, C₃H₈, under the standard conditions to give gaseous carbon dioxide and water. (The water forms as a gas. Standard entropies are in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/).) Enter the entropy change in J/K."
   answer="100.3"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$100.3\ \text{J/K}$"
+  answerDisplay="$+100.3\ \text{J/K}$"
   hint="Write the balanced equation for the combustion, then use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G."
 >}}
 
@@ -354,7 +354,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Use the standard entropy data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to determine the change in entropy for the following reaction. The process occurs at the standard conditions and 25 °C: $\ce{C(s, graphite) + O2(g) -> CO2(g)}$. Enter the entropy change in J/K."
   answer="2.9"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$2.9\ \text{J/K}$"
+  answerDisplay="$+2.9\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -364,7 +364,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Use the standard entropy data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to determine the change in entropy for the following reaction. The process occurs at the standard conditions and 25 °C: $\ce{O2(g) + N2(g) -> 2NO(g)}$. Enter the entropy change in J/K."
   answer="24.8"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$24.8\ \text{J/K}$"
+  answerDisplay="$+24.8\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -388,7 +388,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Use the standard entropy data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to determine the change in entropy for the following reaction. The process occurs at the standard conditions and 25 °C: $\ce{Fe2O3(s) + 3CO(g) -> 2Fe(s) + 3CO2(g)}$. Enter the entropy change in J/K."
   answer="15.5"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$15.5\ \text{J/K}$"
+  answerDisplay="$+15.5\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 
@@ -396,7 +396,7 @@ it is assumed that these do not change significantly at the higher temperatures
   question="Use the standard entropy data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to determine the change in entropy for the following reaction. The process occurs at the standard conditions and 25 °C: $\ce{CaSO4*2H2O(s) -> CaSO4(s) + 2H2O(g)}$. Enter the entropy change in J/K."
   answer="290.0"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$290.0\ \text{J/K}$"
+  answerDisplay="$+290.0\ \text{J/K}$"
   hint="Use the equation for the standard entropy change, taking each substance’s standard entropy from Appendix G and its coefficient from the balanced equation."
 >}}
 

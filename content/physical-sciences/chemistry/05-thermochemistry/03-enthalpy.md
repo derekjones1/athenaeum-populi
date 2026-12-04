@@ -416,7 +416,7 @@ The enthalpy of formation, $\Delta H^\circ_\text{f}$, of FeCl₃(*s*) is −399.
   question="Calculate $\Delta H$ for the process: $\ce{N2(g) + 2O2(g) -> 2NO2(g)}$ from the following information: $\ce{N2(g) + O2(g) -> 2NO(g)}$ $\Delta H$ = 180.5 kJ; $\ce{NO(g) + 1/2O2(g) -> NO2(g)}$ $\Delta H$ = −57.06 kJ. Enter the enthalpy change in kilojoules."
   answer="66.4"
   answerForm="sig-figs:3 last-digit:0"
-  answerDisplay="$66.4\ \text{kJ}$"
+  answerDisplay="$+66.4\ \text{kJ}$"
   hint="Use Hess’s law: arrange the given equations so that they add up to the reaction asked for, changing each $\Delta H$ as its equation is multiplied or reversed."
 >}}
 
@@ -636,7 +636,7 @@ the heat in the example is produced by 0.0500 mol HCl and 0.0500 mol NaOH
   question="Calculate the enthalpy of solution ($\Delta H$ for the dissolution) per mole of NH₄NO₃ under the conditions described in the example “Heat Flow in an Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/). (In that example, 3.21 g of solid NH₄NO₃ dissolves in 50.0 g of water at 24.9 °C in a calorimeter, the temperature decreases to 20.3 °C, and the specific heat of the solution is taken to be that of water, 4.184 J/g °C.) Enter the enthalpy of solution in kJ/mol."
   answer="26"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$26\ \text{kJ/mol}$"
+  answerDisplay="$+26\ \text{kJ/mol}$"
   hint="Use the relation of heat, specific heat, mass, and temperature change from Section 5.1 Energy Basics, taking the solution’s mass as the mass of the water and the dissolved solid together, and the moles of NH₄NO₃ with a molar mass computed from the periodic table."
 >}}
 
@@ -755,7 +755,7 @@ its ΔH° is twice the standard enthalpy of formation of H₂O(g)
   question="Using the data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), calculate the standard enthalpy change for the following reaction: $\ce{CH4(g) + N2(g) -> HCN(g) + NH3(g)}$. Enter the enthalpy change in kilojoules."
   answer="164.2"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$164.2\ \text{kJ}$"
+  answerDisplay="$+164.2\ \text{kJ}$"
   hint="Find the standard enthalpies of formation in Appendix G, and use the form of Hess’s law that sums enthalpies of formation."
 >}}
 
@@ -906,7 +906,7 @@ N₂H₄ releases about 16.7 kJ per gram
   question="Calculate $\Delta H$ for the process $\ce{Hg2Cl2(s) -> 2Hg(l) + Cl2(g)}$ from the following information: $\ce{Hg(l) + Cl2(g) -> HgCl2(s)}$ $\Delta H$ = −224 kJ; $\ce{Hg(l) + HgCl2(s) -> Hg2Cl2(s)}$ $\Delta H$ = −41.2 kJ. Enter the enthalpy change in kilojoules."
   answer="265"
   answerForm="sig-figs:3 last-digit:0"
-  answerDisplay="$265\ \text{kJ}$"
+  answerDisplay="$+265\ \text{kJ}$"
   hint="Use Hess’s law: arrange the given equations so that they add up to the reaction asked for, changing each $\Delta H$ as its equation is multiplied or reversed."
 >}}
 
@@ -914,7 +914,7 @@ N₂H₄ releases about 16.7 kJ per gram
   question="Calculate the standard molar enthalpy of formation of NO(*g*) from the following data: $\ce{N2(g) + 2O2(g) -> 2NO2(g)}$ $\Delta H^\circ$ = 66.4 kJ; $\ce{2NO(g) + O2(g) -> 2NO2(g)}$ $\Delta H^\circ$ = −114.1 kJ. Enter the enthalpy of formation in kJ/mol."
   answer="90.25"
   answerForm="sig-figs:4 last-digit:0"
-  answerDisplay="$90.25\ \text{kJ/mol}$"
+  answerDisplay="$+90.25\ \text{kJ/mol}$"
   hint="Use Hess’s law: arrange the given equations so that they add up to the reaction asked for, changing each $\Delta H$ as its equation is multiplied or reversed."
 >}}
 

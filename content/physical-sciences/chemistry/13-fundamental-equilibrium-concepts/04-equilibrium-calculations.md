@@ -58,7 +58,7 @@ $$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} &
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{2SO2(g) + O2(g) <=> 2SO3(g)}$. The change for O₂ is $x$. Enter the change for SO₂ in terms of $x$."
   answer="2x"
-  answerDisplay="$2x$"
+  answerDisplay="$+2x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions, as the changes for the decomposition of ammonia at the top of this section show."
 >}}
 
@@ -76,7 +76,7 @@ $$\text{(c)}\quad \begin{array}{llcll} \ce{C3H8(g)} + & \ce{5O2(g)} & \ce{<=>} &
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{C4H8(g) <=> 2C2H4(g)}$. The change for C₂H₄ is $-2x$. Enter the change for C₄H₈ in terms of $x$."
   answer="x"
-  answerDisplay="$x$"
+  answerDisplay="$+x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions, as the changes for the decomposition of ammonia at the top of this section show."
 >}}
 
@@ -431,7 +431,7 @@ and so the approximation was justified. If this simplified approach were to yiel
 {{< fillin
   question="Complete the following partial ICE table. $\ce{4NH3(g) + 3O2(g) <=> 2N2(g) + 6H2O(g)}$. The change for O₂ is $+x$. Enter the change for NH₃ in terms of $x$."
   answer="\frac{4}{3}x"
-  answerDisplay="$\frac{4}{3}x$"
+  answerDisplay="$+\frac{4}{3}x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
@@ -463,7 +463,7 @@ and so the approximation was justified. If this simplified approach were to yiel
 {{< fillin
   question="Complete the following partial ICE table. $\ce{2CH4(g) <=> C2H2(g) + 3H2(g)}$. The change for C₂H₂ is $+x$. Enter the change for H₂ in terms of $x$."
   answer="3x"
-  answerDisplay="$3x$"
+  answerDisplay="$+3x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 
@@ -474,7 +474,7 @@ and so the approximation was justified. If this simplified approach were to yiel
 {{< fillin
   question="Complete the following partial ICE table. $\ce{CH4(g) + H2O(g) <=> CO(g) + 3H2(g)}$. The change for H₂O is $+x$. Enter the change for CH₄ in terms of $x$."
   answer="x"
-  answerDisplay="$x$"
+  answerDisplay="$+x$"
   hint="Each species’ change is in proportion to its coefficient in the balanced equation, and reactants and products change in opposite directions."
 >}}
 

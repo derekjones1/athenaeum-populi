@@ -764,7 +764,7 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{AgI(s) -> Ag+(aq) + I-(aq)}$. The change for Ag⁺ is $x$. Enter the change for I⁻ in terms of $x$."
   answer="x"
-  answerDisplay="$x$"
+  answerDisplay="$+x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
@@ -775,7 +775,7 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{CaCO3(s) -> Ca^2+(aq) + CO3^2-(aq)}$. The change for CO₃²⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
   answer="x"
-  answerDisplay="$x$"
+  answerDisplay="$+x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
@@ -786,7 +786,7 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{Mg(OH)2(s) -> Mg^2+(aq) + 2OH-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for OH⁻ in terms of $x$."
   answer="2x"
-  answerDisplay="$2x$"
+  answerDisplay="$+2x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
@@ -797,7 +797,7 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{Mg3(PO4)2(s) -> 3Mg^2+(aq) + 2PO4^3-(aq)}$. The change for Mg²⁺ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
   answer="\frac{2}{3}x"
-  answerDisplay="$\frac{2}{3}x$"
+  answerDisplay="$+\frac{2}{3}x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
@@ -808,14 +808,14 @@ The molar solubility of CdS in this solution is $1.0 \times 10^{-26}$ *M*.
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) -> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for Ca²⁺ in terms of $x$."
   answer="5x"
-  answerDisplay="$5x$"
+  answerDisplay="$+5x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 
 {{< fillin
   question="Complete the changes in concentrations for the following reaction: $\ce{Ca5(PO4)3OH(s) -> 5Ca^2+(aq) + 3PO4^3-(aq) + OH-(aq)}$. The change for OH⁻ is $x$. Enter the change for PO₄³⁻ in terms of $x$."
   answer="3x"
-  answerDisplay="$3x$"
+  answerDisplay="$+3x$"
   hint="Relate each change to the given one through the coefficients of the dissolution equation, as the ICE tables of the examples above do."
 >}}
 

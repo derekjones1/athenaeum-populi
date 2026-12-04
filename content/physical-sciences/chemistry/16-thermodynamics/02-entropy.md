@@ -260,7 +260,7 @@ the probability for all molecules of gas to gather in only one side of a room at
   question="Consider the system shown in the figure of heat flow from a hot object to a cold object above. What is the change in entropy for the process where the energy is initially associated with particles A and B (one unit of energy on particle A and one on particle B), and the energy is distributed between two particles in different boxes (one in A-B, the other in C-D)? Enter the entropy change in J/K."
   answer="1.91\times10^{-23}"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$1.91 \times 10^{-23}\ \text{J/K}$"
+  answerDisplay="$+1.91 \times 10^{-23}\ \text{J/K}$"
   hint="Count the initial and final states, then use the equation for the entropy change from the numbers of microstates."
 >}}
 

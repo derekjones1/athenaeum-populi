@@ -24,8 +24,12 @@
  * is AGENTS.md "The answer ledger" → "Re-solving after a sweep". A record
  * carries to the new hash only when all of these hold:
  *
- *   - same page, same kind, and every param except `hint` and `accept`
- *     identical after whitespace collapse — the stem, the options, the key
+ *   - same page, same kind, and every param except `hint`, `accept`, and
+ *     `answerDisplay` identical after whitespace collapse — the stem, the
+ *     options, the key. The display is what the page shows after an answer
+ *     is graded: a solver's packet masks it with the key and no grader
+ *     reads it, so a display-only edit changes neither reading (December 3,
+ *     2026, when 41 positive signed displays gained their plus sign)
  *     (a link to a page of this site added around unchanged words, or taken
  *     off them, is not a change: `the table in [Section 5.1 Energy
  *     Basics](/…/01-energy-basics/)` asks what the plain words asked, and the
@@ -111,9 +115,9 @@ export function pageBlocks(root) {
 /** A snapshot file's exercises: the list itself (before November 16, 2026), or its `exercises`. */
 const exercisesOf = (data) => (Array.isArray(data) ? data : data.exercises);
 
-/** Everything a solver reads except the hint, plus the key; `accept` and `answerForm` are judged separately. */
+/** Everything a solver reads except the hint, plus the key; `accept` and `answerForm` are judged separately, and `answerDisplay` is read by no solver and no grader. */
 function signature(item) {
-  const { hint, accept, answerForm, ...rest } = item.params ?? {};
+  const { hint, accept, answerForm, answerDisplay, ...rest } = item.params ?? {};
   return JSON.stringify([
     item.path, item.kind, Object.keys(rest).sort().map((key) => [key, words(rest[key])]), words(item.inner),
   ]);
@@ -284,7 +288,7 @@ function main() {
     return;
   }
   if (!out) usage('plan needs --out <dir>');
-  const note = norm(flag('note')) || `carried ${date} (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form`;
+  const note = norm(flag('note')) || `carried ${date} (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form`;
   const { entries } = readLedger(flag('ledger') ?? LEDGER_PATH);
   const plan = planCarry({
     before: exercisesOf(JSON.parse(readFileSync(snapshotFile, 'utf8'))), now: snapshot(root), entries, note,

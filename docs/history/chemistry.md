@@ -15378,3 +15378,166 @@ merge (the 16–17 consolidation).
 Sections 17.4–17.7, from `docs/briefs/chemistry/run.md`; prep stands
 (media, PDF pages 828–852, inventory, offsets). That run removes the
 landing's "being written" paragraph and closes the 16–17 block.
+
+## The recommendations of 17.3 applied: PbSO₄/Pb corrected on both pages, a plus sign on every positive signed display, two gate gaps and a third found behind 11.4, and three re-review rows (December 3, 2026)
+
+A fix pass under `docs/re-review/README.md`, from the "For Derek" list of
+the entry above. Four Opus agents in parallel (grader and gate; the display
+sign; the lead sulfate row; the three rows), one fresh Fable solver, the
+parent's own edits to three tools. About 0.67M subagent tokens: gate 163k,
+display sign 146k, PbSO₄ 87k, rows 163k, solve 113k. Agents could not write
+their report files this session (two of four refused); their final
+messages were the reports.
+
+### What was applied
+
+1. **PbSO₄ + 2e⁻ ⟶ Pb + SO₄²⁻ is −0.3588 V on Appendix L and in 17.3's
+   table.** The parent read 17.5's module (m68825) first: its lead-acid
+   passage prints only "E cell ~ 2 V" and "12 V", which either value gives,
+   and no other module uses the row. Corrected as the permanganate row
+   was: by hand (`appendix-draft.mjs` applies no correction), a sentence in
+   each page's Source note, a footer clause, `TABLE_NOTES` (m68870) and
+   `SECTION_TABLE_NOTES` (m68823), each gate seen red without its entry.
+   The row keeps its place on both pages. Erratum 3896's handling line
+   rewritten; two decisions entries; the claim-pass ledger's line. The
+   playbook's "a stale value is not a defect" now says **a value that
+   belongs to another reaction or electrode is a defect, not a stale
+   value**.
+2. **A signed quantity's display prints "+" when positive** (lint
+   `display-sign`, `tools/lint/chemistry-display-sign.mjs`, run from
+   `lints-leaks.mjs`; rule under `answerDisplay`). Done now and on the
+   whole book rather than at the 16–17 consolidation and in chapter 16
+   only: a consolidation takes only cuts, and a check is not parked. 41
+   displays: 5.2 (1), 5.3 (5), 7.5 (1), 13.4 (5), 15.1 (6), Knowledge
+   Check 12–15 (1), 16.2 (1), 16.3 (9), 16.4 (12). The closing decides
+   what is signed; the twelve of chapters 13 and 15 are an equilibrium
+   table's "change in terms of x", where the pages' given entries already
+   printed `$+x$`. Left unsigned: chapter 6's orbit and photon energies,
+   13.4's "change in torr" (a size), every amount of heat. The
+   `oxidation-state` and `formal-charge` rows now say "signed" where they
+   said "as the source prints it" (their displays already were). The lint
+   also refuses a "+" on an unsigned ask and a sign on zero.
+3. **`last-digit:1` on a two-figure potential: kept.** No edit.
+4. **A table-fetched key one unit from the source's print is refused**
+   (`fetchesConstant`, `verify-source-keys.mjs`; test
+   `verify-source-keys.chapter-17c.test.mjs`). The 17.3 stems print no
+   number of their own, so the gate had read them as formula-mass items.
+   No verdict moved on the book, and all 32 rows of the atomic-mass
+   register are atomic-mass items.
+5. **A minus typed as an en dash is the minus** in sign position, a
+   leading sign or an exponent's (`enDashSigns`, `check-answer.mjs`);
+   `3–5` stays invalid. `verify:replay` accepts nothing new. MathLive
+   passes a typed en dash to the grader unchanged. `verify:typed
+   --variants` types the en-dash writing of each negative key
+   (`typed-keys.mjs`).
+6. **11.4's 271.496 → 271.49 was a class.** The gate read a self-check's
+   model answer but compared no number in it: 1.27 → 2.27 passed. A
+   replaced number in a model answer now needs a `solution` deviation
+   (`changedNumbers`). Four model answers flagged, each already under a
+   Source note and an erratum, each now with its entry: 5.2 (errata 3054,
+   3058), 11.4 (3518), 16.4 (3841).
+7. **6.1's footer** no longer prints "blackbody". Matching a key as a
+   whole word anywhere in a footer gave 25 hits on 12 pages, mostly words
+   the footer needs, so `footer-quotes-textin-key` was widened to a footer
+   clause that names one recall or cloze item with its key outside
+   quotes: six more leaks, on 6.3, 9.4, 10.4, 12.5, 12.7, and 14.1, each
+   reworded to name the item by its definition. 6.1's own case (a
+   figure-alt clause) is outside the widened lint and was fixed by hand.
+8. **8.4's two choices with one stem** are two asks of one Check Your
+   Learning; each now closes with its own question. New lint
+   `repeated-stem` (`chemistry-ch17.mjs`), on, 0 hits.
+9. **5.2's calorimeter alt** quotes "Thermometer" with the picture's other
+   four labels.
+
+### What the parent overturned or added
+
+- **14.4's K₂CO₃ choice stays.** The rows agent left `repeated-stem` off
+  and recommended removing the item. The playbook's "A Check Your Learning
+  item is not repeated in `## Practice`" excepts exactly a keyed source
+  exercise that repeats one, which the footer says. The lint now reads the
+  footer for that, and is on.
+- **The bare-Greek lint** (`bareGreekMath`, `chemistry-notation.mjs`)
+  allowed a self-check only where its stem IS a choice's; 8.4's choices
+  now add a closing question, so it fired three times on a sound page. A
+  self-check whose stem opens a choice shares that stem (test seen red).
+- **An `answerDisplay` edit alone carries a ledger record**
+  (`ledger-carry.mjs`, AGENTS.md "Re-solving after a sweep"; test seen
+  red): a solve packet masks the display with the key and no grader reads
+  it. The 17.3 entry's "no key or hash moves" was wrong about the hash:
+  the display is in it.
+- **Not logged as an erratum:** the source's calorimeter alt names all
+  five parts and quotes one label. Thin, not wrong.
+
+### The blind solve
+
+26 items left by `ledger:carry plan` (41 carried): 20 of 17.3 and 3 of
+5.2 for a changed table or alt, 8.4's two reworded choices, and one
+self-check of 17.3 re-read by the parent. **25 solved: 25 agreed, none
+disagreed, two flagged**: 5.2's calcium chloride heat (unsigned 2.2;
+settled again by the sign rule) and 17.3's Mn/Sn potential (1.0475 is a
+rounding tie; the source prints 1.048 and the allowance takes 1.047).
+
+### Lessons, and where each went
+
+- **Gates and lints** (seven, each with a test seen to fail first):
+  `display-sign`; `repeated-stem`; the widened `footer-quotes-textin-key`;
+  the table-fetched refusal; `changedNumbers`; the en-dash sign; the
+  display-only carry. One narrowing: `bareGreekMath`.
+- **Rules** (`docs/subjects/chemistry.md`): the signed display, under
+  `answerDisplay`; another electrode's value is a defect; a difference no
+  atomic mass causes, "a value fetched from any other table included";
+  the en-dash line of the fill-in's writings.
+- **History only**: a recommendation that removes a source exercise is
+  read against the playbook's exceptions before it is taken; a lint
+  turned on makes a sibling lint's assumption visible (8.4).
+
+Words: `docs/subjects/chemistry.md` 36,804 → 36,989; `AGENTS.md` 5,196 →
+5,245.
+
+### Close-out
+
+`npm test` green (12,959 tests: 12,957 passed, 2 todo, none failed);
+`verify:replay` (10,309 spans, none accepted), `source:verify`, the build,
+and `check:build` (8,107 files) green; the browser suite: 208 passed, 2
+skipped. One baseline moved, on purpose: `--min-confirmed` 9,002 → 8,998,
+the four model answers of item 6, now counted as disclosed corrections
+(353 → 357). `--min-exercises` stands at 20,154 (67 stranded records
+pruned, 41 carried, 26 re-read). `verify:typed`: chapter 17, 52 keys, and
+chapter 16, 119 keys, 0 not graded correct; the variants' five refusals
+are 17.2's "1 M" writings, as before. `npm run lint`: 1,088 files, 0
+errors.
+
+### For Derek
+
+1. **17.3's last choice asks spontaneity twice** (the cadmium and
+   aluminum cell): the source's "Is the reaction spontaneous at standard
+   conditions?" and then the closing "Is the reaction spontaneous or
+   nonspontaneous at standard conditions?". Its five siblings print one
+   question. **Recommendation:** drop the source's yes-or-no sentence
+   from the choice, as 16.4 does, in the 17.4–17.7 run's sweep; a lint
+   for a choice stem with two questions of the same words is cheap.
+2. **`heat-ask.mjs` calls four amounts signed** (10.3 twice, 9.5,
+   Knowledge Check 9–11): the display lint uses only its "amount"
+   verdict, so nothing is wrong on a page today. **Recommendation:**
+   narrow it, with those four as its tests, in the same sweep.
+3. **11.4's model answer now has a `DISCLOSED_DEVIATIONS` line** although
+   the playbook says an atomic-mass difference takes none (it takes a
+   register row). A self-check's derivation has no register.
+   **Recommendation:** keep, and say so in that rule at the 16–17
+   consolidation.
+4. **The solver read copper as +0.34 from the table** where the body and
+   the figure print +0.337, as the 17.3 run ruled (the stems name the
+   table). No action.
+
+Carried, unchanged: the table parenthesis after a reaction (to say at the
+consolidation that it is not a binding phrase), chapter 17's "0 kJ/mol"
+form (17.4), the stem-or-caption typo rule, the unused four-scenarios
+images, and the two state-symbol lints to merge.
+
+### Next
+
+Sections 17.4–17.7, from `docs/briefs/chemistry/run.md`; prep stands.
+That run closes the 16–17 block; then the Knowledge Check for chapters
+16–17 (`kc-run.md`), then the block's consolidation in its own session,
+which Derek starts ("consolidate the Chemistry documents for chapters
+16–17 — follow `docs/briefs/consolidate.md`").

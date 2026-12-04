@@ -475,8 +475,19 @@ export function foldPrimes(raw) {
     );
 }
 
+/**
+ * An en dash (U+2013) in sign position — leading, or an exponent's sign — is
+ * a minus, as U+2212 is: a learner's `–0.46` for the key −0.46 read
+ * `invalid` (Chemistry 17.3, December 3, 2026). Between two numbers (`3–5`)
+ * it is a range and stays what it is; a charge's trailing sign is the
+ * `charge` form's own reading.
+ */
+export const enDashSigns = (raw) => String(raw ?? '')
+  .replace(/^(\s*)–/, '$1-')
+  .replace(/(\^\s*\{?\s*)–/g, '$1-');
+
 export function preprocess(raw) {
-  const despaced = stripGroupingCommas(foldPrimes(raw ?? ''))
+  const despaced = stripGroupingCommas(foldPrimes(enDashSigns(raw)))
     .replace(/\\\\(?=[a-zA-Z])/g, '\\')
     .replace(/\\[,;:!]/g, '')
     // The rest of TeX's always-ignorable spacing, which `\,`/`\;`/`\:`/`\!`

@@ -1173,6 +1173,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
   },
   {
     page: 'content/physical-sciences/chemistry/05-thermochemistry/02-calorimetry.md',
+    exercise: 'fs-idm19242032#check',
+    kind: 'solution',
+    erratum: 3054,
+    reason: 'the selfcheck beside the fill-in: its model answer prints "1.3 × 10^3 J, or 1.3 kJ" for the source\'s "1.34 × 10^3 kJ, or 1.34 kJ", the figures and the unit the fill-in keys (one cause with the key entry above)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/05-thermochemistry/02-calorimetry.md',
     exercise: 'fs-idm50720272',
     kind: 'key',
     erratum: 3055,
@@ -1184,6 +1191,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     erratum: 3058,
     reason: 'the source solution prints "22.6" for the 3.21 g of NH4NO3 dissolved in 100.0 g of water, where the question asks how much the temperature would change: 22.6 is the final temperature (24.9 − 2.3), the change from the example\'s heat is −2.4 °C, so the fill-in keys −2.4',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/05-thermochemistry/02-calorimetry.md',
+    exercise: 'fs-idp22524928',
+    kind: 'solution',
+    erratum: 3058,
+    reason: 'the selfcheck beside the fill-in: its model answer gives the change, "about 2.4 °C", for the source\'s final temperature "22.6" (one cause with the key entry above)',
   },
   {
     page: 'content/physical-sciences/chemistry/05-thermochemistry/02-calorimetry.md',
@@ -1821,6 +1835,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 3506,
     reason: 'the source answer computes the depression with "5.14 °C/m" for benzene\'s K_f where the module\'s own table prints 5.12 °C/m; the model answer prints 5.12 (the result, 5.1 °C, is the same)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',
+    exercise: 'fs-idp13479328',
+    kind: 'solution',
+    erratum: 3518,
+    reason: 'the source answer divides by a molar mass of HgCl2 of "271.496 g"; the model answer divides by 271.49, the molar mass from this book\'s periodic table, with an item Source note (the result, 1.27 °C, is the same)',
   },
   {
     page: 'content/physical-sciences/chemistry/12-kinetics/01-chemical-reaction-rates.md',
@@ -2567,6 +2588,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     key: '286',
     erratum: 3841,
     reason: 'printed 47: the source prints 287 K; Appendix G\'s data give 286 K, which the fill-in keys (one cause with printed 43(d))',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm217271728',
+    kind: 'solution',
+    erratum: 3841,
+    reason: 'printed 47\'s selfcheck: its model answer prints "greater than 286 K", the temperature Appendix G\'s data give and the fill-in keys, for the source\'s 287 K (one cause with the key entry above)',
   },
   {
     page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
@@ -3624,6 +3652,37 @@ export function keyNumeral(answer) {
     .trim();
   const numeral = readNumeral(written);
   return numeral && numeral.rest.trim() === '' ? numeral : null;
+}
+
+/**
+ * The numbers of a source's answer that a model answer does not print, each
+ * paired, in order, with a number the model prints in its place:
+ * [[source, model], …]. Read are numerals of two or more digits or with a
+ * decimal point — a formula's subscript ("Hg Cl 2") and a small count are
+ * the word judge's — on the model read as it prints (`texAsText`). A number
+ * the model drops with none in its place is the coverage judge's; a number
+ * it adds beside the source's (a step worked out) is no change.
+ */
+export function changedNumbers(model, answer) {
+  const read = (text) => printedNumerals(text).filter((numeral) => /\./.test(numeral.printed) || numeral.mantissa.toString().length + Math.max(0, numeral.exponent) >= 2);
+  const source = read(answer);
+  const page = read(texAsText(model));
+  const free = [...page];
+  const missing = [];
+  for (const numeral of source) {
+    const at = free.findIndex((other) => sameNumeral(other, numeral));
+    if (at >= 0) free.splice(at, 1); else missing.push(numeral);
+  }
+  // A model number in place of a missing one: the first unmatched one after
+  // the model's match of the number before it in the source.
+  const unmatched = page.filter((numeral) => free.includes(numeral));
+  const pairs = [];
+  for (const numeral of missing) {
+    const other = unmatched.shift();
+    if (!other) break;
+    pairs.push([numeral.printed, other.printed]);
+  }
+  return pairs;
 }
 
 /** Two numerals of the same exact value (sign included). */
@@ -6708,11 +6767,29 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // ("Calculate ΔS° for the following changes: SnCl₄(l) ⟶ SnCl₄(g)") and
     // Example 16.5's Check Your Learning (the standard entropy change of
     // H₂ + C₂H₄ ⟶ C₂H₆), whose digits are Appendix G's, not a formula mass.
+    // Nor is a potential fetched from a table of potentials — the page's own
+    // ("Standard reduction potentials are in the table of selected standard
+    // reduction potentials above.", 17.3) or Appendix L's — nor any value a
+    // stem fetches from "the table of … above" that is not the periodic table.
     const thermoChange = /\b(?:entropy|enthalpy|free energy)\b|(?:Δ|\\Delta)\s*\{?\s*[SHG]\b/i;
+    const potentialFetched = /\b(?:cell|electrode|reduction|oxidation|half-cell) potentials?\b|\bE\s*(?:°|\^\s*\{?\s*(?:°|\\circ))/i;
+    const pageTable = /\bthe table of (?![^.]*\bperiodic\b)[^.]*\babove\b/i;
     const fetchesConstant = /\/appendices\/[c-m]-/.test(String(linkedItem.question))
       || /\bAppendix [C-M]\b/.test(`${item.question} ${unit.stem ?? ''}`)
-      || thermoChange.test(`${item.question} ${unit.stem ?? ''}`);
+      || thermoChange.test(`${item.question} ${unit.stem ?? ''}`)
+      || potentialFetched.test(`${item.question} ${unit.stem ?? ''}`)
+      || pageTable.test(item.question);
     const massEnters = MASS_ENTERS.test(`${item.question} ${unit.stem ?? ''}`) || (statesNoNumber(item.question) && !fetchesConstant);
+    // A key near the print on an item no atomic mass enters is refused with
+    // what clears it (playbook "A row is not an attribution").
+    const nearUnmassed = (numerals) => {
+      const near = elements && allowance && !logarithmKey && !massEnters ? dataDifference(key, numerals) : null;
+      return near && {
+        status: 'key-differs',
+        exercise,
+        detail: `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item no atomic mass enters: a key fetched from another table is no row of ${DATA_REGISTER}. Key the source's print, or — where the page's table or a corrected appendix value gives another — list the key in DISCLOSED_DEVIATIONS with its erratum and give the item its Source note`,
+      };
+    };
     const dataDiffers = (numerals) => {
       const near = elements && allowance && !logarithmKey && massEnters ? dataDifference(key, numerals) : null;
       if (near && (table || statesNoNumber(item.question) || !declared || (near.numeral.sigMin <= Number(declared[1]) && Number(declared[1]) <= near.numeral.sigMax))) {
@@ -6732,7 +6809,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       }
       const under = answerUnits(unit.answer).filter((entry) => entry.unit === asked).map((entry) => entry.numeral);
       if (!under.some((numeral) => sameNumeral(numeral, key))) {
-        return dataDiffers(under)
+        return dataDiffers(under) ?? nearUnmassed(under)
           ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the value in ${asked}, which source ${unit.id} gives as ${under.map((numeral) => numeral.printed).join(' or ')} (${JSON.stringify(unit.answer.slice(0, 100))})` };
       }
       const figures = String(item.form || '').match(/(?:^|\s)sig-figs:(\d)(?:\s|$)/);
@@ -6747,7 +6824,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // answers the moles asked with 16.31, and a key of 16.30 from this
     // book's masses is a data difference from that number and no other.
     if (held) {
-      return dataDiffers(held.numerals)
+      return dataDiffers(held.numerals) ?? nearUnmassed(held.numerals)
         ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for ${held.what}, which source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}` };
     }
     const same = printed.filter((numeral) => sameNumeral(numeral, key));
@@ -6776,6 +6853,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (rounded) {
         return { status: 'figures-differ', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} (sig-figs:${declared[1]}), and source ${unit.id} prints ${JSON.stringify(rounded.printed)} — the same number to other figures, a figure-count correction` };
       }
+      const unmassed = nearUnmassed(printed);
+      if (unmassed) return unmassed;
       return {
         status: 'key-differs',
         exercise,
@@ -6871,11 +6950,23 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // Example 2 Check Your Learning, its equations in `\ce{…}` with Br₂(aq)
     // for the source's Br₂(l) and Br₂(s) (a disclosed correction), read
     // verbatim with no change before (December 3, 2026). Only where the
-    // source answers with a reaction (⟶): a derivation's number the page
-    // works from this book's atomic masses (11.4's HgCl₂, 271.49 for the
-    // source's 271.496, a page Source note) is no change of the source's words.
+    // source answers with a reaction (⟶); a derivation's numbers are read
+    // below (`changedNumbers`).
     if (folded.status === 'verbatim' || folded.status === 'reworded') {
       judged = /\bSample answer:/.test(String(item.model ?? '')) || /[⟶→⇌]/.test(unit.answer) ? { ...folded, ...sampleChanges(unit.answer, item.model) } : folded;
+    }
+  }
+  // A NUMBER of the source's answer the model answer does not carry is a
+  // change like a word (`changedNumbers`): the word folds read "1.27" as
+  // the words "1" and "27", so a result, a datum, or a molar mass changed in
+  // a derivation (11.4's HgCl₂, 271.49 for the source's 271.496) read
+  // verbatim, or as a swap of digit fragments.
+  if (item.type === 'selfcheck' && (judged.status === 'verbatim' || judged.status === 'reworded')) {
+    const numbers = changedNumbers(item.model, unit.answer);
+    if (numbers.length) {
+      const fragment = (side) => /^[\d\s]+$/.test(side);
+      const kept = (judged.swaps ?? []).filter(([from, to]) => !(fragment(from) && fragment(to)));
+      judged = { ...judged, swaps: [...kept, ...numbers], edits: [...(judged.edits ?? []).filter(([from, to]) => !(fragment(from) && fragment(to))), ...numbers] };
     }
   }
   // A cell schematic ("Mg ( s ) │ Mg^{2+} ( a q ) ║ Ni^{2+} ( a q ) │ Ni ( s )",

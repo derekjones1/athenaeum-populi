@@ -43,15 +43,17 @@ export function italicOrbitalLetters(text) {
 /**
  * b. A bare `$\sigma$` or `$\pi$` — the letter alone, no subscript,
  * superscript, or star — outside a `multiplechoice` or `fillin`, and outside
- * a `selfcheck` whose question is a `multiplechoice`'s on the page (GR2).
+ * a `selfcheck` whose question is a `multiplechoice`'s on the page, or
+ * opens one that then closes with the question it keys (GR2).
  * Unicode reads the same there and is what every chapter before 8.4 wrote.
  */
 export function bareGreekMath(text) {
   const source = body(text);
   const allowed = regionsOf(source, ['multiplechoice', 'fillin']);
-  const mcQuestions = new Set([...shortcodes(source, 'multiplechoice')].map((sc) => String(sc.params.question ?? '').trim()));
+  const mcQuestions = [...shortcodes(source, 'multiplechoice')].map((sc) => String(sc.params.question ?? '').trim());
+  const sharesStem = (question) => question !== '' && mcQuestions.some((mc) => mc === question || mc.startsWith(`${question} `));
   for (const sc of shortcodes(source, 'selfcheck')) {
-    if (mcQuestions.has(String(sc.params.question ?? '').trim())) allowed.push([sc.index, sc.end ?? sc.index]);
+    if (sharesStem(String(sc.params.question ?? '').trim())) allowed.push([sc.index, sc.end ?? sc.index]);
   }
   return [...source.matchAll(/\$\s*\\(sigma|pi)\s*\$/g)]
     .filter((match) => !inside(allowed, match.index))

@@ -243,7 +243,7 @@ to accelerate the reaction to reasonable rates at relatively moderate temperatur
 {{< fillin
   question="Derive the missing terms representing concentration changes for the following reaction: $\ce{C2H2(g) + 2Br2(g) <=> C2H2Br4(g)}$. The change for C₂H₂ is $x$. Enter the change for Br₂ in terms of $x$."
   answer="2x"
-  answerDisplay="$2x$"
+  answerDisplay="$+2x$"
 >}}
 
 {{< fillin

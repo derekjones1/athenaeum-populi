@@ -117,7 +117,7 @@ At 298 K (25 °C) $\Delta G^\circ$ > 0, so boiling is nonspontaneous (*not* spon
   question="Use standard enthalpy and entropy data from [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to calculate the standard free energy change for the reaction shown here (298 K). $\ce{C2H6(g) -> H2(g) + C2H4(g)}$. Enter the standard free energy change in kJ/mol."
   answer="100.4"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$100.4\ \text{kJ/mol}$"
+  answerDisplay="$+100.4\ \text{kJ/mol}$"
   hint="Find the standard enthalpy and entropy changes from the values in Appendix G, then use the equation for the standard free energy change, as the example does."
 >}}
 
@@ -176,7 +176,7 @@ Both ways to calculate the standard free energy change at 25 °C give the same n
   question="Calculate $\Delta G^\circ$ using free energies of formation ([Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)). $\ce{C2H4(g) -> H2(g) + C2H2(g)}$. Enter the standard free energy change in kJ/mol."
   answer="140.8"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$140.8\ \text{kJ/mol}$"
+  answerDisplay="$+140.8\ \text{kJ/mol}$"
   hint="Use the two routes of the yellow mercury(II) oxide example above, with the values from Appendix G."
 >}}
 
@@ -184,7 +184,7 @@ Both ways to calculate the standard free energy change at 25 °C give the same n
   question="Calculate $\Delta G^\circ$ using enthalpies of formation and entropies ([Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)). $\ce{C2H4(g) -> H2(g) + C2H2(g)}$. Enter the standard free energy change in kJ/mol."
   answer="141.5"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$141.5\ \text{kJ/mol}$"
+  answerDisplay="$+141.5\ \text{kJ/mol}$"
   hint="Use the two routes of the yellow mercury(II) oxide example above, with the values from Appendix G."
 >}}
 
@@ -365,7 +365,7 @@ Since the computed value for $\Delta G$ is positive, the reaction is nonspontane
   question="Calculate the free energy change for this same reaction at 875 °C for a mixture containing each gas at a partial pressure of 1.88 atm. (Take the standard free energy change to be the example’s 33.0 kJ/mol.) $\ce{2NH3(g) -> 3H2(g) + N2(g)}$. Enter the free energy change in kJ/mol."
   answer="45.1"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$45.1\ \text{kJ/mol}$"
+  answerDisplay="$+45.1\ \text{kJ/mol}$"
   hint="Use the equation that relates the free energy change to the standard free energy change and the reaction quotient."
 >}}
 
@@ -545,7 +545,7 @@ Increasing the oxygen partial pressure will yield an increase in Q
   question="Use the standard free energy of formation data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/) to determine the free energy change for the following reaction, which is run under standard state conditions and 25 °C. Identify it as either spontaneous or nonspontaneous at these conditions: $\ce{MnO2(s) -> Mn(s) + O2(g)}$. Enter the free energy change in kilojoules."
   answer="465.1"
   answerForm="sig-figs:4 last-digit:1"
-  answerDisplay="$465.1\ \text{kJ}$"
+  answerDisplay="$+465.1\ \text{kJ}$"
   hint="Find the standard free energy change from the standard free energies of formation of the products and the reactants, each weighted by its coefficient."
 >}}
 
@@ -780,7 +780,7 @@ at temperatures greater than 286 K
   question="Calculate $\Delta G^\circ$ for the following reaction from the equilibrium constant at the temperature given: $\ce{N2(g) + O2(g) -> 2NO(g)}$, $T$ = 2000 °C, $K_P$ = $4.1 \times 10^{-4}$. Enter the standard free energy change in kilojoules."
   answer="1.5\times10^{2}"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$1.5 \times 10^{2}\ \text{kJ}$"
+  answerDisplay="$+1.5 \times 10^{2}\ \text{kJ}$"
   hint="Use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
@@ -812,7 +812,7 @@ at temperatures greater than 286 K
   question="Calculate $\Delta G^\circ$ for the following reaction from the equilibrium constant at the temperature given: $\ce{HF(aq) + H2O(l) -> H3O+(aq) + F-(aq)}$, $T$ = 25 °C, $K_\text{a}$ = $7.2 \times 10^{-4}$. Enter the standard free energy change in kilojoules."
   answer="18"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$18\ \text{kJ}$"
+  answerDisplay="$+18\ \text{kJ}$"
   hint="Use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
@@ -820,7 +820,7 @@ at temperatures greater than 286 K
   question="Calculate $\Delta G^\circ$ for the following reaction from the equilibrium constant at the temperature given: $\ce{AgBr(s) -> Ag+(aq) + Br-(aq)}$, $T$ = 25 °C, $K_\text{sp}$ = $3.3 \times 10^{-13}$. Enter the standard free energy change in kilojoules."
   answer="71"
   answerForm="sig-figs:2 last-digit:1"
-  answerDisplay="$71\ \text{kJ}$"
+  answerDisplay="$+71\ \text{kJ}$"
   hint="Use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
@@ -876,7 +876,7 @@ at temperatures greater than 286 K
   question="Consider the following reaction at 298 K: $\ce{N2O4(g) <=> 2NO2(g)}$, $K_P$ = 0.142. What is the standard free energy change at this temperature? Enter the standard free energy change in kJ/mol."
   answer="4.84"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$4.84\ \text{kJ/mol}$"
+  answerDisplay="$+4.84\ \text{kJ/mol}$"
   hint="Relate the standard free energy change to the equilibrium constant; then compare the reaction quotient of the standard-state mixture with the equilibrium constant."
 >}}
 
@@ -949,7 +949,7 @@ exothermic
   question="Determine $\Delta G^\circ$ for the following reaction. Antimony pentachloride decomposes at 448 °C. The reaction is: $\ce{SbCl5(g) -> SbCl3(g) + Cl2(g)}$. An equilibrium mixture in a 5.00 L flask at 448 °C contains 3.85 g of SbCl₅, 9.14 g of SbCl₃, and 2.84 g of Cl₂. (Use the equilibrium constant in terms of concentrations, $K_c$.) Enter the standard free energy change in kilojoules."
   answer="22.1"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$22.1\ \text{kJ}$"
+  answerDisplay="$+22.1\ \text{kJ}$"
   hint="Find the equilibrium constant from the equilibrium amounts, then use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
@@ -957,7 +957,7 @@ exothermic
   question="Determine $\Delta G^\circ$ for the following reaction. Chlorine molecules dissociate according to this reaction: $\ce{Cl2(g) -> 2Cl(g)}$. 1.00% of Cl₂ molecules dissociate at 975 K and a pressure of 1.00 atm. (Use the equilibrium constant in terms of concentrations, $K_c$.) Enter the standard free energy change in kJ/mol."
   answer="98.9"
   answerForm="sig-figs:3 last-digit:1"
-  answerDisplay="$98.9\ \text{kJ/mol}$"
+  answerDisplay="$+98.9\ \text{kJ/mol}$"
   hint="Find the equilibrium constant from the equilibrium amounts, then use the equation that relates the standard free energy change to the equilibrium constant, with the temperature in kelvin."
 >}}
 
@@ -967,7 +967,7 @@ exothermic
   question="Determine the standard free energy change, $\Delta G^\circ_\text{f}$, for the formation of S²⁻(*aq*) given that the $\Delta G^\circ_\text{f}$ for Ag⁺(*aq*) and Ag₂S(*s*) are 77.1 kJ/mole and −39.5 kJ/mole respectively, and the solubility product for Ag₂S(*s*) is $8 \times 10^{-51}$. Enter the free energy of formation in kJ/mol."
   answer="90"
   answerForm="sig-figs:1 last-digit:0"
-  answerDisplay="$90\ \text{kJ/mol}$"
+  answerDisplay="$+90\ \text{kJ/mol}$"
   hint="Find the standard free energy change of the dissolution from the solubility product, then combine it with the free energies of formation."
 >}}
 
