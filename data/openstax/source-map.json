@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 17,
-      "mappedSections": 85,
+      "mappedSections": 86,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8033,6 +8033,15 @@
       "moduleId": "m68823",
       "sourceTitle": "Electrode and Cell Potentials",
       "moduleSha256": "cf9b40f762afd5c3061730739a027f609bf7048701faf15a55d22c996d1e2b85"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "17.4",
+      "moduleId": "m68824",
+      "sourceTitle": "Potential, Free Energy, and Equilibrium",
+      "moduleSha256": "4c392169a126c11f0da4d17270a455d3f6007c1b59c731dc42c748ff62bb6848"
     }
   ],
   "appendices": [

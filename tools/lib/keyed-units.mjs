@@ -621,8 +621,12 @@ export function labelledQuantities(answer) {
   if (table.length) return table;
   const rows = colonRows(text);
   if (rows.length) return rows;
+  // A heading is "name = value", or a name of words alone and a colon (17.4's
+  // printed 29: "standard cell potential: 1.50 V, spontaneous; cell potential
+  // under stated conditions: 1.43 V, spontaneous"); a heading a number opens
+  // is a point, read by `colonRows` above.
   const headed =text.split(';').map((piece) => piece.trim()).filter(Boolean)
-    .map((piece) => ({ piece, match: /^([^=]*?[A-Za-z][^=]*?)\s*=\s*([^=]+)$/.exec(piece) }));
+    .map((piece) => ({ piece, match: /^([^=]*?[A-Za-z][^=]*?)\s*=\s*([^=]+)$/.exec(piece) ?? /^([A-Za-z][A-Za-z\s-]*[A-Za-z])\s*:\s*([^:=]*\d[^:=]*)$/.exec(piece) }));
   if (headed.length >= 2 && headed.every((entry) => entry.match)) {
     const entries = headed.map(({ piece, match }) => {
       const interval = INTERVAL_IN_HEAD.exec(match[1]);

@@ -229,6 +229,8 @@ import { checkText, closedForm, foldedForms, isOlderName, isPrefixName, normaliz
 // grader that reads it, not by the word rules.
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 import { equationMemberPrinted } from './lints-leaks.mjs';
+// The sentence an item asks in, read by the year exemption of digit grouping.
+import { closingOf } from './chemistry-display-sign.mjs';
 import { systematicName } from '../../assets/js/lib/text/older-names.mjs';
 // Coverage measure for selfcheck rubric checkpoints — the same token-set
 // coverage verify-source-keys holds model answers to.
@@ -1216,6 +1218,24 @@ const groupDigits = (n) => n.replace(/\B(?=(\d{3})+$)/g, '{,}');
 const DECIMAL_YEAR_BAND_ON = true;
 
 /**
+ * Whether a Chemistry answerDisplay loses the year exemption unless its
+ * item's closing asks a year (`asksYear`). A checker found
+ * `answerDisplay="$1400$"` (an electrolysis time) by eye on Chemistry 17.4,
+ * December 3, 2026. Measured that day over all 6,436 displays: no Chemistry
+ * hit (17.4's was already swept); the math books hold 10 measured band values
+ * on 7 displays that should be grouped (Intermediate Algebra 4.7, 11.3,
+ * Knowledge Check 7–12; Precalculus 4.1, 4.7, 10.3) and two displays that are
+ * rightly years under closings that ask no year (Precalculus 1.2's domain
+ * `[1950,2000]`, 2.1's `2012-2009`) — so the rule is Chemistry's only until
+ * those books are swept and the closing test is taught their year readings.
+ */
+const CHEMISTRY_DISPLAY_YEAR_BAND_ON = true;
+// A closing asks a calendar year: "In what year …", "Enter the year …". Not
+// a rate ("per year"), a duration ("how many years"), or "light-year".
+const ASKS_YEAR = /(?<!\b(?:per|a|an|each|every|one|light)[\s-])\byear\b(?![s-])/i;
+const asksYear = (question) => ASKS_YEAR.test(closingOf(question));
+
+/**
  * Blank fenced/inline code and HTML comments — documentation, not authored
  * page content — without changing string offsets, so a diagnostic still points
  * at the right source line.
@@ -1379,8 +1399,12 @@ function maskMathSpans(source, blank) {
  * year (`1173.15`, `-1366.8`), so it is read and grouped, `1{,}173.15`
  * (Chemistry 13.2 consistency reading, November 29, 2026). Off until the
  * pages it finds are swept — `DECIMAL_YEAR_BAND_ON`.
+ *
+ * `yearBand: false` drops the year exemption: a bare four-digit 1000–2099
+ * number is read like any other (a Chemistry answerDisplay whose closing asks
+ * no year, `CHEMISTRY_DISPLAY_YEAR_BAND_ON`).
  */
-function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON } = {}) {
+function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON, yearBand = true } = {}) {
   const runs = [];
   const spans = mathSpans(source)
     .map(({ tex, display, index }) => [index + (display ? 2 : 1), tex]);
@@ -1396,7 +1420,7 @@ function ungroupedDigitRuns(source, blank, { decimalBand = DECIMAL_YEAR_BAND_ON 
       .replace(/\d[\d{,}]*\{,\}[\d{,}]*\d/g, blank);
     for (const m of scan.matchAll(/(?<![\d.])\d{4,}(?![\d.])/g)) {
       const value = m[0];
-      if (value.length === 4 && +value >= 1000 && +value <= 2099) continue;
+      if (yearBand && value.length === 4 && +value >= 1000 && +value <= 2099) continue;
       runs.push({ index: offset + m.index, value, grouped: groupDigits(value) });
     }
     if (decimalBand) {
@@ -1955,6 +1979,22 @@ export function lintHugo(src, filename = '', options = {}) {
   for (const { index, value, grouped } of ungroupedDigitRuns(mediaSrc, blank, { decimalBand: options.decimalBand ?? DECIMAL_YEAR_BAND_ON })) {
     err(index, `ungrouped ${value.length}-digit number ${value} in math — write it as ${grouped} (four-digit years are the exception; a number with a decimal part is no year)`);
   }
+  // An answerDisplay is the answer to its item's closing, so a four-digit
+  // 1000–2099 number there is a year only when the closing asks one
+  // (Chemistry 17.4's `$1400$` seconds passed as a year). Chemistry only —
+  // `CHEMISTRY_DISPLAY_YEAR_BAND_ON`.
+  if (CHEMISTRY_DISPLAY_YEAR_BAND_ON && bookKeyOf(filename) === 'physical-sciences/chemistry') {
+    for (const name of Object.keys(PAIRED_SHORTCODES)) {
+      for (const sc of shortcodes(mediaSrc, name)) {
+        const display = shortcodeParamSpans(sc.open).answerDisplay;
+        if (!display || asksYear(sc.params.question ?? '')) continue;
+        for (const { index, value, grouped } of ungroupedDigitRuns(display.raw, blank, { decimalBand: false, yearBand: false })) {
+          if (value.length !== 4 || +value < 1000 || +value > 2099) continue;
+          err(sc.openIndex + display.index + index, `ungrouped 4-digit number ${value} in an answerDisplay — write it as ${grouped}; the year exemption holds only when the item's closing asks a year`);
+        }
+      }
+    }
+  }
   // Currency read as math. Hugo's goldmark passthrough (hugo.toml) pairs ANY
   // two bare `$` in a paragraph into inline math, so "costs between $300,000
   // and $500,000" typesets as KaTeX garbage — the corpus writes money as
@@ -2010,11 +2050,13 @@ export function lintHugo(src, filename = '', options = {}) {
   for (const m of mediaSrc.matchAll(/\\(?:text|textit|textbf)\{(?:if|then|since|for|of|with|where|when|and|or)\}[ \t]*[A-Za-z0-9]/gi)) {
     err(m.index, 'TeX prose touches the following math atom — ordinary source spaces do not render; add `\\ ` or a space inside \\text{…}');
   }
-  // <br/>-joined math spans in a table cell wrap mid-equation.
+  // <br/>-joined math spans in a table cell wrap mid-equation. Read per
+  // cell: a cell of words broken with <br> beside a cell of math (17.4's
+  // table of K, ΔG°, and E°cell) joins no math.
   {
     let offset = 0;
     for (const line of src.split('\n')) {
-      if (line.includes('|') && /<br\s*\/?>/.test(line) && /\$[^$]/.test(line)) {
+      if (line.includes('|') && line.split(/(?<!\\)\|/).some((cell) => /<br\s*\/?>/.test(cell) && /\$[^$]/.test(cell))) {
         err(offset, 'table cell joins math spans with <br/> — use one $\\begin{aligned}…\\end{aligned}$ span');
       }
       offset += line.length + 1;

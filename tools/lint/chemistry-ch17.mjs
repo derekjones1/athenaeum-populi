@@ -352,7 +352,15 @@ export function questionAskedTwice(text, items) {
   const hits = [];
   for (const item of items) {
     const question = String(item.params.question ?? '').replace(/\s+/g, ' ').trim();
-    const sentences = question.split(/(?<=[.?!][)”’"]?)\s+/);
+    // A parenthesis of several sentences is one ("(Take room temperature as
+    // 25 °C. Standard reduction potentials are in Appendix L.)", 17.4).
+    const sentences = [];
+    for (const piece of question.split(/(?<=[.?!][)”’"]?)\s+/)) {
+      const open = sentences.length ? sentences[sentences.length - 1] : '';
+      const depth = (open.match(/\(/g) ?? []).length - (open.match(/\)/g) ?? []).length;
+      if (open.startsWith('(') && depth > 0) sentences[sentences.length - 1] = `${open} ${piece}`;
+      else sentences.push(piece);
+    }
     const isQuestion = (sentence) => /\?[)”’"]?$/.test(sentence) && !sentence.startsWith('(');
     let found = null;
     for (let i = 0; i < sentences.length && !found; i += 1) {

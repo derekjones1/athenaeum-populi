@@ -2127,6 +2127,25 @@ test('four or more digits are grouped, and four-digit years are not', () => {
   assert.equal(lintHugo('$1173.15$', 'content/test.md', { decimalBand: false }).errors.filter((w) => w.includes('ungrouped')).length, 0, 'and can be turned off');
 });
 
+// The year exemption does not reach a Chemistry answerDisplay unless the
+// item's closing asks a year: a checker found `answerDisplay="$1400$"` (an
+// electrolysis time in seconds) by eye on Chemistry 17.4, December 3, 2026.
+// Scoped to Chemistry: the math books carry such displays (measured the same
+// day, 10 measured values on 7 displays) and are not swept.
+test('a Chemistry answerDisplay groups a four-digit number unless its closing asks a year', () => {
+  const CHEM = 'content/physical-sciences/chemistry/17-electrochemistry/04-section.md';
+  const item = (question, display) => `{{< fillin question="${question}" answer="1" answerForm="decimal" answerDisplay="${display}" hint="Use $t = q/I$." >}}\n`;
+  const ungrouped = (src, file = CHEM) => lintHugo(src, file).errors.filter((e) => e.includes('ungrouped'));
+  const seconds = item('A current runs through a cell. How many seconds does it run?', '$1400$');
+  assert(ungrouped(seconds).some((e) => e.includes('1{,}400')), 'a measured value in the year band is grouped in a Chemistry answerDisplay');
+  assert.equal(ungrouped(item('The element was isolated by electrolysis. In what year was it first isolated?', '$1807$')).length, 0, 'a closing that asks a year keeps the year bare');
+  assert.equal(ungrouped(item('Enter the year the cell was first built.', '$1836$')).length, 0, 'an "Enter the year" closing too');
+  assert(ungrouped(item('A sample decays by 1.2% per year. How many years until half remains?', '$1400$')).length === 1, '"per year" and "how many years" ask a duration, not a year');
+  assert.equal(ungrouped(item('How many seconds does it run?', '$1{,}400$')).length, 0, 'grouped as written');
+  assert.equal(ungrouped(seconds, 'content/math/precalculus/01-functions/01-section.md').length, 0, 'not turned on for the math books');
+  assert.equal(ungrouped(`The year is $1400$.\n\n${item('How many seconds does it run?', '$1{,}400$')}`).length, 0, 'prose math outside a display keeps the exemption');
+});
+
 // ---- math span cut by a table cell boundary --------------------------------
 // Goldmark splits table rows on `|` before inline math is parsed, so a pipe
 // used as an absolute-value bar silently reshapes the table.
@@ -3338,6 +3357,16 @@ test('a biology page asks each thing once: one sentence clozed twice, or a repea
     0,
     'a profile without distinctItems does not run the rule',
   );
+});
+
+// The <br/> rule reads a cell, not a row: 17.4's table of K, ΔG°, and E°cell
+// prints its relations as math and its fourth column's two lines, which hold
+// no math, with a <br> (the gate run of December 3, 2026).
+test('a <br> in a cell of words beside cells of math joins no math spans', () => {
+  const errors = (source) => lintHugo(source, SECTION).errors.filter((e) => e.includes('table cell joins math spans with <br/>'));
+  assert.deepEqual(errors('| $K$ | |\n|---|---|\n| $> 1$ | Reaction is spontaneous<br>Products more abundant |'), []);
+  assert.equal(errors('| a | b |\n|---|---|\n| $> 1$<br>$< 2$ | c |').length, 1);
+  assert.equal(errors('| a | b |\n|---|---|\n| c | $x = 1$<br>words |').length, 1, 'a cell with math and a <br>');
 });
 
 /* ---------------------------------------------------- once-untested rules */

@@ -17,9 +17,9 @@
 
 ## Coverage
 
-- Mapped local sections: 863
-- Sections changed upstream: 81
-- Content-level changes: 52
+- Mapped local sections: 864
+- Sections changed upstream: 82
+- Content-level changes: 53
 - Markup/metadata-only changes: 29
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -34,7 +34,7 @@
 - biology (`biology-bundle`): `5c58838d2594bc5817127fdc47e127c30b44f2c2`
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
-- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 85 sections mapped
+- chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0` — in-progress, 86 sections mapped
 
 ## Changed mapped sections
 
@@ -459,5 +459,10 @@ Module `m68811`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### chemistry 16.4 — [content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md](../../content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md)
 
 Module `m68819`; content-changed. Changed lanes: instructionalText.
+
+
+### chemistry 17.4 — [content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md](../../content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md)
+
+Module `m68824`; content-changed. Changed lanes: instructionalText.
 
 

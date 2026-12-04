@@ -12259,6 +12259,68 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3896,
       "rationale": "The table prints −0.3505 V for PbSO₄ + 2e⁻ ⟶ Pb + SO₄²⁻, the CRC value for the lead-amalgam electrode, Pb(Hg). The page prints −0.3588 V, the CRC value for solid lead, in the second Source note under the table, with the footer clause extended and a `TABLE_NOTES` deviation for m68870. Corrected together with Section 17.3's table by the December 3, 2026 fix pass (Derek)."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68824",
+      "sourceElementIds": [
+        "fs-idm3860960",
+        "fs-idm13238064"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3897,
+      "rationale": "The answer to printed exercise 29 (c) prints −2.733 V for the cell potential under the stated conditions; with Appendix L's potentials, Q = 0.11³/(0.023² × 1.0⁶) = 2.516 and n = 6, and the Nernst equation gives −2.753 V by every route, none of which reaches −2.733 V. The page keys −2.753 V, with an item Source note that prints neither the source's value nor the direction of the difference, and a `DISCLOSED_DEVIATIONS` entry (kind `key`). The verdict, nonspontaneous, is unchanged. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68824",
+      "sourceElementIds": [
+        "fs-idp16667568",
+        "fs-idp17461440",
+        "fs-idp58129232",
+        "fs-idm240817536"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3898,
+      "rationale": "A standard cell potential is rounded and then used again in four places. The Check Your Learning of the first example prints ΔG° = −56.2 kJ/mol and K = 6.8 × 10⁹, worked from E° = 0.2905 V rounded to +0.291 V (the unrounded value gives −56.1 and 6.5 × 10⁹); printed exercise 31 (b) prints 2.6 × 10⁻²¹, worked from −0.767 V rounded to −0.77 V (the unrounded value gives 3.1 × 10⁻²¹); the second example prints −0.14 V, worked from −0.167 V rounded to −0.17 V (the unrounded value gives −0.13 V); the first example prints the exponent 42.128, worked from 1.247 for 1.2466 (42.115), the result unchanged. The page keys the three exercise answers from the carried values, each with an item Source note and a `DISCLOSED_DEVIATIONS` entry (kind `key`); corrects the second example's result to −0.13 V with a Source note that says what the source prints; and prints the first example with the carried digits under a Source note for rounded intermediates. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68824",
+      "sourceElementIds": [
+        "fs-idp17461440",
+        "fs-idp58129232",
+        "fs-idm240817536"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3899,
+      "rationale": "Printed exercise 31 (c) prints 4.693 × 10²¹, four figures from E° = 0.851 − 0.21 = 0.641 V, good to two decimal places; the Check Your Learning of the second example prints Q = 1440, three figures from concentrations of two (0.15 and 0.025), and Ecell = +1.97 V, where the difference of Appendix L's values gives +1.968 V. The page keys 4.7 × 10²¹ (`sig-figs:2 last-digit:2`, taking both routes of the section), Q = 1400 and Ecell = +1.968 V, each with the standing figures Source note and a `DISCLOSED_DEVIATIONS` entry (kind `key`). Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68824",
+      "sourceElementIds": [
+        "fs-idp264674608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3901,
+      "rationale": "The paragraph that introduces the concentration cell says its potential “is determined only by the difference in concentration of the chosen redox species”; by the Nernst equation it depends on the ratio of the two concentrations (0.10 M | 0.50 M gives +0.0207 V and 1.00 M | 1.40 M, the same difference, gives +0.0043 V). The page keeps the sentence as printed, with a Source note after the paragraph. Decided December 3, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68824",
+      "sourceElementIds": [
+        "fs-idm241340256",
+        "fs-idm197184048"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3902,
+      "rationale": "The table's row for K = 1 reads “Reactants and products equally abundant”, which holds only for some reactions (Example 1's K = [Fe²⁺]/[Ag⁺]² = 1 puts [Fe²⁺] at a tenth of [Ag⁺] when [Ag⁺] = 0.10 M); Section 16.4's table (m68819) reads “comparably abundant”. The page keeps the row as printed, with a Source note under the table citing Section 16.4. Decided December 3, 2026."
     }
   ]
 }

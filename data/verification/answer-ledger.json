@@ -5792,6 +5792,14 @@
     "result": "agrees"
    }
   },
+  "0a51e28b28d6d8a0": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp211103648: [Zn2+]cathode = [Zn2+]anode = 0.30 M (source); (0.10+0.50)/2 with equal volumes",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0a5212995b6a6565": {
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
@@ -8570,6 +8578,15 @@
     "result": "agrees"
    }
   },
+  "0f27bc75e81a6a3d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm240817536: Q = 0.15²/0.025³ = 1440.0, two figures 1400 (source prints 1440; figures correction)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is 1400 at sig-figs:2 (run facts, decision 6): the solver's 1.4 × 10³ is the same value and grades correct; 1400 typed plain is the key itself."
+   }
+  },
   "0f29cfad5c4e9126": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -10861,6 +10878,14 @@
     "result": "agrees"
    }
   },
+  "13604ba2f1d9c141": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (a): stated-conditions verdict spontaneous (source)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "136390f3cf5065e8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12560,6 +12585,14 @@
   "16403e8773918193": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "164174b1356f4066": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp17461440 part (c): E° = 0.851−0.21 = 0.641 V; RT/F route 4.680e21 → 4.7e21 (the source’s 4.693e21 at two figures); 0.0592 V route 4.523e21 (4.5) taken by last-digit:2; source prints four figures (figures correction; rulings 2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "164db20bca57cc39": {
    "verdict": "ok",
@@ -18248,6 +18281,14 @@
     "result": "agrees"
    }
   },
+  "2021699de2defe7b": {
+   "verdict": "ok",
+   "note": "Parent's record (the fix check's replacement, applied by the parent): a cloze on the Summary's sentence “the maximum (electrical) ________ done by the system …”, keyed “work”, the word the Summary and the subsection E° and ΔG° print; read against the module's Summary (m68824, fs-idp58835888). It replaces the author's cloze keyed “logarithmically”, which “directly” also fits.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "20226a34fc51e66d": {
    "verdict": "ok",
    "note": "KC 2 9.6 § Shoulder Joint, m46377",
@@ -23764,6 +23805,14 @@
     "result": "agrees"
    }
   },
+  "2a92cbbb602ffab2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (a): Q = 1/(0.10×0.25²) = 160; 1.4996 − 0.0296 log 160 = 1.4344 → 1.43 V, source 1.43 V",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2a9639f7f5a75c90": {
    "verdict": "ok",
    "note": "source Critical Thinking model answer verbatim from m46482 solution"
@@ -24025,6 +24074,14 @@
    "note": "glossary recall: interspecific competition (fs-idm135679952) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "2b175b85120498ed": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (b): −0.257−(−1.662) = 1.405 V, source 1.405 V",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -26237,6 +26294,14 @@
     "result": "agrees"
    }
   },
+  "2efeaf55bdea3833": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (c): −1.662 − 1.0873 = −2.7493 → −2.749 V, source −2.749 V",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2f0338b0b1341b19": {
    "verdict": "ok",
    "note": "glossary recall Edinger–Westphal nucleus; body fs-id2493227; accept 'Edinger–Westphal' (term without head noun)",
@@ -26918,6 +26983,14 @@
   "30238020905accb1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3025586a3fcb9e46": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (c): Q = 0.11³/(0.023²×1.0⁶) = 2.516; −2.7493 − (0.0592/6) log 2.516 = −2.7533 → −2.753 V (source −2.733 V reached by no route; corrected key, decision 8)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -34752,6 +34825,14 @@
     "result": "agrees"
    }
   },
+  "3f0660592cac4ee7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (a): standard cell potential 0.7996−(−0.70) = 1.4996 → 1.50 V, source 1.50 V",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3f06793962cbe0e1": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -37759,6 +37840,14 @@
     "result": "agrees"
    }
   },
+  "446f0e4cdad149f0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp144244864 part (b): −2×96,485×0.434 = −83.749 kJ → −83.7 kJ/mol, source −83.7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "446f568d8ea2ac12": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm143693744; P1 101.3 kPa at 329.65 K, T2 298.15 K, 31.3 kJ/mol, R 8.3145: 30.313 kPa -> 30.3; source prints 30.1 (takes 25.0 °C as 298 K) — disclosed correction, erratum 3290, item Source note",
@@ -38054,6 +38143,14 @@
    "note": "glossary textin: definition id fs-idp176649712, term 'energy budget'; prompt names the same referent as the keyed term.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "44e8010f60fd83f4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (b): standard conditions verdict spontaneous (source)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -40618,6 +40715,14 @@
   "49adf389f02ce0ad": {
    "verdict": "ok"
   },
+  "49bc96524fde287a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (b): stated-conditions verdict spontaneous (source)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "49bca126c9996ca8": {
    "verdict": "ok",
    "note": "source exercise fs-idp114103472 (printed 1), solution fs-idm37608304 verbatim"
@@ -41899,6 +42004,14 @@
     "result": "agrees"
    }
   },
+  "4c28a265f7fa1fb0": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm240817536: n = 6 (2Al + 3Cu2+ → 2Al3+ + 3Cu), source n = 6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4c2c67e65a475c4f": {
    "verdict": "ok",
    "note": "author-built from § The lac Operon: Activation by Catabolite Activator Protein, Check Your Understanding: \"In addition to being repressible, how else is the lac operon regulated?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -41969,6 +42082,14 @@
   "4c478f5a0cb343df": {
    "verdict": "ok",
    "note": "KC 4 9.5 § Molecular Speeds and Kinetic Energy, m68758",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4c487a51f0a0cbdf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (b): Q = 0.015²/0.25³ = 0.0144; 1.405 − (0.0592/6) log 0.0144 = 1.4232 → 1.423 V, source 1.423 V",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -42809,6 +42930,14 @@
   "4dbaa29459f6aa8c": {
    "verdict": "ok",
    "note": "KC 5 21.5 § Loiasis, m58910",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4dbbd38c8fb4cfb8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (c): standard conditions verdict nonspontaneous (source)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -44895,6 +45024,14 @@
   },
   "51bcbfee20cba943": {
    "verdict": "ok"
+  },
+  "51c2f99e8c32b158": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp16667568: K = 10^(2×0.2905/0.0592) = 6.519e9 → 6.5e9 (RT/F 6.62; source 6.8e9 from 0.291 reused; corrected key)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "51c630541c321c35": {
    "verdict": "ok",
@@ -47309,6 +47446,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "563df6a1c0899516": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp144244864 part (c): −1×96,485×(−2.439) = +235.327 kJ → +235.3 kJ/mol, source +235.3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A typed plus sign on the positive value is the same number; graded through solve:compare in a copy of the answers file (see the parent's note in the history) — the key 235.3 stands."
    }
   },
   "563df76f385e6e75": {
@@ -50899,6 +51045,14 @@
     "result": "agrees"
    }
   },
+  "5c6f7029166defcd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (c): stated-conditions verdict nonspontaneous (source)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5c704fc3d2ff18ba": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -54232,6 +54386,14 @@
   "63216904e854bdf1": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "6323fcc22e5c39c3": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp211103648: E_cell = 0.000 V at equilibrium (source), keyed 0 whole-number",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "633149a396cbb99e": {
    "verdict": "ok",
@@ -60422,6 +60584,14 @@
    "note": "KC 3 15.4 § note RNA Editing in Trypanosomes (fs-id1288287), m66500 — parent re-read against the module | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "6f95b6e22e04a71a": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp16667568: standard free energy change; App L 0.153−(−0.1375)=0.2905 V unrounded, −2×96,485×0.2905 = −56.058 kJ → −56.1 kJ/mol (source −56.2 from 0.291 reused; corrected key, decision 5)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -74319,6 +74489,14 @@
     "result": "agrees"
    }
   },
+  "89205fadf8b9ba1e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp144244864 part (a): 0 kJ/mol (−2×96,485×0.000)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8921078b29d58ce1": {
    "verdict": "ok",
    "note": "KC 5 22.2 § Health Care-Associated Pneumonia, m58913"
@@ -75787,6 +75965,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "8c07fe593455ddd4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp17461440 part (a): E° = 0.22233−0.7996 = −0.57727 V; the page’s (RT/nF) ln K at 298.15 K (App D R, F) gives 1.746e−10 → 1.7e−10 = source; the 0.0592 V form gives 1.773e−10 (1.8), taken by last-digit:1 (rulings 1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Two routes of the page: the 0.0592 V form gives 1.773 × 10⁻¹⁰ (the solver's 1.8) and RT/nF at 298.15 K gives 1.746 × 10⁻¹⁰ (1.7, the source's print, the key); last-digit:1 takes both (playbook “Numeric keys”, the two-routes sentence)."
    }
   },
   "8c0872fd1653ec69": {
@@ -98328,6 +98515,14 @@
     "result": "agrees"
    }
   },
+  "b5eb9efab04dbc97": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp17461440 part (d): E° = −0.8277−0.00; 10^(−0.8277/0.0592) = 1.044e−14 → 1.0e−14, source 1.0e−14",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b5ebc4de9e4cda0b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -109285,6 +109480,14 @@
     "result": "agrees"
    }
   },
+  "ca1596b636601c56": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm3860960 part (a): standard conditions verdict spontaneous (source)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ca16e680f3546dac": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -115336,6 +115539,14 @@
   "d5b94f76d2bdd118": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d5b9ab0d8113b64a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp17461440 part (b): E° = −1.17−(−0.4030) = −0.7670 V; exp(2F E°/(R·377)) with App D R, F = 3.114e−21 → 3.1e−21 (source 2.6e−21 from −0.77 reused; corrected key)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -126387,6 +126598,14 @@
    "verdict": "ok",
    "note": "Practice (Remainder Theorem). Evaluated -3x^2+6x+24 at x=4 via node: 0. Matches CNXML solution for fs-id1165135571875. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "eb0d8f4e3f74d999": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp16667568: source answer opens \"Spontaneous\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eb0dcd2cd83f845b": {
    "verdict": "ok",
    "note": "KC 4 19.1 § Membranes, m46676"
@@ -130969,6 +131188,14 @@
     "result": "agrees"
    }
   },
+  "f38287ee420930f4": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm240817536: E° = 0.337−(−1.662) = 1.999 V; 1.999 − (0.0592/6) log 1440 = 1.96784 → +1.968 V (source +1.97; figures correction)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f38386a9392e3b19": {
    "verdict": "ok",
    "note": "source exercise fs-idm62322112 part (d) mass; 8.887e-5 -> 8.9e-5, source 8.9e-5 g",
@@ -132849,6 +133076,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "f6f0330bd9ccb605": {
+   "verdict": "ok",
+   "note": "glossary recall: Faraday’s constant (F) — charge on 1 mol of electrons | carried 2026-12-04 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The module's glossary headword is “Faraday’s constant (F)”; the key is the term without its symbol, and the headword typed whole is added to the item's accept list after the solve (an accept addition, carried)."
    }
   },
   "f6f270bda0054cb8": {

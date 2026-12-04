@@ -15632,3 +15632,208 @@ Sections 17.4–17.7, from `docs/briefs/chemistry/run.md`; prep stands.
 That run closes the 16–17 block; then the Knowledge Check for chapters
 16–17 (`kc-run.md`), then the block's consolidation in its own session,
 which Derek starts.
+
+## Section 17.4: two routes to one equilibrium constant, a key no route reaches, and two of the parent's corrections overturned by the page's own first equation (December 3, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit 47d13aa4, one section
+(17.4 Potential, Free Energy, and Equilibrium, m68824; PDF indexes
+828–832, exercises 850, offset +26). Derek asked for "the next section";
+the parent read that as 17.4 alone, as 17.3 was. Prep stood (media, PDF
+pages, inventory); the shapes, figure screen, and probe were re-run. A
+one-section run: the parent wrote the run facts and the landing line, and
+a values agent ran because every key is a logarithm or an exponential of a
+table difference.
+
+17.4: one figure, one table, three worked examples, three Key terms, seven
+Key equations; eight body items from the three Check Your Learnings (7
+fill-ins, 1 choice); 21 Practice items (13 fill-ins, 6 choices, 2
+text-recall fillers for the first objective, which the source keys nothing
+under); all 3 keyed exercises, 2 unkeyed omitted.
+
+### Agents
+
+A values agent, a gate agent, the author (three rounds), the checker, the
+claim pass, the consistency reader, a rendered-page reader, the fix check,
+a lint agent, an errata Clerk, and one blind solver. About 1.9M subagent
+tokens: values 137k, gate 292k, author 286k, checker 233k, claim pass
+123k, consistency 285k, render 119k, fix check 120k, lint 72k, errata
+(Sonnet) 145k, solve 81k. The author and the checker each read the
+required part of the playbook whole (`reader:measure`).
+
+### The parent's rulings before the wave, and what became of them
+
+- **One method**: Appendix L's potentials (the page has no table, so every
+  item names the appendix); 0.0592 V at 25 °C; $RT/nF$ with Appendix D's
+  constants at 377 K; E°cell carried unrounded; an equilibrium constant
+  keyed to two figures, since the two routes part at the second.
+- **Seven keys leave the source's print**, each found by the values agent,
+  recomputed by the checker, and reached by the blind solver with the keys
+  hidden: printed 29 (c)'s cell potential (−2.753 V; the source's −2.733
+  is reached by no route); Check Your Learning 1's ΔG° and K and printed
+  31 (b), which the source works from a rounded E°; printed 31 (c) and
+  Check Your Learning 2's Q and E_cell, figure counts. Example 2's result
+  is −0.13 V for the source's −0.14.
+- **Overturned by the consistency reader**: the parent had also keyed
+  printed 31 (a) 1.8 × 10⁻¹⁰ and (c) 4.5 × 10²¹ by the 0.0592 V form, as
+  corrections. The page's first equation, $E^\circ = (RT/nF)\ln K$, gives
+  the source's 1.7 × 10⁻¹⁰ and its 4.693 × 10²¹. The source's key stands
+  where either route gives it: (a) is 1.7 at `last-digit:1`, with no note,
+  deviation, or erratum; (c) is 4.7 at `last-digit:2`, a figures
+  correction only. An erratum would have told OpenStax a right answer was
+  wrong.
+- **Overturned by the checker**: the assumption that the potentials hold
+  at 377 K belongs in the stem, not the hint; `w_ele` in the Key equations
+  takes the body's `w_elec`.
+- **"0 kJ/mol"**, carried since chapter 16: a `whole-number` fill-in keyed
+  `0`, the recommendation of the 16.1–16.2 entry, and the potential of the
+  concentration cell at equilibrium the same.
+
+### Gates and lints taught, each with a test seen to fail first
+
+- `labelledQuantities` (`tools/lib/keyed-units.mjs`): a source answer
+  written "standard cell potential: 1.50 V …; cell potential under stated
+  conditions: 1.43 V" confirmed either number under either closing; each
+  is now held to its heading
+  (`tools/verify/verify-source-keys.chapter-17d.test.mjs`).
+- `question-asked-twice` reads a two-sentence parenthesis as one; the
+  table `<br>` lint reads each cell, not the row.
+- The digit-grouping lint exempted every bare number from 1000 to 2099 as
+  a possible year, `answerDisplay`s included (`$1400$` passed). On
+  Chemistry the exemption now holds in a display only where the closing
+  asks for a year: 0 hits after the page's one.
+
+### What the readings found
+
+- **Checker** (2 defects, 7 concerns): the ungrouped display; a footer
+  clause that named one of two re-rowed displays; the two above.
+- **Claim pass** (6 findings): the concentration cell's potential
+  "determined only by the difference in concentration" (the ratio); the
+  table's "equally abundant" at K = 1 (16.4's table: "comparably
+  abundant") — each kept with a Source note; the work-sign wording, the
+  "standard temperature" of 298 K, and the Summary's "cell potential",
+  reviewed and not errata.
+- **Consistency reader** (16): the route finding above; four wordings of
+  one Source note across the book; a footer without its key-printing
+  clause; a cloze with a rival.
+- **Rendered-page reader**: clean. The parent had already sent back the
+  examples' half-reaction arrays, whose potential rows sat on the rows
+  above them.
+- **Fix check**: the replacement cloze ("logarithmically") had a rival in
+  the Summary's own first sentence ("directly"); replaced again, by the
+  parent, with one keyed "work". Three footer wordings.
+
+### The blind solve
+
+29 items: **25 agreed, none disagreed, 4 flagged**, all four settled
+without a key change (1400 typed plain; a typed plus sign; the source's
+1.7 × 10⁻¹⁰, which is the key; the glossary headword "Faraday’s constant
+(F)", added to the item's `accept` and carried by `ledger-carry plan`).
+Two rows inside the allowance, both the two-route keys, each with both
+routes in its ledger note.
+
+### Errata
+
+3897–3902, six entries: the key of 29 (c); a rounded E° used again (four
+places); figure counts (three keys); four typos (the sentence defining
+Faraday's constant set inside the word "The", "(298) K)", "reactions",
+`w_ele`); the concentration cell's "difference"; "equally abundant".
+Seven deviation entries, five decisions entries, one "Reviewed and not
+errata" block.
+
+### Lessons, and where each went
+
+- **Gates and lints**: the four above.
+- **Rules** (`docs/subjects/chemistry.md`): the Appendix G sentence
+  widened to any two routes a page states, with the 0.0592 V and $RT/nF$
+  routes, the two-figure K, and the stem's parenthesis at another
+  temperature; the `count` row's zero widened to a zero a datum or a
+  definition gives; under "Hints", a clause for a condition one part's
+  stem states is not a tell, and a number-then-verdict part hints by kind
+  of ask; a table cell on two lines keeps them with `<br>`; the
+  measured-quantities example's display corrected to mol/L.
+- **History only**: a ruling the parent marks "overturned if a reader
+  shows the source's value follows from the page's own method" was
+  overturned exactly so — the reader needs the condition written down to
+  use it; a replacement cloze is read against the Summary's other
+  sentences for a rival, twice here.
+- **History only**: the parent's own phone check passed this page before
+  the suite refused it: its script skipped anything inside a KaTeX span.
+  The suite's test is the check; the run runs it on the new page before
+  the readings, not a script of its own.
+- The earlier pages' words for the new section: none found. The landing
+  and the cover list 17.4 and name the three sections still being written.
+- The `\dfrac` watch list: none this run.
+
+### Close-out
+
+`npm test` green (12,966 tests: 12,964 passed, 2 todo, none failed);
+`verify:replay`, `source:verify`, the build, `check:build` (8,109 files)
+green. Baselines: `--min-replayed` 10,309 → 10,316; `--min-exercises`
+20,154 → 20,183; `--min-confirmed` 8,998 → 9,020; `--min-covered` 5,824 →
+5,837. `verify:typed` on chapter 17: 81 keys, 0 not graded correct; the
+variants' five refusals are the "1 M" writings on 17.2, as expected.
+`check:external-links`: no dead address on a chapter 17 page. The browser
+suite: 207 passed, 2 skipped, **1 failed, on this page**: at 390 px it
+scrolled sideways by 97 px, the three examples' half-reaction arrays
+(label column beside reaction column) wider than a phone. The parent set
+each in one column, the label on its own row, read the three at 390 px,
+and ran the four phone-width and overflow tests again over every
+Chemistry page: 4 passed; `npm test` and `verify:replay` green again
+after the edit.
+
+Words: `docs/subjects/chemistry.md` 37,077 → 37,307; `run.md` unchanged.
+
+### For Derek
+
+1. **An equilibrium constant is keyed to two figures** where the
+   fewest-figures rule, read on E° alone, would give three or four
+   (Example 1, Check Your Learning 1, printed 31 (a)). The two routes of
+   the page part at the second figure. **Recommendation:** keep, as now
+   written under "Numeric keys"; the other side keys three figures by the
+   page's constant and corrects three more source prints.
+2. **Printed 31 (a) at `last-digit:1` also grades Appendix J's
+   $K_\text{sp}$, 1.6 × 10⁻¹⁰, right** — a value reachable without the
+   stem's data, where the rule would give `0`; `0` would refuse the
+   page's own 0.0592 V route. **Recommendation:** keep `1`. The other side
+   keys 1.8 by the page's constant, which refuses 1.6 and departs from a
+   source key a route of the page gives.
+3. **Printed 31 (b) and Check Your Learning 1 are corrections that rest
+   wholly on carrying E° unrounded**, where E° itself is good to two
+   decimal places and the constant to barely one figure (the checker's
+   remark). The one method requires it and 14.2 did the same.
+   **Recommendation:** keep; the other side lets a source key stand when a
+   rounded intermediate at its own figure count reaches it, a rule change
+   for the consolidation.
+4. **A zero key under `whole-number` answers "0.000" with "write it as a
+   whole number, with no decimal point"**, against the page's own 0.000 V,
+   and reads "0 V" or "6 V" typed with its unit as a form error or wrong.
+   **Recommendation:** one grader task before 17.5: a zero typed with
+   decimals grades correct against a zero key, a trailing unit letter is
+   read, and 27 (a) is recorded in `SOUND_COINCIDENCES`.
+5. **The Source note for a corrected key has four wordings across the
+   book** ("the stem’s data", "[Appendix G]’s data", "the table’s data",
+   and the rounded-intermediate sentence in three forms).
+   **Recommendation:** fix the templates and a lint at the 16–17
+   consolidation.
+6. **Seven `answerDisplay`s on finished math pages hold an ungrouped
+   four-digit value** (Intermediate Algebra 4.7 twice, 11.3, Knowledge
+   Check 7–12; Precalculus 4.1, 4.7, 10.3), and two Precalculus displays
+   are years no closing names. **Recommendation:** one re-review row per
+   book, then the lint on for math with a way to mark a year.
+7. **The work-sign wording** (ΔG° "the maximum work that could be
+   performed by a system") is kept as printed and not filed.
+   **Recommendation:** read 16.4 for it at the consolidation and decide
+   both pages together.
+
+Carried, unchanged: 14.3's conjugate-acid choice, "how much heat is
+required", the table parenthesis after a reaction, the stem-or-caption
+typo rule, the unused four-scenarios images, and the two state-symbol
+lints to merge.
+
+### Next
+
+Sections 17.5–17.7, from `docs/briefs/chemistry/run.md`; prep stands
+(media, PDF pages 832–852, inventory, offsets). That run removes the
+landing's "being written" paragraph and closes the 16–17 block; then the
+Knowledge Check for chapters 16–17, then the block's consolidation in its
+own session, which Derek starts.

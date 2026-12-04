@@ -89,7 +89,8 @@ differences:
 4. **Tables.** A table's title is a bold line directly above the table; a
    table footnote is a sentence directly below it, marked `*`, `†`, `‡`,
    `§` in the order the notes first appear (written `\*` for the first).
-   The source's numbered markers are not kept.
+   The source's numbered markers are not kept. A cell the source sets on
+   two lines keeps them with `<br>` (9.1, 17.4).
 5. **`## Summary`** is the module's "Key Concepts and Summary" section, one
    bullet per source paragraph.
 6. **`## Key equations`** — the module's `key-equations` section, one
@@ -840,6 +841,16 @@ finished page; an author still lists only the first two kinds.
   before it is ruled, and where the routes disagree in the key's last
   figure the source's key stands if either route gives it** (16.4's
   printed 51: 1.04 and 1.00 × 10⁻⁸ against the source's 1.0 × 10⁻⁸).
+  **The same holds for any two routes a page states**: an equilibrium
+  constant from a standard cell potential is computed with the page's
+  0.0592 V and with $RT/nF$ (Appendix D's $R$ and $F$), is keyed to two
+  significant figures since the routes part at the second, and the
+  source's key stands where either route gives it (17.4's printed 31 (a):
+  1.8 and 1.7 × 10⁻¹⁰, the source's 1.7 keyed, `last-digit:1`); where
+  neither does, the key is the route of the page's stated constant (17.4's
+  first Check Your Learning: 6.5 × 10⁹). At another temperature the route
+  is $RT/nF$ alone, the stem says that the potentials are taken as
+  unchanged, and it links Appendix D.
 - **A key that is a stem number by the law the item tests** (the total mass
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
@@ -1024,7 +1035,12 @@ digits, never states the shape of the result. The line is drawn by pairs:
   differs is a tell. Write one sentence true of all: "Compare each species
   on the two sides of the complete ionic equation, and remove any that
   appear unchanged on both." A part that is a different kind of ask (a net
-  ionic equation among molecular ones) is not a tell. A hint shared across
+  ionic equation among molecular ones) is not a tell, and neither is a
+  clause for a condition only that part's stem states (17.4's printed 31
+  (b), at 377 K). Where each part asks a number and then a verdict on it,
+  the hints go by the kind of ask and are shared across the parts: the
+  number's names its equation, the verdict's asks what the sign decides
+  (17.4's printed 29). A hint shared across
   the parts of one exercise may name every table the set needs ("the
   periodic table and the table of common polyatomic ions"); it is never
   split by which part needs which table, since the split tells.
@@ -1522,6 +1538,10 @@ against the key `2`.
   with the unit ("Enter the entropy change in J/K.") and `answerDisplay`
   prints it (`$0\ \text{J/K}$`). The key is the value after the answer's
   last "=" (gate), and a zero key takes no other number, however small.
+  **A zero that a datum of zero or a definition gives** is the same item
+  (17.4: the free energy change for a cell potential of 0.000 V,
+  `$0\ \text{kJ/mol}$`; a cell potential at equilibrium, `$0\ \text{V}$`):
+  no sign in the display.
 
 ### `named-notation`
 
@@ -2892,7 +2912,7 @@ quantity declares both tokens and is compared at the key's own precision:
   question="Calculate the molarity of 6.52 g of CoCl₂ (129.8 g/mol) dissolved in an aqueous solution with a total volume of 75.0 mL. Enter the molarity in mol/L."
   answer="0.670"
   answerForm="sig-figs:3 last-digit:0"
-  answerDisplay="$0.670\ M$"
+  answerDisplay="$0.670\ \text{mol/L}$"
   hint="Convert the mass to moles and the volume to liters first."
 */>}}
 ```

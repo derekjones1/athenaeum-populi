@@ -28,8 +28,9 @@ will be addressed.
 - **Review of Redox Chemistry** — describing defining traits of redox chemistry; identifying the oxidant and reductant of a redox reaction; and balancing chemical equations for redox reactions using the half-reaction method.
 - **Galvanic Cells** — describing the function of a galvanic cell and its components; and using cell notation to symbolize the composition and construction of galvanic cells.
 - **Electrode and Cell Potentials** — describing and relating the definitions of electrode and cell potentials; interpreting electrode potentials in terms of relative oxidant and reductant strengths; and calculating cell potentials and predicting redox spontaneity using standard electrode potentials.
+- **Potential, Free Energy, and Equilibrium** — explaining the relations between potential, free energy change, and equilibrium constants; performing calculations involving the relations between cell potentials, free energy changes, and equilibrium; and using the Nernst equation to determine cell potentials under nonstandard conditions.
 
-The chapter’s remaining sections — Potential, Free Energy, and Equilibrium; Batteries and Fuel Cells; Corrosion; and Electrolysis — are being written and will appear here when they are finished and verified.
+The chapter’s remaining sections — Batteries and Fuel Cells; Corrosion; and Electrolysis — are being written and will appear here when they are finished and verified.
 
 ---
 

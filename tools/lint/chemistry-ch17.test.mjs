@@ -258,6 +258,11 @@ test('question-asked-twice: a closing that repeats the question before it, with 
   assert.equal(run('What is the equilibrium constant for this reaction? Is the reaction endothermic or exothermic? (Standard enthalpies of formation are in [Appendix G](/a/b/).) Is the reaction endothermic or exothermic?').length, 1);
   // After: the source's sentence left out.
   assert.deepEqual(run(`${cadmium} ${table} Is the reaction spontaneous or nonspontaneous at standard conditions?`), []);
+  // 17.4's first Check Your Learning (gate run): a parenthesis of two sentences between is still only a parenthesis.
+  const tin = 'What is the standard free energy change and the equilibrium constant for the following reaction at room temperature?';
+  const tinTail = '$\\ce{Sn(s) + 2Cu^2+(aq) <=> Sn^2+(aq) + 2Cu+(aq)}$. (Take room temperature as 25 °C. Standard reduction potentials are in [Appendix L](/a/b/).) Is the reaction spontaneous or nonspontaneous under standard conditions?';
+  assert.equal(run(`${tin} Is the reaction spontaneous? ${tinTail}`).length, 1, '17.4: two-sentence parenthesis');
+  assert.deepEqual(run(`${tin} ${tinTail}`), [], '17.4 after');
   // The siblings: one question after "note whether".
   assert.deepEqual(run(`Calculate the standard cell potential for the following reaction, and note whether the reaction is spontaneous under standard state conditions: $\\ce{Mg(s) + Ni^2+(aq) -> Mg^2+(aq) + Ni(s)}$. ${table} Is the reaction spontaneous or nonspontaneous under standard state conditions?`), []);
   // A closing that says which of several asks the item keys repeats nothing.
