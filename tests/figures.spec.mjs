@@ -143,11 +143,23 @@ test('every mediafigure image on every page renders without a broken img or cons
     // lazy-load heuristic, so switch each image to eager (which resumes a
     // deferred load per the HTML spec) and still bring it into view so
     // layout-dependent errors on the page surface too.
+    //
+    // The frame wait is bounded by a timer: a page whose compositor stops
+    // producing frames never runs a requestAnimationFrame callback, and an
+    // unbounded wait then holds this evaluate until the whole test's
+    // corpus-sized timeout — on December 4, 2026 one stalled frame on the
+    // GitHub runner (chromium-light; chromium-dark walked the same routes in
+    // 8.5 minutes) spent 47.6 minutes that way and failed the push's deploy
+    // without naming a page. Nothing below needs the frame itself: the
+    // eager switch starts the load and the poll waits for it.
     await page.evaluate(async () => {
       for (const img of document.querySelectorAll('.ap-mediafigure img')) {
         img.loading = 'eager';
         img.scrollIntoView({ block: 'center' });
-        await new Promise((resolve) => requestAnimationFrame(resolve));
+        await new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+          setTimeout(resolve, 250);
+        });
       }
     });
     await expect
