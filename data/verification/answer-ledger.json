@@ -888,6 +888,15 @@
     "result": "agrees"
    }
   },
+  "0173d423961daa93": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54395392 part (d); key silane is a name the source prints",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source's answer is \"silane or silicon(IV) hydride\"; key silane, accept silicon(IV) hydride, and \"silicon tetrahydride\" is graded correct by the prefix-name rule. The body prints \"silane\"; the footer discloses it."
+   }
+  },
   "01796c1842b681fc": {
    "verdict": "ok",
    "note": "source exercise fs-idp201703744 part (b), keyed no change as the CNXML solution prints it; re-derived by Le Châtelier’s principle; hint in the G2 form naming the subsection of Section 13.2",
@@ -1787,6 +1796,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "03130aa89b14c1f0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54395392 part (e); key germanium(IV) hydride is a name the source prints; accept=\"germane\" added after the blind solve (the solver typed it), with a widened-key Source note",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source's answer is germanium(IV) hydride only, and the page graded the solver's \"germane\" wrong. Germane is the compound's name in common use, as silane is the source's own first answer for SiH4: accept=\"germane\" added after the solve with a widened-key Source note. Carried to the new hash: the stem and key are byte for byte unchanged, only the accept was added. \"germanium tetrahydride\" is graded correct by the prefix-name rule."
    }
   },
   "03143231352fbd18": {
@@ -6496,6 +6514,10 @@
     "result": "agrees"
    }
   },
+  "0b65f5487730ded9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (d); model answer shows the source answer image CNX_Chem_18_03_Exercise2d_img, sentences describe it"
+  },
   "0b6a033c7101223b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -7425,6 +7447,14 @@
     "result": "agrees"
    }
   },
+  "0d13a5ecdc6526c6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp51747488 part (e); key polar as printed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0d14698675f14237": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -8300,6 +8330,14 @@
   "0eab72ae64cef2e9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0eae061892cc69fe": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (c) standard enthalpy change; key -510.1 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -12930,6 +12968,10 @@
     "result": "agrees"
    }
   },
+  "16b39ced632446a2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48610704; model answer the source solution"
+  },
   "16b810d5bf2ddb04": {
    "verdict": "ok",
    "note": "KC 3 12.1 § body Mendel's Model System (fs-id2574310), m66486 — parent re-read against the module",
@@ -13185,6 +13227,14 @@
   },
   "16f91d6b289399ca": {
    "verdict": "ok"
+  },
+  "16fcc12daaa7f487": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (d), molecular structure",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "16fd7f889cafea47": {
    "verdict": "ok",
@@ -21720,6 +21770,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp5155408, part \"HNO₂\"; selfcheck keyed model answer; re-derived against the pinned CNXML"
   },
+  "26373ae37a4dd508": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp51747488 part (c); key polar as printed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "263b8b49d624d4a5": {
    "verdict": "ok",
    "note": "KC 1 3.4 § body Denaturation and Protein Folding (fs-id1429764) + glossary chaperone (fs-id2317789), m66442 — parent re-read against the module; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -23795,6 +23853,14 @@
     "result": "agrees"
    }
   },
+  "2a2774278c0ee9fe": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (a) HCN, N = 3−; recomputed -3 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2a2ccb7a707291ea": {
    "verdict": "ok",
    "note": "RQ fs-id2528617 key B; fs-id2251536 'Reduction of sympathetic stimulation results in vasodilation'; frequency of action potentials increase -> vasoconstriction. Two source options kept.",
@@ -24749,6 +24815,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "2bf3ba4aaa893497": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp194759200; model answer the source solution"
   },
   "2bf58d029697bd07": {
    "verdict": "ok",
@@ -28845,6 +28915,10 @@
     "by": "fable-solver-2",
     "result": "agrees"
    }
+  },
+  "3356046c43ab8946": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (b); model answer shows the source answer image CNX_Chem_18_03_Exercise2b_img, sentences describe it"
   },
   "335b91301d3c9842": {
    "verdict": "ok",
@@ -41395,6 +41469,14 @@
     "result": "agrees"
    }
   },
+  "4a79a385a81dc276": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (a) HCN, C = 2+; recomputed +1 + x - 3 = 0, x = +2 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4a7b9402bc69b2d4": {
    "verdict": "ok",
    "note": "body cloze fs-id2227440 sentence 2 'The IgA (and sometimes IgM) antibodies...'; stem cut after \"pathogen\" (no neutralize root); accept + immunoglobulin A",
@@ -41533,6 +41615,10 @@
   "4ac19aa81a631442": {
    "verdict": "ok",
    "note": "3+e^{2t}=7e^{2t} => 3=6e^{2t} => e^{2t}=1/2 => t=-ln2/2, written -\\frac{1}{2}\\ln2. Verified self-grades correct under exact-log and printed equation is rejected. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "4ac52ba4c074c4ed": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm146332464 (printed 45): model answer is the source solution fs-idm107239040 verbatim"
   },
   "4ac56c93b08e75c2": {
    "verdict": "ok",
@@ -43597,6 +43683,14 @@
   "4e6f6d444ee6acaf": {
    "verdict": "ok",
    "note": "source exercise fs-idm48178048; part: ; key 3 re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4e6f974b3e06ad77": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (a) HCN, H = 1+ (source solution fs-idm224863392); recomputed +1 (re-hashed after hint edit)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -48686,6 +48780,14 @@
   "57d22177eed7c437": {
    "verdict": "ok",
    "note": "KC 6 16.1 § introduction, m68816",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "57d87da57b51f281": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (d), hybridization",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53789,6 +53891,14 @@
     "result": "agrees"
    }
   },
+  "6133fd364cc71328": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm42816224; key 1s²2s²2p⁶3s²3p²3d⁰ as the source prints it",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6138247b743a906f": {
    "verdict": "ok",
    "note": "author-built from § Phase-Contrast Microscopes: \"It is the oldest and simplest type of microscope that creates an image by altering the wavelengths of light rays passing through the specim…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -55756,6 +55866,14 @@
     "result": "agrees"
    }
   },
+  "65948672d20ea8ad": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"Covalent bonding is the key to the crystal structures of the metalloids. In this regard, these elements resemble nonmetals in their behavior.\" (para fs-idm34751888, Structures of the Metalloids)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6595bce10a353428": {
    "verdict": "ok",
    "note": "P=2\\pi/|B| with B=1/3 (Try It 1, matches CNXML ti_06_01_01 solution 6\\pi). | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -57027,6 +57145,10 @@
   "67ef05cdd8c5d173": {
    "verdict": "ok"
   },
+  "67f112911e701b72": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (c); model answer shows the source answer image CNX_Chem_18_03_Exercise2c_img, sentences describe it"
+  },
   "67f5849629dfdded": {
    "verdict": "ok",
    "note": "source exercise fs-idm9916608 part (b) drawing self-check, image SulfManuf2_img"
@@ -57992,6 +58114,14 @@
    "note": "Review Q (fs-idm193317248), keyed D matches source solution and the bacteriophage definition. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "6a07538d17a6dff3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (a), molecular structure",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -63594,6 +63724,14 @@
     "result": "agrees"
    }
   },
+  "7484d5b17209ed34": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (c), hybridization",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7486e8a2bdf7b489": {
    "verdict": "ok",
    "note": "m66405 glossary term 'gustation' — meaning 'sense of taste'. Prompt names the referent (the sense), answer is the term. No departure. | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -67341,6 +67479,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "7b10e16560f8fa9b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54395392 part (c); key germanium(IV) fluoride is a name the source prints",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source's answer is germanium(IV) fluoride, the key; \"germanium tetrafluoride\" is graded correct by the prefix-name rule."
    }
   },
   "7b1e38406338294a": {
@@ -71789,6 +71936,14 @@
     "result": "agrees"
    }
   },
+  "836572b01de696a0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (b), molecular structure",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "836f4838d9ddd1db": {
    "verdict": "ok",
    "note": "Body cloze fs-id1432081: covered with dead, keratinized cells; referent this membrane -> the skin.",
@@ -75761,6 +75916,14 @@
     "result": "agrees"
    }
   },
+  "8ad79fea9d7d0c84": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (c) AsCl3, As = 3+; recomputed x + 3(-1) = 0 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8ada270e356e4c71": {
    "verdict": "ok",
    "note": "unkeyed CYU, selfcheck: comparison needs several module sentences | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -76456,6 +76619,14 @@
   "8c360dc17166d0ed": {
    "verdict": "ok",
    "note": "m66473 critical-thinking solution fs-idm86753536: 'conversion of solar energy into chemical energy ... (mostly anabolic production of carbohydrates from carbon dioxide).' Page model answer matches verbatim; all three CHECKS clauses restate it. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "8c3614d9ff389554": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp56198176 (Carbon subsection): 'the so-called “lead” in pencils'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "8c3654eba49bf840": {
    "verdict": "ok",
@@ -78483,6 +78654,14 @@
     "result": "agrees"
    }
   },
+  "8fee589552789ada": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (b) standard enthalpy change; key -110.0 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8ff0ac7367f82b13": {
    "verdict": "ok",
    "note": "Glossary recall: definition id fs-id1340171 (rho-dependent termination); prompt paraphrases the meaning without containing the answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -79353,6 +79532,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "91a25bee9a6a568d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (c), structure self-check: source words \"the structure is linear along the Si-Si bond\" plus one added sentence (rulings 18.3-2; solution deviation to be filed by the parent)"
   },
   "91a5f1e247c5fbee": {
    "verdict": "ok",
@@ -83356,6 +83539,10 @@
    "verdict": "ok",
    "note": "Practice (Graphical, ex.33 analog): the source's <problem> is empty; the figure was reconstructed from a 300dpi crop of the rendered PDF (true page 1240): a piecewise-linear zigzag from open(-4,0) through corners at (-2,2),(0,0),(1,1),(3,-2),(4,0) to open(5,-2), then a disconnected curve starting at open(5,3) rising away -- the only discontinuity is the jump at x=5, matching the source's own printed solution 'Discontinuous at x=5.' | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "98cd18d7ed519843": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (a); model answer shows the source answer image CNX_Chem_18_03_Exercise2a_img, sentences describe it"
+  },
   "98d2a07bfc829cca": {
    "verdict": "ok",
    "note": "glossary recall: spirometry (fs-idm114998160) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -84525,6 +84712,14 @@
   "9b08f86f7885dad8": {
    "verdict": "ok",
    "note": "fs-id1414216 key B; body fs-id1391140: light on retinas -> production of melatonin is inhibited",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9b09491d4fa2ec87": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp51747488 part (a); key nonpolar as printed",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -88385,10 +88580,6 @@
     "result": "agrees"
    }
   },
-  "a244d7ddc06f2b25": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm208071680 part (d); self-check, source segment whole [selfcheck L1002: ] | round 3: model answer K_P symbol (16.4-5); rubric KP; key unchanged"
-  },
   "a2480a49a1cd62ce": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -89538,6 +89729,14 @@
    "note": "author-built from § introduction: \"Eukaryotic cells have a nucleus surrounded by a complex nuclear membrane that contains multiple, rod-shaped chromosomes.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a430357604a46492": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (b) OF2, F = 1−; recomputed -1 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -91391,6 +91590,14 @@
   "a7b1afa6ddc8acab": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a7b2005edc947eb2": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm163997136 (Sulfur subsection): 'called plastic sulfur'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97695,6 +97902,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "b391d076eec8fd9f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp51747488 part (d); key nonpolar as printed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b39622b022401f1f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98279,6 +98494,14 @@
   "b49db2542912ab62": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "b4a0e506f3e12f27": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (c) AsCl3, Cl = 1−; recomputed -1 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b4a0f0409bba9363": {
    "verdict": "ok",
@@ -103812,6 +104035,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm177595920, solution fs-idm110476336 whole"
   },
+  "be93941620691a6d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm129789632 (printed 49), solution fs-idm96974976 'S < Cl < O < F'; Pauling values S 2.5 < Cl 3.0 < O 3.5 < F 4.0 agree (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "be964f9ecb0ec8e7": {
    "verdict": "ok",
    "note": "-x^4: even exponent, coefficient -1 (negative) -> both ends decrease without bound. Matches CNXML fs-id1165137678592. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -104623,6 +104854,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "c01918ac90074317": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54395392 part (b); key antimony(III) sulfide is a name the source prints",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source's answer is antimony(III) sulfide, the key. \"diantimony trisulfide\" is graded correct by the prefix-name rule (solve:compare, copy of the answers file). The body prints this name; the footer discloses it."
    }
   },
   "c01d8d29f308e8d9": {
@@ -110135,6 +110375,14 @@
     "result": "agrees"
    }
   },
+  "ca4dc98c26cc46d4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (a) standard free energy change; key 35.6 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ca4f52b8a763c8d0": {
    "verdict": "ok",
    "note": "source exercise fs-id1167584667818 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -113041,6 +113289,14 @@
   "cfb70d147ff13173": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cfbd5b46e63ba645": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (c) standard free energy change; key -602.8 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -118911,6 +119167,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "db0a9aa44de35818": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (b), hybridization",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db11537f3ff0e13c": {
    "verdict": "ok"
   },
@@ -119287,6 +119551,14 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): Practice: x=4t-1,y=4t+2 -> t=(x+1)/4, y=(x+1)+2=x+3; node-verified residual ~0 over t=-2..5; matches CNXML solution.",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "dbd487c341fb2d44": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp51747488 part (b); key nonpolar as printed",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -121144,6 +121416,14 @@
     "result": "agrees"
    }
   },
+  "df98d8e41e6fa643": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (e), molecular structure",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "df99389629366398": {
    "verdict": "ok",
    "note": "RQ fs-id2606009 key B inhibited; fs-id2472277 'the spinal cord inhibits somatic motor neurons, resulting in the relaxation'",
@@ -121367,6 +121647,14 @@
   "dfe8927f971929d0": {
    "verdict": "ok",
    "note": "KC 6 28.2 § Development of the Placenta, m46319",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "dfe9343d960daf13": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (b) standard free energy change; key -154.8 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -125984,6 +126272,10 @@
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 330): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
   },
+  "e8d7fd06f70cdf7c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (e); model answer shows the source answer image CNX_Chem_18_03_Exercise2e_img, sentences describe it"
+  },
   "e8df34378bafff59": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -128112,6 +128404,14 @@
   "ec9490c159a7e2d7": {
    "verdict": "ok"
   },
+  "ec95eeb2d92df319": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm105553408 part (b) OF2, O = 2+; recomputed x + 2(-1) = 0 (re-hashed after hint edit)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ec9a1db5f07793c0": {
    "verdict": "ok",
    "note": "glossary recall: purine (fs-id2590657) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -128303,6 +128603,15 @@
    "solved": {
     "by": "fable-solver-B",
     "result": "agrees"
+   }
+  },
+  "ece1cc48c69d3323": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54395392 part (a); key tellurium(IV) oxide is a name the source prints",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Both names are the source's answer (\"tellurium dioxide or tellurium(IV) oxide\"); the key is the Stock name and the grader takes the Greek-prefix name by rule. Both graded correct by solve:compare."
    }
   },
   "ece1f8ed54eb124f": {
@@ -130456,6 +130765,14 @@
   "f111347fe4fcc030": {
    "verdict": "ok",
    "note": "glossary recall fs-id1433218; body fs-id1302583; re-read against m46509 CNXML and the page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f114c43b20be6b15": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (e), hybridization",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -133378,6 +133695,14 @@
   "f6574f24956a8d01": {
    "verdict": "ok",
    "note": "source exercise fs-idp221295264 (printed 2.47) part (d) cation symbol — solution fs-idm3993968 | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f65e4a203a4af214": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50725056 part (a), hybridization",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -137005,6 +137330,14 @@
     "result": "agrees"
    }
   },
+  "fca471539f2e9ba9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50984592 part (a) standard enthalpy change; key 79.3 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fcab6c0ac3061e6f": {
    "verdict": "ok",
    "note": "source exercise fs-idm49710224 part (b), solution segment (b) of fs-idm123636848 with 'a slight excess' -> 'an excess' (ruling, erratum 3550, disclosed solution deviation) Carried November 29, 2026 across the sweep that sets an unnamed species upright in items and a quantity symbol of a table heading in math: the question, key, options, and model answer were asserted unchanged but for those marks."
@@ -138660,6 +138993,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "ff90faefb4718bf3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm208071680 part (d); self-check, the source segment with its pressure printed as 60(b)'s fill-in keys it [selfcheck L1002] | round 3: model answer K_P symbol (16.4-5); rubric KP | December 9, 2026: model answer and checks changed from the source's 0.031 atm to 0.0313 atm (K_P = exp(−8580/(8.314 × 298)) = 0.03133), a `solution` deviation under erratum 3844, read by the parent against the source solution"
   },
   "ff93c4b07010544e": {
    "verdict": "ok",

@@ -308,3 +308,14 @@ test('section-potential-agrees-with-appendix reads a body display whose subscrip
   assert.deepEqual(run('E^\\circ_\\text{cell} = +1.676\\ \\text{V}'), [], 'a cell potential names no couple');
   assert.deepEqual(sectionPotentialAgreesWithAppendix('## Practice\n\n{{< fillin question="Given $E^\\circ_{\\ce{Fe^2+}/\\ce{Fe}} = -0.44\\ \\text{V}$, find it." answer="1" >}}\n', [], 'x.md', { appendix }), [], 'an item\'s stem is not the body');
 });
+
+test('body-equation-balances reads an equation set across the cells of an array (18.4)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const bad = 'Text:\n\n$$\\begin{array}{llll} \\ce{S(s)} + & \\ce{O2(g)} & \\ce{->} & \\ce{2SO2(s)} \\\\ 0 & 0 & & +4\\quad -2 \\end{array}$$\n';
+  const good = bad.replace('2SO2(s)', 'SO2(g)');
+  const ions = 'Text:\n\n$$\\begin{array}{llll} \\ce{Cl2(g)} + & \\ce{2I-(aq)} & \\ce{->} & \\ce{I2(s) + 2Cl-(aq)} \\\\ 0 & & & 0 \\end{array}$$\n';
+  assert.equal(bodyEquationBalances(bad).length, 1);
+  assert.match(bodyEquationBalances(bad)[0].message, /array/);
+  assert.equal(bodyEquationBalances(good).length, 0);
+  assert.equal(bodyEquationBalances(ions).length, 0);
+});

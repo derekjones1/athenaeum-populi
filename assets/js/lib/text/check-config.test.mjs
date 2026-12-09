@@ -152,3 +152,22 @@ test('a key that is a noble-gas core alone (7.1: "K⁺: [Ar]") grades the core, 
   for (const typed of ['K: [Ar]', 'K-: [Ar]', 'Ca2+: [Ar]', 'K2+: [Ar]']) assert.equal(status(typed, 'K⁺: [Ar]'), 'incorrect', typed);
   assert.equal(previewConfiguration('K+: [Ar]'), '[Ar]');
 });
+
+// Chemistry 2e 18.3's printed 31: "the complete electron configuration for
+// silicon, including any empty orbitals in the valence shell" keys
+// 1s²2s²2p⁶3s²3p²3d⁰. The empty subshell the key prints is asked for; one it
+// does not print is not this configuration; a key with no zero is read as
+// before (December 9, 2026).
+test('a key that prints an empty subshell requires it, and only it', async () => {
+  const { checkConfiguration, CONFIGURATION_EMPTY } = await import('./check-config.mjs');
+  const key = '1s²2s²2p⁶3s²3p²3d⁰';
+  assert.equal(checkConfiguration('1s2 2s2 2p6 3s2 3p2 3d0', key).status, 'correct');
+  assert.equal(checkConfiguration('1s^2 2s^2 2p^6 3s^2 3p^2 3d^0', key).status, 'correct');
+  assert.deepEqual(checkConfiguration('1s2 2s2 2p6 3s2 3p2', key), { status: 'form', message: CONFIGURATION_EMPTY });
+  assert.equal(checkConfiguration('1s2 2s2 2p6 3s2 3p2 3d0 4s0', key).status, 'incorrect');
+  assert.equal(checkConfiguration('1s2 2s2 2p6 3s2 3p2 4s0', key).status, 'incorrect');
+  assert.equal(checkConfiguration('[Ne] 3s2 3p2 3d0', key).status, 'form');
+  // A key with no zero: as today.
+  assert.equal(checkConfiguration('1s2 2s2 2p6 3s2 3p2 3d0', '1s²2s²2p⁶3s²3p²').status, 'correct');
+  assert.equal(checkConfiguration('1s2 2s2 2p6 3s2 3p2', '1s²2s²2p⁶3s²3p²').status, 'correct');
+});

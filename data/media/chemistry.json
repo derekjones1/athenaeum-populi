@@ -19510,6 +19510,24 @@
       "transparent": false,
       "alt": "",
       "caption": ""
+    },
+    "periodic-table-representative-metals": {
+      "generated": true,
+      "generator": "tools/figures/periodic-table.mjs",
+      "data": "data/chemistry/elements.json",
+      "kind": "diagram",
+      "width": 1566,
+      "height": 1212,
+      "variants": [
+        {
+          "width": 1566,
+          "height": 1212,
+          "file": "periodic-table-representative-metals.svg"
+        }
+      ],
+      "transparent": false,
+      "alt": "",
+      "caption": ""
     }
   }
 }

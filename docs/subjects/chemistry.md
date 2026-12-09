@@ -1173,7 +1173,12 @@ digits, never states the shape of the result. The line is drawn by pairs:
   product truncated rather than rounded" told the learner to round up).
   Form: "*Source note:* the answer graded here is not the one the source
   prints for the smallest circumference; the source’s value does not follow
-  from the stem’s data." The erratum holds the numbers. This is the ONE
+  from the stem’s data." The erratum holds the numbers. No other item of
+  the page prints the source's value either — a self-check's model answer
+  or checks, a hint, a display (lint `corrected-key-source-value`: the
+  entry's `sourcePrint` read as an exact token, except where the key is
+  that value rounded to fewer figures and it stands as an operand of a
+  computation in a math span, a carried digit). This is the ONE
   opening for a corrected key ("the answer graded here is not the one the
   source prints"). **After it the note closes with a period, or names one
   cause after a semicolon in one of six sentences** (lint
@@ -3188,7 +3193,13 @@ has replaced:**
   and 2.5 — is `src="chemistry/periodic-table"` with Appendix A's alt and
   extended description. The footer says so: the layout, the color code,
   and the enlarged hydrogen box are the source's, and the key adds "Not
-  classified" for the nine boxes the source leaves unshaded.
+  classified" for the nine boxes the source leaves unshaded. **A figure of
+  the whole table under another color code is a second figure of the same
+  tool** (`FIGURES` there: its classes computed from the data file, its
+  key, its tests): 18.1's `chemistry/periodic-table-representative-metals`,
+  shaded as the section's own text classes the elements, with an alt and
+  extended description written from the drawing, a Source note that says
+  where the source's figure is shaded otherwise, and the footer saying so.
 - **A calculation table printed as an image** (element, quantity, atomic
   mass, subtotal: 3.1 has six) becomes a Markdown table from
   `node tools/verify/molar-mass.mjs --table <formula>`, its caption kept
@@ -3432,9 +3443,6 @@ was decided:
   is built and off: 8 hits in chapters 1–17 (1.4, 3.2, 3.4, 5.3, 10.4,
   11.4 twice, 17.3), each to be read for whether "the next section" is a
   passage of the same page or a neighbouring page.
-- No lint reads a corrected key's source value printed in another item of
-  its page: `DISCLOSED_DEVIATIONS` holds the source's print only in its
-  `reason` prose (measured: 18 of 20 hits false).
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
 

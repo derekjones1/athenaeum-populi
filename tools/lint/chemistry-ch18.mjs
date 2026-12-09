@@ -2,8 +2,8 @@
  * The gate work deferred to chapter 18 of Chemistry 2e (Knowledge Check 6's
  * recommendations, December 2026), each `(text, items, filename) →
  * [{ index, message }]`; `CH18_LINTS` names each, and `CH18_LINTS_ON` the
- * ones lints-leaks.mjs runs on every Chemistry page (spectator-ions-closing,
- * from December 9, 2026, at 0 hits). The measurements are recorded below
+ * ones lints-leaks.mjs runs on every Chemistry page (all three, from
+ * December 9, 2026, each at 0 hits). The measurements are recorded below
  * `CH18_LINTS_ON`.
  */
 
@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { loadElements } from '../lib/elements.mjs';
 import { ceAsPrint as bookCe } from '../lib/keyed-units.mjs';
 import { keyNumbers, linkedChemistryFile } from './chemistry-ch16.mjs';
+import { DISCLOSED_DEVIATIONS } from '../verify/verify-source-keys.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -161,12 +162,159 @@ export function spectatorIonsClosing(text, items) {
 }
 
 /*
- * 2. A corrected key's source value printed in another item's model answer,
- *    hint, or display — not built: DISCLOSED_DEVIATIONS carries the
- *    source's print only in its `reason` prose, and read from the prose the
- *    check measured 18 false hits of 20 (December 9, 2026). It waits for a
- *    structured source-print field on each numeric or formula entry.
+ * 2. A corrected key's source value printed in another item of its page
+ *    (`corrected-key-source-value`; playbook "Source defects and Source
+ *    notes": a Source note never prints the source's value, and no item
+ *    beside the corrected one prints it either). For each DISCLOSED_DEVIATIONS
+ *    entry of the page that carries a `sourcePrint` (the value the source
+ *    prints where the page keys another, copied from the pinned CNXML), every
+ *    OTHER item of the page — a self-check's model answer and checks, any
+ *    item's `hint` and `answerDisplay`; never a stem, an option, or prose
+ *    outside the items — is read, through `asPrinted` (`$…$`, `\ce{…}`), for
+ *    that value as an exact token:
+ *      - a numeral whole (`0.031` is not read inside `0.0313` or `10.031`),
+ *        its sign as printed (U+2212, the en dash, and the hyphen one minus;
+ *        a positive value is not read after a minus), thin spaces and
+ *        thousands commas folded, and a power of ten read as one with its
+ *        mantissa (`5.9 × 10⁻⁷` against `5.9 \times 10^{-7}`; a bare `5.9`
+ *        is not `5.9 × 10⁻⁷`, nor the reverse);
+ *      - a formula whole, no letter, digit, subscript, or charge beside it
+ *        (`BF₄` is not read in `BF₄⁻`), and an equation whole with its
+ *        states and spaces folded.
+ *    The corrected item itself — the item keyed with the entry's `key` — is
+ *    not read. An entry with no `key` excuses one item only
+ *    (keylessDeviations), which the page does not name, so every item is
+ *    read; that item's own display prints its key, which differs from the
+ *    source's value by the register's test.
+ *    The source value printed beside its corrected key is the source's
+ *    superseded value for the same quantity: the learner is graded on one
+ *    number and shown the other.
+ *    Measured December 9, 2026 (130 pages, 161 entries with the field): 3
+ *    hits on 2 pages, none of another quantity. 16.4 L1002, 60(d)'s
+ *    self-check, prints "0.031 atm" twice in its model answer and once in
+ *    each of two checks beside 60(b)'s fill-in keyed 0.0313 (the entry's
+ *    reason says the model answer keeps the source's 0.031 atm); 15.1
+ *    L1095, 15(c)'s self-check, divides by the source's 0.2238 in its check
+ *    line, the [SO₄²⁻] keyed 0.224 (a figures correction) carried to four
+ *    figures as a working value. The parent's rulings, the same day: 16.4
+ *    TRUE, fixed on the page (0.0313 atm, a `solution` entry under 3844);
+ *    15.1 no hit, a carried digit, which the narrowing below reads. Second
+ *    sitting: 0 hits; turned on.
  */
+const SUPERSCRIPT_DIGITS = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const superscriptToDigits = (text) => [...text].map((c) => (c === '⁻' ? '-' : String(SUPERSCRIPT_DIGITS.indexOf(c)))).join('');
+/** A text read for value tokens: `asPrinted`, every minus a hyphen, thin spaces and thousands commas folded, a power of ten as `10^E`. */
+export function valueText(text) {
+  return asPrinted(String(text).replace(/\\(?:left|right)\b/g, ''))
+    .replace(/[   ]/g, ' ')
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, '')
+    .replace(/10\s*\^\s*\{?\s*(-?)\s*(\d+)\s*\}?/g, '10^$1$2')
+    .replace(/10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g, (m, power) => `10^${superscriptToDigits(power)}`)
+    .replace(/\s*(?:×|\\cdot)\s*(?=10\^)/g, ' × ');
+}
+/** A `sourcePrint` read as a token: `{ re, label }`, a numeral's or a formula's. */
+export function sourceValueToken(print) {
+  const numeral = /^([−–-]?)(\d+(?:\.\d+)?)(?:\s*×\s*10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?$/.exec(String(print).trim());
+  if (numeral) {
+    const [, sign, mantissa, power] = numeral;
+    const exponent = power ? superscriptToDigits(power) : null;
+    const lead = sign ? '(?<![\\d.])-\\s?' : '(?<![\\d.\\-])(?<!-\\s)';
+    const tail = exponent !== null ? `\\s*×\\s*10\\^${escapeRe(exponent)}(?!\\d)` : '(?!\\s*×\\s*10\\^)';
+    return { kind: 'numeral', label: print, re: new RegExp(`${lead}${escapeRe(mantissa)}(?!\\d|\\.\\d)${tail}`) };
+  }
+  if (/[⟶⇌→]|->/.test(print)) return { kind: 'equation', label: print, folded: foldEquation(print) };
+  const formula = asPrinted(print).trim();
+  return { kind: 'formula', label: print, re: new RegExp(`(?<![A-Za-z0-9${SUBSCRIPT}])${escapeRe(formula)}(?![a-z0-9${SUBSCRIPT}${CHARGE}+\\-])`, 'u') };
+}
+const pageOf = (filename) => (filename ? path.relative(root, path.resolve(root, filename)).split(path.sep).join('/') : '');
+/** The texts of an item the rule reads: `[{ field, text }]`. */
+function itemTexts(item) {
+  const texts = [];
+  if (item.kind === 'selfcheck') {
+    const [model, checks = ''] = String(item.inner ?? '').split(/^===CHECKS===\s*$/m);
+    texts.push({ field: 'model answer', text: model }, { field: 'checks', text: checks });
+  }
+  for (const field of ['hint', 'answerDisplay']) if (item.params?.[field]) texts.push({ field, text: item.params[field] });
+  return texts;
+}
+/** Every reading of one page: `{ item, entry, field, match, context }`. */
+/*
+ *    The parent's ruling (December 9, 2026, 15.1's 15(c)): where the entry
+ *    corrects figures only — its key is its `sourcePrint` rounded to fewer
+ *    figures (0.2238 keyed 0.224) — the source value as an OPERAND of a
+ *    computation is a carried digit, which the playbook's "A worked example
+ *    never reuses a value it has rounded" requires, and is not read: inside
+ *    a `$…$` span that holds an operator (`\frac`, `\div`, `/`, a binary
+ *    `+` or minus, a `\times` that is no power of ten's), before the span's
+ *    last `=`. The same value as a span's result or in prose still fires.
+ */
+const numeralParts = (text) => {
+  const m = /^\s*([−–-]?)(\d+(?:\.\d+)?)\s*(?:(?:×|\\times)\s*10\^?\{?([−–-]?\d+)\}?|×\s*10(⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+))?\s*$/.exec(String(text));
+  if (!m) return null;
+  const exponent = m[3] !== undefined ? Number(m[3].replace(/[−–]/, '-')) : m[4] !== undefined ? Number(superscriptToDigits(m[4])) : 0;
+  return { negative: Boolean(m[1]), mantissa: m[2], exponent };
+};
+const significant = (mantissa) => mantissa.replace('.', '').replace(/^0+/, '').length;
+/** Whether `key` is `print` rounded to fewer significant figures (a figures-only correction). */
+export function figuresOnly(key, print) {
+  const k = numeralParts(key);
+  const p = numeralParts(print);
+  if (!k || !p || k.negative !== p.negative) return false;
+  const kf = significant(k.mantissa);
+  if (kf >= significant(p.mantissa)) return false;
+  const value = Number(p.mantissa) * 10 ** p.exponent;
+  const rounded = Number(value.toPrecision(kf));
+  const keyed = Number(k.mantissa) * 10 ** k.exponent;
+  return Math.abs(rounded - keyed) <= Math.abs(keyed) * 1e-9;
+}
+const OPERATOR = /\\frac|\\div|\/|(?<=[\w)}\]]\s*)[+\-−](?=\s*[\w({\\])|\\times(?!\s*10\^)/;
+/** The text with every computation's operands blanked: the part before a `$…$` span's last `=` (the whole span with none), where the span holds an operator. */
+export function withoutOperands(text) {
+  return String(text).replace(/\$\$?([^$]+)\$\$?/g, (span, body) => {
+    if (!OPERATOR.test(body.replace(/\^\{?[−-]?\d+\}?/g, '^E'))) return span;
+    const last = body.lastIndexOf('=');
+    return last === -1 ? ' ' : `$${body.slice(last)}$`;
+  });
+}
+export function sourceValueReading(text, items, filename = '', { deviations = null } = {}) {
+  const page = pageOf(filename);
+  const entries = (deviations ?? registerDeviations()).filter((entry) => entry.page === page && entry.kind === 'key' && entry.sourcePrint !== undefined);
+  const out = [];
+  for (const entry of entries) {
+    const token = sourceValueToken(entry.sourcePrint);
+    const carried = token.kind === 'numeral' && entry.key !== undefined && figuresOnly(entry.key, entry.sourcePrint);
+    for (const item of items) {
+      if (entry.key !== undefined && String(item.params?.answer ?? '').trim() === entry.key) continue;
+      for (const { field, text: raw } of itemTexts(item)) {
+        const printed = valueText(carried ? withoutOperands(raw) : raw);
+        let at = -1;
+        let match = '';
+        if (token.re) {
+          const m = token.re.exec(printed);
+          if (m) { at = m.index; match = m[0]; }
+        } else {
+          const squeezed = printed.replace(/\((?:s|l|g|aq)\)/g, '').replace(/\s+/g, '');
+          at = squeezed.indexOf(token.folded);
+          if (at !== -1) match = token.label;
+        }
+        if (at === -1) continue;
+        out.push({ item, entry, field, match, context: printed.slice(Math.max(0, at - 50), at + match.length + 30).replace(/\s+/g, ' ').trim() });
+      }
+    }
+  }
+  return out;
+}
+let register = null;
+function registerDeviations() {
+  register ??= DISCLOSED_DEVIATIONS;
+  return register;
+}
+export function correctedKeySourceValue(text, items, filename = '', options = {}) {
+  return sourceValueReading(text, items, filename, options).map((r) => ({
+    index: r.item.index,
+    message: `${r.item.kind} (${String(r.item.params?.question ?? '').replace(/\s+/g, ' ').slice(0, 50)}…): its ${r.field} prints ${JSON.stringify(r.match)} (“${r.context}”), the source's value ${JSON.stringify(r.entry.sourcePrint)} that this page corrects to ${r.entry.key !== undefined ? JSON.stringify(r.entry.key) : 'another key'} for ${r.entry.exercise} (erratum ${r.entry.erratum}) — the learner is graded on one value and shown the other; print the page's key (playbook "Source defects and Source notes")`,
+  }));
+}
 
 /*
  * 3. A stem link whose target prints the key (chemistry-ch16.mjs's
@@ -345,8 +493,9 @@ export function stemLinkPrintsKey(text, items, filename = '', options = {}) {
 export const CH18_LINTS = Object.freeze({
   'spectator-ions-closing': spectatorIonsClosing,
   'stem-link-prints-key': stemLinkPrintsKey,
+  'corrected-key-source-value': correctedKeySourceValue,
 });
-export const CH18_LINTS_ON = Object.freeze(['spectator-ions-closing', 'stem-link-prints-key']);
+export const CH18_LINTS_ON = Object.freeze(['spectator-ions-closing', 'stem-link-prints-key', 'corrected-key-source-value']);
 /*
  * Measured December 9, 2026 (130 pages under content/physical-sciences/
  * chemistry, chapter 18's drafts included), first sitting:

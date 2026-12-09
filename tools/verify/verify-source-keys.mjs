@@ -145,6 +145,18 @@ const shortSolutionWords = (solution) => normalizeWhitespace(solution).split(/\s
  * to the one item keyed with it, where the unit carries several quantities;
  * an entry that excuses two differently keyed items must name its `key`
  * (keylessDeviations).
+ * An optional `sourcePrint` on a Chemistry `key` entry is the value the
+ * SOURCE prints where the page keys another, copied from the pinned CNXML's
+ * own solution for the exercise (never from the `reason` prose), in the
+ * book's Unicode print: a numeral as a string with every minus written as
+ * U+2212 (`'313'`, `'−291.9'`), a power of ten as `'5.9 × 10⁻⁷'`; a formula
+ * as the source prints it, misprint and all (`'AIF₃·3H₂O'`, `'MgC1₂'`, an
+ * uncharged `'BF₄'`); an equation whole. Where the source prints several
+ * values, it is the one the entry's item corrects. An entry whose source
+ * prints no value for the item, or a word or a sentence, carries none; the
+ * entries without it are listed with their reasons in
+ * verify-source-keys.source-print.test.mjs. The content lint
+ * `corrected-key-source-value` (tools/lint/chemistry-ch18.mjs) reads it.
  */
 export const DISCLOSED_DEVIATIONS = Object.freeze([
   {
@@ -152,6 +164,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm75569040#check',
     kind: 'key',
     erratum: 2910,
+    sourcePrint: '177.66',
     reason: 'the Check Your Learning answer prints "354.07 K, 177.66 °F" for 80.92 °C; by the rules Section 1.5 teaches, 80.92 × 9/5 = 145.656 keeps four figures (145.7) and adding the exact 32 gives 177.7 °F, as every sibling temperature key in the module rounds (5371 °F, −33.4 °C, 113 °F), so the Fahrenheit fill-in keys 177.7; the kelvin fill-in keeps the source\'s 354.07',
   },
   {
@@ -159,6 +172,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm125803088',
     kind: 'key',
     erratum: 2878,
+    sourcePrint: '68',
     reason: 'the source solution prints "68–71 cm" for a ball of 27 to 28 in.; 27 in × 2.54 cm/in (exact) = 68.58 cm, which rounds to 69 cm at two significant figures, so the lower-circumference fill-in keys 69; the other three bounds (71 cm, 400 g, 450 g) are the source\'s',
   },
   {
@@ -173,6 +187,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp268321696(e)',
     kind: 'key',
     erratum: 2964,
+    sourcePrint: 'AIF₃·3H₂O',
     reason: 'the source solution prints "AIF₃·3H₂O" for aluminum fluoride trihydrate, with a capital I where the lowercase l of Al belongs: no element has the symbol A, and aluminum\'s symbol is Al in the stem\'s own compound name and in part (f) of the first exercise ("AlF₃"), so the formula text-in keys AlF₃·3H₂O',
   },
   {
@@ -1048,6 +1063,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '27.0',
     erratum: 2987,
+    sourcePrint: '26.98',
     reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
   },
   {
@@ -1056,6 +1072,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '53.8',
     erratum: 2987,
+    sourcePrint: '53.74',
     reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
   },
   {
@@ -1064,6 +1081,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '80.9',
     erratum: 2987,
+    sourcePrint: '80.94',
     reason: 'the source answers "AlPO4: 1.000 mol, or 26.98 g Al; Al2Cl6: 1.994 mol, or 53.74 g Al; Al2S3: 3.00 mol, or 80.94 g Al" for 122 g, 266 g, and 225 g of the three compounds: four figures from three-figure data, 53.74 following from no set of atomic masses (266/266.66 × 2 × 26.98 = 53.83) and 80.94 from the moles rounded to 3.00 before multiplying (80.86); the gaps are outside the chapter\'s 0.05 percent band, so the page keys the three masses the book\'s periodic table gives at three figures (the multiple choice among the samples keeps the source\'s answer)',
   },
   {
@@ -1071,6 +1089,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm81897840#check',
     kind: 'key',
     erratum: 2997,
+    sourcePrint: '0.674',
     reason: 'the Check Your Learning gives "CoCl2 (128.9 g/mol)" and answers "0.674 M"; the molar mass of CoCl2 is 129.83 g/mol by the book\'s periodic table (58.933 + 2 × 35.45), so the stem prints it at the source\'s four figures, 129.8, and the key is what the stem then gives, 6.52 ÷ 129.8 ÷ 0.0750 = 0.670 (until November 14, 2026 the stem and key stood as the source prints them; a learner who took the molar mass from the table was marked wrong with nothing said)',
   },
   {
@@ -1078,6 +1097,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm62322112(d)',
     kind: 'key',
     erratum: 2998,
+    sourcePrint: '5.9 × 10⁻⁷',
     reason: 'the source answers "5.9 × 10^−7 mol FeSO4" for 325 mL of 1.8 × 10^−6 M FeSO4; the product is exactly 5.85 × 10^−7, a tie that Section 1.5\'s round-half-to-even rule, which this module applies to 1.325 mol ("properly rounded to 1.32 mol"), rounds to 5.8 × 10^−7; the mass keyed beside it, 8.9 × 10^−5 g, is the source\'s',
   },
   {
@@ -1085,6 +1105,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm27167936',
     kind: 'key',
     erratum: 2999,
+    sourcePrint: '0.5000',
     reason: 'the source answers "0.5000 L" for 0.1718 L of a 0.3556-M solution diluted to 0.1222 M; 0.1718 × 0.3556 / 0.1222 = 0.49993, which is 0.4999 L at the four figures of the data and of the source\'s own answer — no atomic mass enters, so this is the stem\'s arithmetic and not the periodic table\'s (until November 13, 2026 the source\'s value was the key and 0.4999 a second right answer)',
   },
   {
@@ -1092,6 +1113,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp122928448(c)',
     kind: 'key',
     erratum: 3003,
+    sourcePrint: 'MgC1₂',
     reason: 'the source solution prints "MgC1₂(aq) + 2NaOH(aq) ⟶ Mg(OH)₂(s) + 2NaCl(aq)" for magnesium chloride and sodium hydroxide, with the digit one where the lowercase l of Cl belongs: no element has the symbol C1, the stem names "magnesium chloride", and the same answer writes "NaCl" correctly, so the equation text-in keys MgCl₂(aq) + 2NaOH(aq) ⟶ Mg(OH)₂(s) + 2NaCl(aq)',
   },
   {
@@ -1106,6 +1128,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp147780304(c)',
     kind: 'key',
     erratum: 3015,
+    sourcePrint: '6.8 × 10²',
     reason: 'the source answers "6.8 × 10^2 g NaNO3" for the mass required to produce 128 g of oxygen: two figures where the data give three, and the same part\'s moles are printed to three (8.00), so the mass fill-in keys 6.80 × 10^2, the source\'s value written to the figures its data give',
   },
   {
@@ -1113,6 +1136,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp147780304(d)',
     kind: 'key',
     erratum: 3016,
+    sourcePrint: '1665',
     reason: 'the source answers "1665 mol CO2" for the combustion of 20.0 kg of carbon: four figures from data that give three, the same part\'s mass (73.3 kg) having three, so the moles fill-in keys 1.67 × 10^3',
   },
   {
@@ -1120,6 +1144,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp272460112(b)',
     kind: 'key',
     erratum: 3018,
+    sourcePrint: '1.25',
     reason: 'the source answers "1.25 mol GaCl3" for 2.6 L of 1.44 M HCl: three figures from a two-figure volume, the same part\'s mass (2.2 × 10^2 g) having two, so the moles fill-in keys 1.2',
   },
   {
@@ -1127,6 +1152,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp204697696',
     kind: 'key',
     erratum: 3026,
+    sourcePrint: '34.99',
     reason: 'the source answers "34.99 mL KOH" for 40.00 mL of 0.0656 M H3PO4 titrated with 0.1500 M KOH: four figures from a three-figure molarity (the calculation gives 34.987), as no other numeric key of the module does, so the fill-in keys 35.0',
   },
   {
@@ -1134,6 +1160,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp80717680#check',
     kind: 'key',
     erratum: 3027,
+    sourcePrint: '0.2648',
     reason: 'the Check Your Learning answer prints "0.2648 M" for 23.24 mL of 0.09113 M KMnO4 against 20.00 mL of oxalic acid; the data give 23.24 × 0.09113 × 5/2 ÷ 20.00 = 0.264733, which is 0.2647 M to four figures (0.2648 follows from rounding the intermediate to 2.118 mmol), so the fill-in keys 0.2647 with the one-unit allowance, which still grades the source\'s 0.2648 right',
   },
   {
@@ -1141,6 +1168,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm11773136(a)',
     kind: 'key',
     erratum: 3047,
+    sourcePrint: '11.38',
     reason: 'the source solution prints "11.38 cal °C^−1" for the heat capacity of 45.8 g of nitrogen gas in calories: four figures from data that give three, the same answer\'s other values (47.6, 407, 97.3) having three (47.632 ÷ 4.184 = 11.384), so the fill-in keys 11.4',
   },
   {
@@ -1148,6 +1176,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm11773136(b)',
     kind: 'key',
     erratum: 3048,
+    sourcePrint: '97.3',
     reason: 'the source solution prints "97.3 cal °C^−1" for the heat capacity of 1.00 pound of aluminum: the rounded 407 J/°C divided by 4.184, where the carried value is 406.87 ÷ 4.184 = 97.245, so the fill-in keys 97.2',
   },
   {
@@ -1155,6 +1184,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp23764656',
     kind: 'key',
     erratum: 3049,
+    sourcePrint: '7.47',
     reason: 'the source solution prints "Energy required = 7.47 kWh" for 892 L of water cooling 13 °F: 7.47 follows from no route on the page (the data give 7.487 kWh) and carries three figures where 1.0 g/mL and a 13 °F change give two, so the fill-in keys 7.5',
   },
   {
@@ -1162,6 +1192,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp13199280#check',
     kind: 'key',
     erratum: 3053,
+    sourcePrint: '335.6',
     reason: 'the Check Your Learning answer prints "335.6 °C" for 248 g of copper dropped into 390 mL of water at 22.6 °C reaching 39.9 °C: four figures from a three-figure change (17.3 °C; the worked example prints 248 °C), so the fill-in keys 336',
   },
   {
@@ -1169,6 +1200,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm19242032#check',
     kind: 'key',
     erratum: 3054,
+    sourcePrint: '1.34',
     reason: 'the Check Your Learning answer prints "1.34 × 10^3 kJ, or 1.34 kJ" for 200 g of solution warming 1.6 °C: the first value carries the unit of the second, and a change of 1.6 °C has two figures, so the fill-in keys 1.3',
   },
   {
@@ -1183,6 +1215,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm50720272',
     kind: 'key',
     erratum: 3055,
+    sourcePrint: '1',
     reason: 'the source solution prints "The temperature of the coffee will drop 1 degree" for 180 g of coffee at 95 °C and a 45 g silver spoon at 25 °C: the data (0.24 J/g °C, 45 g) give two figures and the drop is 0.990 °C, so the fill-in keys 0.99',
   },
   {
@@ -1190,6 +1223,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp22524928',
     kind: 'key',
     erratum: 3058,
+    sourcePrint: '22.6',
     reason: 'the source solution prints "22.6" for the 3.21 g of NH4NO3 dissolved in 100.0 g of water, where the question asks how much the temperature would change: 22.6 is the final temperature (24.9 − 2.3), the change from the example\'s heat is −2.4 °C, so the fill-in keys −2.4',
   },
   {
@@ -1204,6 +1238,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp40934400',
     kind: 'key',
     erratum: 3056,
+    sourcePrint: '11.7',
     reason: 'the source solution prints "11.7 kJ" for the 0.740 g of TNT burned in a calorimeter of 534 J/°C holding 675 mL of water, warming 3.5 °C: it follows only from 4.18 J/g °C (this book\'s 4.184 gives 11.75) and carries three figures from a two-figure change, so the fill-in keys 12',
   },
   {
@@ -1218,6 +1253,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp107667280',
     kind: 'key',
     erratum: 3076,
+    sourcePrint: '81',
     reason: 'the source solution prints "81 kJ mol^−1" for the enthalpy of solution of 3.0 g of CaCl2 in 150.0 g of water warming 3.4 °C: it prints no sign for an exothermic dissolution and divides the rounded 2.2 kJ (4.18 × 153.0 × 3.4 = 2174 J gives 80.4 kJ/mol), so the fill-in keys −80',
   },
   {
@@ -1225,6 +1261,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp103280960',
     kind: 'key',
     erratum: 3077,
+    sourcePrint: '5204.4',
     reason: 'the source solution prints "5204.4 kJ" for the heat from burning 4.00 moles of acetylene: five figures from a three-figure amount, so the fill-in keys 5.20 × 10^3',
   },
   {
@@ -1232,6 +1269,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp28899760',
     kind: 'key',
     erratum: 3078,
+    sourcePrint: '90.3',
     reason: 'the source solution prints "90.3 kJ/mol" for the enthalpy of formation of NO from 66.4 kJ and −114.1 kJ: the sum 180.5 has four figures and the 2 is exact, so (66.4 + 114.1) ÷ 2 = 90.25, and the fill-in keys 90.25',
   },
   {
@@ -1239,6 +1277,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp184430560',
     kind: 'key',
     erratum: 3079,
+    sourcePrint: '−54.04',
     reason: 'the source solution prints "−54.04 kJ mol^−1" for how much heat is produced by the decomposition of 1 mole of H2O2: that is the enthalpy change, and "how much heat is produced" asks an amount (the source\'s own prose gives the heat of an exothermic change as a positive number), so the fill-in keys 54.04',
   },
   {
@@ -1246,6 +1285,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp86137744',
     kind: 'key',
     erratum: 3080,
+    sourcePrint: '−2660',
     reason: 'the source solution prints "−2660 kJ mol^−1" for the enthalpy of combustion of butane: 4(−393.51) + 5(−241.82) + 126 = −2657.14 is good to the units place, as every other Appendix G sum on the page is carried, so the fill-in keys −2657',
   },
   {
@@ -1253,6 +1293,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp214849200',
     kind: 'key',
     erratum: 3081,
+    sourcePrint: '−66.4',
     reason: 'the source solution prints "–66.4 kJ" for how much heat is evolved in the production of 1 mole of TiO2: that is the enthalpy change (−66.388 kJ from Appendix G), and "how much heat is evolved" asks an amount, so the fill-in keys 66.4',
   },
   {
@@ -1260,6 +1301,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp211817568(d)',
     kind: 'key',
     erratum: 3082,
+    sourcePrint: '75.4',
     reason: 'the source solution prints "75.4 °C" for the temperature rise of 4.00 kg of water heated by 25.0 g of propane burning at −2,219.2 kJ/mol: it follows only from a molar mass of 44.0 and 4.18 J/g °C (this book\'s 44.097 and 4.184 give 75.175), so the fill-in keys 75.2',
   },
   {
@@ -1267,6 +1309,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp140766896',
     kind: 'key',
     erratum: 3084,
+    sourcePrint: '7.43',
     reason: 'the source solution prints "7.43 g" for the mass of water that gives the heat of 100 g of steam cooled from 110 °C to 100 °C: the 10 °C change has two figures (the value is 7.425), so the fill-in keys 7.4',
   },
   {
@@ -1274,6 +1317,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp161282368',
     kind: 'key',
     erratum: 3085,
+    sourcePrint: '459.6',
     reason: 'the source solution prints "459.6 kJ" for the heat released when 1 mole of manganese is burned to Mn3O4: it follows from −1378.83, the enthalpy of formation Appendix G prints with two digits exchanged (erratum 3386; the page\'s appendix prints −1387.83), which has six figures, and the 3 in 3 Mn is exact, so −1387.83 ÷ 3 = −462.610 and the fill-in keys 462.610',
   },
   {
@@ -1281,6 +1325,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp146867872',
     kind: 'key',
     erratum: 3086,
+    sourcePrint: '25',
     reason: 'the source solution prints "25 kJ mol^−1" for the enthalpy of solution of NH4NO3 under the ice-pack example\'s conditions: it divides the example\'s rounded 1.0 kJ, where the heat carried unrounded (1023.9 J) gives 25.53 kJ/mol, so the fill-in keys 26',
   },
   {
@@ -1288,6 +1333,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp28548400',
     kind: 'key',
     erratum: 3092,
+    sourcePrint: '9.502 × 10⁻¹⁵',
     reason: 'the source solution prints "E = 9.502 × 10^−15 J" for the X-ray of wavelength 2.090 × 10^−11 m: it is h times the frequency already rounded to 1.434 × 10^19 s^−1, where hc/λ carried unrounded is 9.5047 × 10^−15 J, so the energy fill-in keys 9.505; the frequency key is the source\'s',
   },
   {
@@ -1295,6 +1341,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp247735616#check',
     kind: 'key',
     erratum: 3102,
+    sourcePrint: '−6.053 × 10⁻²⁰',
     reason: 'the Check Your Learning answer prints "−6.053 × 10^–20 J" for the electron promoted to n = 6, from the source\'s k = 2.179 × 10^−18 J; this book\'s Rydberg constant in joules (Appendix D, 2.1798724 × 10^−18) is 2.180 × 10^−18 J at four figures, and −k/36 = −6.0556 × 10^−20, so the fill-in keys −6.056',
   },
   {
@@ -1303,6 +1350,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '6.201\\times10^{-19}',
     erratum: 3102,
+    sourcePrint: '6.198 × 10⁻¹⁹',
     reason: 'the Check Your Learning answer prints "6.198 × 10^–19 J; 3.205 × 10^−7 m" for He+ falling from n = 5 to n = 3, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J the energy is 6.2009 × 10^−19 J and the wavelength 3.2035 × 10^−7 m, so the fill-ins key 6.201 and 3.204',
   },
   {
@@ -1311,6 +1359,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '3.204\\times10^{-7}',
     erratum: 3102,
+    sourcePrint: '3.205 × 10⁻⁷',
     reason: 'the Check Your Learning answer prints "6.198 × 10^–19 J; 3.205 × 10^−7 m" for He+ falling from n = 5 to n = 3, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J the energy is 6.2009 × 10^−19 J and the wavelength 3.2035 × 10^−7 m, so the fill-ins key 6.201 and 3.204',
   },
   {
@@ -1318,6 +1367,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp171106816',
     kind: 'key',
     erratum: 3102,
+    sourcePrint: '−8.716 × 10⁻¹⁸',
     reason: 'the source solution prints "−8.716 × 10^−18 J" for the lowest energy of the electron in He+, −4k from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J it is −8.720 × 10^−18, so the fill-in keys −8.720',
   },
   {
@@ -1325,6 +1375,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp44268800',
     kind: 'key',
     erratum: 3102,
+    sourcePrint: '−3.405 × 10⁻²⁰',
     reason: 'the source solution prints "−3.405 × 10^−20 J" for an electron with n = 8 in hydrogen, −k/64 from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J it is −3.40625 × 10^−20, so the fill-in keys −3.406',
   },
   {
@@ -1332,6 +1383,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp21050416',
     kind: 'key',
     erratum: 3102,
+    sourcePrint: '2.856',
     reason: 'the source solution prints "2.856 eV" for the photon of the n = 5 to n = 2 transition in hydrogen, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J it is 4.578 × 10^−19 J, 2.8577 eV at 1.602 × 10^−19 J/eV, so the fill-in keys 2.858',
   },
   {
@@ -1339,6 +1391,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp90797744',
     kind: 'key',
     erratum: 3102,
+    sourcePrint: '1.471 × 10⁻¹⁷',
     reason: 'the source solution prints "1.471 × 10^−17 J" for the photon of the n = 2 to n = 1 transition in Li2+, from the source\'s k = 2.179 × 10^−18 J; with this book\'s 2.180 × 10^−18 J it is 14.715 × 10^−18 exactly, a tie that the rounding rule of Appendix B takes up to 1.472 × 10^−17, so the fill-in keys 1.472',
   },
   {
@@ -1346,6 +1399,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm7154736',
     kind: 'key',
     erratum: 3104,
+    sourcePrint: '33.9',
     reason: 'the source solution prints "33.9 Å" for the radius of the n = 8 orbit in hydrogen: with a0 = 5.292 × 10^−11 m and the exact n, 64 a0 = 33.8688 Å, which has four figures, so the fill-in keys 33.87',
   },
   {
@@ -1430,6 +1484,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm5509408#check',
     kind: 'key',
     erratum: 3205,
+    sourcePrint: '10.3',
     reason: 'the Check Your Learning answer prints "10.3 m" for the height of a water column at normal atmospheric pressure; the stem gives the density of water as 1.0 g/cm³, two figures, and 101,325 Pa ÷ (1.0 × 10³ kg/m³ × 9.81 m/s²) = 10.33 m keeps two, as the module\'s other keys keep the figures of their data (32 psi gives 2.2 × 10² kPa), so the fill-in keys 10 at two significant figures',
   },
   {
@@ -1437,6 +1492,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm51193840',
     kind: 'key',
     erratum: 3210,
+    sourcePrint: '1.30 × 10³',
     reason: 'the source answer prints "Venus: 1.30 × 10³ lb in⁻²" for 88.8 atm; the module\'s table gives 14.7 psi for 1 atm and 88.8 × 14.7 = 1305.36, which is 1.31 × 10³ at the three figures the answer shows; the source\'s print is what a factor a little under the table\'s gives (the exact 14.69595 puts the product at 1305.0003, on the rounding edge), so this is the book\'s table against the source\'s factor, not an arithmetic slip: the Venus fill-in keys 1.31 × 10³ and its last-digit allowance still grades the source\'s print right; the Earth fill-in keeps the source\'s 14.7',
   },
   {
@@ -1451,6 +1507,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp10418864#check(c)',
     kind: 'key',
     erratum: 3206,
+    sourcePrint: '17.7',
     reason: 'the Check Your Learning answer prints "(c) 17.7 mL" for 30.0 mL × 6.5 psi ÷ 11.0 psi = 17.73 mL; the stem\'s 6.5 psi has two figures, and the example this item follows rounds its own 13.0 psi × 15.0 mL ÷ 7.5 mL to 26 psi, two figures, so the fill-in keys 18',
   },
   {
@@ -1458,6 +1515,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm221278704',
     kind: 'key',
     erratum: 3220,
+    sourcePrint: '12.1',
     reason: 'the source answer prints "12.1 L", three figures, for 2.50 L × 373.15 K ÷ 77.15 K = 12.09 L; −196 °C is given to the units place, so the kelvin temperature is 77 K, two figures (the addition rule of Section 1.5), and the quotient keeps two: the fill-in keys 12. Every other temperature of the module is 200 K or more and carries three figures, which is why its other keys keep three. Found by the blind solver, November 17, 2026',
   },
   {
@@ -1465,6 +1523,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm72969744#check',
     kind: 'key',
     erratum: 3562,
+    sourcePrint: '350',
     reason: 'the Check Your Learning answer prints "350 bar" for 2520 mol × 8.314 L kPa/(mol K) × 300.15 K ÷ 180 L = 34,936 kPa = 349.4 bar; the amount has four figures, the kelvin temperature three, and the 180 L of the stem counts every printed digit (a whole-number datum does, from chapter 2 on), so the result keeps three: the fill-in keys 349. The source\'s 350 is the two-figure reading of 180 L, and the first key followed it (sig-figs:2, under which 349 was told to round and 340 and 360 graded correct). Found by the trailing-zero scan, November 25, 2026',
   },
   {
@@ -1472,6 +1531,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm71892416',
     kind: 'key',
     erratum: 3207,
+    sourcePrint: '5561',
     reason: 'the source answer prints "5561 L", four figures, for 35.4 L × 151 atm × 310.15 K ÷ 298.15 K = 5560.5 L; the stem\'s volume and pressure have three figures each and every other key of the module keeps the figures of its data, so the fill-in keys 5.56 × 10³ at three significant figures',
   },
   {
@@ -1486,6 +1546,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp143452448#check',
     kind: 'key',
     erratum: 3235,
+    sourcePrint: '1.137',
     reason: 'the Check Your Learning answer prints "1.137 atm", four figures, for 0.0388 + 0.147 + 0.0803 = 0.2661 mol in 5.73 L at 25 °C; the sum of moles is good to the thousandths place, the volume and the kelvin temperature (298 K) have three figures each, and 0.2661 mol × 0.08206 L atm/(mol K) × 298.15 K ÷ 5.73 L = 1.136 atm, so the fill-in keys 1.14 at three significant figures, as the module\'s other keys keep the figures of their data (1.87 atm for the next example\'s check)',
   },
   {
@@ -1493,6 +1554,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp46681200#check',
     kind: 'key',
     erratum: 3236,
+    sourcePrint: '0.537',
     reason: 'the Check Your Learning answer prints "0.537 L" for oxygen collected over water at 29.0 °C and 764 torr with a volume of 0.560 L; the module\'s table gives the vapor pressure of water at 29 °C as 30.0 torr, so the dry oxygen is at 734.0 torr and 0.560 L × 734.0 torr ÷ 764 torr = 0.5380 L; the source\'s 0.537 is what the table\'s next row (30 °C, 31.8 torr) gives, 0.5367 L, so the fill-in keys 0.538',
   },
   {
@@ -1500,6 +1562,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp190361360',
     kind: 'key',
     erratum: 3237,
+    sourcePrint: '4.2',
     reason: 'the source answer prints "4.2 hours", two figures, for a hydrogen balloon beside a helium balloon that takes 6 hours; 6 hours has one figure, 6 h × √(2.0160 ÷ 4.0026) = 4.26 h, and the module\'s other keys keep the figures of their data (52 mL/s from 79 mL/s, 32 h from 8.0 h), so the fill-in keys 4 at one significant figure',
   },
   {
@@ -1507,6 +1570,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm203397264#check',
     kind: 'key',
     erratum: 3238,
+    sourcePrint: '441',
     reason: 'the Check Your Learning answer prints "441 m/s" for the root-mean-square speed of oxygen molecules at −23 °C, which is what 250 K gives; this book converts with 273.15 (Section 1.6), so the temperature is 250.15 K and √(3 × 8.314 J/(mol K) × 250.15 K ÷ 0.031998 kg/mol) = 441.58 m/s: the fill-in keys 442',
   },
   {
@@ -1514,6 +1578,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm150122880(c)',
     kind: 'key',
     erratum: 3239,
+    sourcePrint: '29.48',
     reason: 'the source answer prints "(c) 29.48 g mol⁻¹", four figures, for the molar mass of dry air of density 1.2256 g/L at 1 atm and 20 °C; 20 °C is 293 K, three figures, and 1.2256 g/L × 0.08206 L atm/(mol K) × 293.15 K ÷ 1 atm = 29.483 g/mol, so the fill-in keys 29.5. The source carries guard digits from part to part of this exercise and prints them as its answers; each part is keyed to the figures its own data give',
   },
   {
@@ -1521,6 +1586,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm150122880(d)',
     kind: 'key',
     erratum: 3239,
+    sourcePrint: '1.0966',
     reason: 'the source answer prints "(d) 1.0966 g L⁻¹", five figures, for the density of air at 1.30 × 10² °F; that temperature has three figures (54.4 °C, 327.59 K carried) and 1.2256 g/L × 293.15 K ÷ 327.59 K = 1.0967 g/L, so the fill-in keys 1.10 at three significant figures',
   },
   {
@@ -1528,6 +1594,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm150122880(e)',
     kind: 'key',
     erratum: 3239,
+    sourcePrint: '0.129',
     reason: 'the source answer prints "(e) 0.129 g/L", three figures, for the difference in mass of 1.00 L of the cool and the hot air; the hot air\'s density is good to the hundredths place (1.10 g/L), so the difference 1.2256 g − 1.0967 g = 0.1289 g is too, and the fill-in keys 0.13 g at two significant figures',
   },
   {
@@ -1536,6 +1603,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '4.0\\times10^{5}',
     erratum: 3239,
+    sourcePrint: '4.01 × 10⁵',
     reason: 'the source answer prints "(f) 4.01 × 10⁵ g; net lifting capacity = 384 lb", three figures each, for a balloon of 1.1 × 10⁵ ft³; the volume has two figures, so 1.1 × 10⁵ ft³ × 28.317 L/ft³ × 0.12886 g/L = 4.014 × 10⁵ g is keyed 4.0 × 10⁵ g, and that lifting power in pounds (884.9 lb, good to the tens place) less 500 lb is 385 lb, keyed 380 lb at two significant figures',
   },
   {
@@ -1544,6 +1612,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '380',
     erratum: 3239,
+    sourcePrint: '384',
     reason: 'the source answer prints "(f) 4.01 × 10⁵ g; net lifting capacity = 384 lb", three figures each, for a balloon of 1.1 × 10⁵ ft³; the volume has two figures, so 1.1 × 10⁵ ft³ × 28.317 L/ft³ × 0.12886 g/L = 4.014 × 10⁵ g is keyed 4.0 × 10⁵ g, and that lifting power in pounds (884.9 lb, good to the tens place) less 500 lb is 385 lb, keyed 380 lb at two significant figures',
   },
   {
@@ -1551,6 +1620,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm150122880(h)',
     kind: 'key',
     erratum: 3239,
+    sourcePrint: '39.1',
     reason: 'the source answer prints "(h) 39.1 kJ min⁻¹", three figures, for the heat of burning the propane of part (g) spread over a flight of "about 90 minutes"; 90 minutes has two figures at most, and 1.7186 mol × 2044.0 kJ/mol (Appendix G, water formed as a gas) ÷ 90 min = 39.03 kJ/min, so the fill-in keys 39 at two significant figures',
   },
   {
@@ -1558,6 +1628,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp133812128#check(a)',
     kind: 'key',
     erratum: 3240,
+    sourcePrint: '46.562',
     reason: 'the Check Your Learning answer prints "(a) 46.562 atm", five figures, for 21.3 g of N₂ in a 560-mL flask at 145 °C by the ideal gas law; the data have three figures, and with this book\'s molar mass (28.014 g/mol, 0.76033 mol) and 418.15 K the pressure is 46.589 atm — the source\'s digits are what 28.02 g/mol and 418 K give — so the fill-in keys 46.6 at three significant figures',
   },
   {
@@ -1565,6 +1636,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp133812128#check(b)',
     kind: 'key',
     erratum: 3240,
+    sourcePrint: '46.594',
     reason: 'the Check Your Learning answer prints "(b) 46.594 atm", five figures, for the same sample by the van der Waals equation (a = 1.39 L² atm/mol², b = 0.0391 L/mol); with 0.76033 mol and 418.15 K the pressure is 49.200 atm − 2.562 atm = 46.638 atm, and the data have three figures, so the fill-in keys 46.6 at three significant figures',
   },
   {
@@ -1607,6 +1679,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp7578512#check',
     kind: 'key',
     erratum: 3289,
+    sourcePrint: '0.36',
     reason: 'the Check Your Learning answer prints "diameter = 0.36 mm" for a rise of 8.4 cm; the example\'s own data (T = 71.99 mN/m, 1.0 g/cm³, 9.8 m/s²) give 0.3498 mm, and 0.36 is the example\'s rounded 12 cm scaled (0.25 mm × 12/8.4), so the fill-in keys 0.35',
   },
   {
@@ -1614,6 +1687,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm143693744#check',
     kind: 'key',
     erratum: 3290,
+    sourcePrint: '30.1',
     reason: 'the Check Your Learning answer prints 30.1 kPa for acetone at 25.0 °C, which takes 25.0 °C as 298 K; with T = t + 273.15 (329.65 K and 298.15 K) the Clausius-Clapeyron equation gives 30.31 kPa, so the fill-in keys 30.3',
   },
   {
@@ -1621,6 +1695,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm69576896',
     kind: 'key',
     erratum: 3291,
+    sourcePrint: '1125',
     reason: 'the answer prints 1125 kJ for 422 g of water from 23.5 °C to steam at 150 °C; this book\'s data for water (4.184 and 1.864 J/g °C, 40.656 kJ/mol, 18.015 g/mol) give 1126.8 kJ and the section example\'s own values give 1126.6 to 1126.9, so the fill-in keys 1127; 1125 needs an enthalpy of vaporization printed nowhere in the book',
   },
   {
@@ -1656,6 +1731,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp184563440',
     kind: 'key',
     erratum: 3296,
+    sourcePrint: '20.2',
     reason: 'the answer prints 20.2° from a spacing of 0.4164 nm and a wavelength of 0.2879 nm, both of four figures; the sibling exercise keys four (2.874 Å), so the fill-in keys 20.22',
   },
   {
@@ -1663,6 +1739,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp79703472#check',
     kind: 'key',
     erratum: 3297,
+    sourcePrint: '144',
     reason: 'part (a) prints 144 pm for silver from an edge of 409 pm; 409 × √2 / 4 = 144.60, which rounds to 145, so the fill-in keys 145',
   },
   {
@@ -1670,6 +1747,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp160437296#check',
     kind: 'key',
     erratum: 3298,
+    sourcePrint: '1.33',
     reason: 'the Check Your Learning answer prints 1.33 Å for the potassium ion; the stem gives an edge of 6.28 Å and a chloride radius of 1.82 Å, and 6.28/2 − 1.82 = 1.32, so the fill-in keys 1.32',
   },
   {
@@ -1677,6 +1755,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm39353008#check',
     kind: 'key',
     erratum: 3304,
+    sourcePrint: '2.23',
     reason: 'the Check Your Learning answer prints 2.23 g/cm³ for the density nickel would have in a simple cubic cell; its data (an edge of 0.3524 nm, 58.693 g/mol, 6.022 × 10²³) carry four figures and its own printed 9.746 × 10⁻²³ g over 4.376 × 10⁻²³ cm³ is 2.227, so the fill-in keys 2.227 and the model answer prints it; the density of 8.90 g/cm³ in the stem is the value compared against, not a datum of the calculation',
   },
   {
@@ -1735,6 +1814,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp107963312#check',
     kind: 'key',
     erratum: 3069,
+    sourcePrint: '−338',
     reason: 'the Check Your Learning answer prints "ΔH = −338 kJ" for iron and chlorine forming FeCl₂; chlorine is the limiting reactant (0.025388 mol against the iron\'s 0.025428), and 8.60 kJ ÷ 0.025388 mol gives −339 kJ/mol, where −338 divides by the moles of the reactant in excess: a correction, not a register row, so the fill-in keys −339',
   },
   {
@@ -1784,6 +1864,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp39473616(b)',
     kind: 'key',
     erratum: 3475,
+    sourcePrint: '3.72 × 10³',
     reason: 'the exercise prints CCl₂F₂ + 4H₂ ⟶ CH₂F₂ + 2HCl, which has eight hydrogen atoms on the left and four on the right, and keys 3.72 × 10³ L of hydrogen from it; balanced with 2H₂, 1.000 × 10⁶ g of CCl₂F₂ needs 1.86 × 10³ L at 35 °C and 225 atm, so the page prints the balanced equation and the fill-in keys 1.86 × 10³',
   },
   {
@@ -1798,6 +1879,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp40718720(b)',
     kind: 'key',
     erratum: 3501,
+    sourcePrint: '100.5',
     reason: 'the source answer prints "100.5 °C" for 115.0 g of sucrose in 350.0 g of water; water\'s normal freezing and boiling points are taken as exactly 0 °C and 100 °C (Derek, November 25, 2026: the module\'s seven water keys split, three at tenths and four exact, and one rule covers them), so the boiling point keeps the decimal places of its elevation, 0.512 °C/m × 0.95990 m = 0.491 °C, and the fill-in keys 100.491',
   },
   {
@@ -1805,6 +1887,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp140267616(b)',
     kind: 'key',
     erratum: 3502,
+    sourcePrint: '−1.8',
     reason: 'the source answer prints "−1.8 °C" for 115.0 g of sucrose in 350.0 g of water; water\'s normal freezing and boiling points are taken as exactly 0 °C and 100 °C (Derek, November 25, 2026: the module\'s seven water keys split, three at tenths and four exact, and one rule covers them), so the freezing point keeps the decimal places of its depression, 1.86 °C/m × 0.95990 m = 1.79 °C, and the fill-in keys −1.79',
   },
   {
@@ -1812,6 +1895,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp5504000#check',
     kind: 'key',
     erratum: 3503,
+    sourcePrint: '109.2',
     reason: 'the Check Your Learning answer prints "109.2 °C" for the antifreeze of the module\'s first example (17.88 m ethylene glycol); water\'s normal freezing and boiling points are taken as exactly 0 °C and 100 °C (Derek, November 25, 2026: the module\'s seven water keys split, three at tenths and four exact, and one rule covers them), so the boiling point keeps the decimal places of its elevation, 0.512 °C/m × 17.884 m = 9.16 °C, and the fill-in keys 109.16',
   },
   {
@@ -1820,6 +1904,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.19',
     erratum: 3504,
+    sourcePrint: '0.192',
     reason: 'the source answer prints "X Cl2 = 0.192" for 25 g of Cl₂ in 125 g of dichloromethane; 25 g has two figures and 0.3526 mol ÷ 1.8245 mol = 0.1933, which no table of masses rounds to 0.192, so the Cl₂ fill-in keys 0.19 at two significant figures; the CH₂Cl₂ fill-in keys the table\'s 0.807 beside the source\'s 0.808, a register row',
   },
   {
@@ -1827,6 +1912,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp14106448#check',
     kind: 'key',
     erratum: 3563,
+    sourcePrint: '−9.3',
     reason: 'the Check Your Learning answer prints "−9.3 °C" for a 1.85 m solution in nitrobenzene, worked with the K_f = 8.1 °C/m the module\'s table prints; reference tables give 6.85 to 7.00 (Kaye and Laby 6.90), so the page\'s table prints 6.90 and the fill-in keys 5.67 °C − 6.90 × 1.85 °C = −7.1 °C at two significant figures (erratum 3505, the source\'s extra figure, is the same answer\'s other defect)',
   },
   {
@@ -1848,6 +1934,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm82430624',
     kind: 'key',
     erratum: 3548,
+    sourcePrint: 'CIF₃',
     reason: 'the source solution prints the product\'s rate expression as "Δ[CIF₃]" for chlorine trifluoride, with a capital I where the lowercase l of Cl belongs: CIF₃ would be carbon, iodine, and fluorine, and the stem\'s own reaction and its "formation of ClF₃" print ClF₃, so the multiple choice keys the chain with Δ[ClF₃], every other term as printed',
   },
   {
@@ -1855,6 +1942,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm57147216(a)',
     kind: 'key',
     erratum: 3553,
+    sourcePrint: '0.0375',
     reason: 'the source answer prints "0.0375 mol L⁻¹ s⁻¹" for the average rate between 0.0 s and 10.0 s; the table gives [A] as 1.00 M at 0.0 s and 0.625 M at 10.0 s, so the change is good to the hundredths place (0.38 M, two figures) and the rate is 0.038 mol/L/s, as the module\'s own table of hydrogen peroxide data holds 0.125 − 0.0625 to −0.062 and its rate to 0.010; the second interval (0.625 − 0.360) keeps three figures and stands at 0.0265',
   },
   {
@@ -1862,6 +1950,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm57147216(c)',
     kind: 'key',
     erratum: 3554,
+    sourcePrint: '0.0188',
     reason: 'the source answer prints "0.0188 mol L⁻¹ s⁻¹" for the average rate of formation of B between 0.00 s and 10.0 s, half of its 0.0375; the concentration change 1.00 − 0.625 is good to the hundredths place, two figures, so half of the unrounded 0.0375 is 0.019 mol/L/s',
   },
   {
@@ -1876,6 +1965,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm285627376#check',
     kind: 'key',
     erratum: 3564,
+    sourcePrint: '5.75 × 10⁴',
     reason: 'the source answer prints k = 5.75 × 10⁴ mol⁻² L² s⁻¹; its data (0.0040 and 0.0020 M, two figures each) give the rate constant to two figures, 5.8 × 10⁴, and the fill-in keys that with the standing figures note',
   },
   {
@@ -1890,6 +1980,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm148528000#check',
     kind: 'key',
     erratum: 3565,
+    sourcePrint: '16.7',
     reason: 'the source answer prints 16.7 days for 90% of iodine-131 to decay; the stem\'s data (90%, 0.138 d⁻¹) give two figures through the logarithm, and the fill-in keys 17 with the standing figures note',
   },
   {
@@ -1897,6 +1988,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp55838576',
     kind: 'key',
     erratum: 3566,
+    sourcePrint: '1.0 × 10⁷',
     reason: 'the source answer prints k = 1.0 × 10⁷ L mol⁻¹ min⁻¹; the enzyme\'s molecular weight is printed "3 × 10⁴ g/mol", one figure, so the constant is good to one figure, 1 × 10⁷, which the fill-in keys with the standing figures note',
   },
   {
@@ -1904,6 +1996,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp89138768',
     kind: 'key',
     erratum: 3567,
+    sourcePrint: '252',
     reason: 'the source answer prints 252 days for 1/64 of the dose to remain; six half-lives of the stem\'s 42 days (two figures) is 250 days to two figures, which the fill-in keys with the standing figures note',
   },
   {
@@ -1926,6 +2019,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm128511072',
     kind: 'key',
     erratum: 3601,
+    sourcePrint: '3.9 × 10¹⁵',
     reason: 'the source answer prints A = 3.9 × 10¹⁵ s⁻¹; k = 6.1 × 10⁻⁸ s⁻¹ at 598.15 K with Eₐ = 261 kJ/mol gives Eₐ/RT = 52.480 and A = 3.78 × 10¹⁵ s⁻¹, 3.8 × 10¹⁵ at the data\'s two figures (the print follows from rounding Eₐ/RT to 52.5 before the exponential)',
   },
   {
@@ -1933,6 +2027,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm131383728',
     kind: 'key',
     erratum: 3602,
+    sourcePrint: '43.0',
     reason: 'the source answer prints 43.0 kJ/mol; the two temperatures enter only through their difference, 37 °C − 30 °C = 7 °C, one figure, so the activation energy (43.03 kJ/mol unrounded) is good to one figure, 40 kJ/mol, which the fill-in keys with the standing figures note (Derek, November 29, 2026)',
   },
   {
@@ -1940,6 +2035,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm58458096',
     kind: 'key',
     erratum: 3603,
+    sourcePrint: '177',
     reason: 'the source answer prints 177 kJ/mol; least squares over the stem\'s four points and each of the six pairs of points give 179.92 to 180.03 kJ/mol, and no route through the stem\'s data gives 177, so the fill-in keys 180',
   },
   {
@@ -1948,6 +2044,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '110',
     erratum: 3604,
+    sourcePrint: '108',
     reason: 'the source answer prints Eₐ = 108 kJ and A = 2.0 × 10⁸ s⁻¹; the stem\'s rate constants have two figures and 37 °C − 27 °C is 10 °C, so Eₐ (108.22 kJ/mol unrounded) is keyed 110 with the standing figures note, and the frequency factor those data give is 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (erratum 3605: the print follows from no route and, with the printed Eₐ, contradicts the answer\'s own k at 47 °C, which stands)',
   },
   {
@@ -1956,6 +2053,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.4\\times10^{8}',
     erratum: 3604,
+    sourcePrint: '2.0 × 10⁸',
     reason: 'the source answer prints Eₐ = 108 kJ and A = 2.0 × 10⁸ s⁻¹; the stem\'s rate constants have two figures and 37 °C − 27 °C is 10 °C, so Eₐ (108.22 kJ/mol unrounded) is keyed 110 with the standing figures note, and the frequency factor those data give is 1.43 × 10⁸ s⁻¹, keyed 1.4 × 10⁸ (erratum 3605: the print follows from no route and, with the printed Eₐ, contradicts the answer\'s own k at 47 °C, which stands)',
   },
   {
@@ -1963,6 +2061,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm167771040(b)',
     kind: 'key',
     erratum: 3606,
+    sourcePrint: '1.81 × 10⁸',
     reason: 'the source answer prints 1.81 × 10⁸ h beside 7.6 × 10⁶ day; the stem\'s rate constant, 2.1 × 10⁻¹¹ s⁻¹, has two figures, so the time is 1.8 × 10⁸ h, which the fill-in keys with the standing figures note',
   },
   {
@@ -1970,6 +2069,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp103369136',
     kind: 'key',
     erratum: 3621,
+    sourcePrint: '0.042',
     reason: 'the source answer prints K_P = 0.042; Appendix E gives water\'s vapor pressure at 30 °C as 31.8 torr, three figures, and 760 torr per atmosphere is exact, so K_P is 0.0418, which the fill-in keys with the standing figures note (the source\'s own K_P at 50 °C in the exercise before, 0.122, carries the same appendix\'s 92.5 torr to three figures)',
   },
   {
@@ -1985,6 +2085,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.07',
     erratum: 3652,
+    sourcePrint: '0.06',
     reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
   },
   {
@@ -1993,6 +2094,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.07',
     erratum: 3652,
+    sourcePrint: '1.06',
     reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
   },
   {
@@ -2001,6 +2103,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.87',
     erratum: 3652,
+    sourcePrint: '1.88',
     reason: 'the source answer prints [H2] = 0.06 M, [I2] = 1.06 M, [HI] = 1.88 M, which follow from x rounded to 0.94 before it is subtracted and return K = 55.6 for the stem\'s 50.5; x carried (0.93498) gives 0.0650, 1.0650 and 1.8700, so the fill-ins key 0.07, 1.07 and 1.87, each with a Source note',
   },
   {
@@ -2022,6 +2125,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp125665056(a)',
     kind: 'key',
     erratum: 3672,
+    sourcePrint: 'NH₃ + H₃O⁺ ⟶ NH₄OH + H₂O',
     reason: 'the source answer\'s first equation for NH3, "NH3 + H3O+ ⟶ NH4OH + H2O", balances neither in atoms (H 6, O 1 on the left; H 7, O 2 on the right) nor in charge (1+ against 0); the text-in keys NH3 + H3O+ ⟶ NH4+ + H2O, the proton transfer the exercise illustrates, with a Source note',
   },
   {
@@ -2043,6 +2147,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp62460480',
     kind: 'key',
     erratum: 3675,
+    sourcePrint: '6.5156',
     reason: 'the source answer prints pH = pOH = 6.5156, the logarithm of its own rounded 3.051 × 10−7; the stem\'s Kw = 9.311 × 10−14 gives [H3O+] = 3.05139 × 10−7 and pH = 6.51550, so the two fill-ins key 6.5155 at decimal-places:4 last-digit:1 (the source\'s 6.5156 still graded right), with one Source note',
   },
   {
@@ -2050,6 +2155,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm78388032(a)',
     kind: 'key',
     erratum: 3688,
+    sourcePrint: '10.413',
     reason: 'the source answer prints pOH = 10.413 for 0.000259 M HClO4, as if the 14.00 of pH + pOH = 14.00 were exact; pKw = 14.00 has two decimal places (Kw = 1.0 × 10−14, two figures), and the module\'s own worked example rounds 14.00 − 1.903 to 12.10, so 14.00 − 3.587 is 10.41, which the fill-in keys at decimal-places:2 last-digit:1 with the plural figures note it shares with part (d)',
   },
   {
@@ -2057,6 +2163,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm78388032(d)',
     kind: 'key',
     erratum: 3676,
+    sourcePrint: '14.4',
     reason: 'the source answer prints pH = 14.4 for 2.5 M KOH; the concentration has two figures, so the pOH, −0.40, and the pH have two decimal places, 14.00 + 0.40 = 14.40, which the fill-in keys with the standing figures note',
   },
   // Chemistry 2e 14.3–14.7 (December 1, 2026).
@@ -2065,6 +2172,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm82380304(f)',
     kind: 'key',
     erratum: 3689,
+    sourcePrint: '6.3 × 10⁻¹³',
     reason: 'the source answer prints K_b = 6.3 × 10−13 for HSO3− as a base; 1.0 × 10−14 ÷ 1.6 × 10−2 is exactly 6.25 × 10−13, a tie, which Section 1.5\'s round-half-to-even writes 6.2 × 10−13; the fill-in keys 6.2 × 10−13 at sig-figs:2 last-digit:1 (the half-up 6.3 graded right too) with the Source note in 1.6\'s wording',
   },
   {
@@ -2073,6 +2181,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.050',
     erratum: 3691,
+    sourcePrint: '0.049',
     reason: 'the source answer prints [C10H14N2] = 0.049 M for 0.050 M nicotine; 0.050 − 0.0002 is 0.0498, which is 0.050 at the stem\'s thousandths place (0.049 truncates), keyed 0.050 with the plural figures note',
   },
   {
@@ -2081,6 +2190,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2\\times10^{-4}',
     erratum: 3691,
+    sourcePrint: '1.9 × 10⁻⁴',
     reason: 'the source answer prints [C10H14N2H+] = [OH−] = 1.9 × 10−4 M; Kb1 = 7 × 10−7 has one figure, so x has one: 2 × 10−4, keyed at sig-figs:1 with the plural figures note',
   },
   {
@@ -2089,6 +2199,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '5\\times10^{-11}',
     erratum: 3691,
+    sourcePrint: '5.3 × 10⁻¹¹',
     reason: 'the source answer prints [H3O+] = 5.3 × 10−11 M; from Kw over the one-figure [OH−] it has one figure, 5 × 10−11, keyed at sig-figs:1 with the plural figures note',
   },
   {
@@ -2096,6 +2207,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm93044768',
     kind: 'key',
     erratum: 3692,
+    sourcePrint: '1.77 × 10⁻⁵',
     reason: 'the source answer prints Kb = 1.77 × 10−5 from pH 11.612 of 0.950 M NH3; the pOH worked through 14.00 has at most two decimal places, so [OH−] and Kb have two figures, 1.8 × 10−5 — the value the module\'s own Check Your Learning on the same data prints — keyed with the standing figures note',
   },
   {
@@ -2112,6 +2224,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '9\\times10^{-5}',
     erratum: 3693,
+    sourcePrint: '0.000094',
     reason: 'the source answer prints [H3O+] = [HS−] = 0.000094 M; the only concentration datum, "approximately 0.1 M", has one figure, so x has one: 9 × 10−5, keyed at sig-figs:1 with the plural figures note',
   },
   {
@@ -2120,6 +2233,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.0\\times10^{-19}',
     erratum: 3693,
+    sourcePrint: '1 × 10⁻¹⁹',
     reason: 'the source answer prints [S2−] = 1 × 10−19 M; [S2−] equals Ka2 exactly (the ratio [HS−]/[H3O+] is 1), and the stem prints Ka2 = 1.0 × 10−19, so the key keeps its two figures, 1.0 × 10−19, with the plural figures note',
   },
   {
@@ -2128,6 +2242,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7\\times10^{-3}',
     erratum: 3694,
+    sourcePrint: '7.2 × 10⁻³',
     reason: 'the source answer prints [C6H4(CO2H)2] = 7.2 × 10−3 M; 0.010 − 0.0028 keeps the thousandths place of 0.010 (a difference is ruled by its last place), 0.007, keyed 7 × 10−3 at sig-figs:1 with the figures note',
   },
   {
@@ -2135,6 +2250,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp153083664(a)',
     kind: 'key',
     erratum: 3695,
+    sourcePrint: '1.5 × 10⁻¹¹',
     reason: 'the source answer prints Ka2 = 1.5 × 10−11 for HTe−; this book\'s Appendix H (and the source\'s own) prints 1.6 × 10−11, which the fill-in keys, linked to Appendix H, with the item Source note "the answer graded for this exercise is this book’s Appendix H value; the source’s answer prints another."',
   },
   {
@@ -2149,6 +2265,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm148474576(c)',
     kind: 'key',
     erratum: 3696,
+    sourcePrint: '5.220',
     reason: 'the source answer prints pH = 5.220 after 3.00 mL of 0.034 M HCl is added to 0.200 L of the buffer; 5.220 is what the unmixed concentrations, 0.200 M and 0.600 M, give when they are taken as the buffer\'s own, but a buffer prepared from equal volumes holds 0.100 M acetic acid and 0.300 M acetate, 0.0200 and 0.0600 mol in 0.200 L, and those give 5.2189, keyed 5.219 at decimal-places:3 last-digit:0 (every number is in the stem; the blind solver named the source\'s reading)',
   },
   {
@@ -2157,6 +2274,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.512',
     erratum: 3697,
+    sourcePrint: '1.5111',
     reason: 'the source answer prints 1.5111 at 15.0 mL; 2.00 mmol in 65.0 mL is 0.03077 M, pH 1.5119, three places from three-figure data: 1.512, with the plural figures note',
   },
   {
@@ -2165,6 +2283,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7.00',
     erratum: 3697,
+    sourcePrint: '7',
     reason: 'the source answer prints "7" at 25.0 mL, the equivalence point; the example above prints pH = 7.00 (pKw = 14.00), keyed 7.00 at decimal-places:2 last-digit:1 with the plural figures note',
   },
   {
@@ -2173,6 +2292,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '12.52',
     erratum: 3697,
+    sourcePrint: '12.523',
     reason: 'the source answer prints 12.523 at 40.0 mL; a pH worked through 14.00 has at most two decimal places, 12.52, with the plural figures note',
   },
   {
@@ -2181,6 +2301,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '8.28',
     erratum: 3698,
+    sourcePrint: '8.29',
     reason: 'the source answer prints 8.29 at the equivalence point (labelled 25.00 mL); it is worked from Kb rounded to 5.6 × 10−11, and Kb carried unrounded gives 8.284, keyed 8.28 with the Source note for a key the source\'s own arithmetic misrounds',
   },
   {
@@ -2189,6 +2310,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '12.10',
     erratum: 3698,
+    sourcePrint: '12.097',
     reason: 'the source answer prints 12.097 at 30.0 mL; a pH worked through 14.00 has at most two decimal places, 12.10',
   },
   {
@@ -2196,6 +2318,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp255636208(c)',
     kind: 'key',
     erratum: 3699,
+    sourcePrint: '5.60',
     reason: 'the source answer prints pH = 5.60 at 39 mL; 40 mL and 39 mL are known to the mL, so the 0.1 mmol of acid left has one figure and the pH one decimal place, 5.6, with the plural figures note',
   },
   {
@@ -2203,6 +2326,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp255636208(e)',
     kind: 'key',
     erratum: 3699,
+    sourcePrint: '11.08',
     reason: 'the source answer prints pH = 11.08 at 41 mL, from [OH−] rounded to 1.2 × 10−3; the 0.1 mmol of excess base has one figure, so the pH has one decimal place, 11.1, with the plural figures note',
   },
   {
@@ -2217,6 +2341,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idm87668752#check',
     kind: 'key',
     erratum: 3791,
+    sourcePrint: '2.9 × 10⁻²²',
     reason: 'the Check Your Learning answer prints "2.9 × 10⁻²² M"; the formation constant it is worked from, Appendix K\'s for Ag(CN)₂⁻, has one significant figure, so the fill-in keys 3 × 10⁻²² mol/L at one figure (decision 26)',
   },
   {
@@ -2225,6 +2350,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: 'HF(l) + BF₃(g) ⟶ H⁺ + BF₄⁻',
     erratum: 3800,
+    sourcePrint: 'BF₄',
     reason: 'the source solution prints the second equation\'s product "BF₄" with no charge, so the equation does not balance in charge; HF + BF₃ gives H⁺ and the tetrafluoroborate ion, BF₄⁻, and the text-in for that reaction keys it (decision 31)',
   },
   {
@@ -2246,6 +2372,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp13270928(d)',
     kind: 'key',
     erratum: 3758,
+    sourcePrint: '7.91 × 10⁻²²',
     reason: '11(d): the source prints 7.91 × 10⁻²² from a rounded molar solubility; the data give 7.95 × 10⁻²² (decision 12)',
   },
   {
@@ -2254,6 +2381,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2.3\\times10^{-5}',
     erratum: 3759,
+    sourcePrint: '2.2 × 10⁻⁵',
     reason: '15(b): the source prints [Ca²⁺] 2.2 × 10⁻⁵ M, a misround of its own 2.26 × 10⁻⁵; the key is 2.3 × 10⁻⁵ (decision 13), and [F⁻] is the stem\'s 0.00133 M at its three figures for the source\'s 0.0013',
   },
   {
@@ -2262,6 +2390,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.00133',
     erratum: 3759,
+    sourcePrint: '0.0013',
     reason: '15(b): the source prints [Ca²⁺] 2.2 × 10⁻⁵ M, a misround of its own 2.26 × 10⁻⁵; the key is 2.3 × 10⁻⁵ (decision 13), and [F⁻] is the stem\'s 0.00133 M at its three figures for the source\'s 0.0013',
   },
   {
@@ -2277,6 +2406,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.224',
     erratum: 3761,
+    sourcePrint: '0.2238',
     reason: '15(c): the source prints [SO₄²⁻] 0.2238 M (four figures from three-figure data; key 0.224) and [Ag⁺] 7.4 × 10⁻³ M, twice a rounded x; the key is 7.3 × 10⁻³ (decision 13)',
   },
   {
@@ -2285,6 +2415,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7.3\\times10^{-3}',
     erratum: 3761,
+    sourcePrint: '7.4 × 10⁻³',
     reason: '15(c): the source prints [SO₄²⁻] 0.2238 M (four figures from three-figure data; key 0.224) and [Ag⁺] 7.4 × 10⁻³ M, twice a rounded x; the key is 7.3 × 10⁻³ (decision 13)',
   },
   {
@@ -2308,6 +2439,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '3\\times10^{-5}',
     erratum: 3765,
+    sourcePrint: '2.9 × 10⁻⁵',
     reason: '17(c): the source prints [C₂O₄²⁻] = 2.9 × 10⁻⁵ M, two figures from the one-figure K_sp of MgC₂O₄; the fill-in keys 3 × 10⁻⁵ (decision 14; the source\'s [Mg²⁺] 0.0244 stands)',
   },
   {
@@ -2324,6 +2456,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '5.2\\times10^{-4}',
     erratum: 3766,
+    sourcePrint: '5.18 × 10⁻⁴',
     reason: '17(d): the source labels the hydroxide concentration "[C₂)₄²⁻] = 0.051 M" (a misprint for [OH⁻], key 0.051 unchanged) and prints [Ca²⁺] 5.18 × 10⁻⁴, three figures from a two-figure K_sp; keyed 5.2 × 10⁻⁴ (decision 14 as amended) (errata 3766, the label, and 3767, the [Ca²⁺] figures)',
   },
   {
@@ -2331,6 +2464,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp14922048',
     kind: 'key',
     erratum: 3770,
+    sourcePrint: '0.72',
     reason: '25: the source keys 0.72 g from Appendix J\'s K_sp for CaSO₄·2H₂O, not the stem\'s 2.4 × 10⁻⁵, which the item keeps; the stem\'s constant gives 0.34 g (decision 15)',
   },
   {
@@ -2338,6 +2472,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp15085264(a)',
     kind: 'key',
     erratum: 3772,
+    sourcePrint: '1.3 × 10⁻⁵',
     reason: '27(a): the source prints 1.3 × 10⁻⁵ M, the value for silver chloride; AgI\'s K_sp gives 1.2 × 10⁻⁸ M for both ions (decision 16)',
   },
   {
@@ -2346,6 +2481,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2.9\\times10^{-2}',
     erratum: 3773,
+    sourcePrint: '2.88 × 10⁻²',
     reason: '27(b): the source prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp; keyed 2.9 × 10⁻² and 1.4 × 10⁻² (decision 16)',
   },
   {
@@ -2354,6 +2490,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.4\\times10^{-2}',
     erratum: 3773,
+    sourcePrint: '1.44 × 10⁻²',
     reason: '27(b): the source prints 2.88 × 10⁻² and 1.44 × 10⁻² M, three figures from a two-figure K_sp; keyed 2.9 × 10⁻² and 1.4 × 10⁻² (decision 16)',
   },
   {
@@ -2362,6 +2499,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '4\\times10^{-5}',
     erratum: 3774,
+    sourcePrint: '3.7 × 10⁻⁵',
     reason: '27(c): the source prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp; keyed 4 × 10⁻⁵ and 7 × 10⁻⁵ (decision 16)',
   },
   {
@@ -2370,6 +2508,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7\\times10^{-5}',
     erratum: 3774,
+    sourcePrint: '7.4 × 10⁻⁵',
     reason: '27(c): the source prints 3.7 × 10⁻⁵ and 7.4 × 10⁻⁵ M, two figures from a one-figure K_sp; keyed 4 × 10⁻⁵ and 7 × 10⁻⁵ (decision 16)',
   },
   {
@@ -2377,6 +2516,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     exercise: 'fs-idp1351072(a)',
     kind: 'key',
     erratum: 3775,
+    sourcePrint: '1.45 × 10⁻⁴',
     reason: '29(a): the source prints 1.45 × 10⁻⁴, three figures from the two-figure [Cl⁻]; keyed 1.5 × 10⁻⁴ (decision 17)',
   },
   {
@@ -2385,6 +2525,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2.28',
     erratum: 3777,
+    sourcePrint: '2.25',
     reason: '41: the source works from Appendix J\'s 1.4 × 10⁻⁷ for NiCO₃, not the stem\'s 1.36 × 10⁻⁷; the stem\'s constants give 2.28 L and 7.4 × 10⁻⁷ g (decision 19)',
   },
   {
@@ -2393,6 +2534,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7.4\\times10^{-7}',
     erratum: 3777,
+    sourcePrint: '7.2 × 10⁻⁷',
     reason: '41: the source works from Appendix J\'s 1.4 × 10⁻⁷ for NiCO₃, not the stem\'s 1.36 × 10⁻⁷; the stem\'s constants give 2.28 L and 7.4 × 10⁻⁷ g (decision 19)',
   },
   {
@@ -2401,6 +2543,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     itemType: 'fillin',
     erratum: 3782,
+    sourcePrint: '1.23 × 10⁻³',
     reason: '57: the source\'s 1.23 × 10⁻³ g takes the cube root of K_sp/6 for K_sp/4; the stem\'s K_sp and molar mass give 1.4 × 10⁻³ g (decision 23)',
   },
   {
@@ -2416,6 +2559,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '4\\times10^{-21}',
     erratum: 3806,
+    sourcePrint: '4.4 × 10⁻²²',
     reason: 'printed 90: the source prints 4.4 × 10⁻²² M; Appendix K\'s K_f for Fe(CN)₆³⁻, 2 × 10⁴³ (one figure), gives 0.0888/(2 × 10⁴³ × (1.0 × 10⁻⁴)⁶) = 4.44 × 10⁻²¹, keyed 4 × 10⁻²¹; no route through this book\'s data reproduces the print (decision 8)',
   },
   {
@@ -2424,6 +2568,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '7.63',
     erratum: 3807,
+    sourcePrint: '7.66',
     reason: 'printed 99: the stem prints K = 1.0 × 10⁻²⁶ for H₂S and the source\'s 7.66 was worked from 8.9 × 10⁻²⁷ (Appendix H\'s K_a1 K_a2); the stem stands and its constant gives pH 7.63 (decision 10)',
   },
   {
@@ -2432,6 +2577,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.78\\times10^{-9}',
     erratum: 3808,
+    sourcePrint: '1.77 × 10⁻⁹',
     reason: 'printed 101(c): the source\'s ion product 1.77 × 10⁻⁹ squares [F⁻] rounded to 1.33 × 10⁻³; carried, 1.00 × 10⁻³ × (1.3333 × 10⁻³)² = 1.78 × 10⁻⁹ (decision 11)',
   },
   {
@@ -2476,6 +2622,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.02444',
     erratum: 3765,
+    sourcePrint: '0.0244',
     reason: '17(c): the source prints [Mg²⁺] = 0.0244 M, three figures where the data (2.250 L, 8.156 g) give four; the fill-in keys 0.02444 (figures)',
   },
   {
@@ -2491,6 +2638,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '107.2',
     erratum: 3832,
+    sourcePrint: '107',
     reason: 'printed 21(a): the source prints 107 J/K, three figures where Appendix G\'s entropies (SnCl₄(l) 258.6, SnCl₄(g) 365.8) give 107.2 to the tenths place; the fill-in keys 107.2 (figures)',
   },
   {
@@ -2499,6 +2647,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '133.23',
     erratum: 3832,
+    sourcePrint: '133.2',
     reason: 'printed 21(c): the source prints 133.2 J/K, four figures where Appendix G\'s entropies (Cu(s) 33.15, Cu(g) 166.38) give 133.23 to the hundredths place; the fill-in keys 133.23 (figures)',
   },
   {
@@ -2507,6 +2656,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2.9',
     erratum: 3833,
+    sourcePrint: '2.86',
     reason: 'printed 29(a): the source prints 2.86 J/K, to the hundredths place where Appendix G\'s entropies O₂(g) 205.2 and CO₂(g) 213.8 end at the tenths (213.8 − (5.740 + 205.2) = 2.86, 2.9 at the tenths); the fill-in keys 2.9 (figures)',
   },
   {
@@ -2515,6 +2665,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '-120.8',
     erratum: 3834,
+    sourcePrint: '−120.6',
     reason: 'Example 16.5\'s Check Your Learning: the source prints −120.6 J K⁻¹ mol⁻¹ for H₂(g) + C₂H₄(g) ⟶ C₂H₆(g); Table 16.2 and Appendix G (H₂ 130.7, C₂H₄ 219.3, C₂H₆ 229.2) give 229.2 − 350.0 = −120.8 J/K, which the fill-in keys; the source\'s value does not follow from the table\'s data',
   },
   {
@@ -2523,6 +2674,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '100.4',
     erratum: 3835,
+    sourcePrint: '102.0',
     reason: 'Example 1\'s Check Your Learning: the source prints ΔG° = 102.0 kJ/mol for C₂H₆(g) ⟶ H₂(g) + C₂H₄(g); Appendix G gives 100.4 by both routes (ΔH° − TΔS° at 298 K, 136.4 − 36.0; and ΔG°f, 68.4 − (−32.0)), which the fill-in keys; no route through this book\'s data reaches 102.0',
   },
   {
@@ -2531,6 +2683,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '314',
     erratum: 3836,
+    sourcePrint: '313',
     reason: 'Example 5\'s Check Your Learning: the source prints 313 K for the boiling point of CS₂; Appendix G gives ΔH°/ΔS° = 313.87 K, 314 K at the three figures of 27.2 kJ/mol — the print is the quotient truncated; the fill-in keys 314',
   },
   {
@@ -2539,6 +2692,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '-291.8',
     erratum: 3837,
+    sourcePrint: '−291.9',
     reason: 'printed 33(c): Appendix G gives −53.6 − 238.25 = −291.85 kJ exactly, a tie at the tenths; Section 1.5\'s round-half-to-even gives −291.8, which the fill-in keys; the source rounds half up to −291.9',
   },
   {
@@ -2547,6 +2701,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '-154.2',
     erratum: 3837,
+    sourcePrint: '−154.3',
     reason: 'printed 33(f): Appendix G gives −58.2 − 29.25 − 66.8 = −154.25 kJ exactly, a tie at the tenths; Section 1.5\'s round-half-to-even gives −154.2, which the fill-in keys; the source prints −154.3',
   },
   {
@@ -2555,6 +2710,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '566.2',
     erratum: 3838,
+    sourcePrint: '566',
     reason: 'printed 37(b): the source prints 566 °C, three figures where the data give T = 839.4 K (four figures), 566.2 °C; the fill-in keys 566.2 (figures)',
   },
   {
@@ -2563,6 +2719,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.040',
     erratum: 3839,
+    sourcePrint: '0.04',
     reason: 'printed 41(e): the source prints K = 0.04, one figure where the given 8.0 kJ gives two; the fill-in keys 0.040 (figures); the stem prints SnCl₄(l) ⟶ SnCl₄(g) where the source prints (l) on both sides (the footer says so)',
   },
   {
@@ -2571,6 +2728,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '2.421\\times10^{-3}',
     erratum: 3840,
+    sourcePrint: '2.51 × 10⁻³',
     reason: 'printed 43(b): the source prints K = 2.51 × 10⁻³; Appendix G\'s data give 2.421 × 10⁻³ (four figures), which the fill-in keys',
   },
   {
@@ -2579,6 +2737,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.229',
     erratum: 3841,
+    sourcePrint: '0.219',
     reason: 'printed 43(d): the source prints K = 0.219; Appendix G\'s data give 0.229, which the fill-in keys (one cause with printed 47)',
   },
   {
@@ -2587,6 +2746,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '286',
     erratum: 3841,
+    sourcePrint: '287',
     reason: 'printed 47: the source prints 287 K; Appendix G\'s data give 286 K, which the fill-in keys (one cause with printed 43(d))',
   },
   {
@@ -2602,6 +2762,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '6.30\\times10^{18}',
     erratum: 3842,
+    sourcePrint: '5.35 × 10¹⁵',
     reason: 'printed 49: the source prints K = 5.35 × 10¹⁵; Appendix G\'s free energies of formation at 25 °C give 6.30 × 10¹⁸ (8.314 J/(mol K); Appendix D\'s R gives 6.28, hence last-digit:2), which the fill-in keys; the stem adds the temperature and the appendix parenthesis (the footer says so)',
   },
   {
@@ -2610,7 +2771,22 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.0313',
     erratum: 3844,
-    reason: 'printed 60(b): the source prints K_p = 0.031, two figures where the data (8.58 kJ/mol, 298 K) give three; the fill-in keys 0.0313 (figures); 60(d)\'s model answer keeps the source\'s 0.031 atm',
+    sourcePrint: '0.031',
+    reason: 'printed 60(b): the source prints K_p = 0.031, two figures where the data (8.58 kJ/mol, 298 K) give three; the fill-in keys 0.0313 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
+    exercise: 'fs-idm208071680(d)',
+    kind: 'solution',
+    erratum: 3844,
+    reason: 'printed 60(d): the source\'s answer prints the limiting pressure as 0.031 atm twice, the two-figure K_p of 60(b); the model answer prints 0.0313 atm, the value 60(b)\'s fill-in keys, so the page does not print the superseded value beside the corrected key (lint corrected-key-source-value)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50725056(c)',
+    kind: 'solution',
+    erratum: 3943,
+    reason: 'printed 33(c): the exercise asks for the molecular structure of Si2H6 and the source\'s answer says only that it is linear along the Si-Si bond, which gives no geometry about either silicon atom; the model answer keeps that sentence and adds one saying the four bonds about each silicon atom point to the corners of a tetrahedron, and the Source note after the block says a sentence was added',
   },
   {
     page: 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md',
@@ -2625,6 +2801,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.46',
     erratum: 3887,
+    sourcePrint: '0.4626',
     reason: 'printed 21(b): the source prints +0.4626 V, worked with copper\'s +0.337 V (the module\'s body text, its figure, Appendix L); the page\'s table prints +0.34 V, from which Example 1 works this same reaction to +0.46 V, which the fill-in keys',
   },
   {
@@ -2640,6 +2817,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '-56.1',
     erratum: 3898,
+    sourcePrint: '−56.2',
     reason: 'Example 1\'s Check Your Learning: the source prints −56.2 kJ/mol, worked from E°cell rounded to +0.291 V and used again; Appendix L\'s 0.153 − (−0.1375) = 0.2905 V carried unrounded gives −2 × 96,485 × 0.2905 = −56.058 kJ, −56.1 kJ/mol (an item Source note after the K item covers both)',
   },
   {
@@ -2648,6 +2826,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '6.5\\times10^{9}',
     erratum: 3898,
+    sourcePrint: '6.8 × 10⁹',
     reason: 'Example 1\'s Check Your Learning: the source prints K = 6.8 × 10⁹, worked from E°cell rounded to +0.291 V and used again; 0.2905 V carried unrounded gives 10^(2 × 0.2905/0.0592) = 6.519 × 10⁹, 6.5 × 10⁹ (RT/F gives 6.621, inside last-digit:1); one Source note after the item covers both corrected keys',
   },
   {
@@ -2656,6 +2835,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1400',
     erratum: 3899,
+    sourcePrint: '1440',
     reason: 'Example 2\'s Check Your Learning: the source prints Q = 1440, three figures from concentrations of two (0.15²/0.025³ = 1440.0); the fill-in keys 1400 at sig-figs:2 (the standing figures note after the E_cell item covers both)',
   },
   {
@@ -2664,6 +2844,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '1.968',
     erratum: 3899,
+    sourcePrint: '1.97',
     reason: 'Example 2\'s Check Your Learning: the source prints +1.97 V; Appendix L\'s 0.337 − (−1.662) = 1.999 V is good to the third decimal, and 1.999 − (0.0592/6) log 1440 = 1.96784 is +1.968 V at four figures (the standing figures note)',
   },
   {
@@ -2672,6 +2853,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '-2.753',
     erratum: 3897,
+    sourcePrint: '−2.733',
     reason: 'printed 29(c): the source prints −2.733 V for the cell potential under the stated conditions, which no route reaches; Q = 0.11³/(0.023² × 1.0⁶) = 2.516 and −2.7493 − (0.0592/6) log 2.516 = −2.75325 V, −2.753 V (an item Source note)',
   },
   {
@@ -2680,6 +2862,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '3.1\\times10^{-21}',
     erratum: 3898,
+    sourcePrint: '2.6 × 10⁻²¹',
     reason: 'printed 31(b): the source prints 2.6 × 10⁻²¹, worked from E° rounded to −0.77 V and used again; −1.17 − (−0.4030) = −0.7670 V carried unrounded gives exp(2 × 96,485.332 × (−0.7670)/(8.314463 × 377)) = 3.114 × 10⁻²¹, 3.1 × 10⁻²¹ (the unrounded-data note)',
   },
   {
@@ -2688,6 +2871,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '4.7\\times10^{21}',
     erratum: 3899,
+    sourcePrint: '4.693 × 10²¹',
     reason: 'printed 31(c): the source prints 4.693 × 10²¹, four figures where 0.851 − 0.21 = 0.641 V is good to two; the RT/F route gives 4.680 × 10²¹ (4.7, the source\'s own value at two figures) and the 0.0592 V route 4.523 (4.5), taken by last-digit:2 (the standing figures note)',
   },
   {
@@ -2696,6 +2880,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '4.2\\times10^{15}',
     erratum: 3903,
+    sourcePrint: '3.5 × 10¹⁵',
     reason: 'printed 33(b): the source prints Q = 3.5 × 10¹⁵ for the dead battery, worked from E°cell rounded to 0.46 V; Appendix L\'s 0.7996 − 0.337 = 0.4626 V carried unrounded with the 0.0592 V of Section 17.4 gives 10^(2 × 0.4626/0.0592) = 4.250 × 10¹⁵, 4.2 × 10¹⁵ (RT/F 4.356, 4.4, two units apart: last-digit:2); one plural Source note after the concentration item covers both',
   },
   {
@@ -2704,6 +2889,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '5.1\\times10^{-9}',
     erratum: 3903,
+    sourcePrint: '5.6 × 10⁻⁹',
     reason: 'printed 33(c): the source prints [Ag⁺] = 5.6 × 10⁻⁹ M, from its 3.5 × 10¹⁵; with K carried unrounded, √(0.11/4.250 × 10¹⁵) = 5.088 × 10⁻⁹ M, 5.1 × 10⁻⁹ (RT/F 5.03, 5.0, inside last-digit:1); the plural Source note after this item',
   },
   {
@@ -2726,6 +2912,7 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'key',
     key: '0.83',
     erratum: 3917,
+    sourcePrint: '0.79',
     reason: 'printed 48: the source prints 0.79 L, reached only by ignoring the water vapor its own hint asks about, at 20–22 °C; n(H₂) = 2.345 × 2700/(2 × 96,485) = 0.032811 mol at 25 °C (298.15 K) under 760 − 23.8 torr gives 0.8287 L, 0.83 L (an item Source note)',
   },
   {
@@ -2734,6 +2921,60 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 3924,
     reason: 'printed 3: the source solution prints “Na + I₂ ⟶ 2NaI”, unbalanced in sodium; the model answer prints 2Na + I₂ ⟶ 2NaI, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(a)',
+    kind: 'key',
+    key: '79.3',
+    erratum: 3942,
+    sourcePrint: '87',
+    reason: 'printed 41(a): the source prints ΔH° = 87 kJ for BF₃(g) + 3H₂O(l) ⟶ B(OH)₃(s) + 3HF(g); Appendix G (H₃BO₃(s) −1094.33, HF(g) −273.3, BF₃(g) −1136.0, H₂O(l) −285.83) gives 79.26 kJ, 79.3 at the tenths, which the fill-in keys; no route through this book\'s data reaches 87',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(a)',
+    kind: 'key',
+    key: '35.6',
+    erratum: 3942,
+    sourcePrint: '44',
+    reason: 'printed 41(a): the source prints ΔG° = 44 kJ; Appendix G\'s free energies of formation (−968.92, −275.4, −1119.4, −237.1) give 35.58 kJ, 35.6, which the fill-in keys (ΔH° − TΔS° gives 35.78 at 298.15 K and 35.80 at 298 K); the source\'s 44 is its own rounded 87 kJ less 298 K × 145.83 J/K (43.54), a value that does not follow from Appendix G\'s data',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(b)',
+    kind: 'key',
+    key: '-110.0',
+    erratum: 3942,
+    sourcePrint: '−109.9',
+    reason: 'printed 41(b): the source prints ΔH° = −109.9 kJ for BCl₃(g) + 3H₂O(l) ⟶ B(OH)₃(s) + 3HCl(g); Appendix G (H₃BO₃(s) −1094.33, HCl(g) −92.307, BCl₃(g) −403.8, H₂O(l) −285.83) gives −109.961 kJ, −110.0 at the tenths BCl₃\'s −403.8 leaves, which the fill-in keys; the print is the sum truncated',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(b)',
+    kind: 'key',
+    key: '-154.8',
+    erratum: 3942,
+    sourcePrint: '−154.7',
+    reason: 'printed 41(b): the source prints ΔG° = −154.7 kJ; Appendix G\'s free energies of formation (−968.92, −95.299, −388.7, −237.1) give −154.817 kJ, −154.8, which the fill-in keys (ΔH° − TΔS° gives −154.51 at 298.15 K); neither route through this book\'s data gives −154.7',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(c)',
+    kind: 'key',
+    key: '-510.1',
+    erratum: 3942,
+    sourcePrint: '−510',
+    reason: 'printed 41(c): the source prints ΔH° = −510 kJ, three figures where Appendix G\'s data (B₂H₆(g) 36.4, to the tenths) give −510.08 kJ, −510.1 (four figures); the fill-in keys −510.1 (figures)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md',
+    exercise: 'fs-idp50984592(c)',
+    kind: 'key',
+    key: '-602.8',
+    erratum: 3942,
+    sourcePrint: '−601.5',
+    reason: 'printed 41(c): the source prints ΔG° = −601.5 kJ for B₂H₆(g) + 6H₂O(l) ⟶ 2B(OH)₃(s) + 6H₂(g); Appendix G\'s free energies of formation (H₃BO₃(s) −968.92, B₂H₆(g) 87.6, H₂O(l) −237.1) give −602.84 kJ, −602.8, which the fill-in keys (ΔH° − TΔS° gives −602.43 at 298.15 K); no route through this book\'s data reaches −601.5',
   },
 ]);
 
@@ -4472,6 +4713,19 @@ export function electrodeProducts(question, closing) {
   return [element, `${element}2`];
 }
 
+/**
+ * The values of an answer that gives each element's number with its sign
+ * AFTER it, as a charge prints — "H = 1+, C = 2+, and N = 3−" (18.4's
+ * printed 47, oxidation numbers): `[{ symbol, numeral }]`, each numeral
+ * signed (N's −3), or [] unless two or more symbols are read so.
+ */
+export function chargeStylePairs(answer) {
+  const pairs = [...String(answer ?? '').matchAll(/(?<![A-Za-z])([A-Z][a-z]?)\s*=\s*(\d+)\s*([+−–-])(?![\d])/g)]
+    .map((match) => ({ symbol: match[1], numeral: printedNumerals(`${match[3] === '+' ? '' : '−'}${match[2]}`)[0] }))
+    .filter((entry) => entry.numeral && ALL_SYMBOLS.has(entry.symbol));
+  return new Set(pairs.map((entry) => entry.symbol)).size >= 2 ? pairs : [];
+}
+
 function heldNumber(answer, question, key) {
   // One value printed twice ("41,360 J/mol or 41.4 kJ/mol", 10.3) under a
   // closing that names the unit of one print ("Enter … in kJ/mol."): the
@@ -4706,6 +4960,17 @@ function heldNumber(answer, question, key) {
       .filter((symbol) => new RegExp(`(?<![A-Za-z])${symbol}(?![A-Za-z])`).test(closing));
     if (asked.length === 1) {
       const held = workedPairs.filter((entry) => entry.symbol === asked[0]);
+      return held.some((entry) => sameNumeral(entry.numeral, key)) ? null : { what: `the number for ${asked[0]}`, numerals: held.map((entry) => entry.numeral) };
+    }
+  }
+  // …or "Sym = n±", the sign after the number (`chargeStylePairs`): the
+  // item that closes "Enter the oxidation number of N …" is held to N's −3.
+  const charged = chargeStylePairs(answer);
+  if (charged.length) {
+    const asked = [...new Set(charged.map((entry) => entry.symbol))]
+      .filter((symbol) => new RegExp(`(?<![A-Za-z])${symbol}(?![A-Za-z])`).test(closing));
+    if (asked.length === 1) {
+      const held = charged.filter((entry) => entry.symbol === asked[0]);
       return held.some((entry) => sameNumeral(entry.numeral, key)) ? null : { what: `the number for ${asked[0]}`, numerals: held.map((entry) => entry.numeral) };
     }
   }
@@ -7051,7 +7316,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return dataDiffers(held.numerals) ?? nearUnmassed(held.numerals)
         ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for ${held.what}, which source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}` };
     }
-    const same = printed.filter((numeral) => sameNumeral(numeral, key));
+    // A number printed with its sign after it ("N = 3−") is the signed number.
+    const same = [...printed, ...chargeStylePairs(said).map((entry) => entry.numeral)].filter((numeral) => sameNumeral(numeral, key));
     if (!same.length) {
       // A count the source spells out: "(a) two; (b) three".
       const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
@@ -7110,7 +7376,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // A part's own formula printed as the drawing's label ("SeF₆: [structure]";
   // "Cl₂BBCl₂: [structure]" for the part "Cl₂BBCl₂ (contains a B–B bond)",
   // 7.3) is no word of the answer: the drawing is.
-  const labelOnly = unit.partText && /:\s*$/.test(unit.answer) && tightMember(unit.answer.replace(/:\s*$/, '')) === tightMember(unit.partText.replace(/\([^)]*\)/g, ''));
+  // Only a parenthesis after a space is a remark on the part; a formula's
+  // own ("B(OH)₃", "B(CH₃)₃", 18.3's printed 29) is the formula's.
+  const labelOnly = unit.partText && /:\s*$/.test(unit.answer) && tightMember(unit.answer.replace(/:\s*$/, '')) === tightMember(unit.partText.replace(/\s+\([^)]*\)/g, ''));
   if ((!unit.answer.trim() || labelOnly) && (unit.answerMedia || []).length) {
     const missing = unit.answerMedia.filter((file) => !(item.figures || []).includes(file));
     // Words beside the source's image (a describing sentence, or 10.4's

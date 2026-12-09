@@ -422,3 +422,40 @@ test('a Greek letter and its English name are one spelling, either way round (No
   assert.deepEqual(acceptedForms('delta', 'Δ'), ['delta']);
   assert.deepEqual(acceptedForms('β-oxidation', 'beta-oxidation'), ['beta oxidation']);
 });
+
+// Chemistry 2e 18.3's printed 37 names metalloid compounds both ways —
+// "tellurium dioxide or tellurium(IV) oxide", "silane or silicon(IV)
+// hydride" — and the module names its silicon halides with prefixes
+// ("silicon tetrafluoride"). Against a key whose element is a metalloid and
+// that prints a Roman numeral, a Greek-prefix name whose counts give that
+// numeral is the same compound named the other way: correct. The numeral
+// messages speak of an oxidation state, not a metal ion (December 9, 2026).
+test('a metalloid compound\'s prefix name is correct against its Roman-numeral key, and the numeral messages say "element"', async () => {
+  const { METALLOID_MISSING_NUMERAL_MESSAGE, METALLOID_ARABIC_NUMERAL_MESSAGE } = await import('./check-text.mjs');
+  const status = (typed, key) => gradeText(typed, key).status;
+  assert.equal(status('germanium tetrafluoride', 'germanium(IV) fluoride'), 'correct');
+  assert.equal(status('germanium difluoride', 'germanium(IV) fluoride'), 'incorrect');
+  // "antimony trisulfide" counts one antimony to three sulfurs, +6: another compound by its counts.
+  assert.equal(status('antimony trisulfide', 'antimony(III) sulfide'), 'incorrect');
+  assert.equal(status('diantimony trisulfide', 'antimony(III) sulfide'), 'correct');
+  assert.equal(status('antimony pentasulfide', 'antimony(III) sulfide'), 'incorrect');
+  assert.equal(status('silicon tetrahydride', 'silicon(IV) hydride'), 'correct');
+  assert.equal(status('germanium tetrahydride', 'germanium(IV) hydride'), 'correct');
+  assert.equal(status('tellurium dioxide', 'tellurium(IV) oxide'), 'correct');
+  assert.equal(status('arsenic trichloride', 'arsenic(III) chloride'), 'correct');
+  assert.equal(status('boron trifluoride', 'boron(III) fluoride'), 'correct');
+  assert.equal(status('germane', 'germanium(IV) hydride'), 'incorrect');
+  assert.equal(checkText('germanium tetrafluoride', 'germanium(IV) fluoride'), 'correct');
+  assert.deepEqual(gradeText('germanium fluoride', 'germanium(IV) fluoride'), { status: 'incorrect', message: METALLOID_MISSING_NUMERAL_MESSAGE });
+  assert.deepEqual(gradeText('antimony sulfide', 'antimony(III) sulfide'), { status: 'incorrect', message: METALLOID_MISSING_NUMERAL_MESSAGE });
+  assert.deepEqual(gradeText('tellurium(4) oxide', 'tellurium(IV) oxide'), { status: 'form', message: METALLOID_ARABIC_NUMERAL_MESSAGE });
+  assert.deepEqual(gradeText('silicon(4) hydride', 'silane', { accept: 'silicon(IV) hydride' }), { status: 'form', message: METALLOID_ARABIC_NUMERAL_MESSAGE });
+  for (const message of [METALLOID_MISSING_NUMERAL_MESSAGE, METALLOID_ARABIC_NUMERAL_MESSAGE]) assert.doesNotMatch(message, /\bmetal\b|\bion\b/);
+  // The metal cases, unchanged.
+  assert.deepEqual(gradeText('titanium tetrachloride', 'titanium(IV) chloride'), { status: 'form', message: PREFIX_NAME_MESSAGE });
+  assert.deepEqual(gradeText('iron chloride', 'iron(II) chloride'), { status: 'incorrect', message: MISSING_NUMERAL_MESSAGE });
+  assert.deepEqual(gradeText('iron(2) chloride', 'iron(II) chloride'), { status: 'form', message: ARABIC_NUMERAL_MESSAGE });
+  assert.equal(status('titanium trichloride', 'titanium(IV) chloride'), 'incorrect');
+  // A molecular compound's prefix name keyed as such is untouched.
+  assert.equal(status('carbon tetrachloride', 'carbon tetrachloride'), 'correct');
+});

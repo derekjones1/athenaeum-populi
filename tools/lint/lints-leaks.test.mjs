@@ -1064,3 +1064,15 @@ test('a multiple choice keyed with an ion, printed only as a concentration label
   const named = { kind: 'selfcheck', closed: true, params: {}, inner: 'Add OH⁻ to precipitate the zinc.\n===CHECKS===\nadd OH⁻' };
   assert.equal(selfcheckForwardLeak(named, choice)?.member, 'OH⁻', 'printed outside brackets it still leaks');
 });
+
+// Chemistry 2e 18.4's printed 49 lists its members with semicolons and
+// "and" ("F; Cl; O; and S."): a stem that so lists the key's order or its
+// reverse answers the item as surely as a comma list (December 9, 2026).
+test('an ordering stem listed with semicolons is read for the key\'s order and its reverse', async () => {
+  const { orderingStemAnswers } = await import('./lints-leaks.mjs');
+  const key = 'S < Cl < O < F';
+  assert.ok(orderingStemAnswers('Arrange the following in order of increasing electronegativity: F; O; Cl; and S.', key));
+  assert.ok(orderingStemAnswers('Arrange the following in order of increasing electronegativity: S; Cl; O; and F.', key));
+  assert.equal(orderingStemAnswers('Arrange the following in order of increasing electronegativity: F; Cl; O; and S.', key), null);
+  assert.ok(orderingStemAnswers('List the following atoms in order of increasing radius: Mg, Ca, Rb, Cs.', 'Mg < Ca < Rb < Cs'));
+});

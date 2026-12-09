@@ -624,7 +624,10 @@ export function twoUnitAnswer(answer, stem) {
 const INTERVAL_IN_HEAD = /(\d+(?:\.\d+)?)\s*[−–-]\s*(\d+(?:\.\d+)?)\s*([A-Za-z]+)\b/;
 const QUANTITY_STOP = new Set(['the', 'and', 'for', 'of', 'rate', 'rates']);
 /** The Arrhenius equation's symbols, each a heading's whole text, and the names a closing asks them by. */
-const SYMBOL_QUANTITIES = [[/^E\s*_?\s*\{?\s*a\s*\}?$/, 'activation energy'], [/^A$/, 'frequency factor'], [/^k$/, 'rate constant']];
+// A change of a state function by its symbol (18.3's printed 41: "ΔH° = 87
+// kJ; ΔG° = 44 kJ"), asked by "Enter the standard enthalpy change …".
+const SYMBOL_QUANTITIES = [[/^E\s*_?\s*\{?\s*a\s*\}?$/, 'activation energy'], [/^A$/, 'frequency factor'], [/^k$/, 'rate constant'],
+  [/^(?:Δ|\\Delta)\s*H\s*°?$/, 'enthalpy change'], [/^(?:Δ|\\Delta)\s*G\s*°?$/, 'free energy change'], [/^(?:Δ|\\Delta)\s*S\s*°?$/, 'entropy change']];
 /**
  * The named quantities of an answer segment, or [] — each `{ printed,
  * numeral, interval, words, formula }` — only when EVERY piece of the

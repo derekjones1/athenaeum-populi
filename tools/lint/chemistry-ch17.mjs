@@ -237,6 +237,23 @@ export function bodyEquationBalances(text) {
     const before = body.slice(0, span.index).trimEnd();
     const paragraph = before.slice(before.lastIndexOf('\n\n') + 1);
     if (UNBALANCED_SAID.test(span.tex) || UNBALANCED_SAID.test(paragraph.replace(/\$\$[\s\S]*?\$\$/g, ''))) continue;
+    // An equation set in the cells of an array, one `\ce{…}` a cell (18.4's
+    // rows of oxidation numbers under "S(s) + O₂(g) ⟶ 2SO₂(s)", the source's
+    // print, which no group alone carried): a row that is nothing but `\ce`
+    // groups, plus signs, and cell marks is read as the one equation it prints.
+    for (const array of span.tex.matchAll(/\\begin\{array\}\{[^}]*\}([\s\S]*?)\\end\{array\}/g)) {
+      for (const row of array[1].split(/\\\\/)) {
+        const groups = ceGroups(row);
+        if (groups.length < 2) continue;
+        let rest = row;
+        for (const group of groups) rest = rest.replace(`\\ce{${group.body}}`, ' ');
+        if (/[^\s+&]/.test(rest)) continue;
+        const joined = row.replace(/\\ce\s*\{/g, ' ').replace(/[&}]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (!/->|<=>|<-->|⟶|→|⇌/.test(joined)) continue;
+        const { read, balanced } = equationBalance(joined);
+        if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`${joined.slice(0, 70)}\`, set across the cells of an array, does not balance in atoms and charge — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
+      }
+    }
     for (const group of ceGroups(span.tex)) {
       if (!/->|<=>|<-->|⟶|→|⇌/.test(group.body)) continue;
       // A group that is part of an equation printed across several (14.3's

@@ -1895,3 +1895,16 @@ test('chapter 10: an answer that is one part\'s letter and words is a closed set
   assert.equal(judgeKeyedUnit({ type: 'textin', question: asked, answer: 'CH₄ < C₂H₆ < C₃H₈', form: 'ordering' }, units)?.status, 'confirmed');
   assert.equal(judgeKeyedUnit({ type: 'textin', question: asked, answer: 'C₂H₆ < C₃H₈ < CH₄', form: 'ordering' }, units)?.status, 'key-differs', 'the order as the stem lists it');
 });
+
+// Chemistry 2e 18.3's printed 41: "ΔH° = 87 kJ; ΔG° = 44 kJ" — a heading
+// that is the symbol of a change of a state function is read as that
+// change's name, by which a closing asks it (December 9, 2026).
+test('a Δ H, Δ G, or Δ S heading names its quantity for a closing', async () => {
+  const { labelledQuantities, askedQuantity } = await import('./keyed-units.mjs');
+  const entries = labelledQuantities('Δ H ° = 87 kJ; Δ G ° = 44 kJ');
+  assert.equal(entries.length, 2);
+  assert.equal(askedQuantity(entries, 'Enter the standard enthalpy change in kilojoules.')?.numeral.printed, '87');
+  assert.equal(askedQuantity(entries, 'Enter the standard free energy change in kilojoules.')?.numeral.printed, '44');
+  const entropy = labelledQuantities('Δ S° = 24.7 J/K; Δ G° = −3.2 kJ');
+  assert.equal(askedQuantity(entropy, 'Enter the standard entropy change in J/K.')?.numeral.printed, '24.7');
+});

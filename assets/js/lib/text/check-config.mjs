@@ -151,6 +151,10 @@ export const CONFIGURATION_COUNT = 'That configuration does not hold the number 
  * about whether the configuration is right.
  */
 const LABEL = /^\s*([A-Z][a-z]?)\s*(\^?\s*\{?\s*(?:\d*\s*[+\-−–⁺⁻]|[+\-−–⁺⁻]\s*\d*|[⁰¹²³⁴-⁹]*[⁺⁻])\s*\}?)?\s*:\s*/;
+// A key that prints an empty subshell (Chemistry 2e 18.3's printed 31, "including
+// any empty orbitals in the valence shell": …3p²3d⁰) asks for it; says nothing
+// of which subshell.
+export const CONFIGURATION_EMPTY = 'That is the right configuration — now write the empty subshell the question asks for too, with 0 after it.';
 export const CONFIGURATION_LABEL = 'Type the configuration alone, without the symbol of the atom or ion before it.';
 /** A label as `{ symbol, charge }` (charge a signed number), or null. */
 function readLabel(text) {
@@ -190,7 +194,13 @@ export function checkConfiguration(input, answer) {
   const electrons = expanded(typed);
   if (!electrons) return { status: 'incorrect', message: CONFIGURATION_REPEATED };
   if (sameElectrons(electrons, keyElectrons)) {
+    // The empty subshells a key prints are part of the answer; an empty
+    // subshell it does not print is not. A key with none is read as before.
+    const zeros = (config) => new Set(config.subshells.filter((subshell) => subshell.count === 0).map((subshell) => subshell.label));
+    const keyZeros = zeros(key);
+    if (keyZeros.size && [...zeros(typed)].some((label) => !keyZeros.has(label))) return { status: 'incorrect' };
     if (typed.core && !key.core) return { status: 'form', message: CONFIGURATION_CORE };
+    if (keyZeros.size && [...keyZeros].some((label) => !zeros(typed).has(label))) return { status: 'form', message: CONFIGURATION_EMPTY };
     return { status: 'correct' };
   }
   if (total(electrons) === total(keyElectrons)) return { status: 'incorrect', message: CONFIGURATION_DISTRIBUTION };

@@ -102,8 +102,9 @@ export function chemSpans(printedQuestion, form) {
   // itself) — and any chain the stem prints with < or >.
   if (form === 'ordering') {
     const MEMBER = '[A-Z][a-z]?[\\d₀-₉]*(?:\\^?[\\d⁰¹²³⁴-⁹]*[+\\-⁺⁻−–])?';
-    const list = new RegExp(`${MEMBER}(?:\\s*(?:,|<|>|,?\\s+and)\\s*${MEMBER})+`, 'g');
-    return [...new Set([...question.matchAll(list)].map((m) => m[0].trim().replace(/,?\s+and\s+/g, ', ')))];
+    // A list set with semicolons ("F; Cl; O; and S", 18.4) is a list too.
+    const list = new RegExp(`${MEMBER}(?:\\s*(?:,|;|<|>|[,;]?\\s+and)\\s*${MEMBER})+`, 'g');
+    return [...new Set([...question.matchAll(list)].map((m) => m[0].trim().replace(/[,;]?\s+and\s+/g, ', ').replace(/\s*;\s*/g, ', ')))];
   }
   // A set of quantum numbers the stem prints, four values in a row ("4 0 0
   // ½") or each labelled ("n = 4, l = 0, mₗ = 0, and mₛ = +½") — 6.3's

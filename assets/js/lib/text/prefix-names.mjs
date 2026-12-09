@@ -100,3 +100,26 @@ export function ionicName(normalized) {
     fixed: FIXED_CHARGE.get(metal.rest) === charge,
   };
 }
+
+// The metalloids (Chemistry 2e 18.3), boron with them: their binary compounds
+// are molecular, and the book names them both ways — "tellurium dioxide or
+// tellurium(IV) oxide", "silicon tetrafluoride" (18.3's printed 37 and body).
+export const METALLOIDS = new Set('boron silicon germanium arsenic antimony tellurium'.split(' '));
+
+/**
+ * A NORMALIZED Greek-prefix name of a metalloid's binary compound read as
+ * the Roman-numeral name its counts give ("germanium tetrafluoride" →
+ * "germanium iv fluoride"), or null. Compared with a key only, never
+ * accepted on its own: counts that give another numeral name another
+ * compound. (December 9, 2026.)
+ */
+export function metalloidNumeralName(normalized) {
+  const [first, second, ...rest] = String(normalized ?? '').split(' ');
+  if (!first || !second) return null;
+  const anion = splitPrefix(second, (root) => ANIONS.has(root));
+  const element = splitPrefix(first, (root) => METALLOIDS.has(root));
+  if (!anion || !element || (!anion.prefixed && !element.prefixed)) return null;
+  const charge = (anion.count * ANIONS.get(anion.rest)) / element.count;
+  if (!Number.isInteger(charge) || charge < 1 || charge >= ROMAN.length) return null;
+  return `${element.rest} ${ROMAN[charge]} ${anion.rest}${rest.length ? ` ${rest.join(' ')}` : ''}`;
+}

@@ -2,8 +2,8 @@
 /**
  * periodic-table — the Chemistry book's periodic table, drawn from its data.
  *
- *   node tools/figures/periodic-table.mjs --write   write the SVG and its manifest entry
- *   node tools/figures/periodic-table.mjs --check   fail when either differs from what --write would produce
+ *   node tools/figures/periodic-table.mjs --write   write each SVG and its manifest entry
+ *   node tools/figures/periodic-table.mjs --check   fail when any differs from what --write would produce
  *
  * The book's atomic masses are `data/chemistry/elements.json` (IUPAC's
  * abridged standard atomic weights). The source's periodic table is a raster
@@ -17,6 +17,13 @@
  * any vendored figure, and an entry `periodic-table` in
  * `data/media/chemistry.json` marked `generated` (vendor-media leaves such an
  * entry alone).
+ *
+ * A second figure, `periodic-table-representative-metals`, is the same
+ * table under another color code (`FIGURES` below): Section 18.1's, which
+ * shades the representative metals apart from the transition and inner
+ * transition metals. Its classes are that section's own, computed from the
+ * data file's groups, series, and classes (`representativeClass`); the
+ * source's raster shades them otherwise and prints the source's masses.
  *
  * Every coordinate is a whole number on a fixed pitch, so the file is the
  * same bytes on every machine and `--check` (run by the tests) can compare
@@ -34,7 +41,8 @@ import { loadElements, printedMass } from '../lib/elements.mjs';
 
 const repositoryRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 export const FIGURE_STEM = 'periodic-table';
-export const FIGURE_FILE = `static/media/chemistry/${FIGURE_STEM}.svg`;
+export const figureFile = (stem) => `static/media/chemistry/${stem}.svg`;
+export const FIGURE_FILE = figureFile(FIGURE_STEM);
 export const MANIFEST_FILE = 'data/media/chemistry.json';
 
 /* ------------------------------------------------------------- geometry */
@@ -76,6 +84,54 @@ export const COLORS = Object.freeze({
 });
 
 const CATEGORY_LABEL = Object.freeze({ metal: 'Metal', metalloid: 'Metalloid', nonmetal: 'Nonmetal', unclassified: 'Not classified' });
+
+/**
+ * Section 18.1's classes. An element with no stable isotope — technetium,
+ * promethium, and every element from polonium on — is "radioactive", as the
+ * source's key has it, whatever else it is; bismuth is counted stable, as
+ * the section counts it among its twenty nonradioactive representative
+ * metals. Of the rest, the d-block of groups 3 to 11 and the two rows of
+ * fifteen are transition or inner transition metals, and a metal of any
+ * other group is a representative metal — group 12 among them, the
+ * section's own reading.
+ */
+export function representativeClass(element) {
+  if (element.number === 43 || element.number === 61 || element.number >= 84) return 'radioactive';
+  if (element.series || (element.group >= 3 && element.group <= 11)) return 'transition';
+  if (element.category === 'metal') return 'representative';
+  if (element.category === 'metalloid' || element.category === 'nonmetal') return element.category;
+  throw new Error(`${element.symbol} has no class in the representative-metals color code`);
+}
+
+/**
+ * The figures this tool draws. `classOf` gives an element's class, `classes`
+ * the key's rows in order (class → label), `fills` each class's shading; a
+ * figure with `sample` shows the enlarged hydrogen box beside its key.
+ */
+export const FIGURES = Object.freeze([
+  Object.freeze({
+    stem: 'periodic-table',
+    classOf: (element) => element.category ?? 'unclassified',
+    classes: CATEGORY_LABEL,
+    fills: COLORS,
+    sample: true,
+    key: Object.freeze({ group: 13, entryTop: 58, entryPitch: 44, swatch: 32, labelSize: 24, stateX: 262 }),
+  }),
+  Object.freeze({
+    stem: 'periodic-table-representative-metals',
+    classOf: representativeClass,
+    classes: Object.freeze({
+      representative: 'Representative metal',
+      transition: 'Transition or inner transition metal',
+      radioactive: 'Radioactive element',
+      metalloid: 'Metalloid',
+      nonmetal: 'Nonmetal',
+    }),
+    fills: Object.freeze({ representative: COLORS.metal, transition: '#bcd3f0', radioactive: '#ffffff', metalloid: COLORS.metalloid, nonmetal: COLORS.nonmetal }),
+    sample: false,
+    key: Object.freeze({ group: 10, entryTop: 54, entryPitch: 37, swatch: 28, labelSize: 24, stateX: 560 }),
+  }),
+]);
 const STATE_LABEL = Object.freeze({ solid: 'Solid', liquid: 'Liquid', gas: 'Gas' });
 
 const xOfGroup = (group) => LEFT + (group - 1) * PITCH;
@@ -135,6 +191,22 @@ export function layout(data) {
   });
 }
 
+/**
+ * The rows of a figure's color key, as data, in the key's own coordinates
+ * (its top-left corner is the origin): `[{ fill, label, x, y, labelX, labelY }]`.
+ * The drawing and the fit test both read this.
+ */
+export function keyRows(figure) {
+  const { entryTop, entryPitch, swatch } = figure.key;
+  return Object.entries(figure.classes).map(([name, label], index) => {
+    const y = entryTop + index * entryPitch;
+    return { name, fill: figure.fills[name], label, x: 18, y, labelX: 30 + swatch, labelY: y + swatch - 7 };
+  });
+}
+
+/** The size of a figure's key: `{ width, height, stateX }`. */
+export const keyBox = (figure) => ({ width: (19 - figure.key.group) * PITCH - 2, height: SAMPLE + 54, stateX: figure.key.stateX });
+
 /** A label's width in pixels on the widest platform the fit allows for. */
 export const fittedWidth = (label) => measureTextWidth(label.text, label.size) * (label.weight === 'bold' ? 1.06 : 1) * FIT_SAFETY;
 
@@ -143,7 +215,8 @@ export const GEOMETRY = Object.freeze({ PITCH, BOX, LEFT, TOP, WIDTH, HEIGHT, F_
 /* -------------------------------------------------------------- drawing */
 
 /** The figure as an SVG document (a string ending in a newline). */
-export function periodicTableSvg(data) {
+export function periodicTableSvg(data, figure = FIGURES[0]) {
+  const fillOf = (element) => figure.fills[figure.classOf(element)];
   const boxes = layout(data);
   const out = [];
   out.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" width="${WIDTH}" height="${HEIGHT}" font-family="${FONT}" fill="${COLORS.text}">`);
@@ -171,7 +244,7 @@ export function periodicTableSvg(data) {
   out.push(`<rect x="${xOfGroup(4) - 6}" y="${F_TOP - 6}" width="${15 * PITCH + 10}" height="${2 * PITCH + 10}" fill="${COLORS.band}"/>`);
 
   for (const { element, x, y, labels } of boxes) {
-    out.push(`<rect x="${x}" y="${y}" width="${BOX}" height="${BOX}" fill="${COLORS[element.category ?? 'unclassified']}" stroke="${COLORS.boxStroke}"/>`);
+    out.push(`<rect x="${x}" y="${y}" width="${BOX}" height="${BOX}" fill="${fillOf(element)}" stroke="${COLORS.boxStroke}"/>`);
     for (const label of labels) out.push(text(label.x, label.y, label.text, label));
   }
 
@@ -181,7 +254,7 @@ export function periodicTableSvg(data) {
   const last = (series) => data.elements.findLast((element) => element.series === series);
   for (const [series, period, mark] of [['lanthanide', 6, '*'], ['actinide', 7, '**']]) {
     const y = yOfPeriod(period);
-    out.push(`<rect x="${seriesX}" y="${y}" width="${BOX}" height="${BOX}" fill="${COLORS.metal}" stroke="${COLORS.boxStroke}"/>`);
+    out.push(`<rect x="${seriesX}" y="${y}" width="${BOX}" height="${BOX}" fill="${fillOf(first(series))}" stroke="${COLORS.boxStroke}"/>`);
     out.push(text(seriesX + 4, y + 16, `${first(series).number}–${last(series).number}`, { size: SIZE.number, anchor: 'start' }));
     out.push(text(seriesX + BOX / 2, y + 46, `${first(series).symbol}–${last(series).symbol}`, { size: 22, weight: 'bold' }));
     out.push(text(seriesX + BOX / 2, y + 72, mark, { size: 22, weight: 'bold' }));
@@ -197,37 +270,39 @@ export function periodicTableSvg(data) {
   const hydrogen = data.bySymbol.get('H');
   const sx = 250;
   const sy = LEGEND_TOP;
-  out.push(`<rect x="${sx}" y="${sy}" width="${SAMPLE}" height="${SAMPLE}" fill="${COLORS[hydrogen.category]}" stroke="${COLORS.boxStroke}" stroke-width="2"/>`);
-  out.push(text(sx + 12, sy + 44, String(hydrogen.number), { size: 40, anchor: 'start' }));
-  out.push(text(sx + SAMPLE / 2, sy + 100, hydrogen.symbol, { size: 64, weight: 'bold', fill: COLORS[hydrogen.state] }));
-  out.push(text(sx + SAMPLE / 2, sy + 140, printedMass(hydrogen), { size: 34 }));
-  out.push(text(sx + SAMPLE / 2, sy + 174, hydrogen.name, { size: 28 }));
-  out.push(text(sx - 232, sy + 28, 'Atomic', { size: 26, anchor: 'start' }));
-  out.push(text(sx - 232, sy + 58, 'number', { size: 26, anchor: 'start' }));
-  out.push(arrow(sx - 134, sx + 8, sy + 30));
-  out.push(text(sx - 232, sy + 174, 'Name', { size: 26, anchor: 'start' }));
-  out.push(arrow(sx - 150, sx + 30, sy + 165));
-  out.push(text(sx + SAMPLE + 110, sy + 86, 'Symbol', { size: 26, anchor: 'start' }));
-  out.push(arrow(sx + SAMPLE + 100, sx + SAMPLE / 2 + 34, sy + 78));
-  out.push(text(sx + SAMPLE + 110, sy + 138, 'Atomic mass', { size: 26, anchor: 'start' }));
-  out.push(arrow(sx + SAMPLE + 100, sx + SAMPLE / 2 + 62, sy + 129));
+  if (figure.sample) {
+    out.push(`<rect x="${sx}" y="${sy}" width="${SAMPLE}" height="${SAMPLE}" fill="${fillOf(hydrogen)}" stroke="${COLORS.boxStroke}" stroke-width="2"/>`);
+    out.push(text(sx + 12, sy + 44, String(hydrogen.number), { size: 40, anchor: 'start' }));
+    out.push(text(sx + SAMPLE / 2, sy + 100, hydrogen.symbol, { size: 64, weight: 'bold', fill: COLORS[hydrogen.state] }));
+    out.push(text(sx + SAMPLE / 2, sy + 140, printedMass(hydrogen), { size: 34 }));
+    out.push(text(sx + SAMPLE / 2, sy + 174, hydrogen.name, { size: 28 }));
+    out.push(text(sx - 232, sy + 28, 'Atomic', { size: 26, anchor: 'start' }));
+    out.push(text(sx - 232, sy + 58, 'number', { size: 26, anchor: 'start' }));
+    out.push(arrow(sx - 134, sx + 8, sy + 30));
+    out.push(text(sx - 232, sy + 174, 'Name', { size: 26, anchor: 'start' }));
+    out.push(arrow(sx - 150, sx + 30, sy + 165));
+    out.push(text(sx + SAMPLE + 110, sy + 86, 'Symbol', { size: 26, anchor: 'start' }));
+    out.push(arrow(sx + SAMPLE + 100, sx + SAMPLE / 2 + 34, sy + 78));
+    out.push(text(sx + SAMPLE + 110, sy + 138, 'Atomic mass', { size: 26, anchor: 'start' }));
+    out.push(arrow(sx + SAMPLE + 100, sx + SAMPLE / 2 + 62, sy + 129));
+  }
 
   // The color code: box shading by class, symbol color by state.
-  const kx = xOfGroup(13);
+  const key = figure.key;
+  const kx = xOfGroup(key.group);
   const ky = LEGEND_TOP - 16;
-  const keyWidth = 6 * PITCH - 2;
+  const keyWidth = (19 - key.group) * PITCH - 2;
   const keyHeight = SAMPLE + 54;
   out.push(`<rect x="${kx}" y="${ky}" width="${keyWidth}" height="${keyHeight}" fill="${COLORS.page}" stroke="${COLORS.keyHead}" stroke-width="2"/>`);
   out.push(`<rect x="${kx}" y="${ky}" width="${keyWidth}" height="40" fill="${COLORS.keyHead}"/>`);
   out.push(text(kx + keyWidth / 2, ky + 29, 'Color Code', { size: 24, weight: 'bold', fill: COLORS.keyHeadText }));
-  Object.entries(CATEGORY_LABEL).forEach(([category, label], index) => {
-    const y = ky + 58 + index * 44;
-    out.push(`<rect x="${kx + 18}" y="${y}" width="32" height="32" fill="${COLORS[category]}" stroke="${COLORS.boxStroke}"/>`);
-    out.push(text(kx + 62, y + 25, label, { size: 24, anchor: 'start' }));
-  });
-  out.push(text(kx + 262, ky + 74, 'Symbol color', { size: 18, anchor: 'start' }));
+  for (const row of keyRows(figure)) {
+    out.push(`<rect x="${kx + row.x}" y="${ky + row.y}" width="${key.swatch}" height="${key.swatch}" fill="${row.fill}" stroke="${COLORS.boxStroke}"/>`);
+    out.push(text(kx + row.labelX, ky + row.labelY, row.label, { size: key.labelSize, anchor: 'start' }));
+  }
+  out.push(text(kx + key.stateX, ky + 74, 'Symbol color', { size: 18, anchor: 'start' }));
   Object.entries(STATE_LABEL).forEach(([state, label], index) => {
-    out.push(text(kx + 262, ky + 112 + index * 44, label, { size: 24, weight: 'bold', fill: COLORS[state], anchor: 'start' }));
+    out.push(text(kx + key.stateX, ky + 112 + index * 44, label, { size: 24, weight: 'bold', fill: COLORS[state], anchor: 'start' }));
   });
 
   out.push(text(LEFT, HEIGHT - 14, `Atomic masses: IUPAC, ${data.sources.mass.title}. A mass in brackets is a mass number: the element has no standard atomic weight.`, { size: 16, anchor: 'start' }));
@@ -236,7 +311,7 @@ export function periodicTableSvg(data) {
 }
 
 /** The figure's entry in the media manifest. */
-export function manifestEntry() {
+export function manifestEntry(stem = FIGURE_STEM) {
   return {
     generated: true,
     generator: 'tools/figures/periodic-table.mjs',
@@ -244,27 +319,33 @@ export function manifestEntry() {
     kind: 'diagram',
     width: WIDTH,
     height: HEIGHT,
-    variants: [{ width: WIDTH, height: HEIGHT, file: `${FIGURE_STEM}.svg` }],
+    variants: [{ width: WIDTH, height: HEIGHT, file: `${stem}.svg` }],
     transparent: false,
     alt: '',
     caption: '',
   };
 }
 
-/** What `--write` would leave on disk, beside what is there: `{ svg, manifest, differences }`. */
+/** What `--write` would leave on disk, beside what is there: `{ files: [{ path, svg }], manifest, differences }`. */
 export function plan(root = repositoryRoot) {
   const data = loadElements(root);
-  const svg = periodicTableSvg(data);
   const manifestPath = path.join(root, MANIFEST_FILE);
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const differences = [];
-  const figurePath = path.join(root, FIGURE_FILE);
-  if (!existsSync(figurePath) || readFileSync(figurePath, 'utf8') !== svg) differences.push(`${FIGURE_FILE} is not what the data file draws`);
-  if (JSON.stringify(manifest.figures[FIGURE_STEM]) !== JSON.stringify(manifestEntry())) differences.push(`${MANIFEST_FILE} has no current "${FIGURE_STEM}" entry`);
+  const files = [];
+  const figures = { ...manifest.figures };
+  for (const figure of FIGURES) {
+    const svg = periodicTableSvg(data, figure);
+    const file = figureFile(figure.stem);
+    const figurePath = path.join(root, file);
+    if (!existsSync(figurePath) || readFileSync(figurePath, 'utf8') !== svg) differences.push(`${file} is not what the data file draws`);
+    if (JSON.stringify(manifest.figures[figure.stem]) !== JSON.stringify(manifestEntry(figure.stem))) differences.push(`${MANIFEST_FILE} has no current "${figure.stem}" entry`);
+    figures[figure.stem] = manifestEntry(figure.stem);
+    files.push({ file, path: figurePath, svg });
+  }
   // Sorted as vendor-media's writeManifest sorts, so either tool rewrites the file the same way.
-  const figures = { ...manifest.figures, [FIGURE_STEM]: manifestEntry() };
   manifest.figures = Object.fromEntries(Object.keys(figures).sort().map((stem) => [stem, figures[stem]]));
-  return { svg, manifest, manifestPath, figurePath, differences };
+  return { files, svg: files[0].svg, manifest, manifestPath, differences };
 }
 
 function main(argv) {
@@ -277,12 +358,12 @@ function main(argv) {
       console.error('  run: node tools/figures/periodic-table.mjs --write');
       process.exit(1);
     }
-    console.log(`✓ ${FIGURE_FILE} is drawn from data/chemistry/elements.json`);
+    for (const { file } of result.files) console.log(`✓ ${file} is drawn from data/chemistry/elements.json`);
     return;
   }
-  writeFileSync(result.figurePath, result.svg);
+  for (const { path: figurePath, svg } of result.files) writeFileSync(figurePath, svg);
   writeFileSync(result.manifestPath, `${JSON.stringify(result.manifest, null, 2)}\n`);
-  console.log(`✓ wrote ${FIGURE_FILE} (${WIDTH}×${HEIGHT}) and its entry in ${MANIFEST_FILE}`);
+  for (const { file } of result.files) console.log(`✓ wrote ${file} (${WIDTH}×${HEIGHT}) and its entry in ${MANIFEST_FILE}`);
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

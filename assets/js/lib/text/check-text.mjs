@@ -38,7 +38,7 @@
 
 import { checkChem } from './check-chem.mjs';
 import { systematicName } from './older-names.mjs';
-import { FIXED_CHARGE, ionicName } from './prefix-names.mjs';
+import { FIXED_CHARGE, METALLOIDS, ionicName, metalloidNumeralName } from './prefix-names.mjs';
 
 const DIACRITICS = /[̀-ͯ]/g;
 const DASHES = /[‐‑‒–—−]/g;
@@ -218,8 +218,9 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
   }
   if (status === 'incorrect') {
     const numeral = numeralProblem(input, answer, { accept });
-    if (numeral === 'arabic') return { status: 'form', message: ARABIC_NUMERAL_MESSAGE };
-    if (numeral === 'missing') return { status: 'incorrect', message: MISSING_NUMERAL_MESSAGE };
+    const metalloid = METALLOIDS.has(normalizeText(input).split(' ')[0]);
+    if (numeral === 'arabic') return { status: 'form', message: metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE };
+    if (numeral === 'missing') return { status: 'incorrect', message: metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE };
     if (hasUnneededNumeral(input, answer, { accept })) return { status: 'form', message: UNNEEDED_NUMERAL_MESSAGE };
   }
   return { status };
@@ -277,6 +278,11 @@ export function isPrefixName(input, answer, { accept = '' } = {}) {
 // the numeral; `gradeText` only, so no gate reads either as the key.
 export const MISSING_NUMERAL_MESSAGE = 'This metal forms more than one ion, so the name must say which: add the ion’s charge as a Roman numeral in parentheses after the metal’s name.';
 export const ARABIC_NUMERAL_MESSAGE = 'That is the right compound — now write the metal ion’s charge as a Roman numeral, not as an ordinary number.';
+// The same two slips on a metalloid's compound (Chemistry 2e 18.3's printed
+// 37: "germanium fluoride", "tellurium(4) oxide"), whose numeral is an
+// oxidation state, not an ion's charge. Neither names the element or the numeral.
+export const METALLOID_MISSING_NUMERAL_MESSAGE = 'This element has more than one oxidation state, so the name must say which: add it as a Roman numeral in parentheses after the element’s name.';
+export const METALLOID_ARABIC_NUMERAL_MESSAGE = 'That is the right compound — now write the oxidation state as a Roman numeral, not as an ordinary number.';
 
 const ROMAN_NUMERALS = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 // "iron(II)", "Iron (III)": a word, then a Roman numeral in parentheses —
@@ -427,6 +433,11 @@ export function checkText(input, answer, { accept = '', form = '' } = {}) {
   };
   if (unitSymbolCaseMiss(input, answer, accept)) return 'incorrect';
   if (graded(input)) return 'correct';
+  // A metalloid's compound named with prefixes, against a key (or member)
+  // that names it with a Roman numeral: the same compound by the other of
+  // the book's two methods (prefix-names.mjs `metalloidNumeralName`).
+  const metalloidName = metalloidNumeralName(normalized);
+  if (metalloidName && forms.some((form) => matchesForm(metalloidName, form))) return 'correct';
   // A hybridization label (Chemistry 2e chapter 8) is its orbitals and their
   // counts: `sp^3d`, `sp 3 d`, `sp3d hybridized` against `sp³d` (see
   // `hybridOrbitals`). Read only against a key that IS such a label, and the

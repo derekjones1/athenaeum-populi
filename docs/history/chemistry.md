@@ -16882,3 +16882,173 @@ the chapter except the PDF pages; 18.3 brings ten labelled drawings and
 18.4 the first signed oxidation states of the chapter. 18.12's unread
 two-equation answer is the gate agent's first item when that section is
 reached.
+
+## Three recommendations of the 18.1–18.2 entry applied: 18.1's periodic table drawn from the book's own, 2.5 pointed at 18.1 for group 12, and the source-value lint made exact (December 9, 2026)
+
+Derek accepted items 1, 2, and 6 of the entry above.
+
+- **18.1's periodic table** is now `chemistry/periodic-table-representative-metals`,
+  a second figure of `tools/figures/periodic-table.mjs` drawn from
+  `data/chemistry/elements.json` with a five-class color code
+  (representative metal, transition or inner transition metal, radioactive
+  element, metalloid, nonmetal), by the section's own classification: the
+  twenty representative metals are in groups 1, 2, and 12–15. The base
+  figure is byte for byte unchanged. Six tests (the twenty, the other
+  classes, the fill of each box, the key's fit, contrast of 4.5 or more,
+  the manifest entry). The Source note now says what the source's figure
+  shades otherwise: La–Lu yellow, Zn/Cd/Hg blue, Rf–Hs blue.
+- **2.5's Source note** gained "[Section 18.1 Periodicity](…) counts group
+  12 among the representative elements as well, as its own source text
+  does.", with a footer clause.
+- **The source-value lint** (`corrected-key-source-value`,
+  `tools/lint/chemistry-ch18.mjs`): `DISCLOSED_DEVIATIONS` entries carry
+  `sourcePrint`, backfilled on 161 Chemistry key entries, and the lint reads
+  it as an exact token. Three hits measured: 16.4's self-check printed
+  "0.031 atm" beside a fill-in keyed 0.0313 (now 0.0313, a `solution`
+  deviation under erratum 3844, a Source note, one ledger record re-read by
+  the parent); 15.1's was ruled a carried digit, and the rule narrowed to
+  say so; the third cleared with it. On, 0 hits.
+
+Documents changed, before and after — `docs/subjects/chemistry.md`:
+"Figures" gained the sentence on a second figure of the same tool;
+"Source defects and Source notes", after "The erratum holds the numbers.",
+gained "No other item of the page prints the source's value either — a
+self-check's model answer or checks, a hint, a display (lint
+`corrected-key-source-value`: the entry's `sourcePrint` read as an exact
+token, except where the key is that value rounded to fewer figures and it
+stands as an operand of a computation in a math span, a carried digit).";
+"What is still open" lost its line on the source-value lint.
+
+Not done, of the same list: items 3–5 and 8 (recommended "leave"), and
+item 7, the `next section` lint's 8 hits, which stays a re-review row.
+
+## Sections 18.3 and 18.4 — six answers Appendix G does not give, an unbalanced equation the balance lint could not see, and a correct name the page refused until the solver typed it (December 9, 2026)
+
+Structure and General Properties of the Metalloids (m68831, 35 items,
+13 figures) and of the Nonmetals (m68832, 11 items, 7 figures), by
+`docs/briefs/chemistry/run.md`. Close-out: `npm test` 13,044 pass;
+`verify:source-keys` 9,106 confirmed (baseline 9,073 → 9,106, with one
+deliberate drop inside it, 16.4's self-check, confirmed → disclosed);
+coverage 5,870 → 5,901; ledger 20,270 → 20,316; replay 10,370 → 10,402;
+`verify:typed` on chapter 18: 57 keys, 0 not graded correct, and of 60
+variants one refused with its own message (a comma list for an ordering).
+
+### Agents
+
+Peak context (`reader:measure`): Author 18.3 310k, Author 18.4 277k,
+Checker 18.3 251k, Checker 18.4 214k, gate and values 342k, source-value
+lint 207k, claim pass 186k, consistency 272k, second look 80k, fix check
+154k, blind solve (Fable) 83k, errata Clerk (Sonnet) 126k. Both checkers
+read the required playbook whole; Author 18.4 had left lines 561–884
+unread and was resumed to read them.
+
+### Gates and graders taught, each with a test
+
+- **A metalloid's compound takes either name** (`prefix-names.mjs`
+  `METALLOIDS`, `check-text.mjs`): "tellurium dioxide" for a key of
+  tellurium(IV) oxide is graded right, as the source's own answer prints
+  both, and a missing or Arabic numeral gets the metalloid's wording.
+  Two book-wide tests in `documentation.test.mjs` learned the rule at
+  close-out, when they failed on 18.3.
+- `verify:source-keys`: a label in parentheses, and charges written in two
+  styles (`chargeStylePairs`); `verify:replay` reads semicolon lists;
+  `keyed-units` knows ΔH, ΔG, ΔS; `check-config` an empty subshell (3d⁰).
+- **`body-equation-balances` reads an equation set across the cells of an
+  array.** 18.4's `S(s) + O₂(g) ⟶ 2SO₂(s)` stood over a row of oxidation
+  numbers, one `\ce` a cell, and the lint read no cell as an equation. 0
+  other hits in the book.
+
+### Rulings
+
+- **Printed 41 of 18.3**: none of the source's six values follows from
+  Appendix G (five by value, one by figures). The keys are this book's,
+  the free energies by ΔG°f, with a sentence on the three free-energy
+  stems naming that route, six `key` deviations, one plural note for parts
+  (a) and (b) and two for (c) (erratum 3942).
+- **Printed 33(c), Si₂H₆**: the source answers "linear along the Si–Si
+  bond" to a question about molecular structure; the model answer keeps it
+  and adds one sentence, disclosed (3943).
+- **Run-facts decision 5 overturned**: two different hints on the five
+  name items broke one-hint-per-family; they share one.
+- **A body claim the page or the book's own appendix contradicts is
+  corrected; one only an outside source contradicts is kept with a Source
+  note that quotes it.** Corrected: two ΔH° values, the sulfur equation,
+  the π-bond sentence, graphene's year. Kept with notes: boric acid's Kₐ,
+  silicon's share of the crust, the supply of borax, quartz's melting
+  point, who isolated C₆₀, graphene's commercial use.
+- **Second look** (three from-memory findings): boron and hydrogen stands;
+  quartz at 1600 °C is contradicted (note added); "harder than diamond"
+  has no source that measures ordinary nanotubes and stands.
+- **The fix check caught the parent**: a ruling's note said "sold from
+  2018" beside a quotation of a page that gives only the year a
+  collaboration began.
+
+### The blind solve
+
+37 items: 32 agree, 5 flagged, all adjudicated. Four flags are second
+names the grader already takes. The fifth was a disagreement: the solver
+typed "germane" for GeH₄ and the page graded it wrong. `accept="germane"`
+added with the widened-key Source note (3951, suspected); the record is
+carried to the new hash, stem and key unchanged.
+
+### Errata
+
+3942–3959, eighteen entries, drafted by a Clerk and read back by the
+parent (two clauses resting on memory removed); fifteen decisions entries.
+
+### Lessons, and where each went
+
+- An equation set across array cells → the lint above.
+- A fact outside a note's quotation marks is read in the saved file →
+  `run.md` §2.
+- A rule against its own example; body ΔH° and K against the appendices;
+  discovery verbs; dated words → `claim-pass.md`.
+- A footer that prints a key ("tetrahedral sp³ silicon") → the checker's,
+  as the playbook's open list already says (measured and rejected as a
+  lint); the consistency reader caught it.
+- A book-wide grader test is run when a grader rule changes, not at
+  close-out → history only; `npm test` is the gate.
+
+### Documents changed, before and after
+
+`docs/briefs/chemistry/run.md`, after "checked the same way before it goes
+into a ruling or an erratum.": "**Every fact a ruling's Source note states
+outside its quotation marks — a year, a place, who sold what — is read in
+the saved file too** (18.4: …)". `docs/briefs/chemistry/claim-pass.md`:
+four bullets added to its closing section (a rule against its example; a
+body ΔH°, ΔG°, or K recomputed; discovery verbs; dated words).
+`docs/subjects/chemistry.md`: unchanged by this run beyond the entry above.
+
+The `\dfrac` watch list: none this run.
+
+### For Derek
+
+1. **"Next section" was read as 18.3 and 18.4 together**, as the entry
+   above named the next run.
+2. **A metalloid compound's Greek-prefix name is graded right** (the
+   grader change above). The playbook's `name` row does not say so.
+   *Recommendation:* add to the row "a metalloid's compound is named
+   either way, and the grader takes both"; and decide whether
+   "antimony trisulfide", without the "di", should be taken — today it is
+   graded wrong, and I recommend leaving that.
+3. **Printed 41's free-energy stems carry an added sentence** naming the
+   route (free energies of formation), because ΔH° − TΔS° from the same
+   appendix lands a unit or two away. *Recommendation:* keep.
+4. **The new 18.1 figure shades Rf–Hs as radioactive**, where the source
+   shades them as transition metals. *Recommendation:* keep; the Source
+   note says so.
+5. **18.4's sulfur caption** says all four allotropes "show
+   eight-membered, puckered rings" where three panels draw chains; it is
+   kept as printed with no note, the alt says what each panel draws, and
+   erratum 3958 is marked suspected. *Recommendation:* add a Source note
+   if you read the picture the same way.
+6. **18.3's last sub-heading spans three kinds of item**; the two-item
+   minimum blocks a split. *Recommendation:* leave it.
+
+Carried, unchanged: items 3–5, 7, and 8 of the entry above.
+
+### Next
+
+Sections 18.5 onward (`docs/briefs/chemistry/run.md`); chapter 18 has
+twelve sections, four now on the site. 18.12's unread two-equation answer
+is the gate agent's first item when that section is reached.

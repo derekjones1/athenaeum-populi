@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadElements, printedMass } from '../lib/elements.mjs';
-import { COLORS, GEOMETRY, fittedWidth, layout, manifestEntry, periodicTableSvg, plan } from './periodic-table.mjs';
+import { COLORS, FIGURES, GEOMETRY, fittedWidth, keyBox, keyRows, layout, manifestEntry, periodicTableSvg, plan, representativeClass } from './periodic-table.mjs';
+import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 
 const data = loadElements();
 const boxes = layout(data);
@@ -102,4 +103,80 @@ test('the manifest entry is one SVG variant marked generated', () => {
   assert.equal(entry.generated, true);
   assert.deepEqual(entry.variants, [{ width: WIDTH, height: HEIGHT, file: 'periodic-table.svg' }]);
   assert.equal(entry.kind, 'diagram');
+});
+
+/* ------------------------------------------- the second color code (18.1) */
+
+const representative = FIGURES.find((figure) => figure.stem === 'periodic-table-representative-metals');
+const symbolsOf = (name) => data.elements.filter((element) => representativeClass(element) === name).map((element) => element.symbol);
+
+test('the representative-metals code shades the twenty metals Section 18.1 counts, group 12 among them', () => {
+  assert.deepEqual(symbolsOf('representative').sort(),
+    ['Li', 'Na', 'K', 'Rb', 'Cs', 'Be', 'Mg', 'Ca', 'Sr', 'Ba', 'Zn', 'Cd', 'Hg', 'Al', 'Ga', 'In', 'Tl', 'Sn', 'Pb', 'Bi'].sort());
+  // Groups 1, 2, 12, 13, 14, and 15, and no other.
+  assert.deepEqual([...new Set(data.elements.filter((element) => representativeClass(element) === 'representative').map((element) => element.group))].sort((a, b) => a - b), [1, 2, 12, 13, 14, 15]);
+});
+
+test('the representative-metals code: the other four classes', () => {
+  assert.deepEqual(symbolsOf('metalloid'), ['B', 'Si', 'Ge', 'As', 'Sb', 'Te']);
+  assert.deepEqual(symbolsOf('nonmetal'), ['H', 'He', 'C', 'N', 'O', 'F', 'Ne', 'P', 'S', 'Cl', 'Ar', 'Se', 'Br', 'Kr', 'I', 'Xe']);
+  // No stable isotope: technetium, promethium, and polonium onward. Bismuth is not among them.
+  assert.deepEqual(symbolsOf('radioactive').slice(0, 4), ['Tc', 'Pm', 'Po', 'At']);
+  assert.equal(symbolsOf('radioactive').length, 2 + (118 - 83));
+  // Every lanthanide but promethium is an inner transition metal, never a representative one.
+  const lanthanides = data.elements.filter((element) => element.series === 'lanthanide');
+  assert.equal(lanthanides.length, 15);
+  for (const element of lanthanides) assert.equal(representativeClass(element), element.symbol === 'Pm' ? 'radioactive' : 'transition', element.symbol);
+  // Groups 3 to 11, where stable, are transition metals; zinc, cadmium, and mercury are not.
+  for (const symbol of ['Sc', 'Y', 'Ti', 'Fe', 'Cu', 'Ag', 'Au', 'Hf']) assert.equal(representativeClass(data.bySymbol.get(symbol)), 'transition', symbol);
+  // All 118 are classed.
+  assert.equal(data.elements.filter((element) => Object.hasOwn(representative.classes, representativeClass(element))).length, 118);
+});
+
+test('the representative-metals figure draws each box in its class’s shade and prints the same masses', () => {
+  const svg = periodicTableSvg(data, representative);
+  assert.equal(svg, periodicTableSvg(data, representative));
+  assert.notEqual(svg, periodicTableSvg(data));
+  const boxAt = new Map(boxes.map((box) => [box.element.symbol, box]));
+  const fillAt = (symbol) => {
+    const { x, y } = boxAt.get(symbol);
+    return svg.match(new RegExp(`<rect x="${x}" y="${y}" width="${BOX}" height="${BOX}" fill="(#[0-9a-f]{6})"`))?.[1];
+  };
+  for (const element of data.elements) assert.equal(fillAt(element.symbol), representative.fills[representativeClass(element)], element.symbol);
+  assert.equal(fillAt('Zn'), representative.fills.representative);
+  assert.equal(fillAt('La'), representative.fills.transition);
+  assert.equal(fillAt('Rf'), representative.fills.radioactive);
+  for (const element of data.elements) assert.ok(svg.includes(`>${printedMass(element)}</text>`), element.symbol);
+  for (const label of Object.values(representative.classes)) assert.ok(svg.includes(`>${label}</text>`), label);
+  assert.ok(!svg.includes('Atomic mass<'), 'no enlarged sample box');
+  assert.ok(!/NaN|undefined|null/.test(svg));
+  assert.ok(!/(?:x|y|x1|x2|y1|y2|width|height)="-?\d+\.\d/.test(svg));
+});
+
+test('every figure’s key holds its rows and its labels, clear of the state column', () => {
+  for (const figure of FIGURES) {
+    const rows = keyRows(figure);
+    const box = keyBox(figure);
+    assert.equal(rows.length, Object.keys(figure.classes).length);
+    rows.forEach((row, index) => {
+      assert.ok(row.fill, `${figure.stem}: ${row.name} has a shade`);
+      assert.ok(row.y >= 44 && row.y + figure.key.swatch <= box.height - 6, `${figure.stem}: ${row.label} leaves the key`);
+      if (index) assert.ok(row.y >= rows[index - 1].y + figure.key.swatch + 4, `${figure.stem}: ${row.label} touches the row above`);
+      const right = row.labelX + measureTextWidth(row.label, figure.key.labelSize) * 1.08;
+      assert.ok(right + 16 <= box.stateX, `${figure.stem}: ${JSON.stringify(row.label)} ends at ${right.toFixed(0)}, the state column starts at ${box.stateX}`);
+    });
+    assert.ok(box.stateX + measureTextWidth('Symbol color', 18) * 1.08 <= box.width - 8, `${figure.stem}: the state column leaves the key`);
+  }
+});
+
+test('the representative-metals shades are readable and distinct', () => {
+  const shades = Object.values(representative.fills);
+  assert.equal(new Set(shades).size, 5);
+  for (const shade of shades) {
+    for (const ink of ['solid', 'liquid', 'gas', 'text']) assert.ok(contrast(shade, COLORS[ink]) >= 4.5, `${ink} on ${shade}: ${contrast(shade, COLORS[ink]).toFixed(2)}`);
+  }
+});
+
+test('each figure has its own manifest entry', () => {
+  assert.deepEqual(manifestEntry(representative.stem).variants, [{ width: WIDTH, height: HEIGHT, file: 'periodic-table-representative-metals.svg' }]);
 });

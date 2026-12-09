@@ -12510,7 +12510,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3926,
-      "rationale": "The periodic-table figure shades lanthanum through lutetium (all but promethium) in the representative metals' yellow and zinc, cadmium, and mercury in the transition metals' blue, against its own caption and the text, and prints the source's older atomic masses. The page keeps the source's raster, alt and extended description as the image prints, with a Source note after the figure that says so and links Appendix A. Decided December 9, 2026."
+      "rationale": "The periodic-table figure shades lanthanum through lutetium (all but promethium) in the representative metals' yellow and zinc, cadmium, and mercury in the transition metals' blue, against its own caption and the text, and prints the source's older atomic masses. The page shows this book's own drawing of the table under the source's color code (tools/figures/periodic-table.mjs, periodic-table-representative-metals), shaded as the section's text classes the elements and printing Appendix A's masses, with a Source note after the figure that says where the source's figure is shaded otherwise — the lanthanides, group 12, and rutherfordium through hassium, which the source shades as transition metals though they have no stable isotope — and links Appendix A. Decided December 9, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
@@ -12621,6 +12621,172 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3937,
       "rationale": "The Hall–Héroult caption electrolyzes \"a solution of cryolite and calcium fluoride\", leaving out the aluminum oxide the text and the figure's own label name. The page keeps the caption, with a Source note after the figure. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp50984592"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3942,
+      "rationale": "The answer to the exercise on the standard enthalpy and free energy changes of three reactions prints six values; five do not follow from this book's Appendix G and one is printed to fewer figures than its data give. The six fill-ins key the values computed from Appendix G, the free energies by the standard free energies of formation (the three free-energy stems say so), with six `DISCLOSED_DEVIATIONS` entries (kind `key`) and Source notes after the items. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp50725056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3943,
+      "rationale": "Asked the molecular structure of Si₂H₆, the source's answer says only that it is linear along the Si–Si bond. The self-check's model answer keeps that sentence and adds one saying the four bonds about each silicon atom point to the corners of a tetrahedron, with a Source note after the block and a `DISCLOSED_DEVIATIONS` entry (kind `solution`). Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idm91488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3944,
+      "rationale": "The source prints ΔH° = 253.7 kJ beside 2BCl₃ + 3H₂ ⟶ 2B + 6HCl; this book's Appendix G gives 253.758, 253.8 kJ. The page prints 253.8 kJ with a Source note after the display. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp26130592"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3945,
+      "rationale": "The source prints ΔH° = −191.2 kJ beside SiO₂ + 4HF ⟶ SiF₄ + 2H₂O; this book's Appendix G gives −182.76, −182.8 kJ. The page prints −182.8 kJ with a Source note after the display. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp28519200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3946,
+      "rationale": "The source prints Kₐ = 5.8 × 10⁻¹⁰ for boric acid where Appendix H lists 5.4 × 10⁻¹⁰. The page keeps the printed value, with a Source note after the figure of boric acid that gives the appendix's. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp112457184"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3947,
+      "rationale": "\"Silicon makes up nearly one-fourth of the mass of the earth's crust\": the Royal Society of Chemistry gives 27.7%. The page keeps the sentence, with a Source note that quotes the society's page. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp204424928"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3948,
+      "rationale": "\"Most of the supply of borax comes directly from dry lakes\": the U.S. Geological Survey's 2025 summary describes open-pit mining of borate ores by the leading producer and brines as the second. The page keeps the sentence, with a Source note after the figure the paragraph introduces. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idm309152"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3949,
+      "rationale": "\"At 1600 °C, quartz melts\": Georgia State University's HyperPhysics gives about 1700 °C at one atmosphere. The page keeps the sentence, with a Source note that quotes it. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp125396304",
+        "fs-idp28729488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3950,
+      "rationale": "The source prints its three sentences on antimony's halides and sulfides twice, once with the formula of antimony(V) sulfide. The page keeps both as printed, with a Source note after the second. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/03-structure-and-general-properties-of-the-metalloids.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68831",
+      "sourceElementIds": [
+        "fs-idp54395392"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3951,
+      "rationale": "The answer names GeH₄ germanium(IV) hydride only, where the same answer gives silane first for SiH₄. The item keys the source's name and also accepts \"germane\", which the blind solver typed, with a Source note after the item. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68832",
+      "sourceElementIds": [
+        "fs-idm148994256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3953,
+      "rationale": "The source prints S(s) + O₂(g) ⟶ 2SO₂(s), which does not balance and prints sulfur dioxide as a solid. The page prints S(s) + O₂(g) ⟶ SO₂(g) over the source's row of oxidation numbers, with a Source note after the two displays. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68832",
+      "sourceElementIds": [
+        "fs-idm105671392"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3954,
+      "rationale": "The source's sentence says nonmetals below the first member of a group rarely form π bonds \"to nonmetals that are the first member of a group\", which its own example, sulfur–oxygen π bonds, contradicts. The page prints \"that are not the first member of a group\", with a Source note after the paragraph. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68832",
+      "sourceElementIds": [
+        "fs-idm135394992"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3955,
+      "rationale": "C₆₀ \"first isolated by Professor Richard Smalley and coworkers\": the 1996 Nobel press release credits the 1985 discovery to Curl, Kroto, and Smalley, and solid C₆₀ was first made in quantity in 1990 by Krätschmer, Lamb, Fostiropoulos, and Huffman. The page keeps the sentence, with a Source note after the figure. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68832",
+      "sourceElementIds": [
+        "fs-idm143379488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3956,
+      "rationale": "Graphene \"discovered in 2003\", where this book's Section 10.5 says it was first isolated in 2004, the year of the paper that reported it. The page prints \"first isolated in 2004\", with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/04-structure-and-general-properties-of-the-nonmetals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68832",
+      "sourceElementIds": [
+        "fs-idm221903792"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3957,
+      "rationale": "\"There currently are no commercial applications of graphene\": the University of Manchester describes a graphene-infused sports shoe from a collaboration that began in 2018. The page keeps the sentence, with a Source note. Decided December 9, 2026."
     }
   ]
 }

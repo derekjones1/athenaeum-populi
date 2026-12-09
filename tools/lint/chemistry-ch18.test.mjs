@@ -12,7 +12,7 @@ const CHEM = 'content/physical-sciences/chemistry/17-electrochemistry/03-electro
 const itemsOf = (text) => ['fillin', 'textin', 'multiplechoice', 'selfcheck'].flatMap((kind) => [...shortcodes(text, kind)].map((sc) => ({ kind, ...sc }))).sort((a, b) => a.index - b.index);
 
 test('spectator-ions-closing and stem-link-prints-key are on (0 hits each, December 9, 2026; 18.2 and 17.6 cleared by their footers)', () => {
-  assert.deepEqual([...CH18_LINTS_ON], ['spectator-ions-closing', 'stem-link-prints-key']);
+  assert.deepEqual([...CH18_LINTS_ON], ['spectator-ions-closing', 'stem-link-prints-key', 'corrected-key-source-value']);
   for (const name of ['spectator-ions-closing', 'stem-link-prints-key']) assert.ok(CH18_LINTS[name], name);
   const page = '{{< textin\n  question="Determine the cell reaction for a cell of a cadmium electrode in 1 *M* cadmium nitrate and an aluminum electrode in 1 *M* aluminum nitrate. Enter the cell reaction."\n  answer="3Cd(s) + 2Al³⁺(aq) ⟶ 3Cd²⁺(aq) + 2Al(s)"\n  answerForm="equation"\n>}}\n';
   assert.equal(lintLeaks(page, CHEM).errors.filter((e) => /omitting spectator ions/.test(e)).length, 1, 'run on a Chemistry page');
@@ -126,4 +126,79 @@ test('an equation key printed in a linked page\'s display: a hit, cleared by a f
   assert.deepEqual(run(page(textin('Enter the half-reaction at the cathode. Type an electron as e-.', 'Li⁺ + e⁻ ⟶ Li(l)'))), [], 'not on the page');
   assert.equal(run(page(anode, 'the page of Section 17.3 that the stem links prints the key')).length, 1, 'another section');
   assert.equal(run(page(anode, 'the reference to Section 17.7 linked to that page')).length, 1, 'the section named, not as printing the key');
+});
+
+// A corrected key's source value printed in another item of its page
+// (`corrected-key-source-value`): read from the register's `sourcePrint`,
+// an exact token; on from December 9, 2026 (16.4 fixed, 15.1's carried digit ruled no hit).
+test('a corrected key\'s source value printed in another item of its page', async () => {
+  const { correctedKeySourceValue, sourceValueReading } = await import('./chemistry-ch18.mjs');
+  assert.ok(CH18_LINTS['corrected-key-source-value']);
+  assert.ok(CH18_LINTS_ON.includes('corrected-key-source-value'), 'on');
+  const PAGE = 'content/physical-sciences/chemistry/16-thermodynamics/04-free-energy.md';
+  const deviations = [
+    { page: PAGE, exercise: 'fs-b', kind: 'key', key: '0.0313', erratum: 1, sourcePrint: '0.031', reason: 'x' },
+    { page: PAGE, exercise: 'fs-k', kind: 'key', key: '6.30\\times10^{18}', erratum: 2, sourcePrint: '5.35 × 10¹⁵', reason: 'x' },
+    { page: PAGE, exercise: 'fs-f', kind: 'key', erratum: 3, sourcePrint: 'BF₄', reason: 'x' },
+    { page: PAGE, exercise: 'fs-n', kind: 'key', key: '-291.8', erratum: 4, sourcePrint: '−291.9', reason: 'x' },
+  ];
+  const fillin = (answer, display) => `{{< fillin\n  question="Enter K."\n  answer="${answer}"\n  answerForm="sig-figs:3"\n  answerDisplay="${display}"\n  hint="Use the equations."\n>}}\n`;
+  const selfcheck = (model, checks = 'a check') => `{{< selfcheck question="What must the pressure be?" >}}\n${model}\n===CHECKS===\n${checks}\n{{< /selfcheck >}}\n`;
+  const run = (text, page = PAGE) => correctedKeySourceValue(text, itemsOf(text), page, { deviations });
+  const corrected = fillin('0.0313', '$0.0313$');
+  // Failing: 16.4's 60(d) prints the source's 0.031 beside 60(b)'s 0.0313.
+  const hit = run(corrected + selfcheck('$P_{\\ce{H2O}}$ must be less than $K_P$ or less than 0.031 atm.', 'less than 0.031 atm'));
+  assert.equal(hit.length, 2, 'the model answer and the checks');
+  assert.match(hit[0].message, /model answer prints "0\.031".*"0\.031".*"0\.0313".*fs-b/);
+  // Passing: the page's key printed instead.
+  assert.deepEqual(run(corrected + selfcheck('less than $K_P$ or less than 0.0313 atm.', 'less than 0.0313 atm')), []);
+  // Nearest innocents: the value inside another numeral is no token.
+  assert.deepEqual(run(corrected + selfcheck('K is 0.0313, and 10.031 atm and 0.0310 atm are not it; 20.031 kJ neither.')), [], 'sub-token');
+  // A power of ten is read with its mantissa, in either print, and a bare mantissa is not it.
+  assert.equal(run(selfcheck('The source works K = $5.35 \\times 10^{15}$.')).length, 1, 'LaTeX power of ten');
+  assert.equal(run(selfcheck('The source works K = 5.35 × 10¹⁵.')).length, 1, 'Unicode power of ten');
+  assert.deepEqual(run(selfcheck('K = 5.35 at 25 °C, and $5.35 \\times 10^{16}$ elsewhere.')), [], 'another exponent, or none');
+  // The sign is the source's: −291.9 is read with any minus, and 291.9 alone is not it.
+  assert.equal(run(selfcheck('ΔG° = $-291.9$ kJ.')).length, 1, 'a hyphen minus in math');
+  assert.equal(run(selfcheck('ΔG° = –291.9 kJ.')).length, 1, 'an en dash');
+  assert.deepEqual(run(selfcheck('|ΔG°| = 291.9 kJ; −291.8 kJ is the key.')), [], 'unsigned, and the key');
+  // A formula, whole: BF₄ is read in \\ce and in Unicode, never inside BF₄⁻.
+  assert.equal(run(selfcheck('The product is $\\ce{BF4}$.')).length, 1, 'a formula hit');
+  assert.deepEqual(run(selfcheck('The product is the tetrafluoroborate ion, $\\ce{BF4-}$, or BF₄⁻.')), [], 'a charged ion is another formula');
+  // A hint or an answerDisplay of another item is read.
+  assert.equal(run(corrected + fillin('0.50', '$0.50$ (the source prints 0.031)')).length, 1, 'another item\'s display');
+  // The corrected item itself is not read, even where its own hint names the source's value.
+  assert.deepEqual(run(fillin('0.0313', '$0.0313$').replace('Use the equations.', 'The source prints 0.031.')), [], 'the corrected item');
+  // An item on another page is not read: the entries are the page's own.
+  assert.deepEqual(run(corrected + selfcheck('less than 0.031 atm'), 'content/physical-sciences/chemistry/16-thermodynamics/03-the-second-and-third-laws-of-thermodynamics.md'), [], 'another page');
+  // The register itself: 16.4's entry carries the field.
+  const reading = sourceValueReading(corrected + selfcheck('less than 0.031 atm.'), itemsOf(corrected + selfcheck('less than 0.031 atm.')), PAGE);
+  assert.equal(reading.length, 1);
+  assert.equal(reading[0].entry.erratum, 3844, 'read from DISCLOSED_DEVIATIONS by default');
+});
+
+// The parent's ruling (December 9, 2026, 15.1's 15(c)): a figures-only
+// correction's source value as an operand of a computation is a carried
+// digit ("A worked example never reuses a value it has rounded"); as a
+// stated answer or in prose it still fires.
+test('a figures-only correction\'s source value as an operand is a carried digit, not a hit', async () => {
+  const { correctedKeySourceValue, figuresOnly, withoutOperands } = await import('./chemistry-ch18.mjs');
+  const PAGE = 'content/physical-sciences/chemistry/15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md';
+  const figures = [{ page: PAGE, exercise: 'fs-c', kind: 'key', key: '0.224', erratum: 3761, sourcePrint: '0.2238', reason: 'x' }];
+  const value = [{ ...figures[0], key: '0.225' }];
+  const selfcheck = (model) => `{{< selfcheck question="Calculate the concentrations." >}}\n${model}\n===CHECKS===\nthe condition is satisfied\n{{< /selfcheck >}}\n`;
+  const run = (text, deviations = figures) => correctedKeySourceValue(text, itemsOf(text), PAGE, { deviations });
+  const check = '0.224 *M* = [SO₄²⁻]; [Ag⁺] = $7.3 \\times 10^{-3}$ *M*. Check: $\\frac{3.66 \\times 10^{-3}}{0.2238} \\times 100\\% = 1.64\\%$; the condition is satisfied.';
+  // Passing: 15.1 L1095, the carried 0.2238 inside the check's computation.
+  assert.deepEqual(run(selfcheck(check)), [], 'an operand of a computation');
+  assert.deepEqual(run(selfcheck('The excess is $0.2238 - 0.0037$ mol/L.')), [], 'a span with no = is all operands');
+  // Failing: the same number stated as an answer, as a computation's result, or in prose.
+  assert.equal(run(selfcheck('0.2238 *M* = [SO₄²⁻]; the condition is satisfied.')).length, 1, 'in prose');
+  assert.equal(run(selfcheck('$[\\ce{SO4^2-}] = 0.2238\\ M$')).length, 1, 'a span with no operator');
+  assert.equal(run(selfcheck('$\\frac{19.50}{174.26 \\times 0.500} = 0.2238$')).length, 1, 'the result after the last =');
+  // A correction that is not figures-only: the operand still fires.
+  assert.equal(run(selfcheck(check), value).length, 1, '0.2238 is not 0.225 rounded');
+  assert.ok(figuresOnly('0.224', '0.2238') && figuresOnly('2.9', '2.86') && figuresOnly('5.2\\times10^{-4}', '5.18 × 10⁻⁴'));
+  assert.ok(!figuresOnly('0.0313', '0.031') && !figuresOnly('-291.8', '−291.9') && !figuresOnly('100.4', '102.0'));
+  assert.match(withoutOperands('$7.3 \\times 10^{-3}$ and $-291.9$'), /7\.3.*-291\.9/, 'a power of ten and a sign are no computation');
 });

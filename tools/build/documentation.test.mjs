@@ -1291,6 +1291,7 @@ test('every Chemistry name keyed with a charge answers its classical name as an 
 test('every Chemistry name keyed with a charge answers its Greek-prefix name with the naming method', async () => {
   const { gradeText, checkText, normalizeText, PREFIX_NAME_MESSAGE } = await import('../../assets/js/lib/text/check-text.mjs');
   const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const { METALLOIDS } = await import('../../assets/js/lib/text/prefix-names.mjs');
   const NUMERAL = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7 };
   const ANION = { fluoride: 1, chloride: 1, bromide: 1, iodide: 1, oxide: 2, sulfide: 2, selenide: 2, nitride: 3, phosphide: 3 };
   const PREFIX = ['', '', 'di', 'tri', 'tetra', 'penta', 'hexa', 'hepta'];
@@ -1315,8 +1316,15 @@ test('every Chemistry name keyed with a charge answers its Greek-prefix name wit
       const options = { accept: item.accept ?? '' };
       const tail = rest.length ? ` ${rest.join(' ')}` : '';
       const prefixed = `${prefixName(metal, NUMERAL[numeral], anion)}${tail}`;
-      assert.deepEqual(gradeText(prefixed, item.answer, options), { status: 'form', message: PREFIX_NAME_MESSAGE }, `${where}: ${prefixed}`);
-      assert.equal(checkText(prefixed, item.answer, options), 'incorrect', `${where}: no gate reads ${prefixed} as the key`);
+      // A metalloid's compound is named either way (18.3's TeO₂, the source's
+      // own "tellurium dioxide or tellurium(IV) oxide"): its Greek-prefix name
+      // is the key's compound, graded right (prefix-names.mjs METALLOIDS).
+      if (METALLOIDS.has(metal)) {
+        assert.deepEqual(gradeText(prefixed, item.answer, options), { status: 'correct' }, `${where}: ${prefixed}`);
+      } else {
+        assert.deepEqual(gradeText(prefixed, item.answer, options), { status: 'form', message: PREFIX_NAME_MESSAGE }, `${where}: ${prefixed}`);
+        assert.equal(checkText(prefixed, item.answer, options), 'incorrect', `${where}: no gate reads ${prefixed} as the key`);
+      }
       const other = `${prefixName(metal, NUMERAL[numeral] + 1, anion)}${tail}`;
       assert.deepEqual(gradeText(other, item.answer, options), { status: 'incorrect' }, `${where}: ${other}`);
     }
@@ -1330,7 +1338,8 @@ test('every Chemistry name keyed with a charge answers its Greek-prefix name wit
 // get both verdicts, no gate may read either typing as the key, and the
 // next charge up, typed as a number, must get neither.
 test('every Chemistry name keyed with a charge says when its numeral is missing or typed as a number', async () => {
-  const { gradeText, checkText, ARABIC_NUMERAL_MESSAGE, MISSING_NUMERAL_MESSAGE } = await import('../../assets/js/lib/text/check-text.mjs');
+  const { gradeText, checkText, ARABIC_NUMERAL_MESSAGE, MISSING_NUMERAL_MESSAGE, METALLOID_MISSING_NUMERAL_MESSAGE, METALLOID_ARABIC_NUMERAL_MESSAGE } = await import('../../assets/js/lib/text/check-text.mjs');
+  const { METALLOIDS } = await import('../../assets/js/lib/text/prefix-names.mjs');
   const { pageItems } = await import('../verify/verify-source-keys.mjs');
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
   let read = 0;
@@ -1346,8 +1355,9 @@ test('every Chemistry name keyed with a charge says when its numeral is missing 
       const options = { accept: item.accept ?? '' };
       const charge = ROMAN.indexOf(numeral.toUpperCase());
       const without = `${metal}${rest}`;
-      assert.deepEqual(gradeText(without, item.answer, options), { status: 'incorrect', message: MISSING_NUMERAL_MESSAGE }, `${where}: ${without}`);
-      assert.deepEqual(gradeText(`${metal}(${charge})${rest}`, item.answer, options), { status: 'form', message: ARABIC_NUMERAL_MESSAGE }, `${where}: ${metal}(${charge})${rest}`);
+      const metalloid = METALLOIDS.has(metal.toLowerCase());
+      assert.deepEqual(gradeText(without, item.answer, options), { status: 'incorrect', message: metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE }, `${where}: ${without}`);
+      assert.deepEqual(gradeText(`${metal}(${charge})${rest}`, item.answer, options), { status: 'form', message: metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE }, `${where}: ${metal}(${charge})${rest}`);
       assert.deepEqual(gradeText(`${metal}(${charge + 1})${rest}`, item.answer, options), { status: 'incorrect' }, `${where}: the next charge, as a number`);
       for (const typed of [without, `${metal}(${charge})${rest}`]) assert.equal(checkText(typed, item.answer, options), 'incorrect', `${where}: no gate reads ${typed} as the key`);
     }

@@ -407,6 +407,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   with no quotation is opened by the parent or left out of the note.
   A reason the parent gives from memory ("earlier editions print…") is
   checked the same way before it goes into a ruling or an erratum.
+  **Every fact a ruling's Source note states outside its quotation marks
+  — a year, a place, who sold what — is read in the saved file too**
+  (18.4: the parent's "sold from 2018" stood beside a quotation of a page
+  that gives only the year a collaboration began; the fix check caught it).
   - **A reader's finding "from memory" is not a correction, and "kept as
     printed" is not where it ends.** It goes to a second reader who greps
     the book's own later chapters first (one grep of the pinned checkout),

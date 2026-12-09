@@ -109,3 +109,16 @@ serious in one line each.
 - **An agency's position and a "principal use"** are dated claims: open the
   agency's current page and a current commodity survey, and say whether a
   figure is the world's or one country's.
+- **A rule followed by "For example" is tested against its example**
+  (18.4: "rarely form pi bonds to nonmetals that are the first member of a
+  group", then sulfur–oxygen pi bonds).
+- **A ΔH°, ΔG°, or K printed beside a body equation is recomputed from
+  Appendix G or read against Appendix H**, as an exercise's answer is
+  (18.3: 253.7 for 253.8 kJ, −191.2 for −182.8 kJ, a Kₐ the appendix
+  lists otherwise).
+- **"Discovered", "first isolated", and "characterized" name different
+  events**, often different people and years: read the verb against the
+  prize citation and the first paper, and grep the bundle for the same
+  discovery's year in another chapter (graphene: 2003 here, 2004 in 10.5).
+- **"Currently", "recently", "no commercial applications", "most of the
+  supply"** are dated claims, read as an agency's position is.
