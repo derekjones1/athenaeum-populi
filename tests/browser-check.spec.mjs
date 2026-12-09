@@ -3861,8 +3861,8 @@ test('the Chemistry Knowledge Check for chapters 16–17 follows chapter 17, has
   const at = book.findIndex((href) => href.endsWith('/chemistry/knowledge-check-16-17/'));
   expect(at, 'the check is in the sidebar').toBeGreaterThan(0);
   expect(book[at - 1]).toMatch(/^\/physical-sciences\/chemistry\/17-[^/]+\/\d\d-[^/]+\/$/);
-  // No chapter directory follows the check: the appendices do.
-  expect(book.slice(at + 1).some((href) => /\/chemistry\/\d\d-/.test(href))).toBe(false);
+  // Chapter 18 follows the check, and no earlier chapter does.
+  expect(book.slice(at + 1).filter((href) => /\/chemistry\/\d\d-/.test(href)).every((href) => /\/chemistry\/(18|19|20|21)-/.test(href))).toBe(true);
 
   await expect(page.locator('[class*="hint"]')).toHaveCount(0);
   await expect(page.locator('nav#ap-toc a.ap-reference-figure')).toHaveText('Periodic table');

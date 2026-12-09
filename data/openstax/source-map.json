@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 17,
-      "mappedSections": 89,
+      "localChapters": 18,
+      "mappedSections": 91,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8069,6 +8069,24 @@
       "moduleId": "m68827",
       "sourceTitle": "Electrolysis",
       "moduleSha256": "acf4e7701d4b06bf38e8c16a21343a22781b8eec5a78747ea061fdffeaba759a"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.1",
+      "moduleId": "m68829",
+      "sourceTitle": "Periodicity",
+      "moduleSha256": "8ca9a8451628ff1dc84f7d5dd9b59297a2e611e3f925905315d13923a8f22b35"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.2",
+      "moduleId": "m68830",
+      "sourceTitle": "Occurrence and Preparation of the Representative Metals",
+      "moduleSha256": "ab90cd29ac64b1cf8a5205be50171fef3a9b3a7f565f1c524792c39e38c1d3b7"
     }
   ],
   "appendices": [

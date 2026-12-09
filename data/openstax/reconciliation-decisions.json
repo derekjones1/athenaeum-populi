@@ -12478,6 +12478,149 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3921,
       "rationale": "The paragraph calls the ampere a composite unit; the ampere is one of the SI base units (NIST; Section 1.4 of this book lists it) and the coulomb is the unit derived from it. The page keeps the sentence as printed, with a Source note after the display that follows it. Decided December 4, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp111201728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3924,
+      "rationale": "The solution to the nine-compounds exercise prints \"Na + I₂ ⟶ 2NaI\", which does not balance in sodium. The self-check's model answer prints 2Na + I₂ ⟶ 2NaI; the other eight equations are the source's. A Source note after the self-check says the first equation is not the source's, with a `DISCLOSED_DEVIATIONS` entry (kind `solution`). Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp149998640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3925,
+      "rationale": "The paragraph places the 20 nonradioactive representative metals \"in groups 1, 2, 3, 12, 13, 14, and 15\"; none of the twenty (5 + 5 + 3 + 4 + 2 + 1 in groups 1, 2, 12, 13, 14, 15) is in group 3, and the section's own Summary and glossary list no group 3. The page prints \"groups 1, 2, 12, 13, 14, and 15\", with a Source note after the figure the paragraph introduces. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "CNX_Chem_18_01_PeriodicPU3"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3926,
+      "rationale": "The periodic-table figure shades lanthanum through lutetium (all but promethium) in the representative metals' yellow and zinc, cadmium, and mercury in the transition metals' blue, against its own caption and the text, and prints the source's older atomic masses. The page keeps the source's raster, alt and extended description as the image prints, with a Source note after the figure that says so and links Appendix A. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp45202896"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3927,
+      "rationale": "\"The name alkaline metal\" drops a word: the group's name, the paragraph's bold term, and the glossary entry are \"alkaline earth metal\". The page prints \"The name alkaline earth metal\"; the footer names the correction. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp130713568"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3928,
+      "rationale": "The Amalgams box gives the FDA's view of dental amalgam as it stood before the agency's later recommendations for people at higher risk. The page keeps the source's words, with a Source note in the box that links the FDA's page (content current as of February 18, 2021) and quotes it. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp40395408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3929,
+      "rationale": "\"The principal use of tin is in the coating of steel\": worldwide the largest use is solder (International Tin Association, 2023), tinplate being the largest single use in the United States only (USGS Mineral Commodity Summaries 2024). The page keeps the sentence, with a Source note after the paragraph citing both. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp6930208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3930,
+      "rationale": "One sentence says tin reacts with nonmetals to form tin(II) compounds and then that it reacts with nonmetals to form tin(II) or tin(IV) compounds. The page keeps the sentence, with a Source note after the paragraph. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68829",
+      "sourceElementIds": [
+        "fs-idp74127408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3931,
+      "rationale": "The exercise asks the mass of fish in kilograms and then in pounds; the solution prints only \"11 lb\". A graded item needs a source key, so the page asks for the pounds (one fill-in, keyed 11) and the footer says the source answers in pounds only. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/_index.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68828",
+      "sourceElementIds": [
+        "CNX_Chem_18_00_SilWafer"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3933,
+      "rationale": "The caption names \"Don Hutcheson\", CEO of VLSI Research; his name is Dan Hutcheson (TechInsights' announcement of its acquisition of VLSI Research prints \"G. Dan Hutcheson\"). The page prints \"Dan Hutcheson\" and puts a Source note after the figure saying the company has since been acquired by TechInsights. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68830",
+      "sourceElementIds": [
+        "fs-idp270452384"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3934,
+      "rationale": "The Summary lists potassium among the metals made by electrolysis, where the body gives sodium, aluminum, and magnesium and describes potassium as made by chemical reduction, and calls chemical reduction the primary method for zinc, most of which is made electrolytically (British Geological Survey, commodity profile Zinc). The page keeps the Summary, with a Source note after it. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68830",
+      "sourceElementIds": [
+        "fs-idp233041184"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3935,
+      "rationale": "\"The remaining representative metals occur as impurities in zinc or aluminum ores\" does not hold for mercury or bismuth (USGS Mineral Commodity Summaries 2024). The page keeps the sentence, with a Source note after the paragraph. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68830",
+      "sourceElementIds": [
+        "fs-idp141293808"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3936,
+      "rationale": "Seawater \"serves as the major source of magnesium\", two paragraphs before the section says over 75% of the world's magnesium comes from the Pidgeon process. The page keeps the sentence, with a Source note after the equations the paragraph introduces. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68830",
+      "sourceElementIds": [
+        "CNX_Chem_18_02_HallHerCell"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3937,
+      "rationale": "The Hall–Héroult caption electrolyzes \"a solution of cryolite and calcium fluoride\", leaving out the aluminum oxide the text and the figure's own label name. The page keeps the caption, with a Source note after the figure. Decided December 9, 2026."
     }
   ]
 }

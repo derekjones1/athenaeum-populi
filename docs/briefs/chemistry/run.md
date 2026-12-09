@@ -193,7 +193,11 @@ that triggers it.
      3.99 kg).
    - **The run facts list every CONSTANT a key uses, not only the ones the
      page states** (6.1's Avogadro's number), and each stated constant is set
-     against Appendix D before the wave.
+     against Appendix D before the wave. A decision "as on page X" is made
+     with page X open for what X itself prints (17.7 prints Faraday's
+     constant, so its items link no appendix; 18.2 does not).
+   - **A stem that asks two things and a source that answers one** is
+     ruled with "Keyed only" open: the unanswered ask is not graded.
    - **The run facts screen EVERY numeric key for its figure count and its
      sign against the question's verb before the wave**, not a list of
      candidates from a first read. The screen is `node
@@ -331,7 +335,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   resumed with the required ranges it left unread. **A returning author
   is measured the same way** (`--require Author`), before its checker's
   findings go back to it.
-- **As soon as the first author reports**, and again after each,
+- **As soon as the first author reports — before its checker is
+  launched** (an unmapped page passes `source:diff` and both gates
+  vacuously, and the checker then builds an overlay to read it) — and
+  again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
   gates on the page: `verify:source-coverage`
   and `verify:source-keys` skip a chapter with no map rows, and a checker's
@@ -348,6 +355,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
     **An addition to a self-check's model answer goes through the real gate
     before it is kept**: an addition is disclosed, not trimmed. The checker
     reads each added sentence `--verbose` lists (`checker.md` §3).
+  - **The keys gate is re-run after any round that rewrites a model
+    answer in another notation** (Unicode to `\ce` math): a corrected
+    equation the gate read as `diverges` passed unseen after the rewrite
+    (18.1's nine compounds).
   - **An item that names a marked atom in words is read by the parent
     against the marked symbol**: `verify:source-keys`
     does not hold a value to its atom (the playbook's `marked-atoms` row).

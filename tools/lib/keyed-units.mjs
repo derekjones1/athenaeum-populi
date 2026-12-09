@@ -457,7 +457,9 @@ export const markedStemText = (node) => stemText(node, { marked: true });
  * "2.957 × 10^{−2} L", and a nuclide's MathML prescripts read
  * "^{23}_{11} Na".
  */
+const TABLE_EDGE = '\u241E';
 export function answerText(node) {
+  let rowsSplit = false;
   const visit = (candidate) => {
     if (typeof candidate === 'string') return candidate;
     const name = localName(candidate);
@@ -493,10 +495,23 @@ export function answerText(node) {
           return ` ${species.join(' ')} ; roles: ${roles.join(', ')} `;
         }
       }
+      // Equations set one per row (18.1's printed 3: three tables of three
+      // rows, "Na + I₂ ⟶ 2NaI" over "2Na + Se ⟶ Na₂Se" over …): each row an
+      // equation of its own, the rows joined by " ; " as `answerEquations`
+      // reads several — run together, the rows read as no equation at all,
+      // and a model answer that changes one was never compared.
+      const lines = rows.map((row) => normalizeWhitespace(visit(row)));
+      // Tables side by side in one answer are separated the same way.
+      if (rows.length >= 2 && lines.every((line) => (line.match(/[⟶→⇌]/g) || []).length === 1)) {
+        rowsSplit = true;
+        return ` ${TABLE_EDGE}${lines.join(' ; ')}${TABLE_EDGE} `;
+      }
     }
     return ` ${inner()} `;
   };
-  return normalizeWhitespace(visit(node)).replace(/\s*\^\{/g, '^{');
+  const text = normalizeWhitespace(visit(node)).replace(/\s*\^\{/g, '^{');
+  // Two such tables side by side are joined by " ; "; an edge anywhere else is dropped.
+  return rowsSplit ? text.replace(new RegExp(`${TABLE_EDGE}\\s*${TABLE_EDGE}`, 'g'), ' ; ').replace(new RegExp(`\\s*${TABLE_EDGE}\\s*`, 'g'), ' ').trim() : text;
 }
 
 // A sign is U+2212, an en dash (the source prints "–802 kJ"), or a hyphen —

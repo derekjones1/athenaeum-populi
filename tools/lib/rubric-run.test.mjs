@@ -85,3 +85,16 @@ test('a named function in math is a word: a clause that names ln k is a run of t
   assert.ok(!isWordRun('a plot of k versus 1/T', model), 'ln is not dropped');
   assert.deepEqual(readWords('$\\log K$ and $\\Delta T$'), ['log', 'k', 'and', 'δ', 't']);
 });
+
+// Chemistry 18.2's aluminum self-check: a bracketed complex followed by its
+// state symbol is a formula, not a Markdown link — the "(s)" is read.
+test('a bracketed complex followed by a state symbol is not a link', () => {
+  assert.equal(readPlain('2Na[Al(OH)₄](s) + H₂SO₄(aq)'), '2Na[Al(OH)4](s) + H2SO4(aq)');
+  assert.equal(readPlain('[Cu(NH₃)₄](aq)'), '[Cu(NH3)4](aq)');
+  const model = 'Recover: $\\ce{2Na[Al(OH)4](s) + H2SO4(aq) ->}$ $\\ce{2Al(OH)3(s) + Na2SO4(aq) + 2H2O(l)}$';
+  assert.ok(isWordRun('recover: 2Na[Al(OH)₄](s) + H₂SO₄(aq) ⟶ 2Al(OH)₃(s) + Na₂SO₄(aq) + 2H₂O(l)', model));
+  assert.ok(!isWordRun('recover: 2Na[Al(OH)₄](aq) + H₂SO₄(aq) ⟶ 2Al(OH)₃(s) + Na₂SO₄(aq) + 2H₂O(l)', model), 'the state is read, so a changed one is refused');
+  // A link is still read as its text.
+  assert.equal(readPlain('see [Section 17.7](/physical-sciences/chemistry/17-electrochemistry/07-electrolysis/)'), 'see Section 17.7');
+  assert.equal(readPlain('see [the table](#t1)'), 'see the table');
+});

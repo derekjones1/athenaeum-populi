@@ -77,7 +77,9 @@ export function readPlain(text) {
   s = s.replace(/\$\$([\s\S]*?)\$\$/g, (whole, tex) => ` ${keep(tex)} `);
   s = s.replace(/(?<!\\)\$((?:\\.|[^$\\])+?)\$/g, (whole, tex) => keep(tex));
   s = s.replace(/<\/?[a-zA-Z][^>]*>/g, '');
-  s = s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1');
+  // A link is `[text](target)`; a bracketed complex followed by its state
+  // symbol (`2Na[Al(OH)₄](s)`, `[Cu(NH₃)₄](aq)`) is a formula, not a link.
+  s = s.replace(/!?\[([^\]]*)\]\((?!(?:s|l|g|aq|cr|am)\))[^)]*\)/g, '$1');
   s = s.replace(/\*+/g, '');
   s = s.replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&');
   s = s.replace(/\u0000(\d+)\u0000/g, (whole, n) => spans[Number(n)]);

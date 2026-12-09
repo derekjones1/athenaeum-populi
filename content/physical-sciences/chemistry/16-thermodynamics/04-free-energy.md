@@ -215,7 +215,7 @@ The industrial process for production of zinc from sulfidic ores involves coupli
 
 $$\ce{S(s) + O2(g) -> SO2(g)} \qquad \Delta G_2^\circ = -300.1\ \text{kJ}$$
 
-*Source note:* the process this book’s Section 18.2 Occurrence and Preparation of the Representative Metals describes heats zinc sulfide in air to form zinc oxide, which carbon then reduces to the metal; the coupled reaction here shows the thermodynamic idea.
+*Source note:* the process this book’s [Section 18.2 Occurrence and Preparation of the Representative Metals](/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals/) describes heats zinc sulfide in air to form zinc oxide, which carbon then reduces to the metal; the coupled reaction here shows the thermodynamic idea.
 
 The coupled reaction exhibits a negative free energy change and is spontaneous:
 

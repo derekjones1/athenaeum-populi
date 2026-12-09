@@ -92,3 +92,20 @@ sentence. Then "Reviewed, stands". Then **LESSONS — what the playbook or
 the briefs should say so the next chapter's authors meet this prepared**.
 Final message, ten lines at most: the count of findings and the three most
 serious in one line each.
+
+## Claims that hide in figures, summaries, and captions
+
+- **A periodic-table figure is a claim per box**: count its coloured boxes
+  against the prose count and the section's own classification.
+- **A list of groups in prose is set beside the Summary's and the
+  glossary's list of the same term on the page.**
+- **A Summary sentence is re-derived from the body**: it can swap one
+  element for another.
+- **"The remaining X occur as …" is a universal**: list the remainder and
+  test each member.
+- **A caption that names a person with a title, an electrolyte, or a
+  reactant mix** is read against the organization's own page and against
+  the body's description of the same process.
+- **An agency's position and a "principal use"** are dated claims: open the
+  agency's current page and a current commodity survey, and say whether a
+  figure is the world's or one country's.

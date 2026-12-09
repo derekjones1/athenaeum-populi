@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CH14B_LINTS, CH14B_LINTS_ON, equationLeak,
-  addedClosing, addedClosingUndisclosed, clauseScope, disclosesAddedClosing, inChapterReferenceWithoutSection, selfcheckAnswersLaterItem, selfcheckLaterLeaks,
+  addedClosing, addedClosingUndisclosed, clauseScope, disclosesAddedClosing, inChapterReferenceWithoutSection, nextSectionReferenceWithoutSection, selfcheckAnswersLaterItem, selfcheckLaterLeaks,
 } from './chemistry-ch14b.mjs';
 import { chapterWithoutSection } from './chemistry-notation.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -214,9 +214,22 @@ test('3. a reference resolved to this page passes; a bare one still fires (13.2)
   assert.equal(inChapterReferenceWithoutSection('mentioned previously in this chapter. This section shows more.\n').length, 1, '"this section" in the next sentence does not resolve it');
 });
 
-test('all four lints are on, each measured silent on the book', () => {
-  assert.deepEqual(Object.keys(CH14B_LINTS), ['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula']);
-  assert.deepEqual([...CH14B_LINTS_ON], Object.keys(CH14B_LINTS));
+test('3b. "the next section" / "the previous section" names the section meant, or "(later / earlier in this section)" (18.2)', () => {
+  const run = (s) => nextSectionReferenceWithoutSection(`${s}\n`);
+  assert.equal(run('Some production facilities have moved away from electrolysis completely. In the next section, we will see how the Pidgeon process leads to the chemical reduction of magnesium.').length, 1);
+  assert.deepEqual(run('In the next section (later in this section), we will see how the Pidgeon process leads to the chemical reduction of magnesium.'), [], '18.2 as written');
+  assert.deepEqual(run('The previous section (earlier in this section) described it.'), []);
+  assert.deepEqual(run('The previous section ([Section 16.2 Entropy](/physical-sciences/chemistry/16-thermodynamics/02-entropy/)) described it.'), [], 'a linked section');
+  assert.deepEqual(run('In the previous section, Section 7.3 Lewis Symbols and Structures, we discussed it.'), [], 'a section in plain text');
+  assert.equal(run('The previous section introduced molarity. This section will describe other units.').length, 1, '"this section" in the next sentence does not resolve it');
+  assert.equal(run('a supercritical fluid, a topic that will be described in the next section of this module.').length, 1);
+  assert.deepEqual(run('The next sections treat each in turn.'), [], 'a plural names no one section');
+  assert.deepEqual(run('<small>Changes: “the next section” followed by the section meant.</small>'), [], 'the footer is not read');
+});
+
+test('all four lints are on, each measured silent on the book; next-section-reference-without-section is measured, off', () => {
+  assert.deepEqual(Object.keys(CH14B_LINTS), ['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula', 'next-section-reference-without-section']);
+  assert.deepEqual([...CH14B_LINTS_ON], Object.keys(CH14B_LINTS).filter((name) => name !== 'next-section-reference-without-section'));
   const bad = page142(PRACTICE_CLAUSE);
   assert.ok(lintLeaks(bad, CHEM).errors.some((e) => /the Practice items close with an added sentence/.test(e)), 'lint 1 through lintLeaks');
   assert.ok(lintLeaks('As introduced in another chapter of this text, acid-base chemistry.\n', CHEM).errors.some((e) => /names the section meant/.test(e)), 'lint 3 through lintLeaks');

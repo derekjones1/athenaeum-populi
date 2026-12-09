@@ -87,6 +87,11 @@ chemistry, and nuclear chemistry.
 - **Electrochemistry** — redox chemistry, galvanic cells, electrode
   and cell potentials, potential, free energy, and equilibrium,
   batteries and fuel cells, corrosion, and electrolysis.
+- **Representative Metals, Metalloids, and Nonmetals** — periodicity, and
+  the occurrence and preparation of the representative metals; the
+  metalloids, the nonmetals, and the occurrence, preparation, and
+  properties of hydrogen, carbonates, nitrogen, phosphorus, oxygen, sulfur,
+  the halogens, and the noble gases are being written.
 
 ## Appendices
 
@@ -100,10 +105,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Representative Metals, Metalloids, and Nonmetals** — periodicity, the
-  representative metals, the metalloids, the nonmetals, and the occurrence,
-  preparation, and properties of hydrogen, carbonates, nitrogen, phosphorus,
-  oxygen, sulfur, the halogens, and the noble gases.
 - **Transition Metals and Coordination Chemistry** — the transition metals
   and their compounds, coordination chemistry, and the spectroscopic and
   magnetic properties of coordination compounds.

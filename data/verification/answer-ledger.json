@@ -3505,6 +3505,15 @@
     "result": "agrees"
    }
   },
+  "060d69168bec021b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp265303360 (printed 17), cathode; source's 2Li+ + 2e- -> 2Li(l) in lowest terms (parent ruling)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The key is in lowest terms as the equation-key lint requires; the source (m68830 fs-idp265303360) and the page's sodium model print the doubled form, which the grader answers \"That is balanced — now write it with the smallest whole-number coefficients.\" Key stands; the footer discloses it; carried to Derek as an open choice."
+   }
+  },
   "060dc0d42a82f97f": {
    "verdict": "ok",
    "note": "re-read against CNXML m46023 and current page",
@@ -3739,6 +3748,10 @@
   "06a03dab731aa85c": {
    "verdict": "ok",
    "note": "KC 2 8.1 § body section introduction (fs-id1841505), m46374"
+  },
+  "06a6010aeefc41ba": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm19716784 (printed 21), solution whole"
   },
   "06a68d47e06e8c20": {
    "verdict": "ok",
@@ -8444,6 +8457,14 @@
     "result": "agrees"
    }
   },
+  "0ed8be75ce26f86a": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp232802512 \"The Pidgeon process involves...\" (beyond-floor item, subsection The Preparation of Magnesium under Chemical Reduction)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0ed95e05ba2db684": {
    "verdict": "ok",
    "note": "Review Question fs-id2709296, source options/order kept, key D = 'uracil' matches the section's own text (DNA has thymine, not uracil; only RNA has uracil). | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -8886,6 +8907,14 @@
   "0fb046bc64544151": {
    "verdict": "ok",
    "note": "KC 2 5.1 § Thermal Energy, Temperature, and Heat (fs-idm67028192), figure caption CNX_Chem_05_01_HeatTrans1, m68724",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0fb05db1b405350a": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp233041184, whole sentence quoted (principle corrected to principal) (natural-sources floor filler)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -9847,6 +9876,14 @@
   "118345a84d15a4e0": {
    "verdict": "ok",
    "note": "KC 5 23.6 § Protozoan Infections of the Urogenital System (body), m58922",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1183f8a5b5e4f263": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18187152 part (d) [parent, after the blind solve: the stem gained the closing \"Write elemental phosphorus as P₄.\"; key unchanged]",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -12652,6 +12689,14 @@
    "note": "m66467 glossary: \"Krebs cycle ... alternate name for the citric acid cycle, named after Hans Krebs, who first identified the steps in the pathway in the 1930s in pigeon flight muscles.\" Confirms answer \"Krebs\". | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "1639818c9c764292": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp203792128 (printed 11): yes-or-no row, key yes from solution 'Yes, tin reacts…' (parent ruling 2) [parent, fix check: hint reworded; key unchanged]",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -17003,6 +17048,14 @@
     "result": "agrees"
    }
   },
+  "1d9e14aa76e3958d": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp233041184 \"Aluminum occurs abundantly in many types of clay and in bauxite, an impure aluminum oxide hydroxide.\" (natural-sources floor filler)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1d9f11855bbbb2b1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20291,6 +20344,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "23c44a34dd410491": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp203792128 (printed 11), solution whole [parent, fix check: hint reworded; model answer unchanged]"
   },
   "23ca271498448c02": {
    "verdict": "ok"
@@ -27884,6 +27941,14 @@
     "result": "agrees"
    }
   },
+  "3195a43771983294": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp265303360 (printed 17), anode",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "31a2c6e8ca29c808": {
    "verdict": "ok",
    "note": "source exercise fs-idm187202528 part (a) (number of neutrons); key 32 | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
@@ -28654,6 +28719,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "33161d20e9129456": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was 9ea6599ab780bcc0] source exercise fs-idp72169040 (printed 23), four labelled equations whole"
   },
   "3316dd27f1cbf5b2": {
    "verdict": "ok",
@@ -35412,6 +35481,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "3fb9b4989a96cc7c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp116461520 (printed 27); 1.00e5 A*3600 s/96485/2*24.305*0.85 = 38.54 kg",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3fb9d3c0db1b7efe": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -39810,6 +39887,14 @@
     "by": "orchestrator-solver",
     "result": "adjudicated",
     "note": "one value in two writings; the grader takes 2x/3 for (2/3)x"
+   }
+  },
+  "47bd64de4cc02ad7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18187152 part (b)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "47bf7eed2cdd870a": {
@@ -44265,6 +44350,14 @@
     "result": "agrees"
    }
   },
+  "4fe58c7b0e2ae67a": {
+   "verdict": "ok",
+   "note": "cloze from Statue of Liberty box sentence fs-idm141572624 \"The formation of the protective layer is called passivation\" (filler, objective 1); hint re-pointed past the patina Source note (fix check) | carried 2026-12-09 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4fe94f4cb0c62ee5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -46972,6 +47065,14 @@
   },
   "5504dde457477c87": {
    "verdict": "ok"
+  },
+  "5508ffabdaf5703d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18187152 part (c)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "5514f160d9de626a": {
    "verdict": "ok",
@@ -54888,6 +54989,10 @@
     "result": "agrees"
    }
   },
+  "63ba2f0ccf68a8ef": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp156797456 (printed 5), solution whole, four solubilities transcribed from the CNXML mfrac; rubric two clauses: the source's 'or' sentence of three methods whole, and the density alternative"
+  },
   "63baf9d61097dc78": {
    "verdict": "ok",
    "note": "m66677 glossary fs-idm4116720 'gestation' — 'length of time for fetal development to birth'; prompt names the same referent as the answer. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -62413,6 +62518,14 @@
   "7265490a2c470978": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "726b63fa0eef98b7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp79750944 (printed 15); key the source's equation without the over-arrow words",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -70449,6 +70562,14 @@
     "result": "agrees"
    }
   },
+  "81155e8d53d76bc3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18187152 part (e); Sr(OH)2(aq) kept as the source prints, though Section 4.2's solubility table makes Sr(OH)2 insoluble (reported)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8115b33ff25a0d0b": {
    "verdict": "ok"
   },
@@ -72639,6 +72760,14 @@
   "85088b754811199b": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp28025040, first question; source answer 'supports the law of multiple proportions'; recomputed 14.13/2.96=4.774, 19.91/3.34=5.961, ratio 0.8008 = 4/5",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "850e80721c181672": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp84582880 (printed 19); 10.01/40.078*2.0160 = 0.50352",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -75102,6 +75231,10 @@
     "by": "fable-blind-solver",
     "result": "agrees"
    }
+  },
+  "89d0648523ae2012": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm16477216 (printed 13), solution whole"
   },
   "89d4956867050988": {
    "verdict": "ok"
@@ -80231,6 +80364,14 @@
   "936e8d59a417d129": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "936f324bd4249a57": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp265303360 (printed 17), overall reaction",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -88554,6 +88695,10 @@
     "by": "fable-solver-A",
     "result": "agrees"
    }
+  },
+  "a2bf14d0af10814c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp111201728 (printed 3), nine equations in \\ce math one line per metal, first corrected Na + I2 -> 2NaI to 2Na + I2 -> 2NaI (parent decision 1); rubric three clauses, one per metal of column 1 [parent, fix check: hint reworded; model answer and rubric unchanged]"
   },
   "a2c5d042417a84a7": {
    "verdict": "ok",
@@ -101468,6 +101613,14 @@
   "ba9f553181cb8cdc": {
    "verdict": "ok"
   },
+  "baa19b65a573b65e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp139236992 (printed 25); 0.4909*118.71/150.71/1.497*100 = 25.830",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "baa5a55ea109d4b2": {
    "verdict": "ok",
    "note": "fs-id2486872 key D 'oral cavity'; body: 'The fauces is the opening at the connection between the oral cavity and the oropharynx'",
@@ -106548,6 +106701,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "c3f442ae582e23c7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50563648 (printed 1), solution whole"
   },
   "c3f4e99370a67a4f": {
    "verdict": "ok",
@@ -112496,6 +112653,14 @@
    "verdict": "ok",
    "note": "KC 5 25.2 § body Charophytes (fs-idp24816448), m66567 — parent re-read against the module"
   },
+  "cef5e3d8b48d3962": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp80292352 \"Arsenic and cadmium are distilled from the zinc because they have lower boiling points.\" (beyond-floor item, subsection The Preparation of Zinc)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cef67f05e9194cb3": {
    "verdict": "ok",
    "note": "source exercise fs-idm237267424: rate = k[I-][OCl-] (order in I- 1.023, in OCl- 1.000/1.010) (Hint reworded by the parent after the fix check or the solve; question and key unchanged.)",
@@ -113708,6 +113873,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "d1636ac34672dfff": {
+   "verdict": "ok",
+   "note": "glossary recall: metalloid (definition fs-idp36212736); accept semimetal from body sentence fs-idp48530944 'semimetals or metalloids'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "\"semimetal\" is graded correct: the item's accept holds it, from the body's own \"semimetals or metalloids\" (m68829). Key stands."
    }
   },
   "d1648fa91402bd26": {
@@ -116370,14 +116544,6 @@
     "by": "fable-blind-solver",
     "result": "adjudicated",
     "note": "Solver agrees in value; the item is keyed to the source's x'^2+3y'^2-12=0 under expanded distributed no-like-terms, and scaled or rearranged equations grade correct."
-   }
-  },
-  "d68eda0c1b86a517": {
-   "verdict": "ok",
-   "note": "cloze from Statue of Liberty box sentence fs-idm141572624 \"The formation of the protective layer is called passivation\" (filler, objective 1); hint re-pointed past the patina Source note (fix check)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
    }
   },
   "d69199a33b70cb6d": {
@@ -122583,6 +122749,14 @@
    "verdict": "ok",
    "note": "Solved 68/(1+16e^(-0.28x))=20 for x: x=-ln(0.15)/0.28=6.775, rounds to 6.8, matching CNXML fs-id1394672 (koi, #19)."
   },
+  "e258cbf4fc5314a7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm18187152 part (a)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e25a1093d1074af3": {
    "verdict": "ok",
    "note": "author-built from § Systemic Lupus Erythematosus, Check Your Understanding: \"What is recognized as an antigen in myasthenia gravis?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -125537,6 +125711,14 @@
    "note": "KC 3 15.4 § body Pre-mRNA Splicing (fs-id2117424), m66500 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e80fbeac5b3ef99f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp74127408 (printed 9), pounds only (ruling 1): 0.20 g x 200.59/271.49 / 30e-6 = 4925.7 g; / 453.59 g/lb = 10.86 -> 11; source key 11 lb [parent, fix check: hint reworded; key unchanged]",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -128535,6 +128717,14 @@
   "edbd4ce3bee83d32": {
    "verdict": "ok",
    "note": "Denominator zero at x=1,5 (the 5(x-1)(x-5) factors); domain is R minus {1,5}; matches CNXML Try It 4. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "edbdae4e1baa4a85": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp16969776 'The stability of the 3+-oxidation state is another example of the inert pair effect.' (Group 15 subsection filler, replaces bismuth recall per ruling 5)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "edc12260870df8a0": {
    "verdict": "ok",

@@ -1619,7 +1619,7 @@ AgCl
   hint="Two routes of this book are right here: the Ca(OH)₂ that the precipitated magnesium needs by the first reaction, or that amount and also the Ca(OH)₂ that supplies the hydroxide left in solution at the remaining magnesium concentration, from the solubility product of Mg(OH)₂. Volume of sea water to mass, then mass of magnesium by parts per million, moles, and mass with a molar mass computed from the formula."
 >}}
 
-*Source note:* the equation in this stem prints magnesium chloride as a solid; it is a soluble salt, and the product of this step is in solution, MgCl₂(*aq*), as [Section 17.7 Electrolysis](/physical-sciences/chemistry/17-electrochemistry/07-electrolysis/) of this book writes the same step. The answer graded here follows the stem as printed.
+*Source note:* the equation in this stem prints magnesium chloride as a solid; it is a soluble salt, and the product of this step is in solution, MgCl₂(*aq*), as [Section 18.2 Occurrence and Preparation of the Representative Metals](/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/02-occurrence-and-preparation-of-the-representative-metals/) of this book writes the same step. The answer graded here follows the stem as printed.
 
 {{< fillin
   question="Perform the following calculations involving concentrations of iodate ions: The iodate ion concentration of a saturated solution of La(IO₃)₃ was found to be $3.1 \times 10^{-3}$ mol/L. Find the $K_\text{sp}$. Enter the value of $K_\text{sp}$."

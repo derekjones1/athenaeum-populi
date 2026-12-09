@@ -17645,6 +17645,1854 @@
       "alt": "This figure contains a patent drawing for an electrochemical cell on the left labelled Element Daniell and a diagram of an electrochemical cell on the right. In the diagram, two beakers are shown. Each is just over half full. The beaker on the left contains a blue solution. The beaker on the right contains a colorless solution. A glass tube in the shape of an inverted U connects the two beakers at the center of the diagram. The tube contents are colorless. The ends of the tubes are beneath the surface of the solutions in the beakers and a small grey plug is present at each end of the tube. The plug in the left beaker is labeled “Porous plug.” Each beaker shows a metal strip partially submerged in the liquid. The beaker on the left has a silver strip that is labeled “Z n anode” at the top. The beaker on the right has an orange brown strip that is labeled “C u cathode” at the top. A wire extends up and toward the center from the top of each of these strips before stopping. The end of the left wire points up to a negative sign. The end of the right wire points up to a positive sign. An arrow points toward the left wire which is labeled “Flow of e superscript negative.” A curved arrow extends from the Z n strip into the surrounding solution. The tip of this arrow is labeled “Z n superscript 2 plus.” A curved arrow extends from the salt bridge into the beaker on the left into the blue solution. The tip of this arrow is labeled “S O subscript 4 superscript 2 negative.” A curved arrow extends from the solution in the beaker on the right to the C u strip. The base of this arrow is labeled “C u superscript 2 plus.” A curved arrow extends from the colorless solution to salt bridge in the beaker on the right. The base of this arrow is labeled “S O subscript 4 superscript 2 negative.” Just right of the center of the salt bridge on the tube an arrow is placed on the salt bridge that points down and to the right. The base of this arrow is labeled “Z n superscript 2 plus.” Just above this region of the tube appears the label “Flow of cations.” Just left of the center of the salt bridge on the tube an arrow is placed on the salt bridge that points down and to the left. The base of this arrow is labeled “S O subscript 4 superscript 2 negative.” Just above this region of the tube appears the label “Flow of anions.”",
       "caption": "Illustration of a Daniell cell taken from a 1904 journal publication (left) along with a simplified illustration depicting the electrochemistry of the cell (right). The 1904 design used a porous clay pot to both contain one of the half-cell’s content and to serve as a salt bridge to the other half-cell."
     },
+    "CNX_Chem_18_00_SilWafer": {
+      "source": "media/CNX_Chem_18_00_SilWafer.jpg",
+      "sourceSha256": "bce33380281dd186347e17a8ea3cb55a924abe58758c2d6942da5e424c530b66",
+      "module": "m68828",
+      "kind": "photo",
+      "width": 1300,
+      "height": 381,
+      "variants": [
+        {
+          "width": 800,
+          "height": 234,
+          "file": "CNX_Chem_18_00_SilWafer-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 381,
+          "file": "CNX_Chem_18_00_SilWafer-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three photos are shown. The first shows a scientific lab full of equipment in which two people in protective suits are working. The second image shows a man holding a round, reflective disc held inside of a protective, clear container. The third image shows a round disc covered in metallic chips which is behind a protective covering.",
+      "caption": "Purity is extremely important when preparing silicon wafers. Technicians in a cleanroom prepare silicon without impurities (left). The CEO of VLSI Research, Don Hutcheson, shows off a pure silicon wafer (center). A silicon wafer covered in Pentium chips is an enlarged version of the silicon wafers found in many electronics used today (right). (credit middle: modification of work by “Intel Free Press”/Flickr; credit right: modification of work by Naotake Murayama)"
+    },
+    "CNX_Chem_18_01_AlkMetStor": {
+      "source": "media/CNX_Chem_18_01_AlkMetStor.jpg",
+      "sourceSha256": "97fd62bffcf28db2efe8763c03bc5570ceb6897579b7082a80ef4cd8d1e14bff",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 650,
+      "height": 650,
+      "variants": [
+        {
+          "width": 650,
+          "height": 650,
+          "file": "CNX_Chem_18_01_AlkMetStor-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A sealed, tube-like glass container is shown. The container is partially filled with a colorless liquid and contains two metallic spheres.",
+      "caption": "To prevent contact with air and water, potassium for laboratory use comes as sticks or beads stored under kerosene or mineral oil, or in sealed containers. (credit: http://images-of-elements.com/potassium.php)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_01_CalciWater": {
+      "source": "media/CNX_Chem_18_01_CalciWater.jpg",
+      "sourceSha256": "c5a14d5ed0a80d7ef0be7e512b2bfe4a4b19a122ed1ef0f314e530b18e1406be",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 650,
+      "height": 487,
+      "variants": [
+        {
+          "width": 650,
+          "height": 487,
+          "file": "CNX_Chem_18_01_CalciWater-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three glass containers with lids are shown in a photo. A plus sign is drawn between the first two containers and a right-facing arrow is drawn between the second and third containers. The left container holds a black granular solid while the center container holds a clear, colorless liquid. The right container holds a clear, pink liquid.",
+      "caption": "Magnesium metal (left jar) reacts slowly with hot water (center jar) to yield Mg 2+ and OH - and a basic solution (right jar after adding phenolphthalein indicator). (credit: modification of work by Sahar Atwa)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_01_LithiumRx": {
+      "source": "media/CNX_Chem_18_01_LithiumRx.jpg",
+      "sourceSha256": "5c2e024aadff11b4d77b3a3aec6b8cc4ee72723d0c5c15038a99bb0584f59135",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 650,
+      "height": 361,
+      "variants": [
+        {
+          "width": 650,
+          "height": 361,
+          "file": "CNX_Chem_18_01_LithiumRx-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A glass container that is half filled with a colorless liquid is shown. Blocks of a shiny silver solid float on top of the liquid in the container.",
+      "caption": "Lithium floats in paraffin oil because its density is less than the density of paraffin oil.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_01_MercuryRx": {
+      "source": "media/CNX_Chem_18_01_MercuryRx.jpg",
+      "sourceSha256": "3abf7fee9aa9482cb161062e881b1487dd1bf09f4ae021da44dda6b58401ef54",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 650,
+      "height": 488,
+      "variants": [
+        {
+          "width": 650,
+          "height": 488,
+          "file": "CNX_Chem_18_01_MercuryRx-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three test tubes are shown in a photo. The left tube contains a metallic liquid. The middle tube contains a metallic liquid under a layer of clear, colorless liquid. The third tube contains a whitish solid under a layer of yellowish liquid.",
+      "caption": "From left to right: Hg( l ), Hg + concentrated HCl, Hg + concentrated HNO 3 . (credit: Sahar Atwa)"
+    },
+    "CNX_Chem_18_01_NaFlame": {
+      "source": "media/CNX_Chem_18_01_NaFlame.jpg",
+      "sourceSha256": "e2998459145c9240bd742ac893f514ab039769361b078df8a43d718b383d4350",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 325,
+      "height": 965,
+      "variants": [
+        {
+          "width": 325,
+          "height": 965,
+          "file": "CNX_Chem_18_01_NaFlame-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of a lit Bunsen burner is shown. A wooden splint is placed in the flame, and a yellow flame is produced.",
+      "caption": "Dipping a wire into a solution of a sodium salt and then heating the wire causes emission of a bright yellow light, characteristic of sodium.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_01_PeriodicPU3": {
+      "source": "media/CNX_Chem_18_01_PeriodicPU3.jpg",
+      "sourceSha256": "29dcaf7a8253e28b11c5850c2cc5cb50648dcfcd2c1081f660a92773359b7dd3",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1066,
+      "variants": [
+        {
+          "width": 800,
+          "height": 656,
+          "file": "CNX_Chem_18_01_PeriodicPU3-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1066,
+          "file": "CNX_Chem_18_01_PeriodicPU3-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The Periodic Table of Elements is shown. The 18 columns are labeled “Group” and the 7 rows are labeled “Period.” Below the table to the right is a box labeled “Color Code” with different colors for representative metals, transition and inner transition metals, radioactive elements, metalloids, and nonmetals, as well as solids, liquids, and gases. Each element will be described in this order: atomic number; name; symbol; whether it is a representative metal, transition and inner transition metal, radioactive element, metalloid, or nonmetal; whether it is a solid, liquid, or gas; and atomic mass. Beginning at the top left of the table, or period 1, group 1, is a box containing “1; hydrogen; H; nonmetal; gas; and 1.008.” There is only one other element box in period 1, group 18, which contains “2; helium; H e; nonmetal; gas; and 4.003.” Period 2, group 1 contains “3; lithium; L i; representative metal; solid; and 6.94” Group 2 contains “4; beryllium; B e; representative metal; solid; and 9.012.” Groups 3 through 12 are skipped and group 13 contains “5; boron; B; metalloid; solid; 10.81.” Group 14 contains “6; carbon; C; nonmetal; solid; and 12.01.” Group 15 contains “7; nitrogen; N; nonmetal; gas; and 14.01.” Group 16 contains “8; oxygen; O; nonmetal; gas; and 16.00.” Group 17 contains “9; fluorine; F; nonmetal; gas; and 19.00.” Group 18 contains “10; neon; N e; nonmetal; gas; and 20.18.” Period 3, group 1 contains “11; sodium; N a; representative metal; solid; and 22.99.” Group 2 contains “12; magnesium; M g; representative metal; solid; and 24.31.” Groups 3 through 12 are skipped again in period 3 and group 13 contains “13; aluminum; A l; representative metal; solid; and 26.98.” Group 14 contains “14; silicon; S i; metalloid; solid; and 28.09.” Group 15 contains “15; phosphorous; P; nonmetal; solid; and 30.97.” Group 16 contains “16; sulfur; S; nonmetal; solid; and 32.06.” Group 17 contains “17; chlorine; C l; nonmetal; gas; and 35.45.” Group 18 contains “18; argon; A r; nonmetal; gas; and 39.95.” Period 4, group 1 contains “19; potassium; K; representative metal; solid; and 39.10.” Group 2 contains “20; calcium; C a; representative metal; solid; and 40.08.” Group 3 contains “21; scandium; S c; transition and inner transition metal; solid; and 44.96.” Group 4 contains “22; titanium; T i; transition and inner transition metal; solid; and 47.87.” Group 5 contains “23; vanadium; V; transition and inner transition metal; solid; and 50.94.” Group 6 contains “24; chromium; C r; transition and inner transition metal; solid; and 52.00.” Group 7 contains “25; manganese; M n; transition and inner transition metal; solid; and 54.94.” Group 8 contains “26; iron; F e; transition and inner transition metal; solid; and 55.85.” Group 9 contains “27; cobalt; C o; transition and inner transition metal; solid; and 58.93.” Group 10 contains “28; nickel; N i; transition and inner transition metal; solid; and 58.69.” Group 11 contains “29; copper; C u; transition and inner transition metal; solid; and 63.55.” Group 12 contains “30; zinc; Z n; transition and inner transition metal; solid; and 65.38.” Group 13 contains “31; gallium; G a; representative metal; solid; and 69.72.” Group 14 contains “32; germanium; G e; metalloid; solid; and 72.63.” Group 15 contains “33; arsenic; A s; metalloid; solid; and 74.92.” Group 16 contains “34; selenium; S e; nonmetal; solid; and 78.97.” Group 17 contains “35; bromine; B r; nonmetal; liquid; and 79.90.” Group 18 contains “36; krypton; K r; nonmetal; gas; and 83.80.” Period 5, group 1 contains “37; rubidium; R b; representative metal; solid; and 85.47.” Group 2 contains “38; strontium; S r; representative metal; solid; and 87.62.” Group 3 contains “39; yttrium; Y; transition and inner transition metal; solid; and 88.91.” Group 4 contains “40; zirconium; Z r; transition and inner transition metal; solid; and 91.22.” Group 5 contains “41; niobium; N b; transition and inner transition metal; solid; and 92.91.” Group 6 contains “42; molybdenum; M o; transition and inner transition metal; solid; and 95.95.” Group 7 contains “43; technetium; T c; radioactive element; solid; and 97.” Group 8 contains “44; ruthenium; R u; transition and inner transition metal; solid; and 101.1.” Group 9 contains “45; rhodium; R h; transition and inner transition metal; solid; and 102.9.” Group 10 contains “46; palladium; P d; transition and inner transition metal; solid; and 106.4.” Group 11 contains “47; silver; A g; transition and inner transition metal; solid; and 107.9.” Group 12 contains “48; cadmium; C d; transition and inner transition metal; solid; and 112.4.” Group 13 contains “49; indium; I n; representative metal; solid; and 114.8.” Group 14 contains “50; tin; S n; representative metal; solid; and 118.7.” Group 15 contains “51; antimony; S b; metalloid; solid; and 121.8.” Group 16 contains “52; tellurium; T e; metalloid; solid; and 127.6.” Group 17 contains “53; iodine; I; nonmetal; solid; and 126.9.” Group 18 contains “54; xenon; X e; nonmetal; gas; and 131.3.” Period 6, group 1 contains “55; cesium; C s; representative metal; solid; and 132.9.” Group 2 contains “56; barium; B a; representative metal; solid; and 137.3.” Group 3 breaks the pattern. The box has a large arrow pointing to a row of elements below the table with atomic numbers ranging from 57-71. In sequential order by atomic number, the first box in this row contains “57; lanthanum; L a; representative metal; solid; and 138.9.” To its right, the next is “58; cerium; C e; representative metal; solid; and 140.1.” Next is “59; praseodymium; P r; representative metal; solid; and 140.9.” Next is “60; neodymium; N d; representative metal; solid; and 144.2.” Next is “61; promethium; P m; radioactive element; solid; and 145.” Next is “62; samarium; S m; representative metal; solid; and 150.4.” Next is “63; europium; E u; representative metal; solid; and 152.0.” Next is “64; gadolinium; G d; representative metal; solid; and 157.3.” Next is “65; terbium; T b; representative metal; solid; and 158.9.” Next is “66; dysprosium; D y; representative metal; solid; and 162.5.” Next is “67; holmium; H o; representative metal; solid; and 164.9.” Next is “68; erbium; E r; representative metal; solid; and 167.3.” Next is “69; thulium; T m; representative metal; solid; and 168.9.” Next is “70; ytterbium; Y b; representative metal; solid; and 173.1.” The last in this special row is “71; lutetium; L u; representative metal; solid; and 175.0.” Continuing in period 6, group 4 contains “72; hafnium; H f; transition and inner transition metal; solid; and 178.5.” Group 5 contains “73; tantalum; T a; transition and inner transition metal; solid; and 180.9.” Group 6 contains “74; tungsten; W; transition and inner transition metal; solid; and 183.8.” Group 7 contains “75; rhenium; R e; transition and inner transition metal; solid; and 186.2.” Group 8 contains “76; osmium; O s; transition and inner transition metal; solid; and 190.2.” Group 9 contains “77; iridium; I r; transition and inner transition metal; solid; and 192.2.” Group 10 contains “78; platinum; P t; transition and inner transition metal; solid; and 195.1.” Group 11 contains “79; gold; A u; transition and inner transition metal; solid; and 197.0.” Group 12 contains “80; mercury; H g; transition and inner transition metal; liquid; and 200.6.” Group 13 contains “81; thallium; T l; representative metal; solid; and 204.4.” Group 14 contains “82; lead; P b; representative metal; solid; and 207.2.” Group 15 contains “83; bismuth; B i; representative metal; solid; and 209.0.” Group 16 contains “84; polonium; P o; radioactive element; solid; and 209.” Group 17 contains “85; astatine; A t; radioactive element; solid; and 210.” Group 18 contains “86; radon; R n; radioactive element; gas; and 222.” Period 7, group 1 contains “87; francium; F r; radioactive element; solid; and 223.” Group 2 contains “88; radium; R a; radioactive element; solid; and 226.” Group 3 breaks the pattern much like what occurs in period 6. A large arrow points from the box in period 7, group 3 to a special row containing the elements with atomic numbers ranging from 89-103, just below the row which contains atomic numbers 57-71. In sequential order by atomic number, the first box in this row contains “89; actinium; A c; radioactive element; solid; and 227.” To its right, the next is “90; thorium; T h; radioactive element; solid; and 232.0.” Next is “91; protactinium; P a; radioactive element; solid; and 231.0.” Next is “92; uranium; U; radioactive element; solid; and 238.0.” Next is “93; neptunium; N p; radioactive element; solid; and N p.” Next is “94; plutonium; P u; radioactive element; solid; and 244.” Next is “95; americium; A m; radioactive element; solid; and 243.” Next is “96; curium; C m; radioactive element; solid; and 247.” Next is “97; berkelium; B k; radioactive element; solid; and 247.” Next is “98; californium; C f; radioactive element; solid; and 251.” Next is “99; einsteinium; E s; radioactive element; solid; and 252.” Next is “100; fermium; F m; radioactive element; solid; and 257.” Next is “101; mendelevium; M d; radioactive element; solid; and 258.” Next is “102; nobelium; N o; radioactive element; solid; and 259.” The last in this special row is “103; lawrencium; L r; radioactive element; solid; and 262.” Continuing in period 7, group 4 contains “104; rutherfordium; R f; transition and inner transition metal; solid; and 267.” Group 5 contains “105; dubnium; D b; transition and inner transition metal; solid; and 270.” Group 6 contains “106; seaborgium; S g; transition and inner transition metal; solid; and 271.” Group 7 contains “107; bohrium; B h; transition and inner transition metal; solid; and 270.” Group 8 contains “108; hassium; H s; transition and inner transition metal; solid; and 277.” Group 9 contains “109; meitnerium; M t; radioactive element; solid; and 276.” Group 10 contains “110; darmstadtium; D s; radioactive element; solid; and 281.” Group 11 contains “111; roentgenium; R g; radioactive element; solid; and 282.” Group 12 contains “112; copernicium; C n; radioactive element; liquid; and 285.” Group 13 contains “113; ununtrium; U u t; radioactive element; solid; and 285.” Group 14 contains “114; flerovium; F l; radioactive element; solid; and 289.” Group 15 contains “115; ununpentium; U u p; radioactive element; solid; and 288.” Group 16 contains “116; livermorium; L v; radioactive element; solid; and 293.” Group 17 contains “117; ununseptium; U u s; radioactive; solid; and 294.” Group 18 contains “118; ununoctium; U u o; radioactive element; solid; and 294.”",
+      "caption": "The location of the representative metals is shown in the periodic table. Nonmetals are shown in green, metalloids in purple, and the transition metals and inner transition metals in blue."
+    },
+    "CNX_Chem_18_01_TinChlorid": {
+      "source": "media/CNX_Chem_18_01_TinChlorid.jpg",
+      "sourceSha256": "ddd1b2b88c46e713cb51352256692df404cfc4c88e2353b8ab28ba9555380f79",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 975,
+      "height": 432,
+      "variants": [
+        {
+          "width": 800,
+          "height": 354,
+          "file": "CNX_Chem_18_01_TinChlorid-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 432,
+          "file": "CNX_Chem_18_01_TinChlorid-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos are shown and labeled “a” and “b.” Photo a shows a watch glass holding a fine, white powder. Photo b shows a sealed glass vial holding a clear, colorless liquid.",
+      "caption": "(a) Tin(II) chloride is an ionic solid; (b) tin(IV) chloride is a covalent liquid.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_01_ZincHCl": {
+      "source": "media/CNX_Chem_18_01_ZincHCl.jpg",
+      "sourceSha256": "7257da45ee5f3c887389dc81d1670379d6a4c7d962fd38cc5042e40e1c9a36b2",
+      "module": "m68829",
+      "kind": "photo",
+      "width": 325,
+      "height": 453,
+      "variants": [
+        {
+          "width": 325,
+          "height": 453,
+          "file": "CNX_Chem_18_01_ZincHCl-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A glass tube holding a metallic solid in a colorless liquid is shown laying on a black background with white lettering.",
+      "caption": "Zinc is an active metal. It dissolves in hydrochloric acid, forming a solution of colorless Zn 2+ ions, Cl – ions, and hydrogen gas.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_02_Boricacid_img": {
+      "source": "media/CNX_Chem_18_02_Boricacid_img.jpg",
+      "sourceSha256": "e70786a6bbf731fa2485f66b340ca1aba5163ba4aff612baa47fa705ba7c689e",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 325,
+      "height": 193,
+      "variants": [
+        {
+          "width": 325,
+          "height": 193,
+          "file": "CNX_Chem_18_02_Boricacid_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A Lewis structure shows a boron atom single bonded to three oxygen atoms, each of which is single bonded to a hydrogen atom. The oxygen atoms are arranged at equal angles around the boron atom and each angle is labeled,“120 degrees.”",
+      "caption": "Boric acid has a planar structure with three –OH groups spread out equally at 120° angles from each other."
+    },
+    "CNX_Chem_18_02_DownsCell": {
+      "source": "media/CNX_Chem_18_02_DownsCell.jpg",
+      "sourceSha256": "680ae52216bacc1d80b2dea9935d826739c9116361f92b918085dd91cb0de699",
+      "module": "m68830",
+      "kind": "photo",
+      "width": 731,
+      "height": 624,
+      "variants": [
+        {
+          "width": 731,
+          "height": 624,
+          "file": "CNX_Chem_18_02_DownsCell-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown. At the center of the diagram is a T-shaped structure labeled, “Anode ( positive sign ),” that is on a mesh-like background labeled, “Iron screen.” The anode is connected to a box labeled, “Voltage source,” by a line, and the voltage source is connected to one of two L-shaped structures that surround the anode. They are labeled, “Cathode ( negative sign ).” Above the cathode on the right side of the diagram is a tube connected to a collection chamber labeled, “N a metal,” that has a lower outlet labeled, “N a outlet.” Surrounding all of these components is a blue background labeled, “Molten N a C l,” and a series of tubes that form a square outside the diagram. They have an opening in the upper right corner labeled, “Inlet for N a C l.” At the top of the diagram is a large tube with an upward-facing arrow drawn on it. The tube turns right, has a right-facing arrow on it, and is labeled, “C l subscript 2 outlet.”",
+      "caption": "Pure sodium metal is isolated by electrolysis of molten sodium chloride using a Downs cell. It is not possible to isolate sodium by electrolysis of aqueous solutions of sodium salts because hydrogen ions are more easily reduced than are sodium ions; as a result, hydrogen gas forms at the cathode instead of the desired sodium metal. The high temperature required to melt NaCl means that liquid sodium metal forms.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_02_Glass": {
+      "source": "media/CNX_Chem_18_02_Glass.jpg",
+      "sourceSha256": "978e4bc99fc3c3f20071e8a1745dc7b0ba359f8789cb9f72695603d408969481",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 650,
+      "height": 508,
+      "variants": [
+        {
+          "width": 650,
+          "height": 508,
+          "file": "CNX_Chem_18_02_Glass-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo of beakers, flasks, and graduated cylinders is shown. Each piece of glassware holds a different color liquid.",
+      "caption": "Laboratory glassware, such as Pyrex and Kimax, is made of borosilicate glass because it does not break when heated. The inclusion of borates in the glass helps to mediate the effects of thermal expansion and contraction. This reduces the likelihood of thermal shock, which causes silicate glass to crack upon rapid heating or cooling. (credit: “Tweenk”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_02_HallHerCell": {
+      "source": "media/CNX_Chem_18_02_HallHerCell.jpg",
+      "sourceSha256": "4140e1ae71fa0782db140e6f00b7d7f4b854a4c502b41db5a50fad55406a01fb",
+      "module": "m68830",
+      "kind": "photo",
+      "width": 1300,
+      "height": 811,
+      "variants": [
+        {
+          "width": 800,
+          "height": 499,
+          "file": "CNX_Chem_18_02_HallHerCell-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 811,
+          "file": "CNX_Chem_18_02_HallHerCell-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown. At the center of the diagram are two black squares, each labeled, “Carbon anode ( positive sign ),” and connected by forked tubes to a horizontal tube labeled with a positive sign. The carbon anodes are submerged in a green liquid labeled, “A l subscript 2 O subscript 3 dissolved in molten N a subscript 3 A l F subscript 6.” It is held in place by a three-sided, double layered container which is labeled, “Steel sheet,” on the outer layer and, “Ceramic,” on the inner layer. The carbon anodes are surrounded by bubbles labeled, “Bubbles of O subscript 2, C O, and C O subscript 2.” Below the green liquids lies a silver layer labeled, “Molten aluminum,” and a black layer labeled, “Carbon cathode ( negative sign ).” Above the diagram is an outlet tube labeled with an upward-facing arrow and the words, “H F and particulates exhaust to filter plant.”",
+      "caption": "An electrolytic cell is used for the production of aluminum. The electrolysis of a solution of cryolite and calcium fluoride results in aluminum metal at the cathode, and oxygen, carbon monoxide, and carbon dioxide at the anode."
+    },
+    "CNX_Chem_18_03_BIcosahed": {
+      "source": "media/CNX_Chem_18_03_BIcosahed.jpg",
+      "sourceSha256": "d09ef33ebc7bd8a3ae0061ca1e02ed3dc5e813dfb748a38b690ae6c21598d665",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 325,
+      "height": 337,
+      "variants": [
+        {
+          "width": 325,
+          "height": 337,
+          "file": "CNX_Chem_18_03_BIcosahed-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An image shows a group of atoms, each labeled, “B,” connected together with single bonds into a symmetrical, twenty-sided shape.",
+      "caption": "An icosahedron is a symmetrical, solid shape with 20 faces, each of which is an equilateral triangle. The faces meet at 12 corners.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_03_BLewisAcid_img": {
+      "source": "media/CNX_Chem_18_03_BLewisAcid_img.jpg",
+      "sourceSha256": "092978d60ea11c34d6cd8a60e7b2401a2a4046f2b9344d2928093e0a71f5e32d",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 443,
+      "height": 127,
+      "variants": [
+        {
+          "width": 443,
+          "height": 127,
+          "file": "CNX_Chem_18_03_BLewisAcid_img-443.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two Lewis structures are drawn and connected by a right-facing arrow. The left structure shows a boron atom surrounded by four fluorine atoms, each with four lone pairs of electrons. The left fluorine atom has a positive and negative symbol drawn next to it. The second image is the same as the first except the positive and negative signs are missing and the entire structure is surrounded by brackets. There is a negative sign outside and superscript to the brackets.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_BorateAnio": {
+      "source": "media/CNX_Chem_18_03_BorateAnio.jpg",
+      "sourceSha256": "482ad3ad9cdbb3a413d4ec708a83c283db5dedf95191aabfcb5aa83f5f0d12fa",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 1300,
+      "height": 406,
+      "variants": [
+        {
+          "width": 800,
+          "height": 250,
+          "file": "CNX_Chem_18_03_BorateAnio-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 406,
+          "file": "CNX_Chem_18_03_BorateAnio-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three Lewis structures are shown and labeled, “a,” “b,” and “c.” Structure a shows a boron atom single bonded to two oxygen atoms. One oxygen atom has a negative charge, and the other is single bonded to a second boron atom. This boron atom is single bonded to oxygen atoms, just like the first, to create a repeating chain of these units. The first two boron atoms and their attached oxygen atoms are surrounded by a dotted-line box and labeled, “B subscript 2 O subscript 4 superscript 2 negative sign unit.” Structure b shows two hexagonal ring structures, attached together in the center by a boron atom. Each ring is made up of alternating boron and oxygen atoms, with four hydroxyl groups located at the outer upper and lower corners of the whole structure. Brackets and a superscripted negative sign surround the structure. Structure c shows an eight-sided ring structure made up of alternating boron and oxygen atoms. Each boron atom is attached to a hydroxyl group and an oxygen atom is single bonded to the first and third boron atoms. This oxygen atom is located in the center of the ring. The whole structure is surrounded by brackets and has a superscripted 2 negative sign.",
+      "caption": "The borate anions are (a) CaB 2 O 4 , (b) KB 5 O 8 ⋅4H 2 O, and (c) Na 2 B 4 O 7 ⋅10H 2 O. The anion in CaB 2 O 4 is an “infinite” chain."
+    },
+    "CNX_Chem_18_03_CO2vsSiO2": {
+      "source": "media/CNX_Chem_18_03_CO2vsSiO2.jpg",
+      "sourceSha256": "9c20703f1656dc190ba3cb6b1cca32eaef8d3a37dba7a57f8be9880d41f6f1bb",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 1014,
+      "height": 986,
+      "variants": [
+        {
+          "width": 800,
+          "height": 778,
+          "file": "CNX_Chem_18_03_CO2vsSiO2-800.webp"
+        },
+        {
+          "width": 1014,
+          "height": 986,
+          "file": "CNX_Chem_18_03_CO2vsSiO2-1014.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two images and two photos are shown and labeled, “a,” and “b.” Image a shows a ball-and-stick model of a carbon atom single bonded to two oxygen atoms. The ball-and-stick model is labeled, “C O subscript 2.” Above this model is a photo of dry ice in a mason jar of a clear liquid. The dry ice is sublimating. The photo is labeled, “dry ice.” Image b shows four connected ring structures made up of alternating silicon and oxygen atoms that are single bonded to one another. The model is labeled, “S i O subscript 2.” Above the model is a photo labeled, “quartz.” It shows a solid crystal.",
+      "caption": "Because carbon tends to form double and triple bonds and silicon does not, (a) carbon dioxide is a discrete molecule with two C=O double bonds and (b) silicon dioxide is an infinite network of oxygen atoms bridging between silicon atoms with each silicon atom possessing four Si-O single bonds. (credit a photo: modification of work by Erica Gerdes; credit b photo: modification of work by Didier Descouens)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_03_Exercise2a_img": {
+      "source": "media/CNX_Chem_18_03_Exercise2a_img.jpg",
+      "sourceSha256": "ccb5501947f94924f1ca7bfe977f969e78d324d99a948c0d0fdd2645334fa429",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 197,
+      "height": 144,
+      "variants": [
+        {
+          "width": 197,
+          "height": 144,
+          "file": "CNX_Chem_18_03_Exercise2a_img-197.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure is composed of a boron atom single bonded to a phosphorus atom. Each of these atoms is single bonded to three hydrogen atoms.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_Exercise2b_img": {
+      "source": "media/CNX_Chem_18_03_Exercise2b_img.jpg",
+      "sourceSha256": "f1d97611aa1dc2f62fcfa105ef21d91046af93da149c7651db3e1e2a4e566382",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 211,
+      "height": 161,
+      "variants": [
+        {
+          "width": 211,
+          "height": 161,
+          "file": "CNX_Chem_18_03_Exercise2b_img-211.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure is composed of a boron atom single bonded to four fluorine atoms, each of which has three lone pairs of electrons. The structure is surrounded by brackets, and a negative sign appears as a superscript outside the brackets.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_Exercise2c_img": {
+      "source": "media/CNX_Chem_18_03_Exercise2c_img.jpg",
+      "sourceSha256": "2b4cbeda95e441db6000115073caf12f9dc99e8dce082be0f9c0bcbf8b500d4d",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 119,
+      "height": 169,
+      "variants": [
+        {
+          "width": 119,
+          "height": 169,
+          "file": "CNX_Chem_18_03_Exercise2c_img-119.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure is composed of a boron atom single bonded to three bromine atoms, each of which has three lone pairs of electrons.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_Exercise2d_img": {
+      "source": "media/CNX_Chem_18_03_Exercise2d_img.jpg",
+      "sourceSha256": "7af0388dc6dd4686c685da78ee614091c593db07d5570de1cc9c769f369b1a94",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 253,
+      "height": 256,
+      "variants": [
+        {
+          "width": 253,
+          "height": 256,
+          "file": "CNX_Chem_18_03_Exercise2d_img-253.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure is composed of a boron atom that is single bonded to three carbon atoms, each of which is single bonded to three hydrogen atoms.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_Exercise2e_img": {
+      "source": "media/CNX_Chem_18_03_Exercise2e_img.jpg",
+      "sourceSha256": "310ffb4f43297161a595e1d3653f201f46a74fca8247d68fd92f8cf9556eae79",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 156,
+      "height": 256,
+      "variants": [
+        {
+          "width": 156,
+          "height": 256,
+          "file": "CNX_Chem_18_03_Exercise2e_img-156.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure is composed of a boron atom that is single bonded to three oxygen atoms, each of which has two lone pairs of electrons. Each oxygen atom is single bonded to a hydrogen atom.",
+      "caption": ""
+    },
+    "CNX_Chem_18_03_SiPurif": {
+      "source": "media/CNX_Chem_18_03_SiPurif.jpg",
+      "sourceSha256": "0b313d13fc2bb2a92e558cc8e9212d489bfeb8faaf73ed2cfeaa622a3f739669",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 487,
+      "height": 796,
+      "variants": [
+        {
+          "width": 487,
+          "height": 796,
+          "file": "CNX_Chem_18_03_SiPurif-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of a long, vertical tube is shown. The side is cut away to show a glass tube inside. At the top of the glass tube is a darker section labeled, “Impure silicon,” while toward the middle of the tube is a lighter section labeled, “Molten silicon,” and the bottom of the tube contains a white substance labeled, “Pure silicon.” A downward-facing arrow is drawn on the bottom of the tube.",
+      "caption": "A zone-refining apparatus used to purify silicon.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_03_Structures": {
+      "source": "media/CNX_Chem_18_03_Structures.jpg",
+      "sourceSha256": "c4f26e2b9294afaaeff417679046e61af535350c3e28e05ecf52747b9c513855",
+      "module": "m68831",
+      "kind": "photo",
+      "width": 1300,
+      "height": 389,
+      "variants": [
+        {
+          "width": 800,
+          "height": 239,
+          "file": "CNX_Chem_18_03_Structures-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 389,
+          "file": "CNX_Chem_18_03_Structures-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Four images are shown and are labeled “a,” “b,” “c,” and “d.” Images a and b show atoms that are single bonded together arranged in a zigzag pattern in layers. Image c shows atoms that are single bonded together into hexagons that form sheets. These sheets are shown layered one above the other. Image d shows atoms that are single bonded together in twisting chains.",
+      "caption": "(a) Arsenic and (b) antimony have a layered structure similar to that of (c) graphite, except that the layers are puckered rather than planar. (d) Elemental tellurium forms spiral chains."
+    },
+    "CNX_Chem_18_04_Buckyball": {
+      "source": "media/CNX_Chem_18_04_Buckyball.jpg",
+      "sourceSha256": "2d8930963293b8c9801e837c5db90c141e0fc263a21c02939b22fe209179f21c",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 650,
+      "height": 642,
+      "variants": [
+        {
+          "width": 650,
+          "height": 642,
+          "file": "CNX_Chem_18_04_Buckyball-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A spherical structure is made up of hexagonal rings, each of which is made up of atoms bonded together with alternating single and double bonds.",
+      "caption": "The molecular structure of C 60 , buckminsterfullerene, is icosahedral.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_04_Carbonform": {
+      "source": "media/CNX_Chem_18_04_Carbonform.jpg",
+      "sourceSha256": "0bc1145de031e3a70b5890f5a1c71a81203b9255aed5e7841239ff4f091c93cf",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1300,
+      "height": 344,
+      "variants": [
+        {
+          "width": 800,
+          "height": 211,
+          "file": "CNX_Chem_18_04_Carbonform-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 344,
+          "file": "CNX_Chem_18_04_Carbonform-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos and two images are shown and labeled, “a,” “b,” “c,” and “d.” Photo a is of a diamond held by tweezers. Photo b shows a black columnar solid. Image c shows layered sheets of interconnected hexagonal rings. Image d shows sheets of hexagonal rings.",
+      "caption": "(a) Diamond and (b) graphite are two forms of carbon. (c) In the crystal structure of diamond, the covalent bonds form three-dimensional tetrahedrons. (d) In the crystal structure of graphite, each planar layer is composed of six-membered rings. (credit a: modification of work by “Fancy Diamonds”/Flickr; credit b: modification of work from http://images-of-elements.com/carbon.php)"
+    },
+    "CNX_Chem_18_04_Nanotube": {
+      "source": "media/CNX_Chem_18_04_Nanotube.jpg",
+      "sourceSha256": "cf04c842dc86ffd78cf426238719650c28bb05e5a1c91417f4e12e81a8c24c74",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1200,
+      "height": 640,
+      "variants": [
+        {
+          "width": 800,
+          "height": 426,
+          "file": "CNX_Chem_18_04_Nanotube-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 640,
+          "file": "CNX_Chem_18_04_Nanotube-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two images are shown and labeled “a” and “b.” Image a shows a long sheet of interconnected hexagonal rings. Image b shows the same interconnected hexagonal rings forming a curled sheet to make a long tube.",
+      "caption": "(a) Graphene and (b) carbon nanotubes are both allotropes of carbon."
+    },
+    "CNX_Chem_18_04_OxStNonmts": {
+      "source": "media/CNX_Chem_18_04_OxStNonmts.jpg",
+      "sourceSha256": "14f64134708ad233152edc9fff08eadbc09c9c276de135695ff3bd079dda221a",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1300,
+      "height": 245,
+      "variants": [
+        {
+          "width": 800,
+          "height": 150,
+          "file": "CNX_Chem_18_04_OxStNonmts-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 245,
+          "file": "CNX_Chem_18_04_OxStNonmts-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Six columns of information are shown. The first column has three pieces of data: “H,” “1 positive sign,” and “1 negative sign.” The second column has four pieces of data: “C,” “4 positive sign,” the word, “To,” and, “4 negative sign.” The third column has eight pieces of data: “N,” “5 positive sign,” the word, “To,” “3 negative sign,” “P, A s,” “5 positive sign,” “3 positive sign,” and “3 negative sign.” The fourth column has seven pieces of data: “O,” “1 negative sign,” “2 negative sign,” “S, S e,” “6 positive sign,” “4 positive sign,” and “2 negative sign.” The fifth column has eight pieces of data: “F,” “1 negative sign,” “C l, B r, I,” “7 positive sign,” “5 positive sign,” “3 positive sign,” “1 positive sign,” and “1 negative sign.” The sixth column has five pieces of data: “X e,” “8 positive sign,” “6 positive sign,” “4 positive sign,” and “2 positive sign.”",
+      "caption": "Nonmetals exhibit these common oxidation states in ionic and covalent compounds."
+    },
+    "CNX_Chem_18_04_Phosphorus": {
+      "source": "media/CNX_Chem_18_04_Phosphorus.jpg",
+      "sourceSha256": "14914a946c9bf88076f85b9fa591c4231ad9dc9f372595f793f0b324b55d4cd0",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1300,
+      "height": 322,
+      "variants": [
+        {
+          "width": 800,
+          "height": 198,
+          "file": "CNX_Chem_18_04_Phosphorus-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 322,
+          "file": "CNX_Chem_18_04_Phosphorus-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos and two diagrams are shown and labeled “a,” “b,” “c,” and “d.” Photo a shows a test tube that contains a solid yellow compound. Diagram b shows a four-sided pyramid shape that has an atom at each corner. Photo c shows a dark black powder in a watch glass. Diagram d shows two four-sided pyramid shapes that have an atom at each corner and are connected together by a single bond.",
+      "caption": "(a) Because white phosphorus bursts into flame in air, it is stored in water. (b) The structure of white phosphorus consists of P 4 molecules arranged in a tetrahedron. (c) Red phosphorus is much less reactive than is white phosphorus. (d) The structure of red phosphorus consists of networks of P 4 tetrahedra joined by P-P single bonds. (credit a: modification of work from http://images-of-elements.com/phosphorus.php)"
+    },
+    "CNX_Chem_18_04_Sulfrchain": {
+      "source": "media/CNX_Chem_18_04_Sulfrchain.jpg",
+      "sourceSha256": "66b68cb332e9c3133ffe8f6f29ffbfd656d7a93970aa0fef6cde6ad78914bad5",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1192,
+      "variants": [
+        {
+          "width": 800,
+          "height": 733,
+          "file": "CNX_Chem_18_04_Sulfrchain-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1192,
+          "file": "CNX_Chem_18_04_Sulfrchain-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Four diagrams are shown and labeled “a,” “b,” “c,” and “d.” Diagram a shows four ring structures that are each made up of eight single bonded atoms. Diagram b shows four chains of eight atoms. Diagram c shows three chains of atoms, one composed by nine atoms, one by twelve atoms and one by eleven atoms. Diagram d shows the same three chains, but this time they are much closer together and slightly intertwined.",
+      "caption": "These four sulfur allotropes show eight-membered, puckered rings. Each sulfur atom bonds to each of its two neighbors in the ring by covalent S-S single bonds. Here are (a) individual S 8 rings, (b) S 8 chains formed when the rings open, (c) longer chains formed by adding sulfur atoms to S 8 chains, and (d) part of the very long sulfur chains formed at higher temperatures."
+    },
+    "CNX_Chem_18_04_unhyporbC": {
+      "source": "media/CNX_Chem_18_04_unhyporbC.jpg",
+      "sourceSha256": "691ee79b985f44ff779d61043ddfe7fbe7c5ffbf33ee24aa7b14fb582be9902a",
+      "module": "m68832",
+      "kind": "photo",
+      "width": 1300,
+      "height": 432,
+      "variants": [
+        {
+          "width": 800,
+          "height": 266,
+          "file": "CNX_Chem_18_04_unhyporbC-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 432,
+          "file": "CNX_Chem_18_04_unhyporbC-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two images are shown and labeled, “a” and “b.” Image a shows two connected hexagonal rings, with figure-eight-shaped orbitals located at each point of the ring and in a perpendicular position. Image b shows a pair of diagrams, each of which has a series of connected hexagonal rings made up of carbon atoms that are connected by alternating single and double bonds. These two diagrams are connected by a double-headed arrow.",
+      "caption": "(a) Carbon atoms in graphite have unhybridized p orbitals. Each p orbital is perpendicular to the plane of carbon atoms. (b) These are two of the many resonance forms of graphite necessary to describe its electronic structure as a resonance hybrid."
+    },
+    "CNX_Chem_18_05_AmmonDeriv_img": {
+      "source": "media/CNX_Chem_18_05_AmmonDeriv_img.jpg",
+      "sourceSha256": "abff2f8da4a0085c2926f439dfc2d04f86116fd57fd8136ef7a337cd85a2f27b",
+      "module": "m68833",
+      "kind": "photo",
+      "width": 561,
+      "height": 189,
+      "variants": [
+        {
+          "width": 561,
+          "height": 189,
+          "file": "CNX_Chem_18_05_AmmonDeriv_img-561.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three Lewis structures are pictured and labeled, “a,” “b,” and “c.” Structure a shows a nitrogen atom with one lone pair of electrons single bonded to three hydrogen atoms. The structure is labeled “ammonia.” Structure b shows a nitrogen atom with one lone pair of electrons single bonded to two hydrogen atoms and a chlorine atom with three lone pairs of electrons. The structure is labeled “chloramine.” Structure c shows two nitrogen atoms, each with one lone pair of electrons, single bonded to one another and each single bonded to two hydrogen atoms. The structure is labeled “hydrazine.”",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_05_Ammonia": {
+      "source": "media/CNX_Chem_18_05_Ammonia.jpg",
+      "sourceSha256": "df52b231b757d6c0337ee6bf5fc95b29cb3a1d893ea8b74c3d78243b237531e8",
+      "module": "m68833",
+      "kind": "photo",
+      "width": 325,
+      "height": 155,
+      "variants": [
+        {
+          "width": 325,
+          "height": 155,
+          "file": "CNX_Chem_18_05_Ammonia-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball-and-stick model shows a nitrogen atom single bonded to three hydrogen atoms. There is a lone pair of electron dots that appears above the nitrogen atom.",
+      "caption": "The structure of ammonia is shown with a central nitrogen atom and three hydrogen atoms."
+    },
+    "CNX_Chem_18_05_Electrolys": {
+      "source": "media/CNX_Chem_18_05_Electrolys.jpg",
+      "sourceSha256": "1dafc3aaf524392185878220eac17d3f8a1b11a39a42ec8243ee2b681067fcc6",
+      "module": "m68833",
+      "kind": "photo",
+      "width": 1200,
+      "height": 797,
+      "variants": [
+        {
+          "width": 800,
+          "height": 531,
+          "file": "CNX_Chem_18_05_Electrolys-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 797,
+          "file": "CNX_Chem_18_05_Electrolys-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows a beaker that contains a liquid, a battery submerged in the liquid, and two test tubes. The battery has the positive and negative terminals labeled. The liquid is connected by a right-facing arrow to an image of two molecules made up of one red atom and two white atoms. It is labeled, “Water,” and, “2 H subscript 2 O ( l ).” The left test tube above the negative sign is connected by a right-facing arrow to an image of two pairs of white atoms. The image is labeled, “Hydrogen,” and, “2 H subscript 2 ( g ).” The right test tube above the positive sign is connected by a right-facing arrow to an image of a pair of red atoms. The image is labeled, “Oxygen,” and, “O subscript 2 ( g ).”",
+      "caption": "The electrolysis of water produces hydrogen and oxygen. Because there are twice as many hydrogen atoms as oxygen atoms and both elements are diatomic, there is twice the volume of hydrogen produced at the cathode as there is oxygen produced at the anode.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_05_IronHCl": {
+      "source": "media/CNX_Chem_18_05_IronHCl.jpg",
+      "sourceSha256": "01e7dd27447e7a5c4d5fd2120bd311af17fefc3b19e05a33f777a7540c86533d",
+      "module": "m68833",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_18_05_IronHCl-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo shows a beaker that contains a clear, colorless liquid. It is labeled, “H C l ( a q ).” Beside the beaker is a watch glass with a dropper above it. The dropper is releasing liquid into a fizzing liquid. The fizzing liquid is releasing a white gas.",
+      "caption": "The reaction of iron with an acid produces hydrogen. Here, iron reacts with hydrochloric acid. (credit: Mark Ott)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_05_LiqHliqO": {
+      "source": "media/CNX_Chem_18_05_LiqHliqO.jpg",
+      "sourceSha256": "5253af47d4f4c47003889ddb2ab71ee72b26e5cbffe4c9171f11fbf3edabb06f",
+      "module": "m68833",
+      "kind": "photo",
+      "width": 650,
+      "height": 418,
+      "variants": [
+        {
+          "width": 650,
+          "height": 418,
+          "file": "CNX_Chem_18_05_LiqHliqO-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A rocket is shown taking off.",
+      "caption": "Before the fleet’s retirement in 2011, liquid hydrogen and liquid oxygen were used in the three main engines of a space shuttle. Two compartments in the large tank held these liquids until the shuttle was launched. (credit: “reynermedia”/Flickr)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_06_CarbonCO2": {
+      "source": "media/CNX_Chem_18_06_CarbonCO2.jpg",
+      "sourceSha256": "71b3c19610074942c93dddbcff5fa09e24f4a9daf0306411b9d6dcb90b789e4f",
+      "module": "m68834",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_18_06_CarbonCO2-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a watch glass full of a white solid is shown. A plastic pipette drips a colorless liquid into the solid, causing bubbles.",
+      "caption": "The reaction of calcium carbonate with hydrochloric acid is shown. (credit: Mark Ott)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_06_Cave": {
+      "source": "media/CNX_Chem_18_06_Cave.jpg",
+      "sourceSha256": "5338e59e5d9f4cc3b279edfafee4849e750172ec45a3e5fc55e71dd9c8a6e11f",
+      "module": "m68834",
+      "kind": "photo",
+      "width": 650,
+      "height": 509,
+      "variants": [
+        {
+          "width": 650,
+          "height": 509,
+          "file": "CNX_Chem_18_06_Cave-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photographs are shown and labeled, “a” and “b.” Photo a shows stalactites clinging to the ceiling of a cave while photo b shows a stalagmite growing from the floor of a cave.",
+      "caption": "(a) Stalactites and (b) stalagmites are cave formations of calcium carbonate. (credit a: modification of work by Arvind Govindaraj; credit b: modification of work by the National Park Service.)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_07_CuHNO32NO2": {
+      "source": "media/CNX_Chem_18_07_CuHNO32NO2.jpg",
+      "sourceSha256": "ef79fb2cba77f49dcbc9e3585d3af42c9b6a54f9b13bce9df525165b50273359",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 975,
+      "height": 340,
+      "variants": [
+        {
+          "width": 800,
+          "height": 279,
+          "file": "CNX_Chem_18_07_CuHNO32NO2-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 340,
+          "file": "CNX_Chem_18_07_CuHNO32NO2-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three photos are shown and connected by right-facing arrows. The left image shows a test tube in a clamp that holds a colorless solution and a wire held above it. The middle image shows a test tube in a clamp that holds a wire submerged in a pale green liquid and emitting a light brown gas. The right image shows a test tube in a clamp that holds a wire submerged in a dark green liquid and emitting a brown gas.",
+      "caption": "The reaction of copper metal with concentrated HNO 3 produces a solution of Cu(NO 3 ) 2 and brown fumes of NO 2 . (credit: modification of work by Mark Ott)"
+    },
+    "CNX_Chem_18_07_Exercise1a_img": {
+      "source": "media/CNX_Chem_18_07_Exercise1a_img.jpg",
+      "sourceSha256": "858c16fe529c881d1f04d44e4f8a4e29f546b43d2ad716f61fb2b13212615e9b",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 325,
+      "height": 75,
+      "variants": [
+        {
+          "width": 325,
+          "height": 75,
+          "file": "CNX_Chem_18_07_Exercise1a_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a nitrogen atom with three lone pairs of electrons single bonded to a hydrogen atom. The structure is surrounded by brackets. Outside and superscript to the brackets is a two negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise1b_img": {
+      "source": "media/CNX_Chem_18_07_Exercise1b_img.jpg",
+      "sourceSha256": "735b09d357c4ad05acb85c6caad36d40cc8800b651a5ff33105c23bc8e86a4a8",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 325,
+      "height": 156,
+      "variants": [
+        {
+          "width": 325,
+          "height": 156,
+          "file": "CNX_Chem_18_07_Exercise1b_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows two nitrogen atoms, each with one lone pair of electrons, single bonded to one another and each single bonded to two fluorine atoms. Each fluorine atom has three lone pairs of electrons.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise1c_img": {
+      "source": "media/CNX_Chem_18_07_Exercise1c_img.jpg",
+      "sourceSha256": "5bea16a2e1a906e3f5354b773134b304723be70605512b78d37f8130d89b2fb3",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 325,
+      "height": 115,
+      "variants": [
+        {
+          "width": 325,
+          "height": 115,
+          "file": "CNX_Chem_18_07_Exercise1c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a nitrogen atom with two lone pairs of electrons single bonded to two hydrogen atoms. The structure is surrounded by brackets. Outside and superscript to the brackets is a negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise1d_img": {
+      "source": "media/CNX_Chem_18_07_Exercise1d_img.jpg",
+      "sourceSha256": "45fba8f9b348c888e7fcf031b3542a5cd82bb3eea4a898ba54c873bed3498893",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 325,
+      "height": 115,
+      "variants": [
+        {
+          "width": 325,
+          "height": 115,
+          "file": "CNX_Chem_18_07_Exercise1d_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a nitrogen atom, with one lone pair of electrons, single bonded to three fluorine atoms. Each fluorine atom has three lone pairs of electrons.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise1e_img": {
+      "source": "media/CNX_Chem_18_07_Exercise1e_img.jpg",
+      "sourceSha256": "8403db2761d7ef5d28f67d934cfccfc7523be7421112ab05ecce8df98b44894d",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 1000,
+      "height": 83,
+      "variants": [
+        {
+          "width": 800,
+          "height": 66,
+          "file": "CNX_Chem_18_07_Exercise1e_img-800.webp"
+        },
+        {
+          "width": 1000,
+          "height": 83,
+          "file": "CNX_Chem_18_07_Exercise1e_img-1000.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three Lewis structures are shown and connected by double-headed arrows in between. The left structure shows a nitrogen atom with a lone pair of electrons triple bonded to a second nitrogen which is single bonded to a third nitrogen. The third nitrogen has three lone pairs of electrons. The entire structure is surrounded by brackets, and outside and superscript to the brackets is a negative sign. The middle structure shows a nitrogen atom with three lone pair of electrons single bonded to a second nitrogen which is triple bonded to a third nitrogen. The third nitrogen which has one lone pair of electrons. The entire structure is surrounded by brackets, and outside and superscript to the brackets is a negative sign. The right structure shows a nitrogen atom with two lone pairs of electrons double bonded to a second nitrogen which is double bonded to a third nitrogen. The third nitrogen atom has two lone pairs of electrons. The entire structure is surrounded by brackets, and outside and superscript to the brackets is a negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise5a_img": {
+      "source": "media/CNX_Chem_18_07_Exercise5a_img.jpg",
+      "sourceSha256": "3bba8872e5421f26ee0de4993e64a6a25461f0102be9904eae1b8effc7483ae8",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 650,
+      "height": 108,
+      "variants": [
+        {
+          "width": 650,
+          "height": 108,
+          "file": "CNX_Chem_18_07_Exercise5a_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two Lewis structures are shown and connected by double-headed arrows in between. The left structure shows a nitrogen atom with a single electron double bonded to an oxygen atom which has two lone pairs of electrons. The nitrogen atom is also single bonded to an oxygen atom with three lone pairs of electrons. The right structure is a mirror image of the left structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise5b_img": {
+      "source": "media/CNX_Chem_18_07_Exercise5b_img.jpg",
+      "sourceSha256": "239984dacaccb9eadfedb99cc81ed4da0b48cbe8be71bccb8decc7e948dfca9e",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 650,
+      "height": 122,
+      "variants": [
+        {
+          "width": 650,
+          "height": 122,
+          "file": "CNX_Chem_18_07_Exercise5b_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two Lewis structures are shown and connected by double-headed arrows in between. Each structure is surrounded by brackets, and outside and superscript to the brackets is a negative sign. The left structure shows a nitrogen atom with a lone pair of electrons double bonded to an oxygen atom which has two lone pairs of electrons. The nitrogen atom is also single bonded to an oxygen atom with three lone pair of electrons. The right structure is a mirror image of the left structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_Exercise5c_img": {
+      "source": "media/CNX_Chem_18_07_Exercise5c_img.jpg",
+      "sourceSha256": "a9fbf26a7ea2e2eeed5a6c46d54604be692cb66533c5efcaf9e784ee7bf9543e",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 325,
+      "height": 77,
+      "variants": [
+        {
+          "width": 325,
+          "height": 77,
+          "file": "CNX_Chem_18_07_Exercise5c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a nitrogen atom double bonded on both sides to an oxygen atom which has two lone pairs of electrons each. The structure is surrounded by brackets and outside and superscript to the brackets is a negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_18_07_N2O2": {
+      "source": "media/CNX_Chem_18_07_N2O2.jpg",
+      "sourceSha256": "2166598350e9588ef4ef65f8455b436177dd6813dd66e8c2008911bec36ef1eb",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 650,
+      "height": 147,
+      "variants": [
+        {
+          "width": 650,
+          "height": 147,
+          "file": "CNX_Chem_18_07_N2O2-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two Lewis structures are shown and connected by a double-headed arrow. The left image shows a number two next to a nitrogen atom with a lone electron and a lone pair of electrons. The nitrogen atom is double-bonded to an oxygen atom with two lone pairs of electrons. The right image shows two nitrogen atoms, each with one lone pair of electrons, single bonded to one another. Each is also double bonded to an oxygen atom with two lone pairs of electrons.",
+      "caption": "This shows the equilibrium between NO and N 2 O 2 . The molecule, N 2 O 2 , absorbs light.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_07_N2O4": {
+      "source": "media/CNX_Chem_18_07_N2O4.jpg",
+      "sourceSha256": "a5217868822a098ddb3771392e71a57dd0a83a81bf3b2e2fe7a357a8fe90d68e",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 836,
+      "height": 509,
+      "variants": [
+        {
+          "width": 800,
+          "height": 487,
+          "file": "CNX_Chem_18_07_N2O4-800.webp"
+        },
+        {
+          "width": 836,
+          "height": 509,
+          "file": "CNX_Chem_18_07_N2O4-836.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two space-filling models and two Lewis structures are shown. The left space-filling model shows a blue atom labeled, “N,” bonded to two red atoms labeled, “O,” while the right space-filling model shows two blue atoms labeled, “N,” each bonded to two red atoms labeled, “O.” The left Lewis structure shows a nitrogen atom with one lone electron single bonded to an oxygen atom with three lone pairs of electrons. The nitrogen atom is also double bonded to an oxygen atom with two lone pairs of electrons. The right structure, which is connected by a double-headed arrow to the first, is a diagram showing a similar Lewis structure, but the position of the double bond and the number of electron pairs on the oxygen atoms have switched.",
+      "caption": "The molecular and resonance structures for nitrogen dioxide (NO 2 , left) and dinitrogen tetraoxide (N 2 O 4 , right) are shown.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_07_N2O5": {
+      "source": "media/CNX_Chem_18_07_N2O5.jpg",
+      "sourceSha256": "7aa6c42e92a99af0b33add41b5083a9d41df0a7cceb1ebbbc8554caedd6760c9",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 794,
+      "height": 258,
+      "variants": [
+        {
+          "width": 794,
+          "height": 258,
+          "file": "CNX_Chem_18_07_N2O5-794.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space-filling model and a Lewis structure are shown. The space-filling model shows two blue atoms labeled, “N,” each bonded to two red atoms labeled, “O,” with another red atom labeled, “O,” in between them. The Lewis structure shows a nitrogen atom single bonded to an oxygen atom with three lone pairs of electrons in a downward position and double bonded to an oxygen atom with two lone pairs of electrons in an upward position. This nitrogen is single bonded to an oxygen atom with two lone pairs of electrons. The oxygen atom is single bonded to another nitrogen atom which is single bonded to another oxygen atom with three lone pairs of electrons in an upward position. The second nitrogen atom is also double bonded to an oxygen atom with two lone pairs of electrons in a downward position.",
+      "caption": "This image shows the molecular structure and one resonance structure of a molecule of dinitrogen pentaoxide, N 2 O 5.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_07_Nitrogen": {
+      "source": "media/CNX_Chem_18_07_Nitrogen.jpg",
+      "sourceSha256": "b804cf89b7b1b5b0e27423c4e44c30efcd57b2839bc6fee927f4bed16181b25b",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 1199,
+      "height": 1127,
+      "variants": [
+        {
+          "width": 800,
+          "height": 752,
+          "file": "CNX_Chem_18_07_Nitrogen-800.webp"
+        },
+        {
+          "width": 1199,
+          "height": 1127,
+          "file": "CNX_Chem_18_07_Nitrogen-1199.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A flow chart is shown. A cow, grass, and a tree are shown in the center of the diagram. Downward-facing arrows lead from them to the phrase, “Decomposers ( aerobic and anaerobic bacteria and fungi ).” A downward-facing arrow leads to a space-filing model with one blue atom bonded to four white atoms. The model is labeled, “Ammonium ( N H subscript 4 ).” A right-facing arrow leads from this molecule to another molecule that is composed of a blue atom bonded to two red atoms. The model is labeled, “Nitrites ( N O subscript 2 superscript negative sign ).” Below this arrow is a picture of a circle with two rod-shaped structures. It is labeled, “Nitrifying bacteria.” Above the nitrites label is an upward-facing arrow leading to a blue atom single-bonded to three red atoms. The model is labeled, “Nitrates ( N O subscript 3 superscript negative sign ).” Next to this arrow is a picture of a circle with two rod-shaped structures labeled, “Nitrifying bacteria.” The nitrates label has a double-headed, upward-facing arrow that leads to two pictures: one of the roots of the tree which is labeled, “Assimilation,” and one leading to a picture of a circle with four oval-shaped structures labeled, “Denitrifying bacteria.” A left-facing arrow leads from this bacteria to a molecule made up of two atoms triple-bonded together and labeled, “Atmospheric nitrogen ( N subscript 2 ).” This molecule is connected to a downward-facing, double-headed arrow that leads to an image showing yellow filaments on a black background and a picture of a circle with four rod-shaped structures labeled, “Nitrogen-fixing soil bacteria.” An arrow leads from a picture of a plant’s roots to the yellow filaments and then to a photo of a circle with four oval-shaped structures labeled, “Nitrogen-fixing bacteria in root nodules.”",
+      "caption": "All living organisms require nitrogen. A few microorganisms are able to process atmospheric nitrogen using nitrogen fixation. (credit “roots”: modification of work by the United States Department of Agriculture; credit “root nodules”: modification of work by Louisa Howard)"
+    },
+    "CNX_Chem_18_07_molecreso": {
+      "source": "media/CNX_Chem_18_07_molecreso.jpg",
+      "sourceSha256": "67b11825e11480ef79a2bc66c30cf312cddcf30dcb824188bcfabc7775e5a6de",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 975,
+      "height": 133,
+      "variants": [
+        {
+          "width": 800,
+          "height": 109,
+          "file": "CNX_Chem_18_07_molecreso-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 133,
+          "file": "CNX_Chem_18_07_molecreso-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space-filling model of a molecule shows two blue atoms labeled 'N' bonded to one another and to one red atom labeled 'O'. Two Lewis structures are also shown and connected by a double-headed arrow. The left image shows a nitrogen atom with two lone pairs of electrons double bonded to a second nitrogen atom. The second nitrogen atom is double-bonded to an oxygen atom that has two lone pairs of electrons. The right image shows a nitrogen atom with a lone pair of electrons triple bonded to a second nitrogen atom. The second nitrogen atom is single bonded to an oxygen atom that has three lone pairs of electrons.",
+      "caption": "Nitrous oxide, N 2 O, is an anesthetic that has these molecular (left) and resonance (right) structures.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_07_molecreso2": {
+      "source": "media/CNX_Chem_18_07_molecreso2.jpg",
+      "sourceSha256": "1927c9c4a80366a0532788d3029a346441911bea9b860ae14a619918481e17ba",
+      "module": "m68835",
+      "kind": "photo",
+      "width": 976,
+      "height": 212,
+      "variants": [
+        {
+          "width": 800,
+          "height": 173,
+          "file": "CNX_Chem_18_07_molecreso2-800.webp"
+        },
+        {
+          "width": 976,
+          "height": 212,
+          "file": "CNX_Chem_18_07_molecreso2-976.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space-filling model of a molecule shows two blue atoms labeled, “N,” bonded to one another and to three red atoms labeled, “O.” Two Lewis structures are also shown and connected by a double-headed arrow. The left image shows two nitrogen atoms that are single bonded to one another. The left nitrogen is double bonded to an oxygen atom that has two lone pairs of electrons. The right nitrogen has one lone pair of electrons and is double bonded to an oxygen atom with two lone pairs of electrons and single bonded to an oxygen with three lone pairs of electrons. The right image shows two nitrogen atoms that are single bonded to one another. The left nitrogen is double bonded to an oxygen atom that has two lone pairs of electrons. The right nitrogen has one lone pair of electrons and is double bonded to an oxygen atom with two lone pairs of electrons and single bonded to an oxygen atom with three lone pairs of electrons.",
+      "caption": "Dinitrogen trioxide, N 2 O 3 , only exists in liquid or solid states and has these molecular (left) and resonance (right) structures.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_08_Exercise1a_img": {
+      "source": "media/CNX_Chem_18_08_Exercise1a_img.jpg",
+      "sourceSha256": "442fbbbe4a120cdeb66f379f0b34fb9fb685226809cd92dd2431cce88d746035",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 87,
+      "variants": [
+        {
+          "width": 325,
+          "height": 87,
+          "file": "CNX_Chem_18_08_Exercise1a_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom with a lone pair of electrons single bonded to three hydrogen atoms.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise1b_img": {
+      "source": "media/CNX_Chem_18_08_Exercise1b_img.jpg",
+      "sourceSha256": "de3a319b57dc65c3621448b3637df28c5e26cca12f6227e304e02b6146ad4546",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 122,
+      "variants": [
+        {
+          "width": 325,
+          "height": 122,
+          "file": "CNX_Chem_18_08_Exercise1b_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to four hydrogen atoms. The structure is surrounded by brackets and has a superscript positive sign outside the brackets.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise1c_img": {
+      "source": "media/CNX_Chem_18_08_Exercise1c_img.jpg",
+      "sourceSha256": "5b4e1d92ee0e72d4f79bec916e08849cf43b3d14e7fce78d0ae9717cf108391a",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 101,
+      "variants": [
+        {
+          "width": 325,
+          "height": 101,
+          "file": "CNX_Chem_18_08_Exercise1c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows two phosphorus atoms, each with a lone pair of electrons, single bonded to one another. Each phosphorus atom is also single bonded to two hydrogen atoms.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise1d_img": {
+      "source": "media/CNX_Chem_18_08_Exercise1d_img.jpg",
+      "sourceSha256": "b5b0791e87c9e5315577d39063253324b2897a6cf23ab39aaea8331d6870d5bf",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 137,
+      "variants": [
+        {
+          "width": 325,
+          "height": 137,
+          "file": "CNX_Chem_18_08_Exercise1d_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to four oxygen atoms, each with three lone pairs of electrons. The structure is surrounded by brackets and has a superscript 3 negative sign outside the brackets.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise1e_img": {
+      "source": "media/CNX_Chem_18_08_Exercise1e_img.jpg",
+      "sourceSha256": "63e226bbea1cb2d0e7dbb2395b9616d990ed58e592cb4296131b53e8efceb05d",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 168,
+      "variants": [
+        {
+          "width": 325,
+          "height": 168,
+          "file": "CNX_Chem_18_08_Exercise1e_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to five fluorine atoms, each with three lone pairs of electrons.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise8a_img": {
+      "source": "media/CNX_Chem_18_08_Exercise8a_img.jpg",
+      "sourceSha256": "0994388444990a720ffade851caaf32e679bfb93a70fda8da4ec263d946a324a",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 187,
+      "variants": [
+        {
+          "width": 325,
+          "height": 187,
+          "file": "CNX_Chem_18_08_Exercise8a_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to four fluorine atoms, each with three lone pairs of electrons. The structure is surrounded by brackets and has a superscript positive sign outside the brackets. The label, “Tetrahedral,” is written under the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise8b_img": {
+      "source": "media/CNX_Chem_18_08_Exercise8b_img.jpg",
+      "sourceSha256": "35c79a322c006aa003db5a8fad6d6b325061c68873cb327859caff48ba9d312f",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 218,
+      "variants": [
+        {
+          "width": 325,
+          "height": 218,
+          "file": "CNX_Chem_18_08_Exercise8b_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to five fluorine atoms, each with three lone pairs of electrons. The label, “Trigonal bipyramidal,” is written under the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise8c_img": {
+      "source": "media/CNX_Chem_18_08_Exercise8c_img.jpg",
+      "sourceSha256": "d925727a9c0a1c424c242722e47d06049d87147d8eb9773b2a76693a359b0d62",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 225,
+      "variants": [
+        {
+          "width": 325,
+          "height": 225,
+          "file": "CNX_Chem_18_08_Exercise8c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A Lewis structure shows a phosphorus atom single bonded to six fluorine atoms, each with three lone pairs of electrons. The structure is surrounded by brackets and has a superscript negative sign outside the brackets. The label, “Octahedral,” is written under the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_Exercise8d_img": {
+      "source": "media/CNX_Chem_18_08_Exercise8d_img.jpg",
+      "sourceSha256": "d7494b50ca283fb7a4f13cde4eca92c02bd0195bd14f596132fca3f8e7cedba6",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 325,
+      "height": 187,
+      "variants": [
+        {
+          "width": 325,
+          "height": 187,
+          "file": "CNX_Chem_18_08_Exercise8d_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to three fluorine atoms, each with three lone pairs of electrons. The phosphorus atom is also double bonded to an oxygen atom with two lone pairs of electrons. The label, “Tetrahedral,” is written under the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_18_08_P4O6P4O10": {
+      "source": "media/CNX_Chem_18_08_P4O6P4O10.jpg",
+      "sourceSha256": "8aacf77a71a14346a36edd25ac0ffe78c82036922ca1cd47978f7e38f384e287",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 975,
+      "height": 522,
+      "variants": [
+        {
+          "width": 800,
+          "height": 428,
+          "file": "CNX_Chem_18_08_P4O6P4O10-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 522,
+          "file": "CNX_Chem_18_08_P4O6P4O10-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two ball-and-stick models are shown. In the left model, three orange atoms labeled, “P,” are single bonded to red atoms labeled, “O,” in an alternating, six-sided ring structure. Each of the orange atoms are also single bonded to another red atom, which are in turn single bonded to a single orange atom. The right model shows three orange atoms labeled, “P,” single bonded to red atoms labeled, “O,” in an alternating, six-sided ring structure. Each of the orange atoms are also single bonded to two more red atoms, one in an upward position and one facing the outside of the molecule. The upward red atoms are single bonded to a single orange atom which is single bonded to a final red atom.",
+      "caption": "This image shows the molecular structures of P 4 O 6 (left) and P 4 O 10 (right).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_08_P4S3": {
+      "source": "media/CNX_Chem_18_08_P4S3.jpg",
+      "sourceSha256": "314655ca6a5602b719c2886a465e14dd2a7605b77ed509c0813a1c4ec54fd2a9",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 650,
+      "height": 539,
+      "variants": [
+        {
+          "width": 650,
+          "height": 539,
+          "file": "CNX_Chem_18_08_P4S3-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball-and-stick model is shown. Three orange atoms labeled “P” are single bonded together in a triangle shape. Each “P” is single bonded to yellow atoms labeled “S,” which are each single bonded to one other orange atom labeled “P.”",
+      "caption": "P 4 S 3 is a component of the heads of strike-anywhere matches.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_08_PCl3PCl5": {
+      "source": "media/CNX_Chem_18_08_PCl3PCl5.jpg",
+      "sourceSha256": "e12fb81a58323f4188b8109f4e9d472b6e78bf56ee0e44787bc8bfa4ad5c783d",
+      "module": "m68836",
+      "kind": "photo",
+      "width": 731,
+      "height": 290,
+      "variants": [
+        {
+          "width": 731,
+          "height": 290,
+          "file": "CNX_Chem_18_08_PCl3PCl5-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two ball-and-stick models are shown. In the left model, an orange atom labeled, “P,” is single bonded to three green atoms labeled, “C l.” The right model shows an orange atom labeled, “P,” single bonded to five green atoms labeled, “C l.”",
+      "caption": "This image shows the molecular structure of PCl 3 (left) and PCl 5 (right) in the gas phase.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_CaOH2": {
+      "source": "media/CNX_Chem_18_09_CaOH2.jpg",
+      "sourceSha256": "8314f87277a2407659a19d8dfc1beccaee836d0349bcfb19b644f63a445cd3ac",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 975,
+      "height": 651,
+      "variants": [
+        {
+          "width": 800,
+          "height": 534,
+          "file": "CNX_Chem_18_09_CaOH2-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 651,
+          "file": "CNX_Chem_18_09_CaOH2-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph shows a bottle tipped on its side with the words, “Antacid Tablets,” written on the front. An array of colorful, solid disks spill out of the mouth of the bottle.",
+      "caption": "Calcium carbonate, CaCO 3 , can be consumed in the form of an antacid to neutralize the effects of acid in your stomach. (credit: “Midnightcomm”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_ChloritIon": {
+      "source": "media/CNX_Chem_18_09_ChloritIon.jpg",
+      "sourceSha256": "a6ae4f4896f0bafb58667d2b34d2dcda00a21a597d983b728b4a867076bc0958",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 975,
+      "height": 245,
+      "variants": [
+        {
+          "width": 800,
+          "height": 201,
+          "file": "CNX_Chem_18_09_ChloritIon-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 245,
+          "file": "CNX_Chem_18_09_ChloritIon-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three models of molecules are shown, each surrounded by brackets and each with a superscript negative sign outside the brackets. The left molecule shows a chlorine atom with two orbitals occupied by lone pairs of electrons. The chlorine atom is single bonded to two oxygen atoms, all of which are located at 109.5 degree angles from one another. The center molecule shows a space-filling model with a green atom labeled, “C l,” bonded to two red atoms labeled, “O.” The right molecule is a Lewis structure of a chlorine atom with two lone pairs of electrons surrounded by two oxygen atoms on either side, each with four lone pairs of electrons.",
+      "caption": "Chlorite ions, ClO 2 − , are produced when chlorous acid reacts with bases.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Cl2OClO2": {
+      "source": "media/CNX_Chem_18_09_Cl2OClO2.jpg",
+      "sourceSha256": "dd9aeb2426cab98fba3a35669ab63c564db208733614675345b5c972a5aef91d",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 650,
+      "height": 259,
+      "variants": [
+        {
+          "width": 650,
+          "height": 259,
+          "file": "CNX_Chem_18_09_Cl2OClO2-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two space filling models are shown and labeled, “a,” and “b.” Model a shows a red atom labeled, “O,” bonded to two green atoms labeled, “C l,” in a v-shape. Model b shows a green atom labeled, “C l,” bonded to two red atoms labeled, “O,” in a v-shape.",
+      "caption": "This image shows the structures of the (a) Cl 2 O and (b) ClO 2 molecules.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_ClO3Ion": {
+      "source": "media/CNX_Chem_18_09_ClO3Ion.jpg",
+      "sourceSha256": "305f64f0f7cfd80537667d036417a58b694dae0bbe2b740d32e3b9d1d2b667a1",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 975,
+      "height": 272,
+      "variants": [
+        {
+          "width": 800,
+          "height": 223,
+          "file": "CNX_Chem_18_09_ClO3Ion-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 272,
+          "file": "CNX_Chem_18_09_ClO3Ion-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three models of molecules are shown, each surrounded by brackets and each with a superscript negative sign outside the brackets. The left molecule shows a chlorine atom with one orbital occupied by a lone pair of electrons. The chlorine atom is single bonded to three oxygen atoms, all of which are located at 109.5 degree angles from one another. The center molecule shows a space-filling model with a green atom labeled, “C l,” bonded to three red atoms labeled, “O.” The right molecule is a Lewis structure of a chlorine atom with a lone pair of electrons surrounded by three oxygen atoms, each with four lone pairs of electrons.",
+      "caption": "Chlorate ions, ClO 3 − , are produced when halic acids react with bases.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_HNO3": {
+      "source": "media/CNX_Chem_18_09_HNO3.jpg",
+      "sourceSha256": "53389a97bf29e8c864fe313d126706e529a508a0b81dfacbb71e44f3e0e03241",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 731,
+      "height": 196,
+      "variants": [
+        {
+          "width": 731,
+          "height": 196,
+          "file": "CNX_Chem_18_09_HNO3-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows a blue atom labeled, “N,” bonded on three sides to red atoms labeled, “O.” One of the red atoms is bonded to a white atom labeled, “H.” A pair of Lewis structures is shown connected by a double-headed arrow. The left Lewis structure shows an oxygen atom with two lone pairs of electrons single bonded on the left to a hydrogen atom and on the right to a nitrogen atom. The nitrogen atom is in turn single bonded to an oxygen atom with three lone pairs of electrons in an upward position and double bonded to an oxygen atom with two lone pairs of electrons in a downward position. The right Lewis structure is the same as the left, but the double bonded oxygen is in the upward position and the single bonded oxygen is in the lower position in relation to the nitrogen atom.",
+      "caption": "This image shows the molecular structure (left) of nitric acid, HNO 3 and its resonance forms (right).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Limelight": {
+      "source": "media/CNX_Chem_18_09_Limelight.jpg",
+      "sourceSha256": "6cc5b86b75776d17465041e37cbb9ca74fb4f4ee5bc983ea4ac24d3437ba50f1",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 975,
+      "height": 356,
+      "variants": [
+        {
+          "width": 800,
+          "height": 292,
+          "file": "CNX_Chem_18_09_Limelight-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 356,
+          "file": "CNX_Chem_18_09_Limelight-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows two tubes labeled, “Oxygen,” and, “Hydrogen,” that lead to a lit burner. The burner is aimed at a solid block labeled, “Calcium oxide,” which rests on a laboratory apparatus.",
+      "caption": "Calcium oxide has many industrial uses. When it is heated at high temperatures, it emits an intense white light.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_NitrosAcid": {
+      "source": "media/CNX_Chem_18_09_NitrosAcid.jpg",
+      "sourceSha256": "ec63e1d955e88f36dabdee9ea698bbcff41d5007da3fb01fe4fbeaf7a2b31a23",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 487,
+      "height": 196,
+      "variants": [
+        {
+          "width": 487,
+          "height": 196,
+          "file": "CNX_Chem_18_09_NitrosAcid-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows a blue atom labeled, “N,” bonded on two sides to red atoms labeled, “O.” One of the red atoms is bonded to a white atom labeled, “H.”",
+      "caption": "This image shows the molecular structure of a molecule of nitrous acid, HNO 2 .",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Ozone": {
+      "source": "media/CNX_Chem_18_09_Ozone.jpg",
+      "sourceSha256": "8ef3141417fe07fd224868d7bdf8cfcc1f1c9a3923b2fe8e939f8b1f6ba4f7d9",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 487,
+      "height": 290,
+      "variants": [
+        {
+          "width": 487,
+          "height": 290,
+          "file": "CNX_Chem_18_09_Ozone-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows three atoms labeled, “O,” bonded to one another in a triangular shape. Two Lewis structures connected by a double ended arrow are shown as well. In the left image, an oxygen atom with one lone pair of electrons is double bonded to another oxygen with two lone pairs of electrons to the left and single bonded to an oxygen with three lone pairs of electrons to the right. The right image is a mirror image of the left.",
+      "caption": "The image shows the bent ozone (O 3 ) molecule and the resonance structures necessary to describe its bonding.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_PerchloIon": {
+      "source": "media/CNX_Chem_18_09_PerchloIon.jpg",
+      "sourceSha256": "2f1ed8e9193af379569001375a19cd3f8b9427afce2e67d930f0465fbfd2a5ff",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 564,
+      "height": 214,
+      "variants": [
+        {
+          "width": 564,
+          "height": 214,
+          "file": "CNX_Chem_18_09_PerchloIon-564.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two models of molecules are shown, both with a superscript negative sign. The left molecule shows a space-filling model with a green atom labeled, “C l,” bonded to four red atoms labeled, “O.” The right molecule is a Lewis structure of a chlorine atom surrounded by four oxygen atoms, each with four lone pairs of electrons. The Lewis structure is surrounded by brackets, and the superscript negative sign appears outside the brackets.",
+      "caption": "Perchlorate ions, ClO 4 − , can be produced when perchloric acid reacts with a base or by electrolysis of hot solutions of their chlorides.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_PhosphAcid": {
+      "source": "media/CNX_Chem_18_09_PhosphAcid.jpg",
+      "sourceSha256": "5d0f028612c40710e4da9a644e4ee7d30d8b25eec1cf4c3f738bac6508041e1b",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 487,
+      "height": 163,
+      "variants": [
+        {
+          "width": 487,
+          "height": 163,
+          "file": "CNX_Chem_18_09_PhosphAcid-487.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows an orange atom labeled, “P,” bonded on three sides to red atoms labeled, “O,” and on the other side to a white atom labeled, “H.” Two of the red atoms are bonded to white atoms labeled, “H.” A Lewis structure is also shown in which a phosphorus atom is single bonded to a hydrogen atom and three oxygen atoms, two of which have two lone pairs of electrons and single bonds to hydrogen atoms, and one of which has three lone pairs of electrons.",
+      "caption": "In a molecule of phosphorous acid, H 3 PO 3 , only the two hydrogen atoms bonded to an oxygen atom are acidic.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Phosphate": {
+      "source": "media/CNX_Chem_18_09_Phosphate.jpg",
+      "sourceSha256": "23f594f9b44fed5766a632eef8cb45a9c00425c4e6ca242170b694343b176b56",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 731,
+      "height": 228,
+      "variants": [
+        {
+          "width": 731,
+          "height": 228,
+          "file": "CNX_Chem_18_09_Phosphate-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows an orange atom labeled, “P,” bonded on four sides to red atoms labeled, “O.” Three of the red atoms are bonded to white atoms labeled, “H.” A Lewis structure is also shown in which a phosphorus atom is single bonded to four oxygen atoms, three of which have two lone pairs of electrons, and one of which has three lone pairs of electrons. The oxygen atoms with two lone pairs of electrons are single bonded to hydrogen atoms.",
+      "caption": "Orthophosphoric acid, H 3 PO 4 , is colorless when pure and has this molecular (left) and Lewis structure (right).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_SulfrAcid": {
+      "source": "media/CNX_Chem_18_09_SulfrAcid.jpg",
+      "sourceSha256": "d48369cabb34ca6fe8102efcd844a61a46dd05cce39dd037a571379b13985ad2",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_18_09_SulfrAcid-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A space filling model shows a yellow atom labeled, “S,” bonded on four sides to red atoms labeled, “O.” Two of the red atoms are bonded to white atoms labeled, “H.”",
+      "caption": "Sulfuric acid has a tetrahedral molecular structure.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Sulfrdiox": {
+      "source": "media/CNX_Chem_18_09_Sulfrdiox.jpg",
+      "sourceSha256": "5310f9a8d41bde92fd242ca03185ecba180db9dafc8ff0fa9198c55552df8c3e",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 731,
+      "height": 133,
+      "variants": [
+        {
+          "width": 731,
+          "height": 133,
+          "file": "CNX_Chem_18_09_Sulfrdiox-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball-and-stick model shows a yellow atom labeled, “S,” bonded on either side to a red atom labeled, “O.” A pair of Lewis structures are shown connected by a double-headed arrow. The left Lewis structure shows a sulfur atom with one lone pair of electrons double bonded on the left to an oxygen atom with two lone pairs of electrons and single bonded on the right to an oxygen atom with three lone pairs of electrons. The right Lewis structure is a mirror image of the structure on the left.",
+      "caption": "This image shows the molecular structure (left) and resonance forms (right) of sulfur dioxide.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Sulfrtriox": {
+      "source": "media/CNX_Chem_18_09_Sulfrtriox.jpg",
+      "sourceSha256": "11fa866ced05b66d36f1fad61dbc5ba72f5be0eec25024280af90026533f70c4",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 731,
+      "height": 371,
+      "variants": [
+        {
+          "width": 731,
+          "height": 371,
+          "file": "CNX_Chem_18_09_Sulfrtriox-731.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A ball-and-stick model shows a yellow atom labeled, “S,” bonded to three red atoms labeled, “O.” Three Lewis structures are shown connected by double-headed arrows. The left Lewis structure shows a sulfur atom single bonded on the lower left and right to oxygen atoms with three lone pairs of electrons each. The sulfur atom is also double bonded above to an oxygen atom with two lone pairs of electrons. The middle and right Lewis structures are the same as the left, but show the double bonded oxygen in the lower left and lower right positions, respectively.",
+      "caption": "This image shows the structure (top) of sulfur trioxide in the gas phase and its resonance forms (bottom).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_Sunblock": {
+      "source": "media/CNX_Chem_18_09_Sunblock.jpg",
+      "sourceSha256": "d986e1232fba92ca3697b15c06103c3cdb861943ca1f847c293911f7108dba41",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 325,
+      "height": 335,
+      "variants": [
+        {
+          "width": 325,
+          "height": 335,
+          "file": "CNX_Chem_18_09_Sunblock-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph shows a person’s hand as he or she applies a white cream to his or her leg.",
+      "caption": "Zinc oxide protects exposed skin from sunburn. (credit: modification of work by \"osseous\"/Flickr)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_09_ZnHydroxid": {
+      "source": "media/CNX_Chem_18_09_ZnHydroxid.jpg",
+      "sourceSha256": "959d669f423bf3ec347dd1262873e25ada1ad2b3c78dabbd47f33332fa2ebb98",
+      "module": "m68837",
+      "kind": "photo",
+      "width": 975,
+      "height": 347,
+      "variants": [
+        {
+          "width": 800,
+          "height": 284,
+          "file": "CNX_Chem_18_09_ZnHydroxid-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 347,
+          "file": "CNX_Chem_18_09_ZnHydroxid-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure has two photos. The first photo shows a bottle labeled NaOH and a test tube containing a liquid. A white substance appears to be in the liquid. The second photo is set up similarly, but the test tube now contains only a clear liquid.",
+      "caption": "(a) Mixing solutions of NaOH and Zn(NO 3 ) 2 produces a white precipitate of Zn(OH) 2 . (b) Addition of an excess of NaOH results in dissolution of the precipitate. (credit: modification of work by Mark Ott)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_10_FrachMine": {
+      "source": "media/CNX_Chem_18_10_FrachMine.jpg",
+      "sourceSha256": "831734ad82dffa423d2fdeb932f16075e9f08c553ffc1565fe9764c5f6555434",
+      "module": "m68838",
+      "kind": "photo",
+      "width": 650,
+      "height": 1272,
+      "variants": [
+        {
+          "width": 650,
+          "height": 1272,
+          "file": "CNX_Chem_18_10_FrachMine-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown in which a vertical tube is embedded on the lower end into a multilayered solid. The upper layer is labeled, “Soil,” and the lower layer is labeled, “Solid sulfur deposit.” A thin tube, beginning at the top of the diagram, leads into the vertical tube to the bottom and is labeled, “Compressed air.” Left-facing and then down-facing arrows are drawn on this inner tube. These arrows then turn upward at the bottom of the tube and are drawn upward to indicate the flow of, “Liquid sulfur,” from the bottom of the diagram to the top outside the inner tube. These arrows lead to a chamber at the top right of the diagram with arrows facing to the left labeled, “Sulfur, water and air.” A horizontal tube in the center right of the diagram leads to the outer tube and arrows drawn downward lead back to the bottom of the diagram. This tube is labeled, “Superheated water.”",
+      "caption": "The Frasch process is used to mine sulfur from underground deposits.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_10_Volcano": {
+      "source": "media/CNX_Chem_18_10_Volcano.jpg",
+      "sourceSha256": "b0efd60700a35325461602cb576f3091cf5ec6084ec2259c660f612f6000d4c0",
+      "module": "m68838",
+      "kind": "photo",
+      "width": 975,
+      "height": 672,
+      "variants": [
+        {
+          "width": 800,
+          "height": 551,
+          "file": "CNX_Chem_18_10_Volcano-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 672,
+          "file": "CNX_Chem_18_10_Volcano-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A lake is shown surrounded by rocky, mountainous peaks. A white vapor rises from the ground near the lake.",
+      "caption": "Volcanic gases contain hydrogen sulfide. (credit: Daniel Julie/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_11_Exercise4a_img": {
+      "source": "media/CNX_Chem_18_11_Exercise4a_img.jpg",
+      "sourceSha256": "cf44abba918c7e65bede4d7481c15cd716c9a8c78de3ebb4eb63e442284b2be4",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 325,
+      "height": 219,
+      "variants": [
+        {
+          "width": 325,
+          "height": 219,
+          "file": "CNX_Chem_18_11_Exercise4a_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows an iodine atom with one lone pair of electrons single bonded to five fluorine atoms, each of which has three lone pairs of electrons. The image is labeled, “Square pyramidal.”",
+      "caption": ""
+    },
+    "CNX_Chem_18_11_Exercise4b_img": {
+      "source": "media/CNX_Chem_18_11_Exercise4b_img.jpg",
+      "sourceSha256": "f0fb3a473a43aab030332fbedb2f16e81df6b17b63475ad1724157315b784461",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 325,
+      "height": 109,
+      "variants": [
+        {
+          "width": 325,
+          "height": 109,
+          "file": "CNX_Chem_18_11_Exercise4b_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows an iodine atom with three lone pairs of electrons single bonded to two iodine atoms, each of which has three lone pairs of electrons. The image is surrounded by brackets. A superscript negative sign appears outside the brackets. The image is labeled, “Linear.”",
+      "caption": ""
+    },
+    "CNX_Chem_18_11_Exercise4c_img": {
+      "source": "media/CNX_Chem_18_11_Exercise4c_img.jpg",
+      "sourceSha256": "75ed5c9bedde082903e2b138ae5aa0e625e0358a032591ef3e27dde2374a8787",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 325,
+      "height": 216,
+      "variants": [
+        {
+          "width": 325,
+          "height": 216,
+          "file": "CNX_Chem_18_11_Exercise4c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a phosphorus atom single bonded to five chlorine atoms, each of which has three lone pairs of electrons. The image is labeled, “Trigonal bipyramidal.”",
+      "caption": ""
+    },
+    "CNX_Chem_18_11_Exercise4d_img": {
+      "source": "media/CNX_Chem_18_11_Exercise4d_img.jpg",
+      "sourceSha256": "40a465c40d4b8fae82827cc9d1e1018f80d0d17aaa7ca92b238fe8cfbba93711",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 325,
+      "height": 147,
+      "variants": [
+        {
+          "width": 325,
+          "height": 147,
+          "file": "CNX_Chem_18_11_Exercise4d_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a selenium atom with one lone pair of electrons single bonded to four fluorine atoms, each of which has three lone pairs of electrons. The image is labeled “Seesaw.”",
+      "caption": ""
+    },
+    "CNX_Chem_18_11_Exercise4e_img": {
+      "source": "media/CNX_Chem_18_11_Exercise4e_img.jpg",
+      "sourceSha256": "98d55018e39749be285334cb49fb16238c67ded9a574dd4fc5b112f407874f0c",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 325,
+      "height": 160,
+      "variants": [
+        {
+          "width": 325,
+          "height": 160,
+          "file": "CNX_Chem_18_11_Exercise4e_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This Lewis structure shows a chlorine atom with two lone pairs of electrons single bonded to three fluorine atoms, each of which has three lone pairs of electrons. The image is labeled, “T-shaped.”",
+      "caption": ""
+    },
+    "CNX_Chem_18_11_Gases": {
+      "source": "media/CNX_Chem_18_11_Gases.jpg",
+      "sourceSha256": "7976aa2ce07b860cc3b2112c49215872d48ba7c965ec495c1740908eef45780c",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 650,
+      "height": 426,
+      "variants": [
+        {
+          "width": 650,
+          "height": 426,
+          "file": "CNX_Chem_18_11_Gases-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three sealed glass vials are shown. The left vial contains a pale yellow gas and a colorless liquid, the middle contains an orange gas and solid, and the right contains a purple gas and solid.",
+      "caption": "Chlorine is a pale yellow-green gas (left), gaseous bromine is deep orange (center), and gaseous iodine is purple (right). (Fluorine is so reactive that it is too dangerous to handle.) (credit: Sahar Atwa)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_11_IF3IF5IF7": {
+      "source": "media/CNX_Chem_18_11_IF3IF5IF7.jpg",
+      "sourceSha256": "0f3ac78566f64493690550851bc8bd23cc56f4c29b2abbeee34a98ee2e7dcc7d",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 1300,
+      "height": 444,
+      "variants": [
+        {
+          "width": 800,
+          "height": 273,
+          "file": "CNX_Chem_18_11_IF3IF5IF7-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 444,
+          "file": "CNX_Chem_18_11_IF3IF5IF7-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three ball-and-stick models are shown. The left structure, labeled, “I F subscript 3,” shows a purple atom labeled, “I,” bonded to three green atoms labeled, “F,” and with two lone pairs of electrons. The middle structure, labeled, “I F subscript 5,” shows a purple atom labeled, “I,” bonded to five green atoms labeled, “F,” and with one lone pair of electrons. The right image, labeled, “I F subscript 7,” shows a purple atom labeled, “I,” bonded to seven green atoms labeled, “F.”",
+      "caption": "The structure of IF 3 is T-shaped (left), IF 5 is square pyramidal (center), and IF 7 is pentagonal bipyramidal (right)."
+    },
+    "CNX_Chem_18_11_PercipHgI2": {
+      "source": "media/CNX_Chem_18_11_PercipHgI2.jpg",
+      "sourceSha256": "583a5f4a75b06b2f9c353169717ddfb768c4f5b809eade2f0da7e3b87bb0512a",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 650,
+      "height": 488,
+      "variants": [
+        {
+          "width": 650,
+          "height": 488,
+          "file": "CNX_Chem_18_11_PercipHgI2-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows three bottles and one bowl. All the bottles have lids. The first bottle is filled with a clear liquid. The second bottle is filled with a similarly clear liquid, but only about three-quarters of the way. The third bottle contains a red or pink liquid. The bowl contains a red or pink solid.",
+      "caption": "Solid HgI 2 forms when solutions of KI and Hg(NO 3 ) 2 are mixed. (credit: Sahar Atwa)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_18_11_SaltMine": {
+      "source": "media/CNX_Chem_18_11_SaltMine.jpg",
+      "sourceSha256": "7f6e247d0941d67779ad0bb216cf8aeba8f6b5e206cab19043c1738153352064",
+      "module": "m68839",
+      "kind": "photo",
+      "width": 975,
+      "height": 682,
+      "variants": [
+        {
+          "width": 800,
+          "height": 559,
+          "file": "CNX_Chem_18_11_SaltMine-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 682,
+          "file": "CNX_Chem_18_11_SaltMine-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of a mine shaft is shown.",
+      "caption": "Underground deposits of sodium chloride are found throughout the world and are often mined. This is a tunnel in the Kłodawa salt mine in Poland. (credit: Jarek Zok)",
+      "scale": "scaled-down"
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",

@@ -888,7 +888,8 @@ finished page; an author still lists only the first two kinds.
   exercises per objective group and five per section, each group with at
   least one auto-graded item (lint).
 - **Fillers.** A group the keyed exercises leave short of the floor is filled with
-  glossary-recall `textin`s, summary or body clozes, and select-the-term
+  glossary-recall `textin`s, summary or body clozes (framed "Complete the
+  sentence from the … subsection, on …: “…”", the hint opening "Reread"), and select-the-term
   `multiplechoice` items under `chemistry-inherited.md` "Text recall and
   self-checks" and "Leaks and each thing once" — items whose key the module's own
   glossary or sentence fixes. Before adding a filler to an objective, ask
@@ -1073,7 +1074,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
 
 - **A `selfcheck`'s model answer is the source solution with its first
   letter capitalized and a closing period added, and nothing else**; the
-  footer says "capitals and periods added" once. Rubric clauses start
+  footer says "capitals and periods added" once. A reaction the source
+  sets as math in a solution is `$\ce{…}$` in the model answer (14.6,
+  15.2, 18.1, 18.2), and its rubric clauses are its Unicode reading. Rubric clauses start
   lowercase. A one-value answer reaches its two rubric clauses by splitting
   the source's own words — the quantity named, and its value with its
   unit. Two exceptions, each said in the footer:
@@ -1283,7 +1286,14 @@ digits, never states the shape of the result. The line is drawn by pairs:
   the reference is left unlinked and why, without the caption's words. An
   appendix's own Source note or footer that prints the key counts, and the
   appendix reference is then left unlinked with a footer clause (16.4's
-  printed 35(b)).
+  printed 35(b)). Where the linking page itself prints the key and
+  discloses it, and page-skeleton rule 9 requires the link, the link
+  stands and the footer names the linked section as printing the key
+  (18.2's lithium chloride anode item and Section 17.7; 17.6's passivation
+  item and Section 18.1) (lint `stem-link-prints-key`: a number with its
+  unit, a name, a formula, or an equation key against the linked page or
+  the section an anchor names; an appendix table's cell is the item's
+  design; cleared by that footer clause).
 - **On a page that teaches a rule, every "reason" a worked example gives,
   and every intermediate value it prints, is a claim to test against that
   rule.** 1.5 states the round-half-to-even rule and then gives "the
@@ -1634,7 +1644,10 @@ keyed with either, its closing naming the unit of the print it keys (gate:
 one print's unit; a closing that names neither is read). Lettered parts
 that are only the units of one sentence ("…(a) in Bq and (b) in Ci?", 21.6)
 are that one part asked in two units: each item's stem is the sentence
-without the lettered units, then its closing.
+without the lettered units, then its closing. A part asked in two units
+and answered in ONE is one item, for the unit the source answers ("Keyed
+only"); the footer says the source answers that unit only (18.1's fish:
+kilograms, then pounds, answered "11 lb").
 
 ### `choice-with-reason`
 
@@ -2445,7 +2458,10 @@ Rules for the key and the stem:
 - **An equation key balances, in atoms and in charge, in lowest terms**
   (lint); a key with a fractional coefficient — a formation equation,
   written for one mole of its product (5.3) — is admitted, and must still
-  balance. **Its fraction is written one way** (lint): the vulgar-fraction
+  balance. A source equation printed as a whole multiple of its lowest
+  terms (a half-reaction doubled to match its overall equation) is keyed
+  in lowest terms with a footer clause, no deviation, and no item Source
+  note (gate: `verify:source-keys` confirms it; 18.2's lithium cathode). **Its fraction is written one way** (lint): the vulgar-fraction
   glyph where Unicode has one, `½`, `¼`, `¾`; otherwise its digits around
   the fraction slash U+2044, `3⁄2` — never a slash, a decimal, a mixed
   number, or `1⁄2` for `½`. A state with its allotrope is printed as the
@@ -2492,7 +2508,10 @@ Rules for the key and the stem:
   H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
   of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
   A substance the module prints under two formulas adds each such writing of the key
-  (`B(OH)₃` for `H₃BO₃`, 15.2). **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1). **An equation item whose stem names whole salts and whose key shows ions closes "…, omitting spectator ions."** ("Enter the cell reaction, omitting spectator ions.", 17.3 printed 25): without it the salt form is a second right answer the grader refuses. A cell schematic's "Omitting spectator ion identities," opens its stem instead — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
+  (`B(OH)₃` for `H₃BO₃`, 15.2).
+- **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1).
+- **An equation item whose stem names whole salts and whose key shows ions closes "…, omitting spectator ions."** ("Enter the cell reaction, omitting spectator ions.", 17.3 printed 25): without it the salt form is a second right answer the grader refuses. Where every ion of the salt reacts — a molten salt — the closing names the ion form instead: "Enter the equation for the overall reaction, writing the molten salt as its separate ions." (18.2) (lint `spectator-ions-closing`: either closing; net ionic, complete ionic, and half-reaction items are read as their own forms).
+- **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a
@@ -3409,4 +3428,13 @@ was decided:
 - No gate evaluates the numbers of a display chain (9.4's √15.872 = 4).
 - `verify:replay` passes a stem number typed back with fewer figures (40
   for the stem's 40.0) as a coincidence.
+- `next-section-reference-without-section` (`tools/lint/chemistry-ch14b.mjs`)
+  is built and off: 8 hits in chapters 1–17 (1.4, 3.2, 3.4, 5.3, 10.4,
+  11.4 twice, 17.3), each to be read for whether "the next section" is a
+  passage of the same page or a neighbouring page.
+- No lint reads a corrected key's source value printed in another item of
+  its page: `DISCLOSED_DEVIATIONS` holds the source's print only in its
+  `reason` prose (measured: 18 of 20 hits false).
+- `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
+  as a sentence, not the `yes-or-no` row (18.1 printed 11).
 

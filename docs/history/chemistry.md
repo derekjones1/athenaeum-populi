@@ -16631,3 +16631,254 @@ no page and no document changed. From commit a7dee177.
 
 Chapter 18 (`docs/briefs/chemistry/run.md`), with the gate work of item 3;
 item 2 at the consolidation of the block chapter 18 opens.
+
+## Chapter 18 begun: Sections 18.1 and 18.2 — an answer of nine equations no gate read, a figure that shades the wrong elements, and three of the run facts' decisions overturned by the readers (December 9, 2026)
+
+Run from `docs/briefs/chemistry/run.md` from commit 7db5b64f, the first of
+the chapter's runs (18.1 Periodicity, m68829; 18.2 Occurrence and
+Preparation of the Representative Metals, m68830). Prep was done once for
+the whole chapter: media (92 images), inventory, shapes, the automatic
+probe (5 lines in 134 units: 18.7's two parts with one stem, 18.11's four
+oxidation states). PDF pages were rendered for these two sections only
+(indexes 853–866; folio = index − 14; Key Terms 918, Summary 919–920,
+Exercises from 920; answer key from 1178): a later run renders its own.
+Offsets: 18.1 +0, 18.2 +14. The chapter has twelve sections and no Key
+Equations.
+
+18.1: eight figures (the periodic table a diagram with an extended
+description, seven photos), eight Key terms, 14 Practice items (1 fill-in,
+5 equation items, 1 choice, 5 self-checks, 2 fillers); all 7 keyed
+exercises, 7 unkeyed omitted. 18.2: two diagrams, four Key terms, 13
+Practice items (3 fill-ins, 4 equation items, 2 self-checks, 4 fillers);
+all 7 keyed exercises, 6 unkeyed omitted. The four numeric keys (11 lb,
+0.5035 g, 25.83%, 39 kg) are the source's prints, reached from this book's
+table. The landing lists the two sections and says in one paragraph that
+the other ten are being written; the cover says the same.
+
+### Agents
+
+The parent wrote the landing and the run facts (a two-section run). A gate
+agent in two rounds and a fresh one for a second sitting, a lints agent for
+the work deferred to this chapter, two authors, two checkers, the claim
+pass with a second look, the consistency reader, the fix check, one blind
+solver and a second for one re-worded stem, and an errata Clerk. About
+2.4M subagent tokens: gate 302k and 174k, lints 208k, authors 289k and
+273k, checkers 226k and 204k, claim pass 130k, consistency 258k, fix check
+142k, solves 74k and 55k, errata 97k. Both authors and both checkers read
+the required part of the playbook whole (`reader:measure`). No rendered-page
+reader ran: the parent built the site, tiled the three pages (27 tiles, no
+KaTeX or page error) and read three.
+
+### Gates taught, each with a test seen to fail first
+
+`tools/verify/verify-source-keys.chapter-18.test.mjs`, `tools/lib/keyed-units.mjs`,
+`tools/lib/rubric-run.mjs`:
+
+- **An answer set as a table of equations was read as no equation at all**
+  (18.1 printed 3: three `mtable` blocks of three): the corrected model
+  answer, the uncorrected one, and a wrong one all read `reworded`. Rows
+  are now read as separate equations, in Unicode lines and in `$\ce{…}$`
+  spans alike — the second after the author rewrote the model answer in
+  math and the gate went back to 0 failures on an unfiled correction.
+- A condition over the source answer's arrow, words or Δ, is dropped
+  before the equation is compared (18.2 printed 15, "countercurrent
+  fractionating tower").
+- "Cathode (reduction):", "Anode (oxidation):", and "Overall reaction:"
+  labels are read, so each closing is held to its own equation: every
+  swapped key had been confirmed (18.2 printed 17). "Half-reaction" is one
+  word. A key in lowest terms is confirmed against a source equation that
+  is a whole multiple of it.
+- A closing that names kilograms is not confirmed by the pounds value.
+- A rubric checkpoint's `[Al(OH)₄](s)` is no longer read as a Markdown
+  link.
+
+Nothing moved on chapters 1–17 in either gate or the probe. Left for a
+later run: 18.12's XeF₆ answer prints two equations run together, and
+neither is read.
+
+### The work deferred to this chapter
+
+- **`spectator-ions-closing`** (lint, on): an equation item whose stem
+  names a whole salt, by formula or by name, and whose key shows its ion
+  closes "omitting spectator ions" or names the ion form. One hit, this
+  run's own (18.2's molten lithium chloride), closed "writing the molten
+  salt as its separate ions".
+- **`stem-link-prints-key`** (lint, on): a stem's link against the linked
+  page. It missed an equation key until taught to fold states and `\ce`
+  markup; then two hits, 18.2's anode item against Section 17.7 and 17.6's
+  passivation item against Section 18.1, each cleared by a footer clause
+  that names the section as printing the key. `key-on-linked-page`
+  (chapter 16) stays: the new lint misses its 16.4 case.
+- **A corrected key's source value in another item: not built.** The
+  register holds the source's print only in prose; read from the prose, 18
+  of 20 hits were false (For Derek).
+- **"An equation's `accept`" split into its four rules**, verbatim (below).
+
+### Rulings
+
+`rulings.md`, one round after the three readings. The run facts were
+overturned three times:
+
+- **Printed 9 of 18.1 asks kilograms, then pounds, and the source answers
+  "11 lb".** The run facts keyed a kilogram fill-in at 4.9; the
+  consistency reader set it beside "Keyed only". One fill-in, the pounds.
+- **Printed 27 of 18.2 needs Faraday's constant.** The run facts said
+  "nothing added, as on 17.7"; 17.7 prints the constant and 18.2 does not
+  (both the checker and the consistency reader). The stem links Appendix D.
+- **Printed 11 of 18.1, "Does metallic tin react with HCl?" — "Yes, …"**,
+  was decided a self-check; it is the `yes-or-no` row (author and checker).
+
+Corrected on the page: "groups 1, 2, 3, 12, …" to "groups 1, 2, 12, 13,
+14, and 15" (the page's own Summary and glossary, and the count of
+twenty); "alkaline metal" to "alkaline earth metal"; "Don" to "Dan
+Hutcheson" on the landing; the first of the nine equations to
+2Na + I₂ ⟶ 2NaI (a `solution` deviation). Kept as printed with a Source
+note: the periodic-table figure, which shades lanthanum through lutetium
+(all but promethium) as representative metals and zinc, cadmium, and
+mercury as transition metals; the FDA's view of amalgam; the principal use
+of tin; tin's reactions with nonmetals; 18.2's Summary (potassium, zinc);
+"the remaining representative metals"; seawater as the major source of
+magnesium; the Hall–Héroult caption. Every quotation in a note was read by
+the parent in the saved file (FDA, International Tin Association, USGS
+Mineral Commodity Summaries 2024, British Geological Survey, TechInsights).
+
+One ruling refused by two lints and withdrawn: the anode item of printed
+17 was to leave its Section 17.7 reference unlinked, since that page
+prints its key; rule 9's lints require the link, so it stands and the
+footer discloses it. The cathode is keyed in lowest terms, Li⁺ + e⁻ ⟶
+Li(*l*), where the source and the page's own sodium display print it
+doubled: no deviation, a footer clause.
+
+### The blind solve
+
+20 items, 17 agree, 3 flagged also defensible, each adjudicated:
+"semimetal" (graded correct by the item's accept); "3Sr + 2P ⟶ Sr₃P₂"
+(the page named no formula for elemental phosphorus: the stem gained
+"Write elemental phosphorus as P₄." and was re-solved, in agreement); the
+doubled lithium half-reaction (answered by the grader's own
+smallest-coefficients message; For Derek). The solver also read "a type of
+metal" as "type metal" (erratum 3940, suspected).
+
+### Earlier pages
+
+- 15.1's magnesium chloride Source note linked Section 17.7 for a step
+  that Section 18.2 writes (17.7 names no magnesium): relinked, and erratum
+  3780's "§17.7 (m68830)" corrected to §18.2.
+- 7.2's Source note and footer named "Section 18.13" for the noble gases:
+  18.12.
+- 16.4's note links Section 18.2; 17.6's box and its recall item link
+  Section 18.1 (one record carried, key unchanged).
+
+### Errata
+
+3924–3941: eighteen entries — one corrected answer, two body corrections
+and the landing's, ten claims kept with notes or footers, two typo
+entries, one alt, and two marked suspected (type metal; an aluminate
+printed as a solid in an answer). Thirteen decisions entries. Reviewed and
+not errata: the sodium-lamp fog sentence (the one paper opened covers
+785–1550 nm), the magnesium photo's file name, Sr(OH)₂(*aq*).
+
+### Lessons, and where each went
+
+- An unmapped page passes the gates vacuously; both checkers built an
+  overlay to read theirs → `run.md` §2, `build-map` before the checker.
+- A gate verdict can be lost to a notation rewrite → `run.md` §2.
+- "As on page X" without X open; a two-ask stem → `run.md` step 6.
+- The six readings of the claim pass → `claim-pass.md`.
+- Four rule sentences and two lints → the playbook (below).
+- `chemistry-shapes` reads "Yes, …" as a sentence; the `next section` lint
+  has 8 hits to read; the source-value lint wants a field → the playbook's
+  open list.
+
+### Documents changed, before and after
+
+`docs/subjects/chemistry.md`:
+
+- `two-units`, added after "then its closing.": "A part asked in two units
+  and answered in ONE is one item, for the unit the source answers ("Keyed
+  only"); the footer says the source answers that unit only (18.1's fish:
+  kilograms, then pounds, answered "11 lb")."
+- "An equation key balances", added after "must still balance.": "A source
+  equation printed as a whole multiple of its lowest terms (a half-reaction
+  doubled to match its overall equation) is keyed in lowest terms with a
+  footer clause, no deviation, and no item Source note (gate:
+  `verify:source-keys` confirms it; 18.2's lithium cathode)."
+- "An equation's `accept`": one bullet became four, each sentence as it
+  stood, the breaks before "**A redox equation whose acid**", "**An
+  equation item whose stem names whole salts**", and "A cell schematic's"
+  (now bold to its dash). Added to the third: "Where every ion of the salt
+  reacts — a molten salt — the closing names the ion form instead: "Enter
+  the equation for the overall reaction, writing the molten salt as its
+  separate ions." (18.2) (lint `spectator-ions-closing`: either closing;
+  net ionic, complete ionic, and half-reaction items are read as their own
+  forms)."
+- "A stem's link never leads to a page that prints the item's key", added
+  at its end: the link that stands where the linking page prints the key
+  itself, and the lint `stem-link-prints-key`.
+- "A `selfcheck`'s model answer", added: "A reaction the source sets as
+  math in a solution is `$\ce{…}$` in the model answer (14.6, 15.2, 18.1,
+  18.2), and its rubric clauses are its Unicode reading."
+- "Fillers", added in parentheses after "summary or body clozes": the
+  frame "Complete the sentence from the … subsection, on …: “…”" and the
+  hint's "Reread".
+- "What is still open": three lines added (the `next section` lint, the
+  source-value lint, the shapes tool's yes/no reading).
+
+`docs/briefs/chemistry/run.md`: "As soon as the first author reports"
+gained "— before its checker is launched (an unmapped page passes
+`source:diff` and both gates vacuously, and the checker then builds an
+overlay to read it) —"; two bullets added under step 6's constants rule
+and one under §2's gate bullets, as the lessons above say.
+`docs/briefs/chemistry/claim-pass.md`: a closing section of six readings.
+
+The `\dfrac` watch list: none this run; 18.1's printed 5 sets four inline
+fractions (g per 100 mL) small, as the ban leaves them.
+
+### For Derek
+
+1. **18.1's periodic table is the source's raster**, against "Every
+   figure of the periodic table as a whole" ("Figures"), because its color
+   code — representative metals — is what the figure is for, and the
+   book's drawing has none; the raster shades the wrong elements and
+   prints the source's older masses, which the Source note says.
+   *Recommendation:* give `tools/figures/periodic-table.mjs` a color-code
+   option and draw this figure from the section's own classification; one
+   Source note then says the source's figure shades it otherwise.
+2. **2.5's Source note prints "1, 2, and 13–18" for the representative
+   elements; 18.1 counts group 12 among them, as its source does.** A
+   convention, not an error on either page. *Recommendation:* add one
+   sentence to 2.5's note that Section 18.1 counts group 12, linked, as a
+   re-review row.
+3. **The kilogram half of 18.1's fish exercise is not graded.** The other
+   side: a second fill-in keyed 4.9 with a `key` deviation (the gate agent
+   drafted the entry) and a new note sentence, since the corrected-key
+   opening does not fit a key with no print. *Recommendation:* leave it.
+4. **18.2's cathode is keyed in lowest terms**, and a learner who types
+   the doubled half-reaction the page's own sodium display models is told
+   to use the smallest coefficients. The other side: exempt a half-reaction
+   that feeds an overall equation from the lowest-terms lint and key the
+   source's print. *Recommendation:* leave it; the message is right.
+5. **The nine compounds of 18.1's printed 3 are one self-check**: the stem
+   asks formulas, the source answers with equations, and the keys gate
+   confirms no formula item against them. *Recommendation:* keep.
+6. **The source-value lint needs a `sourcePrint` field** on each numeric or
+   formula entry of `DISCLOSED_DEVIATIONS` (74 of 233 Chemistry entries
+   carry `key`). Its one true hit today: 16.4's self-check model answer
+   prints "0.031 atm" beside a fill-in keyed 0.0313. *Recommendation:* a
+   Clerk backfills the field, the lint is built as an exact match, and
+   16.4's line is read then.
+7. **The `next section` lint has 8 hits in chapters 1–17.**
+   *Recommendation:* read them as one re-review row with item 2.
+8. **Sr(OH)₂(*aq*) in 18.1's printed 7** stands as the source prints it;
+   4.2's solubility table would make it a solid, and the state exception
+   is scoped to a page's own table. *Recommendation:* leave the scope.
+
+Carried, unchanged: the items carried by the entry above.
+
+### Next
+
+Sections 18.3 and 18.4 (`docs/briefs/chemistry/run.md`): prep is done for
+the chapter except the PDF pages; 18.3 brings ten labelled drawings and
+18.4 the first signed oxidation states of the chapter. 18.12's unread
+two-equation answer is the gate agent's first item when that section is
+reached.

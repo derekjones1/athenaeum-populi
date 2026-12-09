@@ -78,5 +78,10 @@ test('16.2 printed 19 (G4): a key in lowest whole numbers is the source\'s decim
   assert.deepEqual(read({ ...item, answer: 'C₆H₆(l) + 15⁄2O₂(g) ⟶ 3H₂O(g) + 6CO₂(g)' }), ['fs-idp19392560', 'confirmed'], 'the source\'s own scale, as the key');
   assert.equal(lowestWholeOf('15O2 + 2C6H6 -> 12CO2 + 6H2O', '1C6H6 + 7.5O2 -> 3H2O + 6CO2'), true);
   assert.equal(lowestWholeOf('30O2 + 4C6H6 -> 24CO2 + 12H2O', '1C6H6 + 7.5O2 -> 3H2O + 6CO2'), false);
-  assert.equal(lowestWholeOf('2H2 + 1O2 -> 2H2O', '4H2 + 2O2 -> 4H2O'), false, 'a source in whole numbers holds its own scale');
+  // A source in whole numbers with a common factor is read at its lowest
+  // whole numbers too (18.2's printed 3, the parent's ruling of December 9,
+  // 2026: the key is in lowest terms, as the lint asks); one already in
+  // lowest whole numbers holds its own scale.
+  assert.equal(lowestWholeOf('2H2 + 1O2 -> 2H2O', '4H2 + 2O2 -> 4H2O'), true, 'a whole multiple is read at its lowest terms');
+  assert.equal(lowestWholeOf('4H2 + 2O2 -> 4H2O', '2H2 + 1O2 -> 2H2O'), false, 'a source in lowest whole numbers holds its own scale');
 });

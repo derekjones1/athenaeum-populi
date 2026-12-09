@@ -1,0 +1,33 @@
+---
+title: Representative Metals, Metalloids, and Nonmetals
+description: Representative Metals, Metalloids, and Nonmetals — periodicity, and the occurrence and preparation of the representative metals.
+source_chapter: "18"
+weight: 24
+---
+
+{{< mediafigure src="chemistry/CNX_Chem_18_00_SilWafer" kind="photo" alt="Three photos side by side. Left: a laboratory lit in yellow light, lined with racks of equipment, where two people in white full-body suits work at instruments. Center: a seated man in glasses holds up a clear panel in which a mirror-like round disc, wider than his shoulders, is mounted. Right: a display case holding a small square chip labeled “intel pentium” above a round disc covered in a grid of gold-colored rectangular chips." eager="true" >}}
+Purity is extremely important when preparing silicon wafers. Technicians in a cleanroom prepare silicon without impurities (left). The CEO of VLSI Research, Dan Hutcheson, shows off a pure silicon wafer (center). A silicon wafer covered in Pentium chips is an enlarged version of the silicon wafers found in many electronics used today (right). (credit middle: modification of work by “Intel Free Press”/Flickr; credit right: modification of work by Naotake Murayama)
+{{< /mediafigure >}}
+
+*Source note:* the caption’s title is from the time of the photograph; VLSI Research has since been acquired by [TechInsights](https://www.techinsights.com/news/techinsights-and-vlsi-research-join-forces).
+
+The development of the periodic table in the mid-1800s came from observations
+that there was a periodic relationship between the properties of the
+elements. Chemists, who have an understanding of the variations of these
+properties, have been able to use this knowledge to solve a wide variety of
+technical challenges. For example, silicon and other semiconductors form the
+backbone of modern electronics because of our ability to fine-tune the
+electrical properties of these materials. This chapter explores important
+properties of representative metals, metalloids, and nonmetals in the
+periodic table.
+
+## Sections
+
+- **Periodicity** — classifying elements; and making predictions about the periodicity properties of the representative elements.
+- **Occurrence and Preparation of the Representative Metals** — identifying natural sources of representative metals; and describing electrolytic and chemical reduction processes used to prepare these elements from natural sources.
+
+The chapter’s remaining sections — Structure and General Properties of the Metalloids; Structure and General Properties of the Nonmetals; Occurrence, Preparation, and Compounds of Hydrogen; Occurrence, Preparation, and Properties of Carbonates; Occurrence, Preparation, and Properties of Nitrogen; Occurrence, Preparation, and Properties of Phosphorus; Occurrence, Preparation, and Compounds of Oxygen; Occurrence, Preparation, and Properties of Sulfur; Occurrence, Preparation, and Properties of Halogens; and Occurrence, Preparation, and Properties of the Noble Gases — are being written and will appear here when they are finished and verified.
+
+---
+
+<small>This chapter is adapted from [Chemistry 2e, Chapter 18: Representative Metals, Metalloids, and Nonmetals](https://openstax.org/books/chemistry-2e/pages/18-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s chapter outline is rendered here as the list of sections; the caption’s misprint of Dan Hutcheson’s first name is corrected, and a Source note after the figure gives a later fact about the company the caption names, citing TechInsights.</small>

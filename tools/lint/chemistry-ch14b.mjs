@@ -326,6 +326,32 @@ export function inChapterReferenceWithoutSection(text) {
 }
 
 /*
+ * 3b. next-section-reference-without-section — "the next section", "the
+ * previous section", "the preceding section", "the following section" (and
+ * "a …"), the source's reference to a neighbouring module, unresolved: rule
+ * 9 has it name the section meant, "([Section 3.1 …](…))", or, where the
+ * passage meant is on the same page (the source's "section" is a part of
+ * this one), "(later in this section)" / "(earlier in this section)" (18.2's
+ * "In the next section (later in this section), we will see how the Pidgeon
+ * process …"). Read as rule 3 is, by `unresolvedReferences`: a "Section N.M"
+ * or "this section" in the rest of the sentence resolves it; the footer,
+ * alts, and longdescs are not read. Measured, not on (December 9, 2026).
+ */
+export const NEXT_SECTION_REFERENCE = /\b(?:the|a)\s+(?:next|previous|preceding|following)\s+section\b(?!s)/gi;
+export function nextSectionReferenceWithoutSection(text) {
+  const src = String(text);
+  const sameSection = (index) => {
+    const rest = src.slice(index);
+    const end = rest.search(/[.?!](?=["”’)]?(?:\s|$))|\n/);
+    return /\bthis section\b/i.test(end === -1 ? rest : rest.slice(0, end + 1));
+  };
+  return unresolvedReferences(text, NEXT_SECTION_REFERENCE).filter((hit) => !sameSection(hit.index)).map((hit) => ({
+    index: hit.index,
+    message: `"${hit.written}": a reference to a neighbouring section names the section meant — "([Section 3.1 Formula Mass and the Mole Concept](…))", or, where the passage meant is on this page, "(later in this section)" / "(earlier in this section)" (playbook "The section page, in order", rule 9; 18.2's "In the next section (later in this section)")`,
+  }));
+}
+
+/*
  * 4. bullet-in-formula — the bullet U+2022 inside a chemical formula: a
  *    hydrate's dot is the raised dot U+00B7, "NaCH₃CO₂·3H₂O" (the source
  *    prints "NaCH 3 CO 2 •3H 2 O" in 14.6's printed 62; the formula field
@@ -347,6 +373,7 @@ export const CH14B_LINTS = Object.freeze({
   'selfcheck-answers-later-item': selfcheckAnswersLaterItem,
   'in-chapter-reference-without-section': inChapterReferenceWithoutSection,
   'bullet-in-formula': bulletInFormula,
+  'next-section-reference-without-section': nextSectionReferenceWithoutSection,
 });
 
 /*
@@ -372,5 +399,11 @@ export const CH14B_LINTS = Object.freeze({
  * bullet-in-formula, measured December 1, 2026 on the whole book (and every
  * page of content/): 0 hits (06-buffers.md's one, NaCH₃CO₂•3H₂O, had already
  * been rewritten with ·). On.
+ */
+/*
+ * next-section-reference-without-section, measured December 9, 2026 on the
+ * book (chapter 18's drafts included): 8 hits, chapters 1–17 — 1.4 L144,
+ * 3.2 L20, 3.4 L18, 5.3 L263, 10.4 L33, 11.4 L182 and L393, 17.3 L122;
+ * 18.2's "(later in this section)" passes. Off until they are resolved.
  */
 export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula']);

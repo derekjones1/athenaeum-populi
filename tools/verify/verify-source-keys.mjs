@@ -116,7 +116,7 @@ import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/m
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -2728,6 +2728,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3917,
     reason: 'printed 48: the source prints 0.79 L, reached only by ignoring the water vapor its own hint asks about, at 20–22 °C; n(H₂) = 2.345 × 2700/(2 × 96,485) = 0.032811 mol at 25 °C (298.15 K) under 760 − 23.8 torr gives 0.8287 L, 0.83 L (an item Source note)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/01-periodicity.md',
+    exercise: 'fs-idp111201728',
+    kind: 'solution',
+    erratum: 3924,
+    reason: 'printed 3: the source solution prints “Na + I₂ ⟶ 2NaI”, unbalanced in sodium; the model answer prints 2Na + I₂ ⟶ 2NaI, with a Source note after the block',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4022,7 +4029,21 @@ function sortedSentence(unit, question) {
 }
 
 /** A label set before an equation with a colon ("complete ionic equation: …") or after it in parentheses ("… (net)", "… ( molecular )"); a state symbol, of one or two letters, is never one, nor a condition "(in base)". */
-const EQUATION_LABEL = /\(\s*([a-z]{3,}(?:\s+[a-z]{3,})*)\s*\)|\b([a-z]{3,}(?:\s+[a-z]{3,})*)\s*:/g;
+/**
+ * A condition the source sets over an answer's arrow (MathML `<m:mover>`,
+ * read as the text right after the arrow): words ("→ countercurrent
+ * fractionating tower 2Cs ( g ) …", 18.2's printed 1) or Δ ("→ Δ XeF 6 ( s )",
+ * 18.12). No species: the equation is compared without it, so the page's key
+ * without the words is the source's equation (the stem names the condition).
+ */
+export const CONDITION_OVER_ARROW = /([⟶→⇌])\s*(?:Δ\s*|(?:[a-z]{4,}\s+)+)(?=\d*\s*[A-Z([])/g;
+export const withoutArrowCondition = (text) => String(text ?? '').replace(CONDITION_OVER_ARROW, '$1 ');
+
+// A label BEFORE its equation may open with a capital and carry a word in
+// parentheses — "Cathode (reduction): … ; Anode (oxidation): … ; Overall
+// reaction: …" (18.2's printed 3) — read as "cathode reduction", "anode
+// oxidation", "overall reaction"; its third group is that parenthesis.
+const EQUATION_LABEL = /\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*\(\s*([a-z]{3,})\s*\)\s*:|\(\s*([a-z]{3,}(?:\s+[a-z]{3,})*)\s*\)|\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*:/g;
 
 /**
  * The equations an answer prints, in order, as `{ label, canon, printed }` —
@@ -4035,8 +4056,22 @@ const EQUATION_LABEL = /\(\s*([a-z]{3,}(?:\s+[a-z]{3,})*)\s*\)|\b([a-z]{3,}(?:\s
  * ) … (net ionic)"). A condition the answer repeats after an equation ("(in
  * base)") is the stem's, not a species.
  */
+/**
+ * A model answer in the book's print whose equations stand on lines of their
+ * own, which the page reader runs together ("… ⟶ Na₂O₂ Sr + I₂ ⟶ SrI₂, …",
+ * 18.1's printed 3: three lines of three): split where one equation ends and
+ * the next begins — a space between two species with no "+", arrow, or
+ * comma between them. Only where two or more arrows stand; the book's print
+ * puts no space inside a species but a state's comma ("(s, graphite)").
+ */
+export function equationRuns(model) {
+  const text = String(model ?? '');
+  if ((text.match(/[⟶→⇌]/g) || []).length < 2) return text;
+  return text.replace(/(?<=[^\s+⟶→⇌,;:])\s+(?=[^\s+⟶→⇌,;:])/g, (gap, at) => (/\(\s*[a-z]+,\s*$/.test(text.slice(0, at)) ? gap : ' ; '));
+}
+
 export function answerEquations(answer) {
-  const text = String(answer ?? '');
+  const text = withoutArrowCondition(answer);
   const entries = [];
   let at = 0;
   let before = '';
@@ -4090,8 +4125,8 @@ export function answerEquations(answer) {
   };
   for (const match of text.matchAll(EQUATION_LABEL)) {
     const segment = text.slice(at, match.index);
-    if (match[1]) push(segment, match[1]);
-    else { push(segment, ''); before = match[2]; }
+    if (match[3]) push(segment, match[3]);
+    else { push(segment, ''); before = match[1] ? `${match[1]} ${match[2]}` : match[4]; }
     at = match.index + match[0].length;
   }
   push(text.slice(at), '');
@@ -4134,7 +4169,8 @@ export function scaledEquation(a, b) {
 /**
  * Whether `key` (a canonical reading) is the equation `source` with every
  * coefficient multiplied by the one factor that makes them the smallest
- * whole numbers, where `source` prints a coefficient that is not whole.
+ * whole numbers, where `source` prints a coefficient that is not whole or
+ * whole coefficients with a common factor.
  */
 export function lowestWholeOf(key, source) {
   const [k, s] = [equationSides(key), equationSides(source)];
@@ -4142,14 +4178,22 @@ export function lowestWholeOf(key, source) {
   const sourceCoefficients = s.flatMap((side) => [...side.values()]);
   const coefficients = k.flatMap((side) => [...side.values()]);
   const gcd = (a, b) => (b ? gcd(b, a % b) : a);
-  return sourceCoefficients.some((coef) => !Number.isInteger(coef))
+  // A source in fractions (16.2's printed 19), or in whole numbers with a
+  // common factor — "2Li⁺ + 2e⁻ ⟶ 2Li(l)" (18.2's printed 3), a
+  // half-reaction doubled to match the other electrode's electrons.
+  const fractional = sourceCoefficients.some((coef) => !Number.isInteger(coef));
+  const multiple = !fractional && sourceCoefficients.reduce(gcd) > 1;
+  return (fractional || multiple)
     && coefficients.every(Number.isInteger) && coefficients.reduce(gcd) === 1;
 }
 
 /** Each side's species with its printed state, coefficients dropped: "2C₆H₆(l) + 15O₂(g) ⟶ …" and "C₆H₆(l) + 15⁄2O₂(g) ⟶ …" agree. */
 export function sameSpeciesStates(a, b) {
-  const read = (text) => String(text).normalize('NFKC').replace(/\s+/g, '').replace(/\*/g, '').split(/⟶|⇌|→|->|<=>/)
-    .map((side) => side.split(/\+(?![^()]*\))(?=[^+]|$)/).filter(Boolean).map((term) => term.replace(/^[\d.]+(?:[⁄/]\d+)?/, '')).sort().join(' + '));
+  // A charge is written alike in both — "Li⁺" and the source's "Li^{+}" —
+  // and the terms are split at a spaced plus, so a charge's own "+" splits
+  // nothing (18.2's printed 3: "2Li^{+} + 2e^{−} ⟶ 2Li ( l )").
+  const read = (text) => String(text).normalize('NFKC').replace(/[\^{}*]/g, '').replace(/[−–]/g, '-').split(/⟶|⇌|→|->|<=>/)
+    .map((side) => side.split(/\s\+\s/).map((term) => term.replace(/\s+/g, '')).filter(Boolean).map((term) => term.replace(/^[\d.]+(?:[⁄/]\d+)?/, '')).sort().join(' + '));
   const [x, y] = [read(a), read(b)];
   return x.length === 2 && x.length === y.length && x.every((side, at) => side === y[at]);
 }
@@ -4166,7 +4210,9 @@ function askedEquations(equations, question) {
   // A sentence may close inside a parenthesis: "(Assume the iron oxide contains Fe³⁺ ions.) Enter …".
   // A typing sentence after the closing ("Type an electron as e-.", which a
   // half-reaction item ends with) is no part of the ask (17.5's printed 33).
-  const closing = ` ${foldedPlain(String(question).split(/(?<=[.?!:][)”’"]?)\s+/).filter((sentence) => !/^Type\b/.test(sentence.trim())).pop() ?? '')} `;
+  // "half-reaction" is one word: folded to "half reaction" its "reaction"
+  // named an "overall reaction" label too (18.2's printed 3).
+  const closing = ` ${foldedPlain((String(question).split(/(?<=[.?!:][)”’"]?)\s+/).filter((sentence) => !/^Type\b/.test(sentence.trim())).pop() ?? '').replace(/\bhalf-reactions?\b/gi, 'halfreaction'))} `;
   const labels = [...new Set(equations.map((entry) => entry.label).filter(Boolean))];
   const wordsOf = (label) => foldedPlain(label).split(' ').filter(Boolean);
   const unique = (label) => wordsOf(label).filter((word) => labels.filter((other) => wordsOf(other).includes(word)).length === 1);
@@ -5833,6 +5879,25 @@ export function schematicCarried(carried, schematic) {
   return false;
 }
 
+/** Units of mass a fill-in's closing may name ("Enter the mass in kilograms."), by their writings. */
+const MASS_UNITS = [['kg', /^(?:kg|kilograms?)\b/i], ['mg', /^(?:mg|milligrams?)\b/i], ['g', /^(?:g|grams?)\b/], ['lb', /^(?:lbs?|pounds?)\b/i], ['oz', /^(?:oz|ounces?)\b/i], ['t', /^(?:metric tons?|tonnes?)\b/i]];
+const MASS_UNIT_NAMES = { kg: 'kilograms', mg: 'milligrams', g: 'grams', lb: 'pounds', oz: 'ounces', t: 'metric tons' };
+const massUnitOf = (text) => MASS_UNITS.find(([, pattern]) => pattern.test(String(text ?? '').trim()))?.[0] ?? null;
+/** The unit of mass an added "Enter … in <unit>." closing names, or null. */
+export function massUnitClosing(question) {
+  const closing = String(question ?? '').trim().split(/(?<=[.?!][)”’"]?)\s+/).pop();
+  const named = /^Enter\b.*\bin\s+(\S.*?)\.?$/.exec(closing);
+  return named ? massUnitOf(named[1]) : null;
+}
+/** Each number of an answer with a unit of mass printed directly after it: [{ numeral, unit }]. */
+export function massPrints(answer) {
+  return printedNumerals(String(answer ?? '')).map((numeral) => {
+    const text = String(answer);
+    const at = text.indexOf(numeral.printed);
+    return { numeral, unit: at === -1 ? null : massUnitOf(text.slice(at + numeral.printed.length)) };
+  }).filter((entry) => entry.unit);
+}
+
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
@@ -5966,7 +6031,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return chemCanon(added[1], 'formula') === key ? { status: 'confirmed', exercise }
           : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the reagent, which source ${unit.id} gives as ${JSON.stringify(added[1])} after the ions it separates` };
       }
-      const pieces = [unit.answer, ...unit.answer.split(/[,;]|\s(?:and|or)\s|\s*\.\s+(?=[A-Z])/)]
+      const answered = item.form === 'equation' ? withoutArrowCondition(unit.answer) : unit.answer;
+      const pieces = [answered, ...answered.split(/[,;]|\s(?:and|or)\s|\s*\.\s+(?=[A-Z])/)]
         .map((piece) => piece.trim().replace(/[.:]$/, ''))
         .flatMap((piece) => [piece, piece.replace(LABEL_AFTER, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')])
         .flatMap((piece) => (piece.includes(':') ? [piece, piece.slice(piece.lastIndexOf(':') + 1).trim()] : [piece]))
@@ -6012,7 +6078,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       // an equation key balances in lowest terms): the same reaction, held
       // as the source's own equation is (states, the one the closing asks).
       // Only that one scale: a key at any other multiple, or of a source
-      // equation already in whole numbers, is refused as before.
+      // equation already in lowest whole numbers, is refused as before. A
+      // source in whole numbers with a common factor (18.2's printed 3, "2Li⁺
+      // + 2e⁻ ⟶ 2Li(l)") is read the same way.
       if (item.form === 'equation' && key && !pieces.includes(key) && !linkedItem.scaledFrom) {
         const source = equations.find((entry) => lowestWholeOf(key, entry.canon) && sameSpeciesStates(item.answer, entry.printed));
         if (source) {
@@ -6963,6 +7031,18 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       }
       return { status: 'confirmed', exercise };
     }
+    // A closing that names one unit of mass under an answer that prints the
+    // value in another ("…How many pounds of fish is this? Enter the mass in
+    // kilograms." over the source's "11 lb", 18.1's printed 9): the number
+    // printed in pounds is no key for the kilograms (playbook `two-units`: a
+    // closing names the one print's unit it keys).
+    const askedMass = massUnitClosing(item.question);
+    if (askedMass) {
+      const other = massPrints(unit.answer).filter((entry) => entry.unit !== askedMass && sameNumeral(entry.numeral, key));
+      if (other.length && !massPrints(unit.answer).some((entry) => entry.unit === askedMass && sameNumeral(entry.numeral, key))) {
+        return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} under a closing that asks the value in ${MASS_UNIT_NAMES[askedMass]}, but source ${unit.id} prints ${other[0].numeral.printed} in ${MASS_UNIT_NAMES[other[0].unit]} (${JSON.stringify(unit.answer.slice(0, 100))})` };
+      }
+    }
     const held = heldNumber(said, item.question, key);
     // A named amount is held to ITS number: "16.31 mol BaO₂, 2762 g BaO₂"
     // answers the moles asked with 16.31, and a key of 16.30 from this
@@ -7153,9 +7233,19 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // corrected "Na₂CO₃ + H₂S ⟶ NaHS + NaHCO₃" for the source's "… ⟶ Na₂S +
   // CO₂ + H₂O" — is a correction however many of its words the source shares
   // (the reactants alone carried it past the floor): it needs its disclosure.
+  // A model answer set as `$\ce{…}$` math (18.1's nine equations, several
+  // spans to a line) is read in the book's Unicode print first, so an
+  // equation typeset is held exactly as the same equation typed.
+  // The source's side is read also with every sentence that opens on a
+  // capitalized word set apart from the equation before it ("… + 3H 2 O ( g )
+  // Dissolve in Na _3 AlF _6 ( l ) and electrolyze: …", 18.2's printed 3;
+  // "… + H 2 O ( l ) Excess base is removed by …", 14.6's printed 3), and
+  // every sentence's period ("… OH^{−} ( a q ) . As a base: …", 14.1's
+  // [11]), so an equation the source prints before such a sentence is one
+  // it prints.
   if ((judged.status === 'verbatim' || judged.status === 'reworded') && item.type === 'selfcheck') {
-    const theirs = answerEquations(unit.answer).map((entry) => entry.canon);
-    const foreign = theirs.length ? answerEquations(item.model).filter((entry) => !theirs.includes(entry.canon)) : [];
+    const theirs = [...answerEquations(unit.answer), ...answerEquations(String(unit.answer).replace(/\s*\.\s+(?=[A-Z][a-z])/g, ' ; ').replace(/\s(?=[A-Z][a-z]{2,}\s+[a-z]{2,}\b)/g, ' ; '))].map((entry) => entry.canon);
+    const foreign = theirs.length ? answerEquations(equationRuns(cePrinted(item.model))).filter((entry) => !theirs.includes(entry.canon)) : [];
     if (foreign.length) {
       return { status: 'diverges', exercise, coverage: judged.coverage, detail: `the model answer prints ${JSON.stringify(foreign[0].printed)}, an equation source ${unit.id} does not print (${JSON.stringify(unit.answer.slice(0, 120))})` };
     }
