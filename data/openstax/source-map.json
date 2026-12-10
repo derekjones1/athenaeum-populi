@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 18,
-      "mappedSections": 99,
+      "mappedSections": 101,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8159,6 +8159,24 @@
       "moduleId": "m68838",
       "sourceTitle": "Occurrence, Preparation, and Properties of Sulfur",
       "moduleSha256": "9eee45db0d4a7968a633a4036b7989a415726b544e178c39198644c9b3dc9a69"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.11",
+      "moduleId": "m68839",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Halogens",
+      "moduleSha256": "1a22727a4b2a8a9407284ba9969f9685b1459d32ee9c5678212101fef0316e98"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/12-occurrence-preparation-and-properties-of-the-noble-gases.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.12",
+      "moduleId": "m68840",
+      "sourceTitle": "Occurrence, Preparation, and Properties of the Noble Gases",
+      "moduleSha256": "eb5b02905e22bdcc18618538062a8456b2578e2573b09c4cb6c8e88f573c38e6"
     }
   ],
   "appendices": [

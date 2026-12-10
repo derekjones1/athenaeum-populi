@@ -1,6 +1,6 @@
 ---
 title: Essential Ideas
-description: The essential ideas of chemistry — chemistry in context and the scientific method; the phases and classification of matter; physical and chemical properties; measurements and their units; uncertainty, accuracy, precision, and significant figures; and dimensional analysis.
+description: The essential ideas of chemistry — chemistry in context and the scientific method; the phases and classification of matter; physical and chemical properties; measurements and their units; uncertainty, accuracy, precision, and significant figures; and the mathematical treatment of measurement results by dimensional analysis.
 source_chapter: "1"
 weight: 1
 ---

@@ -110,7 +110,7 @@ import { shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { foldedForms, hybridLabel, isHybridKey } from '../../assets/js/lib/text/check-text.mjs';
-import { STATE_DIFFERS, chemCanon, checkEquation } from '../../assets/js/lib/text/check-chem.mjs';
+import { STATE_DIFFERS, chemCanon, checkEquation, equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
 import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
 import { loadElements } from '../lib/elements.mjs';
@@ -4416,8 +4416,18 @@ export function answerEquations(answer) {
       const commaPieces = printed.split(/,(?![^()]*\))/).map((part) => part.trim()).filter(Boolean);
       const read = commaPieces.length >= 2 ? commaPieces.map((part) => ({ part, canon: chemCanon(part, 'equation') })) : [];
       if (read.length && read.every((entry) => entry.canon)) {
-        for (const entry of read) entries.push({ label: (after || before).toLowerCase(), canon: entry.canon, printed: entry.part });
+        for (const entry of read) { entries.push({ label: (after || before).toLowerCase(), canon: entry.canon, printed: entry.part }); }
+        continue;
       }
+      // Two equations or more run together in one math element with nothing
+      // between them — "Xe ( g ) + 3F 2 ( g ) → Δ XeF 6 ( s ) XeF 6 ( s ) +
+      // 3H 2 ( g ) ⟶ 6HF ( g ) + Xe ( g )" (18.12's printed 115, the Δ read
+      // off by `withoutArrowCondition`): split after a state where every
+      // piece then reads as one equation, and only where exactly one such
+      // split does. A sentence before them ("the balanced reactions are:")
+      // introduces them all and is the label of neither.
+      const run = runTogetherEquations(printed);
+      if (run) for (const entry of run) entries.push({ label: '', canon: entry.canon, printed: entry.printed });
     }
     before = '';
   };
@@ -4429,6 +4439,36 @@ export function answerEquations(answer) {
   }
   push(text.slice(at), '');
   return entries;
+}
+
+/**
+ * Equations printed one after another with only a space between them (one
+ * math element, 18.12's printed 115), as `[{ printed, canon }]`, or null:
+ * the text is cut after a state's ")" before a coefficient or a formula,
+ * every piece holding one arrow and reading as an equation that balances
+ * (`equationBalance`), and the reading
+ * is taken only where exactly one way of cutting gives it.
+ */
+function runTogetherEquations(text) {
+  const arrows = (part) => (part.match(/[⟶→⇌]/g) || []).length;
+  const ways = (rest) => {
+    if (arrows(rest) === 1) {
+      const canon = chemCanon(rest, 'equation');
+      return canon && equationBalance(rest).balanced ? [[{ printed: rest, canon }]] : [];
+    }
+    const found = [];
+    for (const cut of rest.matchAll(/\)\s+(?=\d*\s*[A-Z[(])/g)) {
+      const head = rest.slice(0, cut.index + 1).trim();
+      if (arrows(head) !== 1) continue;
+      const canon = chemCanon(head, 'equation');
+      if (!canon || !equationBalance(head).balanced) continue;
+      for (const tail of ways(rest.slice(cut.index + cut[0].length).trim())) found.push([{ printed: head, canon }, ...tail]);
+    }
+    return found;
+  };
+  if (arrows(text) < 2) return null;
+  const found = ways(String(text).trim());
+  return found.length === 1 ? found[0] : null;
 }
 
 /** An equation's canonical reading ("15O2 + 2C6H6 -> 12CO2 + 6H2O") as its two sides, each species → coefficient; null if unread. */
@@ -4532,8 +4572,20 @@ function byReactant(equations, question) {
   const reactantsOf = (entry) => entry.canon.split(/\s*(?:->|<=>|⟶|⇌)\s*/)[0].split(/\s+\+\s+/).map((species) => species.replace(/^\d+/, '').replace(/\([a-z]+\)$/, ''));
   const named = String(closing).split(/\s+/).map((word) => chemCanon(word.replace(/[.,;:?]+$/, ''), 'formula')).filter(Boolean);
   const telling = [...new Set(named)].filter((formula) => equations.filter((entry) => reactantsOf(entry).includes(formula)).length === 1);
-  if (telling.length !== 1) return null;
-  return equations.filter((entry) => reactantsOf(entry).includes(telling[0]));
+  if (telling.length === 1) return equations.filter((entry) => reactantsOf(entry).includes(telling[0]));
+  if (telling.length) return null;
+  // Elements named in words, as the elements themselves ("Enter the equation
+  // for the reaction of xenon with fluorine.", 18.12's printed 115, over
+  // "Xe + 3F₂ ⟶ XeF₆" and "XeF₆ + 3H₂ ⟶ 6HF + Xe"): each named element read
+  // as its free form among the reactants (Xe, F₂), and the one equation
+  // that holds every such form a named element finds — where the elements
+  // that find one all find the same one, and none finds two.
+  const folded = ` ${foldedPlain(closing)} `;
+  const free = (symbol) => (entry) => reactantsOf(entry).some((species) => new RegExp(`^${symbol}\\d*$`).test(species));
+  const found = [...ELEMENT_BY_NAME].filter(([name]) => folded.includes(` ${name} `))
+    .map(([, symbol]) => equations.filter(free(symbol))).filter((hits) => hits.length);
+  if (!found.length || found.some((hits) => hits.length !== 1) || new Set(found.map((hits) => hits[0])).size !== 1) return null;
+  return found[0];
 }
 
 /**
@@ -5710,15 +5762,23 @@ export function optionsNamedIn(answer, options) {
  * prints "… H₂SO₄ is the stronger acid." (18.9). The predicate is the stem's
  * words after "Which is/are" up to its comma or question mark; the option's
  * words must run straight into "is <predicate>" ("is not the stronger acid"
- * is no statement of it). Null unless exactly one option is so stated.
+ * is no statement of it). A comparative predicate is also stated of one
+ * option against another, "HClO₃ is stronger than HBrO₃" (18.11). Null
+ * unless exactly one option is so stated.
  */
 export function optionAsPredicateSubject(stem, answer, options) {
   const asked = /\bWhich\s+(is|are)\s+([^,?;:]{3,60}?)\s*[,?]/i.exec(String(stem ?? ''));
   if (!asked) return null;
   const predicate = `${asked[1].toLowerCase()} ${foldedPlain(asked[2]).trim()}`;
   const text = ` ${foldedPlain(answer)} `;
+  // A predicate that is a comparative ("is the stronger acid") is also
+  // stated of one option against another: "HClO₃ is stronger than HBrO₃"
+  // (18.11's printed 103) — the comparative word, "than", and an option.
+  const comparative = /^(is|are) the ([a-z]+er|more [a-z]+|less [a-z]+)\b/.exec(predicate);
+  const against = (option) => (words) => comparative && options.some((other) => other !== option
+    && optionReadings(other).some((others) => others.length > 0 && text.includes(` ${words.join(' ')} ${comparative[1]} ${comparative[2]} than ${others.join(' ')} `)));
   const stated = options.filter((option) => optionReadings(option)
-    .some((words) => words.length > 0 && text.includes(` ${words.join(' ')} ${predicate} `)));
+    .some((words) => words.length > 0 && (text.includes(` ${words.join(' ')} ${predicate} `) || against(option)(words))));
   // A shorter option whose words close a longer one's ("SO₄" in "H₂SO₄") is
   // the longer one's tail, not a subject of its own.
   const subjects = stated.filter((option) => !stated.some((other) => other !== option
@@ -6347,7 +6407,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // is below ("trigonal bipyramid" keyed, "trigonal bipyramidal" accepted
     // and quoted). The verdict names the member that matched (`labelled`).
     if (!item.form && !unit.answer.trim() && (unit.answerAlts || []).length) {
-      const labels = unit.answerAlts.flatMap((alt) => [...String(alt).matchAll(/\bThe label, [“"]([^”"]+?),?[”"],? is written under the structure\b/g)].map((match) => match[1].trim()));
+      // 18.11's printed 105 says it "The image is labeled, “Square
+      // pyramidal.”" (one part "labeled “Seesaw.”", no comma): the label
+      // without the period the quotation closes on.
+      const labels = unit.answerAlts.flatMap((alt) => [...String(alt).matchAll(/\bThe label, [“"]([^”"]+?),?[”"],? is written under the structure\b|\bThe image is labeled,? [“"]([^”"]+?)[.,]?[”"]/g)].map((match) => (match[1] ?? match[2]).trim()));
       if (labels.length) {
         const members = [item.answer, ...String(item.accept || '').split('|')].map((member) => member.trim()).filter(Boolean);
         for (const member of members) {

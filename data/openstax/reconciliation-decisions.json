@@ -13272,6 +13272,183 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4004,
       "rationale": "The Summary says sulfide sulfur has “as oxidation state of 2−”; the article is “an”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idp93873520"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4005,
+      "rationale": "Iodine “comes from the oxidation of iodine chloride, ICl, or iodic acid, HIO₃”; freeing iodine from either is a reduction. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idp93873520"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4006,
+      "rationale": "“HlO₃” for HIO₃ (a lowercase letter l for the capital I). Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm11606784"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4007,
+      "rationale": "“Ca(PO₄)₃F” for Ca₅(PO₄)₃F. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm99323744"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4008,
+      "rationale": "“produce” for “produces” in the sentence on the direct reaction of a metal and a halogen. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm85520736"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4009,
+      "rationale": "“tetrachloride (CCl₄)” without “carbon”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idp3718640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4010,
+      "rationale": "The equation of phosphorus with chlorine writes PCl₅(l); Section 18.8 (m68836) calls phosphorus pentachloride “an off-white solid”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm72954880"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4011,
+      "rationale": "Chlorine “more electronegative than any other element except fluorine, oxygen, and nitrogen”; the book's figure in Section 7.2 gives nitrogen and chlorine the same value. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "CNX_Chem_18_11_Gases"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4012,
+      "rationale": "The caption of the figure of the halogens in vials, “Fluorine is so reactive that it is too dangerous to handle”, against the module's paragraph on handling fluorine. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm11606784"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4013,
+      "rationale": "“that of the other halides is less than 10⁻⁴ M”; the TEOS-10 Reference Composition of seawater gives bromide about 8 × 10⁻⁴ M. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idp13468160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4014,
+      "rationale": "“Iodized table salt contains 0.023% potassium iodide”; 21 CFR 184.1634(d) names 0.01 percent as the maximum level. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idp78956208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4015,
+      "rationale": "The group 13 elements “with oxidation states of 3+” form “covalent binary halides”; Section 18.1 says AlF₃ is ionic. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm16247664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4016,
+      "rationale": "Magnesium chloride in the ocean as “the source of magnesium ions used in the production of magnesium”; Section 18.2 says over 75% of the world's magnesium comes from the Pidgeon process. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "fs-idm8160688"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4017,
+      "rationale": "“sodium and potassium bromides are used as sedatives”; PubChem's record for potassium bromide puts that use in the past. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/11-occurrence-preparation-and-properties-of-halogens.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68839",
+      "sourceElementIds": [
+        "CNX_Chem_18_11_Gases",
+        "fs-idm254641200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4019,
+      "rationale": "The source alt of the figure of the halogens in vials says the left vial holds “a pale yellow gas and a colorless liquid”; the photograph shows a nearly colorless vial with a pale, cloudy white layer at the bottom. Corrected on the page; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/12-occurrence-preparation-and-properties-of-the-noble-gases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68840",
+      "sourceElementIds": [
+        "fs-idm5757248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4020,
+      "rationale": "“oxidation sate” for “oxidation state” in the perxenate paragraph. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/12-occurrence-preparation-and-properties-of-the-noble-gases.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68840",
+      "sourceElementIds": [
+        "fs-idm76574784"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4021,
+      "rationale": "“The United States possesses most of the world's commercial supply of this element”; the U.S. Geological Survey's 2024 figures are not a majority. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
     }
   ]
 }

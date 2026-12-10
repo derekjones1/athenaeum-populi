@@ -152,6 +152,8 @@ test('a footer quotation that prints a textin\'s plain-word key or accept (17.3)
   assert.deepEqual(run(page('the word difference appears outside any quotation.')), [], 'outside a quotation: not read here');
   const short = '{{< textin\n  question="Name the element."\n  answer="iron"\n>}}\n';
   assert.deepEqual(run(page('“iron and steel” as the source prints it', short)), [], 'one word of fewer than six letters');
+  const hyphen = '{{< textin\n  question="this is the ________ process discussed previously."\n  answer="chlor-alkali"\n>}}\n';
+  assert.equal(run(page('the cloze on “the chlor-alkali process discussed previously”', hyphen)).length, 1, 'a hyphenated one-word key (18.11: the checker found it, the lint had not)');
   const two = '{{< textin\n  question="Name the electrode."\n  answer="salt bridge"\n>}}\n';
   assert.equal(run(page('the phrase “a salt bridge connects them”', two)).length, 1, 'two words');
   const formula = '{{< textin\n  question="Enter the formula."\n  answer="Cu(NO₃)₂"\n  answerForm="formula"\n>}}\n';

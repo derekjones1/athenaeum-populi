@@ -222,11 +222,6 @@ export const CHARGE_PAIR = /, as ([1-9]\d*)\+ or ([1-9]\d*)−\.$/;
  * seesaw's open form: each key takes the other as an `accept` member
  * (docs/subjects/chemistry.md, "A geometry name's `accept` members").
  */
-const GEOMETRY_TWINS = new Map([
-  ['tetrahedral', 'tetrahedron'], ['octahedral', 'octahedron'],
-  ['trigonal pyramidal', 'trigonal pyramid'], ['trigonal bipyramidal', 'trigonal bipyramid'],
-  ['square pyramidal', 'square pyramid'],
-].flatMap(([adjective, noun]) => [[adjective, noun], [noun, adjective]]).concat([['seesaw', 'see saw']]));
 const OLD_CHARGE_CLOSING = /Enter the charge as a signed number, the sign first/;
 
 /**
@@ -1744,19 +1739,9 @@ export function lintLeaks(src, filename = '') {
       }
       if (!geometrySeen.has(stem)) geometrySeen.set(stem, half[1]);
     }
-    // A geometry name keyed as the adjective takes the solid's noun, and
-    // the noun the adjective; "seesaw" takes its open form (Derek, November
-    // 18, 2026: a learner typing "tetrahedron" for "tetrahedral" knows the
-    // answer). One name is graded one way on every page and every check.
-    for (const item of items.filter((entry) => entry.kind === 'textin' && !entry.params.answerForm)) {
-      const key = String(item.params.answer ?? '').trim().toLowerCase();
-      const twin = GEOMETRY_TWINS.get(key);
-      if (!twin) continue;
-      const members = String(item.params.accept ?? '').split('|').map((member) => member.trim().toLowerCase());
-      if (!members.includes(twin)) {
-        err(item.index, `${labelOf('textin', item.params)}: the geometry key "${key}" takes accept="${twin}" — the shape's other form is the same answer on every page`);
-      }
-    }
+    // A geometry key's other form (`tetrahedron` beside `tetrahedral`; Derek,
+    // November 18, 2026) is `geometry-accept-set`'s to require
+    // (chemistry-ch18b.mjs), which took this rule over on December 10, 2026.
     // Chapter 10's consistency reading (November 18, 2026; each measured on
     // the whole book before it went on). F4: a choice and the self-check
     // after it under one source stem share the stem — the choice drops no

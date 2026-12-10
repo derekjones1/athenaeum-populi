@@ -325,7 +325,7 @@ export function footerQuotesTextinKey(text, items) {
   for (const footer of String(text).matchAll(/<small>[\s\S]*?<\/small>/g)) {
     const quotes = [...footer[0].matchAll(/“([^”]*)”|"([^"]*)"/g)].map((quote) => ({ text: fold(quote[1] ?? quote[2]), index: footer.index + quote.index }));
     const spellingsOf = (item) => [item.params.answer, ...String(item.params.accept ?? '').split('|')].map(fold)
-      .filter((spelling) => spelling && (spelling.includes(' ') || /^\p{L}{6,}$/u.test(spelling)));
+      .filter((spelling) => spelling && (spelling.includes(' ') || /^\p{L}{6,}$/u.test(spelling) || /^\p{L}+(?:-\p{L}+)+$/u.test(spelling) && spelling.length >= 6));
     const holds = (quote, spelling) => new RegExp(`(?<![\\p{L}\\p{N}])${spelling.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\p{L}\\p{N}])`, 'u').test(quote);
     for (const quote of quotes) {
       const keyed = words.map((item) => ({ item, found: spellingsOf(item).find((spelling) => holds(quote.text, spelling)) })).filter((entry) => entry.found);

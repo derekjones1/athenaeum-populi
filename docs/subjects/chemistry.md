@@ -368,7 +368,10 @@ finished page; an author still lists only the first two kinds.
   …"). Where "the following" stands inside the first sentence, the part
   follows the whole lead-in (18.7: "For the following, draw the Lewis
   structure, … and give the hybridization of the nitrogen. You may wish
-  to review … NO₂").
+  to review … NO₂"). A first sentence that names the part's kind in
+  mid-sentence ("the following molecule is …") also takes the part after
+  a colon at that sentence's end (18.12: "Indicate whether the following
+  molecule is polar or nonpolar: XeF₂. You may wish to review …").
 - **"Enter the … in …" is added only where the source stem leaves the unit
   open**; a unitless constant closes "Enter the value of $K_\text{sp}$."
   **A closing that carries a unit names its quantity in words, as the page
@@ -1395,7 +1398,11 @@ digits, never states the shape of the result. The line is drawn by pairs:
   is disclosed in ONE clause that names the items and prints no value: "the
   table of configurations and bond orders above the Practice block prints
   the keys of the bond-order fill-ins of the printed-41 exercise, which
-  remain as the source asks them".
+  remain as the source asks them". A general sentence of the body that
+  gives a class its oxidation state ("the sulfides, in which sulfur has an
+  oxidation state of 2−", beside an item keyed −2 for one sulfide) is none
+  of the three and takes no clause: it teaches the rule the item applies
+  (18.8, 18.10; 18.4's clause is for its figure and its worked reaction).
 
 ## Notation
 
@@ -2143,8 +2150,10 @@ One `fillin` `whole-number` per element, keyed as a signed number (`5`,
 `-2`), `answerDisplay` signed (`$+5$`, `$-2$`, `$0$`), the stem closing word for
 word "Enter the oxidation state of P as a signed number, the sign first, as
 +2 or −1." — the element's SYMBOL, one the stem prints (a lone formula in a
-stem is Unicode, "Notation"), and an example pair that is no key of the page
-(lint; "oxidation number" is the same closing)
+stem is Unicode, "Notation"), and an example pair that is no key of the page:
+where +2 or −1 is a key of a whole-number fill-in there, the pair changes
+and nothing else does (18.11, whose ICl₃ item keys −1, closes "as +2 or
+−2."; lint; "oxidation number" is the same closing)
 
 ### `formal-charge`
 
@@ -2390,9 +2399,10 @@ the shape's other form**: a key that is the adjective takes the solid's noun
 and a key that is the noun takes the adjective — `tetrahedron` beside
 `tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
 `trigonal bipyramid`, `square pyramid` beside theirs — and `seesaw` takes
-its open form, `see saw` (lint: the pair is required on every page and every
-check). A name with a word after it ("tetrahedral geometry") is never a
-member (lint `geometry-accept-set`). A second name the module prints for the shape is a member too
+its open form, `see saw`. A name with a word after it ("tetrahedral
+geometry") is never a member (lint `geometry-accept-set`, the one rule for
+both: the pair is required on every page and every check, on any plain
+`textin` keyed with a paired name). A second name the module prints for the shape is a member too
 (`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`);
 where the source's answer prints the noun, the noun is the key. The grader
 already folds the hyphen (`see-saw`), capitals, and an angle typed after the

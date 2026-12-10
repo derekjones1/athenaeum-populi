@@ -455,6 +455,11 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   that did not write them (one Author-kind agent for the chapter, "read
   `$SP/fix-check.md`", report `$SP/fix-check-chNN.md`; it proposes exact
   old→new text), before the solve.
+  - **A ruling that adds an `accept` member is read against the answer
+    form's row first** (18.11: the parent ruled "phosphorus(V) bromide" in,
+    the `name` row takes a second name only where the module prints it for
+    that compound, and the checker and the consistency reader both
+    reported it; the ruling was withdrawn).
   - **The fix check's accepted old→new text is applied by the parent**, ledger
     snapshot first, **and a parent who edits an item files its record**:
     `rebuild-ledger-results.py` then stops ("N stale — map by hand"); drop
@@ -758,7 +763,9 @@ is the surest way.
 9. **The next run.** If the chapter just finished closes a Knowledge Check
    block (playbook "Knowledge checks", the table of blocks: chapters 1–3,
    4–5, 6–8, 9–11, 12–15, 16–17, 18–21), the next run is that block's
-   check, not the next chapter: say so in the history entry. The check is
+   check, not the next chapter: say so in the history entry. Read the
+   table before writing "Next": the 18.10 entry promised a check after
+   chapter 18, which closes no block. The check is
    run from `kc-run.md` beside this file,
    with the prompts in `kc-prompts/`, under
    `docs/knowledge-check-playbook-chemistry.md`. After the check comes the

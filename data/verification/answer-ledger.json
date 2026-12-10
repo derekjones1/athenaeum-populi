@@ -3264,6 +3264,10 @@
     "result": "agrees"
    }
   },
+  "057e63e62534bab0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (e), model answer the answer image with sentences describing it"
+  },
   "05825e62f586c2c4": {
    "verdict": "ok"
   },
@@ -3819,6 +3823,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "06b862d63d824aca": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm124175648, first equation, the Δ over the arrow left out of the key",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "06bc3525abe0e077": {
    "verdict": "ok",
    "note": "glossary recall fs-id1092855; body fs-id1527637",
@@ -3838,6 +3850,14 @@
   "06c1d4aeb7172146": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "06c1d59b6f7fe357": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (c), source charge-style value keyed as a signed number",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -5351,6 +5371,15 @@
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
+   }
+  },
+  "094ef67444a031ad": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm83460880 part (b): sp³d² hybridized",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded in a copy: the page answers \"d2sp3\" with the form message \"Write the orbitals in the order s, p, d.\" and the field stays open (playbook, the hybridization table). The key is the source's sp³d². No change."
    }
   },
   "094f270410a4a440": {
@@ -7024,6 +7053,14 @@
   "0c44a8e232852e16": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: peristalsis (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0c468d76052ba562": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (e), source charge-style value keyed as a signed number",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -8727,6 +8764,14 @@
     "note": "The key is 1400 at sig-figs:2 (run facts, decision 6): the solver's 1.4 × 10³ is the same value and grades correct; 1400 typed plain is the key itself."
    }
   },
+  "0f29baaccf003339": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (c), key the geometry label printed under the answer image",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0f29cfad5c4e9126": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -8918,6 +8963,10 @@
     "result": "agrees"
    }
   },
+  "0f90d537f95e116a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (c), model answer the answer image with sentences describing it"
+  },
   "0f90fd6438fde588": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -8961,6 +9010,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "0f9fda75444690e9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (b), model answer the answer image with sentences describing it"
   },
   "0fa0495716885c89": {
    "verdict": "ok",
@@ -9758,6 +9811,14 @@
     "result": "agrees"
    }
   },
+  "1131446b84ce0e56": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm70668928 (printed 107) part (e), key the source name; hint (rulings S14) points oxyanion naming at the pattern of the chlorine oxyanions in Section 2.6’s table of common polyatomic ions, compound naming at 2.7; no accept member (S13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "11335a6e848cce91": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662550707 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -10104,6 +10165,14 @@
   "11a9d79b4f4ba523": {
    "verdict": "ok",
    "note": "selfcheck: prion/farm-byproduct connection — module never mentions animal feed/byproduct removal at all; model states this plainly and gives only what the module supports (mad cow transmission route, general prion transmission routes) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "11ad11c81ab20e1b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (a), source charge-style value keyed as a signed number",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "11b3c1989c543096": {
    "verdict": "ok",
@@ -11167,6 +11236,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "139053d1e0c44db5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm70668928 (printed 107) part (c), key the source name; hint (rulings S14) points oxyanion naming at the pattern of the chlorine oxyanions in Section 2.6’s table of common polyatomic ions, compound naming at 2.7; no accept member (S13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded incorrect in a copy, and it stays so: the name row takes a second name only where the module prints it for that compound, and m68839 prints the Stock name for the chloride alone (source key \"phosphorus pentabromide\"). Listed for Derek in the run's history entry."
    }
   },
   "1393f9fa73d66eee": {
@@ -15691,6 +15769,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "1ae61c121f9594eb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (d), key the geometry label printed under the answer image",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The grader folds the hyphen: \"see-saw\" graded correct in a copy of the answers file (December 10, 2026). No change."
    }
   },
   "1ae875597bfe2410": {
@@ -20982,6 +21069,14 @@
     "result": "agrees"
    }
   },
+  "24c123729ca5e1b6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10171552 (printed 103), choice HClO₃ from the solution “HClO₃ is stronger than HBrO₃”",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "24c357afe7a6017a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -22418,6 +22513,14 @@
   "273091377550a17a": {
    "verdict": "ok"
   },
+  "273c017b111d2f1c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149698576 part (b): nonpolar",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "273e6ecb58b9bbeb": {
    "verdict": "ok",
    "note": "author-built from § Blood Typing and Cross-Matching, Check Your Understanding: \"If a patient's blood agglutinates with anti-B serum, what is the patient’s blood type?\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -23043,6 +23146,14 @@
   "2884ae20e9471dc4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "288617b26fd0c4cd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (b), source charge-style value keyed as a signed number",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -31597,6 +31708,14 @@
   "382900e7ad38b033": {
    "verdict": "ok",
    "note": "source exercise fs-id1167742490714 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "382d056ffc2fe33d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (e), key the geometry label printed under the answer image",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -45749,6 +45868,14 @@
   "51eee66ee9b93616": {
    "verdict": "ok",
    "note": "selfcheck fs-idp108486512 (What would happen if multiple sperm fused with one egg?); model answer = CNXML solution verbatim (polyspermy, genetically non-viable, dies within a few days). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "51efe3a554e57c8e": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm16552608 “Most commercial chlorine comes from … this is the chlor-alkali process discussed previously.” (Occurrence and Preparation)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "51ffc76d202bf0a8": {
    "verdict": "ok",
@@ -60272,6 +60399,14 @@
     "result": "agrees"
    }
   },
+  "6dadea8cf95fc7fd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149698576 part (d): nonpolar",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6db442d616271193": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -62980,6 +63115,14 @@
     "result": "agrees"
    }
   },
+  "7272b416bb4ed671": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (b), key the geometry label printed under the answer image",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "727554ae2a2150c7": {
    "verdict": "ok",
    "note": "t=-ln(2)/(-0.0115)=60.27, rounds to 60 days (node computed); matches CNXML solution 'about 60 days'. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -63059,6 +63202,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "729a34cfc358aa8f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (a), model answer the answer image with sentences describing it"
   },
   "729c3d4bfc09f9b1": {
    "verdict": "ok",
@@ -65212,6 +65359,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "767ed805ec268bf1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm10171552 (printed 103), model answer the source solution verbatim"
   },
   "767eed5a273f4dcb": {
    "verdict": "ok",
@@ -72319,6 +72470,14 @@
   "8384efdd8a325040": {
    "verdict": "ok"
   },
+  "8386390909604c31": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm13792496 “Traces of iodine in water react with a mixture of starch and iodide ion, forming a deep blue color.” (Properties of the Halogens)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "838b7d98b695688e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -73873,6 +74032,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "864d7b856282025b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (d), model answer the answer image with sentences describing it"
   },
   "864e383b8bb6abb3": {
    "verdict": "ok",
@@ -82687,6 +82850,10 @@
     "result": "agrees"
    }
   },
+  "9675e7aa00bf3e0e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm31814768 (printed 101), model answer the source solution verbatim; hint (fix check) points at the definition of a salt and asks what bonding holds SnCl₄ together, printing no rubric clause"
+  },
   "9676ba71ebee4ec8": {
    "verdict": "ok",
    "note": "source exercise fs-idm32929264 part (d): formal charge S 0 (6 − 4 − 2)",
@@ -84193,6 +84360,14 @@
    "note": "glossary recall: radioresistant (fs-idm44262704) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "9930eea992c42873": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149698576 part (c): polar",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -93875,6 +94050,15 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "ab13aa83e2baed78": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm83460880 part (a): sp³d hybridized",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded in a copy: the page answers \"dsp3\" with the form message \"Write the orbitals in the order s, p, d.\" and the field stays open (playbook, the hybridization table). The key is the source's sp³d. No change."
+   }
+  },
   "ab156971f629da22": {
    "verdict": "ok"
   },
@@ -96735,6 +96919,14 @@
     "result": "agrees"
    }
   },
+  "b0a0513e35e47081": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm124175648, second equation",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b0a22234c72a2c54": {
    "verdict": "ok",
    "note": "unkeyed SA fs-id1167663929849; model answer assembled from the Ehrlich 'magic bullet' sentence plus the Compound 606/Salvarsan sentences, no new claim | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -98351,6 +98543,14 @@
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
   },
+  "b38955288009ee96": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149698576 part (a): nonpolar",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b38c36fbf9048c0f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98889,6 +99089,14 @@
   "b47ccde15c91111d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b48674f3d0cd3b8a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm124175648, empirical formula XeF₆ (HF 0.021706 mol : Xe 0.003616 mol = 6.003)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -106030,6 +106238,15 @@
   "c177cb845fb04a31": {
    "verdict": "ok"
   },
+  "c17d43d594a7f98d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm83460880 part (e): sp³d² hybridized",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded in a copy: the page answers \"d2sp3\" with the form message \"Write the orbitals in the order s, p, d.\" and the field stays open (playbook, the hybridization table). The key is the source's sp³d². No change."
+   }
+  },
   "c1800ee4c72488e2": {
    "verdict": "ok",
    "note": "source exercise fs-idm8464272 part (c)"
@@ -106577,6 +106794,14 @@
   "c27d5361e1711cc7": {
    "verdict": "ok",
    "note": "key-term recall: Agnatha; printed in § Subphylum Vertebrata (Craniata): \"Further, we will consider hagfishes and lampreys together as jawless fishes, the Agnatha , although emerging classification schemes separat…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c287131a9d42f28a": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp13468160 “Iodine in alcohol solution with potassium iodide is an antiseptic (tincture of iodine).” (Applications)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -107398,6 +107623,14 @@
   "c3e355242cf6db73": {
    "verdict": "ok",
    "note": "glossary recall: pupil (fs-idp124618416) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c3e582e10744ec18": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm70668928 (printed 107) part (b), key the source name; hint (rulings S14) points oxyanion naming at the pattern of the chlorine oxyanions in Section 2.6’s table of common polyatomic ions, compound naming at 2.7; no accept member (S13)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -114061,6 +114294,14 @@
     "result": "agrees"
    }
   },
+  "d03b9e40a46029a3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (d) (I: 3+), source charge-style value keyed as a signed number",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d03c853f3a080299": {
    "verdict": "ok",
    "note": "Practice long-division item 1 (quotient): ran long division of 3x^2+23x+14 by x+7 in node; quotient 3x+2, remainder 0, matching the CNXML solution (fs-id1165135643143). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -117835,6 +118076,14 @@
     "result": "agrees"
    }
   },
+  "d77c5a445504109d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm70668928 (printed 107) part (a), key the source name; hint (rulings S14) points oxyanion naming at the pattern of the chlorine oxyanions in Section 2.6’s table of common polyatomic ions, compound naming at 2.7; no accept member (S13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d77f3b6a24c35298": {
    "verdict": "ok",
    "note": "source RQ fs-id1142742, key A = oligodendrocyte; re-read against m46509 CNXML and the page (re-hashed after checker fix: hyphen accept / hint reworded)",
@@ -119936,6 +120185,14 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-id1491206, model answer = solution fs-id1543673 verbatim"
   },
+  "db9bf6c746bdfa1b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm83460880 part (c): sp³ hybridized",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db9d541507f53748": {
    "verdict": "ok",
    "note": "author-built from § Oxygen Requirements of Microorganisms, Check Your Understanding: \"Which bacteria grow at the top of a thioglycolate tube, and which grow at the bottom of the tube?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -120725,6 +120982,14 @@
   "dd377e102958d6d7": {
    "verdict": "ok",
    "note": "PTH affects absorption and reabsorption of what? — model answer is the source solution verbatim; checkpoints decompose it"
+  },
+  "dd387cbd3d916c8d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149698576 part (e): polar",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "dd389ea080ab3647": {
    "verdict": "ok",
@@ -127955,6 +128220,14 @@
     "result": "agrees"
    }
   },
+  "eae621eadeeaf775": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (a), key the geometry label printed under the answer image",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eaea439d2039ecfe": {
    "verdict": "ok",
    "note": "key-term recall: DNA gyrase; printed in § Initiation: \"For bacterial DNA replication to begin, the supercoiled chromosome is relaxed by topoisomerase II , also called DNA gyrase .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -130803,6 +131076,14 @@
    "verdict": "ok",
    "note": "#23 (fs-id1384324): 2sin100°sin20°=cos80°-cos120° via sinαsinβ=(1/2)[cos(α-β)-cos(α+β)] times 2; confirmed numerically, matches CNXML solution cos(80°)-cos(120°). | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "f01a642396a85903": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm70668928 (printed 107) part (d), key the source name; hint (rulings S14) points oxyanion naming at the pattern of the chlorine oxyanions in Section 2.6’s table of common polyatomic ions, compound naming at 2.7; no accept member (S13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f02214d3a8ec6432": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -131833,6 +132114,14 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "f2274c2988b5a9a4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm83460880 part (d): sp³ hybridized",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -134066,6 +134355,14 @@
   "f600eca1478282cc": {
    "verdict": "ok",
    "note": "m66374 Visual Connection solution fs-id1769427/fs-id1786911 (doctor/isotonic saline question, tied to fig-ch05_02_06): model answer matches verbatim (page adds one comma). Footer discloses this Visual Connection item was rendered as a selfcheck since the source keys it with prose rather than a lettered option, and uses the body note's question wording rather than the duplicate end-of-section list wording — both disclosed. Three CHECKS clauses restate the solution exactly. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "f600fed2566148f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm108582784 (printed 109) part (d) (Cl: 1−), source charge-style value keyed as a signed number",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f60641b83221078a": {
    "verdict": "ok",

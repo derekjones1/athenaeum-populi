@@ -7,6 +7,8 @@
  * the ones lints-leaks.mjs runs on a Chemistry page. A lint named in
  * `CH18B_LINTS` and not in `CH18B_LINTS_ON` is measured and awaits its sweep.
  */
+import { existsSync, readdirSync } from 'node:fs';
+import path from 'node:path';
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
@@ -336,9 +338,19 @@ const partnersOf = (shape, names) => (shape.pairs ?? []).flatMap(([a, b]) => (na
 export function isGeometryField(item) {
   return item.kind === 'textin' && !item.params.answerForm && GEOMETRY_CLOSING.test(String(item.params.question ?? ''));
 }
+/**
+ * A plain `textin` keyed with a shape name that has another form
+ * (`tetrahedral`, `seesaw`) is a geometry field whatever its closing: the
+ * older pair rule of `lints-leaks.mjs` read it so, and this lint took that
+ * rule over at chapter 18's close (December 10, 2026).
+ */
+const PAIRED_NAMES = new Set(SHAPES.flatMap((shape) => (shape.pairs ?? []).flat()));
+export function isPairedShapeField(item) {
+  return item.kind === 'textin' && !item.params.answerForm && PAIRED_NAMES.has(String(item.params.answer ?? '').trim().toLowerCase());
+}
 export function geometryAcceptSet(text, items) {
   const hits = [];
-  for (const item of items.filter(isGeometryField)) {
+  for (const item of items.filter((entry) => isGeometryField(entry) || isPairedShapeField(entry))) {
     const key = String(item.params.answer ?? '').trim();
     const shape = shapeOf(key.toLowerCase());
     const label = `textin ("${STEM_START(item)}…")`;
@@ -363,9 +375,70 @@ export function geometryAcceptSet(text, items) {
   return hits;
 }
 
+/* ---------------------------------------------------------------------------
+ * 3. A chapter landing's front-matter `description` against its `## Sections`
+ * list (18.10: the list had grown by a section and the description had not;
+ * the claim pass and the consistency reader both found it). The description
+ * paraphrases the titles, so the test is one word: every title of the list
+ * shares at least one word of four letters or more with the description,
+ * not counting the words three or more of the landing's titles share
+ * ("Occurrence", "Preparation", "Properties"). A plural matches its singular.
+ */
+const SECTION_TITLE = /^- \*\*(.+?)\*\*/gm;
+const wordsOf = (phrase) => String(phrase).toLowerCase().replace(/\([^)]*\)/g, ' ').split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4).map((word) => word.replace(/(?:ies|es|s)$/, ''));
+export function landingDescriptionSections(text, items, filename = '') {
+  if (!/(?:^|\/)_index\.md$/.test(String(filename))) return [];
+  const src = String(text);
+  const description = /^description:\s*(.+)$/m.exec(src);
+  const heading = /^## Sections\s*$/m.exec(src);
+  if (!description || !heading) return [];
+  const list = src.slice(heading.index + heading[0].length).split(/^(?:## |---\s*$)/m)[0];
+  const titles = [...list.matchAll(SECTION_TITLE)].map((match) => ({ title: match[1], index: heading.index + heading[0].length + match.index }));
+  const counts = new Map();
+  for (const { title } of titles) for (const word of new Set(wordsOf(title))) counts.set(word, (counts.get(word) ?? 0) + 1);
+  const said = new Set(wordsOf(description[1].replace(/^[^—]*—/, '')));
+  const hits = [];
+  for (const { title, index } of titles) {
+    const own = wordsOf(title).filter((word) => counts.get(word) < 3);
+    if (own.length && !own.some((word) => said.has(word))) {
+      hits.push({ index, message: `the landing's description names nothing of the section "${title}" — its Sections list has the section; add it to the front-matter description (a landing whose list grows has its description read for the same list)`, found: { title } });
+    }
+  }
+  return hits;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. A clause that says a section's page "is not yet written" (or "not yet
+ * on this site") after that page has landed (18.11–18.12: the footers of
+ * 17.7 and 18.10 still said so of Section 18.11 while their bodies linked
+ * it; the consistency reader found both). The clause names the section as
+ * "Section N.M …"; the hit is a named section whose page is on disk.
+ */
+const UNWRITTEN = /Section (\d+)\.(\d+)\b[^;.\n]{0,220}?\bnot yet (?:written|on (?:this|the) site)/g;
+export function sectionPageExists(filename, chapter, section) {
+  const marker = `${path.sep}chemistry${path.sep}`;
+  const at = String(filename).lastIndexOf(marker);
+  if (at < 0) return false;
+  const book = String(filename).slice(0, at + marker.length);
+  const two = (n) => String(n).padStart(2, '0');
+  if (!existsSync(book)) return false;
+  const folder = readdirSync(book).find((name) => name.startsWith(`${two(chapter)}-`));
+  return Boolean(folder) && readdirSync(path.join(book, folder)).some((name) => name.startsWith(`${two(section)}-`) && name.endsWith('.md'));
+}
+export function staleUnwrittenClause(text, items, filename = '', exists = sectionPageExists) {
+  const hits = [];
+  for (const match of String(text).matchAll(UNWRITTEN)) {
+    if (!exists(filename, Number(match[1]), Number(match[2]))) continue;
+    hits.push({ index: match.index, message: `"Section ${match[1]}.${match[2]} … ${match[0].slice(-24)}": that section's page is on the site now — link the reference where it stands and drop the clause's "not yet" (the run that lands a section re-reads the earlier pages' words for it)`, found: { chapter: Number(match[1]), section: Number(match[2]) } });
+  }
+  return hits;
+}
+
 export const CH18B_LINTS = Object.freeze({
   'contradicted-state-symbol': contradictedStateSymbol,
   'geometry-accept-set': geometryAcceptSet,
+  'landing-description-sections': landingDescriptionSections,
+  'stale-unwritten-clause': staleUnwrittenClause,
 });
 
 /**
@@ -378,6 +451,14 @@ export const CH18B_LINTS = Object.freeze({
  *   geometry-accept-set — 13 hits, every one the member "tetrahedral
  *     geometry" (7.6 eleven, 8.2 one, Knowledge Check 6–8 one). Derek ruled
  *     the member cut; on once the 13 and 7.6's footer clause were gone.
+ *   landing-description-sections — written December 10, 2026 at chapter
+ *     18's close and measured on the book's landings: 4 hits (chapters 1,
+ *     2, 4, 6 — each description covered the section in other words, and
+ *     each now uses one of the title's own). On with the four reworded.
+ *   stale-unwritten-clause — written December 10, 2026 and measured on the
+ *     book: 0 hits once the two footers the consistency reader found (17.7,
+ *     18.10) were corrected; the nine clauses left name sections of chapters
+ *     19–21. On as written.
  * A lint goes on by adding its name to this list.
  */
-export const CH18B_LINTS_ON = Object.freeze(['contradicted-state-symbol', 'geometry-accept-set']);
+export const CH18B_LINTS_ON = Object.freeze(['contradicted-state-symbol', 'geometry-accept-set', 'landing-description-sections', 'stale-unwritten-clause']);

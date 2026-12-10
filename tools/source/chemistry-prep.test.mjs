@@ -86,3 +86,18 @@ test('inventory and keys list a section title that holds markup (16.2\'s "Predic
     rmSync(bundle, { recursive: true, force: true });
   }
 });
+
+test('keys reads a module whose objectives block is empty (19.1\'s `<md:abstract/>`)', () => {
+  const bundle = mkdtempSync(path.join(tmpdir(), 'chemistry-prep-'));
+  try {
+    mkdirSync(path.join(bundle, 'modules', 'm00001'), { recursive: true });
+    const bare = MODULE.replace(/<md:abstract>[\s\S]*?<\/md:abstract>/, '<md:abstract/>');
+    assert.notEqual(bare, MODULE, 'the fixture has an abstract to empty');
+    writeFileSync(path.join(bundle, 'modules', 'm00001', 'index.cnxml'), bare, 'utf8');
+    const out = execFileSync('python3', [SCRIPT, 'keys', 'm00001'], { encoding: 'utf8', env: { ...process.env, CHEM_BUNDLE: bundle } });
+    assert.match(out, /## OBJECTIVES \(md:abstract\)\n \(none: the module has no objectives\)/);
+    assert.match(out, /## COUNTS/);
+  } finally {
+    rmSync(bundle, { recursive: true, force: true });
+  }
+});

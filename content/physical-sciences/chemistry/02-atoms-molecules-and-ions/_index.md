@@ -1,6 +1,6 @@
 ---
 title: Atoms, Molecules, and Ions
-description: Atoms, molecules, and ions — Dalton’s atomic theory and the laws of definite and multiple proportions; the experiments that revealed the subatomic particles and the nuclear atom; atomic number, mass number, isotopes, and average atomic mass; molecular, empirical, and structural formulas; the periodic table; ionic and molecular compounds; and chemical nomenclature.
+description: Atoms, molecules, and ions — Dalton’s atomic theory and the laws of definite and multiple proportions; the experiments that revealed the subatomic particles and the nuclear atom; atomic structure and symbolism, with atomic number, mass number, isotopes, and average atomic mass; molecular, empirical, and structural formulas; the periodic table; ionic and molecular compounds; and chemical nomenclature.
 source_chapter: "2"
 weight: 2
 ---

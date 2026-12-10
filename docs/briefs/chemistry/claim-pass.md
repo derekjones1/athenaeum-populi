@@ -195,3 +195,22 @@ serious in one line each.
   are present-tense claims about an industry**: an agency's yearbook
   settles them (the U.S. Geological Survey's Minerals Yearbook for a
   mined element; its Mineral Commodity Summary may only omit the process).
+- **An oxidation or reduction verb is a claim**: assign the oxidation
+  numbers of the reactant and the product before accepting "oxidation of
+  X" (18.11: iodine "from the oxidation of" ICl and HIO₃).
+- **A caption's aside is read against the body of its own page**, and **a
+  glossary entry against the body sentence and the Summary of the module
+  that sets the term** (18.11: fluorine "too dangerous to handle"; 18.12's
+  "halide").
+- **A statement over a class is tested member by member against the
+  book's own table of that property, then an outside table** (18.11:
+  "except fluorine, oxygen, and nitrogen" beside the 7.2 electronegativity
+  figure; "the other halides are less than 10⁻⁴ M" beside a seawater
+  composition; group 13 halides "covalent" beside 18.1's AlF₃).
+- **A percentage in a consumer product is a regulated number**: open the
+  regulation (the eCFR renderer address,
+  `ecfr.gov/api/renderer/v1/content/enhanced/current/title-N?part=…&section=…`,
+  serves the text where the reading page refuses). **"Possesses most of
+  the world's supply" and "is the source of" are settled by the U.S.
+  Geological Survey's World Production table**, and the earlier sections
+  are grepped for the same claim.

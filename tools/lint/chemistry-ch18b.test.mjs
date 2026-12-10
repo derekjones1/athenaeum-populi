@@ -1,7 +1,7 @@
 // The lints the readings of Chemistry 2e 18.8–18.9 asked for (chemistry-ch18b.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CH18B_LINTS, CH18B_LINTS_ON, contradictedStateSymbol, formulasOfName, geometryAcceptSet, stateTies, statedSpecies } from './chemistry-ch18b.mjs';
+import { CH18B_LINTS, CH18B_LINTS_ON, contradictedStateSymbol, formulasOfName, geometryAcceptSet, landingDescriptionSections, sectionPageExists, staleUnwrittenClause, stateTies, statedSpecies } from './chemistry-ch18b.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
@@ -66,11 +66,41 @@ test('a geometry field accepts the adjective and the noun of its shape, and noth
   assert.match(run(geometryAcceptSet, field('tetrahedral', 'tetrahedron|square planar'))[0].message, /another shape's name/);
   assert.match(run(geometryAcceptSet, field('tetrahedral', 'Tetrahedron|tetrahedron'))[0].message, /a capital/);
   assert.match(run(geometryAcceptSet, field('pyramidal', 'pyramid'))[0].message, /no shape name the table knows/);
-  assert.deepEqual(run(geometryAcceptSet, textin('Enter the oxidation state.', 'tetrahedral') + textin('Enter the geometry.', 'octahedral', 'x').replace('accept', 'answerForm')), [], 'not a geometry field');
+  assert.deepEqual(run(geometryAcceptSet, textin('Enter the oxidation state.', 'linear', 'straight') + textin('Enter the geometry.', 'octahedral', 'x').replace('accept', 'answerForm')), [], 'not a geometry field');
+  assert.match(run(geometryAcceptSet, textin('What is the shape of the molecule?', 'tetrahedral'))[0].message, /lacks accept="tetrahedron"/, 'a paired shape name is a geometry key whatever its closing (the older pair rule, retired December 10, 2026)');
 });
 
-test('both lints are registered and on', () => {
-  assert.deepEqual(Object.keys(CH18B_LINTS), ['contradicted-state-symbol', 'geometry-accept-set']);
+test('a landing\'s description names every section of its Sections list (18.10)', () => {
+  const LANDING = 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/_index.md';
+  const landing = (description, ...titles) => `---\ntitle: X\ndescription: Representative Metals — ${description}\n---\n\nIntro.\n\n## Sections\n\n${titles.map((title) => `- **${title}** — describing it.`).join('\n')}\n\n---\n\n<small>Footer.</small>\n`;
+  const titles = ['Periodicity', 'Occurrence, Preparation, and Properties of Nitrogen', 'Occurrence, Preparation, and Properties of Phosphorus', 'Occurrence, Preparation, and Properties of Sulfur'];
+  assert.deepEqual(landingDescriptionSections(landing('periodicity, nitrogen, phosphorus, and sulfur.', ...titles), [], LANDING), []);
+  const short = landingDescriptionSections(landing('periodicity, nitrogen, and phosphorus, their occurrence, preparation, and properties.', ...titles), [], LANDING);
+  assert.equal(short.length, 1, 'the words every title shares do not name a section');
+  assert.match(short[0].message, /names nothing of the section "Occurrence, Preparation, and Properties of Sulfur"/);
+  assert.deepEqual(landingDescriptionSections(landing('periodicity, nitrogen, phosphorus, and the halogen.', 'Periodicity', 'Nitrogen', 'Phosphorus', 'Occurrence of Halogens (Group 17)'), [], LANDING), [], 'a plural matches its singular; a parenthesis is not read');
+  assert.deepEqual(landingDescriptionSections(landing('periodicity.', ...titles), [], LANDING.replace('_index.md', '01-periodicity.md')), [], 'a section page is not a landing');
+  const { errors } = lintLeaks(landing('periodicity, nitrogen, and phosphorus.', ...titles), LANDING);
+  assert.ok(errors.some((e) => /names nothing of the section/.test(e)), 'on: lints-leaks.mjs runs it on a landing');
+});
+
+test('a clause that calls a landed section "not yet written" is stale (17.7, 18.10)', () => {
+  const PAGE = 'content/physical-sciences/chemistry/17-electrochemistry/07-electrolysis.md';
+  const footer = (clause) => `Body.\n\n---\n\n<small>Changes: ${clause}; and nothing else.</small>\n`;
+  const landed = (file, chapter, section) => chapter === 18 && section === 11;
+  const stale = staleUnwrittenClause(footer('a Source note citing Section 18.11 of the source (not yet on this site, so plain text)'), [], PAGE, landed);
+  assert.equal(stale.length, 1);
+  assert.match(stale[0].message, /Section 18\.11 … .*on the site now/);
+  assert.equal(staleUnwrittenClause(footer('Section 18.11 Occurrence, Preparation, and Properties of Halogens named in plain text, since that page is not yet written'), [], PAGE, landed).length, 1);
+  assert.deepEqual(staleUnwrittenClause(footer('the reference to Section 21.3 Radioactive Decay, in plain text since that page is not yet written'), [], PAGE, landed), [], 'a section still to come');
+  assert.deepEqual(staleUnwrittenClause(footer('citing Section 18.11, linked to its page; Section 21.3 is not yet written'), [], PAGE, landed), [], 'the clause is read to its own semicolon');
+  assert.equal(sectionPageExists(PAGE, 17, 7), true, 'the real tree: 17.7 is on disk');
+  assert.equal(sectionPageExists(PAGE, 17, 99), false);
+  assert.equal(sectionPageExists('elsewhere/page.md', 17, 7), false);
+});
+
+test('the lints are registered and on', () => {
+  assert.deepEqual(Object.keys(CH18B_LINTS), ['contradicted-state-symbol', 'geometry-accept-set', 'landing-description-sections', 'stale-unwritten-clause']);
   for (const name of CH18B_LINTS_ON) assert.ok(CH18B_LINTS[name], name);
   assert.ok(CH18B_LINTS_ON.includes('contradicted-state-symbol'), 'on since December 9, 2026');
   assert.ok(CH18B_LINTS_ON.includes('geometry-accept-set'), 'on since December 9, 2026, the member "tetrahedral geometry" cut');

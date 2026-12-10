@@ -1,6 +1,6 @@
 ---
 title: Electronic Structure and Periodic Properties of Elements
-description: Electronic structure and periodic properties of elements — electromagnetic energy and the wave and particle nature of light; the Bohr model; the development of quantum theory; electron configurations; and periodic variations in atomic size, ionization energy, and electron affinity.
+description: Electronic structure and periodic properties of elements — electromagnetic energy and the wave and particle nature of light; the Bohr model; the development of quantum theory; the electronic structure of atoms and their electron configurations; and periodic variations in atomic size, ionization energy, and electron affinity.
 source_chapter: "6"
 weight: 8
 ---

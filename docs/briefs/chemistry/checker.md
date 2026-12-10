@@ -159,7 +159,9 @@ is drawn — counts, labels, directions read off the image, not the source
 alt — and print no answer of an item beside it. Recount every number an alt
 or `longdesc` states, and re-read every position word ("above", "between",
 "below"), every colour, and every "each", "all", "only", and "gone"
-against a zoom. `kind` is right for the picture. Caption verbatim with its
+against a zoom. In a ball-and-stick rendering, "front" and "back" are
+read from which sphere overlaps which (18.11: IF₅'s alt had them
+reversed). `kind` is right for the picture. Caption verbatim with its
 credit. **An item whose source part is only an image** sits directly under
 that part's `mediafigure` and says "the figure above": open the CNXML part
 and the figure's `src` and confirm they are the same image — an item under

@@ -1,6 +1,6 @@
 ---
 title: Stoichiometry of Chemical Reactions
-description: Stoichiometry of chemical reactions — writing and balancing molecular, complete ionic, and net ionic equations; precipitation, acid-base, and oxidation-reduction reactions; reaction stoichiometry; limiting reactants and percent yield; and titration, gravimetric analysis, and combustion analysis.
+description: Stoichiometry of chemical reactions — writing and balancing molecular, complete ionic, and net ionic equations; classifying precipitation, acid-base, and oxidation-reduction reactions; reaction stoichiometry; limiting reactants and percent yield; and titration, gravimetric analysis, and combustion analysis.
 source_chapter: "4"
 weight: 5
 ---

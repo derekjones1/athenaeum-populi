@@ -17960,3 +17960,137 @@ molecular-equation exercises take "Enter the molecular equation." as
 18.9's do; the grader's sentence is the fallback, not the closing's
 replacement. The parent runs `reader:measure` on the session's own
 `subagents/` folder.
+
+## Sections 18.11–18.12, Halogens and the Noble Gases, which finish chapter 18, with the recommendations of the last two entries settled — an "oxidation" that is a reduction, nine claims kept with sourced notes, and four lints written or widened (December 10, 2026)
+
+Derek's instruction: "apply your recommendations and author the next two
+chapters of chemistry". Read as: settle the open recommendations, finish
+chapter 18 (its two remaining sections), then author chapter 19. Chapter
+19 has its own entry. By `docs/briefs/chemistry/run.md`. Close-out:
+`npm test` green (13,078 tests); `verify:source-keys` 9,169 → 9,204
+confirmed, coverage 5,958 → 5,986, ledger 20,399 → 20,439, replay 10,495
+spans, none accepted; `source:verify`, build, `check:build` green; the
+browser suite green (211 passed); `verify:typed` and its `--variants`
+run, 43 items on 18.10–18.12, none graded wrong; 879 mapped sections
+(Chemistry 101).
+
+### The pages
+
+- **18.11 Occurrence, Preparation, and Properties of Halogens** (m68839):
+  24 source items and 3 added clozes; 9 figures, 1 table.
+- **18.12 Occurrence, Preparation, and Properties of the Noble Gases**
+  (m68840): 13 items. Its Key terms list holds "halide" and
+  "interhalogen", which the module's glossary prints and its body never
+  uses (erratum 4022); kept where the source has them.
+- The chapter landing and the cover no longer say the chapter is being
+  written. Earlier pages: 17.7, 18.10 and 7.2 now link the two sections,
+  and the footers of 17.7 and 18.10 no longer call 18.11 unwritten.
+
+### Recommendations settled
+
+- **The older geometry pair rule retired** (item 4 of the last entry):
+  `geometry-accept-set` now reads a plain field keyed with a paired shape
+  name whatever its closing, and the rule in `lints-leaks.mjs` is gone.
+- **Lint `landing-description-sections`** written, measured (4 hits, on
+  the landings of chapters 1, 2, 4 and 6; their descriptions reworded),
+  and on. The hybridization-hint lint was not written, as recommended.
+- **Playbook:** a general body sentence that gives a class its oxidation
+  state takes no footer clause.
+- **Left as they are**, as recommended: items 1–3 of the last entry.
+- Hint, sub-heading and anchor drift waits for the block's consolidation
+  after chapter 21.
+
+### Findings
+
+- **Corrected, with a Source note:** iodine "comes from the oxidation of
+  iodine chloride, ICl, or iodic acid" — a reduction (4005).
+- **Kept as printed, with Source notes (nine):** PCl₅(*l*) beside 18.8
+  (4010); chlorine's electronegativity beside the 7.2 figure (4011); the
+  caption's fluorine "too dangerous to handle" beside the page's own
+  paragraph (4012); bromide in seawater, about 8 × 10⁻⁴ *M* by the TEOS-10
+  Reference Composition (4013); 0.023% potassium iodide beside 21 CFR
+  184.1634 (4014); group 13 halides "covalent" beside 18.1's AlF₃ (4015);
+  magnesium from the ocean beside 18.2 (4016); bromide sedatives, PubChem
+  (4017); the United States' share of helium, U.S. Geological Survey
+  (4021).
+- **Stand without a note:** SnF₂, ICl(*l*), a reaction called reversible
+  and printed with a one-way arrow (4018), 1–2% helium by mass, and three
+  dated industrial sentences.
+- **Misprints corrected:** HlO₃, Ca(PO₄)₃F, "produce", "tetrachloride"
+  without "carbon" (4006–4009), "oxidation sate" (4020). One source alt
+  misdescribes the photograph of the halogens in vials (4019).
+- A second reader re-opened four items the claim pass gave from memory;
+  all four of its first answers were contradicted by a fetched source.
+
+### The keys gate and the blind solve
+
+The gate learned three readings, each with a test seen to fail first: two
+equations run together in one `<m:math>` (printed 115), "A is stronger
+than B" as a choice (103), and an image alt worded "The image is labeled"
+(105). 37 of 37 source keys confirmed. The blind solve (Fable): 28 agree,
+5 flagged with a second writing, each graded in a copy and adjudicated —
+"see-saw" grades correct; "dsp3" and "d2sp3" get the form message; and
+"phosphorus(V) bromide" is incorrect (For Derek 1).
+
+### Lints and tools
+
+- `stale-unwritten-clause` (new, on, 0 hits): a clause that calls a
+  section "not yet written" after its page is on disk. Nine such clauses
+  remain, all for chapters 19–21.
+- `footer-quotes-textin-key` now reads a hyphenated one-word key (the
+  checker found "chlor-alkali" in 18.11's footer; the lint had not).
+- `chemistry-prep.py keys` no longer crashes on a module with no
+  objectives (m68842, Section 19.1).
+
+### Lessons, and where each went
+
+- Claim pass: four reading rules (an oxidation verb; a caption against
+  its page and a glossary against the setting module; a class statement
+  member by member; regulated and supply numbers) → `claim-pass.md`.
+- Checker: front and back in a ball-and-stick alt are read from overlap →
+  `checker.md`.
+- Playbook "Stems": the colon form for "whether the following molecule is
+  …"; the `oxidation-state` row's example pair where +2 or −1 is a key.
+- `run.md`: a ruling that adds an `accept` is read against the form's row
+  first; the Knowledge Check table is read before "Next" is written.
+
+### Agents
+
+Two authors, two checkers, the gate agent, the claim pass, the second
+look, the consistency reader, the fix check (all Opus); the blind solver
+(Fable); the errata Clerk (Sonnet). `reader:measure`: both authors and
+both checkers read the playbook's required part whole (author 18.12 after
+one resume for lines 561–895).
+
+### What the parent did not do as the recipe says
+
+- The gate agent ran beside the authors, not before them; no page waited
+  on it.
+- No `ruling:try`: no ruling changed a key.
+- No rendered-page reader: no answer form new to the book. The parent
+  read three tiles and the phone-width measure.
+- **The 18.10 entry was wrong** that a Knowledge Check follows chapter
+  18: the block is chapters 18–21.
+
+### For Derek
+
+1. **"phosphorus(V) bromide" grades incorrect** for PBr₅, though 18.11's
+   body writes "phosphorus(V) chloride". The `name` row takes a second
+   name only where the module prints it for that compound.
+   *Recommendation:* leave; the other side is a book-wide rule that a
+   Stock name of a binary nonmetal halide is an accepted writing, which
+   re-keys every such name item.
+2. **"T shape" and "T-shape"** are not graded as "T-shaped".
+   *Recommendation:* add the pair to the geometry writings at the block's
+   consolidation, with the other shape words.
+3. **"The next two chapters"** was read as: finish chapter 18, then
+   chapter 19. If chapters 19 and 20 were meant, chapter 20 is next and
+   needs a new answer form approved first.
+4. **`\dfrac` watch list:** 18.12 prints the inline fraction 1/50,000.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Chapter 19, Transition Metals and Coordination Chemistry (three
+sections). No Knowledge Check until chapter 21 closes the block.

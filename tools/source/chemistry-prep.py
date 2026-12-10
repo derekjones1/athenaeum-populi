@@ -181,9 +181,12 @@ def keys(bundle, module_id):
     emit("MODULE", module_id, "—", re.search(r"<title>([^<]*)</title>", source).group(1))
 
     emit("\n## OBJECTIVES (md:abstract)")
-    abstract = re.search(r"<md:abstract>(.*?)</md:abstract>", source, flags=re.S).group(1)
-    for objective in re.findall(r"<item[^>]*>(.*?)</item>", abstract, flags=re.S):
+    abstract_match = re.search(r"<md:abstract>(.*?)</md:abstract>", source, flags=re.S)
+    objectives = re.findall(r"<item[^>]*>(.*?)</item>", abstract_match.group(1) if abstract_match else "", flags=re.S)
+    for objective in objectives:
         emit(" -", keys_text(objective))
+    if not objectives:
+        emit(" (none: the module has no objectives)")
 
     emit("\n## SECTION TITLES, in order")
     for match in re.finditer(r"<section([^>]*)>\s*<title>(.*?)</title>", source, flags=re.S):
