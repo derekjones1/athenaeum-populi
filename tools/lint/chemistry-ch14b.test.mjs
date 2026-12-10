@@ -208,6 +208,11 @@ test('3. chapterWithoutSection reads as before through the shared reader', () =>
   assert.equal(chapterWithoutSection('will appear in the chapter covering organic chemistry.\n').length, 1);
   assert.equal(chapterWithoutSection('will appear in the chapter covering organic chemistry (Section 20.1 Hydrocarbons).\n').length, 0);
   assert.equal(chapterWithoutSection('as discussed in the chapter on thermochemistry ([Section 5.3 Enthalpy](/x/)).\n').length, 0);
+  // 18.7 (December 9, 2026): printed 63's "the chapters on chemical bonding and advanced theories of covalent bonding" — the plural passed unread.
+  assert.equal(chapterWithoutSection('You may wish to review the chapters on chemical bonding and advanced theories of covalent bonding for relevant examples.\n').length, 1);
+  assert.equal(chapterWithoutSection('You may wish to review the chapters on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/x/)) and advanced theories of covalent bonding ([Section 8.2 Hybrid Atomic Orbitals](/y/)) for relevant examples.\n').length, 0);
+  assert.equal(chapterWithoutSection('is provided in the text chapters covering equilibrium.\n').length, 1);
+  assert.equal(chapterWithoutSection('with exponents and logarithms from the first chapters on. No earlier course is assumed.\n').length, 0, '"from the first chapters on." names no topic (the cover)');
   assert.equal(chapterWithoutSection('described later in this chapter.\n').length, 0, 'not its phrase');
 });
 

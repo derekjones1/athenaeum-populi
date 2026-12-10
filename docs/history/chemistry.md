@@ -17213,3 +17213,168 @@ twelve sections, six now on the site. 18.7 opens with the claim in item 5
 and five drawing answers whose stems the probe reads as one text; 18.12's
 unread two-equation answer is the gate agent's first item when that
 section is reached.
+
+## Section 18.7, Nitrogen — three answer drawings that join resonance forms with equilibrium arrows, two gate readings the page needed, and four claims kept with sourced notes (December 9, 2026)
+
+Occurrence, Preparation, and Properties of Nitrogen (m68835: 4 keyed
+exercises as 13 items, 7 figures, 8 answer drawings, 1 feature box), by
+`docs/briefs/chemistry/run.md` as a one-section run. The
+recommendations of the entry above were not put to Derek before this run;
+the pages carry the recommended forms and the items stand open.
+Close-out: `npm test` green; `verify:source-keys` 9,115 → 9,121 confirmed,
+379 → 383 disclosed (18.7's three drawing-flaw entries and one for 7.4
+that had never been filed); coverage 5,907 → 5,917; ledger 20,326 →
+20,339; replay 10,409 → 10,412 spans, none accepted; build, `check:build`,
+`source:verify`, and the browser suite green.
+
+### Agents
+
+Peak context (`reader:measure`): Author 275k (six rounds), Checker 206k,
+claim pass 95k, consistency 201k, second look 79k, fix check 132k, blind
+solve (Fable) 53k, errata Clerk (Sonnet) 96k. Dropped,
+as the recipe's table allows for one section: the values agent, the gate
+agent, and the Clerks for facts, landing line, and pins — the parent did
+that work — and the rendered-page reader (the parent read two tiles; the
+page is 390 px wide at 390 px). The author had left playbook lines 551–884
+unread and was resumed to read them, as 18.6's was.
+
+### What the parent did not do as the recipe says
+
+- No `npm run ruling:try`: the author ran `verify-section` on each ruling
+  and the parent ran the keys gate after each round.
+- The gate work was the parent's, not a gate agent's.
+
+### Gates taught, each with a test seen to fail first
+
+- **Two parts of one exercise that read as one text** (printed 59's (a)
+  NH²⁻ and (c) NH₂⁻, which the probe had flagged): `unitFor`
+  (`tools/lib/keyed-units.mjs`) gives a drawing `selfcheck` to the twin
+  part whose image its model answer shows. A part no sibling reads like is
+  never moved.
+- **A drawing's label and then words** ("NO₂: [structure] Nitrogen is sp²
+  hybridized. …", printed 63): the keys gate holds the model answer to the
+  words after the label, and lists the page's sentences about the drawing
+  as it does elsewhere (159 → 185 listed across the book; notes, never
+  failures).
+- **`chapterWithoutSection` reads the plural** ("the chapters on chemical
+  bonding and advanced theories of covalent bonding"); a topic must follow,
+  so the cover's "from the first chapters on." is not read. Two hits on the
+  book before the narrowing: the cover, which is no reference, and 4.2's "the chapters on
+  chemical equilibrium", now followed by Section 13.1 with a footer clause.
+- **A Source note on a source drawing needs a `solution` entry**
+  (`tools/verify/verify-source-keys.drawing-notes.test.mjs`): the gate
+  lists a flaw sentence as a describing sentence, so 18.7's three passed
+  with no entry filed until the author said so. The test counts the notes
+  against the page's entries; it found 7.4's note unfiled
+  too (H₂SO₄, erratum 3456), and that entry is filed.
+
+### Rulings
+
+- **Printed 59(e), 63(a), 63(b)**: the source's drawings join the
+  resonance forms of N₃⁻, NO₂, and NO₂⁻ with equilibrium half-arrows; the
+  module's own NO₂ and N₂O₃ figures use the double-headed arrow. By "A
+  drawing answer that draws something the law forbids": the image as
+  drawn, one sentence in the model answer, a Source note after each block
+  (3971, three `solution` entries).
+- **Printed 63's bond angle is not a graded item**: the table has no row
+  for a predicted angle. Each part is a hybridization field and a
+  drawing-and-words `selfcheck` that carries the source's sentence, the
+  fields first.
+- **Kept as printed, each with a Source note whose quotation the parent
+  read in the saved file and whose address the parent opened**: "Burning
+  ammonia is the commercial method" (EPA, 3972; the sister of 3969);
+  NO₂'s "approximately 120°" beside the measured 134.1° (NIST CCCBDB,
+  3973); "such as alkali metals" forming nitrides (LibreTexts, 3977); the
+  nitric oxide dimer drawn trans (Marinakis and others 2022, 3978); and
+  the N₂O₄ caption that promises structures the figure does not draw
+  (3974, no outside source). The last two came from the claim pass "from
+  memory" and went to a second reader, who opened sources for both.
+- **The fix check** caught the parent's own note giving away a count: "the
+  prediction for three regions of electron density" beside a field whose
+  hint is to count them. It also found a footer count the rounds had
+  outrun and a hint that printed each rubric clause's verb.
+- **The LibreTexts address** has parentheses; `check:external-links` read
+  it as dead until they were percent-encoded.
+- **Stands**: K_P = 6.86; the NF₅ answer's "d orbitals"; "nearly 30
+  similar disasters".
+
+### The blind solve
+
+3 items, 3 agree, none flagged.
+
+### Earlier pages
+
+4.2's chapter reference, above. No earlier page named Section 18.7. The
+landing and the cover list the section.
+
+### Errata
+
+3971–3978, eight entries, drafted by a Clerk; the parent checked every
+outside quotation by script against the saved files, corrected the draft
+where it called the dimer figure's equilibrium arrows a fault (they are
+right there), and settled 3976 with the image open. Five decisions
+entries.
+
+### Lessons, and where each went
+
+- A class in a "such as" parenthesis; a radical's predicted angle beside
+  the measured one; a caption that promises a structure per molecule; a
+  drawn dimer's cis or trans; a K set beside the other chapters' value for
+  the same reaction; the answer drawings' arrows → `claim-pass.md`, six
+  bullets.
+- An ion's drawing carries a rubric clause for its brackets and charge →
+  the playbook's `drawing` row.
+- A linked address with parentheses is percent-encoded → `run.md` §2.
+- The four gates above → tests.
+
+### Documents changed, before and after
+
+`docs/subjects/chemistry.md`, the `drawing` row: after "`selfcheck` with
+the figure in the model answer ("Figures")", the bullet "An ion's drawing
+has a rubric clause for its brackets and charge …". `docs/briefs/chemistry/claim-pass.md`:
+six bullets after "The product of a named descriptive reaction is a
+claim". `docs/briefs/chemistry/run.md`: one bullet after "A Source note
+the parent words is read before it is sent".
+
+The `\dfrac` watch list: none this run.
+
+### For Derek
+
+1. **Printed 63's bond angles are read in the self-checks, not graded.**
+   A graded angle needs a new row ("approximately 120°", "slightly less
+   than 120°", "180°"). *Recommendation:* keep; two of the three answers
+   are no number. To take the other side, approve a row and the parts
+   gain a field each.
+2. **Two stem orders for a lead-in with a "You may wish to review…"
+   sentence**: 18.3 puts the part before that sentence, 18.7 after the
+   whole lead-in, which is what "Stems" says and reads worse ("…for
+   relevant examples. NO₂."). *Recommendation:* a two-case rule — where a
+   lead-in's first sentence ends in a colon, the part follows that
+   sentence — and 18.7's printed 63, which has no colon, stays; 18.8,
+   18.11, and 18.12 meet the same shape.
+3. **"such as alkali metals … form metal nitrides" is kept with a note**
+   (body and Summary). The source is an open university textbook, not a
+   paper. *Recommendation:* keep; to take the other side, correct both
+   sentences to "lithium and the alkaline earth metals".
+4. **The nitric oxide dimer figure ships as the source draws it**, trans,
+   with a note. *Recommendation:* keep; a redrawn figure would be this
+   book's first replaced source image.
+5. **Appendix G's N₂O₄ row gives K = 3.1 for 2NO₂ ⇌ N₂O₄ at 25 °C**
+   (16.4's Check Your Learning answers from it), where 18.7 prints
+   K_P = 6.86 and 13.2's example agrees with 18.7. *Recommendation:* a
+   re-review row for Appendix G's N₂O₄ values against NIST, with 16.4 open.
+6. **A rubric clause that only restates the stem** (18.7's NF₅ item, found
+   by the checker) has no lint. *Recommendation:* write and measure it in
+   the next run's gate work.
+7. **m68837 (18.9) repeats three claims now carrying notes**: group 1
+   metals forming nitrides in air, with the two of the entry above.
+   *Recommendation:* the run that writes 18.9 rules with these entries
+   open.
+
+Carried, unchanged: the items of the entry above, and its carried items.
+
+### Next
+
+Sections 18.8 onward (`docs/briefs/chemistry/run.md`); chapter 18 has
+twelve sections, seven now on the site. 18.12's unread two-equation answer
+is the gate agent's first item when that section is reached.

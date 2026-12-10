@@ -12900,6 +12900,62 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3970,
       "rationale": "White phosphorus in hot base printed as giving the hydrogen phosphite ion; Ullmann's Encyclopedia, as quoted by PubChem, gives phosphine and sodium hypophosphite. The page keeps the equation, with a Source note; suspected. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68835",
+      "sourceElementIds": [
+        "fs-idp180929296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3972,
+      "rationale": "\"Burning ammonia is the commercial method of preparing nitric oxide\": the U.S. Environmental Protection Agency's section on nitric acid gives the oxidation of ammonia over a platinum–rhodium gauze catalyst. The page keeps the sentence, with a Source note after the display the paragraph runs into. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68835",
+      "sourceElementIds": [
+        "fs-idp51761680"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3973,
+      "rationale": "The answer to printed 63(a) gives the NO₂ bond angle as \"approximately 120°\"; the NIST Computational Chemistry Comparison and Benchmark Database gives 134.1° measured. The stem says \"predict\", so the sentence is kept as printed, with the measured angle in the Source note after the block. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68835",
+      "sourceElementIds": [
+        "CNX_Chem_18_07_N2O4"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3974,
+      "rationale": "The caption of the figure of NO₂ and N₂O₄ promises \"molecular and resonance structures\" for both; the image draws Lewis structures for NO₂ only. The caption is kept verbatim, with a Source note under the figure. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68835",
+      "sourceElementIds": [
+        "fs-idp19296512",
+        "fs-idp67053552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3977,
+      "rationale": "\"(such as alkali metals and alkaline earth metals) can reduce nitrogen to form metal nitrides\", in the body and the Summary: of the alkali metals only lithium combines directly with nitrogen (LibreTexts, The Alkali Metals (Group 1)). Both sentences are kept as printed, with a Source note after the body paragraph. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68835",
+      "sourceElementIds": [
+        "CNX_Chem_18_07_N2O2"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3978,
+      "rationale": "The figure of the nitric oxide dimer draws the two oxygen atoms on opposite sides of the N–N bond; the dimer measured in the gas is cis-planar (Marinakis and others, The Journal of Physical Chemistry B, 2022). The image is kept as drawn, with a Source note under the figure. Decided December 9, 2026."
     }
   ]
 }

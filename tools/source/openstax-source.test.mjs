@@ -268,11 +268,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 873 local sections exactly once', () => {
+test('committed provenance maps all 874 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 873);
-  assert.equal(result.actualCount, 873);
+  assert.equal(result.expectedCount, 874);
+  assert.equal(result.actualCount, 874);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -281,7 +281,7 @@ test('committed provenance maps all 873 local sections exactly once', () => {
   assert.equal(counts.biology.length, 208);
   assert.equal(counts.microbiology.length, 127);
   assert.equal(counts['anatomy-physiology'].length, 169);
-  assert.equal(counts.chemistry.length, 95);
+  assert.equal(counts.chemistry.length, 96);
   const representative = result.map.sections.find((entry) => (
     entry.book === 'intermediate-algebra' && entry.sourceSection === '3.1'
   ));

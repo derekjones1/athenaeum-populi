@@ -552,6 +552,9 @@ ship.
   differs, never what the corrected fact is); against the page's own
   numbers; and, beside an unanswered self-check, for its answer like any
   other text.
+- **A linked address with parentheses in it is percent-encoded** (`%28`,
+  `%29`): `check:external-links` read 18.7's LibreTexts address as dead
+  until it was.
 - **A Source note copied from another item's is re-read against its own
   item**: "does not follow from the stem's data" was true where it was
   written and false where it was pasted.

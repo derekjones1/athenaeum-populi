@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 18,
-      "mappedSections": 95,
+      "mappedSections": 96,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8123,6 +8123,15 @@
       "moduleId": "m68834",
       "sourceTitle": "Occurrence, Preparation, and Properties of Carbonates",
       "moduleSha256": "3ac071edace0db3bb2075a11a5fc5b5ec6b77e5ccf347a153ffaf524f5d6ea62"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.7",
+      "moduleId": "m68835",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Nitrogen",
+      "moduleSha256": "edb54c4343562cef4f28ebeafdd4559cf4c93ead2d7355013feac6243f9d9d79"
     }
   ],
   "appendices": [

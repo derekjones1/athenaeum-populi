@@ -2011,6 +2011,14 @@
     "result": "agrees"
    }
   },
+  "03563b9ba60c6fde": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (c): 'Nitrogen is sp hybridized' — key sp",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "03574d854dd1980e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661294856 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -10532,6 +10540,14 @@
   "12951ac50f994ff7": {
    "verdict": "ok",
    "note": "author-built from § summary: \"There are a variety of broad-spectrum, bacterial protein synthesis inhibitors that selectively target the prokaryotic 70S ribosome, includi…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1296b7df90c4881d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (a): 'Nitrogen is sp² hybridized' — key sp²",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -19883,6 +19899,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "22bb4d1e16bcebe6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (b): drawing Exercise5b_img and the source's two sentences whole, describing and flaw sentences added (R1), bracket clause (R4)"
   },
   "22be7cbab3afe12a": {
    "verdict": "ok",
@@ -31303,6 +31323,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "37bd0993a6f7e06f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (c): drawing Exercise5c_img and the source's two sentences whole, describing sentence added, bracket clause (R4)"
   },
   "37bf7d772722fca4": {
    "verdict": "ok",
@@ -45441,6 +45465,14 @@
     "result": "agrees"
    }
   },
+  "51b87716bc590a67": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (b): 'Nitrogen is sp² hybridized' — key sp²",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "51bcbfee20cba943": {
    "verdict": "ok"
   },
@@ -45556,6 +45588,10 @@
   "51eee66ee9b93616": {
    "verdict": "ok",
    "note": "selfcheck fs-idp108486512 (What would happen if multiple sperm fused with one egg?); model answer = CNXML solution verbatim (polyspermy, genetically non-viable, dies within a few days). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "51ffc76d202bf0a8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp29787040 part (d): NF₃, drawing Exercise1d_img"
   },
   "5201a332a063c287": {
    "verdict": "ok",
@@ -49948,6 +49984,10 @@
   "59e33727d095bce3": {
    "verdict": "ok",
    "note": "Try It 4: P(5,3)=5*4*3=60 (node BigInt). | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "59e4069dfe0deecb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp29787040 part (e): N₃⁻, drawing Exercise1e_img, flaw sentence on the arrows added (R1, erratum 3971), bracket clause added (R4)"
   },
   "59e50149c69449bb": {
    "verdict": "ok",
@@ -65393,6 +65433,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "7743937f02b07628": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm46455776: the source solution whole; rubric and hint per checker findings"
   },
   "7743d8d5a7fdf8e7": {
    "verdict": "ok",
@@ -83428,6 +83472,10 @@
     "result": "agrees"
    }
   },
+  "987aad54bb2820bb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (a): drawing Exercise5a_img and the source's two sentences whole, describing sentence and flaw sentence added (R1); Source note after the block with the measured angle (R2, fix check change 2)"
+  },
   "987ef9b0cdb75ec6": {
    "verdict": "ok",
    "note": "source exercise fs-idp608736 part (b): Fe(NO3)3(s) -> Fe3+(aq) + 3NO3-(aq), balances in atoms and charge",
@@ -86397,6 +86445,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "9e3d8a25835e8d27": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp29787040 part (a): NH²⁻, model answer the source's drawing Exercise1a_img with added describing sentences"
   },
   "9e42d7ce4dfb278c": {
    "verdict": "ok",
@@ -123097,6 +123149,10 @@
     "result": "agrees"
    }
   },
+  "e24ef85914388ec6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp29787040 part (b): N₂F₄, drawing Exercise1b_img"
+  },
   "e253afd29573ed71": {
    "verdict": "ok",
    "note": "Practice: (4a-b)^3 expanded via Binomial Theorem with BigInt coefficients = 64a^3-48a^2b+12ab^2-b^3; matches CNXML Algebraic exercise fs-id1165137442493. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -127298,6 +127354,10 @@
     "result": "agrees"
    }
   },
+  "ea89be0d10cde737": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14942656: the source solution whole, both labelled equations; labelled rubric clauses (R5); hint per fix check J2"
+  },
   "ea8b483ef76d4229": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -131267,6 +131327,10 @@
   "f2013fbbf11d1455": {
    "verdict": "ok",
    "note": "Critical Thinking fs-id1473044, model answer = solution fs-id2081069 verbatim"
+  },
+  "f202d597a28bf3a1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp29787040 part (c): NH₂⁻, drawing Exercise1c_img"
   },
   "f2032059c5fbbb5d": {
    "verdict": "ok",

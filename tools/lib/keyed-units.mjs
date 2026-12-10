@@ -2154,5 +2154,17 @@ export function unitFor(linkedQuestion, units, item = {}) {
       && printedNumerals(reading.unit.answer).length);
     if (numeric) return numeric.unit;
   }
+  // Two parts of one exercise that read, folded, as one text (18.7's printed
+  // 59: "(a) NH²⁻" and "(c) NH₂⁻") and answer with a drawing each: the item
+  // is the part whose drawing its model answer shows. A part no sibling
+  // reads like is never moved, so a neighbour's drawing still fails it.
+  if (item.type === 'selfcheck' && (item.figures || []).length && ranked[0].unit.partText) {
+    const shows = (unit) => (unit.answerMedia || []).some((file) => item.figures.includes(file));
+    if (!shows(ranked[0].unit)) {
+      const twin = ranked.find((reading) => reading.score === ranked[0].score && reading.unit.partText
+        && tight(reading.unit.partText) === tight(ranked[0].unit.partText) && shows(reading.unit));
+      if (twin) return twin.unit;
+    }
+  }
   return ranked[0].unit;
 }

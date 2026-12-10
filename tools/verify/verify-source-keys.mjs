@@ -2983,6 +2983,34 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3960,
     reason: 'printed 57(c): the source solution prints "2NaHCO3(s) + NaH2PO4(aq) ⟶ Na3PO4(aq) + 2CO2(g) + 2H2O(l)" for baking powder; by the book\'s own Appendix H, HPO4²⁻ (Ka 4.2 × 10^−13) is about a million times weaker an acid than H2CO3 (4.3 × 10^−7), so it cannot give its hydrogen ion to HCO3⁻ and phosphate does not form; the self-check\'s model answer is NaHCO₃(s) + NaH₂PO₄(aq) ⟶ Na₂HPO₄(aq) + CO₂(g) + H₂O(l), with its reasons',
   },
+  {
+    page: 'content/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/04-formal-charges-and-resonance.md',
+    exercise: 'fs-idm30783968',
+    kind: 'solution',
+    erratum: 3456,
+    reason: 'the source\'s answer drawing for H₂SO₄ shows two of the four nonbonding electrons on each double-bonded oxygen atom as single dots; the model answer keeps the image and its describing sentence says so, with a Source note after the block (the 9.2 drawing-flaw rule; filed December 9, 2026, when the drawing-notes test first counted the notes)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md',
+    exercise: 'fs-idp29787040(e)',
+    kind: 'solution',
+    erratum: 3971,
+    reason: 'the source\'s answer drawing for N₃⁻ joins its resonance forms with equilibrium half-arrows where Section 7.4 and the module\'s own NO₂ figure use the double-headed arrow; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md',
+    exercise: 'fs-idp9296992(a)',
+    kind: 'solution',
+    erratum: 3971,
+    reason: 'the source\'s answer drawing for NO₂ joins its resonance forms with equilibrium half-arrows where Section 7.4 and the module\'s own NO₂ figure use the double-headed arrow; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/07-occurrence-preparation-and-properties-of-nitrogen.md',
+    exercise: 'fs-idp9296992(b)',
+    kind: 'solution',
+    erratum: 3971,
+    reason: 'the source\'s answer drawing for NO₂⁻ joins its resonance forms with equilibrium half-arrows where Section 7.4 and the module\'s own NO₂ figure use the double-headed arrow; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -7534,8 +7562,16 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   if ((unit.answerMedia || []).length && item.type === 'selfcheck') {
     const missing = unit.answerMedia.filter((file) => !(item.figures || []).includes(file));
     if (missing.length) return { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) that the selfcheck's model answer does not show` };
-    if (judged.status === 'diverges' && phraseCoverage(unit.answer, item.model) >= 0.95) {
-      return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'source words carried whole beside the source\'s drawing' };
+    // The part's own formula printed as the drawing's label and then words
+    // ("NO₂: [structure] Nitrogen is sp² hybridized. …", 18.7's printed 63)
+    // is no word of the answer, as above: the words after it are carried whole.
+    const label = unit.partText ? unit.answer.match(/^([^:]{1,40}):\s+/) : null;
+    const words = label && tightMember(label[1]) === tightMember(unit.partText.replace(/\s+\([^)]*\)/g, '')) ? unit.answer.slice(label[0].length) : unit.answer;
+    if (judged.status === 'diverges' && phraseCoverage(words, item.model) >= 0.95) {
+      // The page's sentences about the drawing are listed like any other (18.7's checker read 63's three by hand).
+      const described = addedSentences(item.model, words, item.question);
+      return { status: 'reworded', exercise, coverage: judged.coverage, detail: 'source words carried whole beside the source\'s drawing',
+        ...(described.length ? { added: true, describing: described } : {}) };
     }
   }
   // An answer that is only equations (15.2's printed 78(b)–(d), beside a

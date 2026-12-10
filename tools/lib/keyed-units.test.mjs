@@ -473,6 +473,36 @@ test('a "write a set of" exercise carries the source\'s set whole as its sample'
   assert.equal(judgeKeyedUnit(item(stated, `${criteria} Sample answer: ${answer}`), sets).status, 'diverges');
 });
 
+test('18.7: two parts one text apart are told apart by the drawing shown, and a labelled drawing with words is held to the words after its label', () => {
+  const picture = (name) => `<media alt="a Lewis structure"><image mime-type="image/jpeg" src="../../media/${name}.jpg"/></media>`;
+  const minus = '<m:math><m:mrow><m:msub><m:mrow><m:mtext>NH</m:mtext></m:mrow><m:mn>2</m:mn></m:msub><m:msup><m:mrow/><m:mo>−</m:mo></m:msup></m:mrow></m:math>';
+  // Printed 59: (a) NH²⁻ and (c) NH₂⁻ read, folded, as one text.
+  const twins = keyedUnits(cnxml(exercises(
+    `<exercise id="t1"><problem><para>Write the Lewis structures for each of the following:</para><para>(a) NH<sup>2−</sup></para><para>(b) NF<sub>3</sub></para><para>(c) ${minus}</para></problem>`
+    + `<solution><para>(a) NH<sup>2−</sup>:<newline/>${picture('T1a')}<newline/>(b) NF<sub>3</sub>:<newline/>${picture('T1b')}<newline/>(c) ${minus}:<newline/>${picture('T1c')}</para></solution></exercise>`,
+  )));
+  const drawing = (formula, image) => pageItems(`{{< selfcheck question="Write the Lewis structure for the following: ${formula}." hint="Count the valence electrons first." >}}\n`
+    + `{{< mediafigure src="chemistry/${image}" kind="diagram" alt="A Lewis structure." >}}\n{{< /mediafigure >}}\n\nNitrogen is the central atom.\n===CHECKS===\nnitrogen is the central atom\n{{< /selfcheck >}}\n`)[0];
+  const first = judgeKeyedUnit(drawing('NH²⁻', 'T1a'), twins);
+  assert.deepEqual([first.status, first.exercise.id], ['confirmed', 't1(a)']);
+  const third = judgeKeyedUnit(drawing('NH₂⁻', 'T1c'), twins);
+  assert.deepEqual([third.status, third.exercise.id], ['confirmed', 't1(c)'], 'the part whose drawing the item shows');
+  // A part no sibling reads like is still held to its own drawing.
+  assert.equal(judgeKeyedUnit(drawing('NF₃', 'T1a'), twins).status, 'key-differs');
+  // Printed 63: "NO₂: [structure] Nitrogen is sp² hybridized. …" — the label is no word of the answer.
+  const worded = keyedUnits(cnxml(exercises(
+    `<exercise id="t2"><problem><para>For each of the following, draw the Lewis structure, predict the ONO bond angle, and give the hybridization of the nitrogen.</para><para>(a) NO<sub>2</sub></para><para>(b) CO<sub>2</sub></para></problem>`
+    + `<solution><para>(a) NO<sub>2</sub>:<newline/>${picture('T2a')}<newline/>Nitrogen is <emphasis effect="italics">sp</emphasis><sup>2</sup> hybridized. The molecule has a bent geometry with an ONO bond angle of approximately 120°.<newline/>(b) CO<sub>2</sub>:<newline/>${picture('T2b')}<newline/>Carbon is <emphasis effect="italics">sp</emphasis> hybridized.</para></solution></exercise>`,
+  )));
+  const angled = (words) => pageItems(`{{< selfcheck question="For the following, draw the Lewis structure, predict the ONO bond angle, and give the hybridization of the nitrogen: NO₂." hint="Count the valence electrons first." >}}\n`
+    + `{{< mediafigure src="chemistry/T2a" kind="diagram" alt="Two Lewis structures." >}}\n{{< /mediafigure >}}\n\n${words}\n\nThe nitrogen atom has one unpaired electron and is double-bonded to one oxygen atom, which has two lone pairs, and single-bonded to the other, which has three lone pairs; the two structures exchange the double and single bonds.\n===CHECKS===\nnitrogen is sp² hybridized\n{{< /selfcheck >}}\n`)[0];
+  const carried = judgeKeyedUnit(angled('Nitrogen is sp² hybridized. The molecule has a bent geometry with an ONO bond angle of approximately 120°.'), worded);
+  assert.equal(carried.status, 'reworded');
+  assert.equal(carried.describing.length, 1, 'the sentence about the drawing is listed');
+  assert.match(carried.describing[0], /one unpaired electron/);
+  assert.equal(judgeKeyedUnit(angled('Nitrogen is sp² hybridized. The molecule has a bent geometry.'), worded).status, 'diverges', 'the source\'s words are still carried whole');
+});
+
 test('an answer that is only a drawing is confirmed by the selfcheck that shows the source\'s image', () => {
   const picture = (name) => `<media alt="a Lewis structure"><image mime-type="image/jpeg" src="../../media/${name}.jpg"/></media>`;
   const drawn = keyedUnits(cnxml(exercises(

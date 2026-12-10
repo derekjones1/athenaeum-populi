@@ -2317,6 +2317,10 @@ closing with the one it asks for ("Enter the pressure in kilopascals.")
 
 `selfcheck` with the figure in the model answer ("Figures")
 
+- An ion's drawing has a rubric clause for its brackets and charge, worded
+  from the model answer's own sentence (18.7's five ions: "square brackets" and the
+  charge outside them).
+
 ### `labelled-drawing`
 
 The `drawing` row: the label is no word of the answer, and the model answer

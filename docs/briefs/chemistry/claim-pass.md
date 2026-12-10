@@ -140,3 +140,19 @@ serious in one line each.
   that balances does not settle (18.5: ammonia burning to NO; white
   phosphorus in base): grep the later descriptive modules for the same
   reaction and report where they repeat it.
+- **A class in a "such as" parenthesis is a claim about the class**
+  ("such as alkali metals and alkaline earth metals", 18.7): test its
+  members against the page's own "only" sentence and a source you open.
+- **A predicted bond angle of a radical is set beside the measured one**
+  (NO₂: "approximately 120°" against 134.1°): NIST's CCCBDB serves the
+  experimental geometry to `curl`.
+- **A caption that promises a structure for each of two molecules** is
+  read against the image, molecule by molecule (18.7's N₂O₄ caption).
+- **A drawn dimer or chain fixes cis or trans**: read it against a
+  measured structure (18.7's (NO)₂).
+- **A K printed in a descriptive chapter is set beside every other
+  chapter's value for the same reaction and temperature**; the appendix
+  can be the odd one (18.7 and 13.2 against 16.4 and Appendix G).
+- **The answer drawings are opened too**: the arrow between resonance
+  forms is double-headed, and a pair of half-arrows is an equilibrium
+  (18.7's printed 59(e), 63(a), 63(b)).
