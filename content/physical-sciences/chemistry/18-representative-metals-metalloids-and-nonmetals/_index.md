@@ -1,6 +1,6 @@
 ---
 title: Representative Metals, Metalloids, and Nonmetals
-description: Representative Metals, Metalloids, and Nonmetals — periodicity, the occurrence and preparation of the representative metals, and the structure and general properties of the metalloids and of the nonmetals.
+description: Representative Metals, Metalloids, and Nonmetals — periodicity, the occurrence and preparation of the representative metals, the structure and general properties of the metalloids and of the nonmetals, hydrogen and its compounds, and the carbonates.
 source_chapter: "18"
 weight: 24
 ---
@@ -27,8 +27,10 @@ periodic table.
 - **Occurrence and Preparation of the Representative Metals** — identifying natural sources of representative metals; and describing electrolytic and chemical reduction processes used to prepare these elements from natural sources.
 - **Structure and General Properties of the Metalloids** — describing the general preparation, properties, and uses of the metalloids; and describing the preparation, properties, and compounds of boron and silicon.
 - **Structure and General Properties of the Nonmetals** — describing structure and properties of nonmetals.
+- **Occurrence, Preparation, and Compounds of Hydrogen** — describing the properties, preparation, and compounds of hydrogen.
+- **Occurrence, Preparation, and Properties of Carbonates** — describing the preparation, properties, and uses of some representative metal carbonates.
 
-The chapter’s remaining sections — Occurrence, Preparation, and Compounds of Hydrogen; Occurrence, Preparation, and Properties of Carbonates; Occurrence, Preparation, and Properties of Nitrogen; Occurrence, Preparation, and Properties of Phosphorus; Occurrence, Preparation, and Compounds of Oxygen; Occurrence, Preparation, and Properties of Sulfur; Occurrence, Preparation, and Properties of Halogens; and Occurrence, Preparation, and Properties of the Noble Gases — are being written and will appear here when they are finished and verified.
+The chapter’s remaining sections — Occurrence, Preparation, and Properties of Nitrogen; Occurrence, Preparation, and Properties of Phosphorus; Occurrence, Preparation, and Compounds of Oxygen; Occurrence, Preparation, and Properties of Sulfur; Occurrence, Preparation, and Properties of Halogens; and Occurrence, Preparation, and Properties of the Noble Gases — are being written and will appear here when they are finished and verified.
 
 ---
 

@@ -336,7 +336,7 @@ export function plainAnswerDisplays(text) {
  * page-skeleton rule 9: "A reference to a whole chapter is resolved to the
  * section meant"; chapter 11's consistency reader found six, a measurement
  * of the book eighteen, all resolved November 25, 2026). Read: "chapter on
- * …", and "(an|the) (earlier|previous|preceding|later|next) chapter" —
+ * …", "chapter covering …" (18.6), and "(an|the) (earlier|previous|preceding|later|next) chapter" —
  * singular. It passes when "Section N.M" — a link or plain text, for a page
  * not yet written — follows in the same sentence ("…the chapter on
  * thermochemistry ([Section 5.3 Enthalpy](…))", "a later chapter of this
@@ -346,7 +346,7 @@ export function plainAnswerDisplays(text) {
  * and an alt, longdesc, or title attribute. A Source note IS read.
  */
 export function chapterWithoutSection(text) {
-  return unresolvedReferences(text, /\bchapter on\b|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi);
+  return unresolvedReferences(text, /\bchapter (?:on|covering)\b|\b(?:an|the)\s+(?:earlier|previous|preceding|later|next)\s+(?:text\s+)?chapter\b(?!s)/gi);
 }
 
 /**

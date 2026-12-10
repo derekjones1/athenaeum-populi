@@ -2976,6 +2976,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '−601.5',
     reason: 'printed 41(c): the source prints ΔG° = −601.5 kJ for B₂H₆(g) + 6H₂O(l) ⟶ 2B(OH)₃(s) + 6H₂(g); Appendix G\'s free energies of formation (H₃BO₃(s) −968.92, B₂H₆(g) 87.6, H₂O(l) −237.1) give −602.84 kJ, −602.8, which the fill-in keys (ΔH° − TΔS° gives −602.43 at 298.15 K); no route through this book\'s data reaches −601.5',
   },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md',
+    exercise: 'fs-idm136160016(c)',
+    kind: 'solution',
+    erratum: 3960,
+    reason: 'printed 57(c): the source solution prints "2NaHCO3(s) + NaH2PO4(aq) ⟶ Na3PO4(aq) + 2CO2(g) + 2H2O(l)" for baking powder; by the book\'s own Appendix H, HPO4²⁻ (Ka 4.2 × 10^−13) is about a million times weaker an acid than H2CO3 (4.3 × 10^−7), so it cannot give its hydrogen ion to HCO3⁻ and phosphate does not form; the self-check\'s model answer is NaHCO₃(s) + NaH₂PO₄(aq) ⟶ Na₂HPO₄(aq) + CO₂(g) + H₂O(l), with its reasons',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */

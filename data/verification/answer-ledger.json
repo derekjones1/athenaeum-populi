@@ -27610,6 +27610,10 @@
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp106049744 (answer note fs-idp37406832), model answer verbatim; hint rewritten (checker concern 1)"
   },
+  "30d68a16386f5ec6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp235517504 (printed 53); model answer is the source solution verbatim"
+  },
   "30d852301e2ce883": {
    "verdict": "ok",
    "note": "key polar body; re-read against the module sentence named in ledger-27.2.md; key printed in the body",
@@ -33064,6 +33068,14 @@
    "note": "author-built from § Ribosomes: \"Eukaryote ribosomes have a small 40S subunit (which contains the 18S rRNA subunit) and a large 60S subunit (which contains the 5S, 5.8S and…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | rebound 2026-12-04 (ledger-carry): the binding rule changed which block this item names; stem, options, key, and the page's blocks unchanged",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "3b43c682f6f8f446": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52465648 (printed 55); KH 40.106, H2 2.0160 from molar-mass.mjs; 8.5/40.106*2.0160 = 0.4273 -> 0.43 g (2 sf), matches source print 0.43 g H2",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -41358,6 +41370,10 @@
     "result": "agrees"
    }
   },
+  "4a41c64b26ced98d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136160016 part (c); model answer corrected by Appendix H Ka (H2CO3 4.3e-7, HPO4 2- 4.2e-13): Na2HPO4, not Na3PO4; ruling 2, deviation kind solution pending"
+  },
   "4a41f9086a60c30e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -44401,6 +44417,14 @@
    "note": "KC 2 5.4 § glossary potocytosis (fs-id1442893), m66376 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "4fcfa317dfe5c4cf": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp30119280 (Halogen Hydrogen Compounds): 'Binary compounds containing only hydrogen and a halogen are hydrogen halides'",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -55158,6 +55182,14 @@
     "result": "agrees"
    }
   },
+  "63e6c23afcc47a56": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm73022512 \"Baking powder contains baking soda and a solid acid such as potassium hydrogen tartrate (cream of tartar), KHC4H4O6.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "63e8597208977703": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -59062,6 +59094,14 @@
     "result": "agrees"
    }
   },
+  "6bf4ac713b8d696c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136160016 part (b); key the source solution's (b) as printed, balanced",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6bf75ec69cacef61": {
    "verdict": "ok",
    "note": "glossary recall: diphyodont (fs-idm165784672) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -61198,6 +61238,14 @@
    "note": "locally built multiplechoice from the page's own opening sentence: '...mathematics, statistics, biochemistry, molecular biology, physiology, evolution, biodiversity, geology, and climatology.' Answer 'climatology' is the last field in that list; distractors astronomy/linguistics/economics do not appear anywhere in the module's text (checked by grep against the raw CNXML). Disclosed in footer as a local item. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "6fe6a63281e651b2": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp141680832 (Nitrogen Hydrogen Compounds): 'The commercial production of ammonia is by the direct combination of the elements in the Haber process'",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -72317,6 +72365,14 @@
   },
   "842c4c102784f230": {
    "verdict": "ok"
+  },
+  "842cb3184b9a3c4c": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm80443440 \"In the United States, sodium carbonate is extracted from the mineral trona, …\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "842f7cc50c413500": {
    "verdict": "ok",
@@ -94122,6 +94178,10 @@
     "result": "agrees"
    }
   },
+  "ac8edaa882733e31": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm24100896 (printed 51); model answer is the source solution verbatim"
+  },
   "ac90bdf491998399": {
    "verdict": "ok",
    "note": "glossary recall: cross-pollination (fs-idp72771312) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -108301,6 +108361,14 @@
   "c6751e976af77adf": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c676352b076888cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm136160016 part (a); key the source solution's (a) with Ca(OH)2's state left open (body display prints (s), source key (aq)); ruling 1 of rulings-18.6-r1",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

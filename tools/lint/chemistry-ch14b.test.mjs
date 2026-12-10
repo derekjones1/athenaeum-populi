@@ -204,6 +204,9 @@ test('3. the resolved forms and the references that name no one section pass', (
 
 test('3. chapterWithoutSection reads as before through the shared reader', () => {
   assert.equal(chapterWithoutSection('as discussed in the chapter on thermochemistry.\n').length, 1);
+  // 18.6 (December 9, 2026): "the chapter covering organic chemistry" passed where 18.5's "chapter on" was held.
+  assert.equal(chapterWithoutSection('will appear in the chapter covering organic chemistry.\n').length, 1);
+  assert.equal(chapterWithoutSection('will appear in the chapter covering organic chemistry (Section 20.1 Hydrocarbons).\n').length, 0);
   assert.equal(chapterWithoutSection('as discussed in the chapter on thermochemistry ([Section 5.3 Enthalpy](/x/)).\n').length, 0);
   assert.equal(chapterWithoutSection('described later in this chapter.\n').length, 0, 'not its phrase');
 });

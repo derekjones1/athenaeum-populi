@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 18,
-      "mappedSections": 93,
+      "mappedSections": 95,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8105,6 +8105,24 @@
       "moduleId": "m68832",
       "sourceTitle": "Structure and General Properties of the Nonmetals",
       "moduleSha256": "059e0f2ab732e9d7e816c57085a18fa9709928970845fc9bc13c16714cb57994"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.5",
+      "moduleId": "m68833",
+      "sourceTitle": "Occurrence, Preparation, and Compounds of Hydrogen",
+      "moduleSha256": "849e090538a3eb6c884f873e633c5f270791c0070065f353834b5a793fabb585"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.6",
+      "moduleId": "m68834",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Carbonates",
+      "moduleSha256": "3ac071edace0db3bb2075a11a5fc5b5ec6b77e5ccf347a153ffaf524f5d6ea62"
     }
   ],
   "appendices": [

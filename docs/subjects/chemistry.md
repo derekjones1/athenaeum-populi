@@ -1729,6 +1729,16 @@ themselves are free; the Roman numeral and every word are not.
     compound as an ionic compound, without prefixes."
     (`assets/js/lib/text/prefix-names.mjs`). A prefix name whose counts do
     not give the key's charge ("titanium trichloride") is incorrect.
+  - **A metalloid's compound is named either way, and the grader takes
+    both**: against a key of `tellurium(IV) oxide`, "tellurium dioxide" is
+    correct, as 18.3's own answer prints both names, so the prefix name is
+    never an `accept` member; the metalloids are boron, silicon, germanium,
+    arsenic, antimony, and tellurium (`prefix-names.mjs` `METALLOIDS`).
+    Every prefix the formula calls for is typed: "antimony trisulfide"
+    against `antimony(III) sulfide` is incorrect, where "diantimony
+    trisulfide" is correct. The two numeral slips below get the
+    metalloid's wording ("This element has more than one oxidation state,
+    …").
   - **A name typed without its Roman numeral, or with the charge as an
     ordinary number, is told so**: "iron chloride" against `iron(II)
     chloride` is incorrect with "This metal forms more than one ion, so the
@@ -2491,7 +2501,10 @@ Rules for the key and the stem:
   (4.2: Ca(OH)₂ in the reaction of calcium with water, which the section's
   solubility guidelines make a solid and the source's answer prints as
   aqueous). A stem that prints the states itself keeps them (4.1's
-  HI(*s*)), with a Source note.
+  HI(*s*)), with a Source note. **The page's own display of the same
+  reaction counts as its table does** (18.6: the body prints Ca(OH)₂(s)
+  for the reaction with CO₂ and the answer Ca(OH)₂(aq); the key carries no
+  state there, and the note says "one reactant").
 - **An equation key keeps the hydrogen ion the source prints, H⁺ or
   H₃O⁺**: the grader takes both notations for one answer, so the key is not
   rewritten into the other.

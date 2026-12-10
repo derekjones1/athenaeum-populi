@@ -17052,3 +17052,164 @@ Carried, unchanged: items 3–5, 7, and 8 of the entry above.
 Sections 18.5 onward (`docs/briefs/chemistry/run.md`); chapter 18 has
 twelve sections, four now on the site. 18.12's unread two-equation answer
 is the gate agent's first item when that section is reached.
+
+## Five recommendations of the 18.3–18.4 entry settled, and Sections 18.5 and 18.6 — an answer Appendix H rules out, a table row that is another reaction, and three claims a second reader found sources against (December 9, 2026)
+
+Derek accepted the five recommendations of the entry above. Two changed
+files: `docs/subjects/chemistry.md`'s `name` row gained the bullet "A
+metalloid's compound is named either way, and the grader takes both" (with
+"antimony trisulfide" still incorrect), and 18.4's sulfur figure gained a
+Source note and a footer clause, the parent having re-opened the image
+(only panel (a) draws rings); erratum 3958 says so. Items 1, 3, and 4 were
+"keep".
+
+Then Occurrence, Preparation, and Compounds of Hydrogen (m68833, 5 items,
+5 figures, 1 table) and Occurrence, Preparation, and Properties of
+Carbonates (m68834, 5 items, 2 figures), by
+`docs/briefs/chemistry/run.md` as a small run. Close-out: `npm test`
+13,044 pass; `verify:source-keys` 9,106 → 9,115 confirmed, 379 disclosed;
+coverage 5,901 → 5,907; ledger 20,316 → 20,326; replay 10,409 spans, none
+accepted; build, `check:build`, `source:verify` green; `verify:typed` on
+chapter 18: 64 keys, 0 not graded correct, and of 67 variants the one
+refused is 18.4's comma list.
+
+### Agents
+
+Peak context (`reader:measure`): Author 18.5 247k, Author 18.6 206k,
+Checker 18.5 200k, Checker 18.6 182k, claim pass 102k, consistency 214k,
+second look 84k, fix check 150k, blind solve (Fable) 61k, errata Clerk
+(Sonnet) 152k. Dropped, as the recipe's table allows for two sections with
+one numeric key and no new shape: the values agent, the run-facts and
+landing Clerks, the gate agent (no flag, no probe line), the rendered-page
+reader (the parent read three tiles and measured both pages at 390 px).
+Author 18.6 had left playbook lines 561–884 unread and was resumed to read
+them.
+
+### What the parent did not do as the recipe says
+
+- No `npm run ruling:try` on the rulings that reworded a stem or a hint:
+  the authors ran `verify-section` and the keys gate on each, and the fix
+  check read them.
+- The widened lint's test was not seen to fail first (the first run's
+  output was lost to a bad filter); the old pattern plainly did not match.
+
+### Gates taught
+
+- `chapterWithoutSection` (`tools/lint/chemistry-notation.mjs`) reads
+  "chapter covering …" as it reads "chapter on …": 18.6's "the chapter
+  covering organic chemistry" had passed where 18.5's "chapter on" was
+  held. One hit in the book, fixed.
+
+### Rulings
+
+- **Printed 57(c) of 18.6** (baking powder): the source's Na₃PO₄ cannot
+  form by Appendix H (HPO₄²⁻, 4.2 × 10⁻¹³, against H₂CO₃, 4.3 × 10⁻⁷). By
+  "A source equation that cannot be right by the book's own tables" it is
+  a `selfcheck` whose model answer stops at Na₂HPO₄, with an Appendix H
+  parenthesis and a Source note that names no product (erratum 3960, a
+  `solution` deviation). The checker found it; the author had reported
+  the 1:1 equation as "also balances".
+- **Printed 57(a)**: the body prints Ca(OH)₂(s), the answer (aq). The key
+  carries no state on Ca(OH)₂, as 4.2's does (3961); the playbook's
+  exception now names the page's own display beside its table.
+- **A parent ruling overturned by its author**: round 1 pointed (a)'s hint
+  at the passage that prints (a)'s key; the author applied it and cited
+  "A hint never points at a body passage that works the item's own
+  question". **And one overturned by the consistency reader**: the split
+  hints of (a) and (b) broke one-hint-per-family; they share one again.
+- **Corrected, each with a Source note**: 18.5's first table row (the
+  source prints a hydride's reaction with water, the water left out;
+  3964), the Summary's "lower reduction potentials than chromium" (3965),
+  hydrazine's ΔG°f and combustion ΔH° against Appendix G (3966), 18.6's
+  "alkaline earth metals of group 12" (3962).
+- **Kept as printed, each with a Source note that quotes a source the
+  parent read in the saved file and whose address the parent opened**:
+  hydrogen's "two thirds" to ammonia (IEA, 3968), ammonia burning to NO
+  (EPA, 3969), white phosphorus in base giving hydrogen phosphite
+  (Ullmann's as quoted by PubChem, 3970, suspected), and the two glossary
+  entries that mix a salt and an ion (3963, no outside source).
+- **Stands**: "bromine oxidizes iodine" (the iodine of HI goes from −1 to
+  0) — the author, the claim pass, and the solver each read it as a slip;
+  H₂S(g) in the hydrolysis equilibrium.
+- **"the chapter on organic chemistry"** takes "(Section 20.1
+  Hydrocarbons)" in plain text on both pages, as 2.7's does.
+- **The fix check**: six wordings, among them a note that pointed at the
+  wrong paragraph, a quotation that hid an elision, and "AP-42", a name
+  the saved EPA page does not print.
+
+### The blind solve
+
+7 items, 7 agree, none flagged. The solver's notes: the Ca(OH)₂ item is
+answerable by copying the body (disclosed in the footer); "Haber-Bosch"
+and the singular "halide" are refused (the module prints neither).
+
+### Earlier pages
+
+18.1's plain-text "Section 18.5 …" is a link now, and its footer says so.
+The landing and the cover list the two sections.
+
+### Errata
+
+3960–3970, eleven entries, drafted by a Clerk; the parent checked every
+quotation by script against the CNXML, the pages, and the saved sources,
+and widened 18.5's footer clause for 3968–3970 where the Clerk found it
+said where each note stood and not what it was on. Ten decisions entries.
+
+### Lessons, and where each went
+
+- A "General Equation" table's rows; a Summary sentence that states a
+  direction; a class named with a group number and a glossary entry that
+  calls an ion a salt; the product of a named descriptive reaction; a
+  share of world production, and the IEA address that can be fetched →
+  `claim-pass.md`, five bullets.
+- The state-open exception covers the page's own display → the playbook's
+  "An equation key keeps the source's state symbols".
+- A ruling that points a hint at a passage is checked for whether the
+  passage works the item → `run.md` §2, "A hint is read against what it
+  points at".
+- "chapter covering" → the lint above.
+
+### Documents changed, before and after
+
+`docs/subjects/chemistry.md`: the `name` bullet above; and after "A stem
+that prints the states itself keeps them (4.1's HI(*s*)), with a Source
+note.": "**The page's own display of the same reaction counts as its
+table does** (18.6: …)". `docs/briefs/chemistry/claim-pass.md`: the
+"Currently …" bullet extended with shares of world production and the
+IEA's addresses, and four bullets added after it. `docs/briefs/chemistry/run.md`:
+the first sub-bullet of "A hint is read against what it points at"
+extended with the 18.6 case.
+
+The `\dfrac` watch list: none this run.
+
+### For Derek
+
+1. **18.5's first table row is corrected to hydrogen's reaction with the
+   metal** (2M + H₂ ⟶ 2MH or M + H₂ ⟶ MH₂). The other repair would keep
+   the source's reaction and add the water. *Recommendation:* keep; the
+   table's title and the paragraph the note names both describe this one.
+2. **"bromine oxidizes iodine" is kept with no note**, though three
+   readers took it for "iodide". *Recommendation:* leave it; the sentence
+   is true of the iodine in HI. To take the other side, change the word
+   and add a Source note and an erratum.
+3. **Printed 57(c) is a self-check, so 18.6 has four auto-graded items of
+   five.** The rule for an equation the book's tables rule out makes it
+   one. *Recommendation:* keep.
+4. **"Haber-Bosch" is graded wrong** on 18.5's added cloze, since the
+   module never prints it. *Recommendation:* leave it; the stem quotes the
+   sentence.
+5. **Two later modules repeat claims this run put notes on**: m68835
+   (18.7) says "Burning ammonia is the commercial method of preparing
+   nitric oxide", and m68837 (18.9) calls HPO₃²⁻ "the hydrogen phosphate
+   ion". *Recommendation:* the runs that write those sections rule on
+   them with this entry open.
+
+Carried, unchanged: item 6 of the entry above, and its carried items.
+
+### Next
+
+Sections 18.7 onward (`docs/briefs/chemistry/run.md`); chapter 18 has
+twelve sections, six now on the site. 18.7 opens with the claim in item 5
+and five drawing answers whose stems the probe reads as one text; 18.12's
+unread two-equation answer is the gate agent's first item when that
+section is reached.

@@ -89,10 +89,11 @@ chemistry, and nuclear chemistry.
   batteries and fuel cells, corrosion, and electrolysis.
 - **Representative Metals, Metalloids, and Nonmetals** — periodicity, the
   occurrence and preparation of the representative metals, and the
-  structure and general properties of the metalloids and of the nonmetals;
-  the occurrence, preparation, and properties of hydrogen, carbonates,
-  nitrogen, phosphorus, oxygen, sulfur, the halogens, and the noble gases
-  are being written.
+  structure and general properties of the metalloids and of the nonmetals,
+  and the occurrence, preparation, and compounds of hydrogen and properties
+  of carbonates; the occurrence, preparation, and properties of nitrogen,
+  phosphorus, oxygen, sulfur, the halogens, and the noble gases are being
+  written.
 
 ## Appendices
 

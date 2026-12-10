@@ -121,4 +121,22 @@ serious in one line each.
   prize citation and the first paper, and grep the bundle for the same
   discovery's year in another chapter (graphene: 2003 here, 2004 in 10.5).
 - **"Currently", "recently", "no commercial applications", "most of the
-  supply"** are dated claims, read as an agency's position is.
+  supply"** are dated claims, read as an agency's position is; so is a
+  share of world production (18.5: "two thirds of the world's hydrogen").
+  The IEA's site refuses a fetch and its report PDFs
+  (`iea.blob.core.windows.net`) do not.
+- **Every row of a "General Equation" table is balanced and read against
+  the table's title** (18.5: a hydride's reaction with water, the water
+  left out, in a table of hydrogen's reactions with the elements).
+- **A Summary sentence that states a direction — "lower", "higher",
+  "more", "less" than a named thing — is re-derived from the body's own
+  example and the appendix** (18.5: "lower reduction potentials than
+  chromium" against CuO and Appendix L).
+- **A class named with a group number is a classification claim**
+  ("the alkaline earth metals of group 12", 18.6), and so is a glossary
+  entry that calls an ion a salt: read related entries against each other
+  and against the body's first use of the term.
+- **The product of a named descriptive reaction is a claim** an equation
+  that balances does not settle (18.5: ammonia burning to NO; white
+  phosphorus in base): grep the later descriptive modules for the same
+  reaction and report where they repeat it.

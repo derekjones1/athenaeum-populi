@@ -12787,6 +12787,119 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3957,
       "rationale": "\"There currently are no commercial applications of graphene\": the University of Manchester describes a graphene-infused sports shoe from a collaboration that began in 2018. The page keeps the sentence, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68834",
+      "sourceElementIds": [
+        "fs-idm136160016"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3960,
+      "rationale": "The answer to printed 57(c) gives Na₃PO₄ from NaHCO₃ and NaH₂PO₄; by Appendix H the hydrogen phosphate ion is far too weak an acid to give its hydrogen ion to hydrogen carbonate. The item is a self-check whose model answer is the equation that stops at Na₂HPO₄, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68834",
+      "sourceElementIds": [
+        "fs-idm136160016",
+        "fs-idm95180416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3961,
+      "rationale": "The answer to printed 57(a) prints Ca(OH)₂(aq) where the module's own body equation prints Ca(OH)₂(s). The key carries no state on Ca(OH)₂, so either is graded right, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68834",
+      "sourceElementIds": [
+        "fs-idm3347424"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3962,
+      "rationale": "\"The carbonates of the alkaline earth metals of group 12 and lead(II)\": the alkaline earth metals are group 2. The page prints \"of the alkaline earth metals, of the group 12 metals, and of lead(II)\", with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/06-occurrence-preparation-and-properties-of-carbonates.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68834",
+      "sourceElementIds": [
+        "fs-idm120874064",
+        "fs-idp29769440"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3963,
+      "rationale": "The glossary entries for bicarbonate anion and hydrogen carbonate each name a salt in one place and an ion in another. Both are kept as printed, with a Source note after the Key terms. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp87200896"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3964,
+      "rationale": "The first row of the table of hydrogen's reactions with the elements prints MH or MH₂ ⟶ MOH or M(OH)₂ + H₂, a hydride's reaction with water with the water left out. The page prints 2M + H₂ ⟶ 2MH or M + H₂ ⟶ MH₂, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp117802464"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3965,
+      "rationale": "The Summary says hydrogen reduces the oxides of metals with \"lower reduction potentials than chromium\"; by Appendix L copper (+0.337 V), whose oxide the section's example reduces, stands above chromium (−0.744 V). The page prints \"higher\", with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp56755808",
+        "fs-idp45157536"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3966,
+      "rationale": "Hydrazine's ΔG°f printed 149.2 kJ/mol where Appendix G gives 149.43, and its combustion ΔH° printed −621.5 kJ/mol where Appendix G gives −622.29. The page prints 149.4 and −622.3, each with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp151776640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3968,
+      "rationale": "\"Two thirds of the world's hydrogen production is devoted to the manufacture of ammonia\": the International Energy Agency's Global Hydrogen Review 2023 gives ammonia a smaller share. The page keeps the sentence, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp73406480"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3969,
+      "rationale": "\"Ammonia burns in air, giving NO and water\": the U.S. Environmental Protection Agency's section on nitric acid gives nitric oxide as the product over a platinum–rhodium catalyst. The page keeps the sentence, with a Source note. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68833",
+      "sourceElementIds": [
+        "fs-idp87583584"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3970,
+      "rationale": "White phosphorus in hot base printed as giving the hydrogen phosphite ion; Ullmann's Encyclopedia, as quoted by PubChem, gives phosphine and sodium hypophosphite. The page keeps the equation, with a Source note; suspected. Decided December 9, 2026."
     }
   ]
 }

@@ -530,7 +530,10 @@ ship.
 - **A hint is read against what it points at, for THIS item**, by the
   checker, by the parent when it rules, and by the fix check:
   - a hint that names a body passage or a figure, against what that
-    passage or figure says of this item's species;
+    passage or figure says of this item's species — and a ruling that
+    points a hint at a passage is checked first for whether the passage
+    works the item's own question (18.6: the parent sent (a) to the
+    passage that prints its key, and the author refused it by the rule);
   - a hint that points at a figure, with the figure as the learner has it
     at that item (10.4's carbon diagram is unlabeled until the drawing
     parts that follow);
