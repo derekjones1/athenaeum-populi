@@ -652,6 +652,16 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     { shown: 'Ag(NH3)2+', typed: 'AgCl + 2NH3 -> Ag(NH3)2+ + Cl-', key: AMMINE, form: 'equation', status: 'correct' },
     { shown: '[Ag(NH3)2]+', typed: 'AgCl + 2NH3 -> [Ag(NH3)2]+ + Cl-', key: AMMINE, form: 'equation', status: 'correct' },
     { shown: 'Ag(NH3)2+', key: '[Ag(NH₃)₂]⁺', form: 'formula', status: 'form', aside: true },
+    // Chapter 19's coordination formulas (December 10, 2026): brackets left
+    // out, the charge inside them, the complex ion alone, and an isomer.
+    { shown: 'KAg(CN)2', key: 'K[Ag(CN)₂]', form: 'formula', status: 'form' },
+    { shown: 'Zn(OH)4^2-', key: '[Zn(OH)₄]²⁻', form: 'formula', status: 'form' },
+    { shown: '[Zn(OH)4^2-]', key: '[Zn(OH)₄]²⁻', form: 'formula', status: 'form' },
+    { shown: '[Zn(OH)4^3-]', key: '[Zn(OH)₄]²⁻', form: 'formula', status: 'incorrect', aside: true },
+    { shown: '[Co(H2O)6]^2+', key: '[Co(H₂O)₆]Cl₂', form: 'formula', status: 'form' },
+    { shown: '[Cr(NH3)6][Co(CN)6]', key: '[Co(NH₃)₆][Cr(CN)₆]', form: 'formula', status: 'incorrect' },
+    { shown: '[Co(NH3)5Cl]Br', key: '[Co(NH₃)₅Br]Cl', form: 'formula', status: 'incorrect' },
+    { shown: '[PtCl2(NH3)2]', key: '[Pt(NH₃)₂Cl₂]', form: 'formula', status: 'form', aside: true },
     // Chapter 5: a fractional coefficient, the doubled equation, and (s, graphite) (November 14, 2026).
     { shown: '4C + 5H2 + 1/2O2 -> C2H5OC2H5', key: ETHER, form: 'equation', status: 'correct' },
     { shown: '4C + 5H2 + 0.5O2 -> C2H5OC2H5', key: ETHER, form: 'equation', status: 'correct' },
@@ -1151,11 +1161,13 @@ test('no typing example shown beside a formula field is an item\'s key', async (
     // An example ends at its comma, or at the period that closes it — the
     // guide's last word or, since the equation guide gained a sentence on
     // state symbols (November 14, 2026), the end of its first sentence.
-    ...quoted(guide, /(?:: |, )([A-Z0-9][^,']*?)(?=,|\.(?:'| ))/g),
+    // …or at its square bracket's start, a complex's (19.2's coordination formulas).
+    ...quoted(guide, /(?:: |, )([A-Z0-9[][^,']*?)(?=,|\.(?:'| ))/g),
     ...quoted(grader, /plain numbers, like ([^.']+)\./g),
     ...quoted(solve, /`([^`]+)`/g).filter((text) => /[A-Z]/.test(text) && !/answerForm/.test(text)),
   ];
-  assert.ok(examples.includes('Ca3(PO4)2') && examples.includes('Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)') && examples.includes('Na2CO3.10H2O'),
+  assert.ok(examples.includes('Ca3(PO4)2') && examples.includes('Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)') && examples.includes('Na2CO3.10H2O')
+    && examples.includes('[Ni(H2O)6]^2+') && examples.includes('Na3[CrF6]'),
     `the examples are read: ${examples.join(' | ')}`);
   const keys = [];
   for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
@@ -1189,6 +1201,10 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   const pattern = new RegExp(literal[1], 'g');
   const pieces = (text) => [...text.matchAll(pattern)].map((m) => m[0]);
   assert.deepEqual(pieces(GUIDE.formula), ['Ca3(PO4)2,', 'TeO3^2-.']);
+  // A formula key that holds a complex's square brackets gets its own line
+  // (19.2), so the guide under every other formula field is not lengthened.
+  assert.deepEqual(pieces(GUIDE['formula-complex']), ['Na3[CrF6],', '[Ni(H2O)6]^2+.']);
+  assert.match(component, /if \(form === 'formula' && \/\\\[\/\.test\(key\)\) return GUIDE\['formula-complex'\];/);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);
@@ -1343,7 +1359,7 @@ test('every Chemistry name keyed with a charge answers its Greek-prefix name wit
 // get both verdicts, no gate may read either typing as the key, and the
 // next charge up, typed as a number, must get neither.
 test('every Chemistry name keyed with a charge says when its numeral is missing or typed as a number', async () => {
-  const { gradeText, checkText, ARABIC_NUMERAL_MESSAGE, MISSING_NUMERAL_MESSAGE, METALLOID_MISSING_NUMERAL_MESSAGE, METALLOID_ARABIC_NUMERAL_MESSAGE } = await import('../../assets/js/lib/text/check-text.mjs');
+  const { gradeText, checkText, isCoordinationName, ARABIC_NUMERAL_MESSAGE, MISSING_NUMERAL_MESSAGE, METALLOID_MISSING_NUMERAL_MESSAGE, METALLOID_ARABIC_NUMERAL_MESSAGE, COORDINATION_MISSING_NUMERAL_MESSAGE, COORDINATION_ARABIC_NUMERAL_MESSAGE } = await import('../../assets/js/lib/text/check-text.mjs');
   const { METALLOIDS } = await import('../../assets/js/lib/text/prefix-names.mjs');
   const { pageItems } = await import('../verify/verify-source-keys.mjs');
   const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII'];
@@ -1361,8 +1377,10 @@ test('every Chemistry name keyed with a charge says when its numeral is missing 
       const charge = ROMAN.indexOf(numeral.toUpperCase());
       const without = `${metal}${rest}`;
       const metalloid = METALLOIDS.has(metal.toLowerCase());
-      assert.deepEqual(gradeText(without, item.answer, options), { status: 'incorrect', message: metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE }, `${where}: ${without}`);
-      assert.deepEqual(gradeText(`${metal}(${charge})${rest}`, item.answer, options), { status: 'form', message: metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE }, `${where}: ${metal}(${charge})${rest}`);
+      // A coordination name (19.2's "diamminedichlorozinc(II)") says the name gives the oxidation state.
+      const coordination = isCoordinationName(item.answer);
+      assert.deepEqual(gradeText(without, item.answer, options), { status: 'incorrect', message: coordination ? COORDINATION_MISSING_NUMERAL_MESSAGE : metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE }, `${where}: ${without}`);
+      assert.deepEqual(gradeText(`${metal}(${charge})${rest}`, item.answer, options), { status: 'form', message: coordination ? COORDINATION_ARABIC_NUMERAL_MESSAGE : metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE }, `${where}: ${metal}(${charge})${rest}`);
       assert.deepEqual(gradeText(`${metal}(${charge + 1})${rest}`, item.answer, options), { status: 'incorrect' }, `${where}: the next charge, as a number`);
       for (const typed of [without, `${metal}(${charge})${rest}`]) assert.equal(checkText(typed, item.answer, options), 'incorrect', `${where}: no gate reads ${typed} as the key`);
     }

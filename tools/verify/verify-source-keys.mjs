@@ -3032,6 +3032,122 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4001,
     reason: 'the source\'s answer says sulfur forms double bonds only at high temperatures, where the section keys SO₂ and SO₃ as sp² and Section 18.4 says sulfur–oxygen π bonds are well known, and it gives no reason; the model answer narrows the sentence to sulfur–sulfur double bonds and adds Section 18.4\'s reason (size and orbital overlap), with a Source note after the block',
   },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idm273943792#check',
+    kind: 'solution',
+    erratum: 4027,
+    reason: 'the Check Your Learning answer calls CO "the reducing agent that accepts electrons"; a reducing agent gives up electrons (Section 4.2), as the module\'s own Example "Refining Redox" says of silver, which "loses electrons" as it is oxidized; the model answer writes "gives up electrons", with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idm283590960(e)',
+    kind: 'key',
+    erratum: 4028,
+    sourcePrint: '[Kr]5s²4d⁶',
+    reason: 'the source\'s answer prints Ru as [Kr]5s²4d⁶, where the table of electron configurations in Section 6.4 gives ruthenium [Kr]5s¹4d⁷; the configuration text-in keys the table\'s, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idp5436400(b)',
+    kind: 'key',
+    erratum: 4029,
+    sourcePrint: 'FeCl₃(aq) + 3Na⁺(aq) + 3OH⁻(aq) ⟶ Fe(OH)₃(s) + 3Na⁺(aq) + 3Cl⁺(aq)',
+    reason: 'the source\'s answer prints the chloride product as 3Cl⁺(aq), so the equation does not balance in charge; the equation text-in keys 3Cl⁻(aq), with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idp5436400(f)',
+    kind: 'key',
+    erratum: 4030,
+    sourcePrint: 'Ti(s) + xsF₂(g) ⟶ TiF₄(g)',
+    reason: 'the source\'s answer writes "xs" (excess) where fluorine\'s coefficient stands, so the equation does not balance; the equation text-in keys Ti(s) + 2F₂(g) ⟶ TiF₄(g), with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idm278997936(b)',
+    kind: 'solution',
+    erratum: 4031,
+    reason: 'the source\'s answer, 4TiCl₃(s) + CrO₄²⁻(aq) + 8H⁺(aq) ⟶ 4Ti⁴⁺(aq) + Cr(s) + 4H₂O(l) + 12Cl⁻(aq), is for titanium(III) chloride and chromate ion, not the iron(II) chloride and dichromate ion the question names, and it does not balance in charge; the model answer is the oxidation of iron(II) by dichromate in acid, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idm278997936(f)',
+    kind: 'solution',
+    erratum: 4032,
+    reason: 'the source\'s answer, CrCl₃(s) + 3NaOH(aq) ⟶ Cr(OH)₃(s) + 3Na⁺(aq) + 3Cl⁻(aq), is for chromium(III) chloride, not the iron(III) chloride the question names; the model answer is the same reaction for the question\'s own reactants, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md',
+    exercise: 'fs-idm232830240(c)',
+    kind: 'key',
+    erratum: 4033,
+    sourcePrint: 'MnO⁴⁻ + 5Fe²⁺ + 8H⁺ ⟶ Mn²⁺ + 5Fe₃ + 4H₂O',
+    reason: 'the source\'s answer prints permanganate as MnO⁴⁻ and iron(III) as Fe₃, with no charge, so the equation balances in neither atoms nor charge; the equation text-in keys MnO₄⁻(aq) + 5Fe²⁺(aq) + 8H⁺(aq) ⟶ Mn²⁺(aq) + 5Fe³⁺(aq) + 4H₂O(l), with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp151424672(d)',
+    kind: 'solution',
+    erratum: 4055,
+    reason: 'the source\'s answer gives the coordination number and formula and lists no isomers, though the question asks for all isomers where appropriate; the model answer names the isomers from the Isomerism in Complexes subsection\'s own text and figures, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp151424672(e)',
+    kind: 'solution',
+    erratum: 4055,
+    reason: 'the source\'s answer gives the coordination number and formula and lists no isomers, though the question asks for all isomers where appropriate; the model answer names the isomers from the Isomerism in Complexes subsection\'s own text and figures, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp151424672(g)',
+    kind: 'solution',
+    erratum: 4055,
+    reason: 'the source\'s answer gives the coordination number and formula and lists no isomers, though the question asks for all isomers where appropriate; the model answer names the isomers from the Isomerism in Complexes subsection\'s own text and figures, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp39161552(b)',
+    kind: 'key',
+    erratum: 4056,
+    reason: 'the source\'s answer prints "tetraaminecopper(II) ion", one m short: NH₃ as a ligand is "ammine" (the Naming of Complexes subsection\'s own word, and its table of ligands), "amine" being an organic compound\'s class; the page keys "tetraamminecopper(II)", with a Source note after the naming items',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp39161552(c)',
+    kind: 'key',
+    erratum: 4056,
+    reason: 'the source\'s answer prints "tetraaminedibromocobalt(III) sulfate", one m short: NH₃ as a ligand is "ammine" (the Naming of Complexes subsection\'s own word, and its table of ligands), "amine" being an organic compound\'s class; the page keys "tetraamminedibromocobalt(III) sulfate", with a Source note after the naming items',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp39161552(d)',
+    kind: 'key',
+    erratum: 4056,
+    reason: 'the source\'s answer prints "tetraamineplatinum(II) tetrachloroplatinate(II)", one m short: NH₃ as a ligand is "ammine" (the Naming of Complexes subsection\'s own word, and its table of ligands), "amine" being an organic compound\'s class; the page keys "tetraammineplatinum(II) tetrachloroplatinate(II)", with a Source note after the naming items',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp39161552(f)',
+    kind: 'key',
+    erratum: 4056,
+    reason: 'the source\'s answer prints "diaminedibromopalladium(II)", one m short: NH₃ as a ligand is "ammine" (the Naming of Complexes subsection\'s own word, and its table of ligands), "amine" being an organic compound\'s class; the page keys "diamminedibromopalladium(II)", with a Source note after the naming items',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md',
+    exercise: 'fs-idp39161552(h)',
+    kind: 'key',
+    erratum: 4056,
+    reason: 'the source\'s answer prints "diaminedichlorozinc(II)", one m short: NH₃ as a ligand is "ammine" (the Naming of Complexes subsection\'s own word, and its table of ligands), "amine" being an organic compound\'s class; the page keys "diamminedichlorozinc(II)", with a Source note after the naming items',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md',
+    exercise: 'fs-idm69906288',
+    kind: 'solution',
+    erratum: 4076,
+    reason: 'the source\'s answer drawing for [FeF₆]³⁻ puts six electrons in the d orbitals, where iron(III) has five, all unpaired; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3564,8 +3680,10 @@ function sampleChanges(answer, model) {
  * correct answer …" (4.2); "Explain how you could experimentally determine
  * …" (1.1: a method, of which the source gives one). Added November 24,
  * 2026 with the fix pass that put those three in the sample-answer form.
+ * "Identify at least two biologically important metals …" (19.2's chelation
+ * Check Your Learning, source answer "Ca, Fe, Zn, and Cu"): December 10, 2026.
  */
-const ASKS_FOR_A_SET_RE = /\bwrite a set of\b|\bidentify an? (?:molecule|compound|substance|element|ion)\b|\bmore than one correct answer\b|\bexplain how you could\b|\bidentify (?:two|three|four|\d+) sets of\b/i;
+const ASKS_FOR_A_SET_RE = /\bwrite a set of\b|\bidentify an? (?:molecule|compound|substance|element|ion)\b|\bmore than one correct answer\b|\bexplain how you could\b|\bidentify (?:two|three|four|\d+) sets of\b|\bidentify at least (?:one|two|three|four|\d+)\b/i;
 
 /**
  * An answer that is two alternatives, either right: two comma lists of as
@@ -3647,6 +3765,17 @@ export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   if (shortSolutionWords(exercise.solution) <= SHORT_SOLUTION_WORDS
     && phraseCoverage(exercise.solution, item.model) >= 0.95) {
     return { status: 'reworded', exercise, coverage, detail: 'short source solution carried whole in the model answer' };
+  }
+  // A source "none" to "Specify whether the following complexes have
+  // isomers" (19.2's printed 33(b)), the model answer a sentence that states
+  // none of that noun — "The complex has no isomers.", "… does not have any
+  // isomers." — as the choice judge reads a "Does … have …?" (December 10, 2026).
+  {
+    const asked = /\bwhether\b[^.?]*?\bha(?:s|ve)\s+(?:any\s+)?([a-z]+?)(?:es|s)?\b/i.exec(item.question);
+    if (asked && /^\s*none\s*\.?\s*$/i.test(normalizeWhitespace(exercise.solution))
+      && new RegExp(`\\b(?:no|not\\s+have\\s+any|not\\s+any)\\s+${asked[1]}`, 'i').test(item.model)) {
+      return { status: 'reworded', exercise, coverage, detail: `the source's "none" stated as no ${asked[1]}s in the model answer` };
+    }
   }
   // "Answers will vary. Sample answer: Gatorade contains ..." (Chemistry 1.2):
   // the sample is one answer among many, so the page's model answer opens
@@ -4334,14 +4463,23 @@ function sortedSentence(unit, question) {
  * 18.12). No species: the equation is compared without it, so the page's key
  * without the words is the source's equation (the stem names the condition).
  */
-export const CONDITION_OVER_ARROW = /([⟶→⇌])\s*(?:Δ\s*|(?:[a-z]{4,}\s+)+)(?=\d*\s*[A-Z([])/g;
+// …or water, the solvent, set over the arrow with no state of its own and
+// a product right after it: "→ H 2 O Fe ( OH ) 3 ( s ) + …" (19.1's printed
+// 21(b)). Water as a product carries its state or a "+" ("2H 2 O ( l )").
+export const CONDITION_OVER_ARROW = /([⟶→⇌])\s*(?:Δ\s*|(?:[a-z]{4,}\s+)+|H\s*_?\s*2\s*O\s+(?=\d*\s*[A-Z[]))(?=\d*\s*[A-Z([])/g;
 export const withoutArrowCondition = (text) => String(text ?? '').replace(CONDITION_OVER_ARROW, '$1 ');
 
 // A label BEFORE its equation may open with a capital and carry a word in
 // parentheses — "Cathode (reduction): … ; Anode (oxidation): … ; Overall
 // reaction: …" (18.2's printed 3) — read as "cathode reduction", "anode
 // oxidation", "overall reaction"; its third group is that parenthesis.
-const EQUATION_LABEL = /\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*\(\s*([a-z]{3,})\s*\)\s*:|\(\s*([a-z]{3,}(?:\s+[a-z]{3,})*)\s*\)|\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*:/g;
+// A clause of time before its equation — "As CN^{−} is added, Ag^{+} … As
+// more CN^{−} is added, …" (19.1's printed 23), the fifth group — ends the
+// equation before it and labels none: "as CN⁻ is added" and "as more CN⁻ is
+// added" share every word but one, and the second introduces two equations,
+// so no closing could name one of the three by it. An item is held to its
+// equation by the formulas its closing names (`byNamedSpecies`).
+const EQUATION_LABEL = /\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*\(\s*([a-z]{3,})\s*\)\s*:|\(\s*([a-z]{3,}(?:\s+[a-z]{3,})*)\s*\)|\b([A-Za-z][a-z]{2,}(?:\s+[a-z]{3,})*)\s*:|\b(As\s(?:more\s)?[^,;:]{1,30}?\sis\s(?:added|heated|removed|cooled)),/g;
 
 /**
  * The equations an answer prints, in order, as `{ label, canon, printed }` —
@@ -4434,7 +4572,7 @@ export function answerEquations(answer) {
   for (const match of text.matchAll(EQUATION_LABEL)) {
     const segment = text.slice(at, match.index);
     if (match[3]) push(segment, match[3]);
-    else { push(segment, ''); before = match[1] ? `${match[1]} ${match[2]}` : match[4]; }
+    else { push(segment, ''); before = match[1] ? `${match[1]} ${match[2]}` : match[4] ?? ''; }
     at = match.index + match[0].length;
   }
   push(text.slice(at), '');
@@ -4556,8 +4694,26 @@ function askedEquations(equations, question) {
   const unique = (label) => wordsOf(label).filter((word) => labels.filter((other) => wordsOf(other).includes(word)).length === 1);
   const byLabel = equations.filter((entry) => entry.label && unique(entry.label).some((word) => closing.includes(` ${word} `)));
   if (byLabel.length && new Set(byLabel.map((entry) => entry.label)).size === 1) return byLabel;
+  const named = byNamedSpecies(equations, question);
+  if (named) return named;
   if (labels.length) return null;
   return byElement(equations, closing) ?? byReactant(equations, question);
+}
+
+/**
+ * Of several equations, labelled or not, the ONE that holds every formula the
+ * closing sentence names, on either side, where it names two or more:
+ * "Enter the equation for the reaction of Ag⁺ that forms AgCN." → of 19.1's
+ * printed 23 ("Ag⁺ + CN⁻ ⟶ AgCN", "Ag⁺ + 2CN⁻ ⟶ [Ag(CN)₂]⁻", "AgCN + CN⁻ ⟶
+ * [Ag(CN)₂]⁻") the first. Null otherwise.
+ */
+function byNamedSpecies(equations, question) {
+  const closing = String(question).split(/(?<=[.?!:][)”’"]?)\s+/).filter((sentence) => !/^Type\b/.test(sentence.trim())).pop() ?? '';
+  const speciesOf = (entry) => entry.canon.split(/\s*(?:->|<=>)\s*|\s+\+\s+/).map((species) => species.trim().replace(/^\d+(?:\.\d+)?/, ''));
+  const named = [...new Set(closing.split(/\s+/).map((word) => chemCanon(word.replace(/[.,;:?]+$/, ''), 'formula')).filter(Boolean))];
+  if (named.length < 2) return null;
+  const holding = equations.filter((entry) => named.every((formula) => speciesOf(entry).includes(formula)));
+  return holding.length === 1 ? holding : null;
 }
 
 /**
@@ -4848,6 +5004,43 @@ export function loneChargeStylePair(answer, question) {
   if (!match || !ALL_SYMBOLS.has(match[1])) return null;
   const numeral = printedNumerals(`${match[3] === '+' ? '' : '−'}${match[2]}`)[0];
   return numeral ? { symbol: match[1], numeral } : null;
+}
+
+/**
+ * An oxidation state the answer prints as the metal's ION and nothing else —
+ * "Sc^{3+}", "Cu^{+}", "Fe^{2+} and Fe^{3+}" (19.1's printed 25, "Give the
+ * oxidation state of the metal for each of the following oxides") — under a
+ * question that asks an oxidation state or number of that element:
+ * `{ symbol, charges }`, the charges signed, else null. The element is the
+ * one the closing names ("Enter the oxidation state of Fe …"); an ion of
+ * another element is no answer to it.
+ */
+export function ionOxidationStates(answer, question) {
+  if (!/\boxidation (?:states?|numbers?)\b/i.test(String(question ?? ''))) return null;
+  const pieces = String(answer ?? '').trim().replace(/[.;]\s*$/, '').split(/\s*,\s*(?:and\s+)?|\s+and\s+/).filter(Boolean);
+  const ions = pieces.map((piece) => /^([A-Z][a-z]?)\s*\^\s*\{?\s*(\d*)\s*([+−–-])\s*\}?$/.exec(piece.trim()));
+  if (!ions.length || !ions.every(Boolean) || !ions.every((ion) => ALL_SYMBOLS.has(ion[1]))) return null;
+  const symbols = new Set(ions.map((ion) => ion[1]));
+  if (symbols.size !== 1) return null;
+  const symbol = [...symbols][0];
+  const asked = /\boxidation (?:state|number)s? of\s+([A-Z][a-z]?)\b/.exec(askedClosing(question))?.[1];
+  if (asked && asked !== symbol) return null;
+  const charges = [...new Set(ions.map((ion) => Number(ion[2] || 1) * (ion[3] === '+' ? 1 : -1)))].sort((a, b) => a - b);
+  return { symbol, charges };
+}
+
+/**
+ * A count the answer states as none of its noun — "The complex does not have
+ * any unpaired electrons." (19.3's printed 45), "no unpaired electrons" —
+ * under a closing that asks "the number of" that noun: true, else false.
+ * Only the noun the closing asks; a clause that negates another ("does not
+ * have any geometric isomers") says nothing of it.
+ */
+export function statedNone(answer, closing) {
+  const asked = /\bnumber of\s+((?:[a-z]+\s+)?[a-z]+?)s?\b\s*\.?\s*$/i.exec(String(closing ?? '').trim().replace(/\s+(?:in|as)\s+.*$/, ''));
+  if (!asked) return false;
+  const noun = asked[1].toLowerCase();
+  return new RegExp(`\\b(?:(?:does|do|did|will|would)\\s+not\\s+have\\s+any|has\\s+no|have\\s+no|there\\s+are\\s+no|no)\\s+${noun.replace(/\s+/g, '\\s+')}s?\\b`, 'i').test(String(answer ?? ''));
 }
 
 /**
@@ -5248,7 +5441,10 @@ export function carriedWord(unit, units, item) {
   const asked = new Set(words(item.question));
   const added = words(item.model).filter((word) => !asked.has(word));
   // The word pieces: the answer with each number and the unit after it taken out.
-  const pieces = new Set(words(said.replace(/[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[^}]*\})?(?:\s+[^\s;]+)?/g, ' ')));
+  // A formula after a count is no unit ("6, [Co(en)2Br2]NO3", 19.2's printed
+  // 27(g), the count a fill-in and the formula a self-check): a token that
+  // opens on a bracket stays a piece, and a subscript ("Br _2") is no number.
+  const pieces = new Set(words(said.replace(/(?<![_^{]\s?)[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[^}]*\})?(?:\s+(?![[(])[^\s;]+)?/g, ' ')));
   return added.length && added.every((word) => pieces.has(word)) ? added.join(' ') : null;
 }
 
@@ -6282,6 +6478,34 @@ export function reactionClause(answer, stem, closing) {
   return segments[at];
 }
 
+/**
+ * The clause of an answer said of the one complex ion a closing names — 19.1's
+ * printed 15 asks "whether the complex ions, [Co(H₂O)₆]²⁺ and/or
+ * [Co(NH₃)₆]²⁺, can be oxidized …" and answers "E ° = −0.6 V, E ° is negative
+ * so this reduction is not spontaneous. E ° = +1.1 V": one potential fill-in
+ * and one verdict choice per complex, each closing naming its complex. The
+ * answer is cut before each "E ° =" that opens a value; the complexes of the
+ * stem's last sentence are matched to the pieces in order. Null unless the
+ * counts agree and the closing names exactly one of them.
+ */
+const COMPLEX_ION = /\[[^\]]+\]\d*[+-]?/g;
+export function complexClause(answer, stem, closing) {
+  const last = String(stem ?? '').split(/(?<=[.?!])\s+(?=[A-Z])/).pop();
+  const complexes = [...new Set(formulaChars(last).match(COMPLEX_ION) || [])];
+  if (complexes.length < 2) return null;
+  const pieces = String(answer ?? '').split(/(?=\bE\s*°\s*=)/).map((piece) => piece.trim()).filter((piece) => /^E\s*°\s*=/.test(piece));
+  if (pieces.length !== complexes.length) return null;
+  const named = [...new Set(formulaChars(closing).match(COMPLEX_ION) || [])].filter((complex) => complexes.includes(complex));
+  if (named.length !== 1) return null;
+  return pieces[complexes.indexOf(named[0])];
+}
+
+/** The yes or no a potential's sign states where its clause has no verdict word: "E ° = +1.1 V" is spontaneous, a negative E° is not. */
+export function potentialVerdict(clause) {
+  const match = /^E\s*°\s*=\s*([+−–-]?)\s*\d/.exec(String(clause ?? '').trim());
+  return match ? { verb: 'spontaneous', verdict: /[−–-]/.test(match[1]) ? 'no' : 'yes', clause: String(clause) } : null;
+}
+
 /** A mass a data-difference reading needs to enter the item (`judgeKeyedUnit`'s `massEnters`). */
 const MASS_ENTERS = /\d\s*(?:mg|kg|g)\b(?!\s*\/\s*(?:L|mL)\b)|\d\s*g\s*\/\s*100\s*mL|\bgrams?\b|\bmilligrams?\b|\bkilograms?\b|\bmolar mass\b|\bg\/mol\b|\bmass(?:es)?\b|\bppm\b|\bparts per million\b|\bpercent by mass\b|\bamu\b|\bdensity\b|\bg\/(?:cm|mL|L)\b/i;
 
@@ -6847,6 +7071,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // closing names (`reactionClause`).
     const ofReaction = reactionClause(unit.answer, unit.stem, askedClosing(item.question));
     if (ofReaction) said = ofReaction;
+    // One complex ion of several, each with its own potential (19.1's printed
+    // 15): the clause of the complex the closing names (`complexClause`).
+    const ofComplex = complexClause(unit.answer, unit.stem, askedClosing(item.question));
+    if (ofComplex) said = ofComplex;
     // One word per column of the answer's lead — "Effect on amount of solid
     // CaHPO _4 , [Ca^{2+} ], …: (e) increase, no effect, no effect" (15.3's
     // printed 105, keyed-units `effectColumns`): the word under the column the
@@ -6969,6 +7197,25 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       const askedRoles = roleClauses.filter((clause) => closing.includes(` ${clause.role} `));
       if (askedRoles.length === 1) said = askedRoles[0].who;
     }
+    // A yes-or-no question whether something HAS a thing — "Does the complex
+    // have isomers?" over 19.2's printed 33 ("Specify whether the following
+    // complexes have isomers.") — answered "none" (a no), "no isomers" or
+    // "does not have any isomers" (a no), or with a sentence that names one
+    // ("…there will also be an optical isomer", a yes).
+    {
+      const options = item.options.map((option) => foldedPlain(option));
+      const hasAsked = /\b(?:Does|Do|Will|Would)\b[^?]*?\bhave\s+(?:any\s+)?([a-z]+?)(?:es|s)?\?\s*$/.exec(askedClosing(item.question));
+      if (hasAsked && options.length === 2 && options.includes('yes') && options.includes('no') && !/^\s*(?:yes|no)\b/i.test(said)) {
+        const noun = hasAsked[1];
+        const none = new RegExp(`^\\s*none\\b|\\bno\\s+${noun}|\\bnot\\s+have\\s+any\\s+${noun}|\\bhas\\s+no\\s+${noun}`, 'i').test(said);
+        const named = new RegExp(`\\b${noun}`, 'i').test(said);
+        const wanted = none ? 'no' : named ? 'yes' : null;
+        if (wanted) {
+          return foldedPlain(item.answer) === wanted ? { status: 'confirmed', exercise }
+            : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(said.slice(0, 120))}, a ${wanted} to whether it has ${noun}s; page keys ${JSON.stringify(item.answer)}` };
+        }
+      }
+    }
     // A yes-or-no question its stem asks with "whether … is X", answered
     // with no "yes" or "no" — "Graph the following data to determine whether
     // the reaction A ⟶ B + C is first order." → "The plot of ln[A]_t vs. t is
@@ -7002,10 +7249,27 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // `JUDGED_STATES`), read in the clause the item asks (`said`: one
     // temperature's, where the answer says several).
     const judged = yesNo.length === 2 && yesNo.includes('yes') && yesNo.includes('no')
-      ? judgedVerdict(askedSentence, unit.answer) ?? judgedVerdict(askedSentence, said, JUDGED_STATES) : null;
+      ? (ofComplex ? null : judgedVerdict(askedSentence, unit.answer)) ?? judgedVerdict(askedSentence, said, JUDGED_STATES)
+        // …and a complex's clause with no verdict word, read by its sign.
+        ?? (ofComplex && /\bspontaneous\b/i.test(askedSentence) ? potentialVerdict(ofComplex) : null) : null;
     if (judged) {
       return foldedPlain(item.answer) === judged.verdict ? { status: 'confirmed', exercise }
         : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(judged.clause.trim().slice(0, 120))}, a ${judged.verdict} to the question the item asks in its verb "${judged.verb}"; page keys ${JSON.stringify(item.answer)}` };
+    }
+    // The same complex's clause under the options "spontaneous" and
+    // "nonspontaneous" (or "not spontaneous"), the page's writing of 19.1's
+    // printed 15: the clause's sign is the verdict, the option words the yes
+    // and the no (December 10, 2026).
+    {
+      const negative = yesNo.find((option) => /^(?:non-?\s*|not\s+)spontaneous$/.test(option));
+      if (ofComplex && yesNo.length === 2 && yesNo.includes('spontaneous') && negative && /\bspontaneous\b/i.test(askedSentence)) {
+        const bySign = potentialVerdict(ofComplex);
+        if (bySign) {
+          const wanted = bySign.verdict === 'yes' ? 'spontaneous' : negative;
+          return foldedPlain(item.answer) === wanted ? { status: 'confirmed', exercise }
+            : { status: 'key-differs', exercise, detail: `source ${unit.id} answers ${JSON.stringify(bySign.clause.trim().slice(0, 120))}, ${wanted} by the sign of its potential; page keys ${JSON.stringify(item.answer)}` };
+        }
+      }
     }
     // Two questions in one stem, each answered by a yes or a no that opens
     // its sentence — "In general, can we predict …? Can we predict … if the
@@ -7375,7 +7639,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // …or of the one reaction it names (`reactionClause`, 17.3's Example 2
     // Check Your Learning).
     const said = numbersOnly(elementSegment(temperatureClause(unit.answer, askedClosing(item.question))
-      ?? reactionClause(unit.answer, unit.stem, askedClosing(item.question)) ?? unit.answer, askedClosing(item.question)));
+      ?? reactionClause(unit.answer, unit.stem, askedClosing(item.question))
+      ?? complexClause(unit.answer, unit.stem, askedClosing(item.question)) ?? unit.answer, askedClosing(item.question)));
     // Several counts to one part, each after a letter label ("x. 2, y. 2,
     // z. 2", 6.3's three orbitals): the item whose closing sentence names
     // one label ("Enter the number for the orbital of type (x).") is held to
@@ -7547,10 +7812,35 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} under a closing that asks the value in ${MASS_UNIT_NAMES[askedMass]}, but source ${unit.id} prints ${other[0].numeral.printed} in ${MASS_UNIT_NAMES[other[0].unit]} (${JSON.stringify(unit.answer.slice(0, 100))})` };
       }
     }
+    // An oxidation state printed as the metal's ion ("Sc^{3+}"; "Fe^{2+} and
+    // Fe^{3+}", 19.1's printed 25): the key is the ion's charge, signed;
+    // of two, the closing must say which — "the lower" or "the higher".
+    const keyValue = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
+    const ionStates = ionOxidationStates(said, item.question);
+    if (ionStates) {
+      const printedIons = JSON.stringify(unit.answer.slice(0, 100));
+      if (ionStates.charges.length === 1) {
+        return ionStates.charges[0] === keyValue ? { status: 'confirmed', exercise }
+          : { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the oxidation state of ${ionStates.symbol}, which source ${unit.id} prints as its ion (${printedIons})` };
+      }
+      const which = /\b(lower|lowest)\b/i.test(item.question) ? 'lower' : /\b(higher|highest)\b/i.test(item.question) ? 'higher' : null;
+      if (!which) {
+        return { status: 'key-differs', exercise, detail: `source ${unit.id} prints ${ionStates.symbol} in ${ionStates.charges.length} oxidation states (${printedIons}); the item's question must say whether it asks the lower or the higher` };
+      }
+      const asked = which === 'lower' ? ionStates.charges[0] : ionStates.charges.at(-1);
+      return asked === keyValue ? { status: 'confirmed', exercise }
+        : { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the ${which} oxidation state of ${ionStates.symbol}, which source ${unit.id} prints as ${asked > 0 ? '+' : ''}${asked} (${printedIons})` };
+    }
+    // A count the answer states as none ("does not have any unpaired
+    // electrons", 19.3's printed 45) under a closing asking the number of it.
+    if (statedNone(said, askedClosing(item.question))) {
+      return keyValue === 0 ? { status: 'confirmed', exercise }
+        : { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for a count source ${unit.id} states as none (${JSON.stringify(unit.answer.slice(0, 100))})` };
+    }
     // An oxidation state per compound, each segment opening with its formula
     // ("SF _6 : S = 6+; …; KHS: S = 2−", 18.10): the item whose question
     // names KHS is held to KHS's −2 and to no other compound's number.
-    const ownCompound = compoundOxidationState(unit.answer, item.question, unit.stem);
+    const ownCompound =compoundOxidationState(unit.answer, item.question, unit.stem);
     if (ownCompound && !sameNumeral(ownCompound.numeral, key)) {
       return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the oxidation state in ${ownCompound.formula}, which source ${unit.id} gives as ${ownCompound.numeral.printed} (${JSON.stringify(unit.answer.slice(0, 120))})` };
     }

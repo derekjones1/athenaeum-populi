@@ -18094,3 +18094,198 @@ Carried, unchanged: the items of the entries above.
 
 Chapter 19, Transition Metals and Coordination Chemistry (three
 sections). No Knowledge Check until chapter 21 closes the block.
+
+## Chapter 19, Transition Metals and Coordination Chemistry — sixty errata, the grader taught square brackets, four predicted-product stems made unique after the blind solve, and three lints written or widened (December 10, 2026)
+
+The second half of Derek's instruction "apply your recommendations and
+author the next two chapters of chemistry", read as the last entry says.
+By `docs/briefs/chemistry/run.md`, in one session that stopped once at the
+usage limit during the rulings round and resumed after the reset. Close-out:
+`npm test` green (13,105 tests); `verify:source-keys` 9,204 → 9,307
+confirmed, coverage 5,986 → 6,075, ledger 20,439 → 20,568, replay 10,570
+spans, none accepted; `check:external-links`, `source:verify`, build and
+`check:build` green; the browser suite green (211 passed); `verify:typed` 100 items and
+its `--variants` run 122 items on the three pages, none graded wrong; 882
+mapped sections (Chemistry 104).
+
+### The pages
+
+- **19.1 Occurrence, Preparation, and Properties of Transition Metals and
+  Their Compounds** (m68842): 55 Practice items and 3 body self-checks; 10
+  figures. The module has no objectives list, so the page carries
+  `source_objectives: none` and its Practice groups are the page's own
+  headings (a mechanism the gate agent added, documented in
+  `docs/authoring-playbook.md`).
+- **19.2 Coordination Chemistry of Transition Metals** (m68843): 40
+  Practice items; 29 figures.
+- **19.3 Spectroscopic and Magnetic Properties of Coordination Compounds**
+  (m68844): 19 auto-graded items and its self-checks; 16 tiles of page.
+- The landing and the cover; 51 images vendored. Five earlier pages (2.5,
+  4.3, 6.4, 14.4, 15.2) now link Sections 19.1 and 19.2 where they named
+  them in plain text.
+
+### Findings
+
+Errata 4023–4082 (sixty), all logged, 54 with a reconciliation decision.
+
+- **Keys corrected, each with a Source note:** ruthenium's configuration
+  (4028); three equations that do not balance — "3Cl⁺", "xsF₂", "MnO⁴⁻"
+  (4029, 4030, 4033); five names with "amine" for "ammine" (4056).
+- **Model answers replaced:** printed 19(b) and 19(f), whose printed
+  answers are for other reactants (4031, 4032); the isomers of printed
+  27(d), (e), (g), which the printed answer omits (4055); "the reducing
+  agent that accepts electrons" (4027).
+- **Body corrected, with Source notes:** Appendix H for Appendix L (4023);
+  dichromate's +1.33 V against Appendix L's +1.232 V and a permanganate
+  half-reaction without its 4 (4024, 4025); the hydrated iron(III) oxide
+  equation (4026); the caption's 5d for 3d (4073); "d_zy" (4078).
+- **Kept as printed, with Source notes:** on 19.1 iridium's period, halides
+  "up to 6+" beside ReF₇, a TiO₂/Ti²⁺ potential Appendix L does not hold,
+  coke "about 1620" beside English Heritage's 1709, blister copper's
+  blisters beside the U.S. Geological Survey, iron(II) as the reductant of
+  [Ag(CN)₂]⁻ beside Appendix L, "insoluble" oxides beside OsO₄, the DuPont
+  superconductor beside the OSTI record, the 2020 room-temperature
+  superconductor beside *Nature*'s retraction, and two answers beside
+  Appendices L and J (4034–4044); on 19.2 the *bis*/*tris* vowel rule
+  beside the section's own tables and IUPAC 2005, the *cis*/*trans* figure
+  that draws water for ammonia, an anion's name without -ate, cobalt 7+
+  in an example, the converter caption beside 12.7, BAL's war,
+  enterobactin as the drug, and the "diammine portion" of two platinum
+  drugs (4057–4065); on 19.3 the rounded frequency, Cu(NO₃)₂·5H₂O, an
+  answer drawing with six electrons for iron(III), and a spin state the
+  module never states (4074–4077).
+- **Logged, nothing changed on the page:** the glossary's smelting and
+  optical isomer, the transplatin caption, printed 35's [CoCl₅CN][CN], and
+  two figure slips (4046, 4066–4070).
+- **Stand without a note** (weak or no source found): steel's 2.5% carbon,
+  palladium's uses, the oxyanions sentence, NbTi's 23 K, blue jeans, the
+  DNA isomer, chlorophyll, crystal field theory's point charges,
+  dysprosium prices.
+- Misprints and one-word repairs, and source alts that misdescribe their
+  images, one entry per module (4047–4054, 4071, 4072, 4079–4082).
+
+### The keys gate, the rendered pages, and the blind solve
+
+- **Gate:** two agents, about fifteen readings taught (oxidation states
+  printed as ions, a count of 0, three equations in one answer, a name
+  with a numeral), sixteen `DISCLOSED_DEVIATIONS` entries filed, and a
+  fault in `carriedWord` fixed that read a formula after "6," as the
+  count's unit.
+- **Rendered pages:** three readers on 19.2 and 19.3. Their shared
+  finding was the grader's: a coordination formula typed without its
+  square brackets was told to fix "the usual order and grouping". The
+  formula grader now says to put the complex in square brackets, says
+  where a complex's charge goes, tells the complex ion alone from the
+  whole compound, and calls a coordination or ionization isomer plain
+  incorrect; a formula key that holds a complex gets its own typing-guide
+  line. On the pages: a Source note that told the answer, a yes/no item
+  carrying two questions with opposite answers, and a stem that did not
+  say to enter the compound.
+- **Fix check:** eight wording changes, none of substance; every Source
+  note's quotation and number matched its saved source.
+- **Blind solve:** 100 items, 89 agree, 11 flagged, all adjudicated by
+  grading the alternative. Seven stand. Four stems had more than one
+  right answer and were made unique: Mn₂O₃ with HCl (the closing now says
+  the salt is written whole, as a solid — the source's key under a
+  "complete ionic" closing); zinc in acidified Cr₂(SO₄)₃ (two independent
+  reductions sum in any ratio: the closing fixes two H₃O⁺); "Mn is heated
+  with CrO₃" (a sentence says which oxides to take); and the copper name,
+  where the page never printed "cuprate" (a note gives the Latin name, as
+  the source's own stem does for gold). The three with their footers
+  disclosed.
+
+### Lints and tools
+
+- New `tools/lint/chemistry-ch19.mjs`: `source-note-before-introduced-figure`
+  (on, 0 hits) and `rubric-emphasis` (written and tested, off — see For
+  Derek 1). `first-figure-not-eager` now reads chapter landings.
+  `half-reaction-display-agrees-with-appendix` (on, 0 hits on finished
+  pages); `bodyEquationBalances` exempts a display the text says does not
+  occur; the stray-`\\` lint reads `\substack`.
+- `check-text.mjs`: a coordination name without its Roman numeral gets its
+  own sentence. `check-chem.mjs`: the four bracket behaviours above, each
+  with a test and a row in the playbook's table held by
+  `documentation.test.mjs`.
+
+### Lessons, and where each went
+
+- Predicted-product equations have one answer the stem determines: a
+  closing fixes both sides' form, a ratio is fixed by an amount of a
+  reactant, undetermined products get a sentence, and an equation takes no
+  `accept` for other products — playbook, `author.md` §4, `checker.md` §2,
+  and `run.md` (the solver's `unsure` items are the test).
+- A fact a name needs and the page does not print goes in the stem, in the
+  source's own form; a Source note in the open says that something
+  differs, not what; a yes/no choice carries one question; a drawing's
+  rubric states relationships, not positions — playbook and briefs.
+- `run.md`: `build-map` before the checkers; a hint ruling is checked
+  against the family-hint rule; a 429 mid-round is resumed by SendMessage;
+  a render finding about a grader message goes to the gate agent; the
+  forms file gives count fill-ins their bare-digit `answerDisplay`.
+- `claim-pass.md`: seven lessons, among them redox direction words in
+  model answers, retraction checks on recent papers in feature boxes, and
+  a caption's orbital labels against its drawing.
+- Not written: a lint for an "If so, …" self-check after a yes/no choice —
+  the source's own "If so" cannot be told from an added one without the
+  CNXML; the rule is in the playbook and briefs.
+
+### Agents
+
+Opus: three authors, three checkers, a values agent, two gate agents (the
+second three rounds), the claim pass, a second look, the consistency
+reader, the fix check, three rendered-page readers, and the lessons agent.
+Sonnet: the run-facts and landing Clerk, the linking Clerk, the errata
+Clerk. Fable: the blind solve. `reader:measure`: every author and checker
+read the required part of the playbook whole (checker 19.3 after one
+resume).
+
+### What the parent did not do as the recipe says
+
+- Sections were mapped (`build-map`) after the checkers, so the checkers
+  had no gate reading of their own; now a step of `run.md`.
+- Two rulings were worded wrongly by the parent and corrected before they
+  were applied (the direction of a redox in 19.1; a hint outside the
+  family rule).
+- The four stems clarified after the solve were carried by remapping the
+  solver's answers, not re-solved: in three the solver's answer was already
+  the key, and in the fourth its also-defensible answer was.
+- The chapter's lints and rules were written by one Opus agent from the
+  parent's list, not by the parent.
+
+### For Derek
+
+1. **Rubric checkpoints print Markdown asterisks literally** —
+   `selfcheck.html` writes each `===CHECKS===` line as plain text. Chapter
+   19's lines were made plain; 2 older Chemistry lines (13.3, 13.4) and 31
+   Biology and Microbiology lines (*E. coli*, *trp*) still show them.
+   *Recommendation:* render the checkpoint through `markdownify` in the
+   shortcode — one change for every book — and retire the unused
+   `rubric-emphasis` lint; the other side is editing 33 lines to plain text.
+2. **`source_objectives: none`** is a new front-matter value for a module
+   with no objectives list (19.1), refused on a module that has one.
+   *Recommendation:* keep.
+3. **"triscarbonatocobaltate(III)" grades incorrect.** By the section's
+   printed rule the prefix is tri-, and the key is the source's; IUPAC's
+   wording would allow tris- "to avoid ambiguity". *Recommendation:*
+   leave; the page's own Source note already says the section's prefix
+   rule is not IUPAC's.
+4. **The formula grader does not read "en"**, so a formula with
+   ethylenediamine is a self-check (19.2 printed 27(g)). *Recommendation:*
+   teach the grader the ligand abbreviations (en, ox, EDTA) before the
+   block's Knowledge Check, which will want such items graded.
+5. **Permanganate's +1.51 V** in the activity example is kept as the
+   source's; Appendix L prints +1.507 V. *Recommendation:* leave — the
+   source rounds, and the dichromate value beside it was a different
+   number, not a rounding.
+6. **Claims left without notes** for want of a source good enough to
+   quote (the list under Findings). *Recommendation:* leave.
+7. **`\dfrac` watch list:** 19.3's Example nests a unit fraction at
+   script size.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Chapter 20, Organic Chemistry (four sections). It needs an answer form
+for structures and IUPAC organic names approved before authoring; the
+Knowledge Check for chapters 18–21 follows chapter 21.

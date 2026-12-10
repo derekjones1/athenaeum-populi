@@ -52,6 +52,7 @@ const MESSAGES = {
 // a state is compared only where the learner typed one; November 14, 2026).
 const GUIDE = {
   formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, TeO3^2-.',
+  'formula-complex': 'Type subscripts as plain numbers, a complex in square brackets, and its charge after ^: Na3[CrF6], [Ni(H2O)6]^2+.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
@@ -65,9 +66,13 @@ const GUIDE = {
 // line "Subscripts are plain numbers: k1, k-1" once stood under all three
 // (November 29, 2026). The stem already names the symbols, so the choice
 // says nothing the question does not.
+// A formula key holding a complex's square brackets (19.2's coordination
+// formulas) gets the line that shows a bracket, and every other formula field
+// keeps the shorter one (December 10, 2026).
 function guideFor(form, answer = '') {
-  if (form !== 'mass-action') return GUIDE[form];
   const key = String(answer);
+  if (form === 'formula' && /\[/.test(key)) return GUIDE['formula-complex'];
+  if (form !== 'mass-action') return GUIDE[form];
   if (/k[\u2080-\u2089\u208B]/.test(key)) return GUIDE['mass-action-rate-constants'];
   if (/=.*K[A-Za-z]/.test(key)) return GUIDE['mass-action-constants'];
   return GUIDE[form];

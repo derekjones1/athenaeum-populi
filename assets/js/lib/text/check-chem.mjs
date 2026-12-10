@@ -313,7 +313,9 @@ export function readSpecies(raw, { equation = false } = {}) {
     if (last.digits && !last.marked && /[1-9]$/.test(last.digits) && last.digits.slice(0, -1) !== '1') {
       const split = { charge: Number(last.digits.slice(-1)) * sign, lastCount: Number(last.digits.slice(0, -1) || 1) };
       const lone = body.items.length === 1 && Boolean(last.el);
-      if (last.digits.length > 1 || lone) tails.unshift(split); else tails.push(split);
+      // …and after a complex's square bracket ("[Zn(OH)4]2-", 19.2) the digit
+      // is its charge: a bracket closes a complex ion, which carries one.
+      if (last.digits.length > 1 || lone || last.bracket) tails.unshift(split); else tails.push(split);
     }
   } else {
     return [];
@@ -380,6 +382,49 @@ function unsignedCharge(input, keyReadings) {
   return keyReadings.some((key) => key.charge && key.mass === null && typed === `${key.canon.split('^')[0]}${Math.abs(key.charge)}`);
 }
 
+
+// Coordination formulas (Chemistry 2e 19.2–19.3; the rendered-page readers,
+// December 10, 2026). None names an element, a ligand, or a number.
+export const BRACKETS_MESSAGE = 'That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside.';
+export const CHARGE_INSIDE_BRACKET_MESSAGE = 'That is the right complex — now write its charge after the closing square bracket, outside it.';
+export const CHARGE_PLACE_MESSAGE = 'A complex’s charge goes after its closing square bracket, outside it.';
+export const COMPLEX_ION_ALONE_MESSAGE = 'That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge.';
+/** A formula's text with subscripts and superscripts as typed digits, no spaces or underscores. */
+const flatFormula = (raw) => prepare(raw).replace(/[_\s]/g, '');
+/** The top-level square-bracket groups of a formula's text, each with its brackets. */
+const bracketGroups = (text) => text.match(/\[[^[\]]*\]/g) ?? [];
+// Ions a salt of one complex is written with, and their charges: enough to
+// give the complex its charge from what stands outside its brackets.
+const COUNTER_IONS = [
+  ['ClO4', -1], ['NO3', -1], ['SCN', -1], ['CN', -1], ['OH', -1], ['Cl', -1], ['Br', -1], ['I', -1], ['F', -1],
+  ['SO4', -2], ['CO3', -2], ['C2O4', -2], ['PO4', -3],
+  ['NH4', 1], ['Li', 1], ['Na', 1], ['K', 1], ['Rb', 1], ['Cs', 1], ['Mg', 2], ['Ca', 2], ['Ba', 2],
+];
+/**
+ * The complex ion of a salt key written with ONE square-bracket group and
+ * one counter-ion outside it ("[Co(H₂O)₆]Cl₂", "K[Ag(CN)₂]",
+ * "[Co(NH₃)₆](NO₃)₃"), as text with the charge the counter-ions give it
+ * ("[Co(H2O)6]^2+"), or null.
+ */
+function complexIonOfSalt(key) {
+  const text = flatFormula(key);
+  const groups = bracketGroups(text);
+  if (groups.length !== 1 || /\^/.test(text)) return null;
+  const outside = text.replace(groups[0], '');
+  for (const [ion, charge] of COUNTER_IONS) {
+    const match = new RegExp(`^(?:\\(${ion}\\)(\\d+)|${ion}(\\d*))$`).exec(outside);
+    if (!match) continue;
+    const total = -charge * Number(match[1] || match[2] || 1);
+    return `${groups[0]}^${Math.abs(total) === 1 ? '' : Math.abs(total)}${total > 0 ? '+' : '-'}`;
+  }
+  return null;
+}
+/** Each bracket group's atoms, as a sorted list of composition strings (null where a group does not read). */
+const groupCompositions = (text) => bracketGroups(text).map((group) => {
+  const [reading] = readSpecies(group.slice(1, -1));
+  return reading ? Object.keys(reading.atoms).sort().map((el) => `${el}${reading.atoms[el]}`).join(' ') : null;
+}).sort();
+
 export function checkFormula(input, answer, { accept = '' } = {}) {
   if (!String(input ?? '').trim()) return { status: 'empty' };
   const keys = [answer, ...String(accept || '').split('|')].map((member) => member.trim()).filter(Boolean);
@@ -393,6 +438,17 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
   // symbol is missing, never which element or charge.
   if (/^\s*[+\-−–]?\s*\d*\s*[+\-−–]?\s*$/.test(String(input ?? '')) && /[+\-−–]/.test(String(input)) && keyReadings.some((key) => key.charge)) {
     return { status: 'incorrect', message: BARE_CHARGE_MESSAGE };
+  }
+  // A complex's charge typed inside its closing bracket ("[Zn(OH)4^2-]"): did
+  // not read, and was told to fix its capitals. Moved outside, it is the key.
+  if (/\]\s*$/.test(String(input ?? ''))) {
+    // The charge's digits, or its sign alone ("[Ag(NH3)2+]": the 2 is a count).
+    const moved = [/\^?\s*(\d*\s*[+\-−–])\s*\]\s*$/, /\^?\s*([+\-−–])\s*\]\s*$/].map((re) => String(input).replace(re, ']^$1')).filter((text) => text !== String(input));
+    if (moved.some((text) => readSpecies(text).some((reading) => keyReadings.some((key) => key.canon === reading.canon)))) {
+      return { status: 'form', message: CHARGE_INSIDE_BRACKET_MESSAGE };
+    }
+    // Another complex or charge, written the same way: still wrong, and told where a charge goes.
+    if (!readSpecies(input).length && moved.some((text) => readSpecies(text).length)) return { status: 'incorrect', message: CHARGE_PLACE_MESSAGE };
   }
   const readings = readSpecies(input);
   if (!readings.length) {
@@ -411,7 +467,34 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
     if (sound.some(({ reading, key }) => key.atomic === null || reading.atomic !== null)) return { status: 'correct' };
     return { status: 'form', message: 'That is the right nuclide — now include its atomic number as well: type it after an underscore, as in ^14_6C.' };
   }
+  // A coordination key ("[Zn(OH)₄]²⁻", "K[Ag(CN)₂]") typed without its
+  // square brackets, and nothing else changed.
+  const bracketed = keys.filter((member) => bracketGroups(flatFormula(member)).length);
+  const typedText = flatFormula(input);
+  if (bracketed.length && !/\[/.test(typedText)) {
+    const stripped = bracketed.flatMap((member) => readSpecies(flatFormula(member).replace(/[[\]]/g, '')).slice(0, 1));
+    if (readings.some((reading) => stripped.some((key) => key.canon === reading.canon))) return { status: 'form', message: BRACKETS_MESSAGE };
+  }
+  // The complex ion of a salt key typed alone, with the charge the key's
+  // counter-ions give it ("[Co(H2O)6]^2+" for [Co(H₂O)₆]Cl₂). Another
+  // complex, or another charge, is not read.
+  const ions = bracketed.map(complexIonOfSalt).filter(Boolean).flatMap((ion) => readSpecies(ion).slice(0, 1));
+  if (readings.some((reading) => reading.charge && ions.some((ion) => ion.canon === reading.canon))) {
+    return { status: 'form', message: COMPLEX_ION_ALONE_MESSAGE };
+  }
   if (readings.some((reading) => keyReadings.some((key) => compositionKey(key) === compositionKey(reading)))) {
+    // The right atoms around other metals or ligands — a coordination or
+    // ionization isomer ("[Cr(NH3)6][Co(CN)6]" for [Co(NH₃)₆][Cr(CN)₆]) — is
+    // another compound, and so is an unbracketed writing of a key whose
+    // atoms the brackets divide between ions: plainly incorrect.
+    if (bracketed.length) {
+      const same = bracketed.some((member) => {
+        const keyText = flatFormula(member);
+        if (/\[/.test(typedText)) return groupCompositions(keyText).join('|') === groupCompositions(typedText).join('|');
+        return bracketGroups(keyText).length === 1 && keyText.replace(/\^.*$/, '').replace(bracketGroups(keyText)[0], '') === '';
+      });
+      if (!same) return { status: 'incorrect' };
+    }
     return { status: 'form', message: 'That has the right atoms — now write the formula in its usual order and grouping.' };
   }
   // The right atoms without what the key's symbol carries beside them — an

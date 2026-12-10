@@ -320,7 +320,10 @@ goes wrong.
   "Compare each species on the two sides of the complete ionic equation,
   and remove any that appear unchanged on both." A role or "if so"
   question standing in the open after a yes/no item answers it: it goes in
-  a `followup`.
+  a `followup`, worded to presume nothing of the choice's answer ("Which
+  isomers, if any, does it have?"), and a yes/no choice under a stem that
+  asks two questions with opposite answers restates only its own (19.3
+  printed 45; playbook, the `yes-or-no` row).
 - **Order inside a Practice group:** the source's keyed items first, in
   source order, then your added items (an added item goes above a keyed
   `selfcheck` whose model answer prints its key, and re-asks no
@@ -358,6 +361,14 @@ goes wrong.
   field then asks for both, and its stem ends "Type the mass number,
   then the atomic number after an underscore, before the symbol:
   ^14_6C." — with another nuclide where carbon-14 is the answer).
+- **A predicted-products equation has ONE balanced answer, and the stem
+  determines it** (playbook "Formulas and equations"; 19.1): before you
+  key it, ask whether a second balanced answer exists — another form of a
+  product, another ratio of two reactions, another oxide — and close the
+  stem so none does: a closing that fixes the form of one side fixes the
+  other's too, a ratio is fixed by an amount of a reactant, products the
+  section does not determine are taken from a statement the added
+  sentence names, and no `accept` member holds another set of products.
 - **A stem that asks about each part of another exercise** ("…for each
   reaction in [Exercise 4.40]", "…each cell in the previous exercise"):
   one item per answered part — the lead-in restated for one, then the

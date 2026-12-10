@@ -19493,6 +19493,1094 @@
       "caption": "Underground deposits of sodium chloride are found throughout the world and are often mined. This is a tunnel in the Kłodawa salt mine in Poland. (credit: Jarek Zok)",
       "scale": "scaled-down"
     },
+    "CNX_Chem_19_00_CuOre": {
+      "source": "media/CNX_Chem_19_00_CuOre.jpg",
+      "sourceSha256": "609141716ebd3f12811c59f0907b87bfb4c4ba128cacd03d4bd9b6691a852f72",
+      "module": "m68841",
+      "kind": "photo",
+      "width": 1500,
+      "height": 402,
+      "variants": [
+        {
+          "width": 800,
+          "height": 214,
+          "file": "CNX_Chem_19_00_CuOre-800.webp"
+        },
+        {
+          "width": 1500,
+          "height": 402,
+          "file": "CNX_Chem_19_00_CuOre-1500.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains three photos. The first is of a jade green mineral chunk with a darkened regions and a matte surface. The second is of a crystalline mineral chunk composed primarily of bright royal blue shiny crystals and some lighter blue crystalline regions. The third is of long red crystals.",
+      "caption": "Transition metals often form vibrantly colored complexes. The minerals malachite (green), azurite (blue), and proustite (red) are some examples. (credit left: modification of work by James St. John; credit middle: modification of work by Stephanie Clifford; credit right: modification of work by Terry Wallace)"
+    },
+    "CNX_Chem_19_01_Ag": {
+      "source": "media/CNX_Chem_19_01_Ag.jpg",
+      "sourceSha256": "8f480b2f699bf3fde0cfeb8c2bcce55dc30c0bd00b874c550ca98468be3206cb",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 975,
+      "height": 302,
+      "variants": [
+        {
+          "width": 800,
+          "height": 247,
+          "file": "CNX_Chem_19_01_Ag-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 302,
+          "file": "CNX_Chem_19_01_Ag-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains two images. The first is of a small clump of bronze-colored metal with a very rough, irregular surface. The second shows a layer-like region of silver metal embedded in rock.",
+      "caption": "Naturally occurring free silver may be found as nuggets (a) or in veins (b). (credit a: modification of work by “Teravolt”/Wikimedia Commons; credit b: modification of work by James St. John)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_01_BlastFurn": {
+      "source": "media/CNX_Chem_19_01_BlastFurn.jpg",
+      "sourceSha256": "45051a4b4448b4be31567219c716adaa668d341dc078221772751fec34e61ddd",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 1300,
+      "height": 948,
+      "variants": [
+        {
+          "width": 800,
+          "height": 583,
+          "file": "CNX_Chem_19_01_BlastFurn-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 948,
+          "file": "CNX_Chem_19_01_BlastFurn-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram of a blast furnace is shown. The furnace has a cylindrical shape that is oriented vertically. A pipe at the lower left side of the figure is shaded yellow and is labeled “Slag.” It connects to an interior chamber. Situated at a level just below this piping on the right side of the figure is another pipe that is shaded orange. It opens at the lower right side of the figure. The orange-shaded substance at the bottom of the chamber that matches the contents of the pipe to its right is labeled “Molten iron.” The pipe has an arrow exiting to the right pointing to the label “Outlet.” Just above the slag and molten iron regions is narrower tubing on both the left and right sides of the chamber which lead slightly up and out from the central chamber to small oval shapes. These shapes are labeled, “Preheated air.” The region just above the points of entry of these two pipes or tubes into the chamber is a white region in which small rust-colored chunks of material appear suspended. This region tapers slightly to the bottom of the furnace. The region above has an orange background in which small rust-colored chunks are similarly suspended. This region fills nearly half of the interior of the furnace. Above this region is a grey shaded region. At the very top of the furnace, black line segments indicate directed openings through which small rust-colored chunks of material appear to be entering the furnace from the top. This material is labeled, “Roasted ore, coke, limestone.” Exiting the grey shaded interior region to the right is a pipe. An arrow points right exiting the pipe pointing to the label “C O, C O subscript 2, N subscript 2.” At the right side of the figure, furnace heights are labeled in order of increasing height between the outlet pipes, followed by temperatures and associated chemical reactions. Just above the pipe labeled, “Outlet,” no chemical equation appears right of, “5 f t, 1510 degrees C.” To the right of, “15 f t, 1300 degrees C,” is the equation, “C plus O subscript 2 right pointing arrow C O subscript 2.” To the right of, “25 f t, 1125 degrees C,” are the two equations, “C a O plus S i O subscript 2 right pointing arrow C a S i O subscript 3” and “C plus C O subscript 2 right pointing arrow 2 C O.” To the right of, “35 f t, 945 degrees C,” are the two equations, “C a C O subscript 3 right pointing arrow C a O plus C O subscript 2,” and, “C plus C O subscript 2 right pointing arrow 2 C O.” To the right of, “45 f t, 865 degrees C,” is the equation, “C plus C O subscript 2 right pointing arrow 2 C O.” To the right of, “55 f t, 525 degrees C,” is the equation “F e O plus C O right pointing arrow F e plus C O subscript 2.” To the right of, “65 f t, 410 degrees C,” is the equation, “F e subscript 3 O subscript 4 plus C O right pointing arrow 3 F e O plus C O subscript 2.” To the right of “75 f t, 230 degrees C,” is the equation, “3 F e subscript 2 O subscript 3 plus C O right pointing arrow 2 F e subscript 3 O subscript 4 plus C O subscript 2.”",
+      "caption": "Within a blast furnace, different reactions occur in different temperature zones. Carbon monoxide is generated in the hotter bottom regions and rises upward to reduce the iron oxides to pure iron through a series of reactions that take place in the upper regions."
+    },
+    "CNX_Chem_19_01_BlisterCu": {
+      "source": "media/CNX_Chem_19_01_BlisterCu.jpg",
+      "sourceSha256": "a3af587d9122fc97166adb89f5e10b3e05518861aa68f9909279033426fe7a66",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 650,
+      "height": 739,
+      "variants": [
+        {
+          "width": 650,
+          "height": 739,
+          "file": "CNX_Chem_19_01_BlisterCu-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a large, dull, black, lumpy mass with small, metallic flecks displayed on a clear, colorless rectangular solid base.",
+      "caption": "Blister copper is obtained during the conversion of copper-containing ore into pure copper. (credit: “Tortie tude”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_01_CuFeAu": {
+      "source": "media/CNX_Chem_19_01_CuFeAu.jpg",
+      "sourceSha256": "194565684ada5675e3d59452f7525acb22b3fa61c8ba1afc21dd0a1a43bed7c8",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 1300,
+      "height": 418,
+      "variants": [
+        {
+          "width": 800,
+          "height": 257,
+          "file": "CNX_Chem_19_01_CuFeAu-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 418,
+          "file": "CNX_Chem_19_01_CuFeAu-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three images are provided. In a, a smooth chunk of a copper-colored metal with an uneven surface is shown. In b, a dull gold chunk of a metal is shown. This chunk has a rough surface to which smaller chunks appear to be attached. In c, a rust colored chunk of a solid material with a dull surface is shown.",
+      "caption": "Transition metals occur in nature in various forms. Examples include (a) a nugget of copper, (b) a deposit of gold, and (c) an ore containing oxidized iron. (credit a: modification of work by http://images-of-elements.com/copper-2.jpg; credit c: modification of work by http://images-of-elements.com/iron-ore.jpg)"
+    },
+    "CNX_Chem_19_01_Lanthanoid": {
+      "source": "media/CNX_Chem_19_01_Lanthanoid.jpg",
+      "sourceSha256": "5c70e975ad0470fbeeaae4a4ca56fc7fdbdf3d66fd2e25c23913b754489ba996",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 1200,
+      "height": 530,
+      "variants": [
+        {
+          "width": 800,
+          "height": 353,
+          "file": "CNX_Chem_19_01_Lanthanoid-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 530,
+          "file": "CNX_Chem_19_01_Lanthanoid-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains two images. Figure a shows a background with approximately half of the background to the upper right covered by a dark blue quarter circle. The remainder of the background is red. On top of this surface are 15 vertical columns of light blue dots, which are evenly spaced with gaps between them approximately equal to the width of the columns. In figure b, a computer hard drive is shown. It consists of a thin black plastic rectangular frame on which a thin disk with a metallic appearance is placed. A curved grey shape lies outside of this disk in the rectangular frame and is circled in red. This curved shape has a thin, pointed extension that reaches to the surface of the metallic disk.",
+      "caption": "(a) Europium is used in display screens for televisions, computer monitors, and cell phones. (b) Neodymium magnets are commonly found in computer hard drives. (credit b: modification of work by “KUERT Datenrettung”/Flickr)"
+    },
+    "CNX_Chem_19_01_Maglevtrai": {
+      "source": "media/CNX_Chem_19_01_Maglevtrai.jpg",
+      "sourceSha256": "d79da76b0e186e493c0db9d4b85da5d7d73224206602fa3856ec58a241bbdf09",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 975,
+      "height": 317,
+      "variants": [
+        {
+          "width": 800,
+          "height": 260,
+          "file": "CNX_Chem_19_01_Maglevtrai-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 317,
+          "file": "CNX_Chem_19_01_Maglevtrai-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo is shown of a white levitation train on its tracks. A building appears to the right in the background.",
+      "caption": "(a) This magnetic levitation train (or maglev) uses superconductor technology to move along its tracks. (b) A magnet can be levitated using a dish like this as a superconductor. (credit a: modification of work by Alex Needham; credit b: modification of work by Kevin Jarrett)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_01_Oxistatra": {
+      "source": "media/CNX_Chem_19_01_Oxistatra.jpg",
+      "sourceSha256": "ed6ca1f0fca072201fb4a16c8c2052dd982bab3dc8472f889f2013455cfcf5a4",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 975,
+      "height": 206,
+      "variants": [
+        {
+          "width": 800,
+          "height": 169,
+          "file": "CNX_Chem_19_01_Oxistatra-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 206,
+          "file": "CNX_Chem_19_01_Oxistatra-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A table is shown with 10 columns and 8 rows. The first row is the header, which shows element symbols with atomic numbers as superscripts to the upper left of the element symbols. The following element symbols and numbers are shown in this manner; S c 21, T i 22, V 23, C r 24, M n 25, F e 26, C o 27, N i 28, C u 29, and Z n 30. The second row shows the value 1 plus under C u. The third row shows the value 2 plus under V, C r, M n, F e, C o, N i, C u, and Z n. The fourth row shows the value 3 plus under S c, T i, V, C r, M n, F e, C o, N i, and C u. The fifth row shows the value 4 plus under T I, V, C r, and M n. The sixth row shows the value 5 plus only under V. The seventh row shows the value 6 plus under C r, M n, and F e. The eighth row shows the value 7 plus under Mn.",
+      "caption": "Transition metals of the first transition series can form compounds with varying oxidation states.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_01_PeriodicEConfig": {
+      "source": "media/CNX_Chem_19_01_PeriodicEConfig.jpg",
+      "sourceSha256": "449b397da3b8bbd4f4079469d031b9b8aad7949f7943fd7b1dc595af449e7985",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1016,
+      "variants": [
+        {
+          "width": 800,
+          "height": 625,
+          "file": "CNX_Chem_19_01_PeriodicEConfig-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1016,
+          "file": "CNX_Chem_19_01_PeriodicEConfig-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The Periodic Table of Elements is shown. The 18 columns are labeled “Group” and the 7 rows are labeled “Period.” Below the table to the right is a box labeled “Color Code” with different colors for metals, metalloids, and nonmetals, as well as solids, liquids, and gases. To the left of this box is an enlarged picture of the upper-left most box on the table. The number 1 is in its upper-left hand corner and is labeled “Atomic number.” The letter “H” is in the middle in red indicating that it is a gas. It is labeled “Symbol.” Below that is the number 1.008 which is labeled “Atomic Mass.” Below that is the word hydrogen which is labeled “name.” The color of the box indicates that it is a nonmetal. Each element will be described in this order: atomic number; name; symbol; whether it is a metal, metalloid, or nonmetal; whether it is a solid, liquid, or gas; and atomic mass. Beginning at the top left of the table, or period 1, group 1, is a box containing “1; hydrogen; H; nonmetal; gas; and 1.008.” There is only one other element box in period 1, group 18, which contains “2; helium; H e; nonmetal; gas; and 4.003.” Period 2, group 1 contains “3; lithium; L i; metal; solid; and 6.94” Group 2 contains “4; beryllium; B e; metal; solid; and 9.012.” Groups 3 through 12 are skipped and group 13 contains “5; boron; B; metalloid; solid; 10.81.” Group 14 contains “6; carbon; C; nonmetal; solid; and 12.01.” Group 15 contains “7; nitrogen; N; nonmetal; gas; and 14.01.” Group 16 contains “8; oxygen; O; nonmetal; gas; and 16.00.” Group 17 contains “9; fluorine; F; nonmetal; gas; and 19.00.” Group 18 contains “10; neon; N e; nonmetal; gas; and 20.18.” Period 3, group 1 contains “11; sodium; N a; metal; solid; and 22.99.” Group 2 contains “12; magnesium; M g; metal; solid; and 24.31.” Groups 3 through 12 are skipped again in period 3 and group 13 contains “13; aluminum; A l; metal; solid; and 26.98.” Group 14 contains “14; silicon; S i; metalloid; solid; and 28.09.” Group 15 contains “15; phosphorous; P; nonmetal; solid; and 30.97.” Group 16 contains “16; sulfur; S; nonmetal; solid; and 32.06.” Group 17 contains “17; chlorine; C l; nonmetal; gas; and 35.45.” Group 18 contains “18; argon; A r; nonmetal; gas; and 39.95.” Period 4, group 1 contains “19; potassium; K; metal; solid; and 39.10.” Group 2 contains “20; calcium; C a; metal; solid; and 40.08.” Group 3 contains “21; scandium; S c; metal; solid; and 44.96.” Group 4 contains “22; titanium; T i; metal; solid; and 47.87.” Group 5 contains “23; vanadium; V; metal; solid; and 50.94.” Group 6 contains “24; chromium; C r; metal; solid; and 52.00.” Group 7 contains “25; manganese; M n; metal; solid; and 54.94.” Group 8 contains “26; iron; F e; metal; solid; and 55.85.” Group 9 contains “27; cobalt; C o; metal; solid; and 58.93.” Group 10 contains “28; nickel; N i; metal; solid; and 58.69.” Group 11 contains “29; copper; C u; metal; solid; and 63.55.” Group 12 contains “30; zinc; Z n; metal; solid; and 65.38.” Group 13 contains “31; gallium; G a; metal; solid; and 69.72.” Group 14 contains “32; germanium; G e; metalloid; solid; and 72.63.” Group 15 contains “33; arsenic; A s; metalloid; solid; and 74.92.” Group 16 contains “34; selenium; S e; nonmetal; solid; and 78.97.” Group 17 contains “35; bromine; B r; nonmetal; liquid; and 79.90.” Group 18 contains “36; krypton; K r; nonmetal; gas; and 83.80.” Period 5, group 1 contains “37; rubidium; R b; metal; solid; and 85.47.” Group 2 contains “38; strontium; S r; metal; solid; and 87.62.” Group 3 contains “39; yttrium; Y; metal; solid; and 88.91.” Group 4 contains “40; zirconium; Z r; metal; solid; and 91.22.” Group 5 contains “41; niobium; N b; metal; solid; and 92.91.” Group 6 contains “42; molybdenum; M o; metal; solid; and 95.95.” Group 7 contains “43; technetium; T c; metal; solid; and 97.” Group 8 contains “44; ruthenium; R u; metal; solid; and 101.1.” Group 9 contains “45; rhodium; R h; metal; solid; and 102.9.” Group 10 contains “46; palladium; P d; metal; solid; and 106.4.” Group 11 contains “47; silver; A g; metal; solid; and 107.9.” Group 12 contains “48; cadmium; C d; metal; solid; and 112.4.” Group 13 contains “49; indium; I n; metal; solid; and 114.8.” Group 14 contains “50; tin; S n; metal; solid; and 118.7.” Group 15 contains “51; antimony; S b; metalloid; solid; and 121.8.” Group 16 contains “52; tellurium; T e; metalloid; solid; and 127.6.” Group 17 contains “53; iodine; I; nonmetal; solid; and 126.9.” Group 18 contains “54; xenon; X e; nonmetal; gas; and 131.3.” Period 6, group 1 contains “55; cesium; C s; metal; solid; and 132.9.” Group 2 contains “56; barium; B a; metal; solid; and 137.3.” Group 3 breaks the pattern. The box has a large arrow pointing to a row of elements below the table with atomic numbers ranging from 57-71. In sequential order by atomic number, the first box in this row contains “57; lanthanum; L a; metal; solid; and 138.9.” To its right, the next is “58; cerium; C e; metal; solid; and 140.1.” Next is “59; praseodymium; P r; metal; solid; and 140.9.” Next is “60; neodymium; N d; metal; solid; and 144.2.” Next is “61; promethium; P m; metal; solid; and 145.” Next is “62; samarium; S m; metal; solid; and 150.4.” Next is “63; europium; E u; metal; solid; and 152.0.” Next is “64; gadolinium; G d; metal; solid; and 157.3.” Next is “65; terbium; T b; metal; solid; and 158.9.” Next is “66; dysprosium; D y; metal; solid; and 162.5.” Next is “67; holmium; H o; metal; solid; and 164.9.” Next is “68; erbium; E r; metal; solid; and 167.3.” Next is “69; thulium; T m; metal; solid; and 168.9.” Next is “70; ytterbium; Y b; metal; solid; and 173.1.” The last in this special row is “71; lutetium; L u; metal; solid; and 175.0.” Continuing in period 6, group 4 contains “72; hafnium; H f; metal; solid; and 178.5.” Group 5 contains “73; tantalum; T a; metal; solid; and 180.9.” Group 6 contains “74; tungsten; W; metal; solid; and 183.8.” Group 7 contains “75; rhenium; R e; metal; solid; and 186.2.” Group 8 contains “76; osmium; O s; metal; solid; and 190.2.” Group 9 contains “77; iridium; I r; metal; solid; and 192.2.” Group 10 contains “78; platinum; P t; metal; solid; and 195.1.” Group 11 contains “79; gold; A u; metal; solid; and 197.0.” Group 12 contains “80; mercury; H g; metal; liquid; and 200.6.” Group 13 contains “81; thallium; T l; metal; solid; and 204.4.” Group 14 contains “82; lead; P b; metal; solid; and 207.2.” Group 15 contains “83; bismuth; B i; metal; solid; and 209.0.” Group 16 contains “84; polonium; P o; metal; solid; and 209.” Group 17 contains “85; astatine; A t; metalloid; solid; and 210.” Group 18 contains “86; radon; R n; nonmetal; gas; and 222.” Period 7, group 1 contains “87; francium; F r; metal; solid; and 223.” Group 2 contains “88; radium; R a; metal; solid; and 226.” Group 3 breaks the pattern much like what occurs in period 6. A large arrow points from the box in period 7, group 3 to a special row containing the elements with atomic numbers ranging from 89-103, just below the row which contains atomic numbers 57-71. In sequential order by atomic number, the first box in this row contains “89; actinium; A c; metal; solid; and 227.” To its right, the next is “90; thorium; T h; metal; solid; and 232.0.” Next is “91; protactinium; P a; metal; solid; and 231.0.” Next is “92; uranium; U; metal; solid; and 238.0.” Next is “93; neptunium; N p; metal; solid; and N p.” Next is “94; plutonium; P u; metal; solid; and 244.” Next is “95; americium; A m; metal; solid; and 243.” Next is “96; curium; C m; metal; solid; and 247.” Next is “97; berkelium; B k; metal; solid; and 247.” Next is “98; californium; C f; metal; solid; and 251.” Next is “99; einsteinium; E s; metal; solid; and 252.” Next is “100; fermium; F m; metal; solid; and 257.” Next is “101; mendelevium; M d; metal; solid; and 258.” Next is “102; nobelium; N o; metal; solid; and 259.” The last in this special row is “103; lawrencium; L r; metal; solid; and 262.” Continuing in period 7, group 4 contains “104; rutherfordium; R f; metal; solid; and 267.” Group 5 contains “105; dubnium; D b; metal; solid; and 270.” Group 6 contains “106; seaborgium; S g; metal; solid; and 271.” Group 7 contains “107; bohrium; B h; metal; solid; and 270.” Group 8 contains “108; hassium; H s; metal; solid; and 277.” Group 9 contains “109; meitnerium; M t; not indicated; solid; and 276.” Group 10 contains “110; darmstadtium; D s; not indicated; solid; and 281.” Group 11 contains “111; roentgenium; R g; not indicated; solid; and 282.” Group 12 contains “112; copernicium; C n; metal; liquid; and 285.” Group 13 contains “113; ununtrium; U u t; not indicated; solid; and 285.” Group 14 contains “114; flerovium; F l; not indicated; solid; and 289.” Group 15 contains “115; ununpentium; U u p; not indicated; solid; and 288.” Group 16 contains “116; livermorium; L v; not indicated; solid; and 293.” Group 17 contains “117; ununseptium; U u s; not indicated; solid; and 294.” Group 18 contains “118; ununoctium; U u o; not indicated; solid; and 294.”",
+      "caption": "The transition metals are located in groups 3–11 of the periodic table. The inner transition metals are in the two rows below the body of the table."
+    },
+    "CNX_Chem_19_01_ResTemp": {
+      "source": "media/CNX_Chem_19_01_ResTemp.jpg",
+      "sourceSha256": "d88bd6d4825e26041247e6a1e5d5eff8891a5c562b660540072a0fee13f05ac3",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 650,
+      "height": 569,
+      "variants": [
+        {
+          "width": 650,
+          "height": 569,
+          "file": "CNX_Chem_19_01_ResTemp-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown. “Temperature (K)” appears on the horizontal axis, with axis labels present at 0, 100, 200, and 300. The vertical axis is labeled, “Resistance.” This axis begins at 0 and no additional markings are given. The upper end of this axis is terminated with an arrow head pointing upward unlike the horizontal axis. From the origin, a red line segment extends right to a point just left of 100 K. From this point, the plot continues with a vertical red line segment about five sixths of the way to the top of the graph. From the top of this line segment, another red line segment extends up and nearly to the top of the graph to the right.",
+      "caption": "The resistance of the high-temperature superconductor YBa 2 Cu 3 O 7 varies with temperature. Note how the resistance falls to zero below 92 K, when the substance becomes superconducting.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_01_Steel": {
+      "source": "media/CNX_Chem_19_01_Steel.jpg",
+      "sourceSha256": "ed5b24ce7f7a9499cd34b88d6971ed0fd6a6fc420754f83be154882e04cc1a09",
+      "module": "m68842",
+      "kind": "photo",
+      "width": 650,
+      "height": 651,
+      "variants": [
+        {
+          "width": 650,
+          "height": 651,
+          "file": "CNX_Chem_19_01_Steel-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows a photo of molten iron. A bright yellow-orange glow appears just left of center in the figure. Smoke appears to be rising toward the top center of the figure. Just below and to the right, sparks appear to be falling.",
+      "caption": "Molten iron is shown being cast as steel. (credit: Clint Budd)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_4geom": {
+      "source": "media/CNX_Chem_19_02_4geom.jpg",
+      "sourceSha256": "26a28bf1cd729b8442b027bf085302c59ffd59bd14e95a5ccda959bee5d46b81",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 308,
+      "variants": [
+        {
+          "width": 650,
+          "height": 308,
+          "file": "CNX_Chem_19_02_4geom-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown. In a, inside of brackets, a central Z n atom is bonded to 4 C atoms in a tetrahedral spatial arrangement. Short line segments are used to represent a bond extending above and down and to the left of the Z n atom. A dashed wedge with the vertex at the Z n atom and wide end at the C atom is used to represent a bond down and to the right of the Z n atom. The final bond is indicated by a similar solid wedge again directed down and only slightly right of the center beneath the Z n atom. Four groups of three parallel short line segments are shown indicating triple bonds extending from each C atom opposite the bond with Z n to an associated N atom. Outside the brackets a superscript of 2 negative is shown. In b, at the center of this structure is a P t atom. From this atom, a single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the right to the N atom of an N H subscript 3 group. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to the N atom of an N H subscript 3 group. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to a C l atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to a C l atom.",
+      "caption": "Transition metals with a coordination number of four can adopt a tetrahedral geometry (a) as in K 2 [Zn(CN) 4 ] or a square planar geometry (b) as shown in [Pt(NH 3 ) 2 Cl 2 ].",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_Answer4a_img": {
+      "source": "media/CNX_Chem_19_02_Answer4a_img.jpg",
+      "sourceSha256": "c6a01fcf385ce0252f925ab8156fd70b11bbd4d62786c7fb2b5443c7ab1962b7",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 137,
+      "variants": [
+        {
+          "width": 650,
+          "height": 137,
+          "file": "CNX_Chem_19_02_Answer4a_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown. At the center of each is a P t atom. The structure on the left is labeled, “cis.” From this atom, a single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the right to a B r atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to a second B r atom. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to the O atom of an H subscript 2 O group. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to a second O atom of an H subscript 2 O group. The structure on the right is labeled, “trans.” From the central P t atom, a single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the right to a B r atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to the O atom of an H subscript 2 O group. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to the O atom of a second H subscript 2 O group. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to a second B r atom.;",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_Answer4b_img": {
+      "source": "media/CNX_Chem_19_02_Answer4b_img.jpg",
+      "sourceSha256": "c20a8266fe1898cf2d422bb9d9eeb9c82ed23033b34af886bc777f3817056bf0",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 106,
+      "variants": [
+        {
+          "width": 650,
+          "height": 106,
+          "file": "CNX_Chem_19_02_Answer4b_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three structures are shown. At the center of each is a P t atom. From this atom in the first structure on the left, a single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the right to a C l atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to the N atom of an N H subscript 3 group. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to a B r atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to p y. The middle structure shows a single bond represented by a dashed wedge extending from a vertex at the P t atom up and to the right to a B r atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to the N atom of an N H subscript 3 group. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to p y. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to a to a C l atom. The third structure shows a single bond represented by a dashed wedge extending from a vertex at the P t atom up and to the right to p y. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the right to the N atom of an N H subscript 3 group. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to a C l atom. Similarly, a single bond represented by a solid wedge extends from a vertex at the P t atom down and to the left to a B r atom.;",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_Answer4c_img": {
+      "source": "media/CNX_Chem_19_02_Answer4c_img.jpg",
+      "sourceSha256": "58f188e6eddcfebe50da2673e474a090283e0a04c7a675916992e1c753af4791",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 164,
+      "variants": [
+        {
+          "width": 325,
+          "height": 164,
+          "file": "CNX_Chem_19_02_Answer4c_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Inside of brackets, a central Z n atom is bonded to a C l atom and three N atoms in N H subscript 3 groups in a tetrahedral spatial arrangement. Short line segments are used to represent a bond extending above to the C l atom and down and to the left to the N of the N H subscript 3 group from the Z n atom. A dashed wedge with the vertex at the Z n atom and wide end at the N atom of an N H subscript 3 group is used to represent a bond down and to the right of the Z n atom. The final bond is indicated by a similar solid wedge again directed down and only slightly right of center beneath the Z n atom to the N of an N H subscript 3 group. Outside the brackets a superscript plus sign is shown.;",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_Answer4d_img": {
+      "source": "media/CNX_Chem_19_02_Answer4d_img.jpg",
+      "sourceSha256": "78b2d754db676679b298b3e3cc2a129514bdce0becd16e2d19c3820da1171e87",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 145,
+      "variants": [
+        {
+          "width": 325,
+          "height": 145,
+          "file": "CNX_Chem_19_02_Answer4d_img-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This structure shows a single bond represented by a dashed wedge extending from a vertex at the P t atom up and to the right to the N atom of an N H subscript 3 group. Similarly, two single bonds represented by solid wedges extend from vertices at the P t atom down and to the right and down and to the left to the N atoms of N H subscript 3 groups. Another single bond represented by a dashed wedge extends from a vertex at the P t atom up and to the left to a C l atom. This structure is enclosed in brackets with superscript plus sign appearing to the right of the brackets.;",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_Answer4e_img": {
+      "source": "media/CNX_Chem_19_02_Answer4e_img.jpg",
+      "sourceSha256": "40f1fb02a3f8f60e2c20dea1f94f4ee2e3963553c9b7cb2c04fb8a20db27ae61",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 203,
+      "variants": [
+        {
+          "width": 650,
+          "height": 203,
+          "file": "CNX_Chem_19_02_Answer4e_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown. The first is labeled, “trans.” Below this label inside brackets is a central N i atom. From the N i atom, line segments indicate bonds to C l atoms above and below. Above and to both the right and left, dashed wedges with their vertex at the N i atom widening as they move out from the atom indicate bonds with O atoms of H subscript 2 O groups. Similarly, solid wedges below to both the right and left indicate bonds to the O atoms of H subscript 2 O groups. This structure is enclosed in brackets. The second structure is labeled, “cis.” Inside brackets is a central N i atom. From the N i atom, line segments indicate bonds to a C l atom above and the O atom of an H subscript 2 O group below. Above and to both the right and left, dashed wedges indicate bonds with O atoms of H subscript 2 O groups. Similarly, a solid wedge below to the right indicates a bond with a C l atom and a solid wedge to the lower left indicates a bond to the O atoms of an H subscript 2 O group. This structure is also enclosed in brackets.;",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_Answer4f_img": {
+      "source": "media/CNX_Chem_19_02_Answer4f_img.jpg",
+      "sourceSha256": "7eb2ccb321f83044f3be22e2f7e13d7768bf8ebb6de8327c8a409940c55cd5fc",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 472,
+      "variants": [
+        {
+          "width": 800,
+          "height": 387,
+          "file": "CNX_Chem_19_02_Answer4f_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 472,
+          "file": "CNX_Chem_19_02_Answer4f_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes three structures. The first structure includes a central C o atom that has four O atoms and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and at the upper left of the structure. The remaining four bonds extend from the central C o atom to O atoms. The O atoms are each connected to C atoms which are each connected with double bonds to O atoms extending outward from the central C o atom. These C atoms are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is a superscript 3 negative sign. The second structure, which appears to the be mirror image of the first structure, includes a central C o atom that has four O atoms and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and at the upper right of the structure. The remaining four bonds extend from the central C o atom to O atoms. The O atoms are each connected to C atoms which are each connected with double bonds to O atoms extending outward from the central C o atom. These C atoms are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is the superscript 3 negative sign. The third structure includes a central C o atom that has four O atoms and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and bottom of the structure. The remaining four bonds extend from the central C o atom to the O atoms. The O atoms are each connected to C atoms which are in turn each double bonded to O atoms extending outward from the central C o atom. These C atoms are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets, to the right, is a superscript 3 negative sign. This final structure has rings of atoms on opposite sides of the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_BalEnt": {
+      "source": "media/CNX_Chem_19_02_BalEnt.jpg",
+      "sourceSha256": "5b23dd72871decf2c6c63c4f133235cd5c70f6a752e7652a411a9cc1373265f5",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 552,
+      "variants": [
+        {
+          "width": 800,
+          "height": 453,
+          "file": "CNX_Chem_19_02_BalEnt-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 552,
+          "file": "CNX_Chem_19_02_BalEnt-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes two structures. In a, a five member ring is shown with an S atom at the top with additional atoms single bonded in the following order clockwise around the pentagonal ring; M atom, S atom, C atom of a C H subscript 2 group, followed by a C atom of a C H group. The final C atom is bonded to the original S atom completing the ring. The C in the C H group is at the upper left of the structure. This C has a C H subscript 2 group bonded above to which an O H group is bonded to the right. In b, a complex structure is shown. It has an open central region and multiple ring structures. A single F e atom is included, appearing to be bonded to six O atoms. Fifteen total O atoms are bonded into the structure along with three N atoms and multiple C atoms and H atoms. Nine O atoms are single bonded and are incorporated into rings and six are double bonded, extending outward from ring structures.",
+      "caption": "Coordination complexes are used as drugs. (a) British Anti-Lewisite is used to treat heavy metal poisoning by coordinating metals (M), and enterobactin (b) allows excess iron in the blood to be removed.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_BondType": {
+      "source": "media/CNX_Chem_19_02_BondType.jpg",
+      "sourceSha256": "dfa064c27564aff311353f60ba59a76d30fdacead12073cb8910db9c19a7cad6",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 201,
+      "variants": [
+        {
+          "width": 800,
+          "height": 165,
+          "file": "CNX_Chem_19_02_BondType-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 201,
+          "file": "CNX_Chem_19_02_BondType-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three electron dot models are shown. To the left, a central C atom is shown with H atoms bonded above, below, to the left, and to the right. Between the C atom and each H atom are two electron dots, one red, and one black, next to each other in pairs between the atoms. The second structure to the right shows N superscript plus sign followed by a C l atom in brackets. This C l atom has pairs of electron dots above, below, left, and right of the element symbol. A single electron dot on the left side of the symbol is shown in red. All others are black. Outside the brackets to the right, a negative sign appears as a superscript. The third structure on the far right has a central S c atom. This atom is surrounded by six pairs of evenly-spaced electron dots. These pairs of dots are positioned between the S c atom and each of the O atoms from six H subscript 2 O molecules. This entire structure is within brackets to the right of which is the superscript 3 plus.",
+      "caption": "(a) Covalent bonds involve the sharing of electrons, and ionic bonds involve the transferring of electrons associated with each bonding atom, as indicated by the colored electrons. (b) However, coordinate covalent bonds involve electrons from a Lewis base being donated to a metal center. The lone pairs from six water molecules form bonds to the scandium ion to form an octahedral complex. (Only the donated pairs are shown.)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_CN": {
+      "source": "media/CNX_Chem_19_02_CN.jpg",
+      "sourceSha256": "00a1b1942e84486873b83993a04dc11ed9b60870a7e3ba076800142c8aae8120",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 168,
+      "variants": [
+        {
+          "width": 800,
+          "height": 138,
+          "file": "CNX_Chem_19_02_CN-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 168,
+          "file": "CNX_Chem_19_02_CN-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three structures are shown. In a, a central A g atom has N atoms bonded to the left and right as indicated by line segments. Three H atoms are similarly bonded to each N atom extending out and up, out to the side, and out and below each N atom. The structure is enclosed in brackets with a superscript plus sign to the right of the brackets. In b, a C u atom is at the center of the structure. Line segments indicate bonds to two C l atoms, one above and the other below and to the left of the central atom. To the right, a dashed wedge, narrow toward the C u atom and widening toward a C l atom, is shown at the right side of the central C u atom. A solid wedge is similarly directed toward a C l atom below and slightly right of the central C u atom. This structure is enclosed in brackets with a superscript 2 negative sign present to the right of the brackets. In c, a structure is shown with a central C o atom. From the C o atom, line segments indicate bonds to H subscript 2 O molecules above and below the structure. Above and to both the right and left, dashed wedges indicate bonds to two H subscript 2 O molecules. Similarly, solid wedges below to both the right and left indicate bonds to two more H subscript 2 O molecules. Each bond in this structure is directed toward the O atom in each H subscript 2 O structure. This structure is enclosed in brackets. Outside the brackets to the right is a superscript 2 plus sign.",
+      "caption": "The complexes (a) [Ag(NH 3 ) 2 ] + , (b) [Cu(Cl) 4 ] 2− , and (c) [Co(H 2 O) 6 ] 2+ have coordination numbers of two, four, and six, respectively. The geometries of these complexes are the same as we have seen with VSEPR theory for main group elements: linear, tetrahedral, and octahedral.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_Cat": {
+      "source": "media/CNX_Chem_19_02_Cat.jpg",
+      "sourceSha256": "cf7d9c3827d220ae92e8989c644cceb2433fd527d4a71b818bfeda21e32a1382",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 1200,
+      "height": 403,
+      "variants": [
+        {
+          "width": 800,
+          "height": 268,
+          "file": "CNX_Chem_19_02_Cat-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 403,
+          "file": "CNX_Chem_19_02_Cat-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes three photographs. In a, a photo shows store shelving filled with a variety of brands of laundry detergent. In b, a photo shows a can of yellow paint being stirred. In c, a bag of fertilizer is shown.",
+      "caption": "(a) Detergents, (b) paints, and (c) fertilizers are all made using transition metal catalysts. (credit a: modification of work by “Mr. Brian”/Flickr; credit b: modification of work by Ewen Roberts; credit c: modification of work by “osseous”/Flickr)"
+    },
+    "CNX_Chem_19_02_CatConvert": {
+      "source": "media/CNX_Chem_19_02_CatConvert.jpg",
+      "sourceSha256": "9ec38fbbf8a1681db242e3dd4768de00fec731212304c777ca50d02fce2d5d96",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 877,
+      "height": 533,
+      "variants": [
+        {
+          "width": 800,
+          "height": 486,
+          "file": "CNX_Chem_19_02_CatConvert-800.webp"
+        },
+        {
+          "width": 877,
+          "height": 533,
+          "file": "CNX_Chem_19_02_CatConvert-877.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An image is shown of a catalytic converter. At the upper left, a blue arrow pointing into a pipe that enters a larger, widened chamber is labeled, “Dirty emissions.” A small black arrow that points to the lower right is positioned along the upper left side of the widened region. This arrow is labeled, “Additional oxygen from air pump.” The image shows the converter with the upper surface removed, exposing a red-brown interior. The portion of the converter closes to the dirty emissions inlet shows small, spherical components in an interior layer. This layer is labeled, “Three-way reduction catalyst.” The middle region shows closely packed small brown rods that are aligned parallel to the dirty emissions inlet pipe. The final nearly quarter of the interior of the catalytic converter again shows a layer of closely packed small, red-brown circles. Two large light grey arrows extend from this layer to the open region at the lower right of the image to the label, “Clean emissions.”",
+      "caption": "Catalytic converters change carbon dioxide emissions from power plants into useful products, and, like the one shown here, are also found in cars.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_ChlorBlue": {
+      "source": "media/CNX_Chem_19_02_ChlorBlue.jpg",
+      "sourceSha256": "9526fe3259fa664379105b2080b8812aea2d1cce84ef696c7203be9d45fe2790",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 1300,
+      "height": 473,
+      "variants": [
+        {
+          "width": 800,
+          "height": 291,
+          "file": "CNX_Chem_19_02_ChlorBlue-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 473,
+          "file": "CNX_Chem_19_02_ChlorBlue-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Structural formulas are shown for two complex molecules. The first has a central M g atom, to which N atoms are bonded above, below, left, and right. Each N atom is a component of a 5 member ring with four C atoms. Each of these rings has a double bond between the C atoms that are not bonded to the N atom. The C atoms that are bonded to N atoms are connected to C atoms that serve as links between the 5-member rings. The bond to the C atom clockwise from the 5-member ring in each case is a double bond. The bond to the C atom counterclockwise from the 5-member ring in each case is a single bond. To the left of the structure, two of the C atoms in the 5-member rings that are not bonded to N atoms are bonded to C H subscript 3 groups. The other carbons in these rings that are not bonded to N atoms are bonded to groups above and below. A variety of groups are attached outside this interconnected system of rings, including four C H subscript 3 groups, a C H subscript 2 C H subscript 2, C O O C subscript 20, H subscript 39 group, a C H C H subscript 2 group with a double bond between the C atoms, additional branching to form a five-member carbon ring to which an O atom is double bonded and a C O O C H subscript 3 group is attached. The second structure has a central C u atom to which four N atoms that participate in 5-member rings with C atoms are bonded. Unlike the first molecule, these 5-member rings are joined by N atoms between them, with a double bond on the counter clockwise side and a single bond on the clockwise side of each of the four N atoms that link the rings. On the side of each 5-member ring opposite its N atom, four additional carbon atoms are bonded, forming 6-member carbon rings with alternating double bonds. The double bonds are not present on the bonds that are shared with the 5-member rings.",
+      "caption": "(a) Chlorophyll comes in several different forms, which all have the same basic structure around the magnesium center. (b) Copper phthalocyanine blue, a square planar copper complex, is present in some blue dyes."
+    },
+    "CNX_Chem_19_02_Coen2Cl2": {
+      "source": "media/CNX_Chem_19_02_Coen2Cl2.jpg",
+      "sourceSha256": "979418b4b6958807a89576ed05be11818993a7ae41cb45aaf6c52ca285cf3209",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 1300,
+      "height": 274,
+      "variants": [
+        {
+          "width": 800,
+          "height": 168,
+          "file": "CNX_Chem_19_02_Coen2Cl2-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 274,
+          "file": "CNX_Chem_19_02_Coen2Cl2-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes three structures. The first two are labeled “cis form (optical isomers).” These structures are followed by a vertical dashed line segment to the right of which appears a third structure that is labeled “trans form.” The first structure includes a central C o atom that has four N H subscript 2 groups and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and at the upper left of the structure. The remaining four bonds extend from the central C o atom to the N atoms of N H subscript 2 groups. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central C o atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is the superscript plus. The second structure, which appears to the be mirror image of the first structure, includes a central C o atom that has four N H subscript 2 groups and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and at the upper right of the structure. The remaining four bonds extend from the central C o atom to the N atoms of N H subscript 2 groups. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central C o atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is a superscript plus sign. The third, trans structure includes a central C o atom that has four N H subscript 2 groups and two C l atoms attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. C l atoms are bonded at the top and bottom of the structure. The remaining four bonds extend from the central C o atom to the N atoms of N H subscript 2 groups. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central C o atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments, forming two rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is a superscript plus sign. This final structure has rings of atoms on opposite sides of the structure.",
+      "caption": "Three isomeric forms of [Co(en) 2 Cl 2 ] + exist. The trans isomer, formed when the chlorines are positioned at a 180° angle, has very different properties from the cis isomers. The mirror images of the cis isomer form a pair of optical isomers, which have identical behavior except when reacting with other enantiomers."
+    },
+    "CNX_Chem_19_02_Colors": {
+      "source": "media/CNX_Chem_19_02_Colors.jpg",
+      "sourceSha256": "78293d47ee75027729caf9cd40bfcc4dbacaf7a94ccf8bd032fb1645de9c6297",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_19_02_Colors-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows six containers. Each is filled with a different color liquid. The first appears to be clear; the second appears to be purple; the third appears to be red; the fourth appears to be teal; the fifth appears to be blue; and the sixth also appears to be clear.",
+      "caption": "Metal ions that contain partially filled d subshell usually form colored complex ions; ions with empty d subshell ( d 0 ) or with filled d subshells ( d 10 ) usually form colorless complexes. This figure shows, from left to right, solutions containing [ M (H 2 O) 6 ] n+ ions with M = Sc 3+ ( d 0 ), Cr 3+ ( d 3 ), Co 2+ ( d 7 ), Ni 2+ ( d 8 ), Cu 2+ ( d 9 ), and Zn 2+ ( d 10 ). (credit: Sahar Atwa)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_DMSA": {
+      "source": "media/CNX_Chem_19_02_DMSA.jpg",
+      "sourceSha256": "646c7e056671cbe3341c67d130d7ddd18ce634edce5feed3ebb1aef3fa49cd5d",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 191,
+      "variants": [
+        {
+          "width": 650,
+          "height": 191,
+          "file": "CNX_Chem_19_02_DMSA-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A structure is shown that has an H atom on the far left which is single bonded to an O atom to its right. This atom is bonded to a C atom just below and to the right. This C atom has a double bonded O atom below and is bonded to the C atom of a C H group. Above this C atom, a solid wedge extends upward to the S atom of an S H group. A bond extends from this last C atom to another C atom of a second C H group below and to the right. A dashed wedge extends from this C atom to the S of an S H group below. A single bond extends up and to the right of the C atom to another C atom. This last C atom has a double bonded O atom above. A single bond extends to a second O atom below and to the right. To the right of this O atom, an H atom is connected with a single bond. All S and O atoms in the structure are shown with two unshared pairs of electron dots.",
+      "caption": "Dimercaptosuccinic acid is used to treat heavy metal poisoning.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_EDTA": {
+      "source": "media/CNX_Chem_19_02_EDTA.jpg",
+      "sourceSha256": "28c5b42f18ff34b886e843bc1b70aa4ddcab53c169b7743f41916b91175a9fb2",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 488,
+      "variants": [
+        {
+          "width": 325,
+          "height": 488,
+          "file": "CNX_Chem_19_02_EDTA-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This structure shows a metal atom, represented by M in red. Single bonds extending from the M are also shown in red. Bonds are indicated with O atoms by line segments extending above and below. Dashed wedges extend up and to the left to an N atom and up and to the right to an O atom, and solid wedges extend below and to the left to an N atom and below and to the right to an O atom. The O atoms bonded to the M atom each have a negative sign associated with them and they are each bonded to a C atom which is in turn double bonded to an O atom and single bonded to a C atom in a C H subscript 2 group. This last C atom in each case is single bonded to one of the N atoms, resulting in two five-member rings of which the M atom is a part. To the left of each N atom, are single bonds to the C in C H subscript 2 groups, which in turn are connected with a single bond, forming another five-member ring with the two N atoms and the M atom. Extending up and to the left of the upper N atom is a bond to the C atom of another C H subscript 2 group. This group is in turn bonded to a C atom which is double bonded to an O atom and single bonded to the O atom that is bonded to the M atom at the top of the structure, again forming a five-member ring. The same bonding structure repeats at the bottom of the structure extending from the N atom bonded at the lower left of the M atom. All single bonded O atoms in this structure have negative charges associated with them.",
+      "caption": "The ligand EDTA binds tightly to a variety of metal ions by forming hexadentate complexes.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_Gly": {
+      "source": "media/CNX_Chem_19_02_Gly.jpg",
+      "sourceSha256": "1c6a877b1bd6b21c5a8eb68772adbfc18fe39ccb101e804928bc80e21a1c11d7",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 152,
+      "variants": [
+        {
+          "width": 325,
+          "height": 152,
+          "file": "CNX_Chem_19_02_Gly-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A structure is shown. At the center of this structure is an P t atom. From this atom, two single bonds extend up and to the right and below and to the left to two O atoms which are shown in red. Similarly, two bonds extend up and to the left and down and to the right to N atoms in N H subscript 2 groups. The N atoms in these groups are in red. The N atoms are bonded to C H subscript 2 groups, which in turn are bonded to C atoms. These C atoms have doubly bonded O atoms bonded and oriented toward the outside of the structure. They are also singly bonded to the O atoms in the structure forming two rings connected by the central P t atom.",
+      "caption": "Each of the anionic ligands shown attaches in a bidentate fashion to platinum(II), with both a nitrogen and oxygen atom coordinating to the metal.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_H2O2Br2": {
+      "source": "media/CNX_Chem_19_02_H2O2Br2.jpg",
+      "sourceSha256": "1da72162f2b0d1e908e6680ae63d0598fb3d48801dcf0a89e550df67ff1c8ead",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 176,
+      "variants": [
+        {
+          "width": 325,
+          "height": 176,
+          "file": "CNX_Chem_19_02_H2O2Br2-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The structure in this figure shows a structure inside brackets. A central C o atom is shown with line segments indicating bonds to C l atoms above and below the structure. Above and to the left, a dashed wedge with its vertex at the C o atom widening as it moves out from the atom indicates a bond with the O atom of a H subscript 2 O group. A second dashed wedge indicates a bond with the central C o atom with a B r atom up and to the right. Similarly, a solid wedge below and to the left indicates a bond with a B r atom. A second solid wedge below and to the right indicates a bond with the O atom of an H subscript 2 O group. This structure is enclosed in brackets. Outside the brackets to the right is the superscript 2 negative sign.",
+      "caption": "",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_chmprofile": {
+      "source": "media/CNX_Chem_19_02_chmprofile.jpg",
+      "sourceSha256": "1475d605d0a89818c4e9d484e7040a6771dd9fe5837333cc128abc88eb981a00",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 515,
+      "variants": [
+        {
+          "width": 325,
+          "height": 515,
+          "file": "CNX_Chem_19_02_chmprofile-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This is a photo of doctor Deanna D’Alessandro.",
+      "caption": "Dr. Deanna D’Alessandro is a functional materials researcher. Her work combines the inorganic and physical chemistry fields with engineering, working with transition metals to create new systems to power cars and convert energy (credit: image courtesy of Deanna D'Alessandro).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_cistrans": {
+      "source": "media/CNX_Chem_19_02_cistrans.jpg",
+      "sourceSha256": "e0c35c73ca0c86b921fae330c6057deb60aa93bee4b7b30360fd337516f9fc95",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 218,
+      "variants": [
+        {
+          "width": 650,
+          "height": 218,
+          "file": "CNX_Chem_19_02_cistrans-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown. The first is labeled, “Violet, cis form.” Below this label inside brackets is a central C o atom. From the C o atom, line segments indicate bonds to a C l atom above and the O atom of an H subscript 2 O group below the structure. Above and to both the right and left, dashed wedges with their vertex at the C o atom widening as they move out from the atom indicate bonds with O atoms of H subscript 2 O groups. Similarly, solid wedges below to both the right and left indicate bonds to a C l atom on the right and the O atom of an H subscript 2 O group on the left. This structure is enclosed in brackets. Outside the brackets to the right is the superscript plus sign. The second is labeled, “Green, trans form.” Below this label inside brackets is a central C o atom. From the C o atom, line segments indicate bonds to C l atoms above and below the structure. Above and to both the right and left, dashed wedges indicate bonds with O atoms of H subscript 2 O groups. Similarly, solid wedges below to both the right and left indicate bonds to the O atoms of H subscript 2 O groups. This structure is also enclosed in brackets with a superscript plus sign outside the brackets to the right.",
+      "caption": "The cis and trans isomers of [Co(H 2 O) 4 Cl 2 ] + contain the same ligands attached to the same metal ion, but the spatial arrangement causes these two compounds to have very different properties.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_en": {
+      "source": "media/CNX_Chem_19_02_en.jpg",
+      "sourceSha256": "941fd9b6d85f5e42d40a605776d00ee0ffd1f307a682a3c87423f0446c0a077d",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 326,
+      "variants": [
+        {
+          "width": 800,
+          "height": 267,
+          "file": "CNX_Chem_19_02_en-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 326,
+          "file": "CNX_Chem_19_02_en-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown. In a, H subscript 2 N appears at the left end of the structure. A short line segment extends up and to the right from the N atom to a C atom in a C H subscript 2 group. A short line segment extends down and to the right to another C atom in a C H subscript 2 group. A final short line segment extends from this C H subscript 2 group up and to the right to the N atom of an N H subscript 2 group. Each N atom in the structure has a pair of electron dots at its top. In b, a central C o atom has six N H subscript 2 groups attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. The bonds to these groups are all directed toward the N atoms. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central C o atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments, forming 3 rings in the structure. This entire structure is enclosed in brackets. Outside the brackets to the right is a superscript 3 plus sign.",
+      "caption": "(a) The ethylenediamine (en) ligand contains two atoms with lone pairs that can coordinate to the metal center. (b) The cobalt(III) complex [ Co ( en ) 3 ] 3+ contains three of these ligands, each forming two bonds to the cobalt ion.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_enant": {
+      "source": "media/CNX_Chem_19_02_enant.jpg",
+      "sourceSha256": "87f8201234d089fbc17ccfc57497e2dcfbc6ed49f7bf85316c7a938858847e7f",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 254,
+      "variants": [
+        {
+          "width": 800,
+          "height": 208,
+          "file": "CNX_Chem_19_02_enant-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 254,
+          "file": "CNX_Chem_19_02_enant-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two structures are shown with a vertical dashed line segment between them. The structure left of this line segment has a central M representing a metal atom. To this atom, six N H subscript 2 groups are attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. The bonds to these groups are all directed toward the N atoms. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central M atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments. This structure has the overall appearance of a flower with three petals, two of which are equidistant from the dashed line. A mirror image of this structure appears on the right side of the dashed line, again with two of the “petals” equidistant from the dashed line to its left.",
+      "caption": "The complex [M(en) 3 ] n+ (M n+ = a metal ion, en = ethylenediamine) has a nonsuperimposable mirror image.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_ex10ans_img": {
+      "source": "media/CNX_Chem_19_02_ex10ans_img.jpg",
+      "sourceSha256": "c2d3bd24142a0d27d20d720a3aa3008158fed05bbc5de8217176bf2926b7cdd3",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 622,
+      "variants": [
+        {
+          "width": 800,
+          "height": 510,
+          "file": "CNX_Chem_19_02_ex10ans_img-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 622,
+          "file": "CNX_Chem_19_02_ex10ans_img-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows eight structures, each inside brackets in three rows. The first row contains three structures, the second row contains three structures, and the third row contains two structures. These structures are described in increasing order moving left to right and top to bottom in the figure. Each includes a central C o atom with line segments indicating bonds above and below the central atom. Above and to both the left and right, dashed wedges with vertices at the C o atom widening as they move out from the atom indicates single bonds. Similarly, solid wedges below and to both the left and right indicate single bonds. Outside each structure in brackets, to the right, an element or group is identified in brackets as a superscript. In the first structure, the C atom of a C N group is bonded to the C o atom. All 5 remaining bonds are with C l atoms. C N appears in brackets as a superscript outside the structure. In the second structure, the N atom of a C N group is bonded to the C o atom. All 5 remaining bonds are with C l atoms. C N appears in brackets as a superscript outside the structure. In the third structure, the C atom of two C N groups are bonded to the C o atom at the top and bottom of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure. In the fourth structure, the C atom of a C N groups is bonded to the C o atom at the top and the N atom of a C N group which is bonded at the bottom of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure. In the fifth structure, the N atom of two C N groups are bonded to the C o atom at the top and bottom of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure. In the sixth structure, the C atom of two C N groups are bonded to the C o atom at the top and upper right of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure. In the seventh structure, the C atom of a C N group is bonded to the C o atom at the top of the structure and the N atom of a C N group is bonded at the upper right of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure. In the eighth structure, the N atom of two C N groups are bonded to the C o atom at the top and upper right of the structure. All 4 remaining bonds are with C l atoms. C l appears in brackets as a superscript outside the structure.",
+      "caption": ""
+    },
+    "CNX_Chem_19_02_heme": {
+      "source": "media/CNX_Chem_19_02_heme.jpg",
+      "sourceSha256": "bf3c2792e06c11f0f010ae65fe33a257c4777ca5b0eadc3c999b53bda46ddda1",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 650,
+      "height": 533,
+      "variants": [
+        {
+          "width": 650,
+          "height": 533,
+          "file": "CNX_Chem_19_02_heme-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A structure is shown for the single ligand heme. At the center of this structure is an F e atom. From this atom, four single bonds extend up and to the right and left and below and to the right and left to four N atoms which are shown in red. Each N atom is a component of a 5 member ring with four C atoms. Each of these rings has a double bond between the C atoms that are not bonded to the N atom. The C atoms that are bonded to N atoms are connected to C atoms that serve as links between the 5-member rings. The bond to the C atom clockwise from the 5-member ring in each case is a double bond. The bond to the C atom counterclockwise from the 5-member ring in each case is a single bond. To the left of the structure, two of the C atoms in the 5-member rings that are not bonded to N are bonded to C H subscript 3 groups. The other carbons in these rings that are not bonded to N atoms are bonded to groups above and below. Above is a C H group double bonded to a C H subscript 2 group. Below is a C H subscript 2 group bonded to another C H subscript 2 group, which is bonded to a C O subscript 2 H group. At the right side of the structure, the C atoms in the 5-member rings that are not bonded to N atoms are bonded to additional structures. The C atom at to the right in the 5-member ring at the upper right is bonded to a C H group which is in turn double bonded to a C H subscript 2 group. Similarly, the right most C atom from the 5-member ring in the lower right is bonded to a C H subscript 3 group. The C atom from the 5-member ring not bonded to an N atom in the upper right region of the structure is bonded to a C H subscript 3 group above. Similarly, the C atom on the 5-member ring not bonded to an N atom in the lower right region of the structure is bonded to a C H subscript 2 group that is bonded to another C H subscript 2 group, which is bonded to a C O subscript 2 H group below.",
+      "caption": "The single ligand heme contains four nitrogen atoms that coordinate to iron in hemoglobin to form a chelate.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_heme2": {
+      "source": "media/CNX_Chem_19_02_heme2.jpg",
+      "sourceSha256": "375a07d9e7b79a39c40fcc01625a973ef0e8724e6e2c58d2eb3a9683ecf35db4",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 803,
+      "variants": [
+        {
+          "width": 800,
+          "height": 659,
+          "file": "CNX_Chem_19_02_heme2-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 803,
+          "file": "CNX_Chem_19_02_heme2-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A colorful model of a hemoglobin structure is shown. The molecule has four distinct quadrants that are filled with spiral, ribbon-like regions. The upper right quadrant is lavender, lower right is gold, lower left is light blue, and upper left is green. In each of these regions, clusters of approximately 25 red dots in nearly linear arrangements are present near the center.",
+      "caption": "Hemoglobin contains four protein subunits, each of which has an iron center attached to a heme ligand (shown in red), which is coordinated to a globin protein. Each subunit is shown in a different color.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_oct": {
+      "source": "media/CNX_Chem_19_02_oct.jpg",
+      "sourceSha256": "a19247fb902bf71b1070d50b356486929373a2986688d50a0632056b7ceb0e21",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 1300,
+      "height": 325,
+      "variants": [
+        {
+          "width": 800,
+          "height": 200,
+          "file": "CNX_Chem_19_02_oct-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 325,
+          "file": "CNX_Chem_19_02_oct-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three structures are shown. In a, a structure is shown with a central C o atom. From the C o atom, line segments indicate bonds to H subscript 2 O molecules above and below the structure. Above and to both the right and left, dashed wedges indicate bonds to two H subscript 2 O molecules. Similarly, solid wedges below to both the right and left indicate bonds to two more H subscript 2 O molecules. Each bond in this structure is directed toward the O atom in each H subscript 2 O structure. This structure is enclosed in brackets. Outside the brackets to the right is the superscript 2 plus. Following this to the right appears 2 C l superscript negative sign. In b, a central C r atom has six N H subscript 2 groups attached with single bonds. These bonds are indicated with line segments extending above and below, dashed wedges extending up and to the left and right, and solid wedges extending below and to the left and right. The bonds to these groups are all directed toward the N atoms. The N H subscript 2 groups are each connected to C atoms of C H subscript 2 groups extending outward from the central C o atom. These C H subscript 2 groups are connected in pairs with bonds indicated by short line segments. This entire structure is enclosed in brackets. Outside the brackets to the right is the superscript 3 plus. Following to the right is 3 N O subscript 3 superscript negative sign. In c, 2 K superscript plus is followed by a structure in brackets. Inside the brackets is a central P t atom. From the P t atom, line segments indicate bonds to C l atoms above and below the structure. Above and to both the right and left, dashed wedges indicate bonds to C l atoms. Similarly, solid wedges below to both the right and left indicate bonds to two more C l atoms. This structure is enclosed in brackets. Outside the brackets to the right is the superscript 2 negative sign.",
+      "caption": "Many transition metal complexes adopt octahedral geometries, with six donor atoms forming bond angles of 90° about the central atom with adjacent ligands. Note that only ligands within the coordination sphere affect the geometry around the metal center."
+    },
+    "CNX_Chem_19_02_structures": {
+      "source": "media/CNX_Chem_19_02_structures.jpg",
+      "sourceSha256": "fe7957f677a0e96ae261de610afd70fb37085133017ad2959dab9e75b489c4d9",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 975,
+      "height": 306,
+      "variants": [
+        {
+          "width": 800,
+          "height": 251,
+          "file": "CNX_Chem_19_02_structures-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 306,
+          "file": "CNX_Chem_19_02_structures-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure contains three diagrams in black and white. The first is labeled, “Pentagonal Bipyramid.” It has 10 isosceles triangle faces, five at the top, joined at a vertex, making a point projecting upward at the top of the figure, and five below, joined at a vertex, making a point projecting downward, at the base of the figure. The second is labeled, “Square Antiprism.” It has flat upper and lower square surfaces and sides made up of 8 equilateral triangles. The sides alternate in orientation between pointing up and pointing down. The third diagram is labeled, “Dodecahedron.” It has twelve isosceles triangle faces.",
+      "caption": "These are geometries of some complexes with coordination numbers of seven and eight.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_02_transplatin": {
+      "source": "media/CNX_Chem_19_02_transplatin.jpg",
+      "sourceSha256": "fa160c38b60f0120622450e542aabe5cc31a9d7046de5e03dda0880cadc8a2a2",
+      "module": "m68843",
+      "kind": "photo",
+      "width": 325,
+      "height": 92,
+      "variants": [
+        {
+          "width": 325,
+          "height": 92,
+          "file": "CNX_Chem_19_02_transplatin-325.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A structure is shown with a central P t atom. From this atom, a dashed wedge with its vertex at the P t extends up and to the left toward the C l atom, indicating a bond, and widening as it moves out. Another dashed wedge with its vertex at the P t extends up and to the right toward the N H 3 atom, indicating a bond, and widening as it moves out. Similarly, a solid wedge below and to the left indicates a bond with an H 3 N atom and another solid wedge below and to the right indicates a bond with a C l atom.",
+      "caption": "The trans isomer of [Pt(NH 3 ) 2 Cl 2 ] has each ligand directly across from an adjacent ligand.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_CFSE": {
+      "source": "media/CNX_Chem_19_03_CFSE.jpg",
+      "sourceSha256": "b4090b5aeac88d6ca287debc6f62eeb1805072ef3934b20aab5b55b94ac34a5e",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 650,
+      "height": 342,
+      "variants": [
+        {
+          "width": 650,
+          "height": 342,
+          "file": "CNX_Chem_19_03_CFSE-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown with a vertical arrow pointing upward along the height of the diagram at its left side. This arrow is labeled, “E.” to the right of this arrow are two rows of squares outlined in yellow. The first row has three evenly spaced squares labeled left to right, “d subscript ( x y ),” “d subscript ( x z ),” and, “d subscript ( y z ).” The second row is positioned just above the first and includes two evenly spaced squares labeled, “d subscript ( z superscript 2 ),” and, “d subscript ( x superscript 2 minus y superscript 2 ).” At the right end of the diagram, a short horizontal line segment is drawn just right of the lower side of the rightmost square. A double sided arrow extends from this line segment to a second horizontal line segment directly above the first and right of the lower side of the squares in the second row. The arrow is labeled “ capital delta subscript oct.”. The lower horizontal line segment is similarly labeled “t subscript 2 g orbitals” and the upper line segment is labeled “e subscript g orbitals.”",
+      "caption": "In octahedral complexes, the e g orbitals are destabilized (higher in energy) compared to the t 2g orbitals because the ligands interact more strongly with the d orbitals at which they are pointed directly.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_ColorAq": {
+      "source": "media/CNX_Chem_19_03_ColorAq.jpg",
+      "sourceSha256": "38e2a84005bc7303fac528562e72ac126eadb9865e866bde48835ba0be3b83d9",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 650,
+      "height": 433,
+      "variants": [
+        {
+          "width": 650,
+          "height": 433,
+          "file": "CNX_Chem_19_03_ColorAq-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure shows three containers filled with liquids of different colors. The first appears to be purple, the second, orange, and the third red.",
+      "caption": "The partially filled d orbitals of the stable ions Cr 3+ ( aq ), Fe 3+ ( aq ), and Co 2+ ( aq ) (left, center and right, respectively) give rise to various colors. (credit: Sahar Atwa)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_Cu": {
+      "source": "media/CNX_Chem_19_03_Cu.jpg",
+      "sourceSha256": "ec552071de1c4232ea871164325fa3af35935a4635a371944d170f68eec960fc",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 975,
+      "height": 433,
+      "variants": [
+        {
+          "width": 800,
+          "height": 355,
+          "file": "CNX_Chem_19_03_Cu-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 433,
+          "file": "CNX_Chem_19_03_Cu-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos are shown. Photo a on the left shows a small mound of a white crystalline powder on a watch glass. Photo b shows a small mound of a bright blue crystalline powder.",
+      "caption": "(a) Copper(I) complexes with d 10 configurations such as CuI tend to be colorless, whereas (b) d 9 copper(II) complexes such as Cu(NO 3 ) 2 ·5H 2 O are brightly colored.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_Dorbital": {
+      "source": "media/CNX_Chem_19_03_Dorbital.jpg",
+      "sourceSha256": "784032ceee73f5ef7f1d6ccdc38d64882678718741a1eee73f34f2eb06a429ac",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 1300,
+      "height": 382,
+      "variants": [
+        {
+          "width": 800,
+          "height": 235,
+          "file": "CNX_Chem_19_03_Dorbital-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 382,
+          "file": "CNX_Chem_19_03_Dorbital-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes diagrams of five d orbitals. Each diagram includes three axes. The z-axis is vertical and is denoted with an upward pointing arrow. It is labeled “z” in the first diagram. Arrows similarly identify the x-axis with an arrow pointing from the rear left to the right front, diagonally across the figure and the y-axis with an arrow pointing from the left front diagonally across the figure to the right rear of the diagram. These axes are similarly labeled as “x” and “y.” In this first diagram, four orange balloon-like shapes extend from a point at the origin out along the x- and y- axes in positive and negative directions covering just over half the length of the positive and negative x- and y- axes. Beneath the diagram is the label, “d subscript ( x superscript 2 minus y superscript 2 ).” The second diagram just right of the first is similar except the x, y, and z labels have been replaced in each instance with the letter L. Only a pair of the orange balloon-like shapes are present and extend from the origin above and below along the vertical axis. An orange toroidal or donut shape is positioned around the origin, oriented through the x- and y- axes. This shape extends out to about a third of the length of the positive and negative regions of the x- and y- axes. This diagram is labeled, “d subscript ( z superscript 2 ).” The third through fifth diagrams, similar to the first, show four orange balloon-like shapes. These diagrams differ however in the orientation of the shapes along the axes and the x-, y-, and z-axis labels have each been replaced with the letter L. Planes are added to the figures to help show the orientation differences with these diagrams. In the third diagram, a green plane is oriented vertically through the length of the x-axis and a blue plane is oriented horizontally through the length of the y-axis. The balloon shapes extend from the origin to the spaces between the positive z- and negative y- axes, positive z- and positive y- axes, negative z- and negative y- axes, and negative z- and positive y- axes. This diagram is labeled, “d subscript ( y z ).” In the fourth diagram, a green plane is oriented vertically through the x- and y- axes and a blue plane is oriented horizontally through the length of the x-axis. The balloon shapes extend from the origin to the spaces between the positive z- and negative x- axes, positive z- and positive x- axes, negative z- and negative x- axes, and negative z- and positive x- axes. This diagram is labeled “d subscript ( x z ).” In the fifth diagram, a pink plane is oriented vertically through the length of the y-axis and a green plane is oriented vertically through the length of the x-axis. The balloon shapes extend from the origin to the spaces between the positive x- and negative y- axes, positive x- and positive y- axes, negative x- and negative y- axes, and negative x- and positive y- axes. This diagram is labeled, “d subscript ( x y ).”",
+      "caption": "The directional characteristics of the five d orbitals are shown here. The shaded portions indicate the phase of the orbitals. The ligands (L) coordinate along the axes. For clarity, the ligands have been omitted from the d x 2 − y 2 orbital so that the axis labels could be shown."
+    },
+    "CNX_Chem_19_03_FECN6FEH2O_img": {
+      "source": "media/CNX_Chem_19_03_FECN6FEH2O_img.jpg",
+      "sourceSha256": "ec0cae36b5d52bb1f5d5393086341901ecd6dca2530afb58811d95fea662949f",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 1000,
+      "height": 342,
+      "variants": [
+        {
+          "width": 800,
+          "height": 273,
+          "file": "CNX_Chem_19_03_FECN6FEH2O_img-800.webp"
+        },
+        {
+          "width": 1000,
+          "height": 342,
+          "file": "CNX_Chem_19_03_FECN6FEH2O_img-1000.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown with two columns and two rows of squares outlined in yellow. The first column is labeled “[ F e ( N O subscript 2 ) subscript 6 ] superscript 4 negative sign.” The second is labeled, “[ F e F subscript 6 ] superscript 3 negative sign.” In the left column, three linked squares outlined in yellow are shown. Each of the squares contains two half arrows, one pointing up and one pointing down. In a row just above, two empty linked squares are shown. The label, “Low spin, diamagnetic, P less than capital delta subscript oct,” is provided below the column. In the right column, three linked squares outlined in yellow are shown. The square on the left contains two half arrows, one pointing up and one pointing down. The other two squares each contain a single upward pointing half arrow. In a row just above, two linked squares are shown which each contain a single upward pointing half arrow. The label, “High spin, paramagnetic, P greater than capital delta subscript oct,” is provided below the column.",
+      "caption": ""
+    },
+    "CNX_Chem_19_03_Feabs": {
+      "source": "media/CNX_Chem_19_03_Feabs.jpg",
+      "sourceSha256": "1ca3622e1cfb19cb03351ed157f0cbbe71677f25d9d2212917144f53e67193a9",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 975,
+      "height": 391,
+      "variants": [
+        {
+          "width": 800,
+          "height": 321,
+          "file": "CNX_Chem_19_03_Feabs-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 391,
+          "file": "CNX_Chem_19_03_Feabs-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos are shown. Photo a on the left shows a small mound of a white crystalline powder with a very faint yellow tint on a watch glass. Photo b shows a small mound of a yellow-tan crystalline powder.",
+      "caption": "Both (a) hexaaquairon(II) sulfate and (b) potassium hexacyanoferrate(II) contain d 6 iron(II) octahedral metal centers, but they absorb photons in different ranges of the visible spectrum.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_Lightper": {
+      "source": "media/CNX_Chem_19_03_Lightper.jpg",
+      "sourceSha256": "959e2938fcdf1bbc9a3dc1610696941fd4a36ff1ab2d7d8a9b4e5ac8c8211728",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1036,
+      "variants": [
+        {
+          "width": 800,
+          "height": 637,
+          "file": "CNX_Chem_19_03_Lightper-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1036,
+          "file": "CNX_Chem_19_03_Lightper-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes three diagrams. In a, red, orange, yellow, green, blue, indigo, and violet incident arrows point from the upper left to the lower right toward one black, one white, and two yellow rectangular surfaces. No arrows are indicated leaving the black surface. On the white surface, arrows of all included colors extend from the surface of the rectangle extending from just right of the tips of the incident arrows that approach the rectangle to the upper right. For the first yellow surface, only a yellow arrow extends from a point just past the tip of the yellow incident arrow to the upper right. For the second yellow surface, all colors of arrows except indigo extend from points just past the tips of the incident arrows to the upper right. In b, a circle shaded in red at the upper left blends to orange, yellow, green, blue, indigo, and violet moving clockwise about the circle. The leftmost side of the red region has a radius that is labeled, “800 n m,” at the edge of the circle. A radius drawn to the top of the circle in the red-orange region is labeled, “620 n m.” A radius drawn to a point near the center of the first quadrant of the circle in the orange-yellow region is labeled, “580 n m.” A radius drawn to a point near the center of the second quadrant of the circle in the yellow-green region is labeled, “560 n m.” A radius drawn to the bottom of the circle in the blue region is labeled, “490 n m.” A radius drawn to a point near the center of the third quadrant of the circle in the indigo region is labeled, “430 n m.” An unlabeled radius is drawn to the leftmost point on the circle in the violet region. The violet region ends where the red region began on the circle. This radius is labeled, “400 n m,” just to the left and below the, “800 n m,” label associated with the red region. In c, a test tube containing a blue substance is shown. To the left of the test tube, incident colored arrows are shown pointing to the test tube. The colors of the arrows in order from bottom to top are red, orange, yellow, green, blue, indigo, and violet. Above these arrows is the label, “White light.” To the right of the test tube, yellow, green, blue, indigo, and violet arrows point right. These arrows are positioned at the same level on the test tube as their matching incident arrows on the left of the test tube. Above these arrows is the label, “Blue-appearing light.”",
+      "caption": "(a) An object is black if it absorbs all colors of light. If it reflects all colors of light, it is white. An object has a color if it absorbs all colors except one, such as this yellow strip. The strip also appears yellow if it absorbs the complementary color from white light (in this case, indigo). (b) Complementary colors are located directly across from one another on the color wheel. (c) A solution of [Cu(NH 3 ) 4 ] 2+ ions absorbs red and orange light, so the transmitted light appears as the complementary color, blue."
+    },
+    "CNX_Chem_19_03_Lowhigh": {
+      "source": "media/CNX_Chem_19_03_Lowhigh.jpg",
+      "sourceSha256": "f9d6aa4eccf48b24dda0f0f34cb163363b8420ee3e1205cababda47e1d8af290",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 1300,
+      "height": 444,
+      "variants": [
+        {
+          "width": 800,
+          "height": 273,
+          "file": "CNX_Chem_19_03_Lowhigh-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 444,
+          "file": "CNX_Chem_19_03_Lowhigh-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown with a vertical arrow pointing upward along the height of the diagram at its left side. This arrow is labeled, “E.” to the right of this arrow are several rows of squares outlined in yellow. The first row has three linked squares at the lower right side of the diagram labeled, “[ F e ( C N ) subscript 6 ] superscript 4 negative sign.” Each square contains two half arrows, with the left half arrow pointing up and the right half arrow pointing down. A second row is positioned just above and to the left of the first, with the bottom of the squares at a height equal with the top of the squares in the first row. This group is also composed of 3 linked squares. The square to the left contains two half arrows, with the left half arrow pointing up and the right half arrow pointing down. The remaining two squares in this row only have upward pointing half arrows. At the bottom of the figure, just below this group is the label “[ F e ( H subscript 2 O ) subscript 6] superscript 2 plus sign.” To the left of this row, a third row that includes 5 linked squares is positioned with the lower edge of the squares at a height equal to the tops of the squares in row two. The square to the left contains two half arrows, one up and one down. All other squares in this group contain single upward pointing arrows. At the bottom of the figure beneath this row appears the label, “F e superscript 2 plus sign no ligands.” A fourth row composed of 2 linked squares appears to the right and above the second row. The lower edge of the squares is at a height level with the top of the squares of the third row. Each of these squares contains a single upward pointing half arrow. A fifth row of 2 squares is positioned above and to the right directly above the first row with the base of the squares positioned at a level equal to the top of the previous row of squares. These squares are empty. At the right of the diagram, a short horizontal line segment is drawn just right of the lower side of the rightmost square of the first row. A double-headed arrow extends from this line segment to a second horizontal line segment directly above the first and right of the lower side of the fifth row of squares. The arrow is labeled, “Low spin, large delta subscript oct,” to the right. The lower horizontal line segment is similarly labeled, “t subscript 2 g,” and the upper line segment is labeled, “e subscript g.” To the right of the second and fourth rows, a short horizontal line segment is drawn just right of the lower side of the rightmost square of the second row. A double-headed arrow extends from this line segment to a second horizontal line segment directly above the first and right of the lower side of the fourth row of squares. The arrow is labeled, “High spin, small capital delta subscript oct,” to the right. The lower horizontal line segment is similarly labeled, “t subscript 2 g,” and the upper line segment is labeled, “e subscript g.”",
+      "caption": "Iron(II) complexes have six electrons in the 5 d orbitals. In the absence of a crystal field, the orbitals are degenerate. For coordination complexes with strong-field ligands such as [Fe(CN) 6 ] 4− , Δ oct is greater than P, and the electrons pair in the lower energy t 2 g orbitals before occupying the eg orbitals. With weak-field ligands such as H 2 O, the ligand field splitting is less than the pairing energy, Δ oct less than P, so the electrons occupy all d orbitals singly before any pairing occurs."
+    },
+    "CNX_Chem_19_03_Pattern_img": {
+      "source": "media/CNX_Chem_19_03_Pattern_img.jpg",
+      "sourceSha256": "663564f5a3d139f190b524546613d621b1e1c499d24ee017f4acdff70ed54908",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 573,
+      "height": 1420,
+      "variants": [
+        {
+          "width": 573,
+          "height": 1420,
+          "file": "CNX_Chem_19_03_Pattern_img-573.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown with four rows of vertically oriented rectangles. The lower level has two rectangles with a space between them. The rectangle on the left is labeled, “d subscript x z,” below. The rectangle to its right is similarly labeled, “d subscript y z.” Just above, the second row contains only 1 rectangle above and between the lower two. This rectangle is labeled, “d subscript z squared.” Just above, the third row contains only 1 rectangle directly above. This rectangle is labeled, “d subscript x z.” Just above, the fourth row contains only 1 rectangle directly above. This rectangle is labeled, “d subscript x squared minus y squared.”",
+      "caption": ""
+    },
+    "CNX_Chem_19_03_TetCube": {
+      "source": "media/CNX_Chem_19_03_TetCube.jpg",
+      "sourceSha256": "817ece58f89b452cc8edf317433480966acdc8cfee927d5d313d2a7d02844419",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 650,
+      "height": 428,
+      "variants": [
+        {
+          "width": 650,
+          "height": 428,
+          "file": "CNX_Chem_19_03_TetCube-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This figure includes a three dimensional diagram. At the origin appears the letter M. An arrow, labeled, “z,” at its tip, points upward through the center. An arrow, labeled, “x,” at its tip, points right through the center. A third arrow, labeled, “y,” at its tip, points through the center from the left front to the right back portion of the diagram. A rectangular prism is drawn in green, extending out approximately three-quarters of the lengths from the origin along the positive and negative x-, y-, and z- axes. Small red spheres are positioned at the left upper front, right upper back, right lower front, and left lower back vertices of the prism. Red lines extend from the central M through the prism to these four small red spheres.",
+      "caption": "This diagram shows the orientation of the tetrahedral ligands with respect to the axis system for the orbitals.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_19_03_smalldeltt_img": {
+      "source": "media/CNX_Chem_19_03_smalldeltt_img.jpg",
+      "sourceSha256": "6cfad3608e5c238775b3205bc13f19c3b29b259f3508097fa2120fd3ad1b3c9e",
+      "module": "m68844",
+      "kind": "photo",
+      "width": 650,
+      "height": 309,
+      "variants": [
+        {
+          "width": 650,
+          "height": 309,
+          "file": "CNX_Chem_19_03_smalldeltt_img-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown with a vertical arrow pointing upward along the height of the diagram at its left side. This arrow is labeled, “E.” to the right of this arrow are two rows of squares outlined in yellow. The first row has two adjacent squares. The second row is positioned just above the first and includes three adjacent squares. At the right side of the diagram, a short horizontal line segment is drawn just right of the lower side of the rightmost square in the first row. A double-headed arrow extends from this line segment to a second horizontal line segment directly above the first and right of the lower side of the squares in the second row. The arrow is labeled, “small capital delta subscript tet,” to the right. The lower horizontal line segment is similarly labeled, “e subscript,” and the upper line segment is labeled, “t subscript 2.”",
+      "caption": "",
+      "scale": "scaled-down"
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",

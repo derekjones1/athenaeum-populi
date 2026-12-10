@@ -104,7 +104,14 @@ const padded = (value) => ` ${value} `;
  * character for character, and its key fell to the unmatched.
  */
 export const plainStateSymbols = (value) => String(value ?? '').replace(/\(\s*\*(s|l|g|aq)\*\s*\)/g, '($1)');
-export const unlinked = (value) => plainStateSymbols(cePrinted(String(value ?? '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')));
+// …and a complex's bracket escaped so that Markdown reads no link —
+// "\[Cr(en)₃](NO₃)₃" (19.2's printed 31(e); the notation lint asks for one
+// bracket escaped) — is the bracket, never a link's text: the escape is read
+// off and the formula kept whole. A destination with a subscript digit in it
+// is never a URL (the lint's own test), so the text read twice stays whole.
+export const unlinked = (value) => plainStateSymbols(cePrinted(String(value ?? '')
+  .replace(/(?<!\\)\[([^\]]*)\]\(([^)]*)\)/g, (link, text, target) => (/[₀-₉]/.test(target) ? link : text))
+  .replace(/\\([[\]])/g, '$1')));
 
 const SUB_DIGITS = '₀₁₂₃₄₅₆₇₈₉';
 const SUP_CHARS = { 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹', '+': '⁺', '-': '⁻', '−': '⁻' };
@@ -2152,6 +2159,33 @@ export function unitFor(linkedQuestion, units, item = {}) {
     if (!best || better > 0) best = group;
   }
   if (!best) return null;
+  // Two exercises that print one part under lead-ins one of which is the
+  // other with words inserted — "…each of the following elements:" and
+  // "…each of the following elements and its ions:" (19.1's printed 1(b)
+  // and 2(a), both "Ti") — and a question that prints the shorter lead-in
+  // and not the inserted words: the item is the shorter one's, however the
+  // longer one's words tie it to the rest of the question.
+  {
+    const words = (text) => String(text ?? '').toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const said = ` ${words(question).join(' ')} `;
+    const top = [...best.readings].sort(compareReadings)[0]?.unit;
+    if (top?.lead && top.partText) {
+      const long = words(top.lead);
+      for (const group of groups.values()) {
+        if (group === best) continue;
+        const twin = group.readings.find(({ unit }) => unit.lead && unit.partText && tight(unit.partText) === tight(top.partText));
+        if (!twin) continue;
+        const short = words(twin.unit.lead);
+        if (short.length >= long.length || !said.includes(` ${short.join(' ')} `)) continue;
+        let p = 0;
+        while (p < short.length && short[p] === long[p]) p += 1;
+        const s = short.length - p;
+        if (long.slice(long.length - s).join(' ') !== short.slice(p).join(' ')) continue;
+        const inserted = long.slice(p, long.length - s).join(' ');
+        if (inserted && !said.includes(` ${inserted} `)) { best = group; break; }
+      }
+    }
+  }
   const ranked = best.readings.sort(compareReadings);
   // An outline-then-answer exercise (9.3: "(a) Outline the steps necessary
   // to answer the following question: What volume of O₂ …? (b) Answer the

@@ -199,6 +199,94 @@ function appendixCouples(appendix) {
 }
 
 /*
+ * 3b. A body display that prints a half-reaction with its value beside it
+ *     (19.1's example "Activity of the Transition Metals": "Cr₂O₇²⁻ + 14H⁺ +
+ *     6e⁻ ⟶ 2Cr³⁺ + 7H₂O +1.33 V", Appendix L's row +1.232 V; December 10,
+ *     2026). Read in the body's math: a `\ce{…}` half-reaction (an arrow and
+ *     an electron) followed on the same row — nothing between but spaces,
+ *     `&`, `\quad`, and an optional `E° =` — by a value in volts. It is
+ *     matched to an Appendix L row with the same species and coefficients,
+ *     states ignored, H₃O⁺ read as H⁺ + H₂O and the water counted across the
+ *     sides (the appendix writes the acid rows with H₃O⁺), or a whole-number
+ *     multiple of one. The value agrees when it is the row's value rounded to
+ *     the display's own decimals (+1.51 for +1.507) and prints no more
+ *     decimals than the row; a half-reaction no row prints is not read
+ *     (19.1's TiO₂/Ti²⁺ −0.50 V).
+ */
+const HALF_DISPLAY = /\\ce\{((?:[^{}]|\{[^{}]*\})*)\}((?:\s|&|\\q?quad\b|\\[,;: ]|~)*)(?:E\^(?:\\circ|\{\\circ\})(?:_\{(?:[^{}]|\{[^{}]*\})*\}|_\\text\{[^{}]*\}|_[A-Za-z])?\s*(?:&\s*)?=\s*)?([+\-−]?)\s*(\d+(?:\.\d+)?)\s*(?:\\[ ,;]|~|\s)*(?:\\text\{\s*V\s*\}|\\mathrm\{V\}|V\b)/g;
+/** A half-reaction's `\ce` text as species → net coefficient (left positive, right negative), H₃O⁺ as H⁺ + H₂O; null unless one arrow and an electron. */
+function halfReactionTerms(ce) {
+  const sides = String(ce).split(/\s*(?:->|<=>|<-->)\s*/);
+  if (sides.length !== 2) return null;
+  const net = new Map();
+  const add = (name, n) => { const v = (net.get(name) ?? 0) + n; if (Math.abs(v) < 1e-9) net.delete(name); else net.set(name, v); };
+  sides.forEach((side, at) => {
+    for (const term of side.split(/\s+\+\s+/)) {
+      const t = term.trim().replace(/\((?:aq|s|l|g)(?:,[^)]*)?\)/g, '').replace(/[{}\s]/g, '');
+      const m = /^(\d+(?:\.\d+)?)?(.+)$/.exec(t);
+      if (!m) continue;
+      const n = Number(m[1] ?? 1) * (at === 0 ? 1 : -1);
+      const name = m[2].replace(/\^/g, '').replace(/−/g, '-');
+      if (name === 'H3O+') { add('H+', n); add('H2O', n); } else add(name, n);
+    }
+  });
+  return net.has('e-') ? net : null;
+}
+const sameHalfReaction = (a, b) => {
+  if (a.size !== b.size) return false;
+  let factor = null;
+  for (const [name, n] of a) {
+    if (!b.has(name)) return false;
+    const r = n / b.get(name);
+    if (r <= 0) return false;
+    if (factor === null) factor = r; else if (Math.abs(r - factor) > 1e-9) return false;
+  }
+  return true;
+};
+let halfRowsCache = null;
+function appendixHalfReactions(appendix) {
+  if (appendix === undefined && halfRowsCache) return halfRowsCache;
+  const text = appendix ?? readFileSync(new URL(`../../${APPENDIX_L}`, import.meta.url), 'utf8');
+  const rows = [];
+  for (const table of pageTables(text).tables) {
+    for (const row of table.rows) {
+      const ce = /\\ce\{(.*)\}/.exec(row[0] ?? '');
+      const potential = potentialOf(row.at(-1) ?? '');
+      const terms = ce && potential ? halfReactionTerms(ce[1]) : null;
+      if (terms) rows.push({ terms, potential });
+    }
+  }
+  if (appendix === undefined) halfRowsCache = rows;
+  return rows;
+}
+export function halfReactionDisplayAgreesWithAppendix(text, items, filename = '', { appendix } = {}) {
+  if (String(filename).replace(/\\/g, '/').endsWith(APPENDIX_L)) return [];
+  const rows = appendixHalfReactions(appendix);
+  const hits = [];
+  const body = pageBody(text);
+  for (const span of mathSpans(body, { allowNewlines: true })) {
+    for (const match of span.tex.matchAll(HALF_DISPLAY)) {
+      const [, ce, , sign, digits] = match;
+      const terms = halfReactionTerms(ce);
+      if (!terms) continue;
+      const listed = rows.filter((row) => sameHalfReaction(terms, row.terms));
+      if (!listed.length) continue;
+      const fraction = digits.split('.')[1] ?? '';
+      const value = Number(`${sign && sign !== '+' ? '-' : ''}${digits}`);
+      const agrees = listed.some(({ potential }) => {
+        if (fraction.length > potential.decimals) return false;
+        const rounded = Math.sign(potential.value) * Math.round(Math.abs(potential.value) * 10 ** fraction.length + 1e-9) / 10 ** fraction.length;
+        return Math.abs(value - rounded) < 1e-12;
+      });
+      if (agrees) continue;
+      const printed = `${sign && sign !== '+' ? '−' : sign === '+' ? '+' : ''}${digits}`;
+      hits.push({ index: span.index + match.index, message: `the body prints ${pageSkeleton(ce).slice(0, 60)} at ${printed} V, and Appendix L prints ${listed.map((row) => row.potential.text).join(' or ')} V for that half-reaction — a body display beside an appendix row prints the appendix's value, rounded to the display's decimals (19.1 printed +1.33 for dichromate, the appendix's +1.232)` });
+    }
+  }
+  return hits;
+}
+
+/*
  * 4. Every equation the body prints balances (readings of 17.3: its second
  *    example printed Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, now written
  *    balanced with a Source note). Read: every `\ce{…}` with one arrow in the
@@ -230,6 +318,15 @@ export function pageBody(text) {
 // 17.1's "unbalanced") or the start of a balancing (4.2's "Write a balanced
 // equation for …" over its skeleton), in the span or the paragraph above it.
 const UNBALANCED_SAID = /\bunbalanced\b|\bskeleton\b|\bwrite a balanced\b|\bbalanc(?:e|ing) (?:the|this|it)\b/i;
+// A display asked as a reaction that does not occur (19.1's Example "Refining
+// Redox": "Why does the reaction not occur as:" over 4Ag + 8CN⁻ ⟶
+// 4[Ag(CN)₂]⁻, the display ending in "?"): the display ends in a question
+// mark set right after its `\ce{…}` group (5.3's "ΔH° = ?" asks for a
+// quantity, not about the equation, and is still read), or the sentence
+// right before it — the paragraph's last, ending in a colon — says the
+// reaction does not (or cannot) occur.
+const ASKED_DISPLAY_END = /\\ce\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*(?:\\text\s*\{\s*\?\s*\}|\?)\s*$/;
+const DOES_NOT_OCCUR_SAID = /\b(?:does|do|did|would|could|can|will)(?:n[’']t|(?:\s+[^\s.!?:]+){0,3}?\s+not)\s+(?:occur|happen|take\s+place|proceed|go)\b[^.!?]*:\s*$|\bcannot\s+(?:occur|happen|take\s+place|proceed|go)\b[^.!?]*:\s*$/i;
 export function bodyEquationBalances(text) {
   const hits = [];
   const body = pageBody(text);
@@ -237,6 +334,7 @@ export function bodyEquationBalances(text) {
     const before = body.slice(0, span.index).trimEnd();
     const paragraph = before.slice(before.lastIndexOf('\n\n') + 1);
     if (UNBALANCED_SAID.test(span.tex) || UNBALANCED_SAID.test(paragraph.replace(/\$\$[\s\S]*?\$\$/g, ''))) continue;
+    if (ASKED_DISPLAY_END.test(span.tex.trim()) || DOES_NOT_OCCUR_SAID.test(paragraph)) continue;
     // An equation set in the cells of an array, one `\ce{…}` a cell (18.4's
     // rows of oxidation numbers under "S(s) + O₂(g) ⟶ 2SO₂(s)", the source's
     // print, which no group alone carried): a row that is nothing but `\ce`
@@ -474,6 +572,7 @@ export const CH17_LINTS = Object.freeze({
   'upright-state-in-textin-stem': uprightStateInTextinStem,
   'number-field-asks-choice': numberFieldAsksChoice,
   'section-potential-agrees-with-appendix': sectionPotentialAgreesWithAppendix,
+  'half-reaction-display-agrees-with-appendix': halfReactionDisplayAgreesWithAppendix,
   'body-equation-balances': bodyEquationBalances,
   'hint-names-operation': hintNamesOperation,
   'footer-quotes-textin-key': footerQuotesTextinKey,
@@ -484,7 +583,7 @@ export const CH17_LINTS = Object.freeze({
  * stems on 11 pages (chapters 4, 5, 6, 8, 12, 13, Knowledge Check 12–15),
  * swept the same day, then on.
  */
-export const CH17_LINTS_ON = Object.freeze(['figure-below-resolves', 'question-asked-twice', 'repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key']);
+export const CH17_LINTS_ON = Object.freeze(['figure-below-resolves', 'question-asked-twice', 'repeated-stem', 'upright-state-in-textin-stem', 'section-potential-agrees-with-appendix', 'body-equation-balances', 'number-field-asks-choice', 'hint-names-operation', 'footer-quotes-textin-key', 'half-reaction-display-agrees-with-appendix']);
 /*
  * Measured December 3, 2026 (whole book, gate round 2): number-field-asks-choice
  * — 6 stems on 6 pages (1.6 L392 and L583, 5.2 L400, 6.1 L441, 8.4 L289,
@@ -494,6 +593,12 @@ export const CH17_LINTS_ON = Object.freeze(['figure-below-resolves', 'question-a
  * question, the number its working; their stems are the source's again), so
  * a hit needs an ask of the field's own beside the choice's question;
  * re-measured with 1.6 restored, 0.
+ */
+/*
+ * Measured December 10, 2026 (whole book, 140 Chemistry pages, before the
+ * chapter 19 pages existed): half-reaction-display-agrees-with-appendix — 0
+ * hits; it reads 18.5's Cl₂, Br₂, and I₂ displays (each the appendix row at
+ * two decimals; a changed value is a hit). On.
  */
 /*
  * Measured December 3, 2026 (whole book, readings of 17.3):

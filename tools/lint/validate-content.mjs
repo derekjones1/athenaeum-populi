@@ -186,9 +186,17 @@ function checkFront(file, { isBookRoot, isChapterIndex, isNumberedSection, isKno
     // per objective. The content lint keys the `## Practice` block's `### `
     // groups to that list, and prose objectives cannot be split reliably
     // because an objective may itself contain a comma.
+    // …unless its source prints none (Chemistry 2e 19.1: an empty
+    // `<md:abstract/>` and no "By the end of this section" in the print):
+    // the frontmatter says `source_objectives: none`, the page carries no
+    // callout, and its Practice groups are its own `## ` headings (content
+    // lint). verify:source-coverage holds the declaration to the module.
     const objectives = parseObjectivesCallout(src);
+    const declaresNone = /^source_objectives:\s*["']?none["']?\s*$/m.test(fm);
     if (objectives === null) {
-      errors.push(`${rel}: numbered section needs a \`**By the end of this section, you will be able to:**\` objectives callout`);
+      if (!declaresNone) errors.push(`${rel}: numbered section needs a \`**By the end of this section, you will be able to:**\` objectives callout`);
+    } else if (declaresNone) {
+      errors.push(`${rel}: \`source_objectives: none\` says the source prints no objectives, and the page carries an objectives callout — keep the one the module supports`);
     } else if (!objectives.length) {
       errors.push(`${rel}: objectives callout must list one objective per Markdown list item`);
     }

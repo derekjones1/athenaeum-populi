@@ -66,6 +66,11 @@ test('a section page\'s description names its section, and its first figure is e
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('')}\n`, [], PAGE).length, 0);
   assert.equal(eager(`Body.\n\n${figure('eager="true" ')}\n\n${figure('eager="true" ')}\n`, [], PAGE).length, 1, 'only the first is eager');
   assert.equal(eager('Body with no figure.\n', [], PAGE).length, 0);
+  // A chapter landing is read too (chapter 19's landing opened with a lazy figure and nothing said so).
+  const LANDING = 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/_index.md';
+  assert.equal(eager(`Intro.\n\n${figure('')}\n`, [], LANDING).length, 1, 'a landing whose first figure is lazy');
+  assert.equal(eager(`Intro.\n\n${figure('eager="true" ')}\n\n${figure('')}\n`, [], LANDING).length, 0, 'a landing as written');
+  assert.equal(eager(`Intro.\n\n${figure('')}\n`, [], 'content/physical-sciences/chemistry/_index.md').length, 0, 'the book landing is no chapter landing');
   assert.deepEqual(PAGE_LINTS_ON, ['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
     'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);
 });

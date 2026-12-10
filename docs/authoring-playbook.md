@@ -194,6 +194,15 @@ objective per Markdown list item**:
 {{</* /callout */>}}
 ```
 
+**A section whose source prints no objectives** (Chemistry 2e 19.1: an
+empty `<md:abstract/>` and no "By the end of this section" in the print)
+invents none: its frontmatter says `source_objectives: none`, the page has
+no callout, and its Practice groups are the page's own `## ` headings, each
+group one of them, in the order they stand (content lint; the per-group and
+per-section floors hold as for objectives). `npm run validate` refuses the
+declaration beside a callout, and `verify:source-coverage` refuses it over a
+module that prints objectives.
+
 The list anchors the section-final `## Practice` block, which gives every
 objective its own group, so `npm run validate` rejects a prose sentence here
 (an objective may itself contain a comma). Enumerate the source's

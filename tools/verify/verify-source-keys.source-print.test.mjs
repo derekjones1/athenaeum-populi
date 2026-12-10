@@ -33,6 +33,11 @@ const WITHOUT = new Map([
   ['15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md fs-idp12990000(b) key increases', 'a word: the source prints "decrease"'],
   ['15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md fs-idp12990000(d) key increases', 'a word: the source prints "decrease"'],
   ['15-equilibria-of-other-reaction-classes/03-coupled-equilibria.md fs-idp12990000(e) key no effect', 'a word: the source prints "increase"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(b)', 'a name: the source prints "tetraaminecopper(II) ion"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(c)', 'a name: the source prints "tetraaminedibromocobalt(III) sulfate"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(d)', 'a name: the source prints "tetraamineplatinum(II) tetrachloroplatinate(II)"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(f)', 'a name: the source prints "diaminedibromopalladium(II)"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(h)', 'a name: the source prints "diaminedichlorozinc(II)"'],
 ]);
 
 // A print folded for comparison: markup, sub- and superscripts, spaces, and

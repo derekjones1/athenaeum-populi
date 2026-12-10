@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 18,
-      "mappedSections": 101,
+      "localChapters": 19,
+      "mappedSections": 104,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8177,6 +8177,33 @@
       "moduleId": "m68840",
       "sourceTitle": "Occurrence, Preparation, and Properties of the Noble Gases",
       "moduleSha256": "eb5b02905e22bdcc18618538062a8456b2578e2573b09c4cb6c8e88f573c38e6"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "19.1",
+      "moduleId": "m68842",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Transition Metals and Their Compounds",
+      "moduleSha256": "ebe8985639aef0da63b9fdaf909bf73133697c56c4a455d8486886281e746bbc"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "19.2",
+      "moduleId": "m68843",
+      "sourceTitle": "Coordination Chemistry of Transition Metals",
+      "moduleSha256": "970c001ffda0308984e9e117fb8de00107daaf908c9aeed9fbc45e4cf481d8c8"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "19.3",
+      "moduleId": "m68844",
+      "sourceTitle": "Spectroscopic and Magnetic Properties of Coordination Compounds",
+      "moduleSha256": "ed4ef7734a2156c7584a761dc4bdc170b16249a8237542d8567df32c82bf3dd3"
     }
   ],
   "appendices": [

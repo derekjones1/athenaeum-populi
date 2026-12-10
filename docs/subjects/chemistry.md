@@ -453,7 +453,15 @@ finished page; an author still lists only the first two kinds.
   was replaced by the omitted exercise's text.
 - **A datum the source assumes and neither the stem nor the module states**
   (1.6's short ton of 2,000 lb) is added to the stem in parentheses and
-  named in the footer; a hint is not where a needed number lives. **An
+  named in the footer; a hint is not where a needed number lives. **A
+  name the page's printed rules cannot reach gets the missing fact in the
+  stem, in the form the source itself uses for it, and the footer
+  discloses it**: Section 19.2 prints ferrate, plumbate, and stannate and
+  never copper's Latin stem, so its K₃[CuCl₅] item adds "(note that
+  *cuprum* is Latin for “copper”)" in the form of the source's own "(note
+  that *aurum* is Latin for “gold”)". The fact goes in the stem, never in
+  the family's shared hint, where it would tell which member needs it
+  ("Hints", "The parts of one exercise are a family"). **An
   added datum and the appendix parenthesis (page-skeleton rule 9) are one
   parenthesis, the datum first**: "(The water forms as a gas. Standard
   entropies are in Appendix G.)".
@@ -880,7 +888,10 @@ finished page; an author still lists only the first two kinds.
   of products, 200.0 g, from 200.0 g of reactant) stands as a `fillin`; the
   ledger says so.
 - **`answerDisplay`**: a count shows the bare digit, also where the source
-  prints it with a label ("n = 4", "15 (5A)"); a measured value shows the
+  prints it with a label ("n = 4", "15 (5A)") — a count of unpaired
+  electrons and a coordination number are such counts, each a `fillin`
+  with `answerDisplay="$4$"` (Sections 19.2 and 19.3; the chapter 19
+  forms file that left the display out was wrong); a measured value shows the
   value with its unit, and that unit is the one the closing asks for,
   written the same way (lint: "Enter … in feet." over a display of
   ft/cubit); a bare power-of-ten factor shows `$10^{-2}$` with no leading
@@ -1174,14 +1185,23 @@ digits, never states the shape of the result. The line is drawn by pairs:
   a sound model answer is ours: it is fixed with no note. A clause that
   would need math or a superscript names the quantity in words: a
   checkpoint renders neither (the lint refuses `$` math and HTML tags
-  there, not a Unicode superscript).
+  there, not a Unicode superscript). **Nor does a checkpoint render
+  Markdown emphasis**: it prints `*cis*` and `(*s*)` with their
+  asterisks, so a clause writes cis and NaCl(s) plain while the model
+  answer above the line keeps its italics (Sections 19.1 and 19.2; lint
+  `rubric-emphasis`, off until 13.3's and 13.4's one clause each are
+  rewritten).
 
 ### Source defects and Source notes
 
 - **A Source note beside an item the learner has not yet answered says
   THAT the source's answer differs, never what the corrected fact is** —
   it sits above the field, and the corrected value or name answers the
-  item. Neither a Source note nor the footer repeats a self-check rubric
+  item. It may say which part differs, and no more, since the part named
+  is all the learner can take from it: "the ending of the name … does not
+  follow this section's own naming rules" (Section 19.2), "inexact in one
+  count; the model answer says where" (Section 19.3) — never the right
+  ending or the right count. Neither a Source note nor the footer repeats a self-check rubric
   clause of three or more words (lint).
 - **A Source note for an item inside a `followup` sits after the
   exercise's last item and names no species**: beside the hidden follow-up
@@ -1331,7 +1351,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   with an italic `*Source note:*` paragraph directly after the corrected
   paragraph that says what the source prints and cites the authority — or
   directly after the figure or table, when the paragraph introduces one
-  (lint). A corrected Key-terms definition takes its note directly after
+  (lint; and lint `source-note-before-introduced-figure`: a paragraph that
+  says "shown in the figure below" or "shown below", the note, then the
+  figure — 19.2's two PubChem notes stood there, and the reader sent to
+  the figure met the note first). A corrected Key-terms definition takes its note directly after
   the list. A note never stands between a sentence that runs into a
   display and that display: it follows the display (lint
   `source-note-before-display`: a paragraph that does not close its
@@ -1946,6 +1969,23 @@ answer whole. A question whose answer prints no yes or no ("Can a molecule
 with an odd number of electrons ever be diamagnetic? Explain why or why
 not.") is a `selfcheck` alone.
 
+- **A yes/no choice carries one question.** Where the source's stem asks
+  two with opposite answers ("Would you expect the complex [Co(en)₃]Cl₃ to
+  have any unpaired electrons? Any isomers?", Section 19.3's printed 45:
+  no, then yes), the number field takes the first and stops there ("Hints",
+  "a number field stops at its part's first question"), the
+  `multiplechoice` restates only its own ("Would you expect the complex
+  [Co(en)₃]Cl₃ to have any isomers?"), and the `selfcheck` after them
+  keeps the stem whole. This fits the rule that a choice keeps every
+  sentence of the stem it shares (lint): that lint pairs a choice with the
+  self-check after it only where the choice's sentences are the
+  self-check's, closing aside, and a choice that restates one question in
+  a sentence of its own is no such pair. **A question added after the
+  choice presumes nothing of its answer** — "Which isomers, if any, does
+  it have?", never "Which isomers does it have?" — and stands in a
+  `followup` (19.3's model; no lint can tell an added question from the
+  source's "If so, …", which the choice carries whole).
+
 ### `count-per-label`
 
 One `whole-number` `fillin` per label, each stem closing with the label it
@@ -2351,6 +2391,11 @@ closing with the one it asks for ("Enter the pressure in kilopascals.")
 - An ion's drawing has a rubric clause for its brackets and charge, worded
   from the model answer's own sentence (18.7's five ions: "square brackets" and the
   charge outside them).
+- **A drawing's rubric clauses state relationships, never positions on the
+  page**: "the two chloride ligands are adjacent", not "at the top and
+  right" — a right drawing turned another way meets every relationship and
+  no position (Section 19.2's cis and trans isomers). The sentence under
+  the drawing is written in those terms, so each clause is a run of it.
 
 ### `labelled-drawing`
 
@@ -2452,8 +2497,11 @@ charge, hydrate, coefficients — where a plain `textin` reads words:
 
 **The field carries its own typing guide, so no stem spends a sentence on
 it** ("Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2,
-TeO3^2-."; an equation field's adds the arrow, an example with charges and
-states, and "The state symbols (s), (l), (g), and (aq) are optional."),
+TeO3^2-."; a formula key that holds a complex's square brackets gets
+"Type subscripts as plain numbers, a complex in square brackets, and its
+charge after ^: Na3[CrF6], [Ni(H2O)6]^2+." (Section 19.2); an equation
+field's adds the arrow, an example with charges and states, and "The
+state symbols (s), (l), (g), and (aq) are optional."),
 and it shows what it has read in the book's print as the learner types
 ("Read as: SO₄²⁻"). The guide's examples are no item's key (test).
 **A hydrate is the one shape the guide does not cover**: an item keyed
@@ -2493,7 +2541,11 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `Pb2+ + SO4^2- -> PbSO4` | the complete ionic equation | incorrect | No message: only water cancels, so spectator ions stay |
 | `Zn + 2H+ -> Zn2+ + H2`, `Zn + 2H+ + 2Br- -> Zn2+ + 2Br- + H2`, `Zn + 2HBr -> Zn2+ + 2Br- + H2` — a molecular key written with ions: net ionic, complete ionic, or one compound whole and another as its ions | `Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g)` | form | "That is balanced, but it is written with ions where the answer has whole compounds. Write the molecular equation: each compound as its formula, not as its ions." Every ionic writing is derived from the key, so only the key's own ions qualify, and what is written as ions follows the key's STATE: an `(aq)` strong acid (4.2's six), strong base, or salt, and a solid reactant 4.2's solubility guidelines call soluble; a weak acid, an oxide, and every other (s), (l), or (g) species stay whole, and a species with no state symbol is not decided. States stay optional and H₃O⁺ is H⁺. A key that holds an ion has no ionic writing (the row above), and a salt the grader's ion lists do not split gets no message |
 | `Zn + 2H+ + 2Cl- -> Zn2+ + 2Cl- + H2`, `Zn + 2HCl -> ZnCl2 + H2`, `2Zn + 4H+ -> 2Zn2+ + 2H2` — another acid's spectator, another acid, the net ionic equation doubled | the same key | incorrect | No message: none is an ionic writing of this key. A weak acid written as H⁺ (`ZnCO3 + 2H+ -> Zn2+ + CO2 + H2O` for acetic acid) is the same |
-| `Ag(NH3)2+`, `[Ag(NH3)2]+` | `[Ag(NH₃)₂]⁺` in an equation | correct | In an equation a group taken once is only grouping; a formula item gives `Ag(NH3)2+` the "usual order and grouping" message |
+| `Ag(NH3)2+`, `[Ag(NH3)2]+` | `[Ag(NH₃)₂]⁺` in an equation | correct | In an equation a group taken once is only grouping; a formula item gives `Ag(NH3)2+` the bracket message ("That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside."), not the "usual order and grouping" one |
+| `KAg(CN)2`, `Zn(OH)4^2-` | `K[Ag(CN)₂]`, `[Zn(OH)₄]²⁻` | form | "That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside." |
+| `[Zn(OH)4^2-]` | `[Zn(OH)₄]²⁻` | form | "That is the right complex — now write its charge after the closing square bracket, outside it." A charge inside that is not the key's (`[Zn(OH)4^3-]`): incorrect, "A complex’s charge goes after its closing square bracket, outside it." |
+| `[Co(H2O)6]^2+` | `[Co(H₂O)₆]Cl₂` | form | "That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge." Only with the charge the counter-ions give it; another complex or charge is incorrect |
+| `[Cr(NH3)6][Co(CN)6]`, `[Co(NH3)5Cl]Br` | `[Co(NH₃)₆][Cr(CN)₆]`, `[Co(NH₃)₅Br]Cl` | incorrect | A coordination or ionization isomer is another compound. Ligands reordered inside a bracket (`[PtCl2(NH3)2]` for `[Pt(NH₃)₂Cl₂]`), or the ions in another order, keep the "usual order and grouping" sentence |
 | `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC2H5`, `2Na + C + 3/2O2 -> Na2CO3`, `2Na + C + 1.5O2 -> Na2CO3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)`, `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | A fraction is read typed as 1/2, ½, 0.5, 3/2, 1.5, or 1½, and "Read as:" prints it as the key does |
 | `8C + 10H2 + O2 -> 2C2H5OC2H5`, `4Na + 2C + 3O2 -> 2Na2CO3` | the same keys | form | "That balances, but the question asks for the equation written for one mole, so a coefficient may be a fraction. Type a fraction as 1/2." A key with a fractional coefficient is graded at its own scale; the message names no substance and never says "smallest whole-number coefficients" |
 | `2Na(s) + C(s) + 3/2O2(g) -> Na2CO3(s)` | `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | `(s, graphite)` is a state: `(s)` typed for it is right, since a response with no states at all is right; an allotrope typed is compared |
@@ -2571,6 +2623,31 @@ Rules for the key and the stem:
   A second formula for a substance is the bullet above's.
 - **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1).
 - **An equation item whose stem names whole salts and whose key shows ions closes "…, omitting spectator ions."** ("Enter the cell reaction, omitting spectator ions.", 17.3 printed 25): without it the salt form is a second right answer the grader refuses. Where every ion of the salt reacts — a molten salt — the closing names the ion form instead: "Enter the equation for the overall reaction, writing the molten salt as its separate ions." (18.2) (lint `spectator-ions-closing`: either closing; net ionic, complete ionic, and half-reaction items are read as their own forms).
+- **A predicted-products equation has ONE balanced answer, and its stem
+  determines it** (Section 19.1): the grader refuses every equation but
+  the key and its `accept` members, so before an item is keyed the author
+  asks whether a second balanced answer exists — another form of a
+  product, another ratio of two reactions, another oxide — and closes the
+  stem so that none does.
+  - **A closing that fixes an equation's form fixes the form of both
+    sides**, the reactants and each product, dissolved or not: 19.1's
+    FeCl₃ + NaOH item graded `3NaCl(aq)` incorrect with no message until
+    its closing said "each dissolved product as its separate ions", and
+    its Mn₂O₃ + HCl item keyed MnCl₃(s) under a closing that asked for a
+    complete ionic equation until the closing named the salt "written
+    whole, as a solid".
+  - **Where two independent reactions can be summed in any ratio, the
+    closing fixes the ratio by an amount of a reactant**, never by naming
+    a product: zinc in acidified Cr₂(SO₄)₃ reduces both Cr³⁺ and H₃O⁺, and
+    19.1's closing says "two H₃O⁺ for each Cr₂(SO₄)₃".
+  - **Where the section does not determine the products** ("Mn is heated
+    with CrO₃"), a sentence added to the stem says which of the section's
+    statements to take them from ("Take each product to be the oxide that
+    this section says forms when the metal is heated in air."), and the
+    footer discloses it.
+  - **An equation takes no `accept` member for another set of products or
+    another form** — the validator refuses it (the `accept` bullet above):
+    the stem is made unique instead.
 - **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
@@ -2581,6 +2658,15 @@ Rules for the key and the stem:
 - **A formula or equation the stem prints is replayed** (`verify:replay`):
   "Determine the empirical formula: sucrose, C₁₂H₂₂O₁₁" is answered by its
   own stem, and is recorded as a sound coincidence or it fails.
+- **A coordination formula is read by the formula grader, with three
+  limits** (Section 19.2): ligands written in another order inside a
+  bracket are told "now write the formula in its usual order and
+  grouping" (the row above), so the key is the source's order; the
+  abbreviation "en" is no element symbol and is not read, so a formula
+  that holds en is a `selfcheck` (19.2 printed 27(g), [Pt(en)₂Cl₂]²⁺'s
+  isomers); and a count asked of a complex — its unpaired electrons, its
+  coordination number — is a `fillin` count with the bare digit as its
+  `answerDisplay` ("Numeric keys", "`answerDisplay`").
 - **Not read by these forms**, and a `selfcheck` until the chapter that
   meets them first settles a form: a nuclear equation with both numbers on
   every nuclide (chapter 21), a condensed structural formula with its bonds
@@ -3500,3 +3586,9 @@ was decided:
   passage of the same page or a neighbouring page.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
+- `rubric-emphasis` (`tools/lint/chemistry-ch19.mjs`) is built and off: 2
+  hits, 13.3's "AgCl(*s*)" (line 254) and 13.4's "1 *M*" (line 568), each
+  a clause to write plain.
+- No lint reads an added question that presumes a yes/no choice's answer
+  (19.3 printed 45's "Which isomers does it have?"): a page cannot tell an
+  added sentence from the source's without the CNXML.

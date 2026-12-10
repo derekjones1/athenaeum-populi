@@ -160,6 +160,19 @@ test('content validator: Knowledge Check and landing drift regressions rejected'
     assert.notEqual(noObjectives.status, 0, 'a section with no objectives callout must fail');
     assert.match(noObjectives.stderr, /needs a .*objectives callout/);
 
+    // A section whose source prints no objectives (Chemistry 2e 19.1, an
+    // empty `<md:abstract/>`) says so in its frontmatter and carries no
+    // callout; the coverage gate holds the declaration to the module.
+    prepare();
+    const withoutCallout = authoredTopic.replace(/\{\{< callout type="info" >\}\}[\s\S]*?\{\{< \/callout >\}\}\n\n/, '');
+    writeFileSync(topicOne, withoutCallout.replace('source_section: "1.1"', 'source_section: "1.1"\nsource_objectives: none'));
+    assert.doesNotMatch(validate().stderr, /objectives callout/, 'declared none, no callout: no callout required');
+    prepare();
+    writeFileSync(topicOne, authoredTopic.replace('source_section: "1.1"', 'source_objectives: none\nsource_section: "1.1"'));
+    const both = validate();
+    assert.notEqual(both.status, 0, 'declared none beside a callout must fail');
+    assert.match(both.stderr, /source_objectives: none/);
+
     prepare();
     const bookIndex = join(book, '_index.md');
     writeFileSync(

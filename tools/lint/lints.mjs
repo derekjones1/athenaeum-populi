@@ -450,6 +450,20 @@ function blankMathEnvironments(source, blank) {
   // verifier's render pass already reports it. Blank to the end of the span
   // rather than report every row separator inside the unterminated run.
   if (depth > 0) out = out.slice(0, start) + blank(out.slice(start));
+  // `\substack{a \\ b}` stacks rows under a limit or an arrow, and its `\\` is
+  // a row separator KaTeX renders: the group, to its own closing brace, is
+  // blanked like an environment. `\\substack` (a doubled backslash on the
+  // macro) is a row break and literal text, as with `\\begin` above.
+  for (const m of source.matchAll(/\\substack\s*\{/g)) {
+    if (!openers.has(m.index)) continue;
+    let braces = 1;
+    let at = m.index + m[0].length;
+    for (; at < source.length && braces; at += 1) {
+      if (source[at] === '\\') { at += 1; continue; }
+      braces += source[at] === '{' ? 1 : source[at] === '}' ? -1 : 0;
+    }
+    out = out.slice(0, m.index) + blank(out.slice(m.index, at)) + out.slice(at);
+  }
   return out;
 }
 
@@ -2620,7 +2634,22 @@ export function lintHugo(src, filename = '', options = {}) {
         if (loose) {
           err(loose.index, 'Practice exercise sits above the first `### ` group — every Practice exercise belongs to an objective group');
         }
-        if (!objectives.length) {
+        // A section whose source prints no objectives (`source_objectives:
+        // none`, Chemistry 2e 19.1) groups its Practice under its own `## `
+        // headings instead: each group one of them, in the order they stand.
+        const declaresNone = /^source_objectives:\s*["']?none["']?\s*$/m.test(frontmatter);
+        if (!objectives.length && declaresNone) {
+          const bodyTitles = headings.filter((h) => h.index < practice.index && !/^Key [a-z]/i.test(h.title)).map((h) => normalizeTitle(h.title));
+          let last = -1;
+          for (const group of groups) {
+            const at = bodyTitles.indexOf(normalizeTitle(group.title));
+            if (at === -1) {
+              err(group.index, `Practice group \`### ${group.title}\` is not one of the page's own \`## \` headings — a section whose source prints no objectives (\`source_objectives: none\`) groups its Practice under its body headings`);
+            } else if (at <= last) {
+              err(group.index, `Practice group \`### ${group.title}\` is out of order — the groups follow the page's \`## \` headings in the order they stand`);
+            } else last = at;
+          }
+        } else if (!objectives.length) {
           err(practice.index, 'Practice block cannot be checked against the section objectives — the objectives callout must list one objective per Markdown list item');
         } else {
           const wanted = objectives.map(normalizeTitle);
@@ -3267,7 +3296,12 @@ export function lintHugo(src, filename = '', options = {}) {
         err(index, `${where}: ${member.label} is empty after normalization`);
         continue;
       }
-      const words = member.norm.split(' ').filter(Boolean);
+      // A compound's name with a Stock numeral is counted in its PRINTED
+      // words: "tris(ethylenediamine)chromium(III) nitrate" (19.2's printed
+      // 31(e)) is two, where the normalized "tris ethylenediamine chromium
+      // iii nitrate" splits at every parenthesis into five.
+      const words = /\((?:I|II|III|IV|V|VI|VII|VIII)\)/.test(member.raw)
+        ? member.raw.trim().split(/\s+/) : member.norm.split(' ').filter(Boolean);
       if (words.length > member.cap) {
         err(index, `${where}: ${member.label} is ${words.length} words — keep ${member.cap === 4 ? 'a text answer' : 'an accept member'} to ${member.cap} words or fewer`);
       }

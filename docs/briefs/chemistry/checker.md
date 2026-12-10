@@ -92,6 +92,13 @@ catch.
   the stem's own numbers with their decimal points against it.
 - **A multiple choice:** the options are exactly the set the source stem
   names, in its order; the key is the source's.
+- **For every predicted-products equation, ask whether a second balanced
+  answer exists** — another product form, another ratio of two reactions,
+  another oxide — **and grade it** through `gradeText` with
+  `form:"equation"`: a right answer the grader refuses is a defect of the
+  stem's closing (playbook "Formulas and equations", "A predicted-products
+  equation has ONE balanced answer"; 19.1's `3NaCl(aq)` was graded
+  incorrect with no message).
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read
   for what it cannot — a clause that checks nothing).
@@ -206,7 +213,11 @@ stem shows it.
   wording); one sentence true of all is "Compare each species on the two
   sides of the complete ionic equation, and remove any that appear
   unchanged on both." A role or "if so" question standing in the open
-  after a yes/no item answers it: it goes in a `followup`.
+  after a yes/no item answers it: it goes in a `followup`, worded to
+  presume nothing of the choice's answer ("Which isomers, if any, does it
+  have?"), and a yes/no choice under a stem that asks two questions with
+  opposite answers restates only its own (19.3 printed 45; playbook, the
+  `yes-or-no` row).
 - **A filler keyed on a working word of the page's own stems or hints**
   (`group` where the source stems say "the following group") is a defect,
   and so is a name the MODULE prints for a key that the item's `accept`
@@ -252,7 +263,10 @@ stem shows it.
 - **A `selfcheck` whose answer is a drawing**: the gate confirms that the
   model answer shows the source's image; the sentences under it are the
   author's reading of the drawing — count every atom, bond, and lone pair
-  they state against the image.
+  they state against the image. Its rubric clauses state relationships
+  ("the two chloride ligands are adjacent"), never positions on the page
+  ("at the top and right"), which a right drawing turned another way
+  fails (playbook, the `drawing` row; 19.2).
 - **An item restated from another exercise's part** (the stem's own
   exercise says "each reaction in [another exercise]"): read the part
   against the referenced exercise in the CNXML, every number and formula.
@@ -300,7 +314,10 @@ stem shows it.
   discloses an overlap it cannot move.
 - A Source note beside an unanswered item: could a learner work the key
   out from it (the source's value, "truncated rather than rounded")? It says
-  THAT the source's answer differs, never what the corrected fact is.
+  THAT the source's answer differs, never what the corrected fact is: it
+  may name the part that differs ("the ending of the name", 19.2; "inexact
+  in one count; the model answer says where", 19.3), never the right
+  ending or count.
   **A corrected key is searched for in the self-check under it and in every
   model answer of the page that repeats the source's value.**
 - A select-the-term multiple choice under an objective heading that names

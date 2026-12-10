@@ -219,8 +219,9 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
   if (status === 'incorrect') {
     const numeral = numeralProblem(input, answer, { accept });
     const metalloid = METALLOIDS.has(normalizeText(input).split(' ')[0]);
-    if (numeral === 'arabic') return { status: 'form', message: metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE };
-    if (numeral === 'missing') return { status: 'incorrect', message: metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE };
+    const coordination = numeral && isCoordinationName(answer);
+    if (numeral === 'arabic') return { status: 'form', message: coordination ? COORDINATION_ARABIC_NUMERAL_MESSAGE : metalloid ? METALLOID_ARABIC_NUMERAL_MESSAGE : ARABIC_NUMERAL_MESSAGE };
+    if (numeral === 'missing') return { status: 'incorrect', message: coordination ? COORDINATION_MISSING_NUMERAL_MESSAGE : metalloid ? METALLOID_MISSING_NUMERAL_MESSAGE : MISSING_NUMERAL_MESSAGE };
     if (hasUnneededNumeral(input, answer, { accept })) return { status: 'form', message: UNNEEDED_NUMERAL_MESSAGE };
   }
   return { status };
@@ -283,6 +284,28 @@ export const ARABIC_NUMERAL_MESSAGE = 'That is the right compound — now write 
 // oxidation state, not an ion's charge. Neither names the element or the numeral.
 export const METALLOID_MISSING_NUMERAL_MESSAGE = 'This element has more than one oxidation state, so the name must say which: add it as a Roman numeral in parentheses after the element’s name.';
 export const METALLOID_ARABIC_NUMERAL_MESSAGE = 'That is the right compound — now write the oxidation state as a Roman numeral, not as an ordinary number.';
+// The same two slips on a coordination compound's name (Chemistry 2e 19.2's
+// printed 31(h), "diamminedichlorozinc(II)" typed without its numeral, was
+// told "This metal forms more than one ion", false of zinc): the name gives
+// the metal's oxidation state whatever the metal. Neither names the metal
+// or the numeral. December 10, 2026.
+export const COORDINATION_MISSING_NUMERAL_MESSAGE = 'A coordination compound’s name always gives the metal’s oxidation state: add it as a Roman numeral in parentheses after the metal’s name.';
+export const COORDINATION_ARABIC_NUMERAL_MESSAGE = METALLOID_ARABIC_NUMERAL_MESSAGE;
+
+// A ligand's name, as 19.2 writes it, joined to the metal's in one word.
+// "nitro" is left out: "nitrogen(IV) oxide" would read as a complex.
+const LIGAND_ROOT = /(?:ammine|aqua|aquo|chlorido|chloro|bromido|bromo|iodido|iodo|fluorido|fluoro|cyanido|cyano|hydroxido|hydroxo|oxido|oxo|carbonyl|carbonato|oxalato|nitrito|thiocyanato|sulfato|ethylenediamine|pyridine|bipyridine|acetylacetonato|glycinato|\(en\))[a-z()]{3,}$/i;
+/**
+ * Is the key a coordination compound's name: the word its first Roman
+ * numeral follows holds a ligand's name before the metal's
+ * ("diamminedichlorozinc(II)", "tris(ethylenediamine)chromium(III)") or is
+ * an anion's -ate name ("tricarbonatocobaltate(III)")? A plain metal's word
+ * ("iron(II)", "lead(II) chromate") is neither.
+ */
+export function isCoordinationName(answer) {
+  const word = /([A-Za-z()-]+?)\s*\((?:I{1,3}|IV|VI{0,3}|V)\)/i.exec(String(answer ?? ''))?.[1];
+  return Boolean(word) && (LIGAND_ROOT.test(word) || /[a-z]ate$/i.test(word));
+}
 
 const ROMAN_NUMERALS = ['', 'i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'];
 // "iron(II)", "Iron (III)": a word, then a Roman numeral in parentheses —

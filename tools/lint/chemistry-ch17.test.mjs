@@ -107,6 +107,24 @@ test('body-equation-balances reads what the page says an equation is, and an equ
   assert.ok(CH17_LINTS_ON.includes('body-equation-balances'));
 });
 
+// 19.1's Example "Refining Redox" prints 4Ag + 8CN⁻ ⟶ 4[Ag(CN)₂]⁻ unbalanced in
+// charge on purpose, under "Why does the reaction not occur as:", the display
+// ending in a question mark.
+test('body-equation-balances does not read a display asked as a reaction that does not occur (19.1)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const run = (text) => bodyEquationBalances(text, [], CHEM);
+  const asked = 'Explain why oxygen must be present to carry out the reaction. Why does the reaction not occur as:\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)}\\text{?}$$\n';
+  assert.deepEqual(run(asked), [], 'the source\'s print: the sentence before and the question mark');
+  assert.deepEqual(run(asked.replace('\\text{?}', '')), [], 'the sentence before alone');
+  assert.deepEqual(run(asked.replace('Why does the reaction not occur as:', 'The reaction is:')), [], 'the question mark alone');
+  assert.deepEqual(run('Explain why. It cannot happen as\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)} ?$$\n'), [], 'a bare question mark');
+  const plain = 'Silver dissolves in cyanide:\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)}$$\n';
+  assert.equal(run(plain).length, 1, 'an ordinary unbalanced display is still refused');
+  assert.equal(run('This reaction does not occur in water. Instead, silver dissolves:\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)}$$\n').length, 1, '"does not occur" in an earlier sentence does not introduce the display');
+  assert.equal(run('Why is the yield low? The reaction is\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)}$$\n').length, 1, 'a question mark elsewhere in the paragraph is not the display\'s');
+  assert.equal(run('Find the enthalpy change.\n\n$$\\ce{4Ag(s) + 8CN-(aq) -> 4[Ag(CN)2]-(aq)} \\qquad \\Delta H^\\circ = ?$$\n').length, 1, 'a question mark that asks for a quantity (5.3\'s "ΔH° = ?") is not the equation\'s');
+});
+
 // 17.3: "Find which species is oxidized …, then subtract the anode's … from
 // the cathode's" passed — the hint lint reads a hint's opening word only.
 test('a hint that names an arithmetic operation and both its operands, after its first word (17.3)', async () => {
@@ -320,4 +338,30 @@ test('body-equation-balances reads an equation set across the cells of an array 
   assert.match(bodyEquationBalances(bad)[0].message, /array/);
   assert.equal(bodyEquationBalances(good).length, 0);
   assert.equal(bodyEquationBalances(ions).length, 0);
+});
+
+// 19.1's example "Activity of the Transition Metals" prints each half-reaction
+// with its value beside it — "Cr₂O₇²⁻ + 14H⁺ + 6e⁻ ⟶ 2Cr³⁺ + 7H₂O +1.33 V",
+// where Appendix L prints the couple with H₃O⁺ and 21H₂O at +1.232 V
+// (December 10, 2026): the display is read against the appendix row, H⁺
+// read as H₃O⁺ with the water re-counted.
+test('half-reaction-display-agrees-with-appendix reads a half-reaction with its value beside it (19.1)', async () => {
+  const { halfReactionDisplayAgreesWithAppendix, CH17_LINTS } = await import('./chemistry-ch17.mjs');
+  assert.ok(CH17_LINTS['half-reaction-display-agrees-with-appendix']);
+  assert.ok(CH17_LINTS_ON.includes('half-reaction-display-agrees-with-appendix'), 'on: 0 hits on the book, December 10, 2026');
+  const file = 'content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md';
+  const run = (tex) => halfReactionDisplayAgreesWithAppendix(`Body.\n\n$$\\begin{aligned} ${tex} \\end{aligned}$$\n`, [], file);
+  const CR = '\\ce{Cr2O7^2- + 14H+ + 6e- -> 2Cr^3+ + 7H2O}';
+  const MN = '\\ce{MnO4- + 8H+ + 5e- -> Mn^2+ + 4H2O}';
+  const hits = run(`&${CR} &&+1.33\\ \\text{V}`);
+  assert.equal(hits.length, 1, 'the source\'s +1.33 for dichromate');
+  assert.match(hits[0].message, /\+1\.33 V.*Appendix L prints \+1\.232/);
+  assert.deepEqual(run(`&${CR} &&+1.232\\ \\text{V}`), [], 'the appendix value');
+  assert.deepEqual(run(`${CR} \\qquad E^\\circ = +1.232\\ \\text{V}`), [], 'written with E° =');
+  assert.equal(run(`${CR} \\qquad E^\\circ = +1.33\\ \\text{V}`).length, 1, 'written with E° =, the source value');
+  assert.deepEqual(run(`&${MN} &&+1.51\\ \\text{V}`), [], 'permanganate +1.51: the appendix +1.507 at two decimals');
+  assert.equal(run(`&${MN} &&+1.50\\ \\text{V}`).length, 1, 'permanganate at another value');
+  assert.deepEqual(run('&\\ce{TiO2 + 4H+ + 2e- -> Ti^2+ + 2H2O} &&-0.50\\ \\text{V}'), [], 'a couple the appendix prints no row for is not read');
+  assert.deepEqual(run(`&${CR} \\\\ &E^\\circ_\\text{cell} = +1.33\\ \\text{V}`), [], 'a value on the next row is not the display\'s');
+  assert.deepEqual(halfReactionDisplayAgreesWithAppendix(`## Practice\n\n{{< fillin question="Given $${CR}\\ +1.33\\ \\text{V}$, find it." answer="1" >}}\n`, [], file), [], 'an item\'s stem is not the body');
 });

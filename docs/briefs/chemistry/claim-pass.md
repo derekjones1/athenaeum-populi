@@ -49,7 +49,11 @@ synonym's entry and the body ("12–18" beside "13–18"); a caption that says
 "the first …" against the date the image itself shows (read the picture
 for its values, and the credit's file title); a discovery credited in the
 plural (each element against its accepted discoverer); a rule given as the
-reason for "most" (test it on the page's own table for the exceptions);
+reason for "most" (test it on the page's own table for the exceptions —
+and a naming rule stated as a reason on the page's own table of names:
+19.2's bis/tris "when the ligand name begins with a vowel" beside
+hexaammine and tetraaqua; IUPAC's 2005 Red Book, IR-9.2.2.2, is the
+authority, and its PDF fetches cleanly);
 and a count or an "and so on" in prose against the figure beside it (14
 columns under a figure of 15; "a charge equal to the group number" under
 a figure that shows Al³⁺ in group 13). A body definition is also read
@@ -121,7 +125,10 @@ serious in one line each.
   prize citation and the first paper, and grep the bundle for the same
   discovery's year in another chapter (graphene: 2003 here, 2004 in 10.5).
 - **"Currently", "recently", "no commercial applications", "most of the
-  supply"** are dated claims, read as an agency's position is; so is a
+  supply"**, and "prices have increased" over two named years (19.1's
+  dysprosium) are dated claims, read as an agency's position is — the
+  U.S. Geological Survey's Mineral Commodity Summaries table of yearend
+  prices settles a price, five years an edition; so is a
   share of world production (18.5: "two thirds of the world's hydrogen").
   The IEA's site refuses a fetch and its report PDFs
   (`iea.blob.core.windows.net`) do not.
@@ -147,7 +154,10 @@ serious in one line each.
   (NO₂: "approximately 120°" against 134.1°): NIST's CCCBDB serves the
   experimental geometry to `curl`.
 - **A caption that promises a structure for each of two molecules** is
-  read against the image, molecule by molecule (18.7's N₂O₄ caption).
+  read against the image, molecule by molecule (18.7's N₂O₄ caption), and
+  **a figure whose caption and body name different formulas is opened**:
+  it can be drawn for one complex and described as another (19.2's cis
+  and trans [Co(H₂O)₄Cl₂]⁺ under a body about [Co(NH₃)₄Cl₂]⁺).
 - **A drawn dimer or chain fixes cis or trans**: read it against a
   measured structure (18.7's (NO)₂).
 - **A K printed in a descriptive chapter is set beside every other
@@ -197,7 +207,13 @@ serious in one line each.
   mined element; its Mineral Commodity Summary may only omit the process).
 - **An oxidation or reduction verb is a claim**: assign the oxidation
   numbers of the reactant and the product before accepting "oxidation of
-  X" (18.11: iodine "from the oxidation of" ICl and HIO₃).
+  X" (18.11: iodine "from the oxidation of" ICl and HIO₃). So is a
+  direction word for electrons in a model answer — "accepts", "gives up",
+  "gains", "loses", "donates" (19.1: "a reducing agent that accepts
+  electrons") — read against the oxidation numbers; and **a named
+  reductant or oxidant ("X serves as the reducing agent") is checked with
+  Appendix L** before it is accepted (19.1's iron(II) ions reducing
+  [Ag(CN)₂]⁻ fail by about 1 V on the book's own table).
 - **A caption's aside is read against the body of its own page**, and **a
   glossary entry against the body sentence and the Summary of the module
   that sets the term** (18.11: fluorine "too dangerous to handle"; 18.12's
@@ -214,3 +230,32 @@ serious in one line each.
   the world's supply" and "is the source of" are settled by the U.S.
   Geological Survey's World Production table**, and the earlier sections
   are grepped for the same claim.
+- **A result credited to a named team, in a feature box or a "recent
+  advance" sentence, is checked for retraction**: open the paper's DOI
+  page and look for "RETRACTED" (19.1's room-temperature superconductor,
+  published in 2020 and retracted in 2022). Any such result after about
+  2015 is opened.
+- **A named drug is read against its PubChem record** (19.2: enterobactin
+  named for deferoxamine, BAL put in the First World War, and oxaliplatin
+  under a "diammine retained" universal): the compound's description
+  block, `pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/<CID>/JSON`,
+  settles each in one fetch.
+- **A caption that reuses another chapter's figure is read against that
+  chapter's caption**: grep the bundle for the image's file name (19.2's
+  catalytic converter, captioned as converting a power plant's CO₂,
+  beside 12.7's).
+- **An example compound in a definition is charge-checked by the page's
+  own oxidation-state rule** (19.2's ionization-isomer example
+  [CoCl₆][Br] needs cobalt(VII)); the same check finds a keyed exercise
+  built on it.
+- **A hydrate formula in a caption is looked up**: PubChem's name lookup
+  answering 404 is a quick signal (19.3's Cu(NO₃)₂·5H₂O, which PubChem
+  lists only as the 2.5-hydrate and the trihydrate).
+- **A caption's orbital labels and electron counts are checked against its
+  own drawing and the body's ion**, and so is an answer drawing's count of
+  arrows: the shell number and every count (19.3: a caption's "5d
+  orbitals" for iron(II)'s 3d; an answer image that draws [FeF₆]³⁻ with
+  six d electrons where iron(III) has five).
+- **Britannica refuses fetches** (403); EBSCO Research Starters, PubChem,
+  OSTI, the U.S. Geological Survey's files (`d9-wret.s3…` addresses), and
+  the Department of Energy's fact sheets serve to `curl`.

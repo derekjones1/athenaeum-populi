@@ -111,7 +111,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  parseXml, descendants, elementChildren, firstElement, localName,
+  parseXml, parseModuleXml, descendants, elementChildren, firstElement, localName,
   normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
@@ -1260,6 +1260,14 @@ export function checkCoveragePage(section, markdown, moduleXml) {
   // Chemistry: every unit-cancel stroke the source prints is kept (`cancelShortfall`).
   const strokes = section.book === 'chemistry' ? cancelShortfall(moduleXml, markdown) : null;
   if (strokes) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: ${strokes}` });
+  // A page that says its source prints no objectives (`source_objectives:
+  // none`, which lets it carry no callout) is held to its module: an
+  // abstract or learning-objectives list there refuses it.
+  const head = /^---\r?\n([\s\S]*?)\r?\n---/.exec(markdown)?.[1] ?? '';
+  if (/^source_objectives:\s*["']?none["']?\s*$/m.test(head)) {
+    const printed = parseModuleXml(moduleXml).objectives.length;
+    if (printed) failures.push({ page: section.localPath, detail: `${section.sourceSection} ${section.moduleId}: the page says \`source_objectives: none\`, and the module prints ${printed} objectives — give the page its objectives callout` });
+  }
   const listed = LISTED_EXERCISES.filter((entry) => entry.page === section.localPath);
   const verdicts = coverage(markdown, source, { listed, keyedOnly: KEYED_ONLY_BOOKS.includes(section.book) });
   for (const verdict of verdicts) {

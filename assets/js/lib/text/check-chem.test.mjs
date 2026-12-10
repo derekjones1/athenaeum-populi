@@ -339,6 +339,14 @@ test('brackets or parentheses around one unit of a formula are only grouping', (
   // The field shows the brackets the learner typed.
   assert.equal(previewChem('[Ag(NH3)2]+ + e- -> Ag + 2NH3', 'equation'), '[Ag(NH₃)₂]⁺ + e⁻ ⟶ Ag + 2NH₃');
   assert.equal(previewChem('Mn3[PO4]2', 'formula'), 'Mn₃[PO₄]₂');
+  // A bare digit and sign after a complex's bracket is its charge, not a
+  // count of the bracket (19.2's printed 27: "[Zn(OH)4]2-" previewed
+  // "[Zn(OH)₄]₂⁻" though it grades as the key).
+  assert.equal(previewChem('[Zn(OH)4]2-', 'formula'), '[Zn(OH)₄]²⁻');
+  assert.equal(previewChem('[Co(NH3)6]3+', 'formula'), '[Co(NH₃)₆]³⁺');
+  assert.equal(formula('[Zn(OH)4]2-', '[Zn(OH)₄]²⁻'), 'correct');
+  assert.equal(previewChem('SO42-', 'formula'), 'SO₄²⁻', 'two digits after a group of atoms split as before');
+  assert.equal(previewChem('MnO4-', 'formula'), 'MnO₄⁻', 'one digit after a group of atoms is its count, as before');
   assert.equal(chemCanon('[ Ag ( NH 3 ) 2 ]^{+} ( a q ) + e^{−} ⟶ Ag ( s ) + 2 NH 3 ( a q )', 'equation'), chemCanon(key, 'equation'));
   assert.equal(chemKeyProblem(key, 'equation'), null);
 });
@@ -1006,4 +1014,41 @@ test('a molecular key answered with ions is told its form, and only by the key\'
   assert.deepEqual(checkEquation('AgCl + 2NH3 -> Ag(NH3)2Cl', 'AgCl(s) + 2NH₃(aq) ⟶ [Ag(NH₃)₂]⁺(aq) + Cl⁻(aq)'), { status: 'incorrect' });
   // A direct verdict still comes first: the key's substances unbalanced are told so.
   assert.match(grade('Zn + HBr -> ZnBr2 + H2', HBR).message, /not balanced/);
+});
+
+// Chemistry 2e 19.2–19.3 (the rendered-page readers, December 10, 2026): a
+// coordination formula typed without its square brackets, its charge typed
+// inside the bracket, the complex ion alone where the key is its salt, and a
+// coordination isomer. Each was told something untrue or nothing.
+test('coordination formulas: brackets left out, the charge inside them, the ion of a salt, and an isomer', async () => {
+  const { BRACKETS_MESSAGE, CHARGE_INSIDE_BRACKET_MESSAGE, CHARGE_PLACE_MESSAGE, COMPLEX_ION_ALONE_MESSAGE } = await import('./check-chem.mjs');
+  const form = (message) => ({ status: 'form', message });
+  // (1) The key with its square brackets removed.
+  assert.deepEqual(checkFormula('KAg(CN)2', 'K[Ag(CN)₂]'), form(BRACKETS_MESSAGE));
+  assert.deepEqual(checkFormula('Zn(OH)4^2-', '[Zn(OH)₄]²⁻'), form(BRACKETS_MESSAGE));
+  assert.deepEqual(checkFormula('Co(NH3)6Cr(CN)6', '[Co(NH₃)₆][Cr(CN)₆]'), form(BRACKETS_MESSAGE));
+  assert.deepEqual(checkFormula('Ag(NH3)2+', '[Ag(NH₃)₂]⁺'), form(BRACKETS_MESSAGE));
+  assert.equal(checkFormula('Zn(OH)4^3-', '[Zn(OH)₄]²⁻').status, 'incorrect', 'a wrong charge without brackets is wrong');
+  assert.equal(checkFormula('ZnO4H4^2-', '[Zn(OH)₄]²⁻').message, 'That has the right atoms — now write the formula in its usual order and grouping.', 'other grouping, not just the brackets: the general sentence');
+  // (2) The charge typed inside the closing bracket.
+  assert.deepEqual(checkFormula('[Zn(OH)4^2-]', '[Zn(OH)₄]²⁻'), form(CHARGE_INSIDE_BRACKET_MESSAGE));
+  assert.deepEqual(checkFormula('[Ag(NH3)2+]', '[Ag(NH₃)₂]⁺'), form(CHARGE_INSIDE_BRACKET_MESSAGE));
+  assert.deepEqual(checkFormula('[Zn(OH)4^3-]', '[Zn(OH)₄]²⁻'), { status: 'incorrect', message: CHARGE_PLACE_MESSAGE }, 'a wrong charge inside is wrong, and told where a charge goes');
+  // (3) The complex ion alone where the key is its salt, the charge the counter-ions give it.
+  assert.deepEqual(checkFormula('[Co(H2O)6]^2+', '[Co(H₂O)₆]Cl₂'), form(COMPLEX_ION_ALONE_MESSAGE));
+  assert.deepEqual(checkFormula('[Ag(CN)2]^-', 'K[Ag(CN)₂]'), form(COMPLEX_ION_ALONE_MESSAGE));
+  assert.deepEqual(checkFormula('[Co(NH3)6]^3+', '[Co(NH₃)₆](NO₃)₃'), form(COMPLEX_ION_ALONE_MESSAGE), 'a counter-ion in parentheses');
+  assert.deepEqual(checkFormula('[Pt(NH3)4]^2+', '[Pt(NH₃)₄][PtCl₄]'), { status: 'incorrect' }, 'one ion of a salt of two complexes: no counter-ion table reads the other');
+  assert.deepEqual(checkFormula('[Co(H2O)6]^3+', '[Co(H₂O)₆]Cl₂'), { status: 'incorrect' }, 'the wrong charge');
+  assert.deepEqual(checkFormula('[Co(NH3)6]^2+', '[Co(H₂O)₆]Cl₂'), { status: 'incorrect' }, 'another complex');
+  assert.deepEqual(checkFormula('[Co(H2O)6]', '[Co(H₂O)₆]Cl₂'), { status: 'incorrect' }, 'no charge: not the ion');
+  // (4) A coordination isomer is another compound: plainly incorrect.
+  assert.deepEqual(checkFormula('[Cr(NH3)6][Co(CN)6]', '[Co(NH₃)₆][Cr(CN)₆]'), { status: 'incorrect' });
+  assert.deepEqual(checkFormula('[Co(NH3)5Cl]Br', '[Co(NH₃)₅Br]Cl'), { status: 'incorrect' }, 'an ionization isomer');
+  // The same complexes in another order or writing stay a form matter.
+  assert.equal(checkFormula('[Cr(CN)6][Co(NH3)6]', '[Co(NH₃)₆][Cr(CN)₆]').message, 'That has the right atoms — now write the formula in its usual order and grouping.');
+  assert.equal(checkFormula('[PtCl2(NH3)2]', '[Pt(NH₃)₂Cl₂]').status, 'form');
+  assert.equal(checkFormula('K[CrCl4(NH3)2]', 'K[Cr(NH₃)₂Cl₄]').status, 'form');
+  assert.equal(checkFormula('[Zn(OH)4]^2-', '[Zn(OH)₄]²⁻').status, 'correct');
+  for (const message of [BRACKETS_MESSAGE, CHARGE_INSIDE_BRACKET_MESSAGE, CHARGE_PLACE_MESSAGE, COMPLEX_ION_ALONE_MESSAGE]) assert.doesNotMatch(message, /Zn|Co|Ag|\d/);
 });

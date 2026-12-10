@@ -60,7 +60,9 @@ that triggers it.
   reader is launched.
 - **A run paused at a usage limit resumes its agents by `SendMessage`
   after the reset**; an agent that had written nothing is resumed the same
-  way, not replaced. Tell every reader "append after each page" in the
+  way, not replaced. An author killed by a 429 mid-round resumes from its
+  own transcript: the message re-sends nothing — not the brief, not the
+  rulings — and asks for the report (chapter 19). Tell every reader "append after each page" in the
   launch prompt as well as the brief.
 - **macOS has no `timeout` command**: "every command gets a wall-clock
   limit" in a prompt says how (`perl -e 'alarm N; exec @ARGV' …`, or the
@@ -308,7 +310,12 @@ that triggers it.
      run is believed.** It takes a route filter ("06-electronic"), not a
      content path, and reads `BASE_URL`, not `PORT`.
    - **The gate agent's forms files go to the authors** (`engine-forms/`):
-     each decided shape as ONE passing item, never the page whole;
+     each decided shape as ONE passing item, never the page whole; a
+     count fill-in carries its `answerDisplay`, the bare digit (playbook
+     "`answerDisplay`"), and a number field holds no second question of
+     its stem (playbook "Hints", "a number field stops at its part's first
+     question") — chapter 19's forms files did both, and a form the gates
+     pass was not thereby right;
      an author who departs from one
      runs `engine-gate.mjs` read-only on the page. **A forms file that
      departs from a playbook rule says so and why**, and the parent reads
@@ -347,7 +354,9 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   findings go back to it.
 - **As soon as the first author reports — before its checker is
   launched** (an unmapped page passes `source:diff` and both gates
-  vacuously, and the checker then builds an overlay to read it) — and
+  vacuously, the checker then builds an overlay to read it, and the gate
+  agent's reader script, `gate-reader`, which the checker runs for its own
+  gate reading, cannot see the module: chapter 19) — and
   again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
   gates on the page: `verify:source-coverage`
@@ -407,6 +416,10 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `$SP/render-reader.md`", with the section's PDF range, report
   `$SP/render-N.M.md` (the first section it reads). What it finds that
   a test can hold becomes a test.
+  - **A finding the rendered-page readers share about a grader message
+    or a typing guide goes to the gate agent, not the authors**: the
+    message is the grader's, and an author cannot change it (chapter 19's
+    readers on the bracket fields' guide).
   - **A question string is looked at rendered**: the tiles are the only
     reading of what `mathtext` makes of a string (`$P$-$V$` in a stem was an
     empty bullet). **A rendered-page reader's "clean" is spot-checked on one
@@ -548,6 +561,10 @@ ship.
   claim pass, not the checker**: the parent expects them and rules by
   playbook "Source defects", "A stem datum that is physically off is not
   changed".
+- **A ruling that writes or changes a hint is checked against the family
+  rule before it is sent** (playbook "Hints", "The parts of one exercise
+  are a family"): the new hint is set beside every other member's, and a
+  member whose hint would differ is a tell (chapter 19).
 - **A hint is read against what it points at, for THIS item**, by the
   checker, by the parent when it rules, and by the fix check:
   - a hint that names a body passage or a figure, against what that
@@ -613,7 +630,12 @@ the data does not reach, a stem that does not say what place to enter, a
 unit item that does not say "no prefix added". So read every answer's
 `note`, whatever the tally says. **The parent grades each answer the
 solver calls also defensible by putting it through `solve:compare` in a
-copy of the answers file.** A stem clarified after the solve is re-solved
+copy of the answers file.** **The solver's `unsure` items on
+predicted-products equations are the test of the playbook's rule that such
+an equation has ONE balanced answer the stem determines**: each is
+adjudicated by writing a second balanced answer the stem allows and
+grading it; one the stem does not rule out is a closing to fix, not a
+solver's slip (chapter 19). A stem clarified after the solve is re-solved
 (one-item packets) or carried (below). `docs/briefs/anatomy-physiology/run.md`
 §3 has the mechanics of remaps and one-item answers files.
 

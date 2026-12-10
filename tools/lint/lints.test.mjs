@@ -2610,6 +2610,27 @@ test('a stray double backslash in math is caught, but a row separator is not', (
     [],
     'a fenced code block is not a math span',
   );
+
+  // `\substack{a \\ b}` stacks rows under a limit, and its `\\` is a row
+  // separator KaTeX renders (19.3's author reached for `gathered` instead).
+  assert.deepEqual(
+    stray('$$\\xrightarrow[\\substack{\\text{high} \\\\ \\text{spin}}]{} x$$\n'),
+    [],
+    'inside \\substack{…} the double backslash separates rows',
+  );
+  assert.deepEqual(
+    stray('$\\sum_{\\substack{0<i<m \\\\ 0<j<\\frac{n}{2}}} a_{ij}$\n'),
+    [],
+    'a \\substack holding a nested group is blanked to its own closing brace',
+  );
+  assert(
+    stray('$\\substack{a \\\\ b} + x=-\\\\tfrac{b}{2a}$\n').length > 0,
+    'a stray after a \\substack is still caught',
+  );
+  assert(
+    stray('$x=\\\\substack{a \\\\ b}$\n').length > 0,
+    'a doubled backslash on \\substack itself is the escaping bug',
+  );
 });
 
 test('a command name typed without its backslash in math is rejected', () => {

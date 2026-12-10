@@ -69,10 +69,15 @@ export function descriptionEnding(text, items, filename = '') {
 
 /*
  * 3. A section page's first figure, and only it, is `eager="true"`: it is
- *    in the first screen, and a lazy image there arrives late (rule 9).
+ *    in the first screen, and a lazy image there arrives late (rule 9). A
+ *    chapter's landing (`NN-…/_index.md`) is read the same way: chapter
+ *    19's landing opened with a lazy chapter-opening photo and nothing said
+ *    so (December 10, 2026).
  */
+const CHAPTER_LANDING = /physical-sciences\/chemistry\/\d\d-[^/]+\/_index\.md$/;
 export function firstFigureNotEager(text, items, filename = '') {
-  if (!SECTION_PAGE.test(String(filename).split('\\').join('/'))) return [];
+  const name = String(filename).split('\\').join('/');
+  if (!SECTION_PAGE.test(name) && !CHAPTER_LANDING.test(name)) return [];
   const [first, ...later] = [...shortcodes(text, 'mediafigure')].sort((a, b) => a.index - b.index);
   if (!first) return [];
   const hits = later.filter((figure) => figure.params.eager === 'true')
@@ -227,6 +232,11 @@ export const PAGE_LINTS = Object.freeze({
  * of the book: nuclide-closing 0 (2.3's four ions keyed with a mass number
  * and 2.5's four isotopes keyed with both numbers each close with their
  * sentence). On.
+ *
+ * Widened December 10, 2026 (chapter 19's lessons): first-figure-not-eager
+ * reads the chapter landings too. Measured on the 19 landings: 0 (each
+ * opens with its eager chapter photo; chapter 8's second figure is lazy).
+ * On as widened.
  */
 export const PAGE_LINTS_ON = Object.freeze(['stem-unpunctuated', 'description-ending', 'first-figure-not-eager',
   'underlined-item-unnamed', 'choice-opens-with-blank', 'tilde-outside-math', 'strong-reactant-arrow', 'nuclide-closing']);

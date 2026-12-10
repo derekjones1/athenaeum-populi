@@ -254,7 +254,11 @@ export function shapeOf(answer, stem = '') {
     };
   }
   // "SeF₆:" is the label of a drawing that follows it, and "Yes" is not yttrium and einsteinium.
-  if (/:$/.test(text) && text.split(' ').length <= 8) return { shape: 'drawing', rows: ['labelled-drawing'], component: 'selfcheck with the figure as the model answer (the text is the drawing\'s label)' };
+  // A formula's words are counted with the source's spacing squashed:
+  // "[Co(C _2 O _4 ) _2 Cl _2 ]^{3−} :" is a label of three, not ten (19.2's
+  // printed 29(f), over its drawing as (a)–(e) are).
+  const labelWords = text.replace(/\s*_\s*/g, '_').replace(/\s+(?=[)\]^:])/g, '').replace(/(?<=[([])\s+/g, '').split(' ').length;
+  if (/:$/.test(text) && labelWords <= 8) return { shape: 'drawing', rows: ['labelled-drawing'], component: 'selfcheck with the figure as the model answer (the text is the drawing\'s label)' };
   if (/^(?:yes|no)\b/i.test(text) && text.split(' ').length <= 8) return { shape: 'words', rows: ['yes-or-no'], component: 'multiplechoice (yes or no), then a selfcheck for any reason' };
   // Two or more questions, each answered by a sentence opening "Yes." or
   // "No." (12.6): a yes/no per question, each closing with the question it asks.

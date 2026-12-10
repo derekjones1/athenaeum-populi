@@ -459,3 +459,40 @@ test('a metalloid compound\'s prefix name is correct against its Roman-numeral k
   // A molecular compound's prefix name keyed as such is untouched.
   assert.equal(status('carbon tetrachloride', 'carbon tetrachloride'), 'correct');
 });
+
+// Chemistry 2e 19.2's printed 31(h), keyed "diamminedichlorozinc(II)": typed
+// without its numeral it was told "This metal forms more than one ion", false
+// of zinc. A coordination compound's name gives the metal's oxidation state
+// whatever the metal (19.2: "the oxidation state of the metal … in Roman
+// numerals"), so the two numeral slips on a coordination name say that,
+// and name neither the metal nor the numeral (December 10, 2026).
+test('a coordination name typed without its numeral, or with it as a number, is told the name gives the oxidation state (19.2 printed 31(h))', async () => {
+  const { COORDINATION_MISSING_NUMERAL_MESSAGE, COORDINATION_ARABIC_NUMERAL_MESSAGE, isCoordinationName } = await import('./check-text.mjs');
+  const missing = { status: 'incorrect', message: COORDINATION_MISSING_NUMERAL_MESSAGE };
+  const arabic = { status: 'form', message: COORDINATION_ARABIC_NUMERAL_MESSAGE };
+  for (const [key, without, number] of [
+    ['diamminedichlorozinc(II)', 'diamminedichlorozinc', 'diamminedichlorozinc(2)'],
+    ['diamminedibromopalladium(II)', 'diamminedibromopalladium', 'diamminedibromopalladium(2)'],
+    ['tetraamminecopper(II)', 'tetraamminecopper', 'tetraamminecopper(2)'],
+    ['tetraamminedibromocobalt(III) sulfate', 'tetraamminedibromocobalt sulfate', 'tetraamminedibromocobalt(3) sulfate'],
+    ['tricarbonatocobaltate(III)', 'tricarbonatocobaltate', 'tricarbonatocobaltate(3)'],
+    ['hexaaquairon(III)', 'hexaaquairon', 'hexaaquairon(3)'],
+  ]) {
+    assert.ok(isCoordinationName(key), key);
+    assert.deepEqual(gradeText(without, key), missing, without);
+    assert.deepEqual(gradeText(number, key), arabic, number);
+    assert.equal(checkText(without, key), 'incorrect');
+  }
+  // A plain metal compound's slips keep their own messages, a metalloid's too.
+  for (const key of ['iron(II) chloride', 'titanium(IV) chloride', 'cobalt(II) chloride hexahydrate', 'iron(II)', 'germanium(IV) fluoride', 'nitrogen(IV) oxide', 'copper(I) carbonate', 'lead(II) chromate']) {
+    assert.equal(isCoordinationName(key), false, key);
+  }
+  assert.deepEqual(gradeText('iron chloride', 'iron(II) chloride'), { status: 'incorrect', message: MISSING_NUMERAL_MESSAGE });
+  assert.deepEqual(gradeText('iron(2) chloride', 'iron(II) chloride'), { status: 'form', message: ARABIC_NUMERAL_MESSAGE });
+  // The message is true of a one-charge metal: it says nothing of how many ions the metal forms.
+  assert.doesNotMatch(COORDINATION_MISSING_NUMERAL_MESSAGE, /more than one|only one/);
+  for (const message of [COORDINATION_MISSING_NUMERAL_MESSAGE, COORDINATION_ARABIC_NUMERAL_MESSAGE]) {
+    assert.match(message, /oxidation state/);
+    assert.doesNotMatch(message, /zinc|cobalt|\(I|II\b|\b[2-8]\b/);
+  }
+});

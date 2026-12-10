@@ -13449,6 +13449,666 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4021,
       "rationale": "“The United States possesses most of the world's commercial supply of this element”; the U.S. Geological Survey's 2024 figures are not a majority. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm265281664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4023,
+      "rationale": "“(see Appendix H)” for the reduction potentials; Appendix H is the ionization constants of weak acids, and the potentials are in Appendix L. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm230046608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4024,
+      "rationale": "The activity example prints +1.33 V for dichromate where Appendix L, which it cites, prints +1.232 V. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm297189520"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4025,
+      "rationale": "The activity example prints the permanganate half-reaction with H₂O and no coefficient; it does not balance. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm277586128"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4026,
+      "rationale": "The equation for the hydrated iron(III) oxide, 4Fe³⁺ + 6OH⁻ + nH₂O ⟶ 2Fe₂O₃·(n + 3)H₂O, does not balance. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm273943792",
+        "fs-idm225052960",
+        "fs-idm192451744"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4027,
+      "rationale": "The Refining Redox Check Your Learning answer calls CO “the reducing agent that accepts electrons”; a reducing agent gives up electrons. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm283590960",
+        "fs-idm134241808",
+        "fs-idm134241552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4028,
+      "rationale": "The answer to printed exercise 1(e) gives ruthenium as [Kr]5s²4d⁶; the book's table in Section 6.4 gives [Kr]5s¹4d⁷. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idp5436400",
+        "fs-idp7654864",
+        "fs-idp7655120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4029,
+      "rationale": "The answer to printed exercise 17(b) prints the chloride product as 3Cl⁺; the equation does not balance in charge. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idp5436400",
+        "fs-idm218886368",
+        "fs-idp7654864",
+        "fs-idp7655120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4030,
+      "rationale": "The answer to printed exercise 17(f) prints “xsF₂” where fluorine's coefficient stands; the equation does not balance. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm278997936",
+        "fs-idp28683152",
+        "fs-idm59045296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4031,
+      "rationale": "The answer to printed exercise 19(b) is for titanium(III) chloride and chromate ion, not the iron(II) chloride and dichromate ion the question names, and it does not balance in charge. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm278997936",
+        "fs-idp28683152",
+        "fs-idm59045296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4032,
+      "rationale": "The answer to printed exercise 19(f) is the reaction of chromium(III) chloride, not of the iron(III) chloride the stem names. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm232830240",
+        "fs-idm283250560",
+        "fs-idm283250304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4033,
+      "rationale": "The answer to printed exercise 21(c) prints “MnO⁴⁻” and “Fe₃”; the equation balances in neither atoms nor charge. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm124317440"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4034,
+      "rationale": "“ions in the period just below these (Mo³⁺, Ru³⁺, and Ir²⁺)”; iridium is two periods below cobalt in the module's table. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm273645328"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4035,
+      "rationale": "Halides “ranging in oxidation state from 1+ to 6+”; PubChem has a record for rhenium heptafluoride, ReF₇, with rhenium 7+. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm9523344"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4036,
+      "rationale": "The activity example prints −0.50 V for TiO₂ ⟶ Ti²⁺; Appendix L, which it cites, has no row for that couple. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm124659712"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4037,
+      "rationale": "Iron became widespread “about 1620, when coke was introduced”; English Heritage dates the development to 1709. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm220043616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4038,
+      "rationale": "Blister copper's blisters, “due to the air blisters it contains”; the U.S. Geological Survey says they are bubbles of sulfur dioxide. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm186150352"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4039,
+      "rationale": "Silver precipitated by “either zinc or iron(II) ions, which serves as the reducing agent”; Appendix L's rows make the reduction by iron(II) nonspontaneous. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm10688720"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4040,
+      "rationale": "“With the exception of CrO₃ and Mn₂O₇, transition metal oxides are not soluble in water”; PubChem's record for osmium tetroxide gives a solubility. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "eip-125"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4041,
+      "rationale": "The DuPont team's “Bismuth-Strontium-Copper-Oxides … as high as 110 K”; the OSTI record of their paper reports a compound that contains calcium, with onset near 120 K. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "eip-125"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4042,
+      "rationale": "The 2020 room-temperature superconductor announced “opening doors to widespread applications”; the paper's page in Nature is headed “RETRACTED ARTICLE”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm224206832",
+        "fs-idm151604256",
+        "fs-idm151604000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4043,
+      "rationale": "The answer to printed exercise 5 says aluminum “can provide sufficient driving force” to reduce La(III); Appendix L's rows give a nonspontaneous reaction. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm186859104",
+        "fs-idm186858848",
+        "fs-idm197702688"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4044,
+      "rationale": "The stem of printed exercise 23 says “Silver cyanide is similar to silver chloride in its solubility”; Appendix J lists its solubility product as far smaller. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm278997936",
+        "fs-idp28683152",
+        "fs-idm59045296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4045,
+      "rationale": "The answer to printed exercise 19(c) writes the reaction of chromate ion where the question names dichromate ion. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm220441776"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4047,
+      "rationale": "“Hydrology” for hydrometallurgy in the Isolation of Silver paragraph. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm220441776"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4048,
+      "rationale": "“it often useful” for “it is often useful”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idp4527376"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4049,
+      "rationale": "“dicyanoargenate(I)” for dicyanoargentate(I) in the Refining Redox example. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "eip-125"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4050,
+      "rationale": "“Bismouth” for Bismuth in the superconductor box. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "eip-125"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4051,
+      "rationale": "“Chowdry” for Chowdhry in the superconductor box. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm98560304",
+        "fs-idm108394816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4052,
+      "rationale": "“or the f-block” for “of the f-block” in the Key terms entries for the actinide and lanthanide series. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "fs-idm194248816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4053,
+      "rationale": "“the potentials of the following electrochemical cell” for “the potential” in the stem of printed exercise 13. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/01-occurrence-preparation-and-properties-of-transition-metals-and-their-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68842",
+      "sourceElementIds": [
+        "CNX_Chem_19_01_Maglevtrai",
+        "fs-idm58938992",
+        "CNX_Chem_19_01_ResTemp",
+        "fs-idm70129552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4054,
+      "rationale": "The source alts of the maglev figure (describes only the train) and of the resistance graph (omits the unit of the vertical axis) misdescribe their images. Corrected on the page; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp151424672",
+        "fs-idp215212352",
+        "fs-idp288666720"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4055,
+      "rationale": "The answer to printed exercise 27 lists no isomers for (d), (e), and (g), though the question asks for all isomers where appropriate. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp39161552",
+        "fs-idp50104672",
+        "fs-idp56287648"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4056,
+      "rationale": "The answer to printed exercise 31 prints “amine” for NH₃ in five names; the section's rule and tables write “ammine”. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp7606384",
+        "fs-idp11270272"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4057,
+      "rationale": "The prefixes bis-, tris-, tetrakis- “when the ligand name begins with a vowel”; the section's own tables use di-, tetra-, hexa- before ammine and aqua. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "CNX_Chem_19_02_cistrans",
+        "fs-idp151577024",
+        "fs-idp68367824"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4058,
+      "rationale": "The cis/trans figure draws and captions [Co(H₂O)₄Cl₂]⁺ under paragraphs about [Co(NH₃)₄Cl₂]⁺. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp279300448",
+        "fs-idp290676064"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4059,
+      "rationale": "The Check Your Learning “trans-diaqua-trans-dibromo-trans-dichlorocobalt(II)” names a 2− complex without the ending -ate. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp58946640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4060,
+      "rationale": "The ionization-isomer example [CoCl₆][Br] and [CoCl₅Br][Cl]; by the section's own rule the cobalt of [CoCl₆]⁺ would be 7+. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "CNX_Chem_19_02_CatConvert",
+        "fs-idp17428880"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4061,
+      "rationale": "The catalytic-converter caption says converters change carbon dioxide from power plants into useful products; Section 12.7 captions the same drawing differently. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp158915696"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4062,
+      "rationale": "BAL “developed during World War I”; PubChem's record for dimercaprol says World War II. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp158915696"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4063,
+      "rationale": "Enterobactin as the drug for iron buildup; PubChem's records name deferoxamine for that use. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp128300928"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4064,
+      "rationale": "“The diammine (NH₃)₂ portion is retained” in the newer platinum drugs; PubChem's records for oxaliplatin and satraplatin differ. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp74861776",
+        "fs-idp80290816",
+        "fs-idp117271104"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4065,
+      "rationale": "The answer to printed exercise 33(b) says trigonal bipyramidal [Mn(CO)₄NO] has no isomers; the section does not treat isomerism in a trigonal bipyramid. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "fs-idp246755792",
+        "fs-idp19652080"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4071,
+      "rationale": "“dicyanoargenate” for dicyanoargentate in the first example's Check Your Learning. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68843",
+      "sourceElementIds": [
+        "CNX_Chem_19_02_BondType",
+        "fs-idp231200048",
+        "CNX_Chem_19_02_CatConvert",
+        "fs-idp17428880"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4072,
+      "rationale": "The source alts of the figure of bond types (N⁺ for Na⁺, no ball-and-stick model) and of the catalytic converter (no label for the second catalyst) misdescribe their images. Corrected on the page; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "CNX_Chem_19_03_Lowhigh",
+        "fs-idp121040160"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4073,
+      "rationale": "The caption puts iron(II)'s six electrons “in the 5d orbitals”; they are 3d electrons. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idp4936672",
+        "fs-idm61945008",
+        "fs-idm94734256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4074,
+      "rationale": "The Colors of Complexes example reuses the rounded frequency 6.01 × 10¹⁴ Hz and prints 3.99 × 10⁻¹⁹ J. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "CNX_Chem_19_03_Cu",
+        "fs-idm31475376"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4075,
+      "rationale": "The caption's “Cu(NO₃)₂·5H₂O”; PubChem's record for copper(II) nitrate names other hydrates. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idm69906288",
+        "fs-idm151611248",
+        "fs-idm152049456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4076,
+      "rationale": "The answer drawing of printed exercise 37 puts six d electrons in [FeF₆]³⁻; iron(III) has five, all unpaired. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idm124930528",
+        "fs-idm89894976",
+        "fs-idm73020368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4077,
+      "rationale": "The answer to printed exercise 43(b) rests on a spin state the module does not state. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idm39708976"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4078,
+      "rationale": "“d_zy” for d_xy in the second list of t₂g orbitals. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idm61945008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4079,
+      "rationale": "“v” for ν in the example's first equation. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "fs-idm89922160",
+        "fs-idm94734256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4080,
+      "rationale": "“Joules” and “Joules/ion” for joules. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "CNX_Chem_19_03_Lowhigh"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4081,
+      "rationale": "“eg” without its subscript in the caption of the high- and low-spin figure. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/19-transition-metals-and-coordination-chemistry/03-spectroscopic-and-magnetic-properties-of-coordination-compounds.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68844",
+      "sourceElementIds": [
+        "CNX_Chem_19_03_Dorbital",
+        "fs-idm66208576",
+        "CNX_Chem_19_03_CFSE",
+        "fs-idm60644512",
+        "CNX_Chem_19_03_Lowhigh",
+        "fs-idp121040160",
+        "CNX_Chem_19_03_smalldeltt_img",
+        "fs-idp4747504",
+        "CNX_Chem_19_03_FECN6FEH2O_img",
+        "fs-idm152049456",
+        "CNX_Chem_19_03_TetCube",
+        "fs-idp121039616",
+        "CNX_Chem_19_03_Pattern_img",
+        "fs-idm6075904",
+        "CNX_Chem_19_03_Feabs",
+        "fs-idp186352736",
+        "CNX_Chem_19_03_Cu",
+        "fs-idm31475376"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4082,
+      "rationale": "The source alts of nine figures misdescribe their images: yellow boxes, orange lobes, a letter M, the third level of the square planar pattern, and the colors of two powders. Corrected on the page; see the errata entry's Local handling. Decided December 10, 2026."
     }
   ]
 }
