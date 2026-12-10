@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   checkChem, checkEquation, checkFormula, chemCanon, chemKeyProblem, fractionText, prettySpecies, previewChem, readSpecies, MULTIPLIED_FORMULA, ONE_MOLE, OTHER_FORMULA_WRITING, STATE_DIFFERS,
-  EQUILIBRIUM_ARROW, ONE_WAY_ARROW, OTHER_SOLUTION_ACID, OTHER_SOLUTION_BASE, EQUATION_ACCEPT_KINDS,
+  EQUILIBRIUM_ARROW, ONE_WAY_ARROW, OTHER_SOLUTION_ACID, OTHER_SOLUTION_BASE, EQUATION_ACCEPT_KINDS, MOLECULAR_FORM,
 } from './check-chem.mjs';
 
 const formula = (typed, key, accept = '') => checkFormula(typed, key, { accept }).status;
@@ -288,9 +288,10 @@ test('the right reaction balanced for the other solution is told which ion the a
     assert.doesNotMatch(checkEquation(typed, pairs[0][0]).message ?? '', medium, typed);
     assert.notEqual(checkEquation(typed, pairs[0][0]).status, 'correct', typed);
   }
-  // A key with neither ion: an ionic response with OH⁻ is not a medium question.
+  // A key with neither ion: an ionic response with OH⁻ is not a medium
+  // question. (Since December 9, 2026 it is told its form — the molecular equation.)
   const sodium = checkEquation('2Na + 2H2O -> 2Na+ + 2OH- + H2', '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)');
-  assert.equal(sodium.status, 'incorrect');
+  assert.deepEqual(sodium, { status: 'form', message: MOLECULAR_FORM });
   assert.doesNotMatch(sodium.message ?? '', medium);
   // A net ionic equation in acid against a complete ionic key in base stays wrong, without the message:
   // spectator ions are never cancelled.
@@ -938,4 +939,71 @@ test('an ordering typed with "<<" or "≪" (">>", "≫") is that order (14.3\'s 
   assert.deepEqual(checkOrdering('NH2- < PH2- << HS- < HTe-', key), { status: 'incorrect', message: ORDERING_REVERSED });
   assert.deepEqual(checkOrdering('HS- < HTe- << PH2- < NH2-', key), { status: 'incorrect', message: ORDERING_ORDER });
   assert.deepEqual(checkOrdering('HTe- < HS- >> PH2- < NH2-', key), { status: 'incorrect', message: ORDERING_MIXED }, 'one sign all the way through');
+});
+
+test('a molecular key answered with ions is told its form, and only by the key\'s own ions (December 9, 2026)', () => {
+  assert.equal(MOLECULAR_FORM, 'That is balanced, but it is written with ions where the answer has whole compounds. Write the molecular equation: each compound as its formula, not as its ions.');
+  // Chemistry 2e 18.9's six, 18.1, and Knowledge Check 4–5.
+  const ACETIC = ['ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)', 'ZnCO₃(s) + 2CH₃CO₂H(aq) ⟶ Zn(CH₃CO₂)₂(aq) + CO₂(g) + H₂O(l)|ZnCO₃(s) + 2CH₃CO₂H(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)|ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃CO₂)₂(aq) + CO₂(g) + H₂O(l)'];
+  const HBR = ['Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g)'];
+  const NA2O = ['Na₂O(s) + H₂O(l) ⟶ 2NaOH(aq)'];
+  const HF = ['Cs₂CO₃(s) + 2HF(aq) ⟶ 2CsF(aq) + CO₂(g) + H₂O(l)'];
+  const HCLO4 = ['Al₂O₃(s) + 6HClO₄(aq) ⟶ 2Al(ClO₄)₃(aq) + 3H₂O(l)'];
+  const BACO3 = ['Na₂CO₃(aq) + Ba(NO₃)₂(aq) ⟶ 2NaNO₃(aq) + BaCO₃(s)'];
+  const SR = ['Sr(s) + 2H₂O(l) ⟶ Sr(OH)₂(aq) + H₂(g)'];
+  const NEUTRAL = ['Ba(OH)₂(aq) + 2HNO₃(aq) ⟶ Ba(NO₃)₂(aq) + 2H₂O(l)'];
+  const grade = (typed, [key, accept = '']) => checkEquation(typed, key, { accept });
+  const told = [
+    [ACETIC, 'ZnCO3 + 2CH3COOH -> Zn2+ + 2CH3COO- + CO2 + H2O'],
+    [ACETIC, 'ZnCO3 + 2CH3CO2H -> Zn2+ + 2CH3CO2- + CO2 + H2O'], // through an accept member
+    [HBR, 'Zn + 2H+ -> Zn2+ + H2'], // net ionic
+    [HBR, 'Zn + 2H3O+ -> Zn2+ + H2 + 2H2O'],
+    [HBR, 'Zn + 2H+ + 2Br- -> Zn2+ + 2Br- + H2'], // complete ionic
+    [HBR, 'Zn + 2HBr -> Zn2+ + 2Br- + H2'], // the acid whole, the salt as ions
+    [HBR, 'Zn(s) + 2H+(aq) -> Zn2+(aq) + H2(g)'],
+    [NA2O, 'Na2O + H2O -> 2Na+ + 2OH-'],
+    [HF, 'Cs2CO3 + 2HF -> 2Cs+ + 2F- + CO2 + H2O'],
+    [HF, 'CO3^2- + 2HF -> 2F- + CO2 + H2O'], // a solid reactant 4.2's table calls soluble, written dissolved
+    [HCLO4, 'Al2O3 + 6H+ -> 2Al3+ + 3H2O'],
+    [HCLO4, 'Al2O3 + 6H3O+ -> 2Al3+ + 9H2O'],
+    [BACO3, 'Ba2+ + CO3^2- -> BaCO3'],
+    [BACO3, 'Ba2+(aq) + CO3^2-(aq) -> BaCO3(s)'],
+    [BACO3, '2Na+ + CO3^2- + Ba2+ + 2NO3- -> 2Na+ + 2NO3- + BaCO3'],
+    [SR, 'Sr + 2H2O -> Sr2+ + 2OH- + H2'],
+    [NEUTRAL, 'H+ + OH- -> H2O'],
+    [NEUTRAL, 'H3O+ + OH- -> 2H2O'],
+    [['(NH₄)₂SO₄(aq) + BaCl₂(aq) ⟶ BaSO₄(s) + 2NH₄Cl(aq)'], 'Ba2+ + SO4^2- -> BaSO4'],
+    [['H₂SO₄(aq) + 2KOH(aq) ⟶ K₂SO₄(aq) + 2H₂O(l)'], '2H+ + SO4^2- + 2K+ + 2OH- -> 2K+ + SO4^2- + 2H2O'],
+    [['Hg₂(NO₃)₂(aq) + 2NaCl(aq) ⟶ Hg₂Cl₂(s) + 2NaNO₃(aq)'], 'Hg2^2+ + 2Cl- -> Hg2Cl2'],
+  ];
+  for (const [item, typed] of told) assert.deepEqual(grade(typed, item), { status: 'form', message: MOLECULAR_FORM }, typed);
+  const notTold = [
+    [ACETIC, 'ZnCO3 + 2H+ -> Zn2+ + CO2 + H2O'], // a weak acid is not H⁺
+    [HF, 'Cs2CO3 + 2H+ -> 2Cs+ + CO2 + H2O'],
+    [HF, 'CO3^2- + 2H+ -> CO2 + H2O'],
+    [HBR, 'Zn(s) + 2H+(aq) -> Zn2+(aq) + H2(l)'], // a wrong state
+    [HBR, 'Zn + H+ -> Zn2+ + H2'], // unbalanced
+    [HBR, '2Zn + 4H+ -> 2Zn2+ + 2H2'], // doubled
+    [HBR, 'Zn + 2H+ + 2Cl- -> Zn2+ + 2Cl- + H2'], // another acid's spectator
+    [HBR, 'Zn + 2HCl -> ZnCl2 + H2'], // another acid, whose net ionic equation is the same
+    [HBR, 'Zn + 2H+ <=> Zn2+ + H2'], // the other arrow
+    [BACO3, 'Ba2+(aq) + CO3^2-(aq) -> BaCO3(aq)'], // the precipitate dissolved
+    [NA2O, '2Na+ + O^2- + H2O -> 2Na+ + 2OH-'], // an oxide is not split
+    // A species with no state symbol is not decided (4.2: calcium and water).
+    [['Ca + 2H₂O ⟶ Ca(OH)₂ + H₂'], 'Ca + 2H2O -> Ca2+ + 2OH- + H2'],
+    // A solid PRODUCT is the precipitate, soluble by the table or not.
+    [['2Na(s) + Cl₂(g) ⟶ 2NaCl(s)'], '2Na + Cl2 -> 2Na+ + 2Cl-'],
+  ];
+  for (const [item, typed] of notTold) {
+    const verdict = grade(typed, item);
+    assert.notEqual(verdict.status, 'correct', typed);
+    assert.notEqual(verdict.message, MOLECULAR_FORM, typed);
+  }
+  // The key itself, and a key that is already ionic, are untouched.
+  assert.deepEqual(grade('Zn + 2HBr -> ZnBr2 + H2', HBR), { status: 'correct' });
+  const complete = 'Pb²⁺(aq) + 2NO₃⁻(aq) + 2Na⁺(aq) + SO₄²⁻(aq) ⟶ PbSO₄(s) + 2Na⁺(aq) + 2NO₃⁻(aq)';
+  assert.deepEqual(checkEquation('Pb2+ + SO4^2- -> PbSO4', complete), { status: 'incorrect' });
+  assert.deepEqual(checkEquation('AgCl + 2NH3 -> Ag(NH3)2Cl', 'AgCl(s) + 2NH₃(aq) ⟶ [Ag(NH₃)₂]⁺(aq) + Cl⁻(aq)'), { status: 'incorrect' });
+  // A direct verdict still comes first: the key's substances unbalanced are told so.
+  assert.match(grade('Zn + HBr -> ZnBr2 + H2', HBR).message, /not balanced/);
 });

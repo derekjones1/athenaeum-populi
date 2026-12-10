@@ -237,7 +237,7 @@ an endothermic reaction (ΔH positive, heat absorbed) results when the bonds in 
 {{< textin
   question="Two of the top 50 chemicals produced in the United States, ammonium nitrate and ammonium sulfate, both used as fertilizers, contain the ammonium ion. Predict the electron-pair geometry and molecular structure of the NH₄⁺ cation. Enter the electron-pair geometry."
   answer="tetrahedral"
-  accept="tetrahedron|tetrahedral geometry"
+  accept="tetrahedron"
 >}}
 
 {{< textin

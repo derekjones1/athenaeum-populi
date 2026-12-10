@@ -155,7 +155,7 @@ all of them:
   says what the module gives and stops. **It is not omitted** *(chapters
   13–14)*: every source exercise is rendered (life-sciences "No source
   exercise is ever dropped, and 'duplicate' is a claim to prove").
-- The `===CHECKS===` rubric has 2–6 checkpoints, each a clause of the
+- The `===CHECKS===` rubric has 2–6 checkpoints (one for a one-point answer), each a clause of the
   model answer in its own words (biology's `phraseCoverage` rule), so each
   traces to a module sentence.
 - The ledger note names the module passage(s) (`§ <subsection title>`).

@@ -2391,7 +2391,8 @@ and a key that is the noun takes the adjective — `tetrahedron` beside
 `tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
 `trigonal bipyramid`, `square pyramid` beside theirs — and `seesaw` takes
 its open form, `see saw` (lint: the pair is required on every page and every
-check). A second name the module prints for the shape is a member too
+check). A name with a word after it ("tetrahedral geometry") is never a
+member (lint `geometry-accept-set`). A second name the module prints for the shape is a member too
 (`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`);
 where the source's answer prints the noun, the noun is the key. The grader
 already folds the hyphen (`see-saw`), capitals, and an angle typed after the
@@ -2480,6 +2481,8 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `6H2O -> O2 + 4H3O+ + 4e-`, `2H2O -> O2 + 4H+ + 4e-` | `2H₂O(l) ⟶ O₂(g) + 4H⁺(aq) + 4e⁻` | correct | H₃O⁺ is read as H⁺ + H₂O and water on both sides cancels, either way round |
 | `2IO3- + 12H+ + 10e- -> I2 + 6H2O` | `6H₂O(l) + 2IO₃⁻(aq) + 10e⁻ ⟶ I₂(s) + 12OH⁻(aq)`, and an acid key answered with OH⁻ | form | "That is balanced, but it is written with H⁺ (or H₃O⁺) where the answer has OH⁻. Write it with OH⁻ and no H⁺." — against a key with H⁺, "…with OH⁻ where the answer has H⁺ (or H₃O⁺). Write it with H⁺ (or H₃O⁺) and no OH⁻." It names no solution: a proton-transfer item has none. Only for a balanced response that becomes the key by H⁺ + OH⁻ ⟶ H₂O, where one equation holds OH⁻ and the other H⁺ in its place |
 | `Pb2+ + SO4^2- -> PbSO4` | the complete ionic equation | incorrect | No message: only water cancels, so spectator ions stay |
+| `Zn + 2H+ -> Zn2+ + H2`, `Zn + 2H+ + 2Br- -> Zn2+ + 2Br- + H2`, `Zn + 2HBr -> Zn2+ + 2Br- + H2` — a molecular key written with ions: net ionic, complete ionic, or one compound whole and another as its ions | `Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g)` | form | "That is balanced, but it is written with ions where the answer has whole compounds. Write the molecular equation: each compound as its formula, not as its ions." Every ionic writing is derived from the key, so only the key's own ions qualify, and what is written as ions follows the key's STATE: an `(aq)` strong acid (4.2's six), strong base, or salt, and a solid reactant 4.2's solubility guidelines call soluble; a weak acid, an oxide, and every other (s), (l), or (g) species stay whole, and a species with no state symbol is not decided. States stay optional and H₃O⁺ is H⁺. A key that holds an ion has no ionic writing (the row above), and a salt the grader's ion lists do not split gets no message |
+| `Zn + 2H+ + 2Cl- -> Zn2+ + 2Cl- + H2`, `Zn + 2HCl -> ZnCl2 + H2`, `2Zn + 4H+ -> 2Zn2+ + 2H2` — another acid's spectator, another acid, the net ionic equation doubled | the same key | incorrect | No message: none is an ionic writing of this key. A weak acid written as H⁺ (`ZnCO3 + 2H+ -> Zn2+ + CO2 + H2O` for acetic acid) is the same |
 | `Ag(NH3)2+`, `[Ag(NH3)2]+` | `[Ag(NH₃)₂]⁺` in an equation | correct | In an equation a group taken once is only grouping; a formula item gives `Ag(NH3)2+` the "usual order and grouping" message |
 | `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC2H5`, `2Na + C + 3/2O2 -> Na2CO3`, `2Na + C + 1.5O2 -> Na2CO3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)`, `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | A fraction is read typed as 1/2, ½, 0.5, 3/2, 1.5, or 1½, and "Read as:" prints it as the key does |
 | `8C + 10H2 + O2 -> 2C2H5OC2H5`, `4Na + 2C + 3O2 -> 2Na2CO3` | the same keys | form | "That balances, but the question asks for the equation written for one mole, so a coefficient may be a fraction. Type a fraction as 1/2." A key with a fractional coefficient is graded at its own scale; the message names no substance and never says "smallest whole-number coefficients" |
@@ -3487,8 +3490,3 @@ was decided:
   passage of the same page or a neighbouring page.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
-- The lint `geometry-accept-set` (`tools/lint/chemistry-ch18b.mjs`) is
-  written and off: it finds 13 fields whose `accept` holds "tetrahedral
-  geometry" (7.6, eleven; 8.2; Knowledge Check 6–8), a member the
-  tetrahedral fields of 15.2, 18.3, and 18.8 do not take. Derek decides
-  whether the member is cut or added to every such field.

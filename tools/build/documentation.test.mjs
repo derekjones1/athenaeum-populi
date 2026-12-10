@@ -598,6 +598,7 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
   const H2O_NA = '2Na(s) + 2H₂O(l) ⟶ 2NaOH(aq) + H₂(g)';
   const OXYGEN = '2H₂O(l) ⟶ O₂(g) + 4H⁺(aq) + 4e⁻';
   const AMMINE = 'AgCl(s) + 2NH₃(aq) ⟶ [Ag(NH₃)₂]⁺(aq) + Cl⁻(aq)';
+  const ZINC_HBR = 'Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g)';
   const ETHER = '4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)';
   const SODA = '2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)';
   const AMMONIA_BASE = 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)';
@@ -644,6 +645,10 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     // "…and an acid key answered with OH⁻": the same verdict the other way round.
     { shown: '2IO3- + 12H+ + 10e- -> I2 + 6H2O', typed: '2IO3- + 6H2O + 10e- -> I2 + 12OH-', key: '2IO₃⁻(aq) + 12H⁺(aq) + 10e⁻ ⟶ I₂(s) + 6H₂O(l)', form: 'equation', status: 'form' },
     { shown: 'Pb2+ + SO4^2- -> PbSO4', key: 'Pb²⁺(aq) + 2NO₃⁻(aq) + 2Na⁺(aq) + SO₄²⁻(aq) ⟶ PbSO₄(s) + 2Na⁺(aq) + 2NO₃⁻(aq)', form: 'equation', status: 'incorrect' },
+    // A molecular key written with ions (December 9, 2026).
+    ...['Zn + 2H+ -> Zn2+ + H2', 'Zn + 2H+ + 2Br- -> Zn2+ + 2Br- + H2', 'Zn + 2HBr -> Zn2+ + 2Br- + H2'].map((shown) => ({ shown, key: ZINC_HBR, form: 'equation', status: 'form' })),
+    ...['Zn + 2H+ + 2Cl- -> Zn2+ + 2Cl- + H2', 'Zn + 2HCl -> ZnCl2 + H2', '2Zn + 4H+ -> 2Zn2+ + 2H2'].map((shown) => ({ shown, key: ZINC_HBR, form: 'equation', status: 'incorrect' })),
+    { shown: 'ZnCO3 + 2H+ -> Zn2+ + CO2 + H2O', key: 'ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)', form: 'equation', status: 'incorrect', aside: true },
     { shown: 'Ag(NH3)2+', typed: 'AgCl + 2NH3 -> Ag(NH3)2+ + Cl-', key: AMMINE, form: 'equation', status: 'correct' },
     { shown: '[Ag(NH3)2]+', typed: 'AgCl + 2NH3 -> [Ag(NH3)2]+ + Cl-', key: AMMINE, form: 'equation', status: 'correct' },
     { shown: 'Ag(NH3)2+', key: '[Ag(NH₃)₂]⁺', form: 'formula', status: 'form', aside: true },

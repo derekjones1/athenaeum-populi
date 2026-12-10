@@ -114,7 +114,7 @@ What is specific to a unit-level check:
     construction rule);
   - an explanation the module gives, as a `selfcheck` whose model answer is
     made of the module's own sentences and whose `===CHECKS===` rubric
-    lists 2–6 clauses of that answer. The rubric is required on this book's
+    lists 2–6 clauses of that answer (one for a one-point answer). The rubric is required on this book's
     Knowledge Checks (lint error without it): with no hint and no key, it
     is the only thing that makes the item self-gradable. Each rubric clause
     keeps the model answer's content words and states no claim the answer

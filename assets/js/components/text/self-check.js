@@ -56,7 +56,8 @@ class SelfCheckElement extends HTMLElement {
       let message = MESSAGES[verdict] || '';
       if (this.checkpoints.length) {
         const checked = this.checkpoints.filter((box) => box.checked).length;
-        message += ` You checked ${checked} of ${this.checkpoints.length} points.`;
+        const total = this.checkpoints.length;
+        message += ` You checked ${checked} of ${total} point${total === 1 ? '' : 's'}.`;
       }
       this.feedback.textContent = message;
       this.feedback.style.color = COLOR[verdict] || 'inherit';

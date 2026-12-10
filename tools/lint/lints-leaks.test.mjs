@@ -901,7 +901,9 @@ test('Chemistry chapter 7: a stem\'s electron-pair geometry is asked before its 
 
 test('Chemistry: a geometry key takes its shape\'s other form as an accept member', () => {
   const t = (answer, accept) => `Body.\n\n{{< textin\n  question="Predict the molecular structure of SF₄. Enter the molecular structure."\n  answer="${answer}"${accept ? `\n  accept="${accept}"` : ''}\n  hint="Count the regions of electron density."\n>}}\n`;
-  const rule = (src, file = CHEM) => errorsOf(src, file).filter((e) => /the geometry key/.test(e));
+  // This rule's own sentence ("takes accept="): geometry-accept-set, on since
+  // December 9, 2026, names the same missing form in its own ("lacks accept=").
+  const rule = (src, file = CHEM) => errorsOf(src, file).filter((e) => /the geometry key "[^"]+" takes accept=/.test(e));
   assert.equal(rule(t('tetrahedral')).length, 1);
   assert.match(rule(t('tetrahedral'))[0], /accept="tetrahedron"/);
   assert.deepEqual(rule(t('tetrahedral', 'tetrahedron')), []);

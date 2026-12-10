@@ -3419,6 +3419,13 @@ export function lintHugo(src, filename = '', options = {}) {
     // words is a new claim in disguise.
     const checkParts = inner.split(/^[ \t]*===CHECKS===[ \t]*$/m);
     const rubricIsWordRun = bookKeyOf(filename) === 'physical-sciences/chemistry';
+    // One line of prose with no sentence end inside it: a full stop, question
+    // mark, or exclamation mark followed by a capital, a quotation mark, a
+    // bracket, or math opens a second sentence ("e.g. the" does not).
+    const isOneSentence = (model) => {
+      const lines = model.split('\n').map((line) => line.trim()).filter(Boolean);
+      return lines.length === 1 && !/[.!?]["”’)]*\s+(?=[\p{Lu}"“‘(\[$\\*_])/u.test(lines[0]);
+    };
     // Every regular-section selfcheck carries a rubric — the corpus was clean
     // (663 of 663) before this became unconditional, so it is a rule, not a
     // retrofit. A Knowledge Check selfcheck needs one too: with no hint
@@ -3434,8 +3441,15 @@ export function lintHugo(src, filename = '', options = {}) {
       const modelPart = checkParts[0];
       if (!modelPart.trim()) err(index, `${where}: the model answer above ===CHECKS=== is empty`);
       const checkpoints = checkParts[1].split('\n').map((line) => line.trim()).filter(Boolean);
-      if (checkpoints.length < 2 || checkpoints.length > 6) {
-        err(index, `${where}: ${checkpoints.length} checkpoint(s) below ===CHECKS=== — a rubric is 2–6 clauses`);
+      // One clause is a rubric where the model answer is one sentence
+      // (December 9, 2026, Derek): an answer that makes one point was being
+      // split in two to reach the count ("accomplished by contraction" / "of
+      // abdominal muscles", Anatomy and Physiology 25.2), or padded with a
+      // clause that repeats the stem (20.1). A model answer of two or more
+      // sentences still takes two.
+      const fewest = isOneSentence(modelPart) ? 1 : 2;
+      if (checkpoints.length < fewest || checkpoints.length > 6) {
+        err(index, `${where}: ${checkpoints.length} checkpoint(s) below ===CHECKS=== — a rubric is 2–6 clauses, or one clause where the model answer is one sentence`);
       }
       for (const checkpoint of checkpoints) {
         if (UNESCAPED_DOLLAR_RE.test(checkpoint)) {

@@ -926,7 +926,11 @@ export function checkEquation(input, answer, { accept = '' } = {}) {
     if (isFallback) fallback = fallback ?? verdict;
     else if (rank(verdict) > 0 && (!direct || rank(verdict) > rank(direct))) direct = verdict;
   }
-  return direct ?? fallback ?? { status: 'incorrect' };
+  if (direct ?? fallback) return direct ?? fallback;
+  // Last of all, and only for a response nothing else has a word for: the
+  // item's molecular equation written with ions.
+  if (ionicWriting(candidates, responses)) return { status: 'form', message: MOLECULAR_FORM };
+  return { status: 'incorrect' };
 }
 
 /** One candidate's verdict on a response's readings; `typedOnly` compares as typed (no H⁺/H₃O⁺ reading). */
@@ -1012,6 +1016,155 @@ function otherFormulaWriting(key, responses, equilibrium) {
     const pairs = [0, 1].map((i) => matchSide(key.sides[i], response.sides[i], compositionKey));
     return pairs.every(Boolean) && pairs.flat().every((pair) => Math.abs(pair.reading.coef - pair.key.coef) < 1e-9 && stateAgrees(pair));
   });
+}
+
+/*
+ * A molecular key answered with ions (December 9, 2026; measured on 18.10's
+ * run). "Write a balanced equation for zinc added to hydrobromic acid" keys
+ * Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g), and a learner who types the net
+ * ionic equation, Zn + 2H⁺ ⟶ Zn²⁺ + H₂, has the reaction right in another
+ * form; it was a bare `incorrect`. Every ionic writing of the key is derived
+ * from the key itself and the response is graded against each as it would be
+ * against a key (states optional, H⁺ and H₃O⁺ one ion, any order), so only
+ * the key's own ions qualify: a wrong spectator, a wrong acid, or a weak acid
+ * written as H⁺ is not told its form. Never `correct`.
+ *
+ * What is written as ions follows the KEY'S STATE: an `(aq)` strong acid
+ * (the six of Section 4.2's "Common Strong Acids", which are 14.3's), an
+ * `(aq)` strong base (the hydroxides 4.2 and 14.3 name), or an `(aq)` salt,
+ * split against the ion lists below; and a solid REACTANT that 4.2's
+ * solubility guidelines call soluble (Cs₂CO₃ added to an acid), since a
+ * learner may write it dissolved. A weak acid, any other molecular species,
+ * and every other (s), (l), or (g) species stay whole, and a species with no
+ * state symbol is not decided. Each such species is taken whole or as its
+ * ions, in every combination — the complete ionic equation, and a writing
+ * with the acid whole and the salt as ions — each with and without the ions
+ * common to both sides cancelled and the coefficients reduced. A key that
+ * already holds an ion or an electron is not a molecular key and has no
+ * ionic writing; a salt the lists do not split gets no message.
+ */
+export const MOLECULAR_FORM = 'That is balanced, but it is written with ions where the answer has whole compounds. Write the molecular equation: each compound as its formula, not as its ions.';
+
+const ionText = (formula, charge) => `${formula}^${Math.abs(charge) > 1 ? Math.abs(charge) : ''}${charge > 0 ? '+' : '-'}`;
+// [formula, [protons, anion, anion's charge]]
+const STRONG_ACIDS = new Map([
+  ['HCl', [1, 'Cl', -1]], ['HBr', [1, 'Br', -1]], ['HI', [1, 'I', -1]],
+  ['HNO3', [1, 'NO3', -1]], ['HClO4', [1, 'ClO4', -1]], ['H2SO4', [2, 'SO4', -2]],
+]);
+// A cation's charge, or null where the element has more than one (read off the anion). Hg₂²⁺ before Hg.
+const SALT_CATIONS = [
+  ['NH4', 1], ['Hg2', 2], ['Li', 1], ['Na', 1], ['K', 1], ['Rb', 1], ['Cs', 1], ['Ag', 1],
+  ['Be', 2], ['Mg', 2], ['Ca', 2], ['Sr', 2], ['Ba', 2], ['Zn', 2], ['Cd', 2], ['Ni', 2],
+  ['Al', 3], ['Ga', 3], ['Cu', null], ['Fe', null], ['Co', null], ['Mn', null], ['Cr', null],
+  ['Sn', null], ['Pb', null], ['Hg', null],
+];
+// Longest first, so ClO₄⁻ is not read as ClO⁻ taken four times. No oxide, hydride, nitride, or phosphide: those react with water.
+const SALT_ANIONS = [
+  ['CH3COO', -1], ['CH3CO2', -1], ['C2H3O2', -1], ['H2PO4', -1], ['HCO3', -1], ['HSO4', -1], ['HSO3', -1], ['HPO4', -2],
+  ['Cr2O7', -2], ['S2O3', -2], ['C2O4', -2], ['ClO4', -1], ['ClO3', -1], ['ClO2', -1], ['BrO3', -1], ['MnO4', -1], ['CrO4', -2],
+  ['NO3', -1], ['NO2', -1], ['IO3', -1], ['SO4', -2], ['SO3', -2], ['CO3', -2], ['PO4', -3], ['SCN', -1], ['ClO', -1],
+  ['CN', -1], ['OH', -1], ['Br', -1], ['Cl', -1], ['F', -1], ['I', -1], ['S', -2],
+];
+const GROUP_1 = new Set(['Li', 'Na', 'K', 'Rb', 'Cs']);
+const GROUP_2 = new Set(['Be', 'Mg', 'Ca', 'Sr', 'Ba']);
+
+/** `{ cation, cationCharge, cations, anion, anionCharge, anions }` of a neutral salt's canon (`Al(ClO4)3`), or null. */
+function splitSalt(canon) {
+  for (const [cation, fixed] of SALT_CATIONS) {
+    const head = canon.startsWith(`(${cation})`) ? /^\([^()]+\)(\d+)(.+)$/.exec(canon)
+      : canon.startsWith(cation) ? /^(\d*)(.+)$/.exec(canon.slice(cation.length)) : null;
+    if (!head) continue;
+    const cations = Number(head[1] || 1);
+    const grouped = /^\(([^()]+)\)(\d+)$/.exec(head[2]);
+    for (const [anion, anionCharge] of SALT_ANIONS) {
+      let anions;
+      if (grouped) {
+        if (grouped[1] !== anion) continue;
+        anions = Number(grouped[2]);
+      } else if (head[2] === anion) {
+        anions = 1;
+      } else if (head[2].startsWith(anion) && /^\d+$/.test(head[2].slice(anion.length))) {
+        anions = Number(head[2].slice(anion.length));
+      } else {
+        continue;
+      }
+      const cationCharge = fixed ?? (-anionCharge * anions) / cations;
+      if (!Number.isInteger(cationCharge) || cationCharge <= 0 || cationCharge * cations + anionCharge * anions !== 0) break;
+      return { cation, cationCharge, cations, anion, anionCharge, anions };
+    }
+  }
+  return null;
+}
+
+/** Whether Section 4.2's solubility guidelines call the salt soluble (a salt the table does not list is not). */
+function solubleByGuidelines({ cation, anion }) {
+  if (cation === 'NH4' || GROUP_1.has(cation)) return true;
+  if (['Cl', 'Br', 'I'].includes(anion)) return !['Ag', 'Hg2', 'Pb'].includes(cation);
+  if (anion === 'F') return !(GROUP_2.has(cation) || cation === 'Pb' || cation === 'Fe');
+  if (['CH3COO', 'CH3CO2', 'C2H3O2', 'HCO3', 'NO3', 'ClO3'].includes(anion)) return true;
+  if (anion === 'SO4') return !['Ag', 'Ba', 'Ca', 'Hg2', 'Pb', 'Sr'].includes(cation);
+  if (anion === 'OH') return cation === 'Ba';
+  return false;
+}
+
+/** The ions one key species may be written as, `[[count, ion], …]`, or null where it stays whole. */
+function ionsOf(species, reactant) {
+  if (species.charge !== 0 || species.mass !== null) return null;
+  const acid = STRONG_ACIDS.get(species.canon);
+  if (acid) return species.state === 'aq' ? [[acid[0], PROTON], [1, ionText(acid[1], acid[2])]] : null;
+  const salt = splitSalt(species.canon);
+  if (!salt) return null;
+  if (species.state !== 'aq' && !(reactant && species.state === 's' && solubleByGuidelines(salt))) return null;
+  return [[salt.cations, ionText(salt.cation, salt.cationCharge)], [salt.anions, ionText(salt.anion, salt.anionCharge)]];
+}
+
+/** Every ionic writing of a molecular key, each read as an equation; none for a key that holds an ion. */
+function ionicWritings(key) {
+  const species = key.sides.map((side) => side.map(([first]) => first));
+  if (species.flat().some((s) => s.charge !== 0 || !Number.isInteger(s.coef))) return [];
+  const slots = [];
+  species.forEach((side, i) => side.forEach((s, j) => {
+    const ions = ionsOf(s, i === 0);
+    if (ions) slots.push({ i, j, ions });
+  }));
+  if (!slots.length || slots.length > 6) return [];
+  const stateText = (s) => (s.state ? `(${s.state}${s.allotrope ? `,${s.allotrope}` : ''})` : '');
+  const write = (side) => side.filter((x) => x.coef > 0).map((x) => `${x.coef === 1 ? '' : x.coef}${x.text}`).join(' + ');
+  const texts = new Set();
+  for (let mask = 1; mask < (1 << slots.length); mask += 1) {
+    const sides = species.map((side, i) => {
+      const held = new Map();
+      const add = (text, coef, ion) => {
+        if (held.has(text)) held.get(text).coef += coef;
+        else held.set(text, { text, coef, ion });
+      };
+      side.forEach((s, j) => {
+        const k = slots.findIndex((slot) => slot.i === i && slot.j === j);
+        if (k >= 0 && (mask >> k) & 1) for (const [n, ion] of slots[k].ions) add(`${ion}(aq)`, n * s.coef, true);
+        else add(`${s.canon}${stateText(s)}`, s.coef, false);
+      });
+      return [...held.values()];
+    });
+    texts.add(`${write(sides[0])} -> ${write(sides[1])}`);
+    // The ions common to both sides cancelled, and the coefficients reduced.
+    for (const left of sides[0]) {
+      const right = left.ion && sides[1].find((x) => x.ion && x.text === left.text);
+      if (!right) continue;
+      const common = Math.min(left.coef, right.coef);
+      left.coef -= common;
+      right.coef -= common;
+    }
+    const divisor = sides.flat().map((x) => x.coef).filter(Boolean).reduce(gcd, 0) || 1;
+    for (const x of sides.flat()) x.coef /= divisor;
+    if (sides.every((side) => side.some((x) => x.coef > 0))) texts.add(`${write(sides[0])} -> ${write(sides[1])}`);
+  }
+  return [...texts].map((text) => readEquation(text)[0]).filter(Boolean).map((writing) => ({ ...writing, equilibrium: key.equilibrium }));
+}
+
+/** Whether the response is an ionic writing of one of the item's candidates (its key, then each `accept` member). */
+function ionicWriting(candidates, responses) {
+  return candidates.some((candidate) => ionicWritings(candidate)
+    .some((writing) => gradeEquation(writing, responses, degenerateThroughProtons(writing)).status === 'correct'));
 }
 
 /*

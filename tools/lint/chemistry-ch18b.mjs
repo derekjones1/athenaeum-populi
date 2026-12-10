@@ -369,20 +369,15 @@ export const CH18B_LINTS = Object.freeze({
 });
 
 /**
- * The lints lints-leaks.mjs runs on a Chemistry page: none yet. Measured
- * December 9, 2026 on all 138 Chemistry pages:
+ * The lints lints-leaks.mjs runs on a Chemistry page. Measured December 9,
+ * 2026 on all 138 Chemistry pages:
  *   contradicted-state-symbol — 0 hits (35 body ties on 14 pages; 18.8's
  *     model answers name the flaw, and its rubric clause lost the state
  *     symbol before the lint was written; the test holds the clause as the
- *     fix check found it). Goes on as is.
+ *     fix check found it). On as written.
  *   geometry-accept-set — 13 hits, every one the member "tetrahedral
- *     geometry" (7.6 eleven, 8.2 one, Knowledge Check 6–8 one), which 7.6's
- *     footer discloses ("the shape name for four electron regions also
- *     accepted with the noun geometry after it"); goes on once the member
- *     and that clause are cut.
- * Each goes on by adding its name to this list.
+ *     geometry" (7.6 eleven, 8.2 one, Knowledge Check 6–8 one). Derek ruled
+ *     the member cut; on once the 13 and 7.6's footer clause were gone.
+ * A lint goes on by adding its name to this list.
  */
-// contradicted-state-symbol went on December 9, 2026, silent on the whole book.
-// geometry-accept-set stays off: its 13 hits (the member "tetrahedral geometry"
-// on 7.6, 8.2, and Knowledge Check 6–8) are Derek's to decide.
-export const CH18B_LINTS_ON = Object.freeze(['contradicted-state-symbol']);
+export const CH18B_LINTS_ON = Object.freeze(['contradicted-state-symbol', 'geometry-accept-set']);

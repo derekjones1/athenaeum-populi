@@ -3687,6 +3687,14 @@
     "result": "agrees"
    }
   },
+  "066b9235bfe09391": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp67177072 — key tetrahedral; part: PH₂⁻. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0672153acf516fd6": {
    "verdict": "ok",
    "note": "source exercise fs-idm222164384: 2.20e7 x 3.3e-6 x 5.9e-7 = 4.2834e-5 -> 4.3e-5 mol/L/s",
@@ -22239,6 +22247,10 @@
    "verdict": "ok",
    "note": "selfcheck 'Explain why blood relatives are preferred...' — model answer is fs-id1167661542177's 'This is why a parent or a sibling...' sentence, paraphrased; kept as selfcheck (not graded) because the identical sentence already keys the Short-Answer-derived multiplechoice (hash 4252638f2fa9356a), so a second graded item would re-ask the same fact. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "26edc17ddf4fd43b": {
+   "verdict": "ok",
+   "note": "CT fs-id1928399 solution fs-id2060804 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte | carried Dec 9 2026 (one-clause rubric ruling): the rubric re-cut to the one clause that carries the answer's one point; the question, the hint, and the model answer are unchanged byte for byte, re-read by the parent"
+  },
   "26ef116b35ab3de4": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -23757,6 +23769,14 @@
     "result": "agrees"
    }
   },
+  "29bc2b1048a49d26": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp123628080 — key tetrahedral; part: SO₂F₂ (S is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "29bd3a7ab5074d2e": {
    "verdict": "ok",
    "note": "source exercise fs-idm62869120; sample form; water (l) per decision 13 (erratum 3678)"
@@ -25207,6 +25227,10 @@
   "2c52f185e626ae44": {
    "verdict": "ok",
    "note": "|-7+i| = sqrt(49+1) = sqrt(50) = 5*sqrt(2), node Math.sqrt(50)=7.0710678118654755."
+  },
+  "2c68bb0bed5683a0": {
+   "verdict": "ok",
+   "note": "CT fs-id1598121; solution This is a venule.; model restates question description; fs-id1434801 venule walls. | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte | carried Dec 9 2026 (one-clause rubric ruling): the rubric re-cut to the one clause that carries the answer's one point; the question, the hint, and the model answer are unchanged byte for byte, re-read by the parent"
   },
   "2c6c2671f985e930": {
    "verdict": "ok",
@@ -37385,14 +37409,6 @@
    "verdict": "ok",
    "note": "KC 5 12.1 § module introduction (untitled, before Relative Rates of Reaction), m68786"
   },
-  "42a75090db70eb92": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp67177072 — key tetrahedral; part: PH₂⁻. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "42a7a19a81c58b41": {
    "verdict": "ok",
    "note": "Summary cloze fs-id1707644 last sentence, key kidneys; accept collecting ducts|collecting tubules (fs-id1697734 'collecting ducts and tubules in the kidney')",
@@ -38456,6 +38472,14 @@
    "verdict": "ok",
    "note": "m66374 solution fs-idm200102079 (decreasing temperature's two effects on diffusion): model answer verbatim match. Four CHECKS clauses restate kinetic energy decrease, slower molecular speed, membrane compression/density increase, and slowed diffusion — all present in the solution. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "44a99fbf6cd543bf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp123628080 — key tetrahedral; part: Cl₂SO (S is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "44acbcf312afdcca": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -39087,14 +39111,6 @@
   "45c4fd5b12fe74ea": {
    "verdict": "ok",
    "note": "KC 1 2.3 § Example: Calculation of Percent Abundance, m68692",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "45cd133c02a78513": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp67177072 — key tetrahedral; part: PCl₃. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -42175,14 +42191,6 @@
   "4b81134c5378f7ed": {
    "verdict": "ok",
    "note": "glossary recall: DNA — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "4b84978586ac83f1": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp123628080 — key tetrahedral; part: ClOF₂⁺ (Cl is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53808,6 +53816,14 @@
    "verdict": "ok",
    "note": "Body selfcheck, author-written from § Characteristics of Fungi ('Some fungi are dimorphic... growing as a mold, for example, at 25 °C (77 °F), and as yeast cells at 37 °C (98.6 °F)'); 'explain' needs two module sentences assembled, so it stays a selfcheck per the unkeyed-question rule."
   },
+  "609b3ce383229ef6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp123628080 — key tetrahedral; part: SO₂F₂ (S is the central atom). Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "609eda3ec8b3f1e9": {
    "verdict": "ok",
    "note": "source exercise fs-idm18150016 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -54187,14 +54203,6 @@
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "614535984353cd1f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp16503888 — key tetrahedral; part: the sulfur atom in sulfuric acid, H₂SO₄ [(HO)₂SO₂]. Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -57173,14 +57181,6 @@
    "verdict": "ok",
    "note": "The table above (x=2,4,6,8; f(x)=12,16,20,0) gives f(2)=12, so g(2)=3/4*12=9, matching the declared answer. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
-  "67834d8b7281f545": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp123628080 — key tetrahedral; part: SO₂F₂ (S is the central atom). Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "678c1fbdd5456432": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -58431,14 +58431,6 @@
   "6a1a67c3d6f95748": {
    "verdict": "ok",
    "note": "f(x)=(x^2)^3=x^6: single term, variable to a fixed power (power function) AND expressible in general polynomial form with all but one coefficient zero (also a polynomial function). Matches CNXML fs-id1165137585053 solution text exactly (\"It is also a polynomial, with all coefficients except one equal to zero\")."
-  },
-  "6a1b258c1d42d987": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp123628080 — key tetrahedral; part: Cl₂SO (S is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "6a1b9a5e5a336bf7": {
    "verdict": "ok",
@@ -63510,6 +63502,14 @@
   "7396f00f84591929": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "73973532fd15c1ee": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp67177072 — key tetrahedral; part: ClO₂⁻. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "73994b4fb506f65c": {
    "verdict": "ok",
@@ -71717,6 +71717,14 @@
    "verdict": "ok",
    "note": "KC 5 23.3 § Syphilis > Congenital Syphilis, m58919"
   },
+  "826fbf646db2e582": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm9916608 part (d): Tetrahedral | accept members added November 18, 2026: geometry twins and Sm³⁺ core form (Derek's rulings) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried Dec 3 2026 (state-symbol sweep): the state symbols of the stem set italic; every other character of the stem, the key, and every other parameter asserted unchanged | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "827348fc1cf0b4ee": {
    "verdict": "ok",
    "note": "KC 4 20.2 § Complement-Mediated Immunoassay, m58901 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -77044,10 +77052,6 @@
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-id1456433, model answer transcribed from CNXML solution fs-id1441891 verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "8c5a11b670019e87": {
-   "verdict": "ok",
-   "note": "CT fs-id1928399 solution fs-id2060804 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
-  },
   "8c5afa9e154c9ac5": {
    "verdict": "ok",
    "note": "source exercise fs-idm289866560 part (b) (key 40.6 cm); computed 40.64 [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
@@ -77756,6 +77760,14 @@
     "result": "agrees"
    }
   },
+  "8d971c12d9cb90be": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16503888 — key tetrahedral; part: the sulfur atom in sulfuric acid, H₂SO₄ [(HO)₂SO₂]. Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8d9977f3f32dc3a6": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -78336,6 +78348,14 @@
    "note": "Summary cloze from m66497 section.summary sentence 3 ('Genes are used to make mRNA by the process of transcription; mRNA is used to synthesize proteins by the process of translation.'); blanks the one content phrase 'transcription', which does not appear elsewhere in the surviving prompt. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "8eb84f88ed5b309a": {
+   "verdict": "ok",
+   "note": "KC 3 7.6 § Example: Predicting Electron-pair Geometry and Molecular Structure: Ammonium, m68742 | accept members added November 18, 2026: geometry twins and Sm³⁺ core form (Derek's rulings) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -80207,6 +80227,14 @@
   "92338f882e627079": {
    "verdict": "ok",
    "note": "f(x)=2ln(x+3)-1: asymptote x=-3 matches the graphed asymptote; checked f(0)=2ln3-1≈1.2, f(5)=2ln8-1≈3.16 against the plotted curve's height at those x-values (visually consistent with the source PDF figure). Matches CNXML eip-id1525883/ti_04_04_11 solution f(x)=2ln(x+3)-1. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "92376fe516c3c066": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp123628080 — key tetrahedral; part: ClOF₂⁺ (Cl is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "923d4a623b2cfc80": {
    "verdict": "ok",
@@ -87783,14 +87811,6 @@
   "a049135d120477c0": {
    "verdict": "ok",
    "note": "source MC fs-id1167662674494, key B (the dermis) matches CNXML solution | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "a04f600f45a01ba6": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp67177072 — key tetrahedral; part: ClO₂⁻. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -96522,6 +96542,14 @@
     "result": "agrees"
    }
   },
+  "b033243f19dc314c": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm16663792 — key tetrahedral; part: The hydronium ion, H₃O⁺, forms when acids are dissolved in water. Predict the electron-pai | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b0366ee6bb3ac4db": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -97235,14 +97263,6 @@
    "note": "author-built from § Evolving Trees of Life (Phylogenies): \"Whittaker’s tree also contained a level of categorization above the kingdom level—the empire or superkingdom level—to distinguish between o…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "b1b0932881c725ed": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp16503888 — key tetrahedral; part: the carbon atom in Freon, CCl₂F₂. Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -102529,14 +102549,6 @@
     "result": "agrees"
    }
   },
-  "bb1662eb20da5ae4": {
-   "verdict": "ok",
-   "note": "Check Your Learning of example fs-idm16663792 — key tetrahedral; part: The hydronium ion, H₃O⁺, forms when acids are dissolved in water. Predict the electron-pai | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "bb17f72bdad69f5f": {
    "verdict": "ok",
    "note": "body cloze from § introduction: \"Implicit in the model is that the carrying capacity of the environment does not change, which is not the case.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -103917,6 +103929,14 @@
   "bd7a0caf607e9058": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bd7cbd1032c5db70": {
+   "verdict": "ok",
+   "note": "glossary recall: tetrahedral (fs-idp51917808) — provenance backfilled 2026-11-16 (ledger-provenance.mjs) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -108614,6 +108634,14 @@
   "c63dcc6778bb4be1": {
    "verdict": "ok",
    "note": "author-built from § summary: \"Viral filtrate is a rich source of released virions.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c6411e03ef387795": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp67177072 — key tetrahedral; part: PCl₃. Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -114719,14 +114747,6 @@
    "verdict": "ok",
    "note": "source exercise fs-idp26968080 part (b): source equation plus image Answer24b and a describing sentence"
   },
-  "d1c135cf92c3a000": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm9916608 part (d): Tetrahedral | accept members added November 18, 2026: geometry twins and Sm³⁺ core form (Derek's rulings) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried Dec 3 2026 (state-symbol sweep): the state symbols of the stem set italic; every other character of the stem, the key, and every other parameter asserted unchanged",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "d1c7ce47825a62ca": {
    "verdict": "ok",
    "note": "source exercise fs-idp150351456 part (e) C (graphite): source key covalent network = stem option network covalent",
@@ -116891,14 +116911,6 @@
   "d5d0534a6eb78a4a": {
    "verdict": "ok",
    "note": "glossary recall fs-id1640624 (axon hillock); body fs-id1455946 prints it; re-read against m46509 CNXML and the page",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "d5d6227c75e4274d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp123628080 — key tetrahedral; part: SO₂F₂ (S is the central atom). Enter the electron-pair geometry. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119691,14 +119703,6 @@
     "result": "agrees"
    }
   },
-  "db22799129e382ed": {
-   "verdict": "ok",
-   "note": "KC 3 7.6 § Example: Predicting Electron-pair Geometry and Molecular Structure: Ammonium, m68742 | accept members added November 18, 2026: geometry twins and Sm³⁺ core form (Derek's rulings) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "db27c62c184d8650": {
    "verdict": "ok",
    "note": "KC 2 4.4 § Percent Yield, m68714",
@@ -120689,14 +120693,6 @@
   "dd293ebd83794f32": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663887046 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "dd2b884e3fa2739d": {
-   "verdict": "ok",
-   "note": "glossary recall: tetrahedral (fs-idp51917808) — provenance backfilled 2026-11-16 (ledger-provenance.mjs) | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -122584,10 +122580,6 @@
   "e0a0dfc2e5bf5093": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp59620704, source answer whole with its drawing Ex070402_img | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
-  "e0a34dc55def6581": {
-   "verdict": "ok",
-   "note": "CT fs-id1598121; solution This is a venule.; model restates question description; fs-id1434801 venule walls. | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "e0a8250afcd25483": {
    "verdict": "ok",
@@ -127447,6 +127439,14 @@
   "e9f15b3777832eb3": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idp197210288. Model answer is the CNXML solution verbatim, naming the salivary glands, liver, pancreas, and gallbladder as the accessory organs, matching the Accessory Organs subsection. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "e9f9a2e9596d19e7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16503888 — key tetrahedral; part: the carbon atom in Freon, CCl₂F₂. Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | Dec 9 2026: the accept member \"tetrahedral geometry\" cut (Derek's ruling; geometry-accept-set on); stem, key, and hint unchanged; solved again with keys hidden, agrees",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e9fb4780b76c9584": {
    "verdict": "ok",

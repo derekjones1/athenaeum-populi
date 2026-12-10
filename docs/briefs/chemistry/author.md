@@ -259,7 +259,8 @@ goes wrong.
   its Source note and erratum.
 - **`selfcheck`** carries the source solution as the model answer, its
   first letter capitalized and a closing period added and nothing else
-  reworded, and 2–6 lowercase `===CHECKS===` clauses, each COPIED from the
+  reworded, and 2–6 lowercase `===CHECKS===` clauses (one where the answer
+  is one sentence making one point — never one point split in two), each COPIED from the
   model answer as a run of its words (a lint error: no rewording, no two
   runs joined over the words between them, a middle parenthesis copied
   too; playbook "Selfchecks"), each a whole statement that checks

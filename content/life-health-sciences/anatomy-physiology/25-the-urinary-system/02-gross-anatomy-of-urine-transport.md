@@ -216,8 +216,7 @@ the hypogastric nerves
 >}}
 Forceful urination is accomplished by contraction of abdominal muscles.
 ===CHECKS===
-accomplished by contraction
-of abdominal muscles
+contraction of abdominal muscles
 {{< /selfcheck >}}
 
 ---

@@ -69,12 +69,14 @@ test('a geometry field accepts the adjective and the noun of its shape, and noth
   assert.deepEqual(run(geometryAcceptSet, textin('Enter the oxidation state.', 'tetrahedral') + textin('Enter the geometry.', 'octahedral', 'x').replace('accept', 'answerForm')), [], 'not a geometry field');
 });
 
-test('both lints are registered; the state-symbol lint is on, the geometry lint off until its hits are decided', () => {
+test('both lints are registered and on', () => {
   assert.deepEqual(Object.keys(CH18B_LINTS), ['contradicted-state-symbol', 'geometry-accept-set']);
   for (const name of CH18B_LINTS_ON) assert.ok(CH18B_LINTS[name], name);
   assert.ok(CH18B_LINTS_ON.includes('contradicted-state-symbol'), 'on since December 9, 2026');
-  assert.ok(!CH18B_LINTS_ON.includes('geometry-accept-set'));
+  assert.ok(CH18B_LINTS_ON.includes('geometry-accept-set'), 'on since December 9, 2026, the member "tetrahedral geometry" cut');
   const page = `---\ntitle: X\n---\n\n${BODY}${textin('Predict the geometry. Enter the electron-pair geometry.', 'tetrahedral', 'tetrahedron|tetrahedral geometry')}`;
   const { errors } = lintLeaks(page, 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md');
-  assert.ok(!errors.some((e) => /a geometry field accepts the shape's adjective/.test(e)), 'off: lints-leaks.mjs does not run it');
+  assert.ok(errors.some((e) => /"tetrahedral geometry", a name with a word after it/.test(e)), 'on: lints-leaks.mjs runs it');
+  const { errors: ruled } = lintLeaks(page.replace('|tetrahedral geometry', ''), 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md');
+  assert.ok(!ruled.some((e) => /a name with a word after it/.test(e)), 'the field as ruled is clean');
 });

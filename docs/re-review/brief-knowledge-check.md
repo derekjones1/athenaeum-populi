@@ -32,7 +32,7 @@ format all apply, with these differences:
     "Reverse recall is the same item, and a hint counts") and of another
     item on the check; the stem may not repeat the key's own word; a cloze
     blanks a term, not a phrase or an open-list tail; format tells.
-  - rubric clauses vs the model answer (2–6 clauses, no drift).
+  - rubric clauses vs the model answer (2–6 clauses, or one for a one-point answer; no drift).
   - **spread:** with three or more body `##` subsections, the three items
     come from three of them (the ledger note's `§` names each; no lint
     sees it) — the commonest replacement reason in the Microbiology

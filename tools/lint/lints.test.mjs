@@ -2958,10 +2958,21 @@ test('selfcheck rubric checkpoints — covered clauses pass, everything else is 
     `a covered rubric lints clean: ${lintHugo(good, 'content/test.md').errors.join('; ')}`,
   );
 
+  // One clause is a rubric only under a one-sentence model answer (December 9, 2026).
+  const oneClause = (model, clause) => lintHugo(checkpointed(`${model}\n===CHECKS===\n${clause}`), 'content/test.md').errors;
+  assert.deepEqual(oneClause('Forceful urination is accomplished by contraction of abdominal muscles.', 'contraction of abdominal muscles'), [], 'a one-point answer carries one clause');
+  assert.deepEqual(oneClause('Cells divide, e.g. to grow.', 'cells divide to grow'), [], '"e.g. the" opens no sentence');
   assert(
-    lintHugo(checkpointed('Model.\n===CHECKS===\nmodel'), 'content/test.md')
-      .errors.some((e) => e.includes('a rubric is 2–6 clauses')),
-    'one checkpoint is not a rubric',
+    oneClause('Cells divide to grow. They also divide to repair damaged tissue.', 'cells divide to grow').some((e) => e.includes('1 checkpoint(s) below ===CHECKS=== — a rubric is 2–6 clauses, or one clause where the model answer is one sentence')),
+    'two sentences take two clauses',
+  );
+  assert(
+    oneClause('Cells divide to grow.\n\nThey also divide to repair damaged tissue.', 'cells divide to grow').some((e) => e.includes('a rubric is 2–6 clauses')),
+    'two paragraphs take two clauses',
+  );
+  assert(
+    lintHugo(checkpointed('Model.\n===CHECKS==='), 'content/test.md').errors.some((e) => e.includes('0 checkpoint(s)')),
+    'no checkpoint is not a rubric',
   );
   assert(
     lintHugo(checkpointed('Model words here.\n===CHECKS===\na\nb\nc\nd\ne\nf\ng'), 'content/test.md')

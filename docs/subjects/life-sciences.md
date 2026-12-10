@@ -501,7 +501,7 @@ content is the source solution, lightly reformatted into complete sentences
 where the key is telegraphic, never extended with new claims. The learner
 writes, reveals, and self-marks; nothing is graded, so a self-check never
 substitutes for the one auto-graded item each Practice group needs. Life-sciences
-selfchecks carry a rubric: `===CHECKS===` then 2–6 checkpoints, each a
+selfchecks carry a rubric: `===CHECKS===` then 2–6 checkpoints (one where the answer makes one point: core playbook), each a
 clause of the source solution as it appears in the model answer (decompose
 the solution's own sentences — never add a claim it does not make), so the
 learner self-marks against the source's actual points. The rubric

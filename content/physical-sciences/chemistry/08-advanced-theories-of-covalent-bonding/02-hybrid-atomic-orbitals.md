@@ -306,7 +306,7 @@ T-shaped (two lone pairs on A) sp³d
 {{< textin
   question="Sulfuric acid is manufactured by a series of reactions represented by the following equations: S₈(*s*) + 8O₂(*g*) ⟶ 8SO₂(*g*); 2SO₂(*g*) + O₂(*g*) ⟶ 2SO₃(*g*); SO₃(*g*) + H₂O(*l*) ⟶ H₂SO₄(*l*). Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: H₂SO₄ molecule (the hydrogen atoms are bonded to oxygen atoms). Enter the molecular geometry."
   answer="tetrahedral"
-  accept="tetrahedron|tetrahedral geometry"
+  accept="tetrahedron"
   hint="Count the bonding pairs and lone pairs around a sulfur atom in the Lewis structure, then apply VSEPR theory as in Section 7.6 Molecular Structure and Polarity."
 >}}
 

@@ -491,7 +491,7 @@ Publishing lets other scientists verify, challenge, and reproduce the work.
 and `answerDisplay` are rejected — a self-check has no key. The inner content
 is the model answer, in Markdown. On a numbered section or a Knowledge Check
 the inner content must end with a `===CHECKS===` line followed by 2–6 rubric
-checkpoints (the lint requires the rubric wherever a learner meets the item) — one clause of the
+checkpoints, or one where the model answer makes one point (the lint requires the rubric wherever a learner meets the item, and takes one clause only under a one-sentence model answer; a one-point answer is never split in two, nor padded with a clause that repeats the stem) — one clause of the
 model answer per line, rendered as check-off boxes ("Did your answer
 mention:") under the revealed model answer, so self-marking is against a
 checklist instead of a wall of prose:

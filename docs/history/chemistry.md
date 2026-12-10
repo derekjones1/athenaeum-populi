@@ -17844,3 +17844,119 @@ on the site. 18.11 has the choice-with-reason shape and five answer
 drawings; the page that lands it links 18.10's plain-text "Section 18.11".
 18.12's unread two-equation answer is the gate agent's first item. The
 chapter's close is followed by the Knowledge Check for its block.
+
+## The four recommendations of the 18.10 entry applied, and its measurement run — one-clause rubrics, the grader's sentence for a molecular equation written with ions, "tetrahedral geometry" cut and the geometry lint on (December 9, 2026)
+
+A fix pass over finished pages and the shared equation grader, by
+`docs/re-review/README.md`. Derek's instruction: "Apply your
+recommendations and run the measurement". Close-out: `npm run ci` green
+(13,069 tests; `verify:source-keys` 9,169 confirmed, coverage 5,958,
+ledger 20,399, replay 10,458 spans, none accepted — no baseline moved;
+build, `check:build`, and the browser suite green, 211 passed).
+
+### The measurement the 18.10 run left out
+
+`npm run reader:measure -- <subagents folder> --coverage
+docs/subjects/chemistry.md --through Notation`, with `--require Checker`
+and `--require Author`, on the 18.10 session's twelve transcripts (they
+are in the session's own `subagents/` folder under
+`~/.claude/projects/…/<session id>/`, which is the folder the tool
+reads; the 18.10 parent looked elsewhere). Both exit 0: the author read
+2,053 of the playbook's 3,495 lines and the checker 1,916, each the
+required part (lines 1–1,584) whole. The author held 181 thousand tokens
+at its first write and 219 thousand at its peak; the checker 165 and 171
+thousand. No `ruling:try` trial was run after the fact: the rulings are
+on the page and passed the gates.
+
+### The recommendations
+
+1. **One-clause rubrics** — done. The core playbook's self-check
+   paragraph reads "2–6 rubric checkpoints, or one where the model answer
+   makes one point", and the lint (`tools/lint/lints.mjs`) takes one
+   clause only under a model answer that is one sentence on one line; a
+   model answer of two sentences or two paragraphs still takes two
+   (tests seen to fail both ways: the floor forced to 2, then to 1). The
+   statements of the count in `life-sciences.md`, `microbiology.md`, the
+   life-sciences Knowledge Check playbook, the Chemistry author brief,
+   and the re-review Knowledge Check brief say the same in a phrase. The
+   three rubrics re-cut: Anatomy and Physiology 10.8 (its two half-clauses
+   joined into the one they were), 20.1 ("This is a venule" alone; the
+   clause that repeated the stem is gone), 25.2 ("contraction of abdominal
+   muscles"). 10.8's hash did not move (whitespace is collapsed); the
+   other two records were carried by a script that asserts the question,
+   the hint, and the model answer byte for byte. The self-check component
+   now says "1 of 1 point".
+2. **The grader's sentence for a molecular equation written with ions** —
+   done, as the measurement's variant B. `checkEquation`
+   (`assets/js/lib/text/check-chem.mjs`) derives every ionic writing of
+   the key and of each `accept` member — each `(aq)` strong acid, strong
+   base, or salt, and a solid reactant Section 4.2's guidelines call
+   soluble, whole or as its ions, with and without the common ions
+   cancelled — and a response that grades correct against one is `form`
+   with "That is balanced, but it is written with ions where the answer
+   has whole compounds. Write the molecular equation: each compound as its
+   formula, not as its ions." It runs last, only where no other verdict
+   has a message, and never on a key that holds an ion. The prototype's 29
+   cases pass, with five more (ammonium sulfate, sulfuric acid, Hg₂²⁺, a
+   key with no state symbols, a solid product); all 145 equation items'
+   keys and `accept` members still grade correct, and no stem's printed
+   equation is told the form. One earlier assertion changed with the
+   behaviour: `2Na + 2H2O -> 2Na+ + 2OH- + H2` against 4.1's sodium key
+   was a bare incorrect and is now this sentence. Two playbook table rows
+   and their cases in `documentation.test.mjs`. "Enter the molecular
+   equation." stays on the seven stems that have it. Sabotaged once (the
+   call switched off: the unit test and the playbook test both fail).
+3. **"tetrahedral geometry"** — cut from the thirteen `accept` lists (7.6,
+   eleven; 8.2; Knowledge Check 6–8) with 7.6's footer clause, and
+   `geometry-accept-set` is on (`CH18B_LINTS_ON`; its test now asserts it
+   fires through `lints-leaks.mjs` and is silent on the field as ruled).
+   The playbook's geometry rule gains one sentence and its open list loses
+   the entry. The thirteen items' `accept` narrowed, so each was solved
+   again by a fresh Fable agent on masked pages: 13 agreed, none flagged.
+4. **CuSO₄(*aq*) in 18.10's sample equation** — kept; no change.
+
+### Agents
+
+One: the blind solver (Fable, 99 thousand tokens). The parent made every
+edit; nothing was a judgment an earlier entry had not already ruled.
+
+### What the parent did not do as the recipe says
+
+- No fixer agents and no errata step: no source defect was found or
+  touched.
+- No baseline `npm test` before the first edit: HEAD was the 18.10
+  close-out, green minutes earlier.
+
+### For Derek
+
+1. **Five finished items leave the form open with no closing** (4.2,
+   three; 18.1; Knowledge Check 4–5). The new sentence now answers a net
+   ionic response on each. *Recommendation:* leave the stems as the source
+   prints them; the other side is "Enter the molecular equation." on the
+   five, which re-keys five ledger records and needs a solve.
+2. **The one-clause lint reads "one sentence", not "one point".** A
+   one-sentence answer that makes two points can now carry one clause and
+   pass. *Recommendation:* keep — the checker brief reads rubric against
+   answer, and the three cases that prompted the rule were all one
+   sentence.
+3. **A doubled or wrong-arrow net ionic response still gets no message.**
+   *Recommendation:* leave; each is two slips at once.
+4. **Two lints now name a geometry key's missing other form**: the older
+   pair rule in `lints-leaks.mjs` ("takes accept=") and
+   `geometry-accept-set` ("lacks accept="). A page that breaks the rule
+   gets both lines. *Recommendation:* at the chapter's close, read the two
+   scopes against each other and retire the older rule if the newer one
+   covers it.
+
+Carried, unchanged: items 5 and 6 of the 18.10 entry (the two lints the
+readings suggest; the footer clause for an oxidation state printed "2−"),
+and the items of the entries above.
+
+### Next
+
+Sections 18.11–18.12, Halogens and the Noble Gases
+(`docs/briefs/chemistry/run.md`), as the 18.10 entry says. Their
+molecular-equation exercises take "Enter the molecular equation." as
+18.9's do; the grader's sentence is the fallback, not the closing's
+replacement. The parent runs `reader:measure` on the session's own
+`subagents/` folder.
