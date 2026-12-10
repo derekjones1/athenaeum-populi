@@ -242,6 +242,16 @@ that triggers it.
      the module's table for its critical point).
    - **A source ANSWER IMAGE is opened by the parent before the wave**, with
      the images inside exercise stems.
+   - **A lead-in that says "there may be more than one correct answer" is
+     read part by part against the module's body before the facts split
+     it**: a part whose reactants the body gives a second product is
+     `open-equation`, whatever the source's one answer (18.8's P₄ + F₂).
+   - **An exemplar the facts name by page and stem is found on that page
+     before the facts go out** (18.8–18.9: an oxidation-state item placed
+     on 18.7 that is 18.4's), and **a row the facts copy from the shapes
+     tool is read against the "Exercises" table for a narrower row** ("Which
+     is the stronger acid, A or B? Why?" is `choice-with-reason`, not
+     `explanation`).
    - **The parent measures every graph-reading key on the largest image before
      ruling it** (pixels: the axis's ticks give the scale, the stroke's two
      edges the value) and works the same point from the figure's labeled

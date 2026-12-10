@@ -1438,7 +1438,17 @@ export function keyedUnits(xml) {
     }
   }
   whole.push(...checkYourLearning(document));
-  return splitUnits(whole);
+  // Each answer image's CNXML alt, in `answerMedia`'s order (`answerAlts`):
+  // the words an image-only answer prints are read from it — 18.8's
+  // "The label, “Tetrahedral,” is written under the structure."
+  const alts = new Map();
+  for (const media of descendants(document, (node) => localName(node) === 'media')) {
+    const image = descendants(media, (child) => localName(child) === 'image')[0];
+    const file = (image?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+    if (file && !alts.has(file)) alts.set(file, media.attributes?.alt || '');
+  }
+  return splitUnits(whole).map((unit) => ((unit.answerMedia || []).length
+    ? { ...unit, answerAlts: unit.answerMedia.map((file) => alts.get(file) ?? '') } : unit));
 }
 
 /** A lettered part's whole stem: the lead-in, the part, and — for the last part — the closing after it (`markedParagraphs`). */

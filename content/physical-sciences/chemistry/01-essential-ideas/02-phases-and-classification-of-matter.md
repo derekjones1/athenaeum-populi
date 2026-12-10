@@ -240,7 +240,6 @@ remained the same
 Increased as it would have combined with oxygen in the air thus increasing the amount of matter and therefore the mass.
 ===CHECKS===
 increased
-combined with oxygen in the air
 increasing the amount of matter and therefore the mass
 {{< /selfcheck >}}
 

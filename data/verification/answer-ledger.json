@@ -299,6 +299,10 @@
     "result": "agrees"
    }
   },
+  "008278a3d5636d74": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52847792 part (b): drawing CNX_Chem_18_08_Exercise1b_img"
+  },
   "0082a15d5c52be62": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -3739,6 +3743,10 @@
     "result": "agrees"
    }
   },
+  "068ea6af1522ecd6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52847792 part (d): drawing CNX_Chem_18_08_Exercise1d_img"
+  },
   "068f0068bf99dc32": {
    "verdict": "ok",
    "note": "parent re-read after a checker-driven edit (accept list, wording, or description); key unchanged and re-checked against the CNXML solution/glossary — 33.02 line 405 | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -5151,6 +5159,14 @@
   "0908a97ad33a551d": {
    "verdict": "ok",
    "note": "source exercise fs-idm119922592 (printed 79), member Cl⁻; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0909ef17e0f21e3f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2951584 part (f): P4O6(s) + 2O2(g) -> P4O10(s); balanced",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -7953,6 +7969,14 @@
     "result": "agrees"
    }
   },
+  "0de7615d430e877f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (b): ZnCO₃(s) ⟶ ZnO(s) + CO₂(g)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0de81c279fa49e7d": {
    "verdict": "ok",
    "note": "EA KC 01-05 §4.2, Ch.4 Review Exercise 581 (m82488) 'Graph Vertical and Horizontal lines: x = 3'; Answer Key p. 1220 prints the answer graph (visually inspected: a vertical line at x=3). Re-derived: x=3 is satisfied by every point with x-coordinate 3 and by no other, so the graph is the vertical line through (3,0). Authored {x:3,plotPoints:3}; on -12..12 that column holds 25 snap-1 lattice points."
@@ -9429,6 +9453,14 @@
     "result": "agrees"
    }
   },
+  "108427b65c28d689": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57353488 part (e): TiCl₄(l) + 4Na(s) ⟶ Ti(s) + 4NaCl(s)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1088d94c1f4a32bd": {
    "verdict": "ok",
    "note": "Practice #7 (CNXML fs-id1165133392614, (3x-79)/(x^2-5x-24), source solution 8/(x+3)-5/(x-8)). Independently solved: denominator factors (x+3)(x-8); 3x-79=A(x-8)+B(x+3); x=-3 gives A=8, x=8 gives B=-5; matches source. Cross-checked as exact-rational identity via node. Grader: self=correct under expanded, retype-of-printed=form. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -9934,6 +9966,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "11879a9fd681d505": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (b): drawing CNX_Chem_18_08_Exercise8b_img"
   },
   "1187c2f368a4ee88": {
    "verdict": "ok",
@@ -12984,10 +13020,6 @@
     "result": "agrees"
    }
   },
-  "16b39ced632446a2": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm48610704; model answer the source solution"
-  },
   "16b810d5bf2ddb04": {
    "verdict": "ok",
    "note": "KC 3 12.1 § body Mendel's Model System (fs-id2574310), m66486 — parent re-read against the module",
@@ -13003,6 +13035,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "16be082d5d9f30e2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48610704; model answer the source solution — rubric clause that restated the stem’s premise removed December 9, 2026 (lint stem-premise-checkpoint); question and model answer unchanged, re-read by the parent"
   },
   "16c1399ce8ad09b8": {
    "verdict": "ok",
@@ -14838,6 +14874,10 @@
    "verdict": "ok",
    "note": "selfcheck, body CYU (Ascariasis, fs-id1167661533400 list item); model answer assembles the migration route from three sentences of fs-id1167663723815 (proteases/circulatory system/lungs/alveoli/pharynx/gut lumen/small intestine); checkpoints are the model answer's own clauses; matches raw CNXML. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "19a33bc58a4f4f07": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52847792 part (e): drawing CNX_Chem_18_08_Exercise1e_img"
+  },
   "19a3c16624d65b6b": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -15927,6 +15967,14 @@
     "result": "agrees"
    }
   },
+  "1b63d132a7131833": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (a): 2Zn(s) + O₂(g) ⟶ 2ZnO(s)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1b6722561bd2258c": {
    "verdict": "ok",
    "note": "author-built from § Transition Reaction, Coenzyme A, and the Krebs Cycle: \"As one turn of the cycle returns to the starting point of the four-carbon intermediate, the cycle produces two CO 2 molecules, one ATP mole…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -16185,6 +16233,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "1be6572d1931afc5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (c): drawing CNX_Chem_18_08_Exercise8c_img"
   },
   "1be683473bbc30ce": {
    "verdict": "ok",
@@ -18075,6 +18127,10 @@
     "result": "agrees"
    }
   },
+  "1f58585dfe87297c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2951584 part (c): Sample-answer form (ruling P1), the source's equation P4(s) + 10F2(g) -> 4PF5(l) whole as sample; added flaw sentence on PF5(l) (ruling P2, deviation filed at close-out)"
+  },
   "1f592286488760db": {
    "verdict": "ok",
    "note": "Practice #21: quotient rule then 6x^9/3x^2=2x^7 gives ln(2x^7). Matches CNXML solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -18601,6 +18657,14 @@
   "2048fe687f63b600": {
    "verdict": "ok",
    "note": "tbl-ch24_02 Lesser omentum row",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "20496c6540331ee5": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was 8cdf900eb0b2a067] cloze from body sentence fs-idm60228576 \"It is possible to prepare pure orthophosphoric acid by dissolving P₄O₁₀ in water.\"; accept H₂O, the module's formula for water",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -19320,6 +19384,14 @@
   },
   "21a4a328565310e4": {
    "verdict": "ok"
+  },
+  "21ab1b5e02bceb76": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp61089040 (printed 87): choice HClO₄, from the solution's first words (choice-with-reason, R1)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "21b5c12d2f0e651a": {
    "verdict": "ok",
@@ -20065,6 +20137,14 @@
   "23366b99716cf6f9": {
    "verdict": "ok",
    "note": "Visual Connection self-check (fs-idm55138880): CNXML solution 'The A horizon is the topsoil, and the B horizon is subsoil.' keyed verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "2338757707807de2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (d): P = 5+",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "233db43f3fb84323": {
    "verdict": "ok",
@@ -21970,6 +22050,14 @@
   "26a5ff608c054f14": {
    "verdict": "ok",
    "note": "RQ fs-id2633194, source key d; fs-id2184717 names genetics, psychological stress, stored fat",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "26a9fc1dac096861": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (f): P = 5+",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -26773,6 +26861,15 @@
     "result": "agrees"
    }
   },
+  "2f47845567e74688": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58245760 (printed 79): FrO₂",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "source fs-idp58245760 keys FrO₂; the page teaches that the superoxides KO₂, RbO₂, CsO₂ form with excess oxygen and that their stability rises with cation size; the peroxide is not the source answer and is graded incorrect"
+   }
+  },
   "2f47c0355e78370a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -26871,6 +26968,14 @@
   "2f694031e51cfb70": {
    "verdict": "ok",
    "note": "Bio 38.3 step-forward selfcheck: hip protraction/retraction corrected to flexion/extension per erratum 1011 (module defines protraction as horizontal-plane; DISCLOSED_DEVIATIONS solution); parent re-read Sep 23 2026"
+  },
+  "2f6a4046f426ed12": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57353488 part (a): Na₂O(s) + H₂O(l) ⟶ 2NaOH(aq)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2f6d40568b404804": {
    "verdict": "ok",
@@ -31577,10 +31682,6 @@
     "result": "agrees"
    }
   },
-  "38614e6cb255ac22": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp28520976 (printed 67); model answer = source solution; left structure 2(390)+200+464 = 1444 vs right 3(390)+200 = 1370"
-  },
   "38671b10ae2f999f": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -35528,6 +35629,10 @@
     "result": "agrees"
    }
   },
+  "3f9accb4efe7c0ac": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52847792 part (a): drawing CNX_Chem_18_08_Exercise1a_img"
+  },
   "3f9b16999adfd577": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -38534,6 +38639,14 @@
     "result": "agrees"
    }
   },
+  "450bd6c454aae14f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (c): P = 3+",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "450e9d96cf62a146": {
    "verdict": "ok",
    "note": "parent: theta=45 deg rotation of x^2-10xy+y^2-24=0 computed exactly: A'=1/2-5+1/2=-4, C'=1/2+5+1/2=6 -> -4x'^2+6y'^2=24 -> y'^2/4-x'^2/6=1; source answer figure self-inconsistent (errata 62)"
@@ -38695,6 +38808,10 @@
   "4566f0e022f7510d": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "456a22ec6b690006": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp170194320 — model answer the source solution; Explain how a molecule that contains polar bonds can be nonpolar. | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied — rubric clause that restated the stem’s premise removed December 9, 2026 (lint stem-premise-checkpoint); question and model answer unchanged, re-read by the parent"
   },
   "45711896c8c5e472": {
    "verdict": "ok",
@@ -48937,6 +49054,14 @@
     "result": "agrees"
    }
   },
+  "5802b65705f39770": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp32430320: 28 tons; Ca3(PO4)2 310.174 (tool), 2P 61.948; 5.0/0.90*310.174/61.948 = 27.82 -> 28 (2 sf); source prints 28",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5805e3c78b446f6d": {
    "verdict": "ok",
    "note": "key re-read against the module body sentence / glossary in the raw CNXML; grader-checked accept members (praxis)",
@@ -49310,6 +49435,15 @@
     "result": "agrees"
    }
   },
+  "58c5f7a49526dfd6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (b): geometry label printed under the source drawing; key trigonal bipyramid, accept trigonal bipyramidal",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "the key is the word the source image prints, \"Trigonal bipyramid\"; \"trigonal bipyramidal\" (the source alt, Section 7.6) is an accept member; both grade correct (parent, compared in a copy)"
+   }
+  },
   "58c9890771d9802c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -49450,6 +49584,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "58f919a0643dc6e2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp99009104, second equation of the answer: Al(OH)₃(s) + OH⁻ ⟶ [Al(OH)₄]⁻(aq)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "the bracketed complex ion is the source key itself; both writings grade correct in a copy"
    }
   },
   "58fd2c9e7e22b4c9": {
@@ -50514,6 +50657,14 @@
   "5ad57cd672159595": {
    "verdict": "ok",
    "note": "glossary recall: G-protein (fs-idp52786928) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5ad5a340646cd3c9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (e): P = 3−",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -57712,6 +57863,14 @@
     "result": "agrees"
    }
   },
+  "68d8b88d9767e5f3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54197664: 291 mL; PCl3 137.32 (tool); 2.00/137.32*4/0.200 = 291.29 mL -> 291 (3 sf); source prints 291",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "68da745d8a44d864": {
    "verdict": "ok"
   },
@@ -58048,10 +58207,6 @@
   "69b439a8a8d05c85": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "69bf76f610a504fb": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp17429552 part (a) explanation; model answer = solution part (a) verbatim | chapter 10 close-out sweep, November 19, 2026: a choice and the self-check under it share one hint (lint)"
   },
   "69c2b20537ff9332": {
    "verdict": "ok",
@@ -61820,6 +61975,14 @@
     "result": "agrees"
    }
   },
+  "70b8f22a9d9496d9": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp159291200 \"Dichlorine oxide, formally called dichlorine monoxide, and chlorine dioxide ... are the only commercially important compounds.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "70bc06c731942ef2": {
    "verdict": "ok",
    "note": "m66468 critical-thinking solution fs-id1469089 (ubiquinone/cytochrome c as mobile, non-protein/non-pump carriers) matches the page's model answer verbatim; all five checks restate it with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -62744,6 +62907,14 @@
   "726b63fa0eef98b7": {
    "verdict": "ok",
    "note": "source exercise fs-idp79750944 (printed 15); key the source's equation without the over-arrow words",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "726cb555108f82ca": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57353488 part (c): Al₂O₃(s) + 6HClO₄(aq) ⟶ 2Al(ClO₄)₃(aq) + 3H₂O(l)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -69136,6 +69307,14 @@
     "result": "agrees"
    }
   },
+  "7dd80bb21196dd32": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (d): Zn(s) + 2HBr(aq) ⟶ ZnBr₂(aq) + H₂(g)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7dd86e57a9d3f155": {
    "verdict": "ok",
    "note": "body cloze from § Viral Structures: \"Viruses formed from only a nucleic acid and capsid are called naked virus es or nonenveloped virus es .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -69404,6 +69583,14 @@
   "7e50fca9fa74561c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7e52e09885ae8970": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (c): source's CH₃COOH writing keyed; stem's CH₃CO₂H writings in accept (decision 7)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -71596,6 +71783,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "82a57fe38a06a110": {
+   "verdict": "ok",
+   "note": "glossary recall: sulfite (glossary entry 'sulfite — SO₃²⁻ ion'; term defined in fs-idm30148720, Sulfur Oxygen Compounds)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "\"sulfite ion\" is an accept member; both grade correct (parent, compared in a copy)"
    }
   },
   "82a83d22064c659d": {
@@ -81224,6 +81420,10 @@
    "verdict": "ok",
    "note": "m66378 critical-thinking solution fs-id1441754: 'Intracellular signaling occurs within a cell, and intercellular signaling occurs between cells.' Page model answer verbatim match. Both CHECKS clauses restate the two halves with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "947d5c0969f9073f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp52847792 part (c): drawing CNX_Chem_18_08_Exercise1c_img"
+  },
   "94803a95464ed242": {
    "verdict": "ok",
    "note": "source exercise fs-idp123628080 — key bent; part: ClNO (N is the central atom). Enter the molecular structure. | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -82068,6 +82268,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "95e80562c151fb3a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp61089040 (printed 87): solution fs-idp37760112 whole, O-H set with an en dash"
   },
   "95e8f6bd68fb2a29": {
    "verdict": "ok",
@@ -83484,6 +83688,14 @@
     "result": "agrees"
    }
   },
+  "9883d376c77e5af9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (a): geometry label printed under the source drawing; key tetrahedral, accept tetrahedron",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "98846bfe17b4c690": {
    "verdict": "ok",
    "note": "glossary recall fs-id1352107 pacesetter cell; accept pacesetter | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -83933,6 +84145,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "9941a7f289dcd2ab": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2951584 part (b): P4(s) + 12Na(s) -> 4Na3P(s); balanced",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -84605,6 +84825,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-A",
+    "result": "agrees"
+   }
+  },
+  "9a9bd58ebd781ff8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57353488 part (b): Cs₂CO₃(s) + 2HF(aq) ⟶ 2CsF(aq) + CO₂(g) + H₂O(l)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -85523,6 +85751,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "9c8a7855eeb0132f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp99009104, first equation of the answer: Al(OH)₃(s) + 3H⁺(aq) ⟶ Al³⁺ + 3H₂O(l)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "the grader takes H⁺ and H₃O⁺ for one answer (playbook \"An equation key keeps the hydrogen ion the source prints\"); graded correct in a copy"
    }
   },
   "9c8afb8984ac5b34": {
@@ -89864,6 +90101,14 @@
     "result": "agrees"
    }
   },
+  "a43bc2e0bb96d2c9": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm10089904 \"Of the elements, only the very reactive fluorine can oxidize oxides to form oxygen gas.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a43d6b1aff360585": {
    "verdict": "ok"
   },
@@ -90122,6 +90367,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a4b7987c175a69b5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (d): drawing CNX_Chem_18_08_Exercise8d_img"
   },
   "a4bcb26034ce8af6": {
    "verdict": "ok",
@@ -92172,6 +92421,14 @@
   "a86eee4868bc1656": {
    "verdict": "ok",
    "note": "source stem, options, option order, and key letter re-read against the raw CNXML (number of neurons per square millimeter)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a8703c38af04560b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (b): P = 5+",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95830,6 +96087,10 @@
     "result": "agrees"
    }
   },
+  "af5104856bf7d513": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2951584 part (e): source's two equations joined by 'or' (open-equation row)"
+  },
   "af57f3326bf15806": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -97245,6 +97506,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "b24db6d5321e09b9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (a): drawing CNX_Chem_18_08_Exercise8a_img"
+  },
   "b251624d736a941e": {
    "verdict": "ok",
    "note": "KC 1 3.3 § body introduction (fs-id1955355), m46073"
@@ -97284,6 +97549,10 @@
   "b2583c86700abb61": {
    "verdict": "ok",
    "note": "CT fs-id2019845, model answer = source solution fs-id1477373 verbatim; consistent with fs-id1907767/fs-id2919449"
+  },
+  "b25982112821dd5a": {
+   "verdict": "ok",
+   "note": "[hash rebuilt after a parent edit; was cabfbb8f69a85414] source exercise fs-idm2951584 part (d): source's two equations joined by 'or'; added flaw sentence on PCl5(l) (ruling P2, deviation filed at close-out)"
   },
   "b25b3f97fa19b48c": {
    "verdict": "ok",
@@ -103482,6 +103751,14 @@
   "bd3e00759a6e48bd": {
    "verdict": "ok"
   },
+  "bd4223c1d70a621a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp5265904 part (a): P = 3+",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bd449eac9808ffd0": {
    "verdict": "ok",
    "note": "glossary recall: corm (fs-idp59753280) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -108426,10 +108703,6 @@
     "result": "agrees"
    }
   },
-  "c677aa75ef8f9d73": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp170194320 — model answer the source solution; Explain how a molecule that contains polar bonds can be nonpolar. | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
   "c677dfccc4f8cb65": {
    "verdict": "ok",
    "note": "source exercise fs-idm69463840 (printed 7) part (h): [He]2s²2p⁶ as printed; electron count re-derived",
@@ -108698,6 +108971,14 @@
    "note": "source exercise fs-idp3441920 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c704cbf105adda38": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (d): geometry label printed under the source drawing; key tetrahedral, accept tetrahedron",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -109645,6 +109926,14 @@
    "note": "Glossary textin: answer 'homeostasis' matches glossary term; meaning ('dynamic equilibrium maintaining appropriate body functions') is the prompt. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c8f94c2268a6afd2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp59653392 (printed 89): choice H₂SO₄, from the solution's last sentence (choice-with-reason, R1)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -119306,6 +119595,14 @@
     "result": "agrees"
    }
   },
+  "db13ed93e86f7ed2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm54656592 part (c): geometry label printed under the source drawing; key octahedral, accept octahedron",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db1e114ade88e50b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -123671,6 +123968,14 @@
     "result": "agrees"
    }
   },
+  "e34a4ff5835b1ff5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm57353488 part (d): Na₂CO₃(aq) + Ba(NO₃)₂(aq) ⟶ 2NaNO₃(aq) + BaCO₃(s)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e34c019cd210a953": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: optimum growth temperature (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -124870,6 +125175,10 @@
   },
   "e5729f6a698a2b60": {
    "verdict": "ok"
+  },
+  "e57314d7822187ca": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp28520976 (printed 67); model answer = source solution; left structure 2(390)+200+464 = 1444 vs right 3(390)+200 = 1370 — rubric clause that restated the stem’s premise removed December 9, 2026 (lint stem-premise-checkpoint); question and model answer unchanged, re-read by the parent"
   },
   "e5742b2153e662dd": {
    "verdict": "ok"
@@ -128740,6 +129049,14 @@
     "by": "orchestrator-solver",
     "result": "adjudicated",
     "note": "Both names are the source's answer (\"tellurium dioxide or tellurium(IV) oxide\"); the key is the Stock name and the grader takes the Greek-prefix name by rule. Both graded correct by solve:compare."
+   }
+  },
+  "ece1e52a9558d581": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm2951584 part (a): P4(s) + 4Al(s) -> 4AlP(s); balanced",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
    }
   },
   "ece1f8ed54eb124f": {
@@ -136210,6 +136527,10 @@
    "verdict": "ok",
    "note": "body CYU 2, author-written selfcheck. Needs an inference the module does not print outright: § opening paragraph 'Most bacteria are neutrophiles...' + § Micro Connection 'Survival at the Low pH of the Stomach' ('In fact, H. pylori is a neutrophile... producing large amounts of the enzyme urease, which breaks down urea to form NH4+ and CO2. The ammonium ion raises the pH of the immediate environment.'). Model answer and checks quote only this module's sentences. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "fa8585a99480406f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp17429552 part (a) explanation; model answer = solution part (a) verbatim | chapter 10 close-out sweep, November 19, 2026: a choice and the self-check under it share one hint (lint) — rubric clause that restated the stem’s premise removed December 9, 2026 (lint stem-premise-checkpoint); question and model answer unchanged, re-read by the parent"
+  },
   "fa878f7c3c302afd": {
    "verdict": "ok"
   },
@@ -138061,6 +138382,14 @@
     "result": "agrees"
    }
   },
+  "fda5f9525a276f86": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp16395920 \"The Ostwald process is the commercial method for producing nitric acid.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "fda74cf1698f1b50": {
    "verdict": "ok"
   },
@@ -138649,6 +138978,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "fec9ed001915e781": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp59653392 (printed 89): solution fs-idm27606144 whole"
   },
   "fecb72ce32d163e8": {
    "verdict": "ok",

@@ -834,7 +834,7 @@ this leads to the smaller angle of 104.5°
 As long as the polar bonds are compensated (for example, two identical atoms are found directly across the central atom from one another), the molecule can be nonpolar.
 ===CHECKS===
 as long as the polar bonds are compensated
-the molecule can be nonpolar
+two identical atoms are found directly across the central atom from one another
 {{< /selfcheck >}}
 
 {{< multiplechoice

@@ -489,7 +489,6 @@ A mild solution of hydrofluoric acid would dissolve the silicate and would not h
 ===CHECKS===
 a mild solution of hydrofluoric acid
 would dissolve the silicate
-would not harm the diamond
 {{< /selfcheck >}}
 
 ---

@@ -3011,6 +3011,20 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3971,
     reason: 'the source\'s answer drawing for NO₂⁻ joins its resonance forms with equilibrium half-arrows where Section 7.4 and the module\'s own NO₂ figure use the double-headed arrow; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md',
+    exercise: 'fs-idm2951584(c)',
+    kind: 'solution',
+    erratum: 3979,
+    reason: 'the source\'s answer writes PF₅(l), where phosphorus pentafluoride boils at 188.3 K and is a gas; the model answer is a Sample answer that keeps the source equation and adds sentences naming the state and the other product the page\'s body allows, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md',
+    exercise: 'fs-idm2951584(d)',
+    kind: 'solution',
+    erratum: 3979,
+    reason: 'the source\'s answer writes PCl₅(l), where the module\'s own body calls phosphorus(V) chloride an off-white solid; the model answer keeps both source equations and adds one sentence naming the flaw, with a Source note after the block',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4761,6 +4775,21 @@ export function chargeStylePairs(answer) {
   return new Set(pairs.map((entry) => entry.symbol)).size >= 2 ? pairs : [];
 }
 
+/**
+ * An answer that is ONE "Sym = n±" and nothing else — "P = 3−" (18.8's
+ * printed (e), the source's oxidation states one part each) — under a
+ * question that asks an oxidation state or number: `{ symbol, numeral }`,
+ * the numeral signed (−3), else null. Elsewhere a lone "n−" is not read as
+ * a sign (a charge, a range's dash).
+ */
+export function loneChargeStylePair(answer, question) {
+  if (!/\boxidation (?:states?|numbers?)\b/i.test(String(question ?? ''))) return null;
+  const match = /^\s*([A-Z][a-z]?)\s*=\s*(\d+)\s*([+−–-])\s*[.;]?\s*$/.exec(String(answer ?? ''));
+  if (!match || !ALL_SYMBOLS.has(match[1])) return null;
+  const numeral = printedNumerals(`${match[3] === '+' ? '' : '−'}${match[2]}`)[0];
+  return numeral ? { symbol: match[1], numeral } : null;
+}
+
 function heldNumber(answer, question, key) {
   // One value printed twice ("41,360 J/mol or 41.4 kJ/mol", 10.3) under a
   // closing that names the unit of one print ("Enter … in kJ/mol."): the
@@ -5624,6 +5653,28 @@ export function optionsNamedIn(answer, options) {
     && optionWords(other).length > optionWords(option).length
     && optionWords(option).every((word) => optionWords(other).includes(word))));
 }
+/**
+ * The one option an answer makes the subject of the stem's own predicate:
+ * the stem asks "Which is the stronger acid, H₂SO₄ or H₂SeO₄?" and the answer
+ * prints "… H₂SO₄ is the stronger acid." (18.9). The predicate is the stem's
+ * words after "Which is/are" up to its comma or question mark; the option's
+ * words must run straight into "is <predicate>" ("is not the stronger acid"
+ * is no statement of it). Null unless exactly one option is so stated.
+ */
+export function optionAsPredicateSubject(stem, answer, options) {
+  const asked = /\bWhich\s+(is|are)\s+([^,?;:]{3,60}?)\s*[,?]/i.exec(String(stem ?? ''));
+  if (!asked) return null;
+  const predicate = `${asked[1].toLowerCase()} ${foldedPlain(asked[2]).trim()}`;
+  const text = ` ${foldedPlain(answer)} `;
+  const stated = options.filter((option) => optionReadings(option)
+    .some((words) => words.length > 0 && text.includes(` ${words.join(' ')} ${predicate} `)));
+  // A shorter option whose words close a longer one's ("SO₄" in "H₂SO₄") is
+  // the longer one's tail, not a subject of its own.
+  const subjects = stated.filter((option) => !stated.some((other) => other !== option
+    && optionWords(other).join(' ').endsWith(` ${optionWords(option).join(' ')}`)));
+  return subjects.length === 1 ? subjects[0] : null;
+}
+
 /** The options an answer names through ONE glossary alias pair (`optionsNamedIn`), or none. */
 export function optionsNamedThrough(aliases, answer, options) {
   const through = aliases.flatMap(([a, b]) => [[a, b], [b, a]])
@@ -6228,6 +6279,24 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       exercise,
       detail: `textin keys ${JSON.stringify(item.answer)} but source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 140))}`,
     };
+    // An answer that is ONLY an image whose CNXML alt quotes the word printed
+    // under it — "The label, “Tetrahedral,” is written under the structure."
+    // (18.8's printed 8, one geometry per part): a word item is confirmed
+    // when its key or an accept member IS that label, folded as a word key
+    // is below ("trigonal bipyramid" keyed, "trigonal bipyramidal" accepted
+    // and quoted). The verdict names the member that matched (`labelled`).
+    if (!item.form && !unit.answer.trim() && (unit.answerAlts || []).length) {
+      const labels = unit.answerAlts.flatMap((alt) => [...String(alt).matchAll(/\bThe label, [“"]([^”"]+?),?[”"],? is written under the structure\b/g)].map((match) => match[1].trim()));
+      if (labels.length) {
+        const members = [item.answer, ...String(item.accept || '').split('|')].map((member) => member.trim()).filter(Boolean);
+        for (const member of members) {
+          const folded = foldedPlain(member);
+          const label = labels.find((candidate) => [folded, ...foldedForms(folded)].includes(foldedPlain(candidate)));
+          if (label) return { status: 'confirmed', exercise, labelled: { member, label } };
+        }
+        return { ...differs, detail: `textin keys ${JSON.stringify(item.answer)}${item.accept ? ` (accept ${JSON.stringify(item.accept)})` : ''}, but source ${unit.id} answers with an image whose alt quotes the label ${labels.map((label) => `“${label}”`).join(' or ')}` };
+      }
+    }
     if (item.form) {
       // A formula or an equation: the key and the source's answer are read
       // by the grader's own parser, so "Mn _3 (PO _4 ) _2" and "Mn₃(PO₄)₂"
@@ -7004,6 +7073,17 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         .filter((hit) => hit.length === 1);
       if (judged.length === 1) named = judged[0];
     }
+    // A choice the answer states as the subject of the stem's own predicate —
+    // "Which is the stronger acid, H₂SO₄ or H₂SeO₄? Why?" → "As H₂SO₄ and
+    // H₂SeO₄ are both oxyacids … As sulfur is more electronegative than
+    // selenium, H₂SO₄ is the stronger acid." (18.9; the row
+    // `choice-with-reason`): the reason names both, so the choice is the one
+    // option printed directly before "is the stronger acid". Stated of two
+    // options, or of none, the answer stays no one choice.
+    if (named.length > 1 && said === unit.answer) {
+      const choice = optionAsPredicateSubject(unit.stem, unit.answer, item.options);
+      if (choice) named = [choice];
+    }
     if (named.length === 1 && compact(named[0]) === compact(item.answer)) return { status: 'confirmed', exercise };
     if (named.length === 0) return { status: 'prose-key', exercise };
     return {
@@ -7352,7 +7432,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         ?? { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for ${held.what}, which source ${unit.id} answers ${JSON.stringify(unit.answer.slice(0, 100))}` };
     }
     // A number printed with its sign after it ("N = 3−") is the signed number.
-    const same = [...printed, ...chargeStylePairs(said).map((entry) => entry.numeral)].filter((numeral) => sameNumeral(numeral, key));
+    // One such pair alone ("P = 3−", 18.8's printed (e), one part each) is
+    // read so only where the item or its unit asks an oxidation state or
+    // number — and there it is the only reading: the bare 3 of "3−" is no key.
+    const lone = loneChargeStylePair(said, `${item.question} ${unit.stem ?? ''}`);
+    const same = (lone ? [lone.numeral] : [...printed, ...chargeStylePairs(said).map((entry) => entry.numeral)]).filter((numeral) => sameNumeral(numeral, key));
     if (!same.length) {
       // A count the source spells out: "(a) two; (b) three".
       const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);
@@ -7885,6 +7969,8 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       } else {
         counts[item.type][status] = (counts[item.type][status] || 0) + 1;
         if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
+        // Confirmed by the label an image-only answer's alt quotes: which member matched.
+        if (keyedVerdict.labelled) notes.push(`${where} ${item.type} confirmed by the label its source image's alt quotes, “${keyedVerdict.labelled.label}”, through ${keyedVerdict.labelled.member === item.answer ? 'its key' : 'its accept member'} ${JSON.stringify(keyedVerdict.labelled.member)}`);
       }
       continue;
     }

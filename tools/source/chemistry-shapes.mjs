@@ -806,6 +806,14 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
     // sentences that name one (17.2): one of the two, then why.
     const either = /\b([a-z]{3,})\s+or\s+(?:an?\s+|the\s+)?([a-z]{3,})\s*\?\s*(?:Explain|Why|Justify)\b/i.exec(stem);
     if (either && new RegExp(`\\b(?:${either[1]}|${either[2]})\\b`, 'i').test(answer)) add('choice-with-reason');
+    // "Which is the stronger acid, HClO 4 or HBrO 4 ? Why?" answered in
+    // sentences that name one of them (18.9, 18.11): a comparison over the
+    // alternatives the stem prints after its comma, then why — compared with
+    // spaces and `_` squashed, as the source prints formulas both ways.
+    const compared = /\bWhich\s+(?:is|are)\s+(?:the\s+)?(?:[a-z]+(?:er|est)|more|less|most|least)\b[^,?]*,\s*([^?]+?)\s*\?\s*(?:Explain|Why|Justify)\b/i.exec(stem);
+    const squash = (text) => text.replace(/[\s_]+/g, '').toLowerCase();
+    const alternatives = compared ? compared[1].split(/\s*,\s*(?:or\s+)?|\s+or\s+/).map(squash).filter(Boolean) : [];
+    if (alternatives.length >= 2 && alternatives.some((alternative) => squash(answer).includes(alternative))) add('choice-with-reason');
     if (isAsked && new RegExp(`^${isAsked[1].replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s+is\\s+(?:not\\s+)?${isAsked[2]}\\s+${isAsked[3]}\\b`).test(answer)) add('yes-or-no', 'choice-with-reason');
     // …"Species oxidized = reducing agent: Al( s ); …" (17.2) too.
     if (/^(?:species\s+)?(?:oxidized|reduced|oxidizing agent|reducing agent)\b/i.test(answer)) add('role');

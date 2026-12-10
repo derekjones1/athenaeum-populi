@@ -17378,3 +17378,241 @@ Carried, unchanged: the items of the entry above, and its carried items.
 Sections 18.8 onward (`docs/briefs/chemistry/run.md`); chapter 18 has
 twelve sections, seven now on the site. 18.12's unread two-equation answer
 is the gate agent's first item when that section is reached.
+
+## Sections 18.8–18.9, Phosphorus and Oxygen, with the seven recommendations of the 18.7 entry settled — two answer state symbols the body contradicts, four claims corrected against the appendices, twelve kept with sourced notes, and a rubric lint switched on (December 9, 2026)
+
+Occurrence, Preparation, and Properties of Phosphorus (m68836: 7 keyed
+exercises as 27 items, 4 figures, 8 answer drawings) and Occurrence,
+Preparation, and Compounds of Oxygen (m68837: 6 keyed exercises as 16
+items and 5 fillers, 16 figures, 1 table), by
+`docs/briefs/chemistry/run.md` as a two-section run. Derek's instruction:
+"apply your recommendations then author the next two sections".
+Close-out: `npm test` green (13,056 tests); `verify:source-keys` 9,121 → 9,158
+confirmed, 383 → 385 disclosed; coverage 5,917 → 5,953; ledger 20,339 →
+20,387; replay 10,412 → 10,442 spans, none accepted; build,
+`check:build`, `source:verify`, and the browser suite green (211 passed); `verify:typed` 104 keys graded correct as typed.
+
+### The seven recommendations of the entry above
+
+1. Printed 63's bond angles — kept in the self-checks; no change.
+2. Stem order beside a "You may wish to review…" sentence — the two-case
+   rule is in "Stems". It is worded by where "the following" stands, not
+   by a colon as the recommendation said: 18.3's source sentence ends in a
+   period too (For Derek 1).
+3. "such as alkali metals" — kept with its note.
+4. The nitric oxide dimer figure — kept as drawn with its note.
+5. Appendix G's N₂O₄ row — re-read by one agent against the NIST-JANAF
+   table and the NBS tables (report `appendix-g-n2o4.md` of this run). The
+   row is a faithful copy of an older tabulation (9.16, 97.89, 304.29
+   against JANAF's 9.079, 97.787, 304.376), K = 3.1 against 6.7 from the
+   newer values; the playbook's "a stale value is not a defect" holds, the
+   row had already been ruled on November 23 and logged as erratum 3872,
+   and that entry gained a dated addendum. The row and 16.4's key stay
+   (For Derek 2).
+6. A rubric clause that only restates the stem — the lint is written
+   (`stem-premise-checkpoint`, `tools/lint/chemistry-ch13b.mjs`), measured,
+   its four Chemistry hits fixed, and on (below; For Derek 3).
+7. m68837's three repeated claims — ruled with 18.7's entries open:
+   "hydrogen phosphate ion, HPO₃²⁻" corrected (3985); the nitrides of
+   groups 1 and 2 kept with a note, the sister of 3977 (3988); the Ostwald
+   sentence stands without a note, because it says "oxidation of ammonia",
+   not "burning".
+
+### Agents
+
+Peak context (`reader:measure`): Author 18.8 262k, Author 18.9 334k (three
+rounds each), Checker 18.8 208k, Checker 18.9 226k, claim pass 134k,
+consistency 260k, second look 126k, fix check 175k, gate and lint agents
+221k and 106k, Appendix G reader 130k, blind solve (Fable) 86k and a
+six-item re-solve 70k, errata Clerk (Sonnet) 249k. Dropped, as the
+recipe's table allows for a small run: the values agent, the Clerks for
+facts, landing lines, and pins (the parent's work), and the rendered-page
+reader (the parent read three tiles; both pages are 390 px wide at
+390 px).
+
+### What the parent did not do as the recipe says
+
+- No `npm run ruling:try`: the authors ran `verify-section` on each ruling
+  and the parent ran the keys gate after each round.
+- The parent fixed one lint itself (the superscript-minus lint refused the
+  bracketed complex ion `[Al(OH)₄]⁻`), with a test seen to fail first.
+- **Three run-facts decisions were wrong and the readers overturned
+  them.** Printed 87 and 89 ("Which is the stronger acid, A or B? Why?")
+  were sent as `explanation` and are `choice-with-reason`; printed 69(c)
+  was sent as a single `equation` where the body gives P₄ and F₂ a second
+  product; and the exemplar named for the oxidation-state items was placed
+  on 18.7 and is 18.4's. Two `run.md` bullets answer these.
+- **One ruling was reversed by the blind solve.** Ruling O17 took "Enter
+  the molecular equation." off six stems of printed 81 and 85, against the
+  author and the checker. The solver, with keys hidden, called a net ionic
+  equation "equally right" on five of the six, and the grader refuses
+  one. The closing went back, with a footer clause, and a fresh solver
+  re-solved the six with no flag (For Derek 4).
+
+### Gates taught, each with a test seen to fail first
+
+- **A lone charge-style oxidation state** ("P = 3−" for −3):
+  `loneChargeStylePair` in `tools/verify/verify-source-keys.mjs`.
+- **A word key that is an answer image's label** (18.8's four geometry
+  fields, whose answers are drawings): units carry `answerAlts`
+  (`tools/lib/keyed-units.mjs`) and the gate confirms a key against the
+  label the image prints.
+- **A choice whose answer names both options** ("H₂SO₄ is the stronger
+  acid … than H₂SeO₄"): `optionAsPredicateSubject`. It needs the stem's
+  exact predicate; 18.11's sister answer says "is stronger than" and will
+  need the reading widened if that part is built as a choice.
+- **The shapes tool** lists "Which is the <comparative> …, A or B? Why?"
+  under `choice-with-reason`; rows changed in chapter 18 only (two units
+  of 18.9, one of 18.11).
+- **The superscript-minus lint** allows a bracketed complex ion's charge.
+- **`stem-premise-checkpoint`**: a self-check's rubric clause whose
+  content words all come from the stem's own premise checks nothing the
+  learner wrote. Four Chemistry rubrics fixed (1.2's rusting nail, 7.5's
+  hydroxylamine, 7.6's nonpolar molecule, 18.3's diamond), each re-read by
+  the parent and its ledger note carried; on for Chemistry. The tests are
+  in `tools/verify/verify-source-keys.chapter-18c.test.mjs` and beside each
+  tool.
+
+### Rulings
+
+One rulings round (`rulings.md` of this run), then the fix check's seven
+wording changes.
+
+- **18.8.** Printed 69 is read part by part: (a) and (b) are `equation`
+  fields, (c) is `open-equation` in the Sample-answer form (PF₃ is as
+  defensible as the source's PF₅), (d) and (e) keep both source equations
+  as the model answer. The source writes PF₅(l) and PCl₅(l): the equations
+  stay, each model answer names the flaw in a sentence, a Source note
+  follows each block (NIST's 188.3 K boiling point; the page's own "an
+  off-white solid"), and two `solution` deviations cite erratum 3979. The
+  fix check found that the Cl₂ part's rubric clause still checked the
+  liquid state the model answer calls wrong; the clause lost its state
+  symbol. "phosphorus pentaiodide, [PI₄⁺][I⁻]" kept with a note (Kaupp and
+  others, The Journal of Chemical Physics, 1999). The geometry fields
+  accept the adjective and the noun of a shape, not a plural.
+- **18.9, corrected with Source notes:** ozone's ΔH° (287 → 285.4 kJ, from
+  Appendix G); sulfurous acid's constants (the values Appendix H prints
+  for the rows beside it → 1.6 × 10⁻² and 6.4 × 10⁻⁸); "hydrogen phosphate
+  ion, HPO₃²⁻" → phosphite; the unbalanced Na₂O display; six misprints.
+- **18.9, kept as printed with Source notes (twelve):** nitrides of groups
+  1 and 2; "20% of the mass of the air"; "higher reduction potentials than
+  copper" beside the page's own mercury(II) oxide; hydrogen peroxide "from
+  metal peroxides" and calcium peroxide; beryllium oxide; aluminum oxide
+  "does not react with acids" beside printed 85(c); the eighth century;
+  chlorine dioxide from *aqua regia* (suspected: no opened source prints
+  the reaction either way); the FDA; halic acids and "chlorate ions"; the
+  Summary's nonmetal oxides; the 82% solution beside Appendix F's 85%.
+- **Stand without a note:** −2984 kJ "very high"; HOBr's 8.7; 70.1 °C;
+  perchloric acid above 60% (OSHA's threshold); LiO₂; the ozone-hole
+  sentence; Ca(OH)₂'s states; the Ostwald sentence.
+
+Every outside quotation was read by the parent in the saved file, and
+again by the fix check and by a script at close-out.
+
+### The blind solve
+
+34 items, one fresh Fable agent: 23 agreed, 11 flagged "also defensible",
+none disagreed. The parent graded each alternative in a copy: four are
+writings the page already takes (the noun of a shape, "sulfite ion",
+H₃O⁺, the bracketed complex ion); two the source's key excludes (Fr₂O₂,
+CsHF₂) and stay incorrect, adjudicated; five are net ionic equations —
+the reversal above. The six re-solved items agreed with no flag.
+
+### Earlier pages
+
+Four rubric edits from the lint (1.2, 7.5, 7.6, 18.3). No earlier page
+names Section 18.8 or 18.9 in plain text. The cover and the chapter
+landing list the two sections.
+
+### Errata
+
+3979–4000 (22 entries: 4 for m68836, 18 for m68837), drafted by a Sonnet
+Clerk from the rulings and the saved sources; an addendum to 3872. The
+Clerk's footer check found three thin clauses in 18.9's footer (the
+perchlorate figure's alt, what the nitrosyl chloride note is set against,
+volume against mass); all three widened. 22 decision entries.
+
+### Lessons, and where each went
+
+- A state symbol in a key; "studies show" over a list; a ΔH° and a pair
+  of constants against the appendices; an ion's name against its formula;
+  a class-wide name against the page's own table; a share of the air; a
+  body sentence against the section's keyed answers; a regulator, a date,
+  "is prepared from" → `claim-pass.md`, seven bullets.
+- A "more than one correct answer" lead-in is read part by part; an
+  exemplar is found on its page before the facts go out, and a shapes row
+  is read against the "Exercises" table → `run.md`, two bullets.
+- The per-part test for `open-equation`, and where the Sample-answer form
+  applies → the playbook.
+- A rubric clause must not check what the model answer calls wrong (the
+  fix check's find) → no rule yet (For Derek 7).
+
+### Documents changed, before and after
+
+`docs/subjects/chemistry.md`: "Stems" gains the two-case paragraph "A
+lead-in with a second sentence … takes the part in one of two places";
+the `open-equation` row gains "The test is made part by part …"; the
+"Selfchecks" Sample-answer bullet gains "— where the source's answer is
+one of the several, not where it prints every one". `claim-pass.md`:
+seven bullets after "The answer drawings are opened too". `run.md`: two
+bullets after "A source ANSWER IMAGE is opened by the parent before the
+wave".
+
+The `\dfrac` watch list: none this run.
+
+### For Derek
+
+1. **The stem-order rule is not worded as recommended.** The
+   recommendation said "ends in a colon"; neither source sentence does.
+   The rule reads: the part follows the first sentence where that
+   sentence ends in "the following", and follows the whole lead-in where
+   "the following" stands inside it. 18.3 and 18.7 both already comply.
+   *Recommendation:* keep.
+2. **Appendix G's N₂O₄ row stays as printed** (K = 3.1 against 18.7's
+   6.86). *Recommendation:* keep, as a stale tabulation and not a defect.
+   The other side is drafted in the report: the row's cells to 9.2 and
+   97.9 from JANAF with a Source note, and 16.4's Check Your Learning key
+   0.32 → 0.15 — a corrected appendix cell would be the book's first.
+3. **The rubric lint finds 21 clauses in the finished life-sciences
+   books** (Biology 10, Anatomy and Physiology 8, Microbiology 3; list in
+   `rubric-lint.md` of this run, not committed). *Recommendation:* fix
+   them in one small run and turn the lint on for those books, by the
+   standing rule that a stricter check goes on rather than waits.
+4. **"Enter the molecular equation." closes six stems of 18.9**, as on
+   earlier pages. The other form is a grader message that recognises a
+   balanced net ionic equation and asks for the molecular one, leaving the
+   source's stem untouched. *Recommendation:* keep the closing now and
+   measure the grader message in the next run's gate work (18.10–18.12
+   have the same exercises).
+5. **The playbook says three things about a second formula in `accept`**
+   (near lines 332, 2476, and 2541): 18.9's zinc acetate item accepts the
+   stem's CH₃CO₂H writing beside the source's CH₃COOH. *Recommendation:*
+   one sentence — a second writing of the same substance that the page or
+   the stem prints is accepted — and the other two cut to point at it.
+6. **18.9 carries twelve kept-as-printed notes**, the most of any page.
+   Each is one sentence and sourced; the four with an in-book authority
+   were corrected instead. *Recommendation:* keep; the lightest to drop,
+   if the page reads as over-annotated, are the 82% solution and the
+   eighth century, neither of which a learner is asked about.
+7. **Six lints the readings suggest**, none written: a rubric clause or
+   key state symbol against the body's description of the substance; a
+   geometry field's accept set; the landing description against its
+   Sections list; a footer's "N parts" counts; a self-check stem's link
+   that prints the key; straight quotes in a Source note. *Recommendation:*
+   the first two in the next run's gate work — the first would have caught
+   3979's rubric clause before the fix check did.
+8. **Hint wording, sub-heading, and anchor drift across chapter 18**
+   (the consistency reading's findings 10–14, in its report):
+   *Recommendation:* settle at the chapter's end, in the block
+   consolidation, not page by page.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Sections 18.10–18.12, Sulfur, the Halogens, and the Noble Gases
+(`docs/briefs/chemistry/run.md`); chapter 18 has twelve sections, nine now
+on the site. 18.10 has a "many possible answers" exercise; 18.11 has the
+choice-with-reason shape, with the gate reading noted above; 18.12's
+unread two-equation answer is the gate agent's first item. The chapter's
+close is followed by the Knowledge Check for its block.

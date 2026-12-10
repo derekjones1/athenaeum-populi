@@ -12,7 +12,7 @@
  * lints 2–4 read nothing else.
  */
 import { blankPreservingOffsets, mathSpans, shortcodes } from '../lib/content.mjs';
-import { readWords } from '../lib/rubric-run.mjs';
+import { readPlain, readWords } from '../lib/rubric-run.mjs';
 
 const blankRange = (s, from, to) => s.slice(0, from) + blankPreservingOffsets(s.slice(from, to)) + s.slice(to);
 const CHECKS_BLOCK = /^[ \t]*===CHECKS===[ \t]*\n([\s\S]*?)(?=^[ \t]*\{\{<\s*\/selfcheck\s*>\}\})/gm;
@@ -222,6 +222,80 @@ export function writtenAskOverNumberField(text) {
   return hits;
 }
 
+/*
+ * 7. A rubric clause that only restates the stem's premise (18.7: the stem
+ * "Although PF₅ and AsF₅ are stable, nitrogen does not form NF₅ molecules.
+ * Explain this difference …" over the clause "nitrogen cannot form a NF₅
+ * molecule"): ticking it checks nothing the learner was not told. A clause
+ * is that when its content words — lowercased, stop words dropped, plurals
+ * and tenses folded, every negation ("not", "cannot", "without", "n't") one
+ * word "not" — all stand in ONE premise of the stem, and it has two or more
+ * words besides "not". A premise is
+ *   - a sentence of the stem ending "." (or unended) that opens with no
+ *     imperative, nor any clause of it after a comma, a semicolon, or a
+ *     colon ("Explain", "…, use the simulator", "Pick" …: a task, whose
+ *     words a sample-answer criterion repeats), and no question word
+ *     ("What …: NaCl.");
+ *   - the words after "how" or "why" in a sentence that asks or tells how or
+ *     why ("How would you free the diamond without harming it?", "Explain how
+ *     a molecule … can be nonpolar"), "how many", "how much", and "how …
+ *     compare / differ / relate" aside: what the question takes as given;
+ * a stem's link text and labels "(a)" are not read, and a sentence that
+ * prints a reaction arrow is not a premise (an equation's clause repeats it);
+ * and never a sentence that prints "or" or "whether" (its alternatives are a
+ * choice the clause may make: "HClO₄ or HBrO₄?" → "HClO₄ is the stronger
+ * acid"; "K₂O or Na₂O."). A premise that prints "not" is matched only by a
+ * clause that does (a clause denying the premise is an answer). Measured
+ * December 9, 2026 (the 18.7 reading); see CH13B_LINTS_ON.
+ */
+const PREMISE_STOP = new Set(('a an the of to in on at by for with and but is are was were be been being it its this that these those as from into than then so do does did done has have had '
+  + 'can could will would should may might must which who whom whose what when where why how there their they them he she his her we our you your i if each one any both either also only such other very usually ultimately '
+  + 'don doesn didn won isn aren wasn weren hasn haven couldn wouldn shouldn').split(' '));
+const NEGATIONS = new Set(['not', 'no', 'never', 'cannot', 'without', 'nor', 't']);
+const IMPERATIVES = new Set(('identify explain select write draw use open visit predict state indicate compute calculate determine outline complete describe compare sketch give name list read '
+  + 'repeat click drag pick change estimate consider discuss justify show find prepare classify balance rank arrange label place match trace check assume suppose imagine look '
+  + 'define convert propose defend observe set leave test provide distinguish summarize evaluate relate contrast apply choose decide express interpret plot graph design answer '
+  + 'suggest recall think enter type assign examine refer note see').split(' '));
+const QUESTION_OPENERS = new Set(['what', 'which', 'who', 'whom', 'whose', 'where', 'is', 'are', 'was', 'were', 'do', 'does', 'did', 'can', 'could', 'will', 'would', 'should', 'has', 'have', 'true', 'in']);
+const foldWord = (w) => (NEGATIONS.has(w) ? 'not' : w.normalize('NFKC').replace(/ies$/, 'y').replace(/(?:ing|ed|es|s)$/, '').replace(/e$/, ''));
+/** A text's content words as `stemPremiseCheckpoint` compares them. */
+export function premiseWords(text) {
+  return (String(text).toLowerCase().match(/[\p{L}\p{N}+−]+/gu) ?? []).filter((w) => NEGATIONS.has(w) || !PREMISE_STOP.has(w)).map(foldWord).filter(Boolean);
+}
+/** The premises of a stem (plain text): each a list of its words. */
+export function stemPremises(question) {
+  const premises = [];
+  // A sentence ends at ".", "?", or "!" before a space: "1.00 g/mL" and "10.0 s" end none.
+  for (const m of String(question).matchAll(/[\s\S]+?(?:[.?!]+(?=\s|$)|$)/g)) {
+    const sentence = m[0].trim().replace(/^\(?[a-z0-9]{1,3}\)\s*/i, '');
+    if (!sentence || /\b(?:or|whether)\b/i.test(sentence) || /[⟶→⇌⇀↽]/.test(sentence)) continue;
+    const words = sentence.toLowerCase().match(/[\p{L}\p{N}+−]+/gu) ?? [];
+    const opens = sentence.split(/[,;:—]|\band\b/).map((part) => part.trim().toLowerCase().replace(/^(?:(?:now|then|next|first|finally|also)\s+)+/, '').match(/^[\p{L}]+/u)?.[0]);
+    const asks = sentence.endsWith('?') || QUESTION_OPENERS.has(words[0]) || opens.some((w) => IMPERATIVES.has(w));
+    const how = words.findIndex((w, i) => (w === 'how' && !['many', 'much'].includes(words[i + 1])) || w === 'why');
+    // "How does the block's mass compare to …?" takes nothing as given: it asks the comparison.
+    if (how !== -1 && !words.slice(how + 1).some((w) => /^(?:compar|differ|relat)/.test(w))) premises.push(premiseWords(words.slice(how + 1).join(' ')));
+    else if (!asks) premises.push(premiseWords(sentence));
+  }
+  return premises;
+}
+export function stemPremiseCheckpoint(text) {
+  const hits = [];
+  for (const sc of shortcodes(String(text), 'selfcheck')) {
+    const [, tail] = String(sc.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m);
+    if (!tail) continue;
+    // A link's text names another page, not a premise: "(STP is defined in [Section 9.2 …](…).)".
+    const premises = stemPremises(readPlain(String(sc.params.question ?? '').replace(/\[[^\]]*\]\([^)]*\)/g, ' '))).map((words) => new Set(words));
+    for (const line of tail.split('\n').map((l) => l.trim()).filter(Boolean)) {
+      const words = premiseWords(readPlain(line));
+      if (words.filter((w) => w !== 'not').length < 2) continue;
+      const premise = premises.find((p) => words.every((w) => p.has(w)) && p.has('not') === words.includes('not'));
+      if (premise) hits.push({ index: sc.index, message: `selfcheck: checkpoint "${line}" only restates what the stem already tells the learner — a clause is something the answer adds: cut it, or take a run of the model answer that gives the reason, the choice, or the value asked for` });
+    }
+  }
+  return hits;
+}
+
 export const CH13B_LINTS = Object.freeze({
   'sign-outside-variable-math': signOutsideVariableMath,
   'dangling-checkpoint': danglingCheckpoint,
@@ -229,6 +303,7 @@ export const CH13B_LINTS = Object.freeze({
   'overlapping-checkpoints': overlappingCheckpoints,
   'source-note-splits-lead-in': sourceNoteSplitsLeadIn,
   'written-ask-over-number-field': writtenAskOverNumberField,
+  'stem-premise-checkpoint': stemPremiseCheckpoint,
 });
 
 /**
@@ -242,6 +317,10 @@ export const CH13B_LINTS = Object.freeze({
  * 2026, silent after 5.2's and 10.6's stems were cut; widened December 2,
  * 2026 to any case and "describe", read as an imperative, and silent (the
  * five lowercase uses on disk, 1.6's "can you justify" and "To describe",
- * are no imperative).
+ * are no imperative). stem-premise-checkpoint went on for Chemistry on
+ * December 9, 2026 with its four hits fixed (1.2's rusting nail, 7.5's
+ * hydroxylamine, 7.6's nonpolar molecule, 18.3's diamond). The same rule
+ * measured on the life-sciences books that day: 8 in Anatomy and
+ * Physiology, 10 in Biology, 3 in Microbiology (their re-review's to take).
  */
-export const CH13B_LINTS_ON = Object.freeze(['sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in', 'written-ask-over-number-field']);
+export const CH13B_LINTS_ON = Object.freeze(['stem-premise-checkpoint', 'sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in', 'written-ask-over-number-field']);

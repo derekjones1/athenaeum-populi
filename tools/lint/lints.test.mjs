@@ -2522,6 +2522,10 @@ test('a superscript exponent is math noise in prose and the only form a figure h
     [],
     'a trailing ion charge in chemistry prose is the life-sciences playbook\'s own notation',
   );
+  // A bracketed complex ion carries its charge after the bracket (18.9's
+  // printed 83, December 9, 2026).
+  assert.deepEqual(minus('Aluminum hydroxide dissolves in base as [Al(OH)₄]⁻(aq).\n'), [],
+    'the charge of a bracketed complex ion is an ion charge');
   assert.deepEqual(
     minus(APFIG('graph', '{"ariaLabel":"A curve and its inverse.",'
       + '"texts":[{"at":[1,1],"text":"f⁻¹(x)"}]}')),

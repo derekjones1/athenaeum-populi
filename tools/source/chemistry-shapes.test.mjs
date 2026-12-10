@@ -436,3 +436,20 @@ test('chapter 17: a cell schematic is its own shape, unflagged, and names its fo
   }
   assert.deepEqual(formSections({ 'cell-schematic': 1 }), ['Formulas and equations', 'Cell schematics']);
 });
+
+test('chapter 18: "Which is the stronger acid, A or B? Why?" answered with one of them and a reason is a choice with its reason (18.9, 18.11)', () => {
+  const cases = [
+    ['Which is the stronger acid, HClO 4 or HBrO 4 ? Why?', 'HClO _4 is the stronger acid because, in a series of oxyacids with similar formulas, the higher the electronegativity of the central atom, the stronger is the attraction.'],
+    ['Which is the stronger acid, H 2 SO 4 or H 2 SeO 4 ? Why? You may wish to review the chapter on acid-base equilibria.', 'As H _2 SO _4 and H _2 SeO _4 are both oxyacids and their central atoms both have the same oxidation number, the acid strength depends on the relative electronegativity of the central atom. As sulfur is more electronegative than selenium, H _2 SO _4 is the stronger acid.'],
+  ];
+  for (const [stem, answer] of cases) {
+    const read = shapeOf(answer, stem);
+    assert.equal(read.shape, 'sentence');
+    assert.ok(rowsFor({ keyed: true, stem, answer }, read).includes('choice-with-reason'), stem);
+  }
+  const [stem, answer] = cases[0];
+  assert.ok(!rowsFor({ keyed: true, stem: 'Why is HClO 4 a stronger acid than HBrO 4 ?', answer }).includes('choice-with-reason'), 'no alternatives offered');
+  assert.ok(!rowsFor({ keyed: true, stem: 'Which is the stronger acid, HClO 4 or HBrO 4 ?', answer }).includes('choice-with-reason'), 'no why asked');
+  assert.ok(!rowsFor({ keyed: true, stem: stem.replace('HClO 4 or HBrO 4', 'HIO 4 or HFO 4'), answer }).includes('choice-with-reason'), 'the answer names none of the alternatives');
+  assert.ok(!rowsFor({ keyed: true, stem: 'Which is the acid, HClO 4 or HBrO 4 ? Why?', answer }).includes('choice-with-reason'), 'no comparison asked');
+});

@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 18,
-      "mappedSections": 96,
+      "mappedSections": 98,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8132,6 +8132,24 @@
       "moduleId": "m68835",
       "sourceTitle": "Occurrence, Preparation, and Properties of Nitrogen",
       "moduleSha256": "edb54c4343562cef4f28ebeafdd4559cf4c93ead2d7355013feac6243f9d9d79"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.8",
+      "moduleId": "m68836",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Phosphorus",
+      "moduleSha256": "4f10f3620ad73db82200d3c90699b1bbc22cc605ad1764f17b0d5f5633fb96dc"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.9",
+      "moduleId": "m68837",
+      "sourceTitle": "Occurrence, Preparation, and Compounds of Oxygen",
+      "moduleSha256": "a454fba13e8a001d220c37525fd73c10cee31ec38c4eb1bf3b8ddbb39a90337a"
     }
   ],
   "appendices": [

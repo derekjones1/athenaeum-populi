@@ -156,3 +156,30 @@ serious in one line each.
 - **The answer drawings are opened too**: the arrow between resonance
   forms is double-headed, and a pair of half-arrows is an equilibrium
   (18.7's printed 59(e), 63(a), 63(b)).
+- **A state symbol in a key or a model answer is a claim**: read each
+  (s), (l), (g) against the body's own description of the substance and a
+  boiling point (18.8: PF₅(l), which boils at 188.3 K; PCl₅(l) beside "an
+  off-white solid").
+- **"Studies show" over a list is tested member by member** (18.8: a
+  phosphorus pentaiodide whose synthesis a later paper disputes).
+- **A ΔH° beside a body equation is recomputed from Appendix G, and a
+  pair of ionization constants in prose is read against Appendix H row by
+  row** (18.9: ozone's 287 kJ; sulfurous acid's pair, copied from the
+  rows beside it).
+- **An ion's name is read against its formula and the acid it comes
+  from** (18.9: HPO₃²⁻ called "hydrogen phosphate").
+- **A class-wide product name is tested on each member of the page's own
+  table** (18.9: "halic acids … chlorate ions"), and **a cut-off stated
+  by an appendix quantity on the page's own counter-example** ("higher
+  reduction potentials than copper" beside HgO).
+- **A share of the air is a volume figure unless the sentence says mass**
+  — recompute; and **a commercial concentration is read against Appendix
+  F**.
+- **A body sentence is read against the section's own keyed answers**
+  (18.9: aluminum oxide "does not react with acids", and an exercise
+  that keys its reaction with one).
+- **A regulator, a date in the history of chemistry, and "is prepared
+  from" are claims an agency page or a paper settles** (18.9: the FDA
+  for cured meats; nitric acid in the eighth century; hydrogen peroxide
+  from metal peroxides). Say "from memory" for each you could not open:
+  a second reader opens them.

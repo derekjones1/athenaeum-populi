@@ -1,7 +1,7 @@
 // The lints the readings of Chemistry 2e 13.3–13.4 asked for (chemistry-ch13b.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, unbalancedCheckpoint, writtenAskOverNumberField } from './chemistry-ch13b.mjs';
+import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, stemPremiseCheckpoint, unbalancedCheckpoint, writtenAskOverNumberField } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md';
@@ -119,4 +119,29 @@ test('a written ask is read in any case, "describe" too, as an imperative only (
     'Use the description of the cell. Enter E° in V.',
     'The models explain the trend. Enter the value.',
   ]) assert.equal(writtenAskOverNumberField(fillin(q)).length, 0, q);
+});
+
+test('a rubric clause does not only restate a premise the stem asserts (December 9, 2026, 18.7)', () => {
+  const sc = (question, ...checks) => `{{< selfcheck question="${question}" hint="h" >}}\nModel.\n===CHECKS===\n${checks.join('\n')}\n{{< /selfcheck >}}\n`;
+  const hits = (question, ...checks) => stemPremiseCheckpoint(sc(question, ...checks)).map((h) => /checkpoint "([^"]*)"/.exec(h.message)[1]);
+  // The defect: the stem's own premise, in a sentence that states it or in what a how/why question takes as given.
+  const nf5 = 'Although PF₅ and AsF₅ are stable, nitrogen does not form NF₅ molecules. Explain this difference among members of the same group.';
+  assert.deepEqual(hits(nf5, 'nitrogen cannot form a NF₅ molecule', 'it does not have d orbitals', 'to bond with the additional two fluorine atoms'), ['nitrogen cannot form a NF₅ molecule'], '18.7 as drafted');
+  assert.deepEqual(hits(nf5, 'it does not have d orbitals', 'to bond with the additional two fluorine atoms'), [], '18.7 as it stands');
+  assert.deepEqual(hits('When elemental iron corrodes it combines with oxygen in the air to ultimately form red brown iron(III) oxide called rust. If a shiny iron nail is weighed after being coated in a layer of rust, would you expect the mass to have increased, decreased, or remained the same? Explain.', 'increased', 'combined with oxygen in the air', 'increasing the amount of matter and therefore the mass'), ['combined with oxygen in the air'], '1.2: a premise sentence');
+  assert.deepEqual(hits('Suppose you discovered a diamond completely encased in a silicate rock. How would you chemically free the diamond without harming it?', 'a mild solution of hydrofluoric acid', 'would dissolve the silicate', 'would not harm the diamond'), ['would not harm the diamond'], '18.3: what a how-question takes as given');
+  assert.deepEqual(hits('Explain how a molecule that contains polar bonds can be nonpolar.', 'as long as the polar bonds are compensated', 'the molecule can be nonpolar'), ['the molecule can be nonpolar'], '7.6: "Explain how"');
+  // Not the defect: a choice the stem offers, a yes or no, a term or value asked for, a sample-answer criterion.
+  assert.deepEqual(hits('Which is the stronger acid, HClO₄ or HBrO₄? Why?', 'HClO₄ is the stronger acid', 'chlorine is more electronegative than bromine'), [], 'a choice the stem offers');
+  assert.deepEqual(hits('Which compound in the following pair has the larger lattice energy? Explain your choice. K₂O or Na₂O.', 'Na₂O'), [], 'a pair as its own sentence');
+  assert.deepEqual(hits('Nitric oxide is also involved in the decomposition of ozone. Is NO a catalyst for the decomposition? Explain your answer.', 'NO is a catalyst'), [], 'a yes-or-no question');
+  assert.deepEqual(hits('Following the water displacement approach, use the simulator to measure the density of the foam sample.', 'the density of the foam sample', '0.230 g/mL'), [], 'the quantity named');
+  assert.deepEqual(hits('Pick any one of the first 10 elements that you would like to build and state its symbol.', 'picks one of the first 10 elements', 'states its symbol'), [], 'a sample-answer criterion');
+  assert.deepEqual(hits('What is the effect on the concentrations of NO₂⁻, HNO₂, and OH⁻ when the following is added to a solution of KNO₂ in water: NaCl.', 'adding NaCl', 'has no effect'), [], 'a wh-question set with a period');
+  assert.deepEqual(hits('How many electrons do elements in group 1 need to lose in order to achieve a stable electron configuration?', 'elements in group 1 need to lose one electron'), [], '"how many" asks a value');
+  assert.deepEqual(hits('Remove and weigh the foam block. How does the block’s mass compare to the mass of displaced water you calculated in the previous item?', 'the block mass', '2.76 g', 'essentially equal to the mass of displaced water'), [], '1.4: "how … compare" asks the comparison');
+  assert.deepEqual(hits('How does a phylogenetic tree relate to the passing of time?', 'it does not relate to time'), [], 'a negation the stem does not print');
+  assert.deepEqual(hits('The melting point of H₂O(*s*) is 0 °C. Would you expect the melting point of H₂S(*s*) to be −85 °C, 0 °C, or 185 °C?', '−85 °C', 'the melting point of H₂S'), [], 'a value, and the quantity named');
+  assert.equal(CH13B_LINTS['stem-premise-checkpoint'], stemPremiseCheckpoint);
+  assert.ok(CH13B_LINTS_ON.includes('stem-premise-checkpoint'), 'on for Chemistry since December 9, 2026');
 });

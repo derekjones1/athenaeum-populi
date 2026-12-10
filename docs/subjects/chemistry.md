@@ -357,7 +357,16 @@ finished page; an author still lists only the first two kinds.
   else changed: "Classify each of the following changes as physical or
   chemical:" becomes "Classify the following change as physical or
   chemical: condensation of steam". The footer says the lead-ins were
-  restated in the singular.
+  restated in the singular. **A lead-in with a second sentence ("You may
+  wish to review the chapter on …") takes the part in one of two places.**
+  Where its first sentence, restated for the one part, ends in "the
+  following" or "the following molecule", the part follows that sentence
+  after a colon, before the second sentence (18.3: "Write a Lewis
+  structure for the following molecule: H₃BPH₃. You may wish to review
+  …"). Where "the following" stands inside the first sentence, the part
+  follows the whole lead-in (18.7: "For the following, draw the Lewis
+  structure, … and give the hybridization of the nitrogen. You may wish
+  to review … NO₂").
 - **"Enter the … in …" is added only where the source stem leaves the unit
   open**; a unitless constant closes "Enter the value of $K_\text{sp}$."
   **A closing that carries a unit names its quantity in words, as the page
@@ -1103,7 +1112,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
     **And for a question that asks for one of many answers by its own
     words** — "Identify a molecule with …" (7.6), "there may be more than
     one correct answer" (4.2), "Explain how you could …" (1.1): the
-    source's one answer is the sample (gate: `verify:source-keys`).
+    source's one answer is the sample (gate: `verify:source-keys`) — where
+    the source's answer is one of the several, not where it prints every
+    one (18.8's Cl₂ and O₂ parts print both equations and take no label).
 - **A "write a set of …" answer** for ONE orbital or electron is a graded
   `textin` with `answerForm="quantum-numbers"` ("Sets of quantum numbers"),
   which takes any correct set. A set for SEVERAL electrons at once (6.3's
@@ -2192,7 +2203,14 @@ bonding, ion-dipole); the footer says where the options come from.
 ### `open-equation`
 
 `selfcheck`, the source's equation the model answer: an equation `textin`
-takes one reaction. A proton transfer is not this row where a closing can
+takes one reaction. **The test is made part by part**: under a lead-in that
+says "there may be more than one correct answer", a part is open when its
+source answer prints more than one equation or when the page's own body
+gives its reactants more than one product (18.8: P₄ with F₂, Cl₂, and O₂,
+beside "trihalides, PX₃, and pentahalides, PX₅"); the other parts are
+`equation` items. A part whose source answer prints every equation keeps
+them all as the model answer; a part whose source answer is one of the
+several takes the Sample-answer form ("Selfchecks"). A proton transfer is not this row where a closing can
 name its form ("Show by suitable net ionic equations that NH₄⁺ can act as a
 Brønsted-Lowry acid": `equation`, with its `accept`).
 

@@ -91,9 +91,9 @@ chemistry, and nuclear chemistry.
   occurrence and preparation of the representative metals, and the
   structure and general properties of the metalloids and of the nonmetals,
   and the occurrence, preparation, and compounds of hydrogen and properties
-  of carbonates and of nitrogen; the occurrence, preparation, and
-  properties of phosphorus, oxygen, sulfur, the halogens, and the noble
-  gases are being written.
+  of carbonates, of nitrogen, and of phosphorus, and the compounds of
+  oxygen; the occurrence, preparation, and properties of sulfur, the
+  halogens, and the noble gases are being written.
 
 ## Appendices
 

@@ -1859,7 +1859,7 @@ export function lintHugo(src, filename = '', options = {}) {
     }
     return plain;
   };
-  for (const m of withoutMediaText(withoutFigureSpecs(mediaSrc, blank)).matchAll(/(?<![A-Za-z\u2080-\u2089)\u00B2\u00B3\u2074-\u2079])⁻|⁻(?=[\u2070\u00B9\u00B2\u00B3\u2074-\u2079])/g)) {
+  for (const m of withoutMediaText(withoutFigureSpecs(mediaSrc, blank)).matchAll(/(?<![A-Za-z\u2080-\u2089)\]\u00B2\u00B3\u2074-\u2079])⁻|⁻(?=[\u2070\u00B9\u00B2\u00B3\u2074-\u2079])/g)) {
     err(m.index, 'unicode superscript minus — write a braced exponent like 10^{-3} (an ion charge such as `Cl⁻` or `HCO₃⁻` is allowed)');
   }
   // A Unicode superscript DIGIT after an ASCII digit is a POSITIVE numeric

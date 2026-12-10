@@ -255,8 +255,8 @@ Lattice energies calculated for ionic compounds are typically much higher than b
 {{< selfcheck question="When a molecule can form two different structures, the structure with the stronger bonds is usually the more stable form. Use bond energies to predict the correct structure of the hydroxylamine molecule, shown in the figure above." hint="Use the table of bond energies to compare the bonds in the two structures." >}}
 The greater bond energy is in the figure on the left. It is the more stable form.
 ===CHECKS===
-the greater bond energy is in the figure on the left
-it is the more stable form
+the greater bond energy
+is in the figure on the left
 {{< /selfcheck >}}
 
 {{< selfcheck question="Using the standard enthalpy of formation data in [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), show how the standard enthalpy of formation of HCl(*g*) can be used to determine the bond energy." hint="Combine the formation reaction of HCl(g) with those of the gaseous hydrogen and chlorine atoms so that they add up to the breaking of the bond." >}}

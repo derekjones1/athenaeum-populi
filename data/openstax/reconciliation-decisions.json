@@ -12956,6 +12956,274 @@
       "status": "correct-local-source-defect",
       "errataEntry": 3978,
       "rationale": "The figure of the nitric oxide dimer draws the two oxygen atoms on opposite sides of the N–N bond; the dimer measured in the gas is cis-planar (Marinakis and others, The Journal of Physical Chemistry B, 2022). The image is kept as drawn, with a Source note under the figure. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68836",
+      "sourceElementIds": [
+        "fs-idp70485376",
+        "fs-idm2951584",
+        "fs-idp182518880"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3979,
+      "rationale": "The answer to printed exercise 69 writes PF₅(l) in part (c) and PCl₅(l) in part (d); both are gases or solids at room conditions. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68836",
+      "sourceElementIds": [
+        "fs-idm44217280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3980,
+      "rationale": "“phosphorus pentaiodide, [PI₄⁺][I⁻]” is named among the compounds that X-ray studies show to be ionic solids; the work that prepared salts of PI₄⁺ disagrees with the claimed synthesis of PI₅. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68836",
+      "sourceElementIds": [
+        "fs-idp219284192",
+        "fs-idp21181152"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3981,
+      "rationale": "Printed exercise 71 asks for the NaOH needed to neutralize “2.00 g of PCl₃ is an excess of water”; the word is “in”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/08-occurrence-preparation-and-properties-of-phosphorus.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68836",
+      "sourceElementIds": [
+        "fs-idp42036672",
+        "fs-idp5842752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3982,
+      "rationale": "The source alt of the answer drawing for printed 75(b) (PF₅) quotes the label as “Trigonal bipyramidal”, where the drawing prints “Trigonal bipyramid”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm29856000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3983,
+      "rationale": "Ozone's ΔH° of 287 kJ does not follow from Appendix G. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm4279232"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3984,
+      "rationale": "Sulfurous acid's Ka₁ and Ka₂ of 1.2 × 10⁻² and 6.2 × 10⁻⁸ are the values Appendix H gives for other acids. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm58353808"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3985,
+      "rationale": "“the hydrogen phosphate ion, HPO₃²⁻”: the ions of phosphorous acid are phosphites. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp13441040",
+        "fs-idm71724768",
+        "fs-idm57353488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3986,
+      "rationale": "The first of the three equations of oxides with water, Na₂O(s) + H₂O(l) ⟶ NaOH(aq), is unbalanced. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp12136512",
+        "fs-idp94807728",
+        "fs-idm28376624",
+        "fs-idp12678624",
+        "fs-idp107723728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3987,
+      "rationale": "Six misprints: “HCL”, a comma that ends a sentence, “metals oxides”, the key term's “−OH”, “H₂O(aq)” in the Tl₂O equation, and “peroxides ions”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm27686864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3988,
+      "rationale": "Groups 1 and 2 “are reactive enough to combine with nitrogen in the air, so they form mixtures of oxides and ionic nitrides”; of the alkali metals only lithium does (the sister of 3977). Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp152721184"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3989,
+      "rationale": "Oxygen “forms about 20% of the mass of the air”; 20.95% is its share by volume. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm69360784",
+        "fs-idp158351392",
+        "fs-idp19845744"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3990,
+      "rationale": "“metals with higher reduction potentials than copper do not form [oxides] by the direct action of the elements with oxygen”, and the module's own mercury(II) oxide. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp65527104"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3991,
+      "rationale": "Hydrogen peroxide “prepared from metal peroxides”, and the peroxide of calcium formed “by heating the corresponding metal or metal oxide in pure oxygen”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm71724768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3992,
+      "rationale": "“The oxides of the metals of groups 1 and 2 … react with water and form hydroxides”; beryllium oxide is insoluble in water. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp88647200",
+        "fs-idm57353488",
+        "fs-idm56934320"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3993,
+      "rationale": "Aluminum oxide “does not react with acids”, and printed exercise 85(c) answers with its reaction with perchloric acid. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm61348288"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3994,
+      "rationale": "“Alchemists, as early as the eighth century, knew nitric acid”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm7528336"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3995,
+      "rationale": "Suspected: concentrated nitric acid “readily oxidizes hydrochloric acid to chlorine and chlorine dioxide”, where the sources opened name nitrosyl chloride beside chlorine. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp79466448"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3996,
+      "rationale": "“This has prompted the FDA to limit the amount of NaNO₂ in foods”; for cured meats the rules are the Department of Agriculture's. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm69933232",
+        "CNX_Chem_18_09_ClO3Ion"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3997,
+      "rationale": "The halic acids “react with bases to form salts containing chlorate ions”, and the figure's caption, “Chlorate ions, ClO₃⁻, are produced when halic acids react with bases”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idm14417664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3998,
+      "rationale": "The Summary's “All nonmetals except fluorine form multiple oxides”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "fs-idp99137072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 3999,
+      "rationale": "“a viscous 82% solution known as syrupy phosphoric acid”; Appendix F lists commercial phosphoric acid as 85%. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/09-occurrence-preparation-and-compounds-of-oxygen.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68837",
+      "sourceElementIds": [
+        "CNX_Chem_18_09_Sulfrdiox",
+        "fs-idp19907360",
+        "CNX_Chem_18_09_Sulfrtriox",
+        "fs-idp55786576",
+        "CNX_Chem_18_09_SulfrAcid",
+        "fs-idm10377520",
+        "CNX_Chem_18_09_ChloritIon",
+        "fs-idm33972736",
+        "CNX_Chem_18_09_ClO3Ion",
+        "fs-idp90696608",
+        "CNX_Chem_18_09_PerchloIon",
+        "fs-idm61257968"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4000,
+      "rationale": "The source alts of six figures misdescribe their images: the models of sulfur dioxide, sulfur trioxide, and sulfuric acid, and the lone pairs of the chlorite, chlorate, and perchlorate ions. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
     }
   ]
 }
