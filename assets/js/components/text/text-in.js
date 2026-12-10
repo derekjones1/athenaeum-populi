@@ -53,6 +53,7 @@ const MESSAGES = {
 const GUIDE = {
   formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, TeO3^2-.',
   'formula-complex': 'Type subscripts as plain numbers, a complex in square brackets, and its charge after ^: Na3[CrF6], [Ni(H2O)6]^2+.',
+  'formula-complex-ligand': 'Type subscripts as plain numbers, a complex in square brackets with a ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
@@ -68,10 +69,12 @@ const GUIDE = {
 // says nothing the question does not.
 // A formula key holding a complex's square brackets (19.2's coordination
 // formulas) gets the line that shows a bracket, and every other formula field
-// keeps the shorter one (December 10, 2026).
+// keeps the shorter one (December 10, 2026). A key printed with a ligand's
+// abbreviation — (en), (ox), (EDTA), read by check-chem.mjs's LIGANDS — gets
+// the line whose example holds one.
 function guideFor(form, answer = '') {
   const key = String(answer);
-  if (form === 'formula' && /\[/.test(key)) return GUIDE['formula-complex'];
+  if (form === 'formula' && /\[/.test(key)) return GUIDE[/\((?:en|ox|EDTA)\)|(?:en|ox|EDTA)[\]\u2082-\u2089]/.test(key) ? 'formula-complex-ligand' : 'formula-complex'];
   if (form !== 'mass-action') return GUIDE[form];
   if (/k[\u2080-\u2089\u208B]/.test(key)) return GUIDE['mass-action-rate-constants'];
   if (/=.*K[A-Za-z]/.test(key)) return GUIDE['mass-action-constants'];

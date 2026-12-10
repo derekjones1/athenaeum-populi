@@ -1052,3 +1052,63 @@ test('coordination formulas: brackets left out, the charge inside them, the ion 
   assert.equal(checkFormula('[Zn(OH)4]^2-', '[Zn(OH)₄]²⁻').status, 'correct');
   for (const message of [BRACKETS_MESSAGE, CHARGE_INSIDE_BRACKET_MESSAGE, CHARGE_PLACE_MESSAGE, COMPLEX_ION_ALONE_MESSAGE]) assert.doesNotMatch(message, /Zn|Co|Ag|\d/);
 });
+
+// A ligand's abbreviation (Derek, December 10, 2026: taught before the
+// Knowledge Check for chapters 18–21). Until then "en" was no symbol, so
+// 19.2's [Pt(en)₂Cl₂]Cl₂ did not read and a formula holding en was a
+// self-check.
+test('a ligand abbreviation — en, ox, EDTA — reads inside a complex, and is matched as printed', async () => {
+  const {
+    BRACKETS_MESSAGE, COMPLEX_ION_ALONE_MESSAGE, LIGANDS, LIGAND_ABBREVIATION_MESSAGE, LIGAND_CAPITALS_MESSAGE, hasLigandAbbreviation, readSpecies,
+  } = await import('./check-chem.mjs');
+  const form = (message) => ({ status: 'form', message });
+  // The atoms each abbreviation stands for, as the ligand is bound.
+  assert.deepEqual(LIGANDS, { en: { C: 2, H: 8, N: 2 }, ox: { C: 2, O: 4 }, EDTA: { C: 10, H: 12, N: 2, O: 8 } });
+  assert.deepEqual(readSpecies('[Co(en)₃]³⁺')[0].atoms, { Co: 1, C: 6, H: 24, N: 6 });
+  assert.equal(readSpecies('[Co(en)₃]³⁺')[0].charge, 3);
+  assert.deepEqual(readSpecies('[Fe(ox)₃]³⁻')[0].atoms, { Fe: 1, C: 6, O: 12 });
+  assert.deepEqual(readSpecies('[Ca(EDTA)]²⁻')[0].atoms, { Ca: 1, C: 10, H: 12, N: 2, O: 8 });
+  // A sound key, read one way, and shown back as typed.
+  for (const key of ['[Co(en)₃]³⁺', '[Pt(en)₂Cl₂]Cl₂', '[Cr(en)₃](NO₃)₃', '[Fe(ox)₃]³⁻', '[Ca(EDTA)]²⁻']) {
+    assert.equal(chemKeyProblem(key, 'formula'), null, key);
+    assert.ok(hasLigandAbbreviation(key), key);
+  }
+  assert.ok(!hasLigandAbbreviation('[Co(NH₃)₆]³⁺'));
+  assert.equal(previewChem('[Co(en)3]3+', 'formula'), '[Co(en)₃]³⁺');
+  assert.equal(previewChem('[Pt(en)2Cl2]Cl2', 'formula'), '[Pt(en)₂Cl₂]Cl₂');
+  // Correct: the key as a keyboard types it.
+  for (const typed of ['[Co(en)3]3+', '[Co(en)3]^3+', '[Co(en)₃]³⁺']) assert.equal(formula(typed, '[Co(en)₃]³⁺'), 'correct', typed);
+  assert.equal(formula('[Pt(en)2Cl2]Cl2', '[Pt(en)₂Cl₂]Cl₂'), 'correct');
+  assert.equal(formula('[Cr(en)3](NO3)3', '[Cr(en)₃](NO₃)₃'), 'correct');
+  assert.equal(formula('[Fe(ox)3]3-', '[Fe(ox)₃]³⁻'), 'correct');
+  assert.equal(formula('[Ca(EDTA)]2-', '[Ca(EDTA)]²⁻'), 'correct');
+  assert.equal(formula('[Ca(edta)]2-', '[Ca(EDTA)]²⁻'), 'correct', 'EDTA in small letters');
+  // Wrong: another count, another ligand, another charge.
+  for (const typed of ['[Co(en)2]^3+', '[Co(ox)3]^3+', '[Co(en)3]^2+', '[Co(NH3)6]^3+', '[Pt(en)2Cl2]']) {
+    assert.deepEqual(checkFormula(typed, typed === '[Pt(en)2Cl2]' ? '[Pt(en)₂Cl₂]Cl₂' : '[Co(en)₃]³⁺'), { status: 'incorrect' }, typed);
+  }
+  // Form: the ligand written out, the brackets left out, the capitals, the
+  // order inside the bracket, and the ion of a salt.
+  assert.deepEqual(checkFormula('[Co(C2H8N2)3]^3+', '[Co(en)₃]³⁺'), form(LIGAND_ABBREVIATION_MESSAGE));
+  assert.deepEqual(checkFormula('[Co(H2NCH2CH2NH2)3]^3+', '[Co(en)₃]³⁺'), form(LIGAND_ABBREVIATION_MESSAGE));
+  assert.deepEqual(checkFormula('[Fe(C2O4)3]3-', '[Fe(ox)₃]³⁻'), form(LIGAND_ABBREVIATION_MESSAGE));
+  assert.doesNotMatch(LIGAND_ABBREVIATION_MESSAGE, /\ben\b|ethylenediamine|oxalat|EDTA|\d/, 'names no ligand and no number');
+  assert.deepEqual(checkFormula('Co(en)3^3+', '[Co(en)₃]³⁺'), form(BRACKETS_MESSAGE), 'not "fix the capitals"');
+  assert.deepEqual(checkFormula('[Co(En)3]^3+', '[Co(en)₃]³⁺'), form(LIGAND_CAPITALS_MESSAGE));
+  assert.deepEqual(checkFormula('[co(en)3]^3+', '[Co(en)₃]³⁺'), form(LIGAND_CAPITALS_MESSAGE));
+  assert.equal(checkFormula('[PtCl2(en)2]Cl2', '[Pt(en)₂Cl₂]Cl₂').message, 'That has the right atoms — now write the formula in its usual order and grouping.');
+  assert.deepEqual(checkFormula('[Pt(en)2Cl2]^2+', '[Pt(en)₂Cl₂]Cl₂'), form(COMPLEX_ION_ALONE_MESSAGE));
+  // A key written out is not answered by the abbreviation: form, the usual sentence.
+  assert.equal(checkFormula('[Fe(ox)3]3-', '[Fe(C₂O₄)₃]³⁻').status, 'form');
+  // Read only inside a complex's brackets: the letters alone are no formula,
+  // so no word and no element-free string becomes one.
+  for (const text of ['en', 'ox', 'EDTA', 'oxen', 'Coen3', 'Co(en)3']) assert.deepEqual(readSpecies(text), [], text);
+  assert.equal(formula('en', 'Sn'), 'incorrect');
+  // In an equation the free ligand is a species.
+  const ENNI = 'Ni²⁺(aq) + 3en(aq) ⟶ [Ni(en)₃]²⁺(aq)';
+  assert.equal(chemKeyProblem(ENNI, 'equation'), null);
+  assert.equal(equation('Ni2+ + 3en -> [Ni(en)3]2+', ENNI), 'correct');
+  assert.equal(equation('Ni2+ + 2en -> [Ni(en)3]2+', ENNI), 'incorrect');
+  assert.equal(previewChem('Ni2+ + 3en -> [Ni(en)3]2+', 'equation'), 'Ni²⁺ + 3en ⟶ [Ni(en)₃]²⁺');
+});
+

@@ -14,6 +14,14 @@
   The inner content may end with a `===CHECKS===` line followed by 2–6
   rubric checkpoints — clauses of the model answer, one per line — rendered
   as check-off boxes ("Did your answer mention:") under the model answer.
+  A clause is rendered as inline Markdown by the mathtext partial, as a stem
+  is: `*E. coli*` is italic, as in the model answer above it, and `\$` is a
+  dollar sign (until December 10, 2026 a clause printed as plain text, with
+  its asterisks and its backslash). A clause holds no link, so `](` is
+  escaped first: `Na[Al(OH)₄](aq)` is a formula with its state symbol, which
+  Markdown would read as a link to "aq" (Chemistry 18's two clauses). The
+  lint still refuses `$` math and HTML tags in a clause, so the escape never
+  lands inside a formula.
   Still ungraded and unstored; the lint holds each clause to the model
   answer's own words, and verify-source-keys judges only the model part.
 
@@ -65,7 +73,7 @@
         <p class="ap-selfcheck-checkpoints-lead">Did your answer mention:</p>
         <ul class="ap-selfcheck-checkpoints-list">
           {{- range $checks }}
-          <li class="ap-selfcheck-checkpoint"><label><input type="checkbox" disabled> {{ . }}</label></li>
+          <li class="ap-selfcheck-checkpoint"><label><input type="checkbox" disabled> {{ partial "mathtext" (replace . "](" `]\(`) }}</label></li>
           {{- end }}
         </ul>
       </div>

@@ -662,6 +662,12 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     { shown: '[Cr(NH3)6][Co(CN)6]', key: '[Co(NH₃)₆][Cr(CN)₆]', form: 'formula', status: 'incorrect' },
     { shown: '[Co(NH3)5Cl]Br', key: '[Co(NH₃)₅Br]Cl', form: 'formula', status: 'incorrect' },
     { shown: '[PtCl2(NH3)2]', key: '[Pt(NH₃)₂Cl₂]', form: 'formula', status: 'form', aside: true },
+    // A ligand's abbreviation (December 10, 2026): read inside a complex.
+    { shown: '[Co(en)3]^3+', key: '[Co(en)₃]³⁺', form: 'formula', status: 'correct' },
+    { shown: '[Pt(en)2Cl2]Cl2', key: '[Pt(en)₂Cl₂]Cl₂', form: 'formula', status: 'correct' },
+    { shown: '[Co(C2H8N2)3]^3+', key: '[Co(en)₃]³⁺', form: 'formula', status: 'form' },
+    { shown: '[Co(En)3]^3+', key: '[Co(en)₃]³⁺', form: 'formula', status: 'form', aside: true },
+    { shown: 'Co(en)3^3+', key: '[Co(en)₃]³⁺', form: 'formula', status: 'form', aside: true },
     // Chapter 5: a fractional coefficient, the doubled equation, and (s, graphite) (November 14, 2026).
     { shown: '4C + 5H2 + 1/2O2 -> C2H5OC2H5', key: ETHER, form: 'equation', status: 'correct' },
     { shown: '4C + 5H2 + 0.5O2 -> C2H5OC2H5', key: ETHER, form: 'equation', status: 'correct' },
@@ -1204,7 +1210,12 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   // A formula key that holds a complex's square brackets gets its own line
   // (19.2), so the guide under every other formula field is not lengthened.
   assert.deepEqual(pieces(GUIDE['formula-complex']), ['Na3[CrF6],', '[Ni(H2O)6]^2+.']);
-  assert.match(component, /if \(form === 'formula' && \/\\\[\/\.test\(key\)\) return GUIDE\['formula-complex'\];/);
+  assert.match(component, /if \(form === 'formula' && \/\\\[\/\.test\(key\)\) return GUIDE\[.*\? 'formula-complex-ligand' : 'formula-complex'\];/);
+  // …and one printed with a ligand's abbreviation, the line whose example holds one.
+  assert.deepEqual(pieces(GUIDE['formula-complex-ligand']), ['[Ni(en)3]^2+.']);
+  const ligandKey = new RegExp(/GUIDE\[(\/.+\/)\.test\(key\) \? 'formula-complex-ligand'/.exec(component)[1].slice(1, -1));
+  for (const key of ['[Co(en)₃]³⁺', '[Pt(en)₂Cl₂]Cl₂', '[Fe(ox)₃]³⁻', '[Ca(EDTA)]²⁻', '[Coen₃]³⁺']) assert.ok(ligandKey.test(key), key);
+  for (const key of ['[Co(NH₃)₆]³⁺', 'Na₃[CrF₆]', '[Fe(CN)₆]⁴⁻', '[Zn(OH)₄]²⁻']) assert.ok(!ligandKey.test(key), key);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);

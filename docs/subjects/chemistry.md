@@ -1184,13 +1184,13 @@ digits, never states the shape of the result. The line is drawn by pairs:
   rows. A defective rubric over
   a sound model answer is ours: it is fixed with no note. A clause that
   would need math or a superscript names the quantity in words: a
-  checkpoint renders neither (the lint refuses `$` math and HTML tags
-  there, not a Unicode superscript). **Nor does a checkpoint render
-  Markdown emphasis**: it prints `*cis*` and `(*s*)` with their
-  asterisks, so a clause writes cis and NaCl(s) plain while the model
-  answer above the line keeps its italics (Sections 19.1 and 19.2; lint
-  `rubric-emphasis`, off until 13.3's and 13.4's one clause each are
-  rewritten).
+  checkpoint takes neither (the lint refuses `$` math and HTML tags
+  there, not a Unicode superscript). **A checkpoint does render Markdown
+  emphasis**, as inline Markdown through the `mathtext` partial: a
+  clause may keep the italics of the model answer it is copied from, or
+  go without them. A bracketed formula with a state symbol,
+  `Na[Al(OH)₄](aq)`, stays text — the shortcode escapes `](`, and
+  `audit:build` refuses a checkpoint that renders a link.
 
 ### Source defects and Source notes
 
@@ -2499,7 +2499,10 @@ charge, hydrate, coefficients — where a plain `textin` reads words:
 it** ("Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2,
 TeO3^2-."; a formula key that holds a complex's square brackets gets
 "Type subscripts as plain numbers, a complex in square brackets, and its
-charge after ^: Na3[CrF6], [Ni(H2O)6]^2+." (Section 19.2); an equation
+charge after ^: Na3[CrF6], [Ni(H2O)6]^2+." (Section 19.2), and one printed
+with a ligand's abbreviation "Type subscripts as plain numbers, a complex
+in square brackets with a ligand’s abbreviation as printed, and its charge
+after ^: [Ni(en)3]^2+."; an equation
 field's adds the arrow, an example with charges and states, and "The
 state symbols (s), (l), (g), and (aq) are optional."),
 and it shows what it has read in the book's print as the learner types
@@ -2545,6 +2548,8 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `KAg(CN)2`, `Zn(OH)4^2-` | `K[Ag(CN)₂]`, `[Zn(OH)₄]²⁻` | form | "That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside." |
 | `[Zn(OH)4^2-]` | `[Zn(OH)₄]²⁻` | form | "That is the right complex — now write its charge after the closing square bracket, outside it." A charge inside that is not the key's (`[Zn(OH)4^3-]`): incorrect, "A complex’s charge goes after its closing square bracket, outside it." |
 | `[Co(H2O)6]^2+` | `[Co(H₂O)₆]Cl₂` | form | "That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge." Only with the charge the counter-ions give it; another complex or charge is incorrect |
+| `[Co(en)3]^3+`, `[Pt(en)2Cl2]Cl2` | `[Co(en)₃]³⁺`, `[Pt(en)₂Cl₂]Cl₂` | correct | A ligand's abbreviation — en, ox, EDTA (either case) — is read inside a complex's square brackets as one unit with its ligand's atoms, and matched as printed |
+| `[Co(C2H8N2)3]^3+` | `[Co(en)₃]³⁺` | form | "That has the right atoms — now write the ligand by its abbreviation, as the question prints it." The capitals wrong (`[Co(En)3]^3+`): "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter, and a ligand’s abbreviation is typed as the question prints it." The brackets left out (`Co(en)3^3+`): the bracket sentence of the row above |
 | `[Cr(NH3)6][Co(CN)6]`, `[Co(NH3)5Cl]Br` | `[Co(NH₃)₆][Cr(CN)₆]`, `[Co(NH₃)₅Br]Cl` | incorrect | A coordination or ionization isomer is another compound. Ligands reordered inside a bracket (`[PtCl2(NH3)2]` for `[Pt(NH₃)₂Cl₂]`), or the ions in another order, keep the "usual order and grouping" sentence |
 | `4C + 5H2 + 1/2O2 -> C2H5OC2H5`, `4C + 5H2 + 0.5O2 -> C2H5OC2H5`, `2Na + C + 3/2O2 -> Na2CO3`, `2Na + C + 1.5O2 -> Na2CO3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)`, `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | A fraction is read typed as 1/2, ½, 0.5, 3/2, 1.5, or 1½, and "Read as:" prints it as the key does |
 | `8C + 10H2 + O2 -> 2C2H5OC2H5`, `4Na + 2C + 3O2 -> 2Na2CO3` | the same keys | form | "That balances, but the question asks for the equation written for one mole, so a coefficient may be a fraction. Type a fraction as 1/2." A key with a fractional coefficient is graded at its own scale; the message names no substance and never says "smallest whole-number coefficients" |
@@ -2658,13 +2663,16 @@ Rules for the key and the stem:
 - **A formula or equation the stem prints is replayed** (`verify:replay`):
   "Determine the empirical formula: sucrose, C₁₂H₂₂O₁₁" is answered by its
   own stem, and is recorded as a sound coincidence or it fails.
-- **A coordination formula is read by the formula grader, with three
+- **A coordination formula is read by the formula grader, with two
   limits** (Section 19.2): ligands written in another order inside a
   bracket are told "now write the formula in its usual order and
-  grouping" (the row above), so the key is the source's order; the
-  abbreviation "en" is no element symbol and is not read, so a formula
-  that holds en is a `selfcheck` (19.2 printed 27(g), [Pt(en)₂Cl₂]²⁺'s
-  isomers); and a count asked of a complex — its unpaired electrons, its
+  grouping" (the row above), so the key is the source's order; and a
+  ligand's abbreviation is read only for en, ox, and EDTA (`LIGANDS` in
+  `check-chem.mjs`), so a key with another abbreviation — py, which
+  19.2 prints in one stem — fails the key lint until the abbreviation
+  and its atoms are added there. The stem of an item keyed with an
+  abbreviation prints it, since the feedback sends the learner to "the
+  abbreviation, as the question prints it". A count asked of a complex — its unpaired electrons, its
   coordination number — is a `fillin` count with the bare digit as its
   `answerDisplay` ("Numeric keys", "`answerDisplay`").
 - **Not read by these forms**, and a `selfcheck` until the chapter that
@@ -3586,9 +3594,6 @@ was decided:
   passage of the same page or a neighbouring page.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
-- `rubric-emphasis` (`tools/lint/chemistry-ch19.mjs`) is built and off: 2
-  hits, 13.3's "AgCl(*s*)" (line 254) and 13.4's "1 *M*" (line 568), each
-  a clause to write plain.
 - No lint reads an added question that presumes a yes/no choice's answer
   (19.3 printed 45's "Which isomers does it have?"): a page cannot tell an
   added sentence from the source's without the CNXML.

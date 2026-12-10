@@ -18289,3 +18289,93 @@ Carried, unchanged: the items of the entries above.
 Chapter 20, Organic Chemistry (four sections). It needs an answer form
 for structures and IUPAC organic names approved before authoring; the
 Knowledge Check for chapters 18–21 follows chapter 21.
+
+## The four recommendations of the chapter 19 entry applied — rubric checkpoints rendered as inline Markdown in every book, the unused lint retired, and the formula grader taught en, ox, and EDTA (December 10, 2026)
+
+A fix pass over a shared shortcode and the shared formula grader, by
+`docs/re-review/README.md`; no page under `content/` was edited. Derek's
+instruction: "Let's apply your recommendations", with items 1–4 of the
+chapter 19 entry pasted. Close-out: `npm test` green (13,105 tests;
+`verify:source-keys` 9,307 confirmed, coverage 6,075, ledger 20,568 — no
+baseline moved); `verify:replay` 10,570 spans, none accepted; build and
+`check:build` green; the browser suite green (211 passed).
+
+### The recommendations
+
+1. **Rubric checkpoints print Markdown asterisks** — done, in the
+   shortcode. `layouts/shortcodes/selfcheck.html` renders each
+   `===CHECKS===` clause through the `mathtext` partial, as a stem is
+   rendered, so `*E. coli*` and `(*s*)` are italic in every book. Measured
+   on the built site before and after, all 9,176 clauses: 380 changed and
+   each change is accounted for — 33 clauses gained their italics (the 31
+   Biology and Microbiology clauses and Chemistry 13.3's and 13.4's), 234
+   had straight quotes curled and 121 had "..." set as an ellipsis, as
+   the model answer above them already prints both, one backticked RNA
+   sequence became code as in its model answer, and one Microbiology
+   clause that printed "\$1.2 billion" with its backslash prints the
+   dollar sign. **One regression was found by that reading and closed
+   before it shipped:** Chemistry 18's two clauses with
+   `Na[Al(OH)₄](aq)` came out as a link to "aq", because a bracketed
+   formula followed by a state symbol is Markdown's link form. The
+   shortcode escapes `](` in a clause, and `audit:build` now refuses a
+   checkpoint that renders a link or prints a backslash before a dollar
+   sign. The `rubric-emphasis` lint, written off and never on, is
+   deleted with its tests; the playbook's sentence that a checkpoint
+   prints its asterisks now says it renders them, and the two sentences
+   in `life-sciences.md` and `anatomy-physiology.md` that called a
+   checkpoint plain text say what the lint still refuses (math, tags).
+2. **`source_objectives: none`** — kept; nothing changed.
+3. **"triscarbonatocobaltate(III)" grades incorrect** — left; nothing
+   changed.
+4. **The formula grader reads a ligand's abbreviation** — done.
+   `check-chem.mjs` holds `LIGANDS` (en C₂H₈N₂, ox C₂O₄, EDTA
+   C₁₀H₁₂N₂O₈, the ligand as bound) and reads an abbreviation as one unit
+   inside a complex's square brackets, or anywhere in an equation, where
+   the free ligand is a species. `[Co(en)3]^3+` is the key
+   `[Co(en)₃]³⁺`; the ligand written out as atoms is "form" with a new
+   sentence ("now write the ligand by its abbreviation, as the question
+   prints it"); wrong capitals get the capitals sentence with a clause
+   about abbreviations; the brackets left out get the bracket sentence
+   (it was "fix the capitals" on the first trial); another count, ligand,
+   or charge is incorrect. The letters alone ("en", "ox", "oxen") are
+   still no formula, so no lint that asks whether a word reads as a
+   formula changed its answer — the whole suite passed unchanged. A key
+   printed with an abbreviation gets its own typing-guide line
+   ("…a complex in square brackets with a ligand’s abbreviation as
+   printed…: [Ni(en)3]^2+."). Tests: one in `check-chem.test.mjs`, five
+   rows and the guide in `documentation.test.mjs`, two rows and the
+   limits paragraph in the playbook. `molar-mass.mjs` reads the same
+   atoms, so a molar mass of an en complex is now checked.
+
+### What this run did not do
+
+- No finished item was converted from a self-check: 19.2's printed 27(g)
+  asks for isomers to be drawn, which no abbreviation makes gradable.
+- The rendered checkpoints were measured from the built HTML, all of
+  them, not read in a browser by an agent; the browser suite's two
+  checkpoint tests passed.
+
+### For Derek
+
+1. **A checkpoint could now carry `$…$` math and tags**, since it is
+   rendered as a stem is; the lint still refuses both.
+   *Recommendation:* leave the lint as it is — Chemistry's copy rule
+   reads a clause as a plain-text run of the model answer, and lifting
+   the refusal is a change to that rule and two gates, for no clause
+   that needs it today.
+2. **Chapter 19's clauses were written plain** ("cis", "NaCl(s)") while
+   the lint was being drafted and could take their italics back.
+   *Recommendation:* leave; a plain clause is sound, and the rule now
+   allows either.
+3. **py is not in `LIGANDS`** though 19.2 prints it in one stem (a
+   drawing). *Recommendation:* add an abbreviation when a key first
+   needs it — the key lint refuses the key until then, so it cannot be
+   missed.
+
+Carried, unchanged: items 5–7 of the chapter 19 entry and the items of
+the entries above it.
+
+### Next
+
+Chapter 20, Organic Chemistry (four sections), which needs an answer form
+for structures and IUPAC organic names approved before authoring.

@@ -3489,12 +3489,13 @@ export function lintHugo(src, filename = '', options = {}) {
         if (UNESCAPED_DOLLAR_RE.test(checkpoint)) {
           err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} must not contain \`$\` math — checkpoints are checkbox labels`);
         } else if (/<[a-z][a-z0-9]*(\s[^>]*)?>/i.test(checkpoint)) {
-          // Checkpoint labels render as PLAIN TEXT (the component sets
-          // textContent, not innerHTML), so a raw tag prints as literal tag
-          // soup — caught on a rendered crop of 19.1's Hardy-Weinberg rubric
-          // (p<sup>2</sup> printed verbatim). Use a Unicode glyph (p²) or
-          // reword the clause; the model answer above may keep its HTML.
-          err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} contains a raw HTML tag — checkpoints render as plain text, so use a Unicode glyph or reword`);
+          // Checkpoint labels rendered as PLAIN TEXT until December 10,
+          // 2026, so a raw tag printed as literal tag soup — caught on a
+          // rendered crop of 19.1's Hardy-Weinberg rubric (p<sup>2</sup>
+          // printed verbatim). A label is now inline Markdown (italics
+          // render), and the rule stands as written: a Unicode glyph (p²) or
+          // a reworded clause; the model answer above may keep its HTML.
+          err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} contains a raw HTML tag — a checkpoint is a checkbox label that takes Markdown italics and no tags, so use a Unicode glyph or reword`);
         } else if (rubricIsWordRun) {
           // Chemistry 2e (November 15, 2026, Derek): a checkpoint is COPIED
           // from the model answer, a run of its words — never reworded, and

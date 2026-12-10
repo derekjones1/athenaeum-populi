@@ -496,7 +496,8 @@ Lessons — baseline rules this book's vocabulary makes easy to break:
 - **An equation inside `alt` or `longdesc` takes Unicode subscripts**
   (`P₁V₁ = P₂V₂`): the ASCII-formula lint rejects "P1V1" there, and math
   is never in an attribute *(chapter 22)*. A selfcheck rubric checkpoint
-  is plain text too (the lint rejects a raw HTML tag there), so a partial
+  takes no tag either (the lint rejects a raw HTML tag there; its Markdown
+  italics do render), so a partial
   pressure in a checkpoint is the attribute form `PCO₂`, never
   `P<sub>CO₂</sub>` *(chapter 26)*.
 - **A compound's hyphen or en dash follows its own module.** Chapter 26's

@@ -43,6 +43,8 @@
  *   arrows       `->`, `-->`, `→`, `⟶`, `=`; `<=>`, `⇌` for an equilibrium
  *   electrons    `e-`, `e^-`, `e⁻`
  *   mass number  before the symbol: `^14C`, `¹⁴C`, `14C` (a formula only)
+ *   ligand       inside a complex's square brackets, the abbreviation as
+ *                printed: `[Co(en)3]^3+`, `[Fe(ox)3]^3-`, `[Ca(EDTA)]^2-`
  *
  * A bare `SO42-` is ambiguous on its face (four oxygens and 2−, or forty-two
  * and 1−). The KEY is never ambiguous — the lint requires its charges as
@@ -148,8 +150,35 @@ function prepare(raw) {
     .replace(/[·•∙⋅*]/g, '·');
 }
 
-/** Parse a run of symbols, groups, and counts from `text[start]`; null when it does not read. */
-function parseBody(text, start, closer) {
+/**
+ * The ligand abbreviations a coordination formula is printed with (Chemistry
+ * 2e 19.2: "[Co(en)₃]³⁺", "[Pt(en)₂Cl₂]Cl₂"), each with the atoms of the
+ * ligand as it is bound: ethylenediamine H₂NCH₂CH₂NH₂, oxalate C₂O₄²⁻, and
+ * EDTA⁴⁻ (O₂CCH₂)₂NCH₂CH₂N(CH₂CO₂)₂. Until December 10, 2026 a formula
+ * holding one did not read, and its item was a self-check. An abbreviation
+ * is read only inside a complex's square brackets — "ox" and "en" alone are
+ * no formula — or anywhere in an equation, where the free ligand is a
+ * species (`Ni^2+ + 3en -> [Ni(en)3]^2+`), and is one unit, as an element's symbol is: it is matched to
+ * the key's as printed, so `[Co(en)3]^3+` is the key and the ligand written
+ * out, `[Co(C2H8N2)3]^3+`, is the right atoms in another writing ("form").
+ * "en" and "ox" are small letters, as printed; EDTA is read in either case.
+ */
+export const LIGANDS = Object.freeze({
+  en: Object.freeze({ C: 2, H: 8, N: 2 }),
+  ox: Object.freeze({ C: 2, O: 4 }),
+  EDTA: Object.freeze({ C: 10, H: 12, N: 2, O: 8 }),
+});
+const LIGAND_AT = /^(?:en|ox|EDTA|edta)(?![a-z])/;
+/** Whether a formula's text holds a ligand abbreviation inside a square bracket. */
+export const hasLigandAbbreviation = (raw) => readSpecies(raw).some((reading) => reading.ligands);
+const holdsLigand = (items) => items.some((item) => Boolean(item.lig) || (item.group ? holdsLigand(item.group) : false));
+
+/**
+ * Parse a run of symbols, groups, and counts from `text[start]`; null when it
+ * does not read. `complex` is true inside a square bracket, where a ligand's
+ * abbreviation reads.
+ */
+function parseBody(text, start, closer, complex = false) {
   const items = [];
   let i = start;
   while (i < text.length) {
@@ -157,10 +186,14 @@ function parseBody(text, start, closer) {
     if (closer && c === closer) return { items, end: i + 1 };
     let item = null;
     if (c === '(' || c === '[') {
-      const inner = parseBody(text, i + 1, c === '(' ? ')' : ']');
+      const inner = parseBody(text, i + 1, c === '(' ? ')' : ']', complex || c === '[');
       if (!inner || !inner.items.length) return null;
       item = { group: inner.items, bracket: c === '[' };
       i = inner.end;
+    } else if (complex && LIGAND_AT.test(text.slice(i))) {
+      const [typed] = LIGAND_AT.exec(text.slice(i));
+      item = { lig: typed === 'edta' ? 'EDTA' : typed };
+      i += typed.length;
     } else if (/[A-Z]/.test(c)) {
       const two = text.slice(i, i + 2);
       const symbol = /^[A-Z][a-z]$/.test(two) && ELEMENTS.has(two) ? two : c;
@@ -185,9 +218,9 @@ function parseBody(text, start, closer) {
   return closer ? null : { items, end: i };
 }
 
-const serialize = (items) => items.map((item) => `${item.el ?? `(${serialize(item.group)})`}${item.n > 1 ? item.n : ''}`).join('');
+const serialize = (items) => items.map((item) => `${item.el ?? item.lig ?? `(${serialize(item.group)})`}${item.n > 1 ? item.n : ''}`).join('');
 /** As typed, square brackets kept: what the field shows back. */
-const serializeShown = (items) => items.map((item) => `${item.el ?? (item.bracket ? `[${serializeShown(item.group)}]` : `(${serializeShown(item.group)})`)}${item.n > 1 ? item.n : ''}`).join('');
+const serializeShown = (items) => items.map((item) => `${item.el ?? item.lig ?? (item.bracket ? `[${serializeShown(item.group)}]` : `(${serializeShown(item.group)})`)}${item.n > 1 ? item.n : ''}`).join('');
 
 /**
  * A group taken once is only grouping INSIDE AN EQUATION: `[Ag(NH₃)₂]⁺` is
@@ -204,6 +237,7 @@ const flatten = (items) => items.flatMap((item) => (item.group && item.n === 1 ?
 function addAtoms(items, times, atoms) {
   for (const item of items) {
     if (item.el) atoms[item.el] = (atoms[item.el] || 0) + item.n * times;
+    else if (item.lig) for (const [el, n] of Object.entries(LIGANDS[item.lig])) atoms[el] = (atoms[el] || 0) + n * item.n * times;
     else addAtoms(item.group, item.n * times, atoms);
   }
   return atoms;
@@ -220,9 +254,12 @@ const fraction = (text) => {
 /**
  * Every reading of one species: `[{ canon, atoms, charge, mass, state, coef }]`,
  * empty when the text is not a formula. `equation` reads a leading number as
- * a coefficient; a formula reads it as a mass number.
+ * a coefficient; a formula reads it as a mass number. `ligands` reads a
+ * ligand's abbreviation outside square brackets as well as inside them: an
+ * equation does, and checkFormula does for a response to a key that holds one
+ * (so "Co(en)3^3+" is told its brackets are missing, not its capitals).
  */
-export function readSpecies(raw, { equation = false } = {}) {
+export function readSpecies(raw, { equation = false, ligands = equation } = {}) {
   let text = prepare(raw).replace(/\s+/g, '');
   if (!text) return [];
   let state = null;
@@ -274,7 +311,7 @@ export function readSpecies(raw, { equation = false } = {}) {
     atomic = Number(lowFirst[1]);
     text = text.slice(lowFirst[0].length);
   }
-  const body = parseBody(text, 0, null);
+  const body = parseBody(text, 0, null, ligands);
   if (!body || !body.items.length) return [];
   let rest = text.slice(body.end);
   // A hydrate: ·5H2O. A full stop is the same dot when a formula follows it.
@@ -336,7 +373,8 @@ export function readSpecies(raw, { equation = false } = {}) {
     // element: what a written atomic number is held to.
     const symbols = Object.keys(atoms);
     const expected = symbols.length === 1 ? ATOMIC_NUMBER.get(symbols[0]) ?? null : null;
-    return { canon, loose, shown, atoms, charge, mass, atomic, expected, state, allotrope, coef };
+    const ligands = holdsLigand(items);
+    return { canon, loose, shown, atoms, charge, mass, atomic, expected, state, allotrope, coef, ligands };
   });
 }
 
@@ -388,6 +426,8 @@ function unsignedCharge(input, keyReadings) {
 export const BRACKETS_MESSAGE = 'That has the right atoms — now put the complex in square brackets: the metal and its ligands inside, its charge or other ions outside.';
 export const CHARGE_INSIDE_BRACKET_MESSAGE = 'That is the right complex — now write its charge after the closing square bracket, outside it.';
 export const CHARGE_PLACE_MESSAGE = 'A complex’s charge goes after its closing square bracket, outside it.';
+export const LIGAND_ABBREVIATION_MESSAGE = 'That has the right atoms — now write the ligand by its abbreviation, as the question prints it.';
+export const LIGAND_CAPITALS_MESSAGE = 'Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter, and a ligand’s abbreviation is typed as the question prints it.';
 export const COMPLEX_ION_ALONE_MESSAGE = 'That is the complex ion alone. The answer is the whole compound: add the ions outside the square brackets that balance its charge.';
 /** A formula's text with subscripts and superscripts as typed digits, no spaces or underscores. */
 const flatFormula = (raw) => prepare(raw).replace(/[_\s]/g, '');
@@ -421,7 +461,7 @@ function complexIonOfSalt(key) {
 }
 /** Each bracket group's atoms, as a sorted list of composition strings (null where a group does not read). */
 const groupCompositions = (text) => bracketGroups(text).map((group) => {
-  const [reading] = readSpecies(group.slice(1, -1));
+  const [reading] = readSpecies(group.slice(1, -1), { ligands: true });
   return reading ? Object.keys(reading.atoms).sort().map((el) => `${el}${reading.atoms[el]}`).join(' ') : null;
 }).sort();
 
@@ -450,10 +490,13 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
     // Another complex or charge, written the same way: still wrong, and told where a charge goes.
     if (!readSpecies(input).length && moved.some((text) => readSpecies(text).length)) return { status: 'incorrect', message: CHARGE_PLACE_MESSAGE };
   }
-  const readings = readSpecies(input);
+  // A key printed with a ligand's abbreviation: the abbreviation is read in
+  // the response wherever it stands, so a missing bracket is told as one.
+  const abbreviated = keyReadings.some((key) => key.ligands);
+  const readings = readSpecies(input, { ligands: abbreviated });
   if (!readings.length) {
     if (keys.some((member) => flatLetters(member) === flatLetters(input))) {
-      return { status: 'form', message: 'Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter.' };
+      return { status: 'form', message: abbreviated ? LIGAND_CAPITALS_MESSAGE : 'Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter.' };
     }
     return { status: 'incorrect', message: 'That does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2.' };
   }
@@ -472,7 +515,7 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
   const bracketed = keys.filter((member) => bracketGroups(flatFormula(member)).length);
   const typedText = flatFormula(input);
   if (bracketed.length && !/\[/.test(typedText)) {
-    const stripped = bracketed.flatMap((member) => readSpecies(flatFormula(member).replace(/[[\]]/g, '')).slice(0, 1));
+    const stripped = bracketed.flatMap((member) => readSpecies(flatFormula(member).replace(/[[\]]/g, ''), { ligands: true }).slice(0, 1));
     if (readings.some((reading) => stripped.some((key) => key.canon === reading.canon))) return { status: 'form', message: BRACKETS_MESSAGE };
   }
   // The complex ion of a salt key typed alone, with the charge the key's
@@ -494,6 +537,12 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
         return bracketGroups(keyText).length === 1 && keyText.replace(/\^.*$/, '').replace(bracketGroups(keyText)[0], '') === '';
       });
       if (!same) return { status: 'incorrect' };
+      // The key's ligand abbreviation written out as its atoms
+      // ("[Co(C2H8N2)3]^3+" for [Co(en)₃]³⁺): the same complex, told which
+      // writing is asked, never which ligand.
+      if (/\[/.test(typedText) && abbreviated && readings.every((reading) => !reading.ligands)) {
+        return { status: 'form', message: LIGAND_ABBREVIATION_MESSAGE };
+      }
     }
     return { status: 'form', message: 'That has the right atoms — now write the formula in its usual order and grouping.' };
   }

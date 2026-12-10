@@ -630,6 +630,22 @@ if ([...contentHtml.matchAll(EXERCISE_RE)].some(([block]) => /[A-Za-z]{2}<span c
 if ([...contentHtml.matchAll(EXERCISE_RE)].some(([block]) => /<[uo]l>\s*<li>\s*(?:<\/li>)?\s*<\/[uo]l>/.test(block))) {
   problems.push('exercise text holds an empty list (a dash or other block marker between two $...$ runs was rendered as Markdown; the mathtext partial must leave it as text)');
 }
+// A rubric checkpoint is a checkbox label rendered as inline Markdown by the
+// mathtext partial (layouts/shortcodes/selfcheck.html), so `*E. coli*` is
+// italic there as in the model answer. A clause is never a link: the
+// shortcode escapes `](`, or the formula `Na[Al(OH)₄](aq)` came out as a link
+// to "aq" (Chemistry 18, December 10, 2026). Nor does it print a backslash
+// before a dollar sign, as it did while it was plain text.
+const CHECKPOINT_RE = /<li class="?ap-selfcheck-checkpoint"?><label><input[^>]*>([\s\S]*?)<\/label>/g;
+const checkpointLabels = [...contentHtml.matchAll(CHECKPOINT_RE)].map(([, label]) => label);
+const linkedCheckpoint = checkpointLabels.find((label) => /<a\b/i.test(label));
+if (linkedCheckpoint) {
+  problems.push(`a selfcheck rubric checkpoint renders a link (${linkedCheckpoint.trim().slice(0, 120)}): the shortcode must escape "](" so a bracketed formula with a state symbol stays text`);
+}
+const escapedCheckpoint = checkpointLabels.find((label) => /\\\$/.test(label));
+if (escapedCheckpoint) {
+  problems.push(`a selfcheck rubric checkpoint prints a backslash before a dollar sign (${escapedCheckpoint.trim().slice(0, 120)}): the clause is not rendered through the mathtext partial`);
+}
 // Punctuation typed straight after an inline formula is set with it in one
 // `.ap-math-glue` span, or a browser may start the next line with the period
 // alone (layouts/_markup/render-passthrough.html). Body math is glued by

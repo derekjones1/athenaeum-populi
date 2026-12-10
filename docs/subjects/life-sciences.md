@@ -235,7 +235,8 @@ Three cases Biology 2e's chemistry chapters settled (unit 1):
   `6.02 × 10²³`) anywhere outside `$…$` except a figure spec or a
   mediafigure alt/longdesc, which cannot hold KaTeX — and the same two
   places are exempt from the minus rule, so an alt or longdesc may write
-  `10⁻¹⁸ m`; a selfcheck rubric checkpoint is plain text too, so spell the
+  `10⁻¹⁸ m`; a selfcheck rubric checkpoint takes no `$…$` math either (lint; its
+  Markdown italics do render), so spell the
   exponent out there ("four to the fourth power is 256") and put the same
   words in the model answer beside the `$4^4$`.
 - **Money is `\$`, never a bare `$`.** Hugo's goldmark passthrough pairs ANY
