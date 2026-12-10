@@ -251,7 +251,9 @@ export function writtenAskOverNumberField(text) {
 const PREMISE_STOP = new Set(('a an the of to in on at by for with and but is are was were be been being it its this that these those as from into than then so do does did done has have had '
   + 'can could will would should may might must which who whom whose what when where why how there their they them he she his her we our you your i if each one any both either also only such other very usually ultimately '
   + 'don doesn didn won isn aren wasn weren hasn haven couldn wouldn shouldn').split(' '));
-const NEGATIONS = new Set(['not', 'no', 'never', 'cannot', 'without', 'nor', 't']);
+// "never" is its own word, not "not": "they could never be identical" answers
+// a stem's "Could they ever be?" beside its "… not identical?" (Biology 15.2).
+const NEGATIONS = new Set(['not', 'no', 'cannot', 'without', 'nor', 't']);
 const IMPERATIVES = new Set(('identify explain select write draw use open visit predict state indicate compute calculate determine outline complete describe compare sketch give name list read '
   + 'repeat click drag pick change estimate consider discuss justify show find prepare classify balance rank arrange label place match trace check assume suppose imagine look '
   + 'define convert propose defend observe set leave test provide distinguish summarize evaluate relate contrast apply choose decide express interpret plot graph design answer '
@@ -321,6 +323,15 @@ export const CH13B_LINTS = Object.freeze({
  * December 9, 2026 with its four hits fixed (1.2's rusting nail, 7.5's
  * hydroxylamine, 7.6's nonpolar molecule, 18.3's diamond). The same rule
  * measured on the life-sciences books that day: 8 in Anatomy and
- * Physiology, 10 in Biology, 3 in Microbiology (their re-review's to take).
+ * Physiology, 10 in Biology, 3 in Microbiology, fixed the same day and on
+ * (CH13B_LINTS_LIFE_SCIENCES).
  */
 export const CH13B_LINTS_ON = Object.freeze(['stem-premise-checkpoint', 'sign-outside-variable-math', 'dangling-checkpoint', 'unbalanced-checkpoint', 'overlapping-checkpoints', 'source-note-splits-lead-in', 'written-ask-over-number-field']);
+
+/**
+ * The lints of this file lints-leaks.mjs runs on a life-sciences page
+ * (Biology, Anatomy and Physiology, Microbiology). stem-premise-checkpoint
+ * went on there on December 9, 2026, with its 21 clauses fixed (Biology 10,
+ * Anatomy and Physiology 8, Microbiology 3): 0 hits.
+ */
+export const CH13B_LINTS_LIFE_SCIENCES = Object.freeze(['stem-premise-checkpoint']);

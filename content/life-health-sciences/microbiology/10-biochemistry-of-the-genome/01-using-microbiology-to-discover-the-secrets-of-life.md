@@ -153,7 +153,6 @@ Avery, MacLeod, and McCarty isolated the heat-killed S strain extract and treate
 treated separate samples with enzymes that specifically degraded proteins, RNA, or DNA
 when DNA was degraded, the resulting mixture was no longer able to transform the R strain bacteria
 degrading proteins or RNA did not prevent transformation
-DNA ... was the transforming principle Griffith had described
 {{< /selfcheck >}}
 
 ### Hershey and Chase's Proof of DNA as Genetic Material

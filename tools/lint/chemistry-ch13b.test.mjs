@@ -1,7 +1,7 @@
 // The lints the readings of Chemistry 2e 13.3–13.4 asked for (chemistry-ch13b.mjs).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CH13B_LINTS, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, stemPremiseCheckpoint, unbalancedCheckpoint, writtenAskOverNumberField } from './chemistry-ch13b.mjs';
+import { CH13B_LINTS, CH13B_LINTS_LIFE_SCIENCES, CH13B_LINTS_ON, checkpointLines, danglingCheckpoint, overlappingCheckpoints, placesIn, signOutsideVariableMath, sourceNoteSplitsLeadIn, stemPremiseCheckpoint, unbalancedCheckpoint, writtenAskOverNumberField } from './chemistry-ch13b.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CHEM = 'content/physical-sciences/chemistry/13-fundamental-equilibrium-concepts/04-equilibrium-calculations.md';
@@ -142,6 +142,20 @@ test('a rubric clause does not only restate a premise the stem asserts (December
   assert.deepEqual(hits('Remove and weigh the foam block. How does the block’s mass compare to the mass of displaced water you calculated in the previous item?', 'the block mass', '2.76 g', 'essentially equal to the mass of displaced water'), [], '1.4: "how … compare" asks the comparison');
   assert.deepEqual(hits('How does a phylogenetic tree relate to the passing of time?', 'it does not relate to time'), [], 'a negation the stem does not print');
   assert.deepEqual(hits('The melting point of H₂O(*s*) is 0 °C. Would you expect the melting point of H₂S(*s*) to be −85 °C, 0 °C, or 185 °C?', '−85 °C', 'the melting point of H₂S'), [], 'a value, and the quantity named');
+  // "never" answers a "Could they ever be?" the stem asks beside its "not" premise (Biology 15.2): it is not folded into "not".
+  const mrna = 'If mRNA is complementary to the DNA template strand and the DNA template strand is complementary to the DNA nontemplate strand, then why are base sequences of mRNA and the DNA nontemplate strand not identical? Could they ever be?';
+  assert.deepEqual(hits(mrna, 'T nucleotides in DNA are replaced with U nucleotides in RNA', 'they could never be identical in base sequence'), [], 'Biology 15.2: "never" answers "Could they ever be?"');
+  assert.deepEqual(hits(mrna, 'T nucleotides in DNA are replaced with U nucleotides in RNA', 'they are not identical in base sequence'), ['they are not identical in base sequence'], 'a clause that only repeats "not identical"');
   assert.equal(CH13B_LINTS['stem-premise-checkpoint'], stemPremiseCheckpoint);
   assert.ok(CH13B_LINTS_ON.includes('stem-premise-checkpoint'), 'on for Chemistry since December 9, 2026');
+});
+
+test('stem-premise-checkpoint is on for the life-sciences books (December 9, 2026, 21 clauses fixed)', () => {
+  const page = '{{< selfcheck question="Why are alkylating agents not used as antiseptics?" hint="h" >}}\nFormaldehyde is very irritating to living tissues and is also carcinogenic, so it is not used as an antiseptic.\n===CHECKS===\nformaldehyde is very irritating to living tissues\nnot used as an antiseptic\n{{< /selfcheck >}}\n';
+  for (const book of ['biology/knowledge-check-21-29.md', 'anatomy-physiology/knowledge-check-05-11.md', 'microbiology/13-control-of-microbial-growth/03-using-chemicals-to-control-microorganisms.md']) {
+    const { errors } = lintLeaks(page, `content/life-health-sciences/${book}`);
+    assert.equal(errors.filter((e) => /checkpoint "not used as an antiseptic" only restates/.test(e)).length, 1, book);
+    assert.equal(errors.filter((e) => /only restates/.test(e)).length, 1, `${book}: the reason clause stands`);
+  }
+  assert.deepEqual(CH13B_LINTS_LIFE_SCIENCES, ['stem-premise-checkpoint']);
 });

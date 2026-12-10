@@ -204,7 +204,6 @@ The section gives the facts this comparison rests on: lipids containing saturate
 ===CHECKS===
 lipids containing saturated fatty acids are solids at room temperature, while lipids containing unsaturated fatty acids are liquids
 saturated fatty acids have a straight, flexible backbone, and unsaturated fatty acids have kinks from their double bonds
-cell membranes have to be in a fluid state to function properly
 {{< /selfcheck >}}
 
 {{< textin question="The simplest of the large-scale phospholipid assemblies that form in aqueous environments are __________, spherical assemblies containing a hydrophobic interior of phospholipid tails and an outer surface of polar head groups." answer="micelles" hint="Reread the last paragraph of the Phospholipids and Biological Membranes subsection." >}}

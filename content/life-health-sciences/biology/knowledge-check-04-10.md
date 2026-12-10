@@ -439,7 +439,6 @@ Its potential energy decreases, and it is reduced.
 During an endergonic chemical reaction, ATP forms an intermediate complex with the substrate and enzyme in the reaction. This intermediate complex allows the ATP to transfer its third phosphate group, with its energy, to the substrate. When the intermediate complex breaks apart, the energy is used to modify the substrate and convert it into a product of the reaction, and the ADP molecule and a free phosphate ion are released into the medium.
 ===CHECKS===
 ATP forms an intermediate complex with the substrate and enzyme
-this intermediate complex allows the ATP to transfer its third phosphate group, with its energy, to the substrate
 the energy is used to modify the substrate and convert it into a product of the reaction
 the ADP molecule and a free phosphate ion are released into the medium
 {{< /selfcheck >}}
@@ -466,7 +465,6 @@ the concentration of ADP is low
 This reaction prevents the phosphorylated glucose molecule from continuing to interact with the GLUT proteins, and it can no longer leave the cell because the negatively charged phosphate will not allow it to cross the hydrophobic interior of the plasma membrane.
 ===CHECKS===
 prevents the phosphorylated glucose molecule from continuing to interact with the GLUT proteins
-it can no longer leave the cell
 the negatively charged phosphate will not allow it to cross the hydrophobic interior of the plasma membrane
 {{< /selfcheck >}}
 
@@ -908,7 +906,6 @@ tubulin proteins
 {{< selfcheck question="How are FtsZ and tubulin structurally and functionally similar, and what energy source do both proteins use to rapidly assemble and disassemble their structures?" >}}
 The FtsZ protein, which plays a vital role in prokaryotic cytokinesis, is structurally and functionally very similar to tubulin, the building block of the microtubules that make up the mitotic spindle fibers necessary for eukaryotic nuclear division. FtsZ proteins can form filaments, rings, and other three-dimensional structures that resemble the way tubulin forms microtubules, centrioles, and various cytoskeletal components. Both FtsZ and tubulin employ the same energy source, GTP (guanosine triphosphate), to rapidly assemble and disassemble complex structures.
 ===CHECKS===
-FtsZ is structurally and functionally very similar to tubulin
 FtsZ proteins can form filaments, rings, and other three-dimensional structures that resemble the way tubulin forms microtubules
 both FtsZ and tubulin employ the same energy source, GTP (guanosine triphosphate), to rapidly assemble and disassemble complex structures
 {{< /selfcheck >}}

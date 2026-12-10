@@ -1630,3 +1630,17 @@ for the sort item that is the picture of the table, not the Markdown copy
 directly above it, which holds the same rows. Derek accepted the binding
 on December 4. The records were carried by `ledger:carry rebind`; no key
 changed.
+
+## Rubric clauses that only restate the stem — the `stem-premise-checkpoint` lint switched on (December 9, 2026)
+
+Done inside the Chemistry Section 18.10 run (`docs/history/chemistry.md`,
+that entry, recommendation 3), by `docs/re-review/README.md`. The lint
+(`tools/lint/chemistry-ch13b.mjs`) reports a self-check rubric clause
+whose content words all come from the stem's own premise. One Opus agent
+fixed this book's hits — the clause cut, or cut and the remaining clause
+split to keep two, or replaced by a run of the model answer — on
+3 page(s): `07-microbial-biochemistry/03-lipids.md`, `10-biochemistry-of-the-genome/01-using-microbiology-to-discover-the-secrets-of-life.md`, `13-control-of-microbial-growth/03-using-chemicals-to-control-microorganisms.md`. No stem, hint, or
+model answer changed; each item's ledger record was carried by a script
+that asserts the question, the hint, and the model answer byte for byte.
+The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
+`npm test` green at that run's close-out.

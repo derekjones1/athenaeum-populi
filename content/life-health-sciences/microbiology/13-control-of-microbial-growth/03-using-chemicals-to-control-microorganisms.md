@@ -267,7 +267,6 @@ Formaldehyde is very irritating to living tissues and is also carcinogenic, so i
 ===CHECKS===
 formaldehyde is very irritating to living tissues and is also carcinogenic
 glutaraldehyde ... irritates the skin
-not used as an antiseptic
 {{< /selfcheck >}}
 
 {{< callout type="info" >}}

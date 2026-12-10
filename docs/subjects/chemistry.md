@@ -327,10 +327,12 @@ adds no third.
 **An `accept` member is one of two things.** It is **another name or form
 of the answer that the module itself prints** for the same thing — a
 synonym, a second name for a compound or a group, an abbreviation, a unit's
-symbol, a formula written another way: 2.5's "oxygen group" beside the key
-`chalcogen`, `CH3COOH|HC2H3O2` beside `CH₃CO₂H` — never one the author
+symbol: 2.5's "oxygen group" beside the key
+`chalcogen` — never one the author
 knows from elsewhere, never one the stem prints, and never one the module
-calls out of date (the `name` row). Or it is **the key's own words spelled
+calls out of date (the `name` row); a second FORMULA for a substance has
+its own rule ("Formulas and equations", "A second formula for one
+substance"). Or it is **the key's own words spelled
 another way that the grader does not fold**, which no module needs to
 print: a British spelling outside the grader's three element folds
 (`metres`, `metres squared` — the grader reads sulph- as sulf-, aluminium
@@ -1099,7 +1101,9 @@ digits, never states the shape of the result. The line is drawn by pairs:
     contains, then gives the source's sentence whole — "Answers will vary.
     Sample answer: …" — and the rubric is those criteria, never the
     sample's own details (gate: `verify:source-keys` finds the sample
-    carried whole).
+    carried whole). A hedge that runs into its sample ("There are many
+    possible answers including: …", 18.10) stays with the sample, after
+    "Sample answer:".
     **The same form for an answer that is one possible case without the
     words** — a simulation exercise whose solution ends "Other answers for
     this exercise are possible if a different element or isotope is
@@ -2482,7 +2486,7 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `2Na(s) + C(s) + 3/2O2(g) -> Na2CO3(s)` | `2Na(s) + C(s, graphite) + 3⁄2O₂(g) ⟶ Na₂CO₃(s)` | correct | `(s, graphite)` is a state: `(s)` typed for it is right, since a response with no states at all is right; an allotrope typed is compared |
 | `2Na(s) + C(s, diamond) + 3/2O2(g) -> Na2CO3(s)` | the same key | form | the state-symbol sentence above |
 | `(3/2)O2`, `1 1/2 O2`, `C(graphite)`, `Fe^(3+)`, `NO3^(-)`, `=>` or `==>` for the arrow | the keys above; `Fe(NO₃)₃(s) ⟶ Fe³⁺(aq) + 3NO₃⁻(aq)` | correct | A fraction in parentheses, a mixed number with a space, an allotrope named alone (read as `(s, graphite)`; `C(diamond)` gets the state sentence), a charge in parentheses after the caret, and the arrows `=>`, `==>` are read |
-| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect; it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first. An equation's `accept` holds no other formula, so the book's is the one asked for |
+| `4C + 5H2 + 1/2O2 -> (C2H5)2O`, `… -> CH3CH2OCH2CH3` | `4C(s, graphite) + 5H₂(g) + ½O₂(g) ⟶ C₂H₅OC₂H₅(l)` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." Every species has the key's atoms and coefficient, one written as another formula — an isomer too (`C4H9OH`), so the sentence claims nothing about the compound; the arrow and every typed state must also be the key's, or the response is plainly incorrect; it names no substance. The same for an ion or acid written in another atom order than the stem prints (`5OCN-` or `5NCO-` for 5CNO⁻, `2HOBr` for 2HBrO, Section 4.2), with H⁺ and H₃O⁺ read as one ion first. An equation's `accept` holds no formula the bullet "A second formula for one substance" (below) does not give, so the book's is the one asked for |
 | `H+ -> H+`, `H3O+ -> H3O+`, `H3O+ -> H2O + H+` | `H₂O(l) + H⁺(aq) ⟶ H₃O⁺(aq)` | incorrect | A key that is itself the exchange of H⁺ and H₃O⁺ is compared as typed, H₃O⁺ and H⁺ two species and no water cancelled; the same species on both sides is never right |
 | `NH3 + H+ <=> NH4+`, `NH3 + H2O -> NH4+ + OH-`, `NH3 + H3O+ -> NH4+ + H2O` | `NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)` with its `accept` (below) | correct | Each `accept` member is graded as a key is; `NH3 + HCl -> NH4+ + Cl-` stays incorrect |
 
@@ -2534,8 +2538,12 @@ Rules for the key and the stem:
   that prints two ("(complete) … (net)", "step 1 … step 2"), a second arrow
   ("⟶ NH₄NO₃(s) (after drying)"), or a note (", (a solution of H₂SO₄)")
   becomes one item per equation, the note cut from the key.
-- **A formula's `accept`** holds the other formulas the MODULE prints for
-  the substance (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), typed plainly.
+- **A second formula for one substance is accepted where the module, the
+  page, or the item's own stem prints it**: in a formula's `accept`, typed
+  plainly (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), and in an equation's
+  `accept` as the key rewritten with it, one member for each such writing
+  (`B(OH)₃` for `H₃BO₃`, 15.2; the stem's CH₃CO₂H beside the source's
+  CH₃COOH, 18.9). A formula printed nowhere there is not a member.
 - **An equation's `accept`** holds only the key's own reaction written the
   other way, in the book's print, `|` between members (lint): the key under
   its other arrow, where either arrow is right, and, for a proton taken
@@ -2547,8 +2555,7 @@ Rules for the key and the stem:
   stem's closing names the form: "Enter the equation in which NH₄⁺ gives up
   H⁺, written with H⁺ as a product.", "Enter the equation for the reaction
   of NH₃ with H⁺." — "with one H⁺" where the species can take two (14.1).
-  A substance the module prints under two formulas adds each such writing of the key
-  (`B(OH)₃` for `H₃BO₃`, 15.2).
+  A second formula for a substance is the bullet above's.
 - **A redox equation whose acid can be written as its molecule or as its ions closes with the form to enter**, in the example's own writing: "Enter the equation in the form of the example’s, with HNO₃(*aq*) and H⁺(*aq*) among the reactants." (17.1).
 - **An equation item whose stem names whole salts and whose key shows ions closes "…, omitting spectator ions."** ("Enter the cell reaction, omitting spectator ions.", 17.3 printed 25): without it the salt form is a second right answer the grader refuses. Where every ion of the salt reacts — a molten salt — the closing names the ion form instead: "Enter the equation for the overall reaction, writing the molten salt as its separate ions." (18.2) (lint `spectator-ions-closing`: either closing; net ionic, complete ionic, and half-reaction items are read as their own forms).
 - **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
@@ -3480,4 +3487,8 @@ was decided:
   passage of the same page or a neighbouring page.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
-
+- The lint `geometry-accept-set` (`tools/lint/chemistry-ch18b.mjs`) is
+  written and off: it finds 13 fields whose `accept` holds "tetrahedral
+  geometry" (7.6, eleven; 8.2; Knowledge Check 6–8), a member the
+  tetrahedral fields of 15.2, 18.3, and 18.8 do not take. Derek decides
+  whether the member is cut or added to every such field.

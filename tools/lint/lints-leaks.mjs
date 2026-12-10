@@ -99,7 +99,7 @@ import { cePrinted } from '../lib/keyed-units.mjs';
 import { CH12_LINTS, CH12_LINTS_ON } from './chemistry-ch12.mjs';
 import { CH12C_LINTS, CH12C_LINTS_ON } from './chemistry-ch12c.mjs';
 import { CH13_LINTS, CH13_LINTS_ON } from './chemistry-ch13.mjs';
-import { CH13B_LINTS, CH13B_LINTS_ON } from './chemistry-ch13b.mjs';
+import { CH13B_LINTS, CH13B_LINTS_ON, CH13B_LINTS_LIFE_SCIENCES } from './chemistry-ch13b.mjs';
 import { CH14_LINTS, CH14_LINTS_ON } from './chemistry-ch14.mjs';
 import { CH14B_LINTS, CH14B_LINTS_ON } from './chemistry-ch14b.mjs';
 import { CH15_LINTS, CH15_LINTS_ON } from './chemistry-ch15.mjs';
@@ -108,6 +108,7 @@ import { CH16_LINTS, CH16_LINTS_ON } from './chemistry-ch16.mjs';
 import { CH17_LINTS, CH17_LINTS_ON } from './chemistry-ch17.mjs';
 import { CH17B_LINTS, CH17B_LINTS_ON, CH17B_LINTS_EVERY_BOOK } from './chemistry-ch17b.mjs';
 import { CH18_LINTS, CH18_LINTS_ON } from './chemistry-ch18.mjs';
+import { CH18B_LINTS, CH18B_LINTS_ON } from './chemistry-ch18b.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
@@ -1837,6 +1838,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH17B_LINTS_ON) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the gate work deferred to chapter 18 (chemistry-ch18.mjs).
     for (const name of CH18_LINTS_ON) for (const hit of CH18_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 18.8–18.9 readings asked for (chemistry-ch18b.mjs).
+    for (const name of CH18B_LINTS_ON) for (const hit of CH18B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
     for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the templates of a corrected key's Source note (chemistry-source-note.mjs).
@@ -1886,7 +1889,9 @@ export function lintLeaks(src, filename = '') {
   for (const name of CH17B_LINTS_EVERY_BOOK) for (const hit of CH17B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
 
   if (lifeSciences) {
-    const COUNT = /^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
+    // A rubric clause that only restates the stem (chemistry-ch13b.mjs; on since December 9, 2026).
+    for (const name of CH13B_LINTS_LIFE_SCIENCES) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
+    const COUNT =/^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
     for (const item of items) {
       if (item.kind !== 'multiplechoice' || item.params.mode === 'graph' || !item.closed) continue;
       const key = normalizeText((item.params.answer || '').replace(/\.$/, ''));

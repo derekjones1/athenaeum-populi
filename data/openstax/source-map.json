@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 18,
-      "mappedSections": 98,
+      "mappedSections": 99,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8150,6 +8150,15 @@
       "moduleId": "m68837",
       "sourceTitle": "Occurrence, Preparation, and Compounds of Oxygen",
       "moduleSha256": "a454fba13e8a001d220c37525fd73c10cee31ec38c4eb1bf3b8ddbb39a90337a"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "18.10",
+      "moduleId": "m68838",
+      "sourceTitle": "Occurrence, Preparation, and Properties of Sulfur",
+      "moduleSha256": "9eee45db0d4a7968a633a4036b7989a415726b544e178c39198644c9b3dc9a69"
     }
   ],
   "appendices": [

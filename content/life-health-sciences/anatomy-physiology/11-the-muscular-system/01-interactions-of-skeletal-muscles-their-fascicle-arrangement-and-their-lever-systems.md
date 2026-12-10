@@ -177,7 +177,6 @@ Agonists are the prime movers while antagonists oppose or resist the movements o
 ===CHECKS===
 Agonists are the prime movers
 antagonists oppose or resist the movements of the agonists
-Synergists assist the agonists
 fixators stabilize a muscle’s origin
 {{< /selfcheck >}}
 

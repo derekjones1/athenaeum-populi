@@ -387,7 +387,6 @@ higher numbers of bones because some bones fuse together during childhood and
 adolescence to form an adult bone.
 ===CHECKS===
 for adults, there are 206 bones in the skeleton
-younger individuals have higher numbers of bones
 some bones fuse together during childhood and adolescence to form an adult bone
 {{< /selfcheck >}}
 

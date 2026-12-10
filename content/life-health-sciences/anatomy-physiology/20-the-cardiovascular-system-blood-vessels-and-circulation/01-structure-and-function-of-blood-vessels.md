@@ -364,7 +364,7 @@ metarteriole
 This is a venule: a vessel with a few smooth muscle fibers and connective tissue, and only a very thin tunica externa, that conducts blood toward the heart.
 ===CHECKS===
 This is a venule
-only a very thin tunica externa
+a venule conducts blood toward the heart
 {{< /selfcheck >}}
 
 ### Explain the structure and function of venous valves in the large veins of the extremities

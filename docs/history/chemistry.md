@@ -17616,3 +17616,231 @@ on the site. 18.10 has a "many possible answers" exercise; 18.11 has the
 choice-with-reason shape, with the gate reading noted above; 18.12's
 unread two-equation answer is the gate agent's first item. The chapter's
 close is followed by the Knowledge Check for its block.
+
+## Section 18.10, Sulfur, with the six recommendations of the 18.8–18.9 entry settled — an exercise answer the section's own keys contradict, two claims kept with sourced notes, the rubric lint on for the life-sciences books, and two lints written (December 9, 2026)
+
+Occurrence, Preparation, and Properties of Sulfur (m68838: 5 keyed
+exercises as 12 items, 2 figures, 1 display equation, no fillers), by
+`docs/briefs/chemistry/run.md` as a one-section run. Derek's instruction:
+"Apply your recommendations and author the next section of chemistry".
+Close-out: `npm test` green (13,068 tests); `verify:source-keys` 9,158 → 9,169
+confirmed, 385 → 386 disclosed; coverage 5,953 → 5,958; ledger 20,387 →
+20,399; replay 10,442 → 10,458 spans, none accepted; build,
+`check:build`, `source:verify`, and the browser suite green (211 passed);
+`verify:typed` 114 keys graded correct as typed.
+
+### The recommendations of the entry above
+
+1. Stem-order rule — kept; no change.
+2. Appendix G's N₂O₄ row — kept; no change.
+3. **The rubric lint on the life-sciences books** — done. One Author-kind
+   agent measured `stem-premise-checkpoint` (21 clauses: Biology 10,
+   Anatomy and Physiology 8, Microbiology 3), fixed 20 of them on 15 pages
+   (clauses cut, or cut and the remaining clause split; one replaced by a
+   run of the model answer, Biology 16.3), and turned the lint on for the
+   three books (`CH13B_LINTS_LIFE_SCIENCES`, run in `lints-leaks.mjs`'s
+   life-sciences block), with a test seen to fail first. The twenty-first
+   was a false positive: Biology 15.2's clause "they could never be
+   identical in base sequence" answers the stem's "Could they ever be?",
+   and the lint had folded "never" into the stem's "not". The lint no
+   longer folds it (test seen to fail first) and the clause is back. No
+   stem, hint, or model answer changed: the 19 items' ledger records were
+   carried by a script that asserts each question, hint, and model answer
+   byte for byte. Three one-point answers were split to keep the core
+   rule's two clauses (For Derek 1).
+4. **"Enter the molecular equation."** — measured by one Author-kind agent
+   that changed no file (report `netionic-report.md` of this run, not
+   committed). Of the book's 145 equation items, 7 close with the sentence
+   (4.1 and 18.9's six) and 10 more have a molecular key with an aqueous
+   strong electrolyte and no closing, five of them fully open (4.2, three;
+   18.1; Knowledge Check 4–5). A prototype that splits a key's `(aq)`
+   strong acids, strong bases, and salts into ions derived the net ionic
+   form of all 17 correctly and matched 28 of 28 test responses in its
+   wider variant; four keys with no state symbols cannot be derived. Its
+   message: "That is balanced, but it is written with ions where the
+   answer has whole compounds. Write the molecular equation: each compound
+   as its formula, not as its ions." About 150 lines in `check-chem.mjs`
+   (For Derek 2).
+5. **A second formula in `accept`** — one bullet in "Formulas and
+   equations" ("A second formula for one substance is accepted where the
+   module, the page, or the item's own stem prints it"), and the three
+   older statements cut to point at it.
+6. 18.9's twelve notes — kept; no change.
+7. **Two lints** — written by one Author-kind agent in
+   `tools/lint/chemistry-ch18b.mjs`, tests seen to fail first.
+   `contradicted-state-symbol` (a species' state symbol in a key or rubric
+   clause against a body sentence that gives the substance another state)
+   is silent on the book's 138 pages and on. `geometry-accept-set` reads 72
+   geometry fields and finds 13 hits, all the member "tetrahedral geometry"
+   (7.6, eleven; 8.2; Knowledge Check 6–8); it is off, in the playbook's
+   open list (For Derek 3).
+8. Hint and sub-heading drift — left for the chapter's end.
+
+### Agents
+
+Author 18.10 (three rounds), checker, claim pass, consistency reader,
+second look (one from-memory item), fix check, gate agent, rubric agent,
+lint agent, measurement agent: all Opus. Blind solve: one fresh Fable
+agent. Errata draft: Sonnet. Dropped, as the recipe's table allows for one
+section: the values agent, the Clerks for facts, landing line, and pins
+(the parent's work), and the rendered-page reader (the parent read two
+tiles; the page is 390 px wide at 390 px).
+
+### What the parent did not do as the recipe says
+
+- `reader:measure` was not run on the author or the checker: this
+  session's subagent transcripts were not in the folder the tool reads.
+- No `npm run ruling:try`: the author ran `verify-section` on each ruling
+  and the parent ran the keys gate after each round.
+- The lint agent's brief named `tools/lint/chemistry-ch18.mjs`, which
+  already existed; a correction reached the agent before it wrote. A
+  `run.md` bullet answers it.
+- The run facts called p-0927 the Summary page; it is exercises 78–90.
+- The parent taught the keys gate one reading itself (the varying-sample
+  hedge, below), with a test seen to fail first.
+- **Run-facts decision 3 was wrong** — printed 95's source answer was
+  sent to stand; the checker, the claim pass, and the consistency reader
+  each found it false, and ruling S1 overturned it.
+
+### Gates taught, each with a test seen to fail first
+
+- **Several compounds in one answer, each "<compound>: <element> = n±"**
+  (printed 93, and printed 91's "SO₂, sp² 4+; …"): `compoundSegments`,
+  `askedCompoundSegment`, `compoundOxidationState` in
+  `tools/verify/verify-source-keys.mjs`. The KHS item keyed −2 had been
+  refused, and — the larger finding — all six items of printed 91 had
+  been confirmed by any matching number or label in the sentence, so SO₂
+  keyed +6 or sp³ passed. Each item is now held to its own compound.
+- **"There are many possible answers including: …"** is read as a
+  varying-sample hedge, and the sample's mhchem equations are read as
+  text when the gate looks for the sample carried whole.
+- **`stem-premise-checkpoint`** no longer reads "never" as "not".
+- Tests: `tools/verify/verify-source-keys.chapter-18c.test.mjs`,
+  `tools/lint/chemistry-ch13b.test.mjs`, `tools/lint/chemistry-ch18b.test.mjs`.
+
+### Rulings
+
+One round (`rulings.md` of this run), then the fix check's three wording
+changes and one footer clause.
+
+- **Printed 95, corrected** (4001): "Sulfur is able to form double bonds
+  only at high temperatures" is false as a universal — the page keys SO₂
+  and SO₃ sp², and Section 18.4 says "sulfur-oxygen π bonds are well
+  known" — and gives no reason. By "Selfchecks", "A model answer that …
+  states something false is completed or corrected": "sulfur–sulfur" is
+  added, and a sentence of reason in Section 18.4's words follows; a
+  Source note after the block; a `solution` deviation.
+- **Kept as printed with Source notes (two):** "more electronegative
+  nonmetals, such as oxygen and the halogens, will oxidize it" beside
+  Section 18.11's "Iodine does not react with sulfur." (4002); the Frasch
+  process as present-day mining in Texas and Louisiana, and recovered
+  sulfur's source (4003) — the note prints two U.S. Geological Survey
+  quotations and nothing outside them.
+- **Corrected misprint:** the Summary's "as oxidation state" (4004).
+- **Stands without a note:** CuSO₄(*aq*) in printed 97's sample equation
+  (the second look found one paper that reports the solid in 92–96% acid
+  and gives the aqueous form as the usual textbook equation).
+- Printed 97 is one self-check in the Sample-answer form; its criteria
+  read "balanced in atoms and charge" (the fix check).
+
+Every outside quotation was read by the parent in the saved file and by a
+script at close-out.
+
+### The blind solve
+
+10 graded items, one fresh Fable agent: 10 agreed, none flagged. Its notes
+ask nothing of the page: the hybridization items rest on chapters 7–8
+(their hints name Section 8.2), and the Epsom-salt stem assumes complete
+conversion, as the source prints it.
+
+### Earlier pages
+
+Rubric clauses on 15 life-sciences pages (above). The chapter landing
+lists the section and its description names sulfur; the cover's chapter
+18 entry is updated. No earlier Chemistry page names Section 18.10 in
+plain text.
+
+### Errata
+
+4001–4004 (m68838), drafted by a Sonnet Clerk from the rulings and the
+saved sources; 4 decision entries; one item under "Reviewed and not
+errata".
+
+### Lessons, and where each went
+
+- A "such as" class against the book's later sections; a model answer's
+  condition against the page's own keys and the section its hint cites;
+  present-tense claims about an industry → `claim-pass.md`, three bullets.
+- A landing's `description` when its Sections list grows; a new lint
+  file's name after `ls`; a Sample-answer model answer through the keys
+  gate after each rewording → `run.md`, three bullets.
+- A hedge that runs into its sample stays with the sample → the playbook,
+  one sentence.
+- A gate that confirms a part of a several-compound answer by any matching
+  token → the gate itself, with tests.
+
+### Documents changed, before and after
+
+`docs/subjects/chemistry.md`: the opening paragraph of "An `accept`
+member is one of two things" loses "a formula written another way" and
+its acetic acid example and gains "a second FORMULA for a substance has
+its own rule"; in "Formulas and equations" the bullet "A formula's
+`accept` holds the other formulas the MODULE prints" becomes "A second
+formula for one substance is accepted where the module, the page, or the
+item's own stem prints it …", the equation bullet's last sentence becomes
+"A second formula for a substance is the bullet above's.", and the table
+row's "holds no other formula" becomes "holds no formula the bullet … does
+not give"; the "Answers will vary" bullet gains "A hedge that runs into
+its sample …"; "What is still open" gains the `geometry-accept-set` entry.
+`claim-pass.md`: three bullets after "A regulator, a date …". `run.md`:
+one sentence in close-out step 3, one bullet before "The lints the
+readings ask for are written while the solve runs", one before "The keys
+gate is re-run after any round …".
+
+The `\dfrac` watch list: none this run.
+
+### For Derek
+
+1. **Three rubrics on one-point answers were split to keep two clauses**
+   (Anatomy and Physiology 10.8, 20.1, 25.2). 20.1's second clause, "a
+   venule conducts blood toward the heart", repeats the stem's premise
+   with the key added, which the lint cannot see. *Recommendation:* let a
+   self-check whose model answer makes one point carry one clause (a
+   change to the core playbook's "2–6 clauses" and its lint), and re-cut
+   these three; the other side is to leave them.
+2. **The grader message for a net ionic answer.** *Recommendation:* both
+   — keep "Enter the molecular equation." where it stands and on
+   18.11–18.12, and add the fallback message, which also answers the ten
+   items that have no closing. It is a change to the shared equation
+   grader, so it is yours to start; the prototype and its 29 cases are in
+   this run's scratch files and would be rebuilt from the report's
+   description.
+3. **"tetrahedral geometry" in thirteen `accept` lists.**
+   *Recommendation:* cut the member (the module does not print it, and
+   18.8's ruling takes the adjective and the noun only), cut 7.6's footer
+   clause, and turn `geometry-accept-set` on. The other side: add it to
+   every tetrahedral field, and then every shape is owed its "… geometry".
+4. **CuSO₄(*aq*) in printed 97's sample equation** stands without a note.
+   *Recommendation:* keep; the other side is a one-sentence Source note
+   citing the paper.
+5. **Lints the readings suggest, none written:** a hybridization hint
+   that names no section; a landing `description` against its Sections
+   list. *Recommendation:* the second, at the chapter's close, when the
+   landing changes for the last time.
+6. **A footer clause for a sentence that prints an oxidation state as
+   "2−"** (the consistency reading's finding 5: 18.4 discloses its
+   figure's, 18.8 and 18.10 do not disclose a general sentence's).
+   *Recommendation:* no clause for a general statement; settle the wording
+   of the rule with the chapter's other drift, at its end.
+
+Carried, unchanged: the items of the entries above (the stem-order rule,
+Appendix G's N₂O₄ row, 18.9's twelve notes, the drift across chapter 18).
+
+### Next
+
+Sections 18.11–18.12, Halogens and the Noble Gases
+(`docs/briefs/chemistry/run.md`); chapter 18 has twelve sections, ten now
+on the site. 18.11 has the choice-with-reason shape and five answer
+drawings; the page that lands it links 18.10's plain-text "Section 18.11".
+18.12's unread two-equation answer is the gate agent's first item. The
+chapter's close is followed by the Knowledge Check for its block.

@@ -122,7 +122,6 @@ a viroid
 Once introduced into the body, the PrP<sup>sc</sup> contained within the prion binds to PrP<sup>c</sup> and converts it to PrP<sup>sc</sup>. This leads to an exponential increase of the PrP<sup>sc</sup> protein, which aggregates.
 ===CHECKS===
 the PrPsc contained within the prion binds to PrPc and converts it to PrPsc
-this leads to an exponential increase of the PrPsc protein
 which aggregates
 {{< /selfcheck >}}
 
@@ -888,9 +887,8 @@ haplodiploidy
 {{< selfcheck question="Why might nemerteans be regarded as coelomic even though they are sometimes classified as acoels?" >}}
 Nemerteans are sometimes classified as acoels, but because their closed circulatory system is derived from the coelomic cavity of the embryo, they may be regarded as coelomic.
 ===CHECKS===
-sometimes classified as acoels
-their closed circulatory system is derived from the coelomic cavity of the embryo
-they may be regarded as coelomic
+their closed circulatory system
+derived from the coelomic cavity of the embryo
 {{< /selfcheck >}}
 
 ### 28.4 Superphylum Lophotrochozoa: Mollusks and Annelids
@@ -914,8 +912,8 @@ Bivalvia
 {{< selfcheck question="How do deepwater tubeworm polychaetes living near hydrothermal vents obtain nutrition, despite having no digestive tract?" >}}
 These deepwater tubeworms have no digestive tract, but have a symbiotic relationship with bacteria living in their bodies.
 ===CHECKS===
-these deepwater tubeworms have no digestive tract
-they have a symbiotic relationship with bacteria living in their bodies
+have a symbiotic relationship
+with bacteria living in their bodies
 {{< /selfcheck >}}
 
 ### 28.5 Superphylum Ecdysozoa: Nematodes and Tardigrades

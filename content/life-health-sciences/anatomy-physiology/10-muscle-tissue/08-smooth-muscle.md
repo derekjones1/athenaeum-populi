@@ -164,8 +164,8 @@ lack actin
 >}}
 Smooth muscles can contract over a wider range of resting lengths because the actin and myosin filaments in smooth muscle are not as rigidly organized as those in skeletal and cardiac muscle.
 ===CHECKS===
-Smooth muscles can contract over a wider range of resting lengths
-the actin and myosin filaments in smooth muscle are not as rigidly organized as those in skeletal and cardiac muscle
+the actin and myosin filaments in smooth muscle
+are not as rigidly organized as those in skeletal and cardiac muscle
 {{< /selfcheck >}}
 
 ### Explain the difference between single-unit and multi-unit smooth muscle

@@ -183,3 +183,15 @@ serious in one line each.
   for cured meats; nitric acid in the eighth century; hydrogen peroxide
   from metal peroxides). Say "from memory" for each you could not open:
   a second reader opens them.
+- **A "such as" class is read against the book's LATER sections for each
+  member**: grep the pinned modules of the sections that treat the class
+  (18.10's "oxygen and the halogens" oxidize sulfur, beside 18.11's
+  "Iodine does not react with sulfur").
+- **A model answer that states a condition ("only at high temperatures")
+  is tested on the page's own keyed compounds and on the section its hint
+  cites** (18.10: SO₂ and SO₃ keyed sp²; Section 18.4 gives size and
+  orbital overlap as the reason).
+- **"Is important in the mining of", "is produced by", "is used to make"
+  are present-tense claims about an industry**: an agency's yearbook
+  settles them (the U.S. Geological Survey's Minerals Yearbook for a
+  mined element; its Mineral Commodity Summary may only omit the process).

@@ -236,7 +236,6 @@ fumarate
 {{< selfcheck question="Amino acids are not stored in the body. Describe how excess amino acids are processed in the cell." hint="Read the opening paragraph of the section and the energy from amino acids figure." >}}
 Amino acids are not stored in the body. The individual amino acids are broken down into pyruvate, acetyl CoA, or intermediates of the Krebs cycle, and used for energy or for lipogenesis reactions to be stored as fats.
 ===CHECKS===
-Amino acids are not stored in the body
 broken down into pyruvate, acetyl CoA, or intermediates of the Krebs cycle
 used for energy
 for lipogenesis reactions to be stored as fats

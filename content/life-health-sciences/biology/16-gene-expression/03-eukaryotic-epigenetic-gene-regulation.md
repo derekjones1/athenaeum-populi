@@ -109,7 +109,7 @@ Histone acetylation reduces the positive charge of histone proteins, loosening t
 ===CHECKS===
 histone acetylation reduces the positive charge of histone proteins
 looser DNA can then interact with transcription factors to express genes
-histone deacetylase enzymes remove the acetyl groups from histones
+so that the DNA becomes tightly wound and inaccessible again
 inflammatory genes that were made accessible during an infection are not tightly rewound around the histones
 {{< /selfcheck >}}
 

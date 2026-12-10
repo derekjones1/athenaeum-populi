@@ -3025,6 +3025,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 3979,
     reason: 'the source\'s answer writes PCl₅(l), where the module\'s own body calls phosphorus(V) chloride an off-white solid; the model answer keeps both source equations and adds one sentence naming the flaw, with a Source note after the block',
   },
+  {
+    page: 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md',
+    exercise: 'fs-idm135267520',
+    kind: 'solution',
+    erratum: 4001,
+    reason: 'the source\'s answer says sulfur forms double bonds only at high temperatures, where the section keys SO₂ and SO₃ as sp² and Section 18.4 says sulfur–oxygen π bonds are well known, and it gives no reason; the model answer narrows the sentence to sulfur–sulfur double bonds and adds Section 18.4\'s reason (size and orbital overlap), with a Source note after the block',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3509,7 +3516,8 @@ export function unprintableFillInTheBlank(item, source) {
  * sees them and their self-checks report 'unmatched'.)
  */
 /** A solution that says answers vary and then goes on to print a sample. */
-const VARYING_SAMPLE_RE = /^(?:the )?(?:answers?|responses?) (?:may|will) vary\.\s+\S/i;
+// … and "There are many possible answers including: …" (Chemistry 18.10).
+const VARYING_SAMPLE_RE = /^(?:(?:the )?(?:answers?|responses?) (?:may|will) vary\.|there are many possible answers,? including:?)\s+\S/i;
 const OPEN_ANSWER_RE = /^(?:the )?(?:answers?|responses?) (?:is open|are open|will vary)(?: and will vary)?\.?$/i;
 
 /** A solution that says, anywhere in it, that its answer is one of several a learner could give. */
@@ -3647,7 +3655,7 @@ export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   // sentence is the page's by rule; the test is that the source's sample is
   // carried whole beside it.
   if (VARYING_SAMPLE_RE.test(normalizeWhitespace(exercise.solution))
-    && phraseCoverage(exercise.solution, item.model) >= 0.95) {
+    && Math.max(phraseCoverage(exercise.solution, item.model), phraseCoverage(exercise.solution, texAsText(item.model))) >= 0.95) {
     return { status: 'reworded', exercise, coverage, detail: 'varying-answer source solution carried whole in the model answer' };
   }
   if (coverage >= MODEL_COVERAGE_FLOOR) return { status: 'reworded', exercise, coverage };
@@ -4790,6 +4798,49 @@ export function loneChargeStylePair(answer, question) {
   return numeral ? { symbol: match[1], numeral } : null;
 }
 
+/**
+ * An answer that lists several compounds, each opening its own
+ * semicolon-separated segment with its formula and a colon or comma —
+ * "SF _6 : S = 6+; SO _2 F _2 : S = 6+; KHS: S = 2−" (18.10's printed
+ * oxidation states), "SO _2 , sp^{2} 4+; SO _3 , sp^{2} , 6+; H _2 SO _4 ,
+ * sp^{3} , 6+" (18.10's printed 91, hybridization and oxidation state):
+ * `[{ formula, rest }]`, the formula as `formulaChars` writes it. [] unless
+ * every segment opens so and two or more distinct formulas are read.
+ */
+export function compoundSegments(answer) {
+  const pieces = String(answer ?? '').trim().replace(/[\s.]+$/, '').split(';');
+  const entries = pieces.map((piece) => /^\s*((?:[A-Z][a-z]?|[()])(?:[A-Za-z0-9()]|\s*_\s*\d+|\s+(?=[A-Z]))*)\s*[:,]\s*(.+?)\s*$/.exec(piece))
+    .map((match) => match && { formula: formulaChars(match[1]), rest: match[2] });
+  if (entries.length < 2 || !entries.every((entry) => entry && /^(?:[A-Z][a-z]?\d*|[()]\d*)+$/.test(entry.formula)
+    && [...entry.formula.matchAll(/[A-Z][a-z]?/g)].every((symbol) => ALL_SYMBOLS.has(symbol[0])))) return [];
+  return new Set(entries.map((entry) => entry.formula)).size === entries.length ? entries : [];
+}
+
+/** The one segment of `compoundSegments` whose formula the question names as a word, else null. */
+export function askedCompoundSegment(answer, question) {
+  const segments = compoundSegments(answer);
+  if (!segments.length) return null;
+  const words = new Set(String(question ?? '').split(/\s+/).map((word) => formulaChars(word.replace(/[.,;:?)]+$/, '').replace(/^\(/, ''))));
+  const asked = segments.filter((segment) => words.has(segment.formula));
+  return asked.length === 1 ? asked[0] : null;
+}
+
+/**
+ * The oxidation state a compound-by-compound answer (`compoundSegments`)
+ * gives the compound the item's question names, its segment ending in a
+ * number with its sign AFTER it ("KHS: S = 2−" is −2; "SO _2 , sp^{2} 4+"
+ * is +4), under a question or unit stem that asks an oxidation state or
+ * number: `{ formula, numeral }`, else null. No other compound's number is
+ * the item's key.
+ */
+export function compoundOxidationState(answer, question, stem = '') {
+  if (!/\boxidation (?:states?|numbers?)\b/i.test(`${question ?? ''} ${stem ?? ''}`)) return null;
+  const segment = askedCompoundSegment(answer, question);
+  const value = segment && /(?:^|[\s,=])(\d+)\s*([+−–-])$/.exec(segment.rest);
+  const numeral = value && printedNumerals(`${value[2] === '+' ? '' : '−'}${value[1]}`)[0];
+  return numeral ? { formula: segment.formula, numeral } : null;
+}
+
 function heldNumber(answer, question, key) {
   // One value printed twice ("41,360 J/mol or 41.4 kJ/mol", 10.3) under a
   // closing that names the unit of one print ("Enter … in kJ/mol."): the
@@ -5772,6 +5823,16 @@ function judgeHybridization(item, unit, exercise, differs) {
   const closing = askedClosing(item.question);
   if (!HYBRID_ASK.test(closing) && /\b(?:geometry|shape|structure)\b/i.test(closing)) {
     return { ...differs, detail: `textin keys the hybridization label ${JSON.stringify(item.answer)} where its closing sentence asks for a shape (${JSON.stringify(closing)})` };
+  }
+  // A hybridization per compound, each segment opening with its formula
+  // ("SO _2 , sp^{2} 4+; SO _3 , sp^{2} , 6+; H _2 SO _4 , sp^{3} , 6+",
+  // 18.10's printed 91): the item whose question names SO₂ is held to SO₂'s
+  // label, and H₂SO₄'s sp³ is no key of it.
+  const segment = askedCompoundSegment(unit.answer, item.question);
+  const segmentLabels = segment ? [...new Set(hybridClauses(segment.rest).map((clause) => clause.label))] : [];
+  if (segmentLabels.length) {
+    return segmentLabels.includes(key) ? { status: 'confirmed', exercise }
+      : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for ${segment.formula}, whose hybridization source ${unit.id} prints as ${segmentLabels.join(', ')} (${JSON.stringify(unit.answer.slice(0, 120))})` };
   }
   const clauses = hybridClauses(unit.answer);
   if (!clauses.some((clause) => clause.label === key)) {
@@ -7423,7 +7484,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} under a closing that asks the value in ${MASS_UNIT_NAMES[askedMass]}, but source ${unit.id} prints ${other[0].numeral.printed} in ${MASS_UNIT_NAMES[other[0].unit]} (${JSON.stringify(unit.answer.slice(0, 100))})` };
       }
     }
-    const held = heldNumber(said, item.question, key);
+    // An oxidation state per compound, each segment opening with its formula
+    // ("SF _6 : S = 6+; …; KHS: S = 2−", 18.10): the item whose question
+    // names KHS is held to KHS's −2 and to no other compound's number.
+    const ownCompound = compoundOxidationState(unit.answer, item.question, unit.stem);
+    if (ownCompound && !sameNumeral(ownCompound.numeral, key)) {
+      return { status: 'key-differs', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} for the oxidation state in ${ownCompound.formula}, which source ${unit.id} gives as ${ownCompound.numeral.printed} (${JSON.stringify(unit.answer.slice(0, 120))})` };
+    }
+    const held = ownCompound ? null : heldNumber(said, item.question, key);
     // A named amount is held to ITS number: "16.31 mol BaO₂, 2762 g BaO₂"
     // answers the moles asked with 16.31, and a key of 16.30 from this
     // book's masses is a data difference from that number and no other.
@@ -7436,7 +7504,7 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // read so only where the item or its unit asks an oxidation state or
     // number — and there it is the only reading: the bare 3 of "3−" is no key.
     const lone = loneChargeStylePair(said, `${item.question} ${unit.stem ?? ''}`);
-    const same = (lone ? [lone.numeral] : [...printed, ...chargeStylePairs(said).map((entry) => entry.numeral)]).filter((numeral) => sameNumeral(numeral, key));
+    const same = (ownCompound ? [ownCompound.numeral] : lone ? [lone.numeral] : [...printed, ...chargeStylePairs(said).map((entry) => entry.numeral)]).filter((numeral) => sameNumeral(numeral, key));
     if (!same.length) {
       // A count the source spells out: "(a) two; (b) three".
       const value = Number(`${key.negative ? '-' : ''}${key.mantissa}e${key.exponent}`);

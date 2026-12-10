@@ -246,7 +246,6 @@ In most cases, organisms that appear closely related actually are; however, ther
 ===CHECKS===
 organisms that appear closely related actually are
 organisms evolved through convergence
-appear closely related but are not
 {{< /selfcheck >}}
 
 {{< textin

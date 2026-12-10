@@ -199,7 +199,6 @@ the reabsorption of water into the bloodstream
 If adequate fluids are not consumed, dehydration results and a person’s body contains too little water to function correctly. Dehydration can be a medical emergency, and a dehydrated person may lose consciousness, become comatose, or die, if their body is not rehydrated quickly.
 ===CHECKS===
 a person’s body contains too little water to function correctly
-Dehydration can be a medical emergency
 may lose consciousness, become comatose, or die, if their body is not rehydrated quickly
 {{< /selfcheck >}}
 

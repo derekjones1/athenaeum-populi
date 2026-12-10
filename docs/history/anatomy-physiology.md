@@ -4124,3 +4124,16 @@ In its place:
  (Unit 5, November 1, 2026)
 ````
 
+## Rubric clauses that only restate the stem — the `stem-premise-checkpoint` lint switched on (December 9, 2026)
+
+Done inside the Chemistry Section 18.10 run (`docs/history/chemistry.md`,
+that entry, recommendation 3), by `docs/re-review/README.md`. The lint
+(`tools/lint/chemistry-ch13b.mjs`) reports a self-check rubric clause
+whose content words all come from the stem's own premise. One Opus agent
+fixed this book's hits — the clause cut, or cut and the remaining clause
+split to keep two, or replaced by a run of the model answer — on
+8 page(s): `04-the-tissue-level-of-organization/04-muscle-tissue-and-motion.md`, `10-muscle-tissue/08-smooth-muscle.md`, `11-the-muscular-system/01-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems.md`, `20-the-cardiovascular-system-blood-vessels-and-circulation/01-structure-and-function-of-blood-vessels.md`, `24-metabolism-and-nutrition/04-protein-metabolism.md`, `25-the-urinary-system/02-gross-anatomy-of-urine-transport.md`, `26-fluid-electrolyte-and-acid-base-balance/02-water-balance.md`, `knowledge-check-05-11.md`. No stem, hint, or
+model answer changed; each item's ledger record was carried by a script
+that asserts the question, the hint, and the model answer byte for byte.
+The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
+Three one-point answers (10.8, 20.1, 25.2) were split to keep the two-clause minimum; whether such a rubric may carry one clause is open for Derek in the Chemistry entry. `npm test` green at that run's close-out.

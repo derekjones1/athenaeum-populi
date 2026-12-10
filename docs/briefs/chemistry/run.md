@@ -365,6 +365,12 @@ author reads only those items of a chapter 2 page (`author.md` §1).
     **An addition to a self-check's model answer goes through the real gate
     before it is kept**: an addition is disclosed, not trimmed. The checker
     reads each added sentence `--verbose` lists (`checker.md` §3).
+  - **A model answer in the Sample-answer form is put through the keys
+    gate after every rewording of its opening sentence**: the gate reads
+    the source's sample carried whole only where it knows the source's
+    hedge ("Answers will vary.", "There are many possible answers
+    including:"), and otherwise counts the opening sentence against the
+    answer (18.10 printed 97).
   - **The keys gate is re-run after any round that rewrites a model
     answer in another notation** (Unicode to `\ce` math): a corrected
     equation the gate read as `diverges` passed unseen after the rewrite
@@ -645,6 +651,8 @@ under it are the checker's.
 
 ### Lints the readings asked for
 
+- **A new lint or test file's name is taken after `ls` of its directory**
+  (18.10: the brief named `chemistry-ch18.mjs`, which existed).
 - **The lints the readings ask for are written while the solve runs** (no
   content edits), **measured on the whole book, and turned on with their
   hits fixed in the same run** — swept after the solve's records are
@@ -701,6 +709,9 @@ is the surest way.
    gains the chapter's row. `AGENTS.md`'s Chemistry sentence names no
    chapter — it points at the cover — so it changes only when the book's
    status does; read it, and correct anything the chapter made false.
+   **A landing whose Sections list grows has its front-matter
+   `description` read for the same list** (18.10: the claim pass and the
+   consistency reader both found it one section short).
    - **A run that lands a section re-reads the earlier pages' words for it**,
      across the whole book: the placeholders (`grep -rn "not yet on this
      site\|later section of this chapter" content/physical-sciences/chemistry`)

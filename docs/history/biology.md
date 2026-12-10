@@ -118,3 +118,17 @@ The text grader now reads a Greek letter as its name
 accept member became a duplicate and was removed: `β-HCG` on 43.5, beside
 `beta-HCG`. The record carried. 3.3's `omega fat` and 15.2's
 `rho-dependent termination` now grade the letter typed for the name.
+
+## Rubric clauses that only restate the stem — the `stem-premise-checkpoint` lint switched on (December 9, 2026)
+
+Done inside the Chemistry Section 18.10 run (`docs/history/chemistry.md`,
+that entry, recommendation 3), by `docs/re-review/README.md`. The lint
+(`tools/lint/chemistry-ch13b.mjs`) reports a self-check rubric clause
+whose content words all come from the stem's own premise. One Opus agent
+fixed this book's hits — the clause cut, or cut and the remaining clause
+split to keep two, or replaced by a run of the model answer — on
+4 page(s): `16-gene-expression/03-eukaryotic-epigenetic-gene-regulation.md`, `20-phylogenies-and-the-history-of-life/01-organizing-life-on-earth.md`, `knowledge-check-04-10.md`, `knowledge-check-21-29.md`. No stem, hint, or
+model answer changed; each item's ledger record was carried by a script
+that asserts the question, the hint, and the model answer byte for byte.
+The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
+Section 15.2's clause “they could never be identical in base sequence” was a false positive (it answers the stem's “Could they ever be?”): the lint no longer reads “never” as “not”, and the clause stands. `npm test` green at that run's close-out.

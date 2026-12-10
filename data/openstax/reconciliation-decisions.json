@@ -13224,6 +13224,54 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4000,
       "rationale": "The source alts of six figures misdescribe their images: the models of sulfur dioxide, sulfur trioxide, and sulfuric acid, and the lone pairs of the chlorite, chlorate, and perchlorate ions. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68838",
+      "sourceElementIds": [
+        "fs-idm175612816",
+        "fs-idm135267520",
+        "fs-idm197382000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4001,
+      "rationale": "The answer to printed exercise 95 says sulfur forms double bonds “only at high temperatures”; false as a universal, and it gives no reason. Corrected in the model answer, with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68838",
+      "sourceElementIds": [
+        "fs-idm29857024"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4002,
+      "rationale": "“more electronegative nonmetals, such as oxygen and the halogens, will oxidize it”; the book's own Section 18.11 says iodine does not react with sulfur. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68838",
+      "sourceElementIds": [
+        "fs-idm89076784",
+        "fs-idm172180032",
+        "fs-idm206689568"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4003,
+      "rationale": "The Frasch process as present-day mining “in Texas and Louisiana”, and sulfur's larger source as “hydrogen sulfide recovered during the purification of natural gas”. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 9, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/10-occurrence-preparation-and-properties-of-sulfur.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68838",
+      "sourceElementIds": [
+        "fs-idm179520336"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4004,
+      "rationale": "The Summary says sulfide sulfur has “as oxidation state of 2−”; the article is “an”. Corrected on the page and disclosed; see the errata entry's Local handling. Decided December 9, 2026."
     }
   ]
 }

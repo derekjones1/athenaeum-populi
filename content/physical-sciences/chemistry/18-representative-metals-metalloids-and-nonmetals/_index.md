@@ -1,6 +1,6 @@
 ---
 title: Representative Metals, Metalloids, and Nonmetals
-description: Representative Metals, Metalloids, and Nonmetals — periodicity, the occurrence and preparation of the representative metals, the structure and general properties of the metalloids and of the nonmetals, hydrogen and its compounds, the carbonates, nitrogen, phosphorus, and oxygen and its compounds.
+description: Representative Metals, Metalloids, and Nonmetals — periodicity, the occurrence and preparation of the representative metals, the structure and general properties of the metalloids and of the nonmetals, hydrogen and its compounds, the carbonates, nitrogen, phosphorus, oxygen and its compounds, and sulfur.
 source_chapter: "18"
 weight: 24
 ---
@@ -32,8 +32,9 @@ periodic table.
 - **Occurrence, Preparation, and Properties of Nitrogen** — describing the properties, preparation, and uses of nitrogen.
 - **Occurrence, Preparation, and Properties of Phosphorus** — describing the properties, preparation, and uses of phosphorus.
 - **Occurrence, Preparation, and Compounds of Oxygen** — describing the properties, preparation, and compounds of oxygen; and describing the preparation, properties, and uses of some representative metal oxides, peroxides, and hydroxides.
+- **Occurrence, Preparation, and Properties of Sulfur** — describing the properties, preparation, and uses of sulfur.
 
-The chapter’s remaining sections — Occurrence, Preparation, and Properties of Sulfur; Occurrence, Preparation, and Properties of Halogens; and Occurrence, Preparation, and Properties of the Noble Gases — are being written and will appear here when they are finished and verified.
+The chapter’s remaining sections — Occurrence, Preparation, and Properties of Halogens; and Occurrence, Preparation, and Properties of the Noble Gases — are being written and will appear here when they are finished and verified.
 
 ---
 

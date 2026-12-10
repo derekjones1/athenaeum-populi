@@ -126,7 +126,6 @@ The cells in the dish are cardiomyocytes, cardiac muscle cells. They have an int
 The cells in the dish are cardiomyocytes, cardiac muscle cells
 They have an intrinsic ability to contract
 they form intercalated discs that allow the cells to communicate with each other
-begin contracting in synchrony
 {{< /selfcheck >}}
 
 {{< textin

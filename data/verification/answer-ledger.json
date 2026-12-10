@@ -1491,10 +1491,6 @@
    "verdict": "ok",
    "note": "CT fs-id1583106; model answer = source solution fs-id1367999 verbatim; checks are its clauses. Hint reworded by role (second paragraph of Basic Functions), checker D1."
   },
-  "0291c831c3b0899f": {
-   "verdict": "ok",
-   "note": "CT1 fs-id2469597, model = solution fs-id1387774 verbatim"
-  },
   "0291f0394650d85e": {
    "verdict": "ok",
    "note": "body cloze from § Antibody Classes: \"The constant region of an antibody molecule determines its class, or isotype .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -4788,10 +4784,6 @@
     "result": "agrees"
    }
   },
-  "085c3b045bf356aa": {
-   "verdict": "ok",
-   "note": "m66530 exercise fs-idp20454112 (Critical Thinking): source solution transcribed verbatim as model answer; checkpoints are verbatim clauses of it. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
   "087217e80e2728c6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4958,6 +4950,14 @@
   "08a6c8a769e0bcb9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "08b2c85c042f2ae6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm129605056 (printed 93), SO₂F₂: source key 'S = 6+'; 2(−2) + 2(−1) → +6",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -5275,9 +5275,9 @@
     "result": "agrees"
    }
   },
-  "092fdd0a127b2b58": {
+  "0939af0f21167f66": {
    "verdict": "ok",
-   "note": "source fs-id2253367, solution fs-id1707039 verbatim as model answer"
+   "note": "KC 5 28.4 § body Classification of Phylum Annelida (fs-idp5894017), m66397 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "093a16190e0fbceb": {
    "verdict": "ok",
@@ -11244,6 +11244,10 @@
     "result": "agrees"
    }
   },
+  "13b4cfedc407b77f": {
+   "verdict": "ok",
+   "note": "KC 5 21.4 § Prions, m66540 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-21-29.md:121): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "13b9dd26bddcfded": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -12225,6 +12229,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "1549360758153f37": {
+   "verdict": "ok",
+   "note": "body CYU (Alkylating Agents, bullet 2); selfcheck, synthesizes two sibling sentences (formaldehyde, glutaraldehyde), stays selfcheck | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "154985f4cffcd0cd": {
    "verdict": "ok",
@@ -19670,10 +19678,6 @@
     "result": "agrees"
    }
   },
-  "222ba4d771bde928": {
-   "verdict": "ok",
-   "note": "KC 5 28.4 § body Classification of Phylum Annelida (fs-idp5894017), m66397 — parent re-read against the module"
-  },
   "222fdc01b50348c6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20895,6 +20899,10 @@
     "result": "agrees"
    }
   },
+  "24a25d3e722cad16": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § body First Half of Glycolysis (Energy-Requiring Steps) (fs-id2221367), m66466 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "24a556d9ee3e6a1e": {
    "verdict": "ok",
    "note": "source exercise fs-idm61658912 part (c): computed 0.193273, 25 g two figures -> 0.19 (decision 2); source prints 0.192 (correction)",
@@ -21953,6 +21961,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "267dda3f84bccb0e": {
+   "verdict": "ok",
+   "note": "body CYU selfcheck, unmatched; model answer from § Griffith's Transformation Experiments (Avery/MacLeod/McCarty systematic elimination paragraph). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "267ff3760f34537f": {
    "verdict": "ok",
@@ -26175,6 +26187,10 @@
   "2e358755b12880be": {
    "verdict": "ok",
    "note": "m66438 CT solution fs-idm40512355 (amino-acid condensation) verbatim; three CHECKS clauses each restate a sentence of it. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "2e39e99dbbd32cc6": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § body introduction (fs-id1902734), m46344 | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "2e39fd65c1d93037": {
    "verdict": "ok"
@@ -34290,6 +34306,10 @@
     "result": "agrees"
    }
   },
+  "3d57aa3166c323f8": {
+   "verdict": "ok",
+   "note": "KC 2 10.5 § note Mitotic Spindle Apparatus (fs-id1511467), m66481 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "3d5a6cb6ac7cfaa5": {
    "verdict": "ok",
    "note": "author-built from § Excavata: \"The trichomonads (a subgroup of the Parabasalia) include pathogens such as Trichomonas vaginalis , which causes the human sexually transmit…\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | rebound 2026-11-16 (ledger-carry): \"the table\" now binds to the Markdown table, a named table to the table of that name; stem, options, key, and the page's blocks unchanged",
@@ -38691,6 +38711,14 @@
     "result": "agrees"
    }
   },
+  "451eee0e23b2703f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), H₂SO₄ oxidation state: source key '6+'; 2(+1) + S + 4(−2) = 0 → +6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "452510260e3387cc": {
    "verdict": "ok",
    "note": "-4(2+6i) = -8-24i by distribution; recomputed independently, matches CNXML ti_03_01_04. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -39501,6 +39529,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "466ae608672478b6": {
+   "verdict": "ok",
+   "note": "KC 5 28.3 § body Digestive System [Nemertea] (fs-idm176520257), m66396 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "466e73ee1fb8abeb": {
    "verdict": "ok",
@@ -42068,10 +42100,6 @@
     "result": "agrees"
    }
   },
-  "4b4889048c70f0e1": {
-   "verdict": "ok",
-   "note": "CT fs-id1928399 solution fs-id2060804 verbatim"
-  },
   "4b4a504b2313972f": {
    "verdict": "ok",
    "note": "KC 2 8.3 § Chemiosmosis, Proton Motive Force, and Oxidative Phosphorylation, m58821",
@@ -42721,6 +42749,14 @@
   "4c6fe38375cf4166": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4c7204ed35d83007": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), SO₂ hybridization: source key 'SO₂, sp² 4+'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4c77df0fbcfe3861": {
    "verdict": "ok",
@@ -47784,6 +47820,10 @@
     "result": "agrees"
    }
   },
+  "55d99d434d7e10f0": {
+   "verdict": "ok",
+   "note": "CT3 fs-id2661166 model answer = solution fs-id2168014 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "55dbdefa724ef2c6": {
    "verdict": "ok",
    "note": "KC 2 8.3 § Ilium (fs-id1399017), paragraph fs-id1950495, m46375",
@@ -49290,10 +49330,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "58880260d8f1e435": {
-   "verdict": "ok",
-   "note": "CT fs-id1598121; solution This is a venule.; model restates question description; fs-id1434801 venule walls."
   },
   "5888bc2215f97cb1": {
    "verdict": "ok",
@@ -52214,6 +52250,10 @@
   "5d84e94a03436d6d": {
    "verdict": "ok",
    "note": "source exercise fs-idm60138800 (printed 1), solution fs-idm18212848 whole"
+  },
+  "5d8828866a4bb579": {
+   "verdict": "ok",
+   "note": "CT1 fs-id2469597, model = solution fs-id1387774 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "5d8c70b2baed64f7": {
    "verdict": "ok"
@@ -55934,10 +55974,6 @@
     "by": "orchestrator",
     "result": "agrees"
    }
-  },
-  "654209aaed00fb6a": {
-   "verdict": "ok",
-   "note": "Microbiology 7.3 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the saturated/unsaturated fatty acid sentences; states the section draws no temperature comparison)"
   },
   "65547f65da57c94b": {
    "verdict": "ok",
@@ -63579,10 +63615,6 @@
    "verdict": "ok",
    "note": "Disclosed correction (verify-source-keys.mjs DISCLOSED_DEVIATIONS, exercise fs-idm70127392, erratum 133, m66488 solution fs-id1441032): source names PpYY/PpYy/ppYY/ppYy (purple/white flower-color genotypes from an unrelated item) for the printed RrYY x rrYy seed-shape cross. Independently re-derived the cross: parent RrYY gametes are RY/rY (2 types, Y fixed homozygous); parent rrYy gametes are rY/ry (2 types, r fixed homozygous); the 2x2 grid gives RrYY, RrYy, rrYY, rrYy — matching the page's corrected model answer exactly, with RrYY/RrYy round-yellow and rrYY/rrYy wrinkled-yellow (1:1 phenotype ratio) and a 2x2/four-square grid (each parent contributes only 2 gamete types). CHECKS clauses restate the page's own corrected model answer, per the chapter brief's instruction to check against the correction rather than the source's wrong solution, with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
-  "73c456548a5e96ba": {
-   "verdict": "ok",
-   "note": "KC 2 7.2 § body First Half of Glycolysis (Energy-Requiring Steps) (fs-id2221367), m66466 — parent re-read against the module"
-  },
   "73c849abdd809443": {
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Graph the polar equation $r=4\\sin\\theta$. What is the name o) | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -66006,6 +66038,10 @@
     "result": "agrees"
    }
   },
+  "77f7a1d64e7c8f90": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § body Phosphorylation (fs-id1560590), m66465 — parent re-read against the module | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "77fb334457447891": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -66817,10 +66853,6 @@
    "verdict": "ok",
    "note": "body selfcheck, unkeyed CYU (no single fixing sentence across rotavirus/norovirus/astrovirus paragraphs); model answer assembled from the rotavirus immune-memory sentence plus each subsection's own children/elderly susceptibility sentence"
   },
-  "7984a303ded301b6": {
-   "verdict": "ok",
-   "note": "KC 2 10.5 § note Mitotic Spindle Apparatus (fs-id1511467), m66481 — parent re-read against the module"
-  },
   "7987dfc5b4bd1113": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -67050,10 +67082,6 @@
    "verdict": "ok",
    "note": "Critical Thinking eip-923; model answer is the source solution near-verbatim (rhizome weathering rock, network preventing erosion). | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "79f12712d04e49a9": {
-   "verdict": "ok",
-   "note": "source solution verbatim (ILQ/CT), re-read against CNXML"
-  },
   "79f1710e6af06325": {
    "verdict": "ok",
    "note": "source exercise fs-id1167584953385 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -67232,6 +67260,10 @@
   },
   "7a294e1073d4a538": {
    "verdict": "ok"
+  },
+  "7a2ac28217cf529d": {
+   "verdict": "ok",
+   "note": "author selfcheck, model = fs-id1321995 sentences 1 and 4 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "7a2e409bced496fd": {
    "verdict": "ok",
@@ -72936,6 +72968,10 @@
     "result": "agrees"
    }
   },
+  "84a58254466400ce": {
+   "verdict": "ok",
+   "note": "source fs-id2253367, solution fs-id1707039 verbatim as model answer | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "84a7f1de8ca47d9c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -74968,6 +75004,14 @@
   "888b72eca54cc58f": {
    "verdict": "ok"
   },
+  "88902258616a339d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm129605056 (printed 93), SF₆: source key 'S = 6+'; F −1 ×6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "88928eab2ba97e42": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -75817,10 +75861,6 @@
   "8a12eca535cc178e": {
    "verdict": "ok",
    "note": "Re-derived: as x approaches +/-infinity, 1/(x-3)^2 approaches 0, so f(x)=1/(x-3)^2-4 approaches -4; horizontal asymptote y=-4. Hint reconciled to 'reciprocal squared'; answer unchanged. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "8a1627d6dcfb6182": {
-   "verdict": "ok",
-   "note": "Critical Thinking eip-409/eip-79 (HDAC9): question and solution transcribed verbatim as model answer; checkpoints are literal substrings of the model answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
   "8a1681cb137f567a": {
    "verdict": "ok",
@@ -77004,6 +77044,10 @@
    "verdict": "ok",
    "note": "Critical Thinking exercise fs-id1456433, model answer transcribed from CNXML solution fs-id1441891 verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "8c5a11b670019e87": {
+   "verdict": "ok",
+   "note": "CT fs-id1928399 solution fs-id2060804 verbatim | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "8c5afa9e154c9ac5": {
    "verdict": "ok",
    "note": "source exercise fs-idm289866560 part (b) (key 40.6 cm); computed 40.64 [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
@@ -77690,6 +77734,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-A",
+    "result": "agrees"
+   }
+  },
+  "8d862fcd0b73005e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), SO₂ oxidation state: source key '4+'; O −2 ×2 → S +4",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -79494,6 +79546,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "910d7a4566eb90cd": {
+   "verdict": "ok",
+   "note": "m66530 exercise fs-idp20454112 (Critical Thinking): source solution transcribed verbatim as model answer; checkpoints are verbatim clauses of it. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "910de9e98d2b2037": {
    "verdict": "ok",
@@ -82804,10 +82860,6 @@
     "result": "agrees"
    }
   },
-  "96d23c3cc3b0929d": {
-   "verdict": "ok",
-   "note": "CT3 fs-id2661166 model answer = solution fs-id2168014 verbatim"
-  },
   "96d3e1bc7fbdc0ed": {
    "verdict": "ok"
   },
@@ -83546,6 +83598,10 @@
     "result": "agrees"
    }
   },
+  "9831d5c346e8f3e8": {
+   "verdict": "ok",
+   "note": "Microbiology 7.3 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the saturated/unsaturated fatty acid sentences; states the section draws no temperature comparison) | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
+  },
   "9831f6632479b69b": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -83938,10 +83994,6 @@
     "by": "fable-blind-solver",
     "result": "agrees"
    }
-  },
-  "98ed7bc6c08dbe1f": {
-   "verdict": "ok",
-   "note": "KC 5 28.3 § body Digestive System [Nemertea] (fs-idm176520257), m66396 — parent re-read against the module"
   },
   "98f1f0d49c5a549d": {
    "verdict": "ok",
@@ -89076,10 +89128,6 @@
     "result": "agrees"
    }
   },
-  "a284e1c0c3425db8": {
-   "verdict": "ok",
-   "note": "KC 2 7.1 § body introduction (fs-id1902734), m46344"
-  },
   "a287dbfc6982b53c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -90292,6 +90340,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a48516236fbdc8c5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm104555280 (printed 97): Sample-answer form, the source's two equations carried whole after the label (each checked balanced) | re-hashed by the parent applying the fix check (Dec 9 2026): “balanced in atoms” became “balanced in atoms and charge” in the opening sentence and its clause; question and sample equations unchanged"
   },
   "a4862a99ca59a1b9": {
    "verdict": "ok",
@@ -92463,6 +92515,14 @@
    "note": "Locally written cloze, disclosed in the footer (\"one additional cloze textin item written locally under the second objective... (disclosed in the ledger)\"). m66470 opening paragraph: \"Metabolic pathways should be thought of as porous and interconnecting—that is, substances enter from other pathways, and intermediates leave for other pathways.\" Confirms answer \"leave\" verbatim from the module's own sentence — scrutinized closely per brief and holds exactly. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a883b67d5e2f7c5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), SO₃ hybridization: source key 'SO₃, sp², 6+'",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -96715,10 +96775,6 @@
     "result": "agrees"
    }
   },
-  "b0bd347dbd945790": {
-   "verdict": "ok",
-   "note": "body CYU (Alkylating Agents, bullet 2); selfcheck, synthesizes two sibling sentences (formaldehyde, glutaraldehyde), stays selfcheck | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
   "b0beff8b376dbb25": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp5504000; computed 109.156 C (water 100 exact, decision 1) -> 109.16; source prints 109.2 (correction)",
@@ -97493,6 +97549,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "b243d7497833a52e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm135267520 (printed 95): model answer is the source solution corrected per ruling S1 ('sulfur–sulfur' added, reason sentence from Section 18.4's words); solution deviation erratum 4001 pending with the parent | re-hashed by the parent applying the fix check (Dec 9 2026): one rubric clause widened to its whole sentence; question and model answer unchanged"
   },
   "b248b1e660f892f6": {
    "verdict": "ok",
@@ -98604,6 +98664,14 @@
   "b427544ccc7d26d0": {
    "verdict": "ok",
    "note": "author MC; fs-id2485730 'Initially, all venous blood flows into the sinus venosus'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b43345ecabea550f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), H₂SO₄ hybridization: source key 'H₂SO₄, sp³, 6+'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -103080,10 +103148,6 @@
     "result": "agrees"
    }
   },
-  "bc0d6f19812bdf89": {
-   "verdict": "ok",
-   "note": "KC 5 21.4 § Prions, m66540 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-21-29.md:121): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements"
-  },
   "bc171c52cd8826f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -107398,10 +107462,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "c41b032843650e70": {
-   "verdict": "ok",
-   "note": "body CYU selfcheck, unmatched; model answer from § Griffith's Transformation Experiments (Avery/MacLeod/McCarty systematic elimination paragraph). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
   "c41c12bff0d299b4": {
    "verdict": "ok",
@@ -115302,6 +115362,14 @@
     "result": "agrees"
    }
   },
+  "d2fb9913cb4295ff": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213191488 (printed 91), SO₃ oxidation state: source key '6+'; O −2 ×3 → S +6",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d3035b053e7a5e3b": {
    "verdict": "ok",
    "note": "KC 2 6.4 § summary, m66462 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -116374,10 +116442,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "d4f498fe5e06c9de": {
-   "verdict": "ok",
-   "note": "author selfcheck, model = fs-id1321995 sentences 1 and 4 verbatim"
   },
   "d4f61d5b07322512": {
    "verdict": "ok",
@@ -120235,6 +120299,14 @@
     "result": "agrees"
    }
   },
+  "dc3d16e33871fd63": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm129605056 (printed 93), KHS: source key 'S = 2−'; K +1, H +1 → −2",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dc40380b79d99bf8": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp34148976 part (a); 0.74688 -> 0.747 (3 sf); source key 0.747 cm^2 [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).]",
@@ -120799,10 +120871,6 @@
   "dd9a92de7fd38104": {
    "verdict": "ok",
    "note": "CNXML exercise fs-id1167660147674 (unkeyed Short Answer). Fully worked selfcheck: base-paired A-T/G-C, antiparallel orientation applied; re-derived independently — template 3′-TACTGACTGACGATC-5′ pairs to new strand 5′-ATGACTGACTGCTAG-3′, confirmed base by base. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
-  },
-  "dd9c788d7498147a": {
-   "verdict": "ok",
-   "note": "KC 2 7.1 § body Phosphorylation (fs-id1560590), m66465 — parent re-read against the module"
   },
   "dda083c340404363": {
    "verdict": "ok",
@@ -122516,6 +122584,10 @@
   "e0a0dfc2e5bf5093": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp59620704, source answer whole with its drawing Ex070402_img | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
+  },
+  "e0a34dc55def6581": {
+   "verdict": "ok",
+   "note": "CT fs-id1598121; solution This is a venule.; model restates question description; fs-id1434801 venule walls. | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "e0a8250afcd25483": {
    "verdict": "ok",
@@ -124971,6 +125043,14 @@
   "e5156e4942d084f5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e516366ceb05411d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm172430496 (printed 99): 5.0 kg / 24.305 g/mol × 246.47 g/mol (molar-mass.mjs) = 5.0703e4 g → 5.1 × 10⁴ g, two figures from 5.0 kg; source prints 5.1 × 10⁴ g",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -127447,6 +127527,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "ea10fc053af8cdab": {
+   "verdict": "ok",
+   "note": "source solution verbatim (ILQ/CT), re-read against CNXML | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "ea110ff073b81c91": {
    "verdict": "ok",
@@ -133842,6 +133926,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "f5ac269867109f20": {
+   "verdict": "ok",
+   "note": "Critical Thinking eip-409/eip-79 (HDAC9): question and solution transcribed verbatim as model answer; checkpoints are literal substrings of the model answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried Dec 9 2026 (stem-premise-checkpoint sweep): only the rubric clauses after ===CHECKS=== were re-cut; the question, the hint, and the model answer are unchanged byte for byte"
   },
   "f5afed9831661dff": {
    "verdict": "ok",
