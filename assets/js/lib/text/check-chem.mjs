@@ -70,8 +70,11 @@
  * `CH₂=CH₂`), read by check-condensed.mjs into the molecule's graph. An
  * equation reads a species written so too (`readEquation`, below).
  *
- * Not read here: a nuclear equation with both numbers on every nuclide.
- * docs/subjects/chemistry.md "Exercises" gives it its component.
+ * And one more (Section 21.2): a NUCLEAR EQUATION (`²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P +
+ * ¹₀n`), read by check-nuclear.mjs species by species as mass number and
+ * atomic number, each particle in every writing the book's table prints. A
+ * particle keyed alone in a formula item (`¹₀n`, `⁰₋₁e`, "add the missing
+ * species") is read there too (`checkFormula`).
  */
 import {
   checkConfiguration, configurationCanon, configurationKeyProblem, isConfiguration, previewConfiguration,
@@ -84,6 +87,9 @@ import {
   CONDENSED_ISOMER_MESSAGE, CONDENSED_BONDS_MESSAGE, checkCondensed, compositionOf, condensedCanon, condensedFormMessage, condensedKeyProblem,
   condensedText, previewCondensed, readCondensed,
 } from './check-condensed.mjs';
+import {
+  checkNuclear, checkParticle, isParticleKey, nuclearCanon, nuclearKeyProblem, nuclideCanon, previewNuclear, readNuclearSpecies, printSpecies,
+} from './check-nuclear.mjs';
 
 export const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr '
   + 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg '
@@ -99,7 +105,7 @@ const ARROW = /<=>|<->|⇌|⇄|⟷|↔|-->|->|==>|=>|→|⟶|=/g;
 const EQUILIBRIUM = /<=>|<->|⇌|⇄|⟷|↔/;
 const STATES = new Set(['s', 'l', 'g', 'aq']);
 
-export const CHEM_FORMS = Object.freeze(['formula', 'condensed', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell']);
+export const CHEM_FORMS = Object.freeze(['formula', 'condensed', 'nuclear', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell']);
 
 /*
  * A fractional coefficient (Chemistry 2e 5.3: a formation equation is
@@ -472,10 +478,41 @@ const groupCompositions = (text) => bracketGroups(text).map((group) => {
   return reading ? Object.keys(reading.atoms).sort().map((el) => `${el}${reading.atoms[el]}`).join(' ') : null;
 }).sort();
 
+// A key that prints a nuclide with both numbers (²³₁₁Na, ³⁴₁₄Si, ⁴⁵₂₅Mn⁺;
+// the rendered-page readers of 21.1 and 21.2, December 11, 2026): the
+// messages give the both-numbers writing the stem's closing gives, never the
+// mass-number-only "14C". The example is a nuclide of none of the key's
+// elements. Neither names anything of the key.
+export const ISOTOPE_MASS_MESSAGE = 'A symbol for one isotope carries its mass number: type it before the symbol, as in 14C.';
+export const NUCLIDE_NUMBERS_MESSAGE = 'A symbol for one isotope carries its mass number and its atomic number: type the mass number after ^ and the atomic number after _, before the symbol, as in <example>.';
+export const NUCLIDE_UNREAD_MESSAGE = 'That does not read as a nuclide. Type the mass number after ^ and the atomic number after _, before the symbol, as in <example>.';
+const NUCLIDE_EXAMPLES = Object.freeze([['^14_6C', 'C'], ['^9_4Be', 'Be'], ['^24_11Na', 'Na']]);
+function nuclideMessage(sentence, keyReadings) {
+  const used = new Set(keyReadings.flatMap((key) => Object.keys(key.atoms)));
+  const [example] = NUCLIDE_EXAMPLES.find(([, element]) => !used.has(element)) ?? NUCLIDE_EXAMPLES[NUCLIDE_EXAMPLES.length - 1];
+  return sentence.replace('<example>', example);
+}
+/**
+ * A mass number no isotope of the element has — below its atomic number, or
+ * past three times it and ten (the heaviest known isotopes of an element stay
+ * well inside: ⁷H, ¹⁰He, ²⁹⁴Og) — is two numbers typed run together
+ * ("3414Si", "4525Mn+"), not a nuclide.
+ */
+const impossibleMass = (mass, z) => mass !== null && z !== null && (mass < z || mass > 3 * z + 10);
+
 export function checkFormula(input, answer, { accept = '' } = {}) {
   if (!String(input ?? '').trim()) return { status: 'empty' };
   const keys = [answer, ...String(accept || '').split('|')].map((member) => member.trim()).filter(Boolean);
   const keyReadings = keys.flatMap((member) => readSpecies(member).slice(0, 1));
+  // A particle of the book's table keyed alone (21.2's "add the missing
+  // species": ¹₀n, ⁰₋₁e, ⁰₊₁e, and ⁴₂He or ¹₁H printed with both numbers):
+  // every writing of the particle is the key (check-nuclear.mjs). A response
+  // to ⁴₂He or ¹₁H that is no particle's writing is graded below, as before.
+  const particles = keys.filter(isParticleKey);
+  if (particles.length) {
+    const verdict = checkParticle(input, particles, { formulaReads: keyReadings.length > 0 });
+    if (verdict) return verdict;
+  }
   // The key's atoms followed by its charge's size with no sign — "O2" for
   // O²⁻, "Al3" or "Al^3" for Al³⁺ (Chemistry 7.1's checker): read as O₂, or
   // as nothing, it was a bare "incorrect". Said what is missing, never which sign.
@@ -500,11 +537,16 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
   // A key printed with a ligand's abbreviation: the abbreviation is read in
   // the response wherever it stands, so a missing bracket is told as one.
   const abbreviated = keyReadings.some((key) => key.ligands);
+  const bothNumbers = keyReadings.some((key) => key.mass !== null && key.atomic !== null);
   const readings = readSpecies(input, { ligands: abbreviated });
   if (!readings.length) {
     if (keys.some((member) => flatLetters(member) === flatLetters(input))) {
       return { status: 'form', message: abbreviated ? LIGAND_CAPITALS_MESSAGE : 'Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter.' };
     }
+    // A key that prints a nuclide with both numbers: told how a nuclide is
+    // typed, not how a compound's formula is ("15", "silicon-34"). Incorrect,
+    // as the formula form's unreadable response is.
+    if (bothNumbers) return { status: 'incorrect', message: nuclideMessage(NUCLIDE_UNREAD_MESSAGE, keyReadings) };
     return { status: 'incorrect', message: 'That does not read as a formula. Type element symbols with their capitals and subscripts as plain numbers, like Ca3(PO4)2.' };
   }
   const matched = readings.flatMap((reading) => keyReadings.filter((key) => key.canon === reading.canon).map((key) => ({ reading, key })));
@@ -516,6 +558,11 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
     if (!sound.length) return { status: 'incorrect', message: 'The atomic number you typed is not this element’s — find the element in the periodic table.' };
     if (sound.some(({ reading, key }) => key.atomic === null || reading.atomic !== null)) return { status: 'correct' };
     return { status: 'form', message: 'That is the right nuclide — now include its atomic number as well: type it after an underscore, as in ^14_6C.' };
+  }
+  // The key's element under a mass number no isotope has: the two numbers
+  // typed run together ("3414Si" for ³⁴₁₄Si) — the nuclide sentence, incorrect.
+  if (bothNumbers && readings.some((reading) => keyReadings.some((key) => key.atomic !== null && reading.expected !== null && reading.expected === key.expected && impossibleMass(reading.mass, reading.expected)))) {
+    return { status: 'incorrect', message: nuclideMessage(NUCLIDE_UNREAD_MESSAGE, keyReadings) };
   }
   // A coordination key ("[Zn(OH)₄]²⁻", "K[Ag(CN)₂]") typed without its
   // square brackets, and nothing else changed.
@@ -560,8 +607,11 @@ export function checkFormula(input, answer, { accept = '' } = {}) {
   // right (Chemistry 2.3, 2.5, 2.6). Neither message gives the number.
   const atomsOf = (species) => Object.keys(species.atoms).sort().map((el) => `${el}${species.atoms[el]}`).join(' ');
   const bare = (test) => readings.some((reading) => keyReadings.some((key) => atomsOf(key) === atomsOf(reading) && test(reading, key)));
+  if (bare((reading, key) => key.mass !== null && key.atomic !== null && reading.mass === null)) {
+    return { status: 'incorrect', message: nuclideMessage(NUCLIDE_NUMBERS_MESSAGE, keyReadings) };
+  }
   if (bare((reading, key) => key.mass !== null && reading.mass === null)) {
-    return { status: 'incorrect', message: 'A symbol for one isotope carries its mass number: type it before the symbol, as in 14C.' };
+    return { status: 'incorrect', message: ISOTOPE_MASS_MESSAGE };
   }
   if (bare((reading, key) => Boolean(key.charge) && !reading.charge && (key.mass === null) === (reading.mass === null))) {
     return { status: 'incorrect', message: ionChargeMessage(keyReadings) };
@@ -1677,6 +1727,7 @@ export function checkChem(input, answer, { accept = '', form } = {}) {
   if (form === 'mass-action') return checkMassAction(typed, answer);
   if (form === 'cell') return checkCell(typed, answer);
   if (form === 'condensed') return checkCondensed(typed, answer, { accept });
+  if (form === 'nuclear') return checkNuclear(typed, answer, { accept });
   return form === 'equation' ? checkEquation(typed, answer, { accept }) : checkFormula(typed, answer, { accept });
 }
 
@@ -1690,13 +1741,17 @@ export function previewChem(rawInput, form) {
   if (form === 'mass-action') return previewMassAction(input);
   if (form === 'cell') return previewCell(input);
   if (form === 'condensed') return previewCondensed(input);
+  if (form === 'nuclear') return previewNuclear(input);
   if (form === 'equation') {
     const equation = readEquation(input)[0];
     if (!equation) return '';
     return equation.sides.map((side) => side.map((readings) => prettySpecies(readings[0])).join(' + ')).join(equation.equilibrium ? ' ⇌ ' : ' ⟶ ');
   }
   const readings = readSpecies(input);
-  return readings.length ? prettySpecies(readings[0]) : '';
+  if (readings.length) return prettySpecies(readings[0]);
+  // A particle typed alone (`^1_0n`, `beta+`), read by the nuclear reader.
+  const [particle] = readNuclearSpecies(input);
+  return particle && !ELEMENTS.has(particle.symbol) ? printSpecies(particle) : '';
 }
 
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
@@ -1724,6 +1779,7 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
   if (form === 'mass-action') return massActionKeyProblem(answer, accept);
   if (form === 'cell') return cellKeyProblem(answer, accept);
   if (form === 'condensed') return condensedKeyProblem(answer, accept);
+  if (form === 'nuclear') return nuclearKeyProblem(answer, accept, { written });
   if (form === 'quantum-numbers') {
     if (accept) return 'a set of quantum numbers takes no accept list: mₗ and mₛ are already free';
     return quantumKeyProblem(answer);
@@ -1734,6 +1790,11 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
     if (/</.test(String(answer)) && orderingKey(answer)) return `${JSON.stringify(answer)} is an ordering — declare answerForm="ordering"`;
     for (const member of [answer, ...String(accept || '').split('|').map((m) => m.trim()).filter(Boolean)]) {
       const readings = readSpecies(member);
+      // A particle of the book's table (¹₀n, ⁰₋₁e, ⁰₊₁e, γ): read by check-nuclear.mjs.
+      if (!readings.length && isParticleKey(member)) {
+        if (written && previewChem(member, 'formula') !== member) return `${JSON.stringify(member)} is not in the book's print, as a key is: write it ${JSON.stringify(previewChem(member, 'formula'))}`;
+        continue;
+      }
       if (!readings.length) return `${JSON.stringify(member)} does not read as a formula`;
       if (readings.length > 1) return `${JSON.stringify(member)} reads two ways — write its charge as a superscript (SO₄²⁻) or after ^ (SO4^2-)`;
       const [nuclide] = readings;
@@ -1902,6 +1963,7 @@ export function chemCanon(text, form) {
   if (form === 'mass-action') return massActionCanon(text);
   if (form === 'cell') return cellCanon(text);
   if (form === 'condensed') return condensedCanon(text);
+  if (form === 'nuclear') return nuclearCanon(text);
   if (form === 'ordering') {
     // An ordering printed with > is the same order read from the other end.
     const members = orderingKey(String(text ?? '').replace(/\s*\.\s*$/, ''));
@@ -1914,6 +1976,8 @@ export function chemCanon(text, form) {
     return equation.sides.map((side) => side.map(([species]) => `${species.coef}${species.canon}`).sort().join(' + ')).join(equation.equilibrium ? ' <=> ' : ' -> ');
   }
   const readings = readSpecies(text);
+  // A particle the formula reader does not read (¹₀n, ⁰₋₁e): its nuclear canon.
+  if (!readings.length) return nuclideCanon(text);
   if (readings.length !== 1) return null;
   // A printed atomic number is part of what a key prints: `²³₁₁Na` and
   // `²³Na` are one nuclide and two keys.

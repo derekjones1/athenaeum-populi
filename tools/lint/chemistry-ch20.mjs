@@ -16,6 +16,7 @@ import { readPlain } from '../lib/rubric-run.mjs';
 import { shapeOf } from '../lib/shape-names.mjs';
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
+import { isParticleKey } from '../../assets/js/lib/text/check-nuclear.mjs';
 import {
   CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING,
   directlyAboveLeak, numericKey,
@@ -175,6 +176,11 @@ export function stemPrintsSiblingKey(text, items) {
         if (sibling.kind !== 'textin' && sibling.kind !== 'multiplechoice') continue;
         const key = String(sibling.params.answer ?? '').trim();
         if (key.replace(/\s+/g, '').length < 4 || /^(?:yes|no|true|false)\.?$/i.test(key) || numericKey(normalizeText(key))) continue;
+        // A particle of the book's table (⁴₂He, ¹₀n, ⁰₋₁e) printed in a later
+        // part's source equation is no tell: it stands in equation after
+        // equation (21.2's missing species, keyed ⁴₂He, before two stems
+        // whose equations print it).
+        if (isParticleKey(key)) continue;
         const keyed = sibling.kind === 'textin' ? sibling : { kind: 'textin', params: { answer: key } };
         if (directlyAboveLeak({ kind: 'textin', params: { question: sibling.params.question } }, keyed)) continue;
         const leak = directlyAboveLeak({ kind: 'textin', params: { question: item.params.question } }, keyed);
@@ -292,11 +298,47 @@ export function ionDrawingWithoutBracketClause(text, items) {
   return hits;
 }
 
+/* ---------------------------------------------------------------------------
+ * 5. A Greek-letter macro inside `\ce{…}` directly followed by ` +`. mhchem
+ * reads the space as the end of the macro's name and the `+` as a charge on
+ * the letter: 21.2's `\ce{^{0}_{-1}e + ^{0}_{+1}e -> \gamma + \gamma}`
+ * rendered "γ⁺ γ" (rendered-page reader of 21.2, December 11, 2026). Braced,
+ * `{\gamma} + {\gamma}`, the plus is the operator. Read: every `\ce{…}`
+ * group of the page (braces balanced), a Greek macro then spaces then `+`.
+ */
+const GREEK_MACRO = /\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|pi|varpi|rho|varrho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?![A-Za-z])\s+\+/g;
+/** Every `\ce{…}` group of `text`: `[{ index, body }]`, braces balanced. */
+function ceGroups(text) {
+  const out = [];
+  for (const match of text.matchAll(/\\ce\s*\{/g)) {
+    let depth = 1;
+    let at = match.index + match[0].length;
+    for (; at < text.length && depth; at += 1) {
+      if (text[at] === '\\') at += 1;
+      else if (text[at] === '{') depth += 1;
+      else if (text[at] === '}') depth -= 1;
+    }
+    out.push({ index: match.index, body: text.slice(match.index + match[0].length, at - 1) });
+  }
+  return out;
+}
+export function ceGreekBeforePlus(text) {
+  const hits = [];
+  for (const { index, body } of ceGroups(text)) {
+    for (const m of body.matchAll(GREEK_MACRO)) {
+      const macro = m[0].replace(/\s*\+$/, '');
+      hits.push({ index, message: `\`\\ce{${body.slice(0, 60)}}\`: "${m[0]}" — mhchem reads the plus after a Greek macro and a space as a charge on the letter (drawn "${macro.slice(1)}⁺"); brace the letter: \`{${macro}} +\`, as in \`{\\gamma} + {\\gamma}\`` });
+    }
+  }
+  return hits;
+}
+
 export const CH20_LINTS = Object.freeze({
   'rubric-lowercased-symbol': rubricLowercasedSymbol,
   'stem-prints-sibling-key': stemPrintsSiblingKey,
   'recall-hint-without-section': recallHintWithoutSection,
   'ion-drawing-without-bracket-clause': ionDrawingWithoutBracketClause,
+  'ce-greek-before-plus': ceGreekBeforePlus,
 });
 
 /**
@@ -316,6 +358,9 @@ export const CH20_LINTS = Object.freeze({
  *     families now name Section 8.2, and the lint is on.
  *   ion-drawing-without-bracket-clause — 1 hit, 7.6's CS₃²⁻ self-check,
  *     whose rubric gained the clause; the lint is on.
+ *   ce-greek-before-plus — measured on every content page (all books): 1
+ *     hit, 21.2 line 30 (`\gamma + \gamma`, the page in progress: its
+ *     author's to fix); no finished page. On.
  * A lint goes on by adding its name to this list.
  */
-export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);
+export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);

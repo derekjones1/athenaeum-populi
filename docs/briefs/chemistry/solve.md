@@ -91,6 +91,7 @@ those places.
   `3/2` (`H2 + 1/2O2 -> H2O`). Check an equation's atoms
   and charge on both sides before you write it down.
   When it is `condensed`, write the condensed structural formula one carbon at a time, each followed by its hydrogens, a branch in parentheses after its carbon, a double bond as `=` and a triple bond as `#`: `CH3CH(CH3)CH=CH2` (a molecular formula is graded wrong). An `equation` whose species are such formulas is typed the same way.
+  When it is `nuclear`, write each species as its mass number after `^` and its atomic number after `_`, then its symbol, `+` between species and `->` for the arrow: `^9_4Be + ^4_2He -> ^12_6C + ^1_0n`; a particle with the two numbers the book's table prints for it. A `formula` that is one nuclide or particle is typed the same way (`^14_6C`). A species without its mass number is graded wrong.
   When it is `configuration`, write the answer string as each subshell followed by its count, a space between subshells, every subshell written out unless the question gives a noble-gas core: `1s2 2s2 2p6 3s2 3p1`.
   When it is `ordering`, write the answer string as the members from first to last with `<` between them, each charge after `^`: `Si^4+ < Al^3+ < Ca^2+ < K^+` (a list without `<` or `>` is graded wrong).
   When it is `rate-law`, write the law as a learner types it, each concentration in square brackets with its order after `^`: `rate = k[X]^3[Y]` (a zero-order law is `rate = k`).

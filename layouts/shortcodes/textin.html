@@ -29,6 +29,12 @@
                (`CH₃CH(OH)CH₃`, `CH₂=CH₂`), read by check-condensed.mjs
                into the molecule's atoms and bonds, so every writing of the
                structure is the key and an isomer is not;
+               "nuclear" — a nuclear equation (`²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P +
+               ¹₀n`), read by check-nuclear.mjs species by species as
+               mass number and atomic number, each particle in every
+               writing the book's table prints (α or ⁴₂He, β or ⁰₋₁e);
+               an `accept` member is another reaction, never the key in
+               another writing;
                "configuration" — an electron configuration (`1s²2s²2p⁶`,
                `[Kr]5s²4d¹⁰`, check-config.mjs); "ordering" — members
                ranked with `<` (`Rb < Li < N < F`); "quantum-numbers" — a
@@ -61,8 +67,8 @@
   {{- errorf "textin does not take \"answerMode\" — it grades words, not values; use fillin for a math answer (%s)" $.Position -}}
 {{- end -}}
 {{- $answerForm := .Get "answerForm" | default "" -}}
-{{- if and $answerForm (not (in (slice "formula" "condensed" "equation" "configuration" "ordering" "quantum-numbers" "rate-law" "mass-action" "cell") $answerForm)) -}}
-  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"condensed\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", \"rate-law\", \"mass-action\", or \"cell\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
+{{- if and $answerForm (not (in (slice "formula" "condensed" "nuclear" "equation" "configuration" "ordering" "quantum-numbers" "rate-law" "mass-action" "cell") $answerForm)) -}}
+  {{- errorf "textin answerForm %q is not a text form — use \"formula\", \"condensed\", \"nuclear\", \"equation\", \"configuration\", \"ordering\", \"quantum-numbers\", \"rate-law\", \"mass-action\", or \"cell\"; a numeric answer is a fillin (%s)" $answerForm .Position -}}
 {{- end -}}
 {{- if and (eq $answerForm "quantum-numbers") (.Get "accept") -}}
   {{- errorf "textin answerForm \"quantum-numbers\" takes no accept list — mₗ and mₛ are already free (%s)" .Position -}}

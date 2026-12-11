@@ -150,6 +150,9 @@ def inventory(bundle, chapter, json_path):
 
 
 def keys_text(fragment):
+    # MathML mphantom is an invisible spacer (21.2's 238/92 U sets a phantom 1
+    # before the 92): its content is never printed, so it is never read.
+    fragment = re.sub(r"<m:mphantom>.*?</m:mphantom>", "", fragment, flags=re.S)
     fragment = re.sub(
         r"<m:math.*?</m:math>",
         lambda match: " ⟦math: " + re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", match.group(0))).strip() + "⟧ ",

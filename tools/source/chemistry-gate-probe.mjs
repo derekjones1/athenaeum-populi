@@ -29,6 +29,10 @@ import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs'
 import { CELL_CLOSING_LONG, CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
 import { chapters, condensedPieces, panelLetter, shapeOf } from './chemistry-shapes.mjs';
+import { missingSpecies, nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
+
+const NUCLIDE_BOTH = 'Type the mass number, then the atomic number after an underscore, before the symbol: ^14_6C.';
+const STEPS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const bundle = path.join(root, 'sources/openstax/osbooks-chemistry-bundle');
@@ -105,7 +109,7 @@ export function itemsFor(unit, units, { abbreviations = [] } = {}) {
   const named = quantityItems(answer, base);
   if (named.length) return named;
   const item = itemFor(unit, answer, base);
-  return item ? [item] : [];
+  return Array.isArray(item) ? item : item ? [item] : [];
 }
 
 /** The stem closed with its punctuation, then `closing`. */
@@ -517,7 +521,24 @@ function quantityItems(answer, base) {
 }
 
 function itemFor(unit, answer, base) {
-  const { shape, key: thermochemical, quantities } = shapeOf(answer, unit.stem);
+  const { shape, key: thermochemical, quantities, rows } = shapeOf(answer, unit.stem);
+  // A "complete the equation by adding the missing species" part (21.2): a
+  // nuclide formula item keyed with the one species the stem's equation
+  // leaves out, closing as the `nuclide` row says.
+  if (shape === 'formula' && rows?.includes('nuclear')) {
+    const missing = missingSpecies(answer, unit.stem).filter((list) => list.length === 1).map(([one]) => one);
+    return missing.length === 1 ? { ...base, question: closed(base.question, `Enter the missing species. ${NUCLIDE_BOTH}`), type: 'textin', answer: previewChem(missing[0], 'formula'), form: 'formula' } : null;
+  }
+  // A nuclear equation (chapter 21): a `nuclear` text-in per equation the
+  // form reads, keyed in print; a series closes each with its step.
+  if (shape === 'nuclear') {
+    const equations = nuclearEquations(answer);
+    return equations.map((entry, at) => (entry.canon ? {
+      ...base,
+      question: closed(base.question, equations.length > 1 ? `Enter the equation for the ${STEPS[at]} step.` : 'Enter the equation.'),
+      type: 'textin', answer: previewChem(entry.printed, 'nuclear'), form: 'nuclear',
+    } : null)).filter(Boolean);
+  }
   // Several quantities to one part: each item's closing sentence is the
   // author's to write ("Enter the mole fraction of CH₃OH."), so none is built.
   if (shape === 'number' && quantities >= 2) return null;

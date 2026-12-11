@@ -80,6 +80,7 @@ import { maskKeys } from '../lib/content.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import { checkChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CONDENSED_FORM_MESSAGE } from '../../assets/js/lib/text/check-condensed.mjs';
+import { NUCLEAR_MASS_MISSING } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { normalizeText } from '../lib/openstax-source.mjs';
 import { checkSortbins, parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
@@ -297,8 +298,16 @@ export function gradeAnswer(exercise, written) {
   // formula for a condensed key, `CONDENSED_FORM_MESSAGE`, chapter 20): that
   // holds every isomer, and confirms no structure — the solver's answer is
   // reported, not counted.
-  if (verdict === 'form' && checkChem(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm }).message?.startsWith(CONDENSED_FORM_MESSAGE.slice(0, CONDENSED_FORM_MESSAGE.indexOf(',')))) {
+  const formMessage = verdict === 'form' ? checkChem(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm }).message : null;
+  if (formMessage?.startsWith(CONDENSED_FORM_MESSAGE.slice(0, CONDENSED_FORM_MESSAGE.indexOf(',')))) {
     return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (a molecular formula for a structure: no structure confirmed)` };
+  }
+  // …and a nuclear equation typed without its mass numbers (chapter 21,
+  // `NUCLEAR_MASS_MISSING`): the right elements and particles, no number
+  // confirmed. (Without an atomic number the symbol still fixes it, and the
+  // mass numbers are typed: that one is confirmed.)
+  if (formMessage?.startsWith(NUCLEAR_MASS_MISSING.slice(0, NUCLEAR_MASS_MISSING.indexOf(':')))) {
+    return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (species without mass numbers: no nuclide confirmed)` };
   }
   if (verdict === 'correct' || verdict === 'form') return { status: 'agrees', detail: `${written}${verdict === 'form' ? ' (form differs)' : ''}` };
   return {

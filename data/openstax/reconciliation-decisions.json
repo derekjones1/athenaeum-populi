@@ -14328,6 +14328,140 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4130,
       "rationale": "Codeine is “a less potent drug used as a local anesthetic”; it is an opioid analgesic and antitussive (PubChem). Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68852",
+      "sourceElementIds": [
+        "fs-idp225643904"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4133,
+      "rationale": "The answer to printed exercise 15(b) prints ¹⁴₇C as the reactant; the reactant is nitrogen-14, ¹⁴₇N, since atomic number 7 is nitrogen. The item keys ¹⁴₇N + ¹₀n ⟶ ¹⁴₆C + ¹₁H, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68852",
+      "sourceElementIds": [
+        "fs-idp74968928"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4134,
+      "rationale": "The answer to printed exercise 17(a) prints 148.8 MeV; the stem's data give a mass defect of 0.15925 amu, which is 148.4 MeV, and no route reaches 148.8. The fill-in keys 148.4, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idp47733552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4135,
+      "rationale": "The third Check Your Learning prints 7.810 MeV/nucleon; 148.36 ÷ 19 = 7.8085, which is 7.808 to four figures, and no rounding of an intermediate value gives 7.810. The fill-in keys 7.808, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idm96451808"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4136,
+      "rationale": "The answer to printed exercise 9(c) lists ²⁰⁴Bi within the band of stability; bismuth-204 is radioactive (half-life 11.22 h, IAEA Live Chart of Nuclides). The item keys no, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idp85198000"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4137,
+      "rationale": "The density of a hydrogen nucleus is printed as 6.0 × 10¹⁷ kg/m³, two figures, where the data give three: 5.96 × 10¹⁷ kg/m³. The fill-in keys 5.96 × 10¹⁷, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idm55054176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4138,
+      "rationale": "Example 2(a) sends the reader to “the chapter on atoms, molecules, and ions” for the numerical equivalence of atomic mass and molar mass, which is taught in Section 3.1 of the chapter on composition of substances and solutions. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idm27681216",
+        "fs-idp70040672"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4139,
+      "rationale": "The text counts “about 250” stable nuclides beside a table whose rows add to 265; the IAEA's Live Chart of Nuclides lists 244. Kept as printed with a Source note; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idm18227760",
+        "fs-idp71726176"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4140,
+      "rationale": "Nuclei with magic numbers are called “stable against nuclear decay”, and the key term defines a number as nuclei; a magic number makes a nucleus especially stable, and ²¹¹Pb (Z = 82) is radioactive. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68852",
+      "sourceElementIds": [
+        "fs-idp95347744"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4141,
+      "rationale": "Polonium is called “the first naturally occurring unstable element that was isolated”; uranium, also naturally occurring and unstable, was isolated in 1841, before polonium's discovery in 1898. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idp85216112"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4142,
+      "rationale": "The Key-terms entry for radioactivity says nucleon three times where a nucleus is meant; a nucleon is a proton or a neutron. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idp8906016"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4143,
+      "rationale": "Example 3's closing note calls its process “the same process as in” the neutron-star example; the process is that of the helium-4 example, Example 21.2. Corrected on the page and in the footer; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68851",
+      "sourceElementIds": [
+        "fs-idp47733552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4149,
+      "rationale": "Example 3 closes its energy line with the unit kg⋅m/s², a newton, where the joule is kg⋅m²/s². Corrected on the page and in the footer; see the errata entry's Local handling. Decided December 11, 2026."
     }
   ]
 }

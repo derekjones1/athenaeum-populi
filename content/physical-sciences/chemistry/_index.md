@@ -30,7 +30,7 @@ chemistry, and nuclear chemistry.
 {{< callout type="warning" >}}
   **This book is being written.** Chapters are published as they are
   finished and verified, in order; the list below shows what is available
-  now and what is planned.
+  now.
 {{< /callout >}}
 
 {{< callout type="info" >}}
@@ -98,6 +98,10 @@ chemistry, and nuclear chemistry.
   magnetic properties of coordination compounds.
 - **Organic Chemistry** — hydrocarbons, alcohols and ethers, aldehydes,
   ketones, carboxylic acids, and esters, and amines and amides.
+- **Nuclear Chemistry** — nuclear structure and stability, and nuclear
+  equations; the chapter’s remaining sections, on radioactive decay,
+  transmutation and nuclear energy, uses of radioisotopes, and the
+  biological effects of radiation, are being written.
 
 ## Appendices
 
@@ -107,10 +111,3 @@ and eleven tables of units, constants, and data — among them the standard
 thermodynamic properties, ionization constants, solubility products, and
 standard electrode potentials that the chapters refer to by letter.
 
-## Planned contents
-
-The remaining chapters of Chemistry 2e will appear in this order:
-
-- **Nuclear Chemistry** — nuclear structure and stability, nuclear
-  equations, radioactive decay, transmutation and nuclear energy, uses of
-  radioisotopes, and the biological effects of radiation.

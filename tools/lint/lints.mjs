@@ -1906,7 +1906,10 @@ export function lintHugo(src, filename = '', options = {}) {
   // KaTeX, so `.7² + 2(.7)(.3)` is the only exponent a description can carry).
   {
     const plain = withoutMediaText(withoutFigureSpecs(mediaSrc, blank));
-    for (const m of plain.matchAll(/[0-9][⁰¹²³⁴-⁹]+/g)) {
+    // …but a coefficient before a nuclide with both numbers (21.2's
+    // "²³⁵₉₂U ⟶ ? + ¹³⁵₅₅Cs + 4¹₀n", the source's print) is no exponent: the
+    // superscript is a mass number, as the subscript that follows it shows.
+    for (const m of plain.matchAll(/[0-9][⁰¹²³⁴-⁹]+(?![⁰¹²³⁴-⁹]*[₊₋]?[₀-₉]+(?:[A-Z]|[npeαβγ](?![a-z])))/g)) {
       err(m.index, `unicode superscript exponent ${JSON.stringify(m[0])} — a numeric exponent is math: write it inside $…$ as 10^{84} or 4^2 (figure specs, mediafigure alt/longdesc, and a self-check's rubric clauses are exempt)`);
     }
   }
@@ -3923,6 +3926,9 @@ export function lintHugo(src, filename = '', options = {}) {
   // "equation text-recall items", "rate-law text-recall items",
   // "expression text-recall items" (a mass-action expression's field, 12.6),
   // "schematic text-recall items" (a cell schematic's field, 17.2),
+  // "condensed-formula text-recall items" (20.1), "nuclear-equation
+  // text-recall items" (a nuclear equation's field, 21.2: the kind of
+  // equation hyphenated before "text-recall", as the condensed formula's is),
   // "self-checks", "sort-into-bins items". Nine footers of chapters 1, 2, and
   // 4 — the pilot's, and pages written before the rule — said "multiple
   // choices", "recall items (textin)", and "formula items" until the
@@ -3932,10 +3938,10 @@ export function lintHugo(src, filename = '', options = {}) {
     // A rate law's field (12.3) is a "rate-law text-recall item", as an
     // equation's is an "equation text-recall item": never "rate-law items",
     // "rate law items", or "rate law text-recall items".
-    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b|\b(?:cell[- ])?schematic items?\b|\bcell[- ]schematic text-recall items?\b|\bcell text-recall items?\b/g;
+    const ITEM_KIND_SLIP = /\bmultiple choices?\b|\(textin\)|(?<!text-)\brecall items?\b|(?<!text-recall )\bformula items?\b|\brate[- ]law items?\b|\brate law text-recall items?\b|\bmass[- ]action (?:text-recall )?items?\b|(?<!text-recall )\bexpression items?\b|\b(?:cell[- ])?schematic items?\b|\bcell[- ]schematic text-recall items?\b|\bcell text-recall items?\b|\bnuclear(?:[- ]equations?)? items?\b|\bnuclear(?: equation)? text-recall items?\b|(?<!-)\bequation text-recall items? \(nuclear\)/g;
     for (const m of mediaSrc.matchAll(/<small>This\b[\s\S]*?<\/small>/g)) {
       for (const hit of m[0].matchAll(ITEM_KIND_SLIP)) {
-        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "schematic text-recall items", "self-checks", "sort-into-bins items"`);
+        err(m.index + hit.index, `footer names a kind of item as ${JSON.stringify(hit[0])} — the footer has one phrase per kind: "multiple-choice items", "fill-ins", "text-recall items", "formula text-recall items", "equation text-recall items", "rate-law text-recall items", "expression text-recall items", "schematic text-recall items", "condensed-formula text-recall items", "nuclear-equation text-recall items", "self-checks", "sort-into-bins items"`);
       }
     }
   }

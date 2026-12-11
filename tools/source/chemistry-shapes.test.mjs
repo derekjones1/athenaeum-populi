@@ -481,3 +481,24 @@ test('chapter 20: condensed formulas, organic names, and equations of condensed 
   assert.equal(shapeOf('CH _3 C H = C HCH _3 ( sp^{2} ) + Cl ⟶ CH _3 C H(Cl)H(Cl)CH _3 ( sp^{3} )', 'What change in hybridization occurs?').shape, 'sentence');
   assert.ok(FORM_SECTIONS.some(({ heading, when }) => heading === 'Condensed structural formulas' && when({ condensed: 1 }) && !when({ condensed: 0 })));
 });
+
+// Chapter 21 (December 11, 2026): a nuclear equation is the `nuclear` shape,
+// no longer the "does not read" flag; a decay series is several; a stem that
+// asks for the missing species is a `nuclide` formula item keyed with it; the
+// flag that remains is a real defect of the source.
+test('a nuclear equation is the nuclear shape, and only a real defect is flagged', async () => {
+  const { shapeOf: read } = await import('./chemistry-shapes.mjs');
+  const one = read('^{27}_{13} Al +^{4}_{2} He ⟶^{30}_{15} P +^{1}_{0} n', 'Write a balanced equation for the following nuclear reaction.');
+  assert.equal(one.shape, 'nuclear');
+  assert.deepEqual(one.rows, ['nuclear']);
+  assert.equal(one.flag, undefined);
+  const series = read('^{238}_{92} U ⟶^{234}_{90} Th +^{4}_{2} He ;^{234}_{90} Th ⟶^{234}_{91} Pa +^{0}_{-1} e ;^{234}_{92} U ⟶^{230}_{90} Th +^{4}_{2} He^{230}_{90} Th ⟶^{226}_{88} Ra +^{4}_{2} He', 'Write a nuclear reaction for each step.');
+  assert.deepEqual([series.shape, series.rows], ['nuclear', ['nuclear', 'several-equations']]);
+  assert.match(series.component, /per equation \(4\)/);
+  const missing = read('^{235}_{92} U ⟶^{96}_{37} Rb +^{135}_{55} Cs + 4^{1}_{0} n', 'Complete each of the following equations by adding the missing species: 235 92 U ⟶ ? + 135 55 Cs + 4 1 0 n');
+  assert.deepEqual([missing.shape, missing.rows], ['formula', ['nuclide', 'nuclear']]);
+  assert.match(missing.component, /\^96_37Rb/);
+  assert.match(read('^{14}_{7} C +^{1}_{0} n ⟶^{14}_{6} C +^{1}_{1} H', 'Write a balanced equation.').flag, /atomic number 7 on C/);
+  assert.equal(read('^{238}_{92} U +^{2}_{1} H ⟶^{239}_{92} U +^{1}_{1} H', 'Write a balanced equation.').flag, undefined, 'the mphantom spacer gone, 21.2 (d) is sound');
+  assert.match(read('^{8}_{5} B ⟶^{8}_{4} B e +^{0}_{-1} e', 'Write a balanced equation.').flag, /does not read/);
+});

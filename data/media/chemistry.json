@@ -23329,6 +23329,879 @@
       "alt": "A reaction is shown. The first structure shown on the left shows a C atom with H atoms bonded above, below, and to the left. To the right, an N atom is bonded which has an unshared pair of electrons above it and H atoms bonded to its right and below. This structure is followed by a plus sign. A structure follows in brackets which includes an O atom with H atoms bonded above, to the left, and below. A single unshared electron pair is shown on the O atom. Outside the brackets is a superscript plus sign. This is followed by a plus sign and C l surrounded by 4 pairs of electron dots and a superscript minus sign. Following a reaction arrow is another structure in brackets. This structure shows a C atom with H atoms bonded above, below, and to the left. To the right, an N atom is bonded which has H atoms bonded above, below, and to the right. Outside the brackets is a superscript plus sign. This is followed by C l surrounded by 4 pairs of electron dots and superscript minus. This is followed by another plus sign and an H atom which forms a single bond to an O atom to which a second H atom is bonded above. The O atom has two sets of electron dots.",
       "caption": ""
     },
+    "CNX_Chem_21_00_NuclearMed": {
+      "source": "media/CNX_Chem_21_00_NuclearMed.jpg",
+      "sourceSha256": "101dde4adeac38a80bebba1c91bc464bf993a575f3f829369b072edfe7c002cc",
+      "module": "m68850",
+      "kind": "photo",
+      "width": 1500,
+      "height": 600,
+      "variants": [
+        {
+          "width": 800,
+          "height": 320,
+          "file": "CNX_Chem_21_00_NuclearMed-800.webp"
+        },
+        {
+          "width": 1500,
+          "height": 600,
+          "file": "CNX_Chem_21_00_NuclearMed-1500.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "An image shows four sets of medical pictures. The first is the torso and arms of a human skeleton with purple shading in the muscular regions. The second is a set of four images; the top left, labeled “Smoker,” shows an oval-shaped image that is blue on the outside rim, green as you move inward, and bright red near the center while the top right, labeled “Non-Smoker,” shows an oval-shaped image that is shaded bright green over most of the image and bright red near the center. The lower left image of the four, labeled “Alcoholic,” shows an oval-shaped image that is almost entirely blue with two small yellow-rimmed, red dots near the upper middle section while the lower right image, labeled “Normal,” looks very similar to the lower left, but the red regions are slightly larger. The final image show two scans of a human torso that is turned to face to the side. The left scan has three bright yellow-white areas; one in the throat, one in the chest and one in the head. The right scan is the same as the left except the bright regions are dim and the internal organs are more clearly defined.",
+      "caption": "Nuclear chemistry provides the basis for many useful diagnostic and therapeutic methods in medicine, such as these positron emission tomography (PET) scans. The PET/computed tomography scan on the left shows muscle activity. The brain scans in the center show chemical differences in dopamine signaling in the brains of addicts and nonaddicts. The images on the right show an oncological application of PET scans to identify lymph node metastasis."
+    },
+    "CNX_Chem_21_01_BandStable": {
+      "source": "media/CNX_Chem_21_01_BandStable.jpg",
+      "sourceSha256": "100a3b9dc22a603c61c1d78eacc2441419d6f37c7833eecd2d1433c830b122ed",
+      "module": "m68851",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1399,
+      "variants": [
+        {
+          "width": 800,
+          "height": 861,
+          "file": "CNX_Chem_21_01_BandStable-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1399,
+          "file": "CNX_Chem_21_01_BandStable-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown where the x-axis is labeled “Number of neutrons, open parenthesis, n, close parenthesis” and has values of 0 to 180 in increments of 10. The y-axis is labeled “Number of protons, open parenthesis, Z, close parenthesis” and has values of 0 to 120 in increments of 10. A green shaded band of varying width, labeled “Radioactive,” extends from point 0 on both axes to 178 on the y-axis and 118 on the x-axis in a linear manner. The width of this band varies from 8 to 18 units in width according to the x-axis measurements. A blue line in a roughly zig-zag pattern runs through the middle of the shaded band and stops at 128 on the y-axis and 82 on the x-axis. This line is labeled “Nonradioactive.” An unlabeled, black, solid line extends from point 0, 0 to 120, 120 in a linear manner.",
+      "caption": "This plot shows the nuclides that are known to exist and those that are stable. The stable nuclides are indicated in blue, and the unstable nuclides are indicated in green. Note that all isotopes of elements with atomic numbers greater than 83 are unstable. The solid line is the line where n = Z."
+    },
+    "CNX_Chem_21_01_BindEnergy": {
+      "source": "media/CNX_Chem_21_01_BindEnergy.jpg",
+      "sourceSha256": "2f7d1e6cc9f382f7465505f96edca9a12e04e638df4f409d9b9830b217f82d69",
+      "module": "m68851",
+      "kind": "photo",
+      "width": 975,
+      "height": 792,
+      "variants": [
+        {
+          "width": 800,
+          "height": 650,
+          "file": "CNX_Chem_21_01_BindEnergy-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 792,
+          "file": "CNX_Chem_21_01_BindEnergy-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown where the x-axis is labeled “binding energy per nucleon, open parenthesis, M e V, close parenthesis” and has values of 0 to 10 in increments of 1. The y-axis is labeled “Mass number” and has values of 0 to 260 in increments of 20. A line of best fit beginning at point 0, 0 is drawn through points “8, 5.5; 9, 7.3; 18, 7.1; 20, 7.5; 19, 7.9; 27, 7.8; 21, 8.1; 25, 8.4; 37, 8.6; 43, 8.8; 57, 8.6; 60, 8.9; 70, 9; 88, 8.8; 102, 8.9; 108, 8.5; 126, 8.7; 133, 8.8; 143, 8.2; 157, 8.1; 167, 8.2; 195, 7.9; 205, 7.9; 241, 7.3 and 255, 75. An upward-facing arrow near the bottom left of the graph is labeled “Fusion” while a left-facing arrow near the top right is labeled “Fission.”",
+      "caption": "The binding energy per nucleon is largest for nuclides with mass number of approximately 56.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_CarbonDate": {
+      "source": "media/CNX_Chem_21_03_CarbonDate.jpg",
+      "sourceSha256": "e4e9585a10212dbe2dccbdd7abc65669ae12e5bed3f6c36ec0853e38fdc5666f",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 975,
+      "height": 897,
+      "variants": [
+        {
+          "width": 800,
+          "height": 736,
+          "file": "CNX_Chem_21_03_CarbonDate-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 897,
+          "file": "CNX_Chem_21_03_CarbonDate-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows a cow standing on the ground next to a tree. In the upper left of the diagram, where the sky is represented, a single white sphere is shown and is connected by a downward-facing arrow to a larger sphere composed of green and white spheres that is labeled “superscript 14, subscript 7, N.” This structure is connected to three other structures by a right-facing arrow. Each of the three it points to are composed of green and white spheres and all have arrows pointing from them to the ground. The first of these is labeled “Trace, superscript 14, subscript 6, C,” the second is labeled “1 percent, superscript 13, subscript 6, C” and the last is labeled “99 percent, superscript 12, subscript 6, C.” Two downward-facing arrows that merge into one arrow lead from the cow and tree to the ground and are labeled “organism dies” and “superscript 14, subscript 6, C, decay begins.” A right-facing arrow labeled on top as “Decay” and on bottom as “Time” leads from this to a label of “superscript 14, subscript 6, C, backslash, superscript 12, subscript 6, C, ratio decreased.” Near the top of the tree is a downward facing arrow with the label “superscript 14, subscript 6, C, backslash, superscript 12, subscript 6, C, ratio is constant in living organisms” that leads to the last of the lower statements.",
+      "caption": "Along with stable carbon-12, radioactive carbon-14 is taken in by plants and animals, and remains at a constant level within them while they are alive. After death, the C-14 decays and the C-14:C-12 ratio in the remains decreases. Comparing this ratio to the C-14:C-12 ratio in living organisms allows us to determine how long ago the organism lived (and died).",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_DSScrolls": {
+      "source": "media/CNX_Chem_21_03_DSScrolls.jpg",
+      "sourceSha256": "0cba6a409e36a71129d67ab9cc5dcdc5ec5c5fa9e7700f4db552f5e87994dd7f",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 1000,
+      "height": 235,
+      "variants": [
+        {
+          "width": 800,
+          "height": 188,
+          "file": "CNX_Chem_21_03_DSScrolls-800.webp"
+        },
+        {
+          "width": 1000,
+          "height": 235,
+          "file": "CNX_Chem_21_03_DSScrolls-1000.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph of six pages of ragged-edged paper covered in writing are shown.",
+      "caption": "Carbon-14 dating has shown that these pages from the Dead Sea Scrolls were written or copied on paper made from plants that died between 100 BC and AD 50.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_DecayS": {
+      "source": "media/CNX_Chem_21_03_DecayS.jpg",
+      "sourceSha256": "848f00f1f497ddd4a58ef1e53ab603c8b38e6d5d701f7b8f2e5c7716d8ecdcfb",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 1300,
+      "height": 856,
+      "variants": [
+        {
+          "width": 800,
+          "height": 526,
+          "file": "CNX_Chem_21_03_DecayS-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 856,
+          "file": "CNX_Chem_21_03_DecayS-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph is shown where the x-axis is labeled “Number of neutrons, open parenthesis, n, close parenthesis” and has values of 122 to 148 in increments of 2. The y-axis is labeled “Atomic number” and has values of 80 to 92 in increments of 1. Two types of arrows are used in this graph to connect the points. Green arrows are labeled as “alpha decay” while red arrows are labeled “beta decay.” Beginning at the point “92, 146” that is labeled “superscript 238, U,” a green arrow connects this point to the second point “90, 144” which is labeled “superscript 234, T h.” A red arrow connect this to the third point “91, 143” which is labeled “superscript 234, P a” which is connected to the fourth point “92, 142” by a red arrow and which is labeled “superscript 234, U.” A green arrow leads to the next point, “90, 140” which is labeled “superscript 230, T h” and is connected by a green arrow to the sixth point, “88, 138” which is labeled “superscript 226, R a” that is in turn connected by a green arrow to the seventh point “86, 136” which is labeled “superscript 222, Ra.” The eighth point, at “84, 134” is labeled “superscript 218, P o” and has green arrows leading to it and away from it to the ninth point “82, 132” which is labeled “superscript 214, Pb” which is connected by a red arrow to the tenth point, “83, 131” which is labeled “superscript 214, B i.” A red arrow leads to the eleventh point “84, 130” which is labeled “superscript 214, P o” and a green arrow leads to the twelvth point “82, 128” which is labeled “superscript 210, P b.” A red arrow leads to the thirteenth point “83, 127” which is labeled “superscript 210, B i” and a red arrow leads to the fourteenth point “84, 126” which is labeled “superscript 210, P o.” The final point is labeled “82, 124” and “superscript 206, P b.”",
+      "caption": "Uranium-238 undergoes a radioactive decay series consisting of 14 separate steps before producing stable lead-206. This series consists of eight α decays and six β decays."
+    },
+    "CNX_Chem_21_03_HalfLife": {
+      "source": "media/CNX_Chem_21_03_HalfLife.jpg",
+      "sourceSha256": "a8025e8ba6ad399ca286bc9d6514b58977804808632dced7f9afc5160ed26694",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 975,
+      "height": 594,
+      "variants": [
+        {
+          "width": 800,
+          "height": 487,
+          "file": "CNX_Chem_21_03_HalfLife-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 594,
+          "file": "CNX_Chem_21_03_HalfLife-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A graph, titled “C o dash 60 Decay,” is shown where the x-axis is labeled “C o dash 60 remaining, open parenthesis, percent sign, close parenthesis” and has values of 0 to 100 in increments of 25. The y-axis is labeled “Number of half dash lives” and has values of 0 to 5 in increments of 1. The first point, at “0, 100” has a circle filled with tiny dots drawn near it labeled “10 g.” The second point, at “1, 50” has a smaller circle filled with tiny dots drawn near it labeled “5 g.” The third point, at “2, 25” has a small circle filled with tiny dots drawn near it labeled “2.5 g.” The fourth point, at “3, 12.5” has a very small circle filled with tiny dots drawn near it labeled “1.25 g.” The last point, at “4, 6.35” has a tiny circle filled with tiny dots drawn near it labeled.”625 g.”",
+      "caption": "For cobalt-60, which has a half-life of 5.27 years, 50% remains after 5.27 years (one half-life), 25% remains after 10.54 years (two half-lives), 12.5% remains after 15.81 years (three half-lives), and so on.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_PETScan": {
+      "source": "media/CNX_Chem_21_03_PETScan.jpg",
+      "sourceSha256": "26c0f7fa8005c8d37cac808eccd69a6430fdd1ab687f2e4e225d58dd6b26090e",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 975,
+      "height": 332,
+      "variants": [
+        {
+          "width": 800,
+          "height": 272,
+          "file": "CNX_Chem_21_03_PETScan-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 332,
+          "file": "CNX_Chem_21_03_PETScan-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three pictures are shown and labeled “a,” “b” and “c.” Picture a shows a machine with a round opening connected to an examination table. Picture b is a medical scan of the top of a person’s head and shows large patches of yellow and red and smaller patches of blue, green and purple highlighting. Picture c also shows a medical scan of the top of a person’s head, but this image is mostly colored in blue and purple with very small patches of red and yellow.",
+      "caption": "A PET scanner (a) uses radiation to provide an image of how part of a patient’s body functions. The scans it produces can be used to image a healthy brain (b) or can be used for diagnosing medical conditions such as Alzheimer’s disease (c). (credit a: modification of work by Jens Maus)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_Radiation": {
+      "source": "media/CNX_Chem_21_03_Radiation.jpg",
+      "sourceSha256": "ca4d1f59373b0c49712ccbcd6badc7699fa8f82f03fb61bcc0ceded72eae9d99",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 975,
+      "height": 428,
+      "variants": [
+        {
+          "width": 800,
+          "height": 351,
+          "file": "CNX_Chem_21_03_Radiation-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 428,
+          "file": "CNX_Chem_21_03_Radiation-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown. A gray box on the left side of the diagram labeled “Lead block” has a chamber hollowed out in the center in which a sample labeled “Radioactive substance” is placed. A blue beam is coming from the sample, out of the block, and passing through two horizontally placed plates that are labeled “Electrically charged plates.” The top plate is labeled with a positive sign while the bottom plate is labeled with a negative sign. The beam is shown to break into three beams as it passes in between the plates; in order from top to bottom, they are red, labeled “beta rays,” purple labeled “gamma rays” and green labeled “alpha rays.” The beams are shown to hit a vertical plate labeled “Photographic plate” on the far right side of the diagram.",
+      "caption": "Alpha particles, which are attracted to the negative plate and deflected by a relatively small amount, must be positively charged and relatively massive. Beta particles, which are attracted to the positive plate and deflected a relatively large amount, must be negatively charged and relatively light. Gamma rays, which are unaffected by the electric field, must be uncharged.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_RadioDecay-d92b": {
+      "source": "media/CNX_Chem_21_03_RadioDecay-d92b.jpg",
+      "sourceSha256": "268200538e5ecc5e57e43759637d47a5aee36005addf83217f34d8bd14e95f13",
+      "module": "m68852",
+      "kind": "photo",
+      "width": 975,
+      "height": 524,
+      "variants": [
+        {
+          "width": 800,
+          "height": 430,
+          "file": "CNX_Chem_21_03_RadioDecay-d92b-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 524,
+          "file": "CNX_Chem_21_03_RadioDecay-d92b-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has four columns and seven rows. The first row is a header row and it labels each column: “Name,” “Symbol(s),” “Representation,” and “Description.” Under the “Name” column are the following: “Alpha particle,” “Beta particle,” “Positron,” “Proton,” “Neutron,” and “Gamma ray.” Under the “Symbol(s)” column are the following: “ superscript 4 stacked over a subscript 2 H e or lowercase alpha,” “superscript 0 stacked over a subscript 1 e or lowercase beta,” “superscript 0 stacked over a positive subscript 1 e or lowercase beta superscript positive sign,” “superscript 1 stacked over a subscript 1 H or lowercase rho superscript 1 stacked over a subscript 1 H,” “superscript 1 stacked over a subscript 0 n or lowercase eta superscript 1 stacked over a subscript 0 n,” and a lowercase gamma. Under the “Representation column,” are the following: two white sphere attached to two blue spheres of about the same size with positive signs in them; a small red sphere with a negative sign in it; a small red sphere with a positive sign in it; a blue spheres with a positive sign in it; a white sphere; and a purple squiggle ling with an arrow pointing right to a lowercase gamma. Under the “Description” column are the following: “(High-energy) helium nuclei consisting of two protons and two neutrons,” “(High-energy) elections,” “Particles with the same mass as an electron but with 1 unit of positive charge,” “Nuclei of hydrogen atoms,” “Particles with a mass approximately equal to that of a proton but with no charge,” and “Very high-energy electromagnetic radiation.”",
+      "caption": "Although many species are encountered in nuclear reactions, this table summarizes the names, symbols, representations, and descriptions of the most common of these.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_03_RadioDecay-e619": {
+      "source": "media/CNX_Chem_21_03_RadioDecay-e619.jpg",
+      "sourceSha256": "83f79605dce40f0bd3b3b5ce4817becc1206eb42780e17d6f75487d7e48571d1",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 1300,
+      "height": 866,
+      "variants": [
+        {
+          "width": 800,
+          "height": 533,
+          "file": "CNX_Chem_21_03_RadioDecay-e619-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 866,
+          "file": "CNX_Chem_21_03_RadioDecay-e619-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This table has four columns and six rows. The first row is a header row and it labels each column: “Type,” “Nuclear equation,” “Representation,” and “Change in mass / atomic numbers.” Under the “Type” column are the following: “Alpha decay,” “Beta decay,” “Gamma decay,” “Positron emission,” and “Electron capture.” Under the “Nuclear equation” column are several equations. Each begins with superscript A stacked over subscript Z X. There is a large gap of space and then the following equations: “superscript 4 stacked over subscript 2 He plus superscript A minus 4 stacked over subscript Z minus 2 Y,” “superscript 0 stacked over subscript negative 1 e plus superscript A stacked over subscript Z plus 1 Y,” “superscript 0 stacked over subscript 0 lowercase gamma plus superscript A stacked over subscript Z Y,” “superscript 0 stacked over subscript positive 1 e plus superscript A stacked over subscript Y minus 1 Y,” and “superscript 0 stacked over subscript negative 1 e plus superscript A stacked over subscript Y minus 1 Y.” Under the “Representation” column are the five diagrams. The first shows a cluster of green and white spheres. A section of the cluster containing two white and two green spheres is outlined. There is a right-facing arrow pointing to a similar cluster as previously described, but the outlined section is missing. From the arrow another arrow branches off and points downward. The small cluster to two white spheres and two green spheres appear at the end of the arrow. The next diagram shows the same cluster of white and green spheres. One white sphere is outlined. There is a right-facing arrow to a similar cluster, but the white sphere is missing. Another arrow branches off the main arrow and a red sphere with a negative sign appears at the end. The next diagram shows the same cluster of white and green spheres. The whole sphere is outlined and labeled, “excited nuclear state.” There is a right-facing arrow that points to the same cluster. No spheres are missing. Off the main arrow is another arrow which points to a purple squiggle arrow which in turn points to a lowercase gamma. The next diagram shows the same cluster of white and green spheres. One green sphere is outlined. There is a right-facing arrow to a similar cluster, but the green sphere is missing. Another arrow branches off the main arrow and a red sphere with a positive sign appears at the end. The next diagram shows the same cluster of white and green spheres. One green sphere is outlined. There is a right-facing arrow to a similar cluster, but the green sphere is missing. Two other arrows branch off the main arrow. The first shows a gold sphere with a negative sign joining with the right-facing arrow. The secon points to a blue squiggle arrow labeled, “X-ray.” Under the “Change in mass / atomic numbers” column are the following: “A: decrease by 4, Z: decrease by 2,” “A: unchanged, Z: increased by 1,” “A: unchanged, Z: unchanged,” “A: unchanged, Z: unchanged,” “A: unchanged, Z: decrease by 1,” and “A: unchanged, Z: decrease by 1.”",
+      "caption": "This table summarizes the type, nuclear equation, representation, and any changes in the mass or atomic numbers for various types of decay."
+    },
+    "CNX_Chem_21_03_Reaction1": {
+      "source": "media/CNX_Chem_21_03_Reaction1.jpg",
+      "sourceSha256": "5079bff0f5614db5567f9180db32b154a6b299cadd387102cc54a1242091c8ca",
+      "module": "m68854",
+      "kind": "photo",
+      "width": 975,
+      "height": 347,
+      "variants": [
+        {
+          "width": 800,
+          "height": 284,
+          "file": "CNX_Chem_21_03_Reaction1-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 347,
+          "file": "CNX_Chem_21_03_Reaction1-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows two spheres composed of many smaller white and green spheres connected by a right-facing arrow with another, down-facing arrow coming off of it. The left sphere, labeled “Parent nucleus uranium dash 238” has two white and two green spheres that are near one another and are outlined in red. These two green and two white spheres are shown near the tip of the down-facing arrow and labeled “alpha particle.” The right sphere, labeled “Daughter nucleus radon dash 234,” looks the same as the left, but has a space for four smaller spheres outlined with a red dotted line.",
+      "caption": "A nucleus of uranium-238 (the parent nuclide) undergoes α decay to form thorium-234 (the daughter nuclide). The alpha particle removes two protons (green) and two neutrons (gray) from the uranium-238 nucleus.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_04_3MileIslnd": {
+      "source": "media/CNX_Chem_21_04_3MileIslnd.jpg",
+      "sourceSha256": "4dcfd16fe9a3249b8ce33d66a40a0a9f335bd76499214f6d5335c1cc63ef1c2f",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 975,
+      "height": 434,
+      "variants": [
+        {
+          "width": 800,
+          "height": 356,
+          "file": "CNX_Chem_21_04_3MileIslnd-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 434,
+          "file": "CNX_Chem_21_04_3MileIslnd-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos, labeled “a” and “b” are shown. Photo a is an aerial view of a nuclear power plant. Photo b shows a small group of men walking through a room filled with electronics.",
+      "caption": "(a) In this 2010 photo of Three Mile Island, the remaining structures from the damaged Unit 2 reactor are seen on the left, whereas the separate Unit 1 reactor, unaffected by the accident, continues generating power to this day (right). (b) President Jimmy Carter visited the Unit 2 control room a few days after the accident in 1979.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_04_CERN": {
+      "source": "media/CNX_Chem_21_04_CERN.jpg",
+      "sourceSha256": "5c807bdc56b8f3a9f979fbb92d88055121b5d068efa4091476fe4b16fd4767b1",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 650,
+      "height": 488,
+      "variants": [
+        {
+          "width": 650,
+          "height": 488,
+          "file": "CNX_Chem_21_04_CERN-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos are shown and labeled “a” and “b.” Photo a shows an aerial view of the Large Hadron Collider. Photo b shows a tunnel of concrete with rails on the ground and tubes and wires running along the wall. Two people walk along the tunnel.",
+      "caption": "A small section of the LHC is shown with workers traveling along it. (credit: Christophe Delaere)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_04_ChnReact1": {
+      "source": "media/CNX_Chem_21_04_ChnReact1.jpg",
+      "sourceSha256": "c7363bc1dcf01a55d2f96dd2005393e33e988067f2b2633c817207c2ae3982b7",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1376,
+      "variants": [
+        {
+          "width": 800,
+          "height": 846,
+          "file": "CNX_Chem_21_04_ChnReact1-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1376,
+          "file": "CNX_Chem_21_04_ChnReact1-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown which has a white sphere labeled “superscript, 1, subscript 0, n” followed by a right-facing arrow and a large sphere composed of many smaller white and green spheres labeled “superscript, 235, subscript 92, U.” The single sphere has impacted the larger sphere. A right-facing arrow leads from the larger sphere to a pair of smaller spheres which are collections of the same white and green spheres. The upper of these two images is labeled “superscript, 93, subscript 36, K r” while the lower of the two is labeled “superscript, 142, subscript 56, B a.” A starburst pattern labeled “Energy” lies between these two spheres and has three right-facing arrows leading from it to three white spheres labeled “ superscript, 1, subscript 0, n.” An equation below this portion of the diagram reads ““superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 140, subscript 56, B a, plus sign, superscript 90, subscript 36, K r, plus sign, 3, superscript 1, subscript 0, n.” A right-facing arrow leads from each of these white spheres to three larger spheres, each composed of many smaller green and white spheres and labeled, from top to bottom as “a, superscript,235, subscript 92, U,” “b, superscript,235, subscript 92, U” and “c, superscript,235, subscript 92, U.” Each of these spheres is followed by a right-facing arrow which points to a pair of smaller spheres composed of the same green and white spheres with starburst patterns in between each pair labeled “Energy.” The spheres of the top pair are labeled, from top to bottom, “superscript, 96, subscript 37, R b” and “superscript, 137, subscript 55, C s.” The spheres of the middle pair are labeled, from top to bottom, “superscript, 90, subscript 38, S r” and “superscript, 144, subscript 54, X e.” The spheres of the bottom pair are labeled, from top to bottom, “superscript, 87, subscript 35, B r” and “superscript, 146, subscript 57, L a.” Each pair of spheres is followed by three right-facing arrows leading to three white spheres labeled “superscript, 1, subscript 0, n.” Below the diagram are three nuclear equations. Equation a reads “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 96, subscript 37, R b, plus sign, superscript 137, subscript 55, C s, plus sign, 3, superscript 1, subscript 0, n.” Equation b reads “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 90, subscript 38, S r, plus sign, superscript144, subscript 54, X e, plus sign, 2, superscript 1, subscript 0, n.” Equation c reads “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 87, subscript 35, B r, plus sign, superscript 146, subscript 57, L a, plus sign, 3, superscript 1, subscript 0, n”",
+      "caption": "The fission of a large nucleus, such as U-235, produces two or three neutrons, each of which is capable of causing fission of another nucleus by the reactions shown. If this process continues, a nuclear chain reaction occurs."
+    },
+    "CNX_Chem_21_04_ControlRod": {
+      "source": "media/CNX_Chem_21_04_ControlRod.jpg",
+      "sourceSha256": "0f5c2f4d853a22d7415391fb8ab8b38477d5917aa60b43129ac9e920b3020c46",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1300,
+      "height": 1133,
+      "variants": [
+        {
+          "width": 800,
+          "height": 697,
+          "file": "CNX_Chem_21_04_ControlRod-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 1133,
+          "file": "CNX_Chem_21_04_ControlRod-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two diagrams are shown and labeled “a” and “b.” Diagram a shows a cut-away view of a vertical tube with a flat, horizontal plate near the bottom that connects to a series of vertical pipes lined up next to one another and labeled “Fuel rods.” A second horizontal plate labeled “Grid” lies at the top of the pipes and a second set of thinner, vertical pipes, labeled “Control rods,” leads from this plate to the top of the container. The walls of the container are labeled “Steel pressure vessel.” A blue, right-facing arrow leads from an entry point in the left side of the container and is followed by a second, down-facing blue arrow and a curved, right-facing arrow that trace along the outer, bottom edge of the container. A blue and red arrow follows these and faces up the right side of the container to an exit near the right face where a red, right-facing arrow leads out. Diagram b is a cut-away image of a vertical, rectangular, three dimensional set of vertical pipes. The pipes are labeled “Fuel rods” and are inserted into an upper and lower horizontal plate labeled “Grid.” Four thin rods extend above the pipes and are labeled “Control rods.",
+      "caption": "The nuclear reactor core shown in (a) contains the fuel and control rod assembly shown in (b). (credit: modification of work by E. Generalic, http://glossary.periodni.com/glossary.php?en=control+rod)"
+    },
+    "CNX_Chem_21_04_CritMass": {
+      "source": "media/CNX_Chem_21_04_CritMass.jpg",
+      "sourceSha256": "01f18f4dd764dcc021407b69c57f8cddfd3af6ce925dcb0903cc51ffbeac7af8",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 975,
+      "height": 543,
+      "variants": [
+        {
+          "width": 800,
+          "height": 445,
+          "file": "CNX_Chem_21_04_CritMass-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 543,
+          "file": "CNX_Chem_21_04_CritMass-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "The images are shown and labeled “a,” “b” and “c.” Image a, labeled “Sub-critical mass,” shows a blue circle background with a white sphere near the outer, top, left edge of the circle. A downward, right-facing arrow indicates that the white sphere enters the circle. Seven small, yellow starbursts are drawn in the blue circle and each has an arrow facing from it to outside the circle, in seemingly random directions. Image b, labeled “Critical mass,” shows a blue circle background with a white sphere near the outer, top, left edge of the circle. A downward, right-facing arrow indicates that the white sphere enters the circle. Seventeen small, yellow starbursts are drawn in the blue circle and each has an arrow facing from it to outside the circle, in seemingly random directions. Image c, labeled “Critical mass from neutron deflection,” shows a blue circle background, lying in a larger purple circle, with a white sphere near the outer, top, left edge of the purple circle. A downward, right-facing arrow indicates that the white sphere enters both of the circles. Thirteen small, yellow starbursts are drawn in the blue circle and each has an arrow facing from it to outside the blue circle, and a couple outside of the purple circle, in seemingly random directions.",
+      "caption": "(a) In a subcritical mass, the fissile material is too small and allows too many neutrons to escape the material, so a chain reaction does not occur. (b) In a critical mass, a large enough number of neutrons in the fissile material induce fission to create a chain reaction.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_04_Fission1": {
+      "source": "media/CNX_Chem_21_04_Fission1.jpg",
+      "sourceSha256": "5df6cfcbf6268e9332522cd6f8ba9a060dc25ea56e382138eea96aa7570dc4f9",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1142,
+      "height": 563,
+      "variants": [
+        {
+          "width": 800,
+          "height": 394,
+          "file": "CNX_Chem_21_04_Fission1-800.webp"
+        },
+        {
+          "width": 1142,
+          "height": 563,
+          "file": "CNX_Chem_21_04_Fission1-1142.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown which has a white sphere labeled “superscript, 1, subscript 0, n” followed by a right-facing arrow and a large sphere composed of many smaller white and green spheres labeled “superscript, 235, subscript 92, U.” The single sphere has impacted the larger sphere. A right-facing arrow leads from the larger sphere to a vertical dumbbell shaped collection of the same white and green spheres labeled “superscript, 236, subscript 92, U, Unstable nucleus.” Two right-facing arrows lead from the top and bottom of this structure to two new spheres that are also composed of green and white spheres and are slightly smaller than the others. The top sphere is labeled “superscript, 92, subscript 36, K r” while the lower one is labeled “superscript, 141, subscript 56, B a.” A starburst pattern labeled “Energy” lies between these two spheres and has three right-facing arrows leading from it to three white spheres labeled “3, superscript, 1, subscript 0, n.” A balanced nuclear equation is written below the diagram and says “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 141, subscript 56, B a, plus sign, superscript, 92, subscript 36, K r, plus sign, 3, superscript, 1, subscript 0, n.”",
+      "caption": "When a slow neutron hits a fissionable U-235 nucleus, it is absorbed and forms an unstable U-236 nucleus. The U-236 nucleus then rapidly breaks apart into two smaller nuclei (in this case, Ba-141 and Kr-92) along with several neutrons (usually two or three), and releases a very large amount of energy."
+    },
+    "CNX_Chem_21_04_Fission2": {
+      "source": "media/CNX_Chem_21_04_Fission2.jpg",
+      "sourceSha256": "96a1ee5fa6469fc61ad0dad3a89513907c26adc894ecec2ad283ee89d2cc8ec0",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1300,
+      "height": 610,
+      "variants": [
+        {
+          "width": 800,
+          "height": 375,
+          "file": "CNX_Chem_21_04_Fission2-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 610,
+          "file": "CNX_Chem_21_04_Fission2-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Five nuclear equations and a graph are shown. The first equation is “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 90, subscript 38, S r, plus sign, superscript, 144, subscript 54, X e, plus sign, 2, superscript, 1, subscript 0, n.” The second equation is “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 87, subscript 35, B r, plus sign, superscript, 146, subscript 57, L a, plus sign, 3, superscript, 1, subscript 0, n.” The third equation is “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 97, subscript 37, R b, plus sign, superscript, 137, subscript 55, C s, plus sign, 3, superscript, 1, subscript 0, n.” The fourth equation is “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 137, subscript 52, T e, plus sign, superscript, 97, subscript 40, Z r, plus sign, 2, superscript, 1, subscript 0, n.” The fifth equation is “superscript, 235, subscript 92, U, plus sign, superscript, 1, subscript 0, n, yield arrow, superscript, 236, subscript 92, U, yield arrow, superscript, 141, subscript 56, B a, plus sign, superscript, 92, subscript 36, K r, plus sign, 3, superscript, 1, subscript 0, n.” A graph is also shown where the y-axis is labeled “Fission yield, open parenthesis, percent sign, close parenthesis” and has values of 0 to 9 in increments of 1 while the x-axis is labeled “Mass number” and has values of 60 to 180 in increments of 20. The graph begins near point “65, 0” and rises rapidly to near “92, 6.6,” then drops just as rapidly to “107, 0” and remains there to point “127, 0.” The graph then rises again to near “132, 8,” then goes up and down a bit before falling to a point “153, 0,” and going horizontal.",
+      "caption": "(a) Nuclear fission of U-235 produces a range of fission products. (b) The larger fission products of U-235 are typically one isotope with a mass number around 85–105, and another isotope with a mass number that is about 50% larger, that is, about 130–150."
+    },
+    "CNX_Chem_21_04_FissnBomb": {
+      "source": "media/CNX_Chem_21_04_FissnBomb.jpg",
+      "sourceSha256": "5dbe80d4dd8fd2093bd79cd7ebdb7a11f9c9e281b12f548538f2d3ecab447f58",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1300,
+      "height": 961,
+      "variants": [
+        {
+          "width": 800,
+          "height": 591,
+          "file": "CNX_Chem_21_04_FissnBomb-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 961,
+          "file": "CNX_Chem_21_04_FissnBomb-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two diagrams are shown, each to the left of a photo, and labeled “a” and “b.” Diagram a shows the outer casing of a bomb that has a long, tubular shape with a squared-off tail. Components in the shell show a tube with a white disk labeled “Detonator” on the left, an orange disk with a bright yellow starburst drawn around it labeled “Conventional explosive” in the middle and a right-facing arrow leading to a blue disk in the nose of the bomb labeled “uranium 235.” A small blue cone next to the orange disk is shares the label of “uranium 235.” A black and white photo next to this diagram shows a far-off shot of a rising cloud over a landscape. Diagram b shows the outer casing of a bomb that has a short, rounded shape with a squared-off tail. Components in the shell show a large orange circle labeled “Conventional explosive” with a series of black dots around its edge, labeled “Detonators,” and a yellow starburst behind it. White arrows face from the outer edge of the orange circle to a blue circle in the center with a yellow core. The blue circle is labeled “plutonium 239” while the yellow core is labeled “beryllium, dash, polonium initiator.” A black and white photo next to this diagram shows a far-off shot of a giant rising cloud over a landscape.",
+      "caption": "(a) The nuclear fission bomb that destroyed Hiroshima on August 6, 1945, consisted of two subcritical masses of U-235, where conventional explosives were used to fire one of the subcritical masses into the other, creating the critical mass for the nuclear explosion. (b) The plutonium bomb that destroyed Nagasaki on August 9, 1945, consisted of a hollow sphere of plutonium that was rapidly compressed by conventional explosives. This led to a concentration of plutonium in the center that was greater than the critical mass necessary for the nuclear explosion."
+    },
+    "CNX_Chem_21_04_Fukushima": {
+      "source": "media/CNX_Chem_21_04_Fukushima.jpg",
+      "sourceSha256": "570fcef97a44712f5f66913abd1d0dfe8f6817ad8285efc31a7c6fa2e5944815",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1200,
+      "height": 445,
+      "variants": [
+        {
+          "width": 800,
+          "height": 296,
+          "file": "CNX_Chem_21_04_Fukushima-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 445,
+          "file": "CNX_Chem_21_04_Fukushima-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo and a map, labeled “a” and “b,” respectively, are shown. Photo a shows a man in a body-covering safety suit working near a series of blue, plastic coated containers. Map b shows a section of land with the ocean on each side. Near the upper right side of the land is a small red dot, labeled “greater than, 12.5, m R backslash, h r,” that is surrounded by a zone of orange that extends in the upper left direction labeled “2.17, dash, 12.5, m R backslash, h r.” The orange is surrounded by an outline of yellow labeled “1.19, dash, 2.17, m R backslash, h r” and a wider outline of green labeled “0.25, dash, 1.19, m R backslash, h r.” A large area of light blue, labeled “0.03, dash, 0.25, m R backslash, h r” surrounds the green area and extends to the lower middle of the map. A large section of the lower middle and left of the land is covered by dark blue, labeled “less than 0.03, m R backslash, h r.”",
+      "caption": "(a) After the accident, contaminated waste had to be removed, and (b) an evacuation zone was set up around the plant in areas that received heavy doses of radioactive fallout. (credit a: modification of work by “Live Action Hero”/Flickr)"
+    },
+    "CNX_Chem_21_04_Fusion": {
+      "source": "media/CNX_Chem_21_04_Fusion.jpg",
+      "sourceSha256": "72d41ea9cf3dbad64392b62eb7969fa1df8bbb47cddadf9f42c3d254ce71d9c5",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 975,
+      "height": 461,
+      "variants": [
+        {
+          "width": 800,
+          "height": 378,
+          "file": "CNX_Chem_21_04_Fusion-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 461,
+          "file": "CNX_Chem_21_04_Fusion-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photos are shown and labeled “a” and “b.” Photo a shows a model of the ITER reactor made up of colorful components. Photo b shows a close-up view of the end of a long, mechanical arm made up of many metal components.",
+      "caption": "(a) This model is of the International Thermonuclear Experimental Reactor (ITER) reactor. Currently under construction in the south of France with an expected completion date of 2027, the ITER will be the world’s largest experimental Tokamak nuclear fusion reactor with a goal of achieving large-scale sustained energy production. (b) In 2012, the National Ignition Facility at Lawrence Livermore National Laboratory briefly produced over 500,000,000,000 watts (500 terawatts, or 500 TW) of peak power and delivered 1,850,000 joules (1.85 MJ) of energy, the largest laser energy ever produced and 1000 times the power usage of the entire United States in any given moment. Although lasting only a few billionths of a second, the 192 lasers attained the conditions needed for nuclear fusion ignition. This image shows the target prior to the laser shot. (credit a: modification of work by Stephan Mosel)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_04_NuclearPwr": {
+      "source": "media/CNX_Chem_21_04_NuclearPwr.jpg",
+      "sourceSha256": "eeec4d98ae755e32f45d6da95ecd6d1a933abd6190e5fd65606191279460b594",
+      "module": "m68856",
+      "kind": "photo",
+      "width": 1300,
+      "height": 597,
+      "variants": [
+        {
+          "width": 800,
+          "height": 367,
+          "file": "CNX_Chem_21_04_NuclearPwr-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 597,
+          "file": "CNX_Chem_21_04_NuclearPwr-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo labeled “a” and a diagram labeled “b” is shown. The photo is of a power plant with two large white domes and many buildings. The diagram shows a cylindrical container with thick walls labeled “Walls made of concrete and steel” and three main components inside. The first of these components is a pair of tall cylinders labeled “Steam generators” that sit to either side of a shorter cylinder labeled “Core.” Next to the core is a thin cylinder labeled “Pressurizer.” To the left of the outer walls is a set of pistons labeled “Turbines” that sit above a series of other equipment.",
+      "caption": "(a) The Diablo Canyon Nuclear Power Plant near San Luis Obispo is the only nuclear power plant currently in operation in California. The domes are the containment structures for the nuclear reactors, and the brown building houses the turbine where electricity is generated. Ocean water is used for cooling. (b) The Diablo Canyon uses a pressurized water reactor, one of a few different fission reactor designs in use around the world, to produce electricity. Energy from the nuclear fission reactions in the core heats water in a closed, pressurized system. Heat from this system produces steam that drives a turbine, which in turn produces electricity. (credit a: modification of work by “Mike” Michael L. Baird; credit b: modification of work by the Nuclear Regulatory Commission)"
+    },
+    "CNX_Chem_21_05_Co60Decay": {
+      "source": "media/CNX_Chem_21_05_Co60Decay.jpg",
+      "sourceSha256": "7f9621cbe285502da7251af9471d4a1f6cb8be6284424b2a32ba0c71590852d8",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 1300,
+      "height": 626,
+      "variants": [
+        {
+          "width": 800,
+          "height": 385,
+          "file": "CNX_Chem_21_05_Co60Decay-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 626,
+          "file": "CNX_Chem_21_05_Co60Decay-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A chart shows a horizontal line in the upper left corner labeled “superscript 60 subscript 27 C o” and “5.272 a” with two arrows facing right and downward leading from it. These arrows are labeled “1.48 M e v beta 0.12 percent sign” and “0.31 M e v beta 99.88 percent sign.” The upper of the two arrows points to a horizontal line and the lower arrow points to a second horizontal line. A downward facing arrow lies in between these two horizontal lines and is labeled “1.1732 M e V gamma.” A fourth horizontal line lies at the bottom of the diagram below the second and third lines. A downward facing arrow lies in between it and the third horizontal line. It is labeled “1.3325 M e V gamma.” Below the last horizontal line is the label “superscript 60 subscript 28 N i.”",
+      "caption": "Co-60 undergoes a series of radioactive decays. The γ emissions are used for radiation therapy."
+    },
+    "CNX_Chem_21_05_RadTherapy": {
+      "source": "media/CNX_Chem_21_05_RadTherapy.jpg",
+      "sourceSha256": "51a989d02e4e6fd253760b631d71be9ed1c859efdc8087f0837f1be421390dcc",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 1163,
+      "height": 739,
+      "variants": [
+        {
+          "width": 800,
+          "height": 508,
+          "file": "CNX_Chem_21_05_RadTherapy-800.webp"
+        },
+        {
+          "width": 1163,
+          "height": 739,
+          "file": "CNX_Chem_21_05_RadTherapy-1163.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two diagrams are shown and labeled “a” and “b.” Diagram a shows a woman lying on a horizontal table with is being inserted into a dome-shaped machine. Diagram b shows a closer view of the woman’s head and upper torso in the machine. A series of beams, labeled “Gamma rays,” are shown to exit from slits in the edges of the machine, labeled “Radioactive cobalt,” and to penetrate her head, which is labeled “Target.”",
+      "caption": "The cartoon in (a) shows a cobalt-60 machine used in the treatment of cancer. The diagram in (b) shows how the gantry of the Co-60 machine swings through an arc, focusing radiation on the targeted region (tumor) and minimizing the amount of radiation that passes through nearby regions.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_05_SmokeAlarm": {
+      "source": "media/CNX_Chem_21_05_SmokeAlarm.jpg",
+      "sourceSha256": "f0adb46d0339440ecdc52bd2d126722ba6fe85fe812a79411ae8c062690608fe",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 1300,
+      "height": 613,
+      "variants": [
+        {
+          "width": 800,
+          "height": 377,
+          "file": "CNX_Chem_21_05_SmokeAlarm-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 613,
+          "file": "CNX_Chem_21_05_SmokeAlarm-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph and a diagram are shown. The photograph shows the interior of a smoke detector. A circular piece of plastic in the lower section of the detector is labeled “Alarm” while a metal disk in the top left of the photo is labeled “Ionization chamber.” A battery is on the top right of the detector. The diagram shows an expanded view of the ionization chamber. Inside of the cylindrical casing are two horizontal, circular plates labeled “Metal plates”; the top is labeled with a positive sign and the bottom with a negative sign. Wires are shown connected to the plates and the terminals of a battery on the exterior of the chamber. A disk in the bottom of the chamber is labeled “Americium source” and four arrows, labeled “Alpha particles,” face vertically from this disk, through a hole in the negative plate, and into the upper space of the chamber. Two molecules, with positive signs, made up of two blue spheres and two molecules, with positive signs, made up of two red spheres are in this space, as well as two yellow spheres labeled with negative signs and arrows facing downward. Eleven white dots surround two of the molecules on the right of the image and are labeled “smoke particles. Above the left side of the image is the phrase “No smoke, charged particles complete the circuit” while a phrase above the right side of the image states “Smoke uncharges the particles, circuit is broken, alarm is triggered.”",
+      "caption": "Inside a smoke detector, Am-241 emits α particles that ionize the air, creating a small electric current. During a fire, smoke particles impede the flow of ions, reducing the current and triggering an alarm. (credit a: modification of work by “Muffet”/Wikimedia Commons)"
+    },
+    "CNX_Chem_21_05_Tc-99": {
+      "source": "media/CNX_Chem_21_05_Tc-99.jpg",
+      "sourceSha256": "20927c1ad9e6fa75497c271b00faa68c5688ab909b744f165163ee8e5e28f29c",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 650,
+      "height": 361,
+      "variants": [
+        {
+          "width": 650,
+          "height": 361,
+          "file": "CNX_Chem_21_05_Tc-99-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photograph and a microscopic image are shown and labeled “a” and “b.” Photo a shows a person’s hand holding a graduated cylinder that contains a clear, colorless liquid and tilting the cylinder to pour it into a vertical, cylindrical glass tube. The tube has many separate glass components and is held in place by a test tube clamp. Image b shows a multitude of tiny, red dots on a black background. The dots are collected in four regions and dispersed elsewhere.",
+      "caption": "(a) The first Tc-99m generator (circa 1958) is used to separate Tc-99 from Mo-99. The MoO 4 2− is retained by the matrix in the column, whereas the TcO 4 − passes through and is collected. (b) Tc-99 was used in this scan of the neck of a patient with Grave’s disease. The scan shows the location of high concentrations of Tc-99. (credit a: modification of work by the Department of Energy; credit b: modification of work by “MBq”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_05_Thallium": {
+      "source": "media/CNX_Chem_21_05_Thallium.jpg",
+      "sourceSha256": "c2856ecc7302a9030e01e89ad82211f7aa378b873e7aca2f179fe08bebb51781",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 650,
+      "height": 683,
+      "variants": [
+        {
+          "width": 650,
+          "height": 683,
+          "file": "CNX_Chem_21_05_Thallium-650.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A photo is shown of two men, one walking on a treadmill with various wires connected to his torso region, and the other collecting blood pressure data from the first man.",
+      "caption": "Administering thallium-201 to a patient and subsequently performing a stress test offer medical professionals an opportunity to visually analyze heart function and blood flow. (credit: modification of work by “Blue0ctane”/Wikimedia Commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_05_UsesOfRad": {
+      "source": "media/CNX_Chem_21_05_UsesOfRad.jpg",
+      "sourceSha256": "8d6bcdfa5a0a425237adc7f25d7d740f535f679412fe0843146d0592c234e30d",
+      "module": "m68857",
+      "kind": "photo",
+      "width": 1300,
+      "height": 559,
+      "variants": [
+        {
+          "width": 800,
+          "height": 344,
+          "file": "CNX_Chem_21_05_UsesOfRad-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 559,
+          "file": "CNX_Chem_21_05_UsesOfRad-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two photographs are shown and labeled “a” and “b.” Photo a shows a man looking at a lighted image on the wall. Photo b shows strawberries on a conveyor belt dropping into a series of collection chambers.",
+      "caption": "Common commercial uses of radiation include (a) X-ray examination of luggage at an airport and (b) preservation of food. (credit a: modification of work by the Department of the Navy; credit b: modification of work by the US Department of Agriculture)"
+    },
+    "CNX_Chem_21_06_Damage1": {
+      "source": "media/CNX_Chem_21_06_Damage1.jpg",
+      "sourceSha256": "d3412940bbe8ff24d9714c7e171b6fbf4e888154c04202df8c154d79fcee43cc",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 975,
+      "height": 393,
+      "variants": [
+        {
+          "width": 800,
+          "height": 322,
+          "file": "CNX_Chem_21_06_Damage1-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 393,
+          "file": "CNX_Chem_21_06_Damage1-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram is shown which has a white sphere followed by a right-facing arrow and a large sphere composed of many smaller white and green spheres. The single sphere has impacted the larger sphere. A right-facing arrow leads from the larger sphere to a pair of smaller spheres which are collections of the same white and green spheres. A starburst pattern lies between these two spheres and has three right-facing arrows leading from it to two white spheres and a circle full of ten smaller, peach-colored circles with purple dots in their centers. An arrow leads downward from this circle to a box that contains a helical shape with a starburst near its top left side and is labeled “D N A damage.” A right-facing arrow leads from this circle to a second circle, with nine smaller, peach-colored circles with purple dots in their centers and one fully purple small circle labeled “Cancer cell.” A right-facing arrow leads to a final circle, this time full of the purple cells, that is labeled “Tumor.”",
+      "caption": "Radiation can harm biological systems by damaging the DNA of cells. If this damage is not properly repaired, the cells may divide in an uncontrolled manner and cause cancer.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_06_Damage2": {
+      "source": "media/CNX_Chem_21_06_Damage2.jpg",
+      "sourceSha256": "af9e97669d554f617e08770005cb59afe9a66b865f63b749ad46ff61479a6fea",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 1300,
+      "height": 450,
+      "variants": [
+        {
+          "width": 800,
+          "height": 277,
+          "file": "CNX_Chem_21_06_Damage2-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 450,
+          "file": "CNX_Chem_21_06_Damage2-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two pairs of images are shown and labeled “a” and “b.” In the first pair, a helical structure on the left with a starburst on it middle right side is connected by a right-facing arrow to a sphere composed of smaller green and white spheres. A squiggly arrow points toward the sphere from the upper left and a downward-facing arrow leads away from the sphere to a small circle with a negative sign. In the second pair of images, a squiggly arrow lead to a water molecule while a downward-facing arrow leads away from it to a small circle with a negative charge written on it. A helical shape with a starburst on it middle right side is drawn to the far right and an upward-facing arrow leads to it from the following equation “H, subscript 2, O, plus sign, radiation, yield arrow, H, subscript 2, O, superscript plus sign, plus sign, e, superscript negative sign, down-facing arrow, H, subscript 2, O, superscript plus sign, plus sign, H, subscript 2, O, right-facing arrow, H, subscript 3, O, superscript plus sign, plus sign, O H, superscript negative sign. Below this equation is the phrase “Indirect effect.”",
+      "caption": "Ionizing radiation can (a) directly damage a biomolecule by ionizing it or breaking its bonds, or (b) create an H 2 O + ion, which reacts with H 2 O to form a hydroxyl radical, which in turn reacts with the biomolecule, causing damage indirectly.",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_06_Exposure1": {
+      "source": "media/CNX_Chem_21_06_Exposure1.jpg",
+      "sourceSha256": "3945c6616b641f22d4223d04e87994084e6875e7e78cc1fbc122764f619f15c3",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 1300,
+      "height": 589,
+      "variants": [
+        {
+          "width": 800,
+          "height": 362,
+          "file": "CNX_Chem_21_06_Exposure1-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 589,
+          "file": "CNX_Chem_21_06_Exposure1-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Two images are shown. The first, labeled “Rate of radioactive decay measured in becquerels or curies,” shows a red sphere with ten red squiggly arrows facing away from it in a 360 degree circle. The second image shows the head and torso of a woman wearing medical scrubs with a badge on her chest. The caption to the badge reads “Film badge or dosimeter measures tissue damage exposure in rems or sieverts” while a phrase under this image states “Absorbed dose measured in grays or rads.”",
+      "caption": "Different units are used to measure the rate of emission from a radioactive source, the energy that is absorbed from the source, and the amount of damage the absorbed radiation does."
+    },
+    "CNX_Chem_21_06_Exposure2": {
+      "source": "media/CNX_Chem_21_06_Exposure2.jpg",
+      "sourceSha256": "399cea869275914476359fd272cf7a69e0360fbf33137774cf6f9971b07975cb",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 975,
+      "height": 852,
+      "variants": [
+        {
+          "width": 800,
+          "height": 699,
+          "file": "CNX_Chem_21_06_Exposure2-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 852,
+          "file": "CNX_Chem_21_06_Exposure2-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A bar graph titled “Radiation Doses and Regulatory Limits, open parenthesis, in Millirems, close parenthesis” is shown. The y-axis is labeled “Doses in Millirems” and has values from 0 to 5000 with a break between 1000 and 5000 to indicate a different scale to the top of the graph. The y-axis is labeled corresponding to each bar. The first bar, measured to 5000 on the y-axis, is drawn in red and is labeled “Annual Nuclear Worker Doses Limit, open parenthesis, N R C, close parenthesis.” The second bar, measured to 1000 on the y-axis, is drawn in blue and is labeled “Whole Body C T” while the third bar, measured to 620 on the y-axis, is drawn in blue and is labeled “Average U period S period Annual Dose.” The fourth bar, measured to 310 on the y-axis, is drawn in blue and is labeled “U period S period Natural Background Dose” while the fifth bar, measured to 100 on the y-axis and drawn in red reads “Annual Public Dose Limit, open parenthesis, N R C, close parenthesis.” The sixth bar, measured to 40 on the y-axis, is drawn in blue and is labeled “From Your Body” while the seventh bar, measured to 30 on the y-axis and drawn in blue reads “Cosmic rays.” The eighth bar, measured to 4 on the y-axis, is drawn in blue and is labeled “Safe Drinking Water Limit, open parenthesis, E P A, close parenthesis” while the ninth bar, measured to 2.5 on the y-axis and drawn in red reads “Trans Atlantic Flight.” A legend on the graph shows that red means “Dose Limit From N R C dash licensed activity” while blue means “Radiation Doses.”",
+      "caption": "The total annual radiation exposure for a person in the US is about 620 mrem. The various sources and their relative amounts are shown in this bar graph. (source: U.S. Nuclear Regulatory Commission)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_06_Hydroxyrad_img": {
+      "source": "media/CNX_Chem_21_06_Hydroxyrad_img.jpg",
+      "sourceSha256": "46efee1f5787cac94f8563f0346eea63576a75580551192af9a6a7a27a8ef28d",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 730,
+      "height": 90,
+      "variants": [
+        {
+          "width": 730,
+          "height": 90,
+          "file": "CNX_Chem_21_06_Hydroxyrad_img-730.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "This image shows a reaction. It starts with H subscript 2 O plus radiation. There is a right-facing arrow which points to H subscript 2 O superscript positive sign plus H subscript 2 O. From the arrow, there is another arrow that curves upward and points to an e superscript negative sign. After the second H subscript 2 O there is another right-facing arrow which points to H subscript 3 O superscript positive sign plus O H superscript negative sign.",
+      "caption": ""
+    },
+    "CNX_Chem_21_06_IonRadSpec": {
+      "source": "media/CNX_Chem_21_06_IonRadSpec.jpg",
+      "sourceSha256": "e4c331769b3c711e06a9ecbaea29896b013424008bb53d8afe6f6e35ceae6ff1",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 1300,
+      "height": 560,
+      "variants": [
+        {
+          "width": 800,
+          "height": 344,
+          "file": "CNX_Chem_21_06_IonRadSpec-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 560,
+          "file": "CNX_Chem_21_06_IonRadSpec-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram has two vertical sections. The upper section has two right-facing, horizontal arrows labeled “Increasing energy, E” and “Increasing frequency, rho symbol,” respectively. A left-facing, horizontal arrow lies below the first two and is labeled “Increasing wavelength, lambda symbol.” Beginning on the left side of the diagram, a horizontal, sinusoidal line begins and moves across the diagram to the far right, becoming increasingly more compact. The lower section of the diagram has a double ended, horizontal arrow along its top, with the left end drawn in red and labeled “Non-ionizing” and the right end drawn in green and labeled “Ionizing.” Below this is a set of terms, read from left to right as “Broadcast and wireless radio,” “Microwave,” “Terahertz,” “Infrared,” “Visible light,” “Ultraviolet,” “X dash ray,” and “Gamma.” Four columns lie below this row of terms. The first contains the phrases “Non-thermal” and “Induces low currents” while the second reads “Thermal” and “Induces high currents, Heating.” The third contains the phrases “Optical” and “Excites electrons, Photo, dash, chemical effects” while the fourth reads “Broken bonds” and “Damages D N A.” A series of terms lie below these columns are read, from left to right, “Static field,” “Power line,” “A M radio,” “F M radio,” “Microwave oven,” “Heat lamp,” “Tanning booth” and “Medical x, dash rays.”",
+      "caption": "Lower frequency, lower-energy electromagnetic radiation is nonionizing, and higher frequency, higher-energy electromagnetic radiation is ionizing."
+    },
+    "CNX_Chem_21_06_Monitors": {
+      "source": "media/CNX_Chem_21_06_Monitors.jpg",
+      "sourceSha256": "8b705ec84890613bea65a9813420574dea4b1d3a3db55a922fc2b6456eb374c3",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 975,
+      "height": 303,
+      "variants": [
+        {
+          "width": 800,
+          "height": 248,
+          "file": "CNX_Chem_21_06_Monitors-800.webp"
+        },
+        {
+          "width": 975,
+          "height": 303,
+          "file": "CNX_Chem_21_06_Monitors-975.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "Three photographs are shown and labeled “a,” “b” and “c.” Photo a shows a Geiger counter sitting on a table. It is made up of a metal box with a read-out screen and a wire leading away from the box connected to a sensor wand. Photograph b shows a collection of tall and short vertical tubes arranged in a grouping while photograph c shows a person’s hand holding a small machine with a digital readout while standing on the edge of a roadway.",
+      "caption": "Devices such as (a) Geiger counters, (b) scintillators, and (c) dosimeters can be used to measure radiation. (credit c: modification of work by “osaMu”/Wikimedia commons)",
+      "scale": "scaled-down"
+    },
+    "CNX_Chem_21_06_Penetrate": {
+      "source": "media/CNX_Chem_21_06_Penetrate.jpg",
+      "sourceSha256": "7213f2b7ec3ae012d894dc39ea53700fe33f4d5549af0a2885814dd68c662f41",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 1300,
+      "height": 556,
+      "variants": [
+        {
+          "width": 800,
+          "height": 342,
+          "file": "CNX_Chem_21_06_Penetrate-800.webp"
+        },
+        {
+          "width": 1300,
+          "height": 556,
+          "file": "CNX_Chem_21_06_Penetrate-1300.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A diagram shows four particles in a vertical column on the left, followed by an upright sheet of paper, a person’s hand, an upright sheet of metal, a glass of water, a thick block of concrete and an upright, thick piece of lead. The top particle listed is made up of two white spheres and two green spheres that are labeled with positive signs and is labeled “Alpha.” A right-facing arrow leads from this to the paper. The second particle is a red sphere labeled “Beta” and is followed by a right-facing arrow that passes through the paper and stops at the hand. The third particle is a white sphere labeled “Neutron” and is followed by a right-facing arrow that passes through the paper, hand and metal but is stopped at the glass of water. The fourth particle is shown by a squiggly arrow and it passes through all of the substances but stops at the lead. Terms at the bottom read, from left to right, “Paper,” “Metal,” “Water,” “Concrete” and “Lead.”",
+      "caption": "The ability of different types of radiation to pass through material is shown. From least to most penetrating, they are alpha < beta < neutron < gamma."
+    },
+    "CNX_Chem_21_06_RadonExpos": {
+      "source": "media/CNX_Chem_21_06_RadonExpos.jpg",
+      "sourceSha256": "4be67f11567a4ce9300a33a08bc30bde369a97573352f964b44fdd66783d497f",
+      "module": "m68858",
+      "kind": "photo",
+      "width": 1200,
+      "height": 1010,
+      "variants": [
+        {
+          "width": 800,
+          "height": 673,
+          "file": "CNX_Chem_21_06_RadonExpos-800.webp"
+        },
+        {
+          "width": 1200,
+          "height": 1010,
+          "file": "CNX_Chem_21_06_RadonExpos-1200.webp"
+        }
+      ],
+      "transparent": false,
+      "alt": "A cut-away image of the side of a house and four layers of the ground it rests on is shown, as well as a second cut-away image of a person’s head and chest cavity. The house is shown with a restroom on the second floor and a basement with a water heater as the first floor. Green arrows lead from the lowest ground layer, labeled “radon in ground water,” from the third ground layer, labeled “Bedrock” and “Fractured bedrock,” from the second layer, labeled “radon in well water,” and from the top layer, labeled “radon in soil to the inside of the basement area. In the smaller image of the torso, a green arrow is shown to enter the person’s nasal passage and travel to the lungs. This is labeled “Inhalation of radon decay products.” A small coiled, helical structure next to the torso is labeled “alpha particle” on one section where it has a starburst pattern and “Radiation damage to D N A” on another segment.",
+      "caption": "Radon-222 seeps into houses and other buildings from rocks that contain uranium-238, a radon emitter. The radon enters through cracks in concrete foundations and basement floors, stone or porous cinderblock foundations, and openings for water and gas pipes."
+    },
     "periodic-table": {
       "generated": true,
       "generator": "tools/figures/periodic-table.mjs",

@@ -168,7 +168,8 @@ export function strongReactantArrow(text, items) {
  */
 const NUCLIDE_BOTH = 'Type the mass number, then the atomic number after an underscore, before the symbol: ^14_6C.';
 const NUCLIDE_MASS = 'Type the mass number before the symbol, as in 14C.';
-const NUCLIDE_KEY = /^([⁰¹²³⁴-⁹]+)([₀-₉]*)([A-Z][a-z]?)/;
+// A particle keyed alone ("add the missing species", 21.2: ¹₀n, ⁰₋₁e, ⁰₊₁e) is a nuclide here too.
+const NUCLIDE_KEY = /^([⁰¹²³⁴-⁹]+)([₊₋]?[₀-₉]*)([A-Z][a-z]?|[npeαβγ])/;
 const plainDigits = (digits) => [...digits].map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d) !== -1 ? '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(d) : '₀₁₂₃₄₅₆₇₈₉'.indexOf(d)).join('');
 export function nuclideClosing(text, items) {
   const hits = [];

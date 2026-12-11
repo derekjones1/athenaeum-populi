@@ -111,6 +111,7 @@ import { CH18_LINTS, CH18_LINTS_ON } from './chemistry-ch18.mjs';
 import { CH18B_LINTS, CH18B_LINTS_ON } from './chemistry-ch18b.mjs';
 import { CH19_LINTS, CH19_LINTS_ON } from './chemistry-ch19.mjs';
 import { CH20_LINTS, CH20_LINTS_ON } from './chemistry-ch20.mjs';
+import { CH21_LINTS, CH21_LINTS_ON } from './chemistry-ch21.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
@@ -814,7 +815,7 @@ export function footerKeySpellings(item) {
   const form = String(item.params.answerForm ?? '');
   if (!answer) return [];
   if (item.kind === 'textin') {
-    return ['formula', 'condensed', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'].includes(form) ? [{ kind: form, text: answer }] : [];
+    return ['formula', 'condensed', 'nuclear', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'].includes(form) ? [{ kind: form, text: answer }] : [];
   }
   if (item.kind !== 'fillin' || /\bwhole-number\b/.test(form)) return [];
   const declared = /\bsig-figs:(\d+)/.exec(form);
@@ -1852,6 +1853,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH19_LINTS_ON) for (const hit of CH19_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the chapter 20 readings asked for (chemistry-ch20.mjs).
     for (const name of CH20_LINTS_ON) for (const hit of CH20_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the chapter 21 readings asked for (chemistry-ch21.mjs).
+    for (const name of CH21_LINTS_ON) for (const hit of CH21_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
     for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the templates of a corrected key's Source note (chemistry-source-note.mjs).

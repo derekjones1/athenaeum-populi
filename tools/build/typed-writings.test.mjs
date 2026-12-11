@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cellWritings, changeInXWritings, condensedWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { cellWritings, changeInXWritings, condensedWritings, configurationWritings, nuclearWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -123,5 +123,22 @@ test('a condensed formula is typed as the guide says (pass A), then with a bond 
     assert.ok(['bonds-left-out', 'single-bonds-typed'].includes(variantKind), `${key}: ${variantKind}`);
     assert.notEqual(variant, guide, `${key}: pass B is another writing`);
     assert.equal(checkChem(variant, key, { form: 'condensed' }).status, 'correct', `${key} typed ${variant}`);
+  }
+});
+
+test('a nuclear equation, and a particle keyed alone, is typed as the guide says (pass A), then atomic number first with p, alpha, and beta (pass B), each graded correct', () => {
+  for (const [key, form] of [
+    ['²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n', 'nuclear'], ['²³⁹₉₄Pu + 15¹₀n ⟶ ²⁵⁴₁₀₀Fm + 6⁰₋₁e', 'nuclear'], ['¹⁴₇N + ⁴₂He ⟶ ¹⁷₈O + ¹₁H', 'nuclear'],
+    ['¹²⁵₅₃I + ⁰₋₁e ⟶ ¹²⁵₅₂Te', 'nuclear'], ['¹₁H ⟶ ¹₀n + ⁰₊₁e + γ', 'nuclear'], ['¹₀n', 'formula'], ['⁰₋₁e', 'formula'], ['⁰₊₁e', 'formula'], ['⁴₂He', 'formula'], ['¹₁H', 'formula'],
+  ]) {
+    const { guide, variant, variantKind } = nuclearWritings(key);
+    assert.doesNotMatch(guide, /[₀-₉⁰-⁹¹²³⟶]/, `${key}: the guide types plain digits and ->`);
+    assert.equal(checkChem(guide, key, { form }).status, 'correct', `${key} typed ${guide}`);
+    // An equation whose key prints no γ product is typed with one added (free).
+    const plusGamma = form === 'nuclear' && !key.includes('γ');
+    assert.equal(variantKind, plusGamma ? 'atomic-first-particle-words-plus-gamma' : 'atomic-first-particle-words', key);
+    assert.equal(variant.endsWith(' + gamma'), plusGamma, `${key} typed ${variant}`);
+    assert.notEqual(variant, guide, `${key}: pass B is another writing`);
+    assert.equal(checkChem(variant, key, { form }).status, 'correct', `${key} typed ${variant}`);
   }
 });

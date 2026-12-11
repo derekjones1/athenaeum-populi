@@ -287,9 +287,10 @@ that triggers it.
      rules.
    - **A shape no form reads is settled at the gate probe (step 6a) of the
      first chapter that meets it, before any such item is keyed** (chapter
-     14's logarithms: `decimal-places:<n>`): a nuclear equation with both
-     numbers on every nuclide (chapter 21) and a condensed structural formula
-     with its bonds drawn (chapter 20) need a form. Until then such an item is
+     14's logarithms: `decimal-places:<n>`); a nuclear equation with both
+     numbers on every nuclide has its form (chapter 21: `answerForm="nuclear"`,
+     playbook "Nuclear equations"), as a condensed structural formula with
+     its bonds drawn has (chapter 20). Until then such an item is
      a `selfcheck` (playbook "Formulas and equations", "Not read by these
      forms"). **An old row on a new source layout is probed too**: one real
      item per row the section's reading list names, through the real gate.
@@ -554,7 +555,25 @@ ship.
   parent's notes as they are filed**, and the drafter numbers the rest
   after them.
 - **A link ruled into a stem is opened by the parent** (the landing's
-  caption answered the balloon exercise's part (b)).
+  caption answered the balloon exercise's part (b)), **and a decision
+  that adds one is tried with `ruling:try --module` before the wave**
+  (21.2's printed 17 linked the section whose Check Your Learning keys
+  the same answers; lint `stem-link-prints-key` refused it after the
+  page was written).
+- **A figure reading that corrects one part's key is made on every
+  sibling part first**: a figure too coarse to give the other parts
+  their keys cannot be the reason for one (21.1's band of stability:
+  the blue trail read mark by mark makes calcium-40 "no"; ²⁰⁴Bi's key
+  stood on the IAEA's half-life instead).
+- **An arithmetic cause stated in a decision is computed before it is
+  written** (21.1: "7.810 is 148.4 ÷ 19" — it is 7.811), and a Source
+  note states no cause the parent has not computed.
+- **A key raised to the figure count its data give is checked for a datum
+  the stem leaves to the learner**: at the source's fewer figures every
+  reasonable choice gave one answer, and at the data's count they part
+  (21.1's hydrogen nucleus: one proton's 1.0073 amu against the worked
+  example's mass number × amu, 5.96 against 5.92 × 10¹⁷; the blind solve
+  found it, and the stem now names the mass).
 - **The landing is a page of the chapter**: every general ruling of the
   rulings round is applied to it by the parent, who wrote it.
 - **Stem data that are not the substance's real value are found by the
@@ -747,8 +766,9 @@ is the surest way.
 4. `npm run source:history -- --output docs/source/openstax-upstream-history-audit.md`.
 5. **Ledger.** Merge the authors' results and the solve results, prune,
    then provenance (`docs/briefs/anatomy-physiology/run.md` §4 step 5, with
-   `--book physical-sciences/chemistry` and
-   `content/physical-sciences/chemistry`). **`ledger:provenance` names the unit the
+   `--book physical-sciences/chemistry` for the rebuild and
+   `content/physical-sciences/chemistry` for `ledger:provenance`, which
+   takes the root and no `--book`). **`ledger:provenance` names the unit the
    keys gate pairs an item with**, whatever its kind — a fill-in, a formula
    or equation field. Read its `low-confidence.json` for the items that
    transcribe no unit; an author's own note is never replaced.

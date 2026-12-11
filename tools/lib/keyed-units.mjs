@@ -45,7 +45,8 @@ const RESTATED_SCORE = 0.9;
 const LEAD_FLOOR = 0.25;
 /** A whole (unlettered) exercise is matched at verify-source-keys' own floor. */
 const WHOLE_FLOOR = 0.5;
-const SUBSCRIPTS = /[₀-₉]+/g;
+// ₓ: an unknown subscript (21.1's ³⁶ₓP, the source's X set as the atomic number).
+const SUBSCRIPTS = /[₀-₉ₓ]+/g;
 const SUPERSCRIPTS = /[⁰¹²³⁴-⁹]+/g;
 /**
  * Text with the markup the source never prints removed and the spellings the
@@ -442,6 +443,9 @@ function stemText(node, { marked = false } = {}) {
       return;
     }
     if (['list', 'table', 'media', 'figure'].includes(name)) return;
+    // MathML `mphantom` is an invisible spacer: its content is never printed
+    // (21.2's ²³⁸₉₂U sets a phantom 1 before the 92 to align it; read, it was "192").
+    if (name === 'mphantom') return;
     // A nuclide's prescripts read mass number first, as the page prints
     // them (`\ce{^{7}_{3}Li}`, ⁷₃Li): MathML lists the subscript first.
     const nuclide = prescripts(candidate, (child) => stemText(child));
@@ -472,6 +476,8 @@ export function answerText(node) {
     const name = localName(candidate);
     const inner = () => (candidate.children || []).map(visit).join(' ');
     if (name === 'title') return '';
+    // An invisible spacer (`mphantom`, 21.2's ²³⁸₉₂U): never printed, so never read.
+    if (name === 'mphantom') return '';
     if (name === 'sup') return `^{${normalizeWhitespace(inner()).replace(/\s+/g, '')}}`;
     if (name === 'sub') return ` _${normalizeWhitespace(inner())} `;
     // A nuclide's prescripts, in the grader's own writing: "^{23}_{11} Na".

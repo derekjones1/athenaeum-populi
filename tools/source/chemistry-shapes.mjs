@@ -38,6 +38,11 @@ import { iceRow, keyedUnits, labelledQuantities, listMembers, printedNumerals, q
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 import { readCondensed } from '../../assets/js/lib/text/check-condensed.mjs';
+import { missingSpecies, nuclearEquations, nuclearKeyProblem } from '../../assets/js/lib/text/check-nuclear.mjs';
+
+/** A nuclide's two prescripts as the source's MathML reads ("^{27}_{13} Al"), and a stem that asks for the species an equation leaves out. */
+const NUCLEAR_PRESCRIPT = /\^\{\d+\}\s*_\{\s*[−–+-]?\s*\d+\s*\}/;
+const MISSING_SPECIES = /\bmissing (?:species|particle|nuclide)\b|\bthe missing\b/i;
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { REAGENT_ADDED, answerEquations, answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-words.mjs';
@@ -295,6 +300,24 @@ export function shapeOf(answer, stem = '') {
     const key = thermo[2].replace(/[−–]/g, '-').replace(/,(?=\d{3})/g, '');
     if (!ASKS_EQUATION.test(stem)) return { shape: 'number', rows: ['thermochemical', 'number'], component: `fillin keyed ${key} (the ΔH: the stem asks a number, not the equation)`, key };
     return { shape: 'equation+', rows: ['thermochemical', 'equation', 'number'], component: `textin answerForm="equation" for the equation, and a fillin keyed ${key} for its ΔH`, flag: 'a thermochemical equation and its ΔH under a stem that asks the equation: two items, an equation text-in and a ΔH fill-in' };
+  }
+  // A nuclear equation, every nuclide with both numbers (chapter 21:
+  // "^{27}_{13} Al +^{4}_{2} He ⟶^{30}_{15} P +^{1}_{0} n"): the `nuclear`
+  // form, one item per equation (a decay series is several); a stem that
+  // asks for the missing species is a `nuclide` formula item keyed with the
+  // species its equation leaves out. The flag that remains is a real one:
+  // the equation does not read, does not balance, or prints an atomic number
+  // that is not its element's (21.2's ¹⁴₇C).
+  if (ARROW.test(text) && NUCLEAR_PRESCRIPT.test(text)) {
+    const equations = nuclearEquations(text);
+    const problems = equations.map((entry) => nuclearKeyProblem(entry.printed, '', { written: false })).filter(Boolean);
+    const flag = problems.length ? { flag: `a nuclear equation the form refuses: ${problems[0]}` } : {};
+    if (MISSING_SPECIES.test(stem)) {
+      const missing = missingSpecies(text, stem).filter((list) => list.length === 1).map(([one]) => one);
+      return { shape: 'formula', rows: ['nuclide', 'nuclear'], component: `textin answerForm="formula" keyed with the missing species${missing.length ? ` (${missing.join(', ')})` : ''}, closing as the nuclide row says`, ...(missing.length ? flag : { flag: 'a missing-species part whose stem equation does not leave out exactly one species of the answer\'s' }) };
+    }
+    if (equations.length > 1) return { shape: 'nuclear', rows: ['nuclear', 'several-equations'], component: `one textin answerForm="nuclear" per equation (${equations.length}), each closing with the one it asks`, ...flag };
+    return { shape: 'nuclear', rows: ['nuclear'], component: 'textin answerForm="nuclear"', ...flag };
   }
   if (ARROW.test(text)) {
     const arrows = (text.match(/⟶|→|⇌/g) || []).length;
@@ -703,6 +726,7 @@ export const FORM_SECTIONS = [
   { heading: 'Graph readings', when: (counts) => counts.graph > 0 },
   { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.condensed + counts.equation + counts['equation+'] + counts['cell-schematic'] > 0 },
   { heading: 'Condensed structural formulas', when: (counts) => counts.condensed > 0 },
+  { heading: 'Nuclear equations', when: (counts) => counts.nuclear > 0 },
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
   { heading: 'Cell schematics', when: (counts) => counts['cell-schematic'] > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
@@ -711,7 +735,7 @@ export const FORM_SECTIONS = [
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
 export function formSections(counts, rows = []) {
-  const filled = { number: 0, formula: 0, condensed: 0, equation: 0, 'equation+': 0, 'cell-schematic': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
+  const filled = { number: 0, formula: 0, condensed: 0, nuclear: 0, equation: 0, 'equation+': 0, 'cell-schematic': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
   // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
@@ -964,7 +988,7 @@ function main(argv) {
   const known = new Set(allRows.map((row) => row.key));
   const bySection = new Map();
   const figureLines = [];
-  const SHAPES = ['number', 'formula', 'condensed', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing', 'cell-schematic'];
+  const SHAPES = ['number', 'formula', 'condensed', 'nuclear', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing', 'cell-schematic'];
   const flags = [];
   const notes = [];
   const reading = [];

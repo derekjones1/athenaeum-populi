@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CH20_LINTS, CH20_LINTS_ON, exerciseFamilies, hybridWord, ionDrawingWithoutBracketClause, lowercasedSymbols, recallHintWithoutSection, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
+import { CH20_LINTS, CH20_LINTS_ON, ceGreekBeforePlus, exerciseFamilies, hybridWord, ionDrawingWithoutBracketClause, lowercasedSymbols, recallHintWithoutSection, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
@@ -151,8 +151,8 @@ test('an ion\'s drawing carries a clause for its brackets and charge (20.4)', ()
 });
 
 test('the lints are registered; the rubric lint is on, the others measured and off', () => {
-  assert.deepEqual(Object.keys(CH20_LINTS), ['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);
-  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);
+  assert.deepEqual(Object.keys(CH20_LINTS), ['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
+  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause', 'ce-greek-before-plus']);
   const page = `---\ntitle: X\n---\n\n${methyl('a ch₃ group and one hydrogen atom on the third carbon atom')}`;
   const { errors } = lintLeaks(page, 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md');
   assert.ok(errors.some((e) => /keeps its case/.test(e)), 'on: lints-leaks.mjs runs it');
@@ -176,4 +176,25 @@ test('the finished book: what each lint finds', () => {
   assert.ok(found['stem-prints-sibling-key'].every((hit) => hit.startsWith('15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md:')), found['stem-prints-sibling-key'].join(', '));
   assert.deepEqual(found['recall-hint-without-section'], []);
   assert.deepEqual(found['ion-drawing-without-bracket-clause'], []);
+  // Only the chapter in progress (21.2's annihilation display, its author's to fix); no finished page.
+  assert.ok(found['ce-greek-before-plus'].every((hit) => hit.startsWith('21-nuclear-chemistry/')), found['ce-greek-before-plus'].join(', '));
+});
+
+test('ce-greek-before-plus: a Greek macro then " +" inside \\ce{} is drawn as a charge; braced, it is not (21.2)', () => {
+  const hits = ceGreekBeforePlus('$$\\ce{^{0}_{-1}e + ^{0}_{+1}e -> \\gamma + \\gamma}$$');
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /\{\\gamma\} \+ \{\\gamma\}/);
+  for (const fine of ['$$\\ce{^{0}_{-1}e + ^{0}_{+1}e -> {\\gamma} + {\\gamma}}$$', '$$\\ce{3O2(g) ->[$h\\nu$] 2O3(g)}$$', '$\\ce{^{60}_{27}Co -> ^{60}_{27}Co + \\gamma}$', '$\\alpha + \\beta$', '$$\\ce{A + \\gammaX}$$']) {
+    assert.deepEqual(ceGreekBeforePlus(fine), [], fine);
+  }
+  assert.equal(ceGreekBeforePlus('$\\ce{\\alpha  + X}$').length, 1, 'any run of spaces');
+});
+
+test('stem-prints-sibling-key: a particle key printed in a later part\'s equation is no tell (21.2)', () => {
+  const lead = 'Complete the following equation by adding the missing species:';
+  const item = (equation, key) => `{{< textin\n  question="${lead} ${equation}. Enter the missing species. Type the mass number, then the atomic number after an underscore, before the symbol: ^14_6C."\n  answer="${key}"\n  answerForm="formula"\n  hint="h"\n>}}\n`;
+  const page = `## Practice\n\n${item('²³⁹₉₄Pu + ? ⟶ ²⁴²₉₆Cm + ¹₀n', '⁴₂He')}\n${item('²⁷₁₃Al + ⁴₂He ⟶ ? + ¹₀n', '³⁰₁₅P')}\n${item('³⁰₁₅P + ? ⟶ ³¹₁₆S + ¹₀n', '¹₁H')}`;
+  const hits = stemPrintsSiblingKey(page, itemsOf(page));
+  assert.equal(hits.length, 1, hits.map((hit) => hit.message).join('\n'));
+  assert.match(hits[0].message, /³⁰₁₅P/, 'a nuclide key is still a tell');
 });

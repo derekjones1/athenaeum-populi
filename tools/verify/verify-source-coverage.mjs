@@ -116,6 +116,7 @@ import {
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { condensedPieces } from '../source/chemistry-shapes.mjs';
+import { nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
@@ -1059,6 +1060,11 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     const equations = answerEquations(segment);
     const equationItems = own.filter(textin('equation')).length;
     if (equations.length >= 2 && !sourceMassActions(segment).length && equationItems && equationItems < equations.length) lacking.push(`every equation as a text-in (${equations.length}, ${equationItems} carried)`);
+    // …and a nuclear decay series (21.3's printed 30, seven equations in
+    // one answer): once one is a nuclear text-in, every one is.
+    const nuclear = nuclearEquations(segment).length;
+    const nuclearItems = own.filter(textin('nuclear')).length;
+    if (nuclear >= 2 && nuclearItems && nuclearItems < nuclear) lacking.push(`every nuclear equation as a nuclear text-in (${nuclear}, ${nuclearItems} carried)`);
     // A hybridization a part asks beside a judgment (15.2's printed 84(c):
     // "What is the hybridization on the boron, and is it consistent …?"):
     // its plain text-in, keyed with the label.

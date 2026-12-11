@@ -1938,3 +1938,19 @@ test('a Δ H, Δ G, or Δ S heading names its quantity for a closing', async () 
   const entropy = labelledQuantities('Δ S° = 24.7 J/K; Δ G° = −3.2 kJ');
   assert.equal(askedQuantity(entropy, 'Enter the standard entropy change in J/K.')?.numeral.printed, '24.7');
 });
+
+// MathML `mphantom` is an invisible spacer (Chemistry 2e 21.2, fs-idp225643904(d):
+// the subscript of ²³⁸₉₂U is `<mphantom><mn>1</mn></mphantom><mn>92</mn>`, read
+// as "192" until December 11, 2026). Its content is never printed, so never read.
+test('an mphantom spacer is read as nothing, in an answer and in a stem', () => {
+  const phantom = '<m:math xmlns:m="http://www.w3.org/1998/Math/MathML"><m:msubsup><m:mrow/><m:mrow><m:mphantom><m:mn>1</m:mn></m:mphantom><m:mn>92</m:mn></m:mrow><m:mn>238</m:mn></m:msubsup><m:mtext>U</m:mtext></m:math>';
+  const [unit] = keyedUnits(cnxml(exercises(exercise('u1', [`Write the symbol of ${phantom}.`], phantom))));
+  assert.match(unit.answer, /\^\{238\}_\{92\}\s*U/);
+  assert.doesNotMatch(unit.answer, /192/);
+  assert.doesNotMatch(unit.stem ?? unit.question ?? JSON.stringify(unit), /192/);
+});
+
+test('a Unicode subscript x is its own token, as a digit subscript is (21.1\'s ³⁶ₓP)', async () => {
+  const { plain } = await import('./keyed-units.mjs');
+  assert.equal(plain('³⁶ₓP and ³⁴₁₄X'), '36 x p and 34 14 x');
+});

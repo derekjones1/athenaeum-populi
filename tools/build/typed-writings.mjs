@@ -45,6 +45,7 @@
  *                   before the first solute, which the grader refuses (a
  *                   concentration is form): typed so its message is seen.
  */
+import { readNuclear, readNuclearSpecies } from '../../assets/js/lib/text/check-nuclear.mjs';
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const LETTERS = 'spdf';
 const plainSup = (run) => [...run].map((c) => (c === '⁺' ? '+' : c === '⁻' ? '-' : SUP.indexOf(c))).join('');
@@ -226,4 +227,38 @@ export function condensedWritings(key) {
     variant += c;
   }
   return { guide, variant, variantKind: 'single-bonds-typed' };
+}
+
+/**
+ * A nuclear equation's key (`answerForm="nuclear"`, chapter 21:
+ * "²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n"), or one nuclide or particle keyed in a
+ * formula item ("¹₀n", 21.2's missing species), typed two ways:
+ *   guide    pass A — as the field's guide says: each species ^A_Z then its
+ *            symbol, the arrow -> ("^27_13Al + ^4_2He -> ^30_15P + ^1_0n").
+ *   variant  --variants — a second ordinary writing: the atomic number
+ *            first ("_13^27Al"), the proton as p ("^1_1p"), the alpha
+ *            particle as the word ("alpha"), a beta particle or positron as
+ *            the word with its sign ("beta", "beta+"), and, in an equation
+ *            whose key prints no γ product, "+ gamma" among the products
+ *            (free). Both are right.
+ */
+export function nuclearWritings(key) {
+  const reading = readNuclear(key).readings[0];
+  const sides = reading ? reading.sides : [readNuclearSpecies(key)];
+  const signed = (z) => (z > 0 ? `+${z}` : String(z));
+  const guideOf = (species) => `${species.coef > 1 ? species.coef : ''}^${species.a}_${species.symbol === 'e' || species.symbol === 'β' ? signed(species.z) : species.z}${species.symbol}`;
+  const variantOf = (species) => {
+    const coef = species.coef > 1 ? species.coef : '';
+    if (species.a === 4 && species.z === 2) return `${coef}alpha`;
+    if (species.a === 0 && Math.abs(species.z) === 1) return `${coef}beta${species.z > 0 ? '+' : ''}`;
+    const symbol = species.a === 1 && species.z === 1 ? 'p' : species.symbol;
+    return `${coef}_${species.symbol === 'e' ? signed(species.z) : species.z}^${species.a}${symbol}`;
+  };
+  const write = (of) => sides.map((side) => side.map(of).join(' + ')).join(' -> ');
+  // An equation whose key prints no γ product: the variant adds one, free
+  // (the parent's γ ruling, chapter 21).
+  if (reading && !reading.sides[1].some((species) => species.symbol === 'γ')) {
+    return { guide: write(guideOf), variant: `${write(variantOf)} + gamma`, variantKind: 'atomic-first-particle-words-plus-gamma' };
+  }
+  return { guide: write(guideOf), variant: write(variantOf), variantKind: 'atomic-first-particle-words' };
 }

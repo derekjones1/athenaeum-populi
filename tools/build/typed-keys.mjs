@@ -38,6 +38,12 @@
  * `condensedWritings`: its bonds left out, or a branch moved), which must
  * also be right.
  *
+ * A nuclear equation (`answerForm="nuclear"`, chapter 21), and a particle
+ * keyed alone in a formula item, is typed as its guide says in pass A
+ * (`^27_13Al + ^4_2He -> ^30_15P + ^1_0n`); --variants types the atomic
+ * number first, `p` for ¹₁H, and the words `alpha` and `beta`
+ * (typed-writings.mjs `nuclearWritings`), which must also be right.
+ *
  * A charge fill-in (`whole-number charge`) is typed number first ("4+");
  * --variants types it sign first ("+4"), which the field calls an oxidation
  * number's writing (form).
@@ -54,7 +60,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { cellWritings, changeInXWritings, chargeWritings, condensedWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { cellWritings, changeInXWritings, chargeWritings, condensedWritings, configurationWritings, massActionWritings, nuclearWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { isParticleKey } from '../../assets/js/lib/text/check-nuclear.mjs';
 
 /** The forms typed in several writings, each by its writer. */
 const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings, 'mass-action': massActionWritings, cell: cellWritings };
@@ -242,7 +249,14 @@ for (const route of routes()) {
       } else if (info.tag === 'text-in') {
         let typed = info.answer;
         let kind = 'as-keyed';
-        if (info.form === 'formula' || info.form === 'equation') {
+        if (info.form === 'nuclear' || (info.form === 'formula' && isParticleKey(info.answer))) {
+          // A nuclear equation, or a particle keyed alone (chapter 21): pass A
+          // as the guide says (^A_Z then the symbol); pass B the atomic
+          // number first, p for ¹₁H, the words alpha and beta (nuclearWritings).
+          const writings = nuclearWritings(info.answer);
+          typed = pass === 'A' ? writings.guide : writings.variant;
+          kind = pass === 'A' ? 'guide-style' : writings.variantKind;
+        } else if (info.form === 'formula' || info.form === 'equation') {
           typed = pass === 'A' ? asciiChem(info.answer) : asciiChem(info.answer, { caret: false, states: false, decimal: true });
           kind = pass === 'A' ? 'guide-style' : 'bare-charge-no-states';
         } else if (info.form === 'condensed') {

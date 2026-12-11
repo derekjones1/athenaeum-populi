@@ -620,6 +620,8 @@ test('the chemistry subject playbook states the rules its engine enforces', asyn
     ...[['O2', 'O²⁻'], ['O^2', 'O²⁻'], ['Al3', 'Al³⁺'], ['SO42', 'SO₄²⁻'], ['3-', 'P³⁻'], ['-3', 'P³⁻'], ['+2', 'Mg²⁺']].map(([shown, key]) => ({ shown, key, form: 'formula', status: 'incorrect' })),
     { shown: 'Na', key: '²³₁₁Na', form: 'formula', status: 'incorrect' },
     { shown: 'Cs+', key: '¹³³Cs⁺', form: 'formula', status: 'incorrect' },
+    // A response that does not read as a nuclide, against a both-numbers key (21.1, December 11, 2026).
+    ...['2311Na', '11', 'sodium-23'].map((shown) => ({ shown, key: '²³₁₁Na', form: 'formula', status: 'incorrect' })),
     ...['FeCl3.2H2O', 'FeCl3*2H2O', 'FeCl₃·2H₂O'].map((shown) => ({ shown, key: 'FeCl₃·2H₂O', form: 'formula', status: 'correct' })),
     { shown: '2Na + 2H2O -> 2NaOH + H2', key: H2O_NA, form: 'equation', status: 'correct' },
     { shown: '4Na + 4H2O -> 4NaOH + 2H2', key: H2O_NA, form: 'equation', status: 'form' },
@@ -1216,9 +1218,17 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   const ligandKey = new RegExp(/GUIDE\[(\/.+\/)\.test\(key\) \? 'formula-complex-ligand'/.exec(component)[1].slice(1, -1));
   for (const key of ['[Co(en)₃]³⁺', '[Pt(en)₂Cl₂]Cl₂', '[Fe(ox)₃]³⁻', '[Ca(EDTA)]²⁻', '[Coen₃]³⁺']) assert.ok(ligandKey.test(key), key);
   for (const key of ['[Co(NH₃)₆]³⁺', 'Na₃[CrF₆]', '[Fe(CN)₆]⁴⁻', '[Zn(OH)₄]²⁻']) assert.ok(!ligandKey.test(key), key);
+  // A formula key that is a nuclide or a particle (2.3, 2.5, 21.1, 21.2): the nuclide lines.
+  assert.deepEqual(pieces(GUIDE['formula-nuclide']), ['^14_6C.']);
+  assert.deepEqual(pieces(GUIDE['formula-nuclide-charge']), ['^24_12Mg^2+.']);
+  assert.deepEqual(pieces(GUIDE['formula-isotope']), ['14C.']);
+  assert.deepEqual(pieces(GUIDE['formula-isotope-charge']), ['24Mg^2+.']);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
   // A condensed formula's field, and an equation key with a bond drawn (chapter 20).
   assert.deepEqual(pieces(GUIDE.condensed), ['CH3CH(CH3)CH=CH2.']);
+  // A nuclear equation's field (chapter 21): the example opens with a caret.
+  assert.deepEqual(pieces(GUIDE.nuclear), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.']);
+  assert.deepEqual(pieces(GUIDE['nuclear-greek']), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.']);
   assert.deepEqual(pieces(GUIDE['equation-condensed']), ['->', 'CH3CH=CH2 + Br2 -> CH3CHBrCH2Br.']);
   assert.deepEqual(pieces(GUIDE['equation-condensed-ionic']), ['->', 'CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O.']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
@@ -1874,8 +1884,47 @@ test('the playbook\'s condensed-formula table is what the grader does, and the p
   assert.match(chem, /^### `condensed`$/m);
   assert.match(chem, /\*\*An organic compound's name is keyed as the book writes it\*\*/);
   const notRead = /\*\*Not read by these forms\*\*[^\n]*(?:\n {2}[^\n]*)*/.exec(chem)[0].replace(/\s+/g, ' ');
-  assert.match(notRead, /nuclear equation with both numbers on every nuclide \(chapter 21\)/);
+  assert.match(notRead, /a nuclear equation with both\s+numbers on every nuclide has its own form \("Nuclear equations"\)/);
   assert.match(notRead, /A condensed structural formula has its own form \("Condensed structural formulas"\)/);
+});
+
+// A formula field keyed with a nuclide or a particle shows the line that says
+// how a nuclide is typed, and it agrees with the stem's closing: the
+// both-numbers line where the closing asks for the atomic number after an
+// underscore, the mass-number line where it asks for the mass number alone,
+// each with the charge where the key carries one (rendered-page readers of
+// 21.1 and 21.2, December 11, 2026: the compound line stood under them).
+test('a formula field keyed with a nuclide shows the nuclide guide its stem\'s closing agrees with', async () => {
+  const component = read('assets/js/components/text/text-in.js');
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const { checkChem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const guides = Object.fromEntries([...(/const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1]).matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[1]]));
+  const guideFor = new Function('GUIDE', 'equationHasStructure', `${/function guideFor\(form, answer = ''\) \{[\s\S]*?\n\}/.exec(component)[0]}; return guideFor;`)(guides, () => false);
+  assert.equal(guideFor('formula', '²³₁₁Na'), 'formula-nuclide');
+  assert.equal(guideFor('formula', '⁰₋₁e'), 'formula-nuclide');
+  assert.equal(guideFor('formula', '⁴⁵₂₅Mn⁺'), 'formula-nuclide-charge');
+  assert.equal(guideFor('formula', '¹³³Cs⁺'), 'formula-isotope-charge');
+  assert.equal(guideFor('formula', '¹⁴C'), 'formula-isotope');
+  assert.equal(guideFor('formula', 'SO₄²⁻'), 'formula');
+  const text = Object.fromEntries([...(/const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1]).matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
+  let nuclides = 0;
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm="formula"')) continue;
+    for (const item of pageItems(markdown)) {
+      if (item.type !== 'textin' || item.form !== 'formula') continue;
+      const name = guideFor('formula', item.answer);
+      if (!name.startsWith('formula-nuclide') && !name.startsWith('formula-isotope')) continue;
+      nuclides += 1;
+      const at = `${relative(repositoryRootPath, file)}:${item.line}`;
+      if (/after an underscore/.test(item.question)) assert.ok(name.startsWith('formula-nuclide'), `${at}: the closing asks for both numbers, the guide is ${name}`);
+      else if (/mass number before the symbol/.test(item.question)) assert.ok(name.startsWith('formula-isotope'), `${at}: the closing asks for the mass number alone, the guide is ${name}`);
+      // The guide's example is not the item's key.
+      const example = /: (\S+)\.$/.exec(text[name])[1];
+      assert.notEqual(checkChem(example, item.answer, { form: 'formula' }).status, 'correct', `${at}: the guide's example ${example} is the key`);
+    }
+  }
+  assert.ok(nuclides >= 20, `the nuclide fields are read (${nuclides})`);
 });
 
 // An equation field's guide asks for condensed formulas wherever the key is
@@ -1991,4 +2040,63 @@ test('no typing example shown beside a condensed field is a keyed structure, and
       assert.notEqual(checkChem(example, key.answer, { form: key.form }).status, 'correct', `${relative(repositoryRootPath, key.file)}:${key.line} is keyed ${key.answer}, the example ${example}`);
     }
   }
+});
+
+// Nuclear equations (Chemistry 2e chapter 21, December 11, 2026): the
+// playbook's verdict table is what the grader does, its example item's key is
+// a key, the guides it quotes are the field's, the guides' example is no
+// item's key, and the Exercises table, the Shape rows, and the `nuclide` row
+// say what the form changed.
+test('the playbook\'s nuclear-equation table is what the grader does, and the playbook names the form where an author looks', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const heading = chem.indexOf('### Nuclear equations: `answerForm="nuclear"`');
+  assert.ok(heading > 0, 'the section is found');
+  assert.ok(heading > chem.indexOf('### Condensed structural formulas: `answerForm="condensed"`'), 'it follows the condensed section');
+  const section = chem.slice(heading, chem.indexOf('\n### ', heading + 10));
+  const after = section.slice(section.indexOf('| Typed | Against | Verdict | Feedback |')).split('\n').slice(2);
+  const rows = after.slice(0, after.findIndex((line) => !line.startsWith('|')));
+  assert.ok(rows.length >= 15, `the table's rows are read (${rows.length})`);
+  let key = null;
+  let typedRead = 0;
+  for (const row of rows) {
+    const [typedCell, againstCell, verdictCell, feedbackCell] = row.split('|').slice(1, -1).map((cell) => cell.trim());
+    const named = /^`([^`]+)`$/.exec(againstCell);
+    if (named) key = named[1];
+    else assert.equal(againstCell, 'the same key', row.slice(0, 60));
+    assert.equal(chemKeyProblem(key, 'nuclear'), null, key);
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      const verdict = checkChem(typed, key, { form: 'nuclear' });
+      assert.equal(verdict.status, verdictCell, `${typed} against ${key}`);
+      if (/^"/.test(feedbackCell)) assert.ok(verdict.message && feedbackCell.includes(verdict.message), `the row quotes the feedback for ${typed}: ${verdict.message}`);
+      if (!verdict.message) assert.ok(!/^"/.test(feedbackCell), `${typed} gets no message, and the row quotes none`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 24, `the table's typed responses are read (${typedRead})`);
+  const keys = [...section.matchAll(/answer="([^"]+)"\n\s*answerForm="nuclear"/g)].map((match) => match[1]);
+  assert.ok(keys.length >= 1);
+  for (const printed of keys) assert.equal(chemKeyProblem(printed, 'nuclear'), null, printed);
+  const component = read('assets/js/components/text/text-in.js');
+  const guide = Object.fromEntries([...(/const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1]).matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
+  const flat = section.replace(/\s+/g, ' ');
+  assert.ok(flat.includes(`("${guide.nuclear}"`), 'the nuclear guide is quoted');
+  assert.ok(flat.includes(guide['nuclear-greek'].slice(guide.nuclear.length).trim()), 'the Greek-word sentence is quoted');
+  assert.match(component, /if \(form === 'nuclear'\) return GUIDE\[\/\[αβγ\]\/\.test\(key\) \? 'nuclear-greek' : 'nuclear'\];/);
+  // The Exercises table, the Shape rows, and the nuclide row name it.
+  assert.match(chem, /^\| `nuclear` \| a nuclear equation, every nuclide with both numbers/m);
+  assert.match(chem, /^### `nuclear`$/m);
+  assert.ok(chem.indexOf('### `nuclear`') > chem.indexOf('### `condensed`') && chem.indexOf('### `nuclear`') < chem.indexOf('### `equation`'), 'the row stands in the table\'s order');
+  assert.match(chem, /\*\*A particle is keyed as the book's table prints it\*\*/);
+  // The guide's example is no item's key.
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const example = /: (.+?)\.$/.exec(guide.nuclear)[1];
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm="nuclear"')) continue;
+    for (const item of pageItems(markdown)) {
+      if (item.type === 'textin' && item.form === 'nuclear') assert.notEqual(checkChem(example, item.answer, { form: 'nuclear' }).status, 'correct', `${relative(repositoryRootPath, file)}:${item.line} is keyed with the guide's example`);
+    }
+  }
+  assert.notEqual(checkChem(example, '²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n', { form: 'nuclear' }).status, 'correct');
 });

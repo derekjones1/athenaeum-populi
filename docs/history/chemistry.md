@@ -18749,3 +18749,202 @@ Carried, unchanged: the items of the entries above.
 
 Chapter 21, Nuclear Chemistry, the book's last; then the Knowledge Check
 for chapters 18–21.
+
+## Chemistry Sections 21.1–21.2, Nuclear Structure and Stability and Nuclear Equations, with the chapter 21 landing — a typed nuclear-equation answer form, twenty-one errata logged, a stem given the proton's mass after the blind solve, three lints written, and the recommendations of the last entry applied (December 11, 2026)
+
+The first of the runs on chapter 21, the book's last: the landing
+(m68850), Section 21.1 Nuclear Structure and Stability (m68851), and
+Section 21.2 Nuclear Equations (m68852). The landing lists the two
+sections and says the other four are being written; the cover's
+"Planned contents" section is gone, since every chapter now has a page.
+
+Before the run, the two recommendations of the last entry that change a
+document were applied to the playbook: item 4 (`angular` beside `bent` is
+"a second name the book prints") and item 5 (a table whose cells are
+drawings stays the source's image). Item 9, the merge of two overlapping
+passages, waits for the block's consolidation. The other seven were
+"keep" or "leave".
+
+### The pages
+
+- **21.1.** 2 figures, 26 solved items (13 typed fields, 5 fill-ins, 8
+  multiple choices) and 1 self-check. Eight typed fields take a nuclide
+  (`answerForm="formula"`). Nine Source notes.
+- **21.2.** 1 figure (the table of particles), 11 solved items (9 typed
+  fields, 2 fill-ins) and 8 self-checks. Five typed fields take a whole
+  nuclear equation (`answerForm="nuclear"`) and four a missing species.
+  Four Source notes.
+- **Landing.** The opening image with an alt written from the image, the
+  introduction, and the two sections.
+- **Finished pages.** 2.3 and 5.1 name Section 21.1 and now link it; 2.5's
+  "the nuclear chemistry chapter" now names Section 21.3 in plain text.
+  A fixer agent made all three; no item was touched.
+
+### The new answer form
+
+Derek chose typed, graded nuclear equations over self-checks.
+`answerForm="nuclear"` (`assets/js/lib/text/check-nuclear.mjs`) reads
+species typed `^A_ZX`, compares the two sides as sets with coefficients,
+and answers a wrong form with a form message, never "incorrect". Its
+decisions, all in the playbook's new section "Nuclear equations":
+
+- α and He, β and e, p and H are one species each.
+- A species typed without its atomic number is a form reply.
+- γ among the products is free where the key prints none.
+- A "missing species" item uses the nuclide form, with the closing
+  "Enter the missing species."
+
+The gate, the coverage check, the solve check, `verify:typed`, the
+shapes and prep tools, and four lints were taught the form. Replaying
+the whole corpus through the changed grader moved no verdict outside the
+γ responses on 21.2's five equations. The nuclide form gained four
+typing guides and clearer messages: 646 messages changed on 2.5, 21.1,
+and 21.2, and no verdict.
+
+The source sets a spacer (`mphantom`) before a two-digit atomic number
+under a three-digit mass number; the preview printed it as a digit
+("²³⁸₁₉₂U"). The readers now skip it. It was never a source defect.
+
+### Findings
+
+Twenty-one errata, 4133–4153.
+
+- **Five corrected keys**, each with a Source note and a disclosure line:
+  - 21.2 printed 15(b): ¹⁴₇C for ¹⁴₇N.
+  - 21.2 printed 17(a): 148.8 MeV where the data give 148.4.
+  - 21.1's third Check Your Learning: 7.810 MeV per nucleon where the
+    data give 7.808.
+  - 21.1 printed 9(c): ²⁰⁴Bi listed inside the band of stability. Its
+    half-life is 11.22 hours (IAEA).
+  - 21.1's first Check Your Learning: the density of a hydrogen nucleus
+    to two figures, 6.0 × 10¹⁷, where the data give 5.96 × 10¹⁷.
+- **Claims** (one claim pass, a second reader for all eight findings, a
+  consistency reading):
+  - Corrected: nuclei with magic numbers "stable against nuclear decay"
+    (and the key term); polonium "the first … isolated"; the key term
+    "radioactivity", which says nucleon for nucleus; the chapter named
+    for the amu-to-gram equivalence (it is Section 3.1).
+  - Kept with a Source note: "about 250" stable nuclides beside a table
+    whose rows add to 265. The parent counted 244 in the IAEA's list.
+  - Reviewed, not errata: "Antoine Becquerel", the technetium claims,
+    the nuclear density, the caption's "greater than 83", Rutherford's
+    ¹⁷O, and exercise 11(g).
+- **The rest**: a wrong example reference, five slips of wording, the
+  unit of an energy line (kg·m/s² for kg·m²/s²), three source alts, and
+  "Segre".
+- **Dropped**: a "bold slip" in three key terms. The author withdrew it
+  after reading the raw markup.
+
+### The gates, the rendered pages, and the blind solve
+
+- Source keys: 9,455 confirmed (from 9,414); coverage 6,190 (from
+  6,147); 20,751 ledger records. `npm test` green: 13,198 tests.
+- Rendered-page readers read 23 tiles of the two sections. At 390 px all
+  three pages fit.
+- **Blind solve** (Fable, 37 items): 33 agreed on the first pass, 1
+  disagreed, 3 were flagged.
+  - The disagreement was a real defect. The hydrogen-nucleus item, once
+    keyed to three figures, depended on a mass the stem did not give:
+    5.96 × 10¹⁷ with the proton's mass, 5.92 × 10¹⁷ by the worked
+    example's method. The stem and its sibling now print the proton's
+    mass. A fresh solver agreed on both.
+  - Final: 35 agree, 2 flagged and adjudicated (7.809 is inside the
+    allowance; calcium-40 "yes" stands), 0 unresolved.
+- `verify:replay` green; `source:verify`, the build, and the build audit
+  green. The browser suite: 215 passed, 2
+  skipped.
+- `verify:typed` on the built pages: 37 keys typed, all graded
+  correct, and every variant writing too; none refused.
+
+### Lints and tools
+
+- **On:** `ce-greek-before-plus` (a Greek letter before a plus sign in
+  an equation); `chapter-link-elsewhere` (a named chapter whose link
+  lands in another chapter; 0 hits in 121 references);
+  `topic-chapter-without-section` ("the nuclear chemistry chapter" with
+  no section named; its one hit, on 2.5, was fixed first).
+- **Widened:** the body-equation balance lint reads nuclear equations;
+  the coefficient lint reads a coefficient before a nuclide; the
+  sibling-key lint skips particle keys; the keys gate says "a
+  correction, never a row" where a stem prints every mass.
+- **Measured and left off:** a typing example that names a species of
+  another item's key (4 hits, all 21.2).
+- `run.md` gained four parent lessons and a corrected flag for the
+  ledger's provenance step.
+
+Document sizes, in words, before → after: playbook 42,513 → 44,425;
+`run.md` 8,150 → 8,367; `author.md` 4,747 → 4,773; `checker.md`
+4,063 → 4,124; `solve.md` 1,469 → 1,541. `\dfrac` watch: none reported.
+
+### Agents
+
+Opus: two authors, two checkers, two gate agents, the values agent, the
+claim pass, the second reader, the consistency reader, two rendered-page
+readers, the fix check, the fixer, the lint agent. Sonnet: the landing
+and run-facts Clerk, the trials Clerk, the fix-text Clerk, the errata
+drafter, and two close-out Clerks. Fable: the blind solve and its
+re-solve. `reader:measure`: both authors and both checkers read the
+required part whole.
+
+### What the parent did not do as the recipe says
+
+- The parent ran `ruling:try` itself for two fragments. Every other
+  trial was an agent's, and every ruling that asked a form, stem, or
+  wording was tried.
+- Three parent rulings were wrong and corrected:
+  - A link to Section 21.1 in printed 17's stems, which the leak lint
+    refused.
+  - `last-digit:1` on printed 17, where the stem prints every factor.
+    The checker and the consistency reader were right.
+  - The ²⁰⁴Bi ruling, made from the figure without trying the sibling
+    parts on it. The key stood on the IAEA's half-life instead.
+- The parent edited four files itself where the recipe names a Clerk or
+  fixer: the landing's alt and one footer clause, the IAEA link on 21.1,
+  the cover, and one decisions entry (4139).
+- Each author had four rounds, not two. Rounds 3 and 4 were the solve's
+  finding and the errata drafter's footer check.
+- The lint agent ran during the solve, as the recipe says. Its last lint
+  went on after the solve, once the fixer had cleared the one hit.
+
+### For Derek
+
+1. **The nuclear form's grading decisions** (particle equivalents,
+   missing atomic number is a form reply, sides compared as sets).
+   *Recommendation:* keep.
+2. **γ is free among the products** where the key prints none.
+   *Recommendation:* keep, and decide again on 21.3, where an X-ray or γ
+   is sometimes the point of the item.
+3. **21.2 prints exercise 13(b) before 13(a)**, since (a)'s stem prints
+   most of (b)'s key. *Recommendation:* keep; the footer says so.
+4. **The band-of-stability items rest on a coarse figure.** Calcium-40,
+   ²⁰⁶Pb, ¹⁴C, and ²¹¹Pb are borderline at its scale. *Recommendation:*
+   keep the multiple choices, whose hints say how to read the figure;
+   the alternative is self-checks.
+5. **The table of particles renders narrow** (about 470 px), because the
+   manifest carries the source's `scaled-down` class. *Recommendation:*
+   drop the class for this image next run and look at it.
+6. **The ratio item still grades 5.8 correct** beside 5.7
+   (`last-digit:1`). *Recommendation:* keep; the density it divides is
+   fetched from the example.
+7. **A typing example on 21.2, "^14_6C", names a species of 15(b)'s
+   key.** *Recommendation:* leave; 15(b)'s own stem prints ¹⁴C, and the
+   lint for it stays off.
+8. **⁶⁰Co\* (an excited state) is not read by the form.**
+   *Recommendation:* leave until an item keys it; 21.3 may.
+9. **The ¹⁹F binding-energy question is asked four times** across the
+   two pages, as in the source. *Recommendation:* keep.
+10. **2.2 and 16.1 name Section 21.3 in plain text**, as 2.5 now does.
+    *Recommendation:* link all three in the run that writes 21.3.
+11. **Four source defects are already known in 21.3** (two parts each of
+    two exercises). *Recommendation:* nothing now; the next run's facts
+    carry them.
+12. **Item 9 of the last entry** (two overlapping playbook passages).
+    *Recommendation:* merge at the block's consolidation, as before.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Sections 21.3–21.6 (Radioactive Decay, Transmutation and Nuclear Energy,
+Uses of Radioisotopes, Biological Effects of Radiation), which finish
+the book's chapters; then the Knowledge Check for chapters 18–21.

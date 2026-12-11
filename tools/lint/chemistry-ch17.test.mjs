@@ -365,3 +365,18 @@ test('half-reaction-display-agrees-with-appendix reads a half-reaction with its 
   assert.deepEqual(run(`&${CR} \\\\ &E^\\circ_\\text{cell} = +1.33\\ \\text{V}`), [], 'a value on the next row is not the display\'s');
   assert.deepEqual(halfReactionDisplayAgreesWithAppendix(`## Practice\n\n{{< fillin question="Given $${CR}\\ +1.33\\ \\text{V}$, find it." answer="1" >}}\n`, [], file), [], 'an item\'s stem is not the body');
 });
+
+test('body-equation-balances balances a nuclear display by mass numbers and atomic numbers (21.2)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const page = (ce) => `Text:\n\n- It decays, emitting α particles:\n  $$\\ce{${ce}}$$\n`;
+  for (const good of ['^{212}_{84}Po -> ^{208}_{82}Pb + ^{4}_{2}He', '^{14}_{7}N + ^{4}_{2}He -> ^{17}_{8}O + ^{1}_{1}H', '^{9}_{4}Be + ^{4}_{2}He -> ^{12}_{6}C + ^{1}_{0}n', '^{239}_{94}Pu + 15^{1}_{0}n -> ^{254}_{100}Fm + 6^{0}_{-1}e']) {
+    assert.deepEqual(bodyEquationBalances(page(good)), [], good);
+  }
+  for (const bad of ['^{212}_{84}Po -> ^{208}_{82}Pb + ^{4}_{2}He + ^{1}_{0}n', '^{14}_{7}N + ^{4}_{2}He -> ^{17}_{8}O + ^{1}_{0}n', '^{14}_{7}C + ^{1}_{0}n -> ^{14}_{6}C + ^{1}_{1}H']) {
+    const hits = bodyEquationBalances(page(bad));
+    assert.equal(hits.length, 1, bad);
+    assert.match(hits[0].message, /mass numbers and atomic numbers/);
+  }
+  // A chemical display keeps its atom balance.
+  assert.equal(bodyEquationBalances(page('2H2 + O2 -> H2O')).length, 1);
+});

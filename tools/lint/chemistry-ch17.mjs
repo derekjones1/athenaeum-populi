@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
 import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
 import { equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
+import { readNuclear } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { stateFix } from './chemistry-ch13.mjs';
 
 /*
@@ -327,6 +328,22 @@ const UNBALANCED_SAID = /\bunbalanced\b|\bskeleton\b|\bwrite a balanced\b|\bbala
 // reaction does not (or cannot) occur.
 const ASKED_DISPLAY_END = /\\ce\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*(?:\\text\s*\{\s*\?\s*\}|\?)\s*$/;
 const DOES_NOT_OCCUR_SAID = /\b(?:does|do|did|would|could|can|will)(?:n[’']t|(?:\s+[^\s.!?:]+){0,3}?\s+not)\s+(?:occur|happen|take\s+place|proceed|go)\b[^.!?]*:\s*$|\bcannot\s+(?:occur|happen|take\s+place|proceed|go)\b[^.!?]*:\s*$/i;
+// A nuclear display (21.2's `\ce{^{212}_{84}Po -> ^{208}_{82}Pb + ^{4}_{2}He}`):
+// a species with both prescripts makes the equation nuclear, read by
+// check-nuclear.mjs and balanced by mass numbers and atomic numbers — atoms
+// are not conserved in it. A nuclide whose atomic number is not its
+// element's, or a species missing a number, does not balance either.
+const NUCLEAR_DISPLAY = /\^\s*\{?\s*\d+\s*\}?\s*_\s*\{?\s*[+\-−]?\s*\d+\s*\}?\s*(?:[A-Z][a-z]?|[npeαβγ]|\\(?:alpha|beta|gamma))/;
+export function nuclearBalance(body) {
+  if (!NUCLEAR_DISPLAY.test(body)) return null;
+  const reading = readNuclear(String(body).replace(/\\(alpha|beta|gamma)\b/g, '$1').replace(/<-->|<=>|⇌/g, '⇌')).readings[0];
+  if (!reading) return { read: true, balanced: false };
+  const sum = (side, key) => side.reduce((total, species) => total + species.coef * species[key], 0);
+  const whole = reading.sides.flat().every((species) => !species.missing && !species.wrong);
+  const [left, right] = reading.sides;
+  return { read: true, balanced: whole && sum(left, 'a') === sum(right, 'a') && sum(left, 'z') === sum(right, 'z') };
+}
+const balanceOf = (body) => nuclearBalance(body) ?? equationBalance(body);
 export function bodyEquationBalances(text) {
   const hits = [];
   const body = pageBody(text);
@@ -348,7 +365,7 @@ export function bodyEquationBalances(text) {
         if (/[^\s+&]/.test(rest)) continue;
         const joined = row.replace(/\\ce\s*\{/g, ' ').replace(/[&}]/g, ' ').replace(/\s+/g, ' ').trim();
         if (!/->|<=>|<-->|⟶|→|⇌/.test(joined)) continue;
-        const { read, balanced } = equationBalance(joined);
+        const { read, balanced } = balanceOf(joined);
         if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`${joined.slice(0, 70)}\`, set across the cells of an array, does not balance in atoms and charge — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
       }
     }
@@ -360,8 +377,10 @@ export function bodyEquationBalances(text) {
       const outsideBefore = span.tex.slice(0, group.offset).replace(/\\[,;:! ]|\\quad|\\qquad/g, ' ').trimEnd();
       const outsideAfter = span.tex.slice(group.offset + group.body.length + 5).replace(/^\s*\}/, '').replace(/\\[,;:! ]/g, ' ').trimStart();
       if (/[+}\d]$/.test(outsideBefore) || /^[+\d\\]/.test(outsideAfter) && !/^\\(?:\\|q?quad|text|end)/.test(outsideAfter)) continue;
-      const { read, balanced } = equationBalance(group.body);
-      if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in atoms and charge — a displayed reaction is printed balanced (17.3's Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, is written balanced with a Source note)` });
+      const nuclear = nuclearBalance(group.body);
+      const { read, balanced } = nuclear ?? equationBalance(group.body);
+      if (read && !balanced && nuclear) hits.push({ index: span.index, message: `the body's nuclear equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in mass numbers and atomic numbers, or prints an atomic number that is not its element's — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
+      else if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in atoms and charge — a displayed reaction is printed balanced (17.3's Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, is written balanced with a Source note)` });
     }
   }
   return hits;

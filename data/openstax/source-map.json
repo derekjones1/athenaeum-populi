@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 20,
-      "mappedSections": 108,
+      "localChapters": 21,
+      "mappedSections": 110,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8240,6 +8240,24 @@
       "moduleId": "m68849",
       "sourceTitle": "Amines and Amides",
       "moduleSha256": "10a1eb17435b106819777260fab3899db4611950f412094deb65dae7000de7e3"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.1",
+      "moduleId": "m68851",
+      "sourceTitle": "Nuclear Structure and Stability",
+      "moduleSha256": "d0b59c18f7c107dcabd44b355fdbd2ae3523dc294fd3fdfc7769bde32ab5cd11"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.2",
+      "moduleId": "m68852",
+      "sourceTitle": "Nuclear Equations",
+      "moduleSha256": "2395506ee583bc89205a83382dd9b9d5b1d8370f215c0cfde8304fc2699f45dc"
     }
   ],
   "appendices": [

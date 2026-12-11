@@ -53,10 +53,16 @@ const MESSAGES = {
 const GUIDE = {
   formula: 'Type subscripts as plain numbers and a charge after ^: Ca3(PO4)2, TeO3^2-.',
   'formula-complex': 'Type subscripts as plain numbers, a complex in square brackets, and its charge after ^: Na3[CrF6], [Ni(H2O)6]^2+.',
+  'formula-nuclide': 'Type the mass number after ^ and the atomic number after _, before the symbol: ^14_6C.',
+  'formula-nuclide-charge': 'Type the mass number after ^ and the atomic number after _, before the symbol, and the charge after ^ following the symbol: ^24_12Mg^2+.',
+  'formula-isotope': 'Type the mass number before the symbol: 14C.',
+  'formula-isotope-charge': 'Type the mass number before the symbol and the charge after ^ following the symbol: 24Mg^2+.',
   'formula-complex-ligand': 'Type subscripts as plain numbers, a complex in square brackets with a ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'equation-condensed': 'Type subscripts as plain numbers, a double bond as = and a triple bond as #, and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols (s), (l), (g), and (aq) are optional.',
   'equation-condensed-ionic': 'Type subscripts as plain numbers, a double bond as = and a triple bond as #, a charge after ^, and the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state symbols (s), (l), (g), and (aq) are optional.',
+  nuclear: 'Type each mass number after ^ and each atomic number after _, before the symbol, and the arrow as ->: ^9_4Be + ^4_2He -> ^12_6C + ^1_0n.',
+  'nuclear-greek': 'Type each mass number after ^ and each atomic number after _, before the symbol, and the arrow as ->: ^9_4Be + ^4_2He -> ^12_6C + ^1_0n. A Greek letter may be typed as a word (alpha, beta, gamma).',
   condensed: 'Type subscripts as plain numbers, a branch in parentheses after its carbon, a double bond as = and a triple bond as #: CH3CH(CH3)CH=CH2.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
@@ -90,11 +96,24 @@ const GUIDE = {
 // of the two lines above left out what the other says (gate, December 11,
 // 2026). A key with a state symbol and no bond is not read as condensed, as
 // above: 14.1's CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) keeps the ionic line.
+// A nuclear equation key that prints a Greek letter (α, β, γ) gets the line
+// that says it may be typed as a word; every other nuclear field keeps the
+// shorter one, as a formula field without a bracket does (chapter 21,
+// December 11, 2026).
+// A formula key that is a nuclide or a particle — printed with a mass number
+// before its symbol (2.3's ¹³³Cs⁺, 2.5's ²³₁₁Na, 21.1's ⁴⁵₂₅Mn⁺, 21.2's ¹₀n)
+// — gets the line that says how a nuclide is typed, as the stem's closing
+// does: both numbers where the key prints both, the mass number alone where
+// it prints that, and the charge after the symbol where it carries one. The
+// compound line ("Ca3(PO4)2, TeO3^2-") contradicted the closing (rendered-
+// page readers of 21.1 and 21.2, December 11, 2026).
 function guideFor(form, answer = '') {
   const key = String(answer);
+  if (form === 'nuclear') return GUIDE[/[αβγ]/.test(key) ? 'nuclear-greek' : 'nuclear'];
   if (form === 'equation' && /[⁺⁻^]/.test(key) && (/[=≡]/.test(key) || (!/\((?:s|l|g|aq)\)/.test(key) && equationHasStructure(key)))) return GUIDE['equation-condensed-ionic'];
   if (form === 'equation' && /[=≡]/.test(key)) return GUIDE['equation-condensed'];
   if (form === 'equation' && !/[⁺⁻^]|\((?:s|l|g|aq)\)/.test(key) && equationHasStructure(key)) return GUIDE['equation-condensed'];
+  if (form === 'formula' && /^[⁰¹²³⁴-⁹]/.test(key)) return GUIDE[`formula-${/^[⁰¹²³⁴-⁹]+[₊₋]?[₀-₉]/.test(key) ? 'nuclide' : 'isotope'}${/[⁺⁻]$/.test(key) ? '-charge' : ''}`];
   if (form === 'formula' && /\[/.test(key)) return GUIDE[/\((?:en|ox|EDTA)\)|(?:en|ox|EDTA)[\]\u2082-\u2089]/.test(key) ? 'formula-complex-ligand' : 'formula-complex'];
   if (form !== 'mass-action') return GUIDE[form];
   if (/k[\u2080-\u2089\u208B]/.test(key)) return GUIDE['mass-action-rate-constants'];
@@ -102,11 +121,11 @@ function guideFor(form, answer = '') {
   return GUIDE[form];
 }
 // Every form whose field reads back what it has read ("Read as: 1s²2s²2p⁶").
-const READ_BACK = ['formula', 'condensed', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'];
+const READ_BACK = ['formula', 'condensed', 'nuclear', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'];
 // The pieces of a guide a line must not break inside: the arrow as typed,
 // and each example (what follows the colon, up to its comma or period; a
 // rate constant typed with its subscript, k-1, is one too).
-const GUIDE_UNBROKEN = /->(?=:)|(?<=: |, )(?:[A-Z0-9[]|rate = |k(?=[-\d]))[^,]*?[,.](?= |$)/g;
+const GUIDE_UNBROKEN = /->(?=:)|(?<=: |, )(?:[A-Z0-9[^]|rate = |k(?=[-\d]))[^,]*?[,.](?= |$)/g;
 let guideCount = 0;
 
 // Status → shared feedback tone (colors.mjs owns the palette fallbacks).

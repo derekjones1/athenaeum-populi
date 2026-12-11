@@ -113,6 +113,7 @@ import { foldedForms, hybridLabel, isHybridKey } from '../../assets/js/lib/text/
 import { IMAGE_LABELS } from '../lib/image-labels.mjs';
 import { sameShape } from '../lib/shape-names.mjs';
 import { STATE_DIFFERS, chemCanon, checkEquation, equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
+import { missingSpecies, nuclearEquations } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
@@ -3241,6 +3242,45 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     kind: 'solution',
     erratum: 4115,
     reason: 'the source\'s answer prints "+ Cl" for chlorine and "CH₃CH(Cl)H(Cl)CH₃" for the product of 2-butene and chlorine, and marks the carbon atoms that change by underlining; the model answer writes Cl₂ and CH₃CH(Cl)CH(Cl)CH₃ in full and names those carbon atoms in a sentence, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md',
+    exercise: 'fs-idp85198000#check',
+    kind: 'key',
+    erratum: 4137,
+    sourcePrint: '6.0 × 10¹⁷',
+    reason: 'the source\'s answer prints the density of the hydrogen nucleus as 6.0 × 10¹⁷ kg/m³, two figures, where its data (a diameter of 1.75 fm and the proton\'s mass) give three; the page keys 5.96 × 10¹⁷, with the standing figures Source note after the Check Your Learning\'s last item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md',
+    exercise: 'fs-idp47733552#check',
+    kind: 'key',
+    erratum: 4135,
+    sourcePrint: '7.810',
+    reason: 'the source\'s answer prints 7.810 MeV/nucleon for fluorine-19; the stem\'s atomic mass and the page\'s constants, carried unrounded, give 148.36 MeV and 7.808 MeV/nucleon (no atomic mass is fetched, so this is a correction and not a register row); the page keys 7.808, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/01-nuclear-structure-and-stability.md',
+    exercise: 'fs-idm96451808(c)',
+    kind: 'key',
+    erratum: 4136,
+    reason: 'the source\'s answer lists ²⁰⁴Bi among the nuclei within the band of stability; the figure the stem names shows no stable nuclide at Z = 83, n = 121, and ²⁰⁴Bi is radioactive (IAEA Live Chart: half-life 11.22 h); the page keys "no", with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md',
+    exercise: 'fs-idp74968928(a)',
+    kind: 'key',
+    erratum: 4134,
+    sourcePrint: '148.8',
+    reason: 'the source\'s answer prints 148.8 MeV per atom for fluorine-19, which no route from the stem\'s data reaches and which contradicts its own part (b), 7.808 MeV/nucleon × 19; the page keys 148.4, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations.md',
+    exercise: 'fs-idp225643904(b)',
+    kind: 'key',
+    erratum: 4133,
+    sourcePrint: '¹⁴₇C + ¹₀n ⟶ ¹⁴₆C + ¹₁H',
+    reason: 'the source\'s answer prints ¹⁴₇C + ¹₀n ⟶ ¹⁴₆C + ¹₁H, a carbon atom with nitrogen\'s atomic number, for the production of ¹⁴C from ¹⁴N; the page keys ¹⁴₇N + ¹₀n ⟶ ¹⁴₆C + ¹₁H, with a Source note after the item',
   },
 ]);
 
@@ -6815,6 +6855,28 @@ export function potentialVerdict(clause) {
 /** A mass a data-difference reading needs to enter the item (`judgeKeyedUnit`'s `massEnters`). */
 const MASS_ENTERS = /\d\s*(?:mg|kg|g)\b(?!\s*\/\s*(?:L|mL)\b)|\d\s*g\s*\/\s*100\s*mL|\bgrams?\b|\bmilligrams?\b|\bkilograms?\b|\bmolar mass\b|\bg\/mol\b|\bmass(?:es)?\b|\bppm\b|\bparts per million\b|\bpercent by mass\b|\bamu\b|\bdensity\b|\bg\/(?:cm|mL|L)\b/i;
 
+/**
+ * A stem that prints every mass its key uses, so that no atomic mass of this
+ * book's periodic table enters the item (Chemistry chapter 21, December 11,
+ * 2026: 21.1's Check Your Learning on ¹⁹₉F, "(atomic mass, 18.9984 amu)",
+ * keyed 7.808 where the source prints 7.810). Read: the stem names a nuclide
+ * — a mass number on a symbol (`\ce{^{19}_{9}F}`, ¹⁹₉F) or "fluorine-19" —
+ * and prints a mass in amu, and it names no mass of a compound (grams, moles,
+ * a molar mass, a density). A nuclide's mass is no entry of the periodic
+ * table, which prints average atomic weights; the masses of the proton,
+ * neutron, and electron are the page's constants. A key a unit or two from
+ * the source's print on such an item is a CORRECTION, never a register row
+ * (playbook "A row is not an attribution, and a correction is something
+ * else": "A difference no atomic mass causes … is a correction, never a row").
+ */
+const NUCLIDE_NAMED = /\\ce\{\s*\^\{?\d+\}?|[⁰¹²³⁴-⁹]+[₀-₉]*[A-Z]|\^\{?\d+\}?\s*_\s*\{?\d+\}?\s*[A-Z]|\b[A-Z][a-z]?-\d{1,3}\b|\b[a-z]{3,}-\d{1,3}\b/;
+const NUCLIDE_MASS_PRINTED = /\d\s*amu\b/;
+const COMPOUND_MASS = /\d\s*(?:mg|kg|g)\b|\bgrams?\b|\bmilligrams?\b|\bkilograms?\b|\bmolar mass\b|\bg\/mol\b|\bmoles?\b|\bmol\b|\bdensity\b|\bppm\b|\bpercent by mass\b/i;
+export function stemPrintsEveryMass(question) {
+  const text = String(question ?? '');
+  return NUCLIDE_NAMED.test(text) && NUCLIDE_MASS_PRINTED.test(text) && !COMPOUND_MASS.test(text);
+}
+
 /** A reagent after the ions it separates ("… and … : Add SO 4^{2−} .", 15.1's printed 45): the added species. */
 export const REAGENT_ADDED = /:\s*Add\s+(.+?)(?:\s+until\b.*)?\s*\.?\s*$/;
 
@@ -7126,6 +7188,24 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       // ionic key under "Enter the complete ionic equation." is refused.
       const equations = item.form === 'equation' ? answerEquations(unit.answer) : [];
       pieces.push(...equations.map((entry) => entry.canon));
+      // A nuclear equation (chapter 21, `answerForm="nuclear"`): the answer's
+      // equations read one by one by the grader's own reader, the MathML
+      // prescripts (`mmultiscripts`/`msubsup` on an empty base) as ^{A}_{Z};
+      // a decay series set equation after equation with nothing between
+      // them (21.3's printed 30) is split where a symbol meets a prescript.
+      if (item.form === 'nuclear') pieces.push(...nuclearEquations(unit.answer).map((entry) => entry.canon).filter(Boolean));
+      // A series item whose closing names its step ("Enter the equation for
+      // the fifth step.") is held to THAT equation of the series: a key of
+      // another step is refused.
+      if (item.form === 'nuclear') {
+        const series = nuclearEquations(unit.answer);
+        const ordinal = /\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\s+step\b/i.exec(askedClosing(item.question));
+        const at = ordinal ? ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'].indexOf(ordinal[1].toLowerCase()) : -1;
+        if (series.length >= 2 && at >= 0) {
+          return series[at]?.canon && series[at].canon === key ? { status: 'confirmed', exercise }
+            : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the ${ordinal[1]} step, which source ${unit.id} prints as ${JSON.stringify(series[at]?.printed ?? '(no such step)')}` };
+        }
+      }
       // An ordering the source prints with commas ("H, C, N, O, F" for "…in
       // order of increasing electronegativity: C, F, H, N, O", 7.2): the
       // page keys it with <, first to last as printed, so the comma list is
@@ -7162,6 +7242,17 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         if (source) {
           const verdict = judgeKeyedUnit({ ...linkedItem, answer: source.printed, accept: '', scaledFrom: item.answer }, units, { aliases, elements, abbreviations });
           return verdict?.detail ? { ...verdict, detail: `textin keys ${JSON.stringify(item.answer)}, the source's ${JSON.stringify(source.printed)} in lowest whole numbers: ${verdict.detail}` } : verdict;
+        }
+      }
+      // A "complete the equation by adding the missing species" part (21.2's
+      // printed 7) is a formula item keyed with the one species its stem's
+      // equation leaves out: the source answers with the whole equation, and
+      // the key is the species of it the stem does not print.
+      if (item.form === 'formula' && /\?/.test(item.question)) {
+        const missing = missingSpecies(unit.answer, item.question).filter((list) => list.length === 1).map(([one]) => one);
+        if (missing.length) {
+          return key && missing.includes(key) ? { status: 'confirmed', exercise }
+            : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the species its stem's equation leaves out, which source ${unit.id} prints as ${missing.map((one) => JSON.stringify(one)).join(' or ')} (${JSON.stringify(unit.answer.slice(0, 120))})` };
         }
       }
       if (!key || !pieces.includes(key)) return differs;
@@ -8171,7 +8262,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       || thermoChange.test(`${item.question} ${unit.stem ?? ''}`)
       || potentialFetched.test(`${item.question} ${unit.stem ?? ''}`)
       || pageTable.test(item.question);
-    const massEnters = MASS_ENTERS.test(`${item.question} ${unit.stem ?? ''}`) || (statesNoNumber(item.question) && !fetchesConstant);
+    // …and a stem that prints every mass its key uses (a nuclide's mass in
+    // amu: 21.1's ¹⁹₉F) fetches none from the table either (`stemPrintsEveryMass`).
+    const everyMassGiven = stemPrintsEveryMass(item.question);
+    const massEnters = !everyMassGiven && (MASS_ENTERS.test(`${item.question} ${unit.stem ?? ''}`) || (statesNoNumber(item.question) && !fetchesConstant));
     // A key near the print on an item no atomic mass enters is refused with
     // what clears it (playbook "A row is not an attribution").
     const nearUnmassed = (numerals) => {
@@ -8179,7 +8273,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       return near && {
         status: 'key-differs',
         exercise,
-        detail: `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item no atomic mass enters: a key fetched from another table is no row of ${DATA_REGISTER}. Key the source's print, or — where the page's table or a corrected appendix value gives another — list the key in DISCLOSED_DEVIATIONS with its erratum and give the item its Source note`,
+        detail: everyMassGiven
+          ? `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item whose stem prints every mass the key uses (a nuclide's mass in amu, and the page's constants): no atomic mass of this book's table enters, so this is a CORRECTION, never a row of ${DATA_REGISTER} and never the atomic-masses paragraph. List the key in DISCLOSED_DEVIATIONS (kind "key") with its erratum and give the item its Source note, or key the source's print`
+          : `fillin keys ${JSON.stringify(item.answer)}, ${near.units} unit(s) from the ${JSON.stringify(near.numeral.printed)} source ${unit.id} prints, on an item no atomic mass enters: a key fetched from another table is no row of ${DATA_REGISTER}. Key the source's print, or — where the page's table or a corrected appendix value gives another — list the key in DISCLOSED_DEVIATIONS with its erratum and give the item its Source note`,
       };
     };
     const dataDiffers = (numerals) => {

@@ -450,3 +450,15 @@ test('a condensed key is confirmed by any writing of its structure, and never by
   assert.equal(gradeAnswer(equation, 'HOCH2CH3 -> CH2CH2 + H2O').status, 'agrees');
   assert.equal(gradeAnswer(equation, 'C2H5OH -> C2H4 + H2O').status, 'disagrees');
 });
+
+test('a nuclear key is confirmed by the solver\'s ^A_ZX writing, and never without the mass numbers (chapter 21)', () => {
+  const exercise = { kind: 'textin', params: { answer: '¹⁴₇N + ⁴₂He ⟶ ¹⁷₈O + ¹₁H', answerForm: 'nuclear' } };
+  assert.equal(gradeAnswer(exercise, '^14_7N + ^4_2He -> ^17_8O + ^1_1H').status, 'agrees');
+  assert.equal(gradeAnswer(exercise, '^14_7N + alpha -> ^17_8O + ^1_1p').status, 'agrees');
+  assert.equal(gradeAnswer(exercise, '^14N + ^4He -> ^17O + ^1H').status, 'agrees', 'the mass numbers typed: each symbol fixes its atomic number');
+  assert.equal(gradeAnswer(exercise, 'N + He -> O + H').status, 'disagrees', 'no mass number confirmed');
+  assert.equal(gradeAnswer(exercise, '^14_7N + ^4_2He -> ^17_8O + ^1_0n').status, 'disagrees');
+  const missing = { kind: 'textin', params: { answer: '⁴₂He', answerForm: 'formula' } };
+  assert.equal(gradeAnswer(missing, '^4_2He').status, 'agrees');
+  assert.equal(gradeAnswer(missing, 'alpha').status, 'agrees');
+});

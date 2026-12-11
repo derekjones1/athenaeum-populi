@@ -38,7 +38,7 @@ const WITHOUT = new Map([
   ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(c)', 'a name: the source prints "tetraaminedibromocobalt(III) sulfate"'],
   ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(d)', 'a name: the source prints "tetraamineplatinum(II) tetrachloroplatinate(II)"'],
   ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(f)', 'a name: the source prints "diaminedibromopalladium(II)"'],
-  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(h)', 'a name: the source prints "diaminedichlorozinc(II)"'],
+  ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(h)', 'a name: the source prints "diaminedichlorozinc(II)"'],  ['21-nuclear-chemistry/01-nuclear-structure-and-stability.md fs-idm96451808(c)', 'a yes or no: the source answers by listing the parts that are yes, "(a), (b), (c), (d), and (e)"'],
 ]);
 
 // A print folded for comparison: markup, sub- and superscripts, spaces, and

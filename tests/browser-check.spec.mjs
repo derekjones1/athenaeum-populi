@@ -3598,6 +3598,58 @@ test('an equation field keyed in condensed formulas with a charge shows the guid
   await expect(ammonium.locator('.ap-textin-guide')).toHaveText(/a charge after \^, and the arrow as ->: Cu\^2\+/);
 });
 
+// A nuclear equation's field (Chemistry 2e Section 21.2, December 11, 2026):
+// the Practice item for the production of ¹⁷O from ¹⁴N. It carries the
+// nuclear guide as its description, reads back in print, and grades a
+// writing with the word alpha and an atomic number first right and one
+// without atomic numbers as form.
+test('a nuclear-equation field shows its guide, reads back in print, and grades right and form', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations/');
+  const card = page.locator('text-in[data-answer="¹⁴₇N + ⁴₂He ⟶ ¹⁷₈O + ¹₁H"]');
+  await expect(card).toHaveCount(1);
+  expect(await card.getAttribute('data-answer-form')).toBe('nuclear');
+  await waitForUpgrade(card, (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide')));
+  await card.scrollIntoViewIfNeeded();
+  const field = card.locator('.ap-textin-field');
+  const guide = card.locator('.ap-textin-guide');
+  await expect(guide).toHaveText('Type each mass number after ^ and each atomic number after _, before the symbol, and the arrow as ->: ^9_4Be + ^4_2He -> ^12_6C + ^1_0n.');
+  expect(await field.getAttribute('aria-describedby')).toBe(await guide.getAttribute('id'));
+  const status = () => expect.poll(async () => card.evaluate((el) => el.status), { timeout: 5000 });
+  await field.fill('^14N + ^4He -> ^17O + ^1H');
+  await expect(card.locator('.ap-textin-reading')).toHaveText('Read as: ¹⁴N + ⁴He ⟶ ¹⁷O + ¹H');
+  await field.press('Enter');
+  await status().toBe('form');
+  await expect(card.locator('.ap-textin-feedback')).toHaveText('Those are the right nuclides — now include each atomic number as well: type it after an underscore, as in ^14_6C.');
+  await field.fill('_7^14N + alpha -> ^17_8O + ^1_1p');
+  await expect(card.locator('.ap-textin-reading')).toHaveText('Read as: ¹⁴₇N + α ⟶ ¹⁷₈O + ¹₁p');
+  await field.press('Enter');
+  await status().toBe('correct');
+});
+
+// A formula field keyed with a nuclide (21.2's missing species ³⁰₁₅P): its
+// guide is the nuclide line its stem's closing agrees with, not the compound
+// line, and numbers typed run together are told how a nuclide is typed
+// (rendered-page reader of 21.2, December 11, 2026).
+test('a formula field keyed with a nuclide shows the nuclide guide and says how a nuclide is typed', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations/');
+  const card = page.locator('text-in[data-answer="³⁰₁₅P"]');
+  await expect(card).toHaveCount(1);
+  await waitForUpgrade(card, (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide')));
+  await card.scrollIntoViewIfNeeded();
+  const field = card.locator('.ap-textin-field');
+  const guide = card.locator('.ap-textin-guide');
+  await expect(guide).toHaveText('Type the mass number after ^ and the atomic number after _, before the symbol: ^14_6C.');
+  expect(await field.getAttribute('aria-describedby')).toBe(await guide.getAttribute('id'));
+  const status = () => expect.poll(async () => card.evaluate((el) => el.status), { timeout: 5000 });
+  await field.fill('3015P');
+  await field.press('Enter');
+  await status().toBe('incorrect');
+  await expect(card.locator('.ap-textin-feedback')).toHaveText('That does not read as a nuclide. Type the mass number after ^ and the atomic number after _, before the symbol, as in ^14_6C.');
+  await field.fill('^30_15P');
+  await field.press('Enter');
+  await status().toBe('correct');
+});
+
 // The first Chemistry Knowledge Check (November 11, 2026). A check of this
 // book carries what no other book's does: measured-quantity fill-ins and
 // typed formulas, each re-asking a worked example, on a page with no hints

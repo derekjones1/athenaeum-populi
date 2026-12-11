@@ -49,6 +49,8 @@ def mml(e):
         return r'\text{' + txt + '}'
     if t == 'mspace':
         return ' '
+    if t == 'mphantom':  # an invisible spacer: never printed
+        return ''
     if t == 'mfrac':
         return r'\tfrac{' + kid(0) + '}{' + kid(1) + '}'
     if t == 'msqrt':

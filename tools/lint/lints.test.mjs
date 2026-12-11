@@ -2525,6 +2525,10 @@ test('a positive unicode superscript exponent after a digit is math set in the p
   const manifests = { biology: { figures: { 'fig-1': { file: 'fig-1.webp', width: 400, height: 300 } } } };
   assert.deepEqual(exp('{{< mediafigure src="biology/fig-1" alt="Hardy-Weinberg worked example." longdesc="Three rows: p² + 2pq + q² = 1, then .7² + 2(.7)(.3) + .3² = 1." >}}\nCaption.\n{{< /mediafigure >}}\n', { mediaManifests: manifests }), [],
     'a mediafigure alt/longdesc is an attribute with no typesetter');
+  // A coefficient before a nuclide with both numbers is the source's print (21.2's printed 13(d)).
+  assert.deepEqual(exp('Add the missing species: ²³⁵₉₂U ⟶ ? + ¹³⁵₅₅Cs + 4¹₀n, and ²³⁹₉₄Pu + 15¹₀n ⟶ ²⁵⁴₁₀₀Fm + 6⁰₋₁e.\n'), [],
+    'a coefficient before a nuclide with both numbers');
+  assert(exp('There are 4¹² ways, and 4¹₀ more.\n').length === 2, 'a superscript after a digit with no nuclide after it is still an exponent');
 });
 
 test('a unit prefix is the micro sign, not the Greek mu', () => {
@@ -3730,6 +3734,12 @@ test('a Chemistry footer names each kind of item by its one phrase', () => {
   assert.equal(errorsFor('the rate laws carried as six rate-law text-recall items').length, 0);
   for (const slip of ['six rate-law items', 'six rate law items', 'six rate law text-recall items']) {
     assert.equal(errorsFor(`the rate laws carried as ${slip}`).length, 1, slip);
+  }
+  // A nuclear equation's field (21.2): "nuclear-equation text-recall items",
+  // the kind hyphenated before "text-recall", as the condensed formula's is.
+  assert.equal(errorsFor('the equations carried as five nuclear-equation text-recall items and one condensed-formula text-recall item').length, 0);
+  for (const slip of ['five nuclear items', 'five nuclear-equation items', 'five nuclear equation items', 'five nuclear text-recall items', 'five nuclear equation text-recall items']) {
+    assert.equal(errorsFor(`the equations carried as ${slip}`).length, 1, slip);
   }
   // Another book's footers are not held to Chemistry's phrases.
   assert.equal(errorsFor('the exercises carried as six multiple choices', 'content/life-health-sciences/biology/01-x/01-x.md').length, 0);

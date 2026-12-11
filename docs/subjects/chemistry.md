@@ -252,6 +252,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `name` | the name of a compound or an ion ("chromium(III) oxide", "the selenide ion") |
 | `formula` | a formula or an ion's symbol ("Mn₃(PO₄)₂", "FeCl₃·2H₂O", "Se²⁻", "¹⁴C") |
 | `condensed` | a condensed structural formula ("CH₃CH(OH)CH₃", "CH₂=CH₂"), alone or beside the words that answer the rest of the part |
+| `nuclear` | a nuclear equation, every nuclide with both numbers ("²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n"), or a decay series of them |
 | `equation` | a balanced equation, a half-reaction, a net ionic equation |
 | `configuration` | an electron configuration ("1s²2s²2p⁶3s²3p²", "[Kr]5s²4d¹⁰") |
 | `atom-and-ion-configurations` | an atom's configuration and its ion's, or two ions', in one answer ("1s²2s²2p⁶3s²3p¹; Al³⁺: 1s²2s²2p⁶"; "…4p⁵; …4p⁶" for Br and its ion, unlabelled; "K⁺: [Ar], Mg²⁺: [Ne]") |
@@ -278,7 +279,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `ions-by-charge` | two ions the stem tells apart by their charges ("Which ion with a +1 charge … Which ion with a –2 charge …?" → "Rb⁺, Se²⁻") |
 | `several-at-once` | several of these at once ("calcium, Ca"; "ionic, Ba²⁺, O²⁻"; "molecular C₂H₂, empirical CH"; an equation and a mass) |
 | `particle-counts` | counts of particles ("47 protons, 47 electrons, 62 neutrons") |
-| `nuclide` | a nuclide symbol with its mass number, with or without the atomic number ("¹³³Cs⁺", "²³₁₁Na") |
+| `nuclide` | a nuclide symbol with its mass number, with or without the atomic number ("¹³³Cs⁺", "²³₁₁Na"), or a particle ("¹₀n", "⁰₋₁e"): the species a nuclear equation's stem leaves out |
 | `sorted-list` | a list sorted into the stem's categories by one answer sentence, the stem unlettered ("Ionic: KCl, MgCl₂; Covalent: NCl₃, ICl, PCl₅, CCl₄") |
 | `sorted-by-sentences` | a list sorted into the stem's categories by SENTENCES, each opening with its members ("P, I, Cl, and O would form anions because they are nonmetals. Mg, In, Cs, Pb, and Co would form cations because they are metals.") |
 | `sortbins` | one of the stem's own categories for each of TEN OR MORE short lettered parts — names or formulas, each sorted into the categories the lead-in lists ("(a) metal, inner transition metal; (b) nonmetal, representative element; …" for ten elements) |
@@ -1404,7 +1405,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   `answerForm="equation"` item is counted as an "equation text-recall
   item", an `answerForm="rate-law"` item as a "rate-law text-recall
   item", an `answerForm="mass-action"` item as an "expression text-recall
-  item", an `answerForm="cell"` item as a "schematic text-recall item".** The hyphenated adjective ("a multiple-choice stem") is not an
+  item", an `answerForm="cell"` item as a "schematic text-recall item", an
+  `answerForm="condensed"` item as a "condensed-formula text-recall item",
+  an `answerForm="nuclear"` item as a "nuclear-equation text-recall
+  item".** The hyphenated adjective ("a multiple-choice stem") is not an
   item's name.
 - It names every departure from the source in one clause each: restated
   lead-ins, a sentence added after a stem, in Practice and under a worked
@@ -1895,6 +1899,25 @@ open. A molecular formula the source keys beside it ("C₅H₁₂") is a
   its condensed species are read by their structure ("Condensed structural
   formulas").
 
+### `nuclear`
+
+`textin` with `answerForm="nuclear"` ("Nuclear equations"), keyed with the
+equation in the book's print (`²³⁸₉₂U ⟶ ²³⁴₉₀Th + ⁴₂He`), the stem closing
+"Enter the equation." — the field's guide says how it is typed, so the stem
+adds no typing sentence, as under `equation` and `condensed`.
+
+- **A decay series is one item per step** (21.3's printed 29: seven
+  equations in one answer), each closing with its step, "Enter the equation
+  for the first step."; the gate holds the item to that equation of the
+  series.
+- **A part that asks for the missing species** ("Complete each of the
+  following equations by adding the missing species") is the `nuclide` row:
+  ONE formula item keyed with that species, not the whole equation.
+- A source equation the form refuses — an atomic number not its element's
+  (21.2's ¹⁴₇C for ¹⁴₇N), unbalanced — is a source defect ("Source defects
+  and Source notes"): the corrected key, a `DISCLOSED_DEVIATIONS` line whose
+  `sourcePrint` is the source's equation whole.
+
 ### `equation`
 
 `textin` with `answerForm="equation"` ("Formulas and equations")
@@ -2160,8 +2183,30 @@ ONE formula `textin`, keyed in print with every number the source prints
 - The stem ends "Type the mass number, then the atomic number after an
   underscore, before the symbol: ^14_6C." (or, for a mass number alone,
   "Type the mass number before the symbol, as in 14C.") — with another
-  nuclide where carbon-14 is the answer (lint). Never a fill-in for a number the
+  nuclide where carbon-14 is the answer (lint); the field's guide says the
+  same (the nuclide line, "Formulas and equations"). A response that does
+  not read as a nuclide against a both-numbers key — `2311Na`, `11`,
+  `sodium-23` — is told how a nuclide is typed. Never a fill-in for a number the
   stem itself gives.
+- **A particle is keyed as the book's table prints it** (the table of
+  particles in Section 21.2):
+  `¹₀n`, `⁰₋₁e`, `⁰₊₁e`, `⁴₂He`, `¹₁H`, under the same closing (lint); every
+  writing of the particle is the key — `alpha` or `^4_2α` for ⁴₂He, `beta`,
+  `β-`, `^0_-1β` for ⁰₋₁e, `beta+` for ⁰₊₁e, `^1_1p` for ¹₁H ("Nuclear
+  equations"). A missing-species item closes "Enter the missing species."
+  before the typing sentence (the source's answer is the whole equation;
+  the item asks one species). Missing-species items (21.2's printed 13) put the part whose
+  key another part's stem prints first: (b), keyed ⁴₂He, before (a), whose
+  equation prints it (the "directly above" leak lint; source stems are not
+  edited).
+- **A charged nuclide is keyed with its charge in print** (21.1's printed
+  5: the source's `Mn^{+1}` is `⁴⁵₂₅Mn⁺`) under the same closing; the
+  formula form reads the charge, so it is no item of the charge row. A stem
+  that prints an unknown as X keeps it in the Unicode nuclide and says what
+  it stands for ("³⁴₁₄X, where X stands for the missing symbol"); the key
+  is the whole nuclide (`³⁴₁₄Si`). An X the source sets as the atomic
+  number is the subscript ₓ ("³⁶ₓP, where X stands for the missing atomic
+  number"), keyed with the whole nuclide (`³⁶₁₅P`).
 
 ### `sorted-list`
 
@@ -2207,7 +2252,8 @@ part's answer is the category its letter stands under.
 One `multiplechoice` per part with the options `yes` and `no`, the lead-in
 turned into a question about one part ("Will the following increase the
 percent of ammonia…? Addition of HCl"; "Does the following nucleus lie
-within the band of stability shown in the figure above? ²¹¹Pb"). Never one
+within the band of stability shown in the figure of the stable and
+unstable nuclides above? ²¹¹Pb"). Never one
 item whose options are the parts: "only" is part of the answer, and five of
 eight cannot be one choice.
 
@@ -2528,8 +2574,9 @@ and a key that is the noun takes the adjective — `tetrahedron` beside
 its open form, `see saw`. A name with a word after it ("tetrahedral
 geometry") is never a member (lint `geometry-accept-set`, the one rule for
 both: the pair is required on every page and every check, on any plain
-`textin` keyed with a paired name). A second name the module prints for the shape is a member too
-(`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`);
+`textin` keyed with a paired name). A second name the book prints for the shape is a member too
+(`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`,
+which Sections 7.6 and 8.2 print and Section 20.4's module does not);
 where the source's answer prints the noun, the noun is the key. The grader
 already folds the hyphen (`see-saw`), capitals, and an angle typed after the
 name ("bent (109°)"), and those are never members.
@@ -2583,12 +2630,21 @@ TeO3^2-."; a formula key that holds a complex's square brackets gets
 charge after ^: Na3[CrF6], [Ni(H2O)6]^2+." (Section 19.2), and one printed
 with a ligand's abbreviation "Type subscripts as plain numbers, a complex
 in square brackets with a ligand’s abbreviation as printed, and its charge
-after ^: [Ni(en)3]^2+."; an equation
+after ^: [Ni(en)3]^2+."; a key that is a nuclide or a particle gets the
+line its stem's closing agrees with (test) — "Type the mass number after
+^ and the atomic number after _, before the symbol: ^14_6C." where it
+prints both numbers, "Type the mass number before the symbol: 14C." where
+it prints the mass number alone, and with a charge "…, and the charge
+after ^ following the symbol: ^24_12Mg^2+." / "Type the mass number
+before the symbol and the charge after ^ following the symbol:
+24Mg^2+."; an equation
 field's adds the arrow, an example with charges and states, and "The
 state symbols (s), (l), (g), and (aq) are optional."),
 and it shows what it has read in the book's print as the learner types
 ("Read as: SO₄²⁻"). The guide's examples are no item's key (test).
-**A hydrate is the one shape the guide does not cover**: an item keyed
+**Two shapes take a typing sentence the guide does not replace**: a
+nuclide or particle, whose closing the `nuclide` row gives and the
+nuclide line of the guide repeats; and a hydrate — an item keyed
 with a hydrate's formula closes "Type the dot as a period, as in
 Na2CO3.10H2O." (lint), the example a hydrate the page's body prints whose
 formula holds no key of the page (2.7: CuSO4.5H2O held the key of the item
@@ -2608,7 +2664,9 @@ half-reaction item closes "Type an electron as e-."** (lint).
 | `O2`, `O^2`, `Al3`, `SO42` — the key's atoms and its charge's size, no sign | `O²⁻`, `Al³⁺`, `SO₄²⁻` | incorrect | "A charge carries its sign: type + or - after its number." (it names no sign; `O2` against `O₂` stays right) |
 | `3-`, `-3`, `+2` — a charge with no symbol | `P³⁻`, `Mg²⁺` | incorrect | "That is a charge on its own. An ion’s symbol is the element’s symbol with the charge after it." (no element, no number) |
 | `C2H2`, `Na2Cl2` — every count a whole-number multiple of the key's | `CH`, `NaCl` | incorrect | "That has the right elements in the right ratio, with every count multiplied up. Write the formula with the smallest whole numbers of atoms in that ratio." Said only against a key of two or more elements that is itself the simplest ratio — never of Li₂O₂ or Hg₂Cl₂ — and it does not say "empirical": the reader does not know which formula the item asks |
-| `Na`, `Cs+` — the right element, no mass number | `²³₁₁Na`, `¹³³Cs⁺` | incorrect | "A symbol for one isotope carries its mass number: type it before the symbol, as in 14C." |
+| `Cs+` — the right element, no mass number | `¹³³Cs⁺` | incorrect | "A symbol for one isotope carries its mass number: type it before the symbol, as in 14C." |
+| `Na` — the same, against a key that prints both numbers | `²³₁₁Na` | incorrect | "A symbol for one isotope carries its mass number and its atomic number: type the mass number after ^ and the atomic number after _, before the symbol, as in ^14_6C." — the example a nuclide of none of the key's elements (^9_4Be against a carbon key) |
+| `2311Na`, `11`, `sodium-23` — numbers run together (a mass number no isotope has), a number alone, a name | `²³₁₁Na` | incorrect | "That does not read as a nuclide. Type the mass number after ^ and the atomic number after _, before the symbol, as in ^14_6C." Only against a key that prints both numbers; incorrect, as an unreadable formula is |
 | `FeCl3.2H2O`, `FeCl3*2H2O`, `FeCl₃·2H₂O` | `FeCl₃·2H₂O` | correct | |
 | `2Na + 2H2O -> 2NaOH + H2`, the species in any order within a side, with or without state symbols, `=` or `→` for the arrow | the equation above | correct | |
 | `2Na(s) + 2H2O(g) -> 2NaOH(aq) + H2(g)` — a state typed that is not the key's | the equation above | form | "The substances and coefficients are right. A state symbol you typed differs from the answer’s: check each one, or leave them out — state symbols are optional." |
@@ -2759,9 +2817,9 @@ Rules for the key and the stem:
   abbreviation, as the question prints it". A count asked of a complex — its unpaired electrons, its
   coordination number — is a `fillin` count with the bare digit as its
   `answerDisplay` ("Numeric keys", "`answerDisplay`").
-- **Not read by these forms**, and a `selfcheck` until the chapter that
-  meets it first settles a form: a nuclear equation with both numbers on
-  every nuclide (chapter 21). A condensed structural formula has its own
+- **Not read by these forms**: a nuclear equation with both numbers on
+  every nuclide has its own form ("Nuclear equations"), and a particle keyed
+  alone is read by the formula form (the `nuclide` row). A condensed structural formula has its own
   form ("Condensed structural formulas"), and a species written so inside
   an equation is read there. An electron configuration and an ordering have their
   own forms (next section), and so does a cell schematic ("Cell
@@ -2867,6 +2925,74 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
   structure").
 - **The stem is prose** (a `textin` question takes no `$…$`), and a
   formula it prints is Unicode text, as every formula stem is.
+
+### Nuclear equations: `answerForm="nuclear"`
+
+A `textin` that declares `answerForm="nuclear"` is read by
+`assets/js/lib/text/check-nuclear.mjs` species by species — each a mass
+number A and an atomic number Z — and graded by those pairs, each side a
+multiset in any order (a species typed twice is its coefficient 2):
+
+```
+{{</* textin
+  question="Write a balanced equation for the following nuclear reaction: the production of ¹⁷O from ¹⁴N by α particle bombardment. Enter the equation."
+  answer="¹⁴₇N + ⁴₂He ⟶ ¹⁷₈O + ¹₁H"
+  answerForm="nuclear"
+  hint="Write each nuclide and each bombarding particle with its mass number and atomic number, from the table of particles above for a particle, and balance the mass numbers and the atomic numbers to find any other product."
+*/>}}
+```
+
+**What it reads.** Species joined by `+`, one arrow (the equation form's
+one-way arrows); each species an optional whole-number coefficient, then
+the mass number after `^` and the atomic number after `_`, in either order,
+braces allowed, or as Unicode super- and subscripts, then the symbol
+(`^27_13Al`, `_13^27Al`, `^{27}_{13}Al`, `²⁷₁₃Al`); spaces ignored. Each
+particle of the book's table of particles (Section 21.2) in each writing the table and
+the glossary print, the writings of one particle one species: neutron
+`^1_0n`; proton `^1_1H`, `^1_1p`; alpha `^4_2He`, `^4_2α`, `α`; electron
+`^0_-1e`, `^0_-1β`, `β`, `β-`, `β^-`; positron `^0_+1e`, `^0_1e`, `^0_+1β`,
+`β+`, `β^+`; gamma `γ`, `^0_0γ`. The words alpha, beta, and gamma are read
+where the Greek letter is, and the Unicode minus and ₋ ₊ as the ASCII
+signs. **Not read**: a charge or a state symbol on a species, an
+equilibrium arrow, two arrows or none.
+
+**The field carries its own typing guide** ("Type each mass number after ^
+and each atomic number after _, before the symbol, and the arrow as ->:
+^9_4Be + ^4_2He -> ^12_6C + ^1_0n."; a key that prints α, β, or γ adds "A
+Greek letter may be typed as a word (alpha, beta, gamma)."), so no stem
+spends a sentence on it, and shows what it has read in print ("Read as:
+²⁷₁₃Al + α ⟶ ³⁰₁₅P + ¹₀n"). The guide's example is no item's key (test).
+
+| Typed | Against | Verdict | Feedback |
+|---|---|---|---|
+| `^27_13Al + ^4_2He -> ^30_15P + ^1_0n`, `_13^27Al + alpha -> ^30_15P + ^1_0n`, `^{27}_{13}Al + ^4_2α → ³⁰₁₅P + ¹₀n`, `^4_2He + ^27_13Al -> ^1_0n + ^30_15P` | `²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n` | correct | Any writing of each species and of each particle, either side's order |
+| `^27Al + ^4He -> ^30P + ^1n` | the same key | form | "Those are the right nuclides — now include each atomic number as well: type it after an underscore, as in ^14_6C." The example is none of the item's species |
+| `Al + He -> P + n`, `27Al + 4He -> 30P + n` | the same key | form | "Each species needs its mass number and its atomic number: type them before every symbol, the mass number after ^ and the atomic number after _, as in ^14_6C." With other species, the same sentence, incorrect |
+| `^27_14Al + ^4_2He -> ^30_15P + ^1_0n` | the same key | incorrect | "An atomic number you typed is not its element’s — an element’s atomic number is fixed by its symbol: find the element in the periodic table." |
+| `^27_13Al + ^4_2He -> ^30_15P + ^2_0n` | the same key | incorrect | "A particle is typed with numbers that are not its own: each particle’s mass number and atomic number are fixed, as the table of particles prints them." |
+| `^27_13Al + ^4_2He -> ^30_15P` | the same key | incorrect | "The mass numbers do not add to the same total on both sides." |
+| `^27_13AL + ^4_2HE -> ^30_15P + ^1_0n` | the same key | form | "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter." |
+| `2^27_13Al + 2^4_2He -> 2^30_15P + 2^1_0n` | the same key | form | "That is balanced — now write it with the smallest whole-number coefficients." |
+| `^30_15P + ^1_0n -> ^27_13Al + ^4_2He`, `^27_13Al + ^4_2He -> ^29_14Si + ^1_1H + ^1_0n` | the same key | incorrect | Balanced, but not the reaction asked: no message (the sides exchanged are another reaction) |
+| `^27_13Al^3+ + ^4_2He -> ^30_15P + ^1_0n`, `^27_13Al + ^4_2He <=> ^30_15P + ^1_0n`, `2H2 + O2 -> 2H2O` | the same key | incorrect | "That does not read as a nuclear equation. Type each species with its mass number after ^ and its atomic number after _, before the symbol, the species joined by + and the two sides by one arrow ->, with no charges or state symbols." |
+| `^212_83Bi -> ^212_84Po + beta`, `^212_83Bi -> ^212_84Po + β-`, `^212_83Bi -> ^212_84Po + ^0_-1β` | `²¹²₈₃Bi ⟶ ²¹²₈₄Po + ⁰₋₁e` | correct | |
+| `^212_83Bi -> ^212_84Po + beta+` | the same key | incorrect | "The atomic numbers (the charges, for an electron or positron) do not add to the same total on both sides." |
+| `^212_83Bi -> ^212_84Po + e-` | the same key | form | The mass-number sentence above: `e` alone carries no numbers |
+| `^235_92U -> ^96_37Rb + ^135_55Cs + 2^1_0n + 2^1_0n` | `²³⁵₉₂U ⟶ ⁹⁶₃₇Rb + ¹³⁵₅₅Cs + 4¹₀n` | correct | A species typed twice is added up |
+| `^235_92U -> ^96_37Rb + ^135_55Cs + 3^1_0n + ^0_0γ` | the same key | incorrect | "The mass numbers do not add to the same total on both sides." |
+| `^232_90Th + ^1_0n -> ^233_90Th + gamma`, `^232_90Th + ^1_0n -> ^233_90Th + ^0_0γ` | `²³²₉₀Th + ¹₀n ⟶ ²³³₉₀Th` | correct | A γ ray among the products is free where the key prints none — graded as if not typed, every other verdict too |
+| `^232_90Th + ^1_0n + gamma -> ^233_90Th` | the same key | incorrect | A γ among the reactants is not free: another reaction, no message |
+| `^60_27Co -> ^60_28Ni + ^0_-1e` | `⁶⁰₂₇Co ⟶ ⁶⁰₂₈Ni + ⁰₋₁e + γ` | form | "Those species are right — but the reaction also releases energy as the ray the question names: include it among the products." Where the key prints a γ product, it is required |
+
+- **The key is written in the book's print** (`²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P +
+  ¹₀n`, a lepton's atomic number signed: `⁰₋₁e`, `⁰₊₁e`), every nuclide with
+  both numbers; it reads one way, each atomic number is its element's and
+  each particle's numbers its own, it balances in mass number and in atomic
+  number, coefficients in lowest terms (lint). No `accept` member is
+  another writing of the key, or the key with a γ product added — each is
+  already the key (lint); a key prints a γ only where the source's does; a
+  member is another reaction the module prints as the answer.
+- **The stem is prose**, and a nuclide it prints is Unicode text (²³⁵₉₂U).
 
 ### Electron configurations and orderings: `answerForm="configuration"`, `answerForm="ordering"`
 
@@ -3566,7 +3692,11 @@ An image outside any captioned figure takes the answer for its shape:
 - **A drawing as the keyed answer**: the rubric clauses come from the
   sentences after the drawing.
 - **A table printed as an image**: a drawing that shares the image is kept
-  as a crop ("Three exceptions" above).
+  as a crop ("Three exceptions" above). **A table whose cells are
+  themselves drawings stays the source's image**, with an extended
+  description that transcribes its cells and the footer saying so (the
+  table of functional groups on 20.1 and 20.4: a structure and a
+  ball-and-stick model in every row).
 
 ```
 {{</* selfcheck question="Write the Lewis structure for arsenic trifluoride, AsF₃." hint="Count the valence electrons first." */>}}

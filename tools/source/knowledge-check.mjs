@@ -323,7 +323,7 @@ function sectionAtLine(markdown) {
   return (line) => at[line - 1] ?? '';
 }
 
-const SOURCED_FORMS = /^(?:formula|condensed|equation|configuration|ordering|quantum-numbers|rate-law|mass-action|cell)$/;
+const SOURCED_FORMS = /^(?:formula|condensed|nuclear|equation|configuration|ordering|quantum-numbers|rate-law|mass-action|cell)$/;
 /** The items of a keyed-only book's check that must re-ask a worked example. */
 const mustBeSourced = (item) => item.type === 'fillin' || (item.type === 'textin' && SOURCED_FORMS.test(item.form || ''));
 
