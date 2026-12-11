@@ -103,13 +103,15 @@ import path from 'node:path';
 import {
   parseXml, descendants, elementChildren, firstElement, textContent, localName,
   normalizeText, normalizeWhitespace, tokenSimilarity, phraseCoverage,
-  loadSourceLock, bundleSourceDirectory,
+  loadSourceLock, bundleSourceDirectory, linkedModule,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { foldedForms, hybridLabel, isHybridKey } from '../../assets/js/lib/text/check-text.mjs';
+import { IMAGE_LABELS } from '../lib/image-labels.mjs';
+import { sameShape } from '../lib/shape-names.mjs';
 import { STATE_DIFFERS, chemCanon, checkEquation, equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
 import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
 import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
@@ -117,7 +119,7 @@ import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/m
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
 import {
-  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
+  KEYED_ONLY_BOOKS, answerUnits, askedChange, askedQuantity, ceAsPrint, cePrinted, changeInX, iceRow, statedChange, choiceLabels, labelledQuantities, closingUnit, isPartLabel, keyedUnits, listMembers, memberAsked, moduleAliases, panelAsked, plain as foldedPlain, texAsText, printedAbbreviations, printedNumerals, sequentialParts, sortedExercise, askedSpecies, speciesClause, stressClause, twoUnitAnswer, unitFor, unlinked,
 } from '../lib/keyed-units.mjs';
 
 /** A page question must share this much of a source problem's vocabulary to
@@ -1876,6 +1878,27 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     reason: 'part (d) asks first what intermolecular attractions do to Z, and the answer never says; the model answer begins "Intermolecular attractions lower Z: they pull the molecules a little closer together, which makes the gas more compressible than an ideal gas."',
   },
   {
+    page: 'content/physical-sciences/chemistry/09-gases/06-non-ideal-gas-behavior.md',
+    exercise: 'fs-idm89275552(b)',
+    kind: 'solution',
+    erratum: 3401,
+    reason: 'part (b)\'s answer says the ideal gas approximation breaks down "at a high pressure and temperature", where the section (and the same solution\'s part (e), "Low temperatures") puts the breakdown at high pressure and LOW temperature; the model answer reads "at a high pressure and low temperature" — one word added, which the gate reads as an insertion since December 10, 2026',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/09-gases/04-effusion-and-diffusion-of-gases.md',
+    exercise: 'fs-idp44111184',
+    kind: 'solution',
+    erratum: 3477,
+    reason: 'the Graham\'s-law derivation says gases at one temperature "will have the same kinetic energy", where it is the AVERAGE kinetic energy that is equal, and stops at the ratio of speeds; the model answer reads "the same average kinetic energy" and closes with the rates of effusion (Section 9.5) — the added word is read as an insertion since December 10, 2026',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/03-composition-of-substances-and-solutions/01-formula-mass-and-the-mole-concept.md',
+    exercise: 'fs-idp17737968',
+    kind: 'solution',
+    erratum: 3424,
+    reason: 'the answer divides "the mass of compound by the molar mass of the compound expressed in grams"; a molar mass is expressed in grams per mole, as the module says, and the mass divided is the mass in grams — the model answer reads "divide the mass of compound in grams by the molar mass of the compound expressed in grams per mole", the added words read as insertions since December 10, 2026',
+  },
+  {
     page: 'content/physical-sciences/chemistry/11-solutions-and-colloids/04-colligative-properties.md',
     exercise: 'fs-idp40718720(b)',
     kind: 'key',
@@ -3198,6 +3221,27 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4110,
     reason: 'the source\'s answer drawing for the dehydration of ethanol prints a plus sign before its arrow with nothing after it; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md',
+    exercise: 'fs-idp71829088',
+    kind: 'solution',
+    erratum: 4113,
+    reason: 'the source\'s answer to the two-carbon ketone exercise reads "a ketone contains a group bonded to two additional carbon atoms" and never names the group; the model answer adds "carbonyl", with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md',
+    exercise: 'fs-idp40990752(b)',
+    kind: 'solution',
+    erratum: 4114,
+    reason: 'the source\'s answer drawing for propionic acid and calcium carbonate draws the carbonate ion with three carbon–oxygen single bonds and no double bond; the model answer keeps the image and adds one sentence saying a carbonate ion has one double bond and two single bonds, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/04-amines-and-amides.md',
+    exercise: 'fs-idp39423488',
+    kind: 'solution',
+    erratum: 4115,
+    reason: 'the source\'s answer prints "+ Cl" for chlorine and "CH₃CH(Cl)H(Cl)CH₃" for the product of 2-butene and chlorine, and marks the carbon atoms that change by underlining; the model answer writes Cl₂ and CH₃CH(Cl)CH(Cl)CH₃ in full and names those carbon atoms in a sentence, with a Source note after the block',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4473,9 +4517,16 @@ export function labelledValues(answer) {
   for (const match of text.matchAll(new RegExp(`(?:^|[,;.]\\s*)${NAME}\\s*:\\s*([a-z][a-z\\s-]*?)\\s*(?=[,;.]|$)`, 'gi'))) {
     entries.push({ label: foldedPlain(match[1]), value: foldedPlain(match[2]) });
   }
-  for (const match of text.matchAll(new RegExp(`\\bthe\\s+${NAME}\\s+is\\s+([a-z][a-z\\s-]*?)\\s*(?=[,;.]|\\sand\\s|$)`, 'gi'))) {
+  // …"is" or, of several atoms, "are": "the end carbons are tetrahedral and
+  // the central carbon is trigonal planar" (20.3's printed 47(b)).
+  for (const match of text.matchAll(new RegExp(`\\bthe\\s+${NAME}\\s+(?:is|are)\\s+([a-z][a-z\\s-]*?)\\s*(?=[,;.]|\\sand\\s|$)`, 'gi'))) {
     entries.push({ label: foldedPlain(match[1]), value: foldedPlain(match[2]) });
   }
+  // "all are tetrahedral except the right-most two carbons, which are
+  // trigonal planar" (20.3's printed 47(e)): the excepted atoms, and the
+  // OTHER atoms, which a closing names by that word.
+  const except = new RegExp(`\\ball\\s+(?:[a-z]+\\s+)?are\\s+([a-z][a-z\\s-]*?)\\s+except\\s+the\\s+([a-z]+(?:[\\s-]+[a-z]+){0,4}),?\\s+which\\s+(?:is|are)\\s+([a-z][a-z\\s-]*?)\\s*(?=[,;.]|$)`, 'i').exec(text);
+  if (except) entries.push({ label: foldedPlain(except[2]), value: foldedPlain(except[3]) }, { label: `other ${foldedPlain(except[2]).split(' ').pop()}`, value: foldedPlain(except[1]) });
   const both = new RegExp(`\\bboth\\s+the\\s+${NAME}\\s+and\\s+the\\s+${NAME}\\s+are\\s+([a-z][a-z\\s-]*?)\\s*(?=[,;.]|$)`, 'i').exec(text);
   if (both) entries.push({ label: foldedPlain(both[1]), value: foldedPlain(both[3]) }, { label: foldedPlain(both[2]), value: foldedPlain(both[3]) });
   return new Set(entries.map((entry) => entry.label)).size >= 2 ? entries : [];
@@ -4485,9 +4536,14 @@ export function labelledValues(answer) {
 function askedLabel(entries, question) {
   const closing = ` ${foldedPlain(askedClosing(question))} `;
   const labels = [...new Set(entries.map((entry) => entry.label))];
-  const words = (label) => label.split(' ').filter(Boolean);
+  // A word is read in the singular, so "the end carbons" and "the central
+  // carbon" share "carbon" and are told apart by "end" and "central", and
+  // "the end carbon atoms" names the first (20.3's printed 47(b)).
+  const singular = (word) => (word.length > 3 && /[^s]s$/.test(word) ? word.slice(0, -1) : word);
+  const words = (label) => label.split(' ').filter(Boolean).map(singular);
+  const closingWords = ` ${closing.trim().split(' ').map(singular).join(' ')} `;
   const own = (label) => words(label).filter((word) => labels.filter((other) => words(other).includes(word)).length === 1);
-  const asked = labels.filter((label) => own(label).some((word) => closing.includes(` ${word} `)));
+  const asked = labels.filter((label) => own(label).some((word) => closingWords.includes(` ${word} `)));
   return asked.length === 1 ? { label: asked[0], values: entries.filter((entry) => entry.label === asked[0]).map((entry) => entry.value) } : null;
 }
 
@@ -5695,6 +5751,11 @@ export function swappedWords(model, solution, { all = false } = {}) {
     } else { steps.push({ source: a[i] }); i += 1; }
   }
   const swaps = [];
+  // An insertion is held back until the trades below are read: a cell moved
+  // past another aligns as a word dropped and the same word added (11.5's
+  // pearl row), and the added half is no insertion of its own.
+  const insertions = [];
+  const traded = new Set();
   for (let at = 0; at < steps.length;) {
     if (steps[at].match) { at += 1; continue; }
     let end = at;
@@ -5742,6 +5803,13 @@ export function swappedWords(model, solution, { all = false } = {}) {
     // three or more on one.
     else if (!small && !benign && before >= 1 && after >= 1 && before + after >= 4
       && from.some((word) => !FUNCTION_WORDS.has(word))) swaps.push([from.join(' '), to.join(' ')]);
+    // …or a content word ADDED inside a sentence the model answer carries,
+    // nothing of the source's dropped — "A ketone contains a group bonded to
+    // two additional carbon atoms" printed "… contains a carbonyl group
+    // bonded …" (20.3's printed 43, the group the source never names):
+    // three carried words on each side. Reported with an empty source side.
+    else if (!from.length && to.length && to.length <= 2 && before >= 3 && after >= 3
+      && to.some((word) => !FUNCTION_WORDS.has(word))) insertions.push({ at, pair: ['', to.join(' ')] });
     at = end;
   }
   // …or two runs of the source's words traded places: a table's row with
@@ -5771,6 +5839,7 @@ export function swappedWords(model, solution, { all = false } = {}) {
     const outsideBefore = first.at >= 3 ? carried(first.at - 3, first.at) : first.at === 0 || carried(0, first.at);
     const outsideAfter = steps.length - second.end >= 3 ? carried(second.end, second.end + 3) : carried(second.end, steps.length);
     if (!outsideBefore || !outsideAfter) continue;
+    traded.add(first.at).add(second.at);
     // Reported as the two orders of the words involved, the carried run included.
     const sourceIndex = steps.slice(0, first.at).filter((step) => step.match || step.source).length;
     const modelIndex = steps.slice(0, first.at).filter((step) => step.match || step.model).length;
@@ -5779,6 +5848,7 @@ export function swappedWords(model, solution, { all = false } = {}) {
     const modelLength = span.filter((step) => step.match || step.model).length;
     swaps.push([a.slice(sourceIndex, sourceIndex + sourceLength).join(' '), b.slice(modelIndex, modelIndex + modelLength).join(' ')]);
   }
+  for (const insertion of insertions) if (!traded.has(insertion.at)) swaps.push(insertion.pair);
   return swaps;
 }
 
@@ -6245,6 +6315,44 @@ export function hybridClauses(answer) {
   return clauses;
 }
 
+/**
+ * A change of hybridization over a reaction, asked as two fields whose
+ * closings say "before the reaction" and "after the reaction" (20.4's
+ * printed 61 and 63), as `{ side, labels, text }`, or null. Two answers:
+ *   annotated equations — "CH _3 C H = C HCH _3 (sp^{2}) + Cl ⟶ CH _3 C
+ *     H(Cl)H(Cl)CH _3 (sp^{3}); 2 C _6 H _6 (sp^{2}) + 15O _2 ⟶ 12 C O _2
+ *     (sp) + 6H _2 O": the labels on that side of the arrow, of the one
+ *     reaction the item restates — one per part of the exercise the stem
+ *     points at (`refersStem`), in its order;
+ *   one sentence — "The carbon in CO _3^{2−} , initially at sp^{2} , changes
+ *     hybridization to sp in CO _2 .": "initially at" is before, "changes …
+ *     to" after.
+ */
+export function sidedHybridization(unit, question, closing) {
+  const side = /\bbefore\b/i.test(closing) ? 'before' : /\bafter\b/i.test(closing) ? 'after' : null;
+  if (!side) return null;
+  const answer = String(unit.answer ?? '');
+  const labelsOf = (text) => [...new Set(hybridClauses(text).map((clause) => clause.label))];
+  const changed = /\binitially\s+(?:at\s+)?(.+?),?\s+changes\s+hybridization\s+to\s+(.+?)(?:\s+in\b|[.;]|$)/i.exec(answer);
+  if (changed) {
+    const text = side === 'before' ? changed[1] : changed[2];
+    return { side, labels: labelsOf(text), text: answer };
+  }
+  const reactions = answer.split(';').map((segment) => segment.trim()).filter(Boolean);
+  if (!reactions.length || !reactions.every((reaction) => /[⟶→]/.test(reaction) && labelsOf(reaction).length)) return null;
+  let at = 0;
+  if (reactions.length > 1) {
+    const parts = unit.refersStem ? sequentialParts(unit.refersStem)?.parts ?? [] : [];
+    if (parts.length !== reactions.length) return null;
+    const scores = parts.map((part) => phraseCoverage(part.text, question));
+    const best = Math.max(...scores);
+    if (best < 0.8 || scores.filter((score) => score === best).length !== 1) return null;
+    at = scores.indexOf(best);
+  }
+  const [left, right = ''] = reactions[at].split(/[⟶→]/);
+  return { side, labels: labelsOf(side === 'before' ? left : right), text: reactions[at] };
+}
+
 /** A hybridization-label textin against its unit (judgeKeyedUnit). */
 const HYBRID_ASK = /\bhybrid/i;
 function judgeHybridization(item, unit, exercise, differs) {
@@ -6264,6 +6372,11 @@ function judgeHybridization(item, unit, exercise, differs) {
   if (segmentLabels.length) {
     return segmentLabels.includes(key) ? { status: 'confirmed', exercise }
       : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for ${segment.formula}, whose hybridization source ${unit.id} prints as ${segmentLabels.join(', ')} (${JSON.stringify(unit.answer.slice(0, 120))})` };
+  }
+  const sided = sidedHybridization(unit, item.question, closing);
+  if (sided) {
+    return sided.labels.includes(key) ? { status: 'confirmed', exercise }
+      : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the carbon atoms ${sided.side} the reaction, whose hybridization source ${unit.id} prints as ${sided.labels.join(', ') || 'none'} (${JSON.stringify(sided.text.slice(0, 120))})` };
   }
   const clauses = hybridClauses(unit.answer);
   if (!clauses.some((clause) => clause.label === key)) {
@@ -6663,6 +6776,24 @@ export function reactionClause(answer, stem, closing) {
  * stem's last sentence are matched to the pieces in order. Null unless the
  * counts agree and the closing names exactly one of them.
  */
+/**
+ * The segment of a lettered answer under an UNLETTERED stem, the letters
+ * being a figure's — "Indicate whether the marked carbon atoms in the three
+ * molecules here are oxidized or reduced …" answered "(a) reduced (…); (b)
+ * oxidized (…); (c) oxidized (…)" (20.3's Example 1 Check Your Learning, the
+ * letters printed in the image; one choice per molecule, each naming its
+ * molecule by the figure's letter, "molecule (b) of the figure … above").
+ * Null for a unit that is itself a part, an answer that does not read as
+ * lettered parts, or a question that names no one of its letters.
+ */
+export function figureLetterClause(unit, question) {
+  if (unit.label) return null;
+  const read = sequentialParts(unit.answer, { answer: true });
+  if (!read || read.parts.length < 2) return null;
+  const named = read.parts.filter((part) => new RegExp(`\\(${part.label}\\)`).test(String(question ?? '')));
+  return named.length === 1 && named[0].text.trim() ? named[0].text.trim().replace(/[;,.]\s*$/, '') : null;
+}
+
 const COMPLEX_ION = /\[[^\]]+\]\d*[+-]?/g;
 export function complexClause(answer, stem, closing) {
   const last = String(stem ?? '').split(/(?<=[.?!])\s+(?=[A-Z])/).pop();
@@ -6769,6 +6900,54 @@ export function massPrints(answer) {
   }).filter((entry) => entry.unit);
 }
 
+/** `IMAGE_LABELS` (tools/lib/image-labels.mjs): the labels an answer image prints that its alt does not quote. */
+export { IMAGE_LABELS };
+
+/** The kind of label a closing sentence asks: an electron-pair geometry first (it says "geometry" too), then a hybridization, then a molecular one. */
+function askedLabelKind(closing) {
+  if (/\belectron[\s-](?:domain|pair|group|region)s?\s+geometry\b/i.test(closing)) return 'electron domain geometry';
+  if (HYBRID_ASK.test(closing)) return 'hybridization';
+  if (/\b(?:molecular\s+(?:geometry|structure|shape)|shape)\b/i.test(closing)) return 'molecular geometry';
+  return null;
+}
+
+/**
+ * A text-in on a unit whose answer is only an image (`IMAGE_LABELS`): the
+ * species its closing names (the longest name it prints whole) and the kind
+ * it asks; confirmed when the key and every accept member is one of that
+ * label's names, folded as a word key is (`foldedForms`), or the same
+ * hybridization (`hybridLabel`). Null where the unit has no entry.
+ */
+export function judgeImageLabel(item, unit, exercise, differs) {
+  const entry = IMAGE_LABELS[unit.id];
+  if (!entry || item.form || String(unit.answer ?? '').trim()) return null;
+  if (!(unit.answerMedia || []).some((file) => String(file).includes(entry.image))) return null;
+  const closing = askedClosing(item.question);
+  const kind = askedLabelKind(closing);
+  const padded = ` ${foldedPlain(closing)} `;
+  const species = entry.species.filter((candidate) => padded.includes(` ${foldedPlain(candidate.name)} `))
+    .sort((a, b) => b.name.length - a.name.length)[0];
+  if (!kind || !species) {
+    return { ...differs, detail: `textin on ${unit.id}, whose answer is an image read in IMAGE_LABELS, but its closing ${JSON.stringify(closing)} names ${species ? 'no kind of label' : 'none of its species'} (${entry.species.map((candidate) => candidate.name).join(', ')})` };
+  }
+  const names = species.labels[kind] || [];
+  const same = (member) => {
+    if (kind === 'hybridization') return Boolean(hybridLabel(member)) && names.some((name) => hybridLabel(name) === hybridLabel(member));
+    const folded = foldedPlain(member);
+    return names.some((name) => [folded, ...foldedForms(folded)].includes(foldedPlain(name)));
+  };
+  const members = [item.answer, ...String(item.accept || '').split('|')].map((member) => member.trim()).filter(Boolean);
+  // An accept member of a geometry label is right, too, where the lint's
+  // table (`SHAPES`, tools/lib/shape-names.mjs) names it for the same shape
+  // as the key — `angular` beside a printed `bent` — once the key itself is
+  // a printed name; another shape's name stays refused.
+  const keyPrinted = same(members[0] ?? '');
+  const stray = members.filter((member, index) => !same(member)
+    && !(index > 0 && keyPrinted && kind !== 'hybridization' && sameShape(members[0], member)));
+  if (!stray.length) return { status: 'confirmed', exercise, labelled: { member: item.answer, label: names.join(' or '), species: species.name, kind, record: 'IMAGE_LABELS' } };
+  return { ...differs, detail: `textin keys ${JSON.stringify(item.answer)}${item.accept ? ` (accept ${JSON.stringify(item.accept)})` : ''} for the ${kind} of ${species.name}, which source ${unit.id}'s answer image labels ${names.map((name) => `“${name}”`).join(' or ')} (IMAGE_LABELS)` };
+}
+
 export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = null, abbreviations = [] } = {}) {
   if (!['multiplechoice', 'fillin', 'selfcheck', 'textin'].includes(linkedItem.type)) return null;
   // A link is not a word of the stem: the item is read without its targets.
@@ -6805,6 +6984,8 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // when its key or an accept member IS that label, folded as a word key
     // is below ("trigonal bipyramid" keyed, "trigonal bipyramidal" accepted
     // and quoted). The verdict names the member that matched (`labelled`).
+    const imageLabel = judgeImageLabel(item, unit, exercise, differs);
+    if (imageLabel) return imageLabel;
     if (!item.form && !unit.answer.trim() && (unit.answerAlts || []).length) {
       // 18.11's printed 105 says it "The image is labeled, “Square
       // pyramidal.”" (one part "labeled “Seesaw.”", no comma): the label
@@ -7301,6 +7482,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // 15): the clause of the complex the closing names (`complexClause`).
     const ofComplex = complexClause(unit.answer, unit.stem, askedClosing(item.question));
     if (ofComplex) said = ofComplex;
+    // One molecule of a figure the unlettered stem shows, named by the
+    // figure's printed letter (20.3's Example 1 Check Your Learning).
+    const ofFigureLetter = figureLetterClause(unit, item.question);
+    if (ofFigureLetter) said = ofFigureLetter;
     // One word per column of the answer's lead — "Effect on amount of solid
     // CaHPO _4 , [Ca^{2+} ], …: (e) increase, no effect, no effect" (15.3's
     // printed 105, keyed-units `effectColumns`): the word under the column the
@@ -8521,13 +8706,15 @@ export function gateState(repositoryRoot, deviations = DISCLOSED_DEVIATIONS) {
  * (`moduleXml`), adding to `state` (`gateState`) what `checkCorpus`
  * adds for it.
  */
+export { linkedModule };
+
 export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   const { counts, failures, notes, verdicts, used, excused, differences, undisclosed, addedCount, deviationFor } = state;
   const source = readModule(moduleXml);
   // A keyed-only book's items are read against the unit each transcribes
   // first (an exercise part and its own answer segment); only an item that
   // transcribes no unit falls through to the ordinary judges below.
-  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml) : null;
+  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(moduleXml, { linked: linkedModule }) : null;
   const aliases = units ? moduleAliases(moduleXml) : [];
   const abbreviations = units ? printedAbbreviations(moduleXml) : [];
   const elements = ELEMENT_DATA_BOOKS.includes(section.book) ? state.elements() : null;
@@ -8608,7 +8795,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
           continue;
         }
         if (keyedVerdict.swaps) {
-          const swapped = keyedVerdict.swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
+          const swapped = keyedVerdict.swaps.map(([from, to]) => (from ? `"${from}" → "${to}"` : `"${to}" added`)).join(', ');
           undisclosed.push({ page: section.localPath, line: item.line, exercise: keyedVerdict.exercise.id, swaps: keyedVerdict.swaps });
           failures.push({
             page: section.localPath,
@@ -8648,8 +8835,12 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       } else {
         counts[item.type][status] = (counts[item.type][status] || 0) + 1;
         if (!['confirmed', 'verbatim', 'reworded'].includes(status)) notes.push(`${where} ${item.type} ${status}: ${item.question.slice(0, 80)}`);
-        // Confirmed by the label an image-only answer's alt quotes: which member matched.
-        if (keyedVerdict.labelled) notes.push(`${where} ${item.type} confirmed by the label its source image's alt quotes, “${keyedVerdict.labelled.label}”, through ${keyedVerdict.labelled.member === item.answer ? 'its key' : 'its accept member'} ${JSON.stringify(keyedVerdict.labelled.member)}`);
+        // Confirmed by the label an image-only answer's alt quotes, or — where
+        // the alt quotes none — the label the IMAGE_LABELS record
+        // (tools/lib/image-labels.mjs) reads off the image: which member
+        // matched, and which of the two the label came from (20.4's checker,
+        // L5: the alt quoted no "nonlinear or bent").
+        if (keyedVerdict.labelled) notes.push(`${where} ${item.type} confirmed by ${keyedVerdict.labelled.record === 'IMAGE_LABELS' ? `the label its source image prints, as the IMAGE_LABELS record of tools/lib/image-labels.mjs reads it` : `the label its source image's alt quotes`}, “${keyedVerdict.labelled.label}”, through ${keyedVerdict.labelled.member === item.answer ? 'its key' : 'its accept member'} ${JSON.stringify(keyedVerdict.labelled.member)}`);
       }
       continue;
     }
@@ -8747,7 +8938,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       if (units && ['verbatim', 'reworded'].includes(verdict.status)) {
         const swaps = swappedWords(item.model, verdict.exercise.solution);
         if (swaps.length && deviationFor(section.localPath, verdict.exercise.id, 'solution')?.kind !== 'solution') {
-          const swapped = swaps.map(([from, to]) => `"${from}" → "${to}"`).join(', ');
+          const swapped = swaps.map(([from, to]) => (from ? `"${from}" → "${to}"` : `"${to}" added`)).join(', ');
           undisclosed.push({ page: section.localPath, line: item.line, exercise: verdict.exercise.id, swaps });
           failures.push({
             page: section.localPath,

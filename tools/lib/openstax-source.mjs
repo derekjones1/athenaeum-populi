@@ -1433,3 +1433,26 @@ export function auditExistingMath(
 
   return { structuralErrors: [], sections, books, summary };
 }
+
+/**
+ * Another module's CNXML, by id, from the pinned bundles of this checkout
+ * (null where none holds it): `keyedUnits`'s reader for a stem that points
+ * at an exercise of another module (20.4's printed 61 and 63).
+ */
+const LINKED_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..');
+const linkedModules = new Map();
+export function linkedModule(id) {
+  if (!/^m\d+$/.test(String(id ?? ''))) return null;
+  if (!linkedModules.has(id)) {
+    let found = null;
+    try {
+      const lock = loadSourceLock(LINKED_ROOT);
+      for (const bundleKey of lock.bundleKeys ?? Object.keys(lock.bundles)) {
+        const file = path.join(bundleSourceDirectory(LINKED_ROOT, lock, bundleKey), 'modules', id, 'index.cnxml');
+        if (existsSync(file)) { found = readFileSync(file, 'utf8'); break; }
+      }
+    } catch { found = null; }
+    linkedModules.set(id, found);
+  }
+  return linkedModules.get(id);
+}

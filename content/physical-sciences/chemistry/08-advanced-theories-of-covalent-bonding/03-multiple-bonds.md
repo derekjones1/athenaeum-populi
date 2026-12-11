@@ -98,13 +98,13 @@ the dipole moment points from the carbon atoms toward the nitrogen atom
 {{< textin
   question="A useful solvent that will dissolve salts as well as organic compounds is the compound acetonitrile, H₃CCN. It is present in paint strippers. Identify the hybrid orbitals used by the carbon atoms in the molecule to form σ bonds. Enter the hybrid orbitals used by the terminal carbon atom. Type any superscript as an ordinary number."
   answer="sp³"
-  hint="Count the regions of electron density around each carbon atom in the Lewis structure; a multiple bond counts as one region."
+  hint="Count the regions of electron density around each carbon atom in the Lewis structure; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="A useful solvent that will dissolve salts as well as organic compounds is the compound acetonitrile, H₃CCN. It is present in paint strippers. Identify the hybrid orbitals used by the carbon atoms in the molecule to form σ bonds. Enter the hybrid orbitals used by the central carbon atom. Type any superscript as an ordinary number."
   answer="sp"
-  hint="Count the regions of electron density around each carbon atom in the Lewis structure; a multiple bond counts as one region."
+  hint="Count the regions of electron density around each carbon atom in the Lewis structure; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< selfcheck question="A useful solvent that will dissolve salts as well as organic compounds is the compound acetonitrile, H₃CCN. It is present in paint strippers. Describe the atomic orbitals that form the π bonds in the molecule. Note that it is not necessary to hybridize the nitrogen atom." hint="Recall which orbitals of an atom are left out of hybridization, and which atoms the π bonds join." >}}
@@ -117,43 +117,43 @@ a nitrogen 2p orbital
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: ClNO (N is the central atom). Type any superscript as an ordinary number."
   answer="sp²"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: CS₂. Type any superscript as an ordinary number."
   answer="sp"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: Cl₂CO (C is the central atom). Type any superscript as an ordinary number."
   answer="sp²"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: Cl₂SO (S is the central atom). Type any superscript as an ordinary number."
   answer="sp³"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: SO₂F₂ (S is the central atom). Type any superscript as an ordinary number."
   answer="sp³"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: XeO₂F₂ (Xe is the central atom). Type any superscript as an ordinary number."
   answer="sp³d"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< textin
   question="Identify the hybridization of the central atom in the following molecule or ion that contains multiple bonds: ClOF₂⁺ (Cl is the central atom). Type any superscript as an ordinary number."
   answer="sp³"
-  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region."
+  hint="Draw the Lewis structure and count the regions of electron density around the central atom; a multiple bond counts as one region. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 ### Relate the concept of resonance to pi (π) bonding and electron delocalization
@@ -161,7 +161,7 @@ a nitrogen 2p orbital
 {{< textin
   question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: ozone (O₃) central O hybridization. Enter the hybridization. Type any superscript as an ordinary number."
   answer="sp²"
-  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one."
+  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< multiplechoice question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: ozone (O₃) central O hybridization. Are the electrons delocalized or localized?" answer="delocalized" hint="Draw the Lewis structure with the smallest formal charges, then ask whether more than one equivalent structure can be drawn that places the $\pi$ bond differently." >}}
@@ -172,7 +172,7 @@ localized
 {{< textin
   question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: carbon dioxide (CO₂) central C hybridization. Enter the hybridization. Type any superscript as an ordinary number."
   answer="sp"
-  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one."
+  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< multiplechoice question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: carbon dioxide (CO₂) central C hybridization. Are the electrons delocalized or localized?" answer="localized" hint="Draw the Lewis structure with the smallest formal charges, then ask whether more than one equivalent structure can be drawn that places the $\pi$ bond differently." >}}
@@ -183,7 +183,7 @@ localized
 {{< textin
   question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: nitrogen dioxide (NO₂) central N hybridization. Enter the hybridization. Type any superscript as an ordinary number."
   answer="sp²"
-  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one."
+  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< multiplechoice question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: nitrogen dioxide (NO₂) central N hybridization. Are the electrons delocalized or localized?" answer="delocalized" hint="Draw the Lewis structure with the smallest formal charges, then ask whether more than one equivalent structure can be drawn that places the $\pi$ bond differently." >}}
@@ -194,7 +194,7 @@ localized
 {{< textin
   question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: phosphate ion (PO₄³⁻) central P hybridization. Enter the hybridization. Type any superscript as an ordinary number."
   answer="sp³"
-  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one."
+  hint="Count the regions of electron density around the central atom in a Lewis structure: each σ bond, lone pair, or single unpaired electron counts as one. Section 8.2 Hybrid Atomic Orbitals gives the hybridization for each number of regions."
 >}}
 
 {{< multiplechoice question="For the following molecule, indicate the hybridization requested and whether or not the electrons will be delocalized: phosphate ion (PO₄³⁻) central P hybridization. Are the electrons delocalized or localized?" answer="delocalized" hint="Draw the Lewis structure with the smallest formal charges, then ask whether more than one equivalent structure can be drawn that places the $\pi$ bond differently." >}}

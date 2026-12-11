@@ -642,6 +642,9 @@ function condensedSpecies(part, readings) {
     text = text.slice(leading[0].length);
     if (!coef) return [];
   }
+  const salt = carboxylateSalt(text);
+  // `printed` keeps the formula's own canon, which `ionsOf` splits into ions.
+  if (salt && readings.length) return readings.slice(0, 1).map((species) => ({ ...species, canon: salt, loose: salt, printed: species.canon }));
   const symbols = text.replace(/[\d_^()=#≡+\-]/g, ' ').match(/[A-Z][a-z]?/g) ?? [];
   if (!BOND_SIGN.test(text) && new Set(symbols).size === symbols.length) return readings;
   if (readings.some((reading) => reading.charge) || /[\^+]/.test(text) || /-$/.test(text)) return readings;
@@ -657,6 +660,30 @@ function condensedSpecies(part, readings) {
     canon: graph, loose: graph, shown, atoms: reading.atoms, charge: 0, mass: null, atomic: null, expected: null,
     state, allotrope, coef, ligands: false, graph: reading.graphs[0],
   }];
+}
+
+/**
+ * A salt of a carboxylic acid written whole, the metal before or after the
+ * carboxylate in parentheses and the carboxylate written -COO or -CO₂
+ * (`Ca(CH₃CH₂COO)₂`, `(CH₃CH₂CO₂)₂Ca`; Chemistry 2e 20.3's printed 51(b)):
+ * one canon for every such writing — the metal, the two counts, and the
+ * structure of the acid the carboxylate is, read by check-condensed — or
+ * null. Only an equation species is read so; a carboxylate whose acid does
+ * not read as one structure (`C₂H₅COO`, a carbon count) is not.
+ */
+const NONMETALS = new Set(['H', 'He', 'B', 'C', 'N', 'O', 'F', 'Ne', 'Si', 'P', 'S', 'Cl', 'Ar', 'As', 'Se', 'Br', 'Kr', 'Te', 'I', 'Xe', 'At', 'Rn']);
+function carboxylateSalt(text) {
+  const plainText = String(text).replace(/_/g, '');
+  const match = /^([A-Z][a-z]?)(\d*)\(([^()]+?)(COO|CO2)\)(\d*)$/.exec(plainText)
+    ?? (/^\(([^()]+?)(COO|CO2)\)(\d*)([A-Z][a-z]?)(\d*)$/.exec(plainText) ?? []).slice(0);
+  if (!match.length) return null;
+  const [metal, metalCount, chain, , groupCount] = match[0].startsWith('(')
+    ? [match[4], match[5], match[1], match[2], match[3]]
+    : [match[1], match[2], match[3], match[4], match[5]];
+  if (NONMETALS.has(metal)) return null;
+  const acid = readCondensed(`${chain}COOH`);
+  if (acid.status !== 'read' || acid.graphs.length !== 1) return null;
+  return `S:${metal}${metalCount || '1'}:${groupCount || '1'}:G:${acid.graphs[0]}`;
 }
 
 /** One species of an equation: its formula readings, or its structure (condensedSpecies); [] when neither reads. */
@@ -1378,7 +1405,7 @@ function ionsOf(species, reactant) {
   if (species.charge !== 0 || species.mass !== null) return null;
   const acid = STRONG_ACIDS.get(species.canon);
   if (acid) return species.state === 'aq' ? [[acid[0], PROTON], [1, ionText(acid[1], acid[2])]] : null;
-  const salt = splitSalt(species.canon);
+  const salt = splitSalt(species.printed ?? species.canon);
   if (!salt) return null;
   if (species.state !== 'aq' && !(reactant && species.state === 's' && solubleByGuidelines(salt))) return null;
   return [[salt.cations, ionText(salt.cation, salt.cationCharge)], [salt.anions, ionText(salt.anion, salt.anionCharge)]];

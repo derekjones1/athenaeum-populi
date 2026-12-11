@@ -56,6 +56,7 @@ const GUIDE = {
   'formula-complex-ligand': 'Type subscripts as plain numbers, a complex in square brackets with a ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
   'equation-condensed': 'Type subscripts as plain numbers, a double bond as = and a triple bond as #, and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols (s), (l), (g), and (aq) are optional.',
+  'equation-condensed-ionic': 'Type subscripts as plain numbers, a double bond as = and a triple bond as #, a charge after ^, and the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state symbols (s), (l), (g), and (aq) are optional.',
   condensed: 'Type subscripts as plain numbers, a branch in parentheses after its carbon, a double bond as = and a triple bond as #: CH3CH(CH3)CH=CH2.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
@@ -83,8 +84,15 @@ const GUIDE = {
 // CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) needs the line that shows a charge, and
 // 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … is an inorganic reaction printed with
 // states (gate, December 10, 2026).
+// Such a key that also carries a charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ +
+// H₂O, under a stem that asks for condensed formulas) gets the one line that
+// says both: how to type a condensed formula and how to type a charge. Each
+// of the two lines above left out what the other says (gate, December 11,
+// 2026). A key with a state symbol and no bond is not read as condensed, as
+// above: 14.1's CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) keeps the ionic line.
 function guideFor(form, answer = '') {
   const key = String(answer);
+  if (form === 'equation' && /[⁺⁻^]/.test(key) && (/[=≡]/.test(key) || (!/\((?:s|l|g|aq)\)/.test(key) && equationHasStructure(key)))) return GUIDE['equation-condensed-ionic'];
   if (form === 'equation' && /[=≡]/.test(key)) return GUIDE['equation-condensed'];
   if (form === 'equation' && !/[⁺⁻^]|\((?:s|l|g|aq)\)/.test(key) && equationHasStructure(key)) return GUIDE['equation-condensed'];
   if (form === 'formula' && /\[/.test(key)) return GUIDE[/\((?:en|ox|EDTA)\)|(?:en|ox|EDTA)[\]\u2082-\u2089]/.test(key) ? 'formula-complex-ligand' : 'formula-complex'];

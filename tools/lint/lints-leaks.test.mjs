@@ -253,6 +253,28 @@ test('a selfcheck hint that covers two of its rubric clauses is an error', () =>
   assert(hasError(practice(rubricCheck('Plasma is the fluid portion of blood; formed elements are the nonfluid portion.', ['plasma is the fluid portion of blood', 'the formed elements are the nonfluid portion of blood'])), /restates 2/));
 });
 
+// 20.4's pyridine self-check, its hint as drafted: clause 1 copied word for
+// word, clause 3 ("…a hydrogen atom is bonded to the nitrogen atom instead")
+// only paraphrased, so the two-clause count saw one (checker of 20.4, L1).
+const PYRIDINE_CHECKS = [
+  'a six-membered ring of five carbon atoms and one nitrogen atom with alternating double bonds',
+  'in pyridine the nitrogen atom has a lone pair',
+  'in the pyridinium ion, drawn in square brackets with a plus charge outside them, a hydrogen atom is bonded to the nitrogen atom instead',
+];
+test('a Chemistry selfcheck hint that copies one rubric clause word for word is an error (20.4)', () => {
+  const drafted = practice(rubricCheck('Draw a six-membered ring of five carbon atoms and one nitrogen atom with alternating double bonds, then give the nitrogen atom of the ion one more bond.', PYRIDINE_CHECKS));
+  assert(hasError(drafted, /the hint copies the rubric clause "a six-membered ring of five carbon atoms and one nitrogen atom with alternating double bonds" word for word/, CHEM));
+  assert(!hasError(drafted, /restates 2/, CHEM), 'the two-clause count alone misses it');
+  // Case, punctuation, and spacing folded.
+  assert(hasError(practice(rubricCheck('Draw A Six-Membered Ring of five carbon atoms, and one nitrogen atom with alternating double bonds.', ['a six-membered ring of five carbon atoms and one nitrogen atom with alternating double bonds'])), /copies the rubric clause/, CHEM));
+  const fixed = practice(rubricCheck('Draw every atom, bond, and lone pair of each species, with the ion in square brackets and its charge outside them.', PYRIDINE_CHECKS));
+  assert(!hasError(fixed, /copies the rubric clause|restates/, CHEM), '20.4 as fixed');
+  // Under four words a copied clause names the topic (9.5, 1.1).
+  assert(!hasError(practice(rubricCheck('Recall the postulate about the average kinetic energy of the gas molecules.', ['the average kinetic energy', 'is proportional to the absolute temperature'])), /copies the rubric clause/, CHEM));
+  // Chemistry only: another book keeps the two-clause rule.
+  assert(!hasError(drafted, /copies the rubric clause/, BIO));
+});
+
 test('a selfcheck hint that names one clause or only a location is not a rubric leak', () => {
   assert(!hasError(practice(rubricCheck('Compare the two sequences with the frameshift panel of the mutation figure.', ['a frameshift mutation', 'deletion of an A at position 12'])), /restates/));
   assert(!hasError(practice(rubricCheck('Reread the Plant Tissues subsection and its figure.', ['meristems divide', 'dermal tissue protects'])), /restates/));

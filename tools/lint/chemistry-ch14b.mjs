@@ -79,8 +79,50 @@ export function disclosesAddedClosing(clause) {
   // sentence", "closed by a sentence" — not "a closing period added to the
   // sentence that introduces the table" or "each bare value set in a
   // sentence that names the quantity" (9.1, 1.4), which add no sentence.
-  return /\b(?:a|an|one|the|each) (?:closing )?(?:sentence|question)s?\b[^;,.]{0,60}?\badded\b|\badded (?:closing )?(?:sentence|question)s?\b|\b(?:closed|closing|closes|ending|ends|followed|given) (?:by|with|a|an) (?:(?:a|an|one|the) )?(?:added )?(?:closing )?(?:sentence|question)\b/.test(c)
+  return ADDED_SENTENCE.test(c)
     && /\benter\b|\bnam(?:e|es|ing)\b|\bask(?:s|ing)?\b|\btype\b|\bunits?\b|\bquantit(?:y|ies)\b|\b(?:says|saying) (?:what|which|how)\b/i.test(c);
+}
+const ADDED_SENTENCE = /\b(?:a|an|one|the|each) (?:closing )?(?:sentence|question)s?\b[^;,.]{0,60}?\badded\b|\badded (?:closing )?(?:sentence|question)s?\b|\b(?:closed|closing|closes|ending|ends|followed|given) (?:by|with|a|an) (?:(?:a|an|one|the) )?(?:added )?(?:closing )?(?:sentence|question)\b/;
+
+/*
+ * The "Draw …" closing of a self-check (December 11, 2026; checker of
+ * 20.4, L3): the Lewis-structure half of an exercise asked in a self-check
+ * under the same stem, closed "Draw the Lewis structure.", "Draw the Lewis
+ * structures.", or "Draw the equation using Lewis structures." (20.1–20.4).
+ * Unlike "Enter …", the source DOES write sentences that open "Draw" ("Draw
+ * a Lewis structure, predict the molecular geometry by VSEPR, and determine
+ * the hybridization of sulfur for the following: SO₂ molecule.", 8.2's lead-in,
+ * restated as a self-check's last sentence), so the added one is read by
+ * its shape: a self-check stem's LAST sentence, not its first, that opens
+ * "Draw" and is a plain clause of at most nine words — lower-case words
+ * and "Lewis", no comma, colon, formula, or "and" (every source "Draw"
+ * sentence of the pinned bundle asks two things, or names its subject
+ * with a comma, a colon, or a formula).
+ */
+const DRAW_CLOSING = /^Draw (?:[a-z]+|Lewis)(?: (?:[a-z]+|Lewis)){0,7}\.$/;
+export function addedDrawClosing(item) {
+  if (item.kind !== 'selfcheck') return null;
+  const sentences = String(item.params?.question ?? '').trim().split(/(?<=[.?!])\s+/);
+  const last = sentences.length > 1 ? sentences[sentences.length - 1] : '';
+  return DRAW_CLOSING.test(last) && !/ and /.test(last) ? last : null;
+}
+
+/**
+ * Does a footer clause name added "Draw …" closings? The book's words
+ * (20.1–20.4): "closed with a sentence saying so (“Draw the Lewis
+ * structure.”, …)", "its stem closing “Draw the equation using Lewis
+ * structures.”", "its stem closing with a sentence saying so", "its stem
+ * closing with a sentence saying to draw the structures". So: a quoted
+ * “Draw …” sentence, or an added or closing sentence (as for "Enter …")
+ * "saying so" or saying to draw, in a clause about a self-check, a Lewis
+ * structure, or a drawing. An "Enter …" clause does not cover it: 20.4's
+ * Practice clause named its added "Enter" sentences, and its two "Draw"
+ * closings went undisclosed under it.
+ */
+export function disclosesAddedDrawClosing(clause) {
+  const c = String(clause);
+  if (/“Draw [^”]*”/.test(c)) return true;
+  return ADDED_SENTENCE.test(c) && /\bsaying so\b|\b(?:saying|says) to draw\b|\bto draw\b/i.test(c) && /self-check|\bLewis\b|\bdraw/i.test(c);
 }
 
 /**
@@ -130,15 +172,32 @@ export function addedClosingUndisclosed(text, items) {
     const part = partOf(item.index);
     first[part] ??= item;
   }
-  const scopes = footerClauses(src).filter(disclosesAddedClosing).map(clauseScope);
+  const clauses = footerClauses(src);
+  const scopes = clauses.filter(disclosesAddedClosing).map(clauseScope);
   const NAME = { body: 'the Check Your Learning items in the body', practice: kc ? 'the items' : 'the Practice items' };
   const CLAUSE = { body: '"with a sentence added after each stem naming the quantity to enter" in the Check Your Learning clause', practice: '"with a sentence added after each fill-in stem saying what to enter" in the Practice clause' };
-  return Object.entries(first)
+  const hits = Object.entries(first)
     .filter(([part]) => !scopes.some((s) => s === 'both' || s === part))
     .map(([part, item]) => ({
       index: item.index,
       message: `${labelOf(item)}: ${NAME[part]} close with an added sentence (${JSON.stringify(addedClosing(item.params.question).slice(0, 50))}) and the footer names no such departure for them — add ${CLAUSE[part]} (playbook "The footer", "It names every departure from the source in one clause each")`,
     }));
+  // The "Draw …" closings of self-checks, read the same way by part, each
+  // part needing a clause that names THOSE sentences (`disclosesAddedDrawClosing`).
+  const firstDraw = {};
+  for (const item of items) {
+    if (!addedDrawClosing(item)) continue;
+    firstDraw[partOf(item.index)] ??= item;
+  }
+  const drawScopes = clauses.filter(disclosesAddedDrawClosing).map(clauseScope);
+  for (const [part, item] of Object.entries(firstDraw)) {
+    if (drawScopes.some((s) => s === 'both' || s === part)) continue;
+    hits.push({
+      index: item.index,
+      message: `${labelOf(item)}: ${NAME[part]} include self-checks closing with an added sentence (${JSON.stringify(addedDrawClosing(item))}) and the footer names no such departure for them — add "its stem closing with a sentence saying so (“${addedDrawClosing(item)}”)" to that exercise's clause (playbook "The footer", "It names every departure from the source in one clause each")`,
+    });
+  }
+  return hits.sort((a, b) => a.index - b.index);
 }
 
 // ---- 2. a reveal that answers a later item of its group ---------------------
@@ -381,6 +440,8 @@ export const CH14B_LINTS = Object.freeze({
  * landings, Knowledge Checks, appendices). added-closing-undisclosed: 15
  * hits (14 a body's Check Your Learning closings the footer never named,
  * chapters 1–11, and 12.7's Practice), cleared by footer clauses, then 0.
+ * Its "Draw …" reading (December 11, 2026): 17 added closings found, all in
+ * chapter 20, 0 hits (20.4's two were disclosed after its checker's reading).
  * selfcheck-answers-later-item: 42 before the label and contrast narrowing
  * (7.6's VSEPR group, 8.2's hybridization groups, 13.2's direction items),
  * 0 after; its equation-or-reverse reading 2 (14.1, the acid self-checks

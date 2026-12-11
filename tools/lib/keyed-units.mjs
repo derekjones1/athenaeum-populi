@@ -1430,9 +1430,30 @@ export function splittingStem(exercise, document) {
  * `answerMedia` lists the images its answer holds. A stem that takes its
  * parts from another exercise is split by them (`splittingStem`).
  */
-export function keyedUnits(xml) {
+export function keyedUnits(xml, { linked = null } = {}) {
   const document = typeof xml === 'string' ? parseXml(xml) : xml;
   const whole = [];
+  // An exercise whose stem points at an exercise of ANOTHER module — "…the
+  // change in hybridization during the reactions in [Exercise 20.26]"
+  // (20.4's printed 61 and 63, `<link target-id document="m68846">`): two
+  // such stems are one text, and only the exercise each points at tells them
+  // apart. With a reader for the other module (`linked`, the module id to
+  // its CNXML or null), the unit carries that exercise's id and stem as
+  // `refersTo` and `refersStem`, which `unitFor` reads to choose between
+  // stems that tie. Its parts are not borrowed (`splittingStem` reads this
+  // module only).
+  const crossReference = (problem) => {
+    if (!linked) return null;
+    for (const link of descendants(problem, (node) => localName(node) === 'link' && node.attributes['target-id'] && node.attributes.document)) {
+      const other = linked(link.attributes.document);
+      if (!other) continue;
+      const target = descendants(typeof other === 'string' ? parseXml(other) : other, (node) => localName(node) === 'exercise'
+        && node.attributes.id === link.attributes['target-id'])[0];
+      const theirs = target ? firstElement(target, 'problem') : null;
+      if (theirs) return { refersTo: target.attributes.id, refersStem: stemText(theirs), refersModule: link.attributes.document };
+    }
+    return null;
+  };
   for (const section of descendants(document, (node) => localName(node) === 'section'
     && (node.attributes.class || '') === KEYED_EXERCISE_CLASS)) {
     for (const exercise of descendants(section, (node) => localName(node) === 'exercise')) {
@@ -1444,11 +1465,13 @@ export function keyedUnits(xml) {
       // isotopes"): the page restates the other exercise's text beside this
       // one's words, and `unitFor` reads that item as THIS exercise.
       const referenced = solution ? referencedExercise(exercise, document) : null;
+      const elsewhere = solution && !referenced ? crossReference(problem) : null;
       whole.push({
         id: exercise.attributes.id || '', cls: KEYED_EXERCISE_CLASS, stem: stemText(problem), marked: splittingStem(exercise, document),
         keyed: Boolean(solution), answer: solution ? answerText(solution) : '',
         answerMarked: solution ? markedStemText(solution) : '',
         ...(referenced ? { refersTo: referenced.attributes.id || '', refersStem: stemText(firstElement(referenced, 'problem')) } : {}),
+        ...(elsewhere ?? {}),
       });
     }
   }
@@ -2177,7 +2200,14 @@ export function unitFor(linkedQuestion, units, item = {}) {
     // above" under that image's mediafigure).
     const shown = (candidate) => Number(Boolean(item.figure && candidate)
       && candidate.readings.some(({ unit }) => !unit.label && (unit.media || []).includes(item.figure)));
-    const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
+    // …and, between two whole exercises whose stems are one text that point
+    // at different exercises of another module (20.4's printed 61 and 63,
+    // `refersModule`), the one whose referenced exercise the item restates
+    // more of ("…during the following reaction: 2-butene reacts with
+    // chlorine.").
+    const restated = (candidate) => (candidate ? Math.max(0, ...candidate.readings
+      .filter(({ unit }) => unit.refersModule && unit.refersStem).map(({ unit }) => tokenSimilarity(question, unit.refersStem))) : 0);
+    const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || restated(group) - restated(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
     if (!best || better > 0) best = group;
   }
   if (!best) return null;

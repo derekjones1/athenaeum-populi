@@ -3579,6 +3579,25 @@ test('an equation field keyed in condensed formulas shows the condensed guide', 
   await expect(acetic.locator('.ap-textin-guide')).toHaveText(/a charge after \^/);
 });
 
+// A condensed key that carries a charge (20.4's methylamine with H₃O⁺, and
+// 14.1's NH₃ + OCH₃⁻) once had to choose between the condensed line and the
+// ionic one; it shows the one line that says both, as its description (gate,
+// December 11, 2026).
+test('an equation field keyed in condensed formulas with a charge shows the guide that says both', async ({ page }) => {
+  const ready = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide'));
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases/');
+  const methoxide = page.locator('text-in[data-answer="NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH"]');
+  await expect(methoxide).toHaveCount(1);
+  await waitForUpgrade(methoxide, ready);
+  const guide = methoxide.locator('.ap-textin-guide');
+  await expect(guide).toHaveText('Type subscripts as plain numbers, a double bond as = and a triple bond as #, a charge after ^, and the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state symbols (s), (l), (g), and (aq) are optional.');
+  expect(await methoxide.locator('.ap-textin-field').getAttribute('aria-describedby')).toBe(await guide.getAttribute('id'));
+  // The field beside it, NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O, holds no structure and keeps the ionic line.
+  const ammonium = page.locator('text-in[data-answer="NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O"]');
+  await waitForUpgrade(ammonium, ready);
+  await expect(ammonium.locator('.ap-textin-guide')).toHaveText(/a charge after \^, and the arrow as ->: Cu\^2\+/);
+});
+
 // The first Chemistry Knowledge Check (November 11, 2026). A check of this
 // book carries what no other book's does: measured-quantity fill-ins and
 // typed formulas, each re-asking a worked example, on a page with no hints

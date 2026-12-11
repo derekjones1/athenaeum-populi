@@ -1440,14 +1440,35 @@ export function lintLeaks(src, filename = '') {
     }
   }
 
+  // Widened for Chemistry (December 11, 2026; checker of 20.4, L1): ONE
+  // clause of four or more words that the hint repeats word for word —
+  // case, punctuation, and spacing folded (`normalizeText`) — is a hit on
+  // its own, whatever the other clauses. 20.4's pyridine hint, "Draw a
+  // six-membered ring of five carbon atoms and one nitrogen atom with
+  // alternating double bonds, then give the nitrogen atom of the ion one
+  // more bond", copied clause 1 and only paraphrased clause 3, so the
+  // two-clause count saw one. Under four words a copied clause is a topic
+  // ("the average kinetic energy", 9.5; "a tentative explanation", 1.1),
+  // the case the one-clause allowance above keeps.
+  const VERBATIM_CLAUSE_WORDS = 4;
   for (const item of items) {
     if (item.kind !== 'selfcheck' || !item.closed || !(item.params.hint || '').trim()) continue;
     const parts = item.inner.split(/^[ \t]*===CHECKS===[ \t]*$/m);
     if (parts.length !== 2) continue;
-    const covered = parts[1].split('\n').map((c) => c.trim()).filter(Boolean)
-      .filter((c) => phraseCoverage(c, item.params.hint) >= 0.8);
+    const clauses = parts[1].split('\n').map((c) => c.trim()).filter(Boolean);
+    const covered = clauses.filter((c) => phraseCoverage(c, item.params.hint) >= 0.8);
     if (covered.length >= 2) {
       err(item.index, `${labelOf('selfcheck', item.params)}: the hint restates ${covered.length} of its rubric clauses (${covered.map((c) => JSON.stringify(c)).join(', ')}) — a hint says WHERE to look (the subsection, paragraph, or figure), never the points the answer must make`);
+      continue;
+    }
+    if (!chemistry) continue;
+    const hint = ` ${normalizeText(item.params.hint)} `;
+    const copied = clauses.find((c) => {
+      const folded = normalizeText(c);
+      return folded.split(' ').filter(Boolean).length >= VERBATIM_CLAUSE_WORDS && hint.includes(` ${folded} `);
+    });
+    if (copied) {
+      err(item.index, `${labelOf('selfcheck', item.params)}: the hint copies the rubric clause ${JSON.stringify(copied)} word for word — a hint says WHERE to look (the subsection, paragraph, or figure), never the points the answer must make`);
     }
   }
 

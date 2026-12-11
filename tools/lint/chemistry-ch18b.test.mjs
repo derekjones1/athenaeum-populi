@@ -70,6 +70,15 @@ test('a geometry field accepts the adjective and the noun of its shape, and noth
   assert.match(run(geometryAcceptSet, textin('What is the shape of the molecule?', 'tetrahedral'))[0].message, /lacks accept="tetrahedron"/, 'a paired shape name is a geometry key whatever its closing (the older pair rule, retired December 10, 2026)');
 });
 
+test('a geometry field accepts the second name an answer image prints beside its key, and no other (20.4, IMAGE_LABELS)', () => {
+  const pyridine = (accept) => textin('What are the hybridizations, electron domain geometries, and molecular geometries about the nitrogen atoms in pyridine and in the pyridinium ion? Enter the molecular geometry about the nitrogen atom in pyridine.', 'bent', accept);
+  assert.deepEqual(run(geometryAcceptSet, pyridine('nonlinear')), [], 'the image prints "nonlinear or bent"');
+  assert.deepEqual(run(geometryAcceptSet, pyridine('nonlinear|angular')), [], 'and the table\'s other name of the bent shape (the keys gate reads the same table)');
+  assert.match(run(geometryAcceptSet, pyridine('nonlinear|linear'))[0].message, /"linear", another shape's name/);
+  assert.match(run(geometryAcceptSet, pyridine('non-linear'))[0].message, /"non-linear", no form of the shape/, 'a spelling the image does not print');
+  assert.match(run(geometryAcceptSet, textin('x. Enter the molecular structure.', 'linear', 'nonlinear'))[0].message, /"nonlinear", no form of the shape/, 'the second name of another key');
+});
+
 test('a landing\'s description names every section of its Sections list (18.10)', () => {
   const LANDING = 'content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/_index.md';
   const landing = (description, ...titles) => `---\ntitle: X\ndescription: Representative Metals — ${description}\n---\n\nIntro.\n\n## Sections\n\n${titles.map((title) => `- **${title}** — describing it.`).join('\n')}\n\n---\n\n<small>Footer.</small>\n`;

@@ -2782,23 +2782,59 @@ export function lintHugo(src, filename = '', options = {}) {
     const stem = cut === -1 ? '' : text.slice(0, cut + 1);
     return stem.split(' ').length >= 8 ? stem : '';
   };
+  // A choice asked of each lettered thing a figure shows, under one source
+  // stem, takes one item per letter, each stem whole but for the letter
+  // (20.3's Check Your Learning: "…the marked carbon atom in molecule (a) …",
+  // "(b)", "(c)"), and the `choice-with-reason` row puts the source's answer
+  // after them as ONE self-check. Those are parts too: stems word for word
+  // the same but for one "(x)" token, and the self-check right after them
+  // whose model answer prints every part's letter and whose question keeps
+  // a sentence of the parts' stem (gate, December 11, 2026). Any other
+  // difference — a datum, a second word — still counts the items one by one.
+  const letterPartsOf = (a, b) => {
+    const left = withoutFormClosing(String(a ?? '').split(/\s+/).filter(Boolean).join(' ')).split(' ');
+    const right = withoutFormClosing(String(b ?? '').split(/\s+/).filter(Boolean).join(' ')).split(' ');
+    if (left.length !== right.length || left.length < 8) return null;
+    const differ = left.map((word, i) => (word === right[i] ? -1 : i)).filter((i) => i >= 0);
+    if (differ.length !== 1) return null;
+    const letter = (word) => /^\(([a-z])\)[,.;:]?$/.exec(word)?.[1];
+    const [x, y] = [letter(left[differ[0]]), letter(right[differ[0]])];
+    return x && y ? [x, y] : null;
+  };
+  const sentencesOf = (text) => String(text ?? '').split(/\s+/).filter(Boolean).join(' ')
+    .split(/(?<=[.?;])\s+/).filter((sentence) => sentence.split(' ').length >= 8);
+  const reasonOfParts = (selfcheck, letters, partQuestion) => {
+    const answer = String(selfcheck.inner ?? '').split('===CHECKS===')[0];
+    if (!letters.every((x) => answer.includes(`(${x})`))) return false;
+    const question = String(selfcheck.params?.question ?? '').split(/\s+/).filter(Boolean).join(' ');
+    return sentencesOf(partQuestion.replace(/\([a-z]\)/g, '')).some((sentence) => question.includes(sentence));
+  };
   let previousQuestionEnd = -1;
   let previousLeadIn = '';
   let previousSharedStem = '';
+  let previousQuestion = '';
+  let letterRun = [];
   let consecutiveQuestions = 0;
-  for (const { index, end, params } of practiceQuestions) {
+  for (const question of practiceQuestions) {
+    const { index, end, params } = question;
     const adjacent = previousQuestionEnd >= 0 && src.slice(previousQuestionEnd, index).trim() === '';
     const leadIn = leadInOf(params?.question);
     const sharedStem = sharedStemOf(params?.question);
+    const letters = adjacent ? letterPartsOf(previousQuestion, params?.question) : null;
+    const reason = adjacent && letterRun.length >= 2 && selfchecks.includes(question)
+      && reasonOfParts(question, letterRun, previousQuestion);
     const samePart = adjacent && ((leadIn !== '' && leadIn === previousLeadIn)
-      || (sharedStem !== '' && sharedStem === previousSharedStem));
+      || (sharedStem !== '' && sharedStem === previousSharedStem)
+      || letters !== null || reason);
     if (!samePart) consecutiveQuestions = adjacent ? consecutiveQuestions + 1 : 1;
     if (!isKnowledgeCheck && !samePart && consecutiveQuestions === 4 && !inPracticeBlock(index)) {
       err(index, 'more than three consecutive interactive questions — keep each practice set to 2–3 questions');
     }
+    letterRun = letters ? (letterRun.length ? [...letterRun, letters[1]] : letters) : [];
     previousQuestionEnd = end;
     previousLeadIn = leadIn;
     previousSharedStem = sharedStem;
+    previousQuestion = params?.question ?? '';
   }
 
   // ---- fillin shortcode rules ----------------------------------------------

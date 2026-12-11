@@ -13,6 +13,8 @@
  * `hedgedDrawingWithoutSample`).
  */
 import { readPlain } from '../lib/rubric-run.mjs';
+import { shapeOf } from '../lib/shape-names.mjs';
+import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import {
   CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING,
@@ -194,9 +196,107 @@ export function stemPrintsSiblingKey(text, items) {
   return hits;
 }
 
+/* ---------------------------------------------------------------------------
+ * 3. A recall hint with no home. "A hint names the section that teaches
+ * what the item needs and this page does not" (chemistry.md, page skeleton).
+ * 20.3's nine geometry fields hinted "…recall the geometry that number
+ * gives" on a page whose body never prints "tetrahedral" — the rule is
+ * Section 7.6's (checker of 20.3, finding 2). Read: a `textin` keyed with a
+ * molecular shape (any name of `SHAPES`, tools/lib/shape-names.mjs) or a
+ * hybridization (sp, sp², sp³, sp³d, sp³d²), on a page whose body
+ * (outside every shortcode — items, figures and their alts — and the
+ * footer) prints no name of the key's shape, or not the key's
+ * hybridization, must carry a hint that names a section ("Section 7.6"). A
+ * page that teaches the word sends the learner to its own paragraph, and
+ * its hint may say "recall" without a section. Two hints are homed on the
+ * page already: one that points into it ("the figure of molecular
+ * structures in the body of this section", 7.6's ClF₅ field), and none at
+ * all — a Knowledge Check's items carry no hint, under a heading that
+ * names the section.
+ */
+const SUPERSCRIPT_DIGITS = { '²': '2', '³': '3', '¹': '1' };
+/** A hybridization written plainly ("sp3d2"), or null: superscripts, `^`, braces, and `<sup>` read as digits. */
+export function hybridWord(value) {
+  const plain = String(value ?? '').replace(/<\/?sup>/g, '').replace(/[²³¹]/g, (d) => SUPERSCRIPT_DIGITS[d]).replace(/[\^{}$\s]/g, '').toLowerCase();
+  return /^sp(?:[23]|3d2?)?$/.test(plain) ? plain : null;
+}
+/** The hybridizations a text prints, plainly written. */
+function hybridsPrinted(text) {
+  const plain = String(text).replace(/<\/?sup>/g, '').replace(/[²³¹]/g, (d) => SUPERSCRIPT_DIGITS[d]).replace(/\\(?:text|mathrm)\{([^}]*)\}/g, '$1').replace(/\^\{?([0-9d]+)\}?/g, '$1');
+  return new Set([...plain.matchAll(/(?<![\p{L}\p{N}])sp(?:[23](?:d2?)?)?(?![\p{L}\p{N}])/giu)].map((m) => m[0].toLowerCase()));
+}
+const SECTION_NAMED = /\bSections? \d+\.\d+\b/;
+const HOMED_ON_PAGE = /\bthis (?:section|page)\b|\bthe body\b|\b(?:figure|table|drawing|diagram)s?\b[^.;]*\babove\b/i;
+/** The page's body: front matter, every shortcode (items, figures and their alts), and the footer blanked; tables, headings, and displays kept — a shape a page's table prints is taught there (7.6's VSEPR table). */
+const SHORTCODE_KINDS = ['fillin', 'multiplechoice', 'graphplot', 'textin', 'selfcheck', 'sortbins', 'mediafigure'];
+function bodyOutsideShortcodes(text) {
+  let s = String(text).replace(/^---\n[\s\S]*?\n---\n/, blankPreservingOffsets);
+  for (const kind of SHORTCODE_KINDS) {
+    for (const sc of [...shortcodes(s, kind)]) s = s.slice(0, sc.index) + blankPreservingOffsets(s.slice(sc.index, sc.end)) + s.slice(sc.end);
+  }
+  return s.replace(/\{\{[<%][\s\S]*?[%>]\}\}/g, blankPreservingOffsets).replace(/<small>[\s\S]*?<\/small>/g, blankPreservingOffsets);
+}
+
+export function recallHintWithoutSection(text, items) {
+  const candidates = items.filter((item) => item.kind === 'textin' && item.params?.answer);
+  if (!candidates.length) return [];
+  const prose = bodyOutsideShortcodes(text);
+  const folded = ` ${normalizeText(prose)} `;
+  let hybrids = null;
+  const hits = [];
+  for (const item of candidates) {
+    const key = String(item.params.answer).trim();
+    const shape = shapeOf(key.toLowerCase());
+    const hybrid = shape ? null : hybridWord(key);
+    if (!shape && !hybrid) continue;
+    const printed = shape
+      ? shape.forms.some((form) => folded.includes(` ${normalizeText(form)} `))
+      : (hybrids ??= hybridsPrinted(prose)).has(hybrid);
+    const hint = String(item.params.hint ?? '').trim();
+    if (printed || !hint || SECTION_NAMED.test(hint) || HOMED_ON_PAGE.test(hint)) continue;
+    hits.push({ index: item.index, message: `textin ("${String(item.params.question ?? '').slice(0, 50)}…"): keyed ${JSON.stringify(key)}, ${shape ? 'a molecular geometry' : 'a hybridization'} this page's own prose never prints, and its hint names no section — a hint names the section that teaches what the item needs and this page does not ("…, from Section 7.6 Molecular Structure and Polarity.", plain text, no link) (chemistry.md, page skeleton)` });
+  }
+  return hits;
+}
+
+/* ---------------------------------------------------------------------------
+ * 4. An ion's drawing without its bracket-and-charge clause. "An ion's
+ * drawing has a rubric clause for its brackets and charge, worded from the
+ * model answer's own sentence" (chemistry.md, the `drawing` row). 20.4's
+ * methyl amine equation drawing said "the methyl ammonium ion, in square
+ * brackets with a plus charge outside them" and no clause carried it
+ * (checker of 20.4, defect 5 and L4). Read: a `selfcheck` whose model
+ * answer holds a figure, and whose own sentences (outside the figure and
+ * its alt) name an ion and say its brackets or its charge, has a rubric
+ * clause that says them too — "bracket", "charge", "plus sign", "minus
+ * sign", or a formula printed with its charge ("PH₄⁺", "Cl⁻"). The alt
+ * alone is no signal, nor is a formal charge: 8.2's match-head drawing
+ * brackets an ion the model answer says the drawing gets wrong, and speaks
+ * only of the formal charges a later part asks.
+ */
+const ION_SAID = /\bions?\b/i;
+const BRACKETS_OR_CHARGE_SAID = /\bbracket|(?<!\bformal )\bcharges?\b/i;
+const CLAUSE_SAYS_IT = /\bbracket|\bcharge|[⁺⁻]|\bplus sign\b|\bminus sign\b/i;
+export function ionDrawingWithoutBracketClause(text, items) {
+  const hits = [];
+  for (const item of items) {
+    if (item.kind !== 'selfcheck') continue;
+    const [model, rubric] = String(item.inner ?? '').split(/^[ \t]*===CHECKS===[ \t]*$/m);
+    if (rubric === undefined || !/\{\{<\s*mediafigure\b/.test(model)) continue;
+    const said = model.replace(/\{\{<\s*mediafigure\b[\s\S]*?\{\{<\s*\/mediafigure\s*>\}\}/g, ' ').replace(/\{\{<[\s\S]*?>\}\}/g, ' ');
+    if (!ION_SAID.test(said) || !BRACKETS_OR_CHARGE_SAID.test(said)) continue;
+    const clauses = rubric.split('\n').map((line) => line.trim()).filter(Boolean);
+    if (clauses.some((clause) => CLAUSE_SAYS_IT.test(clause))) continue;
+    hits.push({ index: item.index, message: `selfcheck ("${String(item.params.question ?? '').slice(0, 50)}…"): the model answer draws an ion and says its brackets or charge, and no rubric clause does — an ion's drawing has a rubric clause for its brackets and charge, a run of the model answer's own sentence (chemistry.md, the \`drawing\` row)` });
+  }
+  return hits;
+}
+
 export const CH20_LINTS = Object.freeze({
   'rubric-lowercased-symbol': rubricLowercasedSymbol,
   'stem-prints-sibling-key': stemPrintsSiblingKey,
+  'recall-hint-without-section': recallHintWithoutSection,
+  'ion-drawing-without-bracket-clause': ionDrawingWithoutBracketClause,
 });
 
 /**
@@ -210,6 +310,12 @@ export const CH20_LINTS = Object.freeze({
  *     SO₄²⁻: a
  *     reorder or a ruling, the parent's to decide. Off until it is settled
  *     (20.1's printed 17(b), the case that asked for it, was fixed in round 1).
+ * Measured December 11, 2026 on every Chemistry page:
+ *   recall-hint-without-section — 6 hits, all in 8.3 Multiple Bonds (sp³
+ *     and sp³d fields whose hints named no section); the hints of those
+ *     families now name Section 8.2, and the lint is on.
+ *   ion-drawing-without-bracket-clause — 1 hit, 7.6's CS₃²⁻ self-check,
+ *     whose rubric gained the clause; the lint is on.
  * A lint goes on by adding its name to this list.
  */
-export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol']);
+export const CH20_LINTS_ON = Object.freeze(['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);

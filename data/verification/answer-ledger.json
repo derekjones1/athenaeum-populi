@@ -1464,6 +1464,15 @@
     "result": "agrees"
    }
   },
+  "0279c336f1ea3148": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp61577168 (printed 59), condensed equation as printed in MathML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source keys the hydronium form (fs-idp61577168); the grader reads H⁺ for H₃O⁺ with water dropped as the same net ionic equation and grades the alternate correct, as the page’s own drawing of the reaction writes it."
+   }
+  },
   "027eb0530783941f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -8489,6 +8498,14 @@
     "result": "agrees"
    }
   },
+  "0ea5cf1a2168b682": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0eab72ae64cef2e9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -9131,14 +9148,6 @@
   "0fb05db1b405350a": {
    "verdict": "ok",
    "note": "cloze from body sentence fs-idp233041184, whole sentence quoted (principle corrected to principal) (natural-sources floor filler)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "0fb1ab151cf1290b": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (b)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -9893,6 +9902,14 @@
    "note": "glossary recall: water potential — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "1124942d6698b8e3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp118104208 part (a): 'sp², delocalized' | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -11388,14 +11405,6 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
-    "result": "agrees"
-   }
-  },
-  "1398ce96483eb313": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (a)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -14152,6 +14161,14 @@
   "180320978dcfca1f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1804bd08d8fc9005": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (e): \"all are tetrahedral except the right-most two carbons\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -17676,6 +17693,14 @@
     "result": "agrees"
    }
   },
+  "1e226b01736e73e8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image label under the pyridinium ion \"trigonal planar, sp²\" — the sp²",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1e22db6428117c36": {
    "verdict": "ok",
    "note": "KC 7 43.5 § body Human Gestation (fs-idm26835440), m66677 — parent re-read against the module",
@@ -20090,6 +20115,14 @@
   "225db1e3e0cb5d93": {
    "verdict": "ok"
   },
+  "225fcbf32c5a1eb7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp41306208 (printed 55), \"Trimethyl amine: trigonal pyramidal\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "226067506b25da4c": {
    "verdict": "ok",
    "note": "source MC fs-id1167661485741, key B (coccidioidomycosis/Valley fever) matches CNXML solution | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -20854,6 +20887,10 @@
   "23da85997e315469": {
    "verdict": "ok"
   },
+  "23db72458a6bf082": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate."
+  },
   "23e07baf3c3534ae": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -21475,6 +21512,15 @@
   "25162b5c57ecd7e3": {
    "verdict": "ok",
    "note": "cos(105deg)=cos(45+60); Math.cos(105 deg in rad) vs (sqrt2-sqrt6)/4 agree to 1e-12. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "251d909a2f2f3081": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp40990752 part (a): MathML equation in solution fs-idm42939088",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same equation as the key (fs-idp40990752(a)) with the reactants in the other order and the carboxyl group written CO₂; the equation form takes either order and reads the species by structure, and the alternate grades correct."
+   }
   },
   "252093948b1cb675": {
    "verdict": "ok",
@@ -26161,6 +26207,14 @@
     "result": "agrees"
    }
   },
+  "2d7a36ac321a01c5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp41306208 (printed 55), trimethyl ammonium ion sp³",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2d7b8979a114d75d": {
    "verdict": "ok",
    "note": "source exercise fs-idp52202560 for reaction (b) of omitted fs-idp171005680: oxidizing agent O2",
@@ -26199,6 +26253,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "2d9266fb0c2929f1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (d): CH3COOH",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source keys CH₃COOH (fs-idp58454944(d)); CH₃CO₂H is the same structure and both grade correct."
    }
   },
   "2d9390c8f48c71af": {
@@ -26461,6 +26524,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "2e1a30bf79868863": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp95037440 \"A water molecule is eliminated from the reaction, and the amide is formed from the remaining pieces of the carboxylic acid and the amine\"; H₂O accepted as the module prints it in the amidation drawing",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "An added recall item on the sentence “A water molecule is eliminated from the reaction” (m68849); H₂O is an accept member and grades correct."
    }
   },
   "2e1a87fe461e8493": {
@@ -27046,6 +27118,14 @@
   "2ef3211d7a0c9918": {
    "verdict": "ok",
    "note": "CT fs-id3090741, model answer = solution fs-id2048194 verbatim; angiogenesis defined fs-id1883512"
+  },
+  "2ef43ee63e8bd1e1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (d): \"the acid carbon is trigonal planar\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2ef519a253294dcb": {
    "verdict": "ok",
@@ -27720,6 +27800,14 @@
     "result": "agrees"
    }
   },
+  "30085894aef454d7": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "300af6bd90a12163": {
    "verdict": "ok",
    "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass"
@@ -28256,6 +28344,14 @@
     "result": "agrees"
    }
   },
+  "30f4f7afddc626f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (d) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "30f9357fcad5fd5c": {
    "verdict": "ok"
   },
@@ -28763,6 +28859,14 @@
     "result": "agrees"
    }
   },
+  "31e680be296c2dc9": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm15460912, molecule (a): \"reduced\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "31e954c152388d7d": {
    "verdict": "ok",
    "note": "key-term recall: pinworm; printed in § Nematoda (Roundworms): \"Of all nematode infections in the United States, pinworm (caused by Enterobius vermicularis ) is the most common.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -29248,6 +29352,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "32d7b2c94d2addad": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp82703040: solution fs-idp60995632 verbatim"
   },
   "32d948ad91a300ac": {
    "verdict": "ok",
@@ -30436,6 +30544,14 @@
     "result": "agrees"
    }
   },
+  "3524281a5f9024fd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (c) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "35248ed68948d883": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp23171216, first question (violate any idea?): source answer 'This does not violate any of Dalton's postulates' -> no; image CNX_Chem_02_01_Dalton8_img counted: 4 green + 2 blue before and after",
@@ -30982,6 +31098,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp87226080 (lead-in, scope parenthesis added) — model answer the source solution | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
   },
+  "3612748b79c98362": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (e): \"the right-most two carbons, which are trigonal planar\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "36189ce4aa68b282": {
    "verdict": "ok",
    "note": "re-keyed from the author's 'all of the above' to option b per erratum 166: the module never teaches transplant rejection or children's risks; its Predicting Disease Risk subsection teaches option b directly; disclosed in DISCLOSED_DEVIATIONS kind 'key' | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -31009,6 +31133,14 @@
   "36201e6e51aa7293": {
    "verdict": "ok",
    "note": "author-built from § Microbes and Viruses in Genetic Research, Check Your Understanding: \"What did Hämmerling prove with his experiments on Acetabularia ?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "362241b8472188b1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp118104208 part (d): 'sp³, delocalized' | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -32299,6 +32431,14 @@
     "result": "agrees"
    }
   },
+  "38acf8b0941e6416": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm15460912, molecule (b): \"oxidized\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "38b122fe573368b1": {
    "verdict": "ok",
    "note": "Sortbins from tbl-ch27_02 + fs-id2102407 first three medical / last five ingested.",
@@ -32745,10 +32885,6 @@
   },
   "3970a521965b7f74": {
    "verdict": "ok"
-  },
-  "3971bef6f92cb6ca": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp122940912 — model answer the source solution; ollowing ion, including resonance structures where appropriate: CS₃²⁻."
   },
   "3971c1b89035eb6a": {
    "verdict": "ok",
@@ -36222,6 +36358,15 @@
   "3faed5fa8d97052e": {
    "verdict": "ok"
   },
+  "3fb04df361412387": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (b): CH3COCH3 (MathML)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same structure as the key CH₃COCH₃ (fs-idp58454944(b), set in MathML in the source); grades correct by structure."
+   }
+  },
   "3fb19a6a35042e6a": {
    "verdict": "ok",
    "note": "Section Exercise 39 part a: c=50, B=21deg, a=c*cos(21deg)=46.6790, computed with node; matches CNXML solution."
@@ -37362,6 +37507,14 @@
   "419b586c862689e5": {
    "verdict": "ok",
    "note": "source exercise fs-idp32131696: Tl Z = 81, Tl⁺ 80 e, loses 6p¹; source configuration matches",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "41a2bf3241380645": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp118104208 part (c): 'sp², delocalized' | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -38698,6 +38851,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "4426a8c55a451026": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image label under pyridine \"(nonlinear or bent)\" — molecular geometry, nonlinear in accept; angular accepted (ruling G1; Sections 7.6, 8.2 accept it)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The answer image prints “nonlinear or bent” (m68849 fs-idm49015296); the item keys bent and accepts nonlinear and angular, the name Sections 7.6 and 8.2 accept, so the alternate grades correct."
    }
   },
   "44318ab624f8ff36": {
@@ -42167,6 +42329,14 @@
   "4a452b9d77c9a617": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4a477ec2fad2289d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp41306208 (printed 55), \"trimethyl ammonium ion: tetrahedral\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -46395,14 +46565,6 @@
     "result": "agrees"
    }
   },
-  "5209c103abb95344": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (c)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "520adce6877f91ce": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -46927,6 +47089,10 @@
    "verdict": "ok",
    "note": "CT fs-id1432129 solution fs-id890816 verbatim; rubric clauses copied from it"
   },
+  "53047ebb5f1c2e4b": {
+   "verdict": "ok",
+   "note": "Rubric clause changed by the parent on December 11, 2026 (the first clause now reads “three resonance structures, each in brackets with the charge 2−”, a run of the model answer’s words, so the drawing’s brackets and charge are checked); question, figure, and model answer unchanged from the record verified before."
+  },
   "530f217bc99e0d73": {
    "verdict": "ok",
    "note": "glossary recall: cell-mediated immune response (fs-idm186893504) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -46960,14 +47126,6 @@
    "note": "author-built from § Viroids, Check Your Understanding: \"What is the genome of a viroid made of?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "531b68854ccf428c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp37364832 part (b): central carbon sp",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -47783,6 +47941,14 @@
   },
   "5476050fef5cb61a": {
    "verdict": "ok"
+  },
+  "5478cc841aa5e1e2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (f) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "5478e9205d7e75a1": {
    "verdict": "ok",
@@ -53068,6 +53234,14 @@
    "verdict": "ok",
    "note": "Source SA fs-id1172099410278 (unkeyed), selfcheck: differentiating three pathways needs three separate trigger sentences, one per pathway. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "5dcfb1f0dfaf7a15": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp37364832 part (b): terminal carbon sp³ | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5dd168d18992f05f": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -56362,14 +56536,6 @@
     "result": "agrees"
    }
   },
-  "6467f50fd151203c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (d)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "646e47e5d6635bfb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -58771,6 +58937,10 @@
     "result": "agrees"
    }
   },
+  "692bd72b68812318": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate."
+  },
   "692e66ee89242032": {
    "verdict": "ok",
    "note": "sortbins built from tab-ch14_05_01's own cell values (origin count, polymerase count, telomerase presence, RNA-primer removal, strand elongation); every item matches its source cell verbatim or near-verbatim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -60572,6 +60742,14 @@
     "result": "agrees"
    }
   },
+  "6cee2227f24d5436": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6cef89b5b3347951": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -61461,14 +61639,6 @@
   "6e6bff8ec05877ff": {
    "verdict": "ok",
    "note": "source exercise fs-idp208990784 part (d), iron; re-derived (atoms and charge balanced, lowest terms) against raw CNXML m68709 | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "6e6c1af24183c6a3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (f)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -65565,14 +65735,6 @@
     "result": "agrees"
    }
   },
-  "75ab002a81309132": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (g)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "75ac5281e5d3e6d9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -65966,6 +66128,10 @@
   "764f0a6fe1cda417": {
    "verdict": "ok",
    "note": "m66491 critical-thinking solution fs-id2491136: 'The Chromosomal Theory of Inheritance proposed that genes reside on chromosomes. The understanding that chromosomes are linear arrays of genes explained linkage, and crossing over explained recombination.' Page model answer is verbatim. Four CHECKS clauses each restate a fragment of that sentence, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "7655ee516b0e3fe4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp40990752 part (b): answer image CNX_Chem_20_04_react2c_img; carbonate drawn with no C=O, sentence added (parent decision 10)"
   },
   "765e8a1095e75209": {
    "verdict": "ok",
@@ -70139,6 +70305,14 @@
     "result": "agrees"
    }
   },
+  "7da4e7dfef439050": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7daa60236c3cbcc2": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm46335744; computed 100.1163 C; source 100.12 C",
@@ -70549,6 +70723,14 @@
   "7e6107f1ff775cf6": {
    "verdict": "ok",
    "note": "KC 5 25.4 § Babesiosis, m58938"
+  },
+  "7e6123d9f52a9db4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (b): \"the end carbons are tetrahedral\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7e62a9dd3eb1c28d": {
    "verdict": "ok",
@@ -77473,14 +77655,6 @@
     "result": "agrees"
    }
   },
-  "8b3b7e711f1cafc4": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp118104208 part (d): 'sp³, delocalized'",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "8b3c66e9e1aad48a": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -79223,6 +79397,14 @@
     "result": "agrees"
    }
   },
+  "8e72a02213e8af69": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (a): \"all carbons are tetrahedral\" (central carbon)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8e748e23f2b4d4dc": {
    "verdict": "ok",
    "note": "Review fs-id216955, key D glucagon; body: 'The alpha cell produces the hormone glucagon'",
@@ -80429,6 +80611,14 @@
   "90b7a1e2b3c890c5": {
    "verdict": "ok",
    "note": "KC 3 7.3 § Writing Lewis Structures with the Octet Rule, m68739"
+  },
+  "90b90c51e08941ad": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idp60237616 \"Amides are molecules that contain nitrogen atoms connected to the carbon atom of a carbonyl group.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "90baf288e9cf7dab": {
    "verdict": "ok",
@@ -84394,6 +84584,10 @@
     "result": "agrees"
    }
   },
+  "979ba67f5cb1cccf": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm15460912 (note fs-idp31141792), the answer whole as model answer"
+  },
   "979fd900c8e48e70": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -86251,6 +86445,14 @@
     "result": "agrees"
    }
   },
+  "9b1554c963539fc4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image label under the pyridinium ion — \"trigonal planar\" (electron domain geometry)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9b1b58d6eb39ece0": {
    "verdict": "ok",
    "note": "source exercise fs-idp13118608(b); key Ksp = [Ca²⁺][CO₃²⁻] | carried December 1, 2026: the completing check of 15.1 — a hint clause dropped, or a link moved onto the source's own words",
@@ -86901,6 +87103,14 @@
    "note": "source exercise fs-idm14716480 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "9c79d9ec53201dab": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp41306208 (printed 55), trimethyl amine sp³",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -88263,6 +88473,14 @@
    "note": "source exercise fs-idm61794080 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "9efb80e992ee1add": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp37364832 part (b): central carbon sp | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -90302,6 +90520,14 @@
     "result": "agrees"
    }
   },
+  "a29812d10e2bb623": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm15460912, molecule (c): \"oxidized\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a2996bc1e76172eb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -90966,6 +91192,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a3b098c1d43a1a26": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate."
   },
   "a3b1f64caba64856": {
    "verdict": "ok",
@@ -93427,6 +93657,10 @@
     "result": "agrees"
    }
   },
+  "a80997fe43c5c24f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp40990752 part (a): answer image CNX_Chem_20_04_react2b_img"
+  },
   "a80a9eba96ff4f94": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -94043,6 +94277,14 @@
   "a905464cf395fe23": {
    "verdict": "ok",
    "note": "author-built from § introduction: \"Check Your Learning A 92.9-g piece of a silver/gray metal is heated to 178.0 °C, and then quickly transferred into 75.0 mL of water initial…\" — provenance backfilled 2026-11-30 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a906647d02b205b9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (c): CH3OCH3",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95926,6 +96168,14 @@
    "verdict": "ok",
    "note": "m46341 fs-id1212983 / solution fs-id1733952, five paragraphs transcribed verbatim as the model answer; 6 checkpoints are clauses of it. The stem asks for three functions, but the source solution covers all five, so the rubric keeps one checkpoint per function (six in all: two for the fifth), and a learner who chooses three ticks three."
   },
+  "acdf44c08310fddd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image label under pyridine — \"trigonal planar\" (electron domain geometry)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ace196e91d44c0f3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -96463,6 +96713,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-C",
+    "result": "agrees"
+   }
+  },
+  "adcc9ee22eed4a0c": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -97100,6 +97358,14 @@
   "aee8ecb30096643d": {
    "verdict": "ok",
    "note": "glossary recall fs-id1521188 sarcoplasm; body fs-id2125518",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "aeeb7b19a8eb8582": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (c): \"all are tetrahedral\"",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97783,6 +98049,10 @@
   "b0449550cc85efcd": {
    "verdict": "ok",
    "note": "Critical Thinking fs-id1954200, model answer is the source solution verbatim; rubric decomposes its three clauses (reproductive system, also secrete hormones like the endocrine system, therefore both systems), no new claim."
+  },
+  "b0449fb72e3a2cfd": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp61577168 (printed 59), Lewis-structure answer image CNX_Chem_20_04_reaction1f_img with describing sentences"
   },
   "b045297f142f7b92": {
    "verdict": "ok",
@@ -101085,14 +101355,6 @@
     "result": "agrees"
    }
   },
-  "b63522449bd64f5f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp118104208 part (a): 'sp², delocalized'",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "b6378f6182d49b12": {
    "verdict": "ok",
    "note": "glossary recall: blending theory of inheritance (fs-id1777919) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -103064,6 +103326,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "b9c46dfd07af5904": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (e) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b9c7135298dcf55a": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp167759616 (HCl); 2 × −92.3; run-facts decision 2 | carried 2026-11-24 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -104219,6 +104489,10 @@
     "result": "agrees"
    }
   },
+  "bba2b9ee7aa364d5": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate."
+  },
   "bba3b8e191dbb45d": {
    "verdict": "ok",
    "note": "author-built from § Unit Cells of Metals: \"Check Your Learning The edge length of the unit cell for nickel is 0.3524 nm.\" — provenance backfilled 2026-11-30 (ledger-provenance.mjs)",
@@ -104607,6 +104881,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "bc55c2d526307e8d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (a): CH3CH(OH)CH3",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same structure as the key CH₃CH(OH)CH₃ (m68848 fs-idp58454944(a)); the condensed form reads both writings as one graph, and the alternate grades correct (parent: solve:compare on a copy of the answers)."
    }
   },
   "bc5873aef81db5a2": {
@@ -106784,14 +107067,6 @@
     "result": "agrees"
    }
   },
-  "c02ee3abf6e257b0": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp118104208 part (b): 'sp, localized'",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "c031a82b0eaf2c2a": {
    "verdict": "ok",
    "note": "KC 4 20.5 § Indirect Fluorescent Antibody Techniques, m58904 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -107165,6 +107440,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp97605024, solution fs-idp62176896 verbatim"
   },
+  "c0ef64d4a8b1ac05": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (a) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c0efc0b770196d77": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -107330,6 +107613,14 @@
    "note": "MC fs-idp188104608; source solution keys D, option text 'life table' — keyed as printed. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "c159cd0b624d0085": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (b): \"the central carbon is trigonal planar\"",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -108690,6 +108981,10 @@
     "result": "agrees"
    }
   },
+  "c3c296a61bfa1ca6": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate."
+  },
   "c3c6d475d0b1699d": {
    "verdict": "ok",
    "note": "KC 4 19.4 § Cardiovascular Centers, m46672"
@@ -108810,6 +109105,14 @@
   "c3f4e99370a67a4f": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp168372720 part (a); key Qc = [SO₃]²/([SO₂]²[O₂]) re-derived against the CNXML | carried Dec 3 2026 (state-symbol sweep): the state symbols of the stem set italic; every other character of the stem, the key, and every other parameter asserted unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c3f693bd3b8e1899": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (b) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -111981,6 +112284,14 @@
     "result": "agrees"
    }
   },
+  "c9d9a2084f58d64c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image label under the pyridinium ion \"(trigonal planar)\" — molecular geometry",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c9e0c35490ff1e0d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -112631,6 +112942,14 @@
   "cad8262687217128": {
    "verdict": "ok",
    "note": "-3*pi/4 rad * 180/pi = -135 deg"
+  },
+  "cada308d4bd51404": {
+   "verdict": "ok",
+   "note": "Hint or rubric wording changed by the parent after the fix check (December 11, 2026); the question, key, and accept list are the author’s, verified by the author’s record for the item before the edit, by the section checker, and by the source-keys gate.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "cadc847d94be9583": {
    "verdict": "ok",
@@ -115427,6 +115746,15 @@
     "result": "agrees"
    }
   },
+  "d01bf21495b2f073": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (e): CH3CH2CH2CH(CH3)CHCH2 as printed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The source keys CH₃CH₂CH₂CH(CH₃)CHCH₂ with its bonds left out (fs-idp58454944(e)); either end first is the same graph and both grade correct."
+   }
+  },
   "d01e841ed9b6c5a2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -116419,6 +116747,14 @@
     "result": "agrees"
    }
   },
+  "d1ff4429cf0b4bc4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15473712 part (g) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d200081046aa7c12": {
    "verdict": "ok",
    "note": "x/(2x+1): ratio of leading coeffs 1/2; verified by direct division and by node numeric check."
@@ -116426,14 +116762,6 @@
   "d2029f86c6102952": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "d204d6666d93c251": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp37364832 part (b): terminal carbon sp³",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "d21642023035f5e0": {
    "verdict": "ok",
@@ -120103,6 +120431,14 @@
    "verdict": "ok",
    "note": "Table (0,2)(pi/4,7)(pi/2,2)(3pi/4,-3)(pi,2)(5pi/4,7)(3pi/2,2): amplitude (7-(-3))/2=5, midline (7-3)/2=2, midline crossing rising at x=0 -> sine form, max at x=pi/4 -> B=2. y=5sin(2x)+2 numerically checked against all 7 table points (matches source exercise #7 solution). | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "d8ea62f1d5efa8c3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm49015296 (printed 57), answer image pyridinium_img label under pyridine \"trigonal planar, sp²\" — the sp²",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d8f138962867b16c": {
    "verdict": "ok",
    "note": "cloze from body fs-id1147496",
@@ -121035,6 +121371,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "dac7c7eba6d36f1c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15644704 part (c): answer image OxiProd1b_c (butanone)"
   },
   "dac9c23cad123b38": {
    "verdict": "ok",
@@ -122546,14 +122886,6 @@
    "note": "Locally written from section.summary sentence 'Historically, scientists organized organisms into a taxonomic classification system.' Distractors (phylogenetic tree, systematics, binomial nomenclature) are all module terms; disclosed in footer. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
-    "result": "agrees"
-   }
-  },
-  "ddc7ef59055d8c5d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp175610544 part (c): source's CH₃COOH writing keyed; stem's CH₃CO₂H writings in accept (decision 7) | 18.9 equation accept: two members now redundant (acetic acid read by structure, December 10, 2026)",
-   "solved": {
-    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -125674,6 +126006,15 @@
     "result": "agrees"
    }
   },
+  "e368cd2fc9223b38": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp40990752 part (b): MathML equation in solution",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The same equation as the key 2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O (fs-idp40990752(b)). The solver’s finding stood: the grader held its writings of the salt open as a form error, so this run taught the equation grader that a salt of a carboxylic acid written whole, metal first or last and the carboxylate as COO or CO₂, is one species; both writings now grade correct. Key and stem unchanged."
+   }
+  },
   "e370946f5f781e24": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -127140,6 +127481,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "e6027fec9053a9c6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15644704 part (a): answer image OxiProd1b_a (propanoic acid)"
   },
   "e605b4252d30dd5d": {
    "verdict": "ok"
@@ -129370,6 +129715,14 @@
     "result": "agrees"
    }
   },
+  "ea8707341b3fb5a0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (d): \"the methyl carbon is tetrahedral\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ea89be0d10cde737": {
    "verdict": "ok",
    "note": "source exercise fs-idp14942656: the source solution whole, both labelled equations; labelled rubric clauses (R5); hint per fix check J2"
@@ -130203,6 +130556,14 @@
   "ec01d788f92765a4": {
    "verdict": "ok",
    "note": "CT fs-id2129834 solution fs-id2010136 verbatim"
+  },
+  "ec0438b2ec0d8670": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (c): source's CH₃COOH writing keyed; stem's CH₃CO₂H writings in accept (decision 7) | 18.9 equation accept: two members now redundant (acetic acid read by structure, December 10, 2026) | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ec0bd6d83308ec90": {
    "verdict": "ok",
@@ -131835,6 +132196,14 @@
     "result": "agrees"
    }
   },
+  "eed66f705fd73572": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp118104208 part (b): 'sp, localized' | carried 2026-12-11 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eed7e92bd8a4f9d0": {
    "verdict": "ok",
    "note": "multiplechoice, source-keyed. CNXML exercise fs-id1172100660607, KEY D (eukaryotes and archaea); options verbatim source order. Confirmed against 'histones perform various levels of DNA wrapping' (eukaryotes) and the module's earlier note that archaea also use DNA supercoiling/packaging mechanisms alongside eukaryotes per the Summary ('Eukaryotes and archaea use histone proteins'). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -133110,14 +133479,6 @@
   "f149fac2b8e90a9f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "f14f440cd38314c1": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp118104208 part (c): 'sp², delocalized'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -134628,6 +134989,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "f3e2368968191a31": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp7346736: answer image alcoholABC_img"
   },
   "f3e35042b8e2e81f": {
    "verdict": "ok",
@@ -140100,6 +140465,10 @@
     "result": "agrees"
    }
   },
+  "fd5a525450a63820": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm15644704 part (b): answer image OxiProd1b_b (propanal)"
+  },
   "fd5cc4154ae86d29": {
    "verdict": "ok",
    "note": "Source Critical Thinking fs-id2267554; model answer is solution fs-id2240374 verbatim; rubric two clauses copied from it."
@@ -140525,14 +140894,6 @@
   "fe26accf03914959": {
    "verdict": "ok",
    "note": "source exercise fs-idp28635312, source solution whole | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
-  },
-  "fe27e786f2fa6656": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm15473712 part (e)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "fe2f88d2485ff998": {
    "verdict": "ok",
@@ -141535,6 +141896,14 @@
   "ffd4c82711bc7a90": {
    "verdict": "ok",
    "note": "Prefix table (module m68674, Common Unit Prefixes) row for symbol m: milli; only symbol quoted.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "ffd8a0c96bf0d38b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp58454944 part (a): \"all carbons are tetrahedral\" (end carbons)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

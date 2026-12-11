@@ -1220,6 +1220,7 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   // A condensed formula's field, and an equation key with a bond drawn (chapter 20).
   assert.deepEqual(pieces(GUIDE.condensed), ['CH3CH(CH3)CH=CH2.']);
   assert.deepEqual(pieces(GUIDE['equation-condensed']), ['->', 'CH3CH=CH2 + Br2 -> CH3CHBrCH2Br.']);
+  assert.deepEqual(pieces(GUIDE['equation-condensed-ionic']), ['->', 'CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O.']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action-rate-constants']), ['[X]^3[Y]/[Z]^(1/2).', 'k1,', 'k-1.']);
@@ -1866,6 +1867,7 @@ test('the playbook\'s condensed-formula table is what the grader does, and the p
   const flat = section.replace(/\s+/g, ' ');
   assert.ok(flat.includes(`("${guide.condensed}")`), 'the condensed guide is quoted');
   assert.ok(flat.includes(`"${guide['equation-condensed']}"`), 'the equation guide for a key with a bond is quoted');
+  assert.ok(flat.includes(`"${guide['equation-condensed-ionic']}"`), 'the equation guide for a condensed key with a charge is quoted');
   assert.match(component, /if \(form === 'equation' && \/\[=≡\]\/\.test\(key\)\) return GUIDE\['equation-condensed'\];/);
   // The Exercises table and the Shape rows name it; the name row holds the organic rule; "Not read" no longer lists it.
   assert.match(chem, /^\| `condensed` \| a condensed structural formula/m);
@@ -1883,12 +1885,20 @@ test('the playbook\'s condensed-formula table is what the grader does, and the p
 test('an equation field keyed in condensed formulas shows the condensed guide, and an ionic or inorganic one keeps the ionic guide', async () => {
   const component = read('assets/js/components/text/text-in.js');
   const { equationHasStructure } = await import('../../assets/js/lib/text/check-chem.mjs');
-  const guides = { equation: 'ionic', 'equation-condensed': 'condensed' };
+  const guides = { equation: 'ionic', 'equation-condensed': 'condensed', 'equation-condensed-ionic': 'both' };
   const guideFor = new Function('GUIDE', 'equationHasStructure', `${/function guideFor\(form, answer = ''\) \{[\s\S]*?\n\}/.exec(component)[0]}; return guideFor;`)(guides, equationHasStructure);
   assert.equal(guideFor('equation', 'CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O'), 'condensed');
   assert.equal(guideFor('equation', 'CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O'), 'condensed');
   assert.equal(guideFor('equation', 'CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)'), 'ionic');
-  assert.equal(guideFor('equation', 'NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH'), 'ionic');
+  // A condensed key with a charge gets the line that says both (gate, December 11, 2026).
+  assert.equal(guideFor('equation', 'CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O'), 'both');
+  assert.equal(guideFor('equation', 'NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH'), 'both');
+  assert.equal(guideFor('equation', 'CH₂=CHCOOH + OH⁻ ⟶ CH₂=CHCOO⁻ + H₂O'), 'both');
+  assert.equal(guideFor('equation', 'NH₃ + H₃O⁺ ⟶ NH₄⁺ + H₂O'), 'ionic');
+  const both = /'equation-condensed-ionic': '([^']*)'/.exec(component)[1];
+  const lines = /'equation-condensed': '([^']*)'/.exec(component)[1];
+  for (const piece of ['a double bond as = and a triple bond as #', 'a charge after ^', 'the arrow as ->', 'The state symbols (s), (l), (g), and (aq) are optional.']) assert.ok(both.includes(piece), piece);
+  assert.ok(lines.includes('a double bond as = and a triple bond as #'));
   assert.equal(guideFor('equation', 'ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)'), 'ionic');
   assert.equal(guideFor('equation', 'C₅H₁₂ + 8O₂ ⟶ 5CO₂ + 6H₂O'), 'ionic');
   assert.equal(guideFor('equation', '2H₂ + O₂ ⟶ 2H₂O'), 'ionic');
@@ -1900,10 +1910,15 @@ test('an equation field keyed in condensed formulas shows the condensed guide, a
     for (const item of pageItems(markdown)) {
       if (item.type !== 'textin' || item.form !== 'equation') continue;
       fields += 1;
-      // A stem that asks for condensed formulas is shown the line that says how to type one.
-      if (/condensed/i.test(item.question)) assert.equal(guideFor('equation', item.answer), 'condensed', `${relative(repositoryRootPath, file)}:${item.line} ${item.answer}`);
-      // A key with a charge is shown the line that says how to type a charge.
-      if (/[⁺⁻]/.test(item.answer)) assert.equal(guideFor('equation', item.answer), 'ionic', `${relative(repositoryRootPath, file)}:${item.line} ${item.answer}`);
+      // A stem that asks for condensed formulas is shown a line that says how
+      // to type one; a key with a charge, a line that says how to type a
+      // charge; a field that needs both, the one line that says both.
+      const at = `${relative(repositoryRootPath, file)}:${item.line} ${item.answer}`;
+      const condensed = /condensed/i.test(item.question);
+      const charged = /[⁺⁻]/.test(item.answer);
+      if (condensed && charged) assert.equal(guideFor('equation', item.answer), 'both', at);
+      else if (condensed) assert.equal(guideFor('equation', item.answer), 'condensed', at);
+      else if (charged) assert.ok(['ionic', 'both'].includes(guideFor('equation', item.answer)), at);
     }
   }
   assert.ok(fields >= 150, `the content's equation fields are read (${fields})`);

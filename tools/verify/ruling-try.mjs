@@ -37,7 +37,7 @@ import { bundleSourceDirectory, loadSourceLock } from '../lib/openstax-source.mj
 import { verifySection } from './verify-section.mjs';
 import {
   DISCLOSED_DEVIATIONS, ELEMENT_DATA_BOOKS, gateState, judgeKeyedSortbins, judgeKeyedUnit, judgeSectionPage,
-  pageItems, registerFailures, staleDeviations,
+  linkedModule, pageItems, registerFailures, staleDeviations,
 } from './verify-source-keys.mjs';
 import { checkCoveragePage, coverage, sourceExercises } from './verify-source-coverage.mjs';
 import { loadElements } from '../lib/elements.mjs';
@@ -301,7 +301,7 @@ function tryOnPage(repo, options, report) {
       const keyRemoves = added(failureKey(tried, trial.origin), failureKey(base, pageOrigin));
       report.newFailures += keyAdds.length;
       report.say(`source-keys gate (${section.moduleId}, DISCLOSED_DEVIATIONS read): ${keyAdds.length} failure(s) added, ${keyRemoves.length} removed`);
-      const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml) : null;
+      const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
       const judgeOptions = {
         aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
         elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null,
@@ -411,7 +411,7 @@ function tryBeforePage(repo, options, report) {
   judgeSectionPage(state, section, page, xml);
   report.newFailures += state.failures.length;
   report.say(`source-keys gate (${options.module}, DISCLOSED_DEVIATIONS read; register and stale entries not judged without the page): ${state.failures.length} failure(s)`);
-  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml) : null;
+  const units = KEYED_ONLY_BOOKS.includes(section.book) ? keyedUnits(xml, { linked: linkedModule }) : null;
   const judgeOptions = {
     aliases: units ? moduleAliases(xml) : [], abbreviations: units ? printedAbbreviations(xml) : [],
     elements: ELEMENT_DATA_BOOKS.includes(section.book) ? loadElements(repo) : null,

@@ -144,6 +144,36 @@ test('a form\'s required closing is set aside before the shared stem is read (20
   assert.equal(consecutive(unrelated.join('\n\n')).length, 1, 'four questions that share only the typing guide are still four');
 });
 
+test('a choice asked of each lettered molecule, with its one reason self-check, is one question (20.3, December 11, 2026)', () => {
+  const page = 'content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md';
+  const consecutive = (source) => lintHugo(source, page).errors
+    .filter((error) => error.includes('more than three consecutive interactive questions'));
+  const part = (letter) => `Indicate whether the marked carbon atom in molecule (${letter}) of the figure of three molecules above is oxidized or reduced relative to the marked carbon atom in ethanol. There is no need to calculate oxidation states in this case; instead, just compare the types of atoms bonded to the marked carbon atoms.`;
+  const choice = (question) => `{{< multiplechoice question="${question}" answer="oxidized" hint="Compare the bonds to oxygen." >}}\noxidized\nreduced\n{{< /multiplechoice >}}`;
+  const reasonQuestion = 'Indicate whether the marked carbon atoms in the three molecules of the figure of three molecules above are oxidized or reduced relative to the marked carbon atom in ethanol. There is no need to calculate oxidation states in this case; instead, just compare the types of atoms bonded to the marked carbon atoms. Explain each answer.';
+  const reason = (answer, question = reasonQuestion) => `{{< selfcheck question="${question}" hint="Compare the bonds to oxygen." >}}\n${answer}\n===CHECKS===\nbond to oxygen\n{{< /selfcheck >}}`;
+  const model = '(a) Reduced (bond to oxygen replaced by bond to hydrogen); (b) oxidized (one bond to hydrogen replaced); (c) oxidized (two bonds to hydrogen replaced).';
+  const choices = ['a', 'b', 'c'].map((x) => choice(part(x)));
+  assert.deepEqual(consecutive([...choices, reason(model)].join('\n\n')), [], 'three lettered choices and their reason self-check are one question');
+  // Sabotage: each condition, broken alone, counts the items one by one again.
+  assert.equal(consecutive([choice(part('a')), choice(part('b').replace('ethanol', 'methanol')), choice(part('c')), reason(model)].join('\n\n')).length, 1,
+    'a choice whose stem differs by a word as well as its letter is a question of its own');
+  assert.equal(consecutive([choice(part('a')), choice(part('b').replace('(b)', 'B')), choice(part('c')), reason(model)].join('\n\n')).length, 1,
+    'a difference that is no "(x)" letter is no part');
+  // The lettered choices alone already count once; the self-check is held to
+  // them only where two more questions follow (three in all, or four).
+  const two = [fillin('An unrelated question that asks something else entirely, about a gas.'), fillin('A second unrelated question that asks about a solution instead.')];
+  assert.deepEqual(consecutive([...choices, reason(model), ...two].join('\n\n')), [], 'the parts and their reason, then two questions, are three');
+  assert.equal(consecutive([...choices, reason('(a) Reduced; (b) oxidized.'), ...two].join('\n\n')).length, 1,
+    'a self-check whose model answer leaves out a part\'s letter is not their reason');
+  assert.equal(consecutive([...choices, reason(model, 'Explain why a carbon atom bonded to more oxygen atoms is said to be more oxidized than one bonded to fewer.'), ...two].join('\n\n')).length, 1,
+    'a self-check that keeps no sentence of the parts\' stem is not their reason');
+  assert.equal(consecutive([choice(part('a')), reason(model), ...two].join('\n\n')).length, 1,
+    'one choice is no run of parts, so the self-check after it is a question of its own');
+  assert.equal(consecutive([...choices, reason(model), fillin('An unrelated question that asks something else entirely, about a gas.'), fillin('A second unrelated question that asks about a solution instead.'), fillin('A third unrelated question that asks about a solid instead of a gas.')].join('\n\n')).length, 1,
+    'the four items count once, and three more questions after them make four');
+});
+
 test('a print-source “Try It” label is rejected in a learner-facing field', () => {
   for (const source of [
     fillin('Try It 10.17. Find the inverse.'),

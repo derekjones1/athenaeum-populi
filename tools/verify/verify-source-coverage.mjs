@@ -112,7 +112,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   parseXml, parseModuleXml, descendants, elementChildren, firstElement, localName,
-  normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory,
+  normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory, linkedModule,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
 import { condensedPieces } from '../source/chemistry-shapes.mjs';
@@ -480,6 +480,18 @@ const spacedText = (node) => {
  * `pools` is set for a Matching exercise: its two columns' entries, the
  * blanks and letter prefixes stripped.
  */
+/** The stem of the exercise of another module a problem links to, as `{ refersStem, refersModule }`, or null (`linkedModule`). */
+function crossModuleStem(problem) {
+  for (const link of descendants(problem, (child) => localName(child) === 'link' && child.attributes['target-id'] && child.attributes.document)) {
+    const other = linkedModule(link.attributes.document);
+    if (!other) continue;
+    const target = descendants(parseXml(other), (child) => localName(child) === 'exercise' && child.attributes.id === link.attributes['target-id'])[0];
+    const theirs = target ? firstElement(target, 'problem') : null;
+    if (theirs) return { refersStem: stemOf(theirs), refersModule: link.attributes.document };
+  }
+  return null;
+}
+
 export function sourceExercises(xml) {
   const document = parseXml(xml);
   const found = [];
@@ -504,6 +516,13 @@ export function sourceExercises(xml) {
         // learner chooses one of (keyed-units.mjs `closedSet`).
         ...(PART_CLASSES.has(here) && firstElement(node, 'solution') ? { answer: answerText(firstElement(node, 'solution')) } : {}),
       };
+      // A keyed stem that points at an exercise of ANOTHER module (20.4's
+      // printed 61 and 63, one text but for the link): that exercise's stem,
+      // which `scoreItem` reads to order two such stems' equal scores.
+      if (exercise.keyed) {
+        const cross = crossModuleStem(problem);
+        if (cross) Object.assign(exercise, cross);
+      }
       if (here === 'matching') {
         // A Matching table's left cells are blanks ("___chitin") and its
         // right cells lettered entries ("A. energy storage polymer…"); the
@@ -739,7 +758,10 @@ export function scoreItem(unit, item) {
   // `tie` orders equal scores: two exercises sharing one option list
   // (Biology 13.1's two recombination-frequency questions) go to the item
   // whose stem reads like theirs.
-  return { score: best, how, tie: run + similar, near: similar };
+  // …and two stems that are one text but for the exercise of another module
+  // each points at go to the item that restates more of that exercise.
+  const restated = unit.refersModule && unit.refersStem && item.question ? tokenSimilarity(unit.refersStem, item.question) : 0;
+  return { score: best, how, tie: run + similar + restated, near: similar };
 }
 
 /** Whether a page question transcribes one of the module's body Check Your

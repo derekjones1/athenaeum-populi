@@ -1,6 +1,6 @@
 ---
 title: Organic Chemistry
-description: Organic Chemistry — the hydrocarbons, their naming, their reactions, and their isomers, and the structures, properties, and names of the alcohols and ethers.
+description: Organic Chemistry — the hydrocarbons, their naming, their reactions, and their isomers; the structures, properties, and names of the alcohols and ethers; the aldehydes, ketones, carboxylic acids, and esters; and the amines and amides.
 source_chapter: "20"
 weight: 26
 ---
@@ -42,10 +42,8 @@ and industrial settings.
 
 - **Hydrocarbons** — explaining the importance of hydrocarbons and the reason for their diversity; naming saturated and unsaturated hydrocarbons, and molecules derived from them; describing the reactions characteristic of saturated and unsaturated hydrocarbons; and identifying structural and geometric isomers of hydrocarbons.
 - **Alcohols and Ethers** — describing the structure and properties of alcohols; describing the structure and properties of ethers; and naming and drawing structures for alcohols and ethers.
-
-The chapter’s remaining sections, Aldehydes, Ketones, Carboxylic Acids, and
-Esters, and Amines and Amides, are being written and will appear here when
-they are finished and verified.
+- **Aldehydes, Ketones, Carboxylic Acids, and Esters** — describing the structure and properties of aldehydes, ketones, carboxylic acids, and esters.
+- **Amines and Amides** — describing the structure and properties of an amine; and describing the structure and properties of an amide.
 
 ---
 

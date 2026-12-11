@@ -96,9 +96,8 @@ chemistry, and nuclear chemistry.
 - **Transition Metals and Coordination Chemistry** — the transition metals
   and their compounds, coordination chemistry, and the spectroscopic and
   magnetic properties of coordination compounds.
-- **Organic Chemistry** — hydrocarbons, and alcohols and ethers; the
-  chapter’s remaining sections, on aldehydes, ketones, carboxylic acids, and
-  esters, and on amines and amides, are being written.
+- **Organic Chemistry** — hydrocarbons, alcohols and ethers, aldehydes,
+  ketones, carboxylic acids, and esters, and amines and amides.
 
 ## Appendices
 

@@ -596,7 +596,6 @@ H₂SO₄ is the stronger acid
 {{< textin
   question="Write a balanced chemical equation for the following reaction: zinc carbonate added to a solution of acetic acid, CH₃CO₂H. Enter the molecular equation."
   answer="ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)"
-  accept="ZnCO₃(s) + 2CH₃CO₂H(aq) ⟶ Zn(CH₃CO₂)₂(aq) + CO₂(g) + H₂O(l)"
   answerForm="equation"
   hint="Decide from the description what the reactants and products are, write their formulas, and then balance the equation."
 >}}

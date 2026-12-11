@@ -12,6 +12,8 @@ import path from 'node:path';
 import { blankPreservingOffsets, shortcodes } from '../lib/content.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { asPrinted } from './chemistry-ch18.mjs';
+import { printedSecondNames } from '../lib/image-labels.mjs';
+import { SHAPES, shapeOf } from '../lib/shape-names.mjs';
 
 const ITEM_KINDS = ['fillin', 'multiplechoice', 'graphplot', 'textin', 'selfcheck', 'sortbins', 'mediafigure'];
 const CHECKS_SPLIT = /^[ \t]*===CHECKS===[ \t]*$/m;
@@ -317,22 +319,10 @@ export function contradictedStateSymbol(text, items) {
  * spelling the grader folds (a capital, a hyphen), or another shape's name
  * is a hit. A key that is no shape name the table knows is a hit too.
  */
-const SHAPES = [
-  { forms: ['linear'] },
-  { forms: ['trigonal planar'] },
-  { forms: ['bent', 'angular', 'bent or angular'] },
-  { forms: ['tetrahedral', 'tetrahedron'], pairs: [['tetrahedral', 'tetrahedron']] },
-  { forms: ['trigonal pyramidal', 'trigonal pyramid'], pairs: [['trigonal pyramidal', 'trigonal pyramid']] },
-  { forms: ['trigonal bipyramidal', 'trigonal bipyramid'], pairs: [['trigonal bipyramidal', 'trigonal bipyramid']] },
-  { forms: ['seesaw', 'see saw', 'seesaw shaped', 'sawhorse', 'saw horse', 'sawhorse or seesaw'], pairs: [['seesaw', 'see saw'], ['sawhorse', 'saw horse']] },
-  { forms: ['t-shaped'] },
-  { forms: ['octahedral', 'octahedron'], pairs: [['octahedral', 'octahedron']] },
-  { forms: ['square pyramidal', 'square pyramid'], pairs: [['square pyramidal', 'square pyramid']] },
-  { forms: ['square planar'] },
-];
+// The table of shape names lives in tools/lib/shape-names.mjs: the keys
+// gate's image-label check reads the same table (one table, not a copy).
 const PLURAL = /(?:tetrahedr|octahedr)(?:ons|a)$|(?:pyramid|bipyramid|seesaw|sawhorse|saw horse|see saw)s$/;
 const GEOMETRY_CLOSING = /\bEnter the (?:[\p{L}-]+ )?(?:geometry|structure|shape)\b[^.]*\.\s*$/u;
-const shapeOf = (name) => SHAPES.find((shape) => shape.forms.includes(name));
 /** The partners a set of names requires: the other form of each name that has one. */
 const partnersOf = (shape, names) => (shape.pairs ?? []).flatMap(([a, b]) => (names.includes(a) && !names.includes(b) ? [b] : names.includes(b) && !names.includes(a) ? [a] : []));
 export function isGeometryField(item) {
@@ -365,6 +355,9 @@ export function geometryAcceptSet(text, items) {
       if (member !== lower) why = 'a capital the grader folds';
       else if (PLURAL.test(lower)) why = 'a plural';
       else if (lower === key.toLowerCase()) why = 'the key itself';
+      // …or the second name an answer image prints beside the key in one
+      // label (`IMAGE_LABELS`: 20.4's printed 57, "nonlinear or bent").
+      else if (printedSecondNames(key).has(lower)) why = null;
       else if (!shape.forms.includes(lower)) why = shapeOf(lower) ? 'another shape\'s name' : SHAPES.some((s) => s.forms.some((f) => lower.startsWith(`${f} `))) ? 'a name with a word after it' : 'no form of the shape';
       if (why) hits.push({ index: item.index, message: `${label}: the geometry key "${key}" accepts "${member}", ${why} — a geometry field accepts the shape's adjective and noun (and a second name the module prints), never a plural or another word`, found: { key, member, kind: why } });
     }

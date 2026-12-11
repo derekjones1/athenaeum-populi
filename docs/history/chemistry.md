@@ -18579,3 +18579,173 @@ Sections 20.3–20.4 (Aldehydes, Ketones, Carboxylic Acids, and Esters;
 Amines and Amides), which finish chapter 20: that run removes the
 landing's "being written" paragraph and the cover's wording. Then
 chapter 21, and the Knowledge Check for chapters 18–21.
+
+## Chemistry Sections 20.3–20.4, which finish chapter 20 — twenty errata logged, a salt of a carboxylic acid read as one species after the blind solve, answer-image labels given a record, and five checks written or widened (December 11, 2026)
+
+The second of two runs on chapter 20: Section 20.3 Aldehydes, Ketones,
+Carboxylic Acids, and Esters (m68848) and Section 20.4 Amines and Amides
+(m68849). The landing's "being written" paragraph is gone, its
+description and Sections list cover all four sections, and the cover's
+line names them. 20.1's last sentence now links Section 20.4.
+
+### The pages
+
+- **20.3.** 25 figures, 5 key terms, 19 solved items (three multiple
+  choices and 16 typed fields) and 10 self-checks. The Check Your
+  Learning is three multiple choices and one self-check for the reasons.
+  Printed 47 is a condensed formula and one geometry field for each group
+  of carbon atoms the source's answer names.
+- **20.4.** 16 figures, 19 solved items, and self-checks; two added recall
+  items on amides. Printed 57's six fields are keyed from labels printed
+  only in the answer's image. Printed 63 ("for each reaction of the
+  previous exercise") is one pair of fields per answered part, each
+  reaction restated. The table of functional groups stays the source's
+  image with an extended description.
+- 41 images vendored. No numeric key in either section.
+- Finished pages touched: 20.1 (the link above, with its footer clause);
+  18.9 lost one equation `accept` member the salt rule made redundant;
+  8.3's thirteen hybridization hints now name Section 8.2, and 7.6's
+  CS₃²⁻ drawing has a rubric clause for its brackets and charge (both
+  found by this run's new checks; ledger records carried, one filed by
+  the parent).
+
+### Findings
+
+Twenty errata, 4113–4132; nine decisions entries; three
+`DISCLOSED_DEVIATIONS` lines (solutions).
+
+- **Answers:** 20.3 printed 43's answer never names the group ("contains
+  a group bonded to…"; the model answer says carbonyl, 4113); printed
+  51(b)'s drawing gives the carbonate ion three single bonds (image kept,
+  a sentence added, 4114); 20.4 printed 61's answer prints "+ Cl" and
+  "CH₃CH(Cl)H(Cl)CH₃" (corrected, 4115).
+- **Body claims corrected, each with its source quoted from a saved
+  file:** esters' vapor pressures "lower" than their alcohols' and acids'
+  (against the book's own Section 10.3); cider vinegar fermented without
+  oxygen by yeast alone; "formicus"; rayon as a cellulose acetate fiber;
+  saturated acids with "no double or triple bonds"; codeine "a local
+  anesthetic"; heroin among what the plant produces.
+- **Kept with a Source note:** acetone's commercial routes; vinegar's
+  3–6%; the phosphate group written –PO₄³⁻; a hydrogen atom the DNA
+  figure omits on guanine.
+- **Small:** "3–6% vinegar" given its "of"; a missing period; "one or
+  more alkyl group"; the figure label "proprionate ion"; four source alts
+  that misdescribe their images.
+- **Reviewed and not errata:** wasp stings, "since 1670", the ester
+  caption, "about 1%" ionized, Kwolek as the fourth woman, penicillin
+  among amines, the key term's "alkyl", an alt's hue.
+
+### The gates, the rendered pages, and the blind solve
+
+- `verify:source-keys` 9,376 → 9,414 confirmed (the gate's own fixes
+  first moved the floor to 9,373: see below); coverage 6,127 → 6,147, 0
+  failures; `verify:replay` green; ledger 20,653 → 20,705 exercises.
+- The fix check proposed five changes and five judgment calls; the five
+  and two of the calls were applied by the parent.
+- **Blind solve:** 38 of 38 keys agreed. Of nine also-defensible answers,
+  eight graded correct already. The ninth was a finding: the solver
+  wrote printed 51(b)'s salt `(CH3CH2CO2)2Ca`, the page's own writing of
+  a carboxyl group, and the grader held it open as a form error. The
+  equation grader now reads a salt of a carboxylic acid written whole as
+  one species, metal first or last and the carboxylate as COO or CO₂.
+  Whole-corpus proof: 481 keys and 1,493 responses, six verdicts changed,
+  all salt writings from form to correct (18.9 twice, 20.3 four times).
+  A salt written with a carbon count (`Ca(C2H5COO)2`) keeps its form
+  sentence; an ionic writing is still incorrect, so 51(b) keeps its
+  closing "with the salt that forms written whole".
+- Build, build audit, and the browser suite (213 passed) green;
+  `verify:typed` 96 of 96 as typed; `--variants` refuses one writing
+  rightly (20.3's alkene typed with a single-bond dash at its double
+  bond).
+
+### Lints and tools
+
+- **Keys gate, five defects found by the probe and fixed with tests:** a
+  one-word addition to a model answer was invisible; a Check Your
+  Learning's choices were all held to the first molecule; two geometry
+  fields accepted the wrong key; two exercises were read as one unit;
+  before/after fields accepted either label. The fixes exposed three
+  older undisclosed corrections (errata 3401, 3424, 3477), now with
+  deviation lines; that is the move 9,376 → 9,373.
+- `tools/lib/image-labels.mjs`: labels printed only in an answer image,
+  as the parent read them, which the gate confirms keys against;
+  `tools/lib/shape-names.mjs`: the shared table of accepted shape names
+  (the geometry lint and the gate read it).
+- The stem reader follows "the previous exercise" across a module's
+  exercises; the consecutive-questions lint joins the parts of one source
+  unit.
+- A typing guide for an equation in condensed formulas that carries a
+  charge (`equation-condensed-ionic`), with a browser test.
+- The page head links KaTeX when the rendered content has a formula:
+  20.4 is the first page whose only formulas sit in a callout, and the
+  build audit caught the missing stylesheet.
+- Lints: `recall-hint-without-section` and
+  `ion-drawing-without-bracket-clause` (on, after the seven fixes above);
+  the self-check hint lint flags one rubric clause of four or more words
+  copied whole; the footer's added-closing check reads "Draw …" closings;
+  the gate's message names the image-label record.
+- Documents, words before → after: `docs/subjects/chemistry.md` 42,363 →
+  42,460; the briefs unchanged. `\dfrac` watch: none.
+
+### Agents
+
+Opus: two authors, two checkers, four gate agents, the claim pass, a
+second reader, the consistency reader, the fix check, the lint agent.
+Sonnet: the run-facts Clerk and the errata Clerk. Fable: the blind solve.
+`reader:measure`: both authors and both checkers read the required part
+whole.
+
+### What the parent did not do as the recipe says
+
+- `ruling:try` was run for three rulings, not all.
+- No phone-width measure before the readings; the browser suite covers it.
+- No fresh re-solve of 51(b) after the salt rule: key and stem did not
+  change, and the solver's own writing now grades correct.
+- The lints were written after the solve, not during it.
+- Two parent rulings were wrong and corrected: printed 63's wording (the
+  playbook's "Stems" rule wants one item per answered part), and a hint
+  that assumed the body teaches acid with carbonate (it names Section
+  18.6 instead). The first try at the salt rule was reverted at the gate
+  and re-applied only after the solve showed the need.
+- The parent changed `layouts/_partials/head.html` and seven items on
+  finished pages itself, without a fixer agent.
+
+### For Derek
+
+1. **Answer-image labels are a hand-kept record** (`image-labels.mjs`),
+   the parent's reading of two images. *Recommendation:* keep; it is the
+   only way to key printed 57, and the gate now refuses a key the record
+   does not print.
+2. **The salt rule changes a finished page's grading** (18.9's zinc
+   acetate, two more writings correct). *Recommendation:* keep.
+3. **The new guide also shows on 14.1's line 557.** *Recommendation:*
+   keep; the field is a condensed equation with charges.
+4. **`angular` is accepted beside `bent`** on 20.4, as Sections 7.6 and
+   8.2 do, though the module prints "nonlinear or bent". *Recommendation:*
+   keep, and reword the playbook's "the module prints" to "the book
+   prints".
+5. **The functional-group table stays an image** on 20.4 (and 20.1),
+   against the playbook's line on tables. *Recommendation:* keep the
+   image, since its cells are drawings, and add that exception to the
+   playbook.
+6. **"propan-2-one" and "butan-2-one"** are still not taken: 20.3 keys no
+   ketone name. *Recommendation:* leave until a name is keyed.
+7. **20.1's hybridization hints do not name Section 8.2**; the new lint
+   passes them because 20.1's body prints the words. *Recommendation:*
+   leave.
+8. **The Code of Federal Regulations note links the renderer address**,
+   since the reading address redirects an automated fetch.
+   *Recommendation:* keep; a browser opens both.
+9. **The playbook's two passages on stems that reach into another
+   exercise overlap** (lines 469–474 and 498–505). *Recommendation:* merge
+   them at the block's consolidation.
+10. **A `--variants` writing is refused on 20.3**: the source's key leaves
+    the double bond unwritten, and a learner who types every bond as a
+    dash is told to write a condensed formula. *Recommendation:* keep.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Chapter 21, Nuclear Chemistry, the book's last; then the Knowledge Check
+for chapters 18–21.

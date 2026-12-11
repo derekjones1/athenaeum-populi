@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 20,
-      "mappedSections": 106,
+      "mappedSections": 108,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8222,6 +8222,24 @@
       "moduleId": "m68847",
       "sourceTitle": "Alcohols and Ethers",
       "moduleSha256": "5e0c1efe401d5b7f8d1ae99cd64bd54cb8dee2478dc2ddb8b3f8a99f03cf090a"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "20.3",
+      "moduleId": "m68848",
+      "sourceTitle": "Aldehydes, Ketones, Carboxylic Acids, and Esters",
+      "moduleSha256": "49d043e5bbf715e6e6122ae751fa5598ae71541d69b3aa141f2c3b25aff29da8"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/04-amines-and-amides.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "20.4",
+      "moduleId": "m68849",
+      "sourceTitle": "Amines and Amides",
+      "moduleSha256": "10a1eb17435b106819777260fab3899db4611950f412094deb65dae7000de7e3"
     }
   ],
   "appendices": [

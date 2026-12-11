@@ -24,7 +24,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { answerUnits, iceRow, keyedUnits, labelledQuantities, listedSpeciesClauses, listMembers, printedAbbreviations, quotientAndDirection, speciesClauses, strayPointSpace, stressClauses, twoUnitAnswer } from '../lib/keyed-units.mjs';
-import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquations, answerOrders, judgeKeyedUnit, judgedVerdict, labelledConfigurations, labelledFormulas, letteredSets, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues, withoutArrowCondition } from '../verify/verify-source-keys.mjs';
+import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquations, answerOrders, judgeKeyedUnit, judgedVerdict, labelledConfigurations, labelledFormulas, letteredSets, linkedModule, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues, withoutArrowCondition } from '../verify/verify-source-keys.mjs';
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CELL_CLOSING_LONG, CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
@@ -554,7 +554,7 @@ function itemFor(unit, answer, base) {
 
 /** Every finding for one module: `{ unit, kind, detail }`. */
 export function probeModule(xml) {
-  const units = keyedUnits(xml);
+  const units = keyedUnits(xml, { linked: linkedModule });
   const abbreviations = printedAbbreviations(xml);
   const keyed = units.filter((unit) => unit.keyed);
   const findings = [];

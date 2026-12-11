@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { CH20_LINTS, CH20_LINTS_ON, exerciseFamilies, lowercasedSymbols, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
+import { CH20_LINTS, CH20_LINTS_ON, exerciseFamilies, hybridWord, ionDrawingWithoutBracketClause, lowercasedSymbols, recallHintWithoutSection, rubricLowercasedSymbol, stemPrintsSiblingKey } from './chemistry-ch20.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
@@ -91,9 +91,68 @@ low pressures
   assert.deepEqual(stemPrintsSiblingKey(numbers, itemsOf(numbers)), [], 'a number key is out of scope');
 });
 
-test('the lints are registered; the rubric lint is on, the sibling lint measured and off', () => {
-  assert.deepEqual(Object.keys(CH20_LINTS), ['rubric-lowercased-symbol', 'stem-prints-sibling-key']);
-  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol']);
+// 20.3's geometry fields (printed 47), as drafted and as fixed; the body never prints "tetrahedral".
+const geometryPage = (hint, body = 'Aldehydes and ketones both contain a carbonyl group.') => `---\ntitle: X\n---\n\n${body}\n\n## Practice\n\n{{< textin
+  question="Describe the geometry about each carbon atom: (CH₃)₂CHOH. Enter the molecular geometry about each of the two end carbon atoms."
+  answer="tetrahedral"
+  accept="tetrahedron"
+  hint="${hint}"
+>}}
+`;
+const RECALL = 'Count the regions of electron density around each carbon atom the question names—a single, double, or triple bond counts as one region—and recall the geometry that number gives';
+
+test('a geometry or hybridization recall hint names a section where the page does not teach the word (20.3)', () => {
+  const drafted = geometryPage(`${RECALL}.`);
+  const hits = recallHintWithoutSection(drafted, itemsOf(drafted));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /keyed "tetrahedral", a molecular geometry this page's own prose never prints/);
+  const fixed = geometryPage(`${RECALL}, from Section 7.6 Molecular Structure and Polarity.`);
+  assert.deepEqual(recallHintWithoutSection(fixed, itemsOf(fixed)), []);
+  const taught = geometryPage(`${RECALL}.`, 'Each carbon atom with four single bonds is tetrahedral.');
+  assert.deepEqual(recallHintWithoutSection(taught, itemsOf(taught)), [], 'the body prints the word: its own paragraph is the home');
+  const alt = geometryPage(`${RECALL}.`, '{{< mediafigure src="x" kind="diagram" alt="A tetrahedral carbon atom." >}}\n{{< /mediafigure >}}');
+  assert.equal(recallHintWithoutSection(alt, itemsOf(alt)).length, 1, 'an alt is not the body');
+  const pointer = geometryPage('Use the number of lone pairs with the figure of molecular structures in the body of this section.');
+  assert.deepEqual(recallHintWithoutSection(pointer, itemsOf(pointer)), [], 'a hint that points into this page is homed (7.6)');
+  const noHint = geometryPage('').replace(/\n  hint=""/, '');
+  assert.deepEqual(recallHintWithoutSection(noHint, itemsOf(noHint)), [], 'a Knowledge Check item carries no hint');
+  // Hybridization: sp³ written any way the body prints it.
+  const hybrid = (body) => `${body}\n\n{{< textin question="Identify the hybridization of the central atom in SiF₄. Enter the hybridization. Type any superscript as an ordinary number." answer="sp³" hint="Count the regions of electron density around the central atom." >}}\n`;
+  assert.equal(recallHintWithoutSection(hybrid('The carbon atoms use sp² orbitals.'), itemsOf(hybrid('The carbon atoms use sp² orbitals.'))).length, 1);
+  for (const body of ['Each carbon atom is sp³ hybridized.', 'Each carbon atom is $sp^3$ hybridized.', 'Each carbon atom is sp<sup>3</sup> hybridized.']) {
+    assert.deepEqual(recallHintWithoutSection(hybrid(body), itemsOf(hybrid(body))), [], body);
+  }
+  assert.equal(hybridWord('sp³d²'), 'sp3d2');
+  assert.equal(hybridWord('spin'), null);
+});
+
+// 20.4's methyl amine drawing, as drafted (no bracket clause) and as fixed.
+const ionDrawing = (clause) => `{{< selfcheck question="Write two complete balanced equations for the following reaction, one using condensed formulas and one using Lewis structures. Methyl amine is added to a solution of HCl. Draw the equation using Lewis structures." hint="h" >}}
+{{< mediafigure src="chemistry/CNX_Chem_20_04_reaction1f_img" kind="diagram" alt="A reaction in Lewis structures, the methyl ammonium ion in square brackets with a plus sign outside." >}}
+{{< /mediafigure >}}
+
+On the right, the methyl ammonium ion, in square brackets with a plus charge outside them, has a nitrogen atom bonded to the CH₃ group and to three hydrogen atoms.
+===CHECKS===
+${clause}has a nitrogen atom bonded to the CH₃ group and to three hydrogen atoms
+{{< /selfcheck >}}
+`;
+
+test('an ion\'s drawing carries a clause for its brackets and charge (20.4)', () => {
+  const drafted = ionDrawing('');
+  assert.equal(ionDrawingWithoutBracketClause(drafted, itemsOf(drafted)).length, 1);
+  const fixed = ionDrawing('the methyl ammonium ion, in square brackets with a plus charge outside them\n');
+  assert.deepEqual(ionDrawingWithoutBracketClause(fixed, itemsOf(fixed)), []);
+  const formula = ionDrawing('PH₄⁺, a phosphorus atom single-bonded to four hydrogen atoms\n');
+  assert.deepEqual(ionDrawingWithoutBracketClause(formula, itemsOf(formula)), [], 'a formula printed with its charge says it (15.2)');
+  const altOnly = drafted.replace('On the right, the methyl ammonium ion, in square brackets with a plus charge outside them, has', 'On the right, the product has');
+  assert.deepEqual(ionDrawingWithoutBracketClause(altOnly, itemsOf(altOnly)), [], 'the alt alone is no signal');
+  const formal = drafted.replace('in square brackets with a plus charge outside them', 'whose formal charges a later part asks');
+  assert.deepEqual(ionDrawingWithoutBracketClause(formal, itemsOf(formal)), [], 'a formal charge is not the ion\'s charge (8.2)');
+});
+
+test('the lints are registered; the rubric lint is on, the others measured and off', () => {
+  assert.deepEqual(Object.keys(CH20_LINTS), ['rubric-lowercased-symbol', 'stem-prints-sibling-key', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);
+  assert.deepEqual([...CH20_LINTS_ON], ['rubric-lowercased-symbol', 'recall-hint-without-section', 'ion-drawing-without-bracket-clause']);
   const page = `---\ntitle: X\n---\n\n${methyl('a ch₃ group and one hydrogen atom on the third carbon atom')}`;
   const { errors } = lintLeaks(page, 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md');
   assert.ok(errors.some((e) => /keeps its case/.test(e)), 'on: lints-leaks.mjs runs it');
@@ -115,4 +174,6 @@ test('the finished book: what each lint finds', () => {
   assert.deepEqual(found['rubric-lowercased-symbol'], []);
   // Off: the one hit awaits the parent's ruling (15.1's reagent exercise, part (b)).
   assert.ok(found['stem-prints-sibling-key'].every((hit) => hit.startsWith('15-equilibria-of-other-reaction-classes/01-precipitation-and-dissolution.md:')), found['stem-prints-sibling-key'].join(', '));
+  assert.deepEqual(found['recall-hint-without-section'], []);
+  assert.deepEqual(found['ion-drawing-without-bracket-clause'], []);
 });

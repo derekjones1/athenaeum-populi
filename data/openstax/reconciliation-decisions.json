@@ -14223,6 +14223,111 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4107,
       "rationale": "The footnote's “IUPAC adopted new nomenclature guidelines in 2013” placing the locant as an infix; the 1993 guide already did. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp71829088",
+        "fs-idp45882720",
+        "fs-idp50623744"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4113,
+      "rationale": "The answer to printed exercise 4 says a ketone “contains a group bonded to two additional carbon atoms” and never names the group, the carbonyl group. Corrected in the model answer, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp40990752",
+        "fs-idp47796848",
+        "fs-idp24646912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4114,
+      "rationale": "The answer image of printed exercise 12(b) draws the carbonate ion with three carbon–oxygen single bonds and 22 valence electrons; a carbonate ion has 24 and one carbon–oxygen double bond in each resonance form. The image is kept and the model answer says where it is inexact, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/04-amines-and-amides.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68849",
+      "sourceElementIds": [
+        "fs-idp39423488",
+        "fs-idp40071152",
+        "fs-idm24647664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4115,
+      "rationale": "The answer to printed exercise 8 writes “+ Cl” for chlorine and “CH₃CH(Cl)H(Cl)CH₃” for CH₃CH(Cl)CH(Cl)CH₃. Corrected in the model answer, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp11635888"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4117,
+      "rationale": "Esters “have lower vapor pressures than the alcohols and carboxylic acids from which they are derived”, with the reason that they lack hydrogen bonds; without them the vapor pressure is higher, as Section 10.3 says of ethanol and diethyl ether. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp55932432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4122,
+      "rationale": "Cider vinegar “ferment[s] without oxygen present”, with yeast changing the sugar “to ethanol, then to acetic acid”; the second step is the oxidation of ethanol by acetic acid bacteria, which are aerobes. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp55932432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4123,
+      "rationale": "Cellulose acetate is called “a component of many synthetic fibers such as rayon”; rayon is regenerated cellulose and the fiber of cellulose acetate is acetate (16 CFR 303.7). Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/03-aldehydes-ketones-carboxylic-acids-and-esters.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68848",
+      "sourceElementIds": [
+        "fs-idp43651248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4124,
+      "rationale": "“Palmitic and stearic acids are saturated acids that contain no double or triple bonds”; every carboxylic acid has the carbon–oxygen double bond of its carbonyl group, and “saturated” refers to the hydrocarbon chain. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/04-amines-and-amides.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68849",
+      "sourceElementIds": [
+        "fs-idp96833280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4129,
+      "rationale": "Heroin is listed among the alkaloids “The plant produces”; heroin is made from morphine, as the module's own caption of the poppies says. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/04-amines-and-amides.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68849",
+      "sourceElementIds": [
+        "fs-idp24284304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4130,
+      "rationale": "Codeine is “a less potent drug used as a local anesthetic”; it is an opioid analgesic and antitussive (PubChem). Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 11, 2026."
     }
   ]
 }

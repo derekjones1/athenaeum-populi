@@ -2693,9 +2693,10 @@ Rules for the key and the stem:
   page, or the item's own stem prints it**: in a formula's `accept`, typed
   plainly (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), and in an equation's
   `accept` as the key rewritten with it, one member for each such writing
-  (`B(OH)₃` for `H₃BO₃`, 15.2; the salt Zn(CH₃CO₂)₂ beside the source's
-  Zn(CH₃COO)₂, 18.9 — the acid itself, CH₃CO₂H beside CH₃COOH, is one
-  structure and takes no member: "Condensed structural formulas"). A
+  (`B(OH)₃` for `H₃BO₃`, 15.2 — the acid CH₃CO₂H beside CH₃COOH, and its
+  salt written whole, Zn(CH₃CO₂)₂ beside the source's Zn(CH₃COO)₂, 18.9,
+  are each one species and take no member: "Condensed structural
+  formulas"). A
   formula printed nowhere there is not a member.
 - **An equation's `accept`** holds only the key's own reaction written the
   other way, in the book's print, `|` between members (lint): the key under
@@ -2828,7 +2829,7 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
 | `CH3CH2OH -> CH2=CH2 + H2O`, `HOCH2CH3 -> CH2CH2 + H2O` | `CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O` | correct | An equation's condensed species are read by their structure; a bare `=` beside the arrow is a bond |
 | `C2H5OH -> C2H4 + H2O` | the same key | form | The condensed sentence above |
 | `CH3OCH3 -> CH2=CH2 + H2O` | the same key | incorrect | The isomer sentence above |
-| `2CH3CH2COOH + CaCO3 -> Ca(CH3CH2COO)2 + CO2 + H2O` | `2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." A salt is an ordinary formula, graded as before; `2CH3CH2CO2H + …` is correct |
+| `2CH3CH2COOH + CaCO3 -> Ca(CH3CH2COO)2 + CO2 + H2O` | `2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O` | correct | A salt of a carboxylic acid written whole is one species, the metal first or last and the carboxylate -COO or -CO₂; one written with a carbon count (`Ca(C2H5COO)2`) keeps the "same atoms" form; `2CH3CH2CO2H + …` is correct |
 
 - **A text that reads as more than one structure**, the key's among them,
   is `form` with "That reads as more than one structure: put each branch
@@ -2841,9 +2842,10 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
   as exactly one structure — CH₃CH₂OH, CH₃COOH, CH₂=CH₂, CH₃NH₂ — and
   every other species as before: H₂O, CO₂, CaCO₃, a charged species
   (CH₃NH₃⁺), a salt ((CH₃CH₂COO)₂Ca, whose ionic bond the reader does not
-  draw: a learner's Ca(CH₃CH₂COO)₂ is held open with the "same atoms"
-  sentence, and the page adds the module's own second writing to `accept`
-  where it prints one), and a formula written with a carbon count
+  draw: a carboxylic acid's salt written whole is read as its metal, its
+  two counts, and its acid's structure, so a learner's Ca(CH₃CH₂COO)₂ or
+  (CH₃CH₂CO₂)₂Ca is correct, and one written with a carbon count,
+  Ca(C₂H₅COO)₂, is held open with the "same atoms" sentence), and a formula written with a carbon count
   (C₂H₅OC₂H₅, 5.3). The balance check, coefficients, arrows, and states
   are as before. An equation key with a bond drawn, or one with no bond
   whose species reads as a structure and that carries no charge and no
@@ -2852,7 +2854,12 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
   and 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … the one with states), gets the guide "Type
   subscripts as plain numbers, a double bond as = and a triple bond as #,
   and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols
-  (s), (l), (g), and (aq) are optional."
+  (s), (l), (g), and (aq) are optional." Such a key that also carries a
+  charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O; 14.1's NH₃ + OCH₃⁻ ⟶ NH₂⁻ +
+  CH₃OH) gets the one guide that says both, "Type subscripts as plain
+  numbers, a double bond as = and a triple bond as #, a charge after ^, and
+  the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state
+  symbols (s), (l), (g), and (aq) are optional."
 - **The key is written in the book's print**, as the source prints it,
   bonds included where it draws them; it must read as exactly one
   structure that closes every atom's bonds (lint: "does not read",

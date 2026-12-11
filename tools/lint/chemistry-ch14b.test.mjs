@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   CH14B_LINTS, CH14B_LINTS_ON, equationLeak,
-  addedClosing, addedClosingUndisclosed, clauseScope, disclosesAddedClosing, inChapterReferenceWithoutSection, nextSectionReferenceWithoutSection, selfcheckAnswersLaterItem, selfcheckLaterLeaks,
+  addedClosing, addedClosingUndisclosed, addedDrawClosing, clauseScope, disclosesAddedClosing, disclosesAddedDrawClosing, inChapterReferenceWithoutSection, nextSectionReferenceWithoutSection, selfcheckAnswersLaterItem, selfcheckLaterLeaks,
 } from './chemistry-ch14b.mjs';
 import { chapterWithoutSection } from './chemistry-notation.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
@@ -83,6 +83,44 @@ test('1. a Knowledge Check is all Practice; a page with no footer is not read', 
   assert.deepEqual(addedClosingUndisclosed(kcGood, itemsOf(kcGood)), []);
   const bare = fillin('What is the pH of vinegar? Enter the pH.');
   assert.deepEqual(addedClosingUndisclosed(bare, itemsOf(bare)), []);
+});
+
+// 20.4 as the checker read it: its Practice clause named the added "Enter"
+// sentences, and the two "Draw" closings of its self-checks went undisclosed
+// (checker of 20.4, defect 4 and L3).
+const ENTER_CLAUSE = 'the end-of-section exercises adapted into the interactive Practice block, with a sentence added after each text-recall stem saying what to enter';
+const PYRIDINE_STEM = 'Draw Lewis structures for pyridine and its conjugate acid, the pyridinium ion, C₅H₅NH⁺. What are the hybridizations, electron domain geometries, and molecular geometries about the nitrogen atoms in pyridine and in the pyridinium ion?';
+const page204 = (clauses) => `Body.\n\n## Practice\n\n${textin(`${PYRIDINE_STEM} Enter the hybridization of the nitrogen atom in pyridine.`, 'sp²')}\n${selfcheck(`${PYRIDINE_STEM} Draw the Lewis structures.`, 'Each structure is a ring.', ['a ring'])}${footer(clauses.join('; '))}`;
+
+test('1. a self-check\'s added "Draw …" closing needs its own clause (20.4)', () => {
+  const bad = page204([ENTER_CLAUSE]);
+  const hits = addedClosingUndisclosed(bad, itemsOf(bad));
+  assert.equal(hits.length, 1, 'the "Enter" clause does not cover a "Draw" closing');
+  assert.match(hits[0].message, /self-checks closing with an added sentence \("Draw the Lewis structures\."\)/);
+  for (const clause of [
+    'for the pyridine exercise, a text-recall item for each label, then a self-check, its stem closing with a sentence saying to draw the structures',
+    'for the methyl amine exercise, a self-check for the one in Lewis structures, its stem closing with a sentence saying so',
+    'for the exercise on 1-butanol, a self-check for the one in Lewis structures, its stem closing “Draw the equation using Lewis structures.”',
+    'the Lewis-structure half of each part asked in a self-check under the same stem, closed with a sentence saying so (“Draw the Lewis structure.”, “Draw the equation using Lewis structures.”)',
+  ]) {
+    assert.ok(disclosesAddedDrawClosing(clause), clause);
+    const good = page204([ENTER_CLAUSE, clause]);
+    assert.deepEqual(addedClosingUndisclosed(good, itemsOf(good)), [], clause);
+  }
+  assert.ok(!disclosesAddedDrawClosing(ENTER_CLAUSE));
+  assert.ok(!disclosesAddedDrawClosing('the model answers of the drawing self-checks given sentences describing each drawing'));
+});
+
+test('1. what counts as an added "Draw …" closing', () => {
+  const sc = (question) => ({ kind: 'selfcheck', params: { question } });
+  assert.equal(addedDrawClosing(sc('Write the Lewis structure for the following hydrocarbon: 3-methylpentane. Draw the Lewis structure.')), 'Draw the Lewis structure.');
+  assert.equal(addedDrawClosing(sc('Write two complete balanced equations. Methyl amine is added to a solution of HCl. Draw the equation using Lewis structures.')), 'Draw the equation using Lewis structures.');
+  // The source's own "Draw" sentences: a lead-in restated last (8.2, 20.1), or two asks joined by "and".
+  assert.equal(addedDrawClosing(sc('Sulfuric acid is manufactured by a series of reactions. Draw a Lewis structure, predict the molecular geometry by VSEPR, and determine the hybridization of sulfur for the following: SO₂ molecule.')), null);
+  assert.equal(addedDrawClosing(sc('Benzene and toluene are aromatic. Draw Lewis structures for these compounds, with resonance structures as appropriate, and determine the hybridization of the carbon atoms in each.')), null);
+  assert.equal(addedDrawClosing(sc('A molecule is shown. Draw the structural formula of this molecule and state its name.')), null);
+  assert.equal(addedDrawClosing(sc('Draw the Lewis structure.')), null, 'a first sentence is the source’s');
+  assert.equal(addedDrawClosing({ kind: 'textin', params: { question: 'Name it. Draw the Lewis structure.' } }), null, 'self-checks only');
 });
 
 // ---- 2 ----------------------------------------------------------------------

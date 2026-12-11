@@ -134,10 +134,26 @@ test('chapter 20\'s six flagged equations: read by structure, any writing right,
   assert.ok(chemCanon('CH 3 CH 2 OH ⟶ CH 2 = CH 2 + H 2 O', 'equation'));
   // An isomer for a species is another reaction.
   assert.deepEqual(checkChem('CH3OCH3 -> CH2=CH2 + H2O', 'CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O', { form: 'equation' }), { status: 'incorrect', message: CONDENSED_ISOMER_MESSAGE });
-  // A salt is an ordinary formula: the cation written first is held open with the "same atoms" sentence.
-  const salt = checkChem('2CH3CH2COOH + CaCO3 -> Ca(CH3CH2COO)2 + CO2 + H2O', '2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O', { form: 'equation' });
-  assert.equal(salt.status, 'form');
-  assert.match(salt.message, /same atoms as the answer’s/);
+  // A salt of a carboxylic acid written whole is one species however it is
+  // written: the metal first or last, the carboxylate -COO or -CO₂ (20.3's
+  // printed 51(b), December 11, 2026).
+  const key = '2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O';
+  for (const salt of ['Ca(CH3CH2COO)2', 'Ca(CH3CH2CO2)2', '(CH3CH2CO2)2Ca', '(CH3CH2COO)2Ca', 'Ca(CH₃CH₂COO)₂']) {
+    assert.equal(checkChem(`2CH3CH2COOH + CaCO3 -> ${salt} + CO2 + H2O`, key, { form: 'equation' }).status, 'correct', salt);
+  }
+  // …but only where the carboxylate's acid reads as one structure: a carbon
+  // count, or a group that is no carboxylate, stays the "same atoms" form.
+  for (const salt of ['Ca(C2H5COO)2', 'Ca(CH3COOCH2)2']) {
+    const verdict = checkChem(`2CH3CH2COOH + CaCO3 -> ${salt} + CO2 + H2O`, key, { form: 'equation' });
+    assert.equal(verdict.status, 'form', salt);
+    assert.match(verdict.message, /same atoms as the answer’s/, salt);
+  }
+  // Another acid's salt, another metal, or another count is another reaction.
+  for (const salt of ['Ca(CH3CH2CH2COO)2', 'Mg(CH3CH2COO)2', 'Ca(CH3CH2COO)']) {
+    assert.equal(checkChem(`2CH3CH2COOH + CaCO3 -> ${salt} + CO2 + H2O`, key, { form: 'equation' }).status, 'incorrect', salt);
+  }
+  // The ionic writings grade as before.
+  assert.equal(checkChem('2CH3CH2COOH + CaCO3 -> Ca2+ + 2CH3CH2COO- + CO2 + H2O', key, { form: 'equation' }).status, 'incorrect');
 });
 
 test('an equation of ordinary formulas grades as before, and a bare = is still an arrow', () => {

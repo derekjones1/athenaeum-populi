@@ -48,7 +48,7 @@ import path from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import {
   parseXml, descendants, elementChildren, firstElement, textContent, localName,
-  normalizeText, normalizeWhitespace, tokenSimilarity, phraseCoverage, loadSourceLock, bundleSourceDirectory,
+  normalizeText, normalizeWhitespace, tokenSimilarity, phraseCoverage, loadSourceLock, bundleSourceDirectory, linkedModule,
 } from '../lib/openstax-source.mjs';
 import { SOLVE_NOTE, extractExercises, isPlaceholderNote, readLedger } from './answer-ledger.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
@@ -287,7 +287,7 @@ export function planProvenance({ repositoryRoot, root, entries, date }) {
       ? (() => {
         const xml = readFileSync(file, 'utf8');
         const keyed = !KEYED_ONLY_BOOKS.includes(section.book) ? null : {
-          units: keyedUnits(xml), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
+          units: keyedUnits(xml, { linked: linkedModule }), aliases: moduleAliases(xml), abbreviations: printedAbbreviations(xml),
           elements: ELEMENT_DATA_BOOKS.includes(section.book) ? (elements ??= loadElements(repositoryRoot)) : null,
         };
         return { source: readModule(xml), outline: moduleOutline(xml), keyed };

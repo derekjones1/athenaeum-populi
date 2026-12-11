@@ -770,7 +770,7 @@ the third is bent with an approximately 120° angle, and A has one lone pair
 
 The ion has three resonance structures, each in brackets with the charge 2−. In each, the carbon atom is double-bonded to one sulfur atom and single-bonded to the other two, and the double bond is to a different sulfur atom in each structure. The double-bonded sulfur atom has two lone pairs, each single-bonded sulfur atom has three, and the carbon atom has none.
 ===CHECKS===
-the ion has three resonance structures
+three resonance structures, each in brackets with the charge 2−
 the carbon atom is double-bonded to one sulfur atom and single-bonded to the other two
 the double bond is to a different sulfur atom in each structure
 the double-bonded sulfur atom has two lone pairs, each single-bonded sulfur atom has three
