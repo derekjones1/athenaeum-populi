@@ -18948,3 +18948,54 @@ Carried, unchanged: the items of the entries above.
 Sections 21.3–21.6 (Radioactive Decay, Transmutation and Nuclear Energy,
 Uses of Radioisotopes, Biological Effects of Radiation), which finish
 the book's chapters; then the Knowledge Check for chapters 18–21.
+
+## The recommendations of the Sections 21.1–21.2 entry applied — the table of particles on 21.2 shown at full size through a manifest field the vendor tool keeps (December 11, 2026)
+
+Derek asked for the twelve recommendations of the entry above to be
+applied. One changes the tree now; the others are "keep" or "leave", or
+wait for the run that writes 21.3.
+
+### What changed
+
+- **Item 5, the table of particles on 21.2.** The source marks the image
+  `scaled-down`, so a 975 px table stood at 488 px with its words under
+  the body text. Its manifest entry now says `"unscaled": "<why>"` in
+  place of `scale`, and the table fills the 672 px column, its words the
+  size of the body text (read from a screenshot at 1280 px).
+  - `vendor-media` keeps the field: a re-run of `source:media` for
+    chapter 21 left it in place (38 images, 0 vendored). Deleting `scale`
+    by hand would have been undone by the next re-run.
+  - The playbook's "Figures" gained the exception (a table printed as an
+    image that carries the class is shown at full size) and `run.md`'s
+    media step names who sets the field.
+  - One unit test (`scaleFields`) and one browser test (the table has no
+    `data-scale` and fills the column).
+
+### Tried and reversed
+
+A `scale="full"` parameter on the page's `mediafigure` was written first
+and reversed. The figure's shortcode text is part of the ledger identity
+of every item that names the table, so the parameter stranded 13 records
+on 21.2, and `ledger:carry` rightly would not carry them
+(`dependency-changed`). A display size is no reason to re-solve thirteen
+items; the manifest field moves no identity.
+
+### The other eleven
+
+- **Kept or left, nothing to do:** items 1, 3, 4, 6, 7, 9.
+- **For the run that writes 21.3:** item 2 (decide again whether γ stays
+  free where an X-ray or γ is the point of the item), item 8 (⁶⁰Co\*, if
+  an item keys it), item 10 (link Section 21.3 from 2.2, 2.5, and 16.1),
+  item 11 (the four known source defects, in the run's facts).
+- **For the block's consolidation:** item 12.
+
+### The gates
+
+`npm test` green; `verify-section` on 21.2 green; the build green; the two
+figure browser tests passed (the scaled-down audit of every Chemistry page
+and the new one). No page, key, or ledger record changed.
+
+### Next
+
+Unchanged: Sections 21.3–21.6, then the Knowledge Check for chapters
+18–21.

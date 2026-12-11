@@ -88,7 +88,10 @@ that triggers it.
    --dry-run`, then without `--dry-run`. Every upstream image is a JPEG, so
    the manifest's `kind` reads `photo` for all of them and the author sets
    it from the picture. The manifest records the source's `scaled-down`
-   class; nothing is written on the page for it.
+   class; nothing is written on the page for it. A table printed as an
+   image that carries the class takes `"unscaled": "<why>"` in its manifest
+   entry instead (playbook, "Figures"); the gate agent or the rendered-page
+   reader names such a table, and the parent sets the field.
 3. **PDF pages.** Find the chapter's PDF index range with `pdftotext`
    (printed folio = index − 14 held for chapter 1; re-check), then
    `pdftoppm -f A -l B -r 110 -png sources/chemistry-2e_-_WEB.pdf $SP/pdf/chNN/p`.

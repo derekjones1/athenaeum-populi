@@ -3650,6 +3650,24 @@ test('a formula field keyed with a nuclide shows the nuclide guide and says how 
   await status().toBe('correct');
 });
 
+// The table of particles on 21.2 is a table printed as an image, and the
+// source marks it `scaled-down`: at half its 975 px its words stood under
+// the body text. Its manifest entry says `unscaled` in place of `scale`,
+// and a re-vendor keeps that (December 11, 2026).
+test('a table printed as an image that the source scales down is shown at the column width', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/21-nuclear-chemistry/02-nuclear-equations/');
+  const figure = page.locator('.ap-mediafigure[data-stem="CNX_Chem_21_03_RadioDecay-d92b"]');
+  await expect(figure).toHaveCount(1);
+  expect(await figure.getAttribute('data-scale')).toBeNull();
+  await expect(figure.locator('a.ap-mediafigure-enlarge')).toHaveCount(1);
+  const { shown, column } = await figure.evaluate((el) => ({
+    shown: el.querySelector('img').getBoundingClientRect().width,
+    column: el.getBoundingClientRect().width,
+  }));
+  expect(shown, 'the table fills the column').toBeGreaterThan(column - 2);
+});
+
 // The first Chemistry Knowledge Check (November 11, 2026). A check of this
 // book carries what no other book's does: measured-quantity fill-ins and
 // typed formulas, each re-asking a worked example, on a page with no hints

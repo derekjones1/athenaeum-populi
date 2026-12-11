@@ -41,6 +41,12 @@
  * figure to that share of the column, as print does. A re-run refreshes the
  * field on an entry that is otherwise current.
  *
+ * One exception is set by hand: an entry with `"unscaled": "<why>"` carries
+ * no `scale`, and a re-run keeps it so. It is for a table printed as an
+ * image, whose cells are read as text: the table of particles on Chemistry
+ * 21.2 (975 px native) stood at 488 px with its words under the body text.
+ * Nothing is written on the page, so no item's ledger identity moves.
+ *
  *   node tools/source/vendor-media.mjs --book biology --refresh-transparency
  *
  * recomputes the field for every entry already in the manifest from the
@@ -159,6 +165,20 @@ export function extractModuleImages(moduleId, xml) {
     }
   }
   return images;
+}
+
+/**
+ * The `scale` an entry carries: the source's class, unless the entry is
+ * marked `unscaled` by hand (a non-empty reason). Returns the two fields to
+ * spread into the entry; an absent field is deleted by the caller.
+ */
+export function scaleFields(existing, image) {
+  const why = existing?.unscaled;
+  if (why !== undefined) {
+    if (typeof why !== 'string' || !why.trim()) throw new Error('a manifest entry\'s "unscaled" is the reason it is shown at full size: a non-empty string');
+    return { unscaled: why };
+  }
+  return image.scale ? { scale: image.scale } : {};
 }
 
 /** Photos (JPEG sources) sit on the dark theme as they are; diagrams (PNG/GIF/SVG,
@@ -431,7 +451,8 @@ function main(argv) {
       if (existing && existing.sourceSha256 === sourceSha256
         && existing.variants.every((v) => existsSync(path.join(outDir, v.file)))) {
         if (typeof existing.transparent !== 'boolean') existing.transparent = webpHasTransparency(path.join(outDir, largestVariant(existing).file));
-        if (image.scale) existing.scale = image.scale; else delete existing.scale;
+        delete existing.scale;
+        Object.assign(existing, scaleFields(existing, image));
         skipped += 1;
         continue;
       }
@@ -461,7 +482,7 @@ function main(argv) {
         transparent: webpHasTransparency(path.join(outDir, variants.at(-1).file)),
         alt: image.alt,
         caption: image.caption,
-        ...(image.scale ? { scale: image.scale } : {}),
+        ...scaleFields(existing, image),
       };
       vendored += 1;
       console.log(`  vendored ${stem} (${width}×${height} → ${variants.map((v) => v.width).join('/')})`);

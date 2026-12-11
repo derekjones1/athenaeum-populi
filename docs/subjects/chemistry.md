@@ -3676,7 +3676,11 @@ it stands.**
 **A figure the source marks `class="scaled-down"` or `scaled-down-30`** —
 on its `<media>` or on the `<figure>` around it — is printed at half, or
 three tenths, of its native size through the manifest's `scale`; nothing is
-written on the page (browser test).
+written on the page (browser test). **One exception: a table printed as an
+image that carries the class is shown at full size**, since its cells are
+read as text and half size sets them under the body text. Its manifest
+entry takes `"unscaled": "<why>"` in place of `scale`, by hand; a re-run of
+`source:media` keeps it (the table of particles on 21.2).
 
 An image outside any captioned figure takes the answer for its shape:
 

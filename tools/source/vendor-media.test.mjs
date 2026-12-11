@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { assignStems, cropProblem, extractModuleImages, kindOf, pamHasTransparency, parseArgs, plainXmlText, stemOf, variantWidths } from './vendor-media.mjs';
+import { assignStems, cropProblem, extractModuleImages, kindOf, pamHasTransparency, parseArgs, plainXmlText, scaleFields, stemOf, variantWidths } from './vendor-media.mjs';
 
 test('variantWidths never upscales and dedupes', () => {
   assert.deepEqual(variantWidths(430), [430]);
@@ -177,4 +177,17 @@ test('every crop in a manifest is sound, is cut from the image it names, and shi
     }
   }
   assert.ok(crops >= 6, 'the six models of Chemistry 3.1 are read');
+});
+
+// The table of particles on Chemistry 21.2 is a table printed as an image
+// that the source marks `scaled-down` (December 11, 2026). The manifest
+// entry says `unscaled` with its reason, and a re-run must not put the
+// class back.
+test('an entry marked unscaled by hand keeps no scale through a re-run; any other takes the source class', () => {
+  assert.deepEqual(scaleFields({ unscaled: 'a table printed as an image' }, { scale: 'scaled-down' }), { unscaled: 'a table printed as an image' });
+  assert.deepEqual(scaleFields({ scale: 'scaled-down-30' }, { scale: 'scaled-down' }), { scale: 'scaled-down' });
+  assert.deepEqual(scaleFields(undefined, { scale: 'scaled-down' }), { scale: 'scaled-down' });
+  assert.deepEqual(scaleFields({ scale: 'scaled-down' }, {}), {});
+  assert.throws(() => scaleFields({ unscaled: '' }, { scale: 'scaled-down' }), /non-empty string/);
+  assert.throws(() => scaleFields({ unscaled: true }, {}), /non-empty string/);
 });
