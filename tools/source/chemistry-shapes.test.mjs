@@ -453,3 +453,31 @@ test('chapter 18: "Which is the stronger acid, A or B? Why?" answered with one o
   assert.ok(!rowsFor({ keyed: true, stem: stem.replace('HClO 4 or HBrO 4', 'HIO 4 or HFO 4'), answer }).includes('choice-with-reason'), 'the answer names none of the alternatives');
   assert.ok(!rowsFor({ keyed: true, stem: 'Which is the acid, HClO 4 or HBrO 4 ? Why?', answer }).includes('choice-with-reason'), 'no comparison asked');
 });
+
+// Chapter 20 (December 10, 2026): a condensed formula under a stem that asks
+// one is the `condensed` shape; an organic name's locants are no number; an
+// equation of condensed formulas reads and is not flagged; and the reading
+// list names the form's section.
+test('chapter 20: condensed formulas, organic names, and equations of condensed formulas are read', () => {
+  const asks = 'Write condensed formulas and provide IUPAC names for the following compounds: isopropyl alcohol';
+  const iso = shapeOf('isopropyl alcohol, 2-propanol: CH _3 CH(OH)CH _3', asks);
+  assert.equal(iso.shape, 'condensed');
+  assert.ok(iso.rows.includes('condensed'));
+  assert.ok([...rowsFor({ answer: 'isopropyl alcohol, 2-propanol: CH _3 CH(OH)CH _3', stem: asks }, iso)].includes('name'), 'the name beside it is read');
+  // A formula labelling another answer, under a stem that asks no condensed formula, is no condensed key (18.3, 11.4).
+  assert.notEqual(shapeOf('(CH _3 ) _3 SiH: sp^{3} bonding about Si; the structure is tetrahedral', 'What is the hybridization of silicon in (CH₃)₃SiH?').shape, 'condensed');
+  const name = shapeOf('2,2-dibromobutane', 'Give the complete IUPAC name for each of the following compounds: CH 3 CH 2 CBr 2 CH 3');
+  assert.equal(name.shape, 'words');
+  assert.ok(![...rowsFor({ answer: '2,2-dibromobutane', stem: 'Give the complete IUPAC name' }, name)].includes('number'), 'its locants are no number');
+  assert.equal(shapeOf('1.5 mol ethanol', 'How many moles of ethanol?').shape, 'number', 'a quantity before a name is still a number');
+  const equationStem = 'Write two complete, balanced equations for each of the following reactions, one using condensed formulas and one using Lewis structures.';
+  for (const answer of ['CH 3 CH = CHCH 3 + H 2 O ⟶ CH 3 CH 2 CH(OH)CH 3', 'CH 3 CH 2 OH ⟶ CH 2 = CH 2 + H 2 O', 'CH 3 CH 2 CH 2 CH 2 OH + CH 3 C ( O ) OH ⟶ CH 3 C ( O ) OCH 2 CH 2 CH 2 CH 3 + H 2 O:', '2 CH 3 CH 2 COOH + CaCO 3 ⟶ ( CH 3 CH 2 COO ) 2 Ca + CO 2 + H 2 O:']) {
+    const read = shapeOf(answer, equationStem);
+    assert.equal(read.shape, 'equation', answer);
+    assert.equal(read.flag, undefined, answer);
+    assert.ok(read.rows.includes('condensed'), answer);
+  }
+  // 20.4's printed 37: equations annotated with each carbon's hybridization are what the stem asks, no key.
+  assert.equal(shapeOf('CH _3 C H = C HCH _3 ( sp^{2} ) + Cl ⟶ CH _3 C H(Cl)H(Cl)CH _3 ( sp^{3} )', 'What change in hybridization occurs?').shape, 'sentence');
+  assert.ok(FORM_SECTIONS.some(({ heading, when }) => heading === 'Condensed structural formulas' && when({ condensed: 1 }) && !when({ condensed: 0 })));
+});

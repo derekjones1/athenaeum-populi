@@ -38,6 +38,10 @@ test('a quantity symbol in a table heading or a caption is math', () => {
   assert.equal(italicQuantityInHeadings('| Initial [N₂O₅] (*M*) | 4.88 | 3.52 |\n|---|---|---|\n| *t* (s) | 300 | 300 |\n').length, 1, '12.4: a table on its side');
   assert.equal(italicQuantityInHeadings('{{< mediafigure src="x" kind="diagram" alt="a" >}}\nThe probability (*y* axis) against distance.\n{{< /mediafigure >}}\n').length, 1, '6.3: a caption');
   assert.deepEqual(italicQuantityInHeadings('| $T$ (K) | $k$ (L/mol/s) | [*A*] (*M*) | H₂O(*l*) |\n|---|---|---|---|\n| *t* | 1 | 2 | 3 |\n'), [], 'math, a bracketed species, the molarity, a phase label, and a body cell');
+  const caption = (words) => `{{< mediafigure src="x" kind="diagram" alt="a" >}}\n${words}\n{{< /mediafigure >}}\n`;
+  assert.deepEqual(italicQuantityInHeadings(caption('These three representations of *n*-butane are not isomers; nor is *o*-xylene.')), [], '20.1: a name\'s italic prefix');
+  assert.equal(italicQuantityInHeadings(caption('The *x*-axis gives the time.')).length, 1, 'an axis named by its variable is still a symbol');
+  assert.equal(italicQuantityInHeadings(caption('For *n*-butane, *n* moles.')).length, 1, 'a bare *n* beside a prefix is still a symbol');
   assert.deepEqual(italicQuantityInHeadings('{{< mediafigure src="x" kind="diagram" alt="*k* in alt" >}}\nA graph of $\\ln k$ against $\\frac{1}{T}$ for CO₂(*g*).\n{{< /mediafigure >}}\n'), []);
 });
 

@@ -39,6 +39,7 @@
 import { checkChem } from './check-chem.mjs';
 import { systematicName } from './older-names.mjs';
 import { FIXED_CHARGE, METALLOIDS, ionicName, metalloidNumeralName } from './prefix-names.mjs';
+import { isOrganicName, organicNameWritings } from './organic-names.mjs';
 
 const DIACRITICS = /[̀-ͯ]/g;
 const DASHES = /[‐‑‒–—−]/g;
@@ -210,6 +211,9 @@ export function gradeText(input, answer, { accept = '', form = '' } = {}) {
     return { status };
   }
   if (status === 'incorrect' && unitSymbolCaseMiss(input, answer, accept)) return { status: 'form', message: UNIT_SYMBOL_CASE_MESSAGE };
+  // An organic compound's name (chapter 20) takes none of Section 2.7's
+  // naming slips: no metal, no numeral, no Greek-prefix method.
+  if (status === 'incorrect' && isOrganicName(answer)) return { status };
   if (status === 'incorrect' && isOlderName(input, answer, { accept })) {
     return { status: 'form', message: OLDER_NAME_MESSAGE };
   }
@@ -445,6 +449,10 @@ export function checkText(input, answer, { accept = '', form = '' } = {}) {
   }
   const normalized = normalizeText(input);
   if (!normalized) return 'empty';
+  // An organic name keyed in one locant placement grades in the other too
+  // (organic-names.mjs: "4-methyl-1-pentene" and "4-methylpent-1-ene").
+  const organic = [answer, ...String(accept ?? '').split('|')].flatMap(organicNameWritings);
+  if (organic.length) accept = [accept, ...organic].filter(Boolean).join('|');
   const forms = acceptedForms(answer, accept);
   const closedForms = acceptedForms(answer, accept, closedForm);
   const graded = (text) => {

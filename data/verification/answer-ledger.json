@@ -3820,6 +3820,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "069f419fec5004a5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (b), condensed formula CH₃OH; family hint rewritten (ruling 20.2-3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "06a03dab731aa85c": {
    "verdict": "ok",
    "note": "KC 2 8.1 § body section introduction (fs-id1841505), m46374"
@@ -9349,6 +9357,10 @@
     "result": "agrees"
    }
   },
+  "100aaaf790849dde": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L582)"
+  },
   "100fec7c55fe2b6c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -10440,6 +10452,14 @@
   "12011750d28b6b3e": {
    "verdict": "ok",
    "note": "author-built from § summary: \"Flukes are transmitted through aquatic plants or fish.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1203644a9ac08714": {
+   "verdict": "ok",
+   "note": "hybridization sp² as source prints it (L506)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -13158,6 +13178,14 @@
   "169281eaa0045a4a": {
    "verdict": "ok",
    "note": "KC 7 38.1 § body Endoskeleton (fs-idm147535120), m66635 — parent re-read against the module"
+  },
+  "1693326cb6348b95": {
+   "verdict": "ok",
+   "note": "hybridization sp as source prints it (L500)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "1694b092c8b79e7b": {
    "verdict": "ok",
@@ -18351,6 +18379,10 @@
     "result": "agrees"
    }
   },
+  "1f4e8db9d7a5c7f7": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L746)"
+  },
   "1f4f555fe495050d": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -19608,6 +19640,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "21927725cd7bbf7c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (b), common name ethyl propyl ether; no accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the grader takes an ether's common name with its groups in either order, apart or run together, and an unbranched group with \"n-\" (taught after this solver's note, and graded correct in a copy too)."
    }
   },
   "219285259492f39b": {
@@ -27817,6 +27858,14 @@
     "result": "agrees"
    }
   },
+  "3045e567e73ebc79": {
+   "verdict": "ok",
+   "note": "hybridization sp as source prints it (L331)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3046ee787426b540": {
    "verdict": "ok",
    "note": "summary cloze fs-id2252142; key apical ectodermal ridge printed verbatim in summary and body fs-id2649587",
@@ -31796,6 +31845,14 @@
     "result": "agrees"
    }
   },
+  "3798b45a7286b084": {
+   "verdict": "ok",
+   "note": "formula C₅H₁₀: H count from structure/name checked against source key (L447)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "379a4e98325aa0b6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -31905,6 +31962,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "37d7437598a7507b": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L355)"
   },
   "37d86d1107054a92": {
    "verdict": "ok"
@@ -33784,6 +33845,14 @@
    "verdict": "ok",
    "note": "Practice obj3-1: 4x^2-8x+16y^2-32y-44=0 -> 4(x-1)^2+16(y-1)^2=64 -> (x-1)^2/16+(y-1)^2/4=1; center (1,1); matches CNXML fs-id1332813 solution. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "3b7933ea9971346c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm1615328 part (a), condensed equation (MathML in fs-idm17423680)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3b79dee36a0a6058": {
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
@@ -35163,6 +35232,14 @@
     "result": "agrees"
    }
   },
+  "3e2d6f16847b62e8": {
+   "verdict": "ok",
+   "note": "hybridization sp³ as source prints it (L349)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3e2f117e2d6457d9": {
    "verdict": "ok",
    "note": "glossary recall: hypha (fs-idm44074976) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -35206,6 +35283,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "3e414940e8c8c89a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm1615328 part (b), drawing CNX_Chem_20_04_react2e_img; added sentence on the stray plus sign per ruling 20.2-9"
   },
   "3e43d5cda5b51a5f": {
    "verdict": "ok",
@@ -36196,6 +36277,14 @@
   "3fc21fc27d40eee3": {
    "verdict": "ok",
    "note": "body cloze, m46344 fs-id2081511: '...important minerals such as calcium and phosphate.'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3fc908384ed6482b": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₄: H count from structure/name checked against source key (L530)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -37703,6 +37792,14 @@
    "verdict": "ok",
    "note": "24.3 CYU selfcheck; Sep 23 2026 close-out: hint replaced with a location; rubric lines rewritten as verbatim clauses of the model answer (Typhi \"but also Paratyphi\", not \"specifically ... Paratyphi A\"); model answer, rubric, and hint re-read against the module"
   },
+  "4270412f7733c0f7": {
+   "verdict": "ok",
+   "note": "name 2,2-dibromobutane as source prints it; grader accepts key, rejects wrong locant/isomer (L632)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "427158150b498f96": {
    "verdict": "ok",
    "note": "glossary recall: Australopithecus (fs-idm35499440) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -38877,6 +38974,14 @@
    "verdict": "ok",
    "note": "pattern-fit to 1/e^2,1/e,1,e,e^2,...; exponent sequence n-3 gives -2,-1,0,1,2, matching (CNXML Try It ti_11_01_06). | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "448f9b8b2f39058e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (d), IUPAC name 2-propanol",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "448feef6ed5c9b40": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -39235,6 +39340,14 @@
   "4537375e473f798b": {
    "verdict": "ok",
    "note": "KC 7 41.4 § body chapter-opening paragraph (fs-idp247785536), m66660 — parent re-read against the module"
+  },
+  "45393940d1c11a3f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (c), IUPAC name ethanediol as printed; accept 1,2-ethanediol is the name the module body (fs-idp8269216) prints for ethylene glycol",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "453b7ba079428b28": {
    "verdict": "ok",
@@ -41108,6 +41221,14 @@
     "result": "agrees"
    }
   },
+  "489979aca4132170": {
+   "verdict": "ok",
+   "note": "formula C₉H₂₀: H count from structure/name checked against source key (L79)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "489db22de6cdec41": {
    "verdict": "ok",
    "note": "source exercise fs-idm104859984 (printed 9) part (a) energy: 2.29e-19 J; h*3.45e14 = 2.28597e-19",
@@ -41813,6 +41934,14 @@
     "result": "agrees"
    }
   },
+  "49efb940801db36c": {
+   "verdict": "ok",
+   "note": "hybridization sp² as source prints it (L343)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "49f0d70cf92d76c9": {
    "verdict": "ok"
   },
@@ -41991,6 +42120,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "4a3bf4e069c260f2": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L837)"
   },
   "4a3cc47795a311f3": {
    "verdict": "ok",
@@ -43886,6 +44019,14 @@
   },
   "4d8eb4e93bcecb32": {
    "verdict": "ok"
+  },
+  "4d92a9a8c5cea3d8": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm48177328, IUPAC half of answer fs-idm60219664 (2-methoxypropane)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4d9471dc3591870f": {
    "verdict": "ok",
@@ -49046,6 +49187,14 @@
    "verdict": "ok",
    "note": "source CT fs-id1167660210401, unchanged, stays selfcheck; model answer states only what § Lipid Catabolism gives and stops. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "57282c126d8a94b0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm1615328 part (b), condensed equation (MathML in fs-idm17423680)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "57290e3287e31c24": {
    "verdict": "ok",
    "note": "cloze from body fs-id1270226; accept remodeling|remodelling|re-shaping (module calls the process remodeling), grader-checked | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -49343,6 +49492,14 @@
   },
   "57a54adde5beb7d6": {
    "verdict": "ok"
+  },
+  "57a8c1de78c6a780": {
+   "verdict": "ok",
+   "note": "name 4-fluoro-4-methyl-1-octyne as source prints it; grader accepts key, rejects wrong locant/isomer (L669)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "57aa7938a79b4504": {
    "verdict": "ok",
@@ -49791,6 +49948,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "58619bda06c94306": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L461)"
   },
   "5861cfbff18d1894": {
    "verdict": "ok",
@@ -54532,6 +54693,14 @@
     "result": "agrees"
    }
   },
+  "60dbbdc043b07b45": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₀: H count from structure/name checked against source key (L558)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "60e0a5b4f200406d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56288,6 +56457,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "64b2e0128528ca04": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39860656, source solution fs-idm19769120 completed per ruling 20.2-2 with the other three isomers (CH3CH(OH)2, CH3OOCH3, CH3CH2OOH); solution deviation for the parent"
   },
   "64b5e4a582a01184": {
    "verdict": "ok",
@@ -59380,6 +59553,10 @@
     "result": "agrees"
    }
   },
+  "6abc0d1a518f50f9": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L512)"
+  },
   "6ac8b880ad2f04b4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -60521,6 +60698,14 @@
     "result": "agrees"
    }
   },
+  "6d2c8ac6d2b13ded": {
+   "verdict": "ok",
+   "note": "Ex27: 25.5 g / 42.081 g/mol × 122.993 g/mol = 74.53 g → 74.5, source 74.5 g",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6d340a7abe026286": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -61007,6 +61192,15 @@
   "6e042a755e7f5859": {
    "verdict": "ok",
    "note": "sin t=cos t=√2/2 ⇒ tan t=sin/cos=1 | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "6e06c0053fb71f83": {
+   "verdict": "ok",
+   "note": "name cis-3-hexene as source prints it; grader accepts key, rejects wrong locant/isomer (L292)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Refused, and rightly: the figure draws both hydrogen atoms of the double bond on the same side, so the reactant is the cis isomer the source keys (\"reactant: cis-3-hexene\", m68846 fs-idp…#check); graded incorrect in a copy."
+   }
   },
   "6e0f619067942af4": {
    "verdict": "ok",
@@ -62029,6 +62223,15 @@
     "result": "agrees"
    }
   },
+  "6fe123abb0d01b20": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (a), condensed formula CH₃CH₂OH; family hint rewritten (ruling 20.2-3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Held open with the form sentence: the stem asks a condensed formula, and C2H5 shows no structure."
+   }
+  },
   "6fe6a63281e651b2": {
    "verdict": "ok",
    "note": "cloze from body sentence fs-idp141680832 (Nitrogen Hydrogen Compounds): 'The commercial production of ammonia is by the direct combination of the elements in the Haber process'",
@@ -63027,6 +63230,14 @@
    "verdict": "ok",
    "note": "c^2=144+81=225 -> c=15 -> foci (15,0),(-15,0); matches source Try It 4. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "7180cb16ce68710b": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₂: H count from structure/name checked against source key (L544)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "718218fd767c2d78": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -63894,6 +64105,15 @@
     "result": "agrees"
    }
   },
+  "73299d4506bf9a53": {
+   "verdict": "ok",
+   "note": "name 1-butyne as source prints it; grader accepts key, rejects wrong locant/isomer (L658)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Refused, and rightly: the source's drawing has one line too few (erratum; Source note before the item), and the hydrogens it prints allow only a triple bond, as the solver itself worked. The key is the source's, 1-butyne."
+   }
+  },
   "7329e7e0a1350a71": {
    "verdict": "ok",
    "note": "Same ellipse: c^2=36-4=32,c=4sqrt2; foci (+-4sqrt2,0); matches CNXML fs-id1355522. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -64662,6 +64882,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "748cedf04c7ca233": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (d), condensed formula CH₃CH(OH)CH₃; family hint rewritten (ruling 20.2-3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the condensed form compares structures."
    }
   },
   "7495a063d3fdc6b4": {
@@ -67756,6 +67985,15 @@
     "result": "agrees"
    }
   },
+  "79ff5ad03e1d1d67": {
+   "verdict": "ok",
+   "note": "name trans-1-chloropropene as source prints it; grader accepts key, rejects wrong locant/isomer (L678)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the grader reads a locant 1 added to a parent that carries none."
+   }
+  },
   "79ffd1ce5a8b892c": {
    "verdict": "ok",
    "note": "summary cloze fs-id1943845: 'From the arachnoid granulations, CSF is reabsorbed into the blood...'; accept arachnoid villus (caption fs fig-ch13_03_03), villi, and the figure label 'Arachnoid granulation villi'; + arachnoid granulation villus",
@@ -68238,6 +68476,14 @@
    "note": "KC 5 28.6 § body Subphylum Hexapoda (fs-idp69837728), m66399 — parent re-read against the module | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "7aa5f0d5e9b01cb8": {
+   "verdict": "ok",
+   "note": "formula C₅H₁₂: H count from structure/name checked against source key (L440)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -69675,6 +69921,10 @@
    "verdict": "ok",
    "note": "re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied; the question itself was reworded in the pass"
   },
+  "7d4ccf4fdf1dd9f9": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L602)"
+  },
   "7d507ff57e0999a1": {
    "verdict": "ok",
    "note": "author-built from § Actinobacteria: High G+C Gram-Positive Bacteria: \"Ubiquitous in the environment and on the human skin; oxidase-positive (as opposed to morphologically similar S. aureus ); some are opportun…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -70010,6 +70260,15 @@
     "result": "agrees"
    }
   },
+  "7ddb95f4b4c8705b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (c), condensed formula HOCH₂CH₂OH; family hint rewritten (ruling 20.2-3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the condensed form compares structures."
+   }
+  },
   "7de3b21ccad869cb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -70274,14 +70533,6 @@
   "7e50fca9fa74561c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "7e52e09885ae8970": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp175610544 part (c): source's CH₃COOH writing keyed; stem's CH₃CO₂H writings in accept (decision 7)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -71648,6 +71899,10 @@
   "80f1d9fc671220f0": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "80f86d15e9035a5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm1615328 part (a), Lewis-structure drawing CNX_Chem_20_04_react2a_img"
   },
   "80fb6e8ea282e225": {
    "verdict": "ok",
@@ -73565,6 +73820,14 @@
     "result": "agrees"
    }
   },
+  "846f19fdcb8daa79": {
+   "verdict": "ok",
+   "note": "name 2-methylbutane as source prints it; grader accepts key, rejects wrong locant/isomer (L647)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "846f2259788df4e0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -75055,6 +75318,10 @@
     "result": "agrees"
    }
   },
+  "873bf02e707698f8": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L712)"
+  },
   "87409821d0cdde5a": {
    "verdict": "ok",
    "note": "author-built from § The Origins of Cell Theory: \"Rudolf Virchow, a prominent, Polish-born, German scientist, is often remembered as the “Father of Pathology.” Well known for innovative app…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -76113,6 +76380,10 @@
     "result": "agrees"
    }
   },
+  "89392df3631c4863": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L592)"
+  },
   "893dca0d51e74b52": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -76295,6 +76566,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "89785fe0bbb5fa50": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L699)"
   },
   "897a31fcc75a66fc": {
    "verdict": "ok",
@@ -77067,6 +77342,10 @@
     "result": "agrees"
    }
   },
+  "8b0ab92661b82afb": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L803)"
+  },
   "8b0c156aefdf8539": {
    "verdict": "ok",
    "note": "source exercise fs-idm195989408 part (c); spontaneous = source [multiplechoice L586: spontaneous] | round 3: closing question added (rulings round, 16.4-1); key unchanged; Li(OH) hint clause dropped (16.4-17); key unchanged",
@@ -77780,6 +78059,15 @@
     "result": "agrees"
    }
   },
+  "8c60f6707929c79d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (c), common name methyl propyl ether; no accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the grader takes an ether's common name with its groups in either order, apart or run together, and an unbranched group with \"n-\" (taught after this solver's note, and graded correct in a copy too)."
+   }
+  },
   "8c66999dfcbe688e": {
    "verdict": "ok",
    "note": "source CT fs-id1531347 (bipolar relay); model answer = solution fs-id1173816 verbatim; re-read against m46509 CNXML and the page"
@@ -78001,6 +78289,14 @@
   "8cb7b15ab7853da4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8cbdec9d8dcff21e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp115280 part (b); source prints 4.593 x 10^2 L; molar-mass.mjs C5H12O 88.150, CH4O 32.042; 1.000e6/88.150*32.042/0.7915/1000 = 459.247 L -> 4.592 x 10^2, sig-figs:4 last-digit:1 (register row, data-differs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -78377,6 +78673,14 @@
   "8d3f1fe2af043824": {
    "verdict": "ok",
    "note": "RQ fs-id1259435, key B third ventricle (solution fs-id2190800); body fs-id1490421 and table Third ventricle = Diencephalon",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8d3fd95fb0126816": {
+   "verdict": "ok",
+   "note": "name 4-propyloctane as source prints it; grader accepts key, rejects wrong locant/isomer (L174)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -81688,6 +81992,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "93714cf62855e384": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L53)"
   },
   "9377a12af973aa65": {
    "verdict": "ok",
@@ -92289,6 +92597,19 @@
     "result": "agrees"
    }
   },
+  "a69e4ef5dbc18b21": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L612)"
+  },
+  "a6a748f0967f62f1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (c), IUPAC name 1-methoxypropane",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Refused, and rightly: without its locant the name also fits 2-methoxypropane, which this page names in a worked example; the source keys 1-methoxypropane."
+   }
+  },
   "a6a83334bfbfe687": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -95182,6 +95503,14 @@
   "abf95377177b96f2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "abfb9aca37932508": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm9024448 (answer note fs-idp7240688: 2-methyl-2-pentanol); closing \"Enter the name.\" per ruling G5",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -98368,6 +98697,10 @@
     "result": "agrees"
    }
   },
+  "b1f84ad4c21eedbe": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L728)"
+  },
   "b1fc5ec88f6f3474": {
    "verdict": "ok",
    "note": "source exercise fs-idm98103760 part (e); 7.0e-3/0.1000 = 0.070, source 0.070",
@@ -100325,6 +100658,14 @@
    "note": "source exercise fs-id1172100937701 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "b56c7f0468cb8528": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₂: H count from structure/name checked against source key (L551)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -103718,6 +104059,14 @@
     "result": "agrees"
    }
   },
+  "bb59b7623c2a77de": {
+   "verdict": "ok",
+   "note": "name 2,2,4-trimethylpentane as source prints it; grader accepts key, rejects wrong locant/isomer (L693)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bb5ad2115f47c590": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -103789,6 +104138,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "bb79003d4a359b12": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L784)"
   },
   "bb7a4c390f5ec032": {
    "verdict": "ok",
@@ -105833,6 +106186,14 @@
    "verdict": "ok",
    "note": "m66427 Critical Thinking exercise fs-id2273326, solution fs-id2022725: vaccines example (polio, measles, tetanus, influenza) affecting daily life via individual/societal health. Page model answer is a faithful paraphrase ('availability' for 'presence'); all four ===CHECKS=== clauses restate the source with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "bf3f352f3176d035": {
+   "verdict": "ok",
+   "note": "equation key as source prints it; balanced (atoms checked), grader accepts key, rejects unbalanced (L721)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bf4b731d44836b4a": {
    "verdict": "ok"
   },
@@ -106775,6 +107136,14 @@
   },
   "c0e4bd8fa9a220d1": {
    "verdict": "ok"
+  },
+  "c0e7cd8d241b36e6": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₄: H count from structure/name checked against source key (L537)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "c0e90f267e0ed634": {
    "verdict": "ok",
@@ -107897,6 +108266,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "c320fa6f8f44f8a1": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm48177328, common half of answer fs-idm60219664 (isopropylmethyl ether); no accept (grader takes either order, apart or together)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver is right: the section's body gives no order for the two groups. The grader now takes an ether's common name with its groups in either order; graded correct after the change."
    }
   },
   "c3211312941509d1": {
@@ -109911,6 +110289,14 @@
   "c69e3fce26c6ebe5": {
    "verdict": "ok",
    "note": "source exercise fs-idp237194960 part (b); key > 1 re-derived against the CNXML; stem edited after the checker (link added)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c6a135eb1b3ec9ee": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (b), IUPAC name methanol",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -112723,6 +113109,15 @@
    "verdict": "ok",
    "note": "source exercise fs-idm103719792 (printed 5), solution fs-idp119412752 verbatim"
   },
+  "cbc26336c5836008": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (b), IUPAC name 1-ethoxypropane",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Refused, and rightly: without its locant the name also fits 2-ethoxypropane; the source keys 1-ethoxypropane."
+   }
+  },
   "cbcddaacf0fd1777": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -113998,6 +114393,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "ce1d6478779d4c43": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39860656, second isomer CH3OCH2OH (\"ether and alcohol groups\"); closing per ruling r1-3 fits only this isomer",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the condensed form compares structures."
    }
   },
   "ce1e9b14773f4191": {
@@ -115761,6 +116165,14 @@
   "d1a0eb513107bf30": {
    "verdict": "ok"
   },
+  "d1a8cc4a4740fd3a": {
+   "verdict": "ok",
+   "note": "formula C₅H₈: H count from structure/name checked against source key (L454)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d1ad6eb10a5ea57b": {
    "verdict": "ok",
    "note": "author selfcheck, first in objective-2 group; model answer paraphrases fs-id1389642 sentences 3-4 ('allows the quick transmission of action potentials and the coordinated contraction of the entire heart'; 'functional unit of contraction called a syncytium'); prints neither 'pull apart' nor 'intercalated discs'"
@@ -117254,6 +117666,10 @@
     "result": "agrees"
    }
   },
+  "d46b631f6d6332d6": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L795)"
+  },
   "d46c3c27fb8975a0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -117393,6 +117809,14 @@
   "d4b2fafb8acd61c3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d4b3e69dd9a2b81b": {
+   "verdict": "ok",
+   "note": "Ex5: source answer ends “this explanation involves the microscopic domain”",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119466,6 +119890,15 @@
    "verdict": "ok",
    "note": "A=100-69=31; T(15)=95 gives k=ln(26/31)/15; solving T(t)=80 gives t=88.36, rounds to 88 minutes (node computed); matches CNXML 'about 88 minutes'. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "d87337cf74f3ff71": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (e), condensed formula HOCH₂CH(OH)CH₂OH; family hint rewritten (ruling 20.2-3)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the condensed form compares structures."
+   }
+  },
   "d8766b05192a6c92": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Organotrophs use organic molecules, and lithotrophs use inorganic chemicals.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -119529,6 +119962,10 @@
   "d890e500c11d800f": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "d89585124bdba0f5": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L622)"
   },
   "d89af013ed272759": {
    "verdict": "ok",
@@ -122063,6 +122500,15 @@
     "result": "agrees"
    }
   },
+  "ddbc6ee81e7b4bfe": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (a), common name butyl ethyl ether; no accept",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the grader takes an ether's common name with its groups in either order, apart or run together, and an unbranched group with \"n-\" (taught after this solver's note, and graded correct in a copy too)."
+   }
+  },
   "ddbd91007708511f": {
    "verdict": "ok",
    "note": "m58795 § Symbiosis: model answer faithfully contrasts the outcomes in commensalism and amensalism."
@@ -122100,6 +122546,14 @@
    "note": "Locally written from section.summary sentence 'Historically, scientists organized organisms into a taxonomic classification system.' Distractors (phylogenetic tree, systematics, binomial nomenclature) are all module terms; disclosed in footer. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "ddc7ef59055d8c5d": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp175610544 part (c): source's CH₃COOH writing keyed; stem's CH₃CO₂H writings in accept (decision 7) | 18.9 equation accept: two members now redundant (acetic acid read by structure, December 10, 2026)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -122335,6 +122789,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "de29e98107afa387": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (a), IUPAC name ethanol",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -124276,6 +124738,14 @@
     "result": "agrees"
    }
   },
+  "e1c1daef5ac0876b": {
+   "verdict": "ok",
+   "note": "hybridization sp as source prints it (L325)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e1c91b8191bf9029": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -125644,6 +126114,10 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "e4431d234c7b8628": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L824)"
+  },
   "e444bef9c9f4a1ec": {
    "verdict": "ok",
    "note": "sin(11pi/12)=sin(pi-pi/12)=sin(pi/12)=(sqrt6-sqrt2)/4; Math.sin vs key agree to 1e-12. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -125663,6 +126137,10 @@
     "by": "fable-solver-A",
     "result": "agrees"
    }
+  },
+  "e4494b9125102318": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp115280 part (a), drawing CNX_Chem_20_02_MTBE_img; added sentence on the lone pairs per ruling 20.2-8"
   },
   "e44a7385dee992ed": {
    "verdict": "ok",
@@ -127181,6 +127659,10 @@
     "result": "agrees"
    }
   },
+  "e71afce13f71d98c": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L404)"
+  },
   "e71d12d98b0599e9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -128039,6 +128521,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "e910f5aacc38e70b": {
+   "verdict": "ok",
+   "note": "equation key as source prints it; balanced (atoms checked), grader accepts key, rejects unbalanced (L739)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Held open with the form sentence, not graded correct: the stem asks for the equation in condensed formulas, and the source prints CH3CH2CH2CH2CH3."
    }
   },
   "e913150916e4a104": {
@@ -128907,6 +129398,14 @@
     "result": "agrees"
    }
   },
+  "ea982eaf50d21dc2": {
+   "verdict": "ok",
+   "note": "name 4-methyl-1-pentene as source prints it; grader accepts key, rejects wrong locant/isomer (L684)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ea99f611f2f309fd": {
    "verdict": "ok",
    "note": "KC 4 11.1 § glossary spontaneous process, m68778",
@@ -129413,6 +129912,14 @@
   "eb8b9728688d51e9": {
    "verdict": "ok"
   },
+  "eb8d6838ff062009": {
+   "verdict": "ok",
+   "note": "Ex29: 1.000×10³ kg × 28.054/30.070 = 932.96 kg → 9.330×10², source 9.328×10² (source atomic masses; Source note under Practice)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eb98dbe215240be0": {
    "verdict": "ok",
    "note": "cloze of fs-id1295996 shock is an example of a positive-feedback loop. Accept adds positive.",
@@ -129885,6 +130392,14 @@
     "result": "agrees"
    }
   },
+  "ec4f49ca355df70e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm20515632 part (e); ruling 20.2-1: keyed to the body name 1,2,3-propanetriol (fs-idp8269216), no accept; corrected key, Source note after the item; deviation reserved erratum 4083",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ec5a15c32deec9a8": {
    "verdict": "ok",
    "note": "2y-2x=2 and 2y-2x=6 have identical left sides but different constants (2 vs 6) -> contradiction, no solution; inconsistent. Confirmed algebraically. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -130022,6 +130537,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "ec84b5c1795fb9c3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm78442848 part (a), IUPAC name 1-ethoxybutane",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Refused, and rightly: without its locant the name also fits 2-ethoxybutane; the section numbers the base chain \"as in alkanes\" and the source keys 1-ethoxybutane."
    }
   },
   "ec86095ea4317b9e": {
@@ -132317,6 +132841,14 @@
     "result": "agrees"
    }
   },
+  "f0dbe87164de2bbf": {
+   "verdict": "ok",
+   "note": "name 3,4-dichlorohexane as source prints it; grader accepts key, rejects wrong locant/isomer (L298)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f0e2d14e3088a525": {
    "verdict": "ok"
   },
@@ -132721,6 +133253,14 @@
   "f1a2d7cafd24c316": {
    "verdict": "ok",
    "note": "source exercise fs-idp12990000 part (e) CaHPO4, [HPO4 2-] (source column headed [OH-], decision 13)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f1a3ec6d273b94c9": {
+   "verdict": "ok",
+   "note": "name 2-chloro-2-methylpropane as source prints it; grader accepts key, rejects wrong locant/isomer (L638)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -134807,6 +135347,14 @@
     "result": "agrees"
    }
   },
+  "f517eba11a7abba3": {
+   "verdict": "ok",
+   "note": "formula C₆H₁₀: H count from structure/name checked against source key (L565)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f518c43a8a9590f5": {
    "verdict": "ok",
    "note": "m66459 visual-exercise fs-idp41379504, solution fs-id1786520 (rendered as selfcheck): model answer \"No. We can store chemical energy because of the need to overcome the barrier to its breakdown.\" matches source verbatim. Both CHECKS clauses restate it, no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -134922,6 +135470,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-2",
+    "result": "agrees"
+   }
+  },
+  "f54ddba30ad6d1bf": {
+   "verdict": "ok",
+   "note": "name 3,3-dibromo-2-iodopentane as source prints it; grader accepts key, rejects wrong locant/isomer (L151)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -136510,6 +137066,14 @@
   "f80f036fe404441a": {
    "verdict": "ok",
    "note": "CT fs-id1700352, model answer = solution fs-id1473954 verbatim; rubric clauses copied"
+  },
+  "f8125633f9ed7017": {
+   "verdict": "ok",
+   "note": "hybridization sp² as source prints it (L337)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f81330b1a93bb3a6": {
    "verdict": "ok",
@@ -138792,6 +139356,10 @@
     "result": "agrees"
    }
   },
+  "fc0d96ad6271bc0d": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L487)"
+  },
   "fc0eeaaa958581cb": {
    "verdict": "ok",
    "note": "x=6cos45=3sqrt2, y=6sin45=3sqrt2. node -e 6*Math.cos(45deg)=4.2426=3*Math.sqrt(2), matches source's own answer 3sqrt2 i+3sqrt2 j. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -138847,6 +139415,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "fc3499af228d4ef8": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L814)"
   },
   "fc39266327dbf239": {
    "verdict": "ok",
@@ -139056,6 +139628,10 @@
     "result": "agrees"
    }
   },
+  "fc96234d0fc5b774": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L474)"
+  },
   "fc991be2b18b578b": {
    "verdict": "ok",
    "note": "Critical Thinking fs-idm63567952; model answer reuses the source solution's wording, with its inline P_O2 math spans rewritten as the section's own P<sub>O₂</sub> inline form. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -139178,6 +139754,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "fcc927ae51faedbf": {
+   "verdict": "ok",
+   "note": "selfcheck model answer read against source solution/module; checks verbatim runs (L572)"
   },
   "fccaa75ab1e78ce8": {
    "verdict": "ok",
@@ -140524,6 +141104,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "ff210647b3a1664a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39860656, first isomer HOCH2CH2OH (\"two alcohol groups\"); closing per ruling r1-3 fits only this of the five C2H6O2 isomers",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Graded correct in a copy: the condensed form compares structures."
    }
   },
   "ff22545717469404": {

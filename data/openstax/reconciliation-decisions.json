@@ -14109,6 +14109,120 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4082,
       "rationale": "The source alts of nine figures misdescribe their images: yellow boxes, orange lobes, a letter M, the third level of the square planar pattern, and the colors of two powders. Corrected on the page; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "fs-idm20515632",
+        "fs-idp7372096",
+        "fs-idp3456944"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4083,
+      "rationale": "The answer to printed exercise 2(e) names glycerine “l,2,3-trihydroxypropane”, a letter l for the digit one and a name the section's naming rule does not give; the section's body names it 1,2,3-propanetriol. Corrected in the model answer or key, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68846",
+      "sourceElementIds": [
+        "fs-idp73202432"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4085,
+      "rationale": "Constitutional isomers defined by “different spatial arrangements of the atoms”, the definition of stereoisomers; Section 2.4 defines structural isomers by how the atoms are connected. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68846",
+      "sourceElementIds": [
+        "fs-idp33513136"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4086,
+      "rationale": "“Alkynes typically react even more readily” than alkenes; toward many electrophiles they react less readily. Corrected on the page (the claim cut), with a Source note citing Roberts and Caserio and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68846",
+      "sourceElementIds": [
+        "fs-idm16451072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4087,
+      "rationale": "“Ethylene terephthalate” listed as a monomer of common plastics; PET is made from terephthalic acid and ethylene glycol. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68846",
+      "sourceElementIds": [
+        "fs-idp10028464"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4089,
+      "rationale": "Boiling point and intermolecular forces “discussed in the chapter on solutions and colloids”; they are discussed in Section 10.1, in the chapter on liquids and solids. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "fs-idp6654240"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4103,
+      "rationale": "“The common name for the compound shown in [the Naming Ethers example] is ethylmethyl ether”; that example shows diethyl ether, and the compound drawn beneath the sentence is the one named. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "CNX_Chem_20_02_Sugars",
+        "fs-idm37156032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4104,
+      "rationale": "The caption of the figure of sugars calls fructose “a five-carbon monosaccharide”; fructose is C₆H₁₂O₆, a six-carbon sugar with a five-membered ring. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "fs-idm13367296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4105,
+      "rationale": "“Approximately 3.3% of the world’s population (~380 million people)”; the two figures do not agree. The percentage is removed, with a Source note citing Guariguata and others; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "fs-idp6657008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4106,
+      "rationale": "Ether “first used in 1846 as an anesthetic”; Crawford Long used it in surgery in 1842, before Morton's public demonstration of 1846. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68847",
+      "sourceElementIds": [
+        "fs-idp7176752",
+        "fs-idm24572576"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4107,
+      "rationale": "The footnote's “IUPAC adopted new nomenclature guidelines in 2013” placing the locant as an infix; the 1993 guide already did. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 10, 2026."
     }
   ]
 }

@@ -37,6 +37,8 @@ import { fileURLToPath } from 'node:url';
 import { iceRow, keyedUnits, labelledQuantities, listMembers, printedNumerals, quotientAndDirection, sequentialParts, speciesClauses } from '../lib/keyed-units.mjs';
 import { heatAsk, isNegativeKey } from '../lib/heat-ask.mjs';
 import { chemCanon, chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
+import { readCondensed } from '../../assets/js/lib/text/check-condensed.mjs';
+import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { REAGENT_ADDED, answerEquations, answerOrders, letteredSets, numberWords, numbersOnly, questionReplies, rateConstants, sourceMassActions, sourceRateLaws, speciesValues } from '../verify/verify-source-keys.mjs';
 import { countWords, sectionNamed, sections } from '../build/corpus-words.mjs';
 
@@ -296,10 +298,16 @@ export function shapeOf(answer, stem = '') {
   }
   if (ARROW.test(text)) {
     const arrows = (text.match(/⟶|→|⇌/g) || []).length;
-    if (arrows === 1 && chemCanon(text, 'equation')) {
-      const problem = chemKeyProblem(text, 'equation', '', { written: false });
-      return { shape: 'equation', rows: ['equation'], component: 'textin answerForm="equation"', ...(problem ? { flag: problem } : {}) };
+    // An equation printed with a colon after it, before its drawing ("… + H 2 O:", 20.3).
+    const equationText = text.replace(/\s*:$/, '');
+    if (arrows === 1 && chemCanon(equationText, 'equation')) {
+      const problem = chemKeyProblem(equationText, 'equation', '', { written: false });
+      return { shape: 'equation', rows: ['equation', ...(CONDENSED_ASKED.test(stem) && condensedPieces(equationText).length ? ['condensed'] : [])], component: 'textin answerForm="equation"', ...(problem ? { flag: problem } : {}) };
     }
+    // Equations annotated with each carbon's hybridization ("CH _3 C H = C
+    // HCH _3 ( sp^{2} ) + Cl ⟶ …", 20.4's printed 37): the hybridizations are
+    // what the stem asks, and the equations are no key.
+    if (/\(\s*sp\b/.test(text)) return { shape: 'sentence', rows: ['explanation', 'hybridization'], component: 'selfcheck (the equations carry each carbon\'s hybridization, which is what the stem asks)' };
     // One readable equation among other things: an equation and a mass, two equations.
     const pieces = text.split(/[,;]/).map((piece) => piece.trim()).filter((piece) => ARROW.test(piece));
     const readable = pieces.filter((piece) => chemCanon(piece, 'equation'));
@@ -334,6 +342,26 @@ export function shapeOf(answer, stem = '') {
   if (reagent && chemCanon(reagent[1], 'formula')) {
     const until = /\buntil\b[^=]*=\s*[−–-]?\d/.test(text);
     return { shape: 'formula', rows: ['formula', ...(until ? ['number'] : [])], component: `textin answerForm="formula" keyed with the reagent (${reagent[1].replace(/\s+/g, '')}), closing "Enter the formula of the ion to add."${until ? ', then a fillin for the concentration the answer reaches' : ''}` };
+  }
+  // An organic compound's name opens with its locants ("2,2-dibromobutane",
+  // "4-methyl-1-pentene", chapter 20), and is no number: a `name` text-in,
+  // either locant placement graded correct (organic-names.mjs).
+  const names = text.split(/[,;]\s*|\s+and\s+/).map((piece) => piece.replace(/^\s*(?:\([a-z]\)|[A-Za-z]+:)\s*/, '').replace(/\*/g, '').replace(/\s+(?=-)|(?<=-)\s+/g, '').trim()).filter(Boolean);
+  if (/^\d+(?:,\d+)*-/.test(text) && names.some((piece) => isOrganicName(piece))) {
+    return { shape: 'words', rows: ['closed-set', 'name'], component: 'textin keyed with the name as the source prints it (a name: the other locant placement is graded correct)', organicName: true };
+  }
+  // A condensed structural formula ("CH _3 CH(OH)CH _3", 20.2; "CH _3 COOH: the
+  // methyl carbon is tetrahedral …", 20.3): a `condensed` text-in for each,
+  // read by its atoms and bonds, and an item for what the words beside it answer.
+  const structures = CONDENSED_ASKED.test(stem) ? condensedPieces(text) : [];
+  if (structures.length) {
+    const rest = text.split(/[:;,]\s*/).map((piece) => piece.trim()).filter((piece) => piece && !structures.includes(piece));
+    return {
+      shape: 'condensed',
+      rows: ['condensed', ...(structures.length > 1 ? ['several-at-once'] : [])],
+      component: `textin answerForm="condensed" for ${structures.length > 1 ? `each condensed formula (${structures.length})` : 'the condensed formula'}${rest.length ? ', then an item for what the words beside it answer' : ''}`,
+      ...(rest.length ? { words: true } : {}),
+    };
   }
   if (NUMBER.test(text) && /^(?:\s|$)/.test(text.replace(NUMBER, '')) && text.replace(NUMBER, '').trim().split(' ').length <= 4) {
     return { shape: 'number', rows: ['number'], component: 'fillin' };
@@ -387,6 +415,30 @@ export function shapeOf(answer, stem = '') {
   }
   if (words <= 8) return { shape: 'words', rows: ['closed-set'], component: 'textin (a name) or multiplechoice (a set the stem names)' };
   return { shape: 'sentence', rows: ['explanation'], component: 'selfcheck' };
+}
+
+/**
+ * The condensed structural formulas an answer prints, as printed: each piece
+ * between punctuation (or each species of an equation) that names an
+ * element twice or draws a bond, holds carbon, and reads as exactly one
+ * structure (check-condensed.mjs) — "CH _3 CH(OH)CH _3", "CH 2 = CH 2". A
+ * molecular formula (C _5 H _12) is no such piece.
+ */
+// A stem that asks a condensed formula ("Write condensed formulas …", "…
+// one using condensed formulas", 20.2–20.4): only there is a formula in the
+// answer a `condensed` key, not a label restating the stem's species
+// ("(CH _3 ) _3 SiH: sp^{3} bonding about Si", 18.3).
+const CONDENSED_ASKED = /\bcondensed\b/i;
+export function condensedPieces(text) {
+  const pieces = String(text ?? '').split(/[:;,]\s*|\s+\+\s+|\s*[⟶→⇌]\s*/).map((piece) => piece.trim().replace(/^\d+\s+(?=[A-Z(])/, '')).filter(Boolean);
+  return pieces.filter((piece) => {
+    const squashed = piece.replace(/[\s_{}]/g, '');
+    if (!/^[A-Z(H][A-Za-z\d()=≡#-]*$/.test(squashed)) return false;
+    const symbols = squashed.match(/[A-Z][a-z]?/g) ?? [];
+    if (!/[=≡#]/.test(squashed) && new Set(symbols).size === symbols.length) return false;
+    const reading = readCondensed(squashed);
+    return reading.status === 'read' && Boolean(reading.atoms.C);
+  });
 }
 
 /*
@@ -649,7 +701,8 @@ export function figureRows(unit) {
 export const FORM_SECTIONS = [
   { heading: 'Measured quantities', when: (counts) => counts.number + counts['equation+'] > 0 },
   { heading: 'Graph readings', when: (counts) => counts.graph > 0 },
-  { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.equation + counts['equation+'] + counts['cell-schematic'] > 0 },
+  { heading: 'Formulas and equations', when: (counts) => counts.formula + counts.condensed + counts.equation + counts['equation+'] + counts['cell-schematic'] > 0 },
+  { heading: 'Condensed structural formulas', when: (counts) => counts.condensed > 0 },
   { heading: 'Electron configurations and orderings', when: (counts) => counts.configuration + counts.ordering + counts.subshell > 0 },
   { heading: 'Cell schematics', when: (counts) => counts['cell-schematic'] > 0 },
   { heading: 'Sets of quantum numbers', when: (counts) => counts['quantum-numbers'] > 0 },
@@ -658,7 +711,7 @@ export const FORM_SECTIONS = [
   { heading: 'Hybridization labels', when: (counts) => counts.hybridization > 0 },
 ];
 export function formSections(counts, rows = []) {
-  const filled = { number: 0, formula: 0, equation: 0, 'equation+': 0, 'cell-schematic': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
+  const filled = { number: 0, formula: 0, condensed: 0, equation: 0, 'equation+': 0, 'cell-schematic': 0, configuration: 0, ordering: 0, subshell: 0, 'quantum-numbers': 0, 'rate-law': 0, 'mass-action': 0, hybridization: 0, graph: 0, ...counts };
   // A row the section reads names its form in quotes ("Measured quantities"): a number keyed inside a sentence counts no `number`, and still needs the form.
   return FORM_SECTIONS.filter((form) => form.when(filled) || rows.some((row) => row.text.includes(`"${form.heading}"`))).map((form) => form.heading);
 }
@@ -750,10 +803,12 @@ export function rowsFor(unit, read = shapeOf(unit.answer, unit.stem)) {
   const stem = String(unit.stem ?? '').replace(/\s+/g, ' ');
   const rows = new Set(read.rows || []);
   const add = (...names) => names.forEach((name) => rows.add(name));
-  const wordy = read.shape === 'words' || read.shape === 'sentence';
+  // …and a condensed formula printed beside words (a name, a geometry: 20.2, 20.3), whose words are read as a sentence's.
+  const wordy = read.shape === 'words' || read.shape === 'sentence' || Boolean(read.words);
   // "Only (b)" answers every part with a yes or a no (keyed-units `namedParts`).
   if (/^(?:yes|no) — the source answers /.test(answer)) { rows.delete('yes-or-no'); add('names-parts'); }
-  if (wordy && keyNumerals(answer, read).length) add('number');
+  // An organic name's locants are no number ("2,2-dibromobutane", 20.1).
+  if (wordy && !read.organicName && keyNumerals(answer, read).length) add('number');
   if (read.shape === 'number' && /^\d+$/.test(answer)) add('count');
   // An exact zero the answer reaches from counts ("0 J/K"; "… × ln ( 4 )/( 4 ) = 0", 16.2): the `count` row's zero.
   if (/(?:^|=\s*)0(?:\s+[^\s\d.,;=]\S*)?\s*\.?$/.test(answer)) add('count');
@@ -909,7 +964,7 @@ function main(argv) {
   const known = new Set(allRows.map((row) => row.key));
   const bySection = new Map();
   const figureLines = [];
-  const SHAPES = ['number', 'formula', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing', 'cell-schematic'];
+  const SHAPES = ['number', 'formula', 'condensed', 'equation', 'equation+', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'subshell', 'words', 'sentence', 'drawing', 'cell-schematic'];
   const flags = [];
   const notes = [];
   const reading = [];

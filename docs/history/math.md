@@ -943,3 +943,10 @@ One erratum (3923), no baseline moved. `verify-section` on the page,
 `tools/lint/lints.test.mjs` (152 pass), and `npm test` green before the
 follow-ups; after them `verify-section`, the lint test file, and the
 content lint (1,092 files, 0 errors). Cost: one solver, 57k tokens.
+
+## Precalculus 7.1: an axis name written as math (December 10, 2026)
+
+Section 7.1's "**y-**axis" (line 110) is "$y$-axis": the emphasis closed
+after a hyphen, which the lint written in the Chemistry chapter 20 run
+(`EMPHASIS_CLOSED_AFTER_HYPHEN`, an error in every book) refuses. No item,
+key, or erratum; `verify-section` on the page green.

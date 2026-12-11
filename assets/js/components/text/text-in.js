@@ -21,7 +21,7 @@
  * interactive, `role=status` feedback, and focus retained on success.
  */
 import { gradeText } from '../../lib/text/check-text.mjs';
-import { previewChem } from '../../lib/text/check-chem.mjs';
+import { equationHasStructure, previewChem } from '../../lib/text/check-chem.mjs';
 import { plainMathText } from '../../lib/shared/speakable-label.mjs';
 import { mountHintToggle } from '../../lib/shared/hint-toggle.mjs';
 import { TONE } from '../../lib/shared/colors.mjs';
@@ -55,6 +55,8 @@ const GUIDE = {
   'formula-complex': 'Type subscripts as plain numbers, a complex in square brackets, and its charge after ^: Na3[CrF6], [Ni(H2O)6]^2+.',
   'formula-complex-ligand': 'Type subscripts as plain numbers, a complex in square brackets with a ligand’s abbreviation as printed, and its charge after ^: [Ni(en)3]^2+.',
   equation: 'Type subscripts as plain numbers, a charge after ^, and the arrow as ->: Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s). The state symbols (s), (l), (g), and (aq) are optional.',
+  'equation-condensed': 'Type subscripts as plain numbers, a double bond as = and a triple bond as #, and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols (s), (l), (g), and (aq) are optional.',
+  condensed: 'Type subscripts as plain numbers, a branch in parentheses after its carbon, a double bond as = and a triple bond as #: CH3CH(CH3)CH=CH2.',
   'rate-law': 'Type each concentration in square brackets and an order after ^: rate = k[X]^3[Y]. Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers and a charge follows its ion: [S2O8^2-].',
   'mass-action-rate-constants': 'Type each concentration in square brackets, a power after ^, and a quotient with /: [X]^3[Y]/[Z]^(1/2). Subscripts are plain numbers: k1, k-1.',
@@ -72,8 +74,19 @@ const GUIDE = {
 // keeps the shorter one (December 10, 2026). A key printed with a ligand's
 // abbreviation — (en), (ox), (EDTA), read by check-chem.mjs's LIGANDS — gets
 // the line whose example holds one.
+// An equation key whose species are condensed structural formulas with a
+// bond drawn (chapter 20: CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O) gets the line that says
+// how to type a bond; its arrow is ⟶, so an = or ≡ in it is a bond. So does
+// one with no bond drawn whose species the grader reads as a structure
+// (check-chem.mjs's equationHasStructure: 20.1's CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶
+// 5CO₂ + 6H₂O), unless the key carries a charge or a state symbol: 14.1's
+// CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) needs the line that shows a charge, and
+// 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … is an inorganic reaction printed with
+// states (gate, December 10, 2026).
 function guideFor(form, answer = '') {
   const key = String(answer);
+  if (form === 'equation' && /[=≡]/.test(key)) return GUIDE['equation-condensed'];
+  if (form === 'equation' && !/[⁺⁻^]|\((?:s|l|g|aq)\)/.test(key) && equationHasStructure(key)) return GUIDE['equation-condensed'];
   if (form === 'formula' && /\[/.test(key)) return GUIDE[/\((?:en|ox|EDTA)\)|(?:en|ox|EDTA)[\]\u2082-\u2089]/.test(key) ? 'formula-complex-ligand' : 'formula-complex'];
   if (form !== 'mass-action') return GUIDE[form];
   if (/k[\u2080-\u2089\u208B]/.test(key)) return GUIDE['mass-action-rate-constants'];
@@ -81,7 +94,7 @@ function guideFor(form, answer = '') {
   return GUIDE[form];
 }
 // Every form whose field reads back what it has read ("Read as: 1s²2s²2p⁶").
-const READ_BACK = ['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'];
+const READ_BACK = ['formula', 'condensed', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell'];
 // The pieces of a guide a line must not break inside: the arrow as typed,
 // and each example (what follows the colon, up to its comma or period; a
 // rate constant typed with its subscript, k-1, is one too).

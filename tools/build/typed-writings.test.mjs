@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cellWritings, changeInXWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { cellWritings, changeInXWritings, condensedWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 import { checkChem, ORDERING_NO_SIGN } from '../../assets/js/lib/text/check-chem.mjs';
 import { QUANTUM_L_RANGE, QUANTUM_ML_RANGE, QUANTUM_SHELL, QUANTUM_SUBSHELL } from '../../assets/js/lib/text/check-quantum.mjs';
 
@@ -112,5 +112,16 @@ test('a change in an ICE table, an expression in x, is typed as a coefficient th
   for (const key of ['-2x', '2x', 'x', '-x', '3x', '-3x', '\\frac{4}{3}x', '-\\frac{2}{3}x', '-\\frac{1}{4}x']) {
     const { keys, variant } = changeInXWritings(key);
     for (const typed of [keys, variant?.keys].filter(Boolean)) assert.equal(await checkAnswer(typed, key, {}), 'correct', `${key}: ${typed}`);
+  }
+});
+
+test('a condensed formula is typed as the guide says (pass A), then with a bond left out or a single bond typed (pass B), each graded correct', () => {
+  for (const key of ['CH₃CH(OH)CH₃', 'CH₂=CH₂', 'CH≡CCH₂CH₃', 'CH₃COOH', 'HOCH₂CH₂OH', '(CH₃)₃CCl', 'CH₃CH₂CH₂CH(CH₃)CH=CH₂', 'CH₃(CH₂)₄CH₃']) {
+    const { guide, variant, variantKind } = condensedWritings(key);
+    assert.doesNotMatch(guide, /[₀-₉≡]/, `${key}: the guide types plain digits and #`);
+    assert.equal(checkChem(guide, key, { form: 'condensed' }).status, 'correct', `${key} typed ${guide}`);
+    assert.ok(['bonds-left-out', 'single-bonds-typed'].includes(variantKind), `${key}: ${variantKind}`);
+    assert.notEqual(variant, guide, `${key}: pass B is another writing`);
+    assert.equal(checkChem(variant, key, { form: 'condensed' }).status, 'correct', `${key} typed ${variant}`);
   }
 });

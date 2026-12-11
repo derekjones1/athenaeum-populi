@@ -15,7 +15,10 @@ import { DISCLOSED_DEVIATIONS } from './verify-source-keys.mjs';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 const book = 'content/physical-sciences/chemistry';
-const DRAWING_NOTE = /^\s*\*Source note:\* the source’s drawing\b/gm;
+// A note that stands BEFORE a graded item is on the stem's drawing (20.1's
+// printed exercise 11(d) and (e), December 10, 2026): no model answer gained
+// a sentence, so no `solution` entry exists for it. It is not counted.
+const DRAWING_NOTE = /^\s*\*Source note:\* the source’s drawing\b.*\n(?!\s*\n\s*\{\{< (?:textin|fillin|multiplechoice)\b)/gm;
 
 export const drawingNotes = (text) => (String(text).match(DRAWING_NOTE) || []).length;
 
@@ -29,6 +32,8 @@ function pages(dir) {
 test('the pattern reads a drawing note and nothing else', () => {
   assert.equal(drawingNotes('*Source note:* the source’s drawing in the model answer above is inexact in the arrows between its structures.\n'), 1);
   assert.equal(drawingNotes('   *Source note:* the source’s drawing of graph (a) is inexact at the right-hand end of its curve.\n'), 1, 'indented under a list item');
+  assert.equal(drawingNotes('*Source note:* the source’s drawing is inexact in the number of lines it draws.\n\n{{< textin\n  question="Name it."\n'), 0, 'before an item: the stem’s drawing');
+  assert.equal(drawingNotes('*Source note:* the source’s drawing prints a name twice.\n\n{{< selfcheck\n'), 1, 'before a self-check is after the last one');
   assert.equal(drawingNotes('*Source note:* the source’s sentence gives $P_2$ and $V_2$ each the other’s role.\n'), 0);
 });
 

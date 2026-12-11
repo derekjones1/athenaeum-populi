@@ -3554,7 +3554,29 @@ test('the equation typing guide never breaks inside its arrow or an example', as
     }
     // On a phone the guide does wrap, so the pieces are tested where a break can fall.
     if (width === 390) expect(pieces.lines, 'the guide wraps on a phone').toBeGreaterThan(1);
+    // A wrapped guide reads as one note: its own line height, not the body's
+    // 28 px, which looked double-spaced (rendered-page reading of 20.2).
+    const spacing = await guide.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight) / parseFloat(getComputedStyle(el).fontSize));
+    expect(spacing, `at ${width} px: the guide's line height over its font size`).toBeLessThanOrEqual(1.5);
   }
+});
+
+// An equation keyed in condensed formulas with no bond drawn (20.1's
+// printed 25(b)) once showed the ionic guide, whose example is a charge; the
+// condensed guide stands under it, and 14.1's ionic equation that holds
+// acetic acid keeps the ionic one (gate, December 10, 2026).
+test('an equation field keyed in condensed formulas shows the condensed guide', async ({ page }) => {
+  const ready = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-guide'));
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons/');
+  const pentane = page.locator('text-in[data-answer="CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O"]');
+  await expect(pentane).toHaveCount(1);
+  await waitForUpgrade(pentane, ready);
+  await expect(pentane.locator('.ap-textin-guide')).toHaveText(/a double bond as = and a triple bond as #, and the arrow as ->: CH3CH=CH2 \+ Br2 -> CH3CHBrCH2Br\./);
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/14-acid-base-equilibria/01-bronsted-lowry-acids-and-bases/');
+  const acetic = page.locator('text-in[data-answer="CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)"]');
+  await expect(acetic).toHaveCount(1);
+  await waitForUpgrade(acetic, ready);
+  await expect(acetic.locator('.ap-textin-guide')).toHaveText(/a charge after \^/);
 });
 
 // The first Chemistry Knowledge Check (November 11, 2026). A check of this

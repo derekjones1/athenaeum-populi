@@ -1217,6 +1217,9 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   for (const key of ['[Co(en)₃]³⁺', '[Pt(en)₂Cl₂]Cl₂', '[Fe(ox)₃]³⁻', '[Ca(EDTA)]²⁻', '[Coen₃]³⁺']) assert.ok(ligandKey.test(key), key);
   for (const key of ['[Co(NH₃)₆]³⁺', 'Na₃[CrF₆]', '[Fe(CN)₆]⁴⁻', '[Zn(OH)₄]²⁻']) assert.ok(!ligandKey.test(key), key);
   assert.deepEqual(pieces(GUIDE.equation), ['->', 'Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s).']);
+  // A condensed formula's field, and an equation key with a bond drawn (chapter 20).
+  assert.deepEqual(pieces(GUIDE.condensed), ['CH3CH(CH3)CH=CH2.']);
+  assert.deepEqual(pieces(GUIDE['equation-condensed']), ['->', 'CH3CH=CH2 + Br2 -> CH3CHBrCH2Br.']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action']), ['[X]^3[Y]/[Z]^(1/2).', '[S2O8^2-].']);
   assert.deepEqual(pieces(GUIDE['mass-action-rate-constants']), ['[X]^3[Y]/[Z]^(1/2).', 'k1,', 'k-1.']);
@@ -1821,4 +1824,156 @@ test('the page of what Chemistry inherits names live originals, and the author a
     assert.ok(!readFirst.includes(other), `the author's reading list no longer sends an author to ${other}`);
   }
   assert.ok(read('docs/briefs/chemistry/checker.md').includes('docs/subjects/chemistry-inherited.md'), 'the checker brief names the page');
+});
+
+// Condensed structural formulas (Chemistry 2e chapter 20, December 10, 2026):
+// the playbook's verdict table is what the grader does, its example item's
+// key is a key, the guide it quotes is the field's, and the Exercises table,
+// the `name` row, and "Not read by these forms" say what the form changed.
+test('the playbook\'s condensed-formula table is what the grader does, and the playbook names the form where an author looks', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { checkChem, chemKeyProblem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const heading = chem.indexOf('### Condensed structural formulas: `answerForm="condensed"`');
+  assert.ok(heading > 0, 'the section is found');
+  const section = chem.slice(heading, chem.indexOf('\n### ', heading + 10));
+  const after = section.slice(section.indexOf('| Typed | Against | Verdict | Feedback |')).split('\n').slice(2);
+  const rows = after.slice(0, after.findIndex((line) => !line.startsWith('|')));
+  assert.ok(rows.length >= 14, `the table's rows are read (${rows.length})`);
+  let key = null;
+  let typedRead = 0;
+  for (const row of rows) {
+    const [typedCell, againstCell, verdictCell, feedbackCell] = row.split('|').slice(1, -1).map((cell) => cell.trim());
+    const named = /^`([^`]+)`$/.exec(againstCell);
+    if (named) key = named[1];
+    else assert.equal(againstCell, 'the same key', row.slice(0, 60));
+    const form = /⟶/.test(key) ? 'equation' : 'condensed';
+    assert.equal(chemKeyProblem(key, form, '', { written: false }), null, key);
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      const verdict = checkChem(typed, key, { form });
+      assert.equal(verdict.status, verdictCell, `${typed} against ${key}`);
+      if (/^"/.test(feedbackCell)) assert.ok(verdict.message && feedbackCell.includes(verdict.message), `the row quotes the feedback for ${typed}: ${verdict.message}`);
+      if (!verdict.message) assert.ok(!/^"/.test(feedbackCell), `${typed} gets no message, and the row quotes none`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 32, `the table's typed responses are read (${typedRead})`);
+  const keys = [...section.matchAll(/answer="([^"]+)"\n\s*answerForm="condensed"/g)].map((match) => match[1]);
+  assert.ok(keys.length >= 1);
+  for (const printed of keys) assert.equal(chemKeyProblem(printed, 'condensed'), null, printed);
+  // The guides the section quotes are the field's own.
+  const component = read('assets/js/components/text/text-in.js');
+  const guide = Object.fromEntries([...(/const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1]).matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
+  const flat = section.replace(/\s+/g, ' ');
+  assert.ok(flat.includes(`("${guide.condensed}")`), 'the condensed guide is quoted');
+  assert.ok(flat.includes(`"${guide['equation-condensed']}"`), 'the equation guide for a key with a bond is quoted');
+  assert.match(component, /if \(form === 'equation' && \/\[=≡\]\/\.test\(key\)\) return GUIDE\['equation-condensed'\];/);
+  // The Exercises table and the Shape rows name it; the name row holds the organic rule; "Not read" no longer lists it.
+  assert.match(chem, /^\| `condensed` \| a condensed structural formula/m);
+  assert.match(chem, /^### `condensed`$/m);
+  assert.match(chem, /\*\*An organic compound's name is keyed as the book writes it\*\*/);
+  const notRead = /\*\*Not read by these forms\*\*[^\n]*(?:\n {2}[^\n]*)*/.exec(chem)[0].replace(/\s+/g, ' ');
+  assert.match(notRead, /nuclear equation with both numbers on every nuclide \(chapter 21\)/);
+  assert.match(notRead, /A condensed structural formula has its own form \("Condensed structural formulas"\)/);
+});
+
+// An equation field's guide asks for condensed formulas wherever the key is
+// written in them (gate, December 10, 2026): a bond drawn, or a species the
+// grader reads as a structure with no charge and no state in the key — 20.1's
+// pentane combustion had the ionic line, which shows a charge.
+test('an equation field keyed in condensed formulas shows the condensed guide, and an ionic or inorganic one keeps the ionic guide', async () => {
+  const component = read('assets/js/components/text/text-in.js');
+  const { equationHasStructure } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const guides = { equation: 'ionic', 'equation-condensed': 'condensed' };
+  const guideFor = new Function('GUIDE', 'equationHasStructure', `${/function guideFor\(form, answer = ''\) \{[\s\S]*?\n\}/.exec(component)[0]}; return guideFor;`)(guides, equationHasStructure);
+  assert.equal(guideFor('equation', 'CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O'), 'condensed');
+  assert.equal(guideFor('equation', 'CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O'), 'condensed');
+  assert.equal(guideFor('equation', 'CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq)'), 'ionic');
+  assert.equal(guideFor('equation', 'NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH'), 'ionic');
+  assert.equal(guideFor('equation', 'ZnCO₃(s) + 2CH₃COOH(aq) ⟶ Zn(CH₃COO)₂(aq) + CO₂(g) + H₂O(l)'), 'ionic');
+  assert.equal(guideFor('equation', 'C₅H₁₂ + 8O₂ ⟶ 5CO₂ + 6H₂O'), 'ionic');
+  assert.equal(guideFor('equation', '2H₂ + O₂ ⟶ 2H₂O'), 'ionic');
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  let fields = 0;
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm="equation"')) continue;
+    for (const item of pageItems(markdown)) {
+      if (item.type !== 'textin' || item.form !== 'equation') continue;
+      fields += 1;
+      // A stem that asks for condensed formulas is shown the line that says how to type one.
+      if (/condensed/i.test(item.question)) assert.equal(guideFor('equation', item.answer), 'condensed', `${relative(repositoryRootPath, file)}:${item.line} ${item.answer}`);
+      // A key with a charge is shown the line that says how to type a charge.
+      if (/[⁺⁻]/.test(item.answer)) assert.equal(guideFor('equation', item.answer), 'ionic', `${relative(repositoryRootPath, file)}:${item.line} ${item.answer}`);
+    }
+  }
+  assert.ok(fields >= 150, `the content's equation fields are read (${fields})`);
+});
+
+// A locant-free parent takes the locant 1 (gate, December 10, 2026): the
+// `name` rule's table is what the word grader does.
+test('the playbook\'s locant-1 table for organic names is what the grader does', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { gradeText } = await import('../../assets/js/lib/text/check-text.mjs');
+  const start = chem.indexOf('**A parent the book writes with no locant takes the locant 1**');
+  assert.ok(start > 0, 'the rule is found');
+  const tableAt = chem.indexOf('| Typed | Against | Verdict |\n', start);
+  assert.ok(tableAt > start && tableAt - start < 1200, 'the table follows the rule');
+  const rows = chem.slice(tableAt).split('\n').slice(2);
+  const body = rows.slice(0, rows.findIndex((line) => !line.startsWith('|')));
+  assert.ok(body.length >= 10, `the table's rows are read (${body.length})`);
+  let typedRead = 0;
+  for (const row of body) {
+    const [typedCell, againstCell, verdictCell] = row.split('|').slice(1, -1).map((cell) => cell.trim());
+    const key = /^`([^`]+)`$/.exec(againstCell)[1];
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      assert.equal(gradeText(typed, key).status, verdictCell, `${typed} against ${key}`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 19, `the table's typed names are read (${typedRead})`);
+});
+
+// An ether's common name of two groups in either order (gate, December 10,
+// 2026): the `name` rule's second table is what the word grader does.
+test('the playbook\'s ether-name table is what the grader does', async () => {
+  const chem = read('docs/subjects/chemistry.md');
+  const { gradeText } = await import('../../assets/js/lib/text/check-text.mjs');
+  const start = chem.indexOf('**An ether\'s common name of two different groups takes them in either');
+  assert.ok(start > 0, 'the rule is found');
+  const tableAt = chem.indexOf('| Typed | Against | Verdict |\n', start);
+  assert.ok(tableAt > start && tableAt - start < 800, 'the table follows the rule');
+  const rows = chem.slice(tableAt).split('\n').slice(2);
+  const body = rows.slice(0, rows.findIndex((line) => !line.startsWith('|')));
+  assert.ok(body.length >= 8, `the table's rows are read (${body.length})`);
+  let typedRead = 0;
+  for (const row of body) {
+    const [typedCell, againstCell, verdictCell] = row.split('|').slice(1, -1).map((cell) => cell.trim());
+    const key = /^`([^`]+)`$/.exec(againstCell)[1];
+    for (const [, typed] of typedCell.matchAll(/`([^`]+)`/g)) {
+      assert.equal(gradeText(typed, key).status, verdictCell, `${typed} against ${key}`);
+      typedRead += 1;
+    }
+  }
+  assert.ok(typedRead >= 16, `the table's typed names are read (${typedRead})`);
+});
+
+test('no typing example shown beside a condensed field is a keyed structure, and the form sentence\'s examples are none', async () => {
+  const { checkChem } = await import('../../assets/js/lib/text/check-chem.mjs');
+  const { CONDENSED_EXAMPLES } = await import('../../assets/js/lib/text/check-condensed.mjs');
+  const { pageItems } = await import('../verify/verify-source-keys.mjs');
+  const component = read('assets/js/components/text/text-in.js');
+  const guide = Object.fromEntries([...(/const GUIDE = \{([\s\S]*?)\n\};/.exec(component)[1]).matchAll(/^\s*'?([\w-]+)'?: '([^']*)',$/gm)].map((m) => [m[1], m[2]]));
+  const examples = [/: (\S+)\.$/.exec(guide.condensed)[1], /: (.+?)\. The state/.exec(guide['equation-condensed'])[1], ...CONDENSED_EXAMPLES];
+  assert.deepEqual(examples.slice(0, 2), ['CH3CH(CH3)CH=CH2', 'CH3CH=CH2 + Br2 -> CH3CHBrCH2Br']);
+  const keys = [];
+  for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
+    const markdown = readFileSync(file, 'utf8');
+    if (!markdown.includes('answerForm=')) continue;
+    for (const item of pageItems(markdown)) if (item.type === 'textin' && ['condensed', 'equation'].includes(item.form)) keys.push({ file, ...item });
+  }
+  for (const example of examples) {
+    for (const key of keys) {
+      assert.notEqual(checkChem(example, key.answer, { form: key.form }).status, 'correct', `${relative(repositoryRootPath, key.file)}:${key.line} is keyed ${key.answer}, the example ${example}`);
+    }
+  }
 });

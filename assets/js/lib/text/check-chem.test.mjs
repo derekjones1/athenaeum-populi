@@ -861,8 +861,11 @@ test('A2–A4: the arrow, other-solution, and other-writing sentences assert onl
   assert.deepEqual(checkEquation('NH3 + H2O -> NH4+ + OH-', 'NH₃(aq) + H⁺(aq) ⟶ NH₄⁺(aq)'), { status: 'form', message: OTHER_SOLUTION_ACID });
   assert.deepEqual(checkEquation('Cl- + 3H2O -> ClO3- + 6H+ + 6e-', 'Cl⁻(aq) + 6OH⁻(aq) ⟶ ClO₃⁻(aq) + 3H₂O(l) + 6e⁻'), { status: 'form', message: OTHER_SOLUTION_BASE });
   assert.equal(OTHER_FORMULA_WRITING, 'Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it.');
-  // 14.1: methanol typed HOCH3 for CH₃OH, a product the question does not print.
-  assert.deepEqual(checkEquation('CH3O- + H+ -> HOCH3', 'CH₃O⁻(aq) + H⁺(aq) ⟶ CH₃OH(aq)'), { status: 'form', message: OTHER_FORMULA_WRITING });
+  // 14.1: methanol typed HOCH3 for CH₃OH, a product the question does not
+  // print — since chapter 20 (December 10, 2026) read by its structure, and
+  // the same compound; a formula of other atoms' order still gets the sentence.
+  assert.deepEqual(checkEquation('CH3O- + H+ -> HOCH3', 'CH₃O⁻(aq) + H⁺(aq) ⟶ CH₃OH(aq)'), { status: 'correct' });
+  assert.deepEqual(checkEquation('2H2 + O2 -> 2OH2', '2H₂(g) + O₂(g) ⟶ 2H₂O(l)'), { status: 'form', message: OTHER_FORMULA_WRITING });
 });
 
 test('an arrow sentence is never returned while an accept member carries the other arrow', () => {

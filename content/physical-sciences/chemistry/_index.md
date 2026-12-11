@@ -96,6 +96,9 @@ chemistry, and nuclear chemistry.
 - **Transition Metals and Coordination Chemistry** — the transition metals
   and their compounds, coordination chemistry, and the spectroscopic and
   magnetic properties of coordination compounds.
+- **Organic Chemistry** — hydrocarbons, and alcohols and ethers; the
+  chapter’s remaining sections, on aldehydes, ketones, carboxylic acids, and
+  esters, and on amines and amides, are being written.
 
 ## Appendices
 
@@ -109,8 +112,6 @@ standard electrode potentials that the chapters refer to by letter.
 
 The remaining chapters of Chemistry 2e will appear in this order:
 
-- **Organic Chemistry** — hydrocarbons, alcohols and ethers, aldehydes,
-  ketones, carboxylic acids, and esters, and amines and amides.
 - **Nuclear Chemistry** — nuclear structure and stability, nuclear
   equations, radioactive decay, transmutation and nuclear energy, uses of
   radioisotopes, and the biological effects of radiation.

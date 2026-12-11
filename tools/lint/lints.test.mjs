@@ -133,6 +133,17 @@ test('one source question asked in several units is one question, however many f
     'a shared stem of a few words is no stem');
 });
 
+test('a form\'s required closing is set aside before the shared stem is read (20.1, December 10, 2026)', () => {
+  const stem = 'Identify the hybridization and bond angles at the carbon atoms in the molecule shown in the figure above.';
+  const page = 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md';
+  const consecutive = (source) => lintHugo(source, page).errors
+    .filter((error) => error.includes('more than three consecutive interactive questions'));
+  const parts = [1, 2, 3, 4, 5].map((n) => fillin(`${stem} Enter the hybridization of carbon ${n}. Type any superscript as an ordinary number.`));
+  assert.deepEqual(consecutive(parts.join('\n\n')), [], 'five parts of one question, each closed by the hybridization typing guide');
+  const unrelated = [1, 2, 3, 4].map((n) => fillin(`A molecule number ${n} has a carbon atom in it. Enter its hybridization. Type any superscript as an ordinary number.`));
+  assert.equal(consecutive(unrelated.join('\n\n')).length, 1, 'four questions that share only the typing guide are still four');
+});
+
 test('a print-source “Try It” label is rejected in a learner-facing field', () => {
   for (const source of [
     fillin('Try It 10.17. Find the inverse.'),
@@ -4203,4 +4214,26 @@ test('the grouped-number skip stops at the number: a run after a closing brace i
   assert(ungrouped('$\\frac{1{,}442}{20120}$').some((e) => e.includes('20{,}120')), 'a five-digit run after a grouped one in the next group');
   assert.equal(ungrouped('$\\frac{1{,}442}{2012}$').length, 0, 'a year-band run still keeps the year exemption in prose math');
   assert.equal(ungrouped('$\\frac{1{,}442}{2{,}012}$ and $12{,}345{,}678$').length, 0, 'grouped numbers on both sides');
+});
+
+test('an organic compound\'s name counts its words by its spaces, not its locants and hyphens (20.1, December 10, 2026)', () => {
+  const page = 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md';
+  const textin = (answer, accept = '') => `{{< textin question="Name the following molecule, shown in the figure above." answer="${answer}"${accept ? ` accept="${accept}"` : ''} hint="Number the chain." >}}`;
+  const capped = (source) => lintHugo(source, page).errors.filter((error) => /words — keep/.test(error));
+  assert.deepEqual(capped(textin('3,3-dibromo-2-iodopentane')), [], 'one word, though it normalizes to five');
+  assert.deepEqual(capped(textin('4-fluoro-4-methyl-1-octyne', '4-fluoro-4-methyloct-1-yne')), [], 'one word, and its other placement one');
+  assert.deepEqual(capped(textin('butyl ethyl ether')), [], 'three words');
+  assert.equal(capped(textin('the alkane chain of the molecule')).length, 1, 'an answer of words is still capped at four');
+});
+
+test('an emphasis closed after a hyphen before a letter is flagged in body, stem, hint, and caption; one closed before the hyphen is not (20.1, December 10, 2026)', () => {
+  const page = 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md';
+  const flagged = (source) => lintHugo(source, page).errors.filter((error) => /emphasis closed after a hyphen/.test(error));
+  assert.equal(flagged('This molecule is the *cis-*isomer.\n').length, 1, 'body text');
+  assert.match(flagged('This molecule is the *cis-*isomer.\n')[0], /Close it before the hyphen: `\*cis\*-`/);
+  assert.equal(flagged('Symmetric about the **y-**axis.\n').length, 1, 'bold too');
+  assert.equal(flagged('{{< selfcheck question="Name the *trans-*isomer." hint="Look at the *cis-*isomer." >}}\n').length, 2, 'stem and hint');
+  assert.equal(flagged('{{< figure src="/x.png" alt="Two isomers." caption="The *cis-*isomer." >}}\n').length, 1, 'caption');
+  assert.deepEqual(flagged('The *cis*-isomer, the *trans*-isomer, *cis*-2-pentene, **F**ilamenting **t**emperature-**s**ensitive, *cis–trans* isomers, a *cis-* isomer.\n'), []);
+  assert.deepEqual(flagged('Code `*cis-*isomer` and math $a*b-*c$.\n'), [], 'code and math are masked');
 });

@@ -66,9 +66,12 @@
  * Ni²⁺(aq) | Ni(s)`), read by check-cell.mjs, whose species are formulas
  * read by `readSpecies`.
  *
- * Not read here: a nuclear equation with both numbers on every nuclide, a
- * condensed structural formula with bonds drawn. docs/subjects/chemistry.md
- * "Exercises" gives each its component.
+ * And one more (Section 20.1): a CONDENSED STRUCTURAL FORMULA (`CH₃CH(OH)CH₃`,
+ * `CH₂=CH₂`), read by check-condensed.mjs into the molecule's graph. An
+ * equation reads a species written so too (`readEquation`, below).
+ *
+ * Not read here: a nuclear equation with both numbers on every nuclide.
+ * docs/subjects/chemistry.md "Exercises" gives it its component.
  */
 import {
   checkConfiguration, configurationCanon, configurationKeyProblem, isConfiguration, previewConfiguration,
@@ -77,6 +80,10 @@ import { checkQuantum, previewQuantum, quantumCanon, quantumKeyProblem } from '.
 import { checkRateLaw, previewRateLaw, rateLawCanon, rateLawKeyProblem } from './check-rate.mjs';
 import { checkMassAction, massActionCanon, massActionKeyProblem, previewMassAction } from './check-mass.mjs';
 import { cellCanon, cellKeyProblem, checkCell, isCellSchematic, previewCell } from './check-cell.mjs';
+import {
+  CONDENSED_ISOMER_MESSAGE, CONDENSED_BONDS_MESSAGE, checkCondensed, compositionOf, condensedCanon, condensedFormMessage, condensedKeyProblem,
+  condensedText, previewCondensed, readCondensed,
+} from './check-condensed.mjs';
 
 export const ELEMENTS = new Set(('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr '
   + 'Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg '
@@ -92,7 +99,7 @@ const ARROW = /<=>|<->|⇌|⇄|⟷|↔|-->|->|==>|=>|→|⟶|=/g;
 const EQUILIBRIUM = /<=>|<->|⇌|⇄|⟷|↔/;
 const STATES = new Set(['s', 'l', 'g', 'aq']);
 
-export const CHEM_FORMS = Object.freeze(['formula', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell']);
+export const CHEM_FORMS = Object.freeze(['formula', 'condensed', 'equation', 'configuration', 'ordering', 'quantum-numbers', 'rate-law', 'mass-action', 'cell']);
 
 /*
  * A fractional coefficient (Chemistry 2e 5.3: a formation equation is
@@ -608,23 +615,87 @@ function sideSplits(side) {
   return splits;
 }
 
-/** `{ sides: [[readings…], [readings…]], equilibrium }` for every way the text splits; [] when it is not an equation. */
+/**
+ * A species of an equation written as a condensed structural formula
+ * (Chemistry 2e chapter 20: `CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O`). One whose text
+ * holds a bond sign, or names an element more than once (`CH₃CH₂OH`,
+ * `CH₃COOH`), is read by its connections when it is neutral, holds carbon,
+ * and reads as exactly one structure: its `canon` is then the structure's
+ * (`G:` and check-condensed's canonical string), so every writing of the
+ * molecule is one species and an isomer is another. Any other species is
+ * read as before. `text` is the species as typed, coefficient and state cut.
+ */
+const BOND_SIGN = /[=#≡]|[A-Za-z\d)]-(?=[A-Z(])/;
+function condensedSpecies(part, readings) {
+  let text = String(part).replace(/\s+/g, '');
+  let state = null;
+  let allotrope = null;
+  const stateMatch = /\((s|l|g|aq)\)$/i.exec(text);
+  if (stateMatch) {
+    state = stateMatch[1].toLowerCase();
+    text = text.slice(0, stateMatch.index);
+  }
+  let coef = 1;
+  const leading = /^(\d+\/\d+|\d+\.\d+|\.\d+|\d+)(?=[A-Z(])/.exec(text);
+  if (leading) {
+    coef = fraction(leading[1]);
+    text = text.slice(leading[0].length);
+    if (!coef) return [];
+  }
+  const symbols = text.replace(/[\d_^()=#≡+\-]/g, ' ').match(/[A-Z][a-z]?/g) ?? [];
+  if (!BOND_SIGN.test(text) && new Set(symbols).size === symbols.length) return readings;
+  if (readings.some((reading) => reading.charge) || /[\^+]/.test(text) || /-$/.test(text)) return readings;
+  const reading = readCondensed(text);
+  if (reading.status !== 'read' || !reading.atoms.C) return readings;
+  const graph = `G:${reading.graphs[0]}`;
+  const shown = condensedText(text).replace(/-/g, '').replace(/#/g, '≡');
+  if (readings.length) {
+    // Already a formula: the same reading, compared by its structure.
+    return readings.slice(0, 1).map((species) => ({ ...species, canon: graph, loose: graph, shown, graph: reading.graphs[0] }));
+  }
+  return [{
+    canon: graph, loose: graph, shown, atoms: reading.atoms, charge: 0, mass: null, atomic: null, expected: null,
+    state, allotrope, coef, ligands: false, graph: reading.graphs[0],
+  }];
+}
+
+/** One species of an equation: its formula readings, or its structure (condensedSpecies); [] when neither reads. */
+const readEquationSpecies = (part) => condensedSpecies(part, readSpecies(part, { equation: true })).map((reading) => ({ ...reading, text: part }));
+
+/**
+ * `{ sides: [[readings…], [readings…]], equilibrium }` for every way the text
+ * splits; [] when it is not an equation. A bare `=` beside another arrow is
+ * a double bond (`CH3CH2OH -> CH2=CH2 + H2O`); with no other arrow, each
+ * bare `=` is tried as the arrow, the others as bonds.
+ */
 function readEquation(raw) {
   const text = prepare(raw);
-  const arrows = text.match(ARROW) || [];
-  if (arrows.length !== 1) return [];
-  const at = text.indexOf(arrows[0]);
-  const equilibrium = EQUILIBRIUM.test(arrows[0]);
-  // "OH-->2H2O" typed without spaces: the first hyphen of "-->" may be the
-  // charge of the species before a "->".
-  const cuts = [[text.slice(0, at), text.slice(at + arrows[0].length)]];
-  if (arrows[0] === '-->') cuts.push([text.slice(0, at + 1), text.slice(at + 3)]);
+  const arrows = [...text.matchAll(ARROW)];
+  // The source prints a bond spaced ("CH 3 CH = CHCH 3"): its neighbours are read past spaces.
+  const bond = (match) => match[0] === '=' && /[A-Za-z\d)]\s*$/.test(text.slice(0, match.index)) && /^\s*[A-Z(]/.test(text.slice(match.index + 1));
+  let choices = arrows;
+  if (arrows.length > 1) {
+    const others = arrows.filter((match) => match[0] !== '=');
+    if (others.length > 1) return [];
+    choices = others.length ? others : arrows;
+    choices = choices.filter((choice) => arrows.every((match) => match === choice || bond(match)));
+  }
+  if (!choices.length) return [];
   const out = [];
-  for (const [left, right] of cuts) {
-    for (const leftParts of sideSplits(left)) {
-      for (const rightParts of sideSplits(right)) {
-        const sides = [leftParts, rightParts].map((parts) => parts.map((part) => readSpecies(part, { equation: true })));
-        if (sides.every((side) => side.length && side.every((readings) => readings.length))) out.push({ sides, equilibrium });
+  for (const choice of choices) {
+    const at = choice.index;
+    const arrow = choice[0];
+    const equilibrium = EQUILIBRIUM.test(arrow);
+    // "OH-->2H2O" typed without spaces: the first hyphen of "-->" may be the
+    // charge of the species before a "->".
+    const cuts = [[text.slice(0, at), text.slice(at + arrow.length)]];
+    if (arrow === '-->') cuts.push([text.slice(0, at + 1), text.slice(at + 3)]);
+    for (const [left, right] of cuts) {
+      for (const leftParts of sideSplits(left)) {
+        for (const rightParts of sideSplits(right)) {
+          const sides = [leftParts, rightParts].map((parts) => parts.map(readEquationSpecies));
+          if (sides.every((side) => side.length && side.every((readings) => readings.length))) out.push({ sides, equilibrium });
+        }
       }
     }
   }
@@ -639,6 +710,16 @@ function readEquation(raw) {
 export function equationBalance(raw) {
   const equations = readEquation(raw);
   return { read: equations.length > 0, balanced: equations.some((equation) => balances(equation)) };
+}
+
+/**
+ * Does some species of the equation read as a condensed structure
+ * (`condensedSpecies`: neutral, holds carbon, a bond sign or an element named
+ * twice)? The typing guide under an equation field asks for the condensed
+ * writing by it (text-in.js; December 10, 2026).
+ */
+export function equationHasStructure(raw) {
+  return readEquation(raw).some((equation) => equation.sides.flat().some((readings) => readings.some((reading) => reading.graph)));
 }
 
 /** Assign each key species one response species that can be read as it; null when the side differs. */
@@ -1058,11 +1139,64 @@ export function checkEquation(input, answer, { accept = '' } = {}) {
     if (isFallback) fallback = fallback ?? verdict;
     else if (rank(verdict) > 0 && (!direct || rank(verdict) > rank(direct))) direct = verdict;
   }
+  // A structure of the key's written another way that the reader does not
+  // take for it — its molecular formula, or an isomer (chapter 20).
+  const structural = structuralVerdict(candidates, responses, itemAsTyped);
+  if (structural) return structural;
   if (direct ?? fallback) return direct ?? fallback;
   // Last of all, and only for a response nothing else has a word for: the
   // item's molecular equation written with ions.
   if (ionicWriting(candidates, responses)) return { status: 'form', message: MOLECULAR_FORM };
   return { status: 'incorrect' };
+}
+
+/** A species' text with its coefficient and state cut: what check-condensed reads. */
+const speciesBody = (text) => String(text ?? '').replace(/\s+/g, '').replace(/\((?:s|l|g|aq)\)$/i, '').replace(/^(?:\d+\/\d+|\d+\.\d+|\.\d+|\d+)(?=[A-Z(])/, '');
+
+/*
+ * An equation whose key holds a species read by its structure (chapter 20,
+ * `condensedSpecies`): a response that would be the key were each of its
+ * species that has a key structure's atoms that structure. Such a species
+ * written as a molecular formula, or in a writing that is no structure
+ * (C2H5OH), holds the answer open with the condensed sentence; one that is
+ * another structure of those atoms — an isomer — is incorrect, said so;
+ * one that reads as more than one structure, the key's among them, is told
+ * to type its bonds. Never `correct`; null when no species differs so.
+ */
+function structuralVerdict(candidates, responses, typedOnly) {
+  const structures = candidates.flatMap((candidate) => candidate.sides.flat().map((readings) => readings[0]).filter((species) => species.graph));
+  if (!structures.length) return null;
+  const order = { isomer: 3, formula: 2, bonds: 1 };
+  let worst = null;
+  for (const response of responses) {
+    let kind = null;
+    const sides = response.sides.map((side) => side.map((readings) => readings.map((species) => {
+      if (species.charge || structures.some((key) => key.canon === species.canon)) return species;
+      const key = structures.find((candidate) => compositionOf(candidate.atoms) === compositionOf(species.atoms));
+      if (!key) return species;
+      let here = 'formula';
+      if (species.graph) here = 'isomer';
+      else {
+        const reading = readCondensed(speciesBody(species.text));
+        if (reading.status === 'ambiguous' && reading.graphs.includes(key.graph)) here = 'bonds';
+        else if (reading.status === 'read' || reading.status === 'ambiguous') here = 'isomer';
+      }
+      if (!kind || order[here] > order[kind]) kind = here;
+      return { ...species, canon: key.canon, loose: key.loose, graph: key.graph };
+    })));
+    if (!kind) continue;
+    const substituted = { ...response, sides };
+    if (candidates.some((candidate) => gradeEquation(candidate, [substituted], typedOnly || degenerateThroughProtons(candidate)).status === 'correct')) {
+      if (!worst || order[kind] > order[worst]) worst = kind;
+    }
+  }
+  if (worst === 'isomer') return { status: 'incorrect', message: CONDENSED_ISOMER_MESSAGE };
+  if (worst === 'formula') {
+    const keyReadings = structures.map((key) => ({ graphs: [key.graph], atoms: key.atoms }));
+    return { status: 'form', message: condensedFormMessage(keyReadings) };
+  }
+  if (worst === 'bonds') return { status: 'form', message: CONDENSED_BONDS_MESSAGE };
+  return null;
 }
 
 /** One candidate's verdict on a response's readings; `typedOnly` compares as typed (no H⁺/H₃O⁺ reading). */
@@ -1273,7 +1407,8 @@ function ionicWritings(key) {
       side.forEach((s, j) => {
         const k = slots.findIndex((slot) => slot.i === i && slot.j === j);
         if (k >= 0 && (mask >> k) & 1) for (const [n, ion] of slots[k].ions) add(`${ion}(aq)`, n * s.coef, true);
-        else add(`${s.canon}${stateText(s)}`, s.coef, false);
+        // (A species read by its structure, `G:…`, is written back as typed: CH3COOH.)
+        else add(`${s.graph ? s.shown : s.canon}${stateText(s)}`, s.coef, false);
       });
       return [...held.values()];
     });
@@ -1514,6 +1649,7 @@ export function checkChem(input, answer, { accept = '', form } = {}) {
   if (form === 'rate-law') return checkRateLaw(typed, answer);
   if (form === 'mass-action') return checkMassAction(typed, answer);
   if (form === 'cell') return checkCell(typed, answer);
+  if (form === 'condensed') return checkCondensed(typed, answer, { accept });
   return form === 'equation' ? checkEquation(typed, answer, { accept }) : checkFormula(typed, answer, { accept });
 }
 
@@ -1526,6 +1662,7 @@ export function previewChem(rawInput, form) {
   if (form === 'rate-law') return previewRateLaw(input);
   if (form === 'mass-action') return previewMassAction(input);
   if (form === 'cell') return previewCell(input);
+  if (form === 'condensed') return previewCondensed(input);
   if (form === 'equation') {
     const equation = readEquation(input)[0];
     if (!equation) return '';
@@ -1559,6 +1696,7 @@ export function chemKeyProblem(answer, form, accept = '', { written = true } = {
   if (form === 'rate-law') return rateLawKeyProblem(answer, accept);
   if (form === 'mass-action') return massActionKeyProblem(answer, accept);
   if (form === 'cell') return cellKeyProblem(answer, accept);
+  if (form === 'condensed') return condensedKeyProblem(answer, accept);
   if (form === 'quantum-numbers') {
     if (accept) return 'a set of quantum numbers takes no accept list: mₗ and mₛ are already free';
     return quantumKeyProblem(answer);
@@ -1736,6 +1874,7 @@ export function chemCanon(text, form) {
   if (form === 'rate-law') return rateLawCanon(text);
   if (form === 'mass-action') return massActionCanon(text);
   if (form === 'cell') return cellCanon(text);
+  if (form === 'condensed') return condensedCanon(text);
   if (form === 'ordering') {
     // An ordering printed with > is the same order read from the other end.
     const members = orderingKey(String(text ?? '').replace(/\s*\.\s*$/, ''));

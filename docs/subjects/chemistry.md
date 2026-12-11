@@ -251,6 +251,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `compound-unit` | a unit that is a quotient or a product ("meters/second", "kilograms/cubic meter"), or one whose degree sign is the point ("kelvin", never "°K") |
 | `name` | the name of a compound or an ion ("chromium(III) oxide", "the selenide ion") |
 | `formula` | a formula or an ion's symbol ("Mn₃(PO₄)₂", "FeCl₃·2H₂O", "Se²⁻", "¹⁴C") |
+| `condensed` | a condensed structural formula ("CH₃CH(OH)CH₃", "CH₂=CH₂"), alone or beside the words that answer the rest of the part |
 | `equation` | a balanced equation, a half-reaction, a net ionic equation |
 | `configuration` | an electron configuration ("1s²2s²2p⁶3s²3p²", "[Kr]5s²4d¹⁰") |
 | `atom-and-ion-configurations` | an atom's configuration and its ion's, or two ions', in one answer ("1s²2s²2p⁶3s²3p¹; Al³⁺: 1s²2s²2p⁶"; "…4p⁵; …4p⁶" for Br and its ion, unlabelled; "K⁺: [Ar], Mg²⁺: [Ne]") |
@@ -1808,11 +1809,91 @@ themselves are free; the Roman numeral and every word are not.
 - **An ion's name is keyed bare** (`selenide`) with the two-word form in
   `accept` (`selenide ion`): the grader drops "the" and does not drop "ion",
   so keyed "selenide ion" it marks the bare name wrong.
+- **An organic compound's name is keyed as the book writes it**, the
+  locant of a double bond, a triple bond, or the principal group before
+  the parent name ("4-methyl-1-pentene", "2-propanol", "1,3-butadiene").
+  The other placement — IUPAC 2013's, the locant before the suffix it
+  locates ("4-methylpent-1-ene", "propan-2-ol", "buta-1,3-diene") — is the
+  same name and the grader takes it, in either direction
+  (`assets/js/lib/text/organic-names.mjs`), so it is never an `accept`
+  member. Another locant, a locant left out, and a space inside the name
+  ("2,2-dibromo butane") stay wrong; a space for a hyphen and capitals stay
+  free. **cis or trans is part of the key where the source prints it**
+  ("trans-1-chloropropene"): left out or exchanged, it is wrong. None of
+  Section 2.7's naming messages is said to an organic name.
+- **A parent the book writes with no locant takes the locant 1**: where the
+  key's parent carries no locant for its one suffix ("propene", "ethanol",
+  "trans-1-chloropropene" — the locant is 1 and left out), the name that
+  writes the 1, in either placement, is correct; any other locant is wrong.
+  The converse is not read: a key that prints the locant ("1-butyne") does
+  not take the name without it. Not for a ketone ("propanone" is
+  propan-2-one; the locant 1 names an aldehyde), a multiplied suffix
+  ("ethanediol": its locants go in `accept`, "1,2-ethanediol", whose other
+  placement the grader then takes), or a ring.
+
+| Typed | Against | Verdict |
+| --- | --- | --- |
+| `trans-1-chloroprop-1-ene`, `trans-1-chloro-1-propene` | `trans-1-chloropropene` | correct |
+| `trans-1-chloroprop-2-ene`, `trans-1-chloro-2-propene`, `cis-1-chloroprop-1-ene`, `1-chloroprop-1-ene` | `trans-1-chloropropene` | incorrect |
+| `2-methylprop-1-ene`, `2-methyl-1-propene` | `2-methylpropene` | correct |
+| `ethan-1-ol`, `1-ethanol` | `ethanol` | correct |
+| `ethan-2-ol`, `2-ethanol` | `ethanol` | incorrect |
+| `methan-1-ol` | `methanol` | correct |
+| `butyne`, `but-yne` | `1-butyne` | incorrect |
+| `but-1-yne` | `1-butyne` | correct |
+| `propan-1-one`, `propan-2-one` | `propanone` | incorrect |
+| `ethane-1,2-diol` | `ethanediol` | incorrect |
+
+- **An ether's common name of two different groups takes them in either
+  order, apart or run together**: against "butyl ethyl ether" the grader
+  takes "ethyl butyl ether", "butylethyl ether", and "ethylbutyl ether"
+  (Section 20.2 teaches no order for the two groups, and both are names in
+  use). An unbranched group of three or more carbon atoms is also taken
+  with "n-" ("n-butyl ethyl ether"), as Section 20.1's figure of the alkyl
+  groups labels it. A name of one group twice ("diethyl ether") has one writing; a
+  different group, or the IUPAC alkoxy name under a common-name key, is
+  wrong.
+
+| Typed | Against | Verdict |
+| --- | --- | --- |
+| `ethyl butyl ether`, `ethylbutyl ether`, `butylethyl ether` | `butyl ethyl ether` | correct |
+| `propyl ethyl ether`, `propylethyl ether` | `ethyl propyl ether` | correct |
+| `propyl methyl ether`, `propylmethyl ether` | `methyl propyl ether` | correct |
+| `methyl isopropyl ether`, `isopropyl methyl ether`, `methylisopropyl ether` | `isopropylmethyl ether` | correct |
+| `tert-butyl methyl ether` | `methyl tert-butyl ether` | correct |
+| `n-butyl ethyl ether`, `ethyl n-butyl ether` | `butyl ethyl ether` | correct |
+| `n-ethyl propyl ether` | `ethyl propyl ether` | incorrect |
+| `methyl butyl ether`, `ethyl pentyl ether` | `butyl ethyl ether` | incorrect |
+| `1-ethoxybutane`, `ethoxybutane` | `butyl ethyl ether` | incorrect |
+| `ethyl ethyl ether` | `diethyl ether` | incorrect |
 
 ### `formula`
 
 `textin` with `answerForm="formula"` ("Formulas and equations") — never a
 plain `textin`, which reads `CO` as `Co` (lint)
+
+### `condensed`
+
+`textin` with `answerForm="condensed"` ("Condensed structural formulas"),
+keyed with the formula as the source prints it, in the book's print
+(`CH₃CH(OH)CH₃`, `CH₂=CH₂`, `CH≡CCH₂CH₃`) — never `answerForm="formula"`,
+which grades the writing and holds every other writing of the structure
+open. A molecular formula the source keys beside it ("C₅H₁₂") is a
+`formula` item of its own.
+
+- **One item per formula**, its closing naming which ("Enter the condensed
+  formula of ethylene glycol."); the words beside a formula — a name, a
+  geometry, a functional group — are an item each, by their own rows
+  (`name`, `geometry`).
+- **A formula the source prints with its bonds left out is keyed as
+  printed** (20.3's CH₃CH₂CH₂CH(CH₃)CHCH₂): the reader closes the bonds from
+  the hydrogens, so the key reads, and `CH=CH₂` typed is right.
+- No `accept` member is another writing of the same structure — every
+  writing is already the key (lint). A member is another substance the
+  module prints as an answer to the same part.
+- An equation whose species are condensed formulas is an `equation` item;
+  its condensed species are read by their structure ("Condensed structural
+  formulas").
 
 ### `equation`
 
@@ -2612,8 +2693,10 @@ Rules for the key and the stem:
   page, or the item's own stem prints it**: in a formula's `accept`, typed
   plainly (`CH3COOH|HC2H3O2` beside `CH₃CO₂H`), and in an equation's
   `accept` as the key rewritten with it, one member for each such writing
-  (`B(OH)₃` for `H₃BO₃`, 15.2; the stem's CH₃CO₂H beside the source's
-  CH₃COOH, 18.9). A formula printed nowhere there is not a member.
+  (`B(OH)₃` for `H₃BO₃`, 15.2; the salt Zn(CH₃CO₂)₂ beside the source's
+  Zn(CH₃COO)₂, 18.9 — the acid itself, CH₃CO₂H beside CH₃COOH, is one
+  structure and takes no member: "Condensed structural formulas"). A
+  formula printed nowhere there is not a member.
 - **An equation's `accept`** holds only the key's own reaction written the
   other way, in the book's print, `|` between members (lint): the key under
   its other arrow, where either arrow is right, and, for a proton taken
@@ -2676,9 +2759,10 @@ Rules for the key and the stem:
   coordination number — is a `fillin` count with the bare digit as its
   `answerDisplay` ("Numeric keys", "`answerDisplay`").
 - **Not read by these forms**, and a `selfcheck` until the chapter that
-  meets them first settles a form: a nuclear equation with both numbers on
-  every nuclide (chapter 21), a condensed structural formula with its bonds
-  drawn (chapter 20). An electron configuration and an ordering have their
+  meets it first settles a form: a nuclear equation with both numbers on
+  every nuclide (chapter 21). A condensed structural formula has its own
+  form ("Condensed structural formulas"), and a species written so inside
+  an equation is read there. An electron configuration and an ordering have their
   own forms (next section), and so does a cell schematic ("Cell
   schematics"). **A schematic in the body is math**,
   `$\ce{Mg(s) \mid\ Mg^2+(aq) \parallel\ Ni^2+(aq) \mid\ Ni(s)}$`, a
@@ -2690,6 +2774,92 @@ Rules for the key and the stem:
   from 1.8 × 10⁻⁵ has two), so it declares `decimal-places:<n>` ("Measured
   quantities"); `sig-figs` under a closing that asks a pH, a pOH or a pK is
   a lint error.
+
+### Condensed structural formulas: `answerForm="condensed"`
+
+A `textin` that declares `answerForm="condensed"` is read by
+`assets/js/lib/text/check-condensed.mjs` into the molecule's graph — each
+atom other than hydrogen, the hydrogens on it, and each bond with its order
+— and graded by that graph, so every writing of the structure is the key
+and an isomer is another compound:
+
+```
+{{</* textin
+  question="Write the condensed formula of isopropyl alcohol (used in rubbing alcohol)."
+  answer="CH₃CH(OH)CH₃"
+  answerForm="condensed"
+  hint="The OH group is on the middle carbon of a three-carbon chain."
+*/>}}
+```
+
+**What it reads.** A chain atom by atom, each atom's hydrogens after it or,
+at the left end, before it (`HOCH2CH2OH`); a branch in parentheses after
+its atom, with or without a count (`CH3C(CH3)2CH3`); a counted group before
+its atom and a repeated chain unit (`(CH3)3CCl`, `CH3(CH2)4CH3`); a double
+bond typed `=`, a triple bond `≡` or `#`, a single bond `-` read and
+ignored; a bond left out, which the hydrogens decide (`CH2CH2` is ethene);
+the carbonyl writings by valence (`CH3COOH`, `CH3CO2H`, `CH3C(O)OH`,
+`CH3CHO`, `CH3COCH3`, `CH3CONH2`); subscripts as Unicode, after `_`, or as
+plain digits, spaces ignored. A carbon written in the chain carries it on —
+a carbon branch is in parentheses — and an atom other than carbon may hang
+from the atom before it (the O of `CH3COCH3`). **Not read**: a ring (a
+benzene ring is a drawing), a charge (CH₃NH₃⁺ is an ordinary formula, read
+by the equation form as today), stereochemistry (cis and trans are in the
+name, not the formula).
+
+**The field carries its own typing guide** ("Type subscripts as plain
+numbers, a branch in parentheses after its carbon, a double bond as = and a
+triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
+("Read as: CH₃CH=CHCH₃"). The guide's example is no item's key (test).
+
+| Typed | Against | Verdict | Feedback |
+|---|---|---|---|
+| `CH3CH(OH)CH3`, `(CH3)2CHOH`, `HOCH(CH3)2`, `CH3CHOHCH3`, `CH₃CH(OH)CH₃` | `CH₃CH(OH)CH₃` | correct | Any writing of the key's structure: reversed, branches grouped another way |
+| `CH2=CH2`, `CH2CH2`, `H2C=CH2` | `CH₂=CH₂` | correct | A bond left out is right where the hydrogens decide it |
+| `CH≡CCH2CH3`, `CH#CCH2CH3`, `CHCCH2CH3`, `HC#CCH2CH3` | `CH≡CCH₂CH₃` | correct | |
+| `CH3COOH`, `CH3CO2H`, `CH3C(O)OH`, `HOOCCH3` | `CH₃COOH` | correct | |
+| `CH3(CH2)4CH3`, `CH3-CH2-CH2-CH2-CH2-CH3` | `CH₃CH₂CH₂CH₂CH₂CH₃` | correct | |
+| `CH3CH2CH2OH`, `CH3OCH2CH3` | `CH₃CH(OH)CH₃` | incorrect | "Those are the right atoms, joined another way: that is an isomer of the answer, a different compound." It says not how |
+| `C3H8O`, `C3H7OH` — the key's atoms in a writing that is no structure | `CH₃CH(OH)CH₃` | form | "That has the right atoms — now write it as a condensed structural formula, one carbon at a time, each followed by the hydrogens on it, as in CH3CH2CH2Cl." The example is none of the keys' structures and has none of their atoms (`CONDENSED_EXAMPLES`, chosen as an ion's charge message chooses its pair) |
+| `C2H5OH`, a carbon count | `CH₃CH₂OH` | form | The same sentence |
+| `ch3ch(oh)ch3`, `CH3CH(Oh)CH3` | `CH₃CH(OH)CH₃` | form | "Those are the right letters — now fix the capitals: an element’s symbol is one capital letter, or a capital and a small letter." |
+| `CH3CH3CH3` | `CH₃CH₂CH₃` | incorrect | "In that structure an atom has too many or too few bonds: each carbon makes four, nitrogen three, oxygen two, and hydrogen or a halogen one." It names no atom |
+| `CH3CH2OH` | `CH₃CH(OH)CH₃` | incorrect | Other atoms: no message |
+| `CH3CH2OH -> CH2=CH2 + H2O`, `HOCH2CH3 -> CH2CH2 + H2O` | `CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O` | correct | An equation's condensed species are read by their structure; a bare `=` beside the arrow is a bond |
+| `C2H5OH -> C2H4 + H2O` | the same key | form | The condensed sentence above |
+| `CH3OCH3 -> CH2=CH2 + H2O` | the same key | incorrect | The isomer sentence above |
+| `2CH3CH2COOH + CaCO3 -> Ca(CH3CH2COO)2 + CO2 + H2O` | `2CH₃CH₂COOH + CaCO₃ ⟶ (CH₃CH₂COO)₂Ca + CO₂ + H₂O` | form | "Those are the same atoms as the answer’s, arranged or ordered differently: write each formula as this book prints it." A salt is an ordinary formula, graded as before; `2CH3CH2CO2H + …` is correct |
+
+- **A text that reads as more than one structure**, the key's among them,
+  is `form` with "That reads as more than one structure: put each branch
+  in parentheses after its atom, and type each double bond as = and each
+  triple bond as #." In a chain the hydrogens fix every bond the text
+  leaves out, so no ordinary writing reaches it; it is kept for a writing
+  whose atoms can hang from more than one neighbour.
+- **In an equation**, a species is read by its structure where it is
+  neutral, holds carbon, names an element twice or draws a bond, and reads
+  as exactly one structure — CH₃CH₂OH, CH₃COOH, CH₂=CH₂, CH₃NH₂ — and
+  every other species as before: H₂O, CO₂, CaCO₃, a charged species
+  (CH₃NH₃⁺), a salt ((CH₃CH₂COO)₂Ca, whose ionic bond the reader does not
+  draw: a learner's Ca(CH₃CH₂COO)₂ is held open with the "same atoms"
+  sentence, and the page adds the module's own second writing to `accept`
+  where it prints one), and a formula written with a carbon count
+  (C₂H₅OC₂H₅, 5.3). The balance check, coefficients, arrows, and states
+  are as before. An equation key with a bond drawn, or one with no bond
+  whose species reads as a structure and that carries no charge and no
+  state symbol (CH₃CH₂CH₂CH₂CH₃ + 8O₂ ⟶ 5CO₂ + 6H₂O; 14.1's
+  CH₃CO₂H(aq) ⟶ H⁺(aq) + CH₃CO₂⁻(aq) keeps the line that shows a charge,
+  and 18.9's ZnCO₃(s) + 2CH₃COOH(aq) ⟶ … the one with states), gets the guide "Type
+  subscripts as plain numbers, a double bond as = and a triple bond as #,
+  and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols
+  (s), (l), (g), and (aq) are optional."
+- **The key is written in the book's print**, as the source prints it,
+  bonds included where it draws them; it must read as exactly one
+  structure that closes every atom's bonds (lint: "does not read",
+  "does not close every atom's bonds", "reads as more than one
+  structure").
+- **The stem is prose** (a `textin` question takes no `$…$`), and a
+  formula it prints is Unicode text, as every formula stem is.
 
 ### Electron configurations and orderings: `answerForm="configuration"`, `answerForm="ordering"`
 

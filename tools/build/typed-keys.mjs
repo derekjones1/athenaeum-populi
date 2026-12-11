@@ -32,6 +32,12 @@
  * listed — a kind that starts "wrong-"; a rate law's factors reversed with no
  * "rate =" and each order a plain number, `k[Cl2][NO]2`).
  *
+ * A condensed structural formula (`answerForm="condensed"`, chapter 20) is
+ * typed as its guide says in pass A (`CH3CH=CHCH3`, `#` for ≡); --variants
+ * types another writing of the same structure (typed-writings.mjs
+ * `condensedWritings`: its bonds left out, or a branch moved), which must
+ * also be right.
+ *
  * A charge fill-in (`whole-number charge`) is typed number first ("4+");
  * --variants types it sign first ("+4"), which the field calls an oxidation
  * number's writing (form).
@@ -48,7 +54,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
-import { cellWritings, changeInXWritings, chargeWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
+import { cellWritings, changeInXWritings, chargeWritings, condensedWritings, configurationWritings, massActionWritings, orderingWritings, quantumWritings, rateLawWritings } from './typed-writings.mjs';
 
 /** The forms typed in several writings, each by its writer. */
 const WRITINGS = { configuration: configurationWritings, ordering: orderingWritings, 'quantum-numbers': quantumWritings, 'rate-law': rateLawWritings, 'mass-action': massActionWritings, cell: cellWritings };
@@ -97,7 +103,9 @@ function asciiChem(key, { caret = true, states = true, decimal = false } = {}) {
       if (/^\d+$/.test(plain) && (offset === 0 || /[\s(+]/.test(before))) return plain;
       return (caret ? '^' : '') + plain;
     })
-    .replace(/⟶|→/g, '->').replace(/⇌/g, '<=>').replace(/[·•]/g, '.').replace(/−/g, '-');
+    .replace(/⟶|→/g, '->').replace(/⇌/g, '<=>').replace(/[·•]/g, '.').replace(/−/g, '-')
+    // A triple bond (chapter 20's condensed formulas) is typed as #, as the field's guide says.
+    .replace(/≡/g, '#');
   if (!states) text = text.replace(/\((?:s|l|g|aq)(?:, ?[a-z]+)?\)/g, '');
   return text;
 }
@@ -237,6 +245,14 @@ for (const route of routes()) {
         if (info.form === 'formula' || info.form === 'equation') {
           typed = pass === 'A' ? asciiChem(info.answer) : asciiChem(info.answer, { caret: false, states: false, decimal: true });
           kind = pass === 'A' ? 'guide-style' : 'bare-charge-no-states';
+        } else if (info.form === 'condensed') {
+          // A condensed structural formula (chapter 20): pass A as the guide
+          // says (plain digits, = and #); pass B another writing of the same
+          // structure — the chain read from its other end, its bonds left
+          // out where the hydrogens decide them (condensedWritings).
+          const writings = condensedWritings(info.answer);
+          typed = pass === 'A' ? writings.guide : writings.variant;
+          kind = pass === 'A' ? 'guide-style' : writings.variantKind;
         } else if (HYBRID_LABEL.test(info.answer)) {
           // A hybridization label is keyed in print (sp³d); a learner types
           // its superscripts as digits (pass A) or after a caret (pass B).

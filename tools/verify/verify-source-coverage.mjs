@@ -115,6 +115,7 @@ import {
   normalizeText, normalizeWhitespace, tokenSimilarity, loadSourceLock, bundleSourceDirectory,
 } from '../lib/openstax-source.mjs';
 import { integerFlag, parseCliArgs } from '../lib/cli.mjs';
+import { condensedPieces } from '../source/chemistry-shapes.mjs';
 import { mathSpans, shortcodes } from '../lib/content.mjs';
 import { mediaBindings } from '../lib/exercise-context.mjs';
 import {
@@ -1042,6 +1043,17 @@ export function coverage(markdown, source, { listed = [], keyedOnly = false } = 
     // (One label only: an answer of a shape and a label per case, 8.2's AB₃, is a self-check.)
     const labels = segment.match(/\bsp\s*(?:\^\{?\d\}?|[²³])?(?:\s*d)?/g) ?? [];
     if (judged && /\bhybridi[sz]ation\b/i.test(stem) && labels.length === 1 && !has((item) => item.type === 'textin' && !item.form && /^sp/.test(String(item.answer).trim()))) lacking.push('the hybridization as a plain text-in');
+    // Condensed structural formulas a part asks ("Write condensed formulas
+    // and provide IUPAC names …", 20.2; "… one using condensed formulas",
+    // 20.1): once one is carried, each is, a `condensed` text-in apiece (an
+    // equation's, inside its equation text-in).
+    if (/\bcondensed\b/i.test(stem) && !answerEquations(segment).length) {
+      const structures = condensedPieces(segment);
+      const carried = own.filter(textin('condensed')).length;
+      if (structures.length && carried < structures.length && (carried || own.some((item) => item.type === 'textin' && item.form === 'formula'))) {
+        lacking.push(`every condensed formula as a condensed text-in (${structures.length}, ${carried} carried)`);
+      }
+    }
     const first = /(\S+)\s+precipitates first\b/.exec(segment);
     if (first && !has(textin('formula'))) lacking.push(`the precipitate (${first[1]}) as a formula text-in`);
     if (first && printedNumerals(segment.replace(first[0], '')).length && !has(fillin)) lacking.push('the number beside it as a fill-in');

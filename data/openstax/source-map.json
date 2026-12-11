@@ -260,8 +260,8 @@
       "authoringStatus": "in-progress",
       "upstreamChapters": 21,
       "upstreamSections": 114,
-      "localChapters": 19,
-      "mappedSections": 104,
+      "localChapters": 20,
+      "mappedSections": 106,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8204,6 +8204,24 @@
       "moduleId": "m68844",
       "sourceTitle": "Spectroscopic and Magnetic Properties of Coordination Compounds",
       "moduleSha256": "ed4ef7734a2156c7584a761dc4bdc170b16249a8237542d8567df32c82bf3dd3"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "20.1",
+      "moduleId": "m68846",
+      "sourceTitle": "Hydrocarbons",
+      "moduleSha256": "8a75d0ca7a990b03932b4f3ff61c983dce72e6759831b3c965cdc727062543ae"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "20.2",
+      "moduleId": "m68847",
+      "sourceTitle": "Alcohols and Ethers",
+      "moduleSha256": "5e0c1efe401d5b7f8d1ae99cd64bd54cb8dee2478dc2ddb8b3f8a99f03cf090a"
     }
   ],
   "appendices": [

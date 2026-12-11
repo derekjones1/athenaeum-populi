@@ -22,6 +22,7 @@ const name = (entry) => `${entry.page.slice(CHEMISTRY.length)} ${entry.exercise}
 
 // The entries whose source prints no numeral or formula for the item.
 const WITHOUT = new Map([
+  ['20-organic-chemistry/02-alcohols-and-ethers.md fs-idm20515632(e)', 'a name: the source prints "l,2,3-trihydroxypropane"'],
   ['07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity.md fs-idp67177072(e)', 'a word: the source prints "trigonal bypyramidal"'],
   ['07-chemical-bonding-and-molecular-geometry/02-covalent-bonding.md fs-idm28148800(e)', 'a series of symbols ("Ba, H, As, N, O"), not one value or formula'],
   ['09-gases/02-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law.md fs-idp10418864#check(a)', 'a range read from a graph ("about 17–18 mL"), not one value'],

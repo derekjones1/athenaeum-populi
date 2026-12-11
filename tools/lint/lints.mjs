@@ -228,10 +228,15 @@ import { checkText, closedForm, foldedForms, isOlderName, isPrefixName, normaliz
 // A textin whose answer is a chemical formula or equation is validated by the
 // grader that reads it, not by the word rules.
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
-import { equationMemberPrinted } from './lints-leaks.mjs';
+import { CELL_CLOSING, CELL_CLOSING_LONG, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING, equationMemberPrinted } from './lints-leaks.mjs';
 // The sentence an item asks in, read by the year exemption of digit grouping.
 import { closingOf } from './chemistry-display-sign.mjs';
 import { systematicName } from '../../assets/js/lib/text/older-names.mjs';
+import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
+// `*cis-*isomer`, `**y-**axis`: an opening run of one or two asterisks (not
+// after a word character or another asterisk), letters, a hyphen, the same
+// run, and a word character — the closing run cannot close (lintHugo).
+export const EMPHASIS_CLOSED_AFTER_HYPHEN = /(?<![*\w\\])(\*{1,2})([A-Za-z]+)-\1(?![*])(?=\w)/g;
 // Coverage measure for selfcheck rubric checkpoints — the same token-set
 // coverage verify-source-keys holds model answers to.
 import { phraseCoverage } from '../lib/openstax-source.mjs';
@@ -1660,8 +1665,19 @@ export function lintHugo(src, filename = '', options = {}) {
   for (const pointer of uncommented.matchAll(RETIRED_REFERENCE_POINTER)) {
     err(pointer.index + 1, 'the sentence "Use the periodic table." is no longer added to an item — every Chemistry page carries the Periodic table control, which opens the table in place; delete the sentence (the source\'s own words about the table stay, and stay linked)');
   }
+  // An emphasis closed after a hyphen, directly before a word character —
+  // `*cis-*isomer`, `**y-**axis` — is not closed at all: CommonMark's closing
+  // delimiter must not follow punctuation unless whitespace or punctuation
+  // follows it, so the page prints the asterisks (rendered-page reading of
+  // Chemistry 20.1, December 10, 2026). Body text, stems, hints, and captions
+  // alike; code and math are masked.
+  const prose = htmlMediaSrc.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]*\$/g, blank);
+  for (const open of prose.matchAll(EMPHASIS_CLOSED_AFTER_HYPHEN)) {
+    const [, stars, word] = open;
+    err(open.index, `\`${open[0]}\` — an emphasis closed after a hyphen, before a letter, is not closed: the page prints the asterisks. Close it before the hyphen: \`${stars}${word}${stars}-\``);
+  }
   const isKnowledgeCheck = /knowledge-check-\d+-\d+\.md$/.test(filename);
-  const isRegularSection = /[/\\]content[/\\][^/\\]+[/\\][^/\\]+[/\\]\d{2}-[^/\\]+[/\\]\d{2}-[^/\\]+\.md$/i
+  const isRegularSection =/[/\\]content[/\\][^/\\]+[/\\][^/\\]+[/\\]\d{2}-[^/\\]+[/\\]\d{2}-[^/\\]+\.md$/i
     .test(filename.replace(/^\.?[/\\]?/, '/'));
   // A book's reference pages: content/<shelf>/<book>/appendices/<letter>-slug.md.
   // They carry no objectives and no Practice — nothing on them is graded — and
@@ -2743,8 +2759,25 @@ export function lintHugo(src, filename = '', options = {}) {
   // per quantity, each repeating the source's stem whole and closing with the
   // sentence that names the one it asks for. Those are parts too: the same
   // stem, word for word, up to the closing sentence (November 16, 2026).
+  // A form's required closing (the typing guide a form section of the
+  // subject playbook prescribes word for word, "Type any superscript as an
+  // ordinary number.") is no part of the asking: it is set aside first, so
+  // the sentence that names the part (20.1: "Enter the hybridization of
+  // carbon 3.") is the one cut, and the parts read as parts (December 10,
+  // 2026).
+  const FORM_CLOSINGS = [CELL_CLOSING_LONG, CELL_CLOSING, CHARGE_CLOSING, CONFIGURATION_CLOSING, HYBRID_CLOSING, ORDERING_CLOSING, QUANTUM_CLOSING];
+  const withoutFormClosing = (text) => {
+    let rest = text;
+    for (let found = true; found;) {
+      found = false;
+      for (const closing of FORM_CLOSINGS) {
+        if (rest.endsWith(` ${closing}`)) { rest = rest.slice(0, -closing.length - 1); found = true; }
+      }
+    }
+    return rest;
+  };
   const sharedStemOf = (question) => {
-    const text = String(question ?? '').split(/\s+/).filter(Boolean).join(' ');
+    const text = withoutFormClosing(String(question ?? '').split(/\s+/).filter(Boolean).join(' '));
     const cut = Math.max(text.lastIndexOf('. ', text.length - 2), text.lastIndexOf('? ', text.length - 2));
     const stem = cut === -1 ? '' : text.slice(0, cut + 1);
     return stem.split(' ').length >= 8 ? stem : '';
@@ -3300,7 +3333,10 @@ export function lintHugo(src, filename = '', options = {}) {
       // words: "tris(ethylenediamine)chromium(III) nitrate" (19.2's printed
       // 31(e)) is two, where the normalized "tris ethylenediamine chromium
       // iii nitrate" splits at every parenthesis into five.
-      const words = /\((?:I|II|III|IV|V|VI|VII|VIII)\)/.test(member.raw)
+      // So is an organic compound's name: "3,3-dibromo-2-iodopentane" is one
+      // word, "butyl ethyl ether" three, though its locants and hyphens
+      // normalize to spaces (20.1, December 10, 2026).
+      const words = /\((?:I|II|III|IV|V|VI|VII|VIII)\)/.test(member.raw) || isOrganicName(member.raw.trim())
         ? member.raw.trim().split(/\s+/) : member.norm.split(' ').filter(Boolean);
       if (words.length > member.cap) {
         err(index, `${where}: ${member.label} is ${words.length} words — keep ${member.cap === 4 ? 'a text answer' : 'an accept member'} to ${member.cap} words or fewer`);

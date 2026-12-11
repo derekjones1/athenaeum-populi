@@ -78,6 +78,8 @@ import { basename, dirname, join, resolve } from 'node:path';
 import { SOLVE_NOTE, extractExercises, readLedger } from './answer-ledger.mjs';
 import { maskKeys } from '../lib/content.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
+import { checkChem } from '../../assets/js/lib/text/check-chem.mjs';
+import { CONDENSED_FORM_MESSAGE } from '../../assets/js/lib/text/check-condensed.mjs';
 import { normalizeText } from '../lib/openstax-source.mjs';
 import { checkSortbins, parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
@@ -291,6 +293,13 @@ export function gradeAnswer(exercise, written) {
   const verdict = checkText(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm });
   // Under a chemistry form, 'form' is the right atoms or a balanced multiple
   // written another way: the key is confirmed, as a fill-in's is.
+  // …except the right atoms of a structure not written as one (a molecular
+  // formula for a condensed key, `CONDENSED_FORM_MESSAGE`, chapter 20): that
+  // holds every isomer, and confirms no structure — the solver's answer is
+  // reported, not counted.
+  if (verdict === 'form' && checkChem(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm }).message?.startsWith(CONDENSED_FORM_MESSAGE.slice(0, CONDENSED_FORM_MESSAGE.indexOf(',')))) {
+    return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (a molecular formula for a structure: no structure confirmed)` };
+  }
   if (verdict === 'correct' || verdict === 'form') return { status: 'agrees', detail: `${written}${verdict === 'form' ? ' (form differs)' : ''}` };
   return {
     status: 'disagrees',

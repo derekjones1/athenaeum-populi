@@ -890,7 +890,9 @@ sort-bins:not(:defined) .ap-sortbins-check {
    reads, and then takes no more room than a line of feedback. */
 .ap-textin-reading { margin: 6px 0 0; font-size: 15px; min-height: 0; }
 .ap-textin-reading:empty { margin: 0; }
-.ap-textin-guide { margin: 6px 0 0; font-size: 13px; color: #6f6e69; }
+/* The guide is one note: its own line height, so a wrapped guide does not
+   look double-spaced under the body's (gate, December 10, 2026). */
+.ap-textin-guide { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #6f6e69; }
 .dark .ap-textin-guide { color: #b0afa6; }
 .ap-textin-example { white-space: nowrap; }
 

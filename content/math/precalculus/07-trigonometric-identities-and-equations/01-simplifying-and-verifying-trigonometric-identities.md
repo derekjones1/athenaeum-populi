@@ -107,7 +107,7 @@ Recall that an **even function** is one in which
 
 $$f(-x)=f(x)\ \text{for all}\ x\ \text{in the domain of}\ f$$
 
-The graph of an even function is symmetric about the **y-**axis. The cosine function is an even function because $\cos(-\theta)=\cos\theta$. For example, consider corresponding inputs $\tfrac{\pi}{4}$ and $-\tfrac{\pi}{4}$. The output of $\cos\left(\tfrac{\pi}{4}\right)$ is the same as the output of $\cos\left(-\tfrac{\pi}{4}\right)$. Thus,
+The graph of an even function is symmetric about the $y$-axis. The cosine function is an even function because $\cos(-\theta)=\cos\theta$. For example, consider corresponding inputs $\tfrac{\pi}{4}$ and $-\tfrac{\pi}{4}$. The output of $\cos\left(\tfrac{\pi}{4}\right)$ is the same as the output of $\cos\left(-\tfrac{\pi}{4}\right)$. Thus,
 
 $$
 \begin{array}{l}

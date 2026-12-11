@@ -29,6 +29,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { readSpecies } from '../../assets/js/lib/text/check-chem.mjs';
+import { condensedText, readCondensed } from '../../assets/js/lib/text/check-condensed.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { shortcodes } from '../lib/content.mjs';
 import { atPlaces, loadElements, readDecimal, writeDecimal } from '../lib/elements.mjs';
@@ -40,7 +41,18 @@ import { atPlaces, loadElements, readDecimal, writeDecimal } from '../lib/elemen
  * isotope-labelled species, and on an element with no standard atomic weight.
  */
 export function molarMass(formula, elements) {
-  const readings = readSpecies(formula);
+  const readings = /[=≡#]/.test(formula) ? [] : readSpecies(formula);
+  // A condensed structural formula ("CH₃CH=CHCH₃", chapter 20) is read by its
+  // structure: its atoms, carbon and hydrogen first, then the rest
+  // alphabetically (Hill order).
+  if (!readings.length) {
+    const structure = readCondensed(condensedText(formula));
+    if (structure.status === 'read') {
+      const order = (symbol) => (symbol === 'C' ? '0' : symbol === 'H' ? '1' : `2${symbol}`);
+      const atoms = Object.fromEntries(Object.entries(structure.atoms).sort(([a], [b]) => order(a).localeCompare(order(b))));
+      readings.push({ atoms, mass: null });
+    }
+  }
   const compositions = new Set(readings.map((species) => JSON.stringify(Object.entries(species.atoms).sort())));
   if (!readings.length) throw new Error(`${JSON.stringify(formula)} is not a formula`);
   if (compositions.size !== 1) throw new Error(`${JSON.stringify(formula)} reads more than one way — write its charge as a superscript`);

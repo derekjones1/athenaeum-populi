@@ -90,3 +90,11 @@ test('asksMassAlone is true of a mass asked for itself, drawn or written, and fa
   assert.equal(statesNoNumber('What is the total mass (amu) of carbon in the following molecule? CH₃CH₂CH₂CH₂CH₃.'), true);
   assert.equal(statesNoNumber('What is the total mass (amu) of carbon in 2 molecules of CH₄?'), false);
 });
+
+test('a condensed structural formula is read by its atoms, carbon and hydrogen first (chapter 20)', () => {
+  const butene = molarMass('CH₃CH=CHCH₃', elements);
+  assert.deepEqual(butene.terms.map((term) => [term.symbol, term.count]), [['C', 4], ['H', 8]]);
+  assert.equal(butene.sum, molarMass('C₄H₈', elements).sum);
+  assert.equal(molarMass('HOCH₂CH(OH)CH₂OH', elements).sum, molarMass('C₃H₈O₃', elements).sum);
+  assert.throws(() => molarMass('CH₃CH=CH₃', elements), /not a formula/, 'a structure whose bonds do not close is none');
+});

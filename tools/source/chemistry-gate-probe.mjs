@@ -28,7 +28,7 @@ import { ASKS_YES_NO, ELEMENT_BY_NAME, JUDGED_VERBS, REAGENT_ADDED, answerEquati
 import { chemCanon, previewChem } from '../../assets/js/lib/text/check-chem.mjs';
 import { CELL_CLOSING_LONG, CONFIGURATION_CLOSING, FORMAL_CHARGE_CLOSING, ORDERING_CLOSING, OXIDATION_STATE_CLOSING, QUANTUM_CLOSING } from '../lint/lints-leaks.mjs';
 import { coverage, sourceExercises } from '../verify/verify-source-coverage.mjs';
-import { chapters, panelLetter, shapeOf } from './chemistry-shapes.mjs';
+import { chapters, condensedPieces, panelLetter, shapeOf } from './chemistry-shapes.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const bundle = path.join(root, 'sources/openstax/osbooks-chemistry-bundle');
@@ -536,7 +536,16 @@ function itemFor(unit, answer, base) {
   // A condition over the arrow (Δ, words, the solvent water: 19.1's printed
   // 21(b), "→ H 2 O Fe ( OH ) 3 ( s )") is no species of the key, as the
   // page writes it (`withoutArrowCondition`).
-  if (shape === 'equation') return { ...base, type: 'textin', answer: withoutArrowCondition(answer), form: 'equation' };
+  // (…and without the colon before its drawing, 20.3's "… + H 2 O:".)
+  if (shape === 'equation') return { ...base, type: 'textin', answer: withoutArrowCondition(answer).replace(/\s*:$/, ''), form: 'equation' };
+  // A condensed structural formula (20.2, 20.3): a `condensed` text-in keyed
+  // with the source's formula in print. Several to one part are each the
+  // author's to close ("… the isomer with two alcohol groups."): the first
+  // is built, the gate holding a swapped pair by its closing.
+  if (shape === 'condensed') {
+    const printed = condensedPieces(answer)[0];
+    return printed ? { ...base, question: closed(base.question, 'Enter the condensed formula.'), type: 'textin', answer: previewChem(printed, 'condensed') || printed, form: 'condensed' } : null;
+  }
   // A cell schematic (17.2): a `cell` text-in keyed with the source's
   // schematic in print, its stem closing with how the lines are typed.
   if (shape === 'cell-schematic') return { ...base, question: closed(base.question, CELL_CLOSING_LONG), type: 'textin', answer: previewChem(answer, 'cell') || answer, form: 'cell' };

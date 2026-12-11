@@ -101,6 +101,10 @@ const quantityLetters = (s) => [...blankMath(s).matchAll(ITALIC_LETTER)]
   .filter((m) => m[1] !== 'M')
   .filter((m) => !(s[m.index - 1] === '(' && s[m.index + m[0].length] === ')' && /^(?:s|l|g)$/.test(m[1])))
   .filter((m) => !(s[m.index - 1] === '[' && s[m.index + m[0].length] === ']'))
+  // The italic prefix of a compound's name, joined to the name by a hyphen
+  // (*n*-butane, *o*-xylene; 20.1), is no quantity symbol; an axis or an
+  // intercept named by its variable (*x*-axis) still is.
+  .filter((m) => !(/^-\p{L}/u.test(s.slice(m.index + m[0].length)) && !/^-(?:axis|axes|intercept|coordinate|value|direction)\b/i.test(s.slice(m.index + m[0].length))))
   .map((m) => m[1]);
 export function italicQuantityInHeadings(text) {
   const hits = [];

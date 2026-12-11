@@ -246,6 +246,7 @@ stem shows it.
   plain text, which calls `133Cs-` right against `¹³³Cs⁺`:
   `node -e 'import("./assets/js/lib/text/check-text.mjs").then(m=>console.log(m.gradeText("<typed>","<key>",{form:"formula"})))'`
   (`form:"equation"` for an equation).
+- **A `textin` with `answerForm="condensed"`:** draw the key's structure from the source's own print and grade another writing of it (right), an isomer and the molecular formula (wrong, with their messages) through `gradeText` with the item's form; a closing that names which of several structures it keys names it by the words the source prints beside it.
 - **A `textin` with `answerForm="configuration"` or `"ordering"`:** count the key's electrons (or check its members against the stem's list) yourself and grade the near-misses — the core form, the next subshell over, the reverse order, a member without its charge — through `gradeText` with the item's form, as above.
 - **A `textin` with `answerForm="quantum-numbers"`:** check the key against the source's set for the orbital its closing names, and grade another allowed mₗ, the other spin (both right), and a set of the next shell or another subshell (both wrong, with their messages) through `gradeText`; read the hint and every earlier reveal for the item's l.
 - **Every other `textin`:** grade the rivals a learner would type: the

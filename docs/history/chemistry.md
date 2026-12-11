@@ -18379,3 +18379,203 @@ the entries above it.
 
 Chapter 20, Organic Chemistry (four sections), which needs an answer form
 for structures and IUPAC organic names approved before authoring.
+
+## Chemistry chapter 20, Organic Chemistry: the landing page and Sections 20.1–20.2 — the organic-name and condensed-formula answer forms approved and built, thirty errata logged, and the blind solve's two findings settled (December 10, 2026)
+
+The first of two runs on chapter 20: the landing page, Section 20.1
+Hydrocarbons (m68846), and Section 20.2 Alcohols and Ethers (m68847).
+Sections 20.3–20.4 are the second run. The py recommendation of the entry
+above needed no change: an abbreviation is added when a key first needs
+it.
+
+### The two answer forms Derek approved
+
+Asked before authoring (December 10, 2026), with a recommendation each:
+
+- **Organic names are typed, in both placements.** A `textin` name item is
+  keyed with the book's writing ("1-butyne") and the grader takes the other
+  locant placement ("but-1-yne"). Built in
+  `assets/js/lib/text/organic-names.mjs`.
+- **Condensed structural formulas get a connectivity form**,
+  `answerForm="condensed"`: the typed formula and the key are read as
+  graphs and compared, so `(CH3)2CHOH` is `CH3CH(OH)CH3`
+  (`assets/js/lib/text/check-condensed.mjs`). The equation grader reads the
+  same species. A molecular formula under a structure key is held open
+  with a form sentence. Drawn structures stay self-checks, the source's
+  figure as the model answer.
+
+The playbook carries both: a `condensed` row and a "Condensed structural
+formulas" form section, and the organic `name` rule with its tables.
+
+### The pages
+
+- **Landing.** Sections listed from their objectives; "Wohler" corrected
+  to Wöhler; the paragraph that says the chapter's remaining sections are
+  being written, which the second run removes with the cover's wording.
+- **20.1.** 34 solved items. Thirteen worked-example items; the exercises'
+  drawing items keep the source's stem and close "Draw the Lewis
+  structure." or "Draw the equation using Lewis structures."
+- **20.2.** 24 solved items. Printed exercise 6 ("all isomers" of
+  C₂H₆O₂) is two graded condensed items with closings that leave one
+  structure each, and a self-check whose model answer is completed with
+  the other three isomers.
+- 134 images vendored. Numeric keys by this book's atomic masses; two
+  register rows (20.1 printed 29, 9.330 × 10² against 9.328 × 10²; 20.2
+  printed 37(b), 4.592 × 10² against 4.593 × 10²).
+- Finished pages touched: 2.7, 18.5, and 18.6 now link "Section 20.1
+  Hydrocarbons" where they named the chapter, each footer saying so; 18.9
+  lost two equation `accept` members the structure comparison made
+  redundant (ledger record carried); the cover moved Organic Chemistry
+  from planned to chapters; the appendices' weight moved 26 → 27.
+  Precalculus 7.1's `**y-**axis` is `$y$-axis` (the new emphasis lint
+  found it; noted in `docs/history/math.md`).
+
+### Findings
+
+Thirty errata, 4083–4112 (`docs/openstax-errata.md`); ten decisions
+entries; seven `DISCLOSED_DEVIATIONS` lines (one key, six solutions).
+
+- **Key corrected:** 20.2 printed 2(e), glycerine, "l,2,3-trihydroxypropane"
+  (a letter l, and a name the section's rule does not give) → keyed
+  1,2,3-propanetriol, the source's name not accepted (4083).
+- **Body claims corrected, each with its source quoted from a saved
+  file:** constitutional isomers defined by spatial arrangement; alkynes
+  said to react more readily than alkenes; "ethylene terephthalate" as a
+  monomer; fructose "five-carbon"; diabetes "3.3%" beside 380 million;
+  ether "first used in 1846" (1842; the 1846 public demonstration kept);
+  the infix placement dated to 2013 (IUPAC 1993); the Summary's –R–O–R–;
+  "fluoride substituents"; the cross-reference to "solutions and
+  colloids" (Section 10.1); "Example 20.9" for ethylmethyl ether.
+- **Drawings, nothing redrawn:** 11(d) draws a double line for 1-butyne
+  and 11(e) prints a hydrogen too many (stem images: Source notes before
+  the items); exercises 19, 21, 23 on 20.1 and 8(a), 10(b) on 20.2 each
+  have a sentence added to the model answer.
+- **Reviewed and not errata:** claim-pass findings F1, F6, F7, F8, F9,
+  F11, F12, F13, F18(a), F20 kept as printed (gasoline's composition, the
+  glossary's organic compound, "10 million" substances, cracking, the
+  melting-point trend, the addition-reaction entry, the recycling date,
+  the functional-group universal, carbohydrates as large biomolecules,
+  "most are formed by living things").
+
+### The gates, the rendered pages, and the blind solve
+
+- `verify:source-keys` 9,307 → 9,376 confirmed; coverage 6,075 → 6,127
+  rendered, 0 failures; `verify:replay` green; lint 1,113 files, 0 errors.
+- The fix check proposed 11 changes and 5 judgment calls; all accepted.
+  Its chief finding: the parent's ruling said 20.1's Lewis-drawing items
+  already matched 20.2's form, and they did not.
+- **Blind solve:** 58 of 58 keys agreed. Of 19 also-defensible answers, 6
+  graded correct already, 7 are rightly refused or held open, and 6 led to
+  changes:
+  - *Exercise 1's formulas were not unique.* The page defines an alkene
+    by "one or more" double bonds, so C₅H₈ fits "an alkene which contains
+    five carbon atoms". The three formula items now close "with no ring"
+    and "one double (triple) bond as its only multiple bond" — the
+    author's tightening of the parent's wording, which still admitted
+    C₅H₆.
+  - *Ether common names in the other order.* The body teaches no order;
+    the grader now takes the two groups in either order, apart or run
+    together, and an unbranched group with "n-" (20.1's figure labels
+    n-propyl and n-butyl). Four redundant `accept` members and the hint's
+    "in alphabetical order" were cut. Whole-corpus proof: of 3,614 plain
+    name keys, only 20.2's four ether names gained writings.
+  - The six changed items were re-solved by a fresh solver; all agree.
+- The solver's note that HBr addition and ethanol's dehydration are asked
+  but not shown in the lesson is the source's own, and stands.
+
+### Lints and tools
+
+- Keys gate: condensed keys; a key beside its equation; labelled
+  "IUPAC: …; common: …" pairs; locant commas no longer split a name;
+  "Name the following molecule" items paired by figure; a hedged drawing
+  answer without a sample form refused (on, 0 hits).
+- Grader: the other locant placement; a locant 1 added to a parent that
+  carries none ("trans-1-chloro-1-propene"; three keys grew corpus-wide);
+  the equation guide chosen by whether the key has a structure (one field
+  of 171 changes); ether common names as above.
+- `solve:compare` reads a molecular formula under a structure key as a
+  disagreement.
+- Lints: `EMPHASIS_CLOSED_AFTER_HYPHEN` (error); the four-word cap counts
+  an organic name by its spaces; a caption's italic prefix; shared-stem
+  reading ignores form closings; `rubric-lowercased-symbol` on (0 hits);
+  `tools/lint/chemistry-ch20.mjs`. The drawing-notes test no longer
+  counts a note that stands before a graded item (a stem's drawing has no
+  model answer to file a `solution` entry for).
+- Corpus replay of the grader changes over 8,806 writings: no verdict
+  changed; three messages changed, form sentence to form sentence (14.1
+  twice, 18.9).
+- Documents, words before → after: `docs/subjects/chemistry.md` 40,487 →
+  42,363; `author.md` 4,737 → 4,747; `checker.md` 4,006 → 4,063;
+  `solve.md` 1,413 → 1,469. `\dfrac` watch: none this chapter.
+
+### Agents
+
+Opus: two authors, two checkers, four gate agents (seven rounds in all),
+the claim pass, a second reader, the consistency reader, three
+rendered-page readers, the fix check. Sonnet: the run-facts and landing
+Clerk, the errata Clerk. Fable: the blind solve and the six-item re-solve.
+`reader:measure`: both authors and both checkers read the required part
+whole.
+
+### What the parent did not do as the recipe says
+
+- `ruling:try` trials of the rulings were not run; the authors'
+  `verify-section` and keys-gate runs stood in.
+- No phone-width measure before the readings; the browser suite at
+  close-out covers it.
+- No values agent: the parent computed the three numeric keys.
+- The fix check's accepted text was applied by the authors, who
+  regenerated their ledger results, not by the parent with a ledger
+  snapshot; no solve record existed yet.
+- Four parent rulings were wrong and corrected before or after they were
+  applied: chapter landings as link targets (the playbook wants a
+  section); `answerDisplay` on name items; exercise 6's first closings
+  (which also fitted CH₃CH(OH)₂); and exercise 1's formulas called unique
+  (the blind solve found it). A fifth, linking Section 5.2 for fructose,
+  the author refused rightly (Section 3.1 prints it).
+- The landing Clerk's first report claimed the source gives no
+  objectives; the parent rewrote the page from the modules.
+- The "n-" prefix rule was written by the parent, not a gate agent.
+
+### For Derek
+
+1. **11(d) and 11(e) carry a Source note before the item**, saying where
+   the drawing is inexact without giving the name. *Recommendation:*
+   keep; the stem image is the only way to ask the item, and a learner
+   who reads two lines for a triple bond cannot answer it otherwise.
+2. **20.2 exercise 6 is two graded items and a self-check**, where the
+   source asks one drawing of "all isomers". *Recommendation:* keep; the
+   closings leave one structure each, and the self-check carries all
+   five.
+3. **Three finished equation items changed their message** (14.1 twice,
+   18.9) under the structure comparison, verdicts unchanged.
+   *Recommendation:* keep.
+4. **"1-methanol" and "1-ethanol" are graded correct** by the locant-1
+   rule. *Recommendation:* keep; the locant is redundant, not wrong.
+5. **"propan-2-one" and "butan-2-one"** are not yet taken under propanone
+   and butanone. *Recommendation:* `accept` members when 20.3 is
+   authored, which first keys a ketone.
+6. **The `stem-prints-sibling-key` lint is off**, with one hit (15.1 line
+   1538). *Recommendation:* leave off until it can tell a given datum
+   from a leaked key.
+7. **The family-hint measure reads 133 of 565 families as differing.**
+   *Recommendation:* rule what "a different kind of ask" means before
+   it becomes a lint; no page was changed for it.
+8. **Long organic names break at their hyphens** on a phone.
+   *Recommendation:* leave; the book uses no non-breaking hyphens, and a
+   name that cannot break overflows.
+9. **Glycerine is a true correction**, the source's name refused.
+   *Recommendation:* keep; "1,2,3-trihydroxypropane" is not a name the
+   section teaches, and its body prints 1,2,3-propanetriol.
+10. **Two cosmetic notes, unchanged:** small labels in some source
+    figures, and the iodine label of one haloalkane drawing.
+    *Recommendation:* leave; nothing is redrawn.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Sections 20.3–20.4 (Aldehydes, Ketones, Carboxylic Acids, and Esters;
+Amines and Amides), which finish chapter 20: that run removes the
+landing's "being written" paragraph and the cover's wording. Then
+chapter 21, and the Knowledge Check for chapters 18–21.

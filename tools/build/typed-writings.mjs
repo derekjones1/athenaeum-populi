@@ -194,3 +194,36 @@ export function cellWritings(key, { variants = false } = {}) {
     ...(holdsProton ? [{ typed: write(hydronium, plainSpecies, ', ', ' | ', ' || '), kind: 'hydronium-for-proton' }] : []),
   ];
 }
+
+/**
+ * A condensed structural formula's key (`answerForm="condensed"`, chapter
+ * 20: "CH₃CH=CHCH₃", "CH≡CCH₂CH₃", "CH₃CH(OH)CH₃"), typed two ways:
+ *   guide    pass A — as the field's guide says: subscripts as plain digits,
+ *            = for a double bond and # for a triple ("CH3CH=CHCH3").
+ *   variant  --variants — another writing of the one structure: a key with
+ *            a bond drawn typed with its bonds left out, which the hydrogens
+ *            decide ("CH3CHCHCH3"); a key with none typed with a single bond
+ *            between the atoms of its main chain ("CH3-CH(OH)-CH3"). Both
+ *            are right.
+ */
+export function condensedWritings(key) {
+  const SUB = '₀₁₂₃₄₅₆₇₈₉';
+  const guide = String(key).replace(/[₀-₉]/g, (c) => SUB.indexOf(c)).replace(/≡/g, '#').replace(/\s+/g, '');
+  if (/[=#]/.test(guide)) return { guide, variant: guide.replace(/[=#]/g, ''), variantKind: 'bonds-left-out' };
+  let depth = 0;
+  let variant = '';
+  let chain = false;
+  for (let at = 0; at < guide.length; at += 1) {
+    const c = guide[at];
+    if (c === '(') depth += 1;
+    if (c === ')') depth -= 1;
+    const atom = depth === 0 && /[A-Z]/.test(c) && c !== 'H';
+    // Between two atoms of the main chain: never after the hydrogens or the
+    // groups written before the first atom (HOCH2…, (CH3)3C…).
+    // (…and before a halogen, whose one bond is single: "(CH3)3C-Cl".)
+    if (atom && chain && (/[\dH)]/.test(guide[at - 1]) || /^(?:Cl|Br|F|I)(?![a-z])/.test(guide.slice(at)))) variant += '-';
+    if (atom) chain = true;
+    variant += c;
+  }
+  return { guide, variant, variantKind: 'single-bonds-typed' };
+}

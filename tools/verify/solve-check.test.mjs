@@ -440,3 +440,13 @@ test('an equation text-in: emit strips its accept members, compare grades them t
   assert.match(gradeAnswer(bare, 'NH3 + H2O -> NH4+ + OH-').detail, /form differs/);
   assert.equal(gradeAnswer(exercise, 'NH3 + HCl -> NH4+ + Cl-').status, 'disagrees');
 });
+
+test('a condensed key is confirmed by any writing of its structure, and never by a molecular formula (chapter 20)', () => {
+  const exercise = { kind: 'textin', params: { answer: 'CH₃CH(OH)CH₃', answerForm: 'condensed' } };
+  assert.equal(gradeAnswer(exercise, '(CH3)2CHOH').status, 'agrees');
+  assert.equal(gradeAnswer(exercise, 'C3H8O').status, 'disagrees', 'the right atoms hold every isomer');
+  assert.equal(gradeAnswer(exercise, 'CH3CH2CH2OH').status, 'disagrees');
+  const equation = { kind: 'textin', params: { answer: 'CH₃CH₂OH ⟶ CH₂=CH₂ + H₂O', answerForm: 'equation' } };
+  assert.equal(gradeAnswer(equation, 'HOCH2CH3 -> CH2CH2 + H2O').status, 'agrees');
+  assert.equal(gradeAnswer(equation, 'C2H5OH -> C2H4 + H2O').status, 'disagrees');
+});

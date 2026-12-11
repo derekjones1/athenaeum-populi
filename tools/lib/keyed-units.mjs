@@ -821,7 +821,15 @@ export function checkYourLearning(document) {
       const leansLink = links.find((link) => link.attributes['target-id'] !== example.attributes.id
         && descendants(document, (node) => localName(node) === 'example' && node.attributes.id === link.attributes['target-id']).length);
       const leans = leansLink?.attributes['target-id'];
+      // The drawings set between its paragraphs and the Answer note (20.1:
+      // "Name the following molecule:" and then the molecule), by file stem —
+      // two Check Your Learnings of one text are told apart by them.
+      const stemMedia = children.slice(at, answerAt === -1 ? at + 1 : answerAt)
+        .flatMap((child) => (localName(child) === 'media' ? [child] : localName(child) === 'figure' ? descendants(child, (node) => localName(node) === 'media') : []))
+        .map((media) => (descendants(media, (node) => localName(node) === 'image')[0]?.attributes?.src || '').split('/').pop().replace(/\.[a-z0-9]+$/i, ''))
+        .filter(Boolean);
       found.push({
+        ...(stemMedia.length ? { stemMedia } : {}),
         ...(leans ? { leansOn: leanTarget(document, paragraphs, leansLink, leans) } : {}),
         id: `${example.attributes.id || ''}#check${ordinal ? ordinal + 1 : ''}`, cls: 'check-your-learning', stem, marked,
         keyed: answerAt !== -1, answer: answerAt === -1 ? '' : answerText(children[answerAt]),
@@ -1475,7 +1483,10 @@ function splitUnits(whole) {
     }
     const lettered = sequentialParts(marked ?? unit.stem);
     if (!lettered) {
-      units.push({ ...unit, group: unit.id, label: null, lead: '', partText: null, answerMedia: marksIn(answerMarked ?? '') });
+      // `media`: the images the stem holds (20.1's Check Your Learnings
+      // "Name the following molecule:", told apart only by their drawing —
+      // `unitFor` reads the item's figure against them).
+      units.push({ ...unit, group: unit.id, label: null, lead: '', partText: null, media: [...marksIn(marked ?? ''), ...(unit.stemMedia ?? [])], answerMedia: marksIn(answerMarked ?? '') });
       continue;
     }
     const byRole = roleFirstParts(unit.answer) ?? categoryLetterParts(unit.answer);
@@ -1502,6 +1513,11 @@ function splitUnits(whole) {
         // sentence (`sequentialParts`, `shared`).
         stem: closingStem(lettered, part),
         ...(lettered.shared ? { sharedClosing: lettered.closing } : {}),
+        // The words the solution prints before its "(a)", for every part:
+        // "There are several sets of answers; one is:" (20.1's printed 1),
+        // which the part segments drop (verify-source-keys
+        // `hedgedDrawingWithoutSample`).
+        ...(answers?.lead && String(answers.lead).trim() ? { answerLead: String(answers.lead).trim() } : {}),
         // A lettered stem whose solution is not lettered answers every part
         // with the whole solution.
         answer: answers ? (segment ? segment.text.replace(/[;,]\s*$/, '').replace(categories ? /[;,.]?\s*[A-Za-z][A-Za-z -]*:\s*$/ : /$^/, '') : '') : unit.answer,
@@ -2155,7 +2171,13 @@ export function unitFor(linkedQuestion, units, item = {}) {
     // `## Practice` the exercise's (`pageItems` sets `practice`).
     const placed = (candidate) => (item.practice === undefined || !candidate ? 0
       : Number(candidate.readings.some(({ unit }) => String(unit.id).includes('#check')) !== item.practice));
-    const better = group.near - best?.near || group.score - best?.score || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
+    // …and, between two whole exercises whose stems are one text ("Name the
+    // following molecule:", 20.1's two Check Your Learnings), the one whose
+    // stem holds the image the item is bound to ("shown in the figure
+    // above" under that image's mediafigure).
+    const shown = (candidate) => Number(Boolean(item.figure && candidate)
+      && candidate.readings.some(({ unit }) => !unit.label && (unit.media || []).includes(item.figure)));
+    const better = group.near - best?.near || group.score - best?.score || shown(group) - shown(best) || Number(group.keyed) - Number(best?.keyed) || placed(group) - placed(best);
     if (!best || better > 0) best = group;
   }
   if (!best) return null;

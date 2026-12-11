@@ -112,6 +112,7 @@ import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs
 import { foldedForms, hybridLabel, isHybridKey } from '../../assets/js/lib/text/check-text.mjs';
 import { STATE_DIFFERS, chemCanon, checkEquation, equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
 import { readMassAction } from '../../assets/js/lib/text/check-mass.mjs';
+import { isOrganicName } from '../../assets/js/lib/text/organic-names.mjs';
 import { readNumeral, withinPercent, withinReading } from '../../assets/js/lib/math/significant-figures.mjs';
 import { loadElements } from '../lib/elements.mjs';
 import { massAsk, molarMass, statesNoNumber } from './molar-mass.mjs';
@@ -3148,6 +3149,55 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4076,
     reason: 'the source\'s answer drawing for [FeF₆]³⁻ puts six electrons in the d orbitals, where iron(III) has five, all unpaired; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
   },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md',
+    exercise: 'fs-idp51534160',
+    kind: 'solution',
+    erratum: 4092,
+    reason: 'the source\'s answer drawing for the isomers of C₄H₉Cl prints the name of its fourth structure, 1-chloro-2-methylpropane, twice; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md',
+    exercise: 'fs-idp51005312',
+    kind: 'solution',
+    erratum: 4093,
+    reason: 'the source\'s answer drawing for the isomers of the –C₅H₁₁ group draws the carbon atom that bears two CH₃ groups in its fourth structure with three bonds and no hydrogen atom; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/01-hydrocarbons.md',
+    exercise: 'fs-idp64361104',
+    kind: 'solution',
+    erratum: 4094,
+    reason: 'the source\'s answer drawing for benzene shows one resonance structure where the stem asks for resonance structures; the model answer keeps the image and adds one sentence saying how the second structure differs, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md',
+    exercise: 'fs-idm20515632(e)',
+    kind: 'key',
+    erratum: 4083,
+    reason: 'the source\'s answer prints the IUPAC name of glycerine as "l,2,3-trihydroxypropane", a letter l for the digit one and a name the section\'s rule does not give (the final -e of the hydrocarbon is replaced by -ol, and the section\'s own body names the compound 1,2,3-propanetriol); the name text-in keys 1,2,3-propanetriol, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md',
+    exercise: 'fs-idm39860656',
+    kind: 'solution',
+    erratum: 4102,
+    reason: 'the source\'s answer to "all isomers" of C₂H₆O₂ gives two of the five (HOCH₂CH₂OH and CH₃OCH₂OH); the model answer keeps it and adds a sentence naming the other three, CH₃CH(OH)₂, CH₃OOCH₃, and CH₃CH₂OOH, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md',
+    exercise: 'fs-idp115280(a)',
+    kind: 'solution',
+    erratum: 4109,
+    reason: 'the source\'s answer drawing for the MTBE equation shows no lone pairs where the stem asks for Lewis structures; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/20-organic-chemistry/02-alcohols-and-ethers.md',
+    exercise: 'fs-idm1615328(b)',
+    kind: 'solution',
+    erratum: 4110,
+    reason: 'the source\'s answer drawing for the dehydration of ethanol prints a plus sign before its arrow with nothing after it; the model answer keeps the image and adds one sentence naming the flaw, with a Source note after the block (the 9.2 drawing-flaw rule)',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -3638,6 +3688,39 @@ const OPEN_ANSWER_RE = /^(?:the )?(?:answers?|responses?) (?:is open|are open|wi
 
 /** A solution that says, anywhere in it, that its answer is one of several a learner could give. */
 const VARYING_EXERCISE_RE = /\b(?:answers?|responses?) (?:may|will) vary\b|\bother answers\b[^.]*\bpossible\b/i;
+
+/**
+ * The source's hedge over an answer it draws: "There are several sets of
+ * answers; one is: (a) C₅H₁₂ [structure] …" (20.1's printed 1), "Answers
+ * will vary", "There are many possible answers", "Other answers … are
+ * possible". A drawing self-check under it takes the Sample-answer form
+ * (docs/subjects/chemistry.md "Selfchecks", the "Answers will vary" form):
+ * the criteria sentence, then "Sample answer:" and the source's drawing —
+ * never a rubric of the sample's own details (20.1's checker: "a row of
+ * five carbon atoms joined by single bonds" fails 2-methylbutane).
+ */
+export const HEDGED_ANSWER_RE = /\bthere are several (?:sets of )?(?:possible |correct )?answers\b|\b(?:answers?|responses?) (?:may|will) vary\b|\bmany possible answers\b|\bother answers\b[^.]*\bpossible\b/i;
+
+/**
+ * The switch of that rule (December 10, 2026, the chapter 20 readings).
+ * Measured on every Chemistry page: the one hedged drawing of the whole
+ * bundle is 20.1's printed 1, already in the form — 0 hits; on.
+ */
+export const HEDGED_DRAWING_SAMPLE_FORM_ON = true;
+
+/**
+ * A drawing self-check under a hedging source answer whose model answer is
+ * not in the Sample-answer form: the detail of the failure, or null. `unit`
+ * is the part's keyed unit; `units` every unit of the module (the hedge is
+ * printed once, before part (a), and holds for every part of the exercise).
+ */
+export function hedgedDrawingWithoutSample(item, unit, units) {
+  if (item.type !== 'selfcheck' || !(unit.answerMedia || []).length) return null;
+  const answers = [unit.answerLead ?? '', unit.answer, ...units.filter((other) => other.group === unit.group && other !== unit).map((other) => other.answer)].join(' ');
+  const hedge = HEDGED_ANSWER_RE.exec(answers);
+  if (!hedge || /\bSample answer:/.test(String(item.model ?? ''))) return null;
+  return `source ${unit.id}'s exercise hedges its drawn answer ("${hedge[0]}"), and the drawing self-check's model answer is not in the Sample-answer form — open with what every right answer has, then "Sample answer:" and the source's drawing; the rubric is the opening sentence's clauses, never the sample's own details (docs/subjects/chemistry.md "Selfchecks")`;
+}
 
 /**
  * A solution that opens as one case of several, without the words "answers
@@ -4506,6 +4589,19 @@ export function equationRuns(model) {
   return text.replace(/(?<=[^\s+⟶→⇌,;:])\s+(?=[^\s+⟶→⇌,;:])/g, (gap, at) => (/\(\s*[a-z]+,\s*$/.test(text.slice(0, at)) ? gap : ' ; '));
 }
 
+/**
+ * Whether an answer is its equations and nothing else (a trailing colon or
+ * semicolon aside): "CH ≡ CCH 2 CH 3 + 2 I 2 ⟶ CHI 2 CI 2 CH 2 CH 3" (20.1),
+ * "… + H 2 O:" (20.3). Words beside an equation make it no such answer.
+ */
+export function equationsOnly(answer) {
+  const equations = answerEquations(answer);
+  if (!equations.length) return false;
+  let rest = withoutArrowCondition(String(answer ?? ''));
+  for (const { printed } of equations) rest = rest.replace(printed, ' ');
+  return /^[\s.,;:]*$/.test(rest);
+}
+
 export function answerEquations(answer) {
   const text = withoutArrowCondition(answer);
   const entries = [];
@@ -4526,7 +4622,9 @@ export function answerEquations(answer) {
       // half-reaction written as a multiple, "2 × ( Ag^{+} ( a q ) + e^{−} ⟶
       // Ag ( s ) )", is that half-reaction: the multiple only matches the
       // electrons of the cell, and a key is in lowest terms.
-      const printed = piece.trim().replace(/^[,.]\s*|[,.]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')
+      // (…and the colon an equation is printed with before its drawing, "… +
+      // H 2 O:", 20.3's printed 25.)
+      const printed = piece.trim().replace(/^[,.]\s*|[,.:]\s*$/g, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')
         .replace(/(?:\s+(?:BA|BB|CA|CB)){2,}\s*$/, '')
         .replace(/([⇌⟶].*?)\s+[KQ]\s*_?\s*\{?\s*(?:sp|c|p|P|eq|a|b|w|f|d)?\s*\}?\s*=\s*\[.*$/, '$1')
         .replace(/([⇌⟶].*?)\s+E\s+(?:[a-z]+\s+)?°\s*(?:[a-z]+\s+)?=\s*[-−+]?\d[\d.]*\s*V\s*$/, '$1')
@@ -5693,6 +5791,14 @@ export function swappedWords(model, solution, { all = false } = {}) {
  * put back in front; [] where one of them accounts for every change. Only the
  * expression: a set dropped is still a change.
  */
+/** The parts (unit ids) a page's confirmed `equation` text-ins key (`besideEquation`'s condition). */
+export function equatedParts(markdown, units, options = {}) {
+  return new Set(pageItems(markdown)
+    .filter((item) => item.type === 'textin' && item.form === 'equation')
+    .map((item) => judgeKeyedUnit(item, units, options))
+    .filter((verdict) => verdict?.status === 'confirmed').map((verdict) => verdict.exercise.id));
+}
+
 /** The exercise groups a page's confirmed `mass-action` text-ins key (`swapsBesideExpression`'s condition). */
 export function expressedGroups(markdown, units, options = {}) {
   return new Set(pageItems(markdown)
@@ -5711,6 +5817,75 @@ export function swapsBesideExpression(model, answer) {
 export function askedClosing(question) {
   const sentences = String(question ?? '').split(/(?<=[.?!][)”’"]?)\s+/).filter((sentence) => !/^Type\b/.test(sentence.trim()));
   return sentences.pop() ?? '';
+}
+
+/**
+ * The two names of one organic compound an answer prints, IUPAC and common
+ * (chapter 20), as `{ iupac, common }` (printed), or null. Three shapes:
+ *   labelled — "IUPAC: 2-methoxypropane; common: isopropylmethyl ether"
+ *     (20.2's Example 20.5 Check Your Learning);
+ *   "<common name>, <IUPAC name>: <condensed formula>" — "methyl alcohol,
+ *     methanol: CH _3 OH" (20.2's printed 3): the common name is the one the
+ *     item's stem prints ("… the following compound: methyl alcohol …");
+ *   two names bare — "1-ethoxybutane, butyl ethyl ether" (20.2's printed 4)
+ *     — in the order the stem asks them ("Give the complete IUPAC name and
+ *     the common name …").
+ * A name may hold locant commas ("l,2,3-trihydroxypropane"): the names are
+ * split at a comma followed by a space.
+ */
+export function namedPair(answer, question) {
+  const text = String(answer ?? '').trim();
+  const labelled = {};
+  for (const segment of text.split(';')) {
+    const said = /^\s*(IUPAC|common)(?:\s+name)?\s*:\s*(.+?)\s*\.?\s*$/i.exec(segment);
+    if (said) labelled[said[1].toLowerCase()] = said[2];
+  }
+  if (labelled.iupac && labelled.common) return { iupac: labelled.iupac, common: labelled.common };
+  if (Object.keys(labelled).length) return null;
+  const colon = text.indexOf(':');
+  const head = colon >= 0 ? text.slice(0, colon) : text;
+  const tail = colon >= 0 ? text.slice(colon + 1).trim() : '';
+  if (colon >= 0 && !chemCanon(tail, 'condensed')) return null;
+  const names = head.split(/,\s+/).map((name) => name.trim()).filter(Boolean);
+  if (names.length !== 2 || !names.every((name) => /^[\p{L}\d,′'()\- ]+$/u.test(name) && /\p{L}{3,}/u.test(name) && name.split(/\s+/).length <= 4)) return null;
+  const closing = askedClosing(question);
+  const stem = String(question ?? '').slice(0, String(question ?? '').length - closing.length);
+  if (colon >= 0) {
+    const folded = ` ${foldedPlain(stem)} `;
+    const printed = names.filter((name) => folded.includes(` ${foldedPlain(name)} `));
+    return printed.length === 1 ? { common: printed[0], iupac: names.find((name) => name !== printed[0]) } : null;
+  }
+  const iupacAt = stem.search(/\bIUPAC\b/);
+  const commonAt = stem.search(/\bcommon\b/i);
+  if (iupacAt < 0 || commonAt < 0) return null;
+  return iupacAt < commonAt ? { iupac: names[0], common: names[1] } : { common: names[0], iupac: names[1] };
+}
+
+/**
+ * An answer that is wholly one-word labels each followed by its value —
+ * "reactant: cis-3-hexene product: 3,4-dichlorohexane" (20.1's Example
+ * 20.4 Check Your Learning) — as `[{ label, printed }]`, or [] unless it
+ * opens with a label and holds two different ones. A value may hold locant
+ * commas; the labels are what split it.
+ */
+export function wordLabelledValues(answer) {
+  const text = String(answer ?? '').trim();
+  const LABEL = /(?:^|[;,.]?\s+)([A-Za-z]+)\s*:\s+/g;
+  const marks = [...text.matchAll(LABEL)];
+  if (marks.length < 2 || marks[0].index !== 0) return [];
+  const entries = marks.map((mark, index) => ({
+    label: mark[1].toLowerCase(),
+    printed: text.slice(mark.index + mark[0].length, marks[index + 1]?.index ?? text.length).replace(/[;,.\s]+$/, '').trim(),
+  }));
+  return new Set(entries.map((entry) => entry.label)).size === entries.length && entries.every((entry) => entry.printed) ? entries : [];
+}
+
+/** The name a closing sentence asks — "Enter the IUPAC name." → 'iupac', "Enter the common name." → 'common' — or null. */
+export function askedNameKind(question) {
+  const closing = askedClosing(question);
+  const iupac = /\bIUPAC name\b/i.test(closing);
+  const common = /\bcommon name\b/i.test(closing);
+  return iupac === common ? null : iupac ? 'iupac' : 'common';
 }
 
 /**
@@ -6753,6 +6928,9 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
         .map((piece) => piece.trim().replace(/[.:]$/, ''))
         .flatMap((piece) => [piece, piece.replace(LABEL_AFTER, '').replace(/\s*\(in [a-z ]+\)\s*$/, '')])
         .flatMap((piece) => (piece.includes(':') ? [piece, piece.slice(piece.lastIndexOf(':') + 1).trim()] : [piece]))
+        // …and a condensed formula before the words that describe it, "CH _3
+        // COOH: the methyl carbon is tetrahedral …" (20.3's printed 23).
+        .flatMap((piece) => (item.form === 'condensed' && piece.includes(':') ? [piece, piece.slice(0, piece.indexOf(':')).trim()] : [piece]))
         .flatMap((piece) => [piece, piece.replace(/^(?:[A-Za-z][a-z]{2,}\s+)+(?:(?:is|are)\s+)?/, '')])
         // …and one a sentence opens with ("AgBr precipitates first", 15.1's
         // Example 11 Check Your Learning): read without the words after it.
@@ -6835,6 +7013,24 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (asked.length && new Set(asked.map((entry) => entry.label)).size === 1 && !asked.some((entry) => entry.canon === key)) {
         return { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the ${asked[0].label}, which source ${unit.id} gives as ${JSON.stringify(asked[0].printed)} (${JSON.stringify(unit.answer.slice(0, 120))})` };
       }
+      // Condensed formulas each followed by the words that tell them apart
+      // ("HOCH _2 CH _2 OH, two alcohol groups; CH _3 OCH _2 OH, ether and
+      // alcohol groups", 20.2's isomers of C₂H₆O₂): one item each, and the
+      // item whose closing sentence holds one entry's words ("… the isomer
+      // with two alcohol groups.") is held to that entry's formula — a
+      // swapped pair is refused.
+      if (item.form === 'condensed') {
+        const words = (text) => foldedPlain(text).split(/\s+/).filter((word) => word.length > 2 && !['and', 'the', 'with', 'group', 'groups'].includes(word)).map((word) => word.replace(/s$/, ''));
+        const said = new Set(words(closing));
+        const entries = String(unit.answer).split(';').map((segment) => {
+          const [formula, ...rest] = segment.split(',');
+          return { printed: formula.trim(), canon: chemCanon(formula.trim(), 'condensed'), words: words(rest.join(' ')) };
+        }).filter((entry) => entry.canon && entry.words.length);
+        const held = entries.length >= 2 ? entries.filter((entry) => entry.words.every((word) => said.has(word))) : [];
+        if (held.length === 1 && held[0].canon !== key) {
+          return { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the structure its closing sentence describes, which source ${unit.id} gives as ${JSON.stringify(held[0].printed)}` };
+        }
+      }
       // Two formulas listed bare ("Ba(NO₃)₂, KClO₃", 4.1), carried one item
       // per formula: the item whose closing sentence names one compound
       // ("Enter the formula of barium nitrate.") is held to the formula that
@@ -6887,6 +7083,30 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     if (short.length && unit.answer.split(/[,;]/).some((piece) => short.includes(foldedPlain(piece).replace(/\s+/g, '')))) return { status: 'confirmed', exercise };
     const key = foldedPlain(item.answer);
     const forms = [key, ...foldedForms(key)].filter(Boolean);
+    // An organic compound's two names, IUPAC and common (`namedPair`),
+    // carried one text-in per name, each closing with the one it asks
+    // ("Enter the IUPAC name."): the item is held to THAT name — the common
+    // name keyed under an IUPAC closing, or a swapped pair, is refused.
+    const pair = namedPair(unit.answer, item.question);
+    const nameAsked = pair && askedNameKind(item.question);
+    if (nameAsked) {
+      const printed = foldedPlain(pair[nameAsked]);
+      return [printed, ...foldedForms(printed)].some((form) => forms.includes(form)) ? { status: 'confirmed', exercise }
+        : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the ${nameAsked === 'iupac' ? 'IUPAC' : 'common'} name, which source ${unit.id} gives as ${JSON.stringify(pair[nameAsked])} (${JSON.stringify(unit.answer.slice(0, 120))})` };
+    }
+    // One-word labels, each with its value (`wordLabelledValues`), carried
+    // one text-in per label, each closing with the one it asks ("Enter the
+    // name of the product."): the item is held to that label's value.
+    const byWord = wordLabelledValues(unit.answer);
+    if (byWord.length) {
+      const closing = ` ${foldedPlain(askedClosing(item.question))} `;
+      const asked = byWord.filter((entry) => closing.includes(` ${entry.label} `));
+      if (asked.length === 1) {
+        const printed = foldedPlain(asked[0].printed);
+        return [printed, ...foldedForms(printed)].some((form) => forms.includes(form)) ? { status: 'confirmed', exercise }
+          : { ...differs, detail: `textin keys ${JSON.stringify(item.answer)} for the ${asked[0].label}, which source ${unit.id} gives as ${JSON.stringify(asked[0].printed)} (${JSON.stringify(unit.answer.slice(0, 120))})` };
+      }
+    }
     if (!forms.some((form) => answer.includes(` ${form} `))) return differs;
     // Two named values in one answer — "electron-pair geometry: octahedral,
     // molecular structure: square pyramidal"; "The electron-pair geometry is
@@ -6911,8 +7131,14 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     // key is one whole piece, the article and the word "ion" aside ("Se²⁻,
     // the selenide ion" keys "selenide"). An answer in sentences is read as
     // before: there the key is a word the sentence prints.
-    const pieces = unit.answer.split(/[,;]/).map((piece) => withoutArticle(piece.replace(ANGLE_AFTER, ''))).filter(Boolean);
-    const listed = pieces.length > 0 && pieces.every((piece) => piece.split(' ').length <= 4);
+    // A comma between two digits is a locant comma of an organic name
+    // ("3,3-dibromo-2-iodopentane", 20.1), not a list's.
+    // An organic name counts its words by its spaces ("3,3-dibromo-2-
+    // iodopentane" is one word, though it folds to five).
+    const printedPieces = unit.answer.split(/;|(?<!\d),|,(?!\d)/).map((piece) => piece.replace(ANGLE_AFTER, '')).filter((piece) => withoutArticle(piece));
+    const pieces = printedPieces.map(withoutArticle);
+    const wordCount = (piece, index) => (isOrganicName(printedPieces[index].trim()) ? printedPieces[index].trim().split(/\s+/).length : piece.split(' ').length);
+    const listed = pieces.length > 0 && pieces.every((piece, index) => wordCount(piece, index) <= 4);
     if (listed) {
       const whole = pieces.flatMap((piece) => [piece, piece.replace(/ ions?$/, '')]);
       if (!forms.some((form) => whole.includes(form))) {
@@ -7908,6 +8134,13 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     }
     return { status: 'confirmed', exercise };
   }
+  // A drawing under the source's hedge ("There are several sets of answers;
+  // one is:", 20.1's printed 1) takes the Sample-answer form — behind its
+  // switch (`HEDGED_DRAWING_SAMPLE_FORM_ON`).
+  if (HEDGED_DRAWING_SAMPLE_FORM_ON) {
+    const hedged = hedgedDrawingWithoutSample(item, unit, units);
+    if (hedged) return { status: 'key-differs', exercise, detail: hedged };
+  }
   // An answer that is ONLY a drawing (a Lewis structure, an orbital
   // diagram): there are no words to hold the model answer to, so it is held
   // to the picture — the selfcheck shows the source's own image
@@ -7929,6 +8162,25 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
     return missing.length
       ? { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) that the selfcheck's model answer does not show` }
       : { status: 'confirmed', exercise, ...(/\p{L}{2,}/u.test(words) ? { added: true, describing: addedSentences(item.model, unit.answer, item.question) } : {}) };
+  }
+  // An answer that is an equation AND a drawing (20.1's printed 15: the
+  // condensed equation, then its Lewis structures): the equation is the
+  // `equation` text-in's key beside the drawing, so the self-check is held to
+  // the source's image, as a drawing-only answer is, and its sentences
+  // describe the drawing (playbook "Figures"). The verdict carries
+  // `besideEquation`: `judgeSectionPage` refuses it where no `equation`
+  // text-in of the page carries that part's equation. A model answer that
+  // prints the equation itself is judged by its words, below.
+  if (item.type === 'selfcheck' && (unit.answerMedia || []).length && equationsOnly(unit.answer)) {
+    const words = String(item.model ?? '').replace(/\{\{<\s*mediafigure\b[\s\S]*?\{\{<\s*\/mediafigure\s*>\}\}/g, ' ').replace(/\{\{<[^>]*>\}\}/g, ' ');
+    // (Any equation in the words — the source's, or another (15.2's printed
+    // 78: a wrong one beside the drawing diverges) — is judged by its words.)
+    if (!/⟶|→|⇌|->|<=>|\\(?:longrightarrow|rightarrow|rightleftharpoons)\b/.test(words)) {
+      const missing = unit.answerMedia.filter((file) => !(item.figures || []).includes(file));
+      return missing.length
+        ? { status: 'key-differs', exercise, detail: `source ${unit.id} answers with a drawing (${missing.join(', ')}) beside its equation, which the selfcheck's model answer does not show` }
+        : { status: 'confirmed', exercise, besideEquation: true, ...(/\p{L}{2,}/u.test(words) ? { added: true, describing: addedSentences(item.model, unit.answer, item.question) } : {}) };
+    }
   }
   let judged = judgeSelfcheck(item, {
     checkQuestions: null,
@@ -8286,6 +8538,9 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
   // keys: a self-check of the same exercise may leave it out
   // (`swapsBesideExpression`, 13.4's [1]).
   const expressed = !units ? new Set() : expressedGroups(pageMarkdown, units, { aliases, elements, abbreviations });
+  // …and the parts whose equation a confirmed `equation` text-in keys: a
+  // drawing self-check beside it is held to the image (`besideEquation`).
+  const equated = !units ? new Set() : equatedParts(pageMarkdown, units, { aliases, elements, abbreviations });
   for (const item of pageItems(pageMarkdown)) {
     const where = `${section.localPath}:${item.line}`;
     // A sortbins that sorts a lettered exercise's parts is read against
@@ -8294,6 +8549,9 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
     let keyedVerdict = !units ? null
       : item.type === 'sortbins' ? judgeKeyedSortbins(item, units, { aliases })
         : judgeKeyedUnit(item, units, { aliases, elements, abbreviations });
+    if (keyedVerdict?.besideEquation && !equated.has(keyedVerdict.exercise.id)) {
+      keyedVerdict = { status: 'diverges', exercise: keyedVerdict.exercise, detail: `the self-check shows the drawing of ${keyedVerdict.exercise.id} without its equation, and no equation text-in on this page keys that part's equation` };
+    }
     // A sample that leaves out the expression (`omits`) stands only beside
     // the text-in that keys it; with none on the page, it diverges.
     if (keyedVerdict?.omits && !expressed.has(keyedVerdict.exercise.group)) {
