@@ -20558,3 +20558,92 @@ reads.
 
 No chapter and no check is left. The next physical-sciences book starts
 from this kit (`docs/briefs/chemistry/`, `docs/subjects/chemistry.md`).
+
+## The completion audit's eight recommendations applied, and the book's closing consolidation (December 13, 2026)
+
+Derek's instruction: apply every recommendation of the audit entry, decide
+the keep-or-leave ones, then consolidate and close the book out. From
+commit 7e727612.
+
+### The eight items
+
+1. **Appendix G's N₂O₄(*g*) row and 16.4's key: a Source note, no key
+   moved.** 16.4's Check Your Learning keeps 0.32 and its Source note now
+   says the answer is the one Appendix G's values give, that the Practice
+   exercise on the same reaction and Section 18.7 state constants that
+   correspond to a smaller one, and that the National Bureau of Standards
+   tables print a smaller enthalpy and free energy of formation for the
+   gas; the footer names the note. The row is not corrected: it is another
+   compilation's value, and correcting it re-keys every item worked from
+   it.
+2. **15.1's six common-ion model answers: kept** as the source prints
+   them. Decided: the items grade nothing, and the six would change
+   together or not at all.
+3. **5.3's "26,000 gallons per hectare" and 5.2's "35 calorimeters":
+   kept**, with no note; neither is shown wrong.
+4. **12.1's rubric line "0.012 mol/L/s": kept**; it is the source's answer
+   on a self-scored item.
+5. **20.3's condensed key without "=": kept**; the rule stands.
+6. **1.4's scientific-notation link lands.** Opened in the installed
+   Chrome, openstax.org/l/16notation arrives at
+   www.chem.tamu.edu/class/fyp/mathrev/mr-scnot.html with status 200 and
+   the page's text; only a script is sent to the bare address that refuses
+   TLS. The December 12 footer clause that said the link does not land
+   was false and is removed. The register had no way to say so: a row now
+   takes a hand-set `"browser": "ok"`, which `rowIsDead` reads (test
+   added), and the playbook's link rule says it. 12.7's `16catconvert`,
+   opened the same way, did not land and stays disclosed.
+7. **Unused media deleted: 101 files, 71 manifest entries.** The 36 the
+   entry named (34 ICE-table images, two of 16.4's scenarios), and 65 more
+   that a search of every content page, data file, layout, script, and
+   test found no reference to (exercise structures and tables the pages
+   set as text or KaTeX). 1,622 files remain, each a manifest variant, and
+   the manifest lists 1,077 figures; the build's file count falls by 101.
+8. **The unbuilt lint candidates: left** for the next physical-sciences
+   book.
+
+### The closing consolidation
+
+The block's consolidation (39cc0030) was read by second readers; the fix
+pass after it added or reworded rules in 15 hunks nobody independent had
+read. One Opus second reader read all 15 against `consolidate.md` and the
+tree. Nothing was lost in the merged stem rule or the moved cell-schematic
+bullet. Five findings, all applied:
+
+- `docs/briefs/chemistry/author.md` still cited the old bold opening "A
+  stem that asks about each part of another exercise"; it now cites the
+  merged rule's opening.
+- The geometry row said twice that a second printed name is a member; the
+  second sentence keeps only its instances.
+- The Lewis-hint rule was written as a universal that its own template and
+  eleven live hints did not follow. It is scoped to what the pages do: a
+  hint that walks the count for an ion says how the charge counts, and a
+  hint that sends the learner to the section's procedure leaves the charge
+  to it. No page changed.
+- "Completion audit" is parent work and was on the author's and checker's
+  reading lists; `data/corpus-words.json` excepts it for both.
+- The audit section named `npm run check:external-links` "on the book";
+  that script reads every book. The section prints the command that reads
+  Chemistry and writes the register.
+
+Words after: author 27,533, checker 27,708, parent 16,244.
+
+### Close-out
+
+`npm run ci` green (exit 0) on the recommendations, the browser suite
+included (219 passed, 2 skipped); `npm test` green again after the second
+reader's document edits. The ledger is unchanged at 20,882: no graded
+item's text moved. Lessons: one became a gate (the register's browser
+landing), one a rule sentence (the link rule), one a narrowed rule (Lewis
+hints); the rest is this entry.
+
+### For Derek
+
+Nothing is open on Chemistry. One thing to know: the 1.4 link is a
+reminder that "unreachable" from a script is a hypothesis; the register now
+records the browser's answer either way.
+
+### Next
+
+The next book. A physical-sciences book starts from
+`docs/briefs/chemistry/` and `docs/subjects/chemistry.md`.

@@ -988,29 +988,6 @@
       "alt": "The diamond is subdivided into four smaller diamonds. The upper diamond is colored red and is associated with fire hazards. The numbers in the fire hazard diamond range from 0 to 4. As the numbers increase, the chemical’s flash point decreases. 0 indicates a substance that will not burn, 1 indicates a substance with a flashpoint above 200 degrees Fahrenheit, 2 indicates a substance with a flashpoint above 100 degrees Fahrenheit and not exceeding 200 degrees Fahrenheit, 3 indicates a substance with a flashpoint below 100 degrees Fahrenheit, and 4 indicates a substance with a flashpoint below 73 degrees Fahrenheit. The right-hand diamond is yellow and is associated with reactivity. The reactivity numbers range from 0 to 4. 0 indicates a stable chemical, 1 indicates a chemical that is unstable if heated, 2 indicates the possibility of a violent chemical change, 3 indicates that shock and heat may detonate the chemical and 4 indicates that the chemical may detonate. The lower diamond is white and is associated with specific hazards. These contain abbreviations that describe specific hazardous characteristic of the chemical. O X indicates an oxidizer, A C I D indicates an acid, A L K indicates an alkali, C O R indicates corrosive, a W with a line through it indicates use no water, and a symbol of a dot surrounded by three triangles indicates radioactive. The leftmost diamond is blue and is associated with health hazards. The numbers in the health hazard diamond range from 0 to 4. 0 indicates a normal material, 1 indicates slightly hazardous, 2 indicates hazardous, 3 indicates extreme danger, and 4 indicates deadly.",
       "caption": "The National Fire Protection Agency (NFPA) hazard diamond summarizes the major hazards of a chemical substance."
     },
-    "CNX_Chem_01_03_PeriodicPU": {
-      "source": "media/CNX_Chem_01_03_PeriodicPU.jpg",
-      "sourceSha256": "cc027e92cb0f83a4f813cebbd695feb5e660783dc720de86a30b4e4a7ab3a206",
-      "module": "m68670",
-      "kind": "photo",
-      "width": 1300,
-      "height": 1097,
-      "variants": [
-        {
-          "width": 800,
-          "height": 675,
-          "file": "CNX_Chem_01_03_PeriodicPU-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 1097,
-          "file": "CNX_Chem_01_03_PeriodicPU-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "On this depiction of the periodic table, per a provided key, metals are shaded yellow and dominate the left two thirds of the table. The nonmetals are colored peach and largely confined to the upper right, with the exception of hydrogen in the extreme upper left. Metalloids are shaded purple and form a diagonal border between metal and nonmetal areas. Group 13 contains both metals and metalloids. Group 17 contains both nonmetals and metalloids. Groups 14 through 16 contain at least one representative of each. The key also shows that element symbols are printed in black for solids, blue for liquids, and red for gases at room temperature.",
-      "caption": "The periodic table shows how elements may be grouped according to certain similar properties. Note the background color denotes whether an element is a metal, metalloid, or nonmetal, whereas the element symbol color indicates whether it is a solid, liquid, or gas."
-    },
     "CNX_Chem_01_03_PhysChange": {
       "source": "media/CNX_Chem_01_03_PhysChange.jpg",
       "sourceSha256": "723cff2cbb1c919e23e670bddc76c2b588f915389512dc0d42844ef110d8bac8",
@@ -1995,82 +1972,6 @@
       "caption": "",
       "scale": "scaled-down-30"
     },
-    "CNX_Chem_02_04_Question4a_img": {
-      "source": "media/CNX_Chem_02_04_Question4a_img.jpg",
-      "sourceSha256": "8a0ab3276b9deb3ff362f24ed2c24415c438a2d7a6fb5fdeccead8a00cb7d5b7",
-      "module": "m68693",
-      "kind": "photo",
-      "width": 325,
-      "height": 142,
-      "variants": [
-        {
-          "width": 325,
-          "height": 142,
-          "file": "CNX_Chem_02_04_Question4a_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Figure A shows a structural diagram of four carbon atoms bonded together into a chain. The two carbon atoms on the left form a double bond with each other. All of the remaining carbon atoms form single bonds with each other. The leftmost carbon also forms single bonds with two hydrogen atoms. The second carbon in the chain forms a single bond with a hydrogen atom. The third carbon in the chain forms single bonds with two hydrogen atoms. The rightmost carbon forms single bonds with three hydrogen atoms.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_02_04_Question4b_img": {
-      "source": "media/CNX_Chem_02_04_Question4b_img.jpg",
-      "sourceSha256": "cae5f8be04c085d40351752306f9f72bd184a835f7e7d3ee9ba913512a6d3da7",
-      "module": "m68693",
-      "kind": "photo",
-      "width": 325,
-      "height": 142,
-      "variants": [
-        {
-          "width": 325,
-          "height": 142,
-          "file": "CNX_Chem_02_04_Question4b_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Figure B shows a structural diagram of a molecule that has a chain of four carbon atoms. The leftmost carbon atom forms a single bond with three hydrogen atoms each and single bond with the second carbon atom. The second carbon atom forms a triple bond with the third carbon atom. The third carbon atom forms a single bond to the fourth carbon atom. The fourth carbon atom forms a single bond to three hydrogen atoms each.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_02_04_Question4c_img": {
-      "source": "media/CNX_Chem_02_04_Question4c_img.jpg",
-      "sourceSha256": "78bb2c35446f2dd1fff4079da72050612883166048c57828670c19c0a6e7a526",
-      "module": "m68693",
-      "kind": "photo",
-      "width": 325,
-      "height": 142,
-      "variants": [
-        {
-          "width": 325,
-          "height": 142,
-          "file": "CNX_Chem_02_04_Question4c_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Figure C shows a structural diagram of two silicon atoms bonded together with a single bond. Each of the silicon atoms forms single bonds to two chlorine atoms and one hydrogen atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_02_04_Question4d_img": {
-      "source": "media/CNX_Chem_02_04_Question4d_img.jpg",
-      "sourceSha256": "703d593986e5ddf2ebc55bd4792429af0a7eda4393b2ee1b70a976464fcac19e",
-      "module": "m68693",
-      "kind": "photo",
-      "width": 325,
-      "height": 142,
-      "variants": [
-        {
-          "width": 325,
-          "height": 142,
-          "file": "CNX_Chem_02_04_Question4d_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Figure D shows a structural diagram of a phosphorus atom that forms a double bond with one oxygen atom and a single bond with three oxygen atoms each. Three of the oxygen atoms each have a single bond to a hydrogen atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
     "CNX_Chem_02_04_Question7a_img": {
       "source": "media/CNX_Chem_02_04_Question7a_img.jpg",
       "sourceSha256": "6bb711126e4c896c0e97538a6b1d076eb0a84ca39374dfe9d44d1f6b74028b9c",
@@ -2397,82 +2298,6 @@
       "alt": "This figure shows a swimming pool that is full of water and surrounded by a concrete patio.",
       "caption": "The water in a swimming pool is a complex mixture of substances whose relative amounts must be carefully maintained to ensure the health and comfort of people using the pool. (credit: modification of work by Vic Brincat)"
     },
-    "CNX_Chem_03_01_Ex01_05a_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_05a_img.jpg",
-      "sourceSha256": "39ce9a2cd3dfff56bd35923023dcb1166687509a221f27e1fea521f96be220a4",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 125,
-      "variants": [
-        {
-          "width": 325,
-          "height": 125,
-          "file": "CNX_Chem_03_01_Ex01_05a_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. A C atom is bonded to two C l atoms and forms a double bond with one O atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_05b_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_05b_img.jpg",
-      "sourceSha256": "89399b58410a5a7bead09abe2757e68a9f4b358a82775c076c193468d953bb59",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 31,
-      "variants": [
-        {
-          "width": 325,
-          "height": 31,
-          "file": "CNX_Chem_03_01_Ex01_05b_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. Two C atoms form a triple bond with each other. Each C atom also forms a single bond with on H atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_05c_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_05c_img.jpg",
-      "sourceSha256": "df5d02fabbfa2084f87995fbddbadb002ecde305fb59d6391c7450d327f4c062",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 117,
-      "variants": [
-        {
-          "width": 325,
-          "height": 117,
-          "file": "CNX_Chem_03_01_Ex01_05c_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. Two C atoms form double bonds with each other. Each C atom also forms a single bond with an H atom and a B r atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_05d_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_05d_img.jpg",
-      "sourceSha256": "1e21466c369b9c727ba0336f5acd3c224f1c8d352489b4f3fe305434115cc794",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 136,
-      "variants": [
-        {
-          "width": 325,
-          "height": 136,
-          "file": "CNX_Chem_03_01_Ex01_05d_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. An S atom forms double bonds with two O atoms. The S atom also forms a single bond with an O atom which forms a single bond with an H atom. The S atom also forms a single bond with another O atom which forms a single bond with another H atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
     "CNX_Chem_03_01_Ex01_06a_img": {
       "source": "media/CNX_Chem_03_01_Ex01_06a_img.jpg",
       "sourceSha256": "74191b8350de6746522867aaa018d360d825bf4ad406029353156d26e6fb26e8",
@@ -2546,63 +2371,6 @@
       ],
       "transparent": false,
       "alt": "A structure is shown. A P atom forms a double bond with an O atom. It also forms a single bond with an O atom which forms a single bond with an H atom. It also forms a single bond with another O atom which forms a single bond with an H atom. It also forms a single bond with another O atom which forms a single bond with an H atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_07a_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_07a_img.jpg",
-      "sourceSha256": "97c0300acdf1c093f3489ce9a571a610e465374e1b80770f9e4e21523cd19f0f",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 36,
-      "variants": [
-        {
-          "width": 325,
-          "height": 36,
-          "file": "CNX_Chem_03_01_Ex01_07a_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. A C atom forms a triple bond with another C atom. Each C atom also forms a single bond with an H atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_07b_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_07b_img.jpg",
-      "sourceSha256": "d5c00e3c005ce286f619bc404369539490badb45af090a3911ec3d944f06d505",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 118,
-      "variants": [
-        {
-          "width": 325,
-          "height": 118,
-          "file": "CNX_Chem_03_01_Ex01_07b_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. Two C atoms form a double bond with each other. Each C atom also forms a single bond with two H atoms.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_03_01_Ex01_07c_img": {
-      "source": "media/CNX_Chem_03_01_Ex01_07c_img.jpg",
-      "sourceSha256": "5a3d6fa0c72321a5df6a31597997eb4490783c0710c8b27598d699862cbe08c8",
-      "module": "m68700",
-      "kind": "photo",
-      "width": 325,
-      "height": 133,
-      "variants": [
-        {
-          "width": 325,
-          "height": 133,
-          "file": "CNX_Chem_03_01_Ex01_07c_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structure is shown. A C atom forms a single bond with three H atoms each and with another C atom. The second C atom also forms a single bond with three H atoms each.",
       "caption": "",
       "scale": "scaled-down-30"
     },
@@ -3398,29 +3166,6 @@
       "alt": "An image is shown of a rocket that appears to have just passed through a layer of clouds as it travels skyward. A bright white light is seen in the upper right corner of the image. To the lower left appears the layer of clouds and the bottom of the rocket with fire projecting from the fuel cones at its base.",
       "caption": "Many modern rocket fuels are solid mixtures of substances combined in carefully measured amounts and ignited to yield a thrust-generating chemical reaction. (credit: modification of work by NASA)"
     },
-    "CNX_Chem_04_01_basehyd_img": {
-      "source": "media/CNX_Chem_04_01_basehyd_img.jpg",
-      "sourceSha256": "b0b5be59f02939d8060daec979e8886ccf6b99c708c6db175c0ad197cdc8605c",
-      "module": "m68709",
-      "kind": "photo",
-      "width": 1300,
-      "height": 142,
-      "variants": [
-        {
-          "width": 800,
-          "height": 87,
-          "file": "CNX_Chem_04_01_basehyd_img-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 142,
-          "file": "CNX_Chem_04_01_basehyd_img-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This figure shows a chemical reaction. On the left side of the reaction arrow, a structural formula for a molecule is shown on the far left. It has a C atom on the left to which H atoms are bonded above, below, and to the left. To the right, another C atom is bonded which has H atoms bonded above and below. To the right, another C atom is bonded, which has a double bonded O atom above and another O atom singly bonded to the right. To the right of the singly bonded O atom, an H atom is bonded. This is followed by a plus sign and N a O H. A reaction arrow appears to the right, which is followed by another structural formula. It has a C atom on the left to which H atoms are bonded above, below, and to the left. To the right, another C atom is bonded which has H atoms bonded above and below. To the right, another C atom is bonded, which has a double bonded O atom above and another O atom singly bonded to the right. The singly bonded O atom is followed by a superscript negative sign. This is followed to the right by a plus sign, N a superscript positive sign, another plus sign, and a horizontal line segment, indicating a space for an answer to be written.",
-      "caption": ""
-    },
     "CNX_Chem_04_01_rxn2": {
       "source": "media/CNX_Chem_04_01_rxn2.jpg",
       "sourceSha256": "c7035b264dd092a766f0fd8b22053e4c819d26e7a2e76a7af9d44b1c89aae50a",
@@ -3973,29 +3718,6 @@
       ],
       "transparent": false,
       "alt": "This figure shows five rectangles. The first is shaded yellow and is labeled “Mass of B a S O subscript 4.” This rectangle is followed by an arrow pointing right to a second rectangle. The arrow is labeled, “Molar mass.” The second rectangle is shaded pink and is labeled, “Moles of B a S O subscript 4.” This rectangle is followed by an arrow pointing right to a third rectangle. The arrow is labeled, “Stoichiometric factor.” This third rectangle is shaded pink and is labeled, “Moles of M g S O subscript 4.” This rectangle is followed by an arrow labeled, “Molar mass,” which points downward to a fourth rectangle. This fourth rectangle is shaded yellow and is labeled, “Mass of M g S O subscript 4.” This rectangle is followed by an arrow labeled, “Sample mass,” which points left to a fifth rectangle. This fifth rectangle is shaded lavender and is labeled, “Percent M g S O subscript 4.",
-      "caption": ""
-    },
-    "CNX_Chem_04_05_propionate_img": {
-      "source": "media/CNX_Chem_04_05_propionate_img.jpg",
-      "sourceSha256": "3958c66cbb34b3bd9921f47b4de73e67fc0d768f5e6dc543e0bb8be26140ed79",
-      "module": "m68716",
-      "kind": "photo",
-      "width": 1214,
-      "height": 158,
-      "variants": [
-        {
-          "width": 800,
-          "height": 104,
-          "file": "CNX_Chem_04_05_propionate_img-800.webp"
-        },
-        {
-          "width": 1214,
-          "height": 158,
-          "file": "CNX_Chem_04_05_propionate_img-1214.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A chemical reaction is shown. To the left, a structural formula is provided for a molecule with a 4 C atom horizontal chain involving all single bonds between the C atoms. The three C atoms to the left have H atoms bonded above and below and the left most C atom also has an H atom bonded to its left side. The fourth C atom, which is toward the right end of the structure, has a double bonded O atom above and a single bonded O atom to its right. An H atom is bonded to the right of the single bonded O atom. This structure is followed by a plus sign, then the formula C a ( O H ) subscript 2. This is followed by a reaction arrow. To the right of this arrow is a structural formula that begins C a, and in parentheses has a 4 C atom horizontal chain involving all single bonds between the C atoms. The three C atoms to the left have H atoms bonded above and below, and the left most C atom also has an H atom bonded to its left side. The fourth C atom, which is toward the right end of the structure, has a double bonded O atom above and a single bonded O atom to its right. Outside the parentheses is a subscript 2. This structure is followed by a plus sign and 2 H subscript 2 O.",
       "caption": ""
     },
     "CNX_Chem_04_05_titration": {
@@ -6360,78 +6082,6 @@
       "alt": "A Lewis structure of calcium is shown. A lone pair of electrons are shown to the right of the symbol.",
       "caption": ""
     },
-    "CNX_Chem_07_03_MXLewisa_img": {
-      "source": "media/CNX_Chem_07_03_MXLewisa_img.jpg",
-      "sourceSha256": "c211039b6fb477766d2c0a5cbf188f0394337eb59da78d9e22b4dbe97c470df8",
-      "module": "m68739",
-      "kind": "photo",
-      "width": 325,
-      "height": 76,
-      "variants": [
-        {
-          "width": 325,
-          "height": 76,
-          "file": "CNX_Chem_07_03_MXLewisa_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown side-by-side, each surrounded by brackets. The left structure shows the symbol M with a superscripted two positive sign. The right shows the symbol X surrounded by four lone pairs of electrons with a superscripted two negative sign outside of the brackets.",
-      "caption": ""
-    },
-    "CNX_Chem_07_03_MXLewisb_img": {
-      "source": "media/CNX_Chem_07_03_MXLewisb_img.jpg",
-      "sourceSha256": "dfed901cff9dee2d36ba6081cc8ca3c57ce7a7524474723be74b9a2c3ec7f4d8",
-      "module": "m68739",
-      "kind": "photo",
-      "width": 325,
-      "height": 81,
-      "variants": [
-        {
-          "width": 325,
-          "height": 81,
-          "file": "CNX_Chem_07_03_MXLewisb_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown side-by-side, each surrounded by brackets. The left structure shows the symbol M with a superscripted three positive sign. The right structure shows the symbol X surrounded by four lone pairs of electrons with a superscripted negative sign and a subscripted three both outside of the brackets.",
-      "caption": ""
-    },
-    "CNX_Chem_07_03_MXLewisc_img": {
-      "source": "media/CNX_Chem_07_03_MXLewisc_img.jpg",
-      "sourceSha256": "d0d159074d3c1bb887db1b8990dbc9eb14a7029566305cb5982358683e8f2135",
-      "module": "m68739",
-      "kind": "photo",
-      "width": 325,
-      "height": 81,
-      "variants": [
-        {
-          "width": 325,
-          "height": 81,
-          "file": "CNX_Chem_07_03_MXLewisc_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown side-by-side, each surrounded by brackets. The left structure shows the symbol M with a superscripted positive sign and a subscripted two outside of the brackets. The right structure shows the symbol X surrounded by four lone pairs of electrons with a superscripted two negative sign outside of the brackets.",
-      "caption": ""
-    },
-    "CNX_Chem_07_03_MXLewisd_img": {
-      "source": "media/CNX_Chem_07_03_MXLewisd_img.jpg",
-      "sourceSha256": "9c935b2d85e0c73731f7567913bc9b8d61d89ebb8f1b36478f6e5faa99808c0a",
-      "module": "m68739",
-      "kind": "photo",
-      "width": 325,
-      "height": 81,
-      "variants": [
-        {
-          "width": 325,
-          "height": 81,
-          "file": "CNX_Chem_07_03_MXLewisd_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown side-by-side, each surrounded by brackets. The left structure shows the symbol M with a superscripted three positive sign and a subscripted two outside of the brackets. The right structure shows the symbol X surrounded by four lone pairs of electrons with a superscripted two negative sign and subscripted three both outside of the brackets.",
-      "caption": ""
-    },
     "CNX_Chem_07_03_NODouble_img": {
       "source": "media/CNX_Chem_07_03_NODouble_img.jpg",
       "sourceSha256": "e45f107c1f0721c68a06a2b439deaf85d12d89130ddfedcc443e7d78695fe974",
@@ -7287,24 +6937,6 @@
       "caption": "",
       "scale": "scaled-down"
     },
-    "CNX_Chem_07_04_Acet_img": {
-      "source": "media/CNX_Chem_07_04_Acet_img.jpg",
-      "sourceSha256": "7cd5ee66b2bf58a09db51b74acf377139e5ac6d56c1562441ac59595bf3f84a6",
-      "module": "m68740",
-      "kind": "photo",
-      "width": 569,
-      "height": 176,
-      "variants": [
-        {
-          "width": 569,
-          "height": 176,
-          "file": "CNX_Chem_07_04_Acet_img-569.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown with a double headed arrow in between. The left structure shows a carbon atom single bonded to three hydrogen atoms and a second carbon atom. The second carbon is single bonded to two oxygen atoms. One of the oxygen atoms is single bonded to a hydrogen atom. The right structure, surrounded by brackets and with a superscripted negative sign, depicts a carbon atom single bonded to three hydrogen atoms and a second carbon atom. The second carbon atom is single bonded to two oxygen atoms.",
-      "caption": ""
-    },
     "CNX_Chem_07_04_BRCL3_img": {
       "source": "media/CNX_Chem_07_04_BRCL3_img.jpg",
       "sourceSha256": "dfdcc43f8c6c433a5446deb9867382e1b26435c0b20cdd4ba095a11cfa71a286",
@@ -7323,42 +6955,6 @@
       "alt": "A Lewis structure is shown. A bromine atom with two lone pairs of electrons is single bonded to three chlorine atoms, each of which has three lone pairs of electrons.",
       "caption": "",
       "scale": "scaled-down"
-    },
-    "CNX_Chem_07_04_CHOOd_img": {
-      "source": "media/CNX_Chem_07_04_CHOOd_img.jpg",
-      "sourceSha256": "461f1254403000807c07668b4b325682e57aa35d44f9677e4f371d1741b585b9",
-      "module": "m68740",
-      "kind": "photo",
-      "width": 227,
-      "height": 260,
-      "variants": [
-        {
-          "width": 227,
-          "height": 260,
-          "file": "CNX_Chem_07_04_CHOOd_img-227.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure shows a hexagonal ring composed of six carbon atoms. They form single bonds to each another and single bonds to one hydrogen atom each.",
-      "caption": ""
-    },
-    "CNX_Chem_07_04_CHOOe_img": {
-      "source": "media/CNX_Chem_07_04_CHOOe_img.jpg",
-      "sourceSha256": "729c89f7817b9de52266fd43a667980d8d5a7951936914d20ad94964fe0e2ab3",
-      "module": "m68740",
-      "kind": "photo",
-      "width": 201,
-      "height": 120,
-      "variants": [
-        {
-          "width": 201,
-          "height": 120,
-          "file": "CNX_Chem_07_04_CHOOe_img-201.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure shows a carbon atom single bonded to two oxygen atoms and a hydrogen atom. The structure is surrounded by brackets and there is a superscripted negative sign.",
-      "caption": ""
     },
     "CNX_Chem_07_04_CO2pos_img": {
       "source": "media/CNX_Chem_07_04_CO2pos_img.jpg",
@@ -7544,24 +7140,6 @@
       ],
       "transparent": false,
       "alt": "A Lewis structure shows a hydrogen atom single bonded to an oxygen atom with two lone pairs of electrons. The oxygen atom is single bonded to a sulfur atom. The sulfur atom is double bonded to two oxygen atoms, each of which have three lone pairs of electrons, and single bonded to an oxygen atom with two lone pairs of electrons. This oxygen atom is single bonded to a hydrogen atom.",
-      "caption": ""
-    },
-    "CNX_Chem_07_04_HNO2_img": {
-      "source": "media/CNX_Chem_07_04_HNO2_img.jpg",
-      "sourceSha256": "bab26072fda667689be3081022cc5068ebee84120d2b1211d2357cfaba5ab9c5",
-      "module": "m68740",
-      "kind": "photo",
-      "width": 421,
-      "height": 106,
-      "variants": [
-        {
-          "width": 421,
-          "height": 106,
-          "file": "CNX_Chem_07_04_HNO2_img-421.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown, with the word “or” in between. The left structure shows a nitrogen atom single bonded to an oxygen atom with three lone pairs of electrons. It is also single bonded to a hydrogen atom and double bonded to an oxygen atom with two lone pairs of electrons. The right structure shows a hydrogen atom single bonded to an oxygen atom with two lone pairs of electrons. The oxygen atom is single bonded to a nitrogen atom which is double bonded to an oxygen atom with two lone pairs of electrons.",
       "caption": ""
     },
     "CNX_Chem_07_04_ICL4_img": {
@@ -8077,24 +7655,6 @@
       "alt": "A set of Lewis structures show a chemical reaction. The first structure shows two carbon atoms that are double bonded together and are each single bonded to two hydrogen atoms. This structure is followed by a plus sign, then an oxygen atom with two lone pairs of electrons single bonded to two hydrogen atoms. A right-facing arrow leads to a carbon atom single bonded to three hydrogen atoms and a second carbon atom. The second carbon atom is single bonded to two hydrogen atoms and an oxygen atom with two lone pairs of electrons. The oxygen atom is single bonded to a hydrogen atom as well.",
       "caption": "",
       "scale": "scaled-down"
-    },
-    "CNX_Chem_07_05_FNO2_img": {
-      "source": "media/CNX_Chem_07_05_FNO2_img.jpg",
-      "sourceSha256": "323291c70d02c272368a88fe2b4563ee406f9522933f7edf8f8fa4927fd38ff1",
-      "module": "m68741",
-      "kind": "photo",
-      "width": 517,
-      "height": 121,
-      "variants": [
-        {
-          "width": 517,
-          "height": 121,
-          "file": "CNX_Chem_07_05_FNO2_img-517.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two Lewis structures are shown with a right-facing arrow in between. The left structure shows a nitrogen atom double bonded to an oxygen atom with two lone pairs of electrons. It is also bonded to a fluorine atom and another oxygen atom, each with three lone pairs of electrons. The right structure shows an oxygen atom with two lone pairs of electrons double bonded to a nitrogen atom with one lone pair of electrons. This nitrogen atom is single bonded to an oxygen with two lone pairs of electrons. The oxygen atom is single bonded to a fluorine atom with three lone pairs of electrons.",
-      "caption": ""
     },
     "CNX_Chem_07_05_Hydroxya_img": {
       "source": "media/CNX_Chem_07_05_Hydroxya_img.jpg",
@@ -9230,24 +8790,6 @@
       "caption": "",
       "scale": "scaled-down"
     },
-    "CNX_Chem_08_02_enyne_img": {
-      "source": "media/CNX_Chem_08_02_enyne_img.jpg",
-      "sourceSha256": "e78a8edde1587ff5cfdee897f56c2482115804279b470c83ba501f656d7d35f1",
-      "module": "m68745",
-      "kind": "photo",
-      "width": 650,
-      "height": 144,
-      "variants": [
-        {
-          "width": 650,
-          "height": 144,
-          "file": "CNX_Chem_08_02_enyne_img-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure is shown that is missing all of its bonds. Six carbon atoms form a chain. There are three hydrogen atoms located around the first carbon, two located around the second, one located near the fifth, and two located around the sixth carbon.",
-      "caption": ""
-    },
     "CNX_Chem_08_02_ethane": {
       "source": "media/CNX_Chem_08_02_ethane.jpg",
       "sourceSha256": "adc3b94b6e5476ccc0b166ba039902210a425610489e9b520811fc2f094a5e7f",
@@ -9292,24 +8834,6 @@
       ],
       "transparent": false,
       "alt": "Three Lewis structures are shown. The left structure shows an oxygen atom with two lone pairs of electrons single bonded to two hydrogen atoms. The middle structure is made up of a sulfur atom with two lone pairs of electrons single bonded to two hydrogen atoms. The right structure is made up of a tellurium atom with two lone pairs of electrons single bonded to two hydrogen atoms. From left to right, the bond angles of each molecule decrease.",
-      "caption": ""
-    },
-    "CNX_Chem_08_02_methionine_img": {
-      "source": "media/CNX_Chem_08_02_methionine_img.jpg",
-      "sourceSha256": "78266cc6af90c73950e4686dd6248541deb7c0e4f0c59a6c38f6e00424123528",
-      "module": "m68745",
-      "kind": "photo",
-      "width": 500,
-      "height": 211,
-      "variants": [
-        {
-          "width": 500,
-          "height": 211,
-          "file": "CNX_Chem_08_02_methionine_img-500.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure is shown in which a carbon atom is single bonded to three hydrogen atoms and single bonded to a sulfur atom with two lone pairs of electrons. The sulfur atom is attached to a chain of four singly bonded carbon atoms, the first two of which are single bonded to two hydrogen atoms each, and the third of which is single bonded to a hydrogen atom and single bonded to a nitrogen atom which has one lone electron pair. The nitrogen atom is also single bonded to two hydrogen atoms. The fourth andfinal carbon in the chain is double bonded to an oxygen with two lone pairs of electrons and single bonded to an oxygen atom with two lone pairs of electrons. The second oxygen atom is single bonded to a hydrogen atom.",
       "caption": ""
     },
     "CNX_Chem_08_02_phosnitro_img": {
@@ -9717,63 +9241,6 @@
       "alt": "A diagram is shown that is made up of two Lewis structures connected by a double ended arrow. The left image shows six carbon atoms bonded together with alternating double and single bonds to form a six-sided ring. Each carbon is also bonded to a hydrogen atom by a single bond. The right image shows the same structure, but the double and single bonds in between the carbon atoms have changed positions.",
       "caption": "Each carbon atom in benzene, C 6 H 6 , is sp 2 hybridized, independently of which resonance form is considered. The electrons in the π bonds are not located in one set of p orbitals or the other, but rather delocalized throughout the molecule.",
       "scale": "scaled-down"
-    },
-    "CNX_Chem_08_03_HybridAll_img": {
-      "source": "media/CNX_Chem_08_03_HybridAll_img.jpg",
-      "sourceSha256": "cd236ef85d7e077f496546331fb0307f5760186cd28e9b95ff6847c443d94b67",
-      "module": "m68746",
-      "kind": "photo",
-      "width": 325,
-      "height": 257,
-      "variants": [
-        {
-          "width": 325,
-          "height": 257,
-          "file": "CNX_Chem_08_03_HybridAll_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure is shown in which a hexagonal ring structure is made up of five carbon atoms and one nitrogen atom with a lone pair of electrons. There are alternating double and single bonds in between each carbon atom. Each carbon atom is also single bonded to one hydrogen atom.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_08_03_HybridCarb_img": {
-      "source": "media/CNX_Chem_08_03_HybridCarb_img.jpg",
-      "sourceSha256": "cbdb40d6c358d0383b1cf4220b9ac6f9ac9b39cfe5d36391c8aad49d09e356c5",
-      "module": "m68746",
-      "kind": "photo",
-      "width": 325,
-      "height": 144,
-      "variants": [
-        {
-          "width": 325,
-          "height": 144,
-          "file": "CNX_Chem_08_03_HybridCarb_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure is shown in which a carbon atom is single bonded to three hydrogen atoms and a second carbon atom. This second carbon atom is, in turn, double bonded to an oxygen atom with two lone pairs of electrons. The second carbon atom is also single bonded to another carbon atom that is single bonded to three hydrogen atoms.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_08_03_HybridSulf_img": {
-      "source": "media/CNX_Chem_08_03_HybridSulf_img.jpg",
-      "sourceSha256": "d7dbe2eb07152a3b5fe997e2bc3dbb9065a47513fac6d2c4a6cc63a70f3d5362",
-      "module": "m68746",
-      "kind": "photo",
-      "width": 325,
-      "height": 96,
-      "variants": [
-        {
-          "width": 325,
-          "height": 96,
-          "file": "CNX_Chem_08_03_HybridSulf_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure is shown in which a sulfur atom with two lone pairs of electrons and a positive sign is double bonded to an oxygen with two lone pairs of electrons. The sulfur atom is also single bonded to an oxygen with three lone pairs of electrons with a negative sign. It is drawn in an angular shape.",
-      "caption": "",
-      "scale": "scaled-down-30"
     },
     "CNX_Chem_08_03_SO2_img": {
       "source": "media/CNX_Chem_08_03_SO2_img.jpg",
@@ -10437,25 +9904,6 @@
       "caption": "",
       "scale": "scaled-down"
     },
-    "CNX_Chem_09_01_Manometer6_img": {
-      "source": "media/CNX_Chem_09_01_Manometer6_img.jpg",
-      "sourceSha256": "cf415d6a45264ddf1de40f7c7daff6cc93ee1144208416855cb91e0c0ba708e0",
-      "module": "m68750",
-      "kind": "photo",
-      "width": 325,
-      "height": 356,
-      "variants": [
-        {
-          "width": 325,
-          "height": 356,
-          "file": "CNX_Chem_09_01_Manometer6_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A diagram of an open-end manometer is shown. To the upper left is a spherical container labeled, “gas.” This container is connected by a valve to a U-shaped tube which is labeled “open end” at the upper right end. The container and a portion of tube that follows are shaded pink. The lower portion of the U-shaped tube is shaded grey with the height of the gray region being greater on the left side than on the right. The difference in height of 6.00 i n is indicated with horizontal line segments and arrows.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
     "CNX_Chem_09_01_Manometer7_img": {
       "source": "media/CNX_Chem_09_01_Manometer7_img.jpg",
       "sourceSha256": "61ec4932c5af262570a0444b0f93fa067215517aa39a01f09bbc5c2b6c9173fa",
@@ -10472,25 +9920,6 @@
       ],
       "transparent": false,
       "alt": "A diagram of an open-end manometer is shown. To the upper left is a spherical container labeled, “gas.” This container is connected by a valve to a U-shaped tube which is labeled “open end” at the upper right end. The container and a portion of tube that follows are shaded pink. The lower portion of the U-shaped tube is shaded grey with the height of the gray region being greater on the left side than on the right. The difference in height of 13.7 c m is indicated with horizontal line segments and arrows.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_09_01_Manometer8_img": {
-      "source": "media/CNX_Chem_09_01_Manometer8_img.jpg",
-      "sourceSha256": "fa9d9653e9cc706327e6cdc1e0c7e66a08260fc268491aed34915ea8578a09e3",
-      "module": "m68750",
-      "kind": "photo",
-      "width": 325,
-      "height": 356,
-      "variants": [
-        {
-          "width": 325,
-          "height": 356,
-          "file": "CNX_Chem_09_01_Manometer8_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A diagram of an open-end manometer is shown. To the upper left is a spherical container labeled, “gas.” This container is connected by a valve to a U-shaped tube which is labeled “open end” at the upper right end. The container and a portion of tube that follows are shaded pink. The lower portion of the U-shaped tube is shaded grey with the height of the gray region being greater on the right side than on the left. The difference in height of 26.4 c m is indicated with horizontal line segments and arrows.",
       "caption": "",
       "scale": "scaled-down-30"
     },
@@ -11234,25 +10663,6 @@
       "alt": "This figure includes two diagrams. Each involves two lavender shaded boxes that contain 14 relatively evenly distributed, purple spheres. The first box in a on the left is labeled “ideal.” In the second slightly smaller box, on the right, a nearly centrally located purple sphere has 6 double-headed arrows extending outward from it to nearby spheres. This box is labeled “real.” In b, in the first box on the left, a single arrow points to a purple sphere at the right side that appears to be moving and impacting the right side of the box. There are no other spheres positioned near the right edge. This box is labeled “ideal.” The second box, on the right, shows the same image but has 5 double-headed arrows radiating out to the top, bottom, and left to other spheres. This box is labeled “real.”",
       "caption": "(a) Attractions between gas molecules serve to decrease the gas volume at constant pressure compared to an ideal gas whose molecules experience no attractive forces. (b) These attractive forces will decrease the force of collisions between the molecules and container walls, therefore reducing the pressure exerted at constant volume compared to an ideal gas."
     },
-    "CNX_Chem_09_06_RealGases": {
-      "source": "media/CNX_Chem_09_06_RealGases.jpg",
-      "sourceSha256": "c871f66e88c0734b8c6b91950fd52bef7d72ba217f74bdc6fdcf691206ba2123",
-      "module": "m68759",
-      "kind": "photo",
-      "width": 650,
-      "height": 544,
-      "variants": [
-        {
-          "width": 650,
-          "height": 544,
-          "file": "CNX_Chem_09_06_RealGases-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A graph is shown. The horizontal axis is labeled, “P ( a t m ).” Its scale is marked at 0, 1, and 2. The vertical axis is labeled, “P V ( a t m L ).” This scale includes markings at 0, 22.4, 22.5, and 22.6. Two curves and two lines are drawn of varying colors. One line is a horizontal, blue line extending right from about 22.42 a t m L on the vertical axis, and is labeled, “Ideal gas.” The remaining two curves and one line start at the same point on the vertical axis. A green line extends up and to the right slightly on the graph, reaching a value of approximately 22.46 a t m L at 2 a t m. This green line is labeled, “H e.” An orange curve dips below the horizontal ideal gas line initially, then increases to cross the line just past 1 a t m. This curve reaches a value of about 22.52 a t m L at 2 a t m. This curve is labeled, “C H subscript 4.” A purple curve dips below the horizontal ideal gas line initially, then increases to cross the line at about 0.8 a t m. This curve reaches a value of nearly 22.62 a t m L at nearly 1.2 a t m. This curve is labeled, “C O subscript 2.”",
-      "caption": "",
-      "scale": "scaled-down"
-    },
     "CNX_Chem_09_06_ZvsPgraph": {
       "source": "media/CNX_Chem_09_06_ZvsPgraph.jpg",
       "sourceSha256": "95281c856db28cfa0dcb7e77e761470e3cf0e7c7cf48529b82c9352c76f8e880",
@@ -11323,25 +10733,6 @@
       "transparent": false,
       "alt": "This figure shows pieces of a white substance which appear to be sublimating. To the right of these pieces are three graduated cylinders. Each cylinder holds a different color liquid, and above the liquid, the cylinders are filled with a fog-like substance. This fog-like substance swirls out of the top and around the outside of the cylinders.",
       "caption": "Solid carbon dioxide (“dry ice”, left) sublimes vigorously when placed in a liquid (right), cooling the liquid and generating a dense mist of water above the cylinder. (credit: modification of work by Paul Flowers)"
-    },
-    "CNX_Chem_10_01_AceticAcid_img": {
-      "source": "media/CNX_Chem_10_01_AceticAcid_img.jpg",
-      "sourceSha256": "cfa36788a77a9ac17398c50e9a47989fc063cc235521fc3d13adc5177acef536",
-      "module": "m68761",
-      "kind": "photo",
-      "width": 221,
-      "height": 140,
-      "variants": [
-        {
-          "width": 221,
-          "height": 140,
-          "file": "CNX_Chem_10_01_AceticAcid_img-221.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A Lewis structure shows a carbon atom single bonded to three hydrogen atoms and one other carbon atom, that is in turn double bonded to an oxygen atom and single bonded to another oxygen atom that is single bonded to a hydrogen atom. Dotted lines connect the terminal oxygen and hydrogen atoms to a reciprocal lewis structure to the right, rotated 180 degrees. Each dotted line is labeled “hydrogen bond.”",
-      "caption": "",
-      "scale": "scaled-down-30"
     },
     "CNX_Chem_10_01_Aminacidch_img": {
       "source": "media/CNX_Chem_10_01_Aminacidch_img.jpg",
@@ -11780,29 +11171,6 @@
       "caption": "(credit: Cory Zanker)",
       "scale": "scaled-down"
     },
-    "CNX_Chem_10_02_Question4_img": {
-      "source": "media/CNX_Chem_10_02_Question4_img.jpg",
-      "sourceSha256": "15146a007adbdaf526c91a094e3862ec71014778bff01fb504cdbd678b692532",
-      "module": "m68764",
-      "kind": "photo",
-      "width": 1300,
-      "height": 550,
-      "variants": [
-        {
-          "width": 800,
-          "height": 338,
-          "file": "CNX_Chem_10_02_Question4_img-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 550,
-          "file": "CNX_Chem_10_02_Question4_img-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has four columns and five rows. The first row is a header row, and it labels each column: “Compound,” “Molecule,” “Surface Tension ( m N / m ),” and “Viscosity ( m P a dot s ).” Under the “compound” column are the following: diethyl ether C subscript 2 H subscript 5 O C subscript 2 H subscript 5; acetone C subscript 2 H subscript 5 O C subscript 2 H subscript 5; ethanol C subscript 2 H subscript 5 O H; ethylene glycol C H subscript 2 ( O H ) C H subscript 2 ( O H ). Under the “Molecule” column are ball-and-stick representations of each compound. The first shows two grey spheres bonded together. The first grey sphere is also bonded to three white spheres. The second grey sphere is bonded to two white spheres and a red sphere. The red sphere is bonded to another grey sphere. The grey sphere is bonded to two white spheres and another grey sphere. The last grey sphere is bonded to three white spheres. The second shows three grey spheres bonded tighter. The two grey spheres on the end are each bonded to three white spheres. The grey sphere in the middle is bonded to one red sphere. The third shows two grey spheres bonded together. The first grey sphere is bonded to three white spheres and the second grey sphere is bonded to two white spheres and a red sphere. The red sphere is bonded to a white sphere. The fourth shows two grey spheres bonded together. Each grey sphere is bonded to two white spheres and a red sphere. Each red sphere is also bonded to one white sphere. Under the “Surface Tension ( m N / m )” column are the following: 17, 23, 22 and 48. Under the “Viscosity ( m P a dot s )” column are the following: 0.22, 0.31, 1.07, and 16.1.",
-      "caption": ""
-    },
     "CNX_Chem_10_02_Strider": {
       "source": "media/CNX_Chem_10_02_Strider.jpg",
       "sourceSha256": "260639283cba456dc50c1ed494fe7a7c550d843a29ddfe33773d0d80d6f3ae96",
@@ -11825,30 +11193,6 @@
       "transparent": false,
       "alt": "A photo and a diagram as shown and a right-facing arrow leads from the photo to the image. The photo shows an insect standing on the surface of a sample of water. The image shows a square background that is two thirds covered in blue spheres that are closely packet together. A brown line starts at the upper left corner of the background and rests on top of the first row of spheres. The sphere directly under this low point of the line has four arrows drawn on it that face to both sides and downward. A sphere in the bottom center of the image has six arrows drawn on it that all face outward in different directions.",
       "caption": "Surface tension (right) prevents this insect, a “water strider,” from sinking into the water.",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_10_02_Testtubeoi_img": {
-      "source": "media/CNX_Chem_10_02_Testtubeoi_img.jpg",
-      "sourceSha256": "e0f8501352096417e026f4570a0898ca20ead52266d18ecc6df6999e1b798c46",
-      "module": "m68764",
-      "kind": "photo",
-      "width": 975,
-      "height": 511,
-      "variants": [
-        {
-          "width": 800,
-          "height": 419,
-          "file": "CNX_Chem_10_02_Testtubeoi_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 511,
-          "file": "CNX_Chem_10_02_Testtubeoi_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "An image of four graduated cylinders sitting on a table labeled “Oil viscosity ( S A E )” is shown. The left-hand cylinder, labeled “20,” is mostly filled with light tan liquid and a metal ball is drawn in the lower fifth of the cylinder, but not on the bottom. The second cylinder, labeled “30,” is mostly filled with light brown liquid and a metal ball is drawn about three-fourths of the way down cylinder. The third cylinder, labeled “40,” is mostly filled with medium brown liquid and a metal ball is drawn halfway down the cylinder. The right-hand cylinder, labeled “50,” is mostly filled with brown liquid and a metal ball is drawn near the top of the liquid in the cylinder.",
-      "caption": "",
       "scale": "scaled-down"
     },
     "CNX_Chem_10_02_Viscosity": {
@@ -14128,29 +13472,6 @@
       "alt": "A photograph shows the head and part of the body of a lizard on a rock in a well-lit area.",
       "caption": "An agama lizard basks in the sun. As its body warms, the chemical reactions of its metabolism speed up."
     },
-    "CNX_Chem_12_01_KDataH2O2": {
-      "source": "media/CNX_Chem_12_01_KDataH2O2.jpg",
-      "sourceSha256": "2565d43330ff3f2c2874d7bb890c13e4b01f0f2ed840c6c0c033861984331ddf",
-      "module": "m68786",
-      "kind": "photo",
-      "width": 1272,
-      "height": 408,
-      "variants": [
-        {
-          "width": 800,
-          "height": 256,
-          "file": "CNX_Chem_12_01_KDataH2O2-800.webp"
-        },
-        {
-          "width": 1272,
-          "height": 408,
-          "file": "CNX_Chem_12_01_KDataH2O2-1272.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A table with five columns is shown. The first column is labeled, “Time, h.” Beneath it the numbers 0.00, 6.00, 12.00, 18.00, and 24.00 are listed. The second column is labeled, “[ H subscript 2 O subscript 2 ], mol / L.” Below, the numbers 1.000, 0.500, 0.250, 0.125, and 0.0625 are double spaced. To the right, a third column is labeled, “capital delta [ H subscript 2 O subscript 2 ], mol / L.” Below, the numbers negative 0.500, negative 0.250, negative 0.125, and negative 0.062 are listed such that they are double spaced and offset, beginning one line below the first number listed in the column labeled, “[ H subscript 2 O subscript 2 ], mol / L.” The first two numbers in the second column have line segments extending from their right side to the left side of the first number in the third row. The second and third numbers in the second column have line segments extending from their right side to the left side of the second number in the third row. The third and fourth numbers in the second column have line segments extending from their right side to the left side of the third number in the third row. The fourth and fifth numbers in the second column have line segments extending from their right side to the left side of the fourth number in the third row. The fourth column in labeled, “capital delta t, h.” Below the title, the value 6.00 is listed four times, each single-spaced. The fifth and final column is labeled “Rate of Decomposition, mol / L superscript negative 1 / h superscript negative 1.” Below, the following values are listed single-spaced: negative 0.0833, negative 0.0417, negative 0.0208, and negative 0.010.",
-      "caption": "The rate of decomposition of H 2 O 2 in an aqueous solution decreases as the concentration of H 2 O 2 decreases."
-    },
     "CNX_Chem_12_01_NH3Decomp": {
       "source": "media/CNX_Chem_12_01_NH3Decomp.jpg",
       "sourceSha256": "7c3363c352d3410fd9a713b646af327a2805b8b74677541409f80fc965f872a3",
@@ -14382,24 +13703,6 @@
       ],
       "transparent": false,
       "alt": "A structural formula for cyclopropane is shown. Three C H subscript 2 groups are positioned as vertices of an equilateral triangle connected with single bonds represented by line segments.",
-      "caption": ""
-    },
-    "CNX_Chem_12_04_ExSolutio2_img": {
-      "source": "media/CNX_Chem_12_04_ExSolutio2_img.jpg",
-      "sourceSha256": "2787694446c72dbcd05e679417be2fca092ad0958a3cd97053ffca72ef9092fa",
-      "module": "m68791",
-      "kind": "photo",
-      "width": 220,
-      "height": 156,
-      "variants": [
-        {
-          "width": 220,
-          "height": 156,
-          "file": "CNX_Chem_12_04_ExSolutio2_img-220.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A structural formula for cyclobutene is shown. The figure has two C H subscript 2 groups as the upper two vertices of a square structure. These groups are connected by a single, short line segment. Line segments extend below each of these C H subscript 2 groups to C H groups positioned at the lower two vertices of the square structure. The C H groups are connected with a double line segment indicating a double bond.",
       "caption": ""
     },
     "CNX_Chem_12_04_Exercise02_img": {
@@ -14696,52 +13999,6 @@
       "caption": "(a) According to the lock-and-key model, the shape of an enzyme’s active site is a perfect fit for the substrate. (b) According to the induced fit model, the active site is somewhat flexible, and can change shape in order to bond with the substrate.",
       "scale": "scaled-down"
     },
-    "CNX_Chem_12_07_Exercise4a_img": {
-      "source": "media/CNX_Chem_12_07_Exercise4a_img.jpg",
-      "sourceSha256": "0af6f31ec638a26a1555b9b89c95b5871f40da67a624e52a1edd23952fa0200a",
-      "module": "m68795",
-      "kind": "photo",
-      "width": 1200,
-      "height": 400,
-      "variants": [
-        {
-          "width": 800,
-          "height": 266,
-          "file": "CNX_Chem_12_07_Exercise4a_img-800.webp"
-        },
-        {
-          "width": 1200,
-          "height": 400,
-          "file": "CNX_Chem_12_07_Exercise4a_img-1200.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "In this figure, two graphs are shown. The x-axes are labeled, “Extent of reaction,” and the y-axes are labeled, “Energy (k J).” The y-axis of the first graph is marked off from 0 to 30 in intervals of 5. The y-axis of the second graph is marked off from 0 to 25 by intervals of 5. In a, a blue curve is shown. It begins with a horizontal region at about 12. The curve then rises sharply near the middle to reach a maximum of about 24 and similarly falls to another horizontal segment at 5. In b, the curve begins and ends similarly, but the maximum reached near the center of the graph is only 20.",
-      "caption": ""
-    },
-    "CNX_Chem_12_07_Exercise4b_img": {
-      "source": "media/CNX_Chem_12_07_Exercise4b_img.jpg",
-      "sourceSha256": "565e2a6c0d76d2fdea7eb54cf7274415f8f8d475c4177d3fe7c51b760b336bdb",
-      "module": "m68795",
-      "kind": "photo",
-      "width": 1200,
-      "height": 428,
-      "variants": [
-        {
-          "width": 800,
-          "height": 285,
-          "file": "CNX_Chem_12_07_Exercise4b_img-800.webp"
-        },
-        {
-          "width": 1200,
-          "height": 428,
-          "file": "CNX_Chem_12_07_Exercise4b_img-1200.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "In this figure, two graphs are shown. The x-axes are labeled, “Extent of reaction,” and the y-axes are labeled, “Energy.” The y-axes are marked off from 0 to 50 in intervals of 5. In a, a blue curve is shown. It begins with a horizontal region at about 2. The curve then rises sharply near the middle to reach a maximum of about 43 and similarly falls to another horizontal segment at 15. In b, the curve begins and ends similarly, but the maximum reached near the center of the graph is only about 32.",
-      "caption": ""
-    },
     "CNX_Chem_12_07_Exercise5a_img": {
       "source": "media/CNX_Chem_12_07_Exercise5a_img.jpg",
       "sourceSha256": "18afc001911b51eddead30ce3772076cbf45aa327d504c47f967d9c6a5474128",
@@ -14787,44 +14044,6 @@
       "transparent": false,
       "alt": "In this figure, two graphs are shown. The x-axes are labeled, “Extent of reaction,” and the y-axes are labeled, “Energy (k J).” The y-axes are marked off from 0 to 50 at intervals of 5. In a, a blue curve is shown. It begins with a horizontal segment at about 34. The curve then rises sharply near the middle to reach a maximum of about 45, then sharply falls to about 25, again rises sharply to about 35 and falls to another horizontal segment at about 15. In b, the curve begins and ends similarly, but the first peak reaches about 40, drops to 25, then rises to 35 before falling to the horizontal region at about 15.",
       "caption": ""
-    },
-    "CNX_Chem_12_07_Exercise6a_img": {
-      "source": "media/CNX_Chem_12_07_Exercise6a_img.jpg",
-      "sourceSha256": "14ad8fa5405a7ffedeb0720385b5fa5da9d89fbb0782aaa62067c53417749b4f",
-      "module": "m68795",
-      "kind": "photo",
-      "width": 650,
-      "height": 332,
-      "variants": [
-        {
-          "width": 650,
-          "height": 332,
-          "file": "CNX_Chem_12_07_Exercise6a_img-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This figure shows a graph. The x-axis is labeled, “Extent of reaction,” and the y-axis is labeled, “Energy (k J).” The y-axis is marked off from 0 to 40 at intervals of 5. A blue curve is shown. It begins with a horizontal region at 10. The curve then rises sharply near the middle to reach a maximum of 35 and similarly falls to another horizontal segment at 5.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_12_07_Exercise6b_img": {
-      "source": "media/CNX_Chem_12_07_Exercise6b_img.jpg",
-      "sourceSha256": "786490d1bcdfb84cdd3c713f59f021798526305f3e9c77c047c4da9a448d8794",
-      "module": "m68795",
-      "kind": "photo",
-      "width": 650,
-      "height": 332,
-      "variants": [
-        {
-          "width": 650,
-          "height": 332,
-          "file": "CNX_Chem_12_07_Exercise6b_img-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This figure shows a graph. The x-axis is labeled, “Extent of reaction,” and the y-axis is labeled, “Energy (k J).” The y-axis is marked off from 0 to 40 at intervals of 5. A blue curve is shown. It begins with a horizontal region at 10. The curve then rises sharply near the middle to reach a maximum of 20 and similarly falls to another horizontal segment at 5.",
-      "caption": "",
-      "scale": "scaled-down"
     },
     "CNX_Chem_12_07_Exercise7a_img": {
       "source": "media/CNX_Chem_12_07_Exercise7a_img.jpg",
@@ -15189,121 +14408,6 @@
       "alt": "A diagram is shown that is composed of three main sections. The first section shows an intake pipe labeled with blue arrows and the terms, “N subscript 2, H subscript 2, feed gases,” and “Compressor.” This pipe leads to a large chamber with a turbine in the top section and a coil in the bottom section. From top to bottom, the sections of this chamber are labeled, “Heat exchanger,” “Catalyst chamber 400 to 500 degrees C,” “Catalyst,” “Heater,” and “Preheated feed gases.” One pipe leads from the top of this chamber with red arrows and is labeled, “N H subscript 3 and unreacted N subscript 2, H subscript 2,” while another pipe leads to the bottom of the chamber and reads, “Compressor,” and has orange arrows going through it. These two pipes are connected to a square container that is labeled, “Heat exchanger,” and has red arrows going into it from the upper pipe, orange arrows going away from it to the lower pipe and into a third system. The pipes leading into and out of the heat exchanger are labeled, “Recycled N subscript 2, H subscript 2.” The third system shows a container with an interior zig-zag-shaped pipe that sits on a base that contains a curled pipe on a storage tank. From the top of the image to the bottom are the terms, “N H subscript 3 and unreacted N subscript 2, H subscript 2,” “Condenser,” “Cold water in,” “Refrigeration,” “N H subscript 3 ( l ),” and “Storage” Blue arrows lead away from the base of this system and into the second system while other blue arrows lead into the system from the right side of the diagram and back out of the same chamber.",
       "caption": "The figure shows a typical industrial setup for the commercial production of ammonia by the Haber-Bosch process. The process operates under conditions that stress the chemical equilibrium to favor product formation."
     },
-    "CNX_Chem_13_04_ICETable1_img": {
-      "source": "media/CNX_Chem_13_04_ICETable1_img.jpg",
-      "sourceSha256": "c8b49225a6659e4ff9f5757fa927083e4ac3dc338ec37d7c7e3b961849767be8",
-      "module": "m68801",
-      "kind": "photo",
-      "width": 975,
-      "height": 321,
-      "variants": [
-        {
-          "width": 800,
-          "height": 263,
-          "file": "CNX_Chem_13_04_ICETable1_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 321,
-          "file": "CNX_Chem_13_04_ICETable1_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “I subscript 2 plus sign I superscript negative sign equilibrium arrow I subscript 3 superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.000 times 10 to the negative third power, negative x, [ I subscript 2 ] subscript i minus x. The second column has the following: 1.000 times 10 to the negative third power, negative x, [ I superscript negative sign ] subscript i minus x. The third column has the following: 0, positive x, [ I superscript negative sign ] subscript i plus x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_13_04_ICETable2_img": {
-      "source": "media/CNX_Chem_13_04_ICETable2_img.jpg",
-      "sourceSha256": "c9f9c358e57785bcbec1d2fe72629bd574e3bcf771cab6023fdac720d13681d7",
-      "module": "m68801",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_13_04_ICETable2_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_13_04_ICETable2_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “I subscript 2 plus sign I superscript negative sign equilibrium arrow I subscript 3 superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.000 times 10 to the negative third power, negative 3.39 times 10 to the negative fourth power, 6.61 times 10 to the negative fourth power. The second column has the following: 1.000 times 10 to the negative third power, negative 3.39 times 10 to the negative fourth power, 6.61 times 10 to the negative fourth power. The third column has the following: 0, positive 3.39 times 10 to the negative fourth power, 3.39 times 10 to the negative fourth power.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_13_04_ICETable30_img": {
-      "source": "media/CNX_Chem_13_04_ICETable30_img.jpg",
-      "sourceSha256": "2e216a97873ba2684845b3c73e3144b5ee88b7e5f1af1db98300b900516b51d0",
-      "module": "m68801",
-      "kind": "photo",
-      "width": 975,
-      "height": 263,
-      "variants": [
-        {
-          "width": 800,
-          "height": 215,
-          "file": "CNX_Chem_13_04_ICETable30_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 263,
-          "file": "CNX_Chem_13_04_ICETable30_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following: Initial pressure ( M ), Change ( M ), Equilibrium ( M ). The second column has the header, “H C N ( a q ) equilibrium arrow H superscript plus sign ( a q ) plus C N subscript negative sign ( a q ).” Under the second column is a subgroup of three columns and three rows. The first column has the following: 0.15, negative x, 0.15 minus x. The second column has the following: 0, positive x, x. The third column has the following: 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_13_04_ICETable3_img": {
-      "source": "media/CNX_Chem_13_04_ICETable3_img.jpg",
-      "sourceSha256": "0de1955abbde588c54d4fdca9af9db38a894440809cba8bda07c0264f658a1a1",
-      "module": "m68801",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_13_04_ICETable3_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_13_04_ICETable3_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header, “P C l subscript 5 equilibrium arrow P C l subscript 3 plus C l subscript 2.” Under the second column is a subgroup of three rows and three columns. The first column has the following: 1.00, negative x, 1.00 minus x. The second column has the following: 0, positive x, x. The third column has the following: 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_13_05_Butane_img": {
-      "source": "media/CNX_Chem_13_05_Butane_img.jpg",
-      "sourceSha256": "3dce153704027e971a6cd0a4f595a01122bde3bb6834d5ccc263adfc5cdfee6f",
-      "module": "m68801",
-      "kind": "photo",
-      "width": 650,
-      "height": 169,
-      "variants": [
-        {
-          "width": 650,
-          "height": 169,
-          "file": "CNX_Chem_13_05_Butane_img-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Three Lewis structures are shown. The first is labeled, “n dash Butane,” and has a C H subscript 3 single bonded to a C H subscript 2 group. This C H subscript 2 group is single bonded to another C H subscript 2 group which is single bonded to a C H subscript 3 group. The second is labeled, “iso dash Butane,” and is composed of a C H group single bonded to three C H subscript 3 groups. The third structure shows a chain of atoms: “C H subscript 3, C H subscript 2, C H subscript 2, C H subscript 3,” a double-headed arrow, then a carbon atom single bonded to three C H subscript 3 groups as well as a hydrogen atom.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
     "CNX_Chem_14_00_Sinkhole": {
       "source": "media/CNX_Chem_14_00_Sinkhole.jpg",
       "sourceSha256": "c8b8b464bd5bc65fae524978373ad6988bae4fb6b1a58a0b1ce768a2a3b1bde6",
@@ -15575,102 +14679,6 @@
       "alt": "An image is shown of two fish with heads removed and skin on with lemon slices placed in the body cavity. The first line of an equation below the image reads C H subscript 3 C O O H plus N H subscript 2 C H subscript 2 C H subscript 2 C H subscript 2 C H subscript 2 N H subscript 2 arrow C H subscript 3 C O O superscript negative sign plus N H subscript 3 superscript positive sign C H subscript 2 C H subscript 2 C H subscript 2 C H subscript 2 N H subscript 2. The second line of the equation reads Acetic acid plus sign Putrescine arrow Acetate ion plus sign Putrescinium ion.",
       "caption": "A neutralization reaction takes place between citric acid in lemons or acetic acid in vinegar, and the bases in the flesh of fish."
     },
-    "CNX_Chem_14_03_ICETable2_img": {
-      "source": "media/CNX_Chem_14_03_ICETable2_img.jpg",
-      "sourceSha256": "35a8750aa92a34db2924445eb052d8a5e7c7f102a08879773ce38a9e8c0fdf9b",
-      "module": "m68805",
-      "kind": "photo",
-      "width": 1000,
-      "height": 262,
-      "variants": [
-        {
-          "width": 800,
-          "height": 209,
-          "file": "CNX_Chem_14_03_ICETable2_img-800.webp"
-        },
-        {
-          "width": 1000,
-          "height": 262,
-          "file": "CNX_Chem_14_03_ICETable2_img-1000.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “H N O subscript 2 plus sign H subscript 2 O equilibrium sign H subscript 3 O superscript positive sign plus sign N O subscript 2 superscript negative sign.” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.0516, negative 0.0046, 0.0470. The second column is blank in all three rows. The third column has the following: approximately 0, positive 0.0046, 0.0046. The fourth column has the following: 0, positive 0.0046, 0.0046.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_14_03_ICETable3_img": {
-      "source": "media/CNX_Chem_14_03_ICETable3_img.jpg",
-      "sourceSha256": "ad855c33229c518358adccae757c7b7537af3db355788bbfaa5b353ecc78ffb4",
-      "module": "m68805",
-      "kind": "photo",
-      "width": 1170,
-      "height": 267,
-      "variants": [
-        {
-          "width": 800,
-          "height": 182,
-          "file": "CNX_Chem_14_03_ICETable3_img-800.webp"
-        },
-        {
-          "width": 1170,
-          "height": 267,
-          "file": "CNX_Chem_14_03_ICETable3_img-1170.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “H C O subscript 2 H plus sign H subscript 2 O equilibrium arrow H subscript 3 O superscript positive sign.” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.534, blank, 0.534 minus x. The second column is blank in all three rows. The third column has the following: approximately 0, positive x, x. The fourth column has the following: 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_14_03_ICETable4_img": {
-      "source": "media/CNX_Chem_14_03_ICETable4_img.jpg",
-      "sourceSha256": "fd27abf2de2f56b5244c0fb45f2b5ef851495516b141e4c8bd6cf4edb52d6c26",
-      "module": "m68805",
-      "kind": "photo",
-      "width": 1000,
-      "height": 262,
-      "variants": [
-        {
-          "width": 800,
-          "height": 209,
-          "file": "CNX_Chem_14_03_ICETable4_img-800.webp"
-        },
-        {
-          "width": 1000,
-          "height": 262,
-          "file": "CNX_Chem_14_03_ICETable4_img-1000.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “( C H subscript 3 ) subscript 3 N plus sign H subscript 2 O equilibrium arrow ( C H subscript 3 ) subscript 3 N H superscript positive sign plus sign O H superscript positive sign.” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.25, negative x, 0.25 plus sign negative x. The second column is blank in all three rows. The third column has the following: 0, x, 0 plus x. The fourth column has the following: approximately 0, x, and approximately 0 plus x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_14_03_ICETable5_img": {
-      "source": "media/CNX_Chem_14_03_ICETable5_img.jpg",
-      "sourceSha256": "9045485b549175bc93800d35f033edf1df6cca8dea52e1c3148afda4b898de02",
-      "module": "m68805",
-      "kind": "photo",
-      "width": 1004,
-      "height": 325,
-      "variants": [
-        {
-          "width": 800,
-          "height": 259,
-          "file": "CNX_Chem_14_03_ICETable5_img-800.webp"
-        },
-        {
-          "width": 1004,
-          "height": 325,
-          "file": "CNX_Chem_14_03_ICETable5_img-1004.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium ( M ). The second column has the header of “H S O subscript 4 superscript negative sign plus sign H subscript 2 O equilibrium sign H subscript 3 O superscript positive sign plus sign S O subscript 4 superscript 2 superscript negative sign.” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.50, negative x, 0.50 minus x. The second column is blank for all three rows. The third column has the following: approximately 0, positive x, x. The fourth column has the following: 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
     "CNX_Chem_14_03_OHbonds_img": {
       "source": "media/CNX_Chem_14_03_OHbonds_img.jpg",
       "sourceSha256": "eb4a69a297733af66444a19dacc983f77406d931b6170efbf6f21db201310eef",
@@ -15846,29 +14854,6 @@
       "caption": "Some of the common strong acids and bases are listed here.",
       "scale": "scaled-down"
     },
-    "CNX_Chem_14_04_ICETable13_img": {
-      "source": "media/CNX_Chem_14_04_ICETable13_img.jpg",
-      "sourceSha256": "51710c391e5b5b2faa4e816d60a2905614378429bea8d23f3551f3e3d390924d",
-      "module": "m68806",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_14_04_ICETable13_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_14_04_ICETable13_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “A l ( H subscript 2 O ) subscript 6 superscript 3 positive sign plus H subscript 2 O equilibrium arrow H subscript 3 O superscript positive sign plus A l ( H subscript 2 O ) subscript 5 ( O H ) superscript 2 positive sign.” Under the second column is a subgroup of three columns and three rows. The first column has the following: 0.10, negative x, 0.10 minus x. The second column has the following: approximately 0, positive x, x. The third column has the following: 0, positive x, x.",
-      "caption": ""
-    },
     "CNX_Chem_14_04_hydronium": {
       "source": "media/CNX_Chem_14_04_hydronium.jpg",
       "sourceSha256": "49d06fb51e01b8730058df0405f405c5eec970e78e59ec1439f6e34f46896f26",
@@ -15893,53 +14878,6 @@
       "caption": "When an aluminum ion reacts with water, the hydrated aluminum ion becomes a weak acid.",
       "scale": "scaled-down"
     },
-    "CNX_Chem_14_04_steps1_img": {
-      "source": "media/CNX_Chem_14_04_steps1_img.jpg",
-      "sourceSha256": "513e78381ad7ba591e5a79a025698703b9652a8da82681527b48aef3652b3628",
-      "module": "m68806",
-      "kind": "photo",
-      "width": 1170,
-      "height": 267,
-      "variants": [
-        {
-          "width": 800,
-          "height": 182,
-          "file": "CNX_Chem_14_04_steps1_img-800.webp"
-        },
-        {
-          "width": 1170,
-          "height": 267,
-          "file": "CNX_Chem_14_04_steps1_img-1170.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium ( M ). The second column has the header of “C subscript 6 H subscript 5 N H subscript 3 superscript positive sign plus sign H subscript 2 O equilibrium sign C subscript 6 H subscript 5 N H subscript 2 plus sign H subscript 3 O superscript positive sign.” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.233, negative x, 0.233 minus x. The second column is blank for all three rows. The third column has the following: 0, positive x, x. The fourth column has the following: approximately 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_14_05_ICETable1_img": {
-      "source": "media/CNX_Chem_14_05_ICETable1_img.jpg",
-      "sourceSha256": "da30aa35bc3e3b9edbbb5ff253f5c6688b8905a04a0565691eca86ced9d98f13",
-      "module": "m68807",
-      "kind": "photo",
-      "width": 1198,
-      "height": 267,
-      "variants": [
-        {
-          "width": 800,
-          "height": 178,
-          "file": "CNX_Chem_14_05_ICETable1_img-800.webp"
-        },
-        {
-          "width": 1198,
-          "height": 267,
-          "file": "CNX_Chem_14_05_ICETable1_img-1198.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “H subscript 2 C O subscript 3 plus sign H subscript 2 O equilibrium arrow H subscript 3 O superscript positive sign plus sign H C O subscript 3 superscript negative sign.” Under the second column is a subgroup of three columns and three rows. The first column has the following: 0.033, negative sign x, 0.033 minus sign x. The second column has the following: approximately 0, positive x, x. The third column has the following: 0, positive x, x.",
-      "caption": ""
-    },
     "CNX_Chem_14_05_acetic_img": {
       "source": "media/CNX_Chem_14_05_acetic_img.jpg",
       "sourceSha256": "d3af01fdca6a50e006c193bab2c6b50b9bffb4e002ae1548b68c15d1ac04a0d7",
@@ -15961,29 +14899,6 @@
       ],
       "transparent": false,
       "alt": "This image contains two equilibrium reactions. The first shows a C atom bonded to three H atoms and another C atom. The second C atom is double bonded to an O atom and also forms a single bond to another O atom. The second O atom is bonded to an H atom. There is a plus sign and then the molecular formula H subscript 2 O. An equilibrium arrow follows the H subscript 2 O. To the right of the arrow is H subscript 3 O superscript positive sign. There is a plus sign. The final structure shows a C atom bonded the three H atoms and another C atom. This second C atom is double bonded to an O atom and single bonded to another O atom. The entire structure is in brackets and a superscript negative sign appears outside the brackets. The second reaction shows C H subscript 3 C O O H ( a q ) plus H subscript 2 O ( l ) equilibrium arrow H subscript 3 O ( a q ) plus C H subscript 3 C O O superscript negative sign ( a q ).",
-      "caption": ""
-    },
-    "CNX_Chem_14_06_ICETable16_img": {
-      "source": "media/CNX_Chem_14_06_ICETable16_img.jpg",
-      "sourceSha256": "8ba69605e4c12e55032553944ce3103ffbe2d74cda38aeb14b9ac32920cdb4cb",
-      "module": "m68808",
-      "kind": "photo",
-      "width": 1198,
-      "height": 267,
-      "variants": [
-        {
-          "width": 800,
-          "height": 178,
-          "file": "CNX_Chem_14_06_ICETable16_img-800.webp"
-        },
-        {
-          "width": 1198,
-          "height": 267,
-          "file": "CNX_Chem_14_06_ICETable16_img-1198.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of “[ C H subscript 3 C O subscript 2 H ] [ H subscript 2 O ] equilibrium arrow H subscript 3 O superscript plus sign [ C H subscript 3 C O subscript 2 superscript negative sign ].” Under the second column is a subgroup of four columns and three rows. The first column has the following: 0.10, negative x, 0.10 minus sign x. The second column is blank. The third column has the following: approximately 0, positive x, x. The fourth column has the following: 0.10, positive x, 0.10 plus sign x.",
       "caption": ""
     },
     "CNX_Chem_14_06_buffer": {
@@ -16232,102 +15147,6 @@
       "transparent": false,
       "alt": "A photograph is shown of 6 vials of blood resting on and near a black and white document. Two of the vials have purple caps, three have tan caps, and one has a red cap. Each has a label and the vials with tan caps have a small amount of an off-white material present in a layer at the base of the vial.",
       "caption": "Anticoagulants can be added to blood that will combine with the Ca 2+ ions in blood serum and prevent the blood from clotting. (credit: modification of work by Neeta Lind)",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_15_01_ICETable1_img": {
-      "source": "media/CNX_Chem_15_01_ICETable1_img.jpg",
-      "sourceSha256": "ee1b9e83d116d2d3804842e1976524502505f42aad2cdeb783caa571f6fbaf45",
-      "module": "m68811",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_15_01_ICETable1_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_15_01_ICETable1_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header of, “C u B r equilibrium arrow C u superscript positive sign plus B r superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_15_01_ICETable2_img": {
-      "source": "media/CNX_Chem_15_01_ICETable2_img.jpg",
-      "sourceSha256": "8a9aa7b2fe89ae2673ae7e9cda6c70f0cc26e6de55168734b3d170727252126d",
-      "module": "m68811",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_15_01_ICETable2_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_15_01_ICETable2_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), Equilibrium concentration ( M ). The second column has the header of, “H g subscript 2 C l subscript 2 equilibrium arrow H g subscript 2 superscript 2 positive sign plus 2 C l superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following: 0, positive 2 x, 2 x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_15_01_ICETable3_img": {
-      "source": "media/CNX_Chem_15_01_ICETable3_img.jpg",
-      "sourceSha256": "0e33c5af54a44e860c4e64e9bc90e604548db97e77655158bdc213f1c9ac895e",
-      "module": "m68811",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_15_01_ICETable3_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_15_01_ICETable3_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header, “C d S equilibrium arrow C d to the second power plus S to the second power superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0.010, positive x, 0.010 plus x. The third column has the following: 0, positive x, x.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_15_01_ICETable7_img": {
-      "source": "media/CNX_Chem_15_01_ICETable7_img.jpg",
-      "sourceSha256": "8a22433d8040dfff22e636df62082ced047dc2fdd598ab0aef2597a7d1f28a1c",
-      "module": "m68811",
-      "kind": "photo",
-      "width": 975,
-      "height": 263,
-      "variants": [
-        {
-          "width": 800,
-          "height": 215,
-          "file": "CNX_Chem_15_01_ICETable7_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 263,
-          "file": "CNX_Chem_15_01_ICETable7_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header of, “C a ( O H ) subscript 2 equilibrium arrow C a superscript 2 positive sign plus 2 O H superscript negative sign.” Under the second column is a subgroup of three rows and three columns. The first column is blank. The second column has the following: 0, positive x, x. The third column has the following 0, positive 2 x, 2 x.",
-      "caption": "",
       "scale": "scaled-down"
     },
     "CNX_Chem_15_01_OilPaints": {
@@ -16632,52 +15451,6 @@
       ],
       "transparent": false,
       "alt": "Two chemical reactions in two rows using structural formulas. First row, to the left, in brackets is a structure with a central A g atom to which N atoms are connected with single bonds to the left and right. Each N atom has H atoms bonded above, below, and to the outside. Outside the brackets is a superscript plus symbol. This structure is labeled “Acid-base adduct.” Following a plus sign is a 2 and another structure in brackets that shows a C atom triple bonded to an N atom. The C atom has an unshared electron pair on its left side and the N atom has an unshared pair on its right side. Outside the brackets to the right is a superscript negative symbol. This structure is labeled “Base.” Following a right pointing arrow is a structure in brackets with a central A g atom to which 4 FC atoms are connected with single bonds to the left and right. At each of the two ends, N atoms are triple bonded to the C atoms. The N atoms each have an unshared electron pair at the end of the structure. Outside the brackets is a superscript negative symbol. This structure is labeled “New adduct.” Following a plus sign is an N atom with H atoms single bonded above, to the left, and below. A single electron dot pair is on the left side of the N atom. This structure is labeled “New base.” In the second row, on the left side in brackets is a structure with a central C atom. O atoms, each with three unshared electron pairs, are single bonded above and below and a third O atom, with two unshared electron pairs, is double bonded to the right. Outside the brackets is a superscript 2 negative. This structure is labeled “Acid-base adduct.” Following a plus sign is another structure with an S atom at the center. O atoms are single bonded above and below. These O atoms have three electron dot pairs each. To the right of the S atom is a double bonded O atom which has two pairs of electron dots. This structure is labeled “Acid.” Following a right pointing arrow is a structure in brackets with a central S atom to which 4 O atoms are connected with single bonds above, below, left, and right. Each of the O atoms has three pairs of electron dots. Outside the brackets is a superscript 2 negative. This structure is labeled “New adduct.” Following a plus sign is a structure with a central C atom that has two O atoms, each with two unshared electron pairs, double bonded to the left and right.",
-      "caption": ""
-    },
-    "CNX_Chem_15_02_ICETable1_img": {
-      "source": "media/CNX_Chem_15_02_ICETable1_img.jpg",
-      "sourceSha256": "006889efa0679fc89eff06fc648ed2f6fb9705b7cf1f20fd8193e4c944e8c944",
-      "module": "m68813",
-      "kind": "photo",
-      "width": 975,
-      "height": 264,
-      "variants": [
-        {
-          "width": 800,
-          "height": 216,
-          "file": "CNX_Chem_15_02_ICETable1_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 264,
-          "file": "CNX_Chem_15_02_ICETable1_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and four rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ), Change ( M ), and Equilibrium concentration ( M ). The second column has the header, “A g superscript positive sign plus 2 N H subscript 3 equilibrium sign A g ( N H subscript 3 ) subscript 2 superscript positive sign.” Under the second column is a subgroup of three rows and three columns. The first column contains: 0, positive x, x. The second column contains: 0, positive 2 x, 2 x. The third column contains 0.10, negative x, and 0.10 minus x.",
-      "caption": ""
-    },
-    "CNX_Chem_15_02_ICETable3_img": {
-      "source": "media/CNX_Chem_15_02_ICETable3_img.jpg",
-      "sourceSha256": "daea1cf50b1a984046b1218b01608973cea9662ff92228f984901fee50f7cc5e",
-      "module": "m68813",
-      "kind": "photo",
-      "width": 975,
-      "height": 206,
-      "variants": [
-        {
-          "width": 800,
-          "height": 169,
-          "file": "CNX_Chem_15_02_ICETable3_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 206,
-          "file": "CNX_Chem_15_02_ICETable3_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This table has two main columns and three rows. The first row for the first column does not have a heading and then has the following in the first column: Initial concentration ( M ) and Equilibrium ( M ). The second column has the header, “[ C d ( C N ) subscript 4 to the second power superscript negative sign ] [ C N superscript negative sign ] [ C d to the second power superscript positive sign ].” Under the second column is a subgroup of two rows and three columns. The first column contains the following: 0.250 and 0.250 minus x. The second column contains the following: 0 and 4 x. The third column contains the following: 0 and x.",
       "caption": ""
     },
     "CNX_Chem_15_02_NH3-LBase_img": {
@@ -17137,29 +15910,6 @@
       "transparent": false,
       "alt": "Three graphs, labeled, “a,” “b,” and “c” are shown where the y-axis is labeled, “Gibbs free energy ( G ),” and, “G superscript degree sign ( reactants ),” while the x-axis is labeled, “Reaction progress,” and “Reactants,” on the left and, “Products,” on the right. In graph a, a line begins at the upper left side and goes steadily down to a point about halfway up the y-axis and two thirds of the way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is slightly higher than halfway up the y-axis. The distance between the beginning and ending points of the graph is labeled as, “delta G less than 0,” while the lowest point on the graph is labeled, “Q equals K greater than 1.” In graph b, a line begins at the middle left side and goes steadily down to a point about two fifths up the y-axis and one third of the way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is near the top of the y-axis. The distance between the beginning and ending points of the graph is labeled as, “delta G greater than 0,” while the lowest point on the graph is labeled, “Q equals K less than 1.” In graph c, a line begins at the upper left side and goes steadily down to a point near the bottom of the y-axis and half way on the x-axis, then rises again to a point labeled, “G superscript degree sign ( products ),” that is equal to the starting point on the y-axis which is labeled, “G superscript degree sign ( reactants ).” The lowest point on the graph is labeled, “Q equals K equals 1.” At the top of the graph is the label, “Delta G superscript degree sign equals 0.”",
       "caption": "These plots show the free energy versus reaction progress for systems whose standard free energy changes are (a) negative, (b) positive, and (c) zero. Nonequilibrium systems will proceed spontaneously in whatever direction is necessary to minimize free energy and establish equilibrium."
-    },
-    "CNX_Chem_16_04_Scenarios": {
-      "source": "media/CNX_Chem_16_04_Scenarios.jpg",
-      "sourceSha256": "90f72dcc0967dec898ffc006a9a63a7e148a05cb2bf004bf16e555a896210def",
-      "module": "m68819",
-      "kind": "photo",
-      "width": 1300,
-      "height": 474,
-      "variants": [
-        {
-          "width": 800,
-          "height": 291,
-          "file": "CNX_Chem_16_04_Scenarios-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 474,
-          "file": "CNX_Chem_16_04_Scenarios-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "A table with three columns and four rows is shown. The first column has the phrase, “Delta S greater than zero ( increase in entropy ),” in the third row and the phrase, “Delta S less than zero ( decrease in entropy),” in the fourth row. The second and third columns have the phrase, “Summary of the Four Scenarios for Enthalpy and Entropy Changes,” written above them. The second column has, “delta H greater than zero ( endothermic ),” in the second row, “delta G less than zero at high temperature, delta G greater than zero at low temperature, Process is spontaneous at high temperature,” in the third row, and “delta G greater than zero at any temperature, Process is nonspontaneous at any temperature,” in the fourth row. The third column has, “delta H less than zero ( exothermic ),” in the second row, “delta G less than zero at any temperature, Process is spontaneous at any temperature,” in the third row, and “delta G less than zero at low temperature, delta G greater than zero at high temperature, Process is spontaneous at low temperature.”",
-      "caption": "There are four possibilities regarding the signs of enthalpy and entropy changes."
     },
     "CNX_Chem_16_04_TempSpont-d7b9": {
       "source": "media/CNX_Chem_16_04_TempSpont-d7b9.jpg",
@@ -19676,29 +18426,6 @@
       "caption": "Transition metals of the first transition series can form compounds with varying oxidation states.",
       "scale": "scaled-down"
     },
-    "CNX_Chem_19_01_PeriodicEConfig": {
-      "source": "media/CNX_Chem_19_01_PeriodicEConfig.jpg",
-      "sourceSha256": "449b397da3b8bbd4f4079469d031b9b8aad7949f7943fd7b1dc595af449e7985",
-      "module": "m68842",
-      "kind": "photo",
-      "width": 1300,
-      "height": 1016,
-      "variants": [
-        {
-          "width": 800,
-          "height": 625,
-          "file": "CNX_Chem_19_01_PeriodicEConfig-800.webp"
-        },
-        {
-          "width": 1300,
-          "height": 1016,
-          "file": "CNX_Chem_19_01_PeriodicEConfig-1300.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "The Periodic Table of Elements is shown. The 18 columns are labeled “Group” and the 7 rows are labeled “Period.” Below the table to the right is a box labeled “Color Code” with different colors for metals, metalloids, and nonmetals, as well as solids, liquids, and gases. To the left of this box is an enlarged picture of the upper-left most box on the table. The number 1 is in its upper-left hand corner and is labeled “Atomic number.” The letter “H” is in the middle in red indicating that it is a gas. It is labeled “Symbol.” Below that is the number 1.008 which is labeled “Atomic Mass.” Below that is the word hydrogen which is labeled “name.” The color of the box indicates that it is a nonmetal. Each element will be described in this order: atomic number; name; symbol; whether it is a metal, metalloid, or nonmetal; whether it is a solid, liquid, or gas; and atomic mass. Beginning at the top left of the table, or period 1, group 1, is a box containing “1; hydrogen; H; nonmetal; gas; and 1.008.” There is only one other element box in period 1, group 18, which contains “2; helium; H e; nonmetal; gas; and 4.003.” Period 2, group 1 contains “3; lithium; L i; metal; solid; and 6.94” Group 2 contains “4; beryllium; B e; metal; solid; and 9.012.” Groups 3 through 12 are skipped and group 13 contains “5; boron; B; metalloid; solid; 10.81.” Group 14 contains “6; carbon; C; nonmetal; solid; and 12.01.” Group 15 contains “7; nitrogen; N; nonmetal; gas; and 14.01.” Group 16 contains “8; oxygen; O; nonmetal; gas; and 16.00.” Group 17 contains “9; fluorine; F; nonmetal; gas; and 19.00.” Group 18 contains “10; neon; N e; nonmetal; gas; and 20.18.” Period 3, group 1 contains “11; sodium; N a; metal; solid; and 22.99.” Group 2 contains “12; magnesium; M g; metal; solid; and 24.31.” Groups 3 through 12 are skipped again in period 3 and group 13 contains “13; aluminum; A l; metal; solid; and 26.98.” Group 14 contains “14; silicon; S i; metalloid; solid; and 28.09.” Group 15 contains “15; phosphorous; P; nonmetal; solid; and 30.97.” Group 16 contains “16; sulfur; S; nonmetal; solid; and 32.06.” Group 17 contains “17; chlorine; C l; nonmetal; gas; and 35.45.” Group 18 contains “18; argon; A r; nonmetal; gas; and 39.95.” Period 4, group 1 contains “19; potassium; K; metal; solid; and 39.10.” Group 2 contains “20; calcium; C a; metal; solid; and 40.08.” Group 3 contains “21; scandium; S c; metal; solid; and 44.96.” Group 4 contains “22; titanium; T i; metal; solid; and 47.87.” Group 5 contains “23; vanadium; V; metal; solid; and 50.94.” Group 6 contains “24; chromium; C r; metal; solid; and 52.00.” Group 7 contains “25; manganese; M n; metal; solid; and 54.94.” Group 8 contains “26; iron; F e; metal; solid; and 55.85.” Group 9 contains “27; cobalt; C o; metal; solid; and 58.93.” Group 10 contains “28; nickel; N i; metal; solid; and 58.69.” Group 11 contains “29; copper; C u; metal; solid; and 63.55.” Group 12 contains “30; zinc; Z n; metal; solid; and 65.38.” Group 13 contains “31; gallium; G a; metal; solid; and 69.72.” Group 14 contains “32; germanium; G e; metalloid; solid; and 72.63.” Group 15 contains “33; arsenic; A s; metalloid; solid; and 74.92.” Group 16 contains “34; selenium; S e; nonmetal; solid; and 78.97.” Group 17 contains “35; bromine; B r; nonmetal; liquid; and 79.90.” Group 18 contains “36; krypton; K r; nonmetal; gas; and 83.80.” Period 5, group 1 contains “37; rubidium; R b; metal; solid; and 85.47.” Group 2 contains “38; strontium; S r; metal; solid; and 87.62.” Group 3 contains “39; yttrium; Y; metal; solid; and 88.91.” Group 4 contains “40; zirconium; Z r; metal; solid; and 91.22.” Group 5 contains “41; niobium; N b; metal; solid; and 92.91.” Group 6 contains “42; molybdenum; M o; metal; solid; and 95.95.” Group 7 contains “43; technetium; T c; metal; solid; and 97.” Group 8 contains “44; ruthenium; R u; metal; solid; and 101.1.” Group 9 contains “45; rhodium; R h; metal; solid; and 102.9.” Group 10 contains “46; palladium; P d; metal; solid; and 106.4.” Group 11 contains “47; silver; A g; metal; solid; and 107.9.” Group 12 contains “48; cadmium; C d; metal; solid; and 112.4.” Group 13 contains “49; indium; I n; metal; solid; and 114.8.” Group 14 contains “50; tin; S n; metal; solid; and 118.7.” Group 15 contains “51; antimony; S b; metalloid; solid; and 121.8.” Group 16 contains “52; tellurium; T e; metalloid; solid; and 127.6.” Group 17 contains “53; iodine; I; nonmetal; solid; and 126.9.” Group 18 contains “54; xenon; X e; nonmetal; gas; and 131.3.” Period 6, group 1 contains “55; cesium; C s; metal; solid; and 132.9.” Group 2 contains “56; barium; B a; metal; solid; and 137.3.” Group 3 breaks the pattern. The box has a large arrow pointing to a row of elements below the table with atomic numbers ranging from 57-71. In sequential order by atomic number, the first box in this row contains “57; lanthanum; L a; metal; solid; and 138.9.” To its right, the next is “58; cerium; C e; metal; solid; and 140.1.” Next is “59; praseodymium; P r; metal; solid; and 140.9.” Next is “60; neodymium; N d; metal; solid; and 144.2.” Next is “61; promethium; P m; metal; solid; and 145.” Next is “62; samarium; S m; metal; solid; and 150.4.” Next is “63; europium; E u; metal; solid; and 152.0.” Next is “64; gadolinium; G d; metal; solid; and 157.3.” Next is “65; terbium; T b; metal; solid; and 158.9.” Next is “66; dysprosium; D y; metal; solid; and 162.5.” Next is “67; holmium; H o; metal; solid; and 164.9.” Next is “68; erbium; E r; metal; solid; and 167.3.” Next is “69; thulium; T m; metal; solid; and 168.9.” Next is “70; ytterbium; Y b; metal; solid; and 173.1.” The last in this special row is “71; lutetium; L u; metal; solid; and 175.0.” Continuing in period 6, group 4 contains “72; hafnium; H f; metal; solid; and 178.5.” Group 5 contains “73; tantalum; T a; metal; solid; and 180.9.” Group 6 contains “74; tungsten; W; metal; solid; and 183.8.” Group 7 contains “75; rhenium; R e; metal; solid; and 186.2.” Group 8 contains “76; osmium; O s; metal; solid; and 190.2.” Group 9 contains “77; iridium; I r; metal; solid; and 192.2.” Group 10 contains “78; platinum; P t; metal; solid; and 195.1.” Group 11 contains “79; gold; A u; metal; solid; and 197.0.” Group 12 contains “80; mercury; H g; metal; liquid; and 200.6.” Group 13 contains “81; thallium; T l; metal; solid; and 204.4.” Group 14 contains “82; lead; P b; metal; solid; and 207.2.” Group 15 contains “83; bismuth; B i; metal; solid; and 209.0.” Group 16 contains “84; polonium; P o; metal; solid; and 209.” Group 17 contains “85; astatine; A t; metalloid; solid; and 210.” Group 18 contains “86; radon; R n; nonmetal; gas; and 222.” Period 7, group 1 contains “87; francium; F r; metal; solid; and 223.” Group 2 contains “88; radium; R a; metal; solid; and 226.” Group 3 breaks the pattern much like what occurs in period 6. A large arrow points from the box in period 7, group 3 to a special row containing the elements with atomic numbers ranging from 89-103, just below the row which contains atomic numbers 57-71. In sequential order by atomic number, the first box in this row contains “89; actinium; A c; metal; solid; and 227.” To its right, the next is “90; thorium; T h; metal; solid; and 232.0.” Next is “91; protactinium; P a; metal; solid; and 231.0.” Next is “92; uranium; U; metal; solid; and 238.0.” Next is “93; neptunium; N p; metal; solid; and N p.” Next is “94; plutonium; P u; metal; solid; and 244.” Next is “95; americium; A m; metal; solid; and 243.” Next is “96; curium; C m; metal; solid; and 247.” Next is “97; berkelium; B k; metal; solid; and 247.” Next is “98; californium; C f; metal; solid; and 251.” Next is “99; einsteinium; E s; metal; solid; and 252.” Next is “100; fermium; F m; metal; solid; and 257.” Next is “101; mendelevium; M d; metal; solid; and 258.” Next is “102; nobelium; N o; metal; solid; and 259.” The last in this special row is “103; lawrencium; L r; metal; solid; and 262.” Continuing in period 7, group 4 contains “104; rutherfordium; R f; metal; solid; and 267.” Group 5 contains “105; dubnium; D b; metal; solid; and 270.” Group 6 contains “106; seaborgium; S g; metal; solid; and 271.” Group 7 contains “107; bohrium; B h; metal; solid; and 270.” Group 8 contains “108; hassium; H s; metal; solid; and 277.” Group 9 contains “109; meitnerium; M t; not indicated; solid; and 276.” Group 10 contains “110; darmstadtium; D s; not indicated; solid; and 281.” Group 11 contains “111; roentgenium; R g; not indicated; solid; and 282.” Group 12 contains “112; copernicium; C n; metal; liquid; and 285.” Group 13 contains “113; ununtrium; U u t; not indicated; solid; and 285.” Group 14 contains “114; flerovium; F l; not indicated; solid; and 289.” Group 15 contains “115; ununpentium; U u p; not indicated; solid; and 288.” Group 16 contains “116; livermorium; L v; not indicated; solid; and 293.” Group 17 contains “117; ununseptium; U u s; not indicated; solid; and 294.” Group 18 contains “118; ununoctium; U u o; not indicated; solid; and 294.”",
-      "caption": "The transition metals are located in groups 3–11 of the periodic table. The inner transition metals are in the two rows below the body of the table."
-    },
     "CNX_Chem_19_01_ResTemp": {
       "source": "media/CNX_Chem_19_01_ResTemp.jpg",
       "sourceSha256": "d88bd6d4825e26041247e6a1e5d5eff8891a5c562b660540072a0fee13f05ac3",
@@ -21344,44 +20071,6 @@
       "caption": "",
       "scale": "scaled-down"
     },
-    "CNX_Chem_20_01_ex1_12_c_img": {
-      "source": "media/CNX_Chem_20_01_ex1_12_c_img.jpg",
-      "sourceSha256": "0327f900769051d4fdf4fcb9f78b0caf583f11f19c9e799f5de2e27f6002447f",
-      "module": "m68846",
-      "kind": "photo",
-      "width": 625,
-      "height": 98,
-      "variants": [
-        {
-          "width": 625,
-          "height": 98,
-          "file": "CNX_Chem_20_01_ex1_12_c_img-625.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This structure shows a hydrocarbon chain composed of C H subscript 3 C H C H subscript 3 with a C H subscript 2 C H subscript 3 group attached beneath the second C atom counting left to right.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_20_01_ex1_12_e_img": {
-      "source": "media/CNX_Chem_20_01_ex1_12_e_img.jpg",
-      "sourceSha256": "1c6ea82d819fc19e5ecaeea09ac11cd71d2d78989a2066b77362d455585422a8",
-      "module": "m68846",
-      "kind": "photo",
-      "width": 625,
-      "height": 100,
-      "variants": [
-        {
-          "width": 625,
-          "height": 100,
-          "file": "CNX_Chem_20_01_ex1_12_e_img-625.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This structure shows a hydrocarbon chain composed of C H subscript 3 C H subscript 2 C H subscript 2 C H B r C H subscript 2 C H subscript 3 with a C H subscript 2 C H double bond C H subscript 2 group attached beneath the second C atom counting left to right.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
     "CNX_Chem_20_01_ex1_14_img": {
       "source": "media/CNX_Chem_20_01_ex1_14_img.jpg",
       "sourceSha256": "7cc07c40c0d2e288ac0863b24eb129d674d0d24516d6ef877a70d4b9d1f8566d",
@@ -21763,30 +20452,6 @@
       "alt": "This diagram has three rows, showing ethylene reacting to form polyethylene. In the first row, Lewis structural formulas show three molecules of ethylene being added together, which are each composed of two doubly bonded C atoms, each with two bonded H atoms. Ellipses, or three dots, are present before and after the molecule structures, which in turn are followed by an arrow pointing right. On the right side of the arrow, the ellipses or dots again appear to the left of a dash that connects to a chain of 7 C atoms, each with H atoms connected above and below. A dash appears at the end of the chain, which in turn is followed by ellipses or dots. The reaction diagram is repeated in the second row using ball-and-stick models for the structures. In these representations, single bonds are represented with sticks, double bonds are represented with two parallel sticks, and elements are represented with balls. Carbon atoms are black and hydrogen atoms are white in this image. In the third row, space-filling models are shown. In these models, atoms are enlarged spheres which are pushed together, without sticks to represent bonds.",
       "caption": "The reaction for the polymerization of ethylene to polyethylene is shown."
     },
-    "CNX_Chem_20_01_notiso1_img": {
-      "source": "media/CNX_Chem_20_01_notiso1_img.jpg",
-      "sourceSha256": "de29949c1a040ea94c6f63dde98e65e18ea5300618813d48377c3b261b664662",
-      "module": "m68846",
-      "kind": "photo",
-      "width": 1000,
-      "height": 253,
-      "variants": [
-        {
-          "width": 800,
-          "height": 202,
-          "file": "CNX_Chem_20_01_notiso1_img-800.webp"
-        },
-        {
-          "width": 1000,
-          "height": 253,
-          "file": "CNX_Chem_20_01_notiso1_img-1000.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Two structural formulas are shown. In the first, a chain of six carbon atoms with a single double bond between carbons two and three counting right to left across the molecule is shown with twelve total H atoms bonded. H atoms are bonded at each end of the molecule as well as above. H atoms are also bonded below all C atoms except those involved in the double bond. In the second structure, a hydrocarbon chain of five C atoms connected by single bonds is shown. A single C with three attached H atoms is bonded beneath the second carbon counting right to left across the molecule.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
     "CNX_Chem_20_01_notiso2_img": {
       "source": "media/CNX_Chem_20_01_notiso2_img.jpg",
       "sourceSha256": "9cae50661fafcac6dfef45e48e11fa650bed6afea9c82bfc264d1d979f4289a4",
@@ -21960,63 +20625,6 @@
       "transparent": false,
       "alt": "This figure shows structural formulas for propane, 2 dash chloropropane, 2 dash methylpropane, 2 comma 4 dash difluorohexane, and 1 dash bromo dash 3 dash chlorohexane. In each of the structures, the carbon atoms are in a row with bonded halogen atoms and a methyl group bonded below the figures. Propane is listed as simply C H subscript 3 C H subscript 2 C H subscript 3, with the numbers 1, 2, and 3 appearing above the carbon atoms from left to right. 2 dash chloropropane similarly shows C H subscript 3 C H C H subscript 3, with the numbers 1, 2, and 3 appearing above the carbon atoms from left to right. A C l atom is bonded below carbon 2. The C l atom is red. 2 dash methylpropane similarly shows C H subscript 3 C H C H subscript 3, with the numbers 3, 2, and 1 appearing above the carbon atoms from left to right. A C H subscript 3 group is bonded beneath carbon 2 and is red. 2 comma 4 dash difluorohexane similarly shows C H subscript 3 C H subscript 2 C H C H subscript 2 C H C H subscript 3, with the numbers 6, 5, 4, 3, 2, and 1 appearing above the carbon atoms from left to right. F atoms are bonded to carbons 4 and 2 at the bottom of the structure and are red. 1 dash bromo dash 3 dash chlorohexane similarly shows C H subscript 2 C H subscript 2 C H C H subscript 2 C H subscript 2 C H subscript 3, with numbers 1, 2, 3, 4, 5, and 6 appearing above the carbon atoms from left to right. B r is bonded below carbon 1 and C l is bonded below carbon 3. Both B r and C l are red.",
       "caption": ""
-    },
-    "CNX_Chem_20_02_Exercise3a_img": {
-      "source": "media/CNX_Chem_20_02_Exercise3a_img.jpg",
-      "sourceSha256": "03196f8fc7b31aea8bb7e8b772c91fe465072e2fa9ea8c8fa6ac4f8e58a3fdd0",
-      "module": "m68847",
-      "kind": "photo",
-      "width": 325,
-      "height": 207,
-      "variants": [
-        {
-          "width": 325,
-          "height": 207,
-          "file": "CNX_Chem_20_02_Exercise3a_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This shows a C H subscript 3 group bonded to a C H group. The C atom in the C H group is bonded above to an O H group. The C in the C H group is also bonded below to a C H subscript 2 group. The C H subscript 2 group is bonded below to a C H subscript 3 group.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_20_02_Exercise3b_img": {
-      "source": "media/CNX_Chem_20_02_Exercise3b_img.jpg",
-      "sourceSha256": "2433759dc9eddc1bee4504e413d0eb81de3afdd16ec92fd81dc4f9def24c9e3c",
-      "module": "m68847",
-      "kind": "photo",
-      "width": 325,
-      "height": 156,
-      "variants": [
-        {
-          "width": 325,
-          "height": 156,
-          "file": "CNX_Chem_20_02_Exercise3b_img-325.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This shows a C H subscript 3 group bonded to a C atom. The C atom is bonded to an O H group and an I atom. It is also bonded to a second C atom. This second C atom is bonded above and below to a C H subscript 3 group. The second C atom is bonded to a C H subscript 2 group with is bonded to a C H subscript 3 group.",
-      "caption": "",
-      "scale": "scaled-down-30"
-    },
-    "CNX_Chem_20_02_Exercise3c_img": {
-      "source": "media/CNX_Chem_20_02_Exercise3c_img.jpg",
-      "sourceSha256": "0ac6db3afa322f1219ad041c7db5213b062050a7012a2194a8d312d631189749",
-      "module": "m68847",
-      "kind": "photo",
-      "width": 650,
-      "height": 210,
-      "variants": [
-        {
-          "width": 650,
-          "height": 210,
-          "file": "CNX_Chem_20_02_Exercise3c_img-650.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "This shows a C H subscript 3 group bonded to a C H group. The C atom in the C H group is bonded to an O H group. The C H group is bonded to a C atom. The C atom is bonded below to a C l atom and above to a C H subscript 2 group. The C atom in the C H subscript 2 group is also bonded to a C H subscript 3 group. The C atom is also bonded to a C H subscript 2 group to the right. This C H subscript 2 group is bonded to another C H subscript 2 group. Below this second C H subscript 2 group a C H subscript 3 group is bonded.",
-      "caption": "",
-      "scale": "scaled-down"
     },
     "CNX_Chem_20_02_Exercise4a_img": {
       "source": "media/CNX_Chem_20_02_Exercise4a_img.jpg",
@@ -22399,29 +21007,6 @@
       "caption": "",
       "scale": "scaled-down"
     },
-    "CNX_Chem_20_03_OxiOrder_img": {
-      "source": "media/CNX_Chem_20_03_OxiOrder_img.jpg",
-      "sourceSha256": "87e41d39238032e3179ac28c576b0213e435b0a645a3d92f3ef2ce468d3c5f3d",
-      "module": "m68848",
-      "kind": "photo",
-      "width": 975,
-      "height": 164,
-      "variants": [
-        {
-          "width": 800,
-          "height": 134,
-          "file": "CNX_Chem_20_03_OxiOrder_img-800.webp"
-        },
-        {
-          "width": 975,
-          "height": 164,
-          "file": "CNX_Chem_20_03_OxiOrder_img-975.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "Structure a shows a C H subscript 3 group bonded up and to the right to a C H group which is bonded down and to the left to a C H subscript 3 group. Above the C H group is bonded an O H group. The C in the C H group is red. Structure b shows a C H subscript 3 group bonded up and to the right to a C H subscript 2 group which is bonded down and to the right to a C H subscript 3 group. The C in the C H subscript 2 group is red. Structure c shows a C H subscript 3 group bonded up and to the right to a red C atom. This C atom forms a double bond with an O atom above it. The C atom also forms a bond with a C H subscript 3 group down and to the right.",
-      "caption": ""
-    },
     "CNX_Chem_20_03_OxiProd1a_a_img": {
       "source": "media/CNX_Chem_20_03_OxiProd1a_a_img.jpg",
       "sourceSha256": "127b219bd4523b8dfb39a6389ee2f33e108f9dc29cd9539a06bb94fd720fb2ae",
@@ -22568,63 +21153,6 @@
       ],
       "transparent": false,
       "alt": "Three molecular structures are shown, each with a red central C atom. In a, a C H subscript 3 group is bonded to the lower left, an H atom is bonded above, and H subscript 2 appears to the right of the central C atom. In b, an O atom is double bonded above the central C atom, a C H subscript 3 group is bonded to the lower left, and an H atom is bonded to the lower right. In c, an O atom is double bonded above the central C atom, a C H subscript 3 group is bonded to the lower left, and an O H group is bonded to the lower right.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_20_03_ReduProd1a_a_img": {
-      "source": "media/CNX_Chem_20_03_ReduProd1a_a_img.jpg",
-      "sourceSha256": "95e7e18cc6ea5ebbd667e8912c3f7b4348a23a719bfd76b7f809dfd3503ea6f9",
-      "module": "m68848",
-      "kind": "photo",
-      "width": 625,
-      "height": 125,
-      "variants": [
-        {
-          "width": 625,
-          "height": 125,
-          "file": "CNX_Chem_20_03_ReduProd1a_a_img-625.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "The left side of a reaction and arrow are shown. The arrow is labeled with an R in brackets. To the left of the arrow is a molecular structure that shows a central, red C atom. This C atom is bonded to a C H subscript 3 group, and H atom, and an O atom. It forms a double bond with the O atom.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_20_03_ReduProd1a_b_img": {
-      "source": "media/CNX_Chem_20_03_ReduProd1a_b_img.jpg",
-      "sourceSha256": "d7cd647c1dbb743166aeb89e116aa6c9aca57c6f763964e68b6a09c10a1d6e02",
-      "module": "m68848",
-      "kind": "photo",
-      "width": 625,
-      "height": 128,
-      "variants": [
-        {
-          "width": 625,
-          "height": 128,
-          "file": "CNX_Chem_20_03_ReduProd1a_b_img-625.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "The left side of a reaction and arrow are shown. The arrow is labeled with an R in brackets. To the left of the arrow is a molecular structure that shows a central, red C atom. This C atom is bonded to 2 C H subscript 3 groups, and it forms a double bond with an O atom.",
-      "caption": "",
-      "scale": "scaled-down"
-    },
-    "CNX_Chem_20_03_ReduProd1a_c_img": {
-      "source": "media/CNX_Chem_20_03_ReduProd1a_c_img.jpg",
-      "sourceSha256": "0dbbe446e0b38e3b718bd5362962c86ac3f5285d19051e3fa712660e506cf767",
-      "module": "m68848",
-      "kind": "photo",
-      "width": 625,
-      "height": 114,
-      "variants": [
-        {
-          "width": 625,
-          "height": 114,
-          "file": "CNX_Chem_20_03_ReduProd1a_c_img-625.webp"
-        }
-      ],
-      "transparent": false,
-      "alt": "The left side of a reaction and arrow are shown. The arrow is labeled with an R in brackets. To the left of the arrow is a molecular structure which shows a central, red C atom which is bonded to a C H subscript 3 group, and O H group, and forms a double bond with an O atom.",
       "caption": "",
       "scale": "scaled-down"
     },

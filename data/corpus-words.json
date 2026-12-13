@@ -52,7 +52,7 @@
     "docs/subjects/anatomy-physiology.md": 6497,
     "docs/subjects/biology.md": 1239,
     "docs/subjects/chemistry-inherited.md": 2374,
-    "docs/subjects/chemistry.md": 45373,
+    "docs/subjects/chemistry.md": 45919,
     "docs/subjects/life-sciences.md": 12273,
     "docs/subjects/math.md": 15364,
     "docs/subjects/microbiology.md": 4610
@@ -70,7 +70,7 @@
   "readers": {
     "Chemistry section author": {
       "note": "What every Chemistry author reads before writing (docs/briefs/chemistry/author.md §1): the brief, the playbook, and the page of what the book inherits. The rows under \"Shape rows\" and the form sections under \"Graded items\" are read on demand, by the run facts' reading list, and are not counted here: `node tools/source/chemistry-shapes.mjs <chapter>` prints the words each section's list comes to.",
-      "words": 27238,
+      "words": 27533,
       "reads": [
         {
           "file": "docs/briefs/chemistry/author.md"
@@ -92,6 +92,7 @@
             "Graph readings",
             "Appendices",
             "Knowledge checks",
+            "Completion audit",
             "What is still open"
           ]
         },
@@ -102,7 +103,7 @@
     },
     "Chemistry section checker": {
       "note": "docs/briefs/chemistry/checker.md, \"Read first\". Shape rows and form sections on demand, as for the author.",
-      "words": 27430,
+      "words": 27708,
       "reads": [
         {
           "file": "docs/briefs/chemistry/checker.md"
@@ -124,6 +125,7 @@
             "Graph readings",
             "Appendices",
             "Knowledge checks",
+            "Completion audit",
             "What is still open"
           ]
         },

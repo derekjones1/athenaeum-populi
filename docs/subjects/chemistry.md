@@ -1470,7 +1470,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   -- --register` writes). Where the same resource is found at another
   address the link is replaced and the clause names both (2.4). An address
   that only refuses a script (403, 406, 429) is not dead, and a dead
-  address in a link this book added is fixed, not disclosed.
+  address in a link this book added is fixed, not disclosed. A row opened
+  in a browser follows the browser: its hand-set `"browser"` is `"dead"`
+  where it did not land and `"ok"` where it did, whatever a script was
+  answered, and an `"ok"` row asks no clause.
 - **A section page with a figure says its figures were re-encoded as
   WebP**, counted from its `mediafigure`s (lint).
 - **A `followup`'s clause says the further item appears once the first is
@@ -2579,14 +2582,14 @@ closing with the one it asks for ("Enter the pressure in kilopascals.")
 
 `selfcheck` with the figure in the model answer ("Figures")
 
-- **A Lewis structure's hint opens "Count the valence electrons, adding
-  one for each unit of negative charge"**, with "and removing one for each
-  unit of positive charge" where a part of its exercise is a cation, then
-  names the next step: "then join the atoms as the formula groups them and
-  place the remaining electrons as lone pairs." — or, where a geometry is
-  asked with the drawing, "place the bonds and lone pairs, then count the
-  regions of electron density around the central atom and apply VSEPR
-  theory."
+- **A Lewis-structure hint that walks the electron count for an ion says
+  how the charge counts**: "Count the valence electrons, adding one for
+  each unit of negative charge", with "and removing one for each unit of
+  positive charge" where a part of its exercise is a cation, then the next
+  step ("then join the atoms as the formula groups them and place the
+  remaining electrons as lone pairs."). A hint that sends the learner to
+  the section's procedure for writing Lewis structures leaves the charge
+  to that procedure.
 - An ion's drawing has a rubric clause for its brackets and charge, worded
   from the model answer's own sentence (18.7's five ions: "square brackets" and the
   charge outside them).
@@ -2646,9 +2649,8 @@ and a key that is the noun takes the adjective — `tetrahedron` beside
 lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`. A name with a word after it ("tetrahedral
 geometry") is never a member (lint `geometry-accept-set`, the one rule for
 both: the pair is required on every page and every check, on any plain
-`textin` keyed with a paired name). A second name the book prints for the shape is a member too
-(`sawhorse` and its open form beside `seesaw`, `angular` beside `bent`,
-which Sections 7.6 and 8.2 print and Section 20.4's module does not);
+`textin` keyed with a paired name). So are `sawhorse` and its open form beside `seesaw`, and `angular` beside
+`bent`, which Sections 7.6 and 8.2 print and Section 20.4's module does not;
 where the source's answer prints the noun, the noun is the key. The grader
 already folds the hyphen (`see-saw`), capitals, and an angle typed after the
 name ("bent (109°)"), and those are never members.
@@ -3965,8 +3967,10 @@ types every "also defensible" answer into the live grader, and verifies
 every flag on the module or the image; a fix follows
 `docs/re-review/README.md`. The audit also runs `npm run source:check --
 --bundle chemistry-bundle`, which must locate every section, objective, and
-heading, and `npm run check:external-links` on the book, every address
-that does not answer already a row of the register.
+heading, and `node tools/build/check-external-links.mjs
+content/physical-sciences/chemistry --register
+data/verification/external-links.json`, after which every address that
+does not answer is a row of the register.
 
 ## What is still open
 

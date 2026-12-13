@@ -41,3 +41,10 @@ test('a footer prints the address without its scheme and the date in words', () 
   assert.equal(longDate('2026-12-12'), 'December 12, 2026');
   assert.equal(longDate('2026-11-09'), 'November 9, 2026');
 });
+
+test('a row that landed in a browser asks nothing of a page, whatever the script was answered', () => {
+  assert.ok(rowIsDead({ url: 'https://a.example/x', kind: 'unreachable', error: 'ERR_SSL' }));
+  assert.ok(!rowIsDead({ url: 'https://a.example/x', kind: 'unreachable', error: 'ERR_SSL', browser: 'ok' }));
+  assert.ok(!rowIsDead({ url: 'https://a.example/x', kind: 'dead', status: 404, browser: 'ok' }));
+  assert.ok(rowIsDead({ url: 'https://a.example/x', kind: 'blocked', status: 403, browser: 'dead' }));
+});

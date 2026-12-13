@@ -6,7 +6,7 @@
  * tools/lint/chemistry-links.mjs). Nothing here touches the network.
  */
 
-export const REGISTER_NOTE = 'External addresses printed under content/physical-sciences/chemistry that did not answer ok when last followed: one row per address, with what it returned (`kind`, `status` or `error`, `finalUrl`, the last address reached), the date it was checked, and the pages that print it. Written by `node tools/build/check-external-links.mjs content/physical-sciences/chemistry --register data/verification/external-links.json`; a re-run with nothing changed rewrites only `checked`. `blocked` (403, 406, or 429 to a script) is not dead and asks nothing of a page; a hand-set `"browser": "dead"` (someone opened it in a browser and it did not land) is kept across re-runs and makes the lint treat the row as dead. tools/lint/chemistry-links.mjs asks the footer of each page that prints a dead or unreachable address to say what it returned and when. Chemistry only: the other books\' dead links were handled by errata at their completion audits.';
+export const REGISTER_NOTE = 'External addresses printed under content/physical-sciences/chemistry that did not answer ok when last followed: one row per address, with what it returned (`kind`, `status` or `error`, `finalUrl`, the last address reached), the date it was checked, and the pages that print it. Written by `node tools/build/check-external-links.mjs content/physical-sciences/chemistry --register data/verification/external-links.json`; a re-run with nothing changed rewrites only `checked`. `blocked` (403, 406, or 429 to a script) is not dead and asks nothing of a page; a hand-set `"browser": "dead"` (someone opened it in a browser and it did not land) is kept across re-runs and makes the lint treat the row as dead, and a hand-set `"browser": "ok"` (it landed in a browser, whatever a script was answered) asks nothing of a page. tools/lint/chemistry-links.mjs asks the footer of each page that prints a dead or unreachable address to say what it returned and when. Chemistry only: the other books\' dead links were handled by errata at their completion audits.';
 
 /** The kind of a probe's result: ok, dead (404/410), blocked (403/406/429), error (another 4xx/5xx), or unreachable (no answer). */
 export function classify(result) {
@@ -24,8 +24,13 @@ export const shouldRetry = (result) => !result.status || result.status >= 500;
 /** Whether a HEAD answer is repeated as a GET: servers that refuse or mis-answer HEAD (comtradeplus.un.org and nvlpubs.nist.gov answer HEAD 404 and GET 200). */
 export const retryAsGet = (status) => status === 404 || status === 405 || status === 410 || status === 403 || status === 406 || status >= 500;
 
-/** Whether a register row asks a page's footer to disclose it. */
-export const rowIsDead = (row) => row.kind === 'dead' || row.kind === 'unreachable' || row.browser === 'dead';
+/**
+ * Whether a register row asks a page's footer to disclose it. A row someone
+ * opened in a browser follows the browser: `dead` did not land, `ok` landed
+ * (1.4's scientific-notation review answers a script with a redirect to a
+ * bare address that refuses TLS, and a browser with the page).
+ */
+export const rowIsDead = (row) => row.browser !== 'ok' && (row.kind === 'dead' || row.kind === 'unreachable' || row.browser === 'dead');
 
 /**
  * The register's rows for a run: one per result that is not ok, sorted by

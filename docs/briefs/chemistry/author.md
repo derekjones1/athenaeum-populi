@@ -369,7 +369,9 @@ goes wrong.
   other's too, a ratio is fixed by an amount of a reactant, products the
   section does not determine are taken from a statement the added
   sentence names, and no `accept` member holds another set of products.
-- **A stem that asks about each part of another exercise** ("…for each
+- **A stem that needs an example, an exercise, or a figure the page does
+  not print** (playbook "Exercises"), where it asks about each part of
+  another exercise ("…for each
   reaction in [Exercise 4.40]", "…each cell in the previous exercise"):
   one item per answered part — the lead-in restated for one, then the
   referenced exercise's part verbatim, data and all. The run facts list
