@@ -394,7 +394,8 @@ export function inChapterReferenceWithoutSection(text) {
  * "In the next section (later in this section), we will see how the Pidgeon
  * process …"). Read as rule 3 is, by `unresolvedReferences`: a "Section N.M"
  * or "this section" in the rest of the sentence resolves it; the footer,
- * alts, and longdescs are not read. Measured, not on (December 9, 2026).
+ * alts, and longdescs are not read. Measured December 9, 2026; on since
+ * December 13, 2026.
  */
 export const NEXT_SECTION_REFERENCE = /\b(?:the|a)\s+(?:next|previous|preceding|following)\s+section\b(?!s)/gi;
 export function nextSectionReferenceWithoutSection(text) {
@@ -465,6 +466,10 @@ export const CH14B_LINTS = Object.freeze({
  * next-section-reference-without-section, measured December 9, 2026 on the
  * book (chapter 18's drafts included): 8 hits, chapters 1–17 — 1.4 L144,
  * 3.2 L20, 3.4 L18, 5.3 L263, 10.4 L33, 11.4 L182 and L393, 17.3 L122;
- * 18.2's "(later in this section)" passes. Off until they are resolved.
+ * 18.2's "(later in this section)" passes. Resolved December 13, 2026:
+ * 1.4, 3.2, and 3.4 meant the neighbouring page (the section linked after
+ * the source's words); 5.3, 10.4, 11.4 (twice), and 17.3 meant a passage of
+ * the same page ("(later in this section)" / "(earlier in this section)").
+ * 0 hits on the book. On.
  */
-export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula']);
+export const CH14B_LINTS_ON = Object.freeze(['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula', 'next-section-reference-without-section']);

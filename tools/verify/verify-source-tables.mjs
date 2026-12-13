@@ -121,6 +121,7 @@ export const TABLE_NOTES = Object.freeze({
       ['0.00', '-', 'erratum 3387: an entropy of 0.00 for HgSO₄(s) is impossible for a compound at 298 K; the NBS tables (p. 2-151) print no entropy, and the page prints a dash'],
       ['-1124.3', '-', 'erratum 3388: −1124.3 is 17.5 kJ/mol from the free energy the H₃PO₄(l) row’s own enthalpy and entropy give; the NBS tables (p. 2-73) print no free energy for the liquid'],
       ['110.5', '-', 'erratum 3388: 110.5 J/(K·mol) is the entropy of solid H₃PO₄ (110.50, the row above); the NBS tables print no entropy for the liquid'],
+      ['149.43', '149.34', 'erratum 4267 (December 13, 2026): the free energy of formation of N₂H₄(l) is 149.34 kJ/mol (NBS tables, 1982, p. 2-65); two digits are exchanged'],
       ['324.4', '326.4', 'erratum 3389: the enthalpy of formation of Al(g) is 326.4 kJ/mol (NBS tables, p. 2-127); the row’s own free energy and entropy give 326.3'],
     ],
   },

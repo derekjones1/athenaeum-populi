@@ -12866,7 +12866,7 @@
       ],
       "status": "correct-local-source-defect",
       "errataEntry": 3966,
-      "rationale": "Hydrazine's ΔG°f printed 149.2 kJ/mol where Appendix G gives 149.43, and its combustion ΔH° printed −621.5 kJ/mol where Appendix G gives −622.29. The page prints 149.4 and −622.3, each with a Source note. Decided December 9, 2026."
+      "rationale": "Hydrazine's ΔG°f printed 149.2 kJ/mol where Appendix G gives 149.34 (149.43 as the source prints the cell, a misprint: erratum 4267), and its combustion ΔH° printed −621.5 kJ/mol where Appendix G gives −622.29. The page prints 149.3 and −622.3, each with a Source note. Decided December 9, 2026; the free energy moved from 149.4 with the appendix cell, December 13, 2026."
     },
     {
       "localPath": "content/physical-sciences/chemistry/18-representative-metals-metalloids-and-nonmetals/05-occurrence-preparation-and-compounds-of-hydrogen.md",
@@ -15132,6 +15132,39 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4264,
       "rationale": "Neptunium-239. The source's row prints 2.3 d; the IAEA Nuclear Data Section's ground-state data give 2.356 d, and Section 21.4 (m68856) prints 2.36 days. The page prints 2.356 d, named in its second Source note and its footer clause, with a `TABLE_NOTES` deviation for m68871. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/05-thermochemistry/_index.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68723",
+      "sourceElementIds": [
+        "fs-idm19082352"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4265,
+      "rationale": "The energy-use shares. The source prints 38%, 27%, and 21% for electricity, transportation, and industry, which are the quadrillion Btu of the EIA chart it cites (38.1, 26.7, 20.6); the chart's percentages are 40%, 28%, and 22%. The landing page prints the percentages, with a Source note and a footer clause. Decided December 13, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/12-kinetics/04-integrated-rate-laws.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68791",
+      "sourceElementIds": [
+        "fs-idm84405120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4266,
+      "rationale": "The cyclopropane exercise says cyclopropane “is used as an anesthetic”; it was replaced after more than forty years of clinical use, and Section 9.3 (m68752) says “once used”. Both stems print “was once used as an anesthetic”, with a Source note and a footer clause; keys unchanged. Decided December 13, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68865",
+      "sourceElementIds": [
+        "fs-idp78188768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4267,
+      "rationale": "Hydrazine. The source's row prints a free energy of formation of 149.43 for N₂H₄(l); the NBS tables (1982, p. 2-65) print 149.34, the row's other two values unchanged. The page prints 149.34, named in its third Source note and its footer clause, with a `TABLE_NOTES` deviation for m68865; Section 18.5 follows it (erratum 3966). Decided December 13, 2026."
     }
   ]
 }

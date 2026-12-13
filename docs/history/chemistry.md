@@ -20227,3 +20227,298 @@ From "(the table of functional groups on 20.1 and 20.4: a structure and a ball-a
 #### The rules the runs keep tripping on
 
 - From "**A self-check's stem asks the one question and never lists what to say**": ` (block 7: four stems of nineteen)`
+
+## Completion audit record: 140 of 140 keys, no alt defect in 63 figures, and the deferred items closed (December 13, 2026)
+
+### Why an audit and not a re-review
+
+Derek asked on December 13, 2026 whether Chemistry needs a re-review pass
+now that it is authored. His November 2, 2026 ruling on Anatomy and
+Physiology answers it: a book authored under the triple check (author,
+Opus checker, blind solve, with a claim pass and a per-section figure
+inventory) gets no book-wide re-review or alt pass; its completion audit's
+cold sample is the completion measure. He asked for four things in order:
+the block's consolidation (the entry above), the completion audit, a sweep
+of deferred items, and the status change.
+
+### The draw
+
+Seed 20261213, stratified by the seven Knowledge Check blocks (chapters
+1–3, 4–5, 6–8, 9–11, 12–15, 16–17, 18–21, each with its check): 20 graded
+items per block (kinds in proportion, at least one of each kind present), 5
+self-checks, and 9 figures. The draw was 140 graded items (58 fill-ins, 47
+text-ins, 33 multiple choice, 2 sort items), 35 self-checks, and 63
+figures, of the book's 2,909 graded items (1,222 fill-ins, 987 text-ins,
+697 multiple choice, 3 sort items) on 121 pages, 676 self-checks, and 1,028
+figures outside the appendices. The script and packets are in the session
+scratchpad (`audit/draw.py`). One fresh Opus checker per block was briefed
+to do all of Phase 1 cold: the blind solver's method on masked pages
+(`solve:emit --pages-out`), each self-check answered from the masked page,
+each image inventoried before its alt, `longdesc`, or caption was read,
+and only then to open the live page and the raw CNXML. The seven answer
+files were machine-graded with `solve:compare`; every "also defensible"
+answer was typed into the live grader by the parent.
+
+### Keys
+
+140 of 140 cold answers agree with the live key; 0 disagreements. Twenty
+"also defensible" second answers: the live items grade 14 of them correct
+(the allowance, an `accept` member, or a fold); the 6 refused were each
+settled:
+
+- 13.4's N₂O₃ pressure (1.90): 1.89 at 298 K, 1.90 at 298.15 K. Fixed by
+  the playbook's own rule ("A stem whose key moves in its last figure
+  between 298 K and 298.15 K states the temperature"): the stem gained
+  "Take 25 °C as 298.15 K."; its two siblings are 1.90 both ways.
+- 15.2's boron hybridization (sp³): `sp2` is right for boron in H₃BO₃
+  itself and the stem did not name the species. Fixed: the closing reads
+  "Enter the hybridization of boron in the anion."
+- 11.1's NO in CO (dipole-dipole forces, "dispersion forces" refused): the
+  source's key and the page's teaching; stands.
+- Knowledge Check 9–11's NaCl mole fraction (0.95; 0.90 counts ions):
+  re-asks the worked example, which counts formula units; stands.
+- 19.1's Fe + H₂SO₄ (the net ionic equation refused): the stem asks for
+  the complete ionic equation; stands.
+- 20.4's "pyramidal" for trigonal pyramidal: not a form the book prints;
+  stands.
+
+Departures from the source's print met in the sample were all disclosed on
+their pages and all recomputed correct (among them 16.4's 2.421 × 10⁻³ and
+0.0313, 17.7's 0.83 L, 21.3's 3.8 × 10⁹ y, 18.3's +35.6 kJ and −110.0 kJ,
+10.x's acetone 30.3, 4.5's 35.0).
+
+### Self-checks
+
+35 read; 30 clean; 5 detail flags, none touching a grade (self-checks are
+self-scored):
+
+- 4.2 (Ca + Br₂): the rubric line "(addition)" checked a word neither the
+  page nor the module defines. Fixed: the line is gone and the three items'
+  shared hint reads "…then name any more specific kind of reaction this
+  section defines."
+- 18.1 (sodium in oxygen, Na₂O₂): the hint's charge method led to Na₂O.
+  Fixed in the hint, which now sends the learner to Section 18.9's
+  paragraph on what the group 1 metals form in oxygen.
+- 11.4 (oil and water): the hint asked for attractions the model answer
+  never names. Fixed in the hint.
+- 12.1 (instantaneous rate, "0.012 mol/L/s" as a rubric line against a
+  learner's own tangent estimate): not changed — a rubric line is the model
+  answer's words, and the model answer is the source's.
+- 15.1 (AgCl in 0.025 M NaCl): the hint is the exercise's shared hint (a
+  member whose hint differs is a tell): not changed. [Na⁺] missing from
+  "all solute species": the source's answers to all six parts of both
+  common-ion exercises list only the slightly soluble salt's ions: not
+  changed (For Derek).
+
+### Figures
+
+63 read image-first; 62 clean; 0 alt defects, 0 `longdesc` defects. One
+caption disclosure: the chapter 18 landing page corrects the source's "Don
+Hutcheson" to "Dan" (erratum 3933) and its Source note named only the
+dated title; the note and the footer now say what the caption prints. Three
+checkers each reported one inventory of their own that the alt corrected on
+a closer look (a lone pair at 232 px, a bond line, a box count).
+
+One more flag, not changed: 20.3's condensed key
+`CH₃CH₂CH₂CH(CH₃)CHCH₂` shows no "=": the playbook writes a condensed key
+as the source prints it, bonds drawn only where the source draws them, and
+the grader takes both.
+
+### The deferred items
+
+The December 12 run's "Left", and what the three history sweeps found.
+Three Sonnet clerks read the whole history for items put off; the December
+12 hardening run had already settled the earlier entries and left three,
+all now done:
+
+- 21.3's printed 43 stem printed the key of 45(b): the stem now reads "An
+  unstable atom (mass = 8.0246 amu) decays into…"; re-solved blind in
+  agreement (17.0 MeV).
+- Chapter 18's consistency findings 10–14: the Lewis-structure hints read
+  "adding one for each unit of negative charge" everywhere (five hints in
+  18.3, three in 18.7); 18.9's caption credit uses curly quotes; F10 was
+  already settled; F11 and F13 stand (F13's principle is now a playbook
+  sentence).
+- The two overlapping playbook passages on stems that reach into another
+  exercise: merged into one rule, **"A stem that needs an example, an
+  exercise, or a figure the page does not print carries into the stem what
+  the key depends on."**
+
+Also closed from older entries:
+
+- `next-section-reference-without-section` is ON: its 8 hits settled (1.4,
+  3.2, 3.4 link the neighbouring section after the source's words; 5.3,
+  10.4, 11.4 twice, 17.3 gain "(later in this section)" or "(earlier in
+  this section)"), each with a footer clause.
+- 15.1: the Source note Derek ruled on November 25, 2026 for the barium
+  fluoride part of the second common-ion exercise (Appendix J's
+  2.4 × 10⁻⁵) is on the page, with a footer clause.
+- 2.5's note already said Section 18.1 counts group 12; 6.5's note already
+  read "Cu 740 and 745"; 15.3's inner title "Multiple Equilibria" is the
+  module's own example title (erratum 3743 is the chapter outline's);
+  `verify:source-tables` reading every numeric cell was done December 12.
+- "T-shape" grades as "T-shaped": the pair is in
+  `tools/lib/shape-names.mjs` and 18.11's ClF₃ item accepts `t-shape` (the
+  lint asked for it once the pair existed; taken out once to see it fire).
+- Playbook: a rule for a misprint in a source stem or caption; "a rubric
+  clause never checks what the model answer calls wrong"; the
+  Lewis-structure hint in the `drawing` row; "the link covers the noun
+  phrase that names the destination"; the `geometry` row says "the forms
+  the book prints"; a table parenthesis after a reaction "is not a binding
+  phrase"; the cell-schematic `accept` bullet moved under "Cell
+  schematics" unchanged (the logarithm sentence was not moved: it points at
+  "Measured quantities" itself); the open list's item-forms entry rewritten
+  for a finished book; the Knowledge Check playbook's "or its asks restated
+  for the one".
+
+### Claims no run had opened
+
+One Opus claim reader, every verdict from a reference opened today.
+
+- Chapter 5 landing, the energy-use split: the source prints 38%, 27%,
+  21%, 10%; the EIA chart it cites (Primary Energy Consumption by Source
+  and Sector, 2012) reads Electric Power 38.1 (40%), Transportation 26.7
+  (28%), Industrial 20.6 (22%), Residential & Commercial 9.6 (10%) — the
+  source printed quadrillion Btu as percents. Fixed: the landing page
+  prints 40%, 28%, 22%, 10%, with a Source note linking the archived chart
+  and a footer clause; no other page repeats the split. Erratum 4265;
+  decisions entry.
+- 12.4: "Cyclopropane … is used as an anesthetic": in clinical use from 1934
+  for about forty years (Bokoch and Gelb, Can J Anaesth 61:763, 2014).
+  Fixed: both cyclopropane stems print "was once used as an anesthetic", as
+  Section 9.3 says it, with one Source note (Bokoch and Gelb, 2014) and a
+  footer clause; both items re-hashed and were re-solved blind in agreement
+  (1.16 × 10³ s; 20 percent). Erratum 4266; decisions entry.
+- Appendix G, N₂H₄(l) ΔG°f 149.43: NBS (1982, p. 2-65) prints 149.34; the
+  source transposed two digits, and 18.5's corrected 149.4 (erratum 3966)
+  was taken from the misprinted cell. Fixed: Appendix G prints 149.34,
+  named in its third Source note ("six more rows") and its footer, with a
+  `TABLE_NOTES` deviation for m68865; Section 18.5's display reads
+  149.3 kJ mol⁻¹ and its note "which gives 149.34 kJ/mol". No item or
+  worked example uses the value. Erratum 4267, an amendment in brackets on
+  3966, the 18.5 decisions entry corrected, a new one for the appendix.
+- Appendix G, N₂O₄(g) 11.1 / 99.8 / 304.4: NBS prints 9.16 / 97.89 /
+  304.29. From the appendix's own rows K = 3.1 for 2NO₂ ⇌ N₂O₄ at 25 °C;
+  from NBS 6.7. So 18.7's 6.86 and 13.2 agree with the references, and
+  16.4's Check Your Learning (keyed 0.32 for the dissociation; the
+  references give 0.15) follows the appendix, on a page whose own exercise
+  prints K_P = 0.142 for that reaction. Erratum 3872 already records the
+  readings. NOT changed: an appendix row and a key (For Derek).
+- Holds: 5.1's ice note (IAPWS-2009 gives 2.023 J/g °C at −10 °C and 2.097
+  at 0 °C; erratum 3438); 6.5's ionic radii (Al³⁺ 68 pm is Shannon's
+  crystal radius, V²⁺ 79 and V³⁺ 64 his ionic radii — right, on two
+  scales); 6.5's electron affinities of Li, K, Te, I, N; Appendix G's
+  S₂O₃²⁻ row (NBS's own) and FeO(s) (ΔH°f matches NBS; the other two cells
+  are from another compilation).
+- Not opened: 5.2's "35 calorimeters" (the paper is paywalled). Unsourced:
+  5.3's "26,000 gallons of biofuel per hectare" (the source cites nothing;
+  DOE's 2013 goals were 2,500 gallons per acre by 2018 and 5,000 by 2022) —
+  kept as printed (For Derek).
+- Chapter 3's three unfiled candidates: the `summary` attribute of
+  m68700's table reads chlorine as 33.45 (logged as erratum 4268, an
+  accessibility text our page does not print; two lines under "Reviewed and
+  *not* errata (the completion audit, December 13, 2026)" cover the rest);
+  the bleach photo's alt and the HCl flow chart's sans-serif "l" are not
+  errata.
+- 15.1's barium fluoride note as the parent left it: "…a value that only
+  this book and works drawn from it print; handbook values are smaller,
+  from about 2 × 10⁻⁷ to 3 × 10⁻⁶." (the fixer's "more than ten times
+  smaller" did not fit the 3.1 × 10⁻⁶ the November audit computed).
+
+Not changed by a fixer, with the rule that settles it: 12.1's rubric line;
+15.1's shared hint; 20.3's condensed key; 15.3's inner title; 2.5's note
+(already there).
+
+### The other gates
+
+- `npm run source:check -- --bundle chemistry-bundle`: 114 of 114 sections
+  matched, 308 of 308 objectives, 293 of 293 headings, 0 review items. It
+  first read 292 of 293: 17.4's heading `$E^\circ$ and $\Delta G^\circ$`
+  scored 33% against the source's "E° and ΔG°" because the plain text of a
+  KaTeX heading dropped the Greek macro and the degree sign.
+  `markdownPlainText` (`tools/lib/openstax-source.mjs`) now reads a Greek
+  macro as its letter and `^\circ` as °, and a heading is compared with the
+  delta as a token of its own on both sides (the source joins it in 17.4
+  and sets it apart in 16.2 and 16.4); a test seen to fail with the fix
+  out; across all 892 sections of every book only 17.4's verdict moved,
+  three heading scores rose, none fell, and no objective match changed.
+- `npm run check:external-links` on the book: every Chemistry address that
+  does not answer is a row of the register already (three dead — 10.6's
+  Bragg page, 21.4's CERN and waste-management links — and 21.4's reactor
+  video dead in a browser, each kept with its footer clause by the rule;
+  two unreachable — 12.7's ChemWiki page and 1.4's scientific-notation
+  review, which now redirects to a bare address that refuses TLS; twenty
+  blocked to a script).
+
+### Ledger and agents
+
+Ledger: two carry plans from one snapshot; 13 records carried; six items
+re-hashed — five graded (13.4, 15.2, 21.3, 12.4 twice), each re-solved by a
+fresh Fable solver in agreement with its old record's note carried by hand,
+and 4.2's self-check re-read by the parent. 19 stranded records pruned;
+20,882 records, as before.
+
+Agents (tokens). Consolidation: rewriters 126k / 119k / 151k / 204k,
+second readers 69k / 78k, history clerk 64k. Sweeps (Sonnet): 278k / 226k /
+136k. Audit checkers (Opus): 124k / 115k / 143k / 127k / 134k / 135k /
+147k. Fixers: X 122k, Y 169k, Z 124k; claim reader 165k; documents 141k;
+solvers (Fable) 103k and 60k.
+
+### Close-out
+
+`npm run ci` green (exit 0): `npm test`, `verify:replay` at its floor
+(10,918 spans), the build and `check:build` (8,643 of 20,000 files), and
+the browser suite (219 passed, 2 skipped). No baseline moved: source keys,
+coverage, the ledger (20,882), and the replay floor are as they were.
+`verify:source-tables` holds Appendix G's hydrazine cell by its new
+`TABLE_NOTES` line. Errata 4265–4268, an amendment on 3966, two
+not-errata lines; three decisions entries and one corrected. Lessons: two
+became gates (the heading reading of `source:check`; the T-shape pair the
+geometry lint now asks for), one lint went on
+(`next-section-reference-without-section`), eight became rule sentences
+(the completion audit section and the seven playbook items above), the rest
+is this entry.
+
+### For Derek
+
+1. **Appendix G's N₂O₄(*g*) row makes the book disagree with itself.**
+   16.4's Check Your Learning, worked from the appendix, keys 0.32 for
+   N₂O₄ ⇌ 2NO₂ at 25 °C; the same page's exercise prints K_P = 0.142 for
+   that reaction, and 18.7 and 13.2 print 6.86 for its reverse. NBS gives
+   9.16, 97.89, 304.29 for the row (11.1, 99.8, 304.4 printed), which
+   makes the key 0.15. Not changed: the row is no transposed digit, and
+   the standing rule is that an appendix value from another compilation
+   is not a defect. *Recommendation:* one Source note under 16.4's Check
+   Your Learning saying the appendix's values give this constant and that
+   the exercise below and Section 18.7 print one about half as large,
+   from other data; no key moves. To take the other side, correct the row
+   to the NBS values as hydrazine's was, which re-keys 16.4's item (0.15)
+   and every item worked from that row — count them first.
+2. **Six common-ion model answers of 15.1 list only the slightly soluble
+   salt's ions** where the questions ask for "all solute species", as the
+   source's answers do. *Recommendation:* leave; completing them is all
+   six together, with one erratum.
+3. **5.3's "26,000 gallons of biofuel per hectare" has no source**, and
+   5.2's "35 calorimeters" sits behind a paywall. *Recommendation:* keep
+   both as printed, with no note: neither is shown wrong.
+4. **12.1's rubric holds a learner's tangent estimate to "0.012 mol/L/s".**
+   *Recommendation:* keep; the line is the source's answer, and a
+   self-check is self-scored.
+5. **20.3's condensed key shows no "="**, as the source prints it and the
+   rule says. *Recommendation:* keep the rule.
+6. **1.4's scientific-notation link** now ends at a bare address that
+   refuses TLS; a script calls that unreachable, not dead.
+   *Recommendation:* open it in Chrome; if it does not land, its register
+   row takes `"browser": "dead"` and the footer its clause.
+7. **Thirty-six media files no page uses** (34 ICE-table images of
+   chapters 13–15, two of 16.4's scenarios) still ship.
+   *Recommendation:* delete them with their manifest entries in a small
+   run of its own.
+8. **The lint candidates the consolidation named and did not build** stay
+   unbuilt. *Recommendation:* leave them for the next physical-sciences
+   book, which will meet the shapes again.
+
+### Next
+
+The status change: `complete` on the cover, in the source lock and map,
+and in `AGENTS.md`.

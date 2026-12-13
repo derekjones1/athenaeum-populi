@@ -275,7 +275,7 @@ there is enough difference (2.165 g/mL NaCl and 3.052 g/mL SrCl₂) that this me
 | Sr | Se |
 | Al | O |
 
-{{< selfcheck question="Predict the formulas for the nine compounds that may form when each species in column 1 of the table above reacts with each species in column 2." hint="Write each nonmetal as the substance it exists as, find the charge each element’s ion takes, and balance each equation." >}}
+{{< selfcheck question="Predict the formulas for the nine compounds that may form when each species in column 1 of the table above reacts with each species in column 2." hint="Write each nonmetal as the substance it exists as, find the charge each element’s ion takes, and balance each equation; for sodium with oxygen, reread the paragraph in Section 18.9 Occurrence, Preparation, and Compounds of Oxygen on what the group 1 metals form when heated in pure oxygen." >}}
 $\ce{2Na + I2 -> 2NaI}$, $\ce{2Na + Se -> Na2Se}$, $\ce{2Na + O2 -> Na2O2}$
 
 $\ce{Sr + I2 -> SrI2}$, $\ce{Sr + Se -> SrSe}$, $\ce{2Sr + O2 -> 2SrO}$

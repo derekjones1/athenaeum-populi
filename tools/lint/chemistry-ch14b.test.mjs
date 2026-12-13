@@ -273,12 +273,13 @@ test('3b. "the next section" / "the previous section" names the section meant, o
   assert.deepEqual(run('<small>Changes: “the next section” followed by the section meant.</small>'), [], 'the footer is not read');
 });
 
-test('all four lints are on, each measured silent on the book; next-section-reference-without-section is measured, off', () => {
+test('all five lints are on, each measured silent on the book', () => {
   assert.deepEqual(Object.keys(CH14B_LINTS), ['added-closing-undisclosed', 'selfcheck-answers-later-item', 'in-chapter-reference-without-section', 'bullet-in-formula', 'next-section-reference-without-section']);
-  assert.deepEqual([...CH14B_LINTS_ON], Object.keys(CH14B_LINTS).filter((name) => name !== 'next-section-reference-without-section'));
+  assert.deepEqual([...CH14B_LINTS_ON], Object.keys(CH14B_LINTS));
   const bad = page142(PRACTICE_CLAUSE);
   assert.ok(lintLeaks(bad, CHEM).errors.some((e) => /the Practice items close with an added sentence/.test(e)), 'lint 1 through lintLeaks');
   assert.ok(lintLeaks('As introduced in another chapter of this text, acid-base chemistry.\n', CHEM).errors.some((e) => /names the section meant/.test(e)), 'lint 3 through lintLeaks');
+  assert.ok(lintLeaks('The previous section introduced molarity.\n', CHEM).errors.some((e) => /a reference to a neighbouring section/.test(e)), 'lint 3b through lintLeaks');
   assert.ok(!lintLeaks(bad, BIO).errors.some((e) => /added sentence/.test(e)), 'Chemistry only');
 });
 

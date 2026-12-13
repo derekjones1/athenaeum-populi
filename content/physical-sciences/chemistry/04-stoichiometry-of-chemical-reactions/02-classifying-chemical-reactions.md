@@ -714,21 +714,20 @@ acid-base
 oxidation-reduction
 {{< /multiplechoice >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(s) + Br2(l) ->}$ $\ce{CaBr2(s)}$." hint="Classify by the definitions of the three types, then name the more specific kind of reaction." >}}
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(s) + Br2(l) ->}$ $\ce{CaBr2(s)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
 Oxidation-reduction (addition).
 ===CHECKS===
 oxidation-reduction
-(addition)
 {{< /selfcheck >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(OH)2(aq) + 2HBr(aq) ->}$ $\ce{CaBr2(aq) + 2H2O(l)}$." hint="Classify by the definitions of the three types, then name the more specific kind of reaction." >}}
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{Ca(OH)2(aq) + 2HBr(aq) ->}$ $\ce{CaBr2(aq) + 2H2O(l)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
 Acid-base (neutralization).
 ===CHECKS===
 acid-base
 (neutralization)
 {{< /selfcheck >}}
 
-{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{C6H12(l) + 9O2(g) ->}$ $\ce{6CO2(g) + 6H2O(g)}$." hint="Classify by the definitions of the three types, then name the more specific kind of reaction." >}}
+{{< selfcheck question="Indicate what type, or types, of reaction the following represents: $\ce{C6H12(l) + 9O2(g) ->}$ $\ce{6CO2(g) + 6H2O(g)}$." hint="Classify by the definitions of the three types, then name any more specific kind of reaction this section defines." >}}
 Oxidation-reduction (combustion).
 ===CHECKS===
 oxidation-reduction

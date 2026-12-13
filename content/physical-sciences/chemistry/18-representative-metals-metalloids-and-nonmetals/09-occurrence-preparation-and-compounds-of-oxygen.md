@@ -149,7 +149,7 @@ Alumina (Al₂O₃) occurs in nature as the mineral corundum, a very hard substa
 Zinc oxide, ZnO, was a useful white paint pigment; however, pollutants tend to discolor the compound. The compound is also important in the manufacture of automobile tires and other rubber goods, and in the preparation of medicinal ointments. For example, zinc-oxide-based sunscreens, as shown in the photograph below, help prevent sunburn. The zinc oxide in these sunscreens is present in the form of very small grains known as nanoparticles. Lead dioxide is a constituent of charged lead storage batteries. Lead(IV) tends to revert to the more stable lead(II) ion by gaining two electrons, so lead dioxide is a powerful oxidizing agent.
 
 {{< mediafigure src="chemistry/CNX_Chem_18_09_Sunblock" kind="photo" alt="A photograph of a hand spreading thick white cream over the skin of a hairy lower leg, with pavement in the background." >}}
-Zinc oxide protects exposed skin from sunburn. (credit: modification of work by "osseous"/Flickr)
+Zinc oxide protects exposed skin from sunburn. (credit: modification of work by “osseous”/Flickr)
 {{< /mediafigure >}}
 
 ### Peroxides and Superoxides

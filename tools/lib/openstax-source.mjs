@@ -614,6 +614,14 @@ function localInteractions(body) {
   }));
 }
 
+const GREEK_MACROS = {
+  alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η',
+  theta: 'θ', iota: 'ι', kappa: 'κ', lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', pi: 'π', rho: 'ρ',
+  sigma: 'σ', tau: 'τ', upsilon: 'υ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Xi: 'Ξ', Pi: 'Π', Sigma: 'Σ', Phi: 'Φ',
+  Psi: 'Ψ', Omega: 'Ω',
+};
+
 function markdownPlainText(markdown) {
   return decodeXmlEntities(markdown
     .replace(/```[\s\S]*?```/g, ' ')
@@ -632,6 +640,12 @@ function markdownPlainText(markdown) {
     // KaTeX — precalculus 6.2's two tan objectives audited at 75–80% for a
     // year on exactly this.
     .replace(/\\(sin|cos|tan|sec|csc|cot|arcsin|arccos|arctan|sinh|cosh|tanh|ln|log|exp)\b/g, ' $1 ')
+    // A Greek letter or a degree sign set in KaTeX IS a character of the
+    // heading: the source prints "E° and ΔG°" where the page writes
+    // `$E^\circ$ and $\Delta G^\circ$`, and the macro sweep below would leave
+    // "E^ and G^" (Chemistry 17.4's heading audited at 33% on exactly this).
+    .replace(/\^\s*\{?\s*\\circ\s*\}?/g, '°')
+    .replace(/\\([A-Za-z]+)(?![A-Za-z])\s*/g, (macro, name) => (GREEK_MACROS[name] ? `${GREEK_MACROS[name]} ` : macro))
     .replace(/\\[A-Za-z]+\*?/g, ' ')
     .replace(/[`*_~#$|>{}\[\]()]/g, ' '));
 }
@@ -1256,11 +1270,16 @@ export function verifyCommittedSourceMap(repositoryRoot, lock = loadSourceLock(r
   return { errors, map, expectedCount: expected.size, actualCount: actual.size };
 }
 
-function matchHeadings(sourceHeadings, localHeadings) {
+// The source prints a delta joined to its symbol in one module ("E° and
+// ΔG°", 17.4) and apart in another ("Predicting the Sign of Δ S", 16.2);
+// a heading is compared with the delta as a token of its own on both sides.
+const splitDelta = (heading) => String(heading).replace(/([\u0394\u2206])(?=\p{L})/gu, '$1 ');
+
+export function matchHeadings(sourceHeadings, localHeadings) {
   return sourceHeadings.map((sourceHeading) => {
     let best = { heading: '', score: 0 };
     for (const localHeading of localHeadings) {
-      const score = tokenSimilarity(sourceHeading, localHeading);
+      const score = tokenSimilarity(splitDelta(sourceHeading), splitDelta(localHeading));
       if (score > best.score) best = { heading: localHeading, score };
     }
     return { sourceHeading, localHeading: best.heading, score: best.score };

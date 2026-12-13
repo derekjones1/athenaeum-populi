@@ -11,6 +11,7 @@ import {
   loadSourceLock,
   normalizeSemanticText,
   normalizeText,
+  matchHeadings,
   parseCollectionXml,
   parseLocalSection,
   parseModuleXml,
@@ -587,4 +588,17 @@ test('the Chemistry appendices are mapped, A through M, each to its back-matter 
   assert.equal(map.books.biology.mappedAppendices, undefined);
   assert.doesNotMatch(formatBookSummaryLine('biology', map.books.biology), /appendices/);
   assert.deepEqual(verifyCommittedSourceMap(repositoryRoot).errors, []);
+});
+
+test('a heading set in KaTeX is located: a Greek macro and a degree sign are characters, and a delta is a token of its own on both sides', () => {
+  const page = (heading) => parseLocalSection(['---', 'title: T', '---', '', `## ${heading}`, '', 'Prose.'].join('\n')).headings;
+  const score = (source, local) => matchHeadings([source], page(local))[0].score;
+  // 17.4: the source joins the delta to its symbol.
+  assert.equal(score('E° and ΔG°', '$E^\\circ$ and $\\Delta G^\\circ$'), 1);
+  assert.equal(score('E° and K', '$E^\\circ$ and $K$'), 1);
+  // 16.2 and 16.4: the source sets it apart.
+  assert.equal(score('Predicting the Sign of Δ S', 'Predicting the Sign of $\\Delta S$'), 1);
+  assert.equal(score('What’s “Free” about Δ G ?', 'What’s “Free” about $\\Delta G$?'), 1);
+  // A different symbol is still a different heading.
+  assert.ok(score('Predicting the Sign of Δ S', 'Predicting the Sign of $\\Delta H$') < 1);
 });

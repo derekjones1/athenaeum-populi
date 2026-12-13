@@ -269,6 +269,7 @@ Cl is more electronegative than Br
 {{< textin
   question="Predict the molecular geometry and draw a Lewis structure for the following: ClF₃. You may wish to review the chapter on chemical bonding and molecular geometry ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/) and [Section 7.6 Molecular Structure and Polarity](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/06-molecular-structure-and-polarity/)). Enter the molecular geometry."
   answer="T-shaped"
+  accept="t-shape"
   hint="Count the regions of electron density around the central atom in its Lewis structure, and recall the arrangement VSEPR theory gives for that number and where the lone pairs go in it, as in Section 7.6 Molecular Structure and Polarity."
 >}}
 

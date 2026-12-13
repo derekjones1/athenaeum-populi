@@ -14,8 +14,8 @@ changes in energy as well as matter. Societies at all levels of development
 could not function without the energy released by chemical reactions. In 2012,
 about 85% of US energy consumption came from the combustion of petroleum
 products, natural gas, coal, wood, and garbage. We use this energy to produce electricity
-(38%); to transport food, raw materials, manufactured goods, and people (27%);
-for industrial production (21%); and to heat and power our homes and
+(40%); to transport food, raw materials, manufactured goods, and people (28%);
+for industrial production (22%); and to heat and power our homes and
 businesses (10%). (US Energy Information Administration, *Primary Energy
 Consumption by Source and Sector, 2012*. Data derived from US Energy
 Information Administration, *Monthly Energy Review* (January 2014).) While
@@ -32,6 +32,8 @@ on thermal energy.
 
 *Source note:* the source’s list of fuels leaves out natural gas, which the 85% includes: in the US Energy Information Administration’s figures for 2012, petroleum, coal, and biomass together supplied about 61% of primary energy consumption and natural gas about 28% ([Monthly Energy Review, Table 1.3](https://www.eia.gov/totalenergy/data/monthly/)).
 
+*Source note:* the four shares above are the percentages the cited chart prints for its sectors ([archived copy](https://web.archive.org/web/2014/http://www.eia.gov/totalenergy/data/monthly/pdf/flow/css_2012_energy.pdf)); the source prints 38%, 27%, and 21% for electricity, transportation, and industry, which are the chart’s energy figures for those sectors in quadrillion Btu (38.1, 26.7, and 20.6), not their percentages.
+
 ## Sections
 
 - **Energy Basics** — defining energy, distinguishing types of energy, and the energy changes that accompany chemical and physical changes; heat, thermal energy, and temperature; specific heat and heat capacity; and calculations involving heat, specific heat, and temperature change.
@@ -40,4 +42,4 @@ on thermal energy.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 5: Thermochemistry](https://openstax.org/books/chemistry-2e/pages/5-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s footnote, a citation, moved into the text as a parenthetical after the sentence it supports, with its bare web address dropped; natural gas added to the list of fuels behind the 85% figure, with a Source note; the source’s chapter outline is rendered here as the list of sections.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 5: Thermochemistry](https://openstax.org/books/chemistry-2e/pages/5-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the chapter-opening image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows; the source’s footnote, a citation, moved into the text as a parenthetical after the sentence it supports, with its bare web address dropped; natural gas added to the list of fuels behind the 85% figure, with a Source note; the shares of electricity, transportation, and industry corrected to the percentages the cited chart prints, 40%, 28%, and 22%, where the source prints the chart’s quadrillion Btu, with a Source note; the source’s chapter outline is rendered here as the list of sections.</small>

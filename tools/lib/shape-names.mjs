@@ -17,7 +17,7 @@ export const SHAPES = Object.freeze([
   { forms: ['trigonal pyramidal', 'trigonal pyramid'], pairs: [['trigonal pyramidal', 'trigonal pyramid']] },
   { forms: ['trigonal bipyramidal', 'trigonal bipyramid'], pairs: [['trigonal bipyramidal', 'trigonal bipyramid']] },
   { forms: ['seesaw', 'see saw', 'seesaw shaped', 'sawhorse', 'saw horse', 'sawhorse or seesaw'], pairs: [['seesaw', 'see saw'], ['sawhorse', 'saw horse']] },
-  { forms: ['t-shaped'] },
+  { forms: ['t-shaped', 't-shape'], pairs: [['t-shaped', 't-shape']] },
   { forms: ['octahedral', 'octahedron'], pairs: [['octahedral', 'octahedron']] },
   { forms: ['square pyramidal', 'square pyramid'], pairs: [['square pyramidal', 'square pyramid']] },
   { forms: ['square planar'] },

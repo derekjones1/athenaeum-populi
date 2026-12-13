@@ -102,8 +102,9 @@ an item. So:
     typing sentence of a nuclide or a hydrate. A lettered example gives one
     part, its lead-in restated for the one, and an example that answers
     with several quantities gives one of them, the stem closing with the
-    sentence that says which (the ledger records the choice): two of a
-    section's items are never two answers of one example. A parenthetical
+    sentence that says which, or its asks restated for the one (the ledger
+    records the choice): two of a section's items are never two answers of
+    one example. A parenthetical
     pointer to a picture or a table that gives the question nothing it
     lacks — "(shown in the photograph below)"; "(see the table above)"
     after a factor the question itself prints — is dropped, since a

@@ -69,7 +69,7 @@ differences:
 
    | `<note class>` | First line |
    |---|---|
-   | `link-to-learning` | `**Link to Learning**` (no title; the link text describes the destination) |
+   | `link-to-learning` | `**Link to Learning**` (no title; **the link covers the noun phrase that names the destination**, with the source's words that describe it: "a [video of the complex mixture of compounds present in *aqua regia* dissolving it into solution](…)") |
    | `everyday-life` | `**Chemistry in Everyday Life.** *Title.*` |
    | `sciences-interconnect` | `**How Sciences Interconnect.** *Title.*` |
    | `chemist-portrait` | `**Portrait of a Chemist.** *Title.*` |
@@ -476,15 +476,23 @@ finished page; an author still lists only the first two kinds.
   added datum and the appendix parenthesis (page-skeleton rule 9) are one
   parenthesis, the datum first**: "(The water forms as a gas. Standard
   entropies are in Appendix G.)".
-- **A stem that needs an example, an exercise, or a figure of another section** keeps
-  the source's words with the reference named by title and section and
-  linked by page-skeleton rule 9 ("the example “Heat Flow in an
+- **A stem that needs an example, an exercise, or a figure the page does
+  not print carries into the stem what the key depends on.** One of
+  another section keeps the source's words with the reference named by
+  title and section and linked by page-skeleton rule 9 ("the example “Heat Flow in an
   Instant Ice Pack” in [Section 5.2 Calorimetry](/physical-sciences/chemistry/05-thermochemistry/02-calorimetry/)"),
   then restates in one parenthesis every GIVEN datum the key depends on —
-  never the example's result or the exercise's answer (gate). A table of another section is named by its
-  describing phrase and section, never by a table number. "Table N.M" and
-  "Figure N.M" are refused everywhere but the footer and the Source notes
-  (lint).
+  never the example's result or the exercise's answer (gate). A stem that
+  asks about each part of another exercise ("Determine the number of
+  moles and the mass requested for each reaction in [Exercise 4.40]";
+  "…each cell in the previous exercise") and is answered part by part is
+  one item per answered part: this exercise's lead-in restated for one,
+  then the referenced exercise's part VERBATIM — the reaction, the cell,
+  the complex, with its data (the source gates match that part) — and the
+  footer says the parts were restated from the omitted exercise. A table
+  of another section is named by its describing phrase and section, never
+  by a table number. "Table N.M" and "Figure N.M" are refused everywhere
+  but the footer and the Source notes (lint).
 - **A reaction inline in BODY text too long for a phone's line is split
   after its arrow into two math spans**, as a stem's is (browser test), and
   **no period, comma, or semicolon stands inside `\ce{…}` or ends an
@@ -505,14 +513,6 @@ finished page; an author still lists only the first two kinds.
   that asks about "the underlined item" keeps the `<u>` and closes its question with the
   sentence "(The underlined item is “Ni powder”.)", before any "Enter …" sentence (lint: the underlined
   words named in a parenthesis of the stem).
-- **A stem that asks about each part of ANOTHER exercise** ("Determine
-  the number of moles and the mass requested for each reaction in
-  [Exercise 4.40]"; "…each cell in the previous exercise") and is answered
-  part by part is one item per answered part: this exercise's lead-in
-  restated for one, then the referenced exercise's part VERBATIM — the
-  reaction, the cell, the complex, with its data (the source gates match
-  that part). The footer says the parts were restated from the omitted
-  exercise.
 - **An item bound to a figure or table** says "the figure above" or "the
   table above", so the answer ledger binds them, directly after the words
   for the data and never after an equation ("the following data, shown in
@@ -524,7 +524,11 @@ finished page; an author still lists only the first two kinds.
   words its description says — alt, caption, or file name — that single it
   out (a lint: 9.5's graph says Xe to He, never "noble gases"). **Where a
   paragraph names two figures, each gets a describing phrase and "above"
-  or "below"**, never a bare "the figure below" twice.
+  or "below"**, never a bare "the figure below" twice. A parenthesis
+  after the reaction that says which table of the page holds its data
+  ("(Standard reduction potentials are in the table of selected standard
+  reduction potentials above.)") is not a binding phrase, and may follow
+  the equation.
 - **A lettered part that is only an image** ("(a) [structure] (b)
   [structure]", 2.4) has no words of its own: its `mediafigure` goes
   directly above its item or items, and each stem is the lead-in restated
@@ -1196,7 +1200,10 @@ digits, never states the shape of the result. The line is drawn by pairs:
   short of it, or states something false is completed or corrected**. The
   source's words stay; only what the defect needs is added or changed, in
   the book's voice, and a false statement is corrected, not left beside its
-  correction. The rubric clauses are runs of the new model answer; a
+  correction. The rubric clauses are runs of the new model answer, and
+  **a rubric clause never checks what the model answer calls wrong**
+  (18.8: the Cl₂ part's clause loses the "(l)" of PCl₅ that the answer's
+  added sentence says is not its state); a
   Source note directly after the block says what the source's answer
   prints or leaves out; the footer names it; an erratum and a
   `DISCLOSED_DEVIATIONS` `solution` entry follow. **A universal in a model
@@ -1343,6 +1350,15 @@ digits, never states the shape of the result. The line is drawn by pairs:
   that does not round to Appendix M's row, with no Source note that names
   the nuclide and links the appendix); a key that moves with it takes its "the answer graded …"
   note first.
+- **A misprint in a source stem or figure caption is printed corrected,
+  with a Source note, a footer clause, and an erratum** — the core's
+  no-note rule is for a one-word typo in running text. A stem's note
+  follows the item, after the self-check under it, and says only that the
+  stem, and a model answer changed to match it (a `solution` deviation),
+  differ from the source's print, naming neither form; a caption's note
+  follows the figure and names the source's form and what the page follows
+  instead (16.2: "the source’s caption spells the name “Nicholas”; the
+  spelling here is the one this section’s text uses").
 - **A part that leans on an earlier part restates that part's GIVEN data,
   never its result — and not a datum that answers an earlier part** (9.5's
   balloon: parts (d)–(f) restate the cool air's density and the hot air's
@@ -2562,6 +2578,14 @@ closing with the one it asks for ("Enter the pressure in kilopascals.")
 
 `selfcheck` with the figure in the model answer ("Figures")
 
+- **A Lewis structure's hint opens "Count the valence electrons, adding
+  one for each unit of negative charge"**, with "and removing one for each
+  unit of positive charge" where a part of its exercise is a cation, then
+  names the next step: "then join the atoms as the formula groups them and
+  place the remaining electrons as lone pairs." — or, where a geometry is
+  asked with the drawing, "place the bonds and lone pairs, then count the
+  regions of electron density around the central atom and apply VSEPR
+  theory."
 - An ion's drawing has a rubric clause for its brackets and charge, worded
   from the model answer's own sentence (18.7's five ions: "square brackets" and the
   charge outside them).
@@ -2613,12 +2637,12 @@ geometry about the P atoms."
   above the next part's field prints its key (lint, the "directly above"
   leak).
 
-**A geometry name's `accept` members are the forms the module prints, and
+**A geometry name's `accept` members are the forms the book prints, and
 the shape's other form**: a key that is the adjective takes the solid's noun
 and a key that is the noun takes the adjective — `tetrahedron` beside
 `tetrahedral`, `octahedron` beside `octahedral`, `trigonal pyramid`,
-`trigonal bipyramid`, `square pyramid` beside theirs — and `seesaw` takes
-its open form, `see saw`. A name with a word after it ("tetrahedral
+`trigonal bipyramid`, `square pyramid` beside theirs, `t-shape` (written
+lower-case) beside `T-shaped` — and `seesaw` takes its open form, `see saw`. A name with a word after it ("tetrahedral
 geometry") is never a member (lint `geometry-accept-set`, the one rule for
 both: the pair is required on every page and every check, on any plain
 `textin` keyed with a paired name). A second name the book prints for the shape is a member too
@@ -2839,7 +2863,6 @@ Rules for the key and the stem:
     statements to take them from ("Take each product to be the oxide that
     this section says forms when the metal is heated in air."), and the
     footer discloses it.
-- **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
 - **The stem is prose** — a `textin` question takes no `$…$` (lint) — so a
@@ -3231,6 +3254,7 @@ Rules for the key and the stem:
   the reaction is written with whole salts and the key shows only the ions,
   "Omitting spectator ion identities," — the page's own schematics write
   whole salts, so without it the salt form is a second right answer.
+- **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **The closing sentence** (lint): "Type | for a single line and || for
   the double line, and leave out concentrations." — "Type | for a single
   line and || for the double line." where the stem already says to omit
@@ -3924,14 +3948,37 @@ was decided:
   question keyed with what its Solution prints (gate: `npm run kc --
   sources`).
 
+## Completion audit
+
+**When the book's last section and last Knowledge Check have landed, a cold
+random sample is the completion measure, and no book-wide re-review or alt
+pass follows it.** The draw is seeded and stratified by Knowledge Check
+block: 20 graded items (kinds in proportion), 5 selfchecks, and 9 figures
+a block. One fresh Opus checker a block does all of its cold work first
+and writes it down — the blind solver's method on masked pages
+(`solve:emit --pages-out`, `docs/briefs/chemistry/solve.md`), each
+selfcheck answered from the masked page, each image inventoried before its
+alt, `longdesc`, or caption is read — and only then opens the live page and
+the raw CNXML. The parent grades the answer files with `solve:compare`,
+types every "also defensible" answer into the live grader, and verifies
+every flag on the module or the image; a fix follows
+`docs/re-review/README.md`. The audit also runs `npm run source:check --
+--bundle chemistry-bundle`, which must locate every section, objective, and
+heading, and `npm run check:external-links` on the book, every address
+that does not answer already a row of the register.
+
 ## What is still open
 
 - `verify:source-tables` holds a section page's tables only to the
   source's rows and the numbers of their numeric cells; their other cells
   are read by the author and the checker.
-- Item forms the text fields do not read are a `selfcheck` until the
-  chapter that meets them settles a form ("Formulas and equations", "Not
-  read by these forms").
+- Item forms no text field reads stay a `selfcheck`: a drawing, a part
+  with more than one right equation (`open-equation`), the quantum-number
+  sets of several electrons at once (`quantum-numbers`), a fraction with no
+  exact decimal (`probability`), a value that needs a construction drawn
+  by hand (`graph-reading`), and a part the answer marks in bold
+  (`bold-marked-part`). Every form that "Not read by these forms"
+  ("Formulas and equations") names has its own section.
 - On an appendix's own page a long table's header row scrolls out of view
   (a sticky header needs a table render hook, which would change every
   table on the site); opened from a section, the heading row stays.
@@ -3972,10 +4019,6 @@ was decided:
 - No gate evaluates the numbers of a display chain (9.4's √15.872 = 4).
 - `verify:replay` passes a stem number typed back with fewer figures (40
   for the stem's 40.0) as a coincidence.
-- `next-section-reference-without-section` (`tools/lint/chemistry-ch14b.mjs`)
-  is built and off: 8 hits in chapters 1–17 (1.4, 3.2, 3.4, 5.3, 10.4,
-  11.4 twice, 17.3), each to be read for whether "the next section" is a
-  passage of the same page or a neighbouring page.
 - `chemistry-shapes.mjs` reads a keyed answer that opens "Yes," or "No,"
   as a sentence, not the `yes-or-no` row (18.1 printed 11).
 - No lint reads an added question that presumes a yes/no choice's answer

@@ -147,9 +147,9 @@ $$\begin{aligned} &\ce{NH2Cl(aq) + NH3(aq) + OH-(aq) ->} \\ &\qquad \ce{N2H4(aq)
 
 Anhydrous hydrazine is relatively stable in spite of its positive free energy of formation:
 
-$$\ce{N2(g) + 2H2(g) -> N2H4(l)} \qquad \Delta G^\circ_\text{f} = 149.4\ \text{kJ}\ \text{mol}^{-1}$$
+$$\ce{N2(g) + 2H2(g) -> N2H4(l)} \qquad \Delta G^\circ_\text{f} = 149.3\ \text{kJ}\ \text{mol}^{-1}$$
 
-*Source note:* the free energy of formation above is from [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), which gives 149.43 kJ/mol; the source prints 149.2 kJ/mol.
+*Source note:* the free energy of formation above is from [Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/), which gives 149.34 kJ/mol; the source prints 149.2 kJ/mol.
 
 Hydrazine is a fuming, colorless liquid that has some physical properties remarkably similar to those of H₂O (it melts at 2 °C, boils at 113.5 °C, and has a density at 25 °C of 1.00 g/mL). It burns rapidly and completely in air with substantial evolution of heat:
 

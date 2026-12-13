@@ -3369,10 +3369,6 @@
     "result": "agrees"
    }
   },
-  "0585fa1357f18905": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp89395536 part (c) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer)"
-  },
   "0590fc660780c398": {
    "verdict": "ok",
    "note": "source exercise fs-idm14659040 member C₂H₂: 26.038 < 31.998, no; source omits C₂H₂ | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
@@ -6432,14 +6428,6 @@
     "result": "agrees"
    }
   },
-  "0b00dfaeaea98ab9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp168859936 (printed 43): source 17.5 MeV; β⁺ with atom masses Δm 0.0182 amu → 16.956 MeV → 17.0; last-digit:0 by parent ruling (stem prints every constant); hint rewritten; hint asks what each atom's mass includes (rulings 15, nearest the Hints rule allows); stem states the masses are of neutral atoms, electrons included (blind solve)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "0b01848b2222f4e5": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -6692,10 +6680,6 @@
     "by": "fable-solver-B",
     "result": "agrees"
    }
-  },
-  "0b65f5487730ded9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp187127952 part (d); model answer shows the source answer image CNX_Chem_18_03_Exercise2d_img, sentences describe it"
   },
   "0b6a033c7101223b": {
    "verdict": "ok",
@@ -9070,6 +9054,14 @@
     "result": "agrees"
    }
   },
+  "0f72d6f0ca70175c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm48157456 (printed 105) part (e), key the geometry label printed under the answer image | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0f75d4626c2e12a2": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -11258,6 +11250,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "132c54dd044a71cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (c); model answer shows the source answer image CNX_Chem_18_03_Exercise2c_img, sentences describe it | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "1331603a2c41bdc2": {
    "verdict": "ok",
@@ -18751,10 +18747,6 @@
     "result": "agrees"
    }
   },
-  "1fbb83645a6abf40": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp128725184: model answer = source solution"
-  },
   "1fbcabd310c1b860": {
    "verdict": "ok",
    "note": "source exercise fs-idp23072; key = source solution, re-derived against the CNXML and recomputed from the periodic table"
@@ -20468,10 +20460,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "22bb4d1e16bcebe6": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp9296992 part (b): drawing Exercise5b_img and the source's two sentences whole, describing and flaw sentences added (R1), bracket clause (R4)"
   },
   "22be7cbab3afe12a": {
    "verdict": "ok",
@@ -29848,10 +29836,6 @@
     "result": "agrees"
    }
   },
-  "3356046c43ab8946": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp187127952 part (b); model answer shows the source answer image CNX_Chem_18_03_Exercise2b_img, sentences describe it"
-  },
   "335b91301d3c9842": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -31902,6 +31886,14 @@
     "result": "agrees"
    }
   },
+  "370dacd101defa92": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm84405632 first answer: 0.693/5.95e-4 = 1165 s -> 1.16e3; source 1.16 × 10^3 s; 'shown in the figure above' moved after 'Cyclopropane' Completion audit fix pass, December 13, 2026: the stem prints \"was once used as an anesthetic\" where the source prints \"is used\" (erratum 4266); key unchanged; blind-solved again in agreement.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "37153dc446ef27f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -32292,10 +32284,6 @@
     "result": "agrees"
    }
   },
-  "37bd0993a6f7e06f": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp9296992 part (c): drawing Exercise5c_img and the source's two sentences whole, describing sentence added, bracket clause (R4)"
-  },
   "37bf7d772722fca4": {
    "verdict": "ok",
    "note": "kept selfcheck rather than a second graded item over the same fact as the shift/drift textin. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -32432,14 +32420,6 @@
   "382900e7ad38b033": {
    "verdict": "ok",
    "note": "source exercise fs-id1167742490714 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "382d056ffc2fe33d": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm48157456 (printed 105) part (e), key the geometry label printed under the answer image",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -36846,6 +36826,10 @@
     "result": "agrees"
    }
   },
+  "3ffc44f710b47ed0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp111201728 (printed 3), nine equations in \\ce math one line per metal, first corrected Na + I2 -> 2NaI to 2Na + I2 -> 2NaI (parent decision 1); rubric three clauses, one per metal of column 1 [parent, fix check: hint reworded; model answer and rubric unchanged] | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "3fffe2d65825c75a": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -39877,6 +39861,10 @@
   "454d12973cb79254": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "454facf74a42b435": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (a); model answer shows the source answer image CNX_Chem_18_03_Exercise2a_img, sentences describe it | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "45508d4e9425a1cf": {
    "verdict": "ok"
@@ -48240,10 +48228,6 @@
     "result": "agrees"
    }
   },
-  "54377a36c657a067": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp89395536 part (b) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer)"
-  },
   "5438709bb3d73ab8": {
    "verdict": "ok",
    "note": "RQ fs-id1532146 key D heart; fs-id2058606 'first functional organ to develop'",
@@ -50958,6 +50942,14 @@
   "58ffc1d6ad84a1c0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5902a292ef43ae41": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp149802032 — Enter the equilibrium partial pressure of N₂O₃; re-derived against the CNXML; form sig-figs:3 last-digit:0; last-digit:0 though R is fetched: every common R with 298.15 K gives 1.90, and last-digit:1 would grade the stem's 1.91 Completion audit fix pass, December 13, 2026: stem gained \"Take 25 °C as 298.15 K.\" in its parenthesis (the key is 1.89 at 298 K and 1.90 at 298.15 K); key unchanged; blind-solved again in agreement.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -54944,6 +54936,10 @@
     "result": "agrees"
    }
   },
+  "5ff6dfd19efd34e9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp89395536 part (b) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer) | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "5ffd313a0ac2c876": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56910,6 +56906,10 @@
     "result": "agrees"
    }
   },
+  "6416985c163b77f2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (e); model answer shows the source answer image CNX_Chem_18_03_Exercise2e_img, sentences describe it | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "6422bfbd7d7b2ade": {
    "verdict": "ok",
    "note": "source exercise fs-id1167662570697 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -58436,6 +58436,10 @@
     "result": "agrees"
    }
   },
+  "673f86990d606936": {
+   "verdict": "ok",
+   "note": "4.2 self-check, Ca + Br2 -> CaBr2: the model answer is the source solution word for word (m68793; erratum 3014 records its undefined word 'addition'); the completion audit (December 13, 2026) took the rubric line '(addition)' out, since neither the page nor the module defines the term; re-read by the parent"
+  },
   "6740c8fa3936e257": {
    "verdict": "ok",
    "note": "Microbiology 8.7 source CYU selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the in situ and ex situ bioremediation paragraph; states the section names no benefit)"
@@ -58820,10 +58824,6 @@
   },
   "67ef05cdd8c5d173": {
    "verdict": "ok"
-  },
-  "67f112911e701b72": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp187127952 part (c); model answer shows the source answer image CNX_Chem_18_03_Exercise2c_img, sentences describe it"
   },
   "67f5849629dfdded": {
    "verdict": "ok",
@@ -59342,6 +59342,14 @@
   },
   "68da745d8a44d864": {
    "verdict": "ok"
+  },
+  "68dc533e732b8d68": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm16601024 part (c): 'sp3 hybridization' Completion audit fix pass, December 13, 2026: closing now names the anion (\"Enter the hybridization of boron in the anion.\"), boron in H₃BO₃ itself being sp²; key unchanged; blind-solved again in agreement.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "68e0cffb7f486293": {
    "verdict": "ok",
@@ -67845,6 +67853,10 @@
     "result": "agrees"
    }
   },
+  "785ebf7e10ac1215": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp128725184: model answer = source solution | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "786225c04f16e406": {
    "verdict": "ok",
    "note": "KC 8 47.1 § body Patterns of Biodiversity (fs-idm45874912), m66707 — parent re-read against the module"
@@ -70991,14 +71003,6 @@
     "result": "agrees"
    }
   },
-  "7dc35e0ebe9bf599": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm84405632 second answer: exp(-5.95e-4*2700) = 0.2006 -> 20 percent; source '20% remains'; closing asks percent (P4-3); rulings round: percent closing with comma",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "7dc63d80e1bf9c94": {
    "verdict": "ok",
    "note": "Prefix table (module m68674, Common Unit Prefixes) row for symbol p: 10^{-12}; key unchanged, symbol quoted, answerDisplay (G8).",
@@ -72439,6 +72443,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "80654a8f3662ea41": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (d); model answer shows the source answer image CNX_Chem_18_03_Exercise2d_img, sentences describe it | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "806596220c250533": {
    "verdict": "ok",
@@ -81453,6 +81461,14 @@
     "result": "agrees"
    }
   },
+  "90e22bddc8ddf1be": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp168859936 (printed 43): source 17.5 MeV; β⁺ with atom masses Δm 0.0182 amu → 16.956 MeV → 17.0; last-digit:0 by parent ruling (stem prints every constant); hint rewritten; hint asks what each atom's mass includes (rulings 15, nearest the Hints rule allows); stem states the masses are of neutral atoms, electrons included (blind solve) Completion audit fix pass, December 13, 2026: stem names its parent \"An unstable atom\" where the source prints ⁸₅B, which is the key of the balanced-equation item below; key unchanged; blind-solved again in agreement.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "90e24e399e37d0f6": {
    "verdict": "ok",
    "note": "Practice #5: quotient rule gives log_b(13)-log_b(17). Matches CNXML solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -85865,10 +85881,6 @@
     "result": "agrees"
    }
   },
-  "987aad54bb2820bb": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp9296992 part (a): drawing Exercise5a_img and the source's two sentences whole, describing sentence and flaw sentence added (R1); Source note after the block with the measured angle (R2, fix check change 2)"
-  },
   "987ef9b0cdb75ec6": {
    "verdict": "ok",
    "note": "source exercise fs-idp608736 part (b): Fe(NO3)3(s) -> Fe3+(aq) + 3NO3-(aq), balances in atoms and charge",
@@ -86043,10 +86055,6 @@
   "98c0985377e1f1c8": {
    "verdict": "ok",
    "note": "Practice (Graphical, ex.33 analog): the source's <problem> is empty; the figure was reconstructed from a 300dpi crop of the rendered PDF (true page 1240): a piecewise-linear zigzag from open(-4,0) through corners at (-2,2),(0,0),(1,1),(3,-2),(4,0) to open(5,-2), then a disconnected curve starting at open(5,3) rising away -- the only discontinuity is the jump at x=5, matching the source's own printed solution 'Discontinuous at x=5.' | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
-  },
-  "98cd18d7ed519843": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp187127952 part (a); model answer shows the source answer image CNX_Chem_18_03_Exercise2a_img, sentences describe it"
   },
   "98d2a07bfc829cca": {
    "verdict": "ok",
@@ -87471,14 +87479,6 @@
   "9b75162e7c5afc53": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "9b781fef6c43ab82": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm84405632 first answer: 0.693/5.95e-4 = 1165 s -> 1.16e3; source 1.16 × 10^3 s; 'shown in the figure above' moved after 'Cyclopropane'",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -91513,10 +91513,6 @@
     "by": "fable-solver-A",
     "result": "agrees"
    }
-  },
-  "a2bf14d0af10814c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp111201728 (printed 3), nine equations in \\ce math one line per metal, first corrected Na + I2 -> 2NaI to 2Na + I2 -> 2NaI (parent decision 1); rubric three clauses, one per metal of column 1 [parent, fix check: hint reworded; model answer and rubric unchanged]"
   },
   "a2c5d042417a84a7": {
    "verdict": "ok",
@@ -115211,14 +115207,6 @@
     "result": "agrees"
    }
   },
-  "cd4109b0f5556521": {
-   "verdict": "ok",
-   "note": "source exercise fs-idm16601024 part (c): 'sp3 hybridization'",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
   "cd41e7e503e4d476": {
    "verdict": "ok",
    "note": "KC 2 9.2 § Gomphosis, m46403",
@@ -115950,6 +115938,10 @@
     "result": "agrees"
    }
   },
+  "ce706983e6e888cb": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (b): drawing Exercise5b_img and the source's two sentences whole, describing and flaw sentences added (R1), bracket clause (R4) | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "ce7923a6de84f0ae": {
    "verdict": "ok",
    "note": "source CT fs-id1425312, solution fs-id2875839 verbatim"
@@ -116450,6 +116442,14 @@
   "cf74f60ac7d506de": {
    "verdict": "ok",
    "note": "source exercise fs-idp15391168 part (b); key 9.0 from solution fs-idp334708000; recomputed with round-half-even [Filed by the author under an earlier hash of this item; carried by the orchestrator after a round-3 edit that changed no key (a hint, a stem period, a datum added to a stem).] | carried 2026-11-29 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cf7d43d5f304d093": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm84405632 second answer: exp(-5.95e-4*2700) = 0.2006 -> 20 percent; source '20% remains'; closing asks percent (P4-3); rulings round: percent closing with comma Completion audit fix pass, December 13, 2026: the stem prints \"was once used as an anesthetic\" where the source prints \"is used\" (erratum 4266); key unchanged; blind-solved again in agreement.",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119077,6 +119077,10 @@
     "result": "agrees"
    }
   },
+  "d46ff4cdec155789": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (a): drawing Exercise5a_img and the source's two sentences whole, describing sentence and flaw sentence added (R1); Source note after the block with the measured angle (R2, fix check change 2) | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "d47836643095e2ea": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -120175,6 +120179,10 @@
   "d691baa243dcf9ca": {
    "verdict": "ok",
    "note": "The domain of ln is (0,infinity), so ln(-500) is undefined for reals; matches CNXML Try It 8, converted to multiple choice since the answer is categorical (undefined), not a number. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "d6969d8c3d26d822": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp187127952 part (b); model answer shows the source answer image CNX_Chem_18_03_Exercise2b_img, sentences describe it | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "d699f4842f7062d1": {
    "verdict": "ok",
@@ -125928,15 +125936,6 @@
     "result": "agrees"
    }
   },
-  "e14f83b914e7fcb9": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp149802032 — Enter the equilibrium partial pressure of N₂O₃; re-derived against the CNXML; form sig-figs:3 last-digit:0; last-digit:0 though R is fetched: every common R with 298.15 K gives 1.90, and last-digit:1 would grade the stem's 1.91",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "adjudicated",
-    "note": "Key 1.90 stands (pinned CNXML m68801, fs-idp149802032: \"P N2O3 = 1.90 atm\"). The book converts with 273.15 exactly (playbook \"A kelvin temperature has the figures its last place gives\"): 298.15 K gives 1.8957 with every value of R; 1.89 follows only from 298 K. last-digit:0 because 1 would grade the stem's own K_P = 1.91 as correct; a response of 1.89 gets the grader's \"Close\" message."
-   }
-  },
   "e154e79a0d641dd8": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -129890,10 +129889,6 @@
   "e8d7a8042965bb88": {
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 330): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
-  },
-  "e8d7fd06f70cdf7c": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp187127952 part (e); model answer shows the source answer image CNX_Chem_18_03_Exercise2e_img, sentences describe it"
   },
   "e8df34378bafff59": {
    "verdict": "ok",
@@ -138165,6 +138160,10 @@
     "result": "agrees"
    }
   },
+  "f7502005061000f4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp89395536 part (c) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer) | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "f750a9ea3379dda0": {
    "verdict": "ok",
    "note": "Source RQ fs-id2352364, key D anuria; table tbl-ch26_02 Anuria <50 mL/day; glossary 50 mL or less.",
@@ -141025,6 +141024,10 @@
     "result": "agrees"
    }
   },
+  "fc2afba239338a73": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp9296992 part (c): drawing Exercise5c_img and the source's two sentences whole, describing sentence added, bracket clause (R4) | carried 2026-12-13 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
   "fc2d2fc0bd1ed72e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663994798 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -142005,10 +142008,6 @@
   "fdd5a73b8b1eca0c": {
    "verdict": "ok",
    "note": "m66407 fs-idm61080288 — model answer is the CNXML solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "fdd5c2ac1d7fcec3": {
-   "verdict": "ok",
-   "note": "source exercise fs-idp89395536 part (a) self-check; shared hint (ruling 8); key (model answer) re-derived against the CNXML; stem's reaction set as $\\ce{}$ by the parent after the fix check (same words, same model answer)"
   },
   "fdd5d596569c3448": {
    "verdict": "ok"

@@ -241,7 +241,7 @@ Many ceramics are composed of silicates. By including small amounts of other com
 
 #### Lewis structures
 
-{{< selfcheck question="Write a Lewis structure for the following molecule: H₃BPH₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for a negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
+{{< selfcheck question="Write a Lewis structure for the following molecule: H₃BPH₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for each unit of negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_03_Exercise2a_img" kind="diagram" alt="A Lewis structure: a boron atom single-bonded to a phosphorus atom, the boron atom single-bonded to three hydrogen atoms and the phosphorus atom single-bonded to three more. No atom has a lone pair." >}}
 {{< /mediafigure >}}
 
@@ -252,7 +252,7 @@ each is single-bonded to three hydrogen atoms
 no atom has a lone pair
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write a Lewis structure for the following ion: BF₄⁻. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for a negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
+{{< selfcheck question="Write a Lewis structure for the following ion: BF₄⁻. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for each unit of negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_03_Exercise2b_img" kind="diagram" alt="A Lewis structure in square brackets with a minus sign at the upper right: a boron atom single-bonded to four fluorine atoms, above, below, left, and right of it. Each fluorine atom has three lone pairs, and boron has none." >}}
 {{< /mediafigure >}}
 
@@ -263,7 +263,7 @@ each fluorine atom has three lone pairs
 written in square brackets with the charge outside
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write a Lewis structure for the following molecule: BBr₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for a negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
+{{< selfcheck question="Write a Lewis structure for the following molecule: BBr₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for each unit of negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_03_Exercise2c_img" kind="diagram" alt="A Lewis structure: a boron atom single-bonded to three bromine atoms, above, right of, and below it. Each bromine atom has three lone pairs, and boron has none." >}}
 {{< /mediafigure >}}
 
@@ -274,7 +274,7 @@ has no lone pairs
 each bromine atom has three lone pairs
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write a Lewis structure for the following molecule: B(CH₃)₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for a negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
+{{< selfcheck question="Write a Lewis structure for the following molecule: B(CH₃)₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for each unit of negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_03_Exercise2d_img" kind="diagram" alt="A Lewis structure: a boron atom single-bonded to three carbon atoms, above, right of, and below it. Each carbon atom is single-bonded to three hydrogen atoms. No atom has a lone pair." >}}
 {{< /mediafigure >}}
 
@@ -285,7 +285,7 @@ has no lone pairs
 each carbon atom is single-bonded to three hydrogen atoms
 {{< /selfcheck >}}
 
-{{< selfcheck question="Write a Lewis structure for the following molecule: B(OH)₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for a negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
+{{< selfcheck question="Write a Lewis structure for the following molecule: B(OH)₃. You may wish to review the chapter on chemical bonding ([Section 7.3 Lewis Symbols and Structures](/physical-sciences/chemistry/07-chemical-bonding-and-molecular-geometry/03-lewis-symbols-and-structures/))." hint="Count the valence electrons, adding one for each unit of negative charge, then join the atoms as the formula groups them and place the remaining electrons as lone pairs." >}}
 {{< mediafigure src="chemistry/CNX_Chem_18_03_Exercise2e_img" kind="diagram" alt="A Lewis structure: a boron atom single-bonded to three oxygen atoms, above, right of, and below it. Each oxygen atom has two lone pairs and is single-bonded to a hydrogen atom; boron has no lone pairs." >}}
 {{< /mediafigure >}}
 
