@@ -4012,6 +4012,65 @@ test('the Chemistry Knowledge Check for chapters 16–17 follows chapter 17, has
   await typeInto(redox, 'OH- + Cr(OH)3 + MnO4- -> CrO4^2- + MnO2 + 2H2O', 'correct');
 });
 
+// The seventh and last Chemistry Knowledge Check (December 12, 2026): the
+// first with a nuclide — the product of a nuclear reaction, typed with both
+// numbers — beside a count read from a complex's formula.
+test('the Chemistry Knowledge Check for chapters 18–21 follows chapter 21, has no hints, and grades a nuclide, a count, and a text answer', async ({ page }) => {
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/knowledge-check-18-21/');
+
+  const book = await page.locator('aside a[href^="/physical-sciences/chemistry/"]').evaluateAll(
+    (links) => [...new Set(links.map((a) => a.getAttribute('href')))],
+  );
+  const at = book.findIndex((href) => href.endsWith('/chemistry/knowledge-check-18-21/'));
+  expect(at, 'the check is in the sidebar').toBeGreaterThan(0);
+  expect(book[at - 1]).toMatch(/^\/physical-sciences\/chemistry\/21-[^/]+\/\d\d-[^/]+\/$/);
+  // No chapter follows the last check: only the appendices do.
+  expect(book.slice(at + 1).filter((href) => /\/chemistry\/\d\d-/.test(href))).toEqual([]);
+
+  await expect(page.locator('[class*="hint"]')).toHaveCount(0);
+  await expect(page.locator('nav#ap-toc a.ap-reference-figure')).toHaveText('Periodic table');
+
+  const upgraded = (el) => Boolean(customElements.get('text-in')) && Boolean(el.querySelector('.ap-textin-check'));
+  const typeInto = async (item, typed, wanted) => {
+    const field = item.locator('.ap-textin-field');
+    await field.fill(typed);
+    await field.press('Enter');
+    await expect.poll(() => item.evaluate((el) => el.status)).toBe(wanted);
+  };
+
+  // A text answer: the ore of aluminum is not the mineral asked for.
+  const corundum = page.locator('text-in[data-answer="corundum"]');
+  await expect(corundum).toHaveCount(1);
+  await waitForUpgrade(corundum, upgraded);
+  await corundum.scrollIntoViewIfNeeded();
+  await typeInto(corundum, 'bauxite', 'incorrect');
+  await typeInto(corundum, 'corundum', 'correct');
+
+  // The nuclide: the stem's own magnesium-25 is not the product.
+  const nuclide = page.locator('text-in[data-answer="²⁸₁₃Al"]');
+  await expect(nuclide).toHaveCount(1);
+  await waitForUpgrade(nuclide, upgraded);
+  await nuclide.scrollIntoViewIfNeeded();
+  await typeInto(nuclide, '^25_12Mg', 'incorrect');
+  await typeInto(nuclide, '^28_13Al', 'correct');
+
+  // A count: the subscript retyped from the formula is not the answer.
+  const unpaired = page.locator('fill-in[data-question^="Predict the number of unpaired electrons"]');
+  await expect(unpaired).toHaveCount(1);
+  const field = unpaired.locator('math-field');
+  const status = () => unpaired.evaluate((el) => el.status);
+  const check = async (keys) => {
+    await clearMathField(field);
+    await focusMathField(page, field);
+    await page.keyboard.type(keys, { delay: 15 });
+    await unpaired.getByRole('button', { name: /check/i }).click();
+  };
+  await check('2');
+  await expect.poll(status).toBe('incorrect');
+  await check('1');
+  await expect.poll(status).toBe('correct');
+});
+
 // A measured quantity does not tell on its own stem (Chemistry 2e 12.5,
 // November 29, 2026): the alkaline phosphatase stem's 37 °C rounds to the
 // one-figure key 40 and was answered "That value is right — now round it to

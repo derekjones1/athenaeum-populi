@@ -471,3 +471,38 @@ test('sources hold an equation to the one the Solution reaches, never a step on 
   ok('16.4', choice(CARBON, CASES[0], CASES));
   for (const wrong of CASES.slice(1)) refused('16.4', choice(CARBON, wrong, CASES), /key-differs|wrong-option/);
 });
+
+test('sources read a nuclide the Solution prints after a word, and hold it to the last one: 21.2\'s new nuclide, never a reactant or a particle (Knowledge Check block 7, Chemistry 2e chapters 18–21)', () => {
+  const CHEM = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules');
+  if (!existsSync(path.join(CHEM, 'm68852', 'index.cnxml'))) return;
+  const realModule = (section) => (section === '21.2' ? readFileSync(path.join(CHEM, 'm68852', 'index.cnxml'), 'utf8') : null);
+  const one = (answer) => checkSources(['## Chapter 21: Nuclear Chemistry', '', '### 21.2 Nuclear Equations', '',
+    `{{< textin question="The reaction of an α particle with magnesium-25 (²⁵₁₂Mg) produces a proton and a nuclide of another element. Identify the new nuclide produced. Type the mass number, then the atomic number after an underscore, before the symbol: ^14_6C." answer="${answer}" answerForm="formula" >}}`, ''].join('\n'), realModule);
+  // The Solution ends "Thus, the product is ²⁸₁₃Al." — its MathML glued to "is".
+  assert.deepEqual(one('²⁸₁₃Al'), { confirmed: 1, failures: [] });
+  assert.match(one('²⁸Al').failures[0]?.detail ?? '(confirmed)', /does not print as one formula/, 'the atomic number the source prints is asked');
+  assert.match(one('²⁹₁₄Si').failures[0]?.detail ?? '(confirmed)', /does not print as one formula/);
+  // The reaction it writes first prints the reactants and the proton.
+  for (const earlier of ['²⁵₁₂Mg', '⁴₂He', '¹₁H']) {
+    assert.match(one(earlier).failures[0]?.detail ?? '(confirmed)', /a nuclide the Solution .* prints before the one it reaches/, earlier);
+  }
+});
+
+test('sources hold a fill-in to the case its stem names, "Answer for the aldehyde, CH₂O.": 20.3\'s carbon in formaldehyde, never methane\'s or methanol\'s (Knowledge Check block 7)', () => {
+  const CHEM = path.join(ROOT, 'sources/openstax/osbooks-chemistry-bundle/modules');
+  if (!existsSync(path.join(CHEM, 'm68848', 'index.cnxml'))) return;
+  const realModule = (section) => (section === '20.3' ? readFileSync(path.join(CHEM, 'm68848', 'index.cnxml'), 'utf8') : null);
+  const METHANE = 'Methane represents the completely reduced form of an organic molecule that contains one carbon atom. Sequentially replacing each of the carbon-hydrogen bonds with a carbon-oxygen bond would lead to an alcohol, then an aldehyde, then a carboxylic acid (discussed later), and, finally, carbon dioxide: $\\ce{CH4 -> CH3OH -> CH2O -> HCO2H -> CO2}$ What are the oxidation numbers for the carbon atoms in the molecules shown here?';
+  const one = (which, answer) => checkSources(['## Chapter 20: Organic Chemistry', '', '### 20.3 Aldehydes, Ketones, Carboxylic Acids, and Esters', '',
+    `{{< fillin question="${METHANE} ${which} Enter the oxidation number of C as a signed number, the sign first, as +2 or −1." answer="${answer}" answerForm="whole-number" >}}`, ''].join('\n'), realModule);
+  assert.deepEqual(one('Answer for the aldehyde, CH₂O.', '0'), { confirmed: 1, failures: [] });
+  // −2 is methanol's carbon (and the aldehyde's oxygen), −4 methane's: numbers the Solution prints, for other cases or atoms.
+  for (const wrong of ['-2', '-4']) {
+    assert.match(one('Answer for the aldehyde, CH₂O.', wrong).failures[0]?.detail ?? '(confirmed)', /the case its stem names/, wrong);
+  }
+  // Methane is the case the Solution names by its formula.
+  assert.deepEqual(one('Answer for CH₄.', '-4'), { confirmed: 1, failures: [] });
+  assert.match(one('Answer for CH₄.', '-2').failures[0]?.detail ?? '(confirmed)', /the case its stem names/);
+  // A case named in words the Solution does not use is no case it can be held to.
+  assert.match(one('Answer for the carbon atom in CH₂O.', '0').failures[0]?.detail ?? '(confirmed)', /names no case/);
+});

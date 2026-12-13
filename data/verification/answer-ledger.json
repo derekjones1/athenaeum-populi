@@ -3385,6 +3385,10 @@
    "verdict": "ok",
    "note": "printed 5: key Al / source answer; hint now points to Appendix L for metals and the body for carbon (J6)"
   },
+  "059963ebc29f72a8": {
+   "verdict": "ok",
+   "note": "KC 7 18.10 § introduction (sulfur and oxygen paragraph, fs-idm262010832), m68838"
+  },
   "05a1584889aba4bf": {
    "verdict": "ok",
    "note": "7.5 Critical Thinking fs-id1416796; model answer = solution fs-id1933674 verbatim; checkpoints copied from it."
@@ -8438,6 +8442,15 @@
     "result": "agrees"
    }
   },
+  "0e520e4a805f9b9e": {
+   "verdict": "ok",
+   "note": "KC 7 18.2 § glossary, m68830",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"Hall-Heroult cell\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
+   }
+  },
   "0e543fcd3a74408d": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Electron microscopes provide higher magnification, higher resolution, and more detail than light microscopes.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -12430,6 +12443,14 @@
     "result": "agrees"
    }
   },
+  "1521f65c4a6fec6e": {
+   "verdict": "ok",
+   "note": "KC 7 21.5 § introduction, m68857",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1528972974e516da": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -15804,6 +15825,10 @@
     "result": "agrees"
    }
   },
+  "1a891fb66bf89cf4": {
+   "verdict": "ok",
+   "note": "KC 7 18.11 § Applications, m68839"
+  },
   "1a8a49e5ed329b7b": {
    "verdict": "ok",
    "note": "re-read against CNXML m46034 and the page text",
@@ -16094,6 +16119,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "1b00b10581099cc9": {
+   "verdict": "ok",
+   "note": "KC 6 17.3 § summary, m68823 Stem trimmed December 12, 2026 to the one question (the sentence that listed what to say removed; lint); the model answer and rubric are unchanged."
   },
   "1b01a373bb395308": {
    "verdict": "ok",
@@ -17668,6 +17697,10 @@
     "result": "agrees"
    }
   },
+  "1deb958e9244eefb": {
+   "verdict": "ok",
+   "note": "KC 7 20.2 § Alcohols, m68847"
+  },
   "1decb7577f6f48e2": {
    "verdict": "ok",
    "note": "KC 1 2.1 § introduction (body), m68685",
@@ -18016,6 +18049,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-C",
+    "result": "agrees"
+   }
+  },
+  "1e8b3720c9c2e121": {
+   "verdict": "ok",
+   "note": "KC 7 21.1 § Example: Density of a Neutron Star, m68851",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -19300,6 +19341,15 @@
     "result": "agrees"
    }
   },
+  "20b6e4f054e5e213": {
+   "verdict": "ok",
+   "note": "KC 7 21.4 § Synthesis of Nuclides, m68856",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"accelerators\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
+   }
+  },
   "20b8a32cdd81b64f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20403,6 +20453,14 @@
    "verdict": "ok",
    "note": "parent: substitute -> 2x^2-6x=0 -> x=0,3 -> (0,-3),(3,0) | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "22b634ed8a59c3fa": {
+   "verdict": "ok",
+   "note": "KC 7 18.5 § Phosphorus Hydrogen Compounds, m68833",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "22b9e28f53f470e8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20996,6 +21054,14 @@
   "23e07baf3c3534ae": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "23e6b4820e1be902": {
+   "verdict": "ok",
+   "note": "KC 7 20.2 § Ethers, m68847",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -26353,6 +26419,15 @@
     "result": "agrees"
    }
   },
+  "2d7e1f963c39c89d": {
+   "verdict": "ok",
+   "note": "KC 7 21.4 § glossary, m68856",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"nuclear chain reaction\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
+   }
+  },
   "2d8472d75f8622c8": {
    "verdict": "ok",
    "note": "m66540 glossary term pathogen, meaning used as prompt verbatim.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -30106,6 +30181,14 @@
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Sketch the graph of $r=4\\sin(2\\theta)$. What type of curve i) | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "34071724d44b7e74": {
+   "verdict": "ok",
+   "note": "KC 7 18.3 § Occurrence, Preparation, and Compounds of Boron and Silicon, m68831",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3408990238eda601": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -32043,6 +32126,14 @@
     "result": "agrees"
    }
   },
+  "37745130a620c923": {
+   "verdict": "ok",
+   "note": "KC 7 18.4 § Sulfur, m68832",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "377629655cf1869f": {
    "verdict": "ok",
    "note": "author-built from § summary: \"Bacteriophages are detected by presence of clear plaques on bacterial lawn.\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -33519,6 +33610,15 @@
    "verdict": "ok",
    "note": "source exercise fs-idm110325696 (printed 71); model answer is solution table fs-idm34982368 cell for cell; ruby row kept as the source's, Source note (solid solution, GIA) after the block per rulings 11.5-2"
   },
+  "3a3a0df8119d6def": {
+   "verdict": "ok",
+   "note": "KC 7 19.3 § glossary, m68844",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"pairing energy (P)\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
+   }
+  },
   "3a450c792dcc2cb8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -34312,6 +34412,14 @@
   },
   "3ba89fe8e6a5cebe": {
    "verdict": "ok"
+  },
+  "3baa5b19457d499b": {
+   "verdict": "ok",
+   "note": "KC 7 20.3 § Example: Oxidation and Reduction in Organic Chemistry, m68848",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "3bafbff0979bd7c8": {
    "verdict": "ok",
@@ -36230,6 +36338,14 @@
     "result": "agrees"
    }
   },
+  "3f2d88323405d473": {
+   "verdict": "ok",
+   "note": "KC 7 18.12 § introduction (xenon compounds paragraph, fs-idm82366128), m68840",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3f3084ff69c5f8bf": {
    "verdict": "ok",
    "note": "(x-3)^2/25-(y+4)^2/4=1: a=5,b=2, horizontal axis, slope=+-b/a=+-2/5 -> y=2/5(x-3)-4,y=-2/5(x-3)-4; matches source fs-id2301300. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -36753,6 +36869,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "400b0d4840b795db": {
+   "verdict": "ok",
+   "note": "KC 7 18.12 § introduction (occurrence paragraph, fs-idm76574784), m68840"
   },
   "401155a4f3db3eba": {
    "verdict": "ok",
@@ -38446,6 +38566,14 @@
   "42dba9500daa8da9": {
    "verdict": "ok"
   },
+  "42ddf291647f4434": {
+   "verdict": "ok",
+   "note": "KC 7 18.9 § Oxides, m68837",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "42ec3740384f3bd4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -40054,6 +40182,10 @@
     "by": "fable-solver-A",
     "result": "agrees"
    }
+  },
+  "45c45d33ea382e79": {
+   "verdict": "ok",
+   "note": "KC 7 18.3 § Boron and Silicon Oxides and Derivatives, m68831"
   },
   "45c4fd5b12fe74ea": {
    "verdict": "ok",
@@ -43263,6 +43395,14 @@
     "result": "agrees"
    }
   },
+  "4b8f6e9de381c9f1": {
+   "verdict": "ok",
+   "note": "KC 7 21.3 § Types of Radioactive Decay, m68854",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4b9443cccce3e235": {
    "verdict": "ok",
    "note": "m66549 exercise fs-idm24905408; source solution D = 'All of the above occur.', all three benefits (plant, soil, bacteria) confirmed stated in section text. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -45011,6 +45151,10 @@
   "4ea3acb348ba3ec0": {
    "verdict": "ok"
   },
+  "4ea4cecd80aead68": {
+   "verdict": "ok",
+   "note": "KC 7 19.1 § Example: Refining Redox, m68842"
+  },
   "4ea87b75bd4af4cb": {
    "verdict": "ok",
    "note": "glossary recall enterokinase (fs-id2044397); body fs-id1265347 prints it",
@@ -45337,6 +45481,14 @@
   "4f44b8eb5ae76119": {
    "verdict": "ok",
    "note": "d=16-18=-2, constant across 18,16,14,12,10 -> arithmetic, yes."
+  },
+  "4f470dd1646bc2ab": {
+   "verdict": "ok",
+   "note": "KC 7 18.7 § introduction (nitrous oxide paragraph, fs-idp79367584), m68835",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4f4a3353e6c85f35": {
    "verdict": "ok",
@@ -48788,6 +48940,14 @@
     "result": "agrees"
    }
   },
+  "55a8940fc68059b0": {
+   "verdict": "ok",
+   "note": "KC 7 18.1 § Group 14, m68829",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "55a9c73c5cbf1e5e": {
    "verdict": "ok",
    "note": "Try It: x=t^2,y=ln t,t>0 -> t=sqrt(x), y=ln(sqrt(x)); node-verified residual ~0 over t=0.5..5; matches CNXML solution y=ln sqrt(x)."
@@ -50786,6 +50946,14 @@
   "58fd508d9d097521": {
    "verdict": "ok",
    "note": "Try It ti_07_01_03 (CNXML source): (sin^2t-1)/(t*sin t*tan-tan) factors to (sin t+1)/tan t via difference of squares over tan t(sin t-1); confirmed numerically at t=1 (1.1823949218024703 both sides). Distractors (sin t-1)/tan t, (1-sin t)/tan t, (sin t+1)/cot t all confirmed numerically distinct from the correct value."
+  },
+  "58fe683ccb99627f": {
+   "verdict": "ok",
+   "note": "KC 7 18.2 § introduction, m68830",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "58ffc1d6ad84a1c0": {
    "verdict": "ok",
@@ -56192,6 +56360,14 @@
     "result": "agrees"
    }
   },
+  "62e8a75292ab9385": {
+   "verdict": "ok",
+   "note": "KC 7 21.1 § Nuclear Binding Energy, m68851",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "62eaa230ede3e14f": {
    "verdict": "ok"
   },
@@ -58853,6 +59029,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "6860b0b48c7d1bb6": {
+   "verdict": "ok",
+   "note": "KC 7 18.12 § introduction (uses of helium paragraph, fs-idp93284368), m68840",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6861de4f9d584b56": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -59464,6 +59648,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "69a43e22c03a0b5f": {
+   "verdict": "ok",
+   "note": "KC 7 21.4 § Nuclear Fusion and Fusion Reactors, m68856"
   },
   "69a9ab25428ef4d5": {
    "verdict": "ok",
@@ -62803,6 +62991,14 @@
     "result": "agrees"
    }
   },
+  "6ff9710bde3a9ddb": {
+   "verdict": "ok",
+   "note": "KC 7 20.3 § Carboxylic Acids and Esters, m68848",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6fffbc14beac4988": {
    "verdict": "ok",
    "note": "table fs-id1167661316692 row conversion, key 'Tinea corporis (ringworm)' = body, from the table | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -64803,6 +64999,15 @@
     "result": "agrees"
    }
   },
+  "738a1bf1a8f615c2": {
+   "verdict": "ok",
+   "note": "KC 7 18.10 § introduction (sulfur as oxidizing agent paragraph, fs-idm29857024), m68838",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"sulfate ion\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
+   }
+  },
   "738f7ba3ae7d1d11": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -66359,6 +66564,10 @@
   "760d42a432ee0a69": {
    "verdict": "ok",
    "note": "m58795 § Prokaryotes and the Carbon and Nitrogen Cycles: carbon conversion, nitrogen fixation to ammonia, and Rhizobium-legume dependence are supported by the module. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "760dd53fc695c73b": {
+   "verdict": "ok",
+   "note": "KC 7 19.2 § Isomerism in Complexes, m68843"
   },
   "7612903a8463c6bb": {
    "verdict": "ok",
@@ -69280,6 +69489,14 @@
     "result": "agrees"
    }
   },
+  "7b2a4b2ea183fb70": {
+   "verdict": "ok",
+   "note": "KC 7 18.3 § Structures of the Metalloids, m68831",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7b2c61b3a71d0871": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -72003,6 +72220,14 @@
     "result": "agrees"
    }
   },
+  "8003902a8fe42f3f": {
+   "verdict": "ok",
+   "note": "KC 7 18.11 § Applications, m68839",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "80052f107084c4e3": {
    "verdict": "ok",
    "note": "glossary recall: gomphosis (fs-idp156618432) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -72514,6 +72739,14 @@
   "80ffcb6fb8f79ec3": {
    "verdict": "ok",
    "note": "source exercise fs-idp12990000 part (a) CaCl2, [Ca2+]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "81005e61da5ef95f": {
+   "verdict": "ok",
+   "note": "KC 7 18.8 § Phosphorus Oxygen Compounds, m68836",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -73090,6 +73323,14 @@
     "result": "agrees"
    }
   },
+  "821cb697ca4e1794": {
+   "verdict": "ok",
+   "note": "KC 7 21.5 § introduction, m68857",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "821f7c7cfbf6b9e9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation: y^2=(1/8)x: 4p=1/8->p=1/32; focus=(1/32,0); matches source key F:(1/32,0).",
@@ -73163,6 +73404,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "823e3fadc75035f1": {
+   "verdict": "ok",
+   "note": "KC 7 21.3 § Types of Radioactive Decay, m68854",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The alternative \"γ emission\" is a spelling or printed form of the key, not a second answer: put through solve:compare in a copy of the answers file, it grades correct on the live item (its key or an accept member the module prints). Key stands."
    }
   },
   "823f20ab33786980": {
@@ -74165,6 +74415,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "841643650b6b804c": {
+   "verdict": "ok",
+   "note": "KC 7 18.1 § introduction, m68829"
   },
   "841af0c77d02f489": {
    "verdict": "ok",
@@ -76879,6 +77133,14 @@
   "88fb44f61fe3de4d": {
    "verdict": "ok"
   },
+  "88fbea1be8bfdcdd": {
+   "verdict": "ok",
+   "note": "KC 7 19.3 § Colors of Transition Metal Complexes, m68844",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "88ff30282cf75ac8": {
    "verdict": "ok",
    "note": "author-built from § summary: \"Cross-pollination requires pollinating agents such as water, wind, or animals, and increases genetic diversity.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -77942,6 +78204,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "8aec43e76650074d": {
+   "verdict": "ok",
+   "note": "KC 7 21.3 § Radioactive Dating Using Carbon-14, m68854"
   },
   "8aeea65f9fdc036b": {
    "verdict": "ok",
@@ -80014,6 +80280,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "8eadb167c9e74e77": {
+   "verdict": "ok",
+   "note": "KC 7 20.1 § introduction, m68846"
   },
   "8eb1e29d21a7a89f": {
    "verdict": "ok",
@@ -82933,6 +83203,14 @@
     "result": "agrees"
    }
   },
+  "93d325fdc41f652d": {
+   "verdict": "ok",
+   "note": "KC 7 20.4 § Addictive Alkaloids, m68849",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "93d58476a8a14735": {
    "verdict": "ok",
    "note": "source SA fs-id1167662446639, unchanged, stays selfcheck. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -84058,6 +84336,14 @@
   "95c57f560f3fe675": {
    "verdict": "ok",
    "note": "re-derived: 4y^2-9x^2=36 -> y^2/9-x^2/4=1, vertical transverse axis, a=3, b=2, asymptotes y=+-(a/b)x=+-1.5x; matches recorded answer. Each member reaches 5 lattice points in [-6,6]x[-6,6] at x=-4,-2,0,2,4 (y=-6,-3,0,3,6 resp. mirrored), well above the >=2 asymptote minimum; rendered and visually confirmed both lines are distinct from each other and from the axes, meeting only at the origin. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "95c854d9d103640d": {
+   "verdict": "ok",
+   "note": "KC 7 21.6 § Measuring Radiation Exposure, m68858",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "95d02ed1e0ac1566": {
    "verdict": "ok",
@@ -86591,6 +86877,14 @@
   "9a56c49ac0c08d11": {
    "verdict": "ok",
    "note": "source exercise fs-idm32929264 part (b): 'P atoms, trigonal pyramidal' | accept members added November 18, 2026: geometry twins and Sm³⁺ core form (Derek's rulings)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9a5bfedebbde1c57": {
+   "verdict": "ok",
+   "note": "KC 7 19.3 § Example: High- and Low-Spin Complexes, m68844",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -90980,6 +91274,14 @@
     "result": "agrees"
    }
   },
+  "a26af7e3c1240dc5": {
+   "verdict": "ok",
+   "note": "KC 7 18.7 § introduction (Chemistry in Everyday Life: Nitrogen Fixation, para fs-idm16624624), m68835",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a271b07c0ddf21cf": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm114393376 (answer fs-idm171067584 “two, paramagnetic”): key paramagnetic",
@@ -91115,6 +91417,14 @@
   "a29b97d5818cc489": {
    "verdict": "ok",
    "note": "source exercise fs-idp221295264 (printed 2.47) part (e) classification — solution fs-idm3993968; hint rewritten after check | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a29f7621b136e3e5": {
+   "verdict": "ok",
+   "note": "KC 7 20.1 § Aromatic Hydrocarbons, m68846",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -92331,6 +92641,14 @@
   },
   "a49f5e8d2889e9bb": {
    "verdict": "ok"
+  },
+  "a4a01d83c87b3cf5": {
+   "verdict": "ok",
+   "note": "KC 7 18.1 § Group 12, m68829",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "a4a17c9d407e88b2": {
    "verdict": "ok",
@@ -94543,6 +94861,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "a887adbc123c8e54": {
+   "verdict": "ok",
+   "note": "KC 7 18.4 § Carbon, m68832"
   },
   "a8882d94c8786296": {
    "verdict": "ok",
@@ -97839,10 +98161,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "aec1857417fc60fa": {
-   "verdict": "ok",
-   "note": "KC 6 17.3 § summary, m68823"
-  },
   "aec2ff54271e5dae": {
    "verdict": "ok",
    "note": "glossary recall: fovea (fs-idp257723264) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -100546,6 +100864,14 @@
   "b3c8f86300970998": {
    "verdict": "ok",
    "note": "KC 6 28.1 § Transit of Sperm, m46308",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b3cd6172c89d33ec": {
+   "verdict": "ok",
+   "note": "KC 7 19.1 § Oxides, m68842",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -103478,6 +103804,14 @@
    "verdict": "ok",
    "note": "parent: option order seeded-shuffled for MC position balance; options and keyed answer text unchanged from previously verified form (Determine the number of triangles possible given $a=31$, $b=)"
   },
+  "b8dbbabf1c37f5be": {
+   "verdict": "ok",
+   "note": "KC 7 18.5 § Halogen Hydrogen Compounds, m68833",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b8dd8381492a19cb": {
    "verdict": "ok",
    "note": "source exercise fs-idp14703872; key (self-check model answer)"
@@ -103750,6 +104084,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "b9561080f5c530bf": {
+   "verdict": "ok",
+   "note": "KC 7 18.8 § Phosphorus Halogen Compounds, m68836"
   },
   "b956141c8005ae97": {
    "verdict": "ok",
@@ -104642,6 +104980,14 @@
   "baedd71c4bd5d116": {
    "verdict": "ok",
    "note": "source exercise fs-idm117307760; model answer = solution fs-idm201827808 verbatim; figure reference = CNX_Chem_17_02_Galvanicel by caption words"
+  },
+  "baf158dfbe390170": {
+   "verdict": "ok",
+   "note": "KC 7 20.4 § Proteins and Enzymes, m68849",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "baf34dfa4c5ccc91": {
    "verdict": "ok",
@@ -106800,6 +107146,10 @@
   "bea1be303121bc39": {
    "verdict": "ok",
    "note": "Unkeyed Short Answer fs-id1172100744070, selfcheck. Module never names Haemophilus influenzae; model answer says so and gives only the general candle-jar/capnophile mechanism the module supports; § Detoxification of Reactive Oxygen Species. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "bea555899cf9c3a8": {
+   "verdict": "ok",
+   "note": "KC 7 18.2 § Chemical Reduction, m68830"
   },
   "bea55db2b06395e9": {
    "verdict": "ok",
@@ -112302,6 +112652,14 @@
     "result": "agrees"
    }
   },
+  "c8c8d57faf5c2a77": {
+   "verdict": "ok",
+   "note": "KC 7 21.6 § Measuring Radiation Exposure, m68858",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c8cab5a4e33f7efb": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -112539,6 +112897,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "c938e70e3014f662": {
+   "verdict": "ok",
+   "note": "KC 7 21.1 § Nuclear Stability, m68851"
   },
   "c93bcae4f6d3d0c1": {
    "verdict": "ok",
@@ -115024,6 +115386,14 @@
   "cd81fdbf56def20a": {
    "verdict": "ok",
    "note": "key \"myogram\": textin key re-read against the CNXML glossary/body/summary sentence named in ledger-10.4.md; accept members run through check-text; stem reworded per claim correction F9 (a myogram is the recording), key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cd8283aff20c50f8": {
+   "verdict": "ok",
+   "note": "KC 7 21.2 § Example: Balancing Equations for Nuclear Reactions, m68852",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -118646,6 +119016,14 @@
     "result": "agrees"
    }
   },
+  "d461a1f0635c8283": {
+   "verdict": "ok",
+   "note": "KC 7 18.11 § Properties of the Halogens, m68839",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d462c6c17119eee2": {
    "verdict": "ok",
    "note": "source exercise fs-idp15777680; key yes",
@@ -119046,6 +119424,14 @@
    "note": "f(x)=x/(4x^2+4x+1)=x/(2x+1)^2 blows up to -infinity as x->-1/2 from both sides (node-sampled at increasingly close x, values -15, -1275, -125250, -12502500 on both sides); matches the printed solution for fs-id1165135209740 (source exercise 37: does not exist, decreases without bound). | carried Oct 12 2026 (Precalculus ch11–12 re-review): re-hashed by a form, stem, or hint edit, key unchanged; re-solved blind (fable-solver, 77/77)",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "d51a7b53698382c3": {
+   "verdict": "ok",
+   "note": "KC 7 20.1 § Alkynes, m68846",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -123259,6 +123645,14 @@
   "dd25a19a887a8935": {
    "verdict": "ok"
   },
+  "dd2740a92cee67e0": {
+   "verdict": "ok",
+   "note": "KC 7 19.1 § Isolation of Iron, m68842",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dd293ebd83794f32": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663887046 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -126715,6 +127109,14 @@
     "result": "agrees"
    }
   },
+  "e3773f63ffc42d1a": {
+   "verdict": "ok",
+   "note": "KC 7 19.2 § Example: Coordination Numbers and Oxidation States, m68843",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e37dc37244a32ef4": {
    "verdict": "ok"
   },
@@ -128697,6 +129099,14 @@
     "result": "agrees"
    }
   },
+  "e70cbcabb9bc0600": {
+   "verdict": "ok",
+   "note": "KC 7 18.9 § glossary superoxide (fs-idp57744816), m68837",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e70fbb17db348205": {
    "verdict": "ok",
    "note": "KC 5 25.1 § body Additional Land Plant Adaptations (fs-idm56468192), m66566 — parent re-read against the module; replaced in the September 5, 2026 reverse-recall sweep (the earlier item re-asked a section Practice fact)"
@@ -129130,6 +129540,14 @@
     "result": "agrees"
    }
   },
+  "e7e763493b83964d": {
+   "verdict": "ok",
+   "note": "KC 7 18.9 § introduction (stratospheric ozone paragraph, fs-idp113935824), m68837",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e7e7c58cb5847686": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -129181,6 +129599,14 @@
   "e80fbeac5b3ef99f": {
    "verdict": "ok",
    "note": "source exercise fs-idp74127408 (printed 9), pounds only (ruling 1): 0.20 g x 200.59/271.49 / 30e-6 = 4925.7 g; / 453.59 g/lb = 10.86 -> 11; source key 11 lb [parent, fix check: hint reworded; key unchanged]",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e810c72aee31cb5c": {
+   "verdict": "ok",
+   "note": "KC 7 18.6 § introduction, m68834",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -129347,6 +129773,14 @@
    "note": "glossary recall: biramous (fs-idp213293200) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e87f9b6477c68a61": {
+   "verdict": "ok",
+   "note": "KC 7 18.4 § introduction, m68832",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -129583,6 +130017,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "e904802fbff99e27": {
+   "verdict": "ok",
+   "note": "KC 7 21.5 § introduction, m68857"
   },
   "e90c5a9d30875675": {
    "verdict": "ok",
@@ -131518,6 +131956,14 @@
     "note": "Both spellings grade correct against the key under its answerForm (parent probe, Oct 7 2026): an equivalent writing of the same value, so the key stands as written; no source question."
    }
   },
+  "ec66bfae2e0c3edb": {
+   "verdict": "ok",
+   "note": "KC 7 21.2 § glossary, m68852",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ec66e5591ee234b7": {
    "verdict": "ok",
    "note": "KC 7 34.4 § body Digestive Phases (fs-idp151464896), m66618 — parent re-read against the module"
@@ -132412,6 +132858,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "ede5573960007231": {
+   "verdict": "ok",
+   "note": "KC 7 18.7 § introduction (nitric oxide paragraph, fs-idp52451792), m68835"
   },
   "ede5bb4e97e75992": {
    "verdict": "ok",
@@ -133890,6 +134340,14 @@
   "f0b2af0d67d16d36": {
    "verdict": "ok",
    "note": "Body selfcheck, CYU bullet 7 (male vs. female UTI causes). Model answer assembled from the fecal-contamination sentence (females) and the enlarged-prostate/kidney-stone/catheter sentence (males)."
+  },
+  "f0b2be410ce75872": {
+   "verdict": "ok",
+   "note": "KC 7 19.2 § Coordination Complexes in Nature and Technology, m68843",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f0b371c594603500": {
    "verdict": "ok",
@@ -136571,6 +137029,10 @@
     "result": "agrees"
    }
   },
+  "f541ce96b483e4a4": {
+   "verdict": "ok",
+   "note": "KC 7 18.5 § Electrolysis, m68833"
+  },
   "f548bfd0b577e254": {
    "verdict": "ok"
   },
@@ -136680,6 +137142,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "f57ddd120f492f90": {
+   "verdict": "ok",
+   "note": "KC 7 18.6 § introduction, m68834"
   },
   "f584ea8d618f81aa": {
    "verdict": "ok",
@@ -137246,6 +137712,14 @@
   "f69341462dad4080": {
    "verdict": "ok",
    "note": "KC 1 1.7 § body Magnetic Resonance Imaging (fs-id1364876), paragraph fs-id2523214, m45991",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f6965c3b6d21da51": {
+   "verdict": "ok",
+   "note": "KC 7 21.6 § Ionizing and Nonionizing Radiation, m68858",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -138998,6 +139472,14 @@
   "f96c333bcf6af3fb": {
    "verdict": "ok",
    "note": "source exercise fs-idp99670512; re-derived against the CNXML; rulings round (rulings.md); form sig-figs:2 last-digit:1",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f9737551cdeb87b2": {
+   "verdict": "ok",
+   "note": "KC 7 20.4 § introduction, m68849",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

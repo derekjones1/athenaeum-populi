@@ -92,7 +92,7 @@ The prompt files live in `kc-prompts/` beside this file (its README names
 the placeholders): copy them to `$SP/kc/prompt-*.md` and substitute with
 `str.replace`.
 
-- **Authors:** one Author-kind agent per chapter, launched together. Each
+- **Authors:** one Author-kind agent per chapter, launched together (a chapter of twelve sections is split between two, each with its own scratch directory and both under the one `## Chapter` heading; the parent joins the halves before the trial assembly — block 7's chapter 18). Each
   writes its `## Chapter N: Title` block on its scratch page, plus
   `$SP/kc/chNN/ledger.md` (the source audit) and
   `$SP/kc/chNN/provenance.json` (`{"<item stem, verbatim>": "KC <block>
@@ -385,3 +385,37 @@ All of this is before the blind solve.
   fixes, two checkers 181 and 209, the sweep 191, the second checker 143,
   the solver 177; about 40 minutes of agent wall time from the first
   author to the solve.
+
+**Block 7, chapters 18–21 (`docs/history/chemistry.md`, "Knowledge Check 7").**
+
+- **A descriptive block is a check of written items.** 6 of 27 examples
+  gave an item: twelve ask about a drawing (all of 20.1 and 20.2), seven
+  need a half-life, a nuclear mass, a constant, or an appendix their
+  question does not print, and chapter 18 has none at all. Four of the 69
+  items are held by `kc sources`.
+- **The probe found one wrong refusal and two wrong confirmations.** The
+  source's MathML glues a nuclide to the word before it ("is²⁸₁₃Al"), so
+  the right key was refused; and under an example that answers for a
+  series of molecules in one sentence, the gate confirmed the neighbours'
+  oxidation numbers. Both fixed before the wave, with tests. An item on
+  one member of such a series carries the sentence that names it ("Answer
+  for the aldehyde, CH₂O."), which is what the gate binds.
+- **The check's referent lint refuses a worked example's own lead-in.**
+  19.1's configuration example opens "covered in the chapter on …"; the
+  lint reads "the chapter" as a referent with nothing to point at. The
+  stem was not bent and the lint not changed in the run: the item was
+  left out, and the decision is Derek's (the history entry).
+- **Self-check stems that list what to say came from three authors**
+  (20.1, 20.2, 21.3, and 19.2, which the second checker found after the
+  parent had trimmed the other three). `kc-prompts/author.md` now says so.
+- **A neighbour on the check rules an option out**: 21.5's americium-241
+  option sat above a self-check on americium-241 in smoke detectors. Its
+  replacements then failed twice — one from a sentence a Source note
+  rewrote, one sharing a clause with another option — and the choice
+  stands at three options. Read each replacement option against the
+  section's Source notes before it is sent.
+- **Costs**: run-facts drafter 267 thousand tokens (11 minutes), probe and
+  gate fixes 187 (11 minutes), five authors 242–353 each with one to
+  three rounds of fixes, five checkers 132–192, two sweeps 210 and 237,
+  the second checker 180, the solver 89; about 75 minutes of agent wall
+  time from the first author to the solve.

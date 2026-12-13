@@ -4289,3 +4289,15 @@ test('an emphasis closed after a hyphen before a letter is flagged in body, stem
   assert.deepEqual(flagged('The *cis*-isomer, the *trans*-isomer, *cis*-2-pentene, **F**ilamenting **t**emperature-**s**ensitive, *cis–trans* isomers, a *cis-* isomer.\n'), []);
   assert.deepEqual(flagged('Code `*cis-*isomer` and math $a*b-*c$.\n'), [], 'code and math are masked');
 });
+
+// Chemistry Knowledge Check 7 (December 12, 2026): a self-check's stem asks
+// the one question; a sentence after it that opens "Say …" prints the
+// rubric's outline. Chemistry's checks only.
+test('a Chemistry Knowledge Check self-check whose stem lists what to say is an error', () => {
+  const page = (stem) => `---\ntitle: "Knowledge Check: Chapters 18–21"\nsource_chapters: "18-21"\n---\n\n## Chapter 18: X\n\n### 18.7 Y\n\n{{< selfcheck question="${stem}" >}}\nMost substances exhibit color by absorbing visible light. NO does not absorb in the visible region.\n===CHECKS===\nby absorbing visible light\nNO does not absorb in the visible region\n{{< /selfcheck >}}\n`;
+  const hits = (stem, file = 'content/physical-sciences/chemistry/knowledge-check-18-21.md') => lintHugo(page(stem), file).errors.filter((e) => /lists what to say/.test(e));
+  assert.equal(hits('Why is nitric oxide colorless? Say how most substances exhibit color, and why NO does not.').length, 1);
+  assert.equal(hits('Why is nitric oxide colorless?').length, 0);
+  assert.equal(hits('Some chemists say nitric oxide is colorless. Why is it?').length, 0, 'the word inside a sentence is not a listing');
+  assert.equal(hits('Why is nitric oxide colorless? Say how most substances exhibit color.', 'content/life-health-sciences/biology/knowledge-check-18-20.md').length, 0, 'another book\'s check is not read');
+});

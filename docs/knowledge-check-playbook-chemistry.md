@@ -191,7 +191,7 @@ an item. So:
   need a $K_\text{a}$): what is ruled out is the example's numbers. **A
   Source note is never the source of a recall item, and a module sentence a
   Source note corrects or qualifies is not used at all** — as key, as
-  distractor, or as a rubric clause (17.4's "equally abundant" at $K$ = 1). It follows this book's "Added items" — one
+  distractor, or as a rubric clause (17.4's "equally abundant" at $K$ = 1). **A sentence an erratum is about is judged the same way, note or no note, and by the part the erratum names**: a one-word repair or a defect in a parenthesis beside the fact excludes nothing (18.10's "as oxidation state"; 21.6's hydroxyl radical), while a sentence whose fact the erratum disputes is not used, even where the page keeps it as printed with no Source note (19.1's Key term "smelting"). It follows this book's "Added items" — one
   answer fits, never one half of a contrast pair, a select-the-term
   `multiplechoice` whose options are all terms one module sentence or list
   prints — and the life-sciences edition's "Content rules" for a written

@@ -358,10 +358,13 @@ export function printedSpans(solution, key, form) {
   const spans = [];
   const wanted = chemCanon(key, form);
   if (!wanted) return spans;
-  const words = String(solution).split(/\s+/).filter(Boolean);
+  // A nuclide's prescripts are glued to the word before them by the
+  // Solution's reading ("Thus, the product is^{28}_{13} Al .", 21.2): they
+  // open a word of their own.
+  const words = String(solution).replace(GLUED_PRESCRIPT, '$1 $2').split(/\s+/).filter(Boolean);
   for (let from = 0; from < words.length; from += 1) {
     // A set of quantum numbers may open with its first label ("n = 4, l = 0, …").
-    if (!/^[\[(]?[A-Z0-9]/.test(words[from]) && !(form === 'rate-law' && /^(?:rate|\*?k\*?)/i.test(words[from])) && !(form === 'quantum-numbers' && /^[(\[{]?(?:n|[+−–-]?[\d.½])/.test(words[from]))) continue;
+    if (!/^(?:[\[(]?[A-Z0-9]|\^\{\d+\}_\{)/.test(words[from]) && !(form === 'rate-law' && /^(?:rate|\*?k\*?)/i.test(words[from])) && !(form === 'quantum-numbers' && /^[(\[{]?(?:n|[+−–-]?[\d.½])/.test(words[from]))) continue;
     // A configuration, an ordering, or a set of quantum numbers is read
     // whole: the first subshells of a longer configuration, the first
     // members of a longer ranking, or four values of a longer run of
@@ -381,6 +384,55 @@ export function printedSpans(solution, key, form) {
     }
   }
   return spans;
+}
+
+/** A nuclide's prescripts, "^{28}_{13}", as `answerText` writes them, and the same glued to the word before. */
+const PRESCRIPT = /^\^\{\d+\}_\{[−–-]?\d+\}/;
+const GLUED_PRESCRIPT = /(\S)(\^\{\d+\}_\{[−–-]?\d+\})/g;
+
+/**
+ * Whether a nuclide key is the last nuclide a worked Solution prints. 21.2's
+ * Solution writes the reaction first — "²⁵₁₂Mg + ⁴₂He ⟶ ¹₁H + ᴬ_Z X" — and
+ * then "Thus, the product is ²⁸₁₃Al.": the reactants and the proton are
+ * nuclides it prints, and none is the answer. True for a key that is no
+ * nuclide with both numbers.
+ */
+export function lastNuclidePrinted(solution, key) {
+  if (!/^\^\d+_[−–-]?\d+/.test(chemCanon(key, 'formula') ?? '')) return true;
+  return printedSpans(solution, key, 'formula').some(({ to, words }) => !words.slice(to).some((word) => PRESCRIPT.test(word)));
+}
+
+/**
+ * The values a worked Solution gives the one case an item's stem names, in
+ * the sentence before its closing: "Answer for the aldehyde, CH₂O." (20.3's
+ * oxidation numbers of five carbons, asked for one). The Solution is read as
+ * its clauses (split at ";" and at a full stop), and the case is each clause
+ * that names it — by a word the sentence gives ("aldehyde") or by a formula
+ * it prints ("For CH ₄ , …"). Under an oxidation-state closing only the
+ * numbers the clause binds to "oxidation number" count: the aldehyde's clause
+ * also prints its oxygen's −2. Null where the stem names no case; empty
+ * where no clause names it.
+ */
+export function namedCaseValues(answer, question) {
+  const sentences = String(question ?? '').split(/(?<=[.?!])\s+/);
+  const closingAt = sentences.findLastIndex((sentence) => /^Enter\b/.test(sentence));
+  const which = closingAt > 0 ? /^Answer for (?:the )?(.+?)\.$/.exec(sentences[closingAt - 1]) : null;
+  if (!which) return null;
+  const names = which[1].split(/,\s*/).map((name) => name.trim()).filter(Boolean);
+  const escape = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const namesCase = (piece) => names.some((name) => (/[A-Z]/.test(name)
+    ? solutionPrints(piece, name, 'formula')
+    : new RegExp(`\\b${escape(name)}\\b`, 'i').test(piece)));
+  const pieces = String(answer ?? '').split(/[;.](?=\s|$)/).filter(namesCase);
+  const oxidation = /\boxidation (?:number|state)\b/.test(sentences[closingAt]);
+  const values = [];
+  for (const piece of pieces) {
+    if (!oxidation) { values.push(...printedNumerals(piece)); continue; }
+    for (const match of piece.matchAll(/oxidation (?:number|state)(?: for the [a-z]+ atom)? (?:is|of) ([+−–-]?\d+)|([+−–-]?\d+) oxidation (?:number|state)\b/g)) {
+      values.push(...printedNumerals(match[1] ?? match[2]).slice(0, 1));
+    }
+  }
+  return values;
 }
 
 const ARROW = /^(?:⟶|→|⇌|⇄|<=>|->)$/;
@@ -701,6 +753,11 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
         failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, a step of the Solution of worked example ${unit.id}, which prints another equation after it — key the equation the Solution reaches` });
         continue;
       }
+      // A nuclide is the one the Solution reaches, not a reactant or a particle of the reaction it writes first (21.2).
+      if (item.form === 'formula' && !lastNuclidePrinted(unit.answer, item.answer)) {
+        failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, a nuclide the Solution of worked example ${unit.id} prints before the one it reaches — key the nuclide its last sentence gives` });
+        continue;
+      }
       // An ordering is the Solution's whole ranking, not a step toward it (6.5).
       if (item.form === 'ordering') {
         const longest = Math.max(0, ...printedOrderings(unit.answer).map((canon) => canon.split(' < ').length));
@@ -751,6 +808,14 @@ export function checkSources(markdown, moduleOf, { elements = null, pageOf = () 
     const values = key && held && verdict.status === 'confirmed' ? askedQuantityValues(held.answer, item.question) : null;
     if (values && !values.some((numeral) => sameNumeral(numeral, key))) {
       failures.push({ line: item.line, detail: `${what} keys ${JSON.stringify(item.answer)}, which the Solution of worked example ${unit?.id ?? verdict.exercise.id} prints on the way to the quantity the closing asks; it gives that quantity as ${values.map((numeral) => numeral.printed).join(' or ')}` });
+      continue;
+    }
+    // A stem that names one case of several ("Answer for the aldehyde, CH₂O.", 20.3) is held to that case's value.
+    const named = key && held && verdict.status === 'confirmed' ? namedCaseValues(held.answer, item.question) : null;
+    if (named && !named.some((numeral) => sameNumeral(numeral, key))) {
+      failures.push({ line: item.line, detail: named.length
+        ? `${what} keys ${JSON.stringify(item.answer)}, which is not the value the Solution of worked example ${unit?.id ?? verdict.exercise.id} gives the case its stem names; it gives ${named.map((numeral) => numeral.printed).join(' or ')}`
+        : `${what}: its "Answer for …" sentence names no case the Solution of worked example ${unit?.id ?? verdict.exercise.id} names — name the case in the Solution's own word or formula ("Answer for the aldehyde, CH₂O.")` });
       continue;
     }
     confirmed += 1;

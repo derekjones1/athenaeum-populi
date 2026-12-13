@@ -4018,6 +4018,17 @@ export function lintHugo(src, filename = '', options = {}) {
     for (const m of src.matchAll(/\bhint="/g)) {
       err(m.index, 'hint on a Knowledge Check — quizzes never have hints; delete the attribute');
     }
+    // A self-check's stem asks the one question. A sentence after it that
+    // opens "Say …" lists what to say, which prints the rubric's outline
+    // (Chemistry Knowledge Check 7, December 12, 2026: five stems across
+    // three authors, and one on the landed check for chapters 16–17).
+    if (bookKeyOf(filename) === 'physical-sciences/chemistry') {
+      for (const m of src.matchAll(/\{\{<\s*selfcheck\s+question="([^"]*)"/g)) {
+        if (/[.?!][”’)]*\s+Say\s/.test(m[1])) {
+          err(m.index, 'self-check stem lists what to say ("… Say …") — on a Knowledge Check the stem asks the one question; the rubric holds the outline');
+        }
+      }
+    }
     // Every per-book Knowledge Check rule (the quota, the duplicate-stem
     // rule) is keyed by the page's book, and a scratch copy verified at a
     // path with no `content/<shelf>/<book>/` segment has none — it used to

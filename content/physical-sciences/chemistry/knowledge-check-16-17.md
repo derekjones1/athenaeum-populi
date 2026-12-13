@@ -151,7 +151,7 @@ through an external circuit
   accept="volt meter"
 >}}
 
-{{< selfcheck question="What does the arithmetic sign of a cell potential indicate about the cell reaction? Say what a positive value and a negative value each indicate, and how a reaction with a negative value behaves in the reverse direction." >}}
+{{< selfcheck question="What does the arithmetic sign of a cell potential indicate about the cell reaction?" >}}
 The arithmetic sign of a cell potential indicates the spontaneity of the cell reaction, with positive values for spontaneous reactions and negative values for nonspontaneous reactions (spontaneous in the reverse direction).
 ===CHECKS===
 indicates the spontaneity of the cell reaction

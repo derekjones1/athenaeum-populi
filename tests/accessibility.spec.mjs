@@ -106,6 +106,11 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/chemistry/knowledge-check-16-17/',
   },
   {
+    // The last check: a nuclide, a count, and a density beside written items.
+    name: 'chemistry block 7 knowledge check (chapters 18–21)',
+    path: '/physical-sciences/chemistry/knowledge-check-18-21/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

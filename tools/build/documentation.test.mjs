@@ -1351,13 +1351,20 @@ test('every Chemistry name keyed with a charge answers its Greek-prefix name wit
     const counted = anions === 1 ? `mono${anion}`.replace('monoo', 'mono') : `${PREFIX[anions]}${anion}`.replace(/a(?=oxide)/, '');
     return `${PREFIX[metals]}${metal} ${counted}`;
   };
+  const ELEMENT_NAMES = new Set(JSON.parse(readFileSync(fileURLToPath(new URL('data/chemistry/elements.json', repositoryRoot)), 'utf8')).elements.map((element) => element.name.toLowerCase()));
   let read = 0;
+  let complexes = 0;
   for (const file of walkMarkdown(fileURLToPath(new URL('content/physical-sciences/chemistry/', repositoryRoot)))) {
     const markdown = readFileSync(file, 'utf8');
     for (const item of pageItems(markdown)) {
       if (item.type !== 'textin' || item.form) continue;
       const [metal, numeral, anion, ...rest] = normalizeText(item.answer).split(' ');
       if (!NUMERAL[numeral] || !ANION[anion]) continue;
+      // A complex's name is not a metal's: "pentaamminechlorocobalt(III)
+      // chloride" (Knowledge Check 7, 19.2's worked example) names a complex
+      // cation and its counter ion, and no Greek-prefix name of a binary
+      // compound stands beside it. Only an element's name opens such a key.
+      if (!ELEMENT_NAMES.has(metal)) { complexes += 1; continue; }
       read += 1;
       const where = `${relative(repositoryRootPath, file)}:${item.line}`;
       const options = { accept: item.accept ?? '' };
@@ -1377,6 +1384,8 @@ test('every Chemistry name keyed with a charge answers its Greek-prefix name wit
     }
   }
   assert.ok(read >= 6, `the charged binary name keys are read (${read})`);
+  assert.ok(complexes >= 1, `a complex's name with a counter ion is passed over, not read as a metal's (${complexes})`);
+  assert.ok(ELEMENT_NAMES.has('titanium') && !ELEMENT_NAMES.has('pentaamminechlorocobalt'));
 });
 
 // A name keyed with a metal's charge, typed without the numeral or with an

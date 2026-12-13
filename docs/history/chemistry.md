@@ -19692,3 +19692,175 @@ then the block's consolidation in its own session.
 ### Next
 
 The Knowledge Check for chapters 18–21, then the block's consolidation.
+
+## Knowledge Check 7: chapters 18–21 (December 12, 2026)
+
+Run from `docs/briefs/chemistry/kc-run.md` from commit 94499bd8, in the
+session that applied the last entry's recommendations. The request asked
+for "the next two sections"; all 114 sections were on disk, and the
+recipe's next run was this check. `knowledge-check-18-21.md`: 69 items
+over 25 sections — 3 fill-ins, 25 text-ins (one nuclide, one coordination
+name, 23 recall), 22 multiple choices, 19 self-checks; six are
+worked-example items (19.1's refining of silver as a self-check, 19.2's
+name of [Co(NH₃)₅Cl]Cl₂, 19.3's unpaired electrons of
+[Cu(en)₂(H₂O)₂]Cl₂, 20.3's oxidation number of carbon in formaldehyde,
+21.1's density of a neutron star, 21.2's ²⁸₁₃Al). Six sections stand at
+two items: 18.6, 18.8, 18.10, 20.2, 20.3, 21.2. Weight 28; the appendices
+moved to 29. The built page is 367,660 bytes. No new erratum: the last is
+still 4264. This is the book's seventh and last check.
+
+### Before the wave
+
+- **Run facts by an Author-kind drafter, ruled by the parent.** Of the
+  block's 27 worked examples the drafter proposed seven usable and asked
+  one ruling. Twelve ask about a drawing (all of 20.1 and 20.2, two of
+  19.2, one of 19.3); seven need a half-life, a nuclear mass, a constant,
+  or Appendix L that the question does not print; chapter 18 has none.
+  The parent ruled 21.3's decay-constant part out — the page rewrote its
+  working (ln 2 for 0.693), and the source's own 0.693 gives 0.131 y⁻¹
+  where the item would key 0.132 — so 21.3 is written items only; and
+  that a sentence an erratum disputes is not used even where the page
+  carries no Source note.
+- **The gate probe** (four new shapes, two old). `kc sources` refused the
+  right nuclide, because the source's MathML glues it to the word before
+  it ("is²⁸₁₃Al"), and confirmed methanol's −2 and methane's −4 under the
+  formaldehyde stem. Fixed in `tools/source/knowledge-check.mjs`
+  (`printedSpans`; `lastNuclidePrinted`, which holds a nuclide key to the
+  last nuclide the Solution prints; `namedCaseValues`, which holds a key
+  to the Solution clause that names the stem's case), with two tests seen
+  to fail against the old gate. The landed checks' confirmed count moved
+  only by this check's four, 65 → 69.
+- **19.1's configuration item was left out.** The example's lead-in says
+  "covered in the chapter on electronic structure …", and the check's
+  "no such referent" lint refuses "the chapter". The probe's agent tried
+  to narrow the lint and the permission layer refused the edit; the parent
+  did not make it either, and did not bend the stem ("For Derek", 2).
+- **Chapter 18 was split between two authors** (18.1–18.6, 18.7–18.12),
+  each with its own scratch directory and checker; the parent joined the
+  halves under the one chapter heading before each trial assembly.
+
+### The readings
+
+Five authors wrote 70 items. The five checkers answered every item
+key-covered with no disagreement and found 5 hard: 18.10's two-option
+choice, whose one distractor the stem's "oxidized" excludes (now a
+text-in keyed `sulfate ion`); 20.4's peptide cloze, which "amide" also
+completes (replaced by `polypeptide`); 20.4's alkaloids stem, which
+"amines" completes (rebuilt); 21.2's antimatter cloze, which
+"antiparticles" completes (accepted: the module prints the word); and
+21.2's "magnesium-25" beside 19.2's chlorophyll choice, which the parent
+ruled is no hand-over. The parent's read added: three self-check stems
+that list what to say (20.1, 20.2, 21.3), 20.3's coin-flip choice on the
+C=O bond (dropped; 20.3 stands at two), 20.2's alcohol-or-ether choice
+settled by the self-check above it (replaced by a choice of three
+ethers), 20.1's "-yl" option (the series -ane, -ene, -yne), and 18.7's
+rubric clause that repeated its stem. Sweep A (chapter 18): 0 hard, 18
+soft, two applied as one-line trims (18.4's stem printed "acidic", 19.1's
+key; 18.11's "liquid" answered its bromine choice alone). Sweep B
+(chapters 19–21): 2 hard — 20.3's verbatim "(discussed later)", kept by
+ruling, and 21.5's tracer text-in, whose key a page hint prints beside
+the stem's verb (replaced by `endocrinology`, from the radioimmunoassay
+paragraph). 21.5's cobalt-60 choice took three rounds: its americium-241
+option was ruled out by the self-check below it, the first replacement
+came from a sentence a Source note rewrote, the second shared a clause
+with another option; it stands at three options. The second checker read
+19 replacements and rewrites and failed 3 — 19.2's self-check stem
+("from the arrangement of the ligands and their bond dipoles"), 21.4's
+missing `fission chain reaction`, and 20.4's `polypeptide` for not
+accepting "peptide", withdrawn on the ruling below — then passed all 19.
+The blind solver worked the three fill-ins before opening a page and the
+pages agree; 44 of 50 graded items agree outright and 6 were flagged as
+having a second defensible answer, each a spelling or printed form the
+item already takes (graded correct through `solve:compare` in a copy).
+
+After the solve the parent grepped the seven checks for a self-check stem
+with a sentence opening "Say …": two more on this check (18.7, 18.10) and
+one on the check for chapters 16–17 (17.3's sign of a cell potential).
+All three were trimmed to the one question, and the rule is a lint.
+
+### Rulings recorded
+
+- 21.3 has no worked-example item (above). 19.1 has none for its
+  configuration example until the lint decision is made.
+- 19.2's name item asks the one thing it grades; a spaced or elided
+  spelling of the name is not accepted.
+- 20.3's fill-in carries "Answer for the aldehyde, CH₂O." (the gate binds
+  the case by it) and keeps the question's "(discussed later)".
+- 20.4's `polypeptide` does not accept "peptide": the module prints that
+  word only in "peptide bond" and "dipeptide", and the stem's second
+  sentence is the module's on a long polypeptide chain.
+- Three two-option choices stand (18.8, 19.3, 20.1): each module sentence
+  prints exactly the two.
+- 18.12's XeF₂ choice keeps XeF₄ and XeF₆, the module's series.
+- 21.1's fill-in is `last-digit:0`: every number is in its stem.
+
+### Lints, gates, and tests
+
+- `kc sources`: the two readings above, two tests.
+- Lint, in `tools/lint/lints.mjs` (an error at 0 hits, Chemistry's checks):
+  a self-check stem with a sentence after the question that opens "Say …".
+  Measured on the seven checks: 3 hits, all fixed in this run; one test,
+  four cases.
+- `tools/build/documentation.test.mjs`, "every Chemistry name keyed with a
+  charge …": the test read "pentaamminechlorocobalt(III) chloride" as a
+  metal's binary name and asked the grader for the Greek-prefix message on
+  "pentaamminechlorocobalt trichloride". It now reads only a key that
+  opens with an element's name, and asserts that the complex's name is
+  passed over.
+- Browser: the check's test (it follows chapter 21 and no chapter follows
+  it; no hints; the periodic-table control; a text answer, the nuclide,
+  and the count each graded wrong and right) and its accessibility route.
+
+### Word counts
+
+`docs/briefs/chemistry/kc-run.md` 3,653 → 4,056;
+`docs/briefs/chemistry/kc-prompts/author.md` 1,835 → 1,878;
+`docs/knowledge-check-playbook-chemistry.md` 3,465 → 3,535. Seven
+lessons: three became gates or lints (the two gate readings, the "Say …"
+lint), two became rules (the erratum sentence judged by its part, in the
+playbook edition; the self-check stem, in the author prompt), one a
+recipe line (a twelve-section chapter split between two authors), and one
+is measured in the recipe's §5 (a replacement option read against the
+Source notes). The `\dfrac` watch list: none this run.
+
+### Agents
+
+Opus: the run-facts drafter (267 thousand tokens), the probe and gate
+agent (187), five authors (242–353), five checkers (132–192), two sweeps
+(210, 237), the second checker (180). Fable: one blind solver (89).
+About 75 minutes of agent wall time from the first author to the solve.
+
+### What the parent did not do as the recipe says
+
+- `ruling:try` was not run on the rulings; each author applied its fixes
+  and ran `verify-section`, `kc sources`, and `kc leaks`, and the parent
+  ran all three and the replay on each trial assembly.
+- The two chapter 18 checkers and the chapter 19 checker reported before
+  the later blocks existed, so their cross-block reading was partial; the
+  two sweeps and `kc leaks` on the assembly read across all four.
+- Three self-check stems were trimmed after the blind solve (a self-check
+  has no solve packet); each took a ledger record that carries its note.
+
+### For Derek
+
+1. **The book has every section and every check.** The cover, the source
+   lock, and `AGENTS.md` still say `in-progress`. *Recommendation:* make
+   the status change its own run, after the block's consolidation, with
+   whatever completion audit you want first; nothing here changed it.
+2. **19.1 has no item on its electron-configuration example**, because
+   the check's referent lint refuses the example's own "the chapter on
+   electronic structure …". *Recommendation:* narrow the lint so "the
+   chapter on <topic>" followed by a link passes (it names its chapter;
+   "this chapter" still fails), with a test, then add the item as the
+   probe built it (`[Ar]3d²` for titanium(II)); it needs a blind solve of
+   one packet. To take the other side, leave 19.1 as it stands.
+3. **The eight blocked source links** are still unopened (the last
+   entry's item).
+
+### Next
+
+The block's consolidation, in its own session
+(`docs/briefs/consolidate.md`, "Consolidating a whole document"), of
+`docs/subjects/chemistry.md`, `docs/briefs/chemistry/run.md`,
+`docs/briefs/chemistry/kc-run.md` and its prompts, and
+`docs/knowledge-check-playbook-chemistry.md`. No chapter follows.
