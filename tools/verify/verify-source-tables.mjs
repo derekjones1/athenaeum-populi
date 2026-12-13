@@ -350,7 +350,7 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  *     or by first cell; at least half), the best pairs first;
  *   - the page has at least the source's data rows (a row of two or more
  *     filled cells; a cell a `morerows` span carries is the page's to leave
- *     blank; a row the page sets as its header, or that prints the page
+ *     blank or to repeat, its number exactly, on each row the span covers; a row the page sets as its header, or that prints the page
  *     header's first cell and no number, is the header);
  *   - every source data row is a page row — matched whole, by its first
  *     cell, by its last number, or else in order among the rows left — whose
@@ -528,16 +528,33 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
     const minimum = table.columns > 1 ? 2 : 1;
     // A source row is one row however many lines its cells break into: a
     // section page writes those lines with <br> as often as it splits them.
-    const rows = table.body.map((row) => row.cells.map((cell) => (cell?.node && !cell.carried ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean))
-      .filter((cells) => cells.length >= minimum);
+    // A cell a `morerows` span carries down is the page's to leave blank OR
+    // to repeat on each row the span covers (the appendix rule above; a
+    // screen reader reads each row whole — 21.6's exposures 1000 and 2000):
+    // the row is kept as the source prints it, and its `repeated` reading,
+    // the carried cells filled in, is the other form a page row may match.
+    // Whether a row is a data row is read without its carried cells: 21.6's
+    // 2000 says morerows="3" over two rows and the note row "rem = RBE × rad"
+    // after them, which a carried 2000 must not make a data row.
+    const rows = table.body.map((row) => {
+      const cells = row.cells.map((cell) => (cell?.node && !cell.carried ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean);
+      if (row.cells.some((cell) => cell?.node && cell.carried)) {
+        cells.repeated = row.cells.map((cell) => (cell?.node ? sourceSkeleton(cell.node, { images }) : '')).filter(Boolean);
+      }
+      return cells;
+    }).filter((cells) => cells.length >= minimum);
     return { title: titleRow?.cells[0]?.node ? sourceSkeleton(titleRow.cells[0].node) : '', minimum, rows };
   }).filter((table) => table.rows.length);
   // Pair the tables: by title, then by the rows they share, best first.
+  // A row inside a `morerows` span counts in either form, as printed or
+  // with its carried cells repeated (`repeated` above).
   const score = (table, index) => {
     const whole = new Set(pageRows[index].map((cells) => cells.join(KEY)));
     const firsts = new Set(pageRows[index].map((cells) => cells[0]));
-    return Math.max(table.rows.filter((cells) => whole.has(cells.join(KEY))).length, table.rows.filter((cells) => firsts.has(cells[0])).length) / table.rows.length
-      + table.rows.filter((cells) => whole.has(cells.join(KEY))).length / table.rows.length / 100;
+    const held = (cells, has) => has(cells) || (Boolean(cells.repeated) && has(cells.repeated));
+    const wholeCount = table.rows.filter((cells) => held(cells, (form) => whole.has(form.join(KEY)))).length;
+    return Math.max(wholeCount, table.rows.filter((cells) => held(cells, (form) => firsts.has(form[0]))).length) / table.rows.length
+      + wholeCount / table.rows.length / 100;
   };
   const pairOf = new Map();
   const taken = new Set();
@@ -582,7 +599,7 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
     });
     // Punctuation is a page's to set ("NH₄⁺; group I cations: Li⁺, Na⁺").
     const loose = (text) => text.replace(/[,;:.]/g, '');
-    pairBy((a, b) => a.join(KEY) === b.join(KEY));
+    pairBy((a, b) => a.join(KEY) === b.join(KEY) || (Boolean(b.repeated) && a.join(KEY) === b.repeated.join(KEY)));
     pairBy((a, b) => a[0] === b[0]);
     pairBy((a, b) => loose(a.join(KEY)) === loose(b.join(KEY)));
     pairBy((a, b) => sameNumbers(rowNumbers(a), rowNumbers(b)));
@@ -601,7 +618,15 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
       }
       // Every numeric cell, not the last alone (December 12, 2026: 21.4's
       // meitnerium corrects its atomic number, an earlier column).
-      const { compared, differences } = numericCellDifferences(cells, localRows[pairs.get(at)]);
+      // A row inside a `morerows` span is held to the source's row, or else to
+      // its `repeated` reading — the carried cell printed again, its number
+      // exactly; any other number there still differs, and a row outside
+      // every span has no `repeated` reading to fall back on.
+      let { compared, differences } = numericCellDifferences(cells, localRows[pairs.get(at)]);
+      if (differences.length && cells.repeated) {
+        const repeated = numericCellDifferences(cells.repeated, localRows[pairs.get(at)]);
+        if (!repeated.differences.length) ({ compared, differences } = repeated);
+      }
       let failed = 0;
       for (const [from, to, column] of differences) {
         const cell = column === null ? '' : ` (column ${column + 1})`;

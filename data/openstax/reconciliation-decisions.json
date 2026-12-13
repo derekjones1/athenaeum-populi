@@ -14817,6 +14817,310 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4208,
       "rationale": "The answer to printed exercise 49 explains why fusion needs a very high temperature and says nothing of fission, which the question also asks about; the model answer adds a sentence on why fission needs no high temperature, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp88874912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4220,
+      "rationale": "The answer to printed exercise 57(a) prints the decay of iodine-133 where the stem asks for the decay of iodine-131. The item keys ¹³¹₅₃I ⟶ ¹³¹₅₄Xe + ⁰₋₁e, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp247341312",
+        "fs-idp117263328",
+        "CNX_Chem_21_05_Tc-99"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4221,
+      "rationale": "The tracer and generator paragraphs and the generator figure's caption name technetium-99 and Tc-99 where the γ emitter and the generator's product is technetium-99m. The page writes technetium-99m and Tc-99m, with the nuclide symbol given its m, with a Source note citing the IAEA's Live Chart of Nuclides and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp105479248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4222,
+      "rationale": "The half-life of americium-241 is printed as 458 years and Appendix M of this book prints 432.2 y. The page prints 432 years, with a Source note citing Appendix M and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp146873664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4223,
+      "rationale": "The stem of printed exercise 57 says iodine-133 is used to treat cancer of the thyroid, and the isotope is iodine-131. The stem stands as printed, with a Source note after the exercise's last item saying that this section names iodine-131 and that the answers follow the stem as printed, and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp146873664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4224,
+      "rationale": "The stem of printed exercise 57 gives the half-life of iodine-131 as 8.70 days and Appendix M prints 8.040 d. The stem stands as printed and the keys follow it, with a Source note after the exercise's last item linking Appendix M and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp17699024"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4225,
+      "rationale": "The Summary's “Hundreds of millions” of nuclear medicine tests and procedures goes beyond the body's figures of over 10 million procedures and more than 100 million tests. The Summary keeps the source's words, with a Source note giving the body's figures and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp117263328"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4226,
+      "rationale": "The paragraph says a few micrograms of Mo-99 can produce enough Tc-99 for as many as 10,000 tests; at the activity of a bone scan (500–1,110 MBq, SNMMI) 3 µg supplies about a thousand doses at most. The sentence keeps the source's words, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "fs-idp7560688",
+        "CNX_Chem_21_05_UsesOfRad"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4227,
+      "rationale": "The luggage X-ray of the commercial-uses photograph is offered among the applications of radioactive materials, and the scanner is an X-ray machine. The words stand, with a Source note citing the EPA and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68857",
+      "sourceElementIds": [
+        "CNX_Chem_21_05_Co60Decay"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4228,
+      "rationale": "The cobalt-60 decay figure prints the β energies as 0.31 MeV and 1.48 MeV, and the IAEA's Live Chart gives 317.88 keV and 1492 keV. The figure stands, with a Source note listing both and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp14100336"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4235,
+      "rationale": "The answers to printed exercise 61(a) and (b), 7.64 × 10⁹ Bq and 2.06 × 10⁻² Ci, do not follow from the stem's data, which give 1.76 × 10¹⁰ Bq and 0.475 Ci. The items key 1.76 × 10¹⁰ and 0.475, with a plural Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp6096224"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4236,
+      "rationale": "The worked example prints the activity of cobalt-60 in curies as 5.67 × 10³, and its own figures give 5.68 × 10³. The page prints 5.68 × 10³ Ci, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp18555456",
+        "fs-idp12096528",
+        "fs-idp27507232"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4237,
+      "rationale": "The worked example rounds its intermediate values (0.659 g/y, 2.10 × 10¹⁴ decay/s) before it uses them again. The page prints them with the digits carried and rounds only the results, with one Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp26788448"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4238,
+      "rationale": "The half-life of thorium-229 in printed exercise 61 is 7340 y and the IAEA's Live Chart lists a longer one. The stem stands as printed and the keys follow it, with a second Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp77063152"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4239,
+      "rationale": "The worked example gives the half-life of cobalt-60 as 5.26 y and Appendix M prints 5.27 y. The example keeps its data, with a Source note linking Appendix M and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp39143744",
+        "fs-idp192182752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4240,
+      "rationale": "The ratios of ionizing power and the RBE values do not agree with each other or with the quality factors of 10 CFR 20.1004. Both sentences keep the source's words, with one Source note after the RBE paragraph and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp57887152"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4241,
+      "rationale": "The Key terms define the rad as an “SI unit” and the gray is the SI unit. The entry reads “non-SI unit”, with a Source note citing NIST SP 811 and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp6938416"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4242,
+      "rationale": "The Key terms entry for the millicurie gives the size of the curie. The entry keeps the source's words, with a Source note saying a millicurie is a thousandth of a curie and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp73842464"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4243,
+      "rationale": "The paragraph says any substance with unpaired electrons is highly reactive and O₂ has two. The paragraph keeps the source's words, with a Source note linking Section 8.4 Molecular Orbital Theory and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp16746704"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4244,
+      "rationale": "The last paragraph lists medical procedures and consumer products among natural sources of background radiation. The paragraph keeps the source's words, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp38435248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4245,
+      "rationale": "The paragraph says about one in six houses have radon levels high enough for remediation, and the EPA says nearly one in 15. The page prints “nearly one in 15 houses”, with a Source note citing the EPA's A Citizen's Guide to Radon and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp38435248"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4246,
+      "rationale": "The paragraph says high radon levels can be as bad for health as smoking a carton of cigarettes a day, with no radon level and no source. The sentence keeps the source's words, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "CNX_Chem_21_06_RadonExpos"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4247,
+      "rationale": "The radon drawing's caption calls uranium-238 “a radon emitter”, and radon-222 is a later product of its decay series. The caption keeps the source's words, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "CNX_Chem_21_06_Exposure2"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4248,
+      "rationale": "The bar graph of radiation doses labels its second gridline 100 where the gridlines are 200 millirems apart. The image stands, with a Source note after the figure and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "CNX_Chem_21_06_Exposure2"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4249,
+      "rationale": "The bar graph's caption says its bars show the sources of the 620 mrem total, and three bars are limits and one dose exceeds the total. The caption keeps the source's words, with a sentence added to the Source note after the figure and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp3766208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4250,
+      "rationale": "The paragraph gives carbon-14 as the example of a radionuclide we breathe, and UNSCEAR gives radon's decay products as the dominant inhaled component and ingestion as 99% of the dose from carbon-14. The page prints radon and its decay products for breathing and carbon-14 with the food-chain examples, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "fs-idp15286032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4251,
+      "rationale": "The tritium Check Your Learning says electrons from tritium decay cause phosphorus to glow, and what glows is a phosphor. The stems keep the source's words, with a Source note after the exercise's last item and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68858",
+      "sourceElementIds": [
+        "key-equations-table",
+        "fs-idp224481296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4252,
+      "rationale": "The Key equations list writes the units alone, “rem = RBE × rad”, where the body writes “number of rems = RBE × number of rads”. The Key equation for rems is written in the body's form, with a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
     }
   ]
 }

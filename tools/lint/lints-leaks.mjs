@@ -112,6 +112,7 @@ import { CH18B_LINTS, CH18B_LINTS_ON } from './chemistry-ch18b.mjs';
 import { CH19_LINTS, CH19_LINTS_ON } from './chemistry-ch19.mjs';
 import { CH20_LINTS, CH20_LINTS_ON } from './chemistry-ch20.mjs';
 import { CH21_LINTS, CH21_LINTS_ON } from './chemistry-ch21.mjs';
+import { CH21B_LINTS, CH21B_LINTS_ON } from './chemistry-ch21b.mjs';
 import { LINK_LINTS, LINK_LINTS_ON } from './chemistry-links.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
@@ -1856,6 +1857,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH20_LINTS_ON) for (const hit of CH20_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the chapter 21 readings asked for (chemistry-ch21.mjs).
     for (const name of CH21_LINTS_ON) for (const hit of CH21_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 21.5–21.6 readings asked for (chemistry-ch21b.mjs).
+    for (const name of CH21B_LINTS_ON) for (const hit of CH21B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the footer's disclosure of a dead address and of the WebP figures (chemistry-links.mjs).
     for (const name of LINK_LINTS_ON) for (const hit of LINK_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).

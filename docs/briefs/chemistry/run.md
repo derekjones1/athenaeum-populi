@@ -278,7 +278,8 @@ that triggers it.
      fix, with a test, before the wave.
    For every shape new to the book, and for a shape the playbook's table
    shapes in a way the probe does not build (two items for one answer, a
-   signed charge), add one hand-built item with the page's real stem — the
+   signed charge, lettered parts that are only the units of one sentence —
+   21.6's tritium items passed the probe and failed coverage on the page), add one hand-built item with the page's real stem — the
    link, the closing sentence: `judgeKeyedUnit(item, keyedUnits(xml))`,
    right key and wrong key. `verify-section` does not run the gates, so
    the parent first sees a gate failure after `build-map`.
@@ -629,6 +630,10 @@ ship.
 npm run solve:emit -- content/physical-sciences/chemistry/NN-<slug> --out $SP/solve/chNN --pages-out $SP/solve/chNN/pages
 ```
 
+`solve:emit` takes ONE path: for a run that adds sections to a chapter
+already solved, emit the chapter folder and keep only the new pages'
+packets and masked pages (21.5–21.6).
+
 ONE fresh Blind-solver agent (`model: "fable"`), prompt = "read
 `docs/briefs/chemistry/solve.md`; packets in `$SP/solve/chNN`, masked pages
 in `$SP/solve/chNN/pages`; write `$SP/solve/chNN/answers.json`". The
@@ -748,6 +753,10 @@ is the surest way.
    lowering it.
    - **The errata drafter starts after the blind solve's edits are in**, or is
      told to re-read the pages.
+   - **Every number a Clerk's errata draft prints is recomputed by an
+     Author-kind verifier before the block is inserted** (21.5–21.6: two
+     exponents and a mantissa mis-copied in one entry, a fourth figure in
+     another), with each "Local handling" quotation read against the page.
 2. `node tools/source/openstax-source.mjs build-map` (again, after the last
    page edit).
 3. **Pins.** `tools/source/openstax-source.test.mjs` hard-codes the corpus

@@ -7,7 +7,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  KEYED_ONLY_BOOKS, answerText, dataRun, glossaryAliases, keyedUnits, plain, printedNumerals, sequentialParts, sortedExercise, unitFor, unitScore, unlinked,
+  KEYED_ONLY_BOOKS, answerText, closingPartUnit, dataRun, glossaryAliases, keyedUnits, plain, printedNumerals, sequentialParts, sortedExercise, unitFor, unitOnlyPart, unitScore, unlinked,
   withoutCrossReference, workedExampleUnits, workedExamples,
 } from './keyed-units.mjs';
 import { parseXml } from './openstax-source.mjs';
@@ -1169,6 +1169,33 @@ test('one part asked and answered in two units: each item is held to the number 
   const capacity = [item(`${lead} Enter the heat capacity in J/°C.`, '47.6'), item(`${lead} Enter the heat capacity in cal/°C.`, '11.38')].join('\n');
   assert.equal(status(capacity, 'fs-idm11773136(a)').status, 'rendered');
   assert.equal(status(item(`${lead} Enter the heat capacity in J/°C.`, '47.6'), 'fs-idm11773136(a)').status, 'missing');
+});
+
+test('lettered parts that are only the units of one sentence: each fill-in is the part whose unit its closing names, held to that part\'s number, and coverage requires both (21.6)', () => {
+  // Chemistry 2e 21.6, Check Your Learning fs-idp8743280, as the CNXML prints it.
+  const source = 'Tritium is a radioactive isotope of hydrogen (<emphasis effect="italics">t</emphasis><sub>1/2</sub> = 12.32 y) that has several uses, including self-powered lighting, in which electrons emitted in tritium radioactive decay cause phosphorus to glow. Its nucleus contains one proton and two neutrons, and the atomic mass of tritium is 3.016 amu. What is the activity of a sample containing 1.00mg of tritium (a) in Bq and (b) in Ci?';
+  const module = cnxml(example('fs-idp8743280', source, '(a) 3.56 <m:math><m:mo>×</m:mo></m:math> 10<sup>11</sup> Bq; (b) 9.62 Ci'));
+  const parts = keyedUnits(module);
+  assert.deepEqual(parts.map((unit) => [unit.id, unitOnlyPart(unit.partText)]), [['fs-idp8743280#check(a)', 'Bq'], ['fs-idp8743280#check(b)', 'Ci']]);
+  assert.equal(unitOnlyPart('What is its activity in Bq?'), null, 'a part that asks its own question is read as printed');
+  assert.equal(closingPartUnit('What is its activity? Enter the activity in becquerels.'), 'Bq');
+  assert.equal(closingPartUnit('What is its activity? Enter the activity in Ci.'), 'Ci');
+  const stem = 'Tritium is a radioactive isotope of hydrogen ($t_{1/2}$ = 12.32 y) that has several uses, including self-powered lighting, in which electrons emitted in tritium radioactive decay cause phosphorus to glow. Its nucleus contains one proton and two neutrons, and the atomic mass of tritium is 3.016 amu. What is the activity of a sample containing 1.00 mg of tritium?';
+  const bq = `${stem} Enter the activity in becquerels.`;
+  const ci = `${stem} Enter the activity in curies.`;
+  const judge = (question, answer) => judgeKeyedUnit(fillin(question, answer, 'sig-figs:3 last-digit:1'), parts);
+  assert.equal(judge(bq, '3.56\\times10^{11}').exercise.id, 'fs-idp8743280#check(a)');
+  assert.equal(judge(bq, '3.56\\times10^{11}').status, 'confirmed');
+  assert.equal(judge(ci, '9.62').exercise.id, 'fs-idp8743280#check(b)');
+  assert.equal(judge(ci, '9.62').status, 'confirmed');
+  assert.equal(judge(bq, '9.62').status, 'key-differs', 'the curies under "in becquerels"');
+  assert.equal(judge(ci, '3.56\\times10^{11}').status, 'key-differs', 'the becquerels under "in curies"');
+  assert.equal(unitFor(stem, parts, { type: 'fillin' }), null, 'a closing that names neither unit is neither part');
+  const item = (question, answer) => `{{< fillin question="${question}" answer="${answer}" answerForm="sig-figs:3 last-digit:1" hint="h" >}}\n`;
+  const statuses = (markdown) => coverage(markdown, sourceExercises(module), { keyedOnly: true }).map((verdict) => `${verdict.id} ${verdict.status}`);
+  assert.deepEqual(statuses([item(bq, '3.56\\times10^{11}'), item(ci, '9.62')].join('\n')), ['fs-idp8743280#check(a) rendered', 'fs-idp8743280#check(b) rendered']);
+  assert.deepEqual(statuses(item(bq, '3.56\\times10^{11}')), ['fs-idp8743280#check(a) rendered', 'fs-idp8743280#check(b) missing'], 'the curies item missing');
+  assert.deepEqual(statuses([item(bq, '1'), item(bq, '2')].join('\n')), ['fs-idp8743280#check(a) rendered', 'fs-idp8743280#check(b) missing'], 'two becquerel items render (a) only');
 });
 
 test('an answer that prints a thermochemical equation and its ΔH under a stem that asks a number is one fill-in (5.3)', () => {

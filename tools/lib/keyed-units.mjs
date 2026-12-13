@@ -793,6 +793,38 @@ export function closingUnit(question) {
   return named ? unitFamily(named[1]) : null;
 }
 
+/*
+ * Lettered parts that are only the units of one sentence — "What is the
+ * activity of a sample containing 1.00mg of tritium (a) in Bq and (b) in
+ * Ci?" (21.6's Check Your Learning, fs-idp8743280; docs/subjects/chemistry.md
+ * `two-units`) — are that one question asked in two units: each item prints
+ * the sentence without the lettered units and closes "Enter the activity in
+ * becquerels." / "… in curies.". Such a part is read by the unit its closing
+ * names, by symbol or name: the energy units, and the activity units.
+ */
+const PART_UNIT_FAMILIES = [
+  ...UNIT_FAMILIES,
+  ['Bq', /^(?:Bq\b|[Bb]ecquerels?\b)/],
+  ['Ci', /^(?:Ci\b|[Cc]uries?\b)/],
+];
+const partUnitFamily = (text) => {
+  const opening = String(text ?? '').trim();
+  return PART_UNIT_FAMILIES.find(([, pattern]) => pattern.test(opening))?.[0] ?? null;
+};
+
+/** The unit a lettered part that is only "in <unit>" (with a joining "and"/"or") asks — "in Bq and" → "Bq" — or null. */
+export function unitOnlyPart(partText) {
+  const match = /^in\s+(\S+?)(?:,?\s+(?:and|or))?\s*[?.]?$/i.exec(String(partText ?? '').trim());
+  return match ? partUnitFamily(match[1]) : null;
+}
+
+/** The unit (energy or activity) an item's added "Enter … in <unit>." closing names, or null (`unitOnlyPart`). */
+export function closingPartUnit(question) {
+  const closing = String(question ?? '').trim().split(/(?<=[.?!][)”’"]?)\s+/).pop();
+  const named = /^Enter\b.*\bin\s+(\S.*?)\.?$/.exec(closing);
+  return named ? partUnitFamily(named[1]) : null;
+}
+
 /**
  * Each Check Your Learning of a module, whole: the question a worked
  * `<example>` ends with — the titled paragraph and any paragraph between it
@@ -1809,6 +1841,14 @@ function ownScore(unit, question, item = {}) {
       // for character, word runs apart.)
       const underOwnLead = !unit.lead || phraseCoverage(unit.lead, question) >= RESTATED_FLOOR
         || (/⇌/.test(unit.lead) && tight(question).includes(tight(unit.lead)));
+      // A part that is only a unit of the lead-in's sentence ("(a) in Bq and
+      // (b) in Ci?", `unitOnlyPart`): a fill-in that prints the lead-in is
+      // this part's when its closing names this part's unit, and never a
+      // sibling's — the closing is the only word that tells them apart.
+      const partUnit = unitOnlyPart(unit.partText);
+      if (partUnit && item.type === 'fillin' && unit.lead && underOwnLead) {
+        return closingPartUnit(question) === partUnit ? { score: 1, words, near, exact: 0 } : { score: 0, words: 0 };
+      }
       const share = words >= RESTATED_WORDS && underOwnLead ? phraseCoverage(unit.partText, question) : 0;
       if (share >= RESTATED_FLOOR) return { score: RESTATED_SCORE * share, words, near, exact };
       // A part that asks a number and then for words about it — "… How many

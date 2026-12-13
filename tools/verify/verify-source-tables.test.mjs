@@ -270,3 +270,39 @@ test('a section table\'s Source note sits directly under it, past its footnotes 
   assert.deepEqual(compareSectionTables(module, page(['*Source note:* from Appendix A.']), notes).errors, []);
   assert.match(compareSectionTables(module, page(['Body paragraph.', '', '*Source note:* about something else.']), notes).errors.join('\n'), /no Source note under the table/);
 });
+
+// Chemistry 21.6 (December 12, 2026): the table "Health Effects of
+// Radiation" prints the exposure 1000 once with morerows="2" and 2000 once
+// with morerows="3" — over two rows and the note row after them. The page
+// repeats each exposure on every row its span covers, as the appendix rule
+// does, and the section reading took the repeated number for a changed one.
+test('a section row inside a morerows span may leave the carried cell blank or repeat it exactly (21.6)', async () => {
+  const { compareSectionTables } = await import('./verify-source-tables.mjs');
+  const module = table(
+    row('400', 'possible death', 'within 2 months')
+    + row('<entry morerows="2">1000</entry>', 'destruction of intestinal lining', '—')
+    + row('internal bleeding', '—')
+    + row('death', '1–2 weeks')
+    + row('<entry/>', 'coma', '—')
+    + row('<entry morerows="3">2000</entry>', 'loss of consciousness;', 'minutes')
+    + row('death', 'hours to days'),
+    { cols: 3, head: row('Exposure (rem)', 'Health Effect', 'Time to Onset') },
+  );
+  const page = (body) => ['## Body', '', '| Exposure (rem) | Health Effect | Time to Onset |', '|---|---|---|', ...body, '', '## Next', ''].join('\n');
+  const rows = (first, second, coma = '', last = '2000') => [
+    '| 400 | possible death | within 2 months |', '| 1000 | destruction of intestinal lining | — |',
+    `| ${first} | internal bleeding | — |`, `| ${second} | death | 1–2 weeks |`, `| ${coma} | coma | — |`,
+    '| 2000 | loss of consciousness; | minutes |', `| ${last} | death | hours to days |`,
+  ];
+  assert.deepEqual(compareSectionTables(module, page(rows('', ''))).errors, [], 'the carried cell left blank');
+  assert.deepEqual(compareSectionTables(module, page(rows('1000', '1000'))).errors, [], 'the carried cell repeated');
+  assert.deepEqual(compareSectionTables(module, page(rows('1000', ''))).errors, [], 'repeated on one row, blank on the other');
+  assert.deepEqual(compareSectionTables(module, page(rows('', '', '', ''))).errors, [], 'a span that runs past the table\'s end, blank');
+  assert.equal(compareSectionTables(module, page(rows('1000', '1000'))).rows, 7);
+  assert.equal(compareSectionTables(module, page(rows('1000', '1000', '1000'))).tables, 1, 'an untitled table whose page repeats its spans is still paired');
+  // Any other number on a row the span covers still differs.
+  assert.match(compareSectionTables(module, page(rows('1000', '2000'))).errors.join('\n'), /the row "death" — the source prints 1 -2, the page 2000 \| 1 -2/);
+  assert.match(compareSectionTables(module, page(rows('100', ''))).errors.join('\n'), /the row "internalbleeding" — the source prints no number, the page 100/);
+  // A number repeated on a row outside every span still differs.
+  assert.match(compareSectionTables(module, page(rows('1000', '1000', '1000'))).errors.join('\n'), /the row "coma" — the source prints no number, the page 1000/);
+});

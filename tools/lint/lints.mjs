@@ -1879,12 +1879,14 @@ export function lintHugo(src, filename = '', options = {}) {
     // …and a power of ten in a text-in's question: the question is prose and
     // refuses `$…$` (its own lint), so "7.1 × 10⁻¹²" is the only form a
     // constant there can take (15.1's printed 57, December 1, 2026). Only the
-    // power of ten: every other superscript of the question is still read.
+    // power of ten — and the β⁻ particle, written beside the β⁺ the same
+    // stems print (21.5's printed 57(a), December 12, 2026): every other
+    // superscript of the question is still read.
     for (const sc of [...shortcodes(plain, 'textin')]) {
       const span = shortcodeParamSpans(sc.open).question;
       if (!span) continue;
       const at = sc.openIndex + span.index;
-      const cleared = span.raw.replace(/10⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (power) => blank(power));
+      const cleared = span.raw.replace(/10⁻?[⁰¹²³⁴⁵⁶⁷⁸⁹]+|β⁻(?![⁰¹²³⁴⁵⁶⁷⁸⁹])/g, (power) => blank(power));
       plain = plain.slice(0, at) + cleared + plain.slice(at + span.raw.length);
     }
     return plain;

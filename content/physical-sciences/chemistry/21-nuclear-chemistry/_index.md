@@ -1,6 +1,6 @@
 ---
 title: Nuclear Chemistry
-description: Nuclear Chemistry — nuclear structure, mass defect, binding energy, and the stability of nuclei; the particles of nuclear reactions and the writing and balancing of nuclear equations; the modes and rates of radioactive decay and radiometric dating; and the synthesis of nuclides, nuclear fission, and nuclear fusion.
+description: Nuclear Chemistry — nuclear structure, mass defect, binding energy, and the stability of nuclei; the particles of nuclear reactions and the writing and balancing of nuclear equations; the modes and rates of radioactive decay and radiometric dating; the synthesis of nuclides, nuclear fission, and nuclear fusion; the uses of radioisotopes; and the biological effects of radiation and the units that measure exposure to it.
 source_chapter: "21"
 weight: 27
 ---
@@ -27,9 +27,9 @@ medicine, geology, and many other areas.
 - **Nuclear Equations** — identifying common particles and energies involved in nuclear reactions; and writing and balancing nuclear equations.
 - **Radioactive Decay** — recognizing common modes of radioactive decay; identifying common particles and energies involved in nuclear decay reactions; writing and balancing nuclear decay equations; calculating kinetic parameters for decay processes, including half-life; and describing common radiometric dating techniques.
 - **Transmutation and Nuclear Energy** — describing the synthesis of transuranium nuclides; explaining nuclear fission and fusion processes; relating the concepts of critical mass and nuclear chain reactions; and summarizing basic requirements for nuclear fission and fusion reactors.
-
-The chapter’s remaining sections, Uses of Radioisotopes and Biological Effects of Radiation, are being written and will appear here when they are finished and verified.
+- **Uses of Radioisotopes** — listing common applications of radioactive isotopes.
+- **Biological Effects of Radiation** — describing the biological impact of ionizing radiation; defining units for measuring radiation exposure; explaining the operation of common tools for detecting radioactivity; and listing common sources of radiation exposure in the US.
 
 ---
 
-<small>This chapter is adapted from [Chemistry 2e, Chapter 21: Nuclear Chemistry](https://openstax.org/books/chemistry-2e/pages/21-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows, the source’s counting four sets of pictures where the image has three; the source’s chapter outline is rendered here as the list of the finished sections, with the rest named in one paragraph.</small>
+<small>This chapter is adapted from [Chemistry 2e, Chapter 21: Nuclear Chemistry](https://openstax.org/books/chemistry-2e/pages/21-introduction) by Paul Flowers, Klaus Theopold, Richard Langley, William R. Robinson, and OpenStax, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/chemistry-2e). Each section page records its own changes from the source. Changes: the image is the source’s, re-encoded for the web with its alt text rewritten to describe what the image shows, the source’s counting four sets of pictures where the image has three; the source’s chapter outline is rendered here as the list of sections.</small>

@@ -19480,3 +19480,183 @@ Words: `chemistry.md` 44,736 → 45,225; `microbiology.md` 4,555 → 4,610;
 
 Unchanged: Sections 21.5–21.6, which finish chapter 21; then the Knowledge
 Check for chapters 18–21.
+
+## Chemistry Sections 21.5–21.6, Uses of Radioisotopes and Biological Effects of Radiation, which finish chapter 21 — forty-five errata logged, three source keys corrected before the wave, two gates taught a reading, and three lints written or widened (December 12, 2026)
+
+The third run on chapter 21: Section 21.5 Uses of Radioisotopes (m68857)
+and Section 21.6 Biological Effects of Radiation (m68858). The chapter
+is complete: the landing lists six sections and no longer carries the
+"being written" paragraph, and the cover's entry names all six. 21.3's
+Source note that named Section 21.5 in plain text now links it.
+
+Before the run, the three recommendations of the last entry: the eight
+blocked links were NOT opened (see "For Derek"); the two "keep" items
+needed no change.
+
+### The pages
+
+- **21.5.** 6 figures (3 photographs, 3 diagrams, one extended
+  description), 5 items: 1 self-check, 1 typed nuclear equation, 1
+  fill-in, and 2 recall items added to reach the floor. 5 key terms. 8
+  Source notes. The 2 keyed exercises became 3 Practice items; 1 is
+  omitted.
+- **21.6.** 9 figures (four with extended descriptions), 2 tables, 10
+  items: 4 fill-ins (the tritium Check Your Learning's two units and
+  thorium-229's two parts), 1 self-check, and 5 added items (3 multiple
+  choices, 2 recall). 13 key terms. 14 Source notes. The 2 keyed
+  exercises became 3 Practice items; 3 are omitted.
+- **Finished pages touched.** 21.3 (the link above) and 21.4, which
+  gained a Source note and a footer clause: it prints neptunium-239's
+  half-life as 2.36 days and Appendix M lists 2.3 d (erratum 4264; found
+  by the new half-life lint).
+
+### Source keys corrected, each ruled before the wave and reproduced by the checker, the claim pass, and the blind solve
+
+- **21.5, printed 57(a)** (4220): the source's answer writes the decay of
+  iodine-133 under a question about iodine-131. Keyed for iodine-131.
+- **21.6, printed 61(a) and (b)** (4235): the source prints 7.64 × 10⁹ Bq
+  and 2.06 × 10⁻² Ci; the stem's data give 1.76 × 10¹⁰ Bq and 0.475 Ci.
+  The source's becquerels are the right value divided by 2.303 (log 2
+  used for ln 2), and its curies a further factor of ten off.
+- **21.6, the worked example's part (b)** (4236): 5.67 × 10³ Ci printed,
+  5.68 × 10³ by both the carried and the rounded activity.
+
+### Findings
+
+Errata 4220–4264: 15 for 21.5, 29 for 21.6, and 1 for Appendix M. The
+claim pass made 21 findings; a second reader opened a source for the five
+it had made partly from memory, and all five held. Corrected in the text,
+each with a Source note: technetium-99 written for technetium-99m
+(4221), americium-241's 458 years against Appendix M's 432.2 y (4222),
+the rad called an SI unit (4241), "about one in six houses" against the
+EPA's nearly one in 15 (4245), and carbon-14 as the radionuclide we
+breathe, against UNSCEAR (4250). Kept as printed with a Source note: the
+iodine exercise's "I-133" and 8.70 days (4223, 4224), the Summary's
+"Hundreds of millions" (4225), the Mo-99 "10,000 tests" (4226), the
+luggage X-ray (4227), the cobalt-60 figure's β energies (4228),
+thorium-229's and cobalt-60's half-lives (4238, 4239), the RBE values
+(4240), the millicurie entry (4242), unpaired electrons (4243), "natural
+sources" (4244), the carton of cigarettes (4246), "a radon emitter"
+(4247), the bar graph's gridline and caption (4248, 4249), and
+"phosphorus" for a phosphor (4251). Four statements reviewed and not
+errata are listed after the block.
+
+### Parent rulings that were wrong, and how each was caught
+
+- **The thorium-229 items left the nuclide's molar mass to a hint.** The
+  checker showed that a learner who takes thorium's 232.04 from the
+  periodic table is graded wrong. The stem now states 229 g/mol in a
+  parenthesis — first placed mid-stem, and moved after the question when
+  the consistency reader set it beside 21.1's and 21.3's added data.
+- **The run facts counted 7340 y as three figures.** The playbook counts
+  four; the consistency reader caught it. The keys keep three figures
+  because the stem now states 229 g/mol.
+- **A ruling placed a Source note "after the Summary"** for a sentence
+  that is in the body's last paragraph, and offered a NIST quotation
+  that is about other units; the author refused both by reading the
+  page and the saved file.
+- **A Source note said the EPA guide "compares no radon level with
+  smoking".** The fix check read the saved guide, which has a chart of
+  radon risk for smokers; the note now says it compares no radon level
+  with a number of cigarettes.
+
+### The gates, the blind solve, and the tools
+
+- **The gate probe printed 0 findings and the page still failed
+  coverage.** The tritium Check Your Learning asks one quantity "(a) in
+  Bq and (b) in Ci"; the playbook's `two-units` row shapes it as two
+  items with the lettered units dropped, and neither source gate paired
+  them. `tools/lib/keyed-units.mjs` now reads a part that is only a unit
+  and holds each item to the part its closing names (test; three
+  sabotages). The parent had not hand-built the item before the wave, as
+  step 6a asks for a shape the probe does not build; the step now names
+  this shape.
+- **The table gate refused a spanned cell repeated on each row.** 21.6's
+  health-effects table repeats 1000 and 2000 rem on the rows their spans
+  cover. `compareSectionTables` now accepts the carried value exactly or
+  a blank on a covered row, and nothing else (test; three sabotages).
+- **The blind solve** (one fresh Fable solver, 13 items): 8 agree, 0
+  disagree, 5 flagged as having a second defensible answer. The parent
+  graded each alternative through `solve:compare` in a copy of the
+  answers file — the β spelling of the electron, brachytherapy,
+  Geiger-Muller tube, dosimeter, and 9.63 Ci for the tritium item (what
+  6.022 × 10²³ gives; the key, 9.62, is the example's own route, and the
+  item carries `last-digit:1`) — and all grade right. No item changed
+  after the solve.
+- `verify:typed` and its variants: 88 items of the chapter, 0 not
+  graded correct. Both new pages measure 390 px at phone width.
+  `check:external-links`: the two pages added no row to the register.
+
+### Lints and tools
+
+- `unicode superscript minus` now passes β⁻ in a text-in question, the
+  only form the particle has there (test).
+- `half-life-against-appendix-m` (new, an error at 0 hits): a half-life
+  printed for a named nuclide that does not round to Appendix M's row,
+  with no Source note that names the nuclide and links the appendix. It
+  read 19 half-lives; 4 differ and all are disclosed.
+- `section-reference-unlinked` (new, an error at 0 hits): a plain
+  "Section N.M" in a body, Source note, caption, or stem where the
+  section's page is on disk. The footer's changes-list is not read (221
+  plain references there name what the links go to).
+- Both are in `tools/lint/chemistry-ch21b.mjs`, 13 tests, 14 sabotages.
+
+### Word counts
+
+`docs/subjects/chemistry.md` 45,225 → 45,452; `docs/briefs/chemistry/run.md`
+8,404 → 8,500. Six lessons: three became gates or lints (the two gate
+readings, the half-life lint), three became rules (a nuclide's molar
+mass in the stem; a spanned cell repeated; Appendix M beside J and K),
+and three lines went into the recipe (the hand-built probe item,
+`solve:emit` for a chapter already solved, an Author-kind verifier for
+a Clerk's errata numbers — the drafter mis-copied two exponents and a
+mantissa in one entry). The `\dfrac` watch list: none this run (21.6's
+one inline fraction was reset with its number outside it).
+
+### Agents
+
+Opus: 2 authors, 2 checkers, the claim pass, the consistency reader, a
+second reader, the fix check, one gate agent (two rounds), one lint
+agent (two rounds), an errata verifier. Fable: one blind solver. Sonnet:
+the errata drafter.
+
+### What the parent did not do as the recipe says
+
+- No hand-built probe item before the wave (above).
+- `ruling:try` was not run on the rulings; each author applied its
+  rulings with the rule open and ran `verify-section`, and the parent
+  ran both source gates after each round.
+- The parent read the outside pages in the readers' saved files and did
+  not open the addresses itself.
+- The run dropped the values agent, the run-facts and landing Clerks,
+  and the rendered-page reader (the parent read three tiles), as the
+  table of small runs allows for two sections of prose.
+
+### For Derek
+
+1. **The eight blocked source links are still unopened** (`16barium`,
+   `16IUPAC`, `16nucreactors`, `16uncertainty`, `16BRAINInit`,
+   `16Periodic`, `AccessTable`, and the Guardian article of 5.3): the
+   Chrome extension was not connected, and a Safari script timed out on
+   what is probably a macOS Automation prompt. *Recommendation:* connect
+   the extension and ask for the check, or open the eight by hand; a row
+   takes `"browser": "dead"` for any that does not land.
+2. **Appendix M's row for neptunium-239 (2.3 d) disagrees with 21.4's
+   2.36 days** (erratum 4264). No outside value was opened.
+   *Recommendation:* a small re-review of the appendix row against the
+   IAEA's chart, with a `deviations` entry if the row is the one that is
+   off.
+3. **A corrected key whose source answer is for another nuclide has no
+   fixed cause sentence**; 21.5's note uses a sentence of its own ("The
+   source’s equation is written for the decay of another isotope than
+   the one the question asks about."). *Recommendation:* keep it as the
+   one case; add a seventh fixed sentence only if a second appears.
+4. **The footers name sections in plain text 221 times**, beside the
+   links they describe, and the new lint does not read them.
+   *Recommendation:* leave them; rule 9 is about the body.
+
+### Next
+
+Chapter 21 closes the block of chapters 18–21: the next run is the
+Knowledge Check for chapters 18–21 (`docs/briefs/chemistry/kc-run.md`),
+then the block's consolidation in its own session.

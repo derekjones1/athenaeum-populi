@@ -3360,6 +3360,33 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁Np',
     reason: 'the source\'s answer to the first step of the neptunium-239 part prints the electron\'s symbol as “Np”, ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁Np; the page keys ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e for that step, with a Source note after the item',
   },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md',
+    exercise: 'fs-idp88874912(a)',
+    kind: 'key',
+    key: '¹³¹₅₃I ⟶ ¹³¹₅₄Xe + ⁰₋₁e',
+    erratum: 4220,
+    sourcePrint: '¹³³₅₃I ⟶ ¹³³₅₄Xe + ⁰₋₁e',
+    reason: 'the source\'s answer to printed exercise 57(a) prints ¹³³₅₃I ⟶ ¹³³₅₄Xe + ⁰₋₁e, the decay of iodine-133, where the stem asks for the decay of iodine-131; the page keys ¹³¹₅₃I ⟶ ¹³¹₅₄Xe + ⁰₋₁e, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md',
+    exercise: 'fs-idp14100336(a)',
+    kind: 'key',
+    key: '1.76\\times10^{10}',
+    erratum: 4235,
+    sourcePrint: '7.64 × 10⁹',
+    reason: 'the source\'s answer to printed exercise 61(a) prints 7.64 × 10⁹ Bq for 2.234 g of thorium-229 (t½ = 7340 y); the stem\'s data, with the molar mass 229 g/mol the page adds, give 1.76 × 10¹⁰ Bq, and 7.64 × 10⁹ is that value divided by 2.303, log 2 used for ln 2; the page keys 1.76 × 10¹⁰, with the plural Source note after the exercise',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md',
+    exercise: 'fs-idp14100336(b)',
+    kind: 'key',
+    key: '0.475',
+    erratum: 4235,
+    sourcePrint: '2.06 × 10⁻²',
+    reason: 'the source\'s answer to printed exercise 61(b) prints 2.06 × 10⁻² Ci, a further factor of ten from its own (a) divided by 3.7 × 10¹⁰ (0.2065); the stem\'s data give 1.76 × 10¹⁰ Bq, which is 0.475 Ci; the page keys 0.475, with the plural Source note after the exercise',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */

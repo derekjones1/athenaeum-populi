@@ -4683,6 +4683,14 @@
     "result": "agrees"
    }
   },
+  "07f9f9cd3af240f7": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14100336 part (b): corrected key 0.475 Ci (parent decision 3), stem now states 229 g/mol after its question (rulings 1); routes give 0.47491–0.47546; source prints 2.06 × 10⁻².",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0800c8a9d6000f96": {
    "verdict": "ok"
   },
@@ -13648,6 +13656,15 @@
    "verdict": "ok",
    "note": "m66427 visual-exercise fs-id1595691, solution fs-id1770938: '1: inductive; 2: deductive; 3: deductive; 4: inductive.' Page model answer matches all four classifications and its reasoning restates only content present in the module (item wording follows the body's in-line visual-connection note list at fs-id2073222, which reads 'distributed evenly between the daughter cells' for item 3, rather than the near-duplicate end-of-chapter exercise list at fs-id3103692 which reads 'separate into daughter cells' -- both are the source's own text for the same question, a minor source-side wording duplication between the in-body note and the printed exercise, not a defect on the page). Every ===CHECKS=== clause restates the model answer with no added claim."
   },
+  "170d44dbfa029e7b": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp8743280 part (b): 9.62 Ci, source key stands; recomputed 9.6244 (3.70e10 decays/s per Ci).",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "9.62 is the source's key and the worked example's own route (365 d, 6.02 × 10²³, carried unrounded: 9.6244); 9.63 is what 6.022 × 10²³ gives (9.6276), inside last-digit:1, which the item carries because Avogadro's number is fetched. Both graded right; no change."
+   }
+  },
   "170ed48a60775cab": {
    "verdict": "ok",
    "note": "cloze from body sentence fs-idm171776576 on the dalton (Da)",
@@ -20923,6 +20940,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "23bfa90cae6ffef9": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm3484976 \"Radiation causes the ionization of the gas in a Geiger-Müller tube.\" (replaces the ionization cloze, rulings 15); accept Geiger-Mueller tube.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The text grader folds the umlaut: \"Geiger-Muller tube\" graded right through solve:compare, and the accept lists \"Geiger-Mueller tube\"."
    }
   },
   "23c44a34dd410491": {
@@ -33936,6 +33962,14 @@
     "result": "agrees"
    }
   },
+  "3b101268bf309428": {
+   "verdict": "ok",
+   "note": "select-the-term from body sentence fs-idp3766208: CAT scans is the only option it lists under medical exposure.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3b13c8d07bbae455": {
    "verdict": "ok"
   },
@@ -41717,6 +41751,14 @@
   "48db2dba05bd54ba": {
    "verdict": "ok",
    "note": "re-read against CNXML m46023 and current page",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "48ddc6fffbb32706": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp88874912 part (b) (printed 57): ln(20)/ln(2) x 8.70 d = 37.6008 d -> 37.6, source prints 37.6 days; hint re-pointed to the Radioactive Half-Lives subsection of Section 21.3 (rulings 8), re-derived, key unchanged",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -53448,6 +53490,15 @@
     "result": "agrees"
    }
   },
+  "5d9e8734ddf1107b": {
+   "verdict": "ok",
+   "note": "glossary recall: radiation dosimeter (fs-idp82617008); accept dosimeter, printed in the caption and the summary.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "\"dosimeter\" graded right through solve:compare (the accept lists it); the key is the Key terms headword."
+   }
+  },
   "5d9f002d2fd6b954": {
    "verdict": "ok",
    "note": "Body Check Your Understanding bullet 2 (note fs-id1167793982327), § Early Microscopes; model answer assembled from the van Leeuwenhoek, Hooke, and Galileo sentences earlier in the same subsection. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -55084,6 +55135,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "60c5032a768cd8bc": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14911920 (printed 59): model answer is the source solution verbatim."
   },
   "60c5a520aa175fcc": {
    "verdict": "ok",
@@ -66316,6 +66371,14 @@
   "7614d97e5ac343fc": {
    "verdict": "ok",
    "note": "cloze from body sentence of para fs-idp19127744 \"The electron affinity of an element is a measurable physical quantity, ...\"; rivals ionization energy, electronegativity graded incorrect",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "76155ac6483afe5d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp8743280 part (a): 3.56 × 10¹¹ Bq, source key stands; recomputed 3.5610e11 (6.02e23, 365 d).",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -77775,6 +77838,15 @@
     "result": "agrees"
    }
   },
+  "8abc6e9b189d5b5c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp88874912 part (a) (printed 57); key is iodine-131's beta-minus decay per the stem (parent decision 1); source key fs-idp200685328 prints I-133 -> Xe-133, corrected-key Source note follows",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The form grades the β spelling right too (parent graded the alternative through solve:compare in a copy of the answers file: agrees); the key, the electron symbol, is the source's own and Section 21.2's table prints both."
+   }
+  },
   "8abd025a7781dc4c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -81093,6 +81165,15 @@
   "90c6903dac44810b": {
    "verdict": "ok",
    "note": "KC 6 16.1 § Example: Redistribution of Matter during a Spontaneous Process, m68816"
+  },
+  "90cbf3780e050bd1": {
+   "verdict": "ok",
+   "note": "glossary recall: internal radiation therapy (fs-idp166135008), alias brachytherapy printed in the glossary and body fs-idp240963344",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The item's accept lists brachytherapy (graded through solve:compare: agrees); the key is the Key terms headword."
+   }
   },
   "90dfef982e43b21e": {
    "verdict": "ok",
@@ -104245,6 +104326,14 @@
     "result": "agrees"
    }
   },
+  "ba4b4bdd71c6a22f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp14100336 part (a): corrected key 1.76 × 10¹⁰ Bq (parent decision 3), stem now states 229 g/mol after its question (rulings 1) (parent ruling); source prints 7.64 × 10⁹, which is the ln 2 result times log10(e) (log 2 used for ln 2).",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ba4bccf2f4ed1c24": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -112022,6 +112111,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm83972448, part \"basicity: BrO₂⁻, BrO⁻, BrO₃⁻, BrO₄⁻\"; selfcheck keyed model answer; re-derived against the pinned CNXML"
   },
+  "c85e5f9dc86f4734": {
+   "verdict": "ok",
+   "note": "select-the-term from body sentence fs-idp207785984 \"Radiation can harm either the whole body (somatic damage) or eggs and sperm (genetic damage).\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c8623e17e973031f": {
    "verdict": "ok",
    "note": "Microbiology 10.4 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the Viral Genomes paragraph; states the section gives no base-composition rules)"
@@ -116708,6 +116805,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "d0dea45e5f7deb9a": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp257856896 (printed 55), model answer the source solution fs-idp26794976, Cl– written with U+207B"
   },
   "d0e478148933e87c": {
    "verdict": "ok",
@@ -127668,6 +127769,14 @@
   "e532dea9a564b507": {
    "verdict": "ok",
    "note": "300*0.83^24=3.4276 -> 3.43 mg; key p1316 #55 prints \"3.43 g\" - source unit erratum, mg is correct (300 mg shrinking), logged in errata file"
+  },
+  "e53469ecd1a045c6": {
+   "verdict": "ok",
+   "note": "cloze from body sentence fs-idm4363456 \"For example, the radioisotope C-14 was used to elucidate the details of how photosynthesis occurs.\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e539a8693414bacf": {
    "verdict": "ok",
@@ -138847,6 +138956,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-2",
+    "result": "agrees"
+   }
+  },
+  "f95ac9e92cae34ec": {
+   "verdict": "ok",
+   "note": "select-the-term from body sentence fs-idp3766208: airplane flights stand under \"small amounts of radiation from other human activities\"; options are the sentence's three kinds in its order (replaces the carbon-14 item, F20).",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },

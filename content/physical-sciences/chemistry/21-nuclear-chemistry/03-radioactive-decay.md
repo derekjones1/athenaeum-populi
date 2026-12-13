@@ -182,7 +182,7 @@ Because each nuclide has a specific number of nucleons, a particular balance of 
 
 *Source note:* the source names no isotope of roentgenium for its half-life; the IAEA’s [Live Chart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) lists roentgenium-272 at 3.8 ms and roentgenium-282 at 100 s.
 
-*Source note:* the source prints the half-life of Tc-99m as 8.01 hours; the IAEA’s [Live Chart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) gives 6.0072 h for the 142.68-keV level of ⁹⁹Tc, and Section 21.5 Uses of Radioisotopes of this chapter prints 6.01 hours.
+*Source note:* the source prints the half-life of Tc-99m as 8.01 hours; the IAEA’s [Live Chart of Nuclides](https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html) gives 6.0072 h for the 142.68-keV level of ⁹⁹Tc, and [Section 21.5 Uses of Radioisotopes](/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes/) of this chapter prints 6.01 hours.
 
 ## Radiometric Dating
 

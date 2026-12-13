@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 21,
-      "mappedSections": 112,
+      "mappedSections": 114,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8276,6 +8276,24 @@
       "moduleId": "m68856",
       "sourceTitle": "Transmutation and Nuclear Energy",
       "moduleSha256": "eb7ca93de392034a1dcf08d622ab46cc5199333f7d238d0dcb3188ac1ee23fcc"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/05-uses-of-radioisotopes.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.5",
+      "moduleId": "m68857",
+      "sourceTitle": "Uses of Radioisotopes",
+      "moduleSha256": "20bde1208b7682d93b3ed17aec02330c6d3b7a82d4d94532c9b1989626619793"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/06-biological-effects-of-radiation.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.6",
+      "moduleId": "m68858",
+      "sourceTitle": "Biological Effects of Radiation",
+      "moduleSha256": "043baace10e49ecbc26521fed4e90e15fa5d36f952d5a7951495ca9b38759524"
     }
   ],
   "appendices": [

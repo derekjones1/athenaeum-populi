@@ -128,7 +128,10 @@ differences:
    alike, with what is meant there named in words beside it ("the table of
    specific heats of common substances in [Section 5.1 Energy Basics](…)").
    A section whose page is not written yet is named the same way in plain
-   text. The footer says "each reference to another section of this book
+   text, and the run that writes that page links it (lint
+   `section-reference-unlinked`: a plain "Section N.M" in a body, a Source
+   note, a caption, or a stem, where that section's page is on disk; the
+   footer's changes-list and a hint are not read). The footer says "each reference to another section of this book
    linked to that section's page". **A reference to an appendix is a link
    to the appendix's page** in the same places,
    `[Appendix G](/physical-sciences/chemistry/appendices/g-standard-thermodynamic-properties-for-selected-substances/)`.
@@ -728,6 +731,12 @@ finished page; an author still lists only the first two kinds.
     moves four units with it) — a correction, so a `DISCLOSED_DEVIATIONS`
     key entry, the item's "the answer graded …" Source note, and the
     erratum.
+  - **A nuclide's molar mass that a key needs and the stem does not give
+    is stated in the stem, in a parenthesis after the question, never in
+    a hint** (21.6's thorium-229: "(The molar mass of thorium-229 is 229
+    g/mol.)", the mass number; a learner who fetches the element's 232.04
+    from the periodic table is otherwise graded wrong). The footer says
+    the datum was added, and the key's figures count it.
   - **The author's rework is not the check.** `last-digit:1` grades a
     neighbouring value as right, so an agreement inside the allowance
     proves nothing: every mass-dependent number on the page is recomputed
@@ -1326,9 +1335,13 @@ digits, never states the shape of the result. The line is drawn by pairs:
   printed." — it never says what the answer would otherwise be. A note
   that follows a choice item is placed after the self-check under it and
   does not say which option the measured value favours. A constant a
-  stem prints that Appendix J or K lists differently stands the same way;
-  its note links the appendix and cites nothing else (15.1's
-  CaSO₄·2H₂O); a key that moves with it takes its "the answer graded …"
+  stem prints that Appendix J, K, or M lists differently stands the same
+  way; its note links the appendix and cites nothing else (15.1's
+  CaSO₄·2H₂O; 21.5's iodine-131, 8.70 days beside Appendix M's row) — and
+  so does a half-life a worked example or the body prints (lint
+  `half-life-against-appendix-m`: a half-life printed for a named nuclide
+  that does not round to Appendix M's row, with no Source note that names
+  the nuclide and links the appendix); a key that moves with it takes its "the answer graded …"
   note first.
 - **A part that leans on an earlier part restates that part's GIVEN data,
   never its result — and not a datum that answers an earlier part** (9.5's
@@ -3743,6 +3756,12 @@ An image outside any captioned figure takes the answer for its shape:
   never states the answer.
 - **A drawing as the keyed answer**: the rubric clauses come from the
   sentences after the drawing.
+- **A cell that spans rows in a section's table is repeated on each row
+  it covers** (21.6's exposure of 1000 rem beside its three effects), as
+  an appendix's is (gate `verify:source-tables`: on a row inside the
+  source's span the page prints the carried value exactly or leaves the
+  cell blank; any other number there, or the value on a row outside the
+  span, fails).
 - **A table printed as an image**: a drawing that shares the image is kept
   as a crop ("Three exceptions" above). **A table whose cells are
   themselves drawings stays the source's image**, with an extended

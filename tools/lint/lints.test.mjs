@@ -2548,6 +2548,18 @@ test('a unit prefix is the micro sign, not the Greek mu', () => {
     'a bare Greek mu is untouched — the rule is exactly mu-then-Latin-letter');
 });
 
+test('a β⁻ particle in a text-in question is not a superscript-minus exponent', () => {
+  const minus = (source) => lintHugo(source, SECTION)
+    .errors.filter((e) => e.includes('superscript minus'));
+  const item = (question) => `{{< textin\n  question="${question}"\n  answer="¹³¹₅₃I ⟶ ¹³¹₅₄Xe + ⁰₋₁e"\n  answerForm="nuclear"\n>}}\n`;
+  assert.deepEqual(minus(item('I-131 decays by β⁻ emission. Enter the equation.')), [],
+    'a text-in question is prose that refuses math, so β⁻ is the only form the particle has');
+  assert(minus(item('The rate is 3 s⁻¹. Enter the equation.')).length > 0,
+    'another superscript minus in the question is still read');
+  assert(minus('The nuclide decays by β⁻ emission.\n').length > 0,
+    'in body prose the particle is still written as math');
+});
+
 test('a superscript exponent is math noise in prose and the only form a figure has', () => {
   // The SVG label layer has no typesetter: `f^{-1}(x)` prints those five
   // characters, which is how precalculus 3.8 shipped four inverse curves
