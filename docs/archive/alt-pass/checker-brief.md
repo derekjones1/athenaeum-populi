@@ -1,6 +1,6 @@
 # Figure-alt pass — checker brief (one chapter per agent)
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. **Edit nothing. Run no git command of any kind.** You write ONE report file, named in your task, incrementally (append after every few figures so a crash loses little). Write it with Bash (`cat >> $OUT <<'EOF' ... EOF`), NOT the Write tool — the Write tool refuses report files for subagents.
+Repository root: `/Users/derek/athenaeum-populi`. **Edit nothing. Run no git command of any kind.** You write ONE report file, named in your task, incrementally (append after every few figures so a crash loses little). Write it with Bash (`cat >> $OUT <<'EOF' ... EOF`), NOT the Write tool — the Write tool refuses report files for subagents.
 
 Authors and checkers who read the alt first and then looked for it in the image missed about 1 alt defect in 10. Your job is to read the IMAGE first, cold, and only then compare it with the words. The order is not optional — and it is not enough: image-first checkers who did not trace every edge still missed arrows joined to the wrong box or pointing the wrong way, a missing panel row, a misplaced subunit, a bracket endpoint off on a scale, a structure the art does not draw, and printed labels left out *(September 22, 2026)*. So step 1 is an inventory, not a sketch.
 

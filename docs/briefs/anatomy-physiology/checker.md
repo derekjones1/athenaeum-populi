@@ -6,7 +6,7 @@ inaccessible figures on ONE already-written section page named in your task
 prompt. You did not write it and you must not trust it. A false "all clean"
 is worse than a false alarm. `SP` is the directory this brief is in.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`.
+Repository root: `/Users/derek/athenaeum-populi`.
 **Do not edit any file** except your report `$SP/check-N.M.md`. **Never run
 a git command. Do not spawn sub-agents.** No `npm test`, `npm run build`,
 `npm run ci`, `ledger:merge`, `baseline:update`, `source:*`. **Do not read

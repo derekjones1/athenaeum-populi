@@ -1,6 +1,6 @@
 # Author the Chapter __CH__ block of the Chemistry Knowledge Check for Chapters __RANGE__
 
-You are one of the authors writing the cumulative Knowledge Check for Chapters __RANGE__ of OpenStax Chemistry 2e, one chapter each. Your chapter is **Chapter __CH__: __TITLE__**. Work only on your own files; other agents share this scratchpad, so name any helper file `ch__CH2__-*.py`. **Never run a git command, not even a read-only one.** Repository root: `/Users/derek/GolandProjects/athenaeum-populi`; run every command from it.
+You are one of the authors writing the cumulative Knowledge Check for Chapters __RANGE__ of OpenStax Chemistry 2e, one chapter each. Your chapter is **Chapter __CH__: __TITLE__**. Work only on your own files; other agents share this scratchpad, so name any helper file `ch__CH2__-*.py`. **Never run a git command, not even a read-only one.** Repository root: `/Users/derek/athenaeum-populi`; run every command from it.
 
 ## Read first, in this order — and only this
 1. `docs/knowledge-check-playbook-chemistry.md` — **"Content rules"** (all of it) and **"Source and answer audit"**. "Placement" and "Verify" are the parent's.

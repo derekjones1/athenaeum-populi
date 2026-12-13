@@ -5,7 +5,7 @@ item the parent lists **cold**, with the keys hidden, so a wrong key, a
 double key, or a form that refuses a right answer surfaces before the tree
 goes green. Read nothing but what this brief names.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. `SP` is
+Repository root: `/Users/derek/athenaeum-populi`. `SP` is
 the scratchpad directory named in your task. **Never run a git command. Do
 not spawn sub-agents. Do not run any `npm` script.** **Do not open the live
 page under `content/`** — it prints the keys. Do not read

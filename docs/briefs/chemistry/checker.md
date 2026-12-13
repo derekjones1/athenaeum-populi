@@ -7,7 +7,7 @@ named in your task prompt. You did not write it and you must not trust it. A
 false "all clean" is worse than a false alarm. `SP` is the directory this
 brief is in.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. **Do not
+Repository root: `/Users/derek/athenaeum-populi`. **Do not
 edit any file** except your report (`$SP/checker-N.M.md`, or the name your task gives), which you append to as
 you go. **Never run a git command. Do not spawn sub-agents.** No `npm test`,
 `npm run build`, `npm run ci`, `ledger:merge`, `baseline:update`,

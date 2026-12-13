@@ -1,6 +1,6 @@
 # Check the Chapter __CH__ block of the Chemistry Knowledge Check for Chapters __RANGE__ — report only
 
-You are the independent checker for **Chapter __CH__: __TITLE__** of the cumulative Knowledge Check for Chapters __RANGE__ of OpenStax Chemistry 2e. **Report only; edit no file but your report.** Other agents share this scratchpad: name any helper `ch__CH2__-check-*.py`. **Never run a git command, not even a read-only one.** Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. Do not read `$SP/parent-only/` or any other agent's report.
+You are the independent checker for **Chapter __CH__: __TITLE__** of the cumulative Knowledge Check for Chapters __RANGE__ of OpenStax Chemistry 2e. **Report only; edit no file but your report.** Other agents share this scratchpad: name any helper `ch__CH2__-check-*.py`. **Never run a git command, not even a read-only one.** Repository root: `/Users/derek/athenaeum-populi`. Do not read `$SP/parent-only/` or any other agent's report.
 
 ## Read first
 1. `docs/knowledge-check-playbook-chemistry.md` — "Content rules" and "Source and answer audit".

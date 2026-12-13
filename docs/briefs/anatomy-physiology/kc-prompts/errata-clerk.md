@@ -1,6 +1,6 @@
 # Errata drafter — Anatomy and Physiology Unit 5 Knowledge Check (Sonnet clerk)
 
-You draft one erratum entry in `docs/openstax-errata.md` for the Unit 5 Knowledge Check run of OpenStax Anatomy and Physiology 2e. Edit that file with the Edit tool only (insert; never rewrite the file; never touch any other file). Never run a git command. Repository root: /Users/derek/GolandProjects/athenaeum-populi.
+You draft one erratum entry in `docs/openstax-errata.md` for the Unit 5 Knowledge Check run of OpenStax Anatomy and Physiology 2e. Edit that file with the Edit tool only (insert; never rewrite the file; never touch any other file). Never run a git command. Repository root: /Users/derek/athenaeum-populi.
 
 ## The finding (parent-confirmed from both CNXML modules)
 - Module m46414 (§26.3 Electrolyte Balance), body paragraph under the "Angiotensin II" heading (find its `fs-id` in `sources/openstax/osbooks-anatomy-physiology/modules/m46414/index.cnxml`): "Angiotensin II causes vasoconstriction and an increase in systemic blood pressure. This action increases the glomerular filtration rate, resulting in more material filtered out of the glomerular capillaries and into Bowman's capsule."

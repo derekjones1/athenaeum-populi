@@ -37,6 +37,7 @@
  */
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { bestExercise, keyPrintedInBody, pageItems, readModule } from './verify-source-keys.mjs';
 import { bundleSourceDirectory, loadSourceLock, normalizeText, tokenSimilarity } from '../lib/openstax-source.mjs';
@@ -111,7 +112,7 @@ for (const section of sections) {
 
 const cli = parseCliArgs(process.argv.slice(2), { valueFlags: ['out'] });
 const outPath = cli.flag('out')
-  || '/private/tmp/claude-501/-Users-derek-GolandProjects-athenaeum-populi/4dc633e5-1138-4411-bc3f-41410914c8a1/scratchpad/body-keys-measure.txt';
+  || path.join(tmpdir(), 'athenaeum-body-keys-measure.txt');
 
 const lines = [];
 lines.push('MEASUREMENT (non-gating): textin keyed to a source Fill in the Blank exercise');

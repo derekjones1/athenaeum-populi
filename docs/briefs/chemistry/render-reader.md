@@ -5,7 +5,7 @@ book's CNXML. Its author, checker, claim pass, and blind solve all read the
 Markdown source. You read the page **as a learner sees it**, beside the
 printed book, and report where a learner is misled or badly served.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. `SP` is the
+Repository root: `/Users/derek/athenaeum-populi`. `SP` is the
 scratchpad directory named in your task. **Read-only: edit nothing in the
 repository. Never run a git command, not even a read-only one. Do not build
 or serve the site. Do not spawn sub-agents.**

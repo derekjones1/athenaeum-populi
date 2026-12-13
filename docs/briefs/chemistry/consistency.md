@@ -6,7 +6,7 @@ passed its own checker; nobody has read the pages together. Find where the
 same thing is done two ways, where two pages contradict each other, and
 where the rulebook contradicts itself or the pages.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. `SP` is the
+Repository root: `/Users/derek/athenaeum-populi`. `SP` is the
 scratchpad directory named in your task. **Read-only: edit nothing in the
 repository. Never run a git command, not even a read-only one. Do not build
 or serve the site. Do not spawn sub-agents.**

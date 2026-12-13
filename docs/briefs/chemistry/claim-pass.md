@@ -6,7 +6,7 @@ module states as fact that are WRONG, and worked arithmetic that does not
 come out as printed. Keys and transcription fidelity are checked by other
 passes — do not redo them.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. **Do not
+Repository root: `/Users/derek/athenaeum-populi`. **Do not
 edit any file** except your report (path in your task), which you append to
 as you go. **Never run a git command. Do not spawn sub-agents.** No `npm
 test`, `npm run build`, `npm run ci`, `source:*`, `ledger:*`, `baseline:*`.

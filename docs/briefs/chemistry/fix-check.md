@@ -7,7 +7,7 @@ rounds of edits — the checker fixes, and the parent's rulings (`$SP/rulings.md
 authors has read the rewritten text. You read it once, before the blind
 solve. `SP` and the pages with their module ids are in your task.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. **Do not
+Repository root: `/Users/derek/athenaeum-populi`. **Do not
 edit any file** except your report, which you append to as you go. **Never
 run a git command, not even a read-only one. Do not spawn sub-agents.** No
 `npm test`, build, or `source:*`. **Never read `$SP/parent-only/`**, the

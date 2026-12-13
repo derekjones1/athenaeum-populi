@@ -5,7 +5,7 @@ chapter's section pages as a working scientist would, and find claims the
 source module states as fact that are WRONG. Keys, transcription fidelity,
 and figures are checked by other passes — do not redo them. Prose only.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`.
+Repository root: `/Users/derek/athenaeum-populi`.
 **Do not edit any file** except your report (path in your task). **Never
 run a git command. Do not spawn sub-agents.** No `npm test`, `npm run
 build`, `npm run ci`, `source:*`, `ledger:*`, `baseline:*`.

@@ -22,14 +22,14 @@ decides and fixes. Your scope is the last section of this file's sibling,
   (`$SNAP/content/physical-sciences/chemistry/…`, `$SNAP/docs/…`,
   `$SNAP/AGENTS.md`). Quote line numbers of the snapshot files.
 - Tools and code are read from the repository,
-  `/Users/derek/GolandProjects/athenaeum-populi` (`tools/`, `assets/js/lib/`,
+  `/Users/derek/athenaeum-populi` (`tools/`, `assets/js/lib/`,
   `data/`, `layouts/`). You may RUN read-only Node one-liners and scripts you
   write under your own scratch folder
   (`<scratch>/readers/<your name>-work/`), never a script that writes
   into the repository, never `npm run build`, `npm test`, `npm run ci`, or
   any `--write` flag.
 - The pinned source (CNXML) is
-  `/Users/derek/GolandProjects/athenaeum-populi/sources/openstax/osbooks-chemistry-bundle/modules/<mid>/index.cnxml`
+  `/Users/derek/athenaeum-populi/sources/openstax/osbooks-chemistry-bundle/modules/<mid>/index.cnxml`
   (3.3 is `m68703`; the section→module map is
   `data/openstax/source-map.json`). Open it when you need to see what the
   source prints. The PDF is `sources/chemistry-2e_-_WEB.pdf`.

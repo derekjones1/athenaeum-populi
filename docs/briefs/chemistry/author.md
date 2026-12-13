@@ -6,7 +6,7 @@ path, and PDF page range are in your task prompt. `SP` is the directory this
 brief is in; `$SP/run-facts.md` holds this run's facts and the parent's
 decisions, and wins over anything general below.
 
-Repository root: `/Users/derek/GolandProjects/athenaeum-populi`. Work from
+Repository root: `/Users/derek/athenaeum-populi`. Work from
 it. Write only your own page and files under `$SP/` whose names start with
 your section number.
 
