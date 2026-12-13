@@ -11,13 +11,27 @@
  * `check:links` reads only the built site's internal links.
  *
  *   node tools/build/check-external-links.mjs [content-root] [--only-openstax]
- *        [--concurrency 8] [--json out.json]
+ *        [--concurrency 8] [--json out.json] [--register file.json]
  *
  * Exit 0 always unless --strict, in which case a confirmed 404/410 or a
  * network failure fails the run (bot walls still pass).
+ *
+ * Redirects are followed by hand, so a result names the last address it
+ * reached (`finalUrl`) even when that address never answers. A HEAD that
+ * answers 404/410/403/405/406/5xx is repeated as a GET (comtradeplus.un.org
+ * and nvlpubs.nist.gov answer HEAD 404 and GET 200); a result with no
+ * answer or a 5xx is tried twice more before it is recorded.
+ *
+ * `--register` writes the committed register of the root's addresses that
+ * are not ok (external-links-register.mjs: one sorted row per address, a
+ * hand-set `browser` field kept). The one register is
+ * data/verification/external-links.json, for content/physical-sciences/chemistry
+ * only; tools/lint/chemistry-links.mjs reads it offline. The other books'
+ * dead links were handled by errata at their completion audits.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { walkFiles } from '../lib/content.mjs';
+import { classify, registerRows, retryAsGet, serializeRegister, shouldRetry } from './external-links-register.mjs';
 
 const args = process.argv.slice(2);
 const flag = (name) => { const i = args.indexOf(`--${name}`); return i === -1 ? undefined : (args[i + 1] ?? true); };
@@ -26,6 +40,7 @@ const onlyOpenstax = args.includes('--only-openstax');
 const strict = args.includes('--strict');
 const concurrency = Number(flag('concurrency') || 8);
 const jsonOut = typeof flag('json') === 'string' ? flag('json') : null;
+const registerOut = typeof flag('register') === 'string' ? flag('register') : null;
 
 // A backtick ends a URL: the corpus prints source URLs inside inline-code
 // spans in its footers (`https://openstax.org/l/22AntiMicrob`), and swallowing
@@ -47,27 +62,34 @@ for (const file of walkFiles(root)) {
 }
 
 const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128 Safari/537.36 athenaeum-populi-link-check';
-async function probe(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30_000);
-  try {
-    let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: controller.signal, headers: { 'user-agent': UA, accept: '*/*' } });
-    if (res.status === 405 || res.status === 403 || res.status === 406 || res.status >= 500) {
-      res = await fetch(url, { method: 'GET', redirect: 'follow', signal: controller.signal, headers: { 'user-agent': UA, accept: 'text/html,*/*' } });
-    }
-    return { status: res.status, finalUrl: res.url };
-  } catch (error) {
-    return { status: 0, error: error?.cause?.code || error?.name || String(error) };
-  } finally { clearTimeout(timer); }
+async function request(url, method) {
+  let current = url;
+  for (let hop = 0; hop < 10; hop += 1) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 30_000);
+    try {
+      const res = await fetch(current, { method, redirect: 'manual', signal: controller.signal, headers: { 'user-agent': UA, accept: method === 'HEAD' ? '*/*' : 'text/html,*/*' } });
+      await res.body?.cancel().catch(() => {});
+      const location = res.headers.get('location');
+      if (res.status >= 300 && res.status < 400 && location) { current = new URL(location, current).href; continue; }
+      return { status: res.status, finalUrl: current };
+    } catch (error) {
+      return { status: 0, error: error?.cause?.code || error?.name || String(error), finalUrl: current };
+    } finally { clearTimeout(timer); }
+  }
+  return { status: 0, error: 'too many redirects', finalUrl: current };
 }
 
-const classify = (r) => (
-  r.status === 0 ? 'unreachable'
-    : r.status === 404 || r.status === 410 ? 'dead'
-      : r.status === 403 || r.status === 406 || r.status === 429 ? 'blocked'
-        : r.status >= 400 ? 'error'
-          : 'ok'
-);
+async function probeOnce(url) {
+  const head = await request(url, 'HEAD');
+  return head.status && !retryAsGet(head.status) ? head : request(url, 'GET');
+}
+
+async function probe(url) {
+  let result = await probeOnce(url);
+  for (let attempt = 0; attempt < 2 && shouldRetry(result); attempt += 1) result = await probeOnce(url);
+  return result;
+}
 
 const urls = [...found.keys()].sort();
 const results = [];
@@ -90,4 +112,9 @@ for (const r of results) {
   for (const p of r.pages) console.log(`               ${p}`);
 }
 if (jsonOut) writeFileSync(jsonOut, JSON.stringify(results, null, 1));
+if (registerOut) {
+  const previous = existsSync(registerOut) ? JSON.parse(readFileSync(registerOut, 'utf8')).rows ?? [] : [];
+  writeFileSync(registerOut, serializeRegister(root, registerRows(results, previous, new Date().toLocaleDateString('en-CA'))));
+  console.log(`register written: ${registerOut}`);
+}
 if (strict && results.some((r) => r.kind === 'dead' || r.kind === 'unreachable')) process.exit(1);

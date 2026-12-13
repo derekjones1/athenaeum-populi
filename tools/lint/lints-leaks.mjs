@@ -112,6 +112,7 @@ import { CH18B_LINTS, CH18B_LINTS_ON } from './chemistry-ch18b.mjs';
 import { CH19_LINTS, CH19_LINTS_ON } from './chemistry-ch19.mjs';
 import { CH20_LINTS, CH20_LINTS_ON } from './chemistry-ch20.mjs';
 import { CH21_LINTS, CH21_LINTS_ON } from './chemistry-ch21.mjs';
+import { LINK_LINTS, LINK_LINTS_ON } from './chemistry-links.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
 import { PAGE_LINTS, PAGE_LINTS_ON } from './chemistry-page.mjs';
@@ -1855,6 +1856,8 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH20_LINTS_ON) for (const hit of CH20_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the chapter 21 readings asked for (chemistry-ch21.mjs).
     for (const name of CH21_LINTS_ON) for (const hit of CH21_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And the footer's disclosure of a dead address and of the WebP figures (chemistry-links.mjs).
+    for (const name of LINK_LINTS_ON) for (const hit of LINK_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).
     for (const name of DISPLAY_SIGN_LINTS_ON) for (const hit of DISPLAY_SIGN_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the templates of a corrected key's Source note (chemistry-source-note.mjs).
@@ -1906,6 +1909,19 @@ export function lintLeaks(src, filename = '') {
   if (lifeSciences) {
     // A rubric clause that only restates the stem (chemistry-ch13b.mjs; on since December 9, 2026).
     for (const name of CH13B_LINTS_LIFE_SCIENCES) for (const hit of CH13B_LINTS[name](text, items)) err(hit.index, hit.message);
+    // A Key-terms parenthesis between the bold headword and the dash
+    // (Chemistry's key-term-alias-before-dash, chemistry-ch21.mjs; on for the
+    // life sciences December 12, 2026). The bullet mirrors its glossary
+    // entry: a parenthesis the glossary prints inside the headword —
+    // `adenosine triphosphate (ATP)`, `F plasmid (fertility factor)` — goes
+    // inside the bold; one it prints after — `(singular: alga)`, `(also,
+    // karyokinesis)` — goes after the dash. Microbiology had eight between
+    // the two (1.3, 6.2, 8.1, 11.6, 18.1), moved the same day; Biology 2e and
+    // Anatomy and Physiology had none.
+    for (const hit of CH21_LINTS['key-term-alias-before-dash'](text)) {
+      const bullet = /^- \*\*(.+?)\*\*([^\n—]*?)\s*—/.exec(text.slice(hit.index));
+      err(hit.index, `Key terms: ${JSON.stringify(bullet[0].slice(0, 60))} sets ${JSON.stringify(bullet[2].trim())} between the headword and the dash — set it where the book's Glossary entry does: inside the bold when the glossary's headword prints it (\`- **${bullet[1]} ${bullet[2].trim()}** — …\`, an abbreviation or a second name), after the dash when the glossary prints it before the definition (\`- **algae** — (singular: alga) …\`)`);
+    }
     const COUNT =/^(?:\d+|zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)$/;
     for (const item of items) {
       if (item.kind !== 'multiplechoice' || item.params.mode === 'graph' || !item.closed) continue;

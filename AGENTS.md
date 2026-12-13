@@ -163,7 +163,11 @@ campaign, the figure-alt passes, and their kit — are archived under
   cell, with sub- and superscripts told apart. A cell written differently on
   purpose — a corrected source defect, with its erratum — is listed in the
   tool's `TABLE_NOTES`, and a listed difference the page no longer has fails
-  as stale. `--min-cells` is a FLOOR (package.json owns the number; raise it
+  as stale. A section page's table (Chemistry) is held to less: each
+  source data row is a page row, in any order, and every numeric cell of
+  it prints the source's numbers; a number the page changes on purpose is
+  listed in `SECTION_TABLE_NOTES` and needs a Source note directly under
+  the table (`--min-section-cells` is that reading's floor). `--min-cells` is a FLOOR (package.json owns the number; raise it
   when reference pages are added). Skips an absent bundle like
   `verify:source-keys` (part of `npm test`). The pages' tables are written
   by `node tools/source/appendix-draft.mjs`, never typed
@@ -248,7 +252,9 @@ campaign, the figure-alt passes, and their kit — are archived under
 - `npm run check:external-links` — report-only: follow every external URL in
   the content tree (`--only-openstax` for the Link to Learning redirects)
   and list the dead, blocked, and unreachable ones; needs the network, so it
-  is not in `test` or `ci`
+  is not in `test` or `ci`; `-- content/physical-sciences/chemistry
+  --register data/verification/external-links.json` rewrites the register
+  the Chemistry footer lint reads offline
 - `npm run ci` — complete local equivalent of CI
 - `npm run baseline:update` — recount the five published baselines and
   rewrite package.json's `--min-verified`, `--min-confirmed`,

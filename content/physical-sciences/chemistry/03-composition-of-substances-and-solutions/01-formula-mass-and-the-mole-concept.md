@@ -140,6 +140,8 @@ Each sample contains $6.02 \times 10^{23}$ molecules or formula units—1.00 mol
 | Na | 22.990 | 22.990 | $6.022 \times 10^{23}$ |
 | Cl | 35.45 | 35.45 | $6.022 \times 10^{23}$ |
 
+*Source note:* the source’s table prints the atomic and molar masses of the first four elements rounded to four figures (12.01, 1.008, 16.00, 22.99). Here they are the masses this book’s periodic table prints (Appendix A).
+
 While atomic mass and molar mass are numerically equivalent, keep in mind that they are vastly different in terms of scale, as represented by the vast difference in the magnitudes of their respective units (amu versus g). To appreciate the enormity of the mole, consider a small drop of water weighing about 0.03 g (see the photograph below). Although this represents just a tiny fraction of 1 mole of water (~18 g), it contains more water molecules than can be clearly imagined. If the molecules were distributed equally among the roughly eight billion people on earth, each person would receive more than 100 billion molecules.
 
 {{< mediafigure src="chemistry/CNX_Chem_03_02_water" kind="photo" alt="Close-up of a clear, nearly round water droplet resting on a green leaf, the leaf’s surface reflected in it; the leaf’s veins radiate from a pale spot near the top of the frame." >}}

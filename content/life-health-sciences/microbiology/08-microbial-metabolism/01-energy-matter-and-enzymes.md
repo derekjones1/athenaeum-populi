@@ -200,9 +200,9 @@ a noncompetitive inhibitor induces a conformational change that reduces the acti
 - **reduction reactions** — chemical reaction that adds electrons to acceptor molecules, leaving them reduced.
 - **redox reactions** — pairing of an oxidation reaction with a reduction reaction.
 - **electron carrier** — cellular molecule that accepts high-energy electrons from reduced molecules like foods and later serves as an electron donor in subsequent redox reactions.
-- **nicotinamide adenine dinucleotide** (NAD⁺/NADH) — the most common mobile electron carrier used in catabolism; NAD⁺ is its oxidized form and NADH is its reduced form.
-- **nicotinamide adenine dinucleotide phosphate** (NADP⁺/NADPH) — an NAD⁺ variant that contains an extra phosphate group; NADP⁺ is its oxidized form and NADPH is its reduced form.
-- **flavin adenine dinucleotide** (FAD/FADH₂) — an electron carrier whose oxidized form is FAD and whose reduced form is FADH₂.
+- **nicotinamide adenine dinucleotide (NAD⁺/NADH)** — the most common mobile electron carrier used in catabolism; NAD⁺ is its oxidized form and NADH is its reduced form.
+- **nicotinamide adenine dinucleotide phosphate (NADP⁺/NADPH)** — an NAD⁺ variant that contains an extra phosphate group; NADP⁺ is its oxidized form and NADPH is its reduced form.
+- **flavin adenine dinucleotide (FAD/FADH₂)** — an electron carrier whose oxidized form is FAD and whose reduced form is FADH₂.
 - **adenosine triphosphate (ATP)** — energy currency of the cell; a nucleotide derivative that safely stores chemical energy in its two high-energy phosphate bonds.
 - **adenosine monophosphate (AMP)** — adenine molecule bonded to a ribose molecule and to a single phosphate group, having no high-energy phosphate bonds.
 - **adenosine diphosphate (ADP)** — nucleotide derivative and relative of ATP containing only one high-energy phosphate bond.

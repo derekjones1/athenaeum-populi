@@ -8,7 +8,7 @@
 import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
 import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
-import { equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
+import { equationBalance, readSpecies } from '../../assets/js/lib/text/check-chem.mjs';
 import { readNuclear, readNuclearSpecies } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { stateFix } from './chemistry-ch13.mjs';
 
@@ -382,6 +382,83 @@ export function nuclearBalance(body) {
   return { read: true, balanced: balancedReading(reading) };
 }
 const balanceOf = (body) => nuclearBalance(body) ?? equationBalance(body);
+// The chemical rows of an `aligned` display (4.2's and 17.1's half-reaction
+// steps, `\ce{Cr2O7^2- + 14H+ &-> 2Cr^3+ + 7H2O}`; 13.2's equilibria aligned
+// at `&<=>` beside their Kc): a `\ce` group aligned at its arrow is a row; a
+// group on the next row that opens `{} +` (`&\quad \ce{{} + 2Cr^3+ + 7H2O}`)
+// continues the row above it; a row that is nothing but `\ce` groups, plus
+// signs, and cell marks (13.2's `\ce{2NH3(g) + 3I2(g)} &\ce{<=>} \ce{N2(g) + 6HI(g)}`)
+// is the one equation it prints. A nuclear row is read by the group loop.
+export function alignedChemicalRows(tex) {
+  const rows = [];
+  for (const aligned of String(tex).matchAll(/\\begin\{aligned\}([\s\S]*?)\\end\{aligned\}/g)) {
+    let last = null;
+    for (const row of aligned[1].split(/\\\\(?:\[[^\]]*\])?/)) {
+      const groups = ceGroups(row);
+      let rest = row;
+      for (const group of groups) rest = rest.replace(`\\ce{${group.body}}`, ' ');
+      if (groups.length > 1 && !/[^\s+&]/.test(rest)) {
+        const joined = groups.map((group) => group.body).join(' ').replace(/&/g, ' ').replace(/\s+/g, ' ').trim();
+        last = null;
+        if (/->|<=>|<-->/.test(joined) && !NUCLEAR_DISPLAY.test(joined)) rows.push(joined);
+        continue;
+      }
+      let next = null;
+      for (const group of groups) {
+        if (last !== null && /^\s*\{\}\s*\+/.test(group.body)) rows[last] += ` ${group.body.replace(/^\s*\{\}/, '')}`;
+        else if (/&\s*(?:->|<=>|<-->)/.test(group.body) && !NUCLEAR_DISPLAY.test(group.body)) {
+          rows.push(group.body.replace(/&/g, ' '));
+          next = rows.length - 1;
+        }
+      }
+      last = next;
+    }
+  }
+  return rows.map((row) => row.replace(/\s+/g, ' ').trim());
+}
+// A step of the half-reaction method (4.2's list: "Balance all elements
+// except oxygen and hydrogen", "Balance oxygen atoms by adding H₂O
+// molecules", "Balance hydrogen atoms by adding H⁺ ions", then charge; 17.1's
+// "Balance each half-reaction for O by adding H₂O"): a display under a step
+// before the charge step shows a half-reaction balanced only so far — the
+// skeleton (step 1) in nothing, step 2 in every element but H and O, step 3
+// in every element but H, step 4 in every atom. The stage is read from the
+// step's own instruction (its italic lead, else its first sentence), and
+// only where the sequence goes on — another display follows before the next
+// heading or example — so the last row of each sequence, the charge step's,
+// and the summed equation are read whole, in atoms and charge.
+const BALANCING_STAGES = [
+  { said: /\bskelet(?:al|on)\b|^write the (?:two )?half-reactions\b/i, ignore: null, stage: 'the skeleton' },
+  { said: /\ball elements except\b/i, ignore: ['H', 'O', 'charge'], stage: 'every element but H and O' },
+  { said: /\b(?:oxygen|O)\b(?:\s+atoms)?\s+by adding\b/i, ignore: ['H', 'charge'], stage: 'every element but H' },
+  { said: /\b(?:hydrogen|H)\b(?:\s+atoms)?\s+by adding\b/i, ignore: ['charge'], stage: 'every atom' },
+];
+export function balancingStage(paragraph) {
+  const step = String(paragraph).trim().replace(/^\d+\.\s*/, '');
+  const lead = (/^\*([^*]+)\*/.exec(step)?.[1] ?? step.split(/(?<=[.:])\s/)[0]).trim();
+  return BALANCING_STAGES.find((stage) => stage.said.test(lead)) ?? null;
+}
+// Does the row balance in every element (and the charge) its stage leaves
+// unignored? Each side's species read one way, as the source writes them.
+export function stageHolds(row, ignore) {
+  if (!ignore) return true;
+  const sides = String(row).split(/\s*(?:<-->|<=>|->)\s*/);
+  if (sides.length !== 2) return false;
+  const totals = [];
+  for (const side of sides) {
+    const sum = { charge: 0 };
+    for (const part of side.split(/\s+\+\s+/)) {
+      const [species] = readSpecies(part.trim(), { equation: true });
+      if (!species) return false;
+      sum.charge += species.charge * species.coef;
+      for (const [element, count] of Object.entries(species.atoms)) sum[element] = (sum[element] ?? 0) + count * species.coef;
+    }
+    totals.push(sum);
+  }
+  return [...new Set([...Object.keys(totals[0]), ...Object.keys(totals[1])])]
+    .every((key) => ignore.includes(key) || Math.abs((totals[0][key] ?? 0) - (totals[1][key] ?? 0)) < 1e-9);
+}
+const sequenceGoesOn = (body, span) => /^\$\$/.exec(body.slice(span.index + span.length).match(/\$\$|^#{1,6}[ \t]|\*\*Example\b/m)?.[0] ?? '') !== null;
 export function bodyEquationBalances(text) {
   const hits = [];
   const body = pageBody(text);
@@ -426,6 +503,14 @@ export function bodyEquationBalances(text) {
         if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`${joined.slice(0, 70)}\`, set across the cells of an array, does not balance in atoms and charge — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
       }
     }
+    const stage = balancingStage(paragraph);
+    const staged = stage && sequenceGoesOn(body, span) ? stage : null;
+    for (const row of alignedChemicalRows(span.tex)) {
+      const { read, balanced } = equationBalance(row);
+      if (!read || balanced || (staged && stageHolds(row, staged.ignore))) continue;
+      if (staged) hits.push({ index: span.index, message: `the body's equation \`\\ce{${row.slice(0, 70)}}\`, a row of an aligned display under a step that balances ${staged.stage}, does not balance in ${staged.stage} — each step's row holds what its step has balanced` });
+      else hits.push({ index: span.index, message: `the body's equation \`\\ce{${row.slice(0, 70)}}\`, a row of an aligned display, does not balance in atoms and charge — a displayed reaction is printed balanced (a step of the half-reaction method before its charge step is read for what that step balances; the last row of each sequence and the summed equation, whole), with a Source note where the source's print is not` });
+    }
     if (joinedAt.has(at)) {
       const joined = joinedAt.get(at);
       const nuclear = nuclearBalance(joined);
@@ -443,6 +528,8 @@ export function bodyEquationBalances(text) {
       const outsideAfter = span.tex.slice(group.offset + group.body.length + 5).replace(/^\s*\}/, '').replace(/\\[,;:! ]/g, ' ').trimStart();
       if (/[+}\d]$/.test(outsideBefore) || /^[+\d\\]/.test(outsideAfter) && !/^\\(?:\\|q?quad|text|end)/.test(outsideAfter)) continue;
       const nuclear = nuclearBalance(group.body);
+      // A chemical row aligned at its arrow is read above, as a row.
+      if (!nuclear && group.body.includes('&')) continue;
       const { read, balanced } = nuclear ?? equationBalance(group.body);
       if (read && !balanced && nuclear) hits.push({ index: span.index, message: `the body's nuclear equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in mass numbers and atomic numbers, or prints an atomic number that is not its element's — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
       else if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`\\ce{${group.body.slice(0, 70)}}\` does not balance in atoms and charge — a displayed reaction is printed balanced (17.3's Cr + Fe²⁺ ⟶ Cr³⁺ + Fe, the source's print, is written balanced with a Source note)` });
@@ -737,4 +824,19 @@ export const CH17_LINTS_ON = Object.freeze(['figure-below-resolves', 'question-a
  * Measured December 4, 2026 (whole book, the 17.5–17.7 gate run):
  * figure-below-resolves — 0 hits on 123 pages (every body "figure … below"
  * of the book has a figure after it); on.
+ */
+/*
+ * Widened December 12, 2026 (hardening run after Sections 21.3–21.4):
+ * body-equation-balances reads the chemical rows of an `aligned` display
+ * aligned at `&->` or `&<=>`, which no reading had read — 69 rows on 6
+ * pages (4.1, 4.2, 13.2, 17.1, 17.2), a continuation row `{} + …` joined to
+ * its row and 13.2's row of groups aligned at `&\ce{<=>}` read as one. Read
+ * whole, 32 of them fail, every one a step of the half-reaction method
+ * before its charge step (4.2's two examples, 17.1's two: the skeleton,
+ * then every element but H and O, then every element but H, then every
+ * atom, eight rows each); read for what the step's instruction says it has
+ * balanced, 0, the charge steps' rows, the multiplied rows, and the summed
+ * equations read whole.
+ * No row was a trailing-cell mis-read, a mis-counted electron, or a true
+ * imbalance.
  */

@@ -353,24 +353,39 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  *     blank; a row the page sets as its header, or that prints the page
  *     header's first cell and no number, is the header);
  *   - every source data row is a page row — matched whole, by its first
- *     cell, by its number, or else in order among the rows left — whose
- *     last NUMERIC cell (one that opens with a number) prints the source's
- *     numbers.
+ *     cell, by its last number, or else in order among the rows left — whose
+ *     every NUMERIC cell (one that opens with a number, on either side)
+ *     prints the source's numbers: column on column when the two rows have
+ *     as many filled cells, else the numeric cells in order
+ *     (`numericCellDifferences`; widened from the last numeric cell
+ *     December 12, 2026, when 21.4's corrected atomic number of meitnerium
+ *     was found unread).
  * The rows are a set: a page may move a row (17.3 moves Zn²⁺ to its
  * numerical place) and correct a formula (17.3's Mg²⁺), since neither
  * changes a number. A number the page corrects is listed in
  * `SECTION_TABLE_NOTES` as [source numbers, page numbers, reason] and needs
- * a `*Source note:*` under its table (before the next heading); a deviation
+ * a `*Source note:*` directly under its table (`sourceNoteUnder`); a deviation
  * no row uses fails as stale.
  */
 export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry']);
 // Each entry is a correction the page's Source note under the table states
 // (measured December 3, 2026: these sixteen, and no other difference; 21.3's
-// Tc-99m added December 12, 2026). The reading holds a row's LAST numeric
-// cell only, so a correction in another column (21.4's meitnerium, 107 → 109,
-// erratum 4192) is not read and cannot be listed here: a deviation would be
-// stale.
+// Tc-99m added December 12, 2026). Measured again December 12, 2026, when the
+// reading was widened from a row's last numeric cell to every numeric cell:
+// nine cell differences in earlier columns, on 3.1, 10.4, 12.4, 14.7, 18.5,
+// and 21.4, each a disclosed correction, and listed here.
 export const SECTION_TABLE_NOTES = Object.freeze({
+  // 3.1's table of the elements prints the atomic and molar masses of this
+  // book's periodic table (Appendix A; the chemistry playbook's atomic-mass
+  // rule), where the source rounds to four figures. Not a source defect.
+  'chemistry-bundle:m68700': {
+    deviations: [
+      ['12.01', '12.011', '3.1: carbon, atomic and molar mass from this book\'s periodic table (Appendix A), the source\'s four-figure value replaced (footer)'],
+      ['1.008', '1.0080', '3.1: hydrogen, from this book\'s periodic table (Appendix A) (footer)'],
+      ['16.00', '15.999', '3.1: oxygen, from this book\'s periodic table (Appendix A) (footer)'],
+      ['22.99', '22.990', '3.1: sodium, from this book\'s periodic table (Appendix A) (footer)'],
+    ],
+  },
   'chemistry-bundle:m68724': {
     deviations: [
       ['2.376', '2.440', '5.1: ethanol, computed from the NIST Chemistry WebBook heat capacity (Source note)'],
@@ -381,7 +396,13 @@ export const SECTION_TABLE_NOTES = Object.freeze({
   },
   'chemistry-bundle:m68727': { deviations: [['-5465.5', '-5461.3', '5.3: isooctane, the measured enthalpy of combustion in the NIST Chemistry WebBook (Source note)']] },
   'chemistry-bundle:m68764': { deviations: [['458.48', '485.48', '10.2: mercury, two digits exchanged (Jasper, 1972; Source note)']] },
-  'chemistry-bundle:m68769': { deviations: [['7800', '7900', '10.4: the critical pressure of sulfur dioxide (Source note)']] },
+  'chemistry-bundle:m68769': {
+    deviations: [
+      ['7800', '7900', '10.4: erratum 3486, the critical pressure of sulfur dioxide (Source note)'],
+      ['-147.2', '-147.0', '10.4: erratum 3486, the critical temperature of nitrogen, 126.19 K in the NIST Chemistry WebBook (Source note)'],
+      ['-118.9', '-118.6', '10.4: erratum 3486, the critical temperature of oxygen, 154.58 K in the NIST Chemistry WebBook (Source note)'],
+    ],
+  },
   'chemistry-bundle:m68783': { deviations: [['8.1', '6.90', '11.4: nitrobenzene\'s freezing point depression constant (Kaye and Laby; Source note)']] },
   'chemistry-bundle:m68791': {
     deviations: [
@@ -389,12 +410,14 @@ export const SECTION_TABLE_NOTES = Object.freeze({
       ['-5.289', '-5.290', '12.4: ln[C₄H₆] at 1600 s, computed from the table\'s concentration (Source note)'],
       ['-5.692', '-5.693', '12.4: ln[C₄H₆] at 3200 s (Source note)'],
       ['-5.978', '-5.980', '12.4: ln[C₄H₆] at 4800 s (Source note)'],
+      ['296', '297', '12.4: erratum 3585, 1/[C₄H₆] at 3200 s, computed from the table\'s concentration (Source note)'],
     ],
   },
   'chemistry-bundle:m68809': {
     deviations: [
       ['6.13', '6.12', '14.7: acetic acid at 24.0 mL, worked with the pKa unrounded (Source note)'],
       ['6.44', '6.43', '14.7: acetic acid at 24.5 mL (Source note)'],
+      ['2.20', '2.19', '14.7: erratum 3702, hydrochloric acid at 22.0 mL, worked with the hydronium concentration unrounded (Source note)'],
     ],
   },
   // 17.3 prints Appendix L's corrected values for permanganate in base and
@@ -405,9 +428,23 @@ export const SECTION_TABLE_NOTES = Object.freeze({
       ['-0.3505', '-0.3588', '17.3: erratum 3896, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)'],
     ],
   },
+  // 18.5's first row: the source prints MH or MH₂ ⟶ MOH or M(OH)₂ + H₂, an
+  // ionic hydride with water and the water left out; the page writes the
+  // reaction of hydrogen with the metal, 2M + H₂ ⟶ 2MH or M + H₂ ⟶ MH₂. The
+  // cell's numbers are its coefficients and subscripts.
+  'chemistry-bundle:m68833': {
+    deviations: [
+      ['2 2 2', '2 2 2 2 2', '18.5: erratum 3964, the first row written as the reaction of hydrogen with the metal (Source note)'],
+    ],
+  },
   'chemistry-bundle:m68854': {
     deviations: [
       ['8.01', '6.01', '21.3: erratum 4159, the half-life of Tc-99m is 6.01 hours, as Section 21.5 of the source prints twice and the IAEA Live Chart gives (6.0072 h) (Source note)'],
+    ],
+  },
+  'chemistry-bundle:m68856': {
+    deviations: [
+      ['107', '109', '21.4: erratum 4192, meitnerium\'s atomic number; 107 is bohrium\'s (Source note)'],
     ],
   },
 });
@@ -418,11 +455,62 @@ export const rowNumbers = (cells) => {
   const cell = [...cells].reverse().find((text) => NUMERIC_CELL.test(text));
   return cell ? cell.match(/[+-]?\d+(?:\.\d+)?/g).join(' ') : null;
 };
+const numbersOf = (text) => (text.match(/[+-]?\d+(?:\.\d+)?/g) || []).join(' ');
 const unsigned = (numbers) => numbers.split(' ').map((number) => number.replace(/^\+/, '')).join(' ');
 const sameNumbers = (a, b) => a !== null && b !== null && unsigned(a) === unsigned(b);
+/**
+ * Every numeric cell of a source row held to the page row it is paired
+ * with: the `[source numbers, page numbers, column]` of each that differs.
+ * When the two rows have as many filled cells, they are laid column on
+ * column and every column where either side opens with a number is
+ * compared, its numbers whole (a reaction's coefficients and nuclides
+ * included). When the page sets the row in a different number of cells,
+ * the numeric cells are compared in order, and a different count of them
+ * is one difference of the whole row (column null).
+ */
+export function numericCellDifferences(want, got) {
+  const differences = [];
+  let compared = 0;
+  if (want.length === got.length) {
+    want.forEach((text, column) => {
+      if (!NUMERIC_CELL.test(text) && !NUMERIC_CELL.test(got[column])) return;
+      compared += 1;
+      const [a, b] = [numbersOf(text), numbersOf(got[column])];
+      if (!sameNumbers(a, b)) differences.push([a, b, column]);
+    });
+    return { compared, differences };
+  }
+  const [a, b] = [want, got].map((cells) => cells.filter((text) => NUMERIC_CELL.test(text)).map(numbersOf));
+  if (a.length !== b.length) return { compared: 1, differences: [[a.join(' | '), b.join(' | '), null]] };
+  a.forEach((numbers, at) => {
+    compared += 1;
+    if (!sameNumbers(numbers, b[at])) differences.push([numbers, b[at], null]);
+  });
+  return { compared, differences };
+}
 const KEY = '\u0001';
 
-/** Hold a section page's tables to its module's (see above). Returns `{ tables, rows, errors, usedDeviations }`. */
+/**
+ * Whether a `*Source note:*` paragraph sits directly under a table whose
+ * last line is `lines[last]`: the paragraphs after it are read in turn —
+ * the table's own footnote lines (`\*`, `†`, `‡`, `§`) passed over — until
+ * the first that is not a Source note (a heading, a table, a figure, a body
+ * paragraph). Exported for the tests.
+ */
+export function sourceNoteUnder(lines, last) {
+  let line = last + 1;
+  while (line < lines.length) {
+    while (line < lines.length && !lines[line].trim()) line += 1;
+    if (line >= lines.length) return false;
+    const text = lines[line].trim();
+    if (text.startsWith('*Source note:*')) return true;
+    if (!/^(?:\\\*|[†‡§])/.test(text)) return false;
+    while (line < lines.length && lines[line].trim()) line += 1;
+  }
+  return false;
+}
+
+/** Hold a section page's tables to its module's (see above). Returns `{ tables, rows, cells, errors, usedDeviations }`. */
 export function compareSectionTables(moduleXml, markdown, notes = {}) {
   const errors = [];
   const used = new Set();
@@ -430,6 +518,7 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
   const images = notes.images || {};
   let tables = 0;
   let rowsHeld = 0;
+  let cellsHeld = 0;
   const page = pageTables(markdown).tables;
   const lines = markdown.split('\n');
   const pageRows = page.map((local) => local.rows.map((cells) => cells.filter((text) => text.trim()).map((text) => pageSkeleton(text))));
@@ -501,38 +590,44 @@ export function compareSectionTables(moduleXml, markdown, notes = {}) {
     // reworded row (8.4's "forms σ or π bonds").
     const sourceLeft = expected.keys().filter((at) => !pairs.has(at)).toArray();
     if (sourceLeft.length === left.size) sourceLeft.forEach((at, position) => pairs.set(at, [...left][position]));
-    // Under the table, before the next heading: its Source note.
-    let noted = false;
-    for (let line = local.line + 1 + local.rows.length; line < lines.length && !/^#{1,6}\s/.test(lines[line]); line += 1) {
-      if (lines[line].includes('*Source note:*')) { noted = true; break; }
-    }
+    // Its Source note directly under the table (ruled December 12, 2026: a
+    // Source note further down — 3.1's potassium note — is not the table's).
+    const noted = sourceNoteUnder(lines, local.line + 1 + local.rows.length);
     expected.forEach((cells, at) => {
       const want = rowNumbers(cells);
       if (!pairs.has(at)) {
         errors.push(`${where}: the source's row ${JSON.stringify(cells.join(' | ').slice(0, 80))} (${want ?? 'no number'}) is not on the page`);
         return;
       }
-      const got = rowNumbers(localRows[pairs.get(at)]);
-      if (want === null || sameNumbers(want, got)) { rowsHeld += 1; return; }
-      const deviation = deviations.findIndex(([from, to]) => sameNumbers(from, want) && sameNumbers(to, got ?? ''));
-      if (deviation === -1) {
-        errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))} — the source prints ${want}, the page ${got ?? 'no number'}`);
-        return;
+      // Every numeric cell, not the last alone (December 12, 2026: 21.4's
+      // meitnerium corrects its atomic number, an earlier column).
+      const { compared, differences } = numericCellDifferences(cells, localRows[pairs.get(at)]);
+      let failed = 0;
+      for (const [from, to, column] of differences) {
+        const cell = column === null ? '' : ` (column ${column + 1})`;
+        const deviation = deviations.findIndex(([source, corrected]) => sameNumbers(source, from) && sameNumbers(corrected, to));
+        if (deviation === -1) {
+          errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))}${cell} — the source prints ${from || 'no number'}, the page ${to || 'no number'}`);
+          failed += 1;
+          continue;
+        }
+        used.add(deviation);
+        if (!noted) errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))}${cell} corrects ${from} to ${to}, and there is no Source note under the table`);
       }
-      used.add(deviation);
-      rowsHeld += 1;
-      if (!noted) errors.push(`${where}: the row ${JSON.stringify(cells[0].slice(0, 60))} corrects ${want} to ${got}, and there is no Source note under the table`);
+      cellsHeld += compared - failed;
+      if (!failed) rowsHeld += 1;
     });
   });
   deviations.forEach(([from, to], index) => {
     if (!used.has(index)) errors.push(`stale deviation ${JSON.stringify(from)} → ${JSON.stringify(to)}: no row of the page differs that way`);
   });
-  return { tables, rows: rowsHeld, errors, usedDeviations: used };
+  return { tables, rows: rowsHeld, cells: cellsHeld, errors, usedDeviations: used };
 }
 
 function main(argv) {
-  const cli = parseCliArgs(argv, { valueFlags: ['min-cells'] });
+  const cli = parseCliArgs(argv, { valueFlags: ['min-cells', 'min-section-cells'] });
   const minCells = integerFlag(cli, 'min-cells');
+  const minSectionCells = integerFlag(cli, 'min-section-cells');
   const lock = loadSourceLock(repositoryRoot);
   const map = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/openstax/source-map.json'), 'utf8'));
   const strict = process.env.ATHENAEUM_REQUIRE_SOURCES === '1';
@@ -574,6 +669,7 @@ function main(argv) {
   // appendix floor keeps its meaning.
   let sectionTables = 0;
   let sectionRows = 0;
+  let sectionCells = 0;
   for (const entry of (map.sections || []).filter((section) => SECTION_TABLE_BOOKS.includes(section.book))) {
     const sourceRoot = path.resolve(repositoryRoot, lock.bundles[entry.bundle].sourceDir);
     const modulePath = path.join(sourceRoot, 'modules', entry.moduleId, 'index.cnxml');
@@ -583,6 +679,7 @@ function main(argv) {
     const result = compareSectionTables(readFileSync(modulePath, 'utf8'), readFileSync(pagePath, 'utf8'), SECTION_TABLE_NOTES[`${entry.bundle}:${entry.moduleId}`] || {});
     sectionTables += result.tables;
     sectionRows += result.rows;
+    sectionCells += result.cells;
     for (const error of result.errors) failures.push(`${entry.localPath}: ${error}`);
   }
   for (const key of Object.keys(SECTION_TABLE_NOTES)) {
@@ -613,7 +710,11 @@ function main(argv) {
     console.error(`✖ ${cells} table cells confirmed, below the floor of ${minCells} — the gate has stopped reading something`);
     process.exit(1);
   }
-  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s) match the pinned CNXML; ${sectionRows} rows of ${sectionTables} section-page table(s) keep the source's rows and numbers`
+  if (!skipped.size && minSectionCells !== null && sectionCells < minSectionCells) {
+    console.error(`✖ ${sectionCells} numeric cells of section-page tables held, below the floor of ${minSectionCells} — the gate has stopped reading something`);
+    process.exit(1);
+  }
+  console.log(`✓ source tables: ${cells} cells on ${pages} reference page(s) match the pinned CNXML; ${sectionRows} rows of ${sectionTables} section-page table(s) keep the source's rows and the numbers of their ${sectionCells} numeric cells`
     + (skipped.size ? ` (${skipped.size} bundle(s) not fetched, no floor applied)` : ''));
 }
 

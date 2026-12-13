@@ -247,7 +247,7 @@ For additional information about Ebola, please visit the [CDC](https://www.opens
 - **prophage** — phage genome that has incorporated into the host genome.
 - **lysogen** — bacterium carrying the prophage.
 - **lysogeny** — process of integrating the phage into the host genome.
-- **lysogenic conversion** (phage conversion) — alteration of host characteristics or phenotypes due to the presence of phage.
+- **lysogenic conversion (phage conversion)** — alteration of host characteristics or phenotypes due to the presence of phage.
 - **induction** — prophage DNA is excised from the bacterial genome.
 - **generalized transduction** — transfer of a random piece of bacterial chromosome DNA by the phage.
 - **specialized transduction** — transfer of a specific piece of bacterial chromosomal DNA near the site of integration by the phage.

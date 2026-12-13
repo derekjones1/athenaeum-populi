@@ -240,7 +240,7 @@ The case continues in [Gene Regulation: Operon Theory](/life-health-sciences/mic
 - **transduction** — mechanism of horizontal gene transfer in bacteria in which genes are transferred through viral infection.
 - **conjugation** — mechanism of horizontal gene transfer in bacteria in which DNA is directly transferred from one bacterial cell to another by a conjugation pilus.
 - **conjugation pilus** — hollow tube composed of protein encoded by the conjugation plasmid that brings two bacterial cells into contact with each other for the process of conjugation.
-- **F plasmid** (fertility factor) — bacterial plasmid in *E. coli* containing genes encoding the ability to conjugate, including genes encoding the formation of the conjugation pilus.
+- **F plasmid (fertility factor)** — bacterial plasmid in *E. coli* containing genes encoding the ability to conjugate, including genes encoding the formation of the conjugation pilus.
 - **F pilus** — specialized type of pilus that aids in DNA transfer between cells; conjugation pilus of *E. coli*.
 - **F⁺ cells** or **donor cells** — *E. coli* cells containing the F plasmid, capable of forming a conjugation pilus.
 - **F⁻ cells** or **recipient cells** — *E. coli* cells lacking an F plasmid.

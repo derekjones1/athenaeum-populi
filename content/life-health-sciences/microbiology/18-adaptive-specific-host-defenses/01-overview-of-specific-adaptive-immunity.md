@@ -269,8 +269,8 @@ in ADCC, an effector cell's Fc receptors bind the antibody's Fc region and the e
 - **memory** — the ability of the specific adaptive immune system to quickly respond to pathogens to which it has previously been exposed.
 - **primary response** — the adaptive immune response produced upon first exposure to a specific antigen.
 - **secondary response** — the adaptive immune response produced in response to a specific antigen to which the body has previously been exposed.
-- **B lymphocytes** (B cells) — antibody-producing cells of humoral immunity.
-- **T lymphocytes** (T cells) — lymphocyte that serves as the central orchestrator, bridging humoral, cellular, and innate immunity, and serves as the effector cells of cellular immunity.
+- **B lymphocytes (B cells)** — antibody-producing cells of humoral immunity.
+- **T lymphocytes (T cells)** — lymphocyte that serves as the central orchestrator, bridging humoral, cellular, and innate immunity, and serves as the effector cells of cellular immunity.
 - **antibodies** — Y-shaped glycoprotein molecule produced by B cells that binds to specific epitopes on an antigen.
 - **immunoglobulins** — antibody.
 - **humoral immunity** — adaptive immunity mediated by antibodies produced by B cells.

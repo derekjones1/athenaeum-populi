@@ -424,3 +424,52 @@ test('body-equation-balances reads a nuclear row aligned at its arrow (`&->`, th
   assert.deepEqual(bodyEquationBalances(page('\\ce{^{238}_{92}U + ^{1}_{0}n &-> ^{239}_{92}U} \\\\\n\\ce{^{239}_{92}U &-> ^{239}_{93}Np + ^{0}_{-1}e} &&\\text{half-life} = 23.5\\ \\text{min} \\\\\n\\ce{^{239}_{93}Np &-> ^{239}_{94}Pu + ^{0}_{-1}e} &&\\text{half-life} = 2.36\\ \\text{days}')), []);
   assert.equal(bodyEquationBalances(page('\\ce{^{239}_{92}U &-> ^{239}_{93}Np + ^{0}_{+1}e}')).length, 1);
 });
+
+test('body-equation-balances reads a chemical row aligned at its arrow, a half-reaction step for what its step balances (4.2, 17.1, 13.2)', async () => {
+  const { bodyEquationBalances, alignedChemicalRows, balancingStage, stageHolds } = await import('./chemistry-ch17.mjs');
+  const display = (fe, cr) => `   $$\\begin{aligned} \\ce{${fe}} \\\\ \\ce{${cr}} \\end{aligned}$$`;
+  // 4.2's acidic example as the page prints it: five steps, then the sum.
+  const steps = [
+    ['Write the two half-reactions.', 'Fe^2+ &-> Fe^3+', 'Cr2O7^2- &-> Cr^3+'],
+    ['Balance all elements except oxygen and hydrogen.', 'Fe^2+ &-> Fe^3+', 'Cr2O7^2- &-> 2Cr^3+'],
+    ['Balance oxygen atoms by adding H₂O molecules.', 'Fe^2+ &-> Fe^3+', 'Cr2O7^2- &-> 2Cr^3+ + 7H2O'],
+    ['Balance hydrogen atoms by adding H⁺ ions.', 'Fe^2+ &-> Fe^3+', 'Cr2O7^2- + 14H+ &-> 2Cr^3+ + 7H2O'],
+    ['Balance charge by adding electrons.', 'Fe^2+ &-> Fe^3+ + e-', 'Cr2O7^2- + 14H+ + 6e- &-> 2Cr^3+ + 7H2O'],
+  ];
+  const sum = '7. *Add the balanced half-reactions.*\n\n   $$\\begin{aligned} \\ce{6Fe^2+ + Cr2O7^2- + 6e- + 14H+ &-> 6Fe^3+ + 6e-} \\\\ &\\quad \\ce{{} + 2Cr^3+ + 7H2O} \\end{aligned}$$\n';
+  const page = (list, tail = sum) => `**Example.** *Balancing.* Text.\n\n**Solution.**\n\n${list.map(([step, fe, cr], i) => `${i + 1}. *${step}* More words.\n\n${display(fe, cr)}\n`).join('\n')}\n${tail}\n## Key Concepts\n`;
+  assert.deepEqual(bodyEquationBalances(page(steps)), [], 'every step holds its stage; the charge step and the sum balance whole');
+  // The last row of the sequence, the charge step's, is read whole: one electron short.
+  const shortE = steps.map((s, i) => (i === 4 ? [s[0], s[1], 'Cr2O7^2- + 14H+ + 5e- &-> 2Cr^3+ + 7H2O'] : s));
+  const hits = bodyEquationBalances(page(shortE));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /aligned display, does not balance in atoms and charge/);
+  // A step that contradicts its stage: oxygen unbalanced under the oxygen step.
+  const badO = steps.map((s, i) => (i === 2 ? [s[0], s[1], 'Cr2O7^2- &-> 2Cr^3+ + 6H2O'] : s));
+  assert.match(bodyEquationBalances(page(badO))[0].message, /under a step that balances every element but H/);
+  // A step whose element other than H and O is off: Cr under step 2.
+  const badCr = steps.map((s, i) => (i === 1 ? [s[0], s[1], 'Cr2O7^2- &-> Cr^3+'] : s));
+  assert.equal(bodyEquationBalances(page(badCr)).length, 1);
+  // A sequence that ends before its charge step: its last display is read whole.
+  assert.equal(bodyEquationBalances(page(steps.slice(0, 4), '')).length, 2, 'Fe and Cr rows of step 4, charge unbalanced, and nothing after');
+  // The summed equation is read whole, its continuation row joined: drop the water and it fires.
+  assert.equal(bodyEquationBalances(page(steps, sum.replace(' + 7H2O}', '}'))).length, 1);
+  // The stage is read from the step's instruction, not later words.
+  assert.equal(balancingStage('5. *Balance charge by adding electrons.* The H atoms by adding H⁺ were balanced before.'), null);
+  assert.equal(balancingStage('1. *Write skeletal equations for the oxidation and reduction half-reactions.*').stage, 'the skeleton');
+  assert.equal(balancingStage('3. *Balance each half-reaction for O by adding H₂O.*').stage, 'every element but H');
+  assert.equal(balancingStage('4. *Balance each half-reaction for H by adding H⁺.*').stage, 'every atom');
+  assert.equal(stageHolds('HNO3(aq) -> NO(g) + 2H2O(l)', ['H', 'charge']), true);
+  assert.equal(stageHolds('3H+(aq) + HNO3(aq) -> NO(g) + 2H2O(l)', ['charge']), true);
+  // 17.1's labeled rows and continuation: `& & &\quad \ce{{} + 3e-}` joins the oxidation row.
+  assert.deepEqual(alignedChemicalRows('\\begin{aligned} &\\text{oxidation:} & \\ce{H2O(l) + Cr(OH)3(s) &-> CrO4^2-(aq) + 5H+(aq)} \\\\ & & &\\quad \\ce{{} + 3e-} \\\\[6pt] &\\text{reduction:} & \\ce{3e- + 4H+(aq) + MnO4-(aq) &-> MnO2(s) + 2H2O(l)} \\end{aligned}'),
+    ['H2O(l) + Cr(OH)3(s) -> CrO4^2-(aq) + 5H+(aq) + 3e-', '3e- + 4H+(aq) + MnO4-(aq) -> MnO2(s) + 2H2O(l)']);
+  // Rows with no step above are read whole (13.2's equilibria beside their Kc; 4.1's dissociations).
+  const plain = (rows) => `Text:\n\n$$\n\\begin{aligned}\n${rows}\n\\end{aligned}\n$$\n`;
+  assert.deepEqual(bodyEquationBalances(plain('\\ce{N2(g) + 3H2(g) &<=> 2NH3(g)} && K_c = \\frac{[\\ce{NH3}]^2}{[\\ce{N2}][\\ce{H2}]^3} \\\\[6pt]\n\\ce{CaCl2(aq) &-> Ca^2+(aq) + 2Cl-(aq)}')), []);
+  assert.equal(bodyEquationBalances(plain('\\ce{N2(g) + 3H2(g) &<=> NH3(g)} && K_c = 1')).length, 1);
+  // A row of `\ce` groups aligned at `&\ce{<=>}` is the one equation it prints; a row with \cancel is not read.
+  assert.deepEqual(bodyEquationBalances(plain('\\ce{2NH3(g) + 3I2(g)} &\\ce{<=>} \\ce{N2(g) + 6HI(g)}')), []);
+  assert.equal(bodyEquationBalances(plain('\\ce{2NH3(g) + 3I2(g)} &\\ce{<=>} \\ce{N2(g) + 3HI(g)}')).length, 1);
+  assert.deepEqual(bodyEquationBalances(plain('\\ce{2NH3(g)} + \\cancel{\\ce{3H2(g)}} &\\ce{<=>} \\ce{N2(g)}')), []);
+});

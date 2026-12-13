@@ -1104,3 +1104,21 @@ test('an ordering stem listed with semicolons is read for the key\'s order and i
   assert.equal(orderingStemAnswers('Arrange the following in order of increasing electronegativity: F; Cl; O; and S.', key), null);
   assert.ok(orderingStemAnswers('List the following atoms in order of increasing radius: Mg, Ca, Rb, Cs.', 'Mg < Ca < Rb < Cs'));
 });
+
+// Chemistry's key-term-alias-before-dash, on for the life sciences
+// (December 12, 2026): Microbiology's eight bullets set a parenthesis between
+// the bold headword and the dash; the book's Glossary puts it inside the
+// headword (an abbreviation, a second name) or before the definition (a
+// plural, an "also").
+test('life sciences: a Key-terms parenthesis between the headword and the dash is refused', () => {
+  const MICRO = 'content/life-health-sciences/microbiology/11-mechanisms-of-microbial-genetics/06-how-asexual-prokaryotes-achieve-genetic-diversity.md';
+  const page = (bullet) => `## Key terms\n\n${bullet}\n\n## Practice\n`;
+  for (const file of [MICRO, BIO, AP]) {
+    assert.ok(hasError(page('- **F plasmid** (fertility factor) — bacterial plasmid in *E. coli*.'), /between the headword and the dash.*\*\*F plasmid \(fertility factor\)\*\*/, file), file);
+    assert.ok(hasError(page('- **protozoan** (plural: protozoa) — a unicellular eukaryotic organism, usually motile.'), /between the headword and the dash/, file), file);
+  }
+  assert.ok(!hasError(page('- **F plasmid (fertility factor)** — bacterial plasmid in *E. coli*.'), /between the headword and the dash/, MICRO), 'inside the bold, as the glossary headword prints it');
+  assert.ok(!hasError(page('- **protozoan** — (plural: protozoa) a unicellular eukaryotic organism, usually motile.'), /between the headword and the dash/, MICRO), 'after the dash');
+  assert.ok(!hasError(page('- **lysis** — destruction of the host cell (by a phage).'), /between the headword and the dash/, MICRO), 'a parenthesis in the definition');
+  assert.ok(!hasError('- **F plasmid** (fertility factor) — no Key terms heading.\n', /between the headword and the dash/, MICRO));
+});

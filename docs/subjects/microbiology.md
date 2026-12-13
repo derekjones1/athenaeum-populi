@@ -79,7 +79,11 @@ stand in for it:
 
 `## Key terms` is therefore *derived*: one bullet per defined term of the
 module, **in body order**, `- **term** — meaning.`, the meaning **verbatim
-from the Glossary appendix entry**. A term with no appendix entry takes its
+from the Glossary appendix entry**. **A parenthesis the Glossary prints
+inside its headword, an abbreviation or a second name, stays inside the
+bold; one it prints before the definition, and any singular or plural
+note, goes after the dash** (`- **mitosis** — (also, karyokinesis) …`;
+lint: nothing stands between the bold and the dash). A term with no appendix entry takes its
 meaning from the module's defining sentence (the appositive or "is a…"
 clause, trimmed to a phrase, no new claim); the footer's `Changes:` clause
 says "key terms compiled from the module's defined terms and the book's
@@ -420,7 +424,8 @@ What stays here is this book's own.
 ### Key terms
 
 - A name and its abbreviation marked as separate `<term>` elements are
-  one bullet (`**name** (abbreviation) — …`); the prep script prints the
+  one bullet (`**name (abbreviation)** — …`, as the Glossary headword
+  prints it); the prep script prints the
   abbreviation element as NO ENTRY — that is the merge, not a lookup
   failure — and drops `<sub>`/`<sup>`, so every copied definition is
   re-set in Unicode *(chapter 8)*.

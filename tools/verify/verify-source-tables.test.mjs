@@ -213,5 +213,60 @@ test('an aligned display is the lines of one cell, as the source\'s mtable is (2
   const module = table(row('seaborgium', 'Sg', '106', two), { cols: 4, head: row('Name', 'Symbol', 'Atomic Number', 'Reaction') });
   const page = (cell) => ['## Body', '', '| Name | Symbol | Atomic Number | Reaction |', '|---|---|---|---|', `| seaborgium | Sg | 106 | ${cell} |`, '', '## Next', ''].join('\n');
   assert.deepEqual(compareSectionTables(module, page(display)).errors, []);
-  assert.match(compareSectionTables(module, page(display.replace('{18}_{8}O', '{16}_{8}O'))).errors.join('\n'), /the row "seaborgium" — the source prints/);
+  assert.match(compareSectionTables(module, page(display.replace('{18}_{8}O', '{16}_{8}O'))).errors.join('\n'), /the row "seaborgium" \(column 4\) — the source prints/);
+  // The atomic number, an earlier column, is held too, and the display still reads.
+  assert.match(compareSectionTables(module, page(display).replace('| 106 |', '| 107 |')).errors.join('\n'), /the row "seaborgium" \(column 3\) — the source prints 106, the page 107/);
+});
+
+// Chemistry 21.4 (December 12, 2026): the page corrects meitnerium's atomic
+// number, 107 in the source, to 109, with a Source note. The reading held a
+// row's last numeric cell only — the reaction — so the correction was not
+// read, could not be listed, and a slip in any earlier column passed.
+test('every numeric cell of a section row is held, not the last alone (21.4)', async () => {
+  const { compareSectionTables, numericCellDifferences } = await import('./verify-source-tables.mjs');
+  const module = table(
+    row('bohrium', 'Bh', '107', '209 83Bi + 54 24Cr ⟶ 262 107Bh + 1 0n')
+    + row('meitnerium', 'Mt', '107', '209 83Bi + 58 26Fe ⟶ 266 109Mt + 1 0n'),
+    { cols: 4, head: row('Name', 'Symbol', 'Atomic Number', 'Reaction') },
+  );
+  const page = (z, after = '') => ['## Body', '', '| Name | Symbol | Atomic Number | Reaction |', '|---|---|---|---|',
+    '| bohrium | Bh | 107 | 209 83Bi + 54 24Cr ⟶ 262 107Bh + 1 0n |',
+    `| meitnerium | Mt | ${z} | 209 83Bi + 58 26Fe ⟶ 266 109Mt + 1 0n |`, '', after, '', '## Next', ''].join('\n');
+  assert.deepEqual(compareSectionTables(module, page('107')).errors, []);
+  const result = compareSectionTables(module, page('107'));
+  assert.equal(result.cells, 4, 'two numeric cells in each of two rows');
+  assert.match(compareSectionTables(module, page('109')).errors.join('\n'), /the row "meitnerium" \(column 3\) — the source prints 107, the page 109/);
+  const notes = { deviations: [['107', '109', 'erratum 4192']] };
+  assert.match(compareSectionTables(module, page('109'), notes).errors.join('\n'), /\(column 3\) corrects 107 to 109, and there is no Source note/);
+  assert.deepEqual(compareSectionTables(module, page('109', '*Source note:* meitnerium is 109.'), notes).errors, []);
+  // A listing the page no longer needs is stale under the widened reading.
+  assert.match(compareSectionTables(module, page('107', '*Source note:* x.'), notes).errors.join('\n'), /stale deviation "107" → "109"/);
+
+  // Rows laid column on column: a cell that opens with a number on either
+  // side is compared whole (18.5's first row, a reaction the page rewrites).
+  assert.deepEqual(numericCellDifferences(['MH or MH2 → MOH', 'ionic'], ['2M + H2 → 2MH', 'ionic']).differences, [['2', '2 2 2', 0]]);
+  assert.deepEqual(numericCellDifferences(['H2O', 'water'], ['H2O', 'water']), { compared: 0, differences: [] }, 'a formula cell is not a numeric cell');
+  // A page that sets the row in fewer cells: the numeric cells in order.
+  assert.deepEqual(numericCellDifferences(['24.0', '2.69', '6.13'], ['24.0', '2.69 6.13']).differences, [['24.0 | 2.69 | 6.13', '24.0 | 2.69 6.13', null]]);
+  assert.deepEqual(numericCellDifferences(['C', '12.01', '12.01'], ['C', '12.01 (12.01)']).differences, [['12.01 | 12.01', '12.01 12.01', null]]);
+  assert.deepEqual(numericCellDifferences(['a', '1.5', '', '2'].filter(Boolean), ['a', 'note', '1.5', '2']).differences, [], 'an added text cell does not shift the numbers');
+  assert.deepEqual(numericCellDifferences(['+0.34'], ['0.34']).differences, [], 'a plus sign is the page\'s to drop');
+});
+
+// Ruled December 12, 2026: a section table's corrected number needs its
+// Source note DIRECTLY under the table. 3.1's table of the elements passed on
+// the potassium example's note, two paragraphs and a figure further down.
+test('a section table\'s Source note sits directly under it, past its footnotes only', async () => {
+  const { compareSectionTables, sourceNoteUnder } = await import('./verify-source-tables.mjs');
+  const lines = ['| A | B |', '|---|---|', '| 1 | 2 |', '', '\\* a footnote', '† another', '', '*Source note:* x.', '', 'Body.'];
+  assert.equal(sourceNoteUnder(lines, 2), true, 'past the table\'s footnotes');
+  assert.equal(sourceNoteUnder(['| 1 |', '', 'Body text.', '', '*Source note:* x.'], 0), false, 'a body paragraph between');
+  assert.equal(sourceNoteUnder(['| 1 |', '', '{{< mediafigure src="x" >}}', '', '*Source note:* x.'], 0), false, 'a figure between');
+  assert.equal(sourceNoteUnder(['| 1 |', '', '## Next', '', '*Source note:* x.'], 0), false, 'a heading between');
+  assert.equal(sourceNoteUnder(['| 1 |', '', '*Source note:* first.', '', '*Source note:* second.'], 0), true);
+  const module = table(row('C', '12.01'), { head: row('Element', 'Mass') });
+  const page = (after) => ['## Body', '', '| Element | Mass |', '|---|---|', '| C | 12.011 |', '', ...after, '', '## Next', ''].join('\n');
+  const notes = { deviations: [['12.01', '12.011', 'periodic table']] };
+  assert.deepEqual(compareSectionTables(module, page(['*Source note:* from Appendix A.']), notes).errors, []);
+  assert.match(compareSectionTables(module, page(['Body paragraph.', '', '*Source note:* about something else.']), notes).errors.join('\n'), /no Source note under the table/);
 });

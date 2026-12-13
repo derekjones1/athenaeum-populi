@@ -237,7 +237,7 @@ Unfortunately for Cora, CJD is a fatal disease for which there is no approved tr
 - **archaea** — any of various unicellular prokaryotic microorganisms, typically having cell walls containing pseudopeptidoglycan.
 - **protists** — informal name for diverse group of eukaryotic organisms, including unicellular, colonial, and multicellular types that lack specialized tissues.
 - **algae** — (singular: alga) any of various unicellular and multicellular photosynthetic eukaryotic organisms; distinguished from plants by their lack of vascular tissues and organs.
-- **protozoan** (plural: protozoa) — a unicellular eukaryotic organism, usually motile.
+- **protozoan** — (plural: protozoa) a unicellular eukaryotic organism, usually motile.
 - **fungi** — (singular: fungus) any of various unicellular or multicellular eukaryotic organisms, typically having cell walls made out of chitin and lacking photosynthetic pigments, vascular tissues, and organs.
 - **mold** — a multicellular fungus, typically made up of long filaments.
 - **helminth** — a multicellular parasitic worm.

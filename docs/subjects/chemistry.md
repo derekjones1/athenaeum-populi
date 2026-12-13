@@ -293,7 +293,7 @@ shape a keyed answer fits. A row is cited by name: the `name` row.
 | `formal-charge` | a formal charge per element ("H: 0, Cl: 0"; "P: 0, Cl 0"; "C −1, O +1"; "N: 0; all three Cl atoms: 0") |
 | `oxidation-states-and-formal-charges` | oxidation states AND formal charges in one answer, each list after its heading ("Oxidation states P +1, S −1⅓, Cl +5, O –2. Formal charges: P 0; S 0; Cl +2: O –1", 8.2) |
 | `several-equations` | several equations in one answer ("(complete) … (net)"; an equation for each of three metals; molecular, complete ionic, and net ionic) |
-| `reaction-type` | a type of reaction where the stem names no set ("oxidation-reduction (addition)") |
+| `reaction-type` | a type of reaction, or a mode of decay, where the stem names no set ("oxidation-reduction (addition)"; "β decay") |
 | `name-or-level-per-part` | a name or a level for each lettered part where the stem names no set ("ion-dipole forces; dipole-dipole forces; dispersion forces; …" for "Indicate the most important types of intermolecular attractions…"; "high conductivity (solute is an ionic compound …); … nonconductive (…); low conductivity (…)") |
 | `open-equation` | an equation the stem itself says may have more than one correct answer, or one that leaves a reactant to the learner ("an appropriate acid"), or two steps with a chained arrow; not a proton transfer a closing can pin ("…can act as a Brønsted-Lowry acid": `equation`) |
 | `amounts-per-part` | amounts answered for each part of another exercise ("0.435 mol Na, 0.217 mol Cl₂, 15.4 g Cl₂") |
@@ -324,7 +324,10 @@ read the form: the gate is taught the form, with a test (`run.md` §1 step
 6a). The options are the stem's own set, in its order, the key the source's
 — never a distractor the author invented. Two rows name their distractors
 and are the only exceptions, `compound-unit` and `rate-chain`; an author
-adds no third.
+adds no third. Where the stem names no set, two rows say where the options
+come from, and no author takes a set from anywhere else: `reaction-type`
+(the section's own) and `name-or-level-per-part` (the exercise's own
+answers).
 
 **An `accept` member is one of two things.** It is **another name or form
 of the answer that the module itself prints** for the same thing — a
@@ -442,7 +445,10 @@ finished page; an author still lists only the first two kinds.
   (a) and (b)", and a model answer's "the predictions from (a), (b), and
   (c)" become "the previous item", "the two previous items", "the first of
   the three previous items" — in the stem and in the model answer alike,
-  nothing else changed, the footer saying so once.
+  nothing else changed, the footer saying so once. **A self-check that
+  shares its choice's stem repeats the choice's phrase, which counts from
+  the choice** (21.3: both say "the previous item" for the fill-in above
+  the choice).
 - **A keyed exercise that says "repeat [another exercise]"** (2.3: "Repeat
   [Exercise 2.25] using an element that has three naturally occurring
   isotopes") points at an unkeyed exercise the page omits. The stem keeps
@@ -707,7 +713,11 @@ finished page; an author still lists only the first two kinds.
     otherwise." — a footer clause, and one
     erratum per module. A carried value is a digit more of a number the
     example prints, or of an appendix constant named in its linked
-    parenthesis (15.3's p$K_\text{a}$, 4.745).
+    parenthesis (15.3's p$K_\text{a}$, 4.745). **A value the example
+    prints on its way that no question asks keeps the source's figures**,
+    more than its data give or fewer (21.3: a decay constant, 1.54 ×
+    10⁻¹⁰ y⁻¹ from a half-life of two figures); the step that uses it
+    prints the digits carried.
   - **A molar mass a stem states for a named compound** prints the table's
     value at the stem's own count of figures, with an item-level Source
     note, when the table gives another (3.4: ethanol 46.07 where the
@@ -1421,6 +1431,20 @@ digits, never states the shape of the result. The line is drawn by pairs:
   rewritten against a wrong source alt, a Key equation set in the body's
   form, "capitals and periods added", "unit cancellation set with a
   diagonal strike".
+- **A source link whose address no longer lands keeps the source's link
+  and words, and one footer clause prints the address without its scheme,
+  what it returned, and the date it was checked** (10.6: "that link's
+  short address (openstax.org/l/16bragg) does not land: on [the date] it
+  redirected to …, a University of Washington page that answered 404 (not
+  found), and the link is kept as the source gives it"), with one
+  erratum per module (lint: a dead or unreachable row of
+  `data/verification/external-links.json`, which `check:external-links
+  -- --register` writes). Where the same resource is found at another
+  address the link is replaced and the clause names both (2.4). An address
+  that only refuses a script (403, 406, 429) is not dead, and a dead
+  address in a link this book added is fixed, not disclosed.
+- **A section page with a figure says its figures were re-encoded as
+  WebP**, counted from its `mediafigure`s (lint).
 - **A `followup`'s clause says the further item appears once the first is
   answered correctly.**
 - **Not a departure, and no clause**: identical source keys; which
@@ -1908,7 +1932,10 @@ open. A molecular formula the source keys beside it ("C₅H₁₂") is a
 `textin` with `answerForm="nuclear"` ("Nuclear equations"), keyed with the
 equation in the book's print (`²³⁸₉₂U ⟶ ²³⁴₉₀Th + ⁴₂He`), the stem closing
 "Enter the equation." — the field's guide says how it is typed, so the stem
-adds no typing sentence, as under `equation` and `condensed`.
+adds no typing sentence, as under `equation` and `condensed`. **A change
+in the nucleus asked with no nuclide closes "Enter the equation for that
+change, written with the particles alone."** (21.3: a neutron becoming a
+proton).
 
 - **A decay series is one item per step** (21.3's printed 29: seven
   equations in one answer), each closing with its step, "Enter the equation
@@ -2109,7 +2136,9 @@ A `whole-number` `fillin` keyed with the count (4, 5, 15), never the 3 of
 
 ONE `multiplechoice` whose options are the parts, in order, keyed with the
 part the answer calls THE answer ("is the best answer", "is correct") — one
-of a closed set.
+of a closed set. **The choice's stem leaves out the lettered list its
+options carry, and a self-check under it keeps the list** (9.6, 21.3);
+the footer says the two share their question and hint.
 
 ### `lone-letter`
 
@@ -2209,7 +2238,7 @@ ONE formula `textin`, keyed in print with every number the source prints
   that prints an unknown as X keeps it in the Unicode nuclide and says what
   it stands for ("³⁴₁₄X, where X stands for the missing symbol"); the key
   is the whole nuclide (`³⁴₁₄Si`). An X the source sets as the atomic
-  number is the subscript ₓ ("³⁶ₓP, where X stands for the missing atomic
+  number is the subscript ₓ ("³⁶ₓP, where x stands for the missing atomic
   number"), keyed with the whole nuclide (`³⁶₁₅P`).
 
 ### `sorted-list`
@@ -2367,7 +2396,11 @@ the verdict are graded and the equations are the checks of the
 
 A `multiplechoice` whose options are the types the section's own objective
 names, in its order, then a `selfcheck` with the source's answer whole; the
-footer says where the options come from.
+footer says where the options come from. **A mode of decay is the same
+item, its options the modes the section names, in the section's order, a
+mode left out where the section says it cannot be told from another of
+them** (21.3: electron capture, beside positron emission); an answer that
+is the mode alone takes no `selfcheck`.
 
 ### `name-or-level-per-part`
 
@@ -3812,6 +3845,17 @@ else except what a rule below adds.
 - **Every equation in a data table is balanced by a run**, atoms and
   charge, before the page ships: a source cell that does not balance is a
   source defect.
+- **A section page's table keeps every source row and every number in
+  it**: a number the page changes on purpose, a corrected defect or a mass
+  taken from this book's periodic table, is listed in the tool's
+  `SECTION_TABLE_NOTES` with its erratum or reason and has a Source note
+  directly under its table, after the table's own footnote lines only
+  (gate: `verify:source-tables`).
+- **Every reaction the body displays balances**, atoms and charge, with a
+  Source note where the source's print does not; a step of the
+  half-reaction method before its charge step balances what its step
+  names, and the last row of each sequence and the summed equation balance
+  whole (lint).
 - **Every Lewis structure's electrons are counted** against the species'
   valence electrons. A drawing that falls short ships as the source's
   image — nothing is redrawn — with an alt that says what is drawn and "as

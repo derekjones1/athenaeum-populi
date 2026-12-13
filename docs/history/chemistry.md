@@ -19347,3 +19347,136 @@ Carried, unchanged: the items of the entries above.
 Sections 21.5–21.6 (Uses of Radioisotopes; Biological Effects of
 Radiation), which finish chapter 21; then the Knowledge Check for
 chapters 18–21.
+
+## The recommendations of the Sections 21.3–21.4 entry applied in one hardening run — a rule and a register for links that no longer land, the table gate reading every numeric cell, the balance lint reading aligned rows, and six playbook gaps closed (December 12, 2026)
+
+Derek asked for the recommendations of the entry above, and any others
+open in this history, to be applied. No item on any page changed and the
+ledger plan carried nothing: the run is rules, gates, footers, and one
+Source note. Earlier entries' items were each settled by the entry that
+followed them; what they still leave is named under "Left".
+
+### Rulings written into the playbook
+
+- **Item 1, the decay-mode choices.** Approved as the `reaction-type`
+  row, which already takes its options from the section where the stem
+  names no set: the row now reads "a type of reaction, or a mode of
+  decay", its options the modes the section names, in its order, a mode
+  left out where the section says it cannot be told from another. "Multiple
+  choice stays open" names the two rows whose set comes from outside the
+  stem (`reaction-type`, `name-or-level-per-part`) and says no author takes
+  a set from anywhere else. No new row was needed.
+- **Item 6, figures of an unasked intermediate.** A value a worked example
+  prints on its way that no question asks keeps the source's figures; the
+  step that uses it prints the digits carried. 21.3's two decay constants
+  stand as printed. The alternative, holding them to their data's figures,
+  would have changed two displays for no result.
+- **Item 6, "the previous item" against the shared stem.** A self-check
+  that shares its choice's stem repeats the choice's phrase, which counts
+  from the choice. 21.3 stands.
+- **Item 6, the WebP clause.** Required: 106 of 108 section pages with a
+  figure already said it. Lint `webp-footer-clause`; 16.4 and 20.1 gained
+  the clause. Landings and appendices say "re-encoded for the web" and are
+  outside the lint.
+- **Three smaller gaps the consistency reading named:** the `nuclear`
+  row's closing for a change asked with no nuclide ("…written with the
+  particles alone."); the `lettered-choice` row says the choice's stem
+  leaves out the lettered list its options carry and the self-check keeps
+  it; the `nuclide` row's example says "x", as 21.1 prints.
+
+### Item 10, links that no longer land
+
+- **The rule** ("The footer"): a source link whose address no longer lands
+  keeps the source's link and words, and one footer clause prints the
+  address without its scheme, what it returned, and the date; one erratum
+  per module. The same resource found at another address replaces the link
+  (2.4 stands). An address that only refuses a script is not dead. A dead
+  address in a link this book added is fixed, not disclosed.
+- **The register and the lint.** `check:external-links -- --register`
+  writes `data/verification/external-links.json` (Chemistry: 26 rows, 3
+  dead, 2 unreachable, 21 blocked); the offline lint `dead-link-undisclosed`
+  (`tools/lint/chemistry-links.mjs`) holds each dead or unreachable row to
+  its footer clause, fails a row whose page no longer prints the address,
+  and fails a clause with no row. It accepts any full date in the clause,
+  so a re-run of the tool cannot break `npm test`.
+- **The tool had a defect of its own:** it trusted a 404 answered to HEAD.
+  Comtrade (10.4) and a NIST monograph (9.1) answer GET with 200 and were
+  never dead. It now repeats such an answer as GET, follows redirects hop
+  by hop, and retries a timeout twice.
+- **Pages.** Clauses added on 10.6 (`16bragg`, 404), 12.7 (`16catconvert`,
+  no answer from the retired ChemWiki host), and 21.4 (`16CERNvideo` and
+  `16wastemgmt`, 404); 1.4's clause re-checked and re-dated. Errata
+  4217–4219. The last entry named 15.1 and 6.3 as silent: their links are
+  blocked, not dead, and take no clause.
+
+### Item 11, the table gate
+
+`verify:source-tables` now holds every numeric cell of a section table's
+row, column on column (472 → 1,206 cells; new floor `--min-section-cells`).
+Fourteen cells on six pages moved: 3.1, 10.4, 12.4, 14.7, 18.5, 21.4 (the
+last entry's estimate named 11.4, which does not move, and missed 18.5 and
+21.4). Every one is a change its page already discloses; none is a typing
+slip. Each has its `SECTION_TABLE_NOTES` line, meitnerium's 109 among them.
+The gate was then tightened: the Source note for a changed number stands
+directly under its table, after the table's own footnote lines only. 3.1's
+table of elements passed before only by a note further down the page; it
+gained its own Source note.
+
+### Item 6, chemical rows aligned at the arrow
+
+The balance lint reads all 69 chemical rows of `aligned` displays (five
+pages). Read as they stand 32 fail, all of them steps of the half-reaction
+method before the charge step (the last entry's 36 counted a row continued
+on the next line as half a row). A step is held to what its step names;
+the last row of each sequence and the summed equation balance whole. No
+page has a true imbalance. The rule is in "Tables" beside the data-table
+rule.
+
+### Item 8, Microbiology's key terms
+
+Recorded in `docs/history/microbiology.md`: eight bullets set where the
+book's Glossary sets the parenthesis, and the lint on for the three
+life-sciences books at 0 hits. Prealgebra's four are qualifiers and stay.
+
+### Agents and gates
+
+Opus: 4 (links, tables, balance, Microbiology). No solver: no item
+changed (`ledger:carry plan`: carried 0, left to re-read 0). Each new
+check has a test and was sabotaged once. `npm test`, the build, and
+`check:build` green; `verify-section` green on the twelve changed pages.
+Words: `chemistry.md` 44,736 → 45,225; `microbiology.md` 4,555 → 4,610;
+`AGENTS.md` 5,213 → 5,281.
+
+### Left
+
+- **Item 4** (printed 43's stem prints the daughter printed 45(b) asks
+  for): the recommendation was a re-review, not now.
+- **Items 2, 3, 5, 7:** keep or leave; nothing changed.
+- **The two overlapping passages on stems that reach into another
+  exercise**, and the hint, sub-heading and anchor drift: the block's
+  consolidation.
+
+### For Derek
+
+1. **Eight blocked source links were not opened in a browser** (the
+   permission layer refused the headless-Chrome check): `16barium` (15.1),
+   `16IUPAC` (2.3), `16nucreactors` (21.4), `16uncertainty` (6.3),
+   `16BRAINInit` (3.1), `16Periodic` (2.5), `AccessTable` (Appendix A), and
+   the Guardian article of 5.3. *Recommendation:* open the eight once; a
+   register row takes `"browser": "dead"` for any that does not land, and
+   the lint then asks for its clause.
+2. **Three kept links are dead for the learner** (10.6, 12.7, 21.4's two).
+   The rule keeps them with a footer clause, as approved. *Recommendation:*
+   keep; a replacement needs the same resource at a new address (12.7's
+   ChemWiki page likely lives on at LibreTexts), which is a small
+   re-review if wanted.
+3. **`protozoan` follows the book's majority, not the Glossary** (its
+   plural note after the dash). *Recommendation:* keep.
+4. **The key-term lint is on for Biology 2e and Anatomy and Physiology
+   too**, beyond the Microbiology the item named, both at 0 hits.
+   *Recommendation:* keep.
+
+### Next
+
+Unchanged: Sections 21.5–21.6, which finish chapter 21; then the Knowledge
+Check for chapters 18–21.

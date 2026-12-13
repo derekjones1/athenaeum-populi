@@ -1644,3 +1644,49 @@ model answer changed; each item's ledger record was carried by a script
 that asserts the question, the hint, and the model answer byte for byte.
 The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
 `npm test` green at that run's close-out.
+
+## Key-terms parentheses set where the Glossary sets them — Chemistry's `key-term-alias-before-dash` switched on for the life sciences (December 12, 2026)
+
+Done inside the December 12 hardening run, by `docs/re-review/README.md`.
+Chemistry's lint `key-term-alias-before-dash` (`tools/lint/chemistry-ch21.mjs`)
+refuses a parenthesis between a Key-terms bullet's bold headword and its
+dash; run over this book it found 8. One Opus agent read each against the
+module's `<term>` markup, the Glossary appendix (m58950), and the book's
+own bullets of the same kind, counted by script over every `## Key terms`
+block: 139 parentheses inside the bold, 7 after the dash, 8 between. The
+book's form follows the Glossary: a parenthesis its headword prints —
+an abbreviation or a second name, `adenosine triphosphate (ATP)`,
+`restriction endonucleases (restriction enzymes)`, `poliomyelitis (polio)`
+— stays inside the bold; one it prints before the definition —
+`(singular: alga)`, `(also, karyokinesis)` — goes after the dash. Of the
+module pairs both marked as `<term>` and joined "A (B)", four of six were
+already inside the bold (MHC, XDR-TB, restriction enzymes, sulfa drugs);
+the other two were 18.1's. The verdicts:
+
+- 1.3 **protozoan** (plural: protozoa): a plural note; the book's plural
+  and singular notes are after the dash five times (bacteria, algae twice,
+  fungi, testes, the first on the same page) and never inside the bold, so
+  moved after the dash — the Glossary's one plural set in its headword is
+  not followed.
+- 6.2 **lysogenic conversion (phage conversion)** and 11.6 **F plasmid
+  (fertility factor)**: second names the Glossary prints in the headword;
+  moved inside the bold.
+- 8.1 **nicotinamide adenine dinucleotide (NAD⁺/NADH)**, **…phosphate
+  (NADP⁺/NADPH)**, **flavin adenine dinucleotide (FAD/FADH₂)**:
+  abbreviations, like ATP, AMP, and ADP on the same page; moved inside the
+  bold (the Glossary prints FAD/FADH₂ in its headword; NAD and NADP have no
+  entry).
+- 18.1 **B lymphocytes (B cells)** and **T lymphocytes (T cells)**: the
+  module bolds both names as `<term>`s; moved inside the bold, the form the
+  footer already quotes.
+
+No definition's words changed and no item changed: no recall `textin` is
+built on any of the eight; the moved words print nothing new (8.1's
+electron-carrier cloze and 18.1's "T cells" choice were already printed by
+the same bullets). Every footer stays true. The lint is now on for the
+life sciences in `lints-leaks.mjs` with a book-neutral message (inside the
+bold where the glossary headword prints the parenthesis, after the dash
+where it prints it before the definition), a test, and one sabotage;
+measured at 0 on Microbiology (159 pages), Biology 2e (264), and Anatomy
+and Physiology (204). `npm run lint` 0 errors before and after;
+`verify-section` green on the five pages.
