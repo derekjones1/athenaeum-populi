@@ -213,7 +213,7 @@ an item. So:
   typed.
 - **A `selfcheck`** asks for an explanation the module gives. Its model
   answer is made of the module's own sentences and its `===CHECKS===`
-  rubric lists two to six clauses of that answer (required on a check:
+  rubric lists two to six clauses of that answer, or one for a one-point answer (required on a check:
   lint). A worked example whose answer is an explanation may be one, with
   the Solution's own sentences as the model answer.
 - **Never a source**: an unkeyed exercise; a keyed exercise or a Check Your

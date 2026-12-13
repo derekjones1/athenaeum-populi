@@ -113,6 +113,10 @@ import { CH19_LINTS, CH19_LINTS_ON } from './chemistry-ch19.mjs';
 import { CH20_LINTS, CH20_LINTS_ON } from './chemistry-ch20.mjs';
 import { CH21_LINTS, CH21_LINTS_ON } from './chemistry-ch21.mjs';
 import { CH21B_LINTS, CH21B_LINTS_ON } from './chemistry-ch21b.mjs';
+import { CONSOLIDATION_C_LINTS, CONSOLIDATION_C_LINTS_ON } from './chemistry-consolidation-c.mjs';
+import { CONSOLIDATION_B_LINTS, CONSOLIDATION_B_LINTS_ON } from './chemistry-consolidation-b.mjs';
+import { CONSOLIDATION_A_LINTS, CONSOLIDATION_A_LINTS_ON } from './chemistry-consolidation-a.mjs';
+import { CONSOLIDATION_D_LINTS, CONSOLIDATION_D_LINTS_ON } from './chemistry-consolidation-d.mjs';
 import { LINK_LINTS, LINK_LINTS_ON } from './chemistry-links.mjs';
 import { DISPLAY_SIGN_LINTS, DISPLAY_SIGN_LINTS_ON } from './chemistry-display-sign.mjs';
 import { SOURCE_NOTE_LINTS, SOURCE_NOTE_LINTS_ON } from './chemistry-source-note.mjs';
@@ -1859,6 +1863,14 @@ export function lintLeaks(src, filename = '') {
     for (const name of CH21_LINTS_ON) for (const hit of CH21_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And those the 21.5–21.6 readings asked for (chemistry-ch21b.mjs).
     for (const name of CH21B_LINTS_ON) for (const hit of CH21B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 18–21 block's consolidation built from "Graded items" (chemistry-consolidation-c.mjs).
+    for (const name of CONSOLIDATION_C_LINTS_ON) for (const hit of CONSOLIDATION_C_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 18–21 consolidation turned out of "Shape rows" (chemistry-consolidation-b.mjs).
+    for (const name of CONSOLIDATION_B_LINTS_ON) for (const hit of CONSOLIDATION_B_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And those the 18–21 consolidation turned out of "Exercises" (chemistry-consolidation-a.mjs).
+    for (const name of CONSOLIDATION_A_LINTS_ON) for (const hit of CONSOLIDATION_A_LINTS[name](text, items, filename)) err(hit.index, hit.message);
+    // And the one the 18–21 consolidation turned out of the run recipe (chemistry-consolidation-d.mjs).
+    for (const name of CONSOLIDATION_D_LINTS_ON) for (const hit of CONSOLIDATION_D_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And the footer's disclosure of a dead address and of the WebP figures (chemistry-links.mjs).
     for (const name of LINK_LINTS_ON) for (const hit of LINK_LINTS[name](text, items, filename)) err(hit.index, hit.message);
     // And a plus sign on every positive signed display (chemistry-display-sign.mjs).

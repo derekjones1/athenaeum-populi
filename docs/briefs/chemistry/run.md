@@ -62,7 +62,7 @@ that triggers it.
   after the reset**; an agent that had written nothing is resumed the same
   way, not replaced. An author killed by a 429 mid-round resumes from its
   own transcript: the message re-sends nothing — not the brief, not the
-  rulings — and asks for the report (chapter 19). Tell every reader "append after each page" in the
+  rulings — and asks for the report. Tell every reader "append after each page" in the
   launch prompt as well as the brief.
 - **macOS has no `timeout` command**: "every command gets a wall-clock
   limit" in a prompt says how (`perl -e 'alarm N; exec @ARGV' …`, or the
@@ -252,8 +252,7 @@ that triggers it.
      it**: a part whose reactants the body gives a second product is
      `open-equation`, whatever the source's one answer (18.8's P₄ + F₂).
    - **An exemplar the facts name by page and stem is found on that page
-     before the facts go out** (18.8–18.9: an oxidation-state item placed
-     on 18.7 that is 18.4's), and **a row the facts copy from the shapes
+     before the facts go out**, and **a row the facts copy from the shapes
      tool is read against the "Exercises" table for a narrower row** ("Which
      is the stronger acid, A or B? Why?" is `choice-with-reason`, not
      `explanation`).
@@ -278,8 +277,7 @@ that triggers it.
      fix, with a test, before the wave.
    For every shape new to the book, and for a shape the playbook's table
    shapes in a way the probe does not build (two items for one answer, a
-   signed charge, lettered parts that are only the units of one sentence —
-   21.6's tritium items passed the probe and failed coverage on the page), add one hand-built item with the page's real stem — the
+   signed charge, lettered parts that are only the units of one sentence), add one hand-built item with the page's real stem — the
    link, the closing sentence: `judgeKeyedUnit(item, keyedUnits(xml))`,
    right key and wrong key. `verify-section` does not run the gates, so
    the parent first sees a gate failure after `build-map`.
@@ -292,9 +290,9 @@ that triggers it.
    - **A shape no form reads is settled at the gate probe (step 6a) of the
      first chapter that meets it, before any such item is keyed** (chapter
      14's logarithms: `decimal-places:<n>`); a nuclear equation with both
-     numbers on every nuclide has its form (chapter 21: `answerForm="nuclear"`,
+     numbers on every nuclide has its form (`answerForm="nuclear"`,
      playbook "Nuclear equations"), as a condensed structural formula with
-     its bonds drawn has (chapter 20). Until then such an item is
+     its bonds drawn has (`answerForm="condensed"`, playbook "Condensed structural formulas"). Until then such an item is
      a `selfcheck` (playbook "Formulas and equations", "Not read by these
      forms"). **An old row on a new source layout is probed too**: one real
      item per row the section's reading list names, through the real gate.
@@ -319,8 +317,7 @@ that triggers it.
      count fill-in carries its `answerDisplay`, the bare digit (playbook
      "`answerDisplay`"), and a number field holds no second question of
      its stem (playbook "Hints", "a number field stops at its part's first
-     question") — chapter 19's forms files did both, and a form the gates
-     pass was not thereby right;
+     question");
      an author who departs from one
      runs `engine-gate.mjs` read-only on the page. **A forms file that
      departs from a playbook rule says so and why**, and the parent reads
@@ -358,15 +355,12 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   is measured the same way** (`--require Author`), before its checker's
   findings go back to it.
 - **As soon as the first author reports — before its checker is
-  launched** (an unmapped page passes `source:diff` and both gates
-  vacuously, the checker then builds an overlay to read it, and the gate
-  agent's reader script, `gate-reader`, which the checker runs for its own
-  gate reading, cannot see the module: chapter 19) — and
+  launched** — and
   again after each,
   `node tools/source/openstax-source.mjs build-map`, then both source
   gates on the page: `verify:source-coverage`
   and `verify:source-keys` skip a chapter with no map rows, and a checker's
-  `npm run source:diff` skips a page the map lacks.
+  `npm run source:diff` skips a page the map lacks, and the gate agent's reader script, `gate-reader`, which the checker runs for its own gate reading, cannot see the module.
   - **The parent runs both source gates on each page as it lands** —
     `build-map`, then `npm run verify:source-keys` and
     `verify:source-coverage` — not after the last author, so a gate that
@@ -384,11 +378,9 @@ author reads only those items of a chapter 2 page (`author.md` §1).
     the source's sample carried whole only where it knows the source's
     hedge ("Answers will vary.", "There are many possible answers
     including:"), and otherwise counts the opening sentence against the
-    answer (18.10 printed 97).
+    answer.
   - **The keys gate is re-run after any round that rewrites a model
-    answer in another notation** (Unicode to `\ce` math): a corrected
-    equation the gate read as `diverges` passed unseen after the rewrite
-    (18.1's nine compounds).
+    answer in another notation** (Unicode to `\ce` math).
   - **An item that names a marked atom in words is read by the parent
     against the marked symbol**: `verify:source-keys`
     does not hold a value to its atom (the playbook's `marked-atoms` row).
@@ -423,8 +415,7 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   a test can hold becomes a test.
   - **A finding the rendered-page readers share about a grader message
     or a typing guide goes to the gate agent, not the authors**: the
-    message is the grader's, and an author cannot change it (chapter 19's
-    readers on the bracket fields' guide).
+    message is the grader's, and an author cannot change it.
   - **A question string is looked at rendered**: the tiles are the only
     reading of what `mathtext` makes of a string (`$P$-$V$` in a stem was an
     empty bullet). **A rendered-page reader's "clean" is spot-checked on one
@@ -442,9 +433,7 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   A reason the parent gives from memory ("earlier editions print…") is
   checked the same way before it goes into a ruling or an erratum.
   **Every fact a ruling's Source note states outside its quotation marks
-  — a year, a place, who sold what — is read in the saved file too**
-  (18.4: the parent's "sold from 2018" stood beside a quotation of a page
-  that gives only the year a collaboration began; the fix check caught it).
+  — a year, a place, who sold what — is read in the saved file too**.
   - **A reader's finding "from memory" is not a correction, and "kept as
     printed" is not where it ends.** It goes to a second reader who greps
     the book's own later chapters first (one grep of the pinned checkout),
@@ -474,10 +463,7 @@ author reads only those items of a chapter 2 page (`author.md` §1).
   `$SP/fix-check.md`", report `$SP/fix-check-chNN.md`; it proposes exact
   old→new text), before the solve.
   - **A ruling that adds an `accept` member is read against the answer
-    form's row first** (18.11: the parent ruled "phosphorus(V) bromide" in,
-    the `name` row takes a second name only where the module prints it for
-    that compound, and the checker and the consistency reader both
-    reported it; the ruling was withdrawn).
+    form's row first**.
   - **The fix check's accepted old→new text is applied by the parent**, ledger
     snapshot first, **and a parent who edits an item files its record**:
     `rebuild-ledger-results.py` then stops ("N stale — map by hand"); drop
@@ -560,24 +546,18 @@ ship.
   after them.
 - **A link ruled into a stem is opened by the parent** (the landing's
   caption answered the balloon exercise's part (b)), **and a decision
-  that adds one is tried with `ruling:try --module` before the wave**
-  (21.2's printed 17 linked the section whose Check Your Learning keys
-  the same answers; lint `stem-link-prints-key` refused it after the
-  page was written).
+  that adds one is tried with `ruling:try --module` before the wave**.
 - **A figure reading that corrects one part's key is made on every
   sibling part first**: a figure too coarse to give the other parts
-  their keys cannot be the reason for one (21.1's band of stability:
-  the blue trail read mark by mark makes calcium-40 "no"; ²⁰⁴Bi's key
-  stood on the IAEA's half-life instead).
+  their keys cannot be the reason for one.
 - **An arithmetic cause stated in a decision is computed before it is
-  written** (21.1: "7.810 is 148.4 ÷ 19" — it is 7.811), and a Source
+  written**, and a Source
   note states no cause the parent has not computed.
 - **A key raised to the figure count its data give is checked for a datum
   the stem leaves to the learner**: at the source's fewer figures every
   reasonable choice gave one answer, and at the data's count they part
   (21.1's hydrogen nucleus: one proton's 1.0073 amu against the worked
-  example's mass number × amu, 5.96 against 5.92 × 10¹⁷; the blind solve
-  found it, and the stem now names the mass).
+  example's mass number × amu, 5.96 against 5.92 × 10¹⁷).
 - **The landing is a page of the chapter**: every general ruling of the
   rulings round is applied to it by the parent, who wrote it.
 - **Stem data that are not the substance's real value are found by the
@@ -587,14 +567,13 @@ ship.
 - **A ruling that writes or changes a hint is checked against the family
   rule before it is sent** (playbook "Hints", "The parts of one exercise
   are a family"): the new hint is set beside every other member's, and a
-  member whose hint would differ is a tell (chapter 19).
+  member whose hint would differ is a tell.
 - **A hint is read against what it points at, for THIS item**, by the
   checker, by the parent when it rules, and by the fix check:
   - a hint that names a body passage or a figure, against what that
     passage or figure says of this item's species — and a ruling that
     points a hint at a passage is checked first for whether the passage
-    works the item's own question (18.6: the parent sent (a) to the
-    passage that prints its key, and the author refused it by the rule);
+    works the item's own question;
   - a hint that points at a figure, with the figure as the learner has it
     at that item (10.4's carbon diagram is unlabeled until the drawing
     parts that follow);
@@ -614,8 +593,7 @@ ship.
   numbers; and, beside an unanswered self-check, for its answer like any
   other text.
 - **A linked address with parentheses in it is percent-encoded** (`%28`,
-  `%29`): `check:external-links` read 18.7's LibreTexts address as dead
-  until it was.
+  `%29`) (lint: an address holding `(`; a lone `)` is read).
 - **A Source note copied from another item's is re-read against its own
   item**: "does not follow from the stem's data" was true where it was
   written and false where it was pasted.
@@ -632,7 +610,7 @@ npm run solve:emit -- content/physical-sciences/chemistry/NN-<slug> --out $SP/so
 
 `solve:emit` takes ONE path: for a run that adds sections to a chapter
 already solved, emit the chapter folder and keep only the new pages'
-packets and masked pages (21.5–21.6).
+packets and masked pages.
 
 ONE fresh Blind-solver agent (`model: "fable"`), prompt = "read
 `docs/briefs/chemistry/solve.md`; packets in `$SP/solve/chNN`, masked pages
@@ -662,7 +640,7 @@ predicted-products equations are the test of the playbook's rule that such
 an equation has ONE balanced answer the stem determines**: each is
 adjudicated by writing a second balanced answer the stem allows and
 grading it; one the stem does not rule out is a closing to fix, not a
-solver's slip (chapter 19). A stem clarified after the solve is re-solved
+solver's slip. A stem clarified after the solve is re-solved
 (one-item packets) or carried (below). `docs/briefs/anatomy-physiology/run.md`
 §3 has the mechanics of remaps and one-item answers files.
 
@@ -705,8 +683,7 @@ under it are the checker's.
 
 ### Lints the readings asked for
 
-- **A new lint or test file's name is taken after `ls` of its directory**
-  (18.10: the brief named `chemistry-ch18.mjs`, which existed).
+- **A new lint or test file's name is taken after `ls` of its directory**.
 - **The lints the readings ask for are written while the solve runs** (no
   content edits), **measured on the whole book, and turned on with their
   hits fixed in the same run** — swept after the solve's records are
@@ -754,9 +731,7 @@ is the surest way.
    - **The errata drafter starts after the blind solve's edits are in**, or is
      told to re-read the pages.
    - **Every number a Clerk's errata draft prints is recomputed by an
-     Author-kind verifier before the block is inserted** (21.5–21.6: two
-     exponents and a mantissa mis-copied in one entry, a fourth figure in
-     another), with each "Local handling" quotation read against the page.
+     Author-kind verifier before the block is inserted**, with each "Local handling" quotation read against the page.
 2. `node tools/source/openstax-source.mjs build-map` (again, after the last
    page edit).
 3. **Pins.** `tools/source/openstax-source.test.mjs` hard-codes the corpus
@@ -768,8 +743,7 @@ is the surest way.
    chapter — it points at the cover — so it changes only when the book's
    status does; read it, and correct anything the chapter made false.
    **A landing whose Sections list grows has its front-matter
-   `description` read for the same list** (18.10: the claim pass and the
-   consistency reader both found it one section short).
+   `description` read for the same list**.
    - **A run that lands a section re-reads the earlier pages' words for it**,
      across the whole book: the placeholders (`grep -rn "not yet on this
      site\|later section of this chapter" content/physical-sciences/chemistry`)
@@ -818,8 +792,7 @@ is the surest way.
    block (playbook "Knowledge checks", the table of blocks: chapters 1–3,
    4–5, 6–8, 9–11, 12–15, 16–17, 18–21), the next run is that block's
    check, not the next chapter: say so in the history entry. Read the
-   table before writing "Next": the 18.10 entry promised a check after
-   chapter 18, which closes no block. The check is
+   table before writing "Next". The check is
    run from `kc-run.md` beside this file,
    with the prompts in `kc-prompts/`, under
    `docs/knowledge-check-playbook-chemistry.md`. After the check comes the

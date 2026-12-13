@@ -911,8 +911,7 @@ finished page; an author still lists only the first two kinds.
 - **`answerDisplay`**: a count shows the bare digit, also where the source
   prints it with a label ("n = 4", "15 (5A)") — a count of unpaired
   electrons and a coordination number are such counts, each a `fillin`
-  with `answerDisplay="$4$"` (Sections 19.2 and 19.3; the chapter 19
-  forms file that left the display out was wrong); a measured value shows the
+  with `answerDisplay="$4$"` (Sections 19.2 and 19.3); a measured value shows the
   value with its unit, and that unit is the one the closing asks for,
   written the same way (lint: "Enter … in feet." over a display of
   ft/cubit); a bare power-of-ten factor shows `$10^{-2}$` with no leading
@@ -935,7 +934,8 @@ finished page; an author still lists only the first two kinds.
   least one auto-graded item (lint).
 - **Fillers.** A group the keyed exercises leave short of the floor is filled with
   glossary-recall `textin`s, summary or body clozes (framed "Complete the
-  sentence from the … subsection, on …: “…”", the hint opening "Reread"), and select-the-term
+  sentence from the … subsection, on …: “…”", the hint opening "Reread"; lint:
+  the hint's "Reread", the framing read), and select-the-term
   `multiplechoice` items under `chemistry-inherited.md` "Text recall and
   self-checks" and "Leaks and each thing once" — items whose key the module's own
   glossary or sentence fixes. Before adding a filler to an objective, ask
@@ -1121,8 +1121,8 @@ digits, never states the shape of the result. The line is drawn by pairs:
 - **A `selfcheck`'s model answer is the source solution with its first
   letter capitalized and a closing period added, and nothing else**; the
   footer says "capitals and periods added" once. A reaction the source
-  sets as math in a solution is `$\ce{…}$` in the model answer (14.6,
-  15.2, 18.1, 18.2), and its rubric clauses are its Unicode reading. Rubric clauses start
+  sets as math in a solution is `$\ce{…}$` in the model answer (14.6),
+  and its rubric clauses are its Unicode reading. Rubric clauses start
   lowercase. A one-value answer reaches its two rubric clauses by splitting
   the source's own words — the quantity named, and its value with its
   unit. Two exceptions, each said in the footer:
@@ -1357,8 +1357,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   printed 35(b)). Where the linking page itself prints the key and
   discloses it, and page-skeleton rule 9 requires the link, the link
   stands and the footer names the linked section as printing the key
-  (18.2's lithium chloride anode item and Section 17.7; 17.6's passivation
-  item and Section 18.1) (lint `stem-link-prints-key`: a number with its
+  (18.2's lithium chloride anode item and Section 17.7) (lint `stem-link-prints-key`: a number with its
   unit, a name, a formula, or an equation key against the linked page or
   the section an anchor names; an appendix table's cell is the item's
   design; cleared by that footer clause). A body link to a table appendix
@@ -1382,8 +1381,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   directly after the figure or table, when the paragraph introduces one
   (lint; and lint `source-note-before-introduced-figure`: a paragraph that
   says "shown in the figure below" or "shown below", the note, then the
-  figure — 19.2's two PubChem notes stood there, and the reader sent to
-  the figure met the note first). A corrected Key-terms definition takes its note directly after
+  figure). A corrected Key-terms definition takes its note directly after
   the list. A note never stands between a sentence that runs into a
   display and that display: it follows the display (lint
   `source-note-before-display`: a paragraph that does not close its
@@ -1471,7 +1469,7 @@ digits, never states the shape of the result. The line is drawn by pairs:
   gives a class its oxidation state ("the sulfides, in which sulfur has an
   oxidation state of 2−", beside an item keyed −2 for one sulfide) is none
   of the three and takes no clause: it teaches the rule the item applies
-  (18.8, 18.10; 18.4's clause is for its figure and its worked reaction).
+  (18.8).
 
 ## Notation
 
@@ -1945,7 +1943,9 @@ open. A molecular formula the source keys beside it ("C₅H₁₂") is a
 `textin` with `answerForm="nuclear"` ("Nuclear equations"), keyed with the
 equation in the book's print (`²³⁸₉₂U ⟶ ²³⁴₉₀Th + ⁴₂He`), the stem closing
 "Enter the equation." — the field's guide says how it is typed, so the stem
-adds no typing sentence, as under `equation` and `condensed`. **A change
+adds no typing sentence, as under `equation` and `condensed` (lint
+`nuclear-stem-typing-sentence`: a sentence of the stem that opens "Type";
+any other typing sentence is read). **A change
 in the nucleus asked with no nuclide closes "Enter the equation for that
 change, written with the particles alone."** (21.3: a neutron becoming a
 proton).
@@ -2150,7 +2150,7 @@ A `whole-number` `fillin` keyed with the count (4, 5, 15), never the 3 of
 ONE `multiplechoice` whose options are the parts, in order, keyed with the
 part the answer calls THE answer ("is the best answer", "is correct") — one
 of a closed set. **The choice's stem leaves out the lettered list its
-options carry, and a self-check under it keeps the list** (9.6, 21.3);
+options carry, and a self-check under it keeps the list**;
 the footer says the two share their question and hint.
 
 ### `lone-letter`
@@ -2229,10 +2229,7 @@ ONE formula `textin`, keyed in print with every number the source prints
 - The stem ends "Type the mass number, then the atomic number after an
   underscore, before the symbol: ^14_6C." (or, for a mass number alone,
   "Type the mass number before the symbol, as in 14C.") — with another
-  nuclide where carbon-14 is the answer (lint); the field's guide says the
-  same (the nuclide line, "Formulas and equations"). A response that does
-  not read as a nuclide against a both-numbers key — `2311Na`, `11`,
-  `sodium-23` — is told how a nuclide is typed. Never a fill-in for a number the
+  nuclide where carbon-14 is the answer (lint). Never a fill-in for a number the
   stem itself gives.
 - **A particle is keyed as the book's table prints it** (the table of
   particles in Section 21.2):
@@ -2761,7 +2758,7 @@ Rules for the key and the stem:
   balance. A source equation printed as a whole multiple of its lowest
   terms (a half-reaction doubled to match its overall equation) is keyed
   in lowest terms with a footer clause, no deviation, and no item Source
-  note (gate: `verify:source-keys` confirms it; 18.2's lithium cathode). **Its fraction is written one way** (lint): the vulgar-fraction
+  note (gate: `verify:source-keys` confirms it). **Its fraction is written one way** (lint): the vulgar-fraction
   glyph where Unicode has one, `½`, `¼`, `¾`; otherwise its digits around
   the fraction slash U+2044, `3⁄2` — never a slash, a decimal, a mixed
   number, or `1⁄2` for `½`. A state with its allotrope is printed as the
@@ -2842,9 +2839,6 @@ Rules for the key and the stem:
     statements to take them from ("Take each product to be the oxide that
     this section says forms when the metal is heated in air."), and the
     footer discloses it.
-  - **An equation takes no `accept` member for another set of products or
-    another form** — the validator refuses it (the `accept` bullet above):
-    the stem is made unique instead.
 - **A cell schematic's "Omitting spectator ion identities," opens its stem instead** — the source's own phrase, and the one named exception to "What an item adds goes after it" ("Stems").
 - **A `textin` takes no `answerDisplay`** (lint): its key is its own
   display.
@@ -2864,7 +2858,7 @@ Rules for the key and the stem:
   19.2 prints in one stem — fails the key lint until the abbreviation
   and its atoms are added there. The stem of an item keyed with an
   abbreviation prints it, since the feedback sends the learner to "the
-  abbreviation, as the question prints it". A count asked of a complex — its unpaired electrons, its
+  abbreviation, as the question prints it" (lint). A count asked of a complex — its unpaired electrons, its
   coordination number — is a `fillin` count with the bare digit as its
   `answerDisplay` ("Numeric keys", "`answerDisplay`").
 - **Not read by these forms**: a nuclear equation with both numbers on
@@ -2963,8 +2957,7 @@ triple bond as #: CH3CH(CH3)CH=CH2."), and shows what it has read in print
   subscripts as plain numbers, a double bond as = and a triple bond as #,
   and the arrow as ->: CH3CH=CH2 + Br2 -> CH3CHBrCH2Br. The state symbols
   (s), (l), (g), and (aq) are optional." Such a key that also carries a
-  charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O; 14.1's NH₃ + OCH₃⁻ ⟶ NH₂⁻ +
-  CH₃OH) gets the one guide that says both, "Type subscripts as plain
+  charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O) gets the one guide that says both, "Type subscripts as plain
   numbers, a double bond as = and a triple bond as #, a charge after ^, and
   the arrow as ->: CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O. The state
   symbols (s), (l), (g), and (aq) are optional."
@@ -3471,8 +3464,9 @@ Rules for the key and the stem:
   answer prints two (the `hybridization` row).
 - **A label is upright Unicode everywhere** — running text, a `selfcheck`
   answer, a `textin` question — as "Notation" writes an orbital label
-  ("Orbital, subshell, and hybridization labels"; the lint reads running
-  text only).
+  ("Orbital, subshell, and hybridization labels"; lint: an italic letter in
+  running text, and a label typed with digits or `^` anywhere on the page;
+  any other writing is read).
 
 ### Measured quantities: `sig-figs:<n> last-digit:<k>`
 
@@ -3766,7 +3760,7 @@ An image outside any captioned figure takes the answer for its shape:
   as a crop ("Three exceptions" above). **A table whose cells are
   themselves drawings stays the source's image**, with an extended
   description that transcribes its cells and the footer saying so (the
-  table of functional groups on 20.1 and 20.4: a structure and a
+  table of functional groups on 20.1: a structure and a
   ball-and-stick model in every row).
 
 ```
@@ -3932,8 +3926,9 @@ was decided:
 
 ## What is still open
 
-- `verify:source-tables` reads appendix pages only; a section's tables
-  (about 190) are read by the author and the checker.
+- `verify:source-tables` holds a section page's tables only to the
+  source's rows and the numbers of their numeric cells; their other cells
+  are read by the author and the checker.
 - Item forms the text fields do not read are a `selfcheck` until the
   chapter that meets them settles a form ("Formulas and equations", "Not
   read by these forms").

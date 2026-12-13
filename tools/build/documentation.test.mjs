@@ -1792,7 +1792,9 @@ test('the Chemistry playbook, its page of inherited rules, and the run recipe ca
   // and consistency briefs, and the Anatomy and Physiology Knowledge Check
   // recipe, which lost its 26 dated "(Unit N, <date>)" tags then.
   const briefs = ['author.md', 'checker.md', 'solve.md', 'fix-check.md', 'run-facts-template.md', 'kc-run.md', 'kc-prompts/author.md', 'pass-reader.md',
-    'claim-pass.md', 'consistency.md']
+    'claim-pass.md', 'consistency.md',
+    // The 18–21 block's consolidation (December 13, 2026) adds the rest of the Knowledge Check prompts.
+    'kc-prompts/README.md', 'kc-prompts/checker.md', 'kc-prompts/second-checker.md', 'kc-prompts/solver.md', 'kc-prompts/sweep.md']
     .map((name) => [`docs/briefs/chemistry/${name}`, read(`docs/briefs/chemistry/${name}`)]);
   const otherKits = [['docs/briefs/anatomy-physiology/kc-run.md', read('docs/briefs/anatomy-physiology/kc-run.md'), 'docs/history/anatomy-physiology.md']];
   for (const [name, text, history = 'docs/history/chemistry.md'] of [['docs/subjects/chemistry.md', rules], ['docs/briefs/chemistry/run.md', read('docs/briefs/chemistry/run.md')],

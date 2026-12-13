@@ -222,7 +222,7 @@ serious in one line each.
   book's own table of that property, then an outside table** (18.11:
   "except fluorine, oxygen, and nitrogen" beside the 7.2 electronegativity
   figure; "the other halides are less than 10⁻⁴ M" beside a seawater
-  composition; group 13 halides "covalent" beside 18.1's AlF₃).
+  composition).
 - **A percentage in a consumer product is a regulated number**: open the
   regulation (the eCFR renderer address,
   `ecfr.gov/api/renderer/v1/content/enhanced/current/title-N?part=…&section=…`,
@@ -236,8 +236,7 @@ serious in one line each.
   published in 2020 and retracted in 2022). Any such result after about
   2015 is opened.
 - **A named drug is read against its PubChem record** (19.2: enterobactin
-  named for deferoxamine, BAL put in the First World War, and oxaliplatin
-  under a "diammine retained" universal): the compound's description
+  named for deferoxamine, BAL put in the First World War, and oxaliplatin under a "diammine retained" universal): the compound's description
   block, `pubchem.ncbi.nlm.nih.gov/rest/pug_view/data/compound/<CID>/JSON`,
   settles each in one fetch.
 - **A caption that reuses another chapter's figure is read against that

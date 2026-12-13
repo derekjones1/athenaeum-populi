@@ -19931,3 +19931,299 @@ Records: `docs/briefs/chemistry/kc-run.md` §5 (the lint line) and
 ### Next
 
 Unchanged: the block's consolidation, in its own session.
+
+## The 18–21 block's consolidation, the book's last: five lints, provenance to history, and three passages the second readers sent back (December 13, 2026)
+
+From commit a49ac5c0. By `docs/briefs/consolidate.md`, "Consolidating a
+whole document": four rewriters (the playbook in three parts, A, B, and C;
+the recipe, briefs, Knowledge Check documents, and cross-book documents,
+D), two second readers that had not seen the rewriters' notes and read
+every hunk from their own diff. Only the four cuts; no page, key, or pin
+changed.
+
+### The consolidation
+
+| Document | Before | After | What was cut |
+|---|---|---|---|
+| `docs/subjects/chemistry.md` | 45,453 | 45,374 | A, B, C: 9 instances, tags, and stories to history; 3 sentences a form section or its table states; 3 lines that now name a lint |
+| `docs/briefs/chemistry/run.md` | 8,500 | 8,208 | D: 23 passages of provenance to history (chapter tags and the 18.x, 19.x, and 21.x stories, three with a clause a nearby sentence states), 1 line that now names a lint |
+| `docs/briefs/chemistry/checker.md` | 4,124 | 4,106 | D: 5 instances to history (one restored) |
+| `docs/briefs/chemistry/author.md` | 4,773 | 4,769 | D: 2 instances to history |
+| `docs/briefs/chemistry/claim-pass.md` | 2,544 | 2,537 | D: 2 instances to history (one restored) |
+| `docs/briefs/chemistry/kc-run.md` | 4,094 | 4,089 | D: 1 tag (section 5 untouched: every bold lesson and Costs line whole) |
+| `docs/briefs/chemistry/kc-prompts/author.md` | 1,897 | 1,891 | D: 1 tag |
+| `docs/knowledge-check-playbook-chemistry.md` | 3,535 | 3,541 | D: nothing cut; one correction added six words (below) |
+
+Read whole and unchanged: `solve.md`, the other `kc-prompts` files,
+`AGENTS.md`, `docs/authoring-playbook.md`. Read by their diff since
+69e4aa19 and unchanged: `docs/subjects/math.md`, `life-sciences.md`,
+`microbiology.md`, `anatomy-physiology.md`,
+`docs/knowledge-check-playbook-life-sciences.md`,
+`docs/re-review/brief-knowledge-check.md`, and the Anatomy and Physiology
+closeout-clerk prompt. Words recorded for all (`corpus:words -- --record`);
+the three readers after: a section author 27,238, a checker 27,430, the
+parent 16,252.
+
+**Lints built** (cut 1), each with a test seen to fail with its signal
+taken out and 0 hits on the book, all wired in `tools/lint/lints-leaks.mjs`:
+`cloze-hint-reread` (`chemistry-consolidation-a.mjs`),
+`nuclear-stem-typing-sentence` (`-b.mjs`),
+`ligand-abbreviation-not-in-stem` and `hybridization-label-digits`
+(`-c.mjs`), `address-with-parenthesis` (`-d.mjs`). The "rules, not their
+history" test (`tools/build/documentation.test.mjs`) now also reads the
+five remaining Chemistry `kc-prompts` files.
+
+**Corrections, not cuts.** The playbook's "What is still open" said
+`verify:source-tables` reads appendix pages only; it has read
+section-page tables since 17.3 (696 rows of 109 section-page tables,
+1,224 numeric cells), and the entry now names what the gate still leaves
+to the author and checker. The Knowledge Check playbook said a self-check
+rubric "lists two to six clauses"; the lint also takes one clause under a
+one-sentence model answer, and the sentence now adds ", or one for a
+one-point answer".
+
+**What the second readers found**, each fixed by the parent:
+
+1. The playbook's coordination-formula line said a bare "(lint)", but
+   `ligand-abbreviation-not-in-stem` hard-coded en, ox, EDTA while the same
+   bullet tells an author to add a new abbreviation to the grader's
+   `LIGANDS`; the lint now builds its list from `LIGANDS`
+   (`assets/js/lib/text/check-chem.mjs`).
+2. `run.md`, "As soon as the first author reports — before its checker is
+   launched": the cut reason was the only place that said the checker runs
+   the gate agent's reader script, `gate-reader`, and that it cannot see
+   an unmapped module. Restored.
+3. `checker.md` section 5, "A Source note beside an unanswered item": the
+   dropped 19.3 instance was the only example of a count. Restored
+   ("inexact in one count; the model answer says where", 19.3).
+4. `claim-pass.md`, "A named drug is read against its PubChem record": the
+   two dropped instances (BAL's war, oxaliplatin's structure) showed a
+   drug's history and structure are read there too. Restored.
+5. `run.md` step 6a: with "(chapter 20)" gone the condensed form had no
+   pointer; it now names `answerForm="condensed"` and the playbook's
+   "Condensed structural formulas".
+6. `run.md`'s percent-encoding line claimed a bare "(lint)"; the lint
+   reads an address holding "(" only, and the line now says "(lint: an
+   address holding `(`; a lone `)` is read)".
+
+Nothing else lost in any document.
+
+**Lint candidates named and not built**: a `nuclide` row's stem that
+prints an unknown as X and keeps it in the Unicode nuclide with "where X
+stands for" (the nuclide reader needs a placeholder taught); a `drawing`
+row's rubric clauses that state positions on the page ("right" and "top"
+occur in sound clauses); a `lettered-choice` stem that prints its
+options' lettered list; a `reaction-type` mode of decay in the section's
+order (needs the section's own list); a `yes-or-no` question added after
+the choice (the row says no lint can tell it from the source's "If so,
+…"; not to be proposed again); a cell schematic's "Omitting spectator ion
+identities" opening its stem (needs the grader's ion lists per species); a
+count asked of a complex as a `fillin` with `answerDisplay` (the stem
+must be read); a predicted-products equation's ONE balanced answer
+(chemistry judgment); a manifest test that no figure entry carries both
+`unscaled` and `scale` (likely held by `source:media`; not checked); a
+Fillers' framing lint (finished pages frame from "this section", "the
+Summary", a feature box, and "about"; whether those breach is a
+judgment); `whole-number` fillins requiring `answerDisplay` (read from the
+item's words); a lead-in with a second sentence ("You may wish to review
+the chapter on …") taking the part in one of two places (needs the source
+lead-in); a landing's Sections list against its front-matter
+`description` (descriptions paraphrase).
+
+**Moves named and not made**: none in any range.
+
+### Close-out
+
+`npm test` green (exit 0) on the consolidated tree.
+
+The text removed follows, verbatim. The passages that items 2 to 4 above restored are no longer removed, and
+are left out of the text below.
+
+### Text removed from docs/subjects/chemistry.md, verbatim
+
+#### Exercises › Numeric keys (**`answerDisplay`**)
+
+From "(Sections 19.2 and 19.3; the chapter 19 forms file that left the display out was wrong)":
+
+> ; the chapter 19
+>   forms file that left the display out was wrong
+
+#### Exercises › Selfchecks (**A `selfcheck`'s model answer is the source solution …**)
+
+From "is `$\ce{…}$` in the model answer (14.6, 15.2, 18.1, 18.2)" — the further instances, 14.6 kept:
+
+> ,
+>   15.2, 18.1, 18.2
+
+#### Exercises › Source defects and Source notes (**A stem's link never leads to a page that prints the item's key**)
+
+From "(18.2's lithium chloride anode item and Section 17.7; 17.6's passivation item and Section 18.1)" — the second instance, 18.2's kept:
+
+> ; 17.6's passivation
+>   item and Section 18.1
+
+#### Exercises › Source defects and Source notes (**A body fact corrected against an outside source**)
+
+From the `source-note-before-introduced-figure` parenthesis — how the case was first met:
+
+>  — 19.2's two PubChem notes stood there, and the reader sent to
+>   the figure met the note first
+
+#### Exercises › The footer (**A body table, figure, or worked example that prints the key …**, its last sentence)
+
+From "(18.8, 18.10; 18.4's clause is for its figure and its worked reaction)" — a second instance, and a ruling on one page's clause:
+
+> , 18.10; 18.4's clause is for its figure and its worked reaction
+
+#### Shape rows: `lettered-choice`
+
+The parenthetical after the bold sentence, removed from: "**The choice's stem leaves out the lettered list its options carry, and a self-check under it keeps the list** (9.6, 21.3); the footer says the two share their question and hint."
+
+> (9.6, 21.3)
+
+#### Shape rows: `nuclide`
+
+Removed from the second bullet (it stated what "Formulas and equations" and its feedback table already state):
+
+> ; the field's guide says the
+>   same (the nuclide line, "Formulas and equations"). A response that does
+>   not read as a nuclide against a both-numbers key — `2311Na`, `11`,
+>   `sodium-23` — is told how a nuclide is typed.
+
+#### Graded items — Formulas and equations: `answerForm="formula"`, `answerForm="equation"` (Rules for the key and the stem, "An equation key balances, in atoms and in charge, in lowest terms")
+
+From the parenthesis "(gate: `verify:source-keys` confirms it; 18.2's lithium cathode)":
+
+```
+; 18.2's lithium cathode
+```
+
+#### Graded items — Formulas and equations (Rules for the key and the stem, "A predicted-products equation has ONE balanced answer, and its stem determines it", fourth sub-bullet)
+
+```
+  - **An equation takes no `accept` member for another set of products or
+    another form** — the validator refuses it (the `accept` bullet above):
+    the stem is made unique instead.
+```
+
+#### Graded items — Condensed structural formulas: `answerForm="condensed"` ("In an equation", the charged-key instance)
+
+From "Such a key that also carries a charge (20.4's CH₃NH₂ + H₃O⁺ ⟶ CH₃NH₃⁺ + H₂O; 14.1's NH₃ + OCH₃⁻ ⟶ NH₂⁻ + CH₃OH)":
+
+```
+; 14.1's NH₃ + OCH₃⁻ ⟶ NH₂⁻ +
+  CH₃OH
+```
+
+#### Graded items — Hybridization labels: a plain `textin` ("A label is upright Unicode everywhere")
+
+Replaced by the lint's line (cut class 1):
+
+```
+  ("Orbital, subshell, and hybridization labels"; the lint reads running
+  text only).
+```
+
+#### Figures ("A table printed as an image", "A table whose cells are themselves drawings stays the source's image")
+
+From "(the table of functional groups on 20.1 and 20.4: a structure and a ball-and-stick model in every row)":
+
+```
+ and 20.4
+```
+
+#### What is still open (a correction, not a cut)
+
+```
+- `verify:source-tables` reads appendix pages only; a section's tables
+  (about 190) are read by the author and the checker.
+```
+
+### Text removed from docs/briefs/chemistry/run.md, verbatim
+
+#### 0. Shape, and why
+
+- From "**A run paused at a usage limit resumes its agents by `SendMessage` after the reset**": `(chapter 19)` (after "asks for the report").
+
+#### 1. Before the wave — 6. Run facts
+
+- From "**An exemplar the facts name by page and stem is found on that page before the facts go out**": `(18.8–18.9: an oxidation-state item placed on 18.7 that is 18.4's)`
+
+#### 1. Before the wave — 6a. Gate probe
+
+- From "For every shape new to the book, and for a shape the playbook's table shapes in a way the probe does not build …": `— 21.6's tritium items passed the probe and failed coverage on the page`
+- From "**A shape no form reads is settled at the gate probe (step 6a) of the first chapter that meets it …**": `chapter 21: ` (before `` `answerForm="nuclear"` ``) and ` (chapter 20)` (after "its bonds drawn has").
+- From "**The gate agent's forms files go to the authors**": `— chapter 19's forms files did both, and a form the gates pass was not thereby right`
+
+#### 2. The wave
+
+- From "**A model answer in the Sample-answer form is put through the keys gate after every rewording of its opening sentence**": `(18.10 printed 97)`
+- From "**The keys gate is re-run after any round that rewrites a model answer in another notation**": `: a corrected equation the gate read as `diverges` passed unseen after the rewrite (18.1's nine compounds)`
+- From "**A finding the rendered-page readers share about a grader message or a typing guide goes to the gate agent, not the authors**": `(chapter 19's readers on the bracket fields' guide)`
+- From "**Every fact a ruling's Source note states outside its quotation marks — a year, a place, who sold what — is read in the saved file too**": `(18.4: the parent's "sold from 2018" stood beside a quotation of a page that gives only the year a collaboration began; the fix check caught it)`
+- From "**A ruling that adds an `accept` member is read against the answer form's row first**": `(18.11: the parent ruled "phosphorus(V) bromide" in, the `name` row takes a second name only where the module prints it for that compound, and the checker and the consistency reader both reported it; the ruling was withdrawn)`
+
+#### Before a ruling is sent
+
+- From "**A link ruled into a stem is opened by the parent** … **and a decision that adds one is tried with `ruling:try --module` before the wave**": `(21.2's printed 17 linked the section whose Check Your Learning keys the same answers; lint `stem-link-prints-key` refused it after the page was written)`
+- From "**A figure reading that corrects one part's key is made on every sibling part first**": `(21.1's band of stability: the blue trail read mark by mark makes calcium-40 "no"; ²⁰⁴Bi's key stood on the IAEA's half-life instead)`
+- From "**An arithmetic cause stated in a decision is computed before it is written**": `(21.1: "7.810 is 148.4 ÷ 19" — it is 7.811)`
+- From "**A key raised to the figure count its data give is checked for a datum the stem leaves to the learner**": `; the blind solve found it, and the stem now names the mass`
+- From "**A ruling that writes or changes a hint is checked against the family rule before it is sent**": `(chapter 19)`
+- From "**A hint is read against what it points at, for THIS item**", first sub-bullet: `(18.6: the parent sent (a) to the passage that prints its key, and the author refused it by the rule)`
+- From "**A linked address with parentheses in it is percent-encoded**": `: `check:external-links` read 18.7's LibreTexts address as dead until it was.`
+
+#### 3. The blind solve
+
+- From "`solve:emit` takes ONE path: …": `(21.5–21.6)`
+- From "**The solver's `unsure` items on predicted-products equations are the test of the playbook's rule …**": `(chapter 19)`
+
+#### Lints the readings asked for
+
+- From "**A new lint or test file's name is taken after `ls` of its directory**": `(18.10: the brief named `chemistry-ch18.mjs`, which existed)`
+
+#### 4. Close-out, in this order
+
+- Step 1, from "**Every number a Clerk's errata draft prints is recomputed by an Author-kind verifier before the block is inserted**": `(21.5–21.6: two exponents and a mantissa mis-copied in one entry, a fourth figure in another)`
+- Step 3, from "**A landing whose Sections list grows has its front-matter `description` read for the same list**": `(18.10: the claim pass and the consistency reader both found it one section short)`
+- Step 9, from "Read the table before writing "Next"": `: the 18.10 entry promised a check after chapter 18, which closes no block.`
+
+### Text removed from docs/briefs/chemistry/author.md, verbatim
+
+#### 4. The exercises — what bites
+
+- From "**A hint shared by a family of items is read against every member, and a member whose hint differs is a tell**": `19.3 printed 45; ` (inside "(19.3 printed 45; playbook, the `yes-or-no` row)").
+- From "**A predicted-products equation has ONE balanced answer, and the stem determines it**": `; 19.1` (inside "(playbook "Formulas and equations"; 19.1)").
+
+### Text removed from docs/briefs/chemistry/checker.md, verbatim
+
+#### 2. Answer every graded item yourself, key covered
+
+- From "**For every predicted-products equation, ask whether a second balanced answer exists**": `; 19.1's `3NaCl(aq)` was graded incorrect with no message`
+
+#### 4. Figures
+
+- From "In a ball-and-stick rendering, "front" and "back" are read from which sphere overlaps which": `(18.11: IF₅'s alt had them reversed)`
+
+#### 4a. Hints, text answers, taught rules
+
+- From "**A member of a family of items whose hint differs from the others' is a tell**": `19.3 printed 45; ` (inside "(19.3 printed 45; playbook, the `yes-or-no` row)").
+- From "**A `selfcheck` whose answer is a drawing**": `; 19.2` (inside "(playbook, the `drawing` row; 19.2)").
+
+### Text removed from docs/briefs/chemistry/claim-pass.md, verbatim
+
+#### Claims that hide in figures, summaries, and captions
+
+- From "**A statement over a class is tested member by member against the book's own table of that property, then an outside table**", the third instance: `; group 13 halides "covalent" beside 18.1's AlF₃`
+
+### Text removed from docs/briefs/chemistry/kc-run.md, verbatim
+
+#### 2. The wave
+
+- From "**Authors:**": ` — block 7's chapter 18` (after "the parent joins the halves before the trial assembly").
+
+### Text removed from docs/briefs/chemistry/kc-prompts/author.md, verbatim
+
+#### The rules the runs keep tripping on
+
+- From "**A self-check's stem asks the one question and never lists what to say**": ` (block 7: four stems of nineteen)`

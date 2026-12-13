@@ -97,8 +97,7 @@ catch.
   another oxide — **and grade it** through `gradeText` with
   `form:"equation"`: a right answer the grader refuses is a defect of the
   stem's closing (playbook "Formulas and equations", "A predicted-products
-  equation has ONE balanced answer"; 19.1's `3NaCl(aq)` was graded
-  incorrect with no message).
+  equation has ONE balanced answer").
 - **A `selfcheck`:** the model answer is the source solution; each rubric
   clause is a run of the model answer's words (the lint holds that; read
   for what it cannot — a clause that checks nothing).
@@ -167,8 +166,7 @@ alt — and print no answer of an item beside it. Recount every number an alt
 or `longdesc` states, and re-read every position word ("above", "between",
 "below"), every colour, and every "each", "all", "only", and "gone"
 against a zoom. In a ball-and-stick rendering, "front" and "back" are
-read from which sphere overlaps which (18.11: IF₅'s alt had them
-reversed). `kind` is right for the picture. Caption verbatim with its
+read from which sphere overlaps which. `kind` is right for the picture. Caption verbatim with its
 credit. **An item whose source part is only an image** sits directly under
 that part's `mediafigure` and says "the figure above": open the CNXML part
 and the figure's `src` and confirm they are the same image — an item under
@@ -216,7 +214,7 @@ stem shows it.
   after a yes/no item answers it: it goes in a `followup`, worded to
   presume nothing of the choice's answer ("Which isomers, if any, does it
   have?"), and a yes/no choice under a stem that asks two questions with
-  opposite answers restates only its own (19.3 printed 45; playbook, the
+  opposite answers restates only its own (playbook, the
   `yes-or-no` row).
 - **A filler keyed on a working word of the page's own stems or hints**
   (`group` where the source stems say "the following group") is a defect,
@@ -268,7 +266,7 @@ stem shows it.
   they state against the image. Its rubric clauses state relationships
   ("the two chloride ligands are adjacent"), never positions on the page
   ("at the top and right"), which a right drawing turned another way
-  fails (playbook, the `drawing` row; 19.2).
+  fails (playbook, the `drawing` row).
 - **An item restated from another exercise's part** (the stem's own
   exercise says "each reaction in [another exercise]"): read the part
   against the referenced exercise in the CNXML, every number and formula.
@@ -317,8 +315,7 @@ stem shows it.
 - A Source note beside an unanswered item: could a learner work the key
   out from it (the source's value, "truncated rather than rounded")? It says
   THAT the source's answer differs, never what the corrected fact is: it
-  may name the part that differs ("the ending of the name", 19.2; "inexact
-  in one count; the model answer says where", 19.3), never the right
+  may name the part that differs ("the ending of the name", 19.2; "inexact in one count; the model answer says where", 19.3), never the right
   ending or count.
   **A corrected key is searched for in the self-check under it and in every
   model answer of the page that repeats the source's value.**

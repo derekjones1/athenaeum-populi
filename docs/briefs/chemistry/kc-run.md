@@ -92,7 +92,7 @@ The prompt files live in `kc-prompts/` beside this file (its README names
 the placeholders): copy them to `$SP/kc/prompt-*.md` and substitute with
 `str.replace`.
 
-- **Authors:** one Author-kind agent per chapter, launched together (a chapter of twelve sections is split between two, each with its own scratch directory and both under the one `## Chapter` heading; the parent joins the halves before the trial assembly — block 7's chapter 18). Each
+- **Authors:** one Author-kind agent per chapter, launched together (a chapter of twelve sections is split between two, each with its own scratch directory and both under the one `## Chapter` heading; the parent joins the halves before the trial assembly). Each
   writes its `## Chapter N: Title` block on its scratch page, plus
   `$SP/kc/chNN/ledger.md` (the source audit) and
   `$SP/kc/chNN/provenance.json` (`{"<item stem, verbatim>": "KC <block>
