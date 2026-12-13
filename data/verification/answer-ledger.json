@@ -103725,6 +103725,15 @@
     "result": "agrees"
    }
   },
+  "b8b3d94b0d794e05": {
+   "verdict": "ok",
+   "note": "KC 7 19.1 § Example: Valence Electrons in Transition Metals, m68842",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver typed the full configuration, 1s2 2s2 2p6 3s2 3p6 3d2, and flagged the core-abbreviated [Ar] 3d2 as the second form; both are one answer. The Solution of worked example fs-idm42300304(c) in m68842 prints [Ar]3d², the key, and the configuration grader takes the full form and the abbreviated form alike (each graded correct through solve:compare, the second in a copy of the answers file). No change to the item."
+   }
+  },
   "b8b42d6738dcc444": {
    "verdict": "ok",
    "note": "source exercise fs-idm5875280 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -123644,14 +123653,6 @@
   },
   "dd25a19a887a8935": {
    "verdict": "ok"
-  },
-  "dd2740a92cee67e0": {
-   "verdict": "ok",
-   "note": "KC 7 19.1 § Isolation of Iron, m68842",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
   },
   "dd293ebd83794f32": {
    "verdict": "ok",

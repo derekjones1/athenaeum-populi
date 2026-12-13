@@ -4042,8 +4042,15 @@ export function lintHugo(src, filename = '', options = {}) {
     // can see. The Unit 1 biology pilot's authors wrote eight such stems in
     // thirty (September 4, 2026); the math checks, sampled from Review
     // Exercises, carry none. Every book's Knowledge Check.
+    // "the chapter on <topic>" followed by a link to the section meant
+    // names its chapter and lands on it, so it is no bare referent (19.1's
+    // worked example on electron configurations, re-asked on Chemistry
+    // Knowledge Check 7, December 12, 2026). "this chapter", and "the
+    // chapter on …" with no link, still point at nothing.
+    const namedChapter = /^the\s+chapter\s+on\s+[^.?!()[\]]{3,120}\s\(\[Section \d+\.\d+ [^\]]+\]\(\/[^)\s]+\)\)/i;
     for (const item of practiceItems(mediaSrc)) {
-      const referent = item.question.match(/\b(?:this|the|that)\s+(?:section|chapter|module|page)\b/i);
+      const referent = [...item.question.matchAll(/\b(?:this|the|that)\s+(?:section|chapter|module|page)\b/gi)]
+        .find((m) => !namedChapter.test(item.question.slice(m.index)));
       if (referent) {
         err(item.index, `Knowledge Check ${item.kind} stem says ${JSON.stringify(referent[0])} — a cumulative page has no such referent; write the fact into the stem: ${JSON.stringify(item.question.slice(0, 70))}`);
       }

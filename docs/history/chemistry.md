@@ -19866,3 +19866,68 @@ The block's consolidation, in its own session
 `docs/subjects/chemistry.md`, `docs/briefs/chemistry/run.md`,
 `docs/briefs/chemistry/kc-run.md` and its prompts, and
 `docs/knowledge-check-playbook-chemistry.md`. No chapter follows.
+
+## The recommendations of the Knowledge Check 7 entry applied — the eight blocked links opened in Chrome, one of them dead, and 19.1's configuration item added (December 12, 2026)
+
+- **Item 3, the eight links**, opened in Chrome through the extension.
+  Seven land: `16barium` (Johns Hopkins Medicine's page on barium
+  X-rays), `16IUPAC` (iupac.org), `16uncertainty` (the phys.org article),
+  `16BRAINInit` (nih.gov/brain), `16Periodic` (periodic-table.rsc.org),
+  `AccessTable` (the Perkins School's page on accessible periodic
+  tables), and the Guardian article of 5.3. IUPAC and phys.org showed a
+  bot check that cleared by itself. **`16nucreactors` is dead**: it
+  redirects to nei.org/Knowledge-Center/How-Nuclear-Reactors-Work, which
+  shows the institute's page titled "404 | NEI". Its register row took
+  `"browser": "dead"`; 21.4's footer clause now names three links; erratum
+  4219 (one per module) is rewritten for the three. The institute's
+  current page, nei.org/fundamentals/how-a-nuclear-reactor-works, is an
+  article and not the 3-minute video, so the link is kept, not replaced.
+- **Item 2, 19.1's configuration item.** The referent lint
+  (`tools/lint/lints.mjs`) passes "the chapter on <topic>" followed by a
+  link to a section, and reads every referent of a stem where it read
+  only the first; a test of six cases (the phrase with its link passes;
+  no link, "this chapter", no topic, a second bare referent, and a link
+  in a later sentence each fail). The item is the probe's: titanium(II),
+  keyed `[Ar]3d²`, `answerForm="configuration"`, first under 19.1.
+  **The section's quota is three, which the recommendation did not
+  count**: the recall text-in keyed `coke` came out, so 19.1 keeps one
+  item of each kind (text-in, self-check, multiple choice). The check has
+  69 items still: 3 fill-ins, 25 text-ins (one nuclide, one name, one
+  configuration, 22 recall), 22 multiple choices, 19 self-checks; seven
+  are worked-example items. The footer names the configuration question.
+- **The blind solve** (one fresh Fable solver, one packet, the masked
+  pages of chapter 6 and Appendix A; chapter 19 withheld): it typed
+  `1s2 2s2 2p6 3s2 3p6 3d2` and flagged `[Ar] 3d2` as the second form.
+  Both grade correct through `solve:compare`, the second in a copy; the
+  record is adjudicated with no change to the item.
+- **Gates.** `verify-section`, `kc sources` (5 worked-example items
+  confirmed, 0 failures), `kc leaks` (the one candidate already ruled,
+  magnesium). Ledger: one note, one solve record, one stranded record
+  pruned; 20,882 records. `verify:replay` fell one span, 10,919 → 10,918:
+  the same page without the `coke` item and nothing else changed replays
+  32 spans for 33, so the floor moved with `--allow-decrease`. `npm
+  test`, the build and `check:build` green (the page is 368,095 bytes);
+  `verify:typed` 50 keys and 52 variants, 0 not graded correct; the
+  check's browser test and accessibility route pass.
+- **Item 1, the book's status:** not changed. Its recommendation is a run
+  of its own after the consolidation.
+
+Records: `docs/briefs/chemistry/kc-run.md` §5 (the lint line) and
+`kc-prompts/author.md` (the referent rule names the exception).
+
+### For Derek
+
+1. **19.1 lost its `coke` item to make room.** *Recommendation:* keep;
+   the section's other choice was dropping the multiple choice on acidic
+   oxides, which would leave two text-ins and a self-check. To take the
+   other side, say which of the three written items stays.
+2. **`16nucreactors` is kept as a dead link with a footer clause.**
+   *Recommendation:* keep, as the rule says; the institute's current
+   article is not the video the sentence promises.
+3. **The book's status** is still `in-progress` on the cover, in the
+   source lock, and in `AGENTS.md`. *Recommendation:* its own run, after
+   the consolidation.
+
+### Next
+
+Unchanged: the block's consolidation, in its own session.

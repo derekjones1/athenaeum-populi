@@ -402,9 +402,12 @@ All of this is before the blind solve.
   for the aldehyde, CH₂O."), which is what the gate binds.
 - **The check's referent lint refuses a worked example's own lead-in.**
   19.1's configuration example opens "covered in the chapter on …"; the
-  lint reads "the chapter" as a referent with nothing to point at. The
+  lint read "the chapter" as a referent with nothing to point at. The
   stem was not bent and the lint not changed in the run: the item was
-  left out, and the decision is Derek's (the history entry).
+  left out. On Derek's decision the lint now passes "the chapter on
+  <topic>" followed by a link to the section meant, and nothing else
+  (test); the item went in afterwards with a one-packet blind solve, and
+  a written item came out to hold the section's quota of three.
 - **Self-check stems that list what to say came from three authors**
   (20.1, 20.2, 21.3, and 19.2, which the second checker found after the
   parent had trimmed the other three). `kc-prompts/author.md` now says so.

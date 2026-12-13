@@ -4290,6 +4290,21 @@ test('an emphasis closed after a hyphen before a letter is flagged in body, stem
   assert.deepEqual(flagged('Code `*cis-*isomer` and math $a*b-*c$.\n'), [], 'code and math are masked');
 });
 
+// 19.1's worked example opens "… covered in the chapter on electronic
+// structure and periodic properties of elements ([Section 6.4 …](…))". The
+// phrase names its chapter and links the section meant, so the referent
+// lint passes it; a chapter named with no link, and "this chapter", fail.
+test('a Knowledge Check stem may say "the chapter on <topic>" when a link to the section follows; no other chapter referent passes', () => {
+  const link = '([Section 6.4 Electronic Structure of Atoms (Electron Configurations)](/physical-sciences/chemistry/06-electronic-structure-and-periodic-properties-of-elements/04-electronic-structure-of-atoms-electron-configurations/))';
+  const hits = (stem) => lintHugo(kcGroup(`{{< textin question="${stem}" answer="monomer" >}}`), mathKC).errors.filter((e) => e.includes('stem says'));
+  assert.deepEqual(hits(`Review how to write electron configurations, covered in the chapter on electronic structure and periodic properties of elements ${link}. The smallest unit of a polymer is a ________.`), []);
+  assert.equal(hits('Review how to write electron configurations, covered in the chapter on electronic structure and periodic properties of elements. The smallest unit of a polymer is a ________.').length, 1, 'no link');
+  assert.equal(hits(`Review electron configurations, covered in this chapter ${link}. The smallest unit of a polymer is a ________.`).length, 1, '"this chapter" names nothing');
+  assert.equal(hits(`Review electron configurations, covered in the chapter ${link}. The smallest unit of a polymer is a ________.`).length, 1, 'no topic');
+  assert.equal(hits(`Covered in the chapter on electronic structure ${link}. According to this section, the smallest unit of a polymer is a ________.`).length, 1, 'a second, bare referent in the same stem still fails');
+  assert.equal(hits('The chapter on polymers is long. See the notes ([Section 6.4 Electronic Structure](/x/)). A polymer’s smallest unit is a ________.').length, 1, 'a link in a later sentence does not name the chapter');
+});
+
 // Chemistry Knowledge Check 7 (December 12, 2026): a self-check's stem asks
 // the one question; a sentence after it that opens "Say …" prints the
 // rubric's outline. Chemistry's checks only.

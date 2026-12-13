@@ -40,7 +40,7 @@ __SECTIONS__
 - **A select-the-term multiple choice is a question** ("Which term names …?"), never opened by a blank; vary key positions across your block.
 - **Rubric clauses are copied from the model answer**, which is the module's own sentences; the stem asks for every clause the rubric grades and nothing else. **A self-check's stem asks the one question and never lists what to say** ("Say how …", "Explain why, naming the …", "from the arrangement of the ligands and their bond dipoles"): a listing prints the rubric's outline (block 7: four stems of nineteen).
 - **Accept lists:** only another name or form the MODULE prints, or the key's own words spelled a way the grader does not fold ("An `accept` member is one of two things"). Never a regular plural, never an ordinary word.
-- **Stems carry no referent** ("this section", "the figure above", "the previous example"): a cumulative page has none. A leaned-on datum is restated inline.
+- **Stems carry no referent** ("this section", "the figure above", "the previous example"): a cumulative page has none. A worked example's own "the chapter on <topic>" followed by a link to the section meant is kept (lint). A leaned-on datum is restated inline.
 - **Notation**: formulas in prose are Unicode (`H₂PO₄⁻`), inside math `\ce{…}`; a four-digit number in math is grouped; never `\dfrac` — and if a fraction reads worse for it, say so in your report (the `\dfrac` watch).
 - **Errata:** grep `docs/openstax-errata.md` for each of your module ids before writing. Do not edit that file; report any new suspected source defect in your final message and in the ledger.
 
