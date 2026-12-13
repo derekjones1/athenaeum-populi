@@ -41,14 +41,15 @@ const WITHOUT = new Map([
   ['19-transition-metals-and-coordination-chemistry/02-coordination-chemistry-of-transition-metals.md fs-idp39161552(h)', 'a name: the source prints "diaminedichlorozinc(II)"'],  ['21-nuclear-chemistry/01-nuclear-structure-and-stability.md fs-idm96451808(c)', 'a yes or no: the source answers by listing the parts that are yes, "(a), (b), (c), (d), and (e)"'],
 ]);
 
-// A print folded for comparison: markup, sub- and superscripts, spaces, and
-// the dashes the source writes for a minus all to one spelling.
+// A print folded for comparison: markup, sub- and superscripts (a signed
+// subscript's sign included), spaces, and the dashes the source writes for a
+// minus all to one spelling.
 const SUB = '₀₁₂₃₄₅₆₇₈₉';
 const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
 const folded = (text) => String(text)
   .replace(/\\times/g, '×').replace(/\^\{([^{}]*)\}/g, '$1').replace(/[\^_{}\\]/g, '')
   .replace(/[₀-₉]/g, (c) => String(SUB.indexOf(c))).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => String(SUP.indexOf(c)))
-  .replace(/⁺/g, '+').replace(/[⁻–-]/g, '−').replace(/\s+/g, ' ');
+  .replace(/[⁺₊]/g, '+').replace(/[⁻₋–-]/g, '−').replace(/\s+/g, ' ');
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Whether `print` stands whole in `text`, both folded and spaces optional: no digit or point beside a numeral, no letter, digit, or charge beside a formula. */
 function printedIn(print, text) {
@@ -81,6 +82,7 @@ test('a sourcePrint differs from the key it supersedes', () => {
   }
   assert.ok(!printedIn('0.031', '0.0313') && !printedIn('0.031', '10.031') && printedIn('0.031', 'K_p = 0.031'), 'a whole numeral token');
   assert.ok(printedIn('5.9 × 10⁻⁷', '5.9 × 10^{−7} mol') && printedIn('−66.4', '–66.4 kJ') && printedIn('BF₄', '+ BF 4') && !printedIn('BF₄', 'BF₄⁻'));
+  assert.ok(printedIn('¹₀n ⟶ ¹₁p + ⁰₊₁e', '^{1}_{0} n ⟶^{1}_{1} p +^{0}_{+1} e') && printedIn('⁸₅B ⟶ ⁸₄Be + ⁰₋₁e', '^{8}_{5} B ⟶^{8}_{4} B e +^{0}_{-1} e') && !printedIn('⁰₋₁e', '^{0}_{+1} e'), 'a nuclide\'s signed subscript read as its sign');
 });
 
 const lock = loadSourceLock(root);

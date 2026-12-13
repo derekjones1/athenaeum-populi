@@ -91,3 +91,95 @@ test('3 on: the lint runs on a Chemistry page, and 2.5\'s fixed sentence passes'
   const errors = lintLeaks('Body: you will learn more about radioactivity in the nuclear chemistry chapter.\n', CHEM).errors;
   assert.ok(errors.some((error) => /nuclear chemistry chapter.*names the section meant/.test(error.message ?? error)));
 });
+
+test('nuclear-step-unnamed: the items of one series or two-equation part each close with their step (21.3\'s printed 11 and 27(c))', async () => {
+  const { nuclearStepUnnamed } = await import('./chemistry-ch21.mjs');
+  const nuclear = (question, answer) => ({ kind: 'textin', index: 0, params: { question, answer, answerForm: 'nuclear' } });
+  const stem = 'Write a balanced equation for the following nuclear reaction: neptunium-239 forms from the reaction of uranium-238 with a neutron and then spontaneously converts into plutonium-239.';
+  const first = nuclear(`${stem} Enter the equation for the first step.`, '²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e');
+  const second = nuclear(`${stem} Enter the equation for the second step.`, '²³⁹₉₃Np ⟶ ²³⁹₉₄Pu + ⁰₋₁e');
+  assert.deepEqual(nuclearStepUnnamed('', [first, second]), []);
+  const bare = nuclear(`${stem} Enter the equation.`, '²³⁹₉₃Np ⟶ ²³⁹₉₄Pu + ⁰₋₁e');
+  assert.equal(nuclearStepUnnamed('', [first, bare]).length, 1, 'a sibling that names no step');
+  assert.match(nuclearStepUnnamed('', [first, bare])[0].message, /names no step/);
+  assert.equal(nuclearStepUnnamed('', [first, nuclear(`${stem} Enter the equation for the first step.`, '²³⁹₉₃Np ⟶ ²³⁹₉₄Pu + ⁰₋₁e')]).length, 1, 'one step twice');
+  // One equation to a part: "Enter the equation." stands; parts of one exercise differ by their stems.
+  const lead = 'Write a balanced equation for the following nuclear reaction:';
+  assert.deepEqual(nuclearStepUnnamed('', [nuclear(`${lead} bismuth-212 decays into polonium-212. Enter the equation.`, '²¹²₈₃Bi ⟶ ²¹²₈₄Po + ⁰₋₁e'), nuclear(`${lead} strontium-90 decays into yttrium-90. Enter the equation.`, '⁹⁰₃₈Sr ⟶ ⁹⁰₃₉Y + ⁰₋₁e')]), []);
+  assert.ok(CH21_LINTS_ON.includes('nuclear-step-unnamed'));
+});
+
+// The 21.3–21.4 readings' lints (chemistry-ch21.mjs, lint agent of run 2).
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { shortcodes } from '../lib/content.mjs';
+import { appendixRows, bodyLinkAppendixRowKey, bodyLinkAppendixReading, hintPrintsSiblingAccept, keyTermAliasBeforeDash, nuclidesNamed } from './chemistry-ch21.mjs';
+
+const itemsOf = (text) => ['fillin', 'textin', 'multiplechoice', 'selfcheck'].flatMap((kind) => [...shortcodes(text, kind)].map((sc) => ({ kind, ...sc }))).sort((a, b) => a.index - b.index);
+
+test('5. a body link to a lookup appendix whose row is a fill-in\'s key (21.3\'s radium-226 and Appendix M): off, measured', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'ch21-app-'));
+  mkdirSync(path.join(dir, 'appendices'));
+  writeFileSync(path.join(dir, 'appendices/m-half-lives.md'), '---\ntitle: M\nlookup: true\n---\n\n| Isotope | Half-Life | Type |\n|---|---|---|\n| $\\ce{^{14}_{6}C}$ | 5730 y | $(\\beta^-)$ |\n| $\\ce{^{226}_{88}Ra}$ | 1600 y | $(\\alpha)$ |\n');
+  writeFileSync(path.join(dir, 'appendices/b-math.md'), '---\ntitle: B\n---\n\n| Isotope | Half-Life |\n|---|---|\n| $\\ce{^{226}_{88}Ra}$ | 1600 y |\n');
+  writeFileSync(path.join(dir, 'appendices/j-ksp.md'), '---\ntitle: J\nlookup: true\n---\n\n| Substance | K_sp |\n|---|---|\n| **barium** |  |\n| BaSO₄ | $1.08 \\times 10^{-10}$ |\n');
+  const M = '[Appendix M](/physical-sciences/chemistry/appendices/m-half-lives/)';
+  const fillin = (question, answer, form) => `{{< fillin\n  question="${question}"\n  answer="${answer}"\n  answerForm="${form}"\n>}}\n`;
+  const radium = fillin('If 1.000 g of $\\ce{^{226}_{88}Ra}$ produces 0.0001 mL of radon at STP in 24 h, what is the half-life of ²²⁶Ra in years?', '2\\times10^{3}', 'sig-figs:1');
+  const page = (body, items, changes = 'the source’s equations typeset as KaTeX math') => `---\ntitle: x\n---\n\n${body}\n\n## Practice\n\n${items}\n<small>Adapted. Changes: ${changes}; and the 14 exercises omitted.</small>\n`;
+  const run = (text) => bodyLinkAppendixRowKey(text, itemsOf(text), 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md', { contentRoot: dir });
+  // Failing: the body links Appendix M; its radium-226 row, 1600 y, is the key to one figure.
+  const hits = run(page(`Others are listed in ${M}.`, radium));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /Appendix M.*line 9.*1600/);
+  assert.equal(run(page(`Others are listed in ${M}.`, fillin('What is the half-life of radium-226 in years?', '1600', 'sig-figs:2'))).length, 1, 'the nuclide spelled out');
+  // Passing: 21.3's footer clause names Appendix M, the radium-226 row, and the answer.
+  assert.deepEqual(run(page(`Others are listed in ${M}.`, radium, 'and Appendix M, which the body links, prints in its radium-226 row the answer to the radium-226 half-life exercise, the link standing as this book’s appendix references do')), []);
+  // Nearest innocents.
+  assert.equal(run(page(`Others are listed in ${M}.`, radium, 'and Appendix M, which the body links, prints the answer to the carbon-14 exercise')).length, 1, 'a clause that names another row');
+  assert.deepEqual(run(page('No link here.', radium)), [], 'no body link');
+  assert.deepEqual(run(page('', fillin(`What is the half-life of ²²⁶Ra in years? Use ${M}.`, '2\\times10^{3}', 'sig-figs:1'))), [], 'a stem link: a lookup item by design (stem-link-prints-key\'s ground)');
+  assert.deepEqual(run(page('See [Appendix B](/physical-sciences/chemistry/appendices/b-math/).', radium)), [], 'an appendix that is not lookup: true');
+  assert.deepEqual(run(page(`Others are listed in ${M}.`, fillin('What is the half-life of ²²⁶Ra in days?', '5.8\\times10^{5}', 'sig-figs:2'))), [], 'a value the row does not print');
+  assert.deepEqual(run(page(`Others are listed in ${M}.`, fillin('A sample of ¹⁴C decays; what is the half-life of ²²²Rn in years?', '2\\times10^{3}', 'sig-figs:1'))), [], 'a row whose nuclide the stem does not name');
+  // A formula row (Appendix J).
+  const ksp = fillin('Calculate $K_\\text{sp}$ for BaSO₄: [Ba²⁺] = 0.500 *M*, [SO₄²⁻] = $2.16 \\times 10^{-10}$ *M*. Enter the value of $K_\\text{sp}$.', '1.08\\times10^{-10}', 'sig-figs:3');
+  assert.equal(run(page('See [Appendix J](/physical-sciences/chemistry/appendices/j-ksp/).', ksp)).length, 1, 'a formula row');
+  assert.equal(bodyLinkAppendixReading(page('', ksp), itemsOf(page('', ksp)), 'content/physical-sciences/chemistry/15-x/01-y.md', { contentRoot: dir }).length, 0);
+  // The pieces.
+  assert.deepEqual([...nuclidesNamed('the half-life of ²²⁶Ra, radium-226, Ra-226, $\\ce{^{226}_{88}Ra}$')], ['226Ra']);
+  assert.deepEqual(appendixRows('| **barium** |  |\n| BaSO₄ | $1.08 \\times 10^{-10}$ |\n').map((r) => [r.line, r.names[0]?.formula, r.values[0]]), [[2, 'BaSO₄', 1.08e-10]]);
+  const { CH21_LINTS, CH21_LINTS_ON } = await import('./chemistry-ch21.mjs');
+  assert.ok(CH21_LINTS['body-link-appendix-row-key']);
+  assert.ok(CH21_LINTS_ON.includes('body-link-appendix-row-key'), 'on: its 9 hits disclosed in their footers (December 12, 2026)');
+});
+
+test('6. a Key-terms alias before the dash (21.4\'s fissile): on', async () => {
+  const block = (line) => `## Key terms\n\n- **containment system** — (also, shield) a three-part structure.\n${line}\n\n## Practice\n\n- **x** (or y) — not Key terms.\n`;
+  assert.equal(keyTermAliasBeforeDash(block('- **fissile** (or fissionable) — when a material is capable of sustaining a nuclear fission reaction.')).length, 1);
+  assert.match(keyTermAliasBeforeDash(block('- **fissile** (or fissionable) — x.'))[0].message, /\*\*fissile\*\* — \(also, alias\)/);
+  assert.deepEqual(keyTermAliasBeforeDash(block('- **fissile** — (also, fissionable) when a material is capable of sustaining a nuclear fission reaction.')), [], 'the book\'s form');
+  assert.deepEqual(keyTermAliasBeforeDash(block('- **alpha (α) decay** — loss of an alpha particle (a helium nucleus).')), [], 'a parenthesis inside the bold or after the dash');
+  assert.deepEqual(keyTermAliasBeforeDash('- **fissile** (or fissionable) — no Key terms heading.\n'), []);
+  const { CH21_LINTS_ON } = await import('./chemistry-ch21.mjs');
+  assert.ok(CH21_LINTS_ON.includes('key-term-alias-before-dash'));
+});
+
+test('7. a hint that prints an accepted answer of another item of its group (21.4\'s fissionable): on', async () => {
+  const recall = '{{< textin\n  question="What term describes a material that can sustain a nuclear fission chain reaction?"\n  answer="fissile"\n  accept="fissionable|fissile material|fissionable material"\n  hint="Reread the paragraph that defines it."\n>}}\n';
+  const choice = (hint, question = 'Which mass is needed for a nuclear explosion?') => `{{< multiplechoice\n  question="${question}"\n  answer="supercritical"\n  hint="${hint}"\n>}}\n- subcritical\n- supercritical\n{{< /multiplechoice >}}\n`;
+  const page = (...groups) => `Body.\n\n## Practice\n\n${groups.map((g, i) => `### Objective ${i}\n\n${g}`).join('\n')}\n## Key terms\n`;
+  const run = (text) => hintPrintsSiblingAccept(text, itemsOf(text));
+  const bad = 'Reread the paragraph in the Nuclear Fission subsection that names three amounts of fissionable material.';
+  const hits = run(page(recall + choice(bad)));
+  assert.equal(hits.length, 1);
+  assert.match(hits[0].message, /“fissionable”/);
+  assert.deepEqual(run(page(recall + choice('Reread the paragraph in the Nuclear Fission subsection that names three amounts of material by whether they sustain a chain reaction.'))), [], 'the checker\'s fix');
+  assert.deepEqual(run(page(recall, choice(bad))), [], 'another group');
+  assert.deepEqual(run(page(recall + choice(bad, 'Which mass of fissionable material is needed for a nuclear explosion?'))), [], 'a word the hinted item\'s stem already prints');
+  assert.deepEqual(run(page(recall.replace('fissionable|fissile material|fissionable material', 'fissionable material'))), [], 'one item');
+  assert.deepEqual(run(`${recall}${choice(bad)}`), [], 'no Practice block');
+  const { CH21_LINTS_ON } = await import('./chemistry-ch21.mjs');
+  assert.ok(CH21_LINTS_ON.includes('hint-prints-sibling-accept'));
+});

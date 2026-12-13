@@ -13,7 +13,7 @@ import { foldUnit, judgeKeyedUnit, printedTwice, unitsAsked } from './verify-sou
 import { keyedUnits } from '../lib/keyed-units.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const MODULES = { 3.1: 'm68700', 6.1: 'm68729', 10.3: 'm68768', 12.5: 'm68793' };
+const MODULES = { 3.1: 'm68700', 6.1: 'm68729', 10.3: 'm68768', 12.5: 'm68793', 21.3: 'm68854' };
 const file = (id) => path.join(root, 'sources/openstax/osbooks-chemistry-bundle/modules', id, 'index.cnxml');
 const skip = !Object.values(MODULES).every((id) => existsSync(file(id)));
 const units = skip ? {} : Object.fromEntries(Object.entries(MODULES).map(([key, id]) => [key, keyedUnits(readFileSync(file(id), 'utf8'))]));
@@ -35,6 +35,9 @@ test('the two prints of one value, each with its unit', () => {
   assert.deepEqual(read('1.235 × 10^{6} g (1235 kg)'), ['1.235 × 10^{6} g', '1235 kg']);
   assert.deepEqual(read('0.353 m = 35.3 cm'), ['0.353 m', '35.3 cm']);
   assert.deepEqual(read('0.973 or 97.3%'), ['0.973 ', '97.3 %']);
+  // …after the arithmetic that gives it, as 21.3's printed 15 prints it, and opening with "about" (21.3's second Check Your Learning).
+  assert.deepEqual(read('( ( 1 )/( 2 ) )^{0.04} = 0.973 or 97.3%'), ['0.973 ', '97.3 %']);
+  assert.deepEqual(read('about 3350 years ago, or approximately 1340 BC'), ['3350 y', '1340 BC']);
   // Not one value twice: two quantities, a label's "=", one print.
   assert.deepEqual(read('1310 J; 313 cal'), []);
   assert.deepEqual(read('pH = 3.587; pOH = 10.413'), []);
@@ -54,6 +57,10 @@ test('the unit a closing asks, of the two printed', () => {
   assert.deepEqual(unitsAsked('Enter the mass in grams.', ['g', 'kg']), ['g']);
   assert.deepEqual(unitsAsked('Enter the mass in kilograms.', ['g', 'kg']), ['kg']);
   assert.deepEqual(unitsAsked('Enter the efficiency as a percent.', ['', '%']), ['%']);
+  assert.deepEqual(unitsAsked('Enter the fraction as a percentage.', ['', '%']), ['%']);
+  assert.deepEqual(unitsAsked('Enter the fraction as a decimal.', ['', '%']), [''], 'the print with no unit');
+  assert.deepEqual(unitsAsked('Enter the fraction.', ['', '%']), [], 'no form named: read');
+  assert.deepEqual(unitsAsked('Enter the time in years.', ['y', 'BC']), ['y']);
 });
 
 test('10.3: the enthalpy of vaporization, keyed with the print its closing names', { skip }, () => {
@@ -81,4 +88,16 @@ test('6.1 and 3.1: the second print after "=" and in parentheses', { skip }, () 
   assert.equal(status(3.1, `${glucose} Enter the mass in grams.`, '1235', 'sig-figs:4 last-digit:1'), 'key-differs');
   assert.equal(status(3.1, `${glucose} Enter the mass in kilograms.`, '1235', 'sig-figs:4 last-digit:1'), 'confirmed');
   assert.equal(status(3.1, `${glucose} Enter the mass.`, '1235', 'sig-figs:4 last-digit:1'), 'confirmed', 'a closing that names no unit is read');
+});
+
+test('21.3: a fraction printed as a decimal and a percent, and a time printed as years ago and a date', { skip }, () => {
+  const plutonium = '²³⁹Pu is a nuclear waste byproduct with a half-life of 24,000 y. What fraction of the ²³⁹Pu present today will be present in 1000 y?';
+  assert.equal(status(21.3, `${plutonium} Enter the fraction as a decimal.`, '0.973', 'sig-figs:3 last-digit:0'), 'confirmed');
+  assert.equal(status(21.3, `${plutonium} Enter the fraction as a decimal.`, '97.3', 'sig-figs:3 last-digit:0'), 'key-differs', 'the percent under a closing that asks a decimal');
+  assert.equal(status(21.3, `${plutonium} Enter the fraction as a percentage.`, '97.3', 'sig-figs:3 last-digit:0'), 'confirmed');
+  assert.equal(status(21.3, `${plutonium} Enter the fraction as a percentage.`, '0.973', 'sig-figs:3 last-digit:0'), 'key-differs');
+  assert.equal(status(21.3, plutonium, '97.3', 'sig-figs:3 last-digit:0'), 'confirmed', 'a closing that names neither is read');
+  const tut = 'More accurate dates of the reigns of ancient Egyptian pharaohs have been determined recently using plants that were preserved in their tombs. Samples of seeds and plant matter from King Tutankhamun’s tomb have a C-14 decay rate of 9.07 disintegrations/min/g of C. How long ago did King Tut’s reign come to an end?';
+  assert.equal(status(21.3, `${tut} Enter the time in years.`, '3350', 'sig-figs:3 last-digit:1'), 'confirmed');
+  assert.equal(status(21.3, `${tut} Enter the time in years.`, '1340', 'sig-figs:3 last-digit:1'), 'key-differs', 'the date under a closing that asks years');
 });

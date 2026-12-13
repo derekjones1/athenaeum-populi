@@ -379,4 +379,48 @@ test('body-equation-balances balances a nuclear display by mass numbers and atom
   }
   // A chemical display keeps its atom balance.
   assert.equal(bodyEquationBalances(page('2H2 + O2 -> H2O')).length, 1);
+  // An excited nucleus's asterisk (21.3's cobalt-60 display) is read: it balances as its ground state.
+  assert.deepEqual(bodyEquationBalances(page('^{60}_{27}Co^* -> ^{0}_{0}\\gamma + ^{60}_{27}Co')), []);
+  assert.equal(bodyEquationBalances(page('^{60}_{27}Co^* -> ^{0}_{0}\\gamma + ^{60}_{28}Ni')).length, 1);
+});
+
+test('body-equation-balances reads a nuclear chain step by step, a labeled arrow\'s particle among its products (21.4)', async () => {
+  const { bodyEquationBalances, nuclearBalance } = await import('./chemistry-ch17.mjs');
+  const page = (ce) => `Text:\n\nThese processes are summarized in the equation:\n\n$$\\ce{${ce}}$$\n`;
+  // The source's summary of plutonium's making: three steps, two labeled β⁻.
+  assert.deepEqual(bodyEquationBalances(page('^{238}_{92}U + ^{1}_{0}n -> ^{239}_{92}U ->[\\beta^{-}] ^{239}_{93}Np ->[\\beta^{-}] ^{239}_{94}Pu')), []);
+  assert.deepEqual(nuclearBalance('^{238}_{92}U + ^{1}_{0}n -> ^{239}_{92}U ->[\\beta^{-}] ^{239}_{93}Np ->[\\beta^{-}] ^{239}_{94}Pu'), { read: true, balanced: true });
+  // Unlabeled steps balance as they stand; an α label counts as ⁴₂He.
+  assert.deepEqual(bodyEquationBalances(page('^{238}_{92}U ->[\\alpha] ^{234}_{90}Th')), []);
+  assert.deepEqual(bodyEquationBalances(page('^{238}_{92}U -> ^{234}_{90}Th + ^{4}_{2}He -> ^{234}_{90}Th + ^{4}_{2}He')), []);
+  // An unbalanced step: the first step's product carries the wrong mass number.
+  const unbalanced = bodyEquationBalances(page('^{238}_{92}U + ^{1}_{0}n -> ^{240}_{92}U ->[\\beta^{-}] ^{239}_{93}Np ->[\\beta^{-}] ^{239}_{94}Pu'));
+  assert.equal(unbalanced.length, 1);
+  assert.match(unbalanced[0].message, /mass numbers and atomic numbers/);
+  // A labeled step whose label does not balance it: β⁺ over a step that emits β⁻.
+  assert.equal(bodyEquationBalances(page('^{238}_{92}U + ^{1}_{0}n -> ^{239}_{92}U ->[\\beta^{+}] ^{239}_{93}Np ->[\\beta^{-}] ^{239}_{94}Pu')).length, 1);
+  // A label that is no particle leaves the step to balance as it stands.
+  assert.equal(bodyEquationBalances(page('^{239}_{92}U ->[\\text{23.5 min}] ^{239}_{93}Np')).length, 1);
+  // A labeled step with the particle also printed as a product counts it twice: unbalanced.
+  assert.equal(bodyEquationBalances(page('^{239}_{92}U ->[\\beta^{-}] ^{239}_{93}Np + ^{0}_{-1}e')).length, 1);
+});
+
+test('body-equation-balances joins a nuclear reaction split after its arrow into two inline spans (21.3\'s PET reaction)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const page = (spans) => `Text:\n\nIt is made in a cyclotron by ${spans} and used at once.\n`;
+  assert.deepEqual(bodyEquationBalances(page('$\\ce{^{18}_{8}O + ^{1}_{1}p ->}$ $\\ce{^{18}_{9}F + ^{1}_{0}n}$')), []);
+  const bad = bodyEquationBalances(page('$\\ce{^{18}_{8}O + ^{1}_{1}p ->}$ $\\ce{^{18}_{9}F + ^{1}_{1}p}$'));
+  assert.equal(bad.length, 1);
+  assert.match(bad[0].message, /split after its arrow/);
+  // Words between the spans: not one equation, the first read alone (unbalanced).
+  assert.equal(bodyEquationBalances(page('$\\ce{^{18}_{8}O + ^{1}_{1}p ->}$ then $\\ce{^{18}_{9}F + ^{1}_{0}n}$')).length, 1);
+  // A chemical split stays unread, as before.
+  assert.deepEqual(bodyEquationBalances(page('$\\ce{CH4 + 2O2 ->}$ $\\ce{CO2 + 3H2O}$')), []);
+});
+
+test('body-equation-balances reads a nuclear row aligned at its arrow (`&->`, the Notation table) (21.4)', async () => {
+  const { bodyEquationBalances } = await import('./chemistry-ch17.mjs');
+  const page = (rows) => `Text:\n\nThe nuclear reactions are:\n\n$$\n\\begin{aligned}\n${rows}\n\\end{aligned}\n$$\n`;
+  assert.deepEqual(bodyEquationBalances(page('\\ce{^{238}_{92}U + ^{1}_{0}n &-> ^{239}_{92}U} \\\\\n\\ce{^{239}_{92}U &-> ^{239}_{93}Np + ^{0}_{-1}e} &&\\text{half-life} = 23.5\\ \\text{min} \\\\\n\\ce{^{239}_{93}Np &-> ^{239}_{94}Pu + ^{0}_{-1}e} &&\\text{half-life} = 2.36\\ \\text{days}')), []);
+  assert.equal(bodyEquationBalances(page('\\ce{^{239}_{92}U &-> ^{239}_{93}Np + ^{0}_{+1}e}')).length, 1);
 });

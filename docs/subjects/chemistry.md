@@ -1338,7 +1338,11 @@ digits, never states the shape of the result. The line is drawn by pairs:
   item and Section 18.1) (lint `stem-link-prints-key`: a number with its
   unit, a name, a formula, or an equation key against the linked page or
   the section an anchor names; an appendix table's cell is the item's
-  design; cleared by that footer clause).
+  design; cleared by that footer clause). A body link to a table appendix
+  whose row prints a fill-in's key, where the item's own stem does not
+  link that appendix, stands and is disclosed in a footer clause naming the
+  appendix, the row, and the item, no value (21.3's Appendix M radium-226
+  row; lint `body-link-appendix-row-key`).
 - **On a page that teaches a rule, every "reason" a worked example gives,
   and every intermediate value it prints, is a claim to test against that
   rule.** 1.5 states the round-half-to-even rule and then gives "the
@@ -2953,15 +2957,24 @@ the glossary print, the writings of one particle one species: neutron
 `^0_-1e`, `^0_-1β`, `β`, `β-`, `β^-`; positron `^0_+1e`, `^0_1e`, `^0_+1β`,
 `β+`, `β^+`; gamma `γ`, `^0_0γ`. The words alpha, beta, and gamma are read
 where the Greek letter is, and the Unicode minus and ₋ ₊ as the ASCII
-signs. **Not read**: a charge or a state symbol on a species, an
+signs. An element's nucleus in an excited state, an asterisk after its
+symbol (`^60_27Co*`, `Co^*`, `Co∗`; 21.3's ⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co), is read
+and printed with it and counted as its ground state — the same mass number
+and atomic number — so it balances, and typed against a key that prints
+none it is the nuclide itself; a particle takes no asterisk. **Not read**: a charge or a state symbol on a species, an
 equilibrium arrow, two arrows or none.
 
 **The field carries its own typing guide** ("Type each mass number after ^
 and each atomic number after _, before the symbol, and the arrow as ->:
-^9_4Be + ^4_2He -> ^12_6C + ^1_0n."; a key that prints α, β, or γ adds "A
+^9_4Be + ^4_2He -> ^12_6C + ^1_0n. Type a coefficient before the ^ and an
+electron’s or positron’s atomic number with its sign: 2^2_1H, ^0_-1."; a key that prints α, β, or γ adds "A
 Greek letter may be typed as a word (alpha, beta, gamma)."), so no stem
 spends a sentence on it, and shows what it has read in print ("Read as:
-²⁷₁₃Al + α ⟶ ³⁰₁₅P + ¹₀n"). The guide's example is no item's key (test).
+²⁷₁₃Al + α ⟶ ³⁰₁₅P + ¹₀n"). The coefficient-and-sign sentence stands under
+every nuclear field alike, never only where the key has a coefficient or a
+signed number, which would tell the learner the key's shape. The guide's
+examples are no item's key, and its fragments no species of any key, with
+or without its coefficient (test).
 
 | Typed | Against | Verdict | Feedback |
 |---|---|---|---|
@@ -2983,6 +2996,8 @@ spends a sentence on it, and shows what it has read in print ("Read as:
 | `^232_90Th + ^1_0n -> ^233_90Th + gamma`, `^232_90Th + ^1_0n -> ^233_90Th + ^0_0γ` | `²³²₉₀Th + ¹₀n ⟶ ²³³₉₀Th` | correct | A γ ray among the products is free where the key prints none — graded as if not typed, every other verdict too |
 | `^232_90Th + ^1_0n + gamma -> ^233_90Th` | the same key | incorrect | A γ among the reactants is not free: another reaction, no message |
 | `^60_27Co -> ^60_28Ni + ^0_-1e` | `⁶⁰₂₇Co ⟶ ⁶⁰₂₈Ni + ⁰₋₁e + γ` | form | "Those species are right — but the reaction also releases energy as the ray the question names: include it among the products." Where the key prints a γ product, it is required |
+| `^60_27Co* -> ^0_0γ + ^60_27Co`, `^{60}_{27}Co^{*} -> gamma + ^{60}_{27}Co` | `⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co` | correct | An excited nucleus's asterisk is read, `Co^*` and `Co^{*}` too; the nucleus is counted as its ground state, the asterisk being no number (the key's γ is still required, as the row above says) |
+| `^212_83Bi -> ^212_84Po* + beta` | `²¹²₈₃Bi ⟶ ²¹²₈₄Po + ⁰₋₁e` | correct | An asterisk typed against a key that prints none: the nuclide itself |
 
 - **The key is written in the book's print** (`²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P +
   ¹₀n`, a lepton's atomic number signed: `⁰₋₁e`, `⁰₊₁e`), every nuclide with

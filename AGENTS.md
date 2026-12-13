@@ -26,8 +26,8 @@ agent briefs beside it — versioned there, not re-derived per session.
 Chemistry 2e is `in-progress` (21 flat chapters, 114 sections, pinned
 November 9, 2026; the first book under `content/physical-sciences/`):
 its cover, `content/physical-sciences/chemistry/_index.md`, lists the
-chapters authored so far under `## Chapters` and the rest under "Planned
-contents", and its thirteen appendices are complete, the library's first
+chapters under `## Chapters`, each naming any section still being
+written, and its thirteen appendices are complete, the library's first
 reference pages (`appendices/<letter>-<slug>.md`, generated from the
 CNXML's tables and held to them cell by cell); `docs/subjects/chemistry.md`
 holds the source, the page skeleton, the exercise rules (only source-keyed

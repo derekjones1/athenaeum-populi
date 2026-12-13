@@ -184,3 +184,16 @@ test('a "missing species" item is a formula item, and every writing of a particl
   assert.equal(chemCanon('¹₀n', 'formula'), chemCanon('^{1}_{0} n', 'formula'));
   assert.equal(previewChem('beta+', 'formula'), 'β⁺');
 });
+
+test('an excited nucleus, its asterisk after the symbol, reads and balances as its ground state (21.3\'s ⁶⁰₂₇Co*; parent ruling December 12, 2026)', () => {
+  // The body display as the source prints it, and as \ce writes it.
+  assert.equal(previewNuclear('^60_27Co* -> ^0_0γ + ^60_27Co'), '⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co');
+  assert.equal(previewNuclear('^{60}_{27}Co^{*} -> ^{0}_{0}gamma + ^{60}_{27}Co'), '⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co');
+  assert.equal(previewNuclear('^60_27Co∗ -> ^60_27Co + γ'), '⁶⁰₂₇Co* ⟶ ⁶⁰₂₇Co + γ');
+  assert.equal(nuclearKeyProblem('⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co'), null, 'reads, balances, and is in the book\'s print');
+  assert.match(nuclearKeyProblem('⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₈Co'), /atomic number 28 on Co/);
+  // Counted as the nuclide itself: the asterisk typed against a key that prints none is the key.
+  assert.equal(grade('^212_83Bi -> ^212_84Po* + beta', '²¹²₈₃Bi ⟶ ²¹²₈₄Po + ⁰₋₁e').status, 'correct');
+  // Only an element's symbol takes one: a particle with an asterisk does not read.
+  assert.equal(grade('^1_0n* -> ^1_1p + beta', '¹₀n ⟶ ¹₁p + ⁰₋₁e').message, NUCLEAR_UNREAD);
+});

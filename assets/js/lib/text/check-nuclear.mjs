@@ -32,6 +32,10 @@
  *                gamma ray  γ, ^0_0γ
  *              the words alpha, beta, gamma wherever the Greek letter is;
  *              the Unicode minus and the subscript signs ₋ ₊ as - and +
+ *   excited    an element's nucleus with an asterisk after its symbol
+ *              (`^60_27Co*`, `Co^*`, `Co∗`): read and printed with it, and
+ *              counted as its ground state (same A and Z) — so it balances,
+ *              and against a key it is the nuclide itself
  *
  * WHAT IS COMPARED
  *
@@ -61,6 +65,8 @@ const LEPTONS = new Set(['e', 'β']);
 export function nuclearText(raw) {
   return String(raw ?? '').normalize('NFC')
     .replace(/[‐‑‒–—−]/g, '-')
+    // An excited nucleus's asterisk (21.3's ⁶⁰₂₇Co*): one spelling.
+    .replace(/[∗⁎]/g, '*')
     .replace(/[₊₋₀-₉]+/g, (run) => `_${[...run].map((c) => (c === '₊' ? '+' : c === '₋' ? '-' : SUBSCRIPTS.indexOf(c))).join('')}`)
     .replace(/[⁰¹²³⁴-⁹⁺⁻]+/g, (run) => `^${[...run].map((c) => (c === '⁺' ? '+' : c === '⁻' ? '-' : SUPERSCRIPTS.indexOf(c))).join('')}`)
     .replace(/\\(?:ce|text|mathrm)\b|[{}$]/g, '')
@@ -125,8 +131,13 @@ function readSide(text, anyCase) {
     if (['α', 'β', 'γ'].includes(one)) symbols.push(one);
     for (const symbol of new Set(symbols)) {
       const width = symbol.length;
-      const after = i + width;
-      const base = { coef, mass, atomic, atomicText, symbol, sign: null };
+      let after = i + width;
+      // An element's nucleus in an excited state, marked by an asterisk after
+      // its symbol (`Co*`, `Co^*`, 21.3's ⁶⁰₂₇Co* ⟶ ⁰₀γ + ⁶⁰₂₇Co): read, and
+      // counted as its ground state — the asterisk changes neither number.
+      const star = ELEMENTS.has(symbol) && text.slice(i, after) === symbol ? /^\s*(?:\^\s*)?\*/.exec(text.slice(after)) : null;
+      if (star) after += star[0].length;
+      const base = { coef, mass, atomic, atomicText, symbol, sign: null, ...(star ? { excited: true } : {}) };
       results.push({ species: base, end: after });
       if (LEPTONS.has(symbol)) {
         // A sign after the letter (β+, β^-, e-): attached, or after a caret.
@@ -247,7 +258,7 @@ export function printSpecies(species) {
     low = sub(LEPTONS.has(species.symbol) && species.atomic > 0 ? `+${species.atomic}` : String(species.atomic));
   }
   const tail = species.sign === null ? '' : species.sign > 0 ? '⁺' : '⁻';
-  return `${coef}${mass}${low}${species.symbol}${tail}`;
+  return `${coef}${mass}${low}${species.symbol}${tail}${species.excited ? '*' : ''}`;
 }
 
 /** What the field shows a learner it has read, or '' when it reads nothing yet. */

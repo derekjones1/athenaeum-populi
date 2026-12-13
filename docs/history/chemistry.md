@@ -18999,3 +18999,351 @@ and the new one). No page, key, or ledger record changed.
 
 Unchanged: Sections 21.3–21.6, then the Knowledge Check for chapters
 18–21.
+
+## Chemistry Sections 21.3–21.4, Radioactive Decay and Transmutation and Nuclear Energy — sixty-three errata logged, two stems completed after the blind solve, a keys-gate reading and four lints written or widened, and nine footers added on finished pages (December 12, 2026)
+
+The second run on chapter 21: Section 21.3 Radioactive Decay (m68854) and
+Section 21.4 Transmutation and Nuclear Energy (m68856). The landing and
+the cover now name four sections, with Sections 21.5 and 21.6 as being
+written; the two are still plain text wherever a page names them.
+
+Carried in from the last entry and decided here: γ stays free among the
+products (no key of either section prints a γ, an X-ray, or an excited
+nucleus), and ⁶⁰Co\* is read, for the one body display that prints it
+(21.3's cobalt-60 γ emission). Section 21.3 is now linked from 2.2, 2.5,
+16.1, and 21.1 (body text only). The four source defects known in 21.3
+(two parts each of printed 21 and printed 45) are corrected and logged.
+
+### The pages
+
+- **21.3.** 8 figures (the table of the types of decay stays the source's
+  image, with an extended description), 36 items: 8 fill-ins (the three
+  Check Your Learning and five Practice), 15 typed nuclear equations
+  (`answerForm="nuclear"`), 7 multiple choices, and 6 self-checks. 12 key
+  terms. 29 Source notes. The 14 end-of-section exercises the source
+  keys became 33 Practice items; 14 are omitted.
+- **21.4.** 11 figures, 11 items: 4 typed nuclear equations, 3 recall
+  items added on the page's own statements, 1 added multiple choice, and
+  3 self-checks. 18 key terms. 19 Source notes. No numeric key. Seven of
+  the notes are for statements the calendar has overtaken.
+- **Finished pages touched.** 2.2, 2.5, 16.1, and 21.1 name Section 21.3
+  and now link it. Pages 5.3, 12.4, 14.3, and 15.1 gained a footer clause
+  each (see Lints). No item on any of them was touched.
+
+### Answer forms and values
+
+The nuclear form was used on 21.3's printed 21, 29, and 45 and on 21.4's
+printed 47. The values agent proposed the numbers; the parent's decisions
+1–26 in the run facts said which stood. The ones that departed from the
+source:
+
+- **Printed 33** keys 0.9715 to four figures (`decimal sig-figs:4`): the
+  source rounds the exponent 1000/24,000 to 0.04 and prints 0.973.
+- **Printed 43** keys 17.0 MeV for the β⁺ process alone, with the
+  constants in one parenthesis and the masses said to be of neutral atoms;
+  the source's 17.5 is neither process.
+- **Example 3's Check Your Learning** is keyed 3.8 × 10⁹ y where the source
+  prints 3.7 × 10⁹, reached only with λ rounded first.
+- **Example 1** answers the question's data: 15 years and 2.0%. Its
+  results are 0.14 and 3.0 × 10¹ y, where the source prints 0.138 and
+  29.6.
+- **The decay-mode items (printed 27)** are five multiple choices with the
+  section's modes in its order and electron capture left out, since the
+  section says it cannot be told from positron emission.
+- **Printed 21(a) and 21(c), 45(b), and 45(c)'s first step** are corrected
+  equations (the signs and symbols the source printed wrongly).
+
+### Findings
+
+Sixty-three errata, 4154–4216: 36 for m68854 (21.3) and 27 for m68856
+(21.4). Erratum 3497 called m68856 "§21.5"; it now reads "§21.4".
+
+- **Seventeen corrected keys and model answers**, each with a Source note
+  and a disclosure line: 21.3 printed 19 (η to n), 21(a), 21(c), 31 (5770
+  to 5730), 33, 41 (the undefined "c = 0"), 43, 45(b), 45(c)'s first step,
+  the three examples' corrections (Example 1's λ line, (b), and (c);
+  Example 3's sum and its Check Your Learning); and, on 21.4, the
+  meitnerium atomic number (107 to 109), the doubled charge of the positron
+  in the solar equation, and printed 49's answer, which stopped short of
+  the question.
+- **Body claims corrected**: plutonium-239 printed as a radium symbol; the
+  carbon-14 dioxide printed as ¹⁴CO twice and doubled once; the Tc-99m
+  half-life in the table of medical isotopes (8.01 hours; 6.01); "the
+  actinide series" for the actinium series; the Jack Hills zircons as the
+  oldest known minerals, not rocks; the sentence on what decides electron
+  capture against positron emission, which named an activation energy;
+  the radiocarbon-dating key term; on 21.4, the fusion energy
+  (3.6 × 10¹¹ kJ, 150 times what the paragraph's own 0.7% gives) with its
+  two comparisons, "split the U-238 nuclei" for uranium-235, the coolant
+  loop sentence, carbon dioxide as a moderator, and the transuranium key
+  term.
+- **Kept with a Source note**: the Rb-87 half-life in two values (48.8
+  billion years in the body, 4.7 × 10¹⁰ y in the exercises), K-40, the
+  roentgenium half-life, the cobalt-60 γ lines, lead-208 as the test for
+  initial lead, "generally constant over time" for carbon-14, 1941 for
+  1942 in printed 41's stem, the Tc-99 stem of printed 37, "only about
+  0.1%", the fission discovery sentence (Meitner and Strassmann), "atomic
+  number 25 to 60", Rutherford's radium source, "nonfissionable" uranium-238.
+- **Calendar-overtaken** (21.4, one erratum, 4209): seven statements true
+  when written, each kept with a note giving the later fact.
+- **Alts** (ten errata, 4186–4189 and 4210–4215): the source alts of the
+  α-decay drawing, the decay-mode table, the decay-series graph, the
+  half-life graph, and, on 21.4, the CERN photograph, the fission-products
+  figure, the chain-reaction figure, the critical-mass figure, the
+  fission-bomb figure, the reactor figure, and the Fukushima map each
+  disagree with their image.
+- **Not logged**: the gamma row of the decay-type table (the source prints
+  the product beside the parent's numbers; kept as printed), I-131 and
+  Bi-209 against Appendix M, the 57,000-year limit, and the fissile and
+  fissionable pair as synonyms. The errata drafter's list of these, with
+  reasons, is in its report.
+
+### The readings
+
+- **Checkers.** 21.3: 6 defects (the sum of Example 3 that did not
+  retrace; carried λ values that were ln 2's while the line printed 0.693;
+  the footer not disclosing that printed 43's stem prints printed 45(b)'s
+  equation; `last-digit:1` on printed 43; printed 39(b)'s self-check bound
+  to part (a) by the gate; a footer clause false for the radium item). 21.4:
+  5 defects (printed 51's list markers read as added words; a hint that
+  printed an accept member of the item above it; two figure descriptions
+  that disagreed with their images; printed 49's incomplete answer).
+- **Claim pass.** 30 findings: 13 on 21.3 and 17 on 21.4.
+- **Second reader.** All 13 findings it was asked about were confirmed
+  with saved sources; it wrote 11 entries and a summary.
+- **Consistency reading.** 17 findings. The notable ones: a body link to
+  Appendix M that prints the radium-226 half-life the radium item keys;
+  `y` against `years` under one closing; the decay-mode multiple choice as
+  a use the playbook does not list; "the previous item" pointing from two
+  items below; the radium hint carrying the 22.4 L/mol the stem sends the
+  learner to fetch; the WebP footer clause missing; and the fissile key-term
+  line, the only one in the book with its alias before the dash.
+- **Rendered pages.** 22 tiles of 21.3, 18 of 21.4, and 2 of the landing,
+  read by three agents. At 390 px every page fits. Findings: on 21.3, five
+  cosmetic (Example 1's carried λ with no line tying it to the printed
+  one, a Source note between a display and its result sentence, Example 3's
+  carried values unexplained, italic β in the Rb stems, "decay rate" in the
+  math typeface), one misleading (printed 43's hint gave a learner who
+  reached the source's 17.5 no pointer), and two cosmetic (Unicode nuclides
+  in stems, printed 39(b)'s self-check pointing at the choice); on 21.4,
+  one misleading: the nuclear typing guide said nothing of a coefficient
+  or a signed atomic number (printed 47(b)–(d)).
+- **Fix check.** Every quotation of every Source note checked against its
+  saved file, every number recomputed. It proposed four text changes (two
+  per page), which the parent applied, and judgment calls; the
+  boron-8 hint stood as the author wrote it (J1), and the X-ray
+  self-check hint was left (J2).
+
+### Parent rulings that were wrong, and how each was caught
+
+- **`last-digit:1` on printed 43.** Decision 16 set it. The checker's
+  defect 4 read the playbook's rule (every factor printed in the stem is
+  `last-digit:0`) and the 21.2 sibling, and the rendered-page reader
+  recomputed it. `last-digit:0` stands.
+- **The 22.4 L/mol in printed 35's hint.** Decision 12 ordered the datum.
+  The checker and the consistency reading (C-F5) both said a hint is not
+  where a needed number lives. The hint now names the routes, no number.
+- **`\text{years}` on three displays.** Ruling 11 first wrote it. The
+  trials Clerk counted the book: `\text{y}` 20 times, `\text{years}` once.
+  The ruling was rewritten to `\text{y}`, and the King Tut display changed.
+- **"The fill-in above" for printed 39(b).** Ruling 13 first proposed it.
+  The trial counted "previous item" 48 times and "fill-in above" never.
+  The ruling became "stands"; the collision of the two rules is a For
+  Derek item.
+- **The hint sentence on printed 43.** Ruling 15 asked the hint to say that
+  the masses are of whole atoms and to count the electrons on each side;
+  the author wrote "ask what particles the mass of each atom given
+  includes", and the fix check proposed the longer sentence as a judgment
+  call. The author's wording stands, since the stem now says the masses are
+  of neutral atoms, electrons included.
+- **Upright β in the Rb-87 stems.** Ruling 18(3) asked for the body's
+  upright β. The author refused: the Notation lint rejects it in a stem.
+  The italic stands.
+- Two quotations the parent could not find in a saved file (a USGS
+  sentence and a World Nuclear Association restart count) were kept off
+  the pages by the rulings.
+
+### The gates, the blind solve, and the tools
+
+Five gate agents, each fixing a defect the pages found, each with a test (the fifth, on the table gate, is under "Counts at the gates"):
+
+- **Gate agent 1.** The keys gate read a nuclide symbol set as two
+  identifiers after its prescripts ("9 3 L i") as one symbol; a value
+  printed twice after its arithmetic ("0.04 = 0.973 or 97.3%") or
+  opening with "about" is read; a signed subscript one keeps its sign in
+  the swapped-word check. Round 2: the nuclear reader takes an asterisk
+  after an element symbol (`Co*`, an excited nucleus) exactly typed; the
+  lint `nuclear-step-unnamed`; the figures-differ search skips the
+  operands of a fraction; the Greek fold reads a superscript sign on a
+  letter.
+- **Gate agent 2.** The body balance lint reads a chain of arrows, each
+  step's particle over its arrow; reads a reaction split after its arrow;
+  reads a nuclear row aligned at `&->` (and the first row after
+  `\begin{aligned}`, never read before); `listMarkersDropped` for an
+  enumerated list; the keys gate binds a self-check to the part whose own
+  question it asks, and reads "part (a)" to "the previous item" as no
+  change.
+- **Gate agent 3.** `withoutAppendixParenthesis` also strips "is given in
+  [Section …](…)", which let printed 35 bind. Round 2: the nuclear typing
+  guide gains "Type a coefficient before the ^ and an electron's or
+  positron's atomic number with its sign: 2^2_1H, ^0_-1."; the playbook and
+  `documentation.test.mjs` pin it, and the browser test string is updated.
+- **Gate agent 4.** `withoutAddedParenthesis` in `keyed-units.mjs` sets
+  aside the playbook's single added datum parenthesis before binding
+  (printed 43 scored 0.4375 against the source stem, 0.75 after). It
+  returns nothing when the source stem ends with its own parenthesis.
+
+Each fix has its test file (`keyed-units.test.mjs`,
+`verify-source-keys.printed-twice.test.mjs`,
+`verify-source-keys.chapter-21.test.mjs`, `chemistry-ch17.test.mjs`,
+`chemistry-ch21.test.mjs`, `check-nuclear.test.mjs`), and a before-and-after
+`--verbose` diff of the whole corpus moved no verdict outside 21.3 and
+21.4. The nuclear grader's asterisk is in the playbook's "Nuclear
+equations". `docs/subjects/chemistry.md` also gained the stem-link rule's
+sentence for appendix rows.
+
+- **Counts at the gates.** Source keys: 9,493 confirmed (from 9,455), 10
+  failures on 21.3 awaiting their disclosure lines; coverage 6,224 of 6,224
+  (from 6,190); `verify:replay` 10,867 spans, none accepted.
+  At the close: source keys 9,491 confirmed with 0 failures (floor raised from 9,455; two self-checks moved from confirmed to disclosed by their `solution` lines), ten `DISCLOSED_DEVIATIONS` lines (seven keys, three solutions) and 32 decisions entries; coverage floor 6,224; `--min-exercises` 20,751 → 20,798; the ledger merged 47 author records and 38 solve records, `verify:ledger` at 20,798; the corpus map 888 → 890 sections, Chemistry 110 → 112 of 114. `npm test`: 13,218 tests, 0 failures. `verify:replay`, `source:verify`, `npm run build`, and `check:build` (8,636 of 20,000 files) pass. `verify:typed` on the chapter: 75 items typed, 0 not graded correct, and the same in the `--variants` pass. The browser suite: 216 passed, 2 skipped, with the typing guide's new string. The first full run was red at one gate no agent had run, `verify:source-tables`: the Tc-99m cell (6.01 for the source's 8.01, erratum 4159) needed its `SECTION_TABLE_NOTES` line, and the page reader took an `aligned` display of two reactions in one cell (21.4's seaborgium row) for no number at all; the reader now drops the display frame, with a test, and no other table's verdict moved. The same agent found that the section reading holds only each row's last numeric cell, so meitnerium's corrected atomic number (109 for 107, erratum 4192) is not read by the gate; reading every numeric cell would move five finished pages (3.1, 10.4, 11.4, 12.4, 14.7) and is left as its own run (For Derek).
+- **Blind solve** (Fable, 38 items): first pass 35 agree, 0 disagree, 3
+  flagged.
+  - Printed 43: a solver at 17.0 noted 17.5 as defensible. The stem
+    gained "the masses are those of neutral atoms, electrons included".
+  - Printed 45(c)'s first step: the solver would take the neutron capture
+    to uranium-239 (the step Section 21.4 teaches). The two closings now
+    name the step's product ("Enter the equation that forms neptunium-239,
+    for the first step.").
+  - Fissile, with fissionable as an accept member: adjudicated, stands.
+  - A fresh Fable solver re-solved the three completed items: 2 agree, 1
+    flagged (the neutron capture alternative, adjudicated: the stem names
+    neptunium-239, so the capture does not answer it; recorded for Derek).
+    **Final: 36 agree, 2 flagged and adjudicated, 0 unresolved.**
+  - The solver's other notes: the multiple choice and the self-check on
+    21.3 that "ask the same question word for word" are the playbook's
+    choice-with-reason pair, not a duplicate; the boron-8 stem that gives
+    away another item's equation (printed 45(b), the beryllium-8 part) is
+    the leak the footer discloses, the items being in different
+    objective groups.
+
+### Lints and tools
+
+- **On:**
+  - `body-link-appendix-row-key` (a body link to a lookup appendix whose
+    row is a fill-in's key, the stem not linking it). 9 hits on finished
+    pages, all true, each disclosed in a footer clause: 5.3 (the
+    SbCl₅ and NO items), 12.4 (the ³²P half-life), 14.3 (the hydrogen
+    sulfate ion's three items and the ammonia's two), 15.1 (BaSO₄).
+    21.3's radium-226 clause clears the tenth. Re-measured: 0 hits.
+  - `key-term-alias-before-dash` (0 hits on Chemistry; the chapter lint
+    runs on Chemistry only. Other books: Microbiology 8, Prealgebra 4,
+    unread).
+  - `hint-prints-sibling-accept` (0 hits; scoped to the `###` group, since
+    the whole Practice block gave 1 false positive).
+  - `nuclear-step-unnamed` (the gate agent's: 0 hits in 152 pages; 9
+    would hit without step closings).
+- **Widened:** the body balance lint (chains, split reactions, aligned
+  rows); the keys gate (above).
+- **Measured, no lint:** arithmetic of a worked example's display (10
+  two-operand sums in the book, 2 with a power of ten, all hold).
+- Not widened: chemical `&->` rows (36 of 68 would flag; see For Derek).
+
+### Word counts
+
+Documents edited this run, in words, before → after: playbook
+(`docs/subjects/chemistry.md`) 44,425 → 44,736; `run.md` 8,367 → 8,404;
+`author.md`, `checker.md`, and `solve.md` unchanged (4,773; 4,124; 1,541).
+The report's other lines that read other than "as recorded" are counted
+since each document's last consolidation, not since this run:
+`chemistry.md` +6,932 (+18.3%); `run.md` +1,033; `claim-pass.md` +1,666 at
+2,544; `kc-run.md` +484 at 3,653; `checker.md` +304; `author.md` +190;
+`knowledge-check-playbook-chemistry.md` +143 at 3,465; `solve.md` +128;
+`authoring-playbook.md` +123 at 7,698; `math.md` +41; `life-sciences.md`
++16; `kc-prompts/author.md` +14; `brief-knowledge-check.md` +6;
+`anatomy-physiology.md`, `microbiology.md`, and
+`knowledge-check-playbook-life-sciences.md` +5 each; the anatomy
+`closeout-clerk.md` −18 at 321. Readers: Chemistry
+section author 26,791, section checker 26,997, parent 16,382.
+`\dfrac` watch: none this chapter.
+
+### Agents
+
+Opus: 19. Five gate agents, two authors, two checkers, the values agent,
+the claim pass, the second reader, the consistency reader, three
+rendered-page readers, the fix check, the lint agent, and the close-out
+agent for steps 1–5. Sonnet: 4. The run-facts Clerk, the trials Clerk, the
+errata drafter, and this history Clerk. Fable: 2, the blind solve and its
+re-solve. `reader:measure`: both authors and both checkers read the required part whole, the 21.4 author after one resumption for playbook lines 620–911, which changed nothing.
+
+### What the parent did not do as the recipe says
+
+- The parent linked 21.3 from 2.2, 2.5, 16.1, and 21.1 itself, where the
+  recipe names a fixer.
+- The parent applied the fix check's four text changes itself.
+- The close-out agent for steps 1–5 ran on Opus, not Sonnet.
+- The parent's own decisions 12 and 16 (above) set a number in a hint and
+  a `last-digit` that two readers refuted.
+- The two author rounds were four: rounds 3 and 4 were the rulings round
+  and the solve's two stems.
+
+### For Derek
+
+1. **The decay-mode items (printed 27) are 4-option multiple choices**, a
+   use the playbook's "Multiple choice stays open" rows do not list.
+   *Recommendation:* approve a row for a closed set the section names;
+   the alternative is a typed field or self-checks.
+2. **Printed 43 is graded at 17.0 MeV for β⁺ with atomic masses**
+   (two electron masses), against the source's 17.5; the stem now says
+   the masses are of neutral atoms. *Recommendation:* keep; the alternative
+   is a self-check carrying the source's value.
+3. **Printed 33 is keyed 0.9715 to four figures** by the whole-number rule
+   (24,000 y read as given). *Recommendation:* keep.
+4. **Printed 43's stem prints the daughter that printed 45(b) asks for**,
+   disclosed in the footer only, the items being in different objective
+   groups. *Recommendation:* reorder or reword in a re-review, not now.
+5. **The nuclear typing guide is six lines at 390 px** after its new
+   sentence (seven at 320; the Greek variant seven and nine, the book's
+   longest). *Recommendation:* leave until a learner report.
+6. **Playbook gaps to settle:** figures of unasked intermediates; the WebP
+   footer clause; "the previous item" against the shared-stem rule;
+   chemical `&->` aligned rows unread by the balance lint (36 of 68 would
+   flag, nearly all 4.2's half-reaction steps). *Recommendation:* one
+   hardening run before the Knowledge Check.
+7. **Section 21.4 teaches the ²³⁹U intermediate** while 21.3's printed
+   45(c) first step is keyed without it (the stem now names the product).
+   *Recommendation:* keep the source's key.
+8. **The other-books hits of `key-term-alias-before-dash`** (Microbiology
+   8, Prealgebra 4; the Chemistry lint does not read them). *Recommendation:*
+   a re-review item for Microbiology only; Prealgebra's are qualifiers,
+   not aliases.
+9. **Two footer clauses the errata drafter found missing:** 21.3's printed
+   33 (the corrected key with its Source note) and 21.4's fission-bomb alt.
+   Both were added at the close-out, footers only, with no item re-hashed. Nothing to decide.
+
+10. **A Link to Learning whose address no longer lands has no rule.** On
+    21.4, on December 12, 2026, `openstax.org/l/16CERNvideo` and
+    `16wastemgmt` redirected to pages answering 404 and `16nucreactors` to
+    one refusing automated requests (403); the page keeps all three as
+    printed and its footer is silent, as 10.6, 15.1, 12.7, and 6.3 are,
+    while 1.4's footer says what its dead link returned and 2.4 replaced
+    its link. *Recommendation:* write the rule in 1.4's form (keep the
+    link, the footer says what it returned and when), with a lint fed by
+    `check:external-links`, and apply it to the five pages in one
+    hardening run.
+11. **`verify:source-tables` reads only the last numeric cell of a section
+    table's row.** Meitnerium's corrected atomic number is disclosed by its
+    Source note and erratum 4192 but not held by the gate. *Recommendation:*
+    widen the reading to every numeric cell in the same hardening run; the
+    five pages it would move (3.1, 10.4, 11.4, 12.4, 14.7) each need
+    adjudication.
+12. **`AGENTS.md` said the cover lists unwritten chapters under "Planned
+    contents"**, a heading the cover no longer has; the sentence was
+    corrected in this run. Nothing to decide.
+
+Carried, unchanged: the items of the entries above.
+
+### Next
+
+Sections 21.5–21.6 (Uses of Radioisotopes; Biological Effects of
+Radiation), which finish chapter 21; then the Knowledge Check for
+chapters 18–21.

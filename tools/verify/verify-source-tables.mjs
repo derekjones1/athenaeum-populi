@@ -365,7 +365,11 @@ export function compareTables(moduleXml, markdown, notes = {}) {
  */
 export const SECTION_TABLE_BOOKS = Object.freeze(['chemistry']);
 // Each entry is a correction the page's Source note under the table states
-// (measured December 3, 2026: these sixteen, and no other difference).
+// (measured December 3, 2026: these sixteen, and no other difference; 21.3's
+// Tc-99m added December 12, 2026). The reading holds a row's LAST numeric
+// cell only, so a correction in another column (21.4's meitnerium, 107 → 109,
+// erratum 4192) is not read and cannot be listed here: a deviation would be
+// stale.
 export const SECTION_TABLE_NOTES = Object.freeze({
   'chemistry-bundle:m68724': {
     deviations: [
@@ -399,6 +403,11 @@ export const SECTION_TABLE_NOTES = Object.freeze({
     deviations: [
       ['+0.558', '+0.595', '17.3: erratum 3496, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)'],
       ['-0.3505', '-0.3588', '17.3: erratum 3896, the value Appendix L of this book prints (TABLE_NOTES m68870; Source note)'],
+    ],
+  },
+  'chemistry-bundle:m68854': {
+    deviations: [
+      ['8.01', '6.01', '21.3: erratum 4159, the half-life of Tc-99m is 6.01 hours, as Section 21.5 of the source prints twice and the IAEA Live Chart gives (6.0072 h) (Source note)'],
     ],
   },
 });

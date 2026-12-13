@@ -207,6 +207,23 @@ test('a part the page restated is still its part, under its own lead-in only', (
   assert.equal(plain('14.98 + 27,340 + 84.7593'), plain('14.98 + 27340 + 84.7593'));
 });
 
+test('a nuclide symbol the source sets as two identifiers after its prescripts is the page\'s one symbol (21.3\'s printed 9(d))', () => {
+  // The CNXML's <mtext>L</mtext><mtext>i</mtext> after "9 3" renders "Li"; the page prints ⁹₃Li.
+  const lead = 'The following nuclei do not lie in the band of stability. How would they be expected to decay?';
+  assert.equal(plain(`${lead} 9 3 L i`), plain(`${lead} ⁹₃Li`));
+  assert.equal(plain('228 90 T h'), plain('²²⁸₉₀Th'));
+  // Only after prescripts, and only an element's symbol: "B e" is beryllium there, "X y" never.
+  assert.equal(plain('8 4 B e'), plain('⁸₄Be'));
+  assert.notEqual(plain('9 3 X y'), plain('⁹₃Xy'));
+  assert.notEqual(plain('a L i'), plain('a Li'));
+  const nuclide = (mass, atomic, ...symbol) => `<m:math xmlns:m="http://www.w3.org/1998/Math/MathML"><m:mrow><m:msubsup><m:mrow/><m:mrow><m:mn>${atomic}</m:mn></m:mrow><m:mn>${mass}</m:mn></m:msubsup>${symbol.map((letters) => `<m:mtext>${letters}</m:mtext>`).join('')}</m:mrow></m:math>`;
+  const xml = cnxml(`<section class="exercises">${exercise('fs-li', [lead, `(a) ${nuclide(235, 92, 'U')}`, `(b) ${nuclide(9, 3, 'L', 'i')}`], '(a) α decay; (b) β decay')}</section>`);
+  const units = keyedUnits(xml);
+  const verdict = judgeKeyedUnit({ type: 'multiplechoice', question: `${lead.replace('nuclei do not lie', 'nucleus does not lie').replace('would they', 'would it')} ⁹₃Li`, options: ['α decay', 'β decay'], answer: 'β decay' }, units);
+  assert.equal(verdict?.exercise.id, 'fs-li(b)');
+  assert.equal(verdict.status, 'confirmed');
+});
+
 test('a text-in is confirmed when its part\'s answer prints the name, or reads as the same formula or equation', () => {
   // Chemistry 2e 2.7 and 4.1, as the CNXML prints them: subscripts in <sub>,
   // an equation in spaced MathML text.

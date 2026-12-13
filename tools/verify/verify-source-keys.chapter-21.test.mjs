@@ -10,8 +10,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { judgeKeyedUnit, linkedModule } from './verify-source-keys.mjs';
-import { keyedUnits } from '../lib/keyed-units.mjs';
+import { judgeKeyedUnit, linkedModule, listMarkersDropped, swappedWords, withoutAppendixParenthesis } from './verify-source-keys.mjs';
+import { keyedUnits, unitFor, unitScore, withoutAddedParenthesis } from '../lib/keyed-units.mjs';
 import { chemKeyProblem } from '../../assets/js/lib/text/check-chem.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -110,4 +110,90 @@ test('a stem that prints every mass its key uses: a unit or two from the print i
   assert.deepEqual(cleared.failures, []);
   assert.equal(cleared.differences.length, 0);
   assert.ok(cleared.used.has(filed));
+});
+
+test('a lepton\'s sign corrected in a self-check\'s equation is a word changed (21.3\'s printed 3(a))', () => {
+  // The source prints the positron where the β particle belongs; `plain` drops a subscript's sign.
+  const source = 'conversion of a neutron to a proton:^{1}_{0} n ⟶^{1}_{1} p +^{0}_{+1} e ';
+  assert.deepEqual(swappedWords('conversion of a neutron to a proton: $\\ce{^{1}_{0}n -> ^{1}_{1}p + ^{0}_{-1}e}$', source), [['subplusonee', 'subminusonee']]);
+  assert.deepEqual(swappedWords('conversion of a neutron to a proton: ¹₀n ⟶ ¹₁p + ⁰₋₁e', source), [['subplusonee', 'subminusonee']]);
+  assert.deepEqual(swappedWords('conversion of a neutron to a proton: $\\ce{^{1}_{0}n -> ^{1}_{1}p + ^{0}_{+1}e}$', source), [], 'the source\'s own sign');
+  assert.deepEqual(swappedWords('conversion of a neutron to a proton: ¹₀n ⟶ ¹₁p + ⁰₊₁e', source), []);
+});
+
+test('21.3\'s printed 25: a positron set as math, "$\\beta^{+}$", pairs the stem, the page\'s added constants and closing beside it', { skip }, () => {
+  const stem = 'A $\\ce{^{8}_{5}B}$ atom (mass = 8.0246 amu) decays into a $\\ce{^{8}_{4}Be}$ atom (mass = 8.0053 amu) by loss of a $\\beta^{+}$ particle (mass = 0.00055 amu) or by electron capture. How much energy (in millions of electron volts) is produced by this reaction? (Use 1 amu = $1.6605 \\times 10^{-27}$ kg, $c$ = $2.998 \\times 10^{8}$ m/s, and 1 MeV = $1.602 \\times 10^{-13}$ J.) Enter the energy produced by the loss of a $\\beta^{+}$ particle, in MeV.';
+  const verdict = (answer) => judgeKeyedUnit({ type: 'fillin', question: stem, answer, form: 'sig-figs:3 last-digit:1' }, m54);
+  assert.equal(verdict('17.5')?.status, 'confirmed', 'paired with its unit, not left unmatched');
+  assert.equal(verdict('17.0')?.status, 'key-differs', 'a correction, which needs its key entry');
+});
+
+test('21.3\'s printed 15: the operands of the fraction the answer works through are no print of the key to other figures', { skip }, () => {
+  const stem = '²³⁹Pu is a nuclear waste byproduct with a half-life of 24,000 y. What fraction of the ²³⁹Pu present today will be present in 1000 y? Enter the fraction as a decimal.';
+  const verdict = judgeKeyedUnit({ type: 'fillin', question: stem, answer: '0.9715', form: 'decimal sig-figs:4 last-digit:0' }, m54);
+  assert.equal(verdict?.status, 'key-differs');
+  assert.doesNotMatch(verdict.detail, /prints "1"/);
+});
+
+test('21.3\'s printed 39(b): a part that restates the earlier part\'s data is bound to the part whose question it asks', { skip }, () => {
+  const stem = 'A sample of rock was found to contain 8.23 mg of rubidium-87 and 0.47 mg of strontium-87. The half-life of the decay of rubidium by $\\beta$ emission is $4.7 \\times 10^{10}$ y. If some $\\ce{^{87}_{38}Sr}$ was initially present in the rock, would the rock be younger, older, or the same age as the age calculated in the previous item? Explain your answer.';
+  assert.equal(unitFor(stem, m54, { type: 'selfcheck', practice: true })?.id, 'fs-idp60953824(b)');
+  assert.equal(unitFor(stem, m54, { type: 'multiplechoice', practice: true })?.id, 'fs-idp60953824(b)');
+  // (a)'s own item, which asks no question, stays (a)'s.
+  const own = 'A sample of rock was found to contain 8.23 mg of rubidium-87 and 0.47 mg of strontium-87. Calculate the age of the rock if the half-life of the decay of rubidium by $\\beta$ emission is $4.7 \\times 10^{10}$ y. Enter the age in billions of years.';
+  assert.equal(unitFor(own, m54, { type: 'fillin', practice: true })?.id, 'fs-idp60953824(a)');
+  // "part (a)" named by its position is no change.
+  const source = 'The rock would be younger than the age calculated in part (a). If Sr was originally in the rock, the amount produced by radioactive decay would equal the present amount minus the initial amount.';
+  assert.deepEqual(swappedWords(source.replace('part (a)', 'the previous item'), source), []);
+  assert.equal(swappedWords(source.replace('part (a)', 'part (b)'), source).length, 1, 'another letter is a change');
+});
+
+test('21.4\'s printed 51: a numbered list\'s markers in a model answer are no words added', () => {
+  const source = 'A nuclear reactor consists of the following: A nuclear fuel. A fissionable isotope must be present. A moderator. A moderator slows neutrons. A coolant. The coolant carries heat. A control system. Control rods absorb neutrons. A shield and containment system. It protects workers.';
+  const numbered = 'A nuclear reactor consists of the following: 1. A nuclear fuel. A fissionable isotope must be present. 2. A moderator. A moderator slows neutrons. 3. A coolant. The coolant carries heat. 4. A control system. Control rods absorb neutrons. 5. A shield and containment system. It protects workers.';
+  assert.deepEqual(swappedWords(numbered, source), []);
+  assert.deepEqual(swappedWords(numbered.replace(/\d\. /g, '- '), source), [], 'bulleted');
+  assert.equal(listMarkersDropped(numbered), source);
+  // Numbers that do not count from 1 are words: "3. A coolant." alone is kept.
+  assert.equal(listMarkersDropped('It boils at 100. A coolant is water.'), 'It boils at 100. A coolant is water.');
+  assert.equal(listMarkersDropped('Step 2. Then 3. Then.'), 'Step 2. Then 3. Then.');
+});
+
+test('21.3\'s printed 35: a parenthesis sending the learner to a section\'s datum is no word of the stem, and the key is held', { skip }, () => {
+  const stem = 'If 1.000 g of $\\ce{^{226}_{88}Ra}$ produces 0.0001 mL of the gas $\\ce{^{222}_{86}Rn}$ at STP (standard temperature and pressure) in 24 h, what is the half-life of ²²⁶Ra in years?';
+  const pointer = ' (The standard molar volume of a gas at STP is given in [Section 9.2 Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas Law](/physical-sciences/chemistry/09-gases/02-relating-pressure-volume-amount-and-temperature-the-ideal-gas-law/).)';
+  const fillin = (answer) => ({ type: 'fillin', question: stem + pointer, answer, answerForm: 'sig-figs:1 last-digit:0' });
+  assert.equal(status(fillin('2\\times10^{3}'), m54), 'confirmed');
+  assert.equal(status(fillin('3\\times10^{3}'), m54), 'key-differs', 'a wrong key is refused');
+  assert.equal(withoutAppendixParenthesis(stem + pointer), stem);
+  assert.equal(withoutAppendixParenthesis(`${stem} (Standard entropies are in [Appendix G](/x/).)`), stem);
+  // The source's own words around a link, and a parenthesis that is no pointer, are kept.
+  const kept = `${stem} (Use the volume from [Section 9.2](/x/).)`;
+  assert.equal(withoutAppendixParenthesis(kept), kept);
+});
+
+test('21.3\'s boron-8 energy exercise: the one parenthesis added after the source\'s last sentence is no word of the stem, and the key is held', { skip }, () => {
+  const stem = 'A $\\ce{^{8}_{5}B}$ atom (mass = 8.0246 amu) decays into a $\\ce{^{8}_{4}Be}$ atom (mass = 8.0053 amu) by loss of a $\\beta^+$ particle (mass = 0.00055 amu) or by electron capture. How much energy (in millions of electron volts) is produced by this reaction?';
+  const datum = ' (The masses given are those of the neutral atoms, electrons included. Use 1 amu = $1.6605 \\times 10^{-27}$ kg, $c$ = $2.998 \\times 10^{8}$ m/s, and 1 MeV = $1.602 \\times 10^{-13}$ J.)';
+  const enter = ' Enter the energy produced by the loss of a $\\beta^+$ particle, in MeV.';
+  const fillin = (answer) => ({ type: 'fillin', question: stem + datum + enter, answer, answerForm: '' });
+  // The page's exact item: its corrected key is judged against the source's 17.5 MeV.
+  assert.equal(status(fillin('17.0'), m54), 'key-differs');
+  assert.equal(status(fillin('17.5'), m54), 'confirmed');
+  assert.equal(withoutAddedParenthesis(stem + datum, 'How much energy is produced?'), stem);
+  // Only a parenthesis that opens a sentence of its own and closes the text.
+  assert.equal(withoutAddedParenthesis(`${stem} (in MeV)`.replace('reaction? (in MeV)', 'reaction (in MeV)'), ''), null);
+  assert.equal(withoutAddedParenthesis(`${stem}${datum} Then explain.`, ''), null);
+});
+
+test('a parenthesis the source prints at the end of its stem still counts', () => {
+  // A source stem that closes with its own parenthesis: the page's changed
+  // parenthesis is read against it, never set aside.
+  const unit = { id: 'x', group: 'x', keyed: true, partText: null, stem: 'What volume of oxygen is produced by the decomposition of the sample at room temperature and normal pressure? (Assume the gas behaves ideally and the sample decomposes completely to oxygen.)' };
+  const changed = 'What volume of oxygen is produced by the decomposition of the sample at room temperature and normal pressure? (Treat the vapour pressure of the water collected over it, which the chapter tabulates at every common laboratory temperature, as part of the gas.)';
+  assert.equal(withoutAddedParenthesis(changed, unit.stem), null);
+  assert.equal(unitScore(unit, changed, { type: 'fillin' }).score, 0, 'the changed parenthesis counts against the overlap');
+  // The same words where the source closes with no parenthesis are set aside.
+  const plainUnit = { ...unit, stem: unit.stem.replace(/ \(.*\)$/, '') };
+  assert.ok(unitScore(plainUnit, changed, { type: 'fillin' }).score >= 0.5);
 });

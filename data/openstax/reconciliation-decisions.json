@@ -14462,6 +14462,361 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4149,
       "rationale": "Example 3 closes its energy line with the unit kg⋅m/s², a newton, where the joule is kg⋅m²/s². Corrected on the page and in the footer; see the errata entry's Local handling. Decided December 11, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp76857680"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4154,
+      "rationale": "The half-life paragraph prints the half-life of 24,000 years for ²³⁹₉₄Ra, radium's symbol beside plutonium's atomic number; the nuclide is plutonium-239, as printed exercise 33 says. The page prints ²³⁹₉₄Pu, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idm42894208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4156,
+      "rationale": "The section says the choice between electron capture and positron emission is decided by kinetic factors and the smaller activation energy; nuclear decay has no activation energy, and positron emission needs a parent atom heavier than the daughter by at least two electron masses (DOE Fundamentals Handbook). The page states the mass requirement, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp54304864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4157,
+      "rationale": "The decay-series paragraph names the uranium-235 chain the actinide series; it is the actinium series, and the actinide series is the row of elements Section 19.1 defines. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp14399952"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4159,
+      "rationale": "The table of isotopes important to medicine prints the half-life of Tc-99m as 8.01 hours; it is 6.01 hours, as Section 21.5 prints. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp25818480"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4160,
+      "rationale": "The carbon-14 paragraph writes the atmospheric carbon dioxide as ¹⁴CO and ¹²CO in two sentences; the page prints CO₂, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp17616736"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4164,
+      "rationale": "Example 1 prints λ = 0.693/5.27 y = 0.132 y⁻¹, and 0.693/5.27 is 0.131; the page writes the middle term with ln 2 and carries the digits, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp16374688"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4165,
+      "rationale": "Example 1(b) prints the fraction of cobalt-60 left after 15 years as 0.138, worked from a rounded decay constant and to three figures where the question's 15 years gives two; the page prints 0.14, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idm21044912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4166,
+      "rationale": "Example 1(c) prints the time for cobalt-60 to fall to 2.0% as 29.6 y, worked from a rounded decay constant and to three figures where 2.0% gives two; the page prints 3.0 × 10¹ y, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp55701552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4170,
+      "rationale": "The rock-dating paragraph calls the Jack Hills zircons the oldest known rocks on earth; they are the oldest known minerals. The page reads minerals, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp133528864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4171,
+      "rationale": "Example 3 prints the total moles of uranium-238 as 5.25 × 10⁻⁷, the sum of two already-rounded values; the page prints the sum with the digits carried, 5.24366 × 10⁻⁷, with the section's one Source note on rounded intermediates and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp133528864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4172,
+      "rationale": "The answer to Example 3's Check Your Learning prints 3.7 × 10⁹ y; the stem's masses and half-life, carried unrounded, give 3.8 × 10⁹ y. The item keys 3.8 × 10⁹, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp179707392",
+        "fs-idm42065648"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4173,
+      "rationale": "The Key terms definition of radiocarbon dating gives a range of 30,000–50,000 years, where the body says the method is accurate up to about 30,000 years and reasonable to about 50,000; the page brings the definition to the body's range, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp13838752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4174,
+      "rationale": "The answer to printed exercise 19 names the neutron by the letter η; the model answer writes n, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp50277600"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4175,
+      "rationale": "The answer to printed exercise 21(a) prints the positron's charge in the equation for β emission, so it does not balance in atomic number. The item keys ¹₀n ⟶ ¹₁p + ⁰₋₁e, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp50277600"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4176,
+      "rationale": "The answer to printed exercise 21(c) prints ¹₀p, a proton symbol with the neutron's numbers, for the neutron. The item keys ¹₁p + ⁰₋₁e ⟶ ¹₀n, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp87827184"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4177,
+      "rationale": "The model answer to printed exercise 31 gives the half-life of carbon-14 as 5770 years, three times, where the section gives 5730; the model answer prints 5730, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp18159360"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4178,
+      "rationale": "The answer to printed exercise 33 prints 0.973, from the exponent 1000/24,000 rounded to 0.04; the stem's data carried unrounded give 0.9715. The item keys 0.9715, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp226288768"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4180,
+      "rationale": "The model answer to printed exercise 41 opens “c = 0”, a symbol the section never defines, and the stem does not state the half-life its answer needs; the stem gives the half-life of ²³⁹Pu in parentheses and the model answer opens with what the stem's data give, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp168859936"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4182,
+      "rationale": "The answer to printed exercise 43 prints 17.5 MeV, the energy of neither process the stem names; the stem's masses give 17.0 MeV for the β⁺ process, which the page asks for alone. The item keys 17.0, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp92569456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4183,
+      "rationale": "The answer to printed exercise 45(b) writes the positron as an electron, so the equation does not balance. The item keys ⁸₅B ⟶ ⁸₄Be + ⁰₊₁e, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp92569456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4184,
+      "rationale": "The answer to the first step of printed exercise 45(c) writes the electron's symbol as “Np”. The item keys ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68854",
+      "sourceElementIds": [
+        "fs-idp79391408",
+        "fs-idm12472048",
+        "fs-idp133528864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4185,
+      "rationale": "The three worked examples round an intermediate value and use it again; the page prints each such value with the digits carried, the results otherwise the same, with one Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm128006320"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4192,
+      "rationale": "The table of transuranium elements prints meitnerium's atomic number as 107, which is bohrium's; meitnerium is 109, as the table's own reaction shows. The page prints 109, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm313917616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4193,
+      "rationale": "The fission paragraph says the slow neutrons split “the U-238 nuclei” in a sentence about uranium-235 atoms; the page reads U-235. Corrected on the page, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm227090448"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4197,
+      "rationale": "The moderator paragraph lists carbon dioxide among the materials some reactors use as moderators; it is a coolant, and the page drops it from the list, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm17481184"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4198,
+      "rationale": "The coolant paragraph says the two loops counteract the transfer of radioactivity “from the reactor to the primary coolant loop”, the loop that passes through the reactor; the page names the direction in which the second loop keeps radioactivity, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm178516816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4202,
+      "rationale": "The fusion paragraph prints the energy of the net solar fusion reaction as 3.6 × 10¹¹ kJ per mole of helium, 150 times what its own 0.7% mass loss gives; the page prints 2.5 × 10⁹ kJ, worked from that mass loss, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm178516816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4203,
+      "rationale": "The fusion paragraph calls the fusion energy “somewhat larger” than the energy of the fission of one mole of uranium-235; per mole it is smaller, and the page says so with the corrected energy's Source note and footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm178516816"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4204,
+      "rationale": "The fusion paragraph calls the fusion energy “over 3 million times larger” than the energy of burning a mole of octane; worked from the corrected energy it is over 400,000 times larger, and the page says so with the corrected energy's Source note and footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm273862304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4205,
+      "rationale": "The net solar fusion equation prints the positron as ⁰₊₁e with a second charge sign, “e+”; the page writes ⁰₊₁e as the table of particles in Section 21.2 prints it, with a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm187730368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4207,
+      "rationale": "The Key terms definition of a transuranium element says these elements do not occur in nature, and Section 21.3 says plutonium was detected in natural uranium deposits; the page qualifies the definition for those traces, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68856",
+      "sourceElementIds": [
+        "fs-idm39373072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4208,
+      "rationale": "The answer to printed exercise 49 explains why fusion needs a very high temperature and says nothing of fission, which the question also asks about; the model answer adds a sentence on why fission needs no high temperature, with a Source note and a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
     }
   ]
 }

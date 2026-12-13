@@ -1057,6 +1057,10 @@
   "01a872bec77dad36": {
    "verdict": "ok"
   },
+  "01a9cf7cdc44cb10": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp13838752 (printed 19): source solution, η corrected to n (decision 18); hint now names 21.2's table of particles (rulings 17)"
+  },
   "01b3e92a6cbcaae2": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663494542 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -3285,6 +3289,14 @@
   "055b62ed33953f9c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "05626752e92433e6": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp133528864 (note fs-idp66566112): source 3.7e9 y; recomputed 3.77e9 y by mass numbers (decision 22), corrected key 3.8e9",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -6408,6 +6420,14 @@
     "result": "agrees"
    }
   },
+  "0b00dfaeaea98ab9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp168859936 (printed 43): source 17.5 MeV; β⁺ with atom masses Δm 0.0182 amu → 16.956 MeV → 17.0; last-digit:0 by parent ruling (stem prints every constant); hint rewritten; hint asks what each atom's mass includes (rulings 15, nearest the Hints rule allows); stem states the masses are of neutral atoms, electrons included (blind solve)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0b01848b2222f4e5": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -7422,6 +7442,14 @@
   "0ccb38197687b684": {
    "verdict": "ok",
    "note": "KC 1 3.3 § Plasmids, m58792 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0ccc87242fd4ab14": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 2 of 7",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -8996,6 +9024,10 @@
   "0f5b37950f58253c": {
    "verdict": "ok",
    "note": "KC 2 7.5 § body Development of the Vertebral Column and Thoracic cage (fs-id2662269), Homeostatic Imbalances: Craniosynostosis (fs-id2578821), paragraphs fs-id2339105 and fs-id2080729, m46348"
+  },
+  "0f5df15c9fefe058": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm210381584, model answer = solution fs-idm210380176 verbatim"
   },
   "0f68102bf2f0996f": {
    "verdict": "ok",
@@ -18669,6 +18701,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idp23072; key = source solution, re-derived against the CNXML and recomputed from the periodic table"
   },
+  "1fbdaab6a18d588e": {
+   "verdict": "ok",
+   "note": "select-the-term from body sentence \"An amount of material in which there is an increasing rate of fission is known as a supercritical mass.\" (para fs-idm210900592); options the three masses that paragraph defines, in its order; hint reworded to drop \"fissionable\"",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1fc0d248499e9dab": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs); re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -22876,6 +22916,10 @@
     "result": "agrees"
    }
   },
+  "275611e1b1aa3b77": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm39373072, model answer = solution fs-idm189652432 verbatim; one sentence added on fission (parent ruling), built on body para fs-idm313917616 \"is induced by bombardment with neutrons\", disclosed with Source note and footer"
+  },
   "27597e5cdf3d018c": {
    "verdict": "ok",
    "note": "KC 3 16.2 § Language and Speech, m46650",
@@ -24698,6 +24742,14 @@
   "2aa56fb8b27927c4": {
    "verdict": "ok",
    "note": "KC 4 19.4 § Heart Rates, m46672",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2aa6a681dbe43b7a": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idp79391408 (note fs-idp123030208): 11.1 days; recomputed 11.113 d",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -27128,6 +27180,14 @@
    "verdict": "ok",
    "note": "Model answer draws on the Stage 1-3 list (viral load and CD4 counts per stage) plus the antibody-timing sentence in the diagnosis paragraph ('It can take weeks or months for the body to produce antibodies...'); covers viruses, antibodies, and CD4 T cells as the stem asks. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "2ee7102f9f835dc2": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92569456 part (c) second equation; closing names the step (blind solve)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2ee99edd3a1edfb8": {
    "verdict": "ok",
    "note": "Locally authored textin from glossary definition 'carotenoid' (fs-idm4469216): 'photosynthetic pigment (yellow-orange-red) that functions to dispose of excess energy'. Prompt paraphrases the meaning without using the answer word; answer matches the glossary term exactly.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -28688,6 +28748,14 @@
   "317b5d08930f1291": {
    "verdict": "ok",
    "note": "KC 5 21.4 § Viroids, m66540 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3180ec8f83ca3a1b": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54341232 part (a): positron emission",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -32362,6 +32430,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "38595257c9b91c5f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92569456 part (c) first equation: source prints the electron as Np; corrected ⁰₋₁e (decision 17); closing names the step's product (blind solve)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The closing now names the step by its product — \"Enter the equation that forms neptunium-239, for the first step.\" — and the stem says neptunium-239 forms from the reaction of uranium-238 with a neutron (m68854 exercise fs-idp92569456(c), keyed ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e, the electron's symbol corrected). The capture to ²³⁹₉₂U that Section 21.4 prints does not form neptunium-239, so the stem rules it out; the first solve flagged the same alternative before the closing named the product. Key stands; the cross-module difference is recorded for Derek."
    }
   },
   "385ccd6fc817268d": {
@@ -37167,6 +37244,14 @@
     "result": "agrees"
    }
   },
+  "40fc643d65cba7c1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm122155008 part (d); key balances (A 264=264, Z 105=105)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "41011df8bd297d9b": {
    "verdict": "ok",
    "note": "summary cloze from § summary: \"Plants also have chemical defenses, including toxic secondary metabolites and hormones, which elicit additional defense mechanisms.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -37432,6 +37517,14 @@
    "note": "author-built from § Nucleus: \"In contrast to the single chromosome in most prokaryotes, eukaryotic cells possess multiple chromosomes that must be replicated and strateg…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "416c42ed767572e8": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54341232 part (c): positron emission",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -38123,6 +38216,14 @@
   "428e5cccd745c649": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "428fec5262ec64cf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 1 of 7",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -40489,6 +40590,14 @@
     "result": "agrees"
    }
   },
+  "46b3aa43596f0922": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp120962800 (printed 35): 2 × 10³ y; recomputed 1881 y (22.4 L/mol, 226 g/mol); hint rewritten without the mole-for-mole step; hint without 22.4 L/mol (rulings 14)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "46b654c012f5a681": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -41665,6 +41774,14 @@
   "48f1f2ce000e0e92": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "48f258193fd9a836": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 6 of 7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "48f27516e0019c0b": {
    "verdict": "ok",
@@ -45757,6 +45874,14 @@
    "verdict": "ok",
    "note": "KC 7-12 (multiplechoice, line 128): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
   },
+  "50359334bce4c594": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54341232 part (d): β decay",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "503754ae70322904": {
    "verdict": "ok"
   },
@@ -47348,6 +47473,14 @@
    "note": "source exercise fs-idm10555264 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "534fd845d5cdb2d7": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"All nuclear power plants in the US use water as a coolant.\" (para fs-idm17481184); accept light water and H₂O, the module's own name and formula for ordinary water (para fs-idm227090448)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -53262,6 +53395,14 @@
   "5d8e5046853386da": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "5d8f2cb3126699f9": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16009760 (printed 25): source answer names manganese-51",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -63743,6 +63884,10 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "71da00e7284597a6": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp226288768 (printed 41): c = 0 replaced by the data’s statement; Pu-239 half-life added to stem; 195,833 half-lives written about 200,000"
+  },
   "71dca708b57d9cc5": {
    "verdict": "ok",
    "note": "source exercise fs-idm111217280 part (d), solution fs-idp7180048: “strongest bond is” F₂⁺",
@@ -67380,6 +67525,14 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "7842040a189355b1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54341232 part (b): α decay",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7847bdd7a1d48994": {
    "verdict": "ok",
    "note": "author MC from fs-id2402744: 'The peripheral tissues preferentially absorb glucose. The liver ... will not do so after a prolonged fast.' Distractors liver (explicitly excluded), pancreas, intestinal lining (module terms)",
@@ -67435,6 +67588,14 @@
   "7878f4d94f224fca": {
    "verdict": "ok",
    "note": "author-built from § introduction: \"For example, human papillomavirus (HPV) is the most common STI in the country, with an estimated prevalence of 79.1 million infections in 2…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "787c94df54021835": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm122155008 part (b); key balances (A 254=254, Z 94=94), unique coefficients 15 and 6",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -68757,6 +68918,14 @@
   "7a7dc4cc7ff0e5d5": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp80717680 (para fs-idm12966032): source prints 0.2648 M; stem data give 0.264733 → key corrected to 0.2647 (rulings 4.5 #2), sig-figs:4 last-digit:1 (0.2648 still correct), Source note",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7a807d34deb7c77e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50277600 part (c): source product ¹₀p; corrected ¹₀n (decision 6)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -70869,6 +71038,14 @@
     "result": "agrees"
    }
   },
+  "7e4b4403f7ce8b12": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp20502256 (printed 37): 0.12 h⁻¹; recomputed 0.1155",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7e4c2c6eea83d5ea": {
    "verdict": "ok",
    "note": "parent re-record after option shuffle: lim_{x->a} p(x)=p(a) is the polynomial property in the page's own table; the three distractors name discontinuous cases."
@@ -70884,6 +71061,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "7e5b6282e228d1fe": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm213403024, model answer = solution fs-idm212956752 (numbered list kept)"
   },
   "7e5ffac108ef0d56": {
    "verdict": "ok",
@@ -72877,6 +73058,14 @@
     "result": "agrees"
    }
   },
+  "822a1fc43d83dfe3": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 3 of 7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "822b734ff5746e5e": {
    "verdict": "ok",
    "note": "KC 8 45.3 § body Examples of Logistic Growth (fs-idm32635216), m66690 — parent re-read against the module"
@@ -73930,6 +74119,10 @@
     "result": "agrees"
    }
   },
+  "841dea02af8e856f": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp16009760: model answer is the source solution verbatim; checks lead with the answer clause (checker round)"
+  },
   "84220d39d964ff85": {
    "verdict": "ok",
    "note": "Glossary recall (chronic infection, fs-idm121246112), meaning-to-term textin; accept covers the plural.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -74212,6 +74405,14 @@
    "note": "author-built from § Carbon Cycle: \"Carbon is exchanged between heterotroph s and autotroph s within and between ecosystems primarily by way of atmospheric CO 2 , a fully oxid…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "848192789efa57d5": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp60953824 part (a): 3.8 billion years; recomputed 3.766e9 y by mass numbers; hint in the Rb CYL's wording (rulings 17)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -77515,6 +77716,10 @@
     "result": "agrees"
    }
   },
+  "8a9a0c3218fa2427": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp60953824 part (b): model answer the source solution, (a) named by position"
+  },
   "8a9afa7dbd74c2ed": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78144,6 +78349,14 @@
   "8be5157b6ffcc17a": {
    "verdict": "ok",
    "note": "body cloze from § Adaptive Radiation: \"From a single species, the founder species, numerous species have evolved, including the six in .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8be5a6088f1c7da4": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp18159360 (printed 33): source 0.973 from exponent rounded to 0.04; (1/2)^(1000/24000) = 0.97153 → 0.9715 (decision 11)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -79978,6 +80191,14 @@
     "result": "agrees"
    }
   },
+  "8f18d4da023e4031": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp54341232 part (e): α decay",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8f18db8e3bbf74a0": {
    "verdict": "ok",
    "note": "source exercise fs-idp87226080 — key yes; Does the following molecule or ion have a dipole moment? PCl₃.",
@@ -81436,6 +81657,14 @@
   "91c4a3128bb1fff0": {
    "verdict": "ok",
    "note": "Glossary recall fs-id1231453; body fs-id1909043 bolds Aerobic respiration; accept cellular respiration (fig-ch10_03_05 panel c label).",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "91c60a320fd36580": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm122155008 part (a); key balances (A 245=245, Z 97=97)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -83709,6 +83938,14 @@
    "verdict": "ok",
    "note": "ILQ fs-id2609114 graded selfcheck; model answer = solution fs-id2844592 verbatim + Prosopagnosia box sentence fs-id2771316 (voice, distinct facial features, hair color) per run facts Part C; rubric clauses all from the model answer. Rubric reworded (checker): one clause for the source cues, one listing every cue as alternatives."
   },
+  "95b29aa2760185da": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 4 of 7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "95b6885cbdaeae96": {
    "verdict": "ok",
    "note": "KC 5 21.2 § glossary cytopathic (fs-idm104588112), m66535 — parent re-read against the module | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -84114,6 +84351,15 @@
   "966439b5e580bbca": {
    "verdict": "ok",
    "note": "Selfcheck fs-idm197495200: model answer is the CNXML solution fs-idm223774464 verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "966862c02a8c1f7e": {
+   "verdict": "ok",
+   "note": "glossary recall: fissile (or fissionable), definition fs-idm208194016; accept adds fissile material / fissionable material (module prints \"fissile material\", \"fissionable material\")",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The module prints the term as \"fissile (or fissionable)\" (m68856 glossary and body: \"said to be fissile or fissionable\"); the key is fissile and \"fissionable\" is an accept member the module prints for the same thing, so both are graded correct. Stands."
+   }
   },
   "96695eac55864f57": {
    "verdict": "ok",
@@ -84880,6 +85126,14 @@
   "97c5c5f759c49992": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "97c72cfac49d573c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp60953824 part (b): source answer opens “The rock would be younger”",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -91521,6 +91775,14 @@
    "note": "m66624 fs-idp23122880, solution C (Stimulant); matches module text (treatment for ADHD often involves ... stimulant medications). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a3eddebc46c96bb1": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92569456 part (a)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -100643,6 +100905,14 @@
     "result": "agrees"
    }
   },
+  "b47c034b0891564e": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50277600 part (b): ¹₁p ⟶ ¹₀n + ⁰₊₁e as printed",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b47ccde15c91111d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -105248,6 +105518,14 @@
     "result": "agrees"
    }
   },
+  "bc84562afcbd300d": {
+   "verdict": "ok",
+   "note": "Check Your Learning of example fs-idm12472048 (note fs-idp861216): about 3350 years; recomputed 3348.8 y with the example’s 13.6 dis/min/g and 5730 y, added to the stem; display unit written y (rulings 11)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bc8809c8275cfec1": {
    "verdict": "ok",
    "solved": {
@@ -107331,6 +107609,10 @@
     "by": "fable-solver",
     "result": "agrees"
    }
+  },
+  "c02caa0c2e7363f0": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp87827184 (printed 31): sample-answer form; 5770 → 5730 y (decision 10)"
   },
   "c031a82b0eaf2c2a": {
    "verdict": "ok",
@@ -110763,6 +111045,10 @@
     "result": "agrees"
    }
   },
+  "c67e2e58ae43747c": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp102836704 (printed 23): source solution, 1s upright"
+  },
   "c67fb4c6549fcda6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -114081,6 +114367,14 @@
    "note": "Glossary definition fs-id2316354, term \"heat\", meaning \"energy transferred from one system to another that is not work (energy of the molecules' motion or particles)\" — prompt is the meaning verbatim; accept=\"heat energy\" covers the synonym the section body itself bolds and uses throughout. Question contains no word of the answer. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "cc9571db9f6b6b67": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92569456 part (b): source ⁰₋₁e; corrected ⁰₊₁e (decision 17)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -127224,6 +127518,14 @@
    "verdict": "ok",
    "note": "KC 7-12 (multiplechoice, line 256): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key."
   },
+  "e4ff3b465159ae92": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp92569456 part (d)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e5071d6504af01ac": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -128778,6 +129080,14 @@
   "e818438f25e1e8b3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e821ce8560aea624": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 7 of 7",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -136309,6 +136619,14 @@
    "verdict": "ok",
    "note": "Near x=-1/2, numerator is negative; denominator changes sign there, giving -inf on the right side and +inf on the left; verified numerically."
   },
+  "f5985bf5f17d23bf": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp48794032 step 5 of 7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f599974a21a908ba": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -137069,6 +137387,22 @@
    "note": "glossary recall: zygospore (fs-idp2640112) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "f701d88d6177f63a": {
+   "verdict": "ok",
+   "note": "cloze from body sentence \"At these temperatures, all molecules dissociate into atoms, and the atoms ionize, forming plasma.\" (para fs-idm168712784)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f7079bd277bc4005": {
+   "verdict": "ok",
+   "note": "source exercise fs-idp50277600 part (a): source ¹₀n ⟶ ¹₁p + ⁰₊₁e unbalanced; corrected ⁰₋₁e (decision 6)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -140194,6 +140528,14 @@
   "fc5bd0b4620c397f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fc5e4c854f665f40": {
+   "verdict": "ok",
+   "note": "source exercise fs-idm122155008 part (c); key balances (A 261=261, Z 103=103)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"

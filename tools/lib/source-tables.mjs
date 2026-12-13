@@ -110,7 +110,11 @@ export function pageSkeleton(cell, { marks = false } = {}) {
   const isMath = /\$/.test(text);
   // Math: arrows and words first (mhchem's `->` and `<=>`), then the
   // typesetting. `\frac{1}{2}` and mhchem's `1/2` are both `1/2`.
+  // An `aligned` display is lines of one cell, as the source's `<m:mtable>`
+  // is: its frame, row breaks and alignment points are typesetting.
   text = text
+    .replace(/\\(?:begin|end)\{(?:aligned|gathered)\}/g, '')
+    .replace(/\\\\/g, ' ')
     .replace(/<=>/g, '⇌')
     .replace(/-->|->/g, '→')
     .replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2')
@@ -121,7 +125,7 @@ export function pageSkeleton(cell, { marks = false } = {}) {
   // Inside a `$…$` span a `*` is mhchem's hydrate dot and `^`/`_` are
   // typesetting; outside one a `*` is emphasis.
   text = text.split(/(\$[^$]*\$)/).map((part, index) => (index % 2
-    ? part.replace(/[\^_]/g, '').replace(/\*/g, '·')
+    ? part.replace(/[\^_]/g, '').replace(/\*/g, '·').replace(/(?<!\\)&/g, '')
     : part.replace(/\*/g, ''))).join('');
   text = text.replace(/[${}]/g, '');
   const run = (alphabet, ascii, mark) => {

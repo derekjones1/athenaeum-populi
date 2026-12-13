@@ -195,3 +195,23 @@ test('a section page\'s table keeps every source row and each row\'s last number
   // A titled source table the page does not carry.
   assert.match(compareSectionTables(potentials, '## Body\n\nNo table.\n').errors.join('\n'), /"SelectedPotentials" is not on the page/);
 });
+
+// Chemistry 21.4 (December 12, 2026): the seaborgium row of the table of
+// transuranium elements prints two reactions in one entry, an <m:mtable> in
+// the source and an `aligned` display on the page. The page skeleton kept
+// the display's frame (`aligned&…\&…aligned`), so the cell did not open with
+// a number, and the section reading took the atomic number for the row's
+// last number while the source's was the reactions'.
+test('an aligned display is the lines of one cell, as the source\'s mtable is (21.4)', async () => {
+  const { compareSectionTables } = await import('./verify-source-tables.mjs');
+  const nuclide = (mass, charge, symbol) => `<m:msubsup><m:mrow/><m:mrow><m:mn>${charge}</m:mn></m:mrow><m:mn>${mass}</m:mn></m:msubsup><m:mtext>${symbol}</m:mtext>`;
+  const reaction = (a, b, c) => `<m:mtr><m:mtd>${nuclide(...a)}<m:mo>+</m:mo>${nuclide(...b)}<m:mo>⟶</m:mo>${nuclide(...c)}</m:mtd></m:mtr>`;
+  const two = `<m:math><m:mtable columnalign="left">${reaction([206, 82, 'Pb'], [54, 24, 'Cr'], [257, 106, 'Sg'])}${reaction([249, 98, 'Cf'], [18, 8, 'O'], [263, 106, 'Sg'])}</m:mtable></m:math>`;
+  const display = '$\\begin{aligned} &\\ce{^{206}_{82}Pb + ^{54}_{24}Cr -> ^{257}_{106}Sg} \\\\ &\\ce{^{249}_{98}Cf + ^{18}_{8}O -> ^{263}_{106}Sg} \\end{aligned}$';
+  assert.equal(pageSkeleton(display), sourceSkeleton(entryOf(two)));
+  assert.equal(pageSkeleton('$\\ce{A \\& B}$'), 'A\\&B', 'an escaped ampersand is not an alignment point');
+  const module = table(row('seaborgium', 'Sg', '106', two), { cols: 4, head: row('Name', 'Symbol', 'Atomic Number', 'Reaction') });
+  const page = (cell) => ['## Body', '', '| Name | Symbol | Atomic Number | Reaction |', '|---|---|---|---|', `| seaborgium | Sg | 106 | ${cell} |`, '', '## Next', ''].join('\n');
+  assert.deepEqual(compareSectionTables(module, page(display)).errors, []);
+  assert.match(compareSectionTables(module, page(display.replace('{18}_{8}O', '{16}_{8}O'))).errors.join('\n'), /the row "seaborgium" — the source prints/);
+});

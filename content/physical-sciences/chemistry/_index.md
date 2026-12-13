@@ -98,9 +98,9 @@ chemistry, and nuclear chemistry.
   magnetic properties of coordination compounds.
 - **Organic Chemistry** — hydrocarbons, alcohols and ethers, aldehydes,
   ketones, carboxylic acids, and esters, and amines and amides.
-- **Nuclear Chemistry** — nuclear structure and stability, and nuclear
-  equations; the chapter’s remaining sections, on radioactive decay,
-  transmutation and nuclear energy, uses of radioisotopes, and the
+- **Nuclear Chemistry** — nuclear structure and stability, nuclear
+  equations, radioactive decay, and transmutation and nuclear energy; the
+  chapter’s remaining sections, on uses of radioisotopes and the
   biological effects of radiation, are being written.
 
 ## Appendices

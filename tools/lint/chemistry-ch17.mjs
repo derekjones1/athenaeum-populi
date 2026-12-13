@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { blankPreservingOffsets, mathSpans } from '../lib/content.mjs';
 import { pageSkeleton, pageTables } from '../lib/source-tables.mjs';
 import { equationBalance } from '../../assets/js/lib/text/check-chem.mjs';
-import { readNuclear } from '../../assets/js/lib/text/check-nuclear.mjs';
+import { readNuclear, readNuclearSpecies } from '../../assets/js/lib/text/check-nuclear.mjs';
 import { stateFix } from './chemistry-ch13.mjs';
 
 /*
@@ -334,20 +334,77 @@ const DOES_NOT_OCCUR_SAID = /\b(?:does|do|did|would|could|can|will)(?:n[’']t|(
 // are not conserved in it. A nuclide whose atomic number is not its
 // element's, or a species missing a number, does not balance either.
 const NUCLEAR_DISPLAY = /\^\s*\{?\s*\d+\s*\}?\s*_\s*\{?\s*[+\-−]?\s*\d+\s*\}?\s*(?:[A-Z][a-z]?|[npeαβγ]|\\(?:alpha|beta|gamma))/;
-export function nuclearBalance(body) {
-  if (!NUCLEAR_DISPLAY.test(body)) return null;
-  const reading = readNuclear(String(body).replace(/\\(alpha|beta|gamma)\b/g, '$1').replace(/<-->|<=>|⇌/g, '⇌')).readings[0];
-  if (!reading) return { read: true, balanced: false };
+// A chain (21.4's summary `\ce{^{238}_{92}U + ^{1}_{0}n -> ^{239}_{92}U
+// ->[\beta^{-}] ^{239}_{93}Np ->[\beta^{-}] ^{239}_{94}Pu}`, the source's print,
+// each step's emitted particle over its arrow): each arrow is a step, read
+// from the species before it to the species after it. A step whose arrow is
+// labeled with a particle (β⁻, α, …, a label that reads as one complete
+// species) balances with that particle counted among its products; an
+// unlabeled step — or one whose label is no particle — balances as it stands.
+// A one-arrow display with no label is read whole, as before. The typed
+// answer form still reads one arrow (check-nuclear.mjs).
+const CHAIN_ARROW = /(?:-->|->|→|⟶)((?:\[[^\[\]]*\]){0,2})/g;
+const balancedReading = (reading) => {
   const sum = (side, key) => side.reduce((total, species) => total + species.coef * species[key], 0);
   const whole = reading.sides.flat().every((species) => !species.missing && !species.wrong);
   const [left, right] = reading.sides;
-  return { read: true, balanced: whole && sum(left, 'a') === sum(right, 'a') && sum(left, 'z') === sum(right, 'z') };
+  return whole && sum(left, 'a') === sum(right, 'a') && sum(left, 'z') === sum(right, 'z');
+};
+function chainBalance(text) {
+  const arrows = [...text.matchAll(CHAIN_ARROW)];
+  const segments = [];
+  let from = 0;
+  for (const arrow of arrows) {
+    segments.push(text.slice(from, arrow.index));
+    from = arrow.index + arrow[0].length;
+  }
+  segments.push(text.slice(from));
+  for (let i = 0; i < arrows.length; i += 1) {
+    const reading = readNuclear(`${segments[i]} -> ${segments[i + 1]}`).readings[0];
+    if (!reading) return { read: true, balanced: false };
+    const emitted = [...arrows[i][1].matchAll(/\[([^\[\]]*)\]/g)]
+      .map((label) => readNuclearSpecies(label[1]))
+      .filter((species) => species.length === 1 && !species[0].missing && !species[0].wrong)
+      .map(([species]) => species);
+    if (!balancedReading({ sides: [reading.sides[0], [...reading.sides[1], ...emitted]] })) return { read: true, balanced: false };
+  }
+  return { read: true, balanced: true };
+}
+// An `aligned` row's alignment mark (`\ce{^{239}_{92}U &-> ^{239}_{93}Np + ^{0}_{-1}e}`,
+// the Notation table's steps aligned at the arrow) is no species: read as a space.
+export function nuclearBalance(body) {
+  if (!NUCLEAR_DISPLAY.test(body)) return null;
+  const text = String(body).replace(/&/g, ' ').replace(/\\(alpha|beta|gamma)\b/g, '$1').replace(/<-->|<=>|⇌/g, '⇌');
+  const arrows = [...text.matchAll(CHAIN_ARROW)];
+  if (!text.includes('⇌') && (arrows.length > 1 || arrows.some((arrow) => arrow[1]))) return chainBalance(text);
+  const reading = readNuclear(text).readings[0];
+  if (!reading) return { read: true, balanced: false };
+  return { read: true, balanced: balancedReading(reading) };
 }
 const balanceOf = (body) => nuclearBalance(body) ?? equationBalance(body);
 export function bodyEquationBalances(text) {
   const hits = [];
   const body = pageBody(text);
-  for (const span of mathSpans(body, { allowNewlines: true })) {
+  const spans = mathSpans(body, { allowNewlines: true });
+  // A reaction split after its arrow into two inline spans (the phone-width
+  // rule, "Notation": `$\ce{^{18}_{8}O + ^{1}_{1}p ->}$ $\ce{^{18}_{9}F + ^{1}_{0}n}$`,
+  // 21.3's PET reaction): a span that is one `\ce` group ending in its arrow,
+  // followed across white space alone by a span that is one `\ce` group with
+  // no arrow, is read as the one equation the two print. A nuclear one is
+  // balanced joined; a chemical one is left unread, as each half was before.
+  const ONE_GROUP = /^\s*\\ce\s*\{([\s\S]*)\}\s*$/;
+  const joinedAt = new Map();
+  for (let i = 0; i + 1 < spans.length; i += 1) {
+    const [first, second] = [spans[i], spans[i + 1]];
+    if (first.display || second.display || /\S/.test(body.slice(first.index + first.length, second.index))) continue;
+    const [head, tail] = [ONE_GROUP.exec(first.tex), ONE_GROUP.exec(second.tex)];
+    if (!head || !tail || ceGroups(first.tex).length !== 1 || ceGroups(second.tex).length !== 1) continue;
+    if (!/(?:->|⟶|→)\s*$/.test(head[1]) || /->|<=>|<-->|⟶|→|⇌/.test(tail[1])) continue;
+    joinedAt.set(i, `${head[1]} ${tail[1]}`);
+    i += 1;
+  }
+  for (const [at, span] of spans.entries()) {
+    if (joinedAt.has(at - 1)) continue;
     const before = body.slice(0, span.index).trimEnd();
     const paragraph = before.slice(before.lastIndexOf('\n\n') + 1);
     if (UNBALANCED_SAID.test(span.tex) || UNBALANCED_SAID.test(paragraph.replace(/\$\$[\s\S]*?\$\$/g, ''))) continue;
@@ -369,12 +426,20 @@ export function bodyEquationBalances(text) {
         if (read && !balanced) hits.push({ index: span.index, message: `the body's equation \`${joined.slice(0, 70)}\`, set across the cells of an array, does not balance in atoms and charge — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
       }
     }
+    if (joinedAt.has(at)) {
+      const joined = joinedAt.get(at);
+      const nuclear = nuclearBalance(joined);
+      if (nuclear && !nuclear.balanced) hits.push({ index: span.index, message: `the body's nuclear equation \`\\ce{${joined.slice(0, 70)}}\`, split after its arrow into two spans, does not balance in mass numbers and atomic numbers, or prints an atomic number that is not its element's — a displayed reaction is printed balanced, with a Source note where the source's print is not` });
+      continue;
+    }
     for (const group of ceGroups(span.tex)) {
       if (!/->|<=>|<-->|⟶|→|⇌/.test(group.body)) continue;
       // A group that is part of an equation printed across several (14.3's
       // "HA(aq) + \ce{H2O(l) <=> H3O+(aq)} + A⁻", 4.1's "\frac{7}{2}\,\ce{O2 -> …}",
       // 17.1's "\ce{3Cu(s) -> 3Cu^2+(aq)} + 6e⁻") is not read alone.
-      const outsideBefore = span.tex.slice(0, group.offset).replace(/\\[,;:! ]|\\quad|\\qquad/g, ' ').trimEnd();
+      // An environment's opening (`\begin{aligned}` before its first row) is
+      // not part of an equation: its closing brace is not a group's.
+      const outsideBefore = span.tex.slice(0, group.offset).replace(/\\[,;:! ]|\\quad|\\qquad/g, ' ').trimEnd().replace(/\\begin\{[a-z*]+\}(?:\{[^{}]*\})?$/, '').trimEnd();
       const outsideAfter = span.tex.slice(group.offset + group.body.length + 5).replace(/^\s*\}/, '').replace(/\\[,;:! ]/g, ' ').trimStart();
       if (/[+}\d]$/.test(outsideBefore) || /^[+\d\\]/.test(outsideAfter) && !/^\\(?:\\|q?quad|text|end)/.test(outsideAfter)) continue;
       const nuclear = nuclearBalance(group.body);

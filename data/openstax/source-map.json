@@ -261,7 +261,7 @@
       "upstreamChapters": 21,
       "upstreamSections": 114,
       "localChapters": 21,
-      "mappedSections": 110,
+      "mappedSections": 112,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
     }
@@ -8258,6 +8258,24 @@
       "moduleId": "m68852",
       "sourceTitle": "Nuclear Equations",
       "moduleSha256": "2395506ee583bc89205a83382dd9b9d5b1d8370f215c0cfde8304fc2699f45dc"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.3",
+      "moduleId": "m68854",
+      "sourceTitle": "Radioactive Decay",
+      "moduleSha256": "d0ace3ad4dc6ea5826c766c2af371ba9b721d0067a9b1a7a2c1eb4d6c681cfaa"
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/21-nuclear-chemistry/04-transmutation-and-nuclear-energy.md",
+      "bundle": "chemistry-bundle",
+      "book": "chemistry",
+      "sourceSection": "21.4",
+      "moduleId": "m68856",
+      "sourceTitle": "Transmutation and Nuclear Energy",
+      "moduleSha256": "eb7ca93de392034a1dcf08d622ab46cc5199333f7d238d0dcb3188ac1ee23fcc"
     }
   ],
   "appendices": [

@@ -25,7 +25,7 @@ import {
   descendants, firstElement, localName, normalizeText, normalizeWhitespace, parseXml, phraseCoverage, tokenSimilarity,
 } from './openstax-source.mjs';
 import { readNumeral } from '../../assets/js/lib/math/significant-figures.mjs';
-import { chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
+import { ELEMENTS, chemCanon } from '../../assets/js/lib/text/check-chem.mjs';
 
 /** Books that render only keyed exercises, by source-map book key. */
 export const KEYED_ONLY_BOOKS = Object.freeze(['chemistry']);
@@ -72,6 +72,11 @@ export const plain = (value) => normalizeText(String(value ?? '')
   //   an underline under a symbol is a lone "_" (MathML munder; the page's
   //   <u>N</u> is gone with the tags above);
   .replace(/\s+/g, ' ').replace(/ _ /g, ' ')
+  //   a nuclide's two-letter symbol the source sets as two identifiers
+  //   after its prescripts ("9 3 L i", 21.3's printed 9(d), `<mtext>L</mtext>
+  //   <mtext>i</mtext>`, which renders "Li") is one symbol, as the page's
+  //   "⁹₃Li" prints it — when the two letters are an element's symbol;
+  .replace(/(?<=(?:^|[^\w.,])\d+ [+−–-]?\d+ )([A-Z]) ([a-z])(?![A-Za-z])/g, (pair, capital, small) => (ELEMENTS.has(`${capital}${small}`) ? `${capital}${small}` : pair))
   //   the aqueous state is one word, not "( a q )";
   .replace(/\(\s*a\s+q\s*\)/g, '(aq)')
   //   a two-letter symbol is one word before a state symbol ("H g ( l )");
@@ -1881,7 +1886,13 @@ function ownScore(unit, question, item = {}) {
   const from = opening.split(' ').length === RESTATED_WORDS
     ? sentences.findIndex((sentence, at) => at > 0 && padded(plain(sentence)).startsWith(padded(opening).trimEnd())) : -1;
   const restated = from > 0 ? tokenSimilarity(sentences.slice(from).join(' '), unit.stem) : 0;
-  const score = Math.max(near, own === null ? 0 : tokenSimilarity(own, unit.stem), unclosed, restated);
+  // …and read without the one parenthesis the page adds after the source's
+  // last sentence to give a datum the source assumes (`withoutAddedParenthesis`;
+  // 21.3's boron-8 energy exercise): never where the source's own stem ends
+  // with a parenthesis.
+  const unadded = withoutAddedParenthesis(bare, unit.stem);
+  const added = unadded ? Math.max(tokenSimilarity(unadded, unit.stem), configured ? tokenSimilarity(plain(unadded), plain(unit.stem)) : 0) : 0;
+  const score = Math.max(near, own === null ? 0 : tokenSimilarity(own, unit.stem), unclosed, restated, added);
   return { score: score >= WHOLE_FLOOR ? score : 0, words: 0, near: Math.max(near, score), exact: 0 };
 }
 
@@ -2054,6 +2065,36 @@ export function withoutCrossReference(question) {
     .replace(/\s*\((?:In th(?:at|is|ose)|Th(?:at|is|ose) [a-z]+) [^()]*(?:\([^()]*\)[^()]*)*\)/g, '')
     .replace(/(?:^|\s)Enter [^.]*\.\s*$/, '')
     .replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * A question (its closing "Enter …" sentences already set aside) without the
+ * ONE parenthesis a page adds after the source's last sentence to give a
+ * datum the source assumes (playbook "A datum the source assumes"): 21.3's
+ * boron-8 energy exercise, "… How much energy … is produced by this
+ * reaction? (The masses given are those of the neutral atoms, electrons
+ * included. Use 1 amu = …, c = …, and 1 MeV = ….)" — thirty-odd words the
+ * source does not print beside a stem of about forty, which took a
+ * part-less exercise under the whole-stem floor and left its corrected key
+ * unjudged. Read: the text ends with a parenthesis that opens a sentence of
+ * its own (after ".", "?", or "!") and closes the text. A parenthesis the
+ * SOURCE prints there still counts: where the source's stem itself ends
+ * with a parenthesis, the question is returned whole, so a changed source
+ * parenthesis is still read against the source. Null when nothing is set
+ * aside.
+ */
+export function withoutAddedParenthesis(question, sourceStem) {
+  const text = String(question ?? '').trimEnd();
+  if (!text.endsWith(')') || /\)\s*[.?!]?\s*$/.test(String(sourceStem ?? ''))) return null;
+  let depth = 0;
+  for (let at = text.length - 1; at >= 0; at -= 1) {
+    if (text[at] === ')') depth += 1;
+    else if (text[at] === '(' && (depth -= 1) === 0) {
+      const before = text.slice(0, at);
+      return /[.?!]\s+$/.test(before) && before.trim() ? before.trim() : null;
+    }
+  }
+  return null;
 }
 
 /** A sortbins item's labels: `labels` (verify-source-keys `pageItems`) or `options` (verify-source-coverage `pageTexts`). */
@@ -2245,6 +2286,24 @@ export function unitFor(linkedQuestion, units, item = {}) {
     }
   }
   const ranked = best.readings.sort(compareReadings);
+  // A later part that leans on an earlier one restates that one's GIVEN
+  // data ("Stems": 21.3's printed 39(b), "…The half-life of the decay of
+  // rubidium by β emission is 4.7 × 10¹⁰ y. If some ⁸⁷₃₈Sr was initially
+  // present in the rock, would the rock be younger … than the age calculated
+  // in the previous item? Explain your answer."), and so reads, word for
+  // word, more like the earlier part. Its question is the one it ASKS: where
+  // the item's last question sentence is the own question of exactly one
+  // part of the chosen exercise, and the top part's is not, the item is that
+  // part's. The two asks are read folded (`plain`), the page's name for a
+  // part ("the previous item", "Stems") and the source's letter ("in (a)",
+  // "part (a)") set aside.
+  if (asked && ranked[0].unit.partText) {
+    const pageAsk = plain(asked.replace(/\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:two|three)\s+)?previous\s+items?|(?:first|second|third|fourth|last)\s+items?(?:\s+of\s+this\s+exercise)?)\b/gi, ' '));
+    const askOf = (unit) => lastAsk(unit.partText || '');
+    const asks = (unit) => Boolean(askOf(unit)) && tokenSimilarity(pageAsk, plain(askOf(unit).replace(/\b(?:parts?\s+)?\([a-z]\)/gi, ' '))) >= ASK_SAME;
+    const own = ranked.filter(({ unit }) => unit.group === ranked[0].unit.group && unit.partText && asks(unit));
+    if (own.length === 1 && !asks(ranked[0].unit)) return own[0].unit;
+  }
   // An outline-then-answer exercise (9.3: "(a) Outline the steps necessary
   // to answer the following question: What volume of O₂ …? (b) Answer the
   // question."): the fill-in for (b) must print (a)'s question to be

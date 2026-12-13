@@ -3282,6 +3282,84 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '¹⁴₇C + ¹₀n ⟶ ¹⁴₆C + ¹₁H',
     reason: 'the source\'s answer prints ¹⁴₇C + ¹₀n ⟶ ¹⁴₆C + ¹₁H, a carbon atom with nitrogen\'s atomic number, for the production of ¹⁴C from ¹⁴N; the page keys ¹⁴₇N + ¹₀n ⟶ ¹⁴₆C + ¹₁H, with a Source note after the item',
   },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp133528864#check',
+    kind: 'key',
+    erratum: 4172,
+    sourcePrint: '3.7 × 10⁹',
+    reason: 'the source\'s answer to the rubidium-strontium Check Your Learning of the rock-dating example prints 3.7 × 10⁹ y; the stem\'s masses (each Sr-87 atom once an Rb-87 atom, the two molar masses alike) and half-life, carried unrounded, give 3.8 × 10⁹ y; the page keys 3.8 × 10⁹, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp13838752',
+    kind: 'solution',
+    erratum: 4174,
+    reason: 'the source\'s answer to the exercise on the types of radiation names the neutron by the letter η; the model answer writes n, the neutron\'s symbol in the table of particles of Section 21.2, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp50277600(a)',
+    kind: 'key',
+    erratum: 4175,
+    sourcePrint: '¹₀n ⟶ ¹₁p + ⁰₊₁e',
+    reason: 'the source\'s answer for the change in the nucleus on emission of a β particle prints ¹₀n ⟶ ¹₁p + ⁰₊₁e, the positron\'s charge, so the equation does not balance in atomic number (0 ⟶ 2); the page keys ¹₀n ⟶ ¹₁p + ⁰₋₁e, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp50277600(c)',
+    kind: 'key',
+    erratum: 4176,
+    sourcePrint: '¹₁p + ⁰₋₁e ⟶ ¹₀p',
+    reason: 'the source\'s answer for the change in the nucleus on capture of an electron prints ¹₀p, a proton symbol with the neutron\'s numbers, for the neutron; the page keys ¹₁p + ⁰₋₁e ⟶ ¹₀n, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp87827184',
+    kind: 'solution',
+    erratum: 4177,
+    reason: 'the source\'s model answer to the half-life definition exercise gives the half-life of carbon-14 as 5770 years, three times, where this section gives 5730; the model answer prints 5730, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp18159360',
+    kind: 'key',
+    erratum: 4178,
+    sourcePrint: '0.973',
+    reason: 'the source\'s answer prints 0.973, from (1/2)^0.04 with the exponent 1000/24,000 rounded to 0.04; the stem\'s data, carried unrounded, give (1/2)^(1000/24,000) = 0.9715; the page keys 0.9715, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp226288768',
+    kind: 'solution',
+    erratum: 4180,
+    reason: 'the source\'s model answer to the plutonium-trapping exercise opens “c = 0”, a symbol this section never defines, and uses a half-life of ²³⁹Pu the stem does not state; the stem gives the half-life in parentheses and the model answer opens with what the stem\'s data give, with a Source note after the block',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp168859936',
+    kind: 'key',
+    erratum: 4182,
+    sourcePrint: '17.5',
+    reason: 'the source\'s answer prints 17.5 MeV, which no route from the stem\'s masses reaches; the mass lost in the β⁺ process, 8.0246 − 8.0053 − 2(0.00055) = 0.0182 amu, gives 17.0 MeV with the constants the page adds in parentheses (no atomic mass is fetched, so this is a correction and not a register row); the page keys 17.0, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp92569456(b)',
+    kind: 'key',
+    erratum: 4183,
+    sourcePrint: '⁸₅B ⟶ ⁸₄Be + ⁰₋₁e',
+    reason: 'the source\'s answer for beryllium-8 and a positron prints ⁸₅B ⟶ ⁸₄Be + ⁰₋₁e, an electron for the positron, so the equation does not balance in atomic number (5 ⟶ 3); the page keys ⁸₅B ⟶ ⁸₄Be + ⁰₊₁e, with a Source note after the item',
+  },
+  {
+    page: 'content/physical-sciences/chemistry/21-nuclear-chemistry/03-radioactive-decay.md',
+    exercise: 'fs-idp92569456(c)',
+    kind: 'key',
+    erratum: 4184,
+    key: '²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e',
+    sourcePrint: '²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁Np',
+    reason: 'the source\'s answer to the first step of the neptunium-239 part prints the electron\'s symbol as “Np”, ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁Np; the page keys ²³⁸₉₂U + ¹₀n ⟶ ²³⁹₉₃Np + ⁰₋₁e for that step, with a Source note after the item',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -5109,7 +5187,8 @@ const TWICE_VALUE = String.raw`[−–-]?\d[\d.,]*(?:\s*[×x]\s*10\s*\^\{[−–
 const TWICE_ABOUT = String.raw`(?:(?:about|approximately|roughly)\s+|[~≈]\s*)?`;
 const TWICE_UNIT = String.raw`(?:\s*%|\s+[^;,()=]{1,30}?)?`;
 const TWICE_FORMS = [
-  new RegExp(String.raw`^\s*(?:[^;,()=\d]{0,20}=\s*)?(${TWICE_VALUE})(${TWICE_UNIT}),?\s+or\s+${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)?\s*(?:[;.]|$)`),
+  // …after a label ("ΔH ="), or after the arithmetic that gives it ("( ( 1 )/( 2 ) )^{0.04} = 0.973 or 97.3%", 21.3's printed 15); the first print may open with "about" ("about 3350 years ago, or approximately 1340 BC", 21.3's second Check Your Learning).
+  new RegExp(String.raw`^\s*(?:[^;,()=\d]{0,20}=\s*|[^;,=]{1,40}?=\s*)?${TWICE_ABOUT}(${TWICE_VALUE})(${TWICE_UNIT}),?\s+or\s+${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)?\s*(?:[;.]|$)`),
   new RegExp(String.raw`^\s*(${TWICE_VALUE})(\s+[^;,()=]{1,30}?)\s*\(\s*${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)\s*\)\s*\.?\s*$`),
   new RegExp(String.raw`^\s*(${TWICE_VALUE})(\s+[^;,()=]{1,24}?)\s*=\s*${TWICE_ABOUT}(${TWICE_VALUE})(\s*%|\s+[^;,()=]{1,30}?)\s*\.?\s*$`),
 ];
@@ -5117,7 +5196,7 @@ const UNIT_NAMES = [
   [/\bkilojoules?\b/gi, 'kJ'], [/\bjoules?\b/gi, 'J'], [/\bkilocalories?\b/gi, 'kcal'], [/\bcalories?\b/g, 'cal'],
   [/\bkilograms?\b/gi, 'kg'], [/\bmilligrams?\b/gi, 'mg'], [/\bgrams?\b/gi, 'g'], [/\bmoles?\b/gi, 'mol'],
   [/\bkilometers?\b/gi, 'km'], [/\bcentimeters?\b/gi, 'cm'], [/\bmillimeters?\b/gi, 'mm'], [/\bnanometers?\b/gi, 'nm'], [/\bpicometers?\b/gi, 'pm'], [/\bmeters?\b/gi, 'm'],
-  [/\bmilliliters?\b/gi, 'mL'], [/\bliters?\b/gi, 'L'], [/\bpercent\b/gi, '%'], [/\bseconds?\b/gi, 's'], [/\bminutes?\b/gi, 'min'], [/\bhours?\b/gi, 'h'], [/\bdays\b/gi, 'day'],
+  [/\bmilliliters?\b/gi, 'mL'], [/\bliters?\b/gi, 'L'], [/\bpercent(?:age)?\b/gi, '%'], [/\byears?(?:\s+ago)?\b/gi, 'y'], [/\bseconds?\b/gi, 's'], [/\bminutes?\b/gi, 'min'], [/\bhours?\b/gi, 'h'], [/\bdays\b/gi, 'day'],
   [/\batmospheres?\b/gi, 'atm'], [/\bkilopascals?\b/gi, 'kPa'], [/\bpascals?\b/gi, 'Pa'], [/\bkelvins?\b/gi, 'K'],
 ];
 /** A unit as one token: "kJ mol^{−1}", "kJ/mol", and "kilojoules per mole" are all "kJ/mol". */
@@ -5137,7 +5216,9 @@ export function unitsAsked(sentence, units) {
   text = text.replace(/\s+per\s+/g, '/').replace(/\s*([A-Za-zµμ°]+)\s*\^\s*\{?\s*[−–-]\s*1\s*\}?/g, '/$1')
     .replace(/([A-Za-z])⁻¹/g, '$1^-1').replace(/\s*([A-Za-zµμ°]+)\^-1/g, '/$1');
   const escaped = (unit) => unit.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
-  return [...new Set(units)].filter((unit) => unit && new RegExp(`\\b(?:in|as an?)\\s+${escaped(unit)}(?![A-Za-z/0-9^])`).test(text));
+  // The print with no unit ("0.973" of "0.973 or 97.3%") is the one a closing asks "as a decimal" or "as a fraction".
+  const bare = /\bas an?\s+(?:decimal|fraction)\b/i.test(text) ? [''] : [];
+  return [...new Set(units)].filter((unit) => (unit ? new RegExp(`\\b(?:in|as an?)\\s+${escaped(unit)}(?![A-Za-z/0-9^])`).test(text) : bare.length > 0));
 }
 export function printedTwice(answer) {
   const text = String(answer ?? '').replace(/\s+/g, ' ').trim();
@@ -5294,7 +5375,7 @@ function heldNumber(answer, question, key) {
       const under = twice.filter((entry) => entry.unit === asks[0]).map((entry) => entry.numeral);
       const other = twice.filter((entry) => entry.unit !== asks[0]).map((entry) => entry.numeral);
       if (!under.some((numeral) => sameNumeral(numeral, key)) && other.some((numeral) => sameNumeral(numeral, key))) {
-        return { what: `the value in ${asks[0]} (the key is the number the source prints in ${twice.find((entry) => entry.unit !== asks[0]).unit || 'the other form'})`, numerals: under };
+        return { what: `the value ${asks[0] ? `in ${asks[0]}` : 'with no unit, as a decimal'} (the key is the number the source prints in ${twice.find((entry) => entry.unit !== asks[0]).unit || 'the other form'})`, numerals: under };
       }
     }
   }
@@ -5751,6 +5832,15 @@ export function addedSentences(model, solution, question = '') {
   });
 }
 
+/** A model answer with its numbered list's markers ("1. A nuclear fuel. … 2. A moderator. …") dropped; otherwise as given. */
+export function listMarkersDropped(model) {
+  const text = String(model ?? '');
+  const marker = /(^|[.:!?][ \t\n]+|\n[ \t]*)(\d{1,2})[.)][ \t]+(?=[A-Z])/g;
+  const found = [...text.matchAll(marker)];
+  if (found.length < 2 || !found.every((match, at) => Number(match[2]) === at + 1)) return text;
+  return text.replace(marker, '$1');
+}
+
 export function swappedWords(model, solution, { all = false } = {}) {
   // A term in one variable keeps its sign as a word, so "−4x" for the
   // source's "4x" is a change (13.4's Check Your Learning (c)); `plain` would
@@ -5771,9 +5861,28 @@ export function swappedWords(model, solution, { all = false } = {}) {
   // "rt" for the source's two identifiers "r t" is then the same letters
   // spaced otherwise (`joined` below); "rs" or `\log` is still a change.
   const operators = (text) => String(text ?? '').replace(/\\(ln|log|exp|sin|cos|tan)(?![A-Za-z])/g, ' \\text{$1} ');
-  const words = (text) => foldedPlain(signed(texAsText(operators(text)))).split(' ').filter(Boolean);
+  // A signed subscript one — a lepton's atomic number in a nuclear equation,
+  // the source's "^{0}_{+1} e" against the page's `\ce{^{0}_{-1}e}` or
+  // "⁰₋₁e" (21.3's printed 3(a): a positron printed where the β particle
+  // belongs) — keeps its sign as a word ("pos1", "neg1"): `plain` drops the
+  // sign, and a corrected sign read as no change at all. Read in the TeX,
+  // before `\ce` is printed (which drops the underscore), as a word with no
+  // digit in it, which the print leaves alone — one word with the symbol
+  // after it ("subminusonee"), so a lepton at the answer's end is a word
+  // changed at its edge.
+  const subscriptSign = (text) => String(text ?? '').replace(/(?:_\s*\{\s*([+−–-])\s*1\s*\}|_\s*([+−–-])\s*1(?!\d)|([₊₋])₁(?![₀-₉]))\s*([A-Za-zβ]?)/g,
+    (match, braced, bare, unicode, symbol) => ` ${/[−–₋-]/.test(braced ?? bare ?? unicode) ? 'subminusone' : 'subplusone'}${symbol} `);
+  const words = (text) => foldedPlain(signed(texAsText(operators(subscriptSign(text))))).split(' ').filter(Boolean);
   const a = words(solution);
-  const b = words(model);
+  // A Markdown numbered list's markers ("1. A nuclear fuel. …", 21.4's
+  // printed 51, whose source solution is a paragraph and an `enumerated`
+  // list) are the list's print, not words: the source's own list text
+  // carries no numbers, so a marker read as a word is a number "added".
+  // The model's white space is folded when the page is read, so a marker is
+  // one at the answer's start or after a sentence's end or a colon, with a
+  // capital after it; only a run from 1 counting up by one is markers.
+  const b = words(listMarkersDropped(model));
+
   if (!a.length || !b.length || a.length * b.length > 4e6) return [];
   const lcs = Array.from({ length: a.length + 1 }, () => new Uint16Array(b.length + 1));
   for (let i = a.length - 1; i >= 0; i -= 1) {
@@ -5813,7 +5922,9 @@ export function swappedWords(model, solution, { all = false } = {}) {
     // word that is no number ("weighted" → "weighed", "be" → "by": a typo
     // set right). A number changed by one digit is a change.
     const joined = from.join('') === to.join('');
-    const position = from.length === 1 && /^[a-h]$/.test(from[0]) && to[0] === 'the';
+    // …with the word "part" before the letter too ("…than the age calculated
+    // in part (a)" → "…in the previous item", 21.3's printed 39(b)).
+    const position = (from.length === 1 || (from.length === 2 && from[0] === 'part')) && /^[a-h]$/.test(from[from.length - 1]) && to[0] === 'the';
     // One letter for another is a label changed, never a typo: "(z) best
     // represents the solution" printed "(y) …" (11.2) changes the answer.
     const typo = from.length === 1 && to.length === 1 && !/\d/.test(from[0] + to[0]) && Math.max(from[0].length, to[0].length) > 1
@@ -6887,10 +6998,17 @@ export const REAGENT_ADDED = /:\s*Add\s+(.+?)(?:\s+until\b.*)?\s*\.?\s*$/;
  * is in [Appendix C](…).)" — one parenthesis, of plain words and links, that
  * says a thing "is in" or "are in" a linked appendix. A source's own words
  * around its own link ("Using the data in [Appendix G](…)") are kept.
+ * …and the same parenthesis sending the learner to a datum another
+ * section prints, "is given in" as well as "is in" (21.3's printed 35:
+ * "(The standard molar volume of a gas at STP is given in [Section 9.2
+ * Relating Pressure, Volume, Amount, and Temperature: The Ideal Gas
+ * Law](…).)"): its fourteen words beside a stem whose nuclides the page
+ * sets as `\ce{^{226}_{88}Ra}` (one word, the source's "226 88 Ra" three)
+ * took the item under the whole-stem floor, and its key went unjudged.
  */
 const APPENDIX_PARENTHESIS = /\s*\((?:[^()[\]]|\[[^\]]*\]\([^)]*\))*\)/g;
 export const withoutAppendixParenthesis = (question) => String(question ?? '')
-  .replace(APPENDIX_PARENTHESIS, (match) => (/\b(?:is|are) in \[Appendix [A-Z]\]\(/.test(match) ? '' : match));
+  .replace(APPENDIX_PARENTHESIS, (match) => (/\b(?:is|are)(?: given)? in \[(?:Appendix [A-Z]|Section \d+\.\d+\b[^\]]*)\]\(/.test(match) ? '' : match));
 
 /* ---- cell schematics ------------------------------------------------------ */
 
@@ -7017,7 +7135,10 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
   // (8.1, 8.4) — is the letter the source prints ("π bond"): the folds below
   // drop every TeX command, and "$\\sigma$ bond" and "$\\pi$ bond" would
   // both read as "bond".
-  const greek = (text) => String(text ?? '').replace(/\$\s*\\(alpha|beta|gamma|delta|epsilon|lambda|mu|nu|pi|sigma|psi|phi|omega|chi)\s*\$/g, (match, name) => GREEK[name]);
+  // …and a sign set on it as a superscript, "$\\beta^{+}$" (21.3's printed
+  // 25, the positron the lint has set as math), is the source's "β +": the
+  // letter and its sign, never a stray "^{+}" that unpairs the stem.
+  const greek = (text) => String(text ?? '').replace(/\$\s*\\(alpha|beta|gamma|delta|epsilon|lambda|mu|nu|pi|sigma|psi|phi|omega|chi)\s*(?:\^\s*\{?\s*([+\-−])\s*\}?\s*)?\$/g, (match, name, sign) => `${GREEK[name]}${sign ? (sign === '+' ? '+' : '−') : ''}`);
   const item = {
     ...linkedItem,
     question: greek(unlinked(linkedItem.question)),
@@ -8386,7 +8507,11 @@ export function judgeKeyedUnit(linkedItem, units, { aliases = [], elements = nul
       if (!printed.length && !spelled.length) return { status: 'unkeyed', exercise };
       const differs = dataDiffers(printed);
       if (differs) return differs;
-      const rounded = printed.find((numeral) => sameToFewerFigures(numeral, key, declared ? Number(declared[1]) : null));
+      // An operand of a fraction the answer works through — the 1 and 2 of
+      // "( ( 1 )/( 2 ) )^{0.04} = 0.973" (21.3's printed 15) — is no print of
+      // the answer to other figures: 0.9715 is not "1" rounded.
+      const operands = new Set([...String(said).matchAll(/\(\s*(\d+)\s*\)\s*\/\s*\(\s*(\d+)\s*\)/g)].flatMap((match) => [match[1], match[2]]));
+      const rounded = printed.find((numeral) => !operands.has(String(numeral.printed).trim()) && sameToFewerFigures(numeral, key, declared ? Number(declared[1]) : null));
       if (rounded) {
         return { status: 'figures-differ', exercise, detail: `fillin keys ${JSON.stringify(item.answer)} (sig-figs:${declared[1]}), and source ${unit.id} prints ${JSON.stringify(rounded.printed)} — the same number to other figures, a figure-count correction` };
       }

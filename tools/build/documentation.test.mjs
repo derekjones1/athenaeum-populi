@@ -1227,8 +1227,9 @@ test('the typing guide\'s no-wrap pieces are its arrow and its whole examples, a
   // A condensed formula's field, and an equation key with a bond drawn (chapter 20).
   assert.deepEqual(pieces(GUIDE.condensed), ['CH3CH(CH3)CH=CH2.']);
   // A nuclear equation's field (chapter 21): the example opens with a caret.
-  assert.deepEqual(pieces(GUIDE.nuclear), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.']);
-  assert.deepEqual(pieces(GUIDE['nuclear-greek']), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.']);
+  // …and its coefficient and signed atomic number, under every nuclear field alike.
+  assert.deepEqual(pieces(GUIDE.nuclear), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.', '2^2_1H,', '^0_-1.']);
+  assert.deepEqual(pieces(GUIDE['nuclear-greek']), ['->', '^9_4Be + ^4_2He -> ^12_6C + ^1_0n.', '2^2_1H,', '^0_-1.']);
   assert.deepEqual(pieces(GUIDE['equation-condensed']), ['->', 'CH3CH=CH2 + Br2 -> CH3CHBrCH2Br.']);
   assert.deepEqual(pieces(GUIDE['equation-condensed-ionic']), ['->', 'CH3CH2NH2 + H3O^+ -> CH3CH2NH3^+ + H2O.']);
   assert.deepEqual(pieces(GUIDE['rate-law']), ['rate = k[X]^3[Y].', '[S2O8^2-].']);
@@ -2090,13 +2091,30 @@ test('the playbook\'s nuclear-equation table is what the grader does, and the pl
   assert.match(chem, /\*\*A particle is keyed as the book's table prints it\*\*/);
   // The guide's example is no item's key.
   const { pageItems } = await import('../verify/verify-source-keys.mjs');
-  const example = /: (.+?)\.$/.exec(guide.nuclear)[1];
+  const example = /->: (.+?)\. /.exec(guide.nuclear)[1];
+  // The coefficient-and-sign sentence stands under every nuclear field
+  // (never one chosen by the key, which would tell its shape), and its
+  // fragments are no key and no species of any key, coefficient and all.
+  assert.match(guide.nuclear, /\. Type a coefficient before the \^ and an electron’s or positron’s atomic number with its sign: 2\^2_1H, \^0_-1\.$/);
+  const fragments = /with its sign: (.+?), (.+?)\.$/.exec(guide.nuclear).slice(1);
+  assert.deepEqual(fragments, ['2^2_1H', '^0_-1']);
   for (const file of walkMarkdown(fileURLToPath(new URL('content/', repositoryRoot)))) {
     const markdown = readFileSync(file, 'utf8');
-    if (!markdown.includes('answerForm="nuclear"')) continue;
+    if (!/answerForm="(?:nuclear|formula)"/.test(markdown)) continue;
     for (const item of pageItems(markdown)) {
       if (item.type === 'textin' && item.form === 'nuclear') assert.notEqual(checkChem(example, item.answer, { form: 'nuclear' }).status, 'correct', `${relative(repositoryRootPath, file)}:${item.line} is keyed with the guide's example`);
+      if (item.type === 'textin' && ['nuclear', 'formula'].includes(item.form)) {
+        const species = String(item.answer).split(/\s*(?:\+|⟶|->)\s*/).map((one) => one.trim());
+        for (const [fragment, printed] of [['2^2_1H', '2²₁H'], ['^0_-1', '⁰₋₁']]) {
+          assert.ok(!species.includes(printed), `${relative(repositoryRootPath, file)}:${item.line} prints the guide's ${fragment} as a species`);
+          assert.notEqual(checkChem(fragment, item.answer, { form: item.form }).status, 'correct', `${relative(repositoryRootPath, file)}:${item.line} is keyed with the guide's ${fragment}`);
+        }
+      }
     }
   }
   assert.notEqual(checkChem(example, '²⁷₁₃Al + ⁴₂He ⟶ ³⁰₁₅P + ¹₀n', { form: 'nuclear' }).status, 'correct');
+  // The grader reads what the sentence teaches: a coefficient before the ^, a signed atomic number.
+  assert.equal(checkChem('2^2_1H -> ^4_2He', '²₁H + ²₁H ⟶ ⁴₂He', { form: 'nuclear' }).status, 'correct');
+  assert.equal(checkChem('^1_1p -> ^1_0n + ^0_+1e', '¹₁p ⟶ ¹₀n + ⁰₊₁e', { form: 'nuclear' }).status, 'correct');
+  assert.equal(checkChem('^1_0n -> ^1_1p + ^0_-1e', '¹₀n ⟶ ¹₁p + ⁰₋₁e', { form: 'nuclear' }).status, 'correct');
 });

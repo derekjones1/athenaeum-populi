@@ -1,6 +1,6 @@
 ---
 title: Nuclear Chemistry
-description: Nuclear Chemistry — nuclear structure, mass defect, binding energy, and the stability of nuclei; and the particles of nuclear reactions and the writing and balancing of nuclear equations.
+description: Nuclear Chemistry — nuclear structure, mass defect, binding energy, and the stability of nuclei; the particles of nuclear reactions and the writing and balancing of nuclear equations; the modes and rates of radioactive decay and radiometric dating; and the synthesis of nuclides, nuclear fission, and nuclear fusion.
 source_chapter: "21"
 weight: 27
 ---
@@ -25,8 +25,10 @@ medicine, geology, and many other areas.
 
 - **Nuclear Structure and Stability** — describing nuclear structure in terms of protons, neutrons, and electrons; calculating mass defect and binding energy for nuclei; and explaining trends in the relative stability of nuclei.
 - **Nuclear Equations** — identifying common particles and energies involved in nuclear reactions; and writing and balancing nuclear equations.
+- **Radioactive Decay** — recognizing common modes of radioactive decay; identifying common particles and energies involved in nuclear decay reactions; writing and balancing nuclear decay equations; calculating kinetic parameters for decay processes, including half-life; and describing common radiometric dating techniques.
+- **Transmutation and Nuclear Energy** — describing the synthesis of transuranium nuclides; explaining nuclear fission and fusion processes; relating the concepts of critical mass and nuclear chain reactions; and summarizing basic requirements for nuclear fission and fusion reactors.
 
-The chapter’s remaining sections, Radioactive Decay, Transmutation and Nuclear Energy, Uses of Radioisotopes, and Biological Effects of Radiation, are being written and will appear here when they are finished and verified.
+The chapter’s remaining sections, Uses of Radioisotopes and Biological Effects of Radiation, are being written and will appear here when they are finished and verified.
 
 ---
 

@@ -3612,7 +3612,7 @@ test('a nuclear-equation field shows its guide, reads back in print, and grades 
   await card.scrollIntoViewIfNeeded();
   const field = card.locator('.ap-textin-field');
   const guide = card.locator('.ap-textin-guide');
-  await expect(guide).toHaveText('Type each mass number after ^ and each atomic number after _, before the symbol, and the arrow as ->: ^9_4Be + ^4_2He -> ^12_6C + ^1_0n.');
+  await expect(guide).toHaveText('Type each mass number after ^ and each atomic number after _, before the symbol, and the arrow as ->: ^9_4Be + ^4_2He -> ^12_6C + ^1_0n. Type a coefficient before the ^ and an electron’s or positron’s atomic number with its sign: 2^2_1H, ^0_-1.');
   expect(await field.getAttribute('aria-describedby')).toBe(await guide.getAttribute('id'));
   const status = () => expect.poll(async () => card.evaluate((el) => el.status), { timeout: 5000 });
   await field.fill('^14N + ^4He -> ^17O + ^1H');
