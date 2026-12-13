@@ -9,7 +9,9 @@ mechanical rules — author, run the verifier, fix what it reports.
 
 This playbook is the subject-neutral core that governs every book. Each
 subject has its own playbook under `docs/subjects/`:
-[`math.md`](subjects/math.md) for the four OpenStax math books, and
+[`math.md`](subjects/math.md) for the OpenStax math books — with
+[`calculus.md`](subjects/calculus.md), the book file for the Calculus
+volumes, on top of it — and
 [`life-sciences.md`](subjects/life-sciences.md) for the
 life-health-sciences shelf, under which each book has a short delta file —
 [`biology.md`](subjects/biology.md),

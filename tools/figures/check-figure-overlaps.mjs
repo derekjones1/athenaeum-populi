@@ -44,7 +44,7 @@
  */
 import { readFileSync } from 'node:fs'
 import { buildGraph, buildNumberLine, buildFigure } from '../../assets/js/lib/math/graph-core.mjs'
-import { textBox, arcPoints, svgInk, apply, invert } from './svg-geometry.mjs'
+import { textBox, arcPoints, svgInk, apply, invert, FAINT_OPACITY } from './svg-geometry.mjs'
 import { extractRenderables } from './render-page-figures.mjs'
 import { parseCliArgs } from '../lib/cli.mjs'
 import { maskCode, shortcodes, walkMarkdown } from '../lib/content.mjs'
@@ -102,6 +102,12 @@ function strokeSegments(els) {
     // `faint` lines and circles/arcs a polar grid draws in the same style.
     // (Filled shapes carry no stroke-width, and NaN < 1 is false.)
     if (Number(attrs.strokeWidth) < 1) continue
+    // Translucent shading is background too — a `regions` half-plane, an
+    // `areas` fill between curves: a fill with no stroke, fainter than
+    // FAINT_OPACITY, the threshold the inline-SVG pass (svgInk) applies. Its
+    // polygon edges are not ink; the curves that bound it are drawn, and
+    // checked, as strokes of their own. (Arrowheads are opaque fills and stay.)
+    if (attrs.stroke === 'none' && Number(attrs.opacity) < FAINT_OPACITY) continue
     if (tag === 'line') {
       segs.push({ seg: [[+attrs.x1, +attrs.y1], [+attrs.x2, +attrs.y2]], kind: attrs.strokeDasharray ? 'dashed line' : 'line' })
     } else if (tag === 'polyline' || tag === 'polygon') {

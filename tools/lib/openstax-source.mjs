@@ -449,6 +449,11 @@ function countWithin(nodes, wantedName, options = {}) {
   ).length, 0);
 }
 
+// A source practice prompt inside the instructional text: the algebra books'
+// and Precalculus's `note.try`, and the Calculus volumes' `note.checkpoint`.
+const TRY_NOTE_CLASSES = new Set(['try', 'checkpoint']);
+const isTryNote = (node) => localName(node) === 'note' && TRY_NOTE_CLASSES.has(node.attributes.class);
+
 function instructionalTextFromSections(sections) {
   const strings = [];
   const visit = (node) => {
@@ -456,7 +461,7 @@ function instructionalTextFromSections(sections) {
       strings.push(node);
       return;
     }
-    if (localName(node) === 'note' && node.attributes.class === 'try') return;
+    if (isTryNote(node)) return;
     for (const child of node.children || []) visit(child);
   };
   for (const section of sections) visit(section);
@@ -524,7 +529,7 @@ export function parseModuleXml(xml) {
   const sections = coreInstructionalSections(content);
   const tryNotes = sections.flatMap((section) => descendants(
     section,
-    (node) => localName(node) === 'note' && node.attributes.class === 'try',
+    (node) => isTryNote(node),
   ));
   const tries = tryNotes.map((note) => {
     const problem = descendants(note, (node) => localName(node) === 'problem')[0];

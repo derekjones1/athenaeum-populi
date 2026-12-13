@@ -192,6 +192,17 @@ export function tellsOnStem(spelling, params, question = params.question) {
   return /finish the calculation/.test(sentence) ? null : sentence;
 }
 
+/**
+ * The legend a limit fill-in ends with where its source set's answers may be
+ * infinite — "Enter a number, $\\infty$, or $-\\infty$." (Calculus Volume 1,
+ * Section 2.2). It prints BOTH infinite outcomes on every item of the set,
+ * number-keyed ones included, so it names the alphabet and not the answer;
+ * replaying its two symbols would refuse every infinite key. Only this exact
+ * sentence is taken out: an `\\infty` anywhere else in a stem is replayed.
+ */
+export const OUTCOME_LEGEND = 'Enter a number, $\\infty$, or $-\\infty$.';
+export const withoutOutcomeLegend = (question) => String(question ?? '').split(OUTCOME_LEGEND).join('').trimEnd();
+
 export const SOUND_COINCIDENCES = [
   ['content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md', 'For the following pair of standard cell potential and electron stoichiometry values, calculate a corresponding standard free energy change (kJ): 0.000 V, $n$ = 2.', '0.000', 'the relation the item tests: ΔG° = −nFE°cell, so a standard cell potential of zero gives a standard free energy change of zero, and the stem\'s 0.000 V is the key 0 kJ/mol as a number (printed exercise 27 (a)); a zero typed with decimals grades correct against a `whole-number` zero key (December 3, 2026), and the sibling parts (b) and (c) refuse their stems\' numbers'],
   ['content/physical-sciences/chemistry/09-gases/01-gas-pressure.md', 'A typical barometric pressure in Kansas City is 740 torr. What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar? Enter the pressure in millimeters of mercury.', '740', 'the relation the item tests: a torr and a millimeter of mercury are the same size to any figure a key carries (the section\'s table prints 1 mm Hg ~ 1 torr), so the stem\'s 740 torr is 740 mm Hg; the source\'s Check Your Learning (example fs-idp156787120) asks the four units of one question and keys "740 mm Hg", and its three sibling fill-ins all refuse the stem\'s number'],
@@ -311,7 +322,7 @@ function replayFile(file) {
   const rel = relative('.', file).split('\\').join('/');
   const src = readFileSync(file, 'utf8');
   for (const sc of shortcodes(src, 'fillin')) {
-    const q = sc.params.question || '';
+    const q = withoutOutcomeLegend(sc.params.question);
     const answer = sc.params.answer || '';
     if (!q || !answer) continue;
     // Allowlist entries are read per SPAN, so a fillin with one sound

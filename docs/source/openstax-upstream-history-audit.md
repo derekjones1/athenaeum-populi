@@ -14,13 +14,14 @@
 - `microbiology` — [https://github.com/openstax/osbooks-microbiology](https://github.com/openstax/osbooks-microbiology), review target `633850257fbd3ccf6187b9428c55e80b69236382`
 - `anatomy-physiology` — [https://github.com/openstax/osbooks-anatomy-physiology](https://github.com/openstax/osbooks-anatomy-physiology), review target `5ae32b3f4bc24ed003e91dc38bf47dba80751044`
 - `chemistry-bundle` — [https://github.com/openstax/osbooks-chemistry-bundle](https://github.com/openstax/osbooks-chemistry-bundle), review target `cf857abfecc7af366e67bd5cee1cc85f6d26e6c7`
+- `calculus-bundle` — [https://github.com/openstax/osbooks-calculus-bundle](https://github.com/openstax/osbooks-calculus-bundle), review target `a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3`
 
 ## Coverage
 
-- Mapped local sections: 892
-- Sections changed upstream: 83
+- Mapped local sections: 894
+- Sections changed upstream: 84
 - Content-level changes: 54
-- Markup/metadata-only changes: 29
+- Markup/metadata-only changes: 30
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -35,6 +36,7 @@
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
+- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 2 sections mapped
 
 ## Changed mapped sections
 
@@ -206,6 +208,11 @@ Module `m66417`; content-changed. Changed lanes: instructionalText.
 ### biology 45.5 — [content/life-health-sciences/biology/45-population-and-community-ecology/05-human-population-growth.md](../../content/life-health-sciences/biology/45-population-and-community-ecology/05-human-population-growth.md)
 
 Module `m66696`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 2.1 — [content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md](../../content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md)
+
+Module `m53485`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

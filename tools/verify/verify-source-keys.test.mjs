@@ -105,6 +105,17 @@ const mc = (answer, options = OPTIONS) => ({
   options,
 });
 
+test('a math exercise\'s lettered parts are not a multiple choice\'s options', () => {
+  // Calculus Volume 1 Checkpoint 2.8: the page asks one part as its own
+  // multiple choice, none of whose options is a source "option".
+  const part = mc('photosystem II', ['$-\\infty$', '$\\infty$', 'does not exist']);
+  assert.notEqual(judgeMultipleChoice(part, source).status, 'prose-key');
+  assert.equal(judgeMultipleChoice(part, source, { partsNotOptions: true }).status, 'prose-key');
+  // one shared option is a transcribed multiple choice again
+  const shared = mc('photosystem I', ['photosystem I', '$\\infty$']);
+  assert.notEqual(judgeMultipleChoice(shared, source, { partsNotOptions: true }).status, 'prose-key');
+});
+
 test('a multiplechoice is confirmed only when it keys the source option over the source list', () => {
   assert.equal(judgeMultipleChoice(mc('photosystem II'), source).status, 'confirmed');
   // distractor order is free…

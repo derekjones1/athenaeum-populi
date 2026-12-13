@@ -36,6 +36,12 @@ reviewed commit. Every book belongs to exactly one bundle.
   (`moduleScope: "mapped-collections"`, 149 modules: a preface, 21 chapter
   introductions, 114 numbered sections, and 13 appendices).
 
+- [`openstax/osbooks-calculus-bundle`](https://github.com/openstax/osbooks-calculus-bundle)
+  — Calculus Volume 1. The bundle also ships Volumes 2 and 3, so the
+  checkout is scoped to the modules the Volume 1 collection references
+  (`moduleScope: "mapped-collections"`, 55 modules: a preface, 6 chapter
+  introductions, 45 numbered sections, and three appendices).
+
 Books carry an `authoringStatus`. `complete` means every upstream numbered
 section is authored locally and chapter-by-chapter parity is enforced;
 `scaffolded` and `in-progress` mean the book's provenance is pinned while its
@@ -45,6 +51,7 @@ and `build-map`/`verify-map` print the partial count on the book's own line
 "0 errors" run. Eight books are `complete` (Chemistry 2e was the
 last, on December 13, 2026; pinned November 9, 2026) — the first book
 whose appendices are mapped (`verify-map` prints the count on its line).
+Calculus Volume 1 is `scaffolded` (below).
 
 Every book's lock entry also carries a `contentPath` (for example
 `content/math/precalculus`, `content/life-health-sciences/biology`): the
@@ -227,6 +234,23 @@ lists every chapter under its unit heading (e.g.
 the six-unit `units` list recorded in the map. Its subject playbook is
 `docs/subjects/anatomy-physiology.md`.
 
+## Calculus Volume 1
+
+OpenStax Calculus Volume 1 was pinned on December 13, 2026 at
+`a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3` (the upstream head of that day,
+December 11, 2026) in the `calculus-bundle`, and is `scaffolded`: its pilot,
+Sections 2.1 and 2.2, is authored, and `verify-map` prints the partial
+count on its line. Its `authoredBaselineCommit` is
+`9a3f443b5ccf97e9be5da0e6df79120f1525fa94` (February 6, 2026), the last
+upstream commit on or before the local
+`sources/Math/calculus-volume-1_-_WEB.pdf` build date of April 20, 2026, so
+the pin is newer than the PDF and `npm run source:history -- --bundle
+calculus-bundle` shows what the PDF lacks. The collection is flat (six
+chapters, no units). Its practice prompts are `note class="checkpoint"`,
+which the audit reads as it reads the algebra books' `note.try`. Chapter 1
+has a `scaffolded` landing because the pilot began at Chapter 2 and chapter
+folders may not skip a number.
+
 ## Precalculus 2e
 
 Precalculus 2e is pinned and complete: all 73 upstream numbered sections are
@@ -238,7 +262,7 @@ landings mapped to the upstream chapter structure, and their section pages;
 `npm run source:verify` prints the per-book coverage.
 
 Its authored baseline is `d1bd19c69107ba7f45775670809ae161d63db864`, the last
-upstream commit on or before the local `sources/precalculus-2e_-_WEB.pdf`
+upstream commit on or before the local `sources/Math/precalculus-2e_-_WEB.pdf`
 build date of 2026-04-20 — the inference rule that reproduces the algebra
 books' baselines exactly, but still a comparison candidate, not a proven
 OpenStax build ID.
@@ -357,8 +381,8 @@ directly; use `poppler` (`brew install poppler`). Locate a section's PDF pages b
 range as images for visual comparison:
 
 ```sh
-pdftotext -f 1 -l 60 -layout sources/precalculus-2e_-_WEB.pdf /tmp/front.txt
-pdftoppm -f 17 -l 38 -r 110 -png sources/precalculus-2e_-_WEB.pdf /tmp/pages/p
+pdftotext -f 1 -l 60 -layout sources/Math/precalculus-2e_-_WEB.pdf /tmp/front.txt
+pdftoppm -f 17 -l 38 -r 110 -png sources/Math/precalculus-2e_-_WEB.pdf /tmp/pages/p
 ```
 
 The PDF text layer drops all mathematics — it is layout and figure evidence

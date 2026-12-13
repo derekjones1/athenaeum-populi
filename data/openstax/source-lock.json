@@ -168,6 +168,31 @@
           "authoringStatus": "complete"
         }
       }
+    },
+    "calculus-bundle": {
+      "repository": "https://github.com/openstax/osbooks-calculus-bundle",
+      "gitUrl": "https://github.com/openstax/osbooks-calculus-bundle.git",
+      "branch": "main",
+      "commit": "a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3",
+      "commitDate": "2026-12-11T13:37:20Z",
+      "sourceDir": "sources/openstax/osbooks-calculus-bundle",
+      "moduleScope": "mapped-collections",
+      "license": {
+        "name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+        "spdx": "CC-BY-NC-SA-4.0",
+        "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "books": {
+        "calculus-volume-1": {
+          "sourceSlug": "calculus-volume-1",
+          "collectionId": "col11964",
+          "collectionPath": "collections/calculus-volume-1.collection.xml",
+          "contentPath": "content/math/calculus-volume-1",
+          "authoredBaselineCommit": "9a3f443b5ccf97e9be5da0e6df79120f1525fa94",
+          "authoredBaselineConfidence": "inferred-from-local-pdf-metadata",
+          "authoringStatus": "scaffolded"
+        }
+      }
     }
   }
 }

@@ -59,6 +59,25 @@ test('the layout checker passes a clean figure and a blank grid', () => {
   assert.match(out, /0 with real overlaps/);
 });
 
+test('translucent shading is background: a label across an areas or regions fill edge is clean', () => {
+  // The texts sit across the fill's unstroked edges (an area's top at y = 3
+  // and right side at x = 4; a region's window edge), where no curve is
+  // drawn — shading is not ink, as the inline pass already rules.
+  const { code, out } = runOn(page({
+    ariaLabel: 'shaded',
+    xMin: -5, xMax: 5, yMin: -5, yMax: 5, unit: 24,
+    areas: [{ top: 3, from: 1, to: 4 }],
+    regions: [{ line: { y: -2 }, side: [0, -4] }],
+    texts: [
+      { at: [2.5, 3], text: 'top edge', anchor: 'middle', dy: 4 },
+      { at: [4, 1.5], text: 'side', anchor: 'middle', dy: 4 },
+      { at: [-5, -3.5], text: 'window', anchor: 'middle', dy: 4 },
+    ],
+  }));
+  assert.equal(code, 0, `shading edges must not count as ink, got:\n${out}`);
+  assert.match(out, /0 with real overlaps/);
+});
+
 test('the layout checker reports a spec that cannot build as a failure', () => {
   const { code, out } = runOn(page({ ariaLabel: 'bad', circles: [{ at: [0, 0], r: 0 }] }));
   assert.equal(code, 1);

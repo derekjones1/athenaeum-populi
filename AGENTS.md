@@ -47,7 +47,14 @@ the figure rules, and what the book inherits from the other playbooks is
 the agent briefs beside it, and a Knowledge Check (one per block of
 chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under
-`docs/knowledge-check-playbook-chemistry.md`. Dated
+`docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
+`scaffolded` (six chapters, 45 sections, pinned December 13, 2026, under
+`content/math/calculus-volume-1/`): its pilot, Sections 2.1 and 2.2, is
+authored; `docs/subjects/calculus.md` holds its source, how its CNXML maps
+to a page, and its rulings on item shapes (limits, infinite limits, sets
+that offer non-existence, table and graph readings) on top of
+`docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
+with the briefs beside it, on the `calculus-volume-1` branch. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in
 `docs/history/`, one file per playbook; the playbooks keep only what is
 operative. Closed programmes that no run reads any more — the re-review
@@ -77,11 +84,11 @@ campaign, the figure-alt passes, and their kit — are archived under
   `biology-bundle` for Biology 2e, `microbiology` for OpenStax
   Microbiology, `anatomy-physiology` for Anatomy and Physiology 2e (those
   two are single-book repositories, e.g. `osbooks-microbiology`, so
-  their keys have no `-bundle` suffix), and `chemistry-bundle` for
-  Chemistry 2e. Each lock entry carries a
+  their keys have no `-bundle` suffix), `chemistry-bundle` for
+  Chemistry 2e, and `calculus-bundle` for Calculus Volume 1. Each lock entry carries a
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
-  `authoringStatus: complete` — every pinned book —
+  `authoringStatus: complete` — every pinned book but Calculus Volume 1 —
   has a local page for every upstream numbered section, chapter parity
   enforced book-wide, and full coverage in `build-map`/`verify-map`. A book
   still being written follows the scaffolded-chapter procedure in

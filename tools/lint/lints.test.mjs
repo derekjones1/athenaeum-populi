@@ -438,6 +438,7 @@ test('a prompt asking for a named form requires its answerForm token', () => {
     ['Solve $7^x=43$. Enter the exact answer; the feedback also gives its three-decimal approximation.', '\\frac{\\log 43}{\\log 7}', 'exact-log', 'exact-log token satisfies the exact ask'],
     ['Use the Distance Formula to find the distance between $(-4,-5)$ and $(3,4)$. Enter the exact form, as a simplified radical.', '\\sqrt{130}', 'exact-radical', 'exact-radical token satisfies the exact ask'],
     ['Find the sum of the infinite geometric series $1+\\tfrac13+\\tfrac19+\\cdots$. Give the exact answer as a fraction.', '\\frac{3}{2}', 'fraction', 'a fraction token satisfies an exact-answer-as-a-fraction ask'],
+    ['Use geometry to find the exact answer for the area under $f(x)=\\lvert x\\rvert$ over $[-1,2]$.', '2.5', 'decimal-or-fraction', 'decimal-or-fraction satisfies an exact ask keyed a terminating decimal'],
     ['Write the sum using summation notation: $1+\\tfrac14+\\tfrac19+\\tfrac1{16}+\\tfrac1{25}$.', '\\sum_{n=1}^{5}\\frac{1}{n^2}', 'summation', 'summation token satisfies'],
     ['Condense $\\log_2 5+\\log_2x-\\log_2y$ to one logarithm.', '\\log_2\\frac{5x}{y}', 'single-logarithm', 'single-logarithm token satisfies'],
     ['Write the percent as a ratio: 89% of college students have a smartphone.', '\\frac{89}{100}', 'fraction', 'fraction token satisfies the ratio ask'],
@@ -2480,6 +2481,7 @@ test('a label the engine cannot draw is rejected, not dropped in silence', () =>
     ['polynomials', '{"coeffs":[0,0,1],"label":"f"}'],
     ['curves', '{"kind":"sqrt","labelAt":0.5}'],
     ['circles', '{"at":[0,0],"r":2,"label":"C"}'],
+    ['areas', '{"top":1,"from":0,"to":1,"label":"A"}'],
   ]) {
     assert(dead(`{"ariaLabel":"A curve.","${family}":[${entry}]}`).length > 0, family);
   }

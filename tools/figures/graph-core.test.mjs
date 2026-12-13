@@ -1825,3 +1825,146 @@ test('a decimal step on a π or fraction axis snaps once to its fraction, and no
   assert.throws(() => buildGraph({ ...PI_AXIS, xMin: -0.75, xMax: 7.05, xTickStep: 0.1667 }), /xTickStep 0\.1667 on a 'pi' axis is not within 1e-5/);
   assert.throws(() => buildGraph({ ...PI_AXIS, grid: true, xMin: -0.75, xMax: 7.05, xTickStep: 0.5, xGridStep: 0.0123 }), /xGridStep 0\.0123/);
 });
+
+// --- areas: fills bounded by curves -----------------------------------------
+// Calculus figures shade the area under y = f(x) between x = a and x = b,
+// Riemann rectangles, and the region between two curves. The fill must sit
+// exactly under the stroke of the same curve, so its edge is sampled on that
+// family's own stroke lattice; these tests pin the geometry and the refusals.
+
+/** the translucent area/region fills, as px vertex lists */
+const fills = (out) => out.els.filter((e) => e.tag === 'polygon' && e.attrs.opacity === '0.12')
+  .map((e) => e.attrs.points.split(' ').map((p) => p.split(',').map(Number)));
+/** nonzero winding number of polygon pg around point p — the SVG fill rule */
+function winding(pg, [x, y]) {
+  let w = 0;
+  for (let i = 0; i < pg.length; i++) {
+    const [x0, y0] = pg[i], [x1, y1] = pg[(i + 1) % pg.length];
+    const cross = (x1 - x0) * (y - y0) - (x - x0) * (y1 - y0);
+    if (y0 <= y && y1 > y && cross > 0) w++;
+    else if (y0 > y && y1 <= y && cross < 0) w--;
+  }
+  return w;
+}
+const at = ([x, y]) => [126 + x * 20, 126 - y * 20]; // GRID's px map
+
+test('areas: the area under y = x² from 1 to 2 runs along the exact parabola', () => {
+  const out = buildGraph({ ...GRID, areas: [{ top: { quadratic: { a: 1 } }, from: 1, to: 2 }] });
+  const [pg] = fills(out);
+  assert.deepEqual(pg[0], at([1, 1]), 'starts at (1, f(1))');
+  const topEnd = pg.findIndex((p) => p[0] === at([2, 0])[0]);
+  assert.deepEqual(pg[topEnd], at([2, 4]), 'the top edge ends at (2, f(2))');
+  assert.deepEqual(pg.slice(topEnd + 1), [at([2, 0]), at([1, 0])], 'then back along y = 0');
+  const top = pg.slice(0, topEnd + 1);
+  assert.ok(top.length > 80, `a curved edge is densely sampled (${top.length} vertices)`);
+  const mid = top.reduce((best, p) => (Math.abs(p[0] - at([1.5, 0])[0]) < Math.abs(best[0] - at([1.5, 0])[0]) ? p : best));
+  assert.deepEqual(mid, at([1.5, 2.25]), 'the mid sample is (1.5, 2.25)');
+  for (const [x, y] of top) {
+    const mx = (x - 126) / 20;
+    // both coordinates are rounded to 0.1px: allow 0.05 in y plus the slope (2x) times 0.05 in x
+    assert.ok(Math.abs(y - (126 - mx * mx * 20)) <= 0.051 + 2 * mx * 0.051, `vertex (${x}, ${y}) is off y = x²`);
+  }
+});
+
+test('areas: the filled edge passes through exactly the stroke vertices of the same curve', () => {
+  const out = buildGraph({
+    ...GRID, grid: false,
+    quadratics: [{ a: 1, arrows: false }],
+    cubics: [{ a: -0.2, b: 0.9, d: 0.5, from: -1, to: 4.5, arrows: false }],
+    areas: [
+      { top: { quadratic: { a: 1, arrows: false } }, from: 1, to: 2 },
+      { top: { cubic: { a: -0.2, b: 0.9, d: 0.5, from: -1, to: 4.5 } }, from: 0.5, to: 4 },
+    ],
+  });
+  const strokeVertices = new Set(polylines(out).flat().map((p) => p.join(',')));
+  for (const pg of fills(out)) {
+    const edge = pg.filter((p) => p[1] !== at([0, 0])[1]); // drop the two baseline corners
+    assert.ok(edge.length > 50);
+    for (const p of edge) assert.ok(strokeVertices.has(p.join(',')), `fill vertex ${p} is not a stroke vertex`);
+  }
+});
+
+test('areas: a rectangle is a constant top over a constant bottom', () => {
+  const out = buildGraph({ ...GRID, areas: [{ top: 2, bottom: 1, from: -1, to: 1 }, { top: 1.5, from: 2, to: 3 }] });
+  assert.deepEqual(fills(out), [
+    [at([-1, 2]), at([1, 2]), at([1, 1]), at([-1, 1])],
+    [at([2, 1.5]), at([3, 1.5]), at([3, 0]), at([2, 0])],
+  ]);
+});
+
+test('areas: between two curves that cross, both lobes fill', () => {
+  // y = x and y = x² on [0, 1.5]: x is on top until x = 1, then x² is
+  const out = buildGraph({
+    ...GRID, areas: [{ top: { line: { slope: 1, intercept: 0 } }, bottom: { quadratic: { a: 1 } }, from: 0, to: 1.5 }],
+  });
+  const [pg] = fills(out);
+  assert.notEqual(winding(pg, at([0.5, 0.375])), 0, 'between the curves left of the crossing');
+  assert.notEqual(winding(pg, at([1.25, 1.4])), 0, 'between the curves right of the crossing');
+  assert.equal(winding(pg, at([0.5, 0.8])), 0, 'above both curves is unfilled');
+  assert.equal(winding(pg, at([1.25, 1])), 0, 'below both curves is unfilled');
+  // a top that lies wholly below its bottom still fills between them
+  const [flipped] = fills(buildGraph({ ...GRID, areas: [{ top: -1, bottom: 1, from: 0, to: 1 }] }));
+  assert.notEqual(winding(flipped, at([0.5, 0])), 0);
+});
+
+test('areas: the fill is clipped to the grid window', () => {
+  const out = buildGraph({ ...GRID, areas: [{ top: { quadratic: { a: 1 } }, bottom: -9, from: -8, to: 4 }] });
+  const [pg] = fills(out);
+  for (const [x, y] of pg) {
+    assert.ok(x >= 26 && x <= 226 && y >= 26 && y <= 226, `vertex (${x}, ${y}) lies outside the grid`);
+  }
+  assert.ok(pg.some((p) => p[1] === 26), 'the parabola is cut off along the top edge');
+  assert.ok(pg.some((p) => p[0] === 26) && pg.some((p) => p[1] === 226), 'and the left and bottom edges');
+  assert.notEqual(winding(pg, at([3, 4.9])), 0, 'under the curve, inside the window');
+  assert.equal(winding(pg, at([4.5, 0])), 0, 'right of x = 4 is unfilled');
+  // wholly outside the window: nothing to draw, nothing thrown
+  assert.equal(fills(buildGraph({ ...GRID, areas: [{ top: 1, from: 6, to: 7 }] })).length, 0);
+});
+
+test('areas: malformed entries throw a clear error', () => {
+  const area = (entry) => () => buildGraph({ ...GRID, areas: [entry] });
+  assert.throws(area({ top: 1, from: 2, to: 2 }), /from < to/);
+  assert.throws(area({ top: 1, from: 3, to: 2 }), /from < to/);
+  assert.throws(area({ top: 1, from: 0, to: Infinity }), /from < to/);
+  assert.throws(area({ from: 0, to: 1 }), /needs a top/);
+  assert.throws(area({ top: NaN, from: 0, to: 1 }), /finite number/);
+  assert.throws(area({ top: { hyperbola: { at: [0, 0], a: 1, b: 1 } }, from: 0, to: 1 }), /exactly one of the keys/);
+  assert.throws(area({ top: { quadratic: { a: 1 }, cubic: { a: 1 } }, from: 0, to: 1 }), /exactly one of the keys/);
+  assert.throws(area({ top: { curve: { kind: 'sinh' } }, from: 0, to: 1 }), /unknown curve kind/);
+  assert.throws(area({ top: { quadratic: { a: 0 } }, from: 0, to: 1 }), /nonzero numeric a/);
+  assert.throws(area({ top: { polynomial: { coeffs: [1, Infinity] } }, from: 0, to: 1 }), /coeffs/);
+  assert.throws(area({ top: { quadratic: { a: 1, sideways: true } }, from: 0, to: 1 }), /sideways/);
+  assert.throws(area({ top: { line: { x: 1 } }, from: 0, to: 2 }), /vertical/);
+  assert.throws(area({ top: 1, from: 0, to: 1, label: 'A' }), /cannot carry a label/);
+  assert.throws(area({ top: 1, form: 0, to: 1 }), /unknown key "form"/);
+  // undefined on part of [from, to]
+  assert.throws(area({ top: { curve: { kind: 'sqrt' } }, from: -1, to: 2 }), /square root of a negative/);
+  assert.throws(area({ top: { rational: { num: [1], den: [-1, 1] } }, from: 0, to: 2 }), /pole/);
+  assert.throws(area({ top: { rational: { num: [1], den: [1, -2, 1] } }, from: 0, to: 2 }), /pole/, 'a double pole, no sign change');
+  assert.throws(area({ top: { curve: { kind: 'reciprocal', h: 1 } }, from: 0, to: 2 }), /pole/);
+  assert.throws(area({ top: { curve: { kind: 'tangent' } }, from: 1, to: 2 }), /pole/);
+  assert.throws(area({ top: { curve: { kind: 'log' } }, from: 0, to: 2 }), /logarithm/);
+  assert.throws(area({ top: { curve: { kind: 'arcsine' } }, from: 0, to: 2 }), /\|b·\(x − h\)\| ≤ 1/);
+  // ... and the same functions are accepted where they are defined
+  for (const top of [
+    { curve: { kind: 'sqrt' } }, { rational: { num: [1], den: [1, 1] } }, { curve: { kind: 'tangent' } },
+    { curve: { kind: 'log' } }, { curve: { kind: 'arcsine' } }, { curve: { kind: 'exp' } },
+  ]) {
+    assert.equal(fills(buildGraph({ ...GRID, areas: [{ top, from: 0.25, to: 1 }] })).length, 1, JSON.stringify(top));
+  }
+});
+
+test('areas: the fill paints before every stroke, point, and text', () => {
+  const out = buildGraph({
+    ...GRID, tickLabels: true,
+    quadratics: [{ a: 1 }], points: [{ at: [1, 1], label: 'P' }], texts: [{ at: [1.5, 0.5], text: 'A' }],
+    areas: [{ top: { quadratic: { a: 1 } }, from: 1, to: 2 }],
+  });
+  const fill = out.els.findIndex((e) => e.tag === 'polygon' && e.attrs.opacity === '0.12');
+  assert.ok(fill >= 0);
+  out.els.forEach((e, i) => {
+    const gridline = e.tag === 'line' && e.attrs.strokeWidth === '0.4';
+    if (!gridline && i !== fill) assert.ok(i > fill, `${e.tag} ${JSON.stringify(e.attrs).slice(0, 60)} paints before the fill`);
+  });
+  assert.equal(out.els[fill].attrs.stroke, 'none', 'the fill has no stroke of its own');
+});

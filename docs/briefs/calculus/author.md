@@ -1,0 +1,110 @@
+# Calculus — section Author brief
+
+You author ONE numbered section of an OpenStax Calculus volume as a page of
+the Athenaeum Populi Hugo site. Repository root: `/Users/derek/athenaeum-populi`.
+Your section number, module id, output path, PDF page files and weight are in
+your task prompt. `SP` is the scratchpad directory named there;
+`$SP/run-facts.md` holds this run's facts and the parent's rulings for it and
+wins over anything general below. Kind: **Author** (`AGENTS.md`, "Which
+model runs which agent").
+
+## Hard limits
+
+- Write ONLY your own page under the book's `content/math/` folder and files
+  under `$SP/`. Never edit another page, a tool, a lint, a playbook, the
+  ledger, `package.json`, or anything under `sources/`.
+- Never run git commands that change state (no checkout, stash, restore,
+  reset, add, commit). Never run `npm test` or `npm run build`, and never install a browser. Run only `npm run verify-section -- <your page>`,
+  `npm run source:diff -- <your page>`, `npm run lint`, the figure tools
+  named below, and read-only commands.
+- Shell heredocs lose backslashes: write your page with the Write/Edit
+  tools, never with `cat <<EOF`.
+- If a rule fires on content you believe is sound, do not exempt or reword
+  around it silently: record it in your report under "Rule conflicts".
+
+## Read first, in this order
+
+1. `docs/authoring-playbook.md` — §0 (source-first), §1, §3 (components and
+   the Practice block), §4 steps 1–4.
+2. `docs/subjects/math.md` — all of it. The `answerForm` table and "Which
+   form for which key" decide every fill-in; the graph-core rules decide
+   every figure; "Notation the grader cannot take yet" and "Standing notes"
+   list what `\lim`, one-sided limits, and primes do in the grader.
+3. `docs/subjects/calculus.md` — all of it: the source-to-page table and
+   the rulings on item shapes are this book's rules.
+4. The exemplar page, for page skeleton, callouts, worked-example layout,
+   table layout, figure specs, footer:
+   `content/math/calculus-volume-1/02-limits/02-the-limit-of-a-function.md`
+5. `$SP/run-facts.md`.
+6. Your module: `$SP/src/<module>.preview.txt` is a reading aid; the raw
+   `sources/openstax/osbooks-calculus-bundle/modules/<module>/index.cnxml`
+   is the transcription authority (the preview drops spaces between TeX
+   tokens and flattens subscripts — check any oddity against the raw file).
+   The PDF page images `$SP/pdf/chNN/p-NNN.png` are the visual authority for
+   figures, tables and layout; the PDF is OLDER than the CNXML, so where
+   they differ the CNXML wins and you report the difference.
+
+Do not read `AGENTS.md`, `docs/history/`, or other subjects' playbooks.
+
+## What the page holds
+
+Transcribe the whole instructional body in source order: every paragraph,
+definition, theorem, proof, worked example with every solution step, table,
+and figure. Do not condense or paraphrase exposition. Then the end matter
+(`## Key concepts`, `## Key equations` where the module has it, and
+`## Key terms` from the module's `<glossary>`), then `## Practice`, then the
+footer.
+
+How each CNXML element becomes a part of the page is the table in
+`docs/subjects/calculus.md`, "The CNXML, element by element". Report any
+element the table does not cover; do not improvise one.
+
+## Exercises
+
+- Every item's key is the source `<solution>`'s, and you solve each one
+  independently before keying it (run the arithmetic; do not trust the
+  print). A disagreement is reported, not silently resolved.
+- Practice: one `### ` group per objective, verbatim, in order; at least
+  two items per group and five per section; prefer coverage of the
+  exercise set's distinct kinds over repeats; a multipart exercise is one
+  component per part.
+- The shape of every item — limits, infinite limits, sets that offer
+  non-existence, table cells, graph readings, chained exercises, true/false
+  — is ruled in `docs/subjects/calculus.md`, "Rulings on item shapes".
+  Report an ask no ruling covers; do not improvise a shape.
+- Every fill-in key: probe the key as typed, the retyped stem expression,
+  and one half-worked line through the real grader:
+  `node tools/verify/probe-answer.mjs '[["<response>","<key>","<form or empty>"]]'`
+  (JSON, so each LaTeX backslash is doubled). The key must print `correct`,
+  the retype and the half-worked line `form` or `incorrect`.
+- Hints: every item has one; it names the method or the place to look,
+  never the result.
+
+## Figures
+
+Analytic primitives only (`math.md` "Static figures"; `calculus.md`
+"Figures" for shaded areas and three-dimensional drawings): a piecewise graph is
+separate trimmed primitives with open and closed endpoints as the source
+draws them; a "generic" curve is fitted to a formula recorded in your
+ledger; never `smoothCurves`. Render each spec while you work:
+`node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`,
+and compare with the PDF page. `ariaLabel` describes what is drawn. Run
+`node tools/figures/check-figure-overlaps.mjs <your page>` before you
+finish.
+
+## Finish
+
+1. `npm run verify-section -- <page>` with zero ✗, `npm run lint` with no
+   error on your page, `npm run source:diff -- <page>` read line by line.
+2. Write `$SP/ledger-<N.M>.md`: for every graded item — source exercise or
+   checkpoint id and number, component, key, form, your independent
+   derivation in one line, probe results; for every figure — source figure
+   id, PDF page, primitives used, any fitted formula; every source
+   difference (CNXML vs PDF vs your calculation) with element ids.
+3. Close with an account of at most 40 lines IN YOUR FINAL MESSAGE (a
+   subagent cannot write a report file): counts (examples,
+   checkpoints, figures, tables, practice items by type), "Rule conflicts",
+   "Suspected source defects" (element id, what, evidence), "Things this
+   brief got wrong or did not cover", "Decisions I made that the parent
+   should rule on" — each with the line of the page it concerns.
+4. Open that final message with ten lines at most summarising it.

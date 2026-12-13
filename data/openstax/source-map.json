@@ -25,6 +25,10 @@
     "chemistry-bundle": {
       "repository": "https://github.com/openstax/osbooks-chemistry-bundle",
       "commit": "cf857abfecc7af366e67bd5cee1cc85f6d26e6c7"
+    },
+    "calculus-bundle": {
+      "repository": "https://github.com/openstax/osbooks-calculus-bundle",
+      "commit": "a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3"
     }
   },
   "books": {
@@ -264,6 +268,15 @@
       "mappedSections": 114,
       "upstreamAppendices": 13,
       "mappedAppendices": 13
+    },
+    "calculus-volume-1": {
+      "bundle": "calculus-bundle",
+      "contentPath": "content/math/calculus-volume-1",
+      "authoringStatus": "scaffolded",
+      "upstreamChapters": 6,
+      "upstreamSections": 45,
+      "localChapters": 2,
+      "mappedSections": 2
     }
   },
   "sections": [
@@ -4802,6 +4815,24 @@
       "moduleId": "m58943",
       "sourceTitle": "Fungal and Parasitic Diseases of the Nervous System",
       "moduleSha256": "0329ab25d39e51f383d18184ecddbcb4d4a8b9acc6664500df32c63ff7ff9daf"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "2.1",
+      "moduleId": "m53485",
+      "sourceTitle": "A Preview of Calculus",
+      "moduleSha256": "58b9b6933b5ec4e985945e4d16a4caf7fe9f1e2203e3e03e7f9286b2c7ddec43"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/02-the-limit-of-a-function.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "2.2",
+      "moduleId": "m53491",
+      "sourceTitle": "The Limit of a Function",
+      "moduleSha256": "662325358794c9abe700e4d19e696c801d9eddd4f6c45b918b6185baa9944374"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

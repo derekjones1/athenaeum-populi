@@ -20,6 +20,10 @@
     "docs/briefs/anatomy-physiology/run-facts-template.md": 644,
     "docs/briefs/anatomy-physiology/run.md": 6304,
     "docs/briefs/anatomy-physiology/solve.md": 436,
+    "docs/briefs/calculus/author.md": 896,
+    "docs/briefs/calculus/checker.md": 689,
+    "docs/briefs/calculus/run-facts-template.md": 252,
+    "docs/briefs/calculus/run.md": 883,
     "docs/briefs/chemistry/author.md": 4769,
     "docs/briefs/chemistry/checker.md": 4106,
     "docs/briefs/chemistry/claim-pass.md": 2537,
@@ -51,6 +55,7 @@
     "docs/source/openstax-source-workflow.md": 2821,
     "docs/subjects/anatomy-physiology.md": 6497,
     "docs/subjects/biology.md": 1239,
+    "docs/subjects/calculus.md": 1278,
     "docs/subjects/chemistry-inherited.md": 2374,
     "docs/subjects/chemistry.md": 45919,
     "docs/subjects/life-sciences.md": 12273,
@@ -161,6 +166,36 @@
         },
         {
           "file": "AGENTS.md"
+        }
+      ]
+    },
+    "Calculus section author": {
+      "note": "docs/briefs/calculus/author.md, \"Read first\": the brief, the book file, and the math playbook whole. The core playbook's sections are read too and are counted under no reader.",
+      "words": 17712,
+      "reads": [
+        {
+          "file": "docs/briefs/calculus/author.md"
+        },
+        {
+          "file": "docs/subjects/calculus.md"
+        },
+        {
+          "file": "docs/subjects/math.md"
+        }
+      ]
+    },
+    "Calculus section checker": {
+      "note": "docs/briefs/calculus/checker.md, \"Read first\".",
+      "words": 17505,
+      "reads": [
+        {
+          "file": "docs/briefs/calculus/checker.md"
+        },
+        {
+          "file": "docs/subjects/calculus.md"
+        },
+        {
+          "file": "docs/subjects/math.md"
         }
       ]
     }

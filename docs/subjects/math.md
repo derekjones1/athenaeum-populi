@@ -5,7 +5,8 @@ The subject-specific rules for the four OpenStax math books: **Prealgebra
 `docs/authoring-playbook.md` is the shared core and governs every book; this
 document adds KaTeX notation, the `answerForm` grading vocabulary, and the
 `graphplot` and graph-core figure rules. Read both before authoring a math
-section.
+section. The Calculus volumes add a book file,
+[`calculus.md`](calculus.md), which wins where it differs.
 
 Prealgebra 2e re-reviewed to the A&P standard, completed September 27, 2026.
 Elementary Algebra 2e re-reviewed to the A&P standard, completed September 28, 2026.
@@ -664,6 +665,23 @@ $\sqrt{x}$), and helper/test lines (`lines` entries used as guides) usually
 render plain in the PDF — pass `arrows: false` on them. `segments` take
 `arrows` too, for the labelled "Domain"/"Range" extent rays drawn beside a
 graph.
+
+**Shade an area bounded by curves with `areas`.** Each entry
+`{ top, bottom, from, to }` fills, in the `regions` shading, between two
+functions on the x-interval from `from` to `to` — the area under a
+curve, a Riemann rectangle, the region between two curves (where they
+cross, both lobes fill). A function is a bare number (a constant;
+`bottom` defaults to `0`) or one entry of an analytic family tagged by
+its singular name: `line`
+(non-vertical), `quadratic` (not `sideways`), `cubic`, `polynomial`,
+`rational`, or `curve`, written exactly as in that family's list. The edge
+runs through the vertices of the same entry's stroke, and the fill is
+clipped to the grid; a function undefined anywhere on the interval (a pole,
+a square root of a negative) is an error. An area has no stroke and no
+label: draw the bounding curve, the verticals, and any rectangle outline
+yourself, and name it with a `texts` entry —
+`"areas":[{"top":{"quadratic":{"a":1,"c":1}},"from":0,"to":2}]` beside
+`"quadratics":[{"a":1,"c":1}]` and `"segments":[{"from":[2,0],"to":[2,5]}]`.
 
 **Curves with no primitive are sampled from their exact equation into
 `polylines`, and `polylines` are NOT clipped to the grid.** Rotated conics

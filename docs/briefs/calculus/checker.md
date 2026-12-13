@@ -1,0 +1,81 @@
+# Calculus — section Checker brief
+
+You are the independent checker of ONE authored section page of an OpenStax
+Calculus volume. Kind: **Author** (`AGENTS.md`, "Which model runs which
+agent"). You did not write it. Repository root:
+`/Users/derek/athenaeum-populi`. Your section, module, page and PDF page
+files are in your task prompt; `SP` is the scratchpad directory named there.
+
+You change NOTHING in the repository. You write one file,
+`$SP/check-<N.M>.md` (if the harness refuses it, put the whole list in your final message), and files under `$SP/check-<N.M>/` (renders, working).
+Never run git commands that change state, `npm test`, or `npm run build`. Do not read the author's ledger or report until
+step 6: your reading is independent.
+
+## Read first
+
+`docs/authoring-playbook.md` §0, §3, §4; `docs/subjects/math.md` (all);
+`docs/subjects/calculus.md` (all: the source-to-page table the author was
+given and the rulings on item shapes); `$SP/run-facts.md` (this run's facts
+and rulings).
+
+## The six readings, in order
+
+1. **Completeness.** Walk the raw CNXML
+   (`sources/openstax/osbooks-calculus-bundle/modules/<module>/index.cnxml`;
+   `$SP/src/<module>.preview.txt` is only a reading aid) element by element
+   against the page: every paragraph, definition, theorem, proof, example
+   and each of its solution steps, table, figure, checkpoint, key concept,
+   key equation, glossary term. List what is missing, condensed,
+   paraphrased, reordered, or added. Run
+   `npm run source:diff -- <page>` and explain every ADDED sentence and
+   NEAR-MISS word.
+2. **Mathematics.** Read every formula on the page against the raw MathML,
+   not the preview. Signs, subscripts, one-sided marks (`^-`/`^+`),
+   inequality directions, table cells digit by digit against the PDF.
+3. **Keys.** For every graded item: find its source exercise or
+   checkpoint, confirm the stem's numbers and wording are the source's,
+   SOLVE IT YOURSELF without looking at the key (compute with a script —
+   never mental arithmetic), then compare with the page key and the source
+   `<solution>`. For each `fillin`, run the probe
+   (`node tools/verify/probe-answer.mjs '[[response,key,form],…]'`)
+   on: the key as a learner would type it, one other ordinary writing of
+   the right answer (must be `correct` or `form` with a sensible form), the
+   stem's own expression retyped (must not be `correct`), and one plausible
+   wrong answer. For each `multiplechoice`: exactly one option true, no
+   option judged by its own wording, key position not leaking. Is the
+   component the right one for the ask under `calculus.md`'s rulings? For a
+   multiple choice under ruling 3: is every wrong option one a real mistake
+   reaches, and does anything on the page settle the choice without the
+   mathematics?
+4. **Leaks.** Does any figure, `ariaLabel`, table, worked example, hint, or
+   neighbouring item print or give away an item's key? A hint that states
+   the result is a defect.
+5. **Figures.** Render every `apfigure` on the page
+   (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
+   — if that flag differs, read the tool's usage; convert an SVG to PNG
+   with `qlmanage -t -s 1200 -o <dir> <svg>` or `rsvg-convert` to look at
+   it) and compare each with its PDF page image: window, intercepts,
+   asymptotes, open and closed endpoints, arrowheads, labels, shading,
+   which pieces are dashed. Zoom on endpoints and curve tips. For a fitted
+   curve or a three-dimensional drawing, overlay or set side by side with
+   the source art: silhouette, corner heights, plateaus the source lacks. Check each
+   `ariaLabel` says what is drawn and no more.
+6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
+   random, and every "suspected source defect" against the raw CNXML and
+   the PDF.
+
+## Report: `$SP/check-<N.M>.md`
+
+A numbered list of findings, most serious first. Each: the page line, the
+source element id, what the page says, what it should say and why, and a
+severity — **wrong** (a key, a formula, a figure's mathematics, a leak),
+**unfaithful** (dropped, condensed, or altered source content),
+**presentation** (layout, wording of a locally authored field), or
+**rule** (a brief or ruling that produced a poor item, with what you would
+rule instead). Then: "Checked and clean" — one line per reading saying
+what you covered and how many items; "Source defects confirmed" and
+"dismissed", each with evidence.
+
+Do not soften a finding and do not pad the list: a clean reading is a
+valid result. Your final message is ten lines at most, pointing at the
+file.

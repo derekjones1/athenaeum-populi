@@ -236,7 +236,17 @@ test('the upstream-history audit report is as fresh as the section map', () => {
     sourceMap.sections.length,
     'regenerate with `npm run source:history -- --output docs/source/openstax-upstream-history-audit.md`',
   );
-  assert.doesNotMatch(report, /scaffolded/, 'no book is scaffolded any more');
+  // A book the report calls scaffolded is one the lock still calls
+  // scaffolded: a finished book left under that word is a stale report.
+  const lock = JSON.parse(read('data/openstax/source-lock.json'));
+  const unfinished = new Set(Object.values(lock.bundles)
+    .flatMap((bundle) => Object.entries(bundle.books))
+    .filter(([, book]) => book.authoringStatus !== 'complete')
+    .map(([key]) => key));
+  for (const [, book] of report.matchAll(/^- (\S+) \(`[^`]+`\): .*scaffolded/gm)) {
+    assert.ok(unfinished.has(book), `${book} is no longer scaffolded in the lock`);
+  }
+  assert.equal([...report.matchAll(/scaffolded/g)].length, unfinished.size, 'one scaffolded line per unfinished book');
 });
 
 test('the life-sciences knowledge-check playbook documents its quota, unit placement, and source rules', () => {

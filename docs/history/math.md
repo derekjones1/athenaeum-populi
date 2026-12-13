@@ -950,3 +950,69 @@ Section 7.1's "**y-**axis" (line 110) is "$y$-axis": the emphasis closed
 after a hyphen, which the lint written in the Chemistry chapter 20 run
 (`EMPHASIS_CLOSED_AFTER_HYPHEN`, an error in every book) refuses. No item,
 key, or erratum; `verify-section` on the page green.
+
+## Calculus Volume 1 begins: the pilot, Sections 2.1 and 2.2 (December 13, 2026)
+
+Calculus Volume 1 (Strang and Herman; `openstax/osbooks-calculus-bundle`
+pinned at `a1d4e43b`, 55 modules, six chapters, 45 sections) is `scaffolded`
+on the branch `calculus-volume-1`. The pilot authored Chapter 2's first two
+sections, "A Preview of Calculus" and "The Limit of a Function", to find
+what the book needs before a chapter is run at scale. Chapter 1 has a
+scaffolded landing only (the validator will not let a book begin at folder
+`02`).
+
+**How it ran.** One Opus author per section from a draft brief, two fix
+rounds each on the parent's rulings, one independent Opus checker per
+section (2.1: 22 of 22 items agree; 2.2: 40 of 40, one `ariaLabel` that
+restated an item, one fitted curve with a plateau the source lacks), then a
+fresh Fable solver on masked pages: 60 items, 57 agree, 0 disagree, 3
+"also defensible" flags settled against the CNXML. A third round on 2.1
+after Derek's review shaded its four area figures and refitted Figure 2.11;
+the one item that reads a changed figure was solved again.
+
+**What the pilot ruled** (now `docs/subjects/calculus.md`): a numeric limit
+is a fill-in; an infinite limit is a fill-in keyed `\infty` or `-\infty`
+under one fixed legend sentence; a set that offers non-existence is one
+multiple choice per item whose options are the plausible values plus
+`does not exist`; a keyed exercise that builds on an unkeyed one carries
+that step in its own stem; examples are titled headings. The first shape
+tried for the third ruling — an outcome question with a `followup` for the
+value — told the learner the limit was finite and was withdrawn.
+
+**What the tools learned**, each with a test:
+- `openstax-source.mjs` reads `note class="checkpoint"` as a Try It.
+- The exact-form lint accepts `decimal-or-fraction` on a terminating key.
+- `verify-source-keys` no longer reads a math exercise's lettered parts as
+  multiple-choice options (`partsNotOptions`).
+- `verify-replay` exempts the infinity legend (`OUTCOME_LEGEND`).
+- `documentation.test.mjs` allows a scaffolded book in the upstream report
+  when the lock marks it unfinished.
+- graph-core gained `areas` — a fill between two exact curves over an
+  interval, evaluated by the same code that strokes them (`analyticCurve`);
+  all 1,588 existing specs build byte-identically. The overlap gate now
+  reads a faint unstroked fill as background in spec figures as it already
+  did in inline SVG (grazes 482 → 443, real overlaps 0 before and after).
+- `tools/verify/probe-answer.mjs` grades responses against a key from the
+  command line, for ruling an answer shape before a wave.
+
+**Source.** Errata 4269–4274 (2.1 Exercise 13's key; Exercise 7h's nine
+figures; "aproximate" twice; "1.9999" twice in the Checkpoint 2.6 and 2.7
+hints; Exercise 41's cell a and its limit variable; stray punctuation in
+Example 2.11), and three suspicions reviewed and not errata.
+
+**Baselines.** Replayed 10,918 → 10,953; exercises 20,882 → 20,944;
+confirmed 9,500 → 9,501. Only one calculus item is confirmed mechanically:
+the matcher pairs few of this book's items, so the checker's solve and the
+blind solve are the readings its keys rest on.
+
+**Open for the chapters ahead.** Three answer forms, each before the
+chapter that first needs it: `antiderivative` (4.10; compare by
+derivative, require the constant), evaluated definite integrals (5; the
+existing value forms), and `integral-setup` (6; require the integral sign,
+compare by numerical integration). MathLive already types `int`, `lim`,
+`sum`, and `infty` into templates; the on-screen keyboard's reach to them
+on a phone is unchecked. Section 2.5 must settle `\varepsilon` against
+`\epsilon` on the grader.
+
+**Cost.** Subagent tokens: authors 473k and 208k, checkers 183k and 330k,
+solvers about 160k, the area primitive 171k, the errata Clerk 67k.

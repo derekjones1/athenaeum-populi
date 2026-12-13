@@ -3711,12 +3711,24 @@ export function bestExercise(question, exercises, options = []) {
  *   { status: 'key-differs', detail }         page keys another option
  *   { status: 'options-differ', detail }      an option's wording differs
  */
-export function judgeMultipleChoice(item, source) {
+export function judgeMultipleChoice(item, source, { partsNotOptions = false } = {}) {
   if (isCheckQuestion(item.question, source)) return { status: 'unmatched' };
   const exercise = bestExercise(item.question, source.exercises, item.options || []);
   if (!exercise) return { status: 'unmatched' };
   if (!normalizeWhitespace(exercise.solution)) return { status: 'unkeyed', exercise };
   if (exercise.keyed === null) return { status: 'prose-key', exercise };
+  // A source list that shares no entry with the page's options is not this
+  // item's option list: a math exercise's lettered PARTS ("a. lim … b. lim …",
+  // Calculus Volume 1 Checkpoint 2.8) read as options, and its solution's
+  // "a." as the key letter A. The page asks one part as its own multiple
+  // choice, so the source names none of ITS options — a prose key, read by
+  // the checker and the blind solve. Math pages only (`partsNotOptions`): on
+  // a prose book the same shape is a multiple choice with every option
+  // reworded, which stays a finding.
+  const sourceOptionSet = new Set(exercise.options.map(compact));
+  if (partsNotOptions && !(item.options || []).some((option) => sourceOptionSet.has(compact(option)))) {
+    return { status: 'prose-key', exercise };
+  }
   if (exercise.keyedAll && exercise.keyedAll.length > 1) {
     const letters = exercise.keyedAll.map((index) => String.fromCharCode(65 + index)).join(' and ');
     return {
@@ -9093,7 +9105,7 @@ export function judgeSectionPage(state, section, pageMarkdown, moduleXml) {
       continue;
     }
     if (item.type === 'multiplechoice') {
-      const verdict = judgeMultipleChoice(item, source);
+      const verdict = judgeMultipleChoice(item, source, { partsNotOptions: section.localPath.startsWith('content/math/') });
       if (verdict.status === 'key-differs' || verdict.status === 'options-differ') {
         const wanted = verdict.status === 'key-differs' ? 'key' : 'options';
         const deviation = deviationFor(section.localPath, verdict.exercise.id, wanted);

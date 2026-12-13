@@ -4,7 +4,8 @@ Follow `AGENTS.md` — the canonical agent guide; every constraint in it
 applies to Claude sessions exactly as written.
 
 For content work read `docs/authoring-playbook.md` — the subject-neutral
-core — plus the subject playbook under `docs/subjects/` (`math.md`, or
+core — plus the subject playbook under `docs/subjects/` (`math.md`, plus `calculus.md` for
+the Calculus volumes, or
 `life-sciences.md` plus the book's `biology.md` / `microbiology.md` /
 `anatomy-physiology.md`, or `chemistry.md`); for cumulative assessments also read the
 subject's edition, `docs/knowledge-check-playbook-math.md`,
@@ -36,6 +37,12 @@ that closes a block is followed by that block's Knowledge Check ("author
 the Knowledge Check for chapters X–Y of Chemistry"):
 `docs/briefs/chemistry/kc-run.md` and the prompts in `kc-prompts/` beside
 it.
+
+To author a Calculus chapter ("author chapter N of Calculus Volume V"),
+follow `docs/briefs/calculus/run.md`: the briefs beside it, the book's rules
+in `docs/subjects/calculus.md` on top of `math.md`, every new answer shape
+ruled on the grader (`tools/verify/probe-answer.mjs`) before the wave, an
+independent checker per section, and the blind solve of every graded item.
 
 To edit or re-review a finished book's page, follow `docs/re-review/README.md`
 and record the run in the subject's `docs/history/` file.

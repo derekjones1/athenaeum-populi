@@ -35,7 +35,7 @@ import { spawnSync } from 'node:child_process';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
 import {
-  SKIP_CLASSES, SOUND_COINCIDENCES, chemSpans, mathliveSpelling, parseReplayArgs,
+  OUTCOME_LEGEND, SKIP_CLASSES, SOUND_COINCIDENCES, chemSpans, mathliveSpelling, parseReplayArgs, withoutOutcomeLegend,
 } from './verify-replay.mjs';
 
 const REPLAY_TOOL = new URL('./verify-replay.mjs', import.meta.url).pathname;
@@ -311,4 +311,13 @@ test('a decimal-places fill-in is held to its stem numbers as a sig-figs one is 
   assert.equal(tellsOnStem('4.7447', params), null, 'as the field grades it, the question along');
   assert.equal(tellsOnStem('4.7447', params, ''), 'That value is right — now round it to 2 decimal places.', 'the sabotage the gate reports');
   assert.equal(tellsOnStem('4.7447', { ...params, answerForm: 'decimal-places:2 last-digit:0 stem-value' }, ''), null, 'a declared stem-value');
+});
+
+test('the infinite-limit legend is not a printed answer, and nothing else is exempted with it', () => {
+  const stem = 'Find $\\lim_{z\\to0}\\tfrac{z-1}{z^2(z+3)}.$';
+  assert.equal(withoutOutcomeLegend(`${stem} ${OUTCOME_LEGEND}`), stem);
+  // a stem that prints the symbol any other way keeps it, and is replayed
+  const leaky = 'The limit is $-\\infty$ from the left. Find it from the right.';
+  assert.equal(withoutOutcomeLegend(leaky), leaky);
+  assert.equal(withoutOutcomeLegend('Enter a number or $-\\infty$.'), 'Enter a number or $-\\infty$.');
 });

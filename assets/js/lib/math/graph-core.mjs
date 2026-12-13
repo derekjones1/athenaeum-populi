@@ -182,7 +182,23 @@
  *             A quadratic boundary shades between the parabola and the
  *             window edge on the test point's side; it cannot carry a
  *             label (curve strokes draw no text) — use a texts entry
- *   texts:    [{ at:[x,y], text, anchor?, dx?, dy?, fontSize? }]
+ *   areas:    [{ top:<function>, bottom?:<function>, from, to }]
+ *             the regions' translucent fill between two functions over the
+ *             x-interval [from, to] (from < to): the area under a curve, a
+ *             Riemann rectangle, the region between two curves. A <function>
+ *             is a bare number (a constant; bottom defaults to 0) or ONE
+ *             entry of an existing family tagged by its singular name:
+ *             { line:<lines entry> } (not vertical), { quadratic:… } (not
+ *             sideways), { cubic:… }, { polynomial:… }, { rational:… }, or
+ *             { curve:<curves entry> }. The edge is sampled on that family's
+ *             own stroke lattice, so it runs through the vertices of the same
+ *             entry drawn as a stroke. Where top dips below bottom the fill
+ *             still lies between them; the fill is clipped to the grid. It
+ *             has NO stroke and no label (throws) — draw the bounding curve,
+ *             the verticals, and any rectangle outline as strokes, and name
+ *             the area with a texts entry. A function undefined anywhere on
+ *             [from, to] (a pole, a square root of a negative) throws.
+ *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, fontSize? }]
  *             escape hatch for axis words, quadrant notes, etc.
  */
 
@@ -338,6 +354,63 @@ function stepCount(min, max, step, label) {
   return count
 }
 
+/**
+ * A real root of the polynomial a0 + a1·x + … inside [lo, hi], or null — how
+ * an `areas` edge refuses a rational whose pole lies inside its interval. A
+ * dense sign scan finds every odd-multiplicity root; a ternary search at each
+ * local minimum of |p| finds the even ones (a double pole such as 1/(x−1)²
+ * never changes sign) to a relative 1e-10.
+ */
+function polynomialRootIn(coeffs, lo, hi) {
+  const p = (x) => coeffs.reduceRight((acc, c) => acc * x + c, 0)
+  const N = 2048
+  const xs = Array.from({ length: N + 1 }, (_, i) => lo + ((hi - lo) * i) / N)
+  const vs = xs.map(p)
+  const scale = Math.max(...vs.map(Math.abs), ...coeffs.map(Math.abs))
+  for (let i = 0; i <= N; i++) {
+    if (vs[i] === 0) return xs[i]
+    if (i > 0 && Math.sign(vs[i]) !== Math.sign(vs[i - 1])) return (xs[i - 1] + xs[i]) / 2
+  }
+  for (let i = 0; i <= N; i++) {
+    const v = Math.abs(vs[i])
+    if ((i > 0 && Math.abs(vs[i - 1]) < v) || (i < N && Math.abs(vs[i + 1]) < v)) continue
+    let a = xs[Math.max(0, i - 1)], b = xs[Math.min(N, i + 1)]
+    for (let k = 0; k < 100; k++) {
+      const m1 = a + (b - a) / 3, m2 = b - (b - a) / 3
+      if (Math.abs(p(m1)) < Math.abs(p(m2))) b = m2; else a = m1
+    }
+    const x = (a + b) / 2
+    if (Math.abs(p(x)) <= 1e-10 * scale) return x
+  }
+  return null
+}
+
+/** Sutherland–Hodgman: clip a px polygon to the axis-aligned rectangle
+    [x0, x1] × [y0, y1]. Winding is preserved inside the rectangle, so a
+    self-crossing (figure-eight) polygon keeps both of its lobes. */
+function clipPolygonToRect(pts, x0, y0, x1, y1) {
+  const edges = [
+    [(p) => p[0] >= x0, (p, q) => [x0, p[1] + ((q[1] - p[1]) * (x0 - p[0])) / (q[0] - p[0])]],
+    [(p) => p[0] <= x1, (p, q) => [x1, p[1] + ((q[1] - p[1]) * (x1 - p[0])) / (q[0] - p[0])]],
+    [(p) => p[1] >= y0, (p, q) => [p[0] + ((q[0] - p[0]) * (y0 - p[1])) / (q[1] - p[1]), y0]],
+    [(p) => p[1] <= y1, (p, q) => [p[0] + ((q[0] - p[0]) * (y1 - p[1])) / (q[1] - p[1]), y1]],
+  ]
+  let out = pts
+  for (const [inside, cross] of edges) {
+    const input = out
+    out = []
+    for (let i = 0; i < input.length; i++) {
+      const cur = input[i], prev = input[(i + input.length - 1) % input.length]
+      if (inside(cur)) {
+        if (!inside(prev)) out.push(cross(prev, cur))
+        out.push(cur)
+      } else if (inside(prev)) out.push(cross(prev, cur))
+    }
+    if (!out.length) break
+  }
+  return out
+}
+
 /** greatest common divisor of two integers (a tick fraction's reduction) */
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a))
 
@@ -389,7 +462,7 @@ export function buildGraph(props) {
     points = [], lines = [], quadratics = [], cubics = [], polynomials = [], rationals = [],
     smoothCurves = [], segments = [], guides = [],
     circles = [], hyperbolas = [], polylines = [], curves = [],
-    slopeTriangles = [], regions = [], texts = [],
+    slopeTriangles = [], regions = [], areas = [], texts = [],
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -734,6 +807,94 @@ export function buildGraph(props) {
     allLines.push({ ...r.line, dashed: r.dashed, label: r.label, labelSide: r.labelSide, labelAt: r.labelAt })
   }
 
+  // --- 2b. areas: fills bounded by curves (under everything else) ------------
+  // The region shading's translucent fill between a top and a bottom function
+  // over [from, to], with no stroke of its own: the author draws the bounding
+  // curve, the verticals, and any rectangle outline with the stroke
+  // primitives. Each function is a bare number (a constant) or one entry of
+  // an existing family, tagged by its singular name. Its edge is sampled on
+  // the very lattice that family's stroke uses (analyticCurve, sampledDomain),
+  // so the fill's boundary runs through the stroke's own vertices. Top below
+  // bottom is filled too (nonzero winding fills both lobes of a crossing),
+  // and the polygon is clipped to the grid window.
+  const AREA_FAMILIES = ['line', 'quadratic', 'cubic', 'polynomial', 'rational', 'curve']
+  const AREA_KEYS = new Set(['top', 'bottom', 'from', 'to'])
+  function areaEdge(fn, where, from, to) {
+    if (typeof fn === 'number') {
+      if (!Number.isFinite(fn)) throw new Error(`${where} must be a finite number or a curve entry`)
+      return [[from, fn], [to, fn]]
+    }
+    const keys = fn && typeof fn === 'object' && !Array.isArray(fn) ? Object.keys(fn) : []
+    if (keys.length !== 1 || !AREA_FAMILIES.includes(keys[0])) {
+      throw new Error(`${where} must be a number or an object with exactly one of the keys ${AREA_FAMILIES.join(', ')} (got ${JSON.stringify(fn)})`)
+    }
+    const family = keys[0], entry = fn[family]
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`${where} ${family} must be a ${family} spec object`)
+    if (family === 'line') {
+      const [A, B] = lineAnchors(entry)
+      if (![...A, ...B].every(Number.isFinite)) throw new Error(`${where} line needs finite anchors`)
+      if (A[0] === B[0]) throw new Error(`${where} line is vertical — not a function of x`)
+      const at = (x) => A[1] + ((B[1] - A[1]) * (x - A[0])) / (B[0] - A[0])
+      return [[from, at(from)], [to, at(to)]]
+    }
+    const { spec, opts, sideways, undefinedOn } = analyticCurve(family, entry)
+    if (sideways) throw new Error(`${where} quadratic is sideways — x = f(y) is not a function of x`)
+    const full = sampledDomain({ ...spec, from: undefined, to: undefined }, opts)
+    const bad = undefinedOn(from, to)
+    if (bad) throw new Error(`${where} ${family} is undefined on part of [${from}, ${to}]: ${bad}`)
+    const toT = opts.toIndependent ?? ((v) => v)
+    const tA = toT(from), tB = toT(to)
+    const lo = Math.min(tA, tB), hi = Math.max(tA, tB)
+    // An entry trimmed by its own from/to is stroked on a trimmed lattice;
+    // follow it when it spans the visible part of the area.
+    let lattice = full
+    if (spec.from !== undefined || spec.to !== undefined) {
+      try {
+        const trimmed = sampledDomain(spec, opts)
+        if (trimmed.independentMin <= Math.max(lo, full.independentMin)
+          && trimmed.independentMax >= Math.min(hi, full.independentMax)) lattice = trimmed
+      } catch { /* an unusable trim: keep the window's lattice */ }
+    }
+    const { independentMin: m0, independentMax: m1, samples } = lattice
+    const ts = [lo]
+    for (let i = 0; i <= samples; i++) {
+      const t = m0 + (m1 - m0) * i / samples
+      if (t > lo && t < hi) ts.push(t)
+    }
+    ts.push(hi)
+    const pts = ts.map(opts.pointAt)
+    if (!pts.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))) {
+      throw new Error(`${where} ${family} is undefined on part of [${from}, ${to}]`)
+    }
+    return pts[0][0] > pts.at(-1)[0] ? pts.reverse() : pts
+  }
+  areas.forEach((ar, n) => {
+    const where = `areas[${n}]`
+    if (!ar || typeof ar !== 'object' || Array.isArray(ar)) throw new Error(`${where} must be an object { top, bottom?, from, to }`)
+    if (ar.label !== undefined) throw new Error(`${where}: an area cannot carry a label — name it with a texts entry`)
+    for (const key of Object.keys(ar)) {
+      if (!AREA_KEYS.has(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (an area takes top, bottom, from, to)`)
+    }
+    const { from, to } = ar
+    if (!Number.isFinite(from) || !Number.isFinite(to) || !(from < to)) {
+      throw new Error(`${where} needs finite numbers from < to`)
+    }
+    if (ar.top === undefined) throw new Error(`${where} needs a top function`)
+    const top = areaEdge(ar.top, `${where} top`, from, to)
+    const bottom = areaEdge(ar.bottom ?? 0, `${where} bottom`, from, to)
+    const clipped = clipPolygonToRect([...top, ...bottom.reverse()].map(px), gx0, gy0, gx1, gy1)
+    const pts = []
+    for (const p of clipped) {
+      const q = p.map(fmt), last = pts.at(-1)
+      if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q)
+    }
+    if (pts.length < 3) return
+    add('polygon', {
+      points: pts.map((q) => q.join(',')).join(' '),
+      fill: 'currentColor', opacity: '0.12', stroke: 'none',
+    })
+  })
+
   // --- 3. axes --------------------------------------------------------------
   const axisY = yMin <= 0 && yMax >= 0
     ? px([0, 0])[1]
@@ -943,8 +1104,12 @@ export function buildGraph(props) {
   // Sample densely enough that curves remain visually smooth even where their
   // slope changes quickly. Runs are split whenever a curve leaves the grid,
   // preventing an off-canvas point from stretching a polyline across it.
-  function drawPolynomialCurve(spec, {
-    independentMin, independentMax, pointAt, errorName, unitPx = ux,
+  //
+  // sampledDomain validates a curve spec and returns the independent-variable
+  // lattice its stroke is sampled on; `areas` reuse the same lattice, so a
+  // filled edge passes through exactly the vertices of the stroke above it.
+  function sampledDomain(spec, {
+    independentMin, independentMax, errorName, unitPx = ux,
     toIndependent = (v) => v, independentDecreasing = false,
   }) {
     if (!Number.isFinite(spec.a) || spec.a === 0) throw new Error(`${errorName} needs a nonzero numeric a`)
@@ -965,6 +1130,12 @@ export function buildGraph(props) {
     if (!Number.isFinite(samples) || samples > MAX_GENERATED_STEPS) {
       throw new Error(`${errorName} would generate too many curve samples`)
     }
+    return { independentMin, independentMax, samples }
+  }
+
+  function drawPolynomialCurve(spec, opts) {
+    const { independentMin, independentMax, samples } = sampledDomain(spec, opts)
+    const { pointAt } = opts
     const runs = []
     let run = []
     for (let i = 0; i <= samples; i++) {
@@ -984,75 +1155,294 @@ export function buildGraph(props) {
     }
   }
 
-  for (const q of allQuadratics) {
-    const b = q.b ?? 0, c = q.c ?? 0
-    if (q.sideways) {
-      drawPolynomialCurve(q, {
-        independentMin: yMin,
-        independentMax: yMax,
-        pointAt: (y) => [q.a * y * y + b * y + c, y],
-        errorName: 'quadratic',
-        unitPx: uy,
-      })
-    } else {
-      drawPolynomialCurve(q, {
-        independentMin: xMin,
-        independentMax: xMax,
-        pointAt: (x) => [x, q.a * x * x + b * x + c],
-        errorName: 'quadratic',
-      })
+  /**
+   * The ONE definition of each analytic curve family's exact equation: a
+   * stroke spec and the drawPolynomialCurve options (parametrization, domain
+   * window, sample lattice) that draw it. The curve loops below draw from it,
+   * and `areas` fill from it, so a filled edge and the stroke of the same
+   * entry are the same samples of the same formula. `undefinedOn(lo, hi)`
+   * names where the function has no value inside [lo, hi] (a pole, a
+   * square root of a negative), or returns null — only `areas` ask, since a
+   * stroke simply splits or stops there.
+   */
+  function analyticCurve(family, entry) {
+    if (family === 'quadratic') {
+      const q = entry
+      const b = q.b ?? 0, c = q.c ?? 0
+      if (q.sideways) {
+        return {
+          spec: q, sideways: true, undefinedOn: () => null,
+          opts: {
+            independentMin: yMin,
+            independentMax: yMax,
+            pointAt: (y) => [q.a * y * y + b * y + c, y],
+            errorName: 'quadratic',
+            unitPx: uy,
+          },
+        }
+      }
+      return {
+        spec: q, undefinedOn: () => null,
+        opts: {
+          independentMin: xMin,
+          independentMax: xMax,
+          pointAt: (x) => [x, q.a * x * x + b * x + c],
+          errorName: 'quadratic',
+        },
+      }
     }
+    if (family === 'cubic') {
+      const c = entry
+      const b = c.b ?? 0, linear = c.c ?? 0, d = c.d ?? 0
+      return {
+        spec: c, undefinedOn: () => null,
+        opts: {
+          independentMin: xMin,
+          independentMax: xMax,
+          pointAt: (x) => [x, c.a * x * x * x + b * x * x + linear * x + d],
+          errorName: 'cubic',
+        },
+      }
+    }
+    if (family === 'polynomial') {
+      // General-degree polynomials. A textbook curve that is "generic" only in
+      // appearance is still a function: fit it, then draw the fitted formula
+      // here rather than spline-tracing it through smoothCurves.
+      const p = entry
+      const { coeffs } = p
+      if (!Array.isArray(coeffs) || coeffs.length < 2 || !coeffs.every(Number.isFinite)) {
+        throw new Error('polynomial needs a coeffs array [a0, a1, …] of at least two finite numbers')
+      }
+      if (coeffs.at(-1) === 0) {
+        throw new Error('polynomial leading coefficient must be nonzero — drop the trailing zero term')
+      }
+      // Horner evaluation: fewer operations and less floating-point drift than
+      // summing x**i term by term across the dense sample grid.
+      const at = (x) => coeffs.reduceRight((acc, c) => acc * x + c, 0)
+      return {
+        spec: { ...p, a: coeffs.at(-1) }, undefinedOn: () => null,
+        opts: {
+          independentMin: xMin,
+          independentMax: xMax,
+          pointAt: (x) => [x, at(x)],
+          errorName: 'polynomial',
+        },
+      }
+    }
+    if (family === 'rational') {
+      // Rational functions, num(x)/den(x). Each branch is drawn from the exact
+      // quotient; runs already split wherever the curve leaves the grid, so a
+      // pole separates the branches without any special casing.
+      const r = entry
+      for (const [key, coeffs] of [['num', r.num], ['den', r.den]]) {
+        if (!Array.isArray(coeffs) || !coeffs.length || !coeffs.every(Number.isFinite)) {
+          throw new Error(`rational ${key} must be a coeffs array [a0, a1, …] of finite numbers`)
+        }
+        if (coeffs.every((c) => c === 0)) throw new Error(`rational ${key} cannot be identically zero`)
+      }
+      const evalAt = (coeffs, x) => coeffs.reduceRight((acc, c) => acc * x + c, 0)
+      return {
+        spec: { ...r, a: r.num.at(-1) || 1 },
+        undefinedOn: (lo, hi) => {
+          const root = polynomialRootIn(r.den, lo, hi)
+          return root === null ? null : `its denominator vanishes at x ≈ ${+root.toFixed(4)} (a pole)`
+        },
+        opts: {
+          independentMin: xMin,
+          independentMax: xMax,
+          pointAt: (x) => [x, evalAt(r.num, x) / evalAt(r.den, x)],
+          errorName: 'rational',
+        },
+      }
+    }
+    if (family !== 'curve') throw new Error(`unknown curve family ${JSON.stringify(family)}`)
+    // Named analytic curves: toolkit shapes with vertical tangents or
+    // asymptotes, sampled from their exact equations (parametrically where
+    // x-sampling would corner them). Spec: { kind, a?, h?, k?, … } drawing
+    // a·f(x−h)+k.
+    const c = entry
+    const a = c.a ?? 1, h = c.h ?? 0, k = c.k ?? 0
+    const spec = { ...c, a }
+    const always = () => null
+    if (c.kind === 'sqrt') {
+      const tMin = Math.sqrt(Math.max(0, xMin - h))
+      const tMax = Math.sqrt(Math.max(0, xMax - h))
+      if (tMax <= tMin) throw new Error('sqrt curve lies outside the x-range')
+      return {
+        spec: { arrows: 'end', ...spec },
+        undefinedOn: (lo) => (lo < h ? `a square root of a negative number for x < ${+h.toFixed(4)}` : null),
+        opts: {
+          independentMin: tMin, independentMax: tMax,
+          pointAt: (t) => [h + t * t, k + a * t], errorName: 'sqrt curve',
+          toIndependent: (x) => Math.sqrt(Math.max(0, x - h)),
+        },
+      }
+    }
+    if (c.kind === 'cbrt') {
+      return {
+        spec, undefinedOn: always,
+        opts: {
+          independentMin: Math.cbrt(xMin - h), independentMax: Math.cbrt(xMax - h),
+          pointAt: (t) => [h + t * t * t, k + a * t], errorName: 'cbrt curve',
+          toIndependent: (x) => Math.cbrt(x - h),
+        },
+      }
+    }
+    if (c.kind === 'sine' || c.kind === 'cosine' || c.kind === 'tangent'
+      || c.kind === 'secant' || c.kind === 'cosecant' || c.kind === 'cotangent'
+      || c.kind === 'arctangent') {
+      // The direct trig kinds, all sampled in x as k + a·f(b·(x−h)). The
+      // asymptotic four (tangent, secant, cosecant, cotangent) need no pole
+      // handling of their own: near a pole the value leaves [yMin, yMax] and
+      // the run splits there, exactly as reciprocal branches do. Arctangent
+      // is bounded, so it samples the same way with no branches at all.
+      const b = c.b ?? 1
+      if (!Number.isFinite(b) || b === 0) throw new Error(`${c.kind} curve needs a nonzero numeric b (angular frequency)`)
+      const f = {
+        sine: Math.sin,
+        cosine: Math.cos,
+        tangent: Math.tan,
+        secant: (t) => 1 / Math.cos(t),
+        cosecant: (t) => 1 / Math.sin(t),
+        cotangent: (t) => Math.cos(t) / Math.sin(t),
+        arctangent: Math.atan,
+      }[c.kind]
+      // poles of the asymptotic four: cos = 0 at π/2 + nπ, sin = 0 at nπ
+      const poleOffset = { tangent: Math.PI / 2, secant: Math.PI / 2, cosecant: 0, cotangent: 0 }[c.kind]
+      return {
+        spec,
+        undefinedOn: poleOffset === undefined ? always : (lo, hi) => {
+          const [u0, u1] = [b * (lo - h), b * (hi - h)].sort((p, q) => p - q)
+          const pole = poleOffset + Math.ceil((u0 - poleOffset) / Math.PI) * Math.PI
+          return pole <= u1 ? `it has a pole at x ≈ ${+(h + pole / b).toFixed(4)}` : null
+        },
+        opts: {
+          independentMin: xMin, independentMax: xMax,
+          pointAt: (x) => [x, k + a * f(b * (x - h))], errorName: `${c.kind} curve`,
+        },
+      }
+    }
+    if (c.kind === 'arcsine' || c.kind === 'arccosine') {
+      // k + a·arcsin(b·(x−h)) on the closed domain |b·(x−h)| ≤ 1, sampled
+      // parametrically in the angle t so the vertical tangents at the domain
+      // endpoints stay smooth (the sqrt-kind trick). x runs with t for
+      // arcsine (b > 0), against it for arccosine — the clamp swap that
+      // independentDecreasing exists for.
+      const b = c.b ?? 1
+      if (!Number.isFinite(b) || b === 0) throw new Error(`${c.kind} curve needs a nonzero numeric b`)
+      const isArcsine = c.kind === 'arcsine'
+      const [tMin, tMax] = isArcsine ? [-Math.PI / 2, Math.PI / 2] : [0, Math.PI]
+      const xOfT = isArcsine ? Math.sin : Math.cos
+      const tOfX = isArcsine ? Math.asin : Math.acos
+      // The domain endpoints are real endpoints of the function, not a place
+      // the grid cut it off, so arrows default off (an arrowhead would also
+      // trim the stroke short of the endpoint it exists to reach).
+      return {
+        spec: { arrows: false, ...spec },
+        undefinedOn: (lo, hi) => (Math.abs(b * (lo - h)) > 1 || Math.abs(b * (hi - h)) > 1
+          ? `it is defined only where |b·(x − h)| ≤ 1` : null),
+        opts: {
+          independentMin: tMin, independentMax: tMax,
+          pointAt: (t) => [h + xOfT(t) / b, k + a * t], errorName: `${c.kind} curve`,
+          toIndependent: (x) => tOfX(Math.max(-1, Math.min(1, b * (x - h)))),
+          independentDecreasing: isArcsine ? b < 0 : b > 0,
+        },
+      }
+    }
+    if (c.kind === 'exp') {
+      const b = c.b ?? Math.E
+      if (!Number.isFinite(b) || b <= 0 || b === 1) throw new Error('exp curve needs a positive base b other than 1')
+      return {
+        spec, undefinedOn: always,
+        opts: {
+          independentMin: xMin, independentMax: xMax,
+          pointAt: (x) => [x, k + a * b ** (x - h)], errorName: 'exp curve',
+        },
+      }
+    }
+    if (c.kind === 'log') {
+      const b = c.b ?? Math.E
+      if (!Number.isFinite(b) || b <= 0 || b === 1) throw new Error('log curve needs a positive base b other than 1')
+      const lnB = Math.log(b)
+      // `reflect` mirrors the branch about its vertical asymptote, drawing
+      // k + a·log_b(h − x) on x < h. Without it the primitive can only open
+      // rightward, so every y-axis-reflected logarithm — f(x)=log(−x), and
+      // the "write the equation" graphs of §4.4 — had to be hand-sampled as a
+      // dense polyline, which is the pasted-SVG problem with extra steps.
+      const side = c.reflect ? -1 : 1
+      // sampled in y so the vertical tangent at the asymptote stays smooth
+      return {
+        spec,
+        undefinedOn: (lo, hi) => (side > 0 ? lo <= h : hi >= h)
+          ? `a logarithm is undefined for x ${side > 0 ? '≤' : '≥'} ${+h.toFixed(4)}` : null,
+        opts: {
+          independentMin: yMin, independentMax: yMax,
+          pointAt: (y) => [h + side * b ** ((y - k) / a), y], errorName: 'log curve',
+          unitPx: uy,
+          toIndependent: (x) => k + a * Math.log(Math.max(1e-12, side * (x - h))) / lnB,
+          // y falls as x rises when the base is below 1 too: log_{1/3}x is
+          // decreasing, so its `from`/`to` clamps swap like a reflection's —
+          // reading only `side·a` reported "no domain" for a trimmed base-⅓ curve
+          // (Intermediate Algebra 10.3, October 3, 2026).
+          independentDecreasing: side * a * lnB < 0,
+        },
+      }
+    }
+    if (c.kind === 'logistic') {
+      // y = k + c/(1 + a·e^(−b(x−h))) — the textbook's own parameter names, so
+      // a spec reads the way the model is printed. NOTE that `a` here is the
+      // model's shape parameter, not the vertical scale it names on every
+      // other kind; `c` is the carrying capacity the curve levels off at.
+      const capacity = c.c
+      const shape = c.a ?? 1
+      const rate = c.b ?? 1
+      if (!Number.isFinite(capacity) || capacity === 0) throw new Error('logistic curve needs a nonzero capacity c')
+      if (!Number.isFinite(shape) || shape <= 0) throw new Error('logistic curve needs a positive shape a')
+      if (!Number.isFinite(rate) || rate === 0) throw new Error('logistic curve needs a nonzero growth rate b')
+      return {
+        spec, undefinedOn: always,
+        opts: {
+          independentMin: xMin, independentMax: xMax,
+          pointAt: (x) => [x, k + capacity / (1 + shape * Math.exp(-rate * (x - h)))],
+          errorName: 'logistic curve',
+        },
+      }
+    }
+    if (c.kind === 'reciprocal' || c.kind === 'reciprocal-squared') {
+      const squared = c.kind === 'reciprocal-squared'
+      return {
+        spec,
+        undefinedOn: (lo, hi) => (lo <= h && h <= hi ? `it has a pole at x = ${+h.toFixed(4)}` : null),
+        opts: {
+          independentMin: xMin, independentMax: xMax,
+          pointAt: squared
+            ? (x) => [x, k + a / ((x - h) * (x - h))]
+            : (x) => [x, k + a / (x - h)],
+          errorName: `${c.kind} curve`,
+        },
+      }
+    }
+    throw new Error(`unknown curve kind ${JSON.stringify(c.kind)}`)
+  }
+
+  for (const q of allQuadratics) {
+    const { spec, opts } = analyticCurve('quadratic', q)
+    drawPolynomialCurve(spec, opts)
   }
 
   for (const c of cubics) {
-    const b = c.b ?? 0, linear = c.c ?? 0, d = c.d ?? 0
-    drawPolynomialCurve(c, {
-      independentMin: xMin,
-      independentMax: xMax,
-      pointAt: (x) => [x, c.a * x * x * x + b * x * x + linear * x + d],
-      errorName: 'cubic',
-    })
+    const { spec, opts } = analyticCurve('cubic', c)
+    drawPolynomialCurve(spec, opts)
   }
 
-  // General-degree polynomials. A textbook curve that is "generic" only in
-  // appearance is still a function: fit it, then draw the fitted formula here
-  // rather than spline-tracing it through smoothCurves.
   for (const p of polynomials) {
-    const { coeffs } = p
-    if (!Array.isArray(coeffs) || coeffs.length < 2 || !coeffs.every(Number.isFinite)) {
-      throw new Error('polynomial needs a coeffs array [a0, a1, …] of at least two finite numbers')
-    }
-    if (coeffs.at(-1) === 0) {
-      throw new Error('polynomial leading coefficient must be nonzero — drop the trailing zero term')
-    }
-    // Horner evaluation: fewer operations and less floating-point drift than
-    // summing x**i term by term across the dense sample grid.
-    const at = (x) => coeffs.reduceRight((acc, c) => acc * x + c, 0)
-    drawPolynomialCurve({ ...p, a: coeffs.at(-1) }, {
-      independentMin: xMin,
-      independentMax: xMax,
-      pointAt: (x) => [x, at(x)],
-      errorName: 'polynomial',
-    })
+    const { spec, opts } = analyticCurve('polynomial', p)
+    drawPolynomialCurve(spec, opts)
   }
 
-  // Rational functions, num(x)/den(x). Each branch is drawn from the exact
-  // quotient; runs already split wherever the curve leaves the grid, so a pole
-  // separates the branches without any special casing.
   for (const r of rationals) {
-    for (const [key, coeffs] of [['num', r.num], ['den', r.den]]) {
-      if (!Array.isArray(coeffs) || !coeffs.length || !coeffs.every(Number.isFinite)) {
-        throw new Error(`rational ${key} must be a coeffs array [a0, a1, …] of finite numbers`)
-      }
-      if (coeffs.every((c) => c === 0)) throw new Error(`rational ${key} cannot be identically zero`)
-    }
-    const evalAt = (coeffs, x) => coeffs.reduceRight((acc, c) => acc * x + c, 0)
-    drawPolynomialCurve({ ...r, a: r.num.at(-1) || 1 }, {
-      independentMin: xMin,
-      independentMax: xMax,
-      pointAt: (x) => [x, evalAt(r.num, x) / evalAt(r.den, x)],
-      errorName: 'rational',
-    })
+    const { spec, opts } = analyticCurve('rational', r)
+    drawPolynomialCurve(spec, opts)
   }
 
   // Shape-preserving piecewise cubic interpolation. Interior tangents use a
@@ -1225,129 +1615,11 @@ export function buildGraph(props) {
   }
 
   // --- 6d. named analytic curves ----------------------------------------------
-  // Toolkit shapes with vertical tangents or asymptotes, sampled from their
-  // exact equations (parametrically where x-sampling would corner them).
-  // Spec: { kind, a?, h?, k?, dashed?, arrows? } drawing a·f(x−h)+k.
+  // Toolkit shapes with vertical tangents or asymptotes, drawn from the
+  // exact equations analyticCurve defines (spec: { kind, a?, h?, k?, … }).
   for (const c of curves) {
-    const a = c.a ?? 1, h = c.h ?? 0, k = c.k ?? 0
-    const spec = { ...c, a }
-    if (c.kind === 'sqrt') {
-      const tMin = Math.sqrt(Math.max(0, xMin - h))
-      const tMax = Math.sqrt(Math.max(0, xMax - h))
-      if (tMax <= tMin) throw new Error('sqrt curve lies outside the x-range')
-      drawPolynomialCurve({ arrows: 'end', ...spec }, {
-        independentMin: tMin, independentMax: tMax,
-        pointAt: (t) => [h + t * t, k + a * t], errorName: 'sqrt curve',
-        toIndependent: (x) => Math.sqrt(Math.max(0, x - h)),
-      })
-    } else if (c.kind === 'cbrt') {
-      drawPolynomialCurve(spec, {
-        independentMin: Math.cbrt(xMin - h), independentMax: Math.cbrt(xMax - h),
-        pointAt: (t) => [h + t * t * t, k + a * t], errorName: 'cbrt curve',
-        toIndependent: (x) => Math.cbrt(x - h),
-      })
-    } else if (c.kind === 'sine' || c.kind === 'cosine' || c.kind === 'tangent'
-      || c.kind === 'secant' || c.kind === 'cosecant' || c.kind === 'cotangent'
-      || c.kind === 'arctangent') {
-      // The direct trig kinds, all sampled in x as k + a·f(b·(x−h)). The
-      // asymptotic four (tangent, secant, cosecant, cotangent) need no pole
-      // handling of their own: near a pole the value leaves [yMin, yMax] and
-      // the run splits there, exactly as reciprocal branches do. Arctangent
-      // is bounded, so it samples the same way with no branches at all.
-      const b = c.b ?? 1
-      if (!Number.isFinite(b) || b === 0) throw new Error(`${c.kind} curve needs a nonzero numeric b (angular frequency)`)
-      const f = {
-        sine: Math.sin,
-        cosine: Math.cos,
-        tangent: Math.tan,
-        secant: (t) => 1 / Math.cos(t),
-        cosecant: (t) => 1 / Math.sin(t),
-        cotangent: (t) => Math.cos(t) / Math.sin(t),
-        arctangent: Math.atan,
-      }[c.kind]
-      drawPolynomialCurve(spec, {
-        independentMin: xMin, independentMax: xMax,
-        pointAt: (x) => [x, k + a * f(b * (x - h))], errorName: `${c.kind} curve`,
-      })
-    } else if (c.kind === 'arcsine' || c.kind === 'arccosine') {
-      // k + a·arcsin(b·(x−h)) on the closed domain |b·(x−h)| ≤ 1, sampled
-      // parametrically in the angle t so the vertical tangents at the domain
-      // endpoints stay smooth (the sqrt-kind trick). x runs with t for
-      // arcsine (b > 0), against it for arccosine — the clamp swap that
-      // independentDecreasing exists for.
-      const b = c.b ?? 1
-      if (!Number.isFinite(b) || b === 0) throw new Error(`${c.kind} curve needs a nonzero numeric b`)
-      const isArcsine = c.kind === 'arcsine'
-      const [tMin, tMax] = isArcsine ? [-Math.PI / 2, Math.PI / 2] : [0, Math.PI]
-      const xOfT = isArcsine ? Math.sin : Math.cos
-      const tOfX = isArcsine ? Math.asin : Math.acos
-      // The domain endpoints are real endpoints of the function, not a place
-      // the grid cut it off, so arrows default off (an arrowhead would also
-      // trim the stroke short of the endpoint it exists to reach).
-      drawPolynomialCurve({ arrows: false, ...spec }, {
-        independentMin: tMin, independentMax: tMax,
-        pointAt: (t) => [h + xOfT(t) / b, k + a * t], errorName: `${c.kind} curve`,
-        toIndependent: (x) => tOfX(Math.max(-1, Math.min(1, b * (x - h)))),
-        independentDecreasing: isArcsine ? b < 0 : b > 0,
-      })
-    } else if (c.kind === 'exp') {
-      const b = c.b ?? Math.E
-      if (!Number.isFinite(b) || b <= 0 || b === 1) throw new Error('exp curve needs a positive base b other than 1')
-      drawPolynomialCurve(spec, {
-        independentMin: xMin, independentMax: xMax,
-        pointAt: (x) => [x, k + a * b ** (x - h)], errorName: 'exp curve',
-      })
-    } else if (c.kind === 'log') {
-      const b = c.b ?? Math.E
-      if (!Number.isFinite(b) || b <= 0 || b === 1) throw new Error('log curve needs a positive base b other than 1')
-      const lnB = Math.log(b)
-      // `reflect` mirrors the branch about its vertical asymptote, drawing
-      // k + a·log_b(h − x) on x < h. Without it the primitive can only open
-      // rightward, so every y-axis-reflected logarithm — f(x)=log(−x), and
-      // the "write the equation" graphs of §4.4 — had to be hand-sampled as a
-      // dense polyline, which is the pasted-SVG problem with extra steps.
-      const side = c.reflect ? -1 : 1
-      // sampled in y so the vertical tangent at the asymptote stays smooth
-      drawPolynomialCurve(spec, {
-        independentMin: yMin, independentMax: yMax,
-        pointAt: (y) => [h + side * b ** ((y - k) / a), y], errorName: 'log curve',
-        unitPx: uy,
-        toIndependent: (x) => k + a * Math.log(Math.max(1e-12, side * (x - h))) / lnB,
-        // y falls as x rises when the base is below 1 too: log_{1/3}x is
-        // decreasing, so its `from`/`to` clamps swap like a reflection's —
-        // reading only `side·a` reported "no domain" for a trimmed base-⅓ curve
-        // (Intermediate Algebra 10.3, October 3, 2026).
-        independentDecreasing: side * a * lnB < 0,
-      })
-    } else if (c.kind === 'logistic') {
-      // y = k + c/(1 + a·e^(−b(x−h))) — the textbook's own parameter names, so
-      // a spec reads the way the model is printed. NOTE that `a` here is the
-      // model's shape parameter, not the vertical scale it names on every
-      // other kind; `c` is the carrying capacity the curve levels off at.
-      const capacity = c.c
-      const shape = c.a ?? 1
-      const rate = c.b ?? 1
-      if (!Number.isFinite(capacity) || capacity === 0) throw new Error('logistic curve needs a nonzero capacity c')
-      if (!Number.isFinite(shape) || shape <= 0) throw new Error('logistic curve needs a positive shape a')
-      if (!Number.isFinite(rate) || rate === 0) throw new Error('logistic curve needs a nonzero growth rate b')
-      drawPolynomialCurve(spec, {
-        independentMin: xMin, independentMax: xMax,
-        pointAt: (x) => [x, k + capacity / (1 + shape * Math.exp(-rate * (x - h)))],
-        errorName: 'logistic curve',
-      })
-    } else if (c.kind === 'reciprocal') {
-      drawPolynomialCurve(spec, {
-        independentMin: xMin, independentMax: xMax,
-        pointAt: (x) => [x, k + a / (x - h)], errorName: 'reciprocal curve',
-      })
-    } else if (c.kind === 'reciprocal-squared') {
-      drawPolynomialCurve(spec, {
-        independentMin: xMin, independentMax: xMax,
-        pointAt: (x) => [x, k + a / ((x - h) * (x - h))], errorName: 'reciprocal-squared curve',
-      })
-    } else {
-      throw new Error(`unknown curve kind ${JSON.stringify(c.kind)}`)
-    }
+    const { spec, opts } = analyticCurve('curve', c)
+    drawPolynomialCurve(spec, opts)
   }
 
   // --- 7. segments & slope triangles -----------------------------------------

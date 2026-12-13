@@ -34,7 +34,8 @@ const APFIGURE_BUILDERS = Object.freeze({
  * word. Precalculus 3.2 shipped eight parabolas each carrying the equation
  * the author meant to print beside the curve, and not one of them ever
  * rendered — the figure silently said less than its source. Name a curve
- * with a `texts` entry, which is placed where it is written.
+ * with a `texts` entry, which is placed where it is written. (`areas` fills
+ * draw no text either; the engine itself throws on an area's `label`.)
  *
  * This list describes `buildGraph` ONLY. `buildFigure` labels its own
  * families its own way (a figure circle's `label` is a sub-object drawn
@@ -43,7 +44,7 @@ const APFIGURE_BUILDERS = Object.freeze({
  */
 const UNLABELABLE_FAMILIES = Object.freeze([
   'quadratics', 'cubics', 'polynomials', 'rationals', 'curves', 'smoothCurves',
-  'circles', 'hyperbolas', 'polylines', 'guides', 'slopeTriangles',
+  'circles', 'hyperbolas', 'polylines', 'guides', 'slopeTriangles', 'areas',
 ]);
 const LABEL_KEYS = Object.freeze(['label', 'labelSide', 'labelAt', 'labelNudge']);
 
@@ -765,8 +766,11 @@ export const NAMED_FORM_ASKS = [
     // `exact` last: it is the weakest of these (an absence test, no shape),
     // and it is what a CONTAINER answer takes — an ordered pair or a list of
     // points has no single shape for the others to describe.
+    // `decimal-or-fraction` serves an exact answer that IS a terminating
+    // decimal ("Use geometry to find the exact answer", keyed 2.5, Calculus
+    // Volume 1 Section 2.1): one number written plainly, nothing unworked.
     tokens: ['exact-log', 'exact-radical', 'simplified-radical', 'radical', 'fraction',
-      'mixed-number', 'improper-fraction', 'fraction-or-mixed-number', 'exact'],
+      'mixed-number', 'improper-fraction', 'fraction-or-mixed-number', 'decimal-or-fraction', 'exact'],
   },
   {
     // "Write the sum using summation notation": the printed expanded sum is

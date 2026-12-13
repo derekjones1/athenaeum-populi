@@ -191,10 +191,10 @@ test('every mapped module id is collected for a collection-scoped sparse checkou
 
 test('the source lock pins one upstream bundle per book', () => {
   const lock = loadSourceLock(repositoryRoot);
-  assert.deepEqual(lock.bundleKeys, ['prealgebra-bundle', 'college-algebra-bundle', 'biology-bundle', 'microbiology', 'anatomy-physiology', 'chemistry-bundle']);
+  assert.deepEqual(lock.bundleKeys, ['prealgebra-bundle', 'college-algebra-bundle', 'biology-bundle', 'microbiology', 'anatomy-physiology', 'chemistry-bundle', 'calculus-bundle']);
   assert.deepEqual(
     [...lock.books.keys()].sort(),
-    ['anatomy-physiology', 'biology', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'precalculus', 'prealgebra'].sort(),
+    ['anatomy-physiology', 'biology', 'calculus-volume-1', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'precalculus', 'prealgebra'].sort(),
   );
   for (const [book, config] of lock.books) {
     assert.ok(lock.bundles[config.bundleKey], `${book} resolves to a declared bundle`);
@@ -232,6 +232,11 @@ test('the source lock pins one upstream bundle per book', () => {
   assert.equal(lock.books.get('chemistry').contentPath, 'content/physical-sciences/chemistry');
   assert.equal(lock.books.get('chemistry').authoringStatus, 'complete');
   assert.equal(lock.bundles['chemistry-bundle'].moduleScope, 'mapped-collections');
+  // Calculus Volume 1: pinned December 13, 2026. Its upstream repository also
+  // ships Volumes 2 and 3, so the checkout is scoped to the Volume 1 collection.
+  assert.equal(lock.books.get('calculus-volume-1').bundleKey, 'calculus-bundle');
+  assert.equal(lock.books.get('calculus-volume-1').contentPath, 'content/math/calculus-volume-1');
+  assert.equal(lock.bundles['calculus-bundle'].moduleScope, 'mapped-collections');
 });
 
 test('loadSourceLock rejects a book missing contentPath, naming the book', () => {
@@ -270,11 +275,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 892 local sections exactly once', () => {
+test('committed provenance maps all 894 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 892);
-  assert.equal(result.actualCount, 892);
+  assert.equal(result.expectedCount, 894);
+  assert.equal(result.actualCount, 894);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -293,6 +298,7 @@ test('committed provenance maps all 892 local sections exactly once', () => {
     'elementary-algebra': 'prealgebra-bundle',
     'intermediate-algebra': 'prealgebra-bundle',
     precalculus: 'college-algebra-bundle',
+    'calculus-volume-1': 'calculus-bundle',
     biology: 'biology-bundle',
     // a single-book upstream repository: the bundle key is the book key
     microbiology: 'microbiology',
@@ -318,7 +324,7 @@ test('the Precalculus book is mapped complete, every upstream section authored',
   });
   assert.deepEqual(
     Object.keys(result.map.bundles).sort(),
-    ['anatomy-physiology', 'biology-bundle', 'chemistry-bundle', 'college-algebra-bundle', 'microbiology', 'prealgebra-bundle'],
+    ['anatomy-physiology', 'biology-bundle', 'calculus-bundle', 'chemistry-bundle', 'college-algebra-bundle', 'microbiology', 'prealgebra-bundle'],
   );
 });
 
