@@ -19807,6 +19807,8 @@ All three were trimmed to the one question, and the rule is a lint.
   "pentaamminechlorocobalt trichloride". It now reads only a key that
   opens with an element's name, and asserts that the complex's name is
   passed over.
+- `verify:typed` on the check, with the build served: 50 items typed as
+  keys and 50 as variants, 0 not graded correct, no console error.
 - Browser: the check's test (it follows chapter 21 and no chapter follows
   it; no hints; the periodic-table control; a text answer, the nuclide,
   and the count each graded wrong and right) and its accessibility route.
