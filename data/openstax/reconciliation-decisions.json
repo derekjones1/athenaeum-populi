@@ -15121,6 +15121,17 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4252,
       "rationale": "The Key equations list writes the units alone, “rem = RBE × rad”, where the body writes “number of rems = RBE × number of rads”. The Key equation for rems is written in the body's form, with a footer clause; see the errata entry's Local handling. Decided December 12, 2026."
+    },
+    {
+      "localPath": "content/physical-sciences/chemistry/appendices/m-half-lives-for-several-radioactive-isotopes.md",
+      "bundle": "chemistry-bundle",
+      "moduleId": "m68871",
+      "sourceElementIds": [
+        "fs-idp343615296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4264,
+      "rationale": "Neptunium-239. The source's row prints 2.3 d; the IAEA Nuclear Data Section's ground-state data give 2.356 d, and Section 21.4 (m68856) prints 2.36 days. The page prints 2.356 d, named in its second Source note and its footer clause, with a `TABLE_NOTES` deviation for m68871. Decided December 12, 2026."
     }
   ]
 }

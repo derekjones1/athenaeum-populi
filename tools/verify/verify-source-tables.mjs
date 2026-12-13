@@ -175,6 +175,7 @@ export const TABLE_NOTES = Object.freeze({
       ['260105Ha', '260105Db', 'erratum 2917: element 105 is dubnium'],
       ['5.1×1015y', '4.41×1014y', 'erratum 3497 (November 24, 2026): the half-life of indium-115 is 4.41 × 10¹⁴ y (ENSDF, IAEA LiveChart); the source’s exponent is one too high'],
       ['23.54m', '23.45m', 'erratum 3497 (November 24, 2026): the half-life of uranium-239 is 23.45 min (ENSDF, IAEA LiveChart); two digits are exchanged'],
+      ['2.3d', '2.356d', 'erratum 4264 (December 12, 2026): the half-life of neptunium-239 is 2.356 d (ENSDF, IAEA LiveChart), which is 2.4 d at two figures; Section 21.4 of the source prints 2.36 days'],
     ],
   },
 });

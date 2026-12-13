@@ -349,7 +349,9 @@ export const CH21B_LINTS = Object.freeze({
  *     3.823 days, M 3.82 d) and 21.4 L55 (neptunium-239 2.36 days, M 2.3
  *     d). The parent's ruling the same day: a page that prints more figures
  *     and rounds to the row is no difference (radon-222 cleared), and 21.4
- *     took a Source note on neptunium-239 that links Appendix M. On.
+ *     took a Source note on neptunium-239 that links Appendix M — removed
+ *     the same day, when the row was corrected to the IAEA's 2.356 d
+ *     (erratum 4264). On.
  *   section-reference-unlinked — reading the footer, 221 hits, every one a
  *     changes-list naming in plain text the sections its links go to; the
  *     parent's ruling: the footer is not read (rule 9 names the body,

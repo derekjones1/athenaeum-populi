@@ -25,7 +25,7 @@ test('a half-life that differs from Appendix M at the page\'s figures is a hit',
   assert.equal(half('  question="I-131 has a half-life of 8.70 days. How much remains after 24 days?"').length, 1, 'a stem, X-A');
   assert.equal(half('Cobalt-60 ($t_{1/2}$ = 5.26 y) is used in radiation therapy.').length, 1, 'the nuclide before the parenthesis');
   assert.equal(half('The half-life of $\\ce{^{226}_{88}Ra}$ is 1660 years.').length, 1, '\\ce symbol bound by "of … is"; 1.7 × 10³ at the row\'s two figures');
-  assert.equal(half('Neptunium-239 is also radioactive, with a half-life of 2.36 days, and it decays into plutonium-239.').length, 1, 'the one nuclide before the cue');
+  assert.equal(half('Neptunium-239 is also radioactive, with a half-life of 2.3 days, and it decays into plutonium-239.').length, 1, 'the one nuclide before the cue; the source\'s own row, corrected to 2.356 d (erratum 4264)');
   assert.equal(half('- **radium-226** — an α emitter with a half-life of 1700 years.').length, 1, 'a Key term');
   assert.equal(half('Uranium-238 has a half-life of 4.6 billion years.').length, 1, 'a scale word');
 });
@@ -35,6 +35,7 @@ test('a half-life that agrees at the page\'s figures, after converting units, is
   assert.deepEqual(half('Radon-222 is an α emitter with a half-life of 3.82 days.'), []);
   assert.deepEqual(half('Iodine-131 has a half-life of 193 hours.'), [], 'days to hours');
   assert.deepEqual(half('The reaction creates unstable uranium-239, with a half-life of 23.5 minutes, which then decays into neptunium-239.'), [], 'a half read either way');
+  assert.deepEqual(half('Neptunium-239 is also radioactive, with a half-life of 2.36 days, and it decays into plutonium-239.'), [], '21.4\'s sentence beside the corrected row, 2.356 d');
   assert.deepEqual(half('Uranium-238 has a half-life of 4.5 billion years.'), []);
   assert.deepEqual(half('Uranium-238 has a half-life of $4.5 \\times 10^{9}$ y.'), []);
   assert.deepEqual(half('Strontium-90 has a half-life of 1.06 × 10⁴ days.'), [], 'years to days, either year');
@@ -45,9 +46,9 @@ test('a half-life that agrees at the page\'s figures, after converting units, is
 test('a page that prints more figures than Appendix M agrees where it rounds to the row at the row\'s figures', () => {
   assert.deepEqual(half('  question="Radon-222, $\\ce{^{222}_{86}Rn}$, has a half-life of 3.823 days. How long will it take?"'), [], '3.823 d beside 3.82 d');
   assert.deepEqual(half('Radon-222 has a half-life of 91.76 hours.'), [], 'converted first: 91.76 h is 3.823 d');
-  const hits = half('Neptunium-239 is also radioactive, with a half-life of 2.36 days, and it decays into plutonium-239.');
-  assert.equal(hits.length, 1, '2.36 d is 2.4 at two figures, beside 2.3 d');
-  assert.match(hits[0].message, /2\.3 d/);
+  const hits = half('Protactinium-233 has a half-life of 27.6 days.');
+  assert.equal(hits.length, 1, '27.6 d is 28 at two figures, beside 27 d');
+  assert.match(hits[0].message, /27 d/);
   assert.ok(agreesWithRow({ value: 3.823, unit: 'd', figures: 4 }, { value: 3.82, unit: 'd', figures: 3 }));
   assert.ok(!agreesWithRow({ value: 2.36, unit: 'd', figures: 3 }, { value: 2.3, unit: 'd', figures: 2 }));
   assert.ok(!agreesWithRow({ value: 3.823, unit: 'd', figures: 4 }, { value: 3.82, unit: 'd' }), 'a row with no figures is read at the page\'s');

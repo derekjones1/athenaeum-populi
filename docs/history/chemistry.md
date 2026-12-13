@@ -19660,3 +19660,35 @@ the errata drafter.
 Chapter 21 closes the block of chapters 18–21: the next run is the
 Knowledge Check for chapters 18–21 (`docs/briefs/chemistry/kc-run.md`),
 then the block's consolidation in its own session.
+
+## The recommendations of the Sections 21.5–21.6 entry applied — Appendix M's neptunium-239 row corrected against the IAEA's data, and the eight blocked links still unopened (December 12, 2026)
+
+- **Item 2, Appendix M's neptunium-239.** The IAEA Nuclear Data Section's
+  ground-state data (`nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=239np`)
+  give 2.356 d, uncertainty 3 in the last place. The appendix's 2.3 d is
+  the value cut short, so the row is the one that was off: it now prints
+  2.356 d, named in the table's second Source note and the footer, with a
+  `TABLE_NOTES` deviation for m68871 and a decisions entry. Section 21.4
+  keeps the source's 2.36 days and lost the Source note and footer clause
+  the last run gave it. Erratum 4264 is rewritten to say so. Two cases of
+  `tools/lint/chemistry-ch21b.test.mjs` leaned on the old row and now use
+  a neptunium sentence that prints 2.3 days and protactinium-233's 27 d.
+- **Item 1, the eight links.** Still unopened: the Chrome extension was
+  not connected, and the permission layer refused a scripted request
+  that sent a browser's headers. Nothing in the register changed.
+- **Items 3 and 4:** keep and leave; nothing changed.
+
+`npm test` green. No ledger record moved: no item was edited.
+
+### For Derek
+
+1. **The eight blocked source links** (`16barium`, `16IUPAC`,
+   `16nucreactors`, `16uncertainty`, `16BRAINInit`, `16Periodic`,
+   `AccessTable`, the Guardian article of 5.3) need a real browser.
+   *Recommendation:* connect the Chrome extension and ask for the check,
+   or open the eight by hand; a row takes `"browser": "dead"` for any
+   that does not land.
+
+### Next
+
+The Knowledge Check for chapters 18–21, then the block's consolidation.
