@@ -12,7 +12,7 @@ aliases:
 ---
 
 The physical sciences shelf starts with a two-semester general chemistry
-course, which is being written now; physics, astronomy, and earth science
+course; physics, astronomy, and earth science
 are to follow.
 Every book here follows the same rules as the rest of the library: openly
 licensed sources, interactive exercises on every page, free forever, no
@@ -21,5 +21,5 @@ accounts.
 ## Available books
 
 {{< cards >}}
-  {{< card link="/physical-sciences/chemistry" title="Chemistry" subtitle="A two-semester general chemistry course, being written now — matter and measurement, atoms and bonding, stoichiometry, states of matter, kinetics, equilibrium, thermodynamics, and electrochemistry." >}}
+  {{< card link="/physical-sciences/chemistry" title="Chemistry" subtitle="A two-semester general chemistry course — matter and measurement, atoms and bonding, stoichiometry, states of matter, kinetics, equilibrium, thermodynamics, electrochemistry, the chemistry of the elements, organic chemistry, and nuclear chemistry." >}}
 {{< /cards >}}

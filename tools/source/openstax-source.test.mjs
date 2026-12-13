@@ -230,6 +230,7 @@ test('the source lock pins one upstream bundle per book', () => {
   // First 2e, so the checkout is scoped to the Chemistry 2e collection.
   assert.equal(lock.books.get('chemistry').bundleKey, 'chemistry-bundle');
   assert.equal(lock.books.get('chemistry').contentPath, 'content/physical-sciences/chemistry');
+  assert.equal(lock.books.get('chemistry').authoringStatus, 'complete');
   assert.equal(lock.bundles['chemistry-bundle'].moduleScope, 'mapped-collections');
 });
 
@@ -583,6 +584,9 @@ test('the Chemistry appendices are mapped, A through M, each to its back-matter 
   }
   assert.equal(map.books.chemistry.mappedAppendices, 13);
   assert.equal(map.books.chemistry.upstreamAppendices, 13);
+  assert.equal(map.books.chemistry.authoringStatus, 'complete');
+  assert.equal(map.books.chemistry.localChapters, 21);
+  assert.equal(map.books.chemistry.mappedSections, 114);
   assert.match(formatBookSummaryLine('chemistry', map.books.chemistry), /, 13\/13 appendices$/);
   // A book that maps none carries neither field, and its line is unchanged.
   assert.equal(map.books.biology.mappedAppendices, undefined);

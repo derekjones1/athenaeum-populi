@@ -20522,3 +20522,39 @@ is this entry.
 
 The status change: `complete` on the cover, in the source lock and map,
 and in `AGENTS.md`.
+
+## Chemistry 2e is `complete` (December 13, 2026)
+
+The status change, as its own run after the block's consolidation and the
+completion audit (the two entries above), from commit c2d1cbde. A Clerk
+made it from a checklist; no page content, rule, or key changed.
+
+- `data/openstax/source-lock.json`: `authoringStatus` is `complete`; the
+  map rebuilt (`build-map`), and `npm run source:verify` prints "chemistry:
+  complete — 21/21 chapters, 114/114 sections mapped, 13/13 appendices".
+- The cover lost its `authoring_status` line and its "This book is being
+  written" callout; the shelf page's paragraph and card no longer say the
+  course is being written, and the card names the chemistry of the
+  elements, organic chemistry, and nuclear chemistry.
+- `AGENTS.md`, the playbook's opening and "Where the files go",
+  `docs/source/openstax-source-workflow.md` (eight books complete), and
+  `docs/re-review/README.md` say the same; the upstream history audit was
+  regenerated; `tools/source/openstax-source.test.mjs` asserts the lock and
+  the map complete at 21 chapters and 114 sections.
+- Left as rules for the next book in progress: the scaffolded-chapter
+  sentences of `AGENTS.md` and the workflow, and `run.md`'s paragraph on a
+  chapter split over two runs.
+
+`npm run ci` green (exit 0), the browser suite included; no baseline
+moved.
+
+### For Derek
+
+The eight items of the entry above stand as written; the first, Appendix
+G's N₂O₄ row against 16.4 and 18.7, is the one that changes what a learner
+reads.
+
+### Next
+
+No chapter and no check is left. The next physical-sciences book starts
+from this kit (`docs/briefs/chemistry/`, `docs/subjects/chemistry.md`).

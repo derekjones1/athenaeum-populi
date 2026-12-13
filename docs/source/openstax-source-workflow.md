@@ -42,9 +42,8 @@ section is authored locally and chapter-by-chapter parity is enforced;
 pages are still being written, so parity is only checked for what exists,
 and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
-"0 errors" run. Seven books are `complete` (Anatomy and Physiology 2e was the
-last, on November 2, 2026); Chemistry 2e is `in-progress`, pinned November 9,
-2026, with chapter 1 and its thirteen appendices authored — the first book
+"0 errors" run. Eight books are `complete` (Chemistry 2e was the
+last, on December 13, 2026; pinned November 9, 2026) — the first book
 whose appendices are mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example

@@ -1,7 +1,6 @@
 # Re-reviewing or editing a finished page
 
-Every finished book has been read to the standard below — and so has
-every finished chapter of a book still being written (Chemistry 2e) — (the
+Every finished book has been read to the standard below (the
 campaign that did it, row by row with costs and errata, is archived at
 `docs/archive/re-review.md`; Anatomy and Physiology met the standard as it
 was authored). Any later change to a finished

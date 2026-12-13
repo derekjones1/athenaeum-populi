@@ -3,8 +3,11 @@
 This file records the source, the page skeleton,
 the exercise rules, the notation and grading rules the engine enforces, and
 the figure rules. Every rule here is operative as written and is stated
-once; "What is still open" lists what a later chapter settles. A chapter is
-run from `docs/briefs/chemistry/run.md`.
+once. The book is complete (December 13, 2026: 21 chapters, 114 sections,
+13 appendices, 7 Knowledge Checks; the completion audit is in
+`docs/history/chemistry.md`), so these rules govern edits and re-reviews of
+its pages (`docs/re-review/README.md`) and are the template for the next
+physical-sciences book. "What is still open" lists what no gate holds yet.
 
 `docs/authoring-playbook.md` is the shared core. Chemistry's prose, key
 terms, feature boxes, and figures are shaped like the life-sciences books',
@@ -48,9 +51,7 @@ this file wins.
 `content/physical-sciences/chemistry/NN-chapter-slug/NN-section-slug.md`,
 with `NN` the upstream chapter and section numbers. The cover lists chapters
 as plain bullets — the source has no units and none are invented. The lock's
-`authoringStatus` is `in-progress` and the cover's `authoring_status` copies
-it; a finished chapter moves from the cover's "Planned contents" to its
-`## Chapters` list. The appendices are
+`authoringStatus` is `complete` and the cover carries no `authoring_status`. The appendices are
 `content/physical-sciences/chemistry/appendices/<letter>-<slug>.md`
 ("Appendices").
 

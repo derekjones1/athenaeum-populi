@@ -6,7 +6,6 @@ prerequisites: [Intermediate Algebra]
 source: OpenStax Chemistry 2e
 seo_title: "Chemistry – Free Interactive General Chemistry Textbook | Athenaeum Populi"
 linkTitle: "Overview"
-authoring_status: in-progress
 reference:
   label: Periodic table
   page: /physical-sciences/chemistry/appendices/a-the-periodic-table
@@ -26,12 +25,6 @@ liquids, solids, and solutions. The second half covers how fast reactions
 go and how far — kinetics, equilibrium, acids and bases, thermodynamics, and
 electrochemistry — and closes with the chemistry of the elements, organic
 chemistry, and nuclear chemistry.
-
-{{< callout type="warning" >}}
-  **This book is being written.** Chapters are published as they are
-  finished and verified, in order; the list below shows what is available
-  now.
-{{< /callout >}}
 
 {{< callout type="info" >}}
   **Prerequisites:** Intermediate Algebra. The book solves linear and
