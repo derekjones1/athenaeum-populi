@@ -505,3 +505,15 @@ test('verify-answers: a logarithm expansion is compared on its real domain only'
   assert.equal(expand('\\frac{1}{2}\\ln(x-1)+\\ln(2x+1)-\\ln(x+3)-\\ln(x-3)').status, 'pass');
   assert.equal(expand('\\frac{1}{2}\\ln(x-1)+\\ln(2x+1)-\\ln(x+3)+\\ln(x-3)').status, 'fail', 'a sign slip still fails');
 });
+
+test('verify-answers: a derivative named in Leibniz notation is not a printed subject', () => {
+  // Calculus Volume 1, Section 3.7 (December 14, 2026): "Evaluate dθ/dx for
+  // x = 30" read the name as a quotient of the letters d, θ, and x.
+  const named = analyze('Evaluate $\\tfrac{d\\theta}{dx}$ for $x=30.$', '-\\frac{3}{500}');
+  assert.notEqual(named.status, 'fail');
+  const second = analyze('Evaluate $\\frac{d^2y}{dx^2}$ for $x=2.$', '12');
+  assert.notEqual(second.status, 'fail');
+  // A real quotient is still a subject.
+  assert.equal(analyze('Simplify $\\frac{6x}{3}$.', '2x').status, 'pass');
+  assert.equal(analyze('Simplify $\\frac{6x}{3}$.', '3x').status, 'fail');
+});

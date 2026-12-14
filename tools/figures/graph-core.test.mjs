@@ -633,6 +633,58 @@ test('number-line annotations draw arrows, arcs, pointers, and captions at their
   assert.throws(() => buildNumberLine({ min: 0, max: 5, ariaLabel: 'x', annotations: [{ kind: 'text', at: 1, label: 'q', side: 'left' }] }), /side must be 'above' or 'below'/);
 });
 
+test('a number-line path draws legs in rising lanes joined by exact rounded turn-arounds', () => {
+  const spec = {
+    min: -8, max: 24, step: 4, ariaLabel: 'x',
+    path: { stops: [{ at: 4, label: 't = 0' }, { at: 24, label: 't = 2' }, { at: 20, label: 't = 4' }], beyond: true },
+  };
+  const out = buildNumberLine(spec);
+  // X(v) = 28 + (v + 8) · 8.25; three legs drop the line 16 + 2 · 18 = 52px, to y = 82
+  assert.equal(out.els[0].attrs.y1, '82', 'the lanes push the line down');
+  assert.equal(out.box.h, 128, 'the figure grows by the lanes');
+  const legs = out.els.filter((e) => e.tag === 'line' && e.attrs.y1 === e.attrs.y2 && Number(e.attrs.y1) < 82);
+  assert.deepEqual(legs.map((e) => [e.attrs.x1, e.attrs.x2, e.attrs.y1]), [
+    ['127', '286', '66'], // 4 → 24, stopping a corner radius short of X(24) = 292
+    ['286', '265', '48'], // 24 → 20, from corner to corner, one lane up
+    ['265', '309', '30'], // 20 → past the right chevron (304 + 12), its shaft short of the tip head
+  ], 'each leg in its own lane, higher in order of travel');
+  const arcs = out.els.filter((e) => e.tag === 'path' && e.attrs.d.includes(' A '));
+  assert.deepEqual(arcs.map((e) => e.attrs.d), [
+    'M 286 66 A 6 6 0 0 0 292 60', 'M 292 54 A 6 6 0 0 0 286 48',
+    'M 265 48 A 6 6 0 0 1 259 42', 'M 259 36 A 6 6 0 0 1 265 30',
+  ], 'a turn is two quarter-circle corners whose outer edge sits on the stop value');
+  const verticals = out.els.filter((e) => e.tag === 'line' && e.attrs.x1 === e.attrs.x2 && Number(e.attrs.y2) < 76);
+  assert.deepEqual(verticals.map((e) => [e.attrs.x1, e.attrs.y1, e.attrs.y2]), [['292', '60', '54'], ['259', '42', '36']]);
+  const dots = out.els.filter((e) => e.tag === 'circle');
+  assert.deepEqual(dots.map((e) => [e.attrs.cx, e.attrs.cy]), [['127', '66'], ['292', '57'], ['259', '39']], 'a start dot and one at the middle of each turn');
+  const heads = out.els.filter((e) => e.tag === 'polygon').map((e) => e.attrs.points.split(' ')[0]);
+  assert.deepEqual(heads, ['210.5,66', '271.5,48', '316,30'], 'a head mid-leg in the direction of travel; the last leg only at its tip');
+  const label = (t) => out.els.find((e) => e.tag === 'text' && e.text === t).attrs;
+  assert.deepEqual([label('t = 0').x, label('t = 0').y, label('t = 0').textAnchor], ['127', '57', 'middle'], 'the start label above its dot');
+  assert.deepEqual([label('t = 2').x, label('t = 2').textAnchor], ['302', 'start'], 'a right-bulging turn is labelled on its right');
+  assert.deepEqual([label('t = 4').x, label('t = 4').textAnchor], ['249', 'end'], 'a left-bulging turn is labelled on its left');
+  // a closed path ends in a head on its last stop, labelled past it
+  const closed = buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: { stops: [{ at: 2 }, { at: 8, label: 'end' }] } });
+  assert.equal(closed.els.filter((e) => e.tag === 'polygon').length, 1, 'a one-leg closed path has its tip head only');
+  assert.equal(closed.els.find((e) => e.text === 'end').attrs.textAnchor, 'start');
+  // a start label a higher leg would strike moves beside the dot, away from travel
+  const tucked = buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: { stops: [{ at: 2, label: 's' }, { at: 8 }, { at: 1 }] } });
+  assert.equal(tucked.els.find((e) => e.text === 's').attrs.textAnchor, 'end');
+  const bad = (p, re) => assert.throws(() => buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: p }), re);
+  bad([1, 2], /path must be an object/);
+  bad({ stops: [{ at: 1 }] }, /at least two/);
+  bad({ stops: [{ at: 1 }, { at: 11 }] }, /stop 1 needs at within 0\.\.10/);
+  bad({ stops: [{ at: 1 }, { at: 1 }] }, /both at 1/);
+  bad({ stops: [{ at: 1 }, { at: 4 }, { at: 6 }] }, /stop 1 \(at 4\) is not a turn-around/);
+  bad({ stops: [{ at: 1 }, { at: 4, lane: 2 }] }, /unknown key "lane"/);
+  bad({ stops: [{ at: 1 }, { at: 4 }], loop: true }, /unknown key "loop"/);
+  bad({ stops: [{ at: 1 }, { at: 4 }], beyond: 'right' }, /beyond must be true or false/);
+  bad({ stops: [{ at: 1, label: '' }, { at: 4 }] }, /label must be a non-empty string/);
+  assert.throws(() => buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: { stops: [{ at: 1 }, { at: 4 }] }, annotations: [{ kind: 'text', at: 1, label: 'q' }] }), /path takes the above side/);
+  assert.throws(() => buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: { stops: [{ at: 1 }, { at: 4 }] }, points: [{ at: 1, label: 'a' }] }), /labelSide: 'below'/);
+  buildNumberLine({ min: 0, max: 10, ariaLabel: 'x', path: { stops: [{ at: 1 }, { at: 4 }] }, points: [{ at: 1, label: 'a', labelSide: 'below' }], annotations: [{ kind: 'text', at: 1, label: 'q', side: 'below' }] });
+});
+
 // October 13, 2026 (Precalculus 10.3): Helvetica's `|` is an `l`-height stem,
 // so "(p, |2p|)" read "(p, l2pl)". Every builder draws a label's bar as a
 // filled rect in a no-break-space gap, from paren depth to paren height.

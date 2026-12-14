@@ -15254,6 +15254,316 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4305,
       "rationale": "The paragraph prints 1/2e^{−x} and −1/2e^{−x} without the parentheses of its own (1/2)e^x. The page writes every instance with parentheses, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53492",
+      "sourceElementIds": [
+        "fs-id1170571656512"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4276,
+      "rationale": "The paragraph before the sine-and-tangent figure links both its figure references to the same figure, so the figure adds a triangle to itself. The page points the second reference at the sine figure before it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53492",
+      "sourceElementIds": [
+        "fs-id1170572509954"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4277,
+      "rationale": "The quotient-law step of Using Limit Laws Repeatedly prints “making sure that.” with its condition after the period. The page moves the period to the end of the condition, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53492",
+      "sourceElementIds": [
+        "fs-id1170572499899"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4278,
+      "rationale": "The solution of the exercise on (t−9)/(√t−3) writes x→9 in its first limit for the variable t. The page's answer writes t→9, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53492",
+      "sourceElementIds": [
+        "fs-id1170571610304"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4288,
+      "rationale": "The Student Project prints Archimedes' dates as “(ca. 287−212; BCE)”. The page prints “(ca. 287−212 BCE)”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53492",
+      "sourceElementIds": [
+        "fs-id1170572388208"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4289,
+      "rationale": "The squeeze figure's art spaces its ticks about 0.69 unit apart, so “1” and “−1” stand on the wrong ticks. The page draws the art's window with ticks at the integers, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/04-continuity.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53489",
+      "sourceElementIds": [
+        "fs-id1170573750406"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4279,
+      "rationale": "The instruction above the discontinuity-classification exercises prints “decide if the function continuous”. The page restores “is”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53493",
+      "sourceElementIds": [
+        "fs-id1170572227894"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4283,
+      "rationale": "Figure 2.40's art draws y=3x under the label f(x)=2x+1. The page draws the line f(x)=2x+1 that its label and the text name, with a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53493",
+      "sourceElementIds": [
+        "fs-id1170571712678"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4282,
+      "rationale": "Checkpoint 2.27's solution ends “lim 3x−2=4” without parentheses around 3x−2. The page restores them, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53495",
+      "sourceElementIds": [
+        "fs-id1169736618844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4308,
+      "rationale": "Checkpoint 3.3's hint links the examples Finding the Equation of a Tangent Line and Estimating a Derivative, where the matching examples are Finding a Derivative and Revisiting the Derivative. The page names those two, with a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53573",
+      "sourceElementIds": [
+        "fs-id1169738153091"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4315,
+      "rationale": "Example 3.11's solution says “Use [Equation 3.1]”, which links the secant-slope formula of Section 3.1, where the solution uses the limit definition of the derivative function. The page prints “Use the limit in the definition above.”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53573",
+      "sourceElementIds": [
+        "fs-id1169738219110"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4316,
+      "rationale": "The paragraph introducing Leibniz notation prints no period after the evaluation bar. The page supplies it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53573",
+      "sourceElementIds": [
+        "fs-id1169737935205"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4317,
+      "rationale": "Checkpoint 3.10's hint links the sketching example, where the matching example is Finding Acceleration. The page's hint points to the acceleration example, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/03-differentiation-rules.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53575",
+      "sourceElementIds": [
+        "fs-id1169739299853"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4319,
+      "rationale": "Checkpoint 3.17's solution labels the derivative of h as k'(x). The page labels it h'(x), named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/03-differentiation-rules.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53575",
+      "sourceElementIds": [
+        "fs-id1169739298028"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4320,
+      "rationale": "The Student Project carries a stray line of asterisks after Figure 3.20. The page drops it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/04-derivatives-as-rates-of-change.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53576",
+      "sourceElementIds": [
+        "fs-id1169739220828"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4321,
+      "rationale": "Example 3.34 prints “we obtain v(t)=−64 ft/s” for the velocity at t=2. The page prints v(2) with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/04-derivatives-as-rates-of-change.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53576",
+      "sourceElementIds": [
+        "fs-id1169739233455"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4322,
+      "rationale": "Example 3.34 prints “so it take 2 seconds”. The page prints “it takes”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/04-derivatives-as-rates-of-change.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53576",
+      "sourceElementIds": [
+        "fs-id1169739190009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4327,
+      "rationale": "The glossary entry for average rate of change mixes x and a and drops its subject. The page writes the entry to match the section's definition, with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53581",
+      "sourceElementIds": [
+        "fs-id1169739353326"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4329,
+      "rationale": "Checkpoint 3.40's hint links the velocity example, where the matching example is Using the Chain Rule with Functional Values. The page's hint names that example, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53581",
+      "sourceElementIds": [
+        "fs-id1169739304927",
+        "fs-id1169736597616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4330,
+      "rationale": "The two displays that derive the chain rule for three functions print unbalanced parentheses and a doubled pair around g(x). The page prints both balanced, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53581",
+      "sourceElementIds": [
+        "fs-id1169736594101"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4331,
+      "rationale": "The fourth Key Concept prints h'(x)=f'(g(k(x))g'(k(x))k'(x) with a closing parenthesis missing. The page restores it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53581",
+      "sourceElementIds": [
+        "fs-id1169736656617"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4332,
+      "rationale": "The general cosine example prints “Since f'(x)=−sin x. we have” with a period for the comma. The page prints the comma, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/07-derivatives-of-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53584",
+      "sourceElementIds": [
+        "fs-id1169739190553",
+        "fs-id1169736613675"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4334,
+      "rationale": "The inverse-sine chain-rule example and Checkpoint 3.45's hint link the cube-root example, where the inverse-sine formula is derived in the example on the derivative of the inverse sine function. The page points both to that example, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/07-derivatives-of-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53584",
+      "sourceElementIds": [
+        "fs-id1169739014316"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4335,
+      "rationale": "Checkpoint 3.43's solution labels the derivative of the fifth root as g(x). The page labels it g'(x), named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/07-derivatives-of-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53584",
+      "sourceElementIds": [
+        "fs-id1169739274281"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4336,
+      "rationale": "Checkpoint 3.46's hint prints a stray period after the equation link. The page names the formula without it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/08-implicit-differentiation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53585",
+      "sourceElementIds": [
+        "fs-id1169737771295"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4339,
+      "rationale": "The piecewise function before Figure 3.30 prints its second condition as 0<x<25, though −√(25−x²) is defined only for x up to 5 and the figure's own label prints 0<x<5. The page prints 0<x<5 with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/08-implicit-differentiation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53585",
+      "sourceElementIds": [
+        "fs-id1169738185350"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4340,
+      "rationale": "Example 3.70 says “Use the quotient rule to find d/dy(−x/y)” for d/dx. The page prints d/dx, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/09-derivatives-of-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53586",
+      "sourceElementIds": [
+        "fs-id1169738211864"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4341,
+      "rationale": "The proof says the derivative in the logarithm formula for x ln b now follows from the chain rule, linking the formula just derived without it, where the general h'(x) follows. The page writes the general formula, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/09-derivatives-of-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53586",
+      "sourceElementIds": [
+        "fs-id1169738238181"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4342,
+      "rationale": "The theorem on general exponentials and logarithms prints “If, y=log_b x” with a stray comma. The page removes it, named in the footer. Decided December 14, 2026."
     }
   ]
 }

@@ -275,8 +275,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 6,
       "upstreamSections": 45,
-      "localChapters": 2,
-      "mappedSections": 10
+      "localChapters": 3,
+      "mappedSections": 19
     }
   },
   "sections": [
@@ -4905,6 +4905,87 @@
       "moduleId": "m53493",
       "sourceTitle": "The Precise Definition of a Limit",
       "moduleSha256": "e9a50e5f593a299bd250e41726d74866fa6b120cf8b05e48d9d619172ffb3143"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.1",
+      "moduleId": "m53495",
+      "sourceTitle": "Defining the Derivative",
+      "moduleSha256": "d0668acbea9b24dfe647e4383e48b1b21c630f21b503883ef1e94eaa7406a4bf"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.2",
+      "moduleId": "m53573",
+      "sourceTitle": "The Derivative as a Function",
+      "moduleSha256": "d2247c767bd52283744dbb2641a7713d07d8af4a1e7455dcaf8cfb8ff0201bb0"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/03-differentiation-rules.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.3",
+      "moduleId": "m53575",
+      "sourceTitle": "Differentiation Rules",
+      "moduleSha256": "3c3beba11831d0ffe0994cd1eeca05bb5d72519c3f9ff1f420ac0cadd80a931b"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/04-derivatives-as-rates-of-change.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.4",
+      "moduleId": "m53576",
+      "sourceTitle": "Derivatives as Rates of Change",
+      "moduleSha256": "60925b6d94c38e4f5344f96de9a7177ae055191234286c945c5df9bfb6a975e4"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/05-derivatives-of-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.5",
+      "moduleId": "m53578",
+      "sourceTitle": "Derivatives of Trigonometric Functions",
+      "moduleSha256": "68d65321d8a387027ec0f236860f653000ea77100a7a59b057d0297a9a9c9c9f"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.6",
+      "moduleId": "m53581",
+      "sourceTitle": "The Chain Rule",
+      "moduleSha256": "604056a51543ec121ff69adf1600e5dbab532698b82df902eb090299dafd38ac"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/07-derivatives-of-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.7",
+      "moduleId": "m53584",
+      "sourceTitle": "Derivatives of Inverse Functions",
+      "moduleSha256": "b722d826329386f4df6dc69144a38624bc7c039fd41135dfc623b631a62a10c4"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/08-implicit-differentiation.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.8",
+      "moduleId": "m53585",
+      "sourceTitle": "Implicit Differentiation",
+      "moduleSha256": "a2eac3973f3432784e98002cdde77c2a7430d279495349b0ee41ae6817369cde"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/03-derivatives/09-derivatives-of-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "3.9",
+      "moduleId": "m53586",
+      "sourceTitle": "Derivatives of Exponential and Logarithmic Functions",
+      "moduleSha256": "6ac66df1d00f39513463ac330c27d2cfc16fe1a504c00191c20bad32c92cfbd5"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

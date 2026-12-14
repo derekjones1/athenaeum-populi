@@ -144,7 +144,7 @@ names):
 |---|---|
 | `fraction` | written as $\tfrac{a}{b}$, not a decimal |
 | `whole-number` | a COUNT: digits only, with no decimal point — for "how many significant figures", "how many protons", where the key is an integer and the stem prints the same value as a decimal (`2.0` retyped against the key `2` is `form`, "as a whole number, with no decimal point"). Refuses unworked arithmetic as `decimal` does; a list of counts is held to it member by member |
-| `decimal` | a plain decimal numeral; a three-sided estimate key (`6<\sqrt{38}<7`) exempts its given middle, and `\sqrt{36}<\sqrt{38}<\sqrt{49}` is `form` |
+| `decimal` | a plain decimal numeral; a three-sided estimate key (`6<\sqrt{38}<7`) exempts its given middle, and `\sqrt{36}<\sqrt{38}<\sqrt{49}` is `form`. Against a rounded key (`-0.5926`), an exact writing with no decimal point that rounds to it at the key's places (`-\frac{16}{27}`) is `form`, told to round; one that does not round to it stays `incorrect` |
 | `percent` | ends with the $\%$ sign — for "enter the percent, including the % sign" asks, where $0.62$ and $62\%$ are the same value; a bare `4.5` against `4.5\%` is `form`, and a fraction or mixed-number percent (`33\frac{1}{3}\%`, `\frac{100}{3}\%`) is a readable value that passes |
 | `rational-exponent` | the WHOLE response is `coefficient? base^rational`, one term and one factor, the exponent a non-integer *by value* ($^{2/2}$ is the integer 1) and the base a variable or a group holding one — the radical→exponent conversions are value-identical by design. The exponent fraction is in lowest terms ($x^{\frac{2}{4}}$ fails against $x^{\frac12}$); a retyped group power (`(32x^{\frac13})^{\frac35}`) and a decimal exponent fail |
 | `radical` | the WHOLE response is `coefficient? \sqrt[n]{radicand}`, one term and one factor, no exponent on the radical, an integer index $\ge 2$, and a variable in the radicand — the mirror conversion. The radicand's numeric work is finished (no common integer content across a fraction bar, no bar over 1, no fraction inside a fraction's half, no two numerals in one term, no decimal, no zero term: $\sqrt{\tfrac{3V}{12\pi}}$, $\sqrt{\tfrac{V}{\frac13\pi\cdot12}}$ fail), but a perfect power stays legal — so a source key such as $\sqrt{\tfrac{V}{4\pi}}$, which `simplified-radical` refuses for its 4, declares `radical` |
@@ -181,7 +181,7 @@ names):
 | `conic-standard-form` | an equation with one side exactly $1$ and the other a sum/difference of $\ge 2$ fractions, each a coefficient-1 squared term ($x^2$, $(y-k)^2$) over a positive integer (a bare squared term counts as over the unwritten $1$, so $(y-1)^2-\tfrac{x^2}{4}=1$ passes) — for ellipse/hyperbola "write in standard form". Primed variables ($x'$, $y'$) are folded onto one symbol first, so $\tfrac{x'^2}{4}+\tfrac{y'^2}{9}=1$ is keyable; a primed letter alone in parentheses is the primed letter (`(x')^2`, `\left(x^{\prime}\right)^2` pass against `x'^2`) |
 | `parabola-standard-form` | an equation with one side a single coefficient-1 squared unit ($x^2$, $y^2$, $(x-h)^2$, $(y-k)^2$) and the other ONE term in the other variable — an optional numeric coefficient (the $4p$: integer, decimal, or written fraction) on the bare variable or its shifted binomial, or that variable/binomial over an integer — for "write the parabola in standard form" $(x-h)^2=4p(y-k)$ asks, which `vertex-form` cannot serve (it wants $y=a(x-h)^2+k$) and which the general form, $x=\tfrac{y^2}{8}$, and the distributed $(x-2)^2=-8y-8$ otherwise pass on value; the token alone passes an unworked $4p$ (`x^2=-\frac{2500}{20}(y-20)`), so a parabola key composes `no-like-terms` |
 | `circle-standard-form` | two coefficient-1 squared terms against a positive integer — $(x-h)^2+(y-k)^2=r^2$ for the circle asks; every shift is a nonzero integer, so a written-in zero ($(x-0)^2$) is `form` here and in `conic-standard-form` and `parabola-standard-form`, as $(y-(-4))^2$ already was |
-| `exponential-form` | against a conversion key ($b^y=x$), one power $b^y$ — an atom base, a braced or one-character exponent — equal to a log-free number, either orientation, with the key's base, exponent, and number, each compared by value — for "convert from logarithmic to exponential form". The value path compares an equation's sides by value, so `64=64`, `64=2^6`, and `64=8^2` matched `64=4^3`; a response that keeps the key's three numbers also settles the value, so the identity key `1=x^0` accepts `x^0=1`. Against a key that is no conversion equation (`100`), only no logarithm left |
+| `exponential-form` | against a conversion key ($b^y=x$), one power $b^y$ — an atom base, a braced or one-character exponent — equal to a log-free number, either orientation, with the key's base, exponent, and number, each compared by value — for "convert from logarithmic to exponential form". The value path compares an equation's sides by value, so `64=64`, `64=2^6`, and `64=8^2` matched `64=4^3`; a response that keeps the key's three numbers also settles the value, so the identity key `1=x^0` accepts `x^0=1`. The number side must not write the power again — no power in it with the same base and exponent by value — so `e^{-3}=e^{-3}` and `e^{-3}=e^{-3}+0` against `e^{-3}=\frac{1}{e^3}` are `form`; a power of another base or exponent there (`\frac{1}{e^3}`, `2^6`) is still the number. Against a key that is no conversion equation (`100`), only no logarithm left |
 | `logarithmic-form` | the mirror: one logarithm ($\log_b x$, $\log x$ as base 10, $\ln x$ as base $e$) equal to a log-free exponent, with the key's base, argument, and value — for "convert to logarithmic form", where `2=2` and `\log_2 4=2` matched `\log_3 9=2` in value. Without a conversion key, the one-logarithm shape alone |
 | `base-e` | no base other than $e$ raised to a variable exponent — for "change $y=3(0.5)^x$ to one having $e$ as the base". A numeric exponent ($x^2$) is a power function and is left alone |
 | `exponential-model` | one exponential term $ab^x$ or $ae^{kx}$ — coefficient optional and on either side, `\cdot`/`\times`/juxtaposition/parentheses all multiply, an optional written label (`f(x)=`, `N(t)=`, `P_n=`) — plus at most one constant term (the shift of `90e^{-0.008377t}+75`, `-10^x+7`). Coefficient, base and constant are finished numerals: a nonzero decimal or integer, a lowest-terms integer fraction over a denominator other than 1, or a simplified integer root (`\sqrt{2}(\sqrt{2})^x`); a written coefficient of 1 is `form` (`-1\cdot10^x+7`), and an initial-value symbol (`A_0`, `P_{0}`) may stand for the coefficient. The exponent is the variable times an optional finished rate — a decimal, scientific notation (`-8.7\times10^{-9}t`), a lowest-terms fraction (`\tfrac13x`, `\tfrac{t}{20}`) or, over $e$ only, an exact rate $\tfrac{\ln m}{n}$, $\tfrac1n\ln m$, $(\ln m)$ in any order with the variable ("keep $k$ exact": `A_0e^{\frac{\ln2}{3}t}`, `3e^{(\ln0.5)x}`, `3e^{-x\ln2}`, `A_0e^{\frac{t\ln2}{3}}`), never with $m$ a perfect $n$th power (`e^{\frac{\ln125}{3}x}` is `\ln5` unworked); over a numeral base any multiple but $\pm1$ must leave an irrational power (`2^{t/3}` passes, `6\cdot125^{x/3}`, `4^{x/2}` fail). No shift inside the exponent (`e^{x+0}`, `5^{x-1}`). For "find the exponential function through these points" / "write the model" / the transformation asks, where the half-worked `6(\sqrt[3]{125})^x`, `\tfrac{750}{125}(5)^x`, `6\cdot5^x\cdot1`, `(e^{0.5})^x` grade equal in value. Outside it: logistic quotients, $3^{n-1}$-style sequence terms. The value check compares at $10^{-9}$, so a rounded key admits only its own digits (`2.449(0.639)^x` is `incorrect` against `2.4492(0.6389)^x`); a response that is the key's model with every decimal written to MORE places that round to the key's is `form` ("round each number … to the places the question asks for"), never `correct` — only for a key written with a decimal |
@@ -813,6 +813,26 @@ the rows and skipping the tick-digit band. The solution set is the usual
 annotations, never both; the lint reads a numeric row sign like a numeric
 caption.
 
+A particle's path along a coordinate axis is a number line with `path` —
+`{ stops: [{ at, label? }, …], beyond? }`, the start and every turning
+position in order of travel. The engine draws a dot at the first stop, each
+leg in its own lane higher than the last (16 px over the line, then 18 px
+apart; the line drops to fit), and joins consecutive legs with a turn-around
+— two exact quarter-circle corners and a short vertical whose outer edge
+sits on the stop's value, with a dot at its middle. Every leg but the last
+carries an arrowhead mid-leg in its direction of travel; the last carries
+one at its tip only — `beyond: true` sends it on past the axis's end, and
+without it the path ends in its head on the last stop. A stop's `label` sits above the
+start dot (beside it if a higher leg would strike it), beside a turn on the
+side it bulges toward, and past a closed path's tip. Every interior stop
+must reverse the direction, and the above side then carries no
+annotations, rows, or point labels (put them `side: 'below'`).
+Example 3.36's path, $s(0)=4,$ $s(2)=24,$ $s(4)=20,$ then right:
+
+```
+{"ariaLabel":"…","min":-8,"max":24,"step":4,"path":{"stops":[{"at":4,"label":"t = 0"},{"at":24,"label":"t = 2"},{"at":20,"label":"t = 4"}],"beyond":true}}
+```
+
 **A "generic" source curve is still a function: fit a formula, then render
 the formula.** When the source shows a freeform-looking curve (a wavy
 vertical-line-test graph, a smooth curve through labeled points), fit a
@@ -886,6 +906,13 @@ Each explains a lint error or a grader behavior an author will still meet:
   intended answer (MathLive turns `/` into a real `\frac`) is marked wrong.
   The lint rejects any answer matching a slash quotient followed by a
   juxtaposed letter, parenthesis, or macro.
+- **A bare trig or log argument is the monomial run after it.** `\sin 2x`,
+  `\sin xy`, `\tan\pi x`, and `\sin x^2` (sin of $x^2$) read as written; the
+  run ends at the next `\ln`, `\log`, `\exp`, `\sqrt`, `\frac`, `e^{…}`,
+  `\cdot`, `\times`, a trig function after a logarithm, or a bracket after a
+  letter. So `\csc^2x\ln x` is $\csc^2(x)\ln x$, `\ln x\sin x` is
+  $\ln(x)\sin x$, and `\cos x(x+1)` is $\cos(x)(x+1)$, while `\sin 2(x+1)`
+  keeps the bracket in the argument.
 - **An interval-notation ask needs an interval-shaped answer.** The grader
   reads the right set in the other notation as `form` and names the KEY's
   notation, so `u>10` behind "write the solution in interval notation" tells
@@ -1007,9 +1034,12 @@ Each explains a lint error or a grader behavior an author will still meet:
   general term in parentheses"): `\sum_{n=1}^{7}2n+12` reads as
   $(\sum 2n)+12$.
 
-- **The engine evaluates `\lim` and differentiates `\frac{d}{dx}`**. `\lim_{x\to2}(x^2+1)` grades `correct` against a keyed $5$, and
-  `\frac{d}{dx}(x^2+3x)` against $2x+3$, so every "evaluate the limit"
-  fill-in declares `decimal` (integer or terminating decimal), `fraction`
+- **The grader refuses an unevaluated limit or derivative by itself**. When
+  the key writes no such operator, `\lim_{x\to2}(x^2+1)` against a keyed $5$,
+  and `\frac{d}{dx}(x^2+3x)` or `(x^2+3x)'` against $2x+3$, grade `form` with
+  any answerForm or none; a label (`f'(x)=`, `\frac{dy}{dx}=`) and a primed
+  function letter (`3f'(x)-2g'(x)`) are not refused. Every "evaluate the
+  limit" fill-in still declares the shape of its number: `decimal` (integer or terminating decimal), `fraction`
   (with "as a fraction" in the question — a rounded decimal is `incorrect`,
   not `form`), or `exact-radical` (a bare radical); a radical inside a
   fraction or a sum has no refusing token and is posed as a multiple choice,

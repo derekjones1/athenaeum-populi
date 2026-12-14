@@ -36,14 +36,14 @@ volume, and physical problems.
   logarithmic functions.
 - **Limits** — a preview of calculus, the limit of a function, the limit
   laws, continuity, and the precise definition of a limit.
-
-## Planned contents
-
 - **Derivatives** — defining the derivative, the derivative as a function,
   differentiation rules, derivatives as rates of change, derivatives of
   trigonometric functions, the chain rule, derivatives of inverse functions,
   implicit differentiation, and derivatives of exponential and logarithmic
   functions.
+
+## Planned contents
+
 - **Applications of Derivatives** — related rates, linear approximations and
   differentials, maxima and minima, the Mean Value Theorem, derivatives and
   the shape of a graph, limits at infinity and asymptotes, applied

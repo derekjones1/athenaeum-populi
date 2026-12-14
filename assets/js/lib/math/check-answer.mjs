@@ -514,7 +514,7 @@ export function preprocess(raw) {
     // (a space parts it from a command name before it, `\sin\mathbf{x}`).
     .replace(/\\(?:mathbf|boldsymbol|bm)\s*(?:\{\s*([a-zA-Z])\s*\}|([a-zA-Z])(?![a-zA-Z]))/g,
       (match, braced, bare, at, text) => `${/\\[a-zA-Z]+$/.test(text.slice(0, at)) ? ' ' : ''}${braced ?? bare}`);
-  return fixLoneDifferentialNumerator(despaced)
+  const despacedTail = fixLoneDifferentialNumerator(despaced)
     .replace(/(^|[^\d.\w])(\d+) +(\d+)\/(\d+)/g, '$1$2\\frac{$3}{$4}')
     // A mixed number that multiplies by juxtaposition loses its whole part in
     // CE 0.58.0 — group it explicitly. The leading boundary refuses a digit
@@ -551,8 +551,97 @@ export function preprocess(raw) {
     .replace(/·/g, '\\cdot ')
     .replace(/²/g, '^2')
     .replace(/³/g, '^3')
-    .replace(/⁴/g, '^4')
-    .trim();
+    .replace(/⁴/g, '^4');
+  return closeTrigArguments(despacedTail).trim();
+}
+
+/**
+ * A trigonometric (inverse, hyperbolic) function or a logarithm (`\ln`,
+ * `\log`, `\log_b`) with a BARE argument takes
+ * the run of numerals, letters, Greek letters, and their powers after it —
+ * `\sin 2x`, `\sin xy`, `\tan\pi x`, `\sin x^2` (sin of x²) — and the run
+ * ends at the next function-like factor: `\ln`, `\log`, `\exp`, `\sqrt`, a
+ * `\frac`, `e^{…}`, or an explicit `\cdot`/`\times` — and, after a
+ * logarithm, a trig function. The engine read on through all of them:
+ * `\csc^2x\ln x` was csc²(x ln x), `\sin x\cdot e^x` sin(x eˣ),
+ * `\ln x\sin x` ln(x sin x), so `\csc^2(x\ln x)` graded `correct` against `\csc^2x\ln x` and
+ * `\sin x\sqrt{x}` `incorrect` against `\sqrt{x}\sin x` (Calculus Volume 1
+ * chapter 3 preparation, December 14, 2026). Such a run is wrapped in
+ * parentheses; a run that ends any other way is left as written, and so is
+ * a function-like argument right after the head (`\sin\sqrt{x}`,
+ * `\sin\frac{x}{2}`, `\cos\ln x`, `\sin e^x`), which is the argument.
+ * Another trig head already ends a trig run in the engine (`\sin x\cos x`).
+ * A bracketed group ends a run that holds a letter (`\cos x(x+\cos x)`,
+ * `2\csc x(\csc^2x+\cot^2x)`); after numerals alone (`\sin 2(x+1)`) it is
+ * still the argument.
+ */
+const TRIG_COMMAND_NAME = /^(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?$/;
+const BARE_ARGUMENT_HEAD = /\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?|ln|log)(?![a-zA-Z])/g;
+const GREEK_ATOMS = new Set(['pi', 'theta', 'vartheta', 'alpha', 'beta', 'gamma', 'delta', 'varepsilon', 'zeta', 'eta',
+  'kappa', 'lambda', 'mu', 'nu', 'xi', 'rho', 'sigma', 'tau', 'phi', 'varphi', 'chi', 'psi', 'omega']);
+const ARGUMENT_CLOSERS = new Set(['ln', 'log', 'lg', 'lb', 'exp', 'sqrt', 'frac', 'dfrac', 'tfrac', 'cfrac', 'cdot', 'times']);
+function closeTrigArguments(text) {
+  if (!/\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)|ln|log)/.test(text)) return text;
+  const skipSpaces = (at) => { while (text[at] === ' ') at += 1; return at; };
+  // The end of a `^…` exponent (or a `_…` subscript) at `at` — a braced
+  // group or one character — or `at` itself.
+  const afterExponent = (at, mark = '^') => {
+    const caret = skipSpaces(at);
+    if (text[caret] !== mark) return at;
+    const from = skipSpaces(caret + 1);
+    if (text[from] !== '{') return from < text.length ? from + 1 : at;
+    let depth = 0;
+    for (let i = from; i < text.length; i += 1) {
+      if (text[i] === '{') depth += 1;
+      else if (text[i] === '}' && (depth -= 1) === 0) return i + 1;
+    }
+    return at;
+  };
+  const commandAt = (at) => (text[at] === '\\' ? (text.slice(at + 1).match(/^[a-zA-Z]+/) ?? [null])[0] : null);
+  let out = '';
+  let copied = 0;
+  for (const head of text.matchAll(BARE_ARGUMENT_HEAD)) {
+    if (head.index < copied) continue;
+    const logarithm = !TRIG_COMMAND_NAME.test(head[0].slice(1));
+    // The parenthesis goes right after the head: `\log_2 (x)\sin x`, with a
+    // space before it, still read as log₂(x sin x).
+    const headEnd = afterExponent(afterExponent(head.index + head[0].length, '_'));
+    const start = skipSpaces(headEnd);
+    let at = start;
+    let end = start;
+    let atoms = 0;
+    let lettered = false;
+    let closed = false;
+    for (;;) {
+      at = skipSpaces(at);
+      const ch = text[at];
+      const command = commandAt(at);
+      if (ch !== undefined && /[\d.]/.test(ch)) {
+        while (/[\d.]/.test(text[at] ?? '')) at += 1;
+      } else if (ch !== undefined && /[a-zA-Z]/.test(ch)) {
+        if (ch === 'e' && atoms > 0 && text[skipSpaces(at + 1)] === '^') { closed = true; break; }
+        at += 1;
+        lettered = true;
+      } else if (command && GREEK_ATOMS.has(command)) {
+        at += command.length + 1;
+      } else {
+        // A bracketed group closes a run that holds a letter (`\cos x(x+1)`
+        // is cos(x)·(x+1)); after numerals alone it is the argument's
+        // (`\sin 2(x+1)`, `\sin 2\pi(x-1)` keep the engine's reading).
+        const group = ch === '(' || ch === '[' || command === 'left';
+        closed = atoms > 0 && ((group && lettered) || (command !== null && !group
+          && (ARGUMENT_CLOSERS.has(command) || (logarithm && TRIG_COMMAND_NAME.test(command)))));
+        break;
+      }
+      at = afterExponent(at);
+      end = at;
+      atoms += 1;
+    }
+    if (!closed) continue;
+    out += `${text.slice(copied, headEnd).trimEnd()}(${text.slice(start, end).trim()})`;
+    copied = end;
+  }
+  return out + text.slice(copied);
 }
 
 /**
@@ -727,6 +816,18 @@ const containsReciprocalTrig = (expr) => (
   ['Sec', 'Csc', 'Cot'].includes(expr.operator)
     ? true
     : (expr.ops ?? []).some(containsReciprocalTrig)
+);
+
+/**
+ * Does the expression apply an inverse function real only on a bounded
+ * interval? The pinned engine's `isEqual` calls `\arcsin x` equal to
+ * `\arcsin y` and `\arccos x` to `\arccos y`, so a response in the wrong
+ * variable graded `correct` (Calculus Volume 1 3.9, December 14, 2026). Such a
+ * pair is decided by sampling on the key's real domain, as a logarithm's is.
+ */
+const RESTRICTED_INVERSES = ['Arcsin', 'Arccos', 'Arcsec', 'Arccsc', 'Arcosh', 'Artanh', 'Arcoth', 'Arsech', 'Arccosh', 'Arctanh'];
+const containsRestrictedInverse = (expr) => (
+  RESTRICTED_INVERSES.includes(expr.operator) || (expr.ops ?? []).some(containsRestrictedInverse)
 );
 
 /**
@@ -1050,9 +1151,30 @@ function numericallyEquivalent(studentExpr, answerExpr) {
       }
     }
   }
+  // A key real only on a short interval — `\frac{-1}{\sqrt{1-x^2}}` on
+  // (−1, 1), `\frac{-3}{\sqrt{6x-9x^2}}` on (0, ⅔) — holds two of the fixed
+  // points, one short of the floor, so its right rewriting
+  // `-(1-x^2)^{-1/2}` graded `incorrect` (Calculus Volume 1 chapter 3
+  // preparation, December 14, 2026). While too few have agreed, the key's
+  // domain is searched near zero, small positives first, then negatives;
+  // every point is read as above, so a disagreement still fails the pair.
+  for (let i = 0; i < DOMAIN_SEARCH_POINTS.length && agreed < SAMPLES_REQUIRED; i += 1) {
+    const assignment = {};
+    vars.forEach((name, j) => {
+      assignment[name] = DOMAIN_SEARCH_POINTS[(i + 3 * j) % DOMAIN_SEARCH_POINTS.length];
+    });
+    const verdict = samplePointVerdict(studentExpr, answerExpr, assignment, options);
+    if (verdict === 'disagree') return false;
+    if (verdict === 'agree') agreed += 1;
+  }
   if (agreed < SAMPLES_REQUIRED) return false;
   return !negativesInScope(answerExpr) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
 }
+
+// numericallyEquivalent's search of a short domain: inside (0, 1), then just
+// past 1, then the mirror images, then further out below zero.
+const DOMAIN_SEARCH_POINTS = [0.37, 0.13, 0.52, 0.83, 0.29, 0.71, 0.07, 0.94, 1.43, 1.71,
+  -0.37, -0.13, -0.52, -0.83, -0.29, -0.71, -0.07, -0.94, -1.43, -2.47, -4.52, -7.83];
 
 /**
  * One sample point of numericallyEquivalent(): 'agree', 'disagree', or
@@ -1803,6 +1925,13 @@ function equivalent(studentExpr, answerExpr) {
     // October 4, 2026). Only ever reached after the canonical forms differ.
     if ((containsReciprocalTrig(studentExpr) || containsReciprocalTrig(answerExpr))
       && (studentExpr.unknowns.length > 0 || answerExpr.unknowns.length > 0)) {
+      return numericallyEquivalent(studentExpr, answerExpr);
+    }
+    // Only against a key over a variable: a constant key (`\frac{\pi}{2}` for
+    // `\arccos x+\arcsin x`) is real where the response is not, and keeps
+    // the engine's reading.
+    if ((containsRestrictedInverse(studentExpr) || containsRestrictedInverse(answerExpr))
+      && answerExpr.unknowns.length > 0) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
     if (!holdsSubscript(studentExpr.json) && !holdsSubscript(answerExpr.json)
@@ -6912,6 +7041,54 @@ function writtenLogarithm(side) {
 }
 
 /**
+ * Does the number side `side` restate the power `base^exponent`? It does
+ * when any power written in it has that base and that exponent, by value —
+ * the side itself (`e^{-1-2}` for `e^{-3}`, `\left(e^{-3}\right)`) or a
+ * decorated copy (`e^{-3}+0`, `e^{-3}\cdot x^0`): the number written in
+ * terms of the power is the power again. A power of another base or
+ * exponent (`2^6` for `4^3`, the `e^{3}` of `\frac{1}{e^{3}}`) is not.
+ */
+function restatesPower(side, base, exponent) {
+  const text = side.replace(/\\left\s*|\\right\s*|\s+/g, '');
+  const opener = { ')': '(', '}': '{', ']': '[' };
+  const same = (a, b) => equivalent(a, b) || equivalent(a.canonical, b.canonical);
+  for (let caret = text.indexOf('^'); caret > 0; caret = text.indexOf('^', caret + 1)) {
+    // The base: a bracketed group, a numeral, a command, or one letter.
+    let from = caret - 1;
+    if (opener[text[from]]) {
+      let depth = 0;
+      for (; from >= 0; from -= 1) {
+        if (text[from] === text[caret - 1]) depth += 1;
+        else if (text[from] === opener[text[caret - 1]]) depth -= 1;
+        if (depth === 0) break;
+      }
+      if (from < 0) continue;
+    } else if (/[\d.]/.test(text[from])) {
+      while (from > 0 && /[\d.]/.test(text[from - 1])) from -= 1;
+    } else if (/[a-zA-Z]/.test(text[from])) {
+      let run = from;
+      while (run > 0 && /[a-zA-Z]/.test(text[run - 1])) run -= 1;
+      if (run > 0 && text[run - 1] === '\\') from = run - 1;
+    } else continue;
+    // The exponent: a braced group or one (signed) character.
+    let to = caret + 1;
+    if (text[to] === '{') {
+      let depth = 0;
+      for (; to < text.length; to += 1) {
+        if (text[to] === '{') depth += 1;
+        else if (text[to] === '}') depth -= 1;
+        if (depth === 0) break;
+      }
+      if (to >= text.length) continue;
+    } else if (text[to] === '-') to += 1;
+    const otherBase = parseValid(text.slice(from, caret));
+    const otherExponent = parseValid(text.slice(caret + 1, to + 1).replace(/^\{([\s\S]*)\}$/, '$1'));
+    if (otherBase && otherExponent && same(otherBase, base) && same(otherExponent, exponent)) return true;
+  }
+  return false;
+}
+
+/**
  * Every (base, exponent, number) reading of an equation in the given form:
  * `power` reads `b^y=x`, `log` reads `\log_b x=y`, either side of the `=`
  * holding the power or logarithm and the other side holding no logarithm.
@@ -6929,7 +7106,14 @@ function conversionTriples(latex, kind) {
       const power = writtenPower(lead);
       const base = power && parseValid(power.base);
       const exponent = power && parseValid(power.exponent);
-      if (base && exponent && !LOG_NAME.test(lead)) triples.push({ base, exponent, number: value });
+      // The number side must be the number, not the power written again:
+      // `e^{-3}=e^{-3}` keeps the key `e^{-3}=\frac{1}{e^3}`'s three values
+      // and says nothing. A number side that reads as a power with the same
+      // base and exponent (by value, under any wrapping brackets) is no
+      // reading; a power of another base (`64=2^6` for `4^3`) still is one.
+      if (base && exponent && !LOG_NAME.test(lead) && !restatesPower(other, base, exponent)) {
+        triples.push({ base, exponent, number: value });
+      }
     } else {
       const log = writtenLogarithm(lead);
       if (log) triples.push({ base: log.base, exponent: value, number: log.argument });
@@ -7299,6 +7483,10 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
 }
 
 export function describeFormFeedback(studentRaw, spec, answerRaw) {
+  if (answerRaw !== undefined && exactValueOfRoundedKey(studentRaw, answerRaw, spec)) return EXACT_VALUE_FEEDBACK;
+  const operator = answerRaw === undefined ? null : unevaluatedOperator(studentRaw, answerRaw);
+  if (operator === 'derivative') return UNEVALUATED_DERIVATIVE_FEEDBACK;
+  if (operator === 'limit') return UNEVALUATED_LIMIT_FEEDBACK;
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'form' ? charge.message : '';
   if (answerRaw !== undefined && signLastVerdict(studentRaw, answerRaw, spec) === 'form') return SIGN_LAST_FEEDBACK;
@@ -7654,8 +7842,13 @@ function setWriting(latex) {
 }
 
 /** A finite numeric endpoint, `{ text, value }`, or null. */
+// Euler's number is a number, as `\pi` is: `x>e` and `0<x<e` were no set at
+// all, `incorrect` against `(e,\infty)` and `(0,e)` where `x>\pi` read as
+// the set in the other notation (Calculus Volume 1 3.9, December 14, 2026).
+// Only a lone `e` — not the tail of a command or part of a letter run.
+const EULER_E = /(?<![a-zA-Z\\])e(?![a-zA-Z])/g;
 function finiteBound(text) {
-  if (!text || hasVariableLetter(text) || /\\infty/.test(text)) return null;
+  if (!text || hasVariableLetter(String(text).replace(EULER_E, ' ')) || /\\infty/.test(text)) return null;
   try {
     const expr = parseLatex(text);
     if (!expr.isValid) return null;
@@ -7740,7 +7933,10 @@ function inequalitySet(latex) {
       const relations = [];
       const sides = splitAtTopLevel(conjunct, ORDER_RELATION, relations);
       if (sides.length < 2 || sides.length > 3 || sides.some((side) => !side)) return null;
-      const at = sides.findIndex((side) => INEQUALITY_VARIABLE.test(side));
+      // The variable is a letter other than `e` when one is written: in
+      // `e<x<5` the `e` is the bound.
+      const letterAt = sides.findIndex((side) => INEQUALITY_VARIABLE.test(side) && side.trim() !== 'e');
+      const at = letterAt !== -1 ? letterAt : sides.findIndex((side) => INEQUALITY_VARIABLE.test(side));
       if (at === -1 || (sides.length === 3 && at !== 1)) return null;
       const written = sides[at].replace(/\s+/g, '');
       if (variable !== null && written !== variable) return null;
@@ -8073,7 +8269,13 @@ export function checkForm(studentRaw, spec, answerRaw) {
   // 3, 2026). Coordinate i is checked against the key's coordinate i, and
   // only when the response is a tuple of the key's arity; an equation form or
   // `solved:` still reads the whole writing.
-  const keyMembers = answerRaw === undefined ? null : tupleKeyMembers(answerRaw);
+  // An open interval with an infinite end, `(2,\infty)`, is written as a pair
+  // but is no point: read as coordinates, `\infty` failed `single-term` and
+  // `(e,\infty)` failed itself (Calculus Volume 1 3.9, December 14, 2026). It
+  // is read by its finite endpoints below.
+  const tupleKey = answerRaw === undefined ? null : tupleKeyMembers(answerRaw);
+  const keyMembers = tupleKey?.some((member) => INFINITE_BOUND.test(preprocess(member).replace(/\\left\s*|\\right\s*/g, '').trim()))
+    ? null : tupleKey;
   const studentMembers = keyMembers ? tupleKeyMembers(studentRaw) : null;
   const coordinates = studentMembers?.length === keyMembers?.length ? studentMembers : null;
   const perCoordinate = (token) => coordinates !== null && !distributesOverBounds(token)
@@ -8209,8 +8411,8 @@ function topLevelEquationSides(latex) {
 // `f^{-1}(x)` is an application too — an inverse-formula ask answered in
 // the notation the question used.
 const FUNCTION_APPLICATION_RE = /^[a-zA-Z](?:_\{p+\})?(?:\^\{-1\})?\s*(?:\\left\s*)?\(\s*([a-zA-Z]|-?\d+(?:\.\d+)?)\s*(?:\\right\s*)?\)\s*/;
-/** A written Leibniz label, `\frac{dy}{dx}=…` — stripped the way `f'(x)=` is. */
-const LEIBNIZ_LABEL_RE = /^\\[tdc]?frac\s*\{\s*d[a-zA-Z]?\s*\}\s*\{\s*d[a-zA-Z]\s*\}\s*=(?![=<>])/;
+/** A written Leibniz label, `\frac{dy}{dx}=…` or `\frac{d^2y}{dx^2}=…` — stripped the way `f'(x)=` is. */
+const LEIBNIZ_LABEL_RE = /^\\[tdc]?frac\s*\{\s*d\s*(?:\^\s*(?:\{\s*\d\s*\}|\d))?\s*[a-zA-Z]?\s*\}\s*\{\s*d[a-zA-Z]\s*(?:\^\s*(?:\{\s*\d\s*\}|\d))?\s*\}\s*=(?![=<>])/;
 
 /**
  * Does the writing give `y` a meaning of its own? Variables here are single
@@ -9207,7 +9409,147 @@ export function readingKeyProblem(answerRaw, spec, { mode } = {}) {
   return null;
 }
 
+/* ---------------------------------------------------------------------------
+ * An unevaluated derivative or limit
+ *
+ * The engine carries out `\frac{d}{dx}(x^2+3x)` and `\lim_{x\to2}(x^2+1)`,
+ * so a response that only restates the ask graded `correct` against the
+ * worked key (Calculus Volume 1 chapter 3 preparation, December 14, 2026).
+ * When the KEY writes no such operator, a response that writes one is
+ * `form`, with any answerForm or none: the derivative operator `\frac{d}{dx}`
+ * (any variable, `\mathrm{d}`, `\frac{d^n}{dx^n}`), a prime on a bracketed
+ * expression (`(x^2+3x)'`, `[…]''`, `(…)^{\prime}`), the engine's `D(…, x)`,
+ * or `\lim`. A prime on a function LETTER (`f'(x)`, `3f'(x)-2g'(x)`) is a
+ * symbol, not an operator, and so is a primed variable (`x'`). The left side
+ * of a top-level `=` is a label (`\frac{dy}{dx}=…`, `f''(x)=…`) and is not
+ * read: what is graded is what follows it.
+ * ------------------------------------------------------------------------ */
+export const UNEVALUATED_DERIVATIVE_FEEDBACK = 'That still asks for the derivative — carry out the differentiation and enter the result.';
+export const UNEVALUATED_LIMIT_FEEDBACK = 'That still asks for the limit — evaluate the limit and enter its value.';
+const DIFFERENTIAL_D = String.raw`(?:\\mathrm\s*\{\s*d\s*\}|d)`;
+const DERIVATIVE_OPERATOR_RE = new RegExp(String.raw`\\[tdc]?frac\s*\{\s*${DIFFERENTIAL_D}\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}\s*\{\s*${DIFFERENTIAL_D}\s*[a-zA-Z]\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}`);
+const BRACKET_PRIME_RE = /(?:\)|\]|\\right\s*[)\]])\s*(?:'|\^\s*\{?\s*\\prime)/;
+const LIMIT_RE = /\\lim(?![a-zA-Z])/;
+
+/**
+ * Does an engine tree hold a derivative of an expression: a prime on a
+ * bracket (`Derivative`) or a typed `D(…, x)`? Its `D` head is not read —
+ * `f'(x)` parses to it, and so does the quotient `\frac{d}{t}` — so the
+ * Leibniz operator is found in the writing (DERIVATIVE_OPERATOR_RE).
+ */
+function treeDifferentiates(json) {
+  if (!Array.isArray(json)) return false;
+  const [head, ...args] = json;
+  if (head === 'Derivative') return true;
+  if (head === 'Predicate' && args[0] === 'D' && args.length >= 3) return true;
+  return args.some(treeDifferentiates);
+}
+
+/** The operators a writing leaves standing: { derivative, limit }. */
+function writtenOperators(latex) {
+  const text = String(latex ?? '');
+  let differentiates = DERIVATIVE_OPERATOR_RE.test(text) || BRACKET_PRIME_RE.test(text);
+  if (!differentiates && text.trim()) {
+    try {
+      differentiates = treeDifferentiates(ce.parse(text, { canonical: false }).json);
+    } catch {
+      differentiates = false;
+    }
+  }
+  return { derivative: differentiates, limit: LIMIT_RE.test(text) };
+}
+
+/** 'derivative' or 'limit' when the response leaves one standing that the key does not, else null. */
+function unevaluatedOperator(studentRaw, answerRaw) {
+  if (answerRaw == null || studentRaw == null) return null;
+  const sides = splitAtTopLevel(String(studentRaw), /^=/);
+  const graded = sides.length > 1 ? sides.slice(1).join('=') : String(studentRaw);
+  const response = writtenOperators(graded);
+  if (!response.derivative && !response.limit) return null;
+  const key = writtenOperators(answerRaw);
+  if (response.derivative && !key.derivative) return 'derivative';
+  if (response.limit && !key.limit) return 'limit';
+  return null;
+}
+
+/**
+ * Under `decimal`, against a ROUNDED decimal key (`-0.5926`), the exact value
+ * written exactly — a fraction, a radical, a π or logarithm expression, no
+ * decimal point — that rounds to the key at the key's own places
+ * (`-\frac{16}{27}`): the learner has the number and has not rounded it,
+ * which is `form`, told to round, never `incorrect` (Calculus Volume 1
+ * chapter 3, December 14, 2026). An exact writing EQUAL to the key
+ * (`\frac{1}{2}` for `0.5`) keeps the token's own sentence. The plain
+ * `decimal` token only: a measured quantity's tokens read figures their way.
+ */
+export const EXACT_VALUE_FEEDBACK = 'That is the exact value — round it as the question asks.';
+function exactValueOfRoundedKey(studentRaw, answerRaw, spec) {
+  const { tokens, valid } = parseAnswerForm(spec);
+  if (!valid || !tokens.includes('decimal')) return false;
+  if (tokens.some((token) => SIG_FIGS_TOKEN.test(token) || DECIMAL_PLACES_TOKEN.test(token)
+    || READING_TOKEN.test(token) || LAST_DIGIT_TOKEN.test(token))) return false;
+  const key = /^-?\d*\.(\d+)$/.exec(preprocess(answerRaw ?? '').trim());
+  if (!key) return false;
+  const written = preprocess(studentRaw ?? '');
+  if (!written || written.includes('.') || written.includes('\\placeholder')) return false;
+  let value;
+  try {
+    const expr = parseLatex(written);
+    if (!expr.isValid || expr.unknowns.length > 0) return false;
+    value = expr.N();
+  } catch {
+    return false;
+  }
+  if (!Number.isFinite(value.re) || Math.abs(value.im ?? 0) > SAMPLE_TOLERANCE) return false;
+  const target = Number(key[0]);
+  const gap = Math.abs(value.re - target);
+  return gap > 1e-12 * Math.max(1, Math.abs(target)) && gap <= 0.5 * 10 ** -key[1].length * (1 + 1e-9);
+}
+
+/* ---------------------------------------------------------------------------
+ * Every grading starts from the engine as a fresh page has it
+ *
+ * The engine declares a symbol in its global scope the first time an
+ * expression boxes it, and keeps the type it infers there: once `f'(x)` was
+ * read, `f` and `g` stayed functions and `x` a finite real, and three correct
+ * writings graded after `3f'(x)-2g'(x)` and `3f(x)-2g(x)` turned `incorrect`
+ * (`270x^4+39(x+1)^{-2}` against `270x^{4}+\frac{39}{(x+1)^{2}}`; Calculus
+ * Volume 1 3.3 check, December 14, 2026). A learner grades item after item
+ * on one page, so a verdict may not depend on what was graded before it.
+ * Before and after each outermost checkAnswer, every global declaration the
+ * gradings added is removed, and the parse cache, whose boxes are bound to
+ * those declarations, is emptied with them. The declarations a fresh page
+ * holds at its first grading are kept.
+ * ------------------------------------------------------------------------ */
+let pageBindings = null;
+let gradingDepth = 0;
+function forgetGradedSymbols() {
+  const bindings = ce.context?.lexicalScope?.bindings;
+  if (!(bindings instanceof Map)) return;
+  if (pageBindings === null) pageBindings = new Set(bindings.keys());
+  let removed = false;
+  for (const name of [...bindings.keys()]) {
+    if (!pageBindings.has(name)) {
+      bindings.delete(name);
+      removed = true;
+    }
+  }
+  if (removed) parseCache.clear();
+}
+
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
+  if (gradingDepth === 0) forgetGradedSymbols();
+  gradingDepth += 1;
+  try {
+    return gradeAnswer(studentRaw, answerRaw, options);
+  } finally {
+    gradingDepth -= 1;
+    if (gradingDepth === 0) forgetGradedSymbols();
+  }
+}
+
+function gradeAnswer(studentRaw, answerRaw, options = {}) {
+  if (unevaluatedOperator(studentRaw, answerRaw) !== null) return 'form';
   const charge = chargeVerdict(studentRaw, answerRaw, options.form);
   if (charge) return charge.verdict;
   const signLast = signLastVerdict(studentRaw, answerRaw, options.form);
@@ -9282,6 +9624,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     .replace(CURRENCY_PREFIX, '$1');
   const verdict = gradeResponse(unpriced, answerRaw, options);
   if (verdict !== 'incorrect' && verdict !== 'invalid') return verdict;
+  if (verdict === 'incorrect' && exactValueOfRoundedKey(unpriced, answerRaw, options.form)) return 'form';
   // A fraction with the unit, `\frac{9}{4}\text{ feet}` against `2.25`, is
   // the right number with a unit too (Precalculus 10.3, October 6, 2026).
   const tail = preprocess(unpriced).match(UNIT_TAIL) ?? String(unpriced ?? '').trim().match(FRACTION_UNIT_TAIL);
@@ -9318,7 +9661,11 @@ function gradeResponse(rawStudent, answerRaw, options = {}) {
 
   let answerExpr;
   try {
-    answerExpr = parseLatex(readFunctionNotation(preprocess(answerRaw)));
+    // The key's brackets read as the response's do: `x^{\cot x}\cdot\left[…\right]`
+    // parsed as a list times a power, NaN at every point, and its right
+    // rewriting in parentheses graded `incorrect` (Calculus Volume 1
+    // chapter 3 preparation, December 14, 2026).
+    answerExpr = parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(answerRaw))));
   } catch {
     return 'incorrect';
   }

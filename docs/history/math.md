@@ -1286,3 +1286,123 @@ pages carry none, which is open below.
 seven items; the errata Clerk about 100k — about 3.5 million for five
 sections, before the parent.
 
+
+## Calculus Volume 1, Chapter 3 — Derivatives, and four Chapter 1 recommendations (December 14, 2026)
+
+Sections 3.1 to 3.9 from `docs/briefs/calculus/run.md`, in two waves (3.1
+to 3.5, then 3.6 to 3.9), after the Chapter 1 entry's recommendations were
+applied. The chapter ships 306 graded components and no self-check; it
+asks 37 errata (4307 to 4343) and 20 reconciliation decisions of the
+source.
+
+**The Chapter 1 recommendations.** `exponential-form` now refuses a number
+side that restates the power ($e^{-3}=e^{-3}$), on all 15 items that use
+it. Chapter 2 has its eight `reconciliation-decisions.json` entries, from
+errata 4276 to 4289; seven errata needed none. ∛ and ∜ are in
+`data/math-symbols.json`, and the `<template>` strip stays — both in the
+symbol-names work, which is still uncommitted. The second gap
+($\sqrt{6(a+h)+5}$ retyped) was left, as recommended.
+
+**The grader, before and during the wave.** A derivative chapter's keys
+are expressions, and probing them before the wave found what no earlier
+book had asked of the grader:
+- An unevaluated `\frac{d}{dx}(…)`, `(…)'`, or `\lim` typed as the answer
+  graded `correct` with no token. It is now `form` whenever the key writes
+  none, so a derivative key needs no `answerForm`.
+- Equivalent writings on a restricted domain graded `incorrect`
+  (`-(1-x^2)^{-1/2}` against `\frac{-1}{\sqrt{1-x^2}}`): two fixed sample
+  points fell inside $(-1,1)$ where three were required. The grader now
+  searches for points where the key is real.
+- `\sin x\ln x` was read as $\sin(x\ln x)$ and `\cos x(x+\cos x)` as a
+  cosine of the product — the source's own keys for 3.5's exercises 181
+  and 195. A bare trigonometric or logarithmic argument now closes before
+  a following function, `\sqrt`, `\frac`, `e^{…}`, `\cdot`, or a bracket
+  once the run holds a letter; a numeral run before a bracket
+  (`\sin 2(x+1)`) is unchanged. None of 18,129 existing keys changes its
+  reading.
+- The parse added for the first fix left `f` and `g` declared in the
+  engine, and later answers on the same page graded `incorrect` (3.3's
+  checker found it). `checkAnswer` now clears every declaration a call
+  adds; an older, harmless leak in the committed grader goes with it.
+- From the authors and checkers: an interval with an infinite end under a
+  value form; $e$ as a bound in an inequality; `\arcsin x` graded equal to
+  `\arcsin y` by the engine; and an exact value under a rounding pin, now
+  `form` ("round it as the question asks") where it was `incorrect`. The
+  first three predate this run.
+
+**Figure engine.** A number line takes a `path` key — stops, a lane a leg,
+exact quarter-circle turn-arounds, an arrowhead a leg — for 3.4's
+Figure 3.24, the path of a particle, which no primitive could draw; the
+first draft had shipped it with one leg missing and a footer sentence.
+
+**Tools.** `verify-answers` no longer reads a printed
+$\tfrac{d\theta}{dx}$ as a quotient of letters. Five sound coincidences
+entered `verify-replay`'s list (a one-sided limit of 1 at $x=1$; the
+pendulum's $a=0$ and $b=3$).
+
+**What the checkers and the solve found.** No wrong key in 306: nine
+checkers solved every item, and the blind solvers disagreed with none. The
+findings were of other kinds:
+- A key from a source defect: 3.7's exercise 273 asks $(f^{-1})'(0)$ on
+  $0<x<\tfrac{\pi}{2},$ where $f>0$; not asked.
+- A parent ruling a checker overturned: 3.2's exercise 67 was left unasked
+  as a key defect on the author's reading of the art; the checker measured
+  the art as $\cos(\pi x/3)$ and the author's re-measurement at 600 dpi
+  agreed. Only its alt text is wrong.
+- Leaks through hints: a hint that only the failing case of an "if they
+  exist" set carried (3.3); a $\tfrac{dy}{dx}$ hint printing the inner
+  function the choice above asks (3.6); a hint whose words fit one option
+  (3.1, 3.2).
+- A second defensible answer, from the solvers: a closed end at $t=0$ on
+  3.4's intervals; isolated zeros of a velocity beside its interval; the
+  continuous reading of "5% per year" (3.9). Each is now a pin.
+- A correct answer refused: an exact fraction under `decimal` (3.1, 3.2);
+  a decimal where nothing said "exact" (3.9); five ordinary writings of a
+  general solution, and a pin that printed its period (3.5).
+- A multiple choice the majority pattern answers (3.9's $N'(0)$).
+- Figures: a fitted curve that droops at a tip (3.1), a fit half a unit
+  off the art (3.2), tick digits cutting curves, labels under curves.
+
+**What the next chapter should know.**
+- The second wave was launched before the first wave's solve, against
+  run.md §1 step 8, with the checkers' lessons in the run facts. Its four
+  drafts needed no first fix round and its re-check found two presentation
+  items; the solve's lessons (pins) reached it by adjudication.
+- An author's "the source is wrong" about art is a measurement to repeat:
+  ask for pixel positions before ruling an exercise unasked.
+- The grader is one file many agents probe: a change lands, then the
+  pages are re-probed. Probe order matters to no verdict now.
+- `source:diff` reports verbatim solution sentences that hold math as
+  ADDED; `verify-section`'s facts panel counts `figures 0` on a page with
+  `apfigure`s; a point's `labelSide` still fails opaquely on `right`.
+- The last two fixes to 3.6 and 3.9 were the parent's by hand: those
+  authors' templates are one edit behind their pages.
+
+**For Derek.**
+1. *Figure 3.33's $y$-axis break* (3.9) is not drawn: the engine has no
+   break primitive, and the footer says so. Recommendation: leave it — the
+   checker judged the drawing not misleading and no item reads it.
+2. *`\log_3 7(…)`* reads the bracket as part of the logarithm's argument
+   (a numeral run before a bracket is kept, as in `\sin 2(x+1)`), so one
+   factored writing of 3.9's exercise 345 grades `incorrect`.
+   Recommendation: leave it; the reading is the conventional one.
+3. *The rulings to look at on the pages*: "Differentiate both sides as
+   written." on every implicit derivative (3.8); the open-interval pin
+   (3.4's exercise 151); the decomposition choices (3.6's exercises 221
+   and 225); the graph choices for a derivative's sketch (3.2's exercises
+   65 and 67); Figure 3.24 (3.4).
+4. *Errata rulings the Clerk left to the parent*: 3.1's exercise 37b
+   (inconsistent rounding) and 3.2's Checkpoint 3.9 hint (it prints
+   Checkpoint 3.6's answer) are under "reviewed and not errata".
+   Recommendation: leave both there — the first is a rounding convention,
+   as Chapter 1 ruled, and the second is the source's own design (it
+   builds on the earlier checkpoint), not a false statement.
+5. *The symbol-names work* is still uncommitted and not this run's.
+
+**Cost.** About 5.2 million subagent tokens for nine sections, before the
+parent and the kit; the breakdown is at the foot of run.md.
+
+### Next
+
+Chapter 4, Applications of Derivatives (ten sections, two waves), from
+`docs/briefs/calculus/run.md`.

@@ -454,6 +454,9 @@ function checkEvaluateAt(question, answer) {
   return pass('evaluate-at');
 }
 
+/** A derivative named in Leibniz notation and nothing else: `\\frac{dy}{dx}`, `\\tfrac{d\\theta}{dx}`, `\\frac{d^2y}{dx^2}`. */
+export const LEIBNIZ_NAME_RE = /^\\[td]?frac\{d(?:\^\{?\d\}?)?\s*(?:\\[a-zA-Z]+|[a-zA-Z])\}\{d\s*(?:\\[a-zA-Z]+|[a-zA-Z])(?:\^\{?\d\}?)?\}$/;
+
 function checkReexpression(question, answer, answerMode) {
   if (answerMode === 'unordered' || splitTopLevelCommas(answer).length > 1) {
     return skip('re-expression', 'list answer');
@@ -486,10 +489,14 @@ function checkReexpression(question, answer, answerMode) {
   // substitution, not a re-expression; only checkEvaluateAt reads those.
   if (spans.some((expr) => asAssignment(expr))) return skip('re-expression', 'prompt carries given values');
 
+  // "Evaluate $\\tfrac{d\\theta}{dx}$ for $x=30$" prints a derivative's NAME in
+  // Leibniz notation, which parses as a quotient of the letters d, θ, and x
+  // and samples to a false disagreement. A name is not a subject.
   const candidates = spans
     .map((expr, i) => ({ expr, raw: raw[i] }))
-    .filter(({ expr }) => expr
+    .filter(({ expr, raw: text }) => expr
       && !RELATION_OPERATORS.has(expr.operator)
+      && !LEIBNIZ_NAME_RE.test(text.trim())
       && !expr.symbol); // a bare symbol names the unknown; it is not a subject
   if (candidates.length !== 1) {
     return skip('re-expression', candidates.length === 0 ? 'no printed subject expression' : 'several printed expressions');

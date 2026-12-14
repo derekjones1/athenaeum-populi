@@ -16,7 +16,7 @@ import {
   ce, foldPrimes,
   ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
-  preprocess,
+  preprocess, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, EXACT_VALUE_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -328,7 +328,213 @@ const extra = [
   ['1234.5', '1,234.5', 'correct'],
   ['1200.50', '1{,}200.50', 'correct'],
   ['1,\\frac{\\placeholder{}}{2}', '1,2', 'invalid'], // unfilled box inside a list
+  // An unevaluated derivative or limit is `form` when the key writes none:
+  // the engine carries the operator out, so the ask retyped graded `correct`.
+  ['\\frac{d}{dx}(x^2+3x)', '2x+3', 'form'],
+  ["(x^2+3x)'", '2x+3', 'form'],
+  ["\\left(x^2+3x\\right)'", '2x+3', 'form'],
+  ["[x^2]''", '2', 'form'],
+  ['(x^3)^{\\prime}', '3x^2', 'form'],
+  ['\\frac{d}{dx}\\sin x', '\\cos x', 'form'],
+  ['\\frac{d}{dx}\\tan^{-1}x', '\\frac{1}{1+x^2}', 'form'],
+  ['\\frac{d}{dx}(xe^{2x})', 'e^{2x}+2xe^{2x}', 'form'],
+  ['\\frac{d}{dt}(t^3)', '3t^2', 'form'],
+  ['\\frac{\\mathrm{d}}{\\mathrm{d}x}(x^2)', '2x', 'form'],
+  ['\\frac{d^2}{dx^2}(x^3)', '6x', 'form'],
+  ['\\frac{d^{2}}{dx^{2}}x^3', '6x', 'form'],
+  ['D(x^2,x)', '2x', 'form'],
+  ['\\frac{d}{dx}(x^2+3x)', '2x+4', 'form'],
+  ['\\lim_{x\\to2}(x^2+1)', '5', 'form'],
+  // … while a label is stripped, a primed function letter is a symbol, a
+  // primed variable is untouched, and `\frac{d}{t}` is a quotient.
+  ["f''(x)=6x", '6x', 'correct'],
+  ['y\'=2x+3', '2x+3', 'correct'],
+  ['\\frac{d^2y}{dx^2}=6x', '6x', 'correct'],
+  ['\\frac{d^{2}y}{dx^{2}}=6x', '6x', 'correct'],
+  ["3x^2f(x)+x^3f'(x)", "3x^2f(x)+x^3f'(x)", 'correct'],
+  ['3x^2f(x)+x^3f^{\\prime}(x)', "3x^2f(x)+x^3f'(x)", 'correct'],
+  ['3f^{\\prime}(x)-2g^{\\prime}(x)', "3f'(x)-2g'(x)", 'correct'],
+  ["x'=x\\cos\\theta+y\\sin\\theta", "x'=x\\cos\\theta+y\\sin\\theta", 'correct'],
+  ['\\frac{d}{t}', 'd/t', 'correct'],
+  // A key real only on a short interval is compared where it is real: two of
+  // the fixed points fell inside (−1, 1), one short of the floor.
+  ['-(1-x^2)^{-1/2}', '\\frac{-1}{\\sqrt{1-x^{2}}}', 'correct'],
+  ['\\frac{-1}{\\sqrt{1-x^{2}}}', '-(1-x^2)^{-1/2}', 'correct'],
+  ['2x(1-x^4)^{-1/2}', '\\frac{2x}{\\sqrt{1-x^4}}', 'correct'],
+  ['\\frac{2x}{\\sqrt{1-x^4}}', '2x(1-x^4)^{-1/2}', 'correct'],
+  ['\\frac{-1}{\\sqrt{1-(3x-1)^2}}\\cdot3', '\\frac{-3}{\\sqrt{6x-9x^2}}', 'correct'],
+  ['\\frac{-3}{\\sqrt{6x-9x^2}}', '\\frac{-1}{\\sqrt{1-(3x-1)^2}}\\cdot3', 'correct'],
+  ['(1-x^2)^{-1/2}', '\\frac{-1}{\\sqrt{1-x^{2}}}', 'incorrect'],
+  ['\\frac{-1}{\\sqrt{1-x^{2}}}', '(1-x^2)^{-1/2}', 'incorrect'],
+  ['-(1+x^2)^{-1/2}', '\\frac{-1}{\\sqrt{1-x^{2}}}', 'incorrect'],
+  ['\\frac{-1}{\\sqrt{1-x^{2}}}', '-(1+x^2)^{-1/2}', 'incorrect'],
+  ['\\frac{-1}{\\sqrt{1-x}}', '\\frac{-1}{\\sqrt{1-x^{2}}}', 'incorrect'],
+  ['\\frac{-1}{\\sqrt{1-x^{2}}}', '\\frac{-1}{\\sqrt{1-x}}', 'incorrect'],
+  ['\\frac{3}{\\sqrt{6x-9x^2}}', '\\frac{-3}{\\sqrt{6x-9x^2}}', 'incorrect'],
+  // A key's square brackets read as parentheses, as a response's do.
+  ['x^{\\cot x}\\left(\\frac{\\cot x}{x}-\\csc^2x\\ln x\\right)', 'x^{\\cot x}\\cdot\\left[-\\csc^{2}x\\cdot\\ln x+\\frac{\\cot x}{x}\\right]', 'correct'],
+  ['x^{\\cot x}\\cdot\\left[-\\csc^{2}x\\cdot\\ln x+\\frac{\\cot x}{x}\\right]', 'x^{\\cot x}\\left(\\frac{\\cot x}{x}-\\csc^2x\\ln x\\right)', 'correct'],
+  ['x^{\\cot x}\\left(\\frac{\\cot x}{x}+\\csc^2x\\ln x\\right)', 'x^{\\cot x}\\cdot\\left[-\\csc^{2}x\\cdot\\ln x+\\frac{\\cot x}{x}\\right]', 'incorrect'],
+  // A bare trig or log argument ends at the next function-like factor: the
+  // engine read `\csc^2x\ln x` as csc²(x ln x) and `\ln x\sin x` as ln(x sin x).
+  ['\\ln x\\sin x', '\\sin x\\ln x', 'correct'],
+  ['\\sin x\\ln x', '\\ln x\\sin x', 'correct'],
+  ['\\ln x\\csc^2x', '\\csc^2x\\ln x', 'correct'],
+  ['\\ln x\\csc^2 x', '\\csc^{2}x\\cdot\\ln x', 'correct'],
+  ['e^x\\sin x', '\\sin x\\cdot e^x', 'correct'],
+  ['e^x\\sin x', '\\sin x e^x', 'correct'],
+  ['\\sqrt{x}\\sin x', '\\sin x\\sqrt{x}', 'correct'],
+  ['\\sin x\\sqrt{x}', '\\sqrt{x}\\sin x', 'correct'],
+  ['x\\sin x', '\\sin x\\cdot x', 'correct'],
+  ['\\frac{1}{2}\\sin x', '\\sin x\\frac{1}{2}', 'correct'],
+  ['\\sin x\\log_2 x', '\\log_2 x\\sin x', 'correct'],
+  ['\\sin^{-1}(x)\\ln x', '\\sin^{-1}x\\ln x', 'correct'],
+  ['(\\ln x)^2', '\\ln x\\ln x', 'correct'],
+  ['\\csc^2(x\\ln x)', '\\csc^2x\\ln x', 'incorrect'],
+  ['\\sin(x\\ln x)', '\\sin x\\ln x', 'incorrect'],
+  ['\\ln(x\\sin x)', '\\ln x\\sin x', 'incorrect'],
+  // … while a monomial run stays the argument, and so does a function-like
+  // argument right after the head.
+  ['\\sin(x^2)', '\\sin x^2', 'correct'],
+  ['\\sin(2x)', '\\sin 2x', 'correct'],
+  ['\\sin(xy)', '\\sin xy', 'correct'],
+  ['\\tan(\\pi x)', '\\tan\\pi x', 'correct'],
+  ['\\ln(2x)', '\\ln 2x', 'correct'],
+  ['\\sin(\\sqrt{x})', '\\sin\\sqrt{x}', 'correct'],
+  ['\\sin(\\frac{x}{2})', '\\sin\\frac{x}{2}', 'correct'],
+  ['\\cos(\\ln x)', '\\cos\\ln x', 'correct'],
+  ['\\sin(e^x)', '\\sin e^x', 'correct'],
+  ['\\sin x\\sqrt{x}', '\\sin(x\\sqrt{x})', 'incorrect'],
+  ['-x^{2}\\csc^{2}x+2x\\cot x', '2x\\cot x-x^{2}\\csc^{2}x', 'correct'],
+  ['x^{\\cot x}\\left(\\frac{\\cot x}{x}-\\ln x\\csc^2x\\right)', 'x^{\\cot x}\\cdot\\left[-\\csc^{2}x\\cdot\\ln x+\\frac{\\cot x}{x}\\right]', 'correct'],
+  ['x^{\\cot x}\\left(\\frac{\\cot x}{x}-\\csc^2(x\\ln x)\\right)', 'x^{\\cot x}\\cdot\\left[-\\csc^{2}x\\cdot\\ln x+\\frac{\\cot x}{x}\\right]', 'incorrect'],
+  ['(\\sin 2x)^{4x}\\left(8x\\cot 2x+4\\ln(\\sin 2x)\\right)', '(\\sin 2x)^{4x}\\left[4\\cdot\\ln(\\sin 2x)+8x\\cdot\\cot 2x\\right]', 'correct'],
+  ['-7\\sin 7x\\cos(\\cos 7x)', '-7\\cos(\\cos 7x)\\cdot\\sin 7x', 'correct'],
+  ['(\\ln x+1)\\cos x-x\\sin x\\ln x', '\\cos x\\cdot(\\ln x+1)-x\\ln(x)\\sin x', 'correct'],
+  ['\\cos x\\cdot e^{\\sin x}', 'e^{\\sin x}\\cos x', 'correct'],
+  // A bracketed group ends a run that holds a letter; after numerals alone
+  // it is still the argument.
+  ['(1-\\sin x)(1-\\sin x)-(x+\\cos x)\\cos x', '(1-\\sin x)(1-\\sin x)-\\cos x(x+\\cos x)', 'correct'],
+  ['(1-\\sin x)(1-\\sin x)-\\cos x(x+\\cos x)', '(1-\\sin x)(1-\\sin x)-\\cos x(x+\\cos x)', 'correct'],
+  ['2\\csc(x)(\\csc^2x+\\cot^2x)', '2\\csc x(\\csc^{2}x+\\cot^{2}x)', 'correct'],
+  ['2\\csc x(\\csc^{2}x+\\cot^{2}x)', '2\\csc x(\\csc^{2}x+\\cot^{2}x)', 'correct'],
+  ['(x+1)\\cos x', '\\cos x\\left(x+1\\right)', 'correct'],
+  ['(x+1)\\cos x', '\\cos x\\cdot(x+1)', 'correct'],
+  ['\\cos(x(x+1))', '\\cos x(x+1)', 'incorrect'],
+  ['\\sin(2(x+1))', '\\sin 2(x+1)', 'correct'],
+  ['\\sin(2\\pi(x-1))', '\\sin 2\\pi(x-1)', 'correct'],
+  ['2(x+1)\\sin x', '\\sin 2(x+1)', 'incorrect'],
 ];
+test('an interval with an infinite end holds each finite endpoint to the form', async (t) => {
+  // `(2,\infty)` has a pair's shape; read as coordinates, `\infty` failed
+  // `single-term` and the key failed itself (Calculus Volume 1 3.9).
+  const forms = ['single-term', 'decimal', 'fraction', 'lowest-terms', 'simplified-radical', 'radians', 'exact'];
+  for (const [interval, endpoint] of [['(e,\\infty)', 'e'], ['(2,\\infty)', '2'], ['(\\pi,\\infty)', '\\pi'],
+    ['(-\\infty,\\frac{1}{2})', '\\frac{1}{2}'], ['(-\\infty,\\sqrt{8})', '\\sqrt{8}'], ['(0.5,\\infty)', '0.5'],
+    ['(-\\infty,\\frac{\\pi}{2})', '\\frac{\\pi}{2}']]) {
+    for (const form of forms) {
+      await t.test(`${interval} [${form}]`, () => {
+        assert.equal(checkAnswer(interval, interval, { form }), checkAnswer(endpoint, endpoint, { form }));
+      });
+    }
+  }
+  assert.equal(checkAnswer('(e,\\infty)', '(e,\\infty)', { form: 'single-term' }), 'correct');
+  assert.equal(checkAnswer('(2+1,\\infty)', '(3,\\infty)', { form: 'single-term' }), 'form');
+});
+test('Euler\'s number is a bound in the set reader, as pi is', () => {
+  assert.equal(checkAnswer('x>e', '(e,\\infty)'), 'form');
+  assert.equal(checkAnswer('e<x', '(e,\\infty)'), 'form');
+  assert.equal(checkAnswer('0<x<e', '(0,e)'), 'form');
+  assert.equal(checkAnswer('e<x<5', '(e,5)'), 'form');
+  assert.equal(checkAnswer('x>\\frac{1}{e}', '(\\frac{1}{e},\\infty)'), 'form');
+  assert.equal(checkAnswer('x>\\pi', '(\\pi,\\infty)'), 'form');
+  // … and a variable endpoint, or the wrong number, still does not pass.
+  assert.equal(checkAnswer('x>a', '(e,\\infty)'), 'incorrect');
+  assert.equal(checkAnswer('x>e', '(a,\\infty)'), 'incorrect');
+  assert.equal(checkAnswer('(a,\\infty)', '(e,\\infty)'), 'incorrect');
+  assert.equal(checkAnswer('x\\ge e', '(e,\\infty)'), 'incorrect');
+  assert.equal(checkAnswer('x>2.718', '(e,\\infty)'), 'incorrect');
+});
+test('a response in another variable than the key is incorrect', async (t) => {
+  // The engine's isEqual called `\arcsin x` equal to `\arcsin y`.
+  for (const [response, key] of [['\\sin^{-1}x', '\\sin^{-1}y'], ['\\arcsin x', '\\arcsin y'], ['\\arccos x', '\\arccos y'],
+    ['\\cos^{-1}x', '\\cos^{-1}y'], ['\\sqrt{1-x^2}', '\\sqrt{1-y^2}'], ['\\ln x', '\\ln y'], ['\\tan^{-1}x', '\\tan^{-1}y'],
+    ['\\sec^{-1}x', '\\sec^{-1}y'], ['(\\frac{x+3}{2})^{1/3}', '(\\frac{y+3}{2})^{1/3}'], ['\\frac{1}{\\sqrt{1-x^2}}', '\\frac{1}{\\sqrt{1-y^2}}']]) {
+    await t.test(`${response}  vs  ${key}`, () => {
+      assert.equal(checkAnswer(response, key), 'incorrect');
+      assert.equal(checkAnswer(key, response), 'incorrect');
+    });
+  }
+  for (const [response, key] of [['\\arcsin x', '\\sin^{-1}x'], ['\\frac{\\pi}{2}-\\arccos x', '\\arcsin x'],
+    ['\\sin^{-1}(\\frac{x}{3})', '\\arcsin\\frac{x}{3}'], ['\\arccos(x)+\\arcsin(x)', '\\frac{\\pi}{2}']]) {
+    await t.test(`${response}  vs  ${key}`, () => assert.equal(checkAnswer(response, key), 'correct'));
+  }
+});
+test('under decimal, the exact value of a rounded key is told to round', async (t) => {
+  for (const [response, key, expected] of [
+    ['-\\frac{16}{27}', '-0.5926', 'form'], ['-\\frac{8}{3}', '-2.67', 'form'], ['\\frac{12}{121}', '0.0992', 'form'],
+    ['\\frac{\\pi}{4}', '0.785', 'form'], ['\\sqrt{2}', '1.41', 'form'], ['\\ln 2', '0.693', 'form'],
+    ['\\frac{2}{3}', '0.6667', 'form'],
+    // exact but not rounding to the key, or the wrong sign: still incorrect
+    ['\\frac{2}{3}', '0.6666', 'incorrect'], ['-\\frac{1}{2}', '-0.5926', 'incorrect'], ['\\frac{8}{3}', '-2.67', 'incorrect'],
+    // a decimal rounded to another place keeps today's verdict
+    ['-0.593', '-0.5926', 'incorrect'], ['-0.59259', '-0.5926', 'incorrect'], ['-0.5926', '-0.5926', 'correct'],
+    ['x', '0.785', 'incorrect'],
+  ]) {
+    await t.test(`${response}  vs  ${key}`, () => assert.equal(checkAnswer(response, key, { form: 'decimal' }), expected));
+  }
+  assert.equal(checkAnswer('-\\frac{16}{27}', '-0.5926'), 'incorrect'); // no token, no shape asked
+  assert.equal(describeFormFeedback('-\\frac{16}{27}', 'decimal', '-0.5926'), EXACT_VALUE_FEEDBACK);
+  assert.equal(describeFormFeedback('\\frac{1}{2}', 'decimal', '0.5'), describeAnswerForm('decimal'));
+});
+test('a verdict does not depend on what was graded before it', async (t) => {
+  // The reproduction: after these two, the engine kept `f` and `g` declared
+  // as functions and `x` as a finite real, and correct writings graded
+  // `incorrect` (Calculus Volume 1 3.3 check, December 14, 2026).
+  await t.test('after a primed-function key', () => {
+    checkAnswer("3f'(x)-2g'(x)", "3f'(x)-2g'(x)");
+    checkAnswer('3f(x)-2g(x)', "3f'(x)-2g'(x)");
+    assert.equal(checkAnswer('270x^4+39(x+1)^{-2}', '270x^{4}+\\frac{39}{(x+1)^{2}}'), 'correct');
+    checkAnswer("3f'(x)-2g'(x)", "3f'(x)-2g'(x)");
+    checkAnswer('3f(x)-2g(x)', "3f'(x)-2g'(x)");
+    assert.equal(checkAnswer("x^2(3f(x)+xf'(x))", "3x^2f(x)+x^3f'(x)"), 'correct');
+    checkAnswer("3f'(x)-2g'(x)", "3f'(x)-2g'(x)");
+    checkAnswer('3f(x)-2g(x)', "3f'(x)-2g'(x)");
+    assert.equal(checkAnswer("\\frac{3f'(x)}{g(x)+2}-\\frac{3f(x)g'(x)}{(g(x)+2)^{2}}",
+      "\\frac{3f'(x)(g(x)+2)-3f(x)g'(x)}{(g(x)+2)^{2}}"), 'correct');
+  });
+  // A shuffled mix of function-symbol and ordinary items, graded in two
+  // orders: every verdict is the same both times.
+  const mix = [
+    ["3f'(x)-2g'(x)", "3f'(x)-2g'(x)"], ['3f(x)-2g(x)', "3f'(x)-2g'(x)"],
+    ['270x^4+39(x+1)^{-2}', '270x^{4}+\\frac{39}{(x+1)^{2}}'], ["x^2(3f(x)+xf'(x))", "3x^2f(x)+x^3f'(x)"],
+    ["\\frac{3f'(x)}{g(x)+2}-\\frac{3f(x)g'(x)}{(g(x)+2)^{2}}", "\\frac{3f'(x)(g(x)+2)-3f(x)g'(x)}{(g(x)+2)^{2}}"],
+    ["f'(x)=2x+3", '2x+3'], ['\\frac{d}{dx}(x^2+3x)', '2x+3'], ['f(2)=5', '5'], ['g(m^2)=4m^2-7', '4m^2-7'],
+    ['2x+3', '2x+3'], ['-(1-x^2)^{-1/2}', '\\frac{-1}{\\sqrt{1-x^{2}}}'], ['\\ln x\\sin x', '\\sin x\\ln x'],
+    ['\\frac{6}{8}', '\\frac34', 'fraction lowest-terms'], ['(x+2)(x+3)', 'x^2+5x+6', 'factored'],
+    ['y-2=3(x-4)', 'y=3x-10'], ['e^{-3}=e^{-3}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form'],
+    ['a_{n-1}+2', 'a_{n-1}+2'], ['n=2n+1', 'n=2n+1'], ['\\sqrt{x}+1', 'x+1'], ['x^0=1', '1=x^0', 'exponential-form'],
+  ];
+  const grade = ([student, key, form]) => checkAnswer(student, key, form ? { form } : {});
+  const forward = mix.map(grade);
+  const order = mix.map((_, i) => (i * 7 + 3) % mix.length);
+  const shuffled = [];
+  for (const i of order) shuffled[i] = grade(mix[i]);
+  const backward = [];
+  for (let i = mix.length - 1; i >= 0; i -= 1) backward[i] = grade(mix[i]);
+  for (const [i, item] of mix.entries()) {
+    await t.test(`${item[0]}  vs  ${item[1]}`, () => {
+      assert.equal(shuffled[i], forward[i]);
+      assert.equal(backward[i], forward[i]);
+    });
+  }
+});
+test('an unevaluated derivative or limit is told to carry it out', () => {
+  assert.equal(describeFormFeedback('\\frac{d}{dx}(x^2+3x)', undefined, '2x+3'), UNEVALUATED_DERIVATIVE_FEEDBACK);
+  assert.equal(describeFormFeedback("(x^2+3x)'", 'polynomial', '2x+3'), UNEVALUATED_DERIVATIVE_FEEDBACK);
+  assert.equal(describeFormFeedback('\\lim_{x\\to2}(x^2+1)', 'decimal', '5'), UNEVALUATED_LIMIT_FEEDBACK);
+  assert.equal(checkAnswer('\\lim_{x\\to2}(x^2+1)', '5', { form: 'decimal' }), 'form');
+});
 test('student response vs authored answer', async (t) => {
   for (const [student, answer, expected] of extra) {
     await t.test(`${student}  vs  ${answer}`, () => {
@@ -1335,6 +1541,22 @@ const formCases = [
   ['1=y^0', '1=x^0', 'exponential-form', 'incorrect'],
   ['1=1', '1=x^0', 'exponential-form', 'incorrect'],
   ['b=a^c', 'a^c=b', 'exponential-form', 'correct'],
+  // The other side must be the key's number, not the power written again:
+  // `e^{-3}=e^{-3}` kept the key's base, exponent and value (Calculus
+  // Volume 1 1.5). A second writing of the number still passes.
+  ['e^{-3}=e^{-3}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'form'],
+  ['e^{-3}=\\left(e^{-3}\\right)', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'form'],
+  ['e^{-3}=e^{-1-2}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'form'],
+  ['e^{-3}=\\frac{1}{e^{3}}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'correct'],
+  ['\\frac{1}{e^{3}}=e^{-3}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'correct'],
+  ['e^{-3}=1/e^3', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'correct'],
+  ['e^{-3}=\\frac{1}{e^{2}}', 'e^{-3}=\\frac{1}{e^{3}}', 'exponential-form', 'incorrect'],
+  ['10^{-2}=10^{-2}', '10^{-2}=\\frac{1}{100}', 'exponential-form', 'form'],
+  ['7^0=7^0', '1=7^0', 'exponential-form', 'form'],
+  ['x^0=x^0', '1=x^0', 'exponential-form', 'incorrect'],
+  // A key whose number is the base itself: `e` is no power, so it is the number.
+  ['e^1=e', 'e^1=e', 'exponential-form', 'correct'],
+  ['e^1=e^1', 'e^1=e', 'exponential-form', 'form'],
   // logarithmic-form — the mirror: both sides of `\log_3 9=2` are the number
   // 2, so `2=2` and `\log_2 4=2` matched it in value.
   ['\\log_3 9=2', '\\log_3 9=2', 'logarithmic-form', 'correct'],

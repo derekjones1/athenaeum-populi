@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2 and 1 made (December 13 and 14, 2026; the narrative is in
+Chapters 2, 1, and 3 made (December 13 and 14, 2026; the narrative is in
 `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -248,6 +248,101 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     exercises stay whole. Ruling 10's author items are two, or three where
     the objective needs both verdicts of a yes/no and an application.
 
+32. **A derivative keyed an expression** ("find $f'(x)$", "find
+    $\tfrac{dy}{dx}$", a higher derivative, a velocity or acceleration
+    function) is a `fillin` keyed the source's final expression, the
+    right-hand side only, with NO `answerForm`: any equivalent writing is
+    right, and the grader itself refuses an unevaluated `\frac{d}{dx}(…)`,
+    `(…)'`, or `\lim` (`math.md`, "Standing notes"). The stem prints the
+    function as `f(x)=…` or `y=…`; `\frac{d}{dx}(…)` never stands in an
+    `answer`. A key holding $f(x),$ $f'(x),$ $g(x)$ writes the prime as
+    `'`. A constant key ($-3,$ $0$) carries its value form. Probe every
+    key as typed, in the source's own writing, in one other ordinary
+    writing, and with the stem retyped.
+33. **A key equal to the stem's own function** (the fourth derivative of
+    $\cos x$) is ONE `multiplechoice` over the derivatives in the cycle, in
+    the cycle's order.
+34. **A simplified difference quotient or average velocity in $h$** takes
+    `polynomial` where the key is one (it refuses the substituted
+    quotient); the source's own "simplified" is not said twice.
+35. **A number** — a slope, $f'(a),$ a rate — follows ruling 9:
+    `decimal-or-fraction` for an exact terminating decimal or short
+    fraction (`17/2` grades `correct` against `8.5`), `decimal` only for a
+    value the stem asks rounded, with the rounding pinned in the source's
+    words (an exact value typed there is answered `form`). The unit is
+    named in the pin in the source's spelling ("in feet per second") and
+    never typed. A mixed number in a source key is keyed as its fraction.
+    A radical key the source writes `\frac18(25+\sqrt{965})` takes
+    `simplified-radical` alone.
+36. **A tangent or normal line** is a `fillin` keyed `y=mx+b` under
+    `slope-intercept-form`, the stem ending "Enter the equation in the form
+    $y=mx+b.$"; where a trigonometric value could be left unevaluated it
+    adds `evaluated-trig`; where the slope or intercept holds $\pi,$ $e,$
+    or a logarithm it is `solved:y` alone and the pin adds "with exact
+    coefficients". A slope and its line are two fill-ins, slope first. A
+    "graph the function and the tangent line" part is ruling 17.
+37. **"Show that the derivative does not exist at $x=a$"**: under ruling
+    13 the graded choice is the one-sided limit of the difference quotient
+    the source's solution computes — one `fillin` per side it computes,
+    asked in words (ruling 4), with ruling 2's legend where a key in the
+    group is infinite. Never "does the derivative exist".
+38. **"Find the indicated derivatives, if they exist"** and a set with one
+    key "Undefined" follow rulings 3 and 24: every item ONE
+    `multiplechoice`, and every item of the set carries the same hint — a
+    hint that only the failing case carries marks it.
+39. **"The given limit represents the derivative of $f$ at $x=a$; find $f$
+    and $a$"** is ONE `multiplechoice` among complete pairs ($f$ is not
+    unique as typed). **A decomposition $y=f(u),$ $u=g(x)$** is ONE
+    `multiplechoice` among complete decompositions, followed by the
+    `fillin` for $\tfrac{dy}{dx}$ pinned "Enter the answer in terms of
+    $x.$" — and that fill-in's hint names no inner or outer function.
+40. **An interpretation in words** ("describe what the expression
+    represents; include units", "what does $N'(0)$ mean") is ONE
+    `multiplechoice` among complete descriptions under ruling 27's
+    discipline, every option with its unit, the options a balanced set (a
+    2×2 of the two features a confusion changes) so the key is never the
+    majority pattern; where the source's sentence carries a computed
+    number, the number is its own fill-in first. A part b's options never
+    restate what part a asks.
+41. **Intervals on which a motion or a function behaves one way**
+    (speeding up, velocity positive, increasing) are one `fillin` per asked
+    set, pinned "Enter the open interval(s) in interval notation." — the
+    closed end a stated domain allows is otherwise as defensible as the
+    open key. "Velocity is zero" on an interval says "zero throughout".
+    Exact endpoints ($e$) add "with exact endpoints". A two- or
+    three-way verdict at one instant is ruling 23.
+42. **An implicit derivative** is a `fillin` under ruling 32 in $x$ and
+    $y,$ every stem of the set ending "Differentiate both sides as
+    written.": the grader cannot use the curve's equation, so an answer
+    equal only on the curve (the equation reduced or solved first) is
+    refused, and the pin makes one answer right. The checker differentiates
+    by a second route.
+43. **A general solution with $n$** is pinned "Enter the solutions in the
+    form $x=a+nb$ with $b>0$ and $0\le a<b,$ where $n$ is an integer." —
+    ruling 28's pin for a family the source does not write as
+    $a+2n\pi,$ and never a pin that prints the period. A finite list is an
+    unordered `fillin`, and stays a list where its members are equal (the
+    slopes $-2,-2$ at two intercepts), so the stem does not say they are.
+44. **An exercise that needs regression or curve-fitting software** is not
+    asked, and the footer says so; a table of estimates the learner can
+    compute by hand from a printed table is ruling 5. A model whose
+    coefficient the source rounds ($24395\cdot(1.05)^t$) is not keyed: the
+    value the source goes on to compute is asked, its rounding pinned. An
+    exponential model from "increasing at a rate of 5% per year" is pinned
+    "Enter the function in the form $P(t)=ab^t.$"
+45. **A graph-read estimate** ("use the graph to estimate
+    $(f^{-1})'(1)$") is ONE `multiplechoice` over the readings a real slip
+    reaches, numbers ascending.
+46. **Hints and corrections.** A source hint is kept word for word unless
+    it gives a result or names the wrong example; a rewritten or corrected
+    hint, label, cross-reference, or formula has its footer clause. A
+    multiple choice's hint fits more than one option. Ruling 19 concerns a
+    neighbouring FILL-IN's key: a value a real mistake reaches stays an
+    option where a neighbouring multiple choice keys it. A numbered
+    equation is written out or named ("the limit in the definition
+    above"), its number dropped. A class-less note with any title ("Rule:
+    …") is the table's titled-note row.
+
 ## Figures
 
 - A shaded area — under a curve, a Riemann rectangle, between two curves —
@@ -276,6 +371,15 @@ module has it, and `## Key terms` from the module's `<glossary>`.
 - A source axis title is kept (flat text beside the axis where the engine
   cannot rotate it), and the source's unnumbered tick marks are bare
   `xMarks`/`yMarks`.
+- A path of motion along a coordinate axis is the number line's `path`
+  key (`math.md`, after the sign chart): every leg is drawn.
+- A fitted curve's slope is checked against the art at both tips; a label
+  the art joins to its curve by an arrow is joined on the page; no label
+  runs into a tick digit and no tick digit's box cuts a curve
+  (`xTickOffset`/`yTickOffset`), except where a curve spans the whole
+  window and must cross the digit row. Stacked panels are not "left" and
+  "right". An axis break has no primitive: the axis is drawn unbroken and
+  the footer says so.
 - A graph whose key the source art contradicts (2.3's exercise 123: the key
   and the alt text read $g(1)=-5,$ the curve passes through $-6$) is drawn
   from the art, and the exercise is left unasked under ruling 11 — never

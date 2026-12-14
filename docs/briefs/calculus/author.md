@@ -79,7 +79,13 @@ element the table does not cover; do not improvise one.
   the retype and the half-worked line `form` or `incorrect`.
 - Hints: every item has one; it names the method or the place to look,
   never the result, the verdict of a true/false, a counterexample, or the
-  worked example that answers the same question.
+  worked example that answers the same question. A source hint is
+  kept word for word unless it gives a result or names the wrong example.
+  A multiple choice's hint fits more than one option; the hints of a set
+  that offers non-existence are the same on every item; a hint never names
+  what the item above it asks.
+- Probe the SOURCE's own writing of every key, not only yours.
+- Shared given data stands once, in an instruction line above its stems.
 - Before you finish, read down the page's multiple choices: the key's
   position varies wherever the options have no natural order, and no option
   prints a neighbouring item's key.
@@ -94,8 +100,11 @@ ledger; never `smoothCurves`. A letter or expression the source sets at a
 tick on an axis ($a,$ $L,$ $L+\varepsilon$) is an `xMarks`/`yMarks` entry,
 never a `texts` entry beside a bare axis; a label the source prints with no
 tick stays text. Render each spec while you work:
-`node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`,
-and compare with the PDF page. `ariaLabel` describes what is drawn. Run
+`node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`
+(an SVG; for a PNG to read beside the PDF page,
+`node tools/figures/render-page-figures.mjs <page> <out dir>`), and compare
+with the PDF page: a fitted curve's slope at both tips, every label clear
+of the curves and the tick digits, no tick digit's box cutting a curve. `ariaLabel` describes what is drawn. Run
 `node tools/figures/check-figure-overlaps.mjs <your page>` before you
 finish.
 

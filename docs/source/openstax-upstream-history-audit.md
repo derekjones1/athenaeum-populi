@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 902
-- Sections changed upstream: 88
-- Content-level changes: 58
-- Markup/metadata-only changes: 30
+- Mapped local sections: 911
+- Sections changed upstream: 90
+- Content-level changes: 59
+- Markup/metadata-only changes: 31
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -36,7 +36,7 @@
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
-- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 10 sections mapped
+- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 19 sections mapped
 
 ## Changed mapped sections
 
@@ -233,6 +233,16 @@ Module `m53489`; content-changed. Changed lanes: instructionalText.
 ### calculus-volume-1 2.5 — [content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md](../../content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md)
 
 Module `m53493`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 3.2 — [content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md](../../content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md)
+
+Module `m53573`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 3.6 — [content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md](../../content/math/calculus-volume-1/03-derivatives/06-the-chain-rule.md)
+
+Module `m53581`; content-changed. Changed lanes: instructionalText.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

@@ -2099,6 +2099,24 @@ export function buildGraph(props) {
  *   dividers      [{ at, dashed? }] vertical lines at the values that split
  *                 the chart (the zero partition numbers), dashed by default,
  *                 spanning from the top row to the bottom row
+ *   path          { stops: [{ at, label? }, …], beyond? } a particle's path
+ *                 along the line, drawn above it: a dot at the first stop,
+ *                 then one leg per pair of stops, each leg in its own lane
+ *                 PATH_GAP px above the one before (the first PATH_BASE px
+ *                 over the line). Every interior stop is a turn-around —
+ *                 the legs on either side run opposite ways — drawn as two
+ *                 exact quarter-circle corners joined by a short vertical
+ *                 whose outer edge sits on the stop's value, with a dot at
+ *                 its middle. Each leg carries an arrowhead at its middle in
+ *                 its direction of travel, except the last, whose head is at
+ *                 its tip. `beyond: true` sends a last leg from the last stop
+ *                 (then a turn) past the line's end; otherwise the path ends
+ *                 at the last stop with its head there. A stop's `label` ("t = 2")
+ *                 sits above the start dot (beside it, away from travel, if a
+ *                 higher leg passes over), beside a turn on the side it
+ *                 bulges toward, and past the final tip. The line drops to fit
+ *                 the lanes; the above side then carries no annotations,
+ *                 rows, or point labels
  *
  * Layout matches the house style: 280px line regardless of range (or
  * `width` + 16), chevron arrows, every tick at `step` (default: every
@@ -2107,7 +2125,7 @@ export function buildGraph(props) {
  * renders byte for byte as before.
  */
 export function buildNumberLine(props) {
-  const { min, max, marker, shade, title, points = [], intervals = [], labelEvery = 1, annotations = [], rows = [], dividers = [] } = props
+  const { min, max, marker, shade, title, points = [], intervals = [], labelEvery = 1, annotations = [], rows = [], dividers = [], path } = props
   const stepped = props.step !== undefined
   const LINE = props.width === undefined ? 264 : props.width
   if (!Number.isFinite(LINE) || LINE < 120 || LINE > 720) {
@@ -2153,6 +2171,33 @@ export function buildNumberLine(props) {
   }
   for (const d of dividers) {
     if (!d || !inRange(d.at)) throw new Error(`NumberLine divider needs at within ${min}..${max}`)
+  }
+  if (path !== undefined) {
+    if (!path || typeof path !== 'object' || Array.isArray(path)) throw new Error('NumberLine path must be an object { stops, beyond? }')
+    for (const key of Object.keys(path)) {
+      if (key !== 'stops' && key !== 'beyond') throw new Error(`NumberLine path has an unknown key ${JSON.stringify(key)} (a path takes stops, beyond)`)
+    }
+    const { stops } = path
+    if (!Array.isArray(stops) || stops.length < 2) throw new Error('NumberLine path needs stops: at least two { at, label? } in order of travel')
+    stops.forEach((s, i) => {
+      if (!s || typeof s !== 'object' || Array.isArray(s)) throw new Error(`NumberLine path stop ${i} must be an object { at, label? }`)
+      for (const key of Object.keys(s)) {
+        if (key !== 'at' && key !== 'label') throw new Error(`NumberLine path stop ${i} has an unknown key ${JSON.stringify(key)} (a stop takes at, label)`)
+      }
+      if (!inRange(s.at)) throw new Error(`NumberLine path stop ${i} needs at within ${min}..${max}`)
+      if (s.label !== undefined && (typeof s.label !== 'string' || !s.label.trim())) throw new Error(`NumberLine path stop ${i} label must be a non-empty string`)
+      if (i && s.at === stops[i - 1].at) throw new Error(`NumberLine path stops ${i - 1} and ${i} are both at ${s.at} — a leg needs two different values`)
+      if (i >= 2 && Math.sign(s.at - stops[i - 1].at) === Math.sign(stops[i - 1].at - stops[i - 2].at)) {
+        throw new Error(`NumberLine path stop ${i - 1} (at ${stops[i - 1].at}) is not a turn-around — the legs on either side of an interior stop must run opposite ways; drop the stop`)
+      }
+    })
+    if (path.beyond !== undefined && typeof path.beyond !== 'boolean') throw new Error('NumberLine path beyond must be true or false')
+    if (annotations.some((a) => a.side !== 'below') || rows.some((r) => r.side !== 'below')) {
+      throw new Error("NumberLine path takes the above side — put annotations and rows on side: 'below'")
+    }
+    if (points.some((p) => p.label && p.labelSide !== 'below')) {
+      throw new Error("NumberLine path takes the above side — a point label needs labelSide: 'below'")
+    }
   }
   for (const side of ['above', 'below']) {
     const sideOfX = (x) => x.side === 'below' ? 'below' : 'above'
@@ -2241,8 +2286,13 @@ export function buildNumberLine(props) {
   const ROW = 20
   const rowsAbove = rows.filter((r) => sideOf(r) === 'above')
   const rowsBelow = rows.filter((r) => sideOf(r) === 'below')
-  const yLine = (hasTitle ? 45 : 30) + (above.length ? ABOVE_ROOM : 0) + rowsAbove.length * ROW
-  const H = (hasTitle ? 90 : 76) + (above.length ? ABOVE_ROOM : 0) + rowsAbove.length * ROW
+  // a path's lanes stack upward from PATH_BASE over the line, PATH_GAP apart;
+  // they push the line down like the other above-side marks
+  const PATH_BASE = 16, PATH_GAP = 18
+  const pathLegs = path ? path.stops.length - 1 + (path.beyond ? 1 : 0) : 0
+  const pathRoom = path ? PATH_BASE + (pathLegs - 1) * PATH_GAP : 0
+  const yLine = (hasTitle ? 45 : 30) + (above.length ? ABOVE_ROOM : 0) + rowsAbove.length * ROW + pathRoom
+  const H = (hasTitle ? 90 : 76) + (above.length ? ABOVE_ROOM : 0) + rowsAbove.length * ROW + pathRoom
     + (below.length ? 40 : 0) + (rowsBelow.length ? 40 + (rowsBelow.length - 1) * ROW : 0)
   const W = LINE + 56
   const L0 = X0 - EXT, L1 = X0 + LINE + EXT
@@ -2448,6 +2498,67 @@ export function buildNumberLine(props) {
     for (const g of r.signs) {
       add('text', { x: fmtN(X(g.at)), y: fmtN(y), textAnchor: 'middle', fontSize: '14', fill: 'currentColor' }, mathMinus(g.text))
     }
+  }
+
+  // a particle's path: legs in rising lanes, joined by rounded turn-arounds
+  if (path) {
+    const PATH_R = 6, PATH_DOT = 4, stroke = { stroke: 'currentColor', strokeWidth: '1.5' }
+    const { stops } = path
+    const laneY = (k) => yLine - PATH_BASE - k * PATH_GAP
+    const xs = stops.map((s) => X(s.at))
+    // leg k runs xs[k] → xs[k+1]; a `beyond` leg leaves the last stop the
+    // opposite way and ends 12px past the line's chevron on that side
+    const legs = []
+    for (let k = 0; k + 1 < stops.length; k++) legs.push({ from: xs[k], to: xs[k + 1], dir: Math.sign(xs[k + 1] - xs[k]) })
+    if (path.beyond) {
+      const dir = -legs[legs.length - 1].dir
+      legs.push({ from: xs[xs.length - 1], to: dir > 0 ? L1 + 12 : L0 - 12, dir, open: true })
+    }
+    legs.forEach((leg, k) => {
+      const y = laneY(k)
+      // a leg that leaves a turn starts at the turn's corner, one radius in;
+      // a leg that ends at a turn stops one radius short of it
+      const turnIn = k > 0, turnOut = k + 1 < legs.length
+      const x1 = turnIn ? leg.from + leg.dir * PATH_R : leg.from
+      const x2 = turnOut ? leg.to - leg.dir * PATH_R : leg.to
+      const atTip = !turnOut // the last leg's head sits at its tip
+      add('line', { x1: fmtN(x1), y1: fmtN(y), x2: fmtN(atTip ? x2 - leg.dir * (AH - 1) : x2), y2: fmtN(y), ...stroke })
+      const mid = (x1 + x2) / 2
+      // the middle head is centred on the leg's middle; the last leg, open or
+      // closed, carries only its tip head (two heads read as a mistake)
+      if (!atTip) head([mid + leg.dir * AH / 2, y], [leg.dir, 0])
+      if (atTip) head([x2, y], [leg.dir, 0])
+      if (turnOut) {
+        // the turn: corner up, a short vertical on the stop's value, corner
+        // back — exact SVG arcs (y-down: a rightward leg turns with sweep 0)
+        const xt = leg.to, yNext = laneY(k + 1), sweep = leg.dir > 0 ? 0 : 1
+        add('path', { d: `M ${fmtN(x2)} ${fmtN(y)} A ${PATH_R} ${PATH_R} 0 0 ${sweep} ${fmtN(xt)} ${fmtN(y - PATH_R)}`, fill: 'none', ...stroke })
+        add('line', { x1: fmtN(xt), y1: fmtN(y - PATH_R), x2: fmtN(xt), y2: fmtN(yNext + PATH_R), ...stroke })
+        add('path', { d: `M ${fmtN(xt)} ${fmtN(yNext + PATH_R)} A ${PATH_R} ${PATH_R} 0 0 ${sweep} ${fmtN(xt - leg.dir * PATH_R)} ${fmtN(yNext)}`, fill: 'none', ...stroke })
+      }
+    })
+    // dots: the start, and the middle of every turn
+    add('circle', { cx: fmtN(xs[0]), cy: fmtN(laneY(0)), r: String(PATH_DOT), fill: 'currentColor' })
+    for (let k = 1; k < legs.length; k++) add('circle', { cx: fmtN(xs[k]), cy: fmtN((laneY(k - 1) + laneY(k)) / 2), r: String(PATH_DOT), fill: 'currentColor' })
+    // labels, vertically centred where they stand beside a mark
+    const CAP = 4.3 // half the cap height of a 12px label
+    const side = (x, y, dir, text) => add('text', { x: fmtN(x + dir * 6), y: fmtN(y + CAP), textAnchor: dir > 0 ? 'start' : 'end', fontSize: '12', fill: 'currentColor' }, mathMinus(text))
+    stops.forEach((s, i) => {
+      if (!s.label) return
+      if (i === 0) {
+        // above the start dot, unless a higher leg passes over it
+        const w = measureTextWidth(mathMinus(s.label), 12) / 2 + 2
+        const covered = legs.slice(1, 2).some((leg) => Math.max(leg.from, leg.to) + PATH_R >= xs[0] - w && Math.min(leg.from, leg.to) - PATH_R <= xs[0] + w)
+        if (!covered) add('text', { x: fmtN(xs[0]), y: fmtN(laneY(0) - 9), textAnchor: 'middle', fontSize: '12', fill: 'currentColor' }, mathMinus(s.label))
+        else side(xs[0] - legs[0].dir * PATH_DOT, laneY(0), -legs[0].dir, s.label)
+      } else if (i < legs.length) {
+        // a turn: beside its dot, on the side the turn bulges toward
+        side(xs[i] + legs[i - 1].dir * PATH_DOT, (laneY(i - 1) + laneY(i)) / 2, legs[i - 1].dir, s.label)
+      } else {
+        // the closed path's last stop: past the tip
+        side(xs[i], laneY(i - 1), legs[i - 1].dir, s.label)
+      }
+    })
   }
 
   if (hasTitle) {

@@ -95,13 +95,20 @@ solved again. Its findings are a third fix message, which says that no
 
 After the last fix round, `node tools/verify/verify-replay.mjs --file
 <page>` on each page (it runs in `baseline:update`, not in
-`verify-section`: a key the stem prints is found at close-out otherwise),
-then:
+`verify-section`: a key the stem prints is found at close-out otherwise).
+A sound coincidence — the key IS a number the stem prints, by the
+mathematics (a limit of 1 at $x=1$; $s(0)=a$ with the position given) —
+is the parent's entry in `SOUND_COINCIDENCES` with its reason; anything
+else is a page fix. Then:
 
 ```sh
 npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
   --out $SP/solve/packets --pages-out $SP/solve/pages
 ```
+
+`solve:emit` takes ONE path a call: for a wave that is part of a chapter,
+emit each page in turn into the same `--out` and `--pages-out`. `--only`
+takes a FILE of hashes, one a line.
 
 One fresh Blind solver for the chapter (`docs/re-review/solve-math.md`),
 told that a figure is an `apfigure` JSON spec to be read from its objects,
@@ -142,6 +149,11 @@ new hash with a parent note.
    Derek, and show every decision left to him with the heading and item to
    look at. Commit the run's own files on the branch at green.
 
+An item whose `question=` changed after the solve is found by emitting the
+page again and listing the hashes the answers file lacks; the answers of
+the two solvers are merged into one file (stale hashes dropped) before
+`solve:compare`.
+
 ## What the pilot cost
 
 Sections 2.1 and 2.2 (December 13, 2026), subagent tokens: authors 350k and
@@ -152,3 +164,10 @@ three rounds each, checkers 280k, 233k, 205k, the re-checker 216k, solvers
 321k, errata Clerk 82k — about 2.4 million for three sections, before the
 parent and the kit (the prep tool 174k, the axis-marks primitive 188k). A
 section costs about 800k; a chapter of nine sections, about 7 million.
+Chapter 3, nine sections (December 14, 2026), each agent's last reported
+figure: authors about 350k, 120k, 315k, 325k, 300k, 305k, 310k, 290k, and
+300k across two to four rounds; checkers 200k, 205k, 185k, 195k, 165k,
+140k, 180k, 160k, and 165k; two re-checkers 230k and 125k; four solvers
+180k, 135k, 110k, and 50k; the errata Clerk 185k — about 5.2 million,
+before the parent and the kit (the grader agent 285k, the number-line path
+primitive 115k).
