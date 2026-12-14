@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-its pilot made (Sections 2.1 and 2.2, December 13, 2026; the narrative is in
+Chapter 2 made (December 13, 2026; the narrative is in
 `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -34,12 +34,15 @@ wins. A chapter is run from `docs/briefs/calculus/run.md`.
 | `note class="checkpoint"` (the book's Try It) | a real graded component directly after the example it follows, source numbers and wording kept, the "Checkpoint 2.x" label dropped; the source's hint becomes the item's `hint`, rewritten where it would give a result |
 | `note class="theorem"` | a `callout type="info"` opening with the theorem's bold title, the statement verbatim; a proof stays as prose under a bold **Proof** lead-in |
 | a `<note>` titled "Definition" | a `callout type="info"` opening **Definition.** |
+| a class-less `<note>` with another title ("Continuity from the Right and from the Left") | a `callout type="info"` opening with the title in bold |
 | `note class="problem-solving"` | a bold lead-in and a numbered list |
 | `note class="media-2"` | one sentence with the link, kept in place |
-| `note class="project"` (Student Project) | reported to the parent; authored only as the run facts say |
+| `note class="project"` (Student Project) | transcribed in place, whole, under `### Student Project: <source title>`: its paragraphs, its figure as a `kind="figure"` drawing, its numbered steps; nothing in it is graded (it has no key) |
+| a sentence that names a colour of the source art ("shown in blue", "marked in brown") | reworded to name the thing or where it is — figures are drawn in one colour — and the footer says so |
+| a solution's answer graph (a checkpoint or exercise that says "graph … and evaluate") | not drawn; the footer says so |
 | `<table>` of functional values | a Markdown table, every cell as printed, checked against the PDF |
 | `<figure>` | an `apfigure` from analytic primitives on the source window; its caption an italic line under it; a photograph is omitted and the footer says so |
-| the `[T]` technology marker | dropped |
+| the `[T]` technology marker | dropped; the footer says so |
 | `section class="section-exercises"` | the source for `## Practice`: only exercises that carry a `<solution>` |
 | `section class="review-exercises"` (chapter review) | not used |
 
@@ -53,11 +56,14 @@ module has it, and `## Key terms` from the module's `<glossary>`.
    the form must refuse the retyped stem (`math.md`, "Standing notes").
 2. **A limit that is `\infty` or `-\infty`** is a `fillin` keyed `\infty` or
    `-\infty` with no `answerForm` (`decimal` refuses the key). Its stem ends
-   with the legend, exactly: `Enter a number, $\infty$, or $-\infty$.` Every
-   other limit fill-in of the same source set carries the legend too, so it
-   marks the set and not the answer; a table-cell item of that set does not.
-   `verify:replay` exempts this one sentence and no other
-   (`OUTCOME_LEGEND`).
+   with the legend, exactly: `Enter a number, $\infty$, or $-\infty$.` The
+   legend marks a set and never an answer, and the set a learner sees is the
+   Practice group: in a group that holds an infinite key, every fill-in that
+   asks a limit carries the legend, and a group with no infinite key carries
+   none (lint). A table-cell item ("Enter entry b, the value at …") does
+   not; a checkpoint in the body carries it only when its own key is
+   infinite. `verify:replay` and the retype lint exempt this one sentence
+   and no other (`OUTCOME_LEGEND`).
 3. **A set whose source instruction offers non-existence** ("…if possible",
    "…or state that it does not exist"), **or whose keys mix numbers,
    infinities, and "does not exist"**: every item of the set is ONE
@@ -87,7 +93,11 @@ module has it, and `## Key terms` from the module's `<glossary>`.
    footer discloses the folding. Unkeyed exercises are not keyed from an
    author's derivation.
 8. **True/false exercises**: a `multiplechoice` with options `true` and
-   `false`, the statement in the stem, nothing further asked.
+   `false`, the statement in the stem, nothing further asked. A yes/no
+   question with "Briefly explain" takes `yes` and `no` the same way, and
+   the footer says the explanation is not asked. The hint names what to
+   test, never the verdict, a counterexample, or the worked example that
+   answers the same question.
 9. **A key the source prints as a terminating decimal under an "exact"
    ask**, and a slope or value that is exactly a short fraction, takes
    `decimal-or-fraction`.
@@ -102,6 +112,74 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     file's "reviewed and not errata" list.
 12. **An `ariaLabel` above a graded item** describes what is drawn and never
     restates the item's statement or its negation.
+13. **An ask whose printed answer is an explanation or a proof** ("Explain
+    why…", "Show that…", "Prove…"). Where the argument turns on ONE choice
+    the learner must make, that choice is the graded item, in the source's
+    wording followed by a pin naming what to enter: the $\delta$ a proof
+    chooses (a `fillin`), the condition of continuity that fails or the
+    interval the Intermediate Value Theorem guarantees a solution in (a
+    `multiplechoice` over the section's own closed class). Otherwise it is a
+    `selfcheck` whose model answer is the source solution verbatim, with its
+    rubric. A full-proof `selfcheck` may follow the fill-in that asks its
+    $\delta$ — never precede it, and its question never prints the
+    $\delta$ — on at most one exercise per Practice group. A "complete the
+    proof by filling in the blanks" checkpoint prints the source's outline
+    with its blanks as page text, asks the $\delta$ blank, and gives the
+    completed proof as the `selfcheck` after it.
+14. **A bound has one right answer.** The source asks for "a value of
+    $\delta$" and keys a bound ($\delta\le2$), and every smaller positive
+    number satisfies it, so an item that took them all would take `0.001`
+    everywhere. Ask in the source's wording and add the pin, exactly:
+    `Enter the largest such $\delta$.` (a number) or
+    `Enter the largest $\delta$ that works, in terms of $\varepsilon$.`
+    (`$M$` for an infinite limit; `verify:replay` exempts these two exact
+    sentences, `VARIABLE_PINS`, since the pin names the variable on every
+    item and one key is the bare $\varepsilon$). Before keying, the author and the checker
+    each confirm by calculation that the keyed bound IS the largest; where
+    the source's bound is not (2.5's exercise 181, a graph estimate), the
+    exercise is left unasked under ruling 11. A tolerance that must not be
+    exceeded rounds down, and the pin says so (`math.md`, "A most you can
+    spend key rounds down"). A $\delta$ keyed a minimum of two expressions
+    is ONE `multiplechoice`: the source's minimum, the same pair under a
+    maximum, and a bound that never works — never the smaller member alone
+    (it IS the minimum) nor the larger alone (it IS the maximum).
+15. **Epsilon** is written `\varepsilon` on the page and in every key (the
+    book's glyph), and `\delta`. The grader reads `\epsilon`, `ε`, and `ϵ`
+    as `\varepsilon` (MathLive's "epsilon" shortcut types `\epsilon`), so
+    a key in terms of $\varepsilon$ or $M$ carries no `answerForm`.
+16. **Continuity and discontinuities.** "Decide whether $f$ is continuous
+    at the point; if not, what type of discontinuity": ONE `multiplechoice`
+    with `continuous`, `removable discontinuity`, `jump discontinuity`,
+    `infinite discontinuity`, in that order every time. "Indicate the
+    condition that fails": ONE `multiplechoice` over the definition's three
+    conditions plus `continuous`, written with the item's own numbers.
+    "Determine the point(s) … classify": where the key names one point, a
+    `fillin` for the point and then a `multiplechoice` for the type over the
+    instruction's own classes, the type stem not naming the point; where it
+    names two points or a family, ONE `multiplechoice` among complete
+    descriptions that differ only in the points or types a real mistake
+    reaches. A continuity interval is a `fillin` in interval notation.
+17. **A sketch exercise keyed "Answers may vary"**, and a graph to draw as
+    one lettered part, is not asked; the footer says so.
+18. **A multiple choice whose options have no natural order** varies the
+    position of its key across the page (options are shown in the order
+    written; lint). A closed class asked in one order, numbers ascending,
+    and a theorem's own list keep their order. An option list in a ruling
+    or a brief names the options, not their order.
+19. **A multiple choice never prints a neighbouring fill-in's key in its
+    options**: where an assignment would ("$\delta=0.328$" under the fill-in
+    that asks it), the option names the quantity ("the tolerance on the
+    side") instead.
+20. **Practice instruction lines.** A free-standing instruction line stands
+    only above stems that need it (shared given data, a shared figure), and
+    every item down to the next line or heading is governed by it. A stem
+    complete on its own takes no line; an item that leaves its source set
+    for another group carries the set's instruction and given data in its
+    own stem, in the source's words.
+21. **An author item under ruling 10** applies the section's result to
+    numbers the page prints nowhere, or asks which hypothesis of a theorem a
+    concrete case needs; it never asks for a statement or a value the Key
+    concepts, Key equations, or a worked example prints.
 
 ## Figures
 
@@ -109,13 +187,25 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   is the engine's `areas` primitive (`math.md`, "Static figures"), with the
   bounding curve and verticals stroked by the author. Shade exactly what the
   source shades.
+- A named position on an axis — $a,$ $L,$ $f(a),$ $L+\varepsilon$ — is an
+  `xMarks`/`yMarks` entry (`math.md`, "Static figures", tick rule 5): the
+  engine draws the tick and sets the letter in the digit row, so the letter is
+  never a `texts` entry beside a bare axis. Where the source also numbers that
+  axis, a mark may not stand on a numbered digit.
 - A three-dimensional figure is a `kind="figure"` drawing under an oblique
   projection, its edges sampled from formulas recorded in the ledger and
   fitted to the source art from measured corner and edge points: silhouette,
   corner heights, edge curvature, and which edges the source draws solid
   must agree, set side by side, before it is accepted.
 - A "generic" curve is fitted to a formula (`math.md`); a fitted piece may
-  not show a plateau, kink, or crossing the source art lacks.
+  not show a plateau, kink, or crossing the source art lacks, at its tips
+  included — check the slope at both ends of the drawn interval.
+- An angle arc is a solid circular arc of the radius the source draws; two
+  marked intervals the source draws unequal are drawn unequal.
+- A graph whose key the source art contradicts (2.3's exercise 123: the key
+  and the alt text read $g(1)=-5,$ the curve passes through $-6$) is drawn
+  from the art, and the exercise is left unasked under ruling 11 — never
+  keyed from the drawing, never redrawn to fit the key.
 
 ## Gates
 

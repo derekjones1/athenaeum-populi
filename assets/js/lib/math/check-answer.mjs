@@ -534,6 +534,18 @@ export function preprocess(raw) {
     // calculator readout and stays a number for the exact tokens to refuse.
     .replace(/(^|[^\d.])(\d+)\s*([eE])(?=\s*[+-]\s*\d)/g, '$1$2{$3}')
     .replace(/−/g, '-')
+    // Epsilon has two TeX spellings and two code points, and they are one
+    // letter: the page prints `\varepsilon` (the book's glyph), MathLive's
+    // inline shortcut "epsilon" types `\epsilon`, and a pasted or dictated
+    // response carries U+03B5 or the lunate U+03F5. The engine reads each as
+    // its own symbol, so `\frac{\epsilon}{3}` graded `incorrect` against
+    // `\frac{\varepsilon}{3}` (Calculus Volume 1 Section 2.5, December 13,
+    // 2026). Fold every spelling onto `\varepsilon`; the trailing space keeps
+    // a following letter out of the command name.
+    .replace(/\\epsilon(?![a-zA-Z])|[\u03b5\u03f5]/g, '\\varepsilon ')
+    // Likewise a typed Unicode delta or infinity is the command.
+    .replace(/\u03b4/g, '\\delta ')
+    .replace(/\u221e/g, '\\infty ')
     .replace(/×/g, '\\times ')
     .replace(/÷/g, '\\div ')
     .replace(/·/g, '\\cdot ')

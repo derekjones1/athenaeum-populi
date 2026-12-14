@@ -33,6 +33,9 @@ and shows how to prove whether a function has a limit.
 
 - **A Preview of Calculus** — describe the tangent problem and the area problem, find secant slopes and average velocities and see how they lead to the derivative and the integral, and learn how the idea of a limit underlies both.
 - **The Limit of a Function** — describe limits in correct notation, estimate a limit from a table of values or a graph, tell when a limit does not exist, relate one-sided and two-sided limits, and describe infinite limits and vertical asymptotes.
+- **The Limit Laws** — recognize the basic limit laws and use them to evaluate limits, evaluate the limit of a polynomial or rational function, evaluate limits by factoring or by using conjugates, and evaluate a limit with the squeeze theorem.
+- **Continuity** — explain the three conditions for continuity at a point, describe three kinds of discontinuities, define continuity on an interval, state the theorem for limits of composite functions, and work with the Intermediate Value Theorem.
+- **The Precise Definition of a Limit** — describe the epsilon-delta definition of a limit and apply it to find the limit of a function, describe the epsilon-delta definitions of one-sided and infinite limits, and use the definition to prove the limit laws.
 
 ---
 

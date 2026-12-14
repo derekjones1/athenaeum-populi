@@ -4020,6 +4020,27 @@ export function leadInExercise(question, exercises) {
 /** The words that name a part by its position on the page ("Stems"): "the previous item", "the item before the previous one", "the first item of this exercise", "the two previous items". */
 const POSITION_WORDS = /\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:two|three)\s+)?previous\s+items?|(?:first|second|third|fourth|last)(?:\s+of\s+the\s+(?:two|three|four)\s+previous)?\s+items?(?:\s+of\s+this\s+exercise)?)\b/i;
 
+/**
+ * A model answer that is ONE mathematical statement and nothing else, read
+ * as the characters it prints: `$|x^2-1|=|x-1|\cdot|x+1|<\varepsilon/3\cdot3=\varepsilon$`
+ * is the source's "|x2−1|=|x−1|·|x+1|<ε/3·3=ε" (Calculus Volume 1,
+ * Checkpoint 2.28: the line that completes a proof). The word matcher has
+ * nothing to count there — its only "words" are the control words, which
+ * the source's MathML does not print — so it called a verbatim line a 50%
+ * departure (December 13, 2026). `null` for a model answer with any prose.
+ */
+const MATH_GLYPHS = { varepsilon: 'ε', epsilon: 'ε', delta: 'δ', cdot: '·', times: '×', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', infty: '∞', to: '→', pm: '±', pi: 'π', theta: 'θ' };
+export function printedMath(model) {
+  const text = String(model ?? '').trim();
+  if (!/^\$\$?[^$]+\$\$?[.,;]?$/.test(text)) return null;
+  return text
+    .replace(/\\(?:left|right|limits|displaystyle|,|;|!|:| )/g, '')
+    .replace(/\\([a-zA-Z]+)/g, (_, word) => MATH_GLYPHS[word] ?? word)
+    .replace(/[\s${}^_]/g, '')
+    .replace(/[\u2212\u2013]/g, '-')
+    .replace(/[.,;]$/, '');
+}
+
 export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   if (isCheckQuestion(item.question, source)) return { status: 'unmatched' };
   const exercise = bestExercise(item.question, source.exercises) ?? (leadIn ? leadInExercise(item.question, source.exercises) : null);
@@ -4046,6 +4067,11 @@ export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
     : 0;
   const coverage = Math.max(phraseCoverage(item.model, exercise.solution), positional);
   if (coverage >= 0.95) return { status: 'verbatim', exercise, coverage };
+  {
+    const printed = printedMath(item.model);
+    const sourcePrinted = normalizeWhitespace(exercise.solution).replace(/\s/g, '').replace(/[\u2212\u2013]/g, '-').replace(/[.,;]$/, '');
+    if (printed && printed === sourcePrinted) return { status: 'verbatim', exercise, coverage: 1, detail: 'one mathematical statement, the same characters as the source solution' };
+  }
   if (shortSolutionWords(exercise.solution) <= SHORT_SOLUTION_WORDS
     && phraseCoverage(exercise.solution, item.model) >= 0.95) {
     return { status: 'reworded', exercise, coverage, detail: 'short source solution carried whole in the model answer' };

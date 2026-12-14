@@ -201,7 +201,21 @@ export function tellsOnStem(spelling, params, question = params.question) {
  * sentence is taken out: an `\\infty` anywhere else in a stem is replayed.
  */
 export const OUTCOME_LEGEND = 'Enter a number, $\\infty$, or $-\\infty$.';
-export const withoutOutcomeLegend = (question) => String(question ?? '').split(OUTCOME_LEGEND).join('').trimEnd();
+/**
+ * The pins a `\delta` fill-in ends with (Calculus Volume 1, Section 2.5;
+ * `docs/subjects/calculus.md`, ruling 14). Each names the VARIABLE the answer
+ * is written in, on every item of its kind — keys `\frac{\varepsilon}{3}`,
+ * `\varepsilon^2`, `\sqrt{\frac{3}{M}}` — so on the one item whose key is
+ * the bare variable ($\delta=\varepsilon$ for $\tfrac{x^2-9}{x-3}$) the
+ * replay read the pin's own `\varepsilon` as a printed answer. Only these
+ * exact sentences are taken out, as the legend is.
+ */
+export const VARIABLE_PINS = [
+  'Enter the largest $\\delta$ that works, in terms of $\\varepsilon$.',
+  'Enter the largest $\\delta$ that works, in terms of $M$.',
+];
+export const withoutOutcomeLegend = (question) => [OUTCOME_LEGEND, ...VARIABLE_PINS]
+  .reduce((text, sentence) => text.split(sentence).join(''), String(question ?? '')).trimEnd();
 
 export const SOUND_COINCIDENCES = [
   ['content/physical-sciences/chemistry/17-electrochemistry/04-potential-free-energy-and-equilibrium.md', 'For the following pair of standard cell potential and electron stoichiometry values, calculate a corresponding standard free energy change (kJ): 0.000 V, $n$ = 2.', '0.000', 'the relation the item tests: ΔG° = −nFE°cell, so a standard cell potential of zero gives a standard free energy change of zero, and the stem\'s 0.000 V is the key 0 kJ/mol as a number (printed exercise 27 (a)); a zero typed with decimals grades correct against a `whole-number` zero key (December 3, 2026), and the sibling parts (b) and (c) refuse their stems\' numbers'],

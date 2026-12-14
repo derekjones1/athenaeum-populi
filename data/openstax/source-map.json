@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 2,
-      "mappedSections": 2
+      "mappedSections": 5
     }
   },
   "sections": [
@@ -4833,6 +4833,33 @@
       "moduleId": "m53491",
       "sourceTitle": "The Limit of a Function",
       "moduleSha256": "662325358794c9abe700e4d19e696c801d9eddd4f6c45b918b6185baa9944374"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/03-the-limit-laws.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "2.3",
+      "moduleId": "m53492",
+      "sourceTitle": "The Limit Laws",
+      "moduleSha256": "57a6b5cf0d644a711ca113582a78a0d6270bfaebb40babddc8b080476a51bb53"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/04-continuity.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "2.4",
+      "moduleId": "m53489",
+      "sourceTitle": "Continuity",
+      "moduleSha256": "870d1094a02226d03e2450606c1469cb739cb6cb40d1265e7a837a65d0db3603"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "2.5",
+      "moduleId": "m53493",
+      "sourceTitle": "The Precise Definition of a Limit",
+      "moduleSha256": "e9a50e5f593a299bd250e41726d74866fa6b120cf8b05e48d9d619172ffb3143"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

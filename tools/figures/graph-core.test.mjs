@@ -1968,3 +1968,168 @@ test('areas: the fill paints before every stroke, point, and text', () => {
   });
   assert.equal(out.els[fill].attrs.stroke, 'none', 'the fill has no stroke of its own');
 });
+
+// --- xMarks / yMarks: lettered axis marks ------------------------------------
+// Calculus figures name a position on an axis — a tick at x = a labelled "a",
+// a tick on the y-axis labelled "L" or "L + ε". The engine draws that tick in
+// its numbered ticks' own geometry and sets the letter where the axis digit
+// stands, so it is a tick digit in every respect: knockout, relocation,
+// offsets, the fit pass, and the overlap gate's digit reading.
+
+/** GRID's axes cross at px (126, 126); the tick font is 11px */
+const markTicks = (out) => out.els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1'
+  && (e.attrs.x1 === e.attrs.x2 ? e.attrs.y2 - e.attrs.y1 === 6 : e.attrs.y1 === e.attrs.y2 && e.attrs.x2 - e.attrs.x1 === 6));
+const textOf = (out, text) => out.els.find((e) => e.tag === 'text' && e.text === text);
+
+test('xMarks / yMarks: a mark draws one tick and sets its label where the axis digit stands', () => {
+  const out = buildGraph({ ...GRID, ariaLabel: 't', xMarks: [{ at: 2, label: 'a' }], yMarks: [{ at: 3, label: 'L' }] });
+  assert.deepEqual(markTicks(out).map((e) => [e.attrs.x1, e.attrs.y1, e.attrs.x2, e.attrs.y2]), [
+    [166, 123, 166, 129], // x = 2: ±3px across the x-axis
+    [123, 66, 129, 66], // y = 3: ±3px across the y-axis
+  ]);
+  for (const t of markTicks(out)) assert.equal(t.attrs.stroke, 'currentColor');
+  const a = textOf(out, 'a'), L = textOf(out, 'L');
+  assert.deepEqual(a.attrs, { x: 166, y: 141, fontSize: '11', fill: 'currentColor', textAnchor: 'middle', fontStyle: 'italic' },
+    'below the x-axis, where a digit at x = 2 would stand, italic like the axis letters');
+  assert.deepEqual(L.attrs, { x: 120, y: 70, fontSize: '11', fill: 'currentColor', textAnchor: 'end', fontStyle: 'italic' },
+    'left of the y-axis, where a digit at y = 3 would stand');
+  // the same position and size as the numbered digit the engine would draw there
+  const numbered = buildGraph({ ...GRID, ariaLabel: 't', tickLabels: true });
+  const two = numbered.els.find((e) => e.tag === 'text' && e.text === '2' && e.attrs.textAnchor === 'middle');
+  assert.deepEqual([two.attrs.x, two.attrs.y, two.attrs.fontSize], [a.attrs.x, a.attrs.y, a.attrs.fontSize]);
+  // a bare tick: no label, no text
+  const bare = buildGraph({ ...GRID, ariaLabel: 't', xMarks: [{ at: 2 }] });
+  assert.equal(markTicks(bare).length, 1);
+  assert.equal(bare.els.filter((e) => e.tag === 'text').length, 2, 'only the axis letters');
+  assert.equal(bare.knockout, null);
+});
+
+test('xMarks / yMarks: side flips the label to the far side of its axis; italic: false sets it upright', () => {
+  const out = buildGraph({
+    ...GRID, ariaLabel: 't',
+    xMarks: [{ at: 2, label: 'a', side: 'above' }], yMarks: [{ at: 3, label: 'L + ε', side: 'right', italic: false }],
+  });
+  const a = textOf(out, 'a'), L = textOf(out, 'L + ε');
+  assert.equal(a.attrs.y, 119.8, 'above the x-axis, box bottom clear of the tick');
+  assert.ok(inkBox(a)[3] <= 126 - 3, 'the label clears its own tick mark');
+  assert.deepEqual([L.attrs.x, L.attrs.textAnchor], [132, 'start'], 'right of the y-axis');
+  assert.equal(L.attrs.fontStyle, undefined);
+});
+
+test('xMarks / yMarks: a label is minus-signed and the viewBox grows to hold a long one', () => {
+  // y-axis at the window's left edge: "L − ε" sticks out past the natural box
+  const out = buildGraph({ xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 20, ariaLabel: 't', yMarks: [{ at: 2, label: 'L - ε' }] });
+  const label = textOf(out, 'L − ε');
+  assert.ok(label, 'an ASCII hyphen prints as U+2212');
+  const bb = fitTextBox({ x: label.attrs.x, y: label.attrs.y, text: label.text, fontSize: 11, textAnchor: 'end', italic: true });
+  assert.ok(bb[0] < 0, 'the label reaches left of x = 0');
+  assert.ok(out.box.x <= bb[0] && out.box.x + out.box.w >= bb[2] && out.box.y <= bb[1] && out.box.y + out.box.h >= bb[3],
+    `label box ${bb} inside viewBox ${out.viewBox}`);
+});
+
+test('xMarks / yMarks: a mark label is knocked out like a tick digit, and gaps a dashed guide', () => {
+  const spec = { ...GRID, ariaLabel: 't', tickLabels: true, xMarks: [{ at: 2.5, label: 'a' }], segments: [{ from: [-5, 3.5], to: [-0.2, 3.5], dashed: true }], yMarks: [{ at: 3.5, label: 'L' }] };
+  const out = buildGraph(spec);
+  const a = textOf(out, 'a'), L = textOf(out, 'L');
+  assert.ok(out.knockout.texts.includes(a) && out.knockout.texts.includes(L), 'both labels sit in the knockout mask');
+  assert.deepEqual(out.els.slice(-out.knockout.texts.length), out.knockout.texts, 'and paint last');
+  const halo = toSvgString(spec);
+  assert.match(halo, /<mask[^]*<text x="176" y="141" font-size="11" text-anchor="middle" font-style="italic" fill="#000" stroke="#000" stroke-width="3"[^>]*>a<\/text>[^]*<\/mask>/);
+  // the dashed segment along y = 3.5 is emitted in pieces around the "L"
+  const dashes = out.els.filter((e) => e.tag === 'line' && e.attrs.strokeDasharray && e.attrs.y1 === 56);
+  assert.ok(dashes.length >= 2, `the dashed guide is gapped behind the label (${dashes.length} pieces)`);
+  for (const d of dashes) assert.ok(!segCrossesBox([d.attrs.x1, d.attrs.y1], [d.attrs.x2, d.attrs.y2], inkBox(L)), 'no dash through the label');
+  assert.equal(buildGraph({ ...spec, tickKnockout: false }).knockout, null);
+});
+
+test('xMarks / yMarks: a solid stroke through an unpinned label relocates it; a stated side pins it', () => {
+  // solid segments run straight down through the "a" and left through the "L"
+  const strokes = { segments: [{ from: [2, 0], to: [2, -5] }, { from: [-5, 3], to: [0, 3] }] };
+  const free = buildGraph({ ...GRID, ariaLabel: 't', ...strokes, xMarks: [{ at: 2, label: 'a' }], yMarks: [{ at: 3, label: 'L' }] });
+  assert.equal(textOf(free, 'a').attrs.y, 119.8, 'the x label moves above the axis');
+  assert.deepEqual([textOf(free, 'L').attrs.x, textOf(free, 'L').attrs.textAnchor], [132, 'start'], 'the y label moves right');
+  const pinned = buildGraph({
+    ...GRID, ariaLabel: 't', ...strokes,
+    xMarks: [{ at: 2, label: 'a', side: 'below' }], yMarks: [{ at: 3, label: 'L', side: 'left' }],
+  });
+  assert.equal(textOf(pinned, 'a').attrs.y, 141, 'a stated side stays put (and the knockout carries the crossing)');
+  assert.equal(textOf(pinned, 'L').attrs.textAnchor, 'end');
+  // an offset moves the label with the digit row and, like the row, is never relocated
+  const offset = buildGraph({ ...GRID, ariaLabel: 't', ...strokes, xTickOffset: 10, xMarks: [{ at: 2, label: 'a' }] });
+  assert.equal(textOf(offset, 'a').attrs.y, 151);
+});
+
+test('xMarks / yMarks: malformed marks throw a clear error', () => {
+  const mark = (extra) => () => buildGraph({ ...GRID, ariaLabel: 't', ...extra });
+  assert.throws(mark({ xMarks: { at: 1 } }), /xMarks must be an array/);
+  assert.throws(mark({ yMarks: [3] }), /yMarks\[0\] must be an object/);
+  assert.throws(mark({ xMarks: [{ at: 6, label: 'a' }] }), /xMarks\[0\] needs a finite number at inside the window \[-5, 5\]/);
+  assert.throws(mark({ xMarks: [{ at: NaN }] }), /finite number at/);
+  assert.throws(mark({ xMarks: [{ at: '2' }] }), /finite number at/);
+  assert.throws(mark({ yMarks: [{ label: 'L' }] }), /finite number at/);
+  assert.throws(mark({ xMarks: [{ at: 1, lable: 'a' }] }), /xMarks\[0\] has an unknown key "lable"/);
+  assert.throws(mark({ xMarks: [{ at: 1, label: '' }] }), /non-empty string/);
+  assert.throws(mark({ xMarks: [{ at: 1, label: 2 }] }), /non-empty string/);
+  assert.throws(mark({ xMarks: [{ at: 1, side: 'right' }] }), /xMarks\[0\] side must be 'below' \(the default\) or 'above'/);
+  assert.throws(mark({ yMarks: [{ at: 1, side: 'above' }] }), /side must be 'left' \(the default\) or 'right'/);
+  assert.throws(mark({ xMarks: [{ at: 1, italic: 'yes' }] }), /italic must be true or false/);
+  assert.throws(mark({ xMarks: [{ at: 1, label: 'a' }, { at: 1, label: 'b' }] }), /xMarks\[1\] repeats at 1/);
+  // a numbered digit already stands there
+  assert.throws(mark({ tickLabels: true, xMarks: [{ at: 2, label: 'a' }] }), /xMarks\[0\] at 2 sits on a numbered tick digit of the x-axis/);
+  assert.throws(mark({ tickLabels: true, tickStep: 2, yMarks: [{ at: 4, label: 'L' }] }), /yMarks\[0\] at 4 sits on a numbered tick digit/);
+  // ... but between digits, on an unnumbered axis, or on the other axis it is fine
+  assert.doesNotThrow(mark({ tickLabels: true, tickStep: 2, xMarks: [{ at: 3, label: 'a' }] }));
+  assert.doesNotThrow(mark({ tickLabels: 'y', xMarks: [{ at: 2, label: 'a' }] }));
+  assert.doesNotThrow(mark({ tickLabels: 'x', yMarks: [{ at: 2, label: 'L' }] }));
+});
+
+test('xMarks / yMarks: a spec with no marks (or empty arrays) serializes byte for byte as before', () => {
+  // NO_DIGIT_SVG_BEFORE pins the no-marks output; empty arrays change nothing
+  assert.equal(toSvgString({ ...NO_DIGIT_SPEC, xMarks: [], yMarks: [] }), NO_DIGIT_SVG_BEFORE);
+  for (const spec of [RECIPROCAL, { ...GRID, ariaLabel: 't', tickLabels: true, xTickOffset: 4, quadratics: [{ a: 1 }] }]) {
+    assert.equal(toSvgString({ ...spec, xMarks: [], yMarks: [] }), toSvgString(spec));
+  }
+});
+
+test('xMarks / yMarks: the squeeze-theorem window names x = a', () => {
+  const out = buildGraph({
+    ariaLabel: 'Three curves meeting at x = a.', xMin: -1, xMax: 6, yMin: -3, yMax: 4, unit: 30, grid: false,
+    polynomials: [{ coeffs: [2.6, -0.6, 0.15] }, { coeffs: [1.52, 0.48, -0.12] }, { coeffs: [0.4, 1.6, -0.4] }],
+    xMarks: [{ at: 2, label: 'a' }],
+  });
+  const [axisX, axisY] = out.map.toPx([0, 0]);
+  const cx = out.map.toPx([2, 0])[0];
+  assert.deepEqual(markTicks(out).map((e) => [e.attrs.x1, e.attrs.y1, e.attrs.y2]), [[cx, axisY - 3, axisY + 3]]);
+  const a = textOf(out, 'a');
+  assert.equal(a.attrs.x, cx);
+  assert.ok(inkBox(a)[1] > axisY + 3, 'the letter hangs clear below its tick');
+  assert.ok(axisX < cx);
+  assert.deepEqual(out.knockout.texts, [a]);
+});
+
+test('xMarks / yMarks: an ε–δ window marks L − ε, L, L + ε and a − δ, a, a + δ with no label touching another', () => {
+  const out = buildGraph({
+    ariaLabel: 'The line y = 2x + 1 with the band L ± ε and the interval a ± δ.',
+    xMin: -0.5, xMax: 2.5, yMin: -0.5, yMax: 5.5, xUnit: 80, yUnit: 40, grid: false,
+    lines: [{ slope: 2, intercept: 1, label: 'f(x) = 2x + 1' }],
+    segments: [
+      { from: [0, 2], to: [2.5, 2], dashed: true }, { from: [0, 4], to: [2.5, 4], dashed: true },
+      { from: [0.5, 0], to: [0.5, 2], dashed: true }, { from: [1.5, 0], to: [1.5, 4], dashed: true }, { from: [1, 0], to: [1, 3], dashed: true },
+    ],
+    xMarks: [{ at: 0.5, label: 'a - δ' }, { at: 1, label: 'a' }, { at: 1.5, label: 'a + δ' }],
+    yMarks: [{ at: 2, label: 'L - ε' }, { at: 3, label: 'L' }, { at: 4, label: 'L + ε' }],
+  });
+  const names = ['a − δ', 'a', 'a + δ', 'L − ε', 'L', 'L + ε'];
+  const labels = names.map((n) => textOf(out, n));
+  labels.forEach((l, i) => assert.ok(l, `${names[i]} is drawn, its minus as U+2212`));
+  const [axisX, axisY] = out.map.toPx([0, 0]);
+  for (const [i, v] of [0.5, 1, 1.5].entries()) assert.equal(labels[i].attrs.x, out.map.toPx([v, 0])[0]);
+  for (const [i, v] of [2, 3, 4].entries()) assert.equal(labels[3 + i].attrs.y, out.map.toPx([0, v])[1] + 4);
+  assert.equal(markTicks(out).length, 6);
+  const texts = out.els.filter((e) => e.tag === 'text');
+  for (const l of labels) {
+    for (const o of texts) if (o !== l) assert.ok(!boxesTouch(inkBox(l), inkBox(o)), `${l.text} touches ${o.text}`);
+    assert.ok(!segCrossesBox([0, axisY], [1000, axisY], inkBox(l)) && !segCrossesBox([axisX, -1000], [axisX, 1000], inkBox(l)), `${l.text} clear of both axes`);
+  }
+  assert.equal(out.knockout.texts.length, 6);
+});

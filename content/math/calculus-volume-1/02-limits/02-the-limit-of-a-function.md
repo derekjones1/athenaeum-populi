@@ -433,11 +433,11 @@ does not exist
 It is useful to point out that functions of the form $f(x)=1/(x-a)^n,$ where $n$ is a positive integer, have infinite limits as $x$ approaches $a$ from either the left or right (see the graphs below). These limits are summarized in the theorem Infinite Limits from Positive Integers below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Left panel, the case n odd: the graph of f(x) = 1/(x − a)ⁿ with a dashed vertical line at x = a. To the left of a the curve lies below the x-axis and drops without bound as x approaches a; to the right of a it lies above the x-axis and rises without bound as x approaches a. Far from a both pieces level off toward the x-axis.","caption":"f(x) = 1/(x − a)ⁿ if n is an odd positive integer","xMin":-2.5,"xMax":6,"yMin":-5,"yMax":5,"unit":22,"grid":false,"tickLabels":false,"curves":[{"kind":"reciprocal","h":2,"a":0.6,"from":-2.3,"to":1.88,"arrows":false},{"kind":"reciprocal","h":2,"a":0.6,"from":2.12,"to":5.8,"arrows":false}],"lines":[{"x":2,"dashed":true,"arrows":false}],"texts":[{"at":[2.35,-0.45],"text":"a"}]}
+{"ariaLabel":"Left panel, the case n odd: the graph of f(x) = 1/(x − a)ⁿ with a dashed vertical line at x = a. To the left of a the curve lies below the x-axis and drops without bound as x approaches a; to the right of a it lies above the x-axis and rises without bound as x approaches a. Far from a both pieces level off toward the x-axis.","caption":"f(x) = 1/(x − a)ⁿ if n is an odd positive integer","xMin":-2.5,"xMax":6,"yMin":-5,"yMax":5,"unit":22,"grid":false,"tickLabels":false,"curves":[{"kind":"reciprocal","h":2,"a":0.6,"from":-2.3,"to":1.88,"arrows":false},{"kind":"reciprocal","h":2,"a":0.6,"from":2.12,"to":5.8,"arrows":false}],"lines":[{"x":2,"dashed":true,"arrows":false}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"Right panel, the case n even: the graph of f(x) = 1/(x − a)ⁿ with a dashed vertical line at x = a. On both sides of a the curve lies above the x-axis and rises without bound as x approaches a. Far from a both pieces level off toward the x-axis.","caption":"f(x) = 1/(x − a)ⁿ if n is an even positive integer","xMin":-2.5,"xMax":6,"yMin":-5,"yMax":5,"unit":22,"grid":false,"tickLabels":false,"curves":[{"kind":"reciprocal-squared","h":2,"a":0.6,"from":-2.3,"to":1.65,"arrows":false},{"kind":"reciprocal-squared","h":2,"a":0.6,"from":2.35,"to":5.8,"arrows":false}],"lines":[{"x":2,"dashed":true,"arrows":false}],"texts":[{"at":[2.35,-0.45],"text":"a"}]}
+{"ariaLabel":"Right panel, the case n even: the graph of f(x) = 1/(x − a)ⁿ with a dashed vertical line at x = a. On both sides of a the curve lies above the x-axis and rises without bound as x approaches a. Far from a both pieces level off toward the x-axis.","caption":"f(x) = 1/(x − a)ⁿ if n is an even positive integer","xMin":-2.5,"xMax":6,"yMin":-5,"yMax":5,"unit":22,"grid":false,"tickLabels":false,"curves":[{"kind":"reciprocal-squared","h":2,"a":0.6,"from":-2.3,"to":1.65,"arrows":false},{"kind":"reciprocal-squared","h":2,"a":0.6,"from":2.35,"to":5.8,"arrows":false}],"lines":[{"x":2,"dashed":true,"arrows":false}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *The function $f(x)=1/(x-a)^n$ has infinite limits at $a.$*
@@ -678,7 +678,7 @@ $\lim_{x\to0}\tfrac{\sin 2x}{x};$ $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001$
 | $-0.0001$ | d. | $0.0001$ | h. |
 
 {{< fillin
-  question="[T] Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Round your solutions to eight decimal places. Enter entry a, the value at $x=-0.1.$"
+  question="Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Round your solutions to eight decimal places. Enter entry a, the value at $x=-0.1.$"
   answer="1.98669331"
   answerForm="decimal"
   answerDisplay="$1.98669331$"
@@ -686,7 +686,7 @@ $\lim_{x\to0}\tfrac{\sin 2x}{x};$ $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001$
 >}}
 
 {{< fillin
-  question="[T] Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Round your solutions to eight decimal places. Enter entry d, the value at $x=-0.0001.$"
+  question="Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Round your solutions to eight decimal places. Enter entry d, the value at $x=-0.0001.$"
   answer="1.99999999"
   answerForm="decimal"
   answerDisplay="$1.99999999$"
@@ -694,7 +694,7 @@ $\lim_{x\to0}\tfrac{\sin 2x}{x};$ $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001$
 >}}
 
 {{< fillin
-  question="[T] Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Use the table to evaluate the limit."
+  question="Set up the table for $\lim_{x\to0}\tfrac{\sin 2x}{x}$ using $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001.$ Use the table to evaluate the limit."
   answer="2"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to0}\tfrac{\sin 2x}{x}=2$"
@@ -711,7 +711,7 @@ $\lim_{x\to0}\tfrac{\sin 2x}{x};$ $\pm0.1,$ $\pm0.01,$ $\pm0.001,$ $\pm0.0001$
 For the following exercise, consider the function $f(x)=(1+x)^{1/x}.$
 
 {{< fillin
-  question="[T] Make a table showing the values of $f(x)=(1+x)^{1/x}$ for $x=-0.01,-0.001,-0.0001,-0.00001$ and for $x=0.01,0.001,0.0001,0.00001,$ rounded to five decimal places. What does the table of values indicate about the function $f(x)=(1+x)^{1/x}$? Enter its limit as $x$ approaches $0,$ rounded to four decimal places."
+  question="Make a table showing the values of $f(x)=(1+x)^{1/x}$ for $x=-0.01,-0.001,-0.0001,-0.00001$ and for $x=0.01,0.001,0.0001,0.00001,$ rounded to five decimal places. What does the table of values indicate about the function $f(x)=(1+x)^{1/x}$? Enter its limit as $x$ approaches $0,$ rounded to four decimal places."
   answer="2.7183"
   answerForm="decimal"
   answerDisplay="$\lim_{x\to0}(1+x)^{1/x}=2.7183$"
@@ -730,7 +730,7 @@ $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}$
 | $1.9999$ | d. | $2.0001$ | h. |
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}.$ Round to eight digits. Enter entry a, the value at $x=1.9.$"
+  question="Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}.$ Round to eight digits. Enter entry a, the value at $x=1.9.$"
   answer="0.13495277"
   answerForm="decimal"
   answerDisplay="$0.13495277$"
@@ -738,7 +738,7 @@ $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}$
 >}}
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}.$ Round to eight digits. Enter entry e, the value at $x=2.1.$"
+  question="Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}.$ Round to eight digits. Enter entry e, the value at $x=2.1.$"
   answer="0.11614402"
   answerForm="decimal"
   answerDisplay="$0.11614402$"
@@ -746,7 +746,7 @@ $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}$
 >}}
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}$ and find the indicated limit. Enter it as a fraction or a decimal."
+  question="Set up a table of values for $\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}$ and find the indicated limit. Enter it as a fraction or a decimal."
   answer="\frac{1}{8}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\lim_{x\to2}\tfrac{1-\tfrac{2}{x}}{x^2-4}=0.1250=\tfrac{1}{8}$"
@@ -853,7 +853,7 @@ $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}$
 | $-0.0001$ | d. | $0.0001$ | h. |
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}.$ Round to eight digits. Enter entry b, the value at $z=-0.01.$"
+  question="Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}.$ Round to eight digits. Enter entry b, the value at $z=-0.01.$"
   answer="-3377.9264"
   answerForm="decimal"
   answerDisplay="$-3{,}377.9264$"
@@ -861,7 +861,7 @@ $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}$
 >}}
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}.$ Round to eight digits. Enter entry e, the value at $z=0.1.$"
+  question="Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}.$ Round to eight digits. Enter entry e, the value at $z=0.1.$"
   answer="-29.032258"
   answerForm="decimal"
   answerDisplay="$-29.032258$"
@@ -869,7 +869,7 @@ $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}$
 >}}
 
 {{< fillin
-  question="[T] Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}$ and find the indicated limit. Enter a number, $\infty$, or $-\infty$."
+  question="Set up a table of values for $\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}$ and find the indicated limit. Enter a number, $\infty$, or $-\infty$."
   answer="-\infty"
   answerDisplay="$\lim_{z\to0}\tfrac{z-1}{z^2(z+3)}=-\infty$"
   hint="Read down both columns of the completed table and decide whether the outputs settle near a number or grow without bound, and in which direction."
@@ -887,7 +887,7 @@ $\lim_{\alpha\to0^+}\tfrac{1}{\alpha}\cos\left(\tfrac{\pi}{\alpha}\right)$
 | $0.0001$ | d. |
 
 {{< multiplechoice
-  question="[T] Set up the table of values above for $\lim_{\alpha\to0^+}\tfrac{1}{\alpha}\cos\left(\tfrac{\pi}{\alpha}\right)$ and, based on the table of values, make a guess about what the limit is. Then, use a calculator to graph the function and determine the limit."
+  question="Set up the table of values above for $\lim_{\alpha\to0^+}\tfrac{1}{\alpha}\cos\left(\tfrac{\pi}{\alpha}\right)$ and, based on the table of values, make a guess about what the limit is. Then, use a calculator to graph the function and determine the limit."
   answer="does not exist"
   hint="After your guess from the table, graph the function for $\alpha$ between $0$ and $0.2,$ or evaluate it at $\alpha$-values that are not reciprocals of whole numbers."
 >}}
@@ -934,4 +934,4 @@ $\lim_{x\to a}f(x)=f(a)$
 
 ---
 
-<small>This section is adapted from [Calculus Volume 1, Section 2.2: The Limit of a Function](https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window; the generic curves (the graphs of $g$ and $h$ in the graph-reading example and its checkpoint, the function of the several-points example, the last checkpoint's graph, and the true-or-false exercise's graph) are fitted to formulas read off the source art, and tick labels are added where the source draws unlabelled ticks: on the three opening graphs, the graphs of $g$ and $h$, the several-points graph (every tick numbered), the piecewise graph, and the last checkpoint’s graph (whose heights $2$ and $3$ are read off the to-scale source art). The photograph of a spaceship that opens the Einstein example is omitted. Side-by-side tables are set as one four-column table, and cross-references to numbered figures, tables, examples, and theorems are reworded to point to them in place. Each checkpoint is an interactive component; a limit whose instruction says “if possible,” or whose set mixes numbers, ∞, and nonexistence, is asked as one multiple choice among the values the graph, table, or formula makes plausible (∞ and −∞ where the function has a vertical asymptote) and “does not exist”. Selected end-of-section exercises are adapted into interactive practice, with the tables they ask for printed and three of their entries or fewer asked; the conjecture exercise names the two tables it draws on, and the exercise on $(1+x)^{1/x}$ restates the preceding table exercise it refers to. The true-or-false exercise asks only for the verdict, and the exercise on $\tfrac{1}{\alpha}\cos\left(\tfrac{\pi}{\alpha}\right)$ folds the guess into one ask for the limit, not the table entries. The objective on vertical asymptotes, whose one exercise with a printed answer asks about a limit, takes two items written from the section’s definition of a vertical asymptote and its theorem on infinite limits. Two checkpoints list the table value $1.9999$ twice where the sequence calls for $1.99999$; the second is corrected. Two stray periods are dropped: one after $f(a-0.001)$ in step 2 of the Problem-Solving Strategy, and one after the value $3$ in part b of the several-points example’s solution.</small>
+<small>This section is adapted from [Calculus Volume 1, Section 2.2: The Limit of a Function](https://openstax.org/books/calculus-volume-1/pages/2-2-the-limit-of-a-function) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). Changes: Every source graph is recreated as an apfigure spec on the source window; the generic curves (the graphs of $g$ and $h$ in the graph-reading example and its checkpoint, the function of the several-points example, the last checkpoint's graph, and the true-or-false exercise's graph) are fitted to formulas read off the source art, and tick labels are added where the source draws unlabelled ticks: on the three opening graphs, the graphs of $g$ and $h$, the several-points graph (every tick numbered), the piecewise graph, and the last checkpoint’s graph (whose heights $2$ and $3$ are read off the to-scale source art). The photograph of a spaceship that opens the Einstein example is omitted. Side-by-side tables are set as one four-column table, and cross-references to numbered figures, tables, examples, and theorems are reworded to point to them in place. Each checkpoint is an interactive component; a limit whose instruction says “if possible,” or whose set mixes numbers, ∞, and nonexistence, is asked as one multiple choice among the values the graph, table, or formula makes plausible (∞ and −∞ where the function has a vertical asymptote) and “does not exist”. Selected end-of-section exercises are adapted into interactive practice, with the tables they ask for printed and three of their entries or fewer asked, and the [T] technology marker is dropped; the conjecture exercise names the two tables it draws on, and the exercise on $(1+x)^{1/x}$ restates the preceding table exercise it refers to. The true-or-false exercise asks only for the verdict, and the exercise on $\tfrac{1}{\alpha}\cos\left(\tfrac{\pi}{\alpha}\right)$ folds the guess into one ask for the limit, not the table entries. The objective on vertical asymptotes, whose one exercise with a printed answer asks about a limit, takes two items written from the section’s definition of a vertical asymptote and its theorem on infinite limits. Two checkpoints list the table value $1.9999$ twice where the sequence calls for $1.99999$; the second is corrected. Two stray periods are dropped: one after $f(a-0.001)$ in step 2 of the Problem-Solving Strategy, and one after the value $3$ in part b of the several-points example’s solution.</small>

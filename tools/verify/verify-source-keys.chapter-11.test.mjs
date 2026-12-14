@@ -12,7 +12,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { judgeKeyedUnit, judgeSelfcheck, leadInExercise, optionsNamedIn, readModule, swappedWords } from './verify-source-keys.mjs';
+import { judgeKeyedUnit, judgeSelfcheck, leadInExercise, optionsNamedIn, printedMath, readModule, swappedWords } from './verify-source-keys.mjs';
 import { coverage, sourceExercises } from './verify-source-coverage.mjs';
 import { keyedUnits } from '../lib/keyed-units.mjs';
 
@@ -96,3 +96,19 @@ test('11.2: a lettered answer carried whole under the lead-in alone is read agai
   assert.equal(status(2, mc(`${lead.replace('solutions?', 'solution?')} NH₃(*aq*).`, 'low conductivity', conductivity)), 'confirmed');
   assert.equal(status(2, mc(`${lead.replace('solutions?', 'solution?')} NH₃(*aq*).`, 'high conductivity', conductivity)), 'key-differs');
 });
+
+test('a model answer that is one mathematical statement is read as the characters it prints', () => {
+  // Calculus Volume 1, Checkpoint 2.28 (December 13, 2026): the source's
+  // whole solution is one line of MathML, the page's model answer the same
+  // line in TeX, and the word matcher called it a 50% departure.
+  const question = 'Complete the proof that the limit of x squared as x approaches 1 is 1. Let epsilon be positive; choose delta; assume x is within delta of 1.';
+  const source = { checkQuestions: null, exercises: [{ id: 'fs-id1', problem: question, solution: '| x 2 \u2212 1 | = | x \u2212 1 | \u00b7 | x + 1 | < \u03b5 / 3 \u00b7 3 = \u03b5', options: [] }] };
+  const model = String.raw`$|x^2-1|=|x-1|\cdot|x+1|<\varepsilon/3\cdot3=\varepsilon$`;
+  assert.equal(printedMath(model), '|x2-1|=|x-1|\u00b7|x+1|<\u03b5/3\u00b73=\u03b5');
+  assert.equal(judgeSelfcheck({ question, model }, source).status, 'verbatim');
+  // A changed sign or bound is still a departure…
+  assert.equal(judgeSelfcheck({ question, model: String.raw`$|x^2-1|=|x-1|\cdot|x+1|<\varepsilon/2\cdot3=\varepsilon$` }, source).status, 'diverges');
+  // …and a model answer with prose is the word matcher's to read.
+  assert.equal(printedMath(String.raw`Then $|x^2-1|<\varepsilon$.`), null);
+});
+

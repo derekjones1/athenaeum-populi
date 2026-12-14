@@ -42,7 +42,9 @@ and rulings).
    the right answer (must be `correct` or `form` with a sensible form), the
    stem's own expression retyped (must not be `correct`), and one plausible
    wrong answer. For each `multiplechoice`: exactly one option true, no
-   option judged by its own wording, key position not leaking. Is the
+   option judged by its own wording, no two options the same expression in
+   different writing, key position not leaking (list the key's position in
+   every multiple choice of the page). Is the
    component the right one for the ask under `calculus.md`'s rulings? For a
    multiple choice under ruling 3: is every wrong option one a real mistake
    reaches, and does anything on the page settle the choice without the
@@ -58,7 +60,12 @@ and rulings).
    asymptotes, open and closed endpoints, arrowheads, labels, shading,
    which pieces are dashed. Zoom on endpoints and curve tips. For a fitted
    curve or a three-dimensional drawing, overlay or set side by side with
-   the source art: silhouette, corner heights, plateaus the source lacks. Check each
+   the source art: silhouette, corner heights, plateaus the source lacks —
+   compute a fitted curve's slope at both ends of its drawn interval. For a figure in panels, say whether the panels draw one curve where the source does, and whether every branch leaves the grid where the source's does. Where
+   the source sets a letter at a tick on an axis, the page has an
+   `xMarks`/`yMarks` tick there. For a graph that items read, measure the
+   source art yourself and say, per item, whether the art, the source's alt
+   text, and the printed key agree. Check each
    `ariaLabel` says what is drawn and no more.
 6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
    random, and every "suspected source defect" against the raw CNXML and

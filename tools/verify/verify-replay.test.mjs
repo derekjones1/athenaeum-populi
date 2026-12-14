@@ -35,7 +35,7 @@ import { spawnSync } from 'node:child_process';
 import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
 import {
-  OUTCOME_LEGEND, SKIP_CLASSES, SOUND_COINCIDENCES, chemSpans, mathliveSpelling, parseReplayArgs, withoutOutcomeLegend,
+  OUTCOME_LEGEND, SKIP_CLASSES, SOUND_COINCIDENCES, VARIABLE_PINS, chemSpans, mathliveSpelling, parseReplayArgs, withoutOutcomeLegend,
 } from './verify-replay.mjs';
 
 const REPLAY_TOOL = new URL('./verify-replay.mjs', import.meta.url).pathname;
@@ -320,4 +320,16 @@ test('the infinite-limit legend is not a printed answer, and nothing else is exe
   const leaky = 'The limit is $-\\infty$ from the left. Find it from the right.';
   assert.equal(withoutOutcomeLegend(leaky), leaky);
   assert.equal(withoutOutcomeLegend('Enter a number or $-\\infty$.'), 'Enter a number or $-\\infty$.');
+});
+
+test('the pin that names a delta answer\'s variable is not a printed answer, in its exact words only', () => {
+  // Calculus Volume 1, Section 2.5 (December 13, 2026): the key of
+  // lim (x^2-9)/(x-3) = 6 is delta = epsilon, and the pin every delta item
+  // ends with prints that variable.
+  const stem = 'Use the precise definition of limit to prove the limit $\\lim_{x\\to3}\\tfrac{x^2-9}{x-3}=6.$';
+  for (const pin of VARIABLE_PINS) assert.equal(withoutOutcomeLegend(`${stem} ${pin}`), stem);
+  // any other sentence that prints the variable is still replayed
+  const leaky = `${stem} Recall that $\\delta=\\varepsilon$ worked before.`;
+  assert.equal(withoutOutcomeLegend(leaky), leaky);
+  assert.equal(withoutOutcomeLegend(`${stem} Enter it in terms of $\\varepsilon$.`), `${stem} Enter it in terms of $\\varepsilon$.`);
 });

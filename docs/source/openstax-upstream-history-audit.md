@@ -18,9 +18,9 @@
 
 ## Coverage
 
-- Mapped local sections: 894
-- Sections changed upstream: 84
-- Content-level changes: 54
+- Mapped local sections: 897
+- Sections changed upstream: 86
+- Content-level changes: 56
 - Markup/metadata-only changes: 30
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -36,7 +36,7 @@
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
-- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 2 sections mapped
+- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 5 sections mapped
 
 ## Changed mapped sections
 
@@ -213,6 +213,16 @@ Module `m66696`; content-changed. Changed lanes: instructionalText.
 ### calculus-volume-1 2.1 — [content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md](../../content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md)
 
 Module `m53485`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 2.4 — [content/math/calculus-volume-1/02-limits/04-continuity.md](../../content/math/calculus-volume-1/02-limits/04-continuity.md)
+
+Module `m53489`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 2.5 — [content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md](../../content/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit.md)
+
+Module `m53493`; content-changed. Changed lanes: instructionalText.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

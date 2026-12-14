@@ -14,29 +14,49 @@ chapter Derek approves.
 
 1. `SP` = a fresh scratchpad directory. Copy `run-facts-template.md` to
    `$SP/run-facts.md`.
-2. **Scan the chapter's modules** for what `calculus.md` does not cover:
-   note classes, section classes, exercise instructions ("…if possible",
-   "set up but do not evaluate", "find the general antiderivative"), and the
-   shapes of the printed solutions. Count sections, examples, checkpoints,
-   figures, tables, exercises with a `<solution>`.
+2. **Scan the chapter's modules** with the prep tool, into files — the
+   parent reads the tallies and the WATCH lists, not the exercise sets:
+   ```sh
+   python3 tools/source/calculus-prep.py inventory <V> <N>
+   for m in <section modules>; do
+     python3 tools/source/calculus-prep.py shapes $m > $SP/src/$m.shapes.txt
+   done
+   ```
+   `inventory` counts each section's examples, checkpoints, notes, figures,
+   tables, and keyed exercises with their printed numbers, and flags
+   `UNMAPPED` whatever `calculus.md`'s table does not name. `shapes` lists
+   every keyed checkpoint and exercise under its instruction with the shape
+   of its printed solution, then a tally, a WATCH list (asks that offer
+   non-existence, proofs, explanations, sketches, "answers may vary",
+   technology), and the keyed exercises that build on an unkeyed one. The
+   shape classes are a reading aid: open the CNXML for any class the rulings
+   do not cover.
 3. **Rule every new answer shape before the wave, on the grader**:
    `node tools/verify/probe-answer.mjs '[[response,key,form],…]'` with the
    key as typed, a second ordinary writing of it, the stem's expression
    retyped, and a wrong answer. A shape the grader cannot take is a grader
    change with its tests, or a ruling for a multiple choice — decided here,
-   never left to an author. Write the rulings into `$SP/run-facts.md`.
-4. **PDF pages.** Find the chapter's index range with `pdftotext` on the
-   running heads, then
-   `pdftoppm -f A -l B -r 110 -png sources/Math/calculus-volume-<V>_-_WEB.pdf $SP/pdf/chNN/p`,
-   and the chapter's answer-key pages as `ak`. A section's range runs to the
-   next section's first page; open the last page of each range before the
-   wave.
+   never left to an author. A key with many right answers (a bound, "a value
+   of") is given one right answer by a pin, never accepted wholesale. Where
+   a ruling leaves an exercise unasked, compute its key first and say why in
+   the run facts. Write the rulings into `$SP/run-facts.md`.
+4. **PDF pages and the section table.**
+   `python3 tools/source/calculus-prep.py pages <V> <N> --out $SP/pdf/ch<NN>`
+   finds each section's index range from the running heads and the
+   chapter's answer-key pages and renders them (`p-NNN.png`, `ak-NNN.png`);
+   `… run-facts <V> <N>` prints the table rows for the run facts. A
+   section's range runs to the next section's first page.
 5. **Previews.** `python3 tools/source/cnxml-preview.py <module>/index.cnxml
    > $SP/src/<module>.preview.txt` per section.
 6. **The chapter landing**: its introduction from the chapter's
    introduction module, `authoring_status: scaffolded` until the first
    section page exists.
-7. A chapter of more than five sections is run as two waves: the first
+7. **Stubs and the map.** Write each section's page as a stub (frontmatter
+   with `title`, `source_section`, `weight`, and one line of body) and run
+   `node tools/source/openstax-source.mjs build-map`, so an author's
+   `source:diff` reads the page from its first draft. List the sections on
+   the chapter landing and remove its `authoring_status`.
+8. A chapter of more than five sections is run as two waves: the first
    through the solve, then the rest with its lessons in the run facts.
 
 ## 2. The wave
@@ -47,14 +67,13 @@ number, module id, output path, PDF page files, "read
 back in its final message (a subagent cannot write a report file); its
 ledger is `$SP/ledger-<N.M>.md`.
 
-When the pages exist: list the sections on the chapter landing, remove its
-`authoring_status`, and run `node tools/source/openstax-source.mjs
-build-map` — `source:diff` skips a page that is not in the map.
-
 The parent reads each account, rules on every "decision the parent should
 rule on", writes the rulings into `$SP/run-facts.md`, and sends each author
-ONE fix message through `SendMessage` (the author's context is intact). A
-rule that fired on sound content is narrowed by the parent, with a test,
+ONE fix message through `SendMessage` (the author's context is intact).
+Every fix message says "re-read the file before editing" and names any
+edit the parent made to the page since the author's last round: an author
+rebuilds its page from its own template, and an edit it was not told of is
+lost. A rule that fired on sound content is narrowed by the parent, with a test,
 before the fix round — never worked around on the page.
 
 ## 3. The independent check
@@ -62,13 +81,22 @@ before the fix round — never worked around on the page.
 One Checker per section (`checker.md`), fresh, after the author's fix
 round. Its findings come back as `$SP/check-<N.M>.md`. The parent rules on
 each — a "rule" finding changes `calculus.md` or the brief, not only the
-page — and sends the author a second fix message. A finding of severity
-**wrong** on a key or a figure's mathematics sends the page back to a
-checker after the fix; the others do not.
+page, and becomes a lint where a lint can read it — and sends the author a
+second fix message. A rule made in this round is applied to the chapter's
+earlier pages in the same run, by a fixer who reports every item it
+re-hashed. After the second fix round, ONE fresh re-checker for the chapter
+reads exactly what that round changed — each redrawn figure against the
+art, each replaced item, each rewritten hint — from a list the parent
+writes; it may run beside the blind solve, and an item it sends back is
+solved again. Its findings are a third fix message, which says that no
+`question=`, option, or key line may change except the ones it names.
 
 ## 4. The blind solve
 
-After the last fix round:
+After the last fix round, `node tools/verify/verify-replay.mjs --file
+<page>` on each page (it runs in `baseline:update`, not in
+`verify-section`: a key the stem prints is found at close-out otherwise),
+then:
 
 ```sh
 npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
@@ -83,7 +111,15 @@ rounded table value is computed by script and rounded once. Then
 $SP/solve/results`: the parent settles every disagreement and every
 "also defensible" flag against the CNXML, writes `adjudicated` on the
 answer, and re-runs until it writes the records. A disagreement the CNXML
-settles against the page is a page fix and a re-solve of that item.
+settles against the page is a page fix and a re-solve of that item. Where
+the run changed items on pages already in the ledger (a new rule applied
+to earlier sections, a finished book's page), follow
+`docs/re-review/README.md`, steps 1 and 5: snapshot the ledger from HEAD
+before the first edit, and emit `--only` the hashes of
+`ledger:carry plan`'s resolve list for those pages. An item changed after
+the solve goes to a second fresh solver; one whose hint alone changed (a
+multiple choice's hint is in its hash) keeps its answer, remapped to the
+new hash with a parent note.
 
 ## 5. Close-out
 
@@ -111,3 +147,8 @@ settles against the page is a page fix and a re-solve of that item.
 Sections 2.1 and 2.2 (December 13, 2026), subagent tokens: authors 350k and
 208k across three rounds each, checkers 183k and 330k, blind solver 143k,
 errata Clerk 67k — about 1.3 million for two sections, before the parent.
+Sections 2.3 to 2.5 the same day: authors about 430k, 319k, and 345k across
+three rounds each, checkers 280k, 233k, 205k, the re-checker 216k, solvers
+321k, errata Clerk 82k — about 2.4 million for three sections, before the
+parent and the kit (the prep tool 174k, the axis-marks primitive 188k). A
+section costs about 800k; a chapter of nine sections, about 7 million.

@@ -633,8 +633,8 @@ asymptote is $y=4$.
   answer="It is the value the function's outputs approach as x increases or decreases without bound"
   hint="Look back at the graph of $f(x)=2^x$ far to the left: what do its outputs do there?"
 >}}
-It is the value the function's outputs approach as x increases or decreases without bound
 It is the value where the graph crosses the x-axis
+It is the value the function's outputs approach as x increases or decreases without bound
 It is the largest value the function can output
 It marks the input where the function is undefined
 {{< /multiplechoice >}}
@@ -704,9 +704,9 @@ f(x) approaches 0
   answer="f(x) approaches -1"
   hint="Ask what $4^x$ does as $x$ decreases without bound, then substitute that behavior into $-5(4)^x-1$."
 >}}
-f(x) approaches -1
 f(x) decreases without bound
 f(x) increases without bound
+f(x) approaches -1
 f(x) approaches 0
 {{< /multiplechoice >}}
 
@@ -715,9 +715,9 @@ f(x) approaches 0
   answer="f(x) approaches 2"
   hint="Ask what $4^{-x}$ does as $x$ increases without bound, then account for the factor $3$ and the $+2$."
 >}}
-f(x) approaches 2
-f(x) increases without bound
 f(x) decreases without bound
+f(x) increases without bound
+f(x) approaches 2
 f(x) approaches 0
 {{< /multiplechoice >}}
 
@@ -726,9 +726,9 @@ f(x) approaches 0
   answer="f(x) increases without bound"
   hint="Ask what $4^{-x}$ does as $x$ decreases without bound, then substitute that behavior into $3(4)^{-x}+2$."
 >}}
+f(x) decreases without bound
 f(x) increases without bound
 f(x) approaches 2
-f(x) decreases without bound
 f(x) approaches 0
 {{< /multiplechoice >}}
 

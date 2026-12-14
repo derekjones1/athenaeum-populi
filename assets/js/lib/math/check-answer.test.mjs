@@ -5292,3 +5292,23 @@ test('An en dash (U+2013) in sign position is a minus, as U+2212 is; between two
   assert.equal(checkAnswer('3–5', '-2', {}), 'invalid');
   assert.equal(checkAnswer('0.1–0.2', '-0.1', { form: 'sig-figs:1' }), 'invalid');
 });
+
+test('epsilon is one letter in every spelling, and a typed delta or infinity is the command', () => {
+  // Calculus Volume 1 Section 2.5 keys a delta in terms of epsilon. The page
+  // prints \varepsilon; MathLive's "epsilon" shortcut types \epsilon.
+  assert.equal(checkAnswer('\\frac{\\epsilon}{3}', '\\frac{\\varepsilon}{3}'), 'correct');
+  assert.equal(checkAnswer('\\frac{\\varepsilon}{3}', '\\frac{\\epsilon}{3}'), 'correct');
+  assert.equal(checkAnswer('\u03b5^2', '\\varepsilon^2'), 'correct');
+  assert.equal(checkAnswer('\u03f5', '\\varepsilon'), 'correct');
+  assert.equal(checkAnswer('\\sqrt[4]{\\epsilon}', '\\sqrt[4]{\\varepsilon}'), 'correct');
+  assert.equal(checkAnswer('\\epsilon x', '\\varepsilon x'), 'correct');
+  // The fold changes the spelling, never the value.
+  assert.equal(checkAnswer('2\\epsilon', '\\varepsilon'), 'incorrect');
+  assert.equal(checkAnswer('\\frac{\\epsilon}{5}', '\\frac{\\varepsilon}{3}'), 'incorrect');
+  assert.equal(checkAnswer('\\sqrt{\\epsilon}', '\\varepsilon^2'), 'incorrect');
+  assert.equal(checkAnswer('\u03b4', '\\delta'), 'correct');
+  assert.equal(checkAnswer('\u221e', '\\infty'), 'correct');
+  assert.equal(checkAnswer('-\u221e', '-\\infty'), 'correct');
+  assert.equal(checkAnswer('\u221e', '-\\infty'), 'incorrect');
+});
+

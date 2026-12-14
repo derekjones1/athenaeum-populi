@@ -244,6 +244,7 @@ import { phraseCoverage } from '../lib/openstax-source.mjs';
 // Chemistry holds a checkpoint to the stricter reading: a run of the model
 // answer's words, read through its TeX and markup.
 import { isWordRun } from '../lib/rubric-run.mjs';
+import { OUTCOME_LEGEND, withoutOutcomeLegend } from '../verify/verify-replay.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1630,6 +1631,14 @@ export function sourceNotesBeforeFigure(text) {
   return hits;
 }
 
+// A part label is a parenthesized letter standing on its own: "(a) Find …
+// (b) Find …". A letter in parentheses directly after a letter, a closing
+// brace, or a prime is a function's argument — `$f(a)$ and $f(b)$`, the
+// endpoints every Intermediate Value Theorem statement names (Calculus
+// Volume 1 Section 2.4, December 13, 2026) — and is not a part.
+const PART_LABEL_A = /(?<![A-Za-z}'])\(a\)/;
+const PART_LABEL_B = /(?<![A-Za-z}'])\(b\)/;
+
 export function lintHugo(src, filename = '', options = {}) {
   const errors = [];
   // Lazy and cached per call: only touch disk if a mediafigure shortcode is
@@ -3008,6 +3017,14 @@ export function lintHugo(src, filename = '', options = {}) {
       }
     }
     if ((params.answer || '').trim() && q.trim()) {
+      // The infinity legend ("Enter a number, $\\infty$, or $-\\infty$.") names
+      // the alphabet of a limit set's answers on every item of the set, so its
+      // two symbols are not printed subjects: under "Evaluate $\\lim…$" the
+      // arithmetic path read the legend's `\\infty` as the key retyped and no
+      // infinite limit could keep its source stem (Calculus Volume 1 Section
+      // 2.3, December 13, 2026). Only that exact sentence is taken out, as
+      // `verify:replay` takes it out; an `\\infty` elsewhere is still read.
+      const stem = withoutOutcomeLegend(q);
       // Grade each printed subject under the exercise's own answerForm, exactly
       // as a submission would be. A missing form leaves the prompt passable by
       // retyping it — and so does a declared form too weak to rule the printed
@@ -3024,27 +3041,27 @@ export function lintHugo(src, filename = '', options = {}) {
       // to go find `(2x^2-4x+1)+(5x^2+8x+3)` "printed in the question" sends
       // them looking for text that is not there.
       const composed = [
-        ...printedFunctionCombinations(q, fallbackDefs),
-        ...printedSubtractFromSubjects(q),
-        ...printedDivisionQuotients(q),
+        ...printedFunctionCombinations(stem, fallbackDefs),
+        ...printedSubtractFromSubjects(stem),
+        ...printedDivisionQuotients(stem),
       ];
       const candidates = [
-        ...(REEXPRESSION_RE.test(q) && !ANOTHER_QUANTITY_RE.test(q) ? printedQuestionValues(q) : []),
-        ...(FACTORING_PROMPT_RE.test(q) ? printedPolynomialSubjects(q) : []),
-        ...(ARITHMETIC_PROMPT_RE.test(q) ? printedArithmeticSubjects(q) : []),
-        ...(TRIG_VALUE_PROMPT_RE.test(q) ? printedTrigSubjects(q) : []),
-        ...(ANGLE_CONVERSION_PROMPT_RE.test(q) ? printedAngleSubjects(q) : []),
-        ...(ALGEBRAIC_PRODUCT_PROMPT_RE.test(q) ? printedPolynomialSubjects(q) : []),
-        ...(ALGEBRAIC_SIMPLIFY_PROMPT_RE.test(q) ? printedPolynomialSubjects(q) : []),
-        ...(STANDARD_FORM_PROMPT_RE.test(q) || EXPONENTIAL_FORM_PROMPT_RE.test(q)
-          ? printedEquationSubjects(q) : []),
+        ...(REEXPRESSION_RE.test(stem) && !ANOTHER_QUANTITY_RE.test(stem) ? printedQuestionValues(stem) : []),
+        ...(FACTORING_PROMPT_RE.test(stem) ? printedPolynomialSubjects(stem) : []),
+        ...(ARITHMETIC_PROMPT_RE.test(stem) ? printedArithmeticSubjects(stem) : []),
+        ...(TRIG_VALUE_PROMPT_RE.test(stem) ? printedTrigSubjects(stem) : []),
+        ...(ANGLE_CONVERSION_PROMPT_RE.test(stem) ? printedAngleSubjects(stem) : []),
+        ...(ALGEBRAIC_PRODUCT_PROMPT_RE.test(stem) ? printedPolynomialSubjects(stem) : []),
+        ...(ALGEBRAIC_SIMPLIFY_PROMPT_RE.test(stem) ? printedPolynomialSubjects(stem) : []),
+        ...(STANDARD_FORM_PROMPT_RE.test(stem) || EXPONENTIAL_FORM_PROMPT_RE.test(stem)
+          ? printedEquationSubjects(stem) : []),
         // An equation-shaped ANSWER states a condition, and equation
         // equivalence accepts every restatement whose moved-to-one-side form
         // is proportional — so with such an answer, every printed equation is
         // a retype hazard whatever the ask: "Solve $7x+y=11$ for $y$" prints
         // the very equation its key restates.
-        ...((params.answer || '').includes('=') ? printedEquationSubjects(q) : []),
-        ...(LOG_EXPANSION_PROMPT_RE.test(q) ? printedPolynomialSubjects(q) : []),
+        ...((params.answer || '').includes('=') ? printedEquationSubjects(stem) : []),
+        ...(LOG_EXPANSION_PROMPT_RE.test(stem) ? printedPolynomialSubjects(stem) : []),
         ...composed,
       ]
         // "Add: $5a+7b$" answers with `5a+7b`: the exercise asks the learner to
@@ -3164,11 +3181,12 @@ export function lintHugo(src, filename = '', options = {}) {
     if (/\bsimplif(?:y|ied)(?:\s+if\s+possible)?\s*[:;,.-]?\s*(?:\([abc]\)|[abc]\)|[ⓐⓑⓒ])/iu.test(q)) {
       err(index, `${where}: standalone fill-in retains a print part label after “Simplify” — remove the label or split a true multipart exercise`);
     }
-    if (/\(a\)/.test(q) && /\(b\)/.test(q)) err(index, `${where}: question looks multi-part ("(a)…(b)") — split into one exercise per part`);
+    if (PART_LABEL_A.test(q) && PART_LABEL_B.test(q)) err(index, `${where}: question looks multi-part ("(a)…(b)") — split into one exercise per part`);
   }
 
   // ---- multiplechoice shortcode rules --------------------------------------
   const graphAnswerIndexes = [];
+  const textKeyPositions = [];
   for (const { params, inner, index, end, closed } of multiplechoices) {
     if (!closed) continue; // the unclosed-shortcode rule above already named it
     const q = params.question || '';
@@ -3208,6 +3226,9 @@ export function lintHugo(src, filename = '', options = {}) {
     } else {
       const opts = inner.split('\n').map((s) => s.trim()).filter(Boolean);
       if (opts.length < 2) err(index, 'multiplechoice: at least two non-empty options are required');
+      if (opts.length >= 3 && opts.includes((params.answer || '').trim())) {
+        textKeyPositions.push({ index, n: opts.indexOf(params.answer.trim()), options: opts.join('\n') });
+      }
       if (new Set(opts).size !== opts.length) err(index, 'multiplechoice: duplicate options are not allowed');
       if (!(params.answer || '').trim()) {
         err(index, 'multiplechoice: missing non-empty answer');
@@ -3236,7 +3257,41 @@ export function lintHugo(src, filename = '', options = {}) {
         }
       }
     }
-    if (/\(a\)/.test(q) && /\(b\)/.test(q)) err(index, `multiplechoice (${q.slice(0, 40)}…): question looks multi-part — split it`);
+    if (PART_LABEL_A.test(q) && PART_LABEL_B.test(q)) err(index, `multiplechoice (${q.slice(0, 40)}…): question looks multi-part — split it`);
+  }
+  // The infinity legend marks a SET, never an answer: where regrouping by
+  // objective leaves it only on the items keyed `\infty` or `-\infty`, the
+  // sentence itself says "this one is infinite" (Calculus Volume 1 Section
+  // 2.3, December 13, 2026: three groups). The set a learner sees is the
+  // Practice group, so in a group holding any infinite-keyed fill-in, every
+  // fill-in that asks a limit carries the legend. A table-cell item ("Enter
+  // entry b, the value at …") names a limit and asks a functional value, so
+  // it owes none (`docs/subjects/calculus.md`, rulings 2 and 5).
+  const practiceAt = mediaSrc.search(/^## Practice\s*$/m);
+  if (practiceAt >= 0) {
+    const groupStarts = [...mediaSrc.slice(practiceAt).matchAll(/^### .*$/gm)].map((m) => practiceAt + m.index);
+    const groupOf = (index) => groupStarts.filter((start) => start <= index).length;
+    const inPractice = fillins.filter((sc) => sc.closed !== false && sc.index > practiceAt && groupOf(sc.index) > 0);
+    const infiniteGroups = new Set(inPractice
+      .filter((sc) => /^[+-]?\\infty$/.test((sc.params.answer || '').replace(/\s+/g, '')))
+      .map((sc) => groupOf(sc.index)));
+    for (const sc of inPractice) {
+      const q = sc.params.question || '';
+      if (infiniteGroups.has(groupOf(sc.index)) && /\\lim(?![a-zA-Z])/.test(q) && !/\bEnter entry\b/.test(q) && !q.includes(OUTCOME_LEGEND)) {
+        err(sc.index, `fillin (${q.slice(0, 40)}…): a limit fill-in in a Practice group that holds an infinite key ends with the legend "${OUTCOME_LEGEND}" — on the infinite items alone the legend gives their answers away`);
+      }
+    }
+  }
+  // Options are shown in the order written — nothing shuffles them — so a
+  // page whose every free-order multiple choice lists its key first is
+  // answered by position (Calculus Volume 1 Section 2.4, December 13, 2026:
+  // five of five). Counted over multiple choices of three or more options
+  // whose option list no other item of the page repeats: a closed class asked
+  // again and again in one order (continuous / removable / jump / infinite)
+  // has an order of its own and its key moves with the mathematics.
+  const freeOrder = textKeyPositions.filter((item) => textKeyPositions.filter((other) => other.options === item.options).length === 1);
+  if (freeOrder.length >= 4 && new Set(freeOrder.map((item) => item.n)).size === 1) {
+    err(freeOrder[0].index, `all ${freeOrder.length} multiplechoice(s) with their own option lists put the key in position ${freeOrder[0].n + 1} — vary the correct position (options are shown in the order written)`);
   }
   if (graphAnswerIndexes.length >= 2 && new Set(graphAnswerIndexes.map((x) => x.n)).size === 1) {
     err(graphAnswerIndexes[0].index, `all ${graphAnswerIndexes.length} graph multiplechoice(s) use answerIndex=${graphAnswerIndexes[0].n} — vary the correct position`);

@@ -530,6 +530,21 @@ alone, in three ways:
    tick size, knockout, relocation, offsets — and the `figure-hand-ticks`
    lint refuses a row or column of `texts` that spell tick values at their
    positions, or three short `segments` straddling an axis.
+5. **`xMarks` / `yMarks` name a position on an axis** — $x=a,$ $y=L,$
+   $L+\varepsilon,$ $a-\delta,$ $f(a)$ — as one tick mark (the numbered ticks'
+   length, stroke, and colour) with its label where that axis's digit
+   stands: `"xMarks":[{"at":2,"label":"a"}],
+   "yMarks":[{"at":3,"label":"L + ε"}]`. The label prints at the digit size
+   and in italic like the axis letters (`"italic": false` sets it upright), an
+   ASCII `-` prints as `−`, and Greek letters and subscripts are written as the
+   characters themselves (`"a - δ"`, `"x₀"`). It is a tick digit in
+   everything above — knockout, relocation, the offsets, the fit pass, the
+   readability gate — and is drawn whether or not `tickLabels` is on; omit
+   `label` for a bare tick. `side` (`'above'` on x, `'right'` on y) moves it
+   across its axis and pins it there, out of relocation. A mark where a
+   numbered digit is drawn, two marks at one `at`, an `at` outside the window,
+   and an unknown key are errors. A named axis position is never a `texts`
+   entry beside a bare axis: the letter needs its tick.
 
 **Write line labels with no `labelSide`/`labelAt` pins first** and let the
 engine choose — a pin is honored even into a collision, so state one only to
@@ -715,8 +730,9 @@ When a graph's window never reaches the origin — a year axis, a dollar axis �
 grouping off per axis with `xTickGrouping: false` so a year reads 1975 rather
 than 1,975. Where the source numbers only one axis, `tickLabels` also takes
 `'x'` or `'y'` to label that axis alone. The tick options `xTickOffset` /
-`yTickOffset`, `tickKnockout`, and `xTickFormat` / `yTickFormat` are described
-under the graph-core rules above.
+`yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, and the
+lettered marks `xMarks` / `yMarks` are described under the graph-core rules
+above.
 Every arrowhead the engine draws — axis, line, curve, `figure` arrow mark,
 number-line annotation — is one shape, 10 px long and 7 wide (apex 39°; a
 10 × 10 head read as a ▼ glyph on a line at 26.57°). Write absolute value in a
@@ -944,6 +960,12 @@ Each explains a lint error or a grader behavior an author will still meet:
   `incorrect`), and a degree family key declares no `degrees`.
 - **`\mathbf{i}`, `\mathbf{j}` (also `\boldsymbol`, `\bm`) around one letter read
   as the plain letter**, so a bold basis vector grades like `i` and `j`.
+- **Epsilon is one letter in every spelling.** `\epsilon` (what MathLive's
+  "epsilon" shortcut types), `ε`, and `ϵ` are read as `\varepsilon`, and a
+  typed `δ` and `∞` as `\delta` and `\infty`, so a key written
+  `\frac{\varepsilon}{3}` grades every spelling on its value. Write
+  `\varepsilon` in keys and on the page (`docs/subjects/calculus.md`,
+  ruling 15).
 - **Do not "fix" deliberate conversions back.** An item authored as a
   `multiplechoice` because no token's feedback names its ask (the
   standard-form class, a quotient-to-a-power among fraction forms) is sound

@@ -355,3 +355,20 @@ test('a faint ring through a tick digit is not a finding; the same ring at full 
   const full = crossings(false);
   assert.ok(full.some((c) => c.depth >= 3), `the full-weight ring is read as ink: ${JSON.stringify(full)}`);
 });
+
+test('a lettered axis mark reads as a tick digit: a solid stroke through it is tolerated, as through a digit', () => {
+  // The x = 2 mark is pinned below the axis, and a solid segment runs straight
+  // down through its "a" — the engine knocks it out exactly as it does a
+  // digit, so the gate tolerates the crossing instead of failing a label.
+  const pinned = page({
+    ariaLabel: 'mark', xMin: -5, xMax: 5, yMin: -5, yMax: 5, unit: 24,
+    segments: [{ from: [2, 0], to: [2, -5] }],
+    xMarks: [{ at: 2, label: 'a', side: 'below' }], yMarks: [{ at: 3, label: 'L + ε' }],
+  });
+  const { code, out } = runOn(pinned, ['--json']);
+  assert.equal(code, 0, out);
+  const found = JSON.parse(out).report.flatMap((r) => r.found);
+  const crossing = found.find((c) => c.a === 'a' && c.kind === 'text-line');
+  assert.ok(crossing && crossing.depth >= 3 && crossing.tolerated, `read as a knocked-out digit: ${JSON.stringify(found)}`);
+  assert.ok(!found.some((c) => c.a === 'L + ε'), 'the y mark grazes nothing, not even its own axis or tick');
+});

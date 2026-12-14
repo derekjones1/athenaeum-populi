@@ -239,7 +239,7 @@ the six-unit `units` list recorded in the map. Its subject playbook is
 OpenStax Calculus Volume 1 was pinned on December 13, 2026 at
 `a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3` (the upstream head of that day,
 December 11, 2026) in the `calculus-bundle`, and is `scaffolded`: its pilot,
-Sections 2.1 and 2.2, is authored, and `verify-map` prints the partial
+Chapter 2 (Sections 2.1 to 2.5), is authored, and `verify-map` prints the partial
 count on its line. Its `authoredBaselineCommit` is
 `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` (February 6, 2026), the last
 upstream commit on or before the local

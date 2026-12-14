@@ -700,10 +700,10 @@ roots.
   answer="4, 2, or 0 positive; 0 negative"
   hint="Count the sign changes in $f(x)$; then substitute $-x$, simplify the sign of each term, and count the sign changes in $f(-x)$."
 >}}
-4, 2, or 0 positive; 0 negative
 0 positive; 4, 2, or 0 negative
-2 or 0 positive; 2 or 0 negative
 1 positive; 3 or 1 negative
+2 or 0 positive; 2 or 0 negative
+4, 2, or 0 positive; 0 negative
 {{< /multiplechoice >}}
 
 ## Solving real-world applications
@@ -960,10 +960,10 @@ inches.
   answer="1 positive, 1 negative"
   hint="Count the sign changes in $f(x)$ and, separately, in $f(-x)$."
 >}}
-1 positive, 1 negative
-2 or 0 positive, 2 or 0 negative
 0 positive, 1 negative
 1 positive, 0 negative
+1 positive, 1 negative
+2 or 0 positive, 2 or 0 negative
 {{< /multiplechoice >}}
 
 {{< multiplechoice
@@ -971,10 +971,10 @@ inches.
   answer="3 or 1 positive, 0 negative"
   hint="Count the sign changes in $f(x)$; then find $f(-x)$ and count its sign changes."
 >}}
-3 or 1 positive, 0 negative
 0 positive, 3 or 1 negative
-2 or 0 positive, 1 negative
 1 positive, 2 or 0 negative
+2 or 0 positive, 1 negative
+3 or 1 positive, 0 negative
 {{< /multiplechoice >}}
 
 {{< multiplechoice
@@ -983,9 +983,9 @@ inches.
   hint="Count the sign changes in $f(x)$; then find $f(-x)$ and count its sign changes."
 >}}
 0 positive, 3 or 1 negative
-3 or 1 positive, 0 negative
-2 or 0 positive, 2 or 0 negative
 1 positive, 1 negative
+2 or 0 positive, 2 or 0 negative
+3 or 1 positive, 0 negative
 {{< /multiplechoice >}}
 
 ### Solve real-world applications of polynomial equations

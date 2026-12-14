@@ -74,8 +74,23 @@
  *                        axis with a nonzero tick offset is never relocated —
  *                        the author has placed it
  *   maxWidth             CSS max-width (default viewBox width + 20)
+ *   xMarks,yMarks        [{ at, label?, side?, italic? }] — a NAMED position
+ *                        on that axis (a, L, f(a), L + ε): one tick mark at
+ *                        `at` (math units, inside the window) in the numbered
+ *                        ticks' length, stroke, and colour, with `label` set
+ *                        where that axis's tick digit stands — below the
+ *                        x-axis / left of the y-axis — at the tick size, in
+ *                        italic like the axis letters (italic: false sets it
+ *                        upright), `-` printed as U+2212. side: 'above' (x) or
+ *                        'right' (y) puts it on the far side and pins it
+ *                        there; an unpinned label is relocated, knocked out,
+ *                        and offset (xTickOffset / yTickOffset) exactly as a
+ *                        tick digit is. Drawn whether or not tickLabels is
+ *                        on; `label` omitted draws a bare tick. A mark where a
+ *                        numbered tick digit is drawn, two marks at one `at`,
+ *                        and an unknown key all throw.
  *
- *   points:   [{ at:[x,y], label?, labelSide?, labelNudge?, open? }]
+ *   points:  [{ at:[x,y], label?, labelSide?, labelNudge?, open? }]
  *             labelSide: 'e','w','n','s','ne','nw','se','sw' (else auto)
  *             labelNudge: [dx,dy] px offset applied to the placed label —
  *             for the rare label that must sit a few px off its natural
@@ -463,6 +478,7 @@ export function buildGraph(props) {
     smoothCurves = [], segments = [], guides = [],
     circles = [], hyperbolas = [], polylines = [], curves = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
+    xMarks = [], yMarks = [],
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -935,6 +951,7 @@ export function buildGraph(props) {
     && tickLabels !== 'x' && tickLabels !== 'y') {
     throw new Error("tickLabels must be true, false, 'x', or 'y'")
   }
+  const digitAt = { x: [], y: [] } // math positions where a numbered tick digit is drawn
   if (tickLabels) {
     // `true` labels both axes; 'x' or 'y' labels one — source art sometimes
     // numbers only the axis the discussion reads from.
@@ -990,6 +1007,7 @@ export function buildGraph(props) {
     for (const [mx, text] of xTicks) {
       if (originShown && Math.abs(mx) < GEOMETRY_EPSILON) continue
       const cx = px([mx, 0])[0]
+      digitAt.x.push(mx)
       add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(cx), y: fmt(axisY + 4 + tickFS + xTickOffset), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'middle' }, text }
       els.push(el); xDigits.push(el)
@@ -998,6 +1016,7 @@ export function buildGraph(props) {
     for (const [my, text] of yTicks) {
       if (originShown && Math.abs(my) < GEOMETRY_EPSILON) continue
       const cy = px([0, my])[1]
+      digitAt.y.push(my)
       add('line', segAttrs([axisX - 3, cy], [axisX + 3, cy], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(axisX - 6 - yTickOffset), y: fmt(cy + 4), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'end' }, text }
       els.push(el); yDigits.push(el)
@@ -1035,6 +1054,68 @@ export function buildGraph(props) {
     strokeGapBoxes.push(...xDigitBoxes, ...yDigitBoxes)
     xDigits.forEach((el, i) => tickDigits.push({ el, box: xDigitBoxes[i], axis: 'x' }))
     yDigits.forEach((el, i) => tickDigits.push({ el, box: yDigitBoxes[i], axis: 'y' }))
+  }
+
+  // --- 3b. lettered axis marks (xMarks / yMarks) -----------------------------
+  // A NAMED position on an axis — x = a, y = L, L + ε — is one tick mark in
+  // the numbered ticks' own geometry (±3px, stroke-width 1, currentColor)
+  // with its label where that axis's digit stands, at the digit size, italic
+  // like the axis letters. The label IS a tick digit from here on: a
+  // placement obstacle, a stroke-gap box (dashed guides gap behind it), a
+  // knockout text (solid strokes pass behind it), relocated when a solid
+  // stroke crosses it, and moved by xTickOffset / yTickOffset. A `side` the
+  // author states pins it: relocation skips it, as it skips an offset row.
+  // Drawn after the numbered ticks, so a spec with no marks emits exactly
+  // what it always did.
+  const MARK_KEYS = new Set(['at', 'label', 'side', 'italic'])
+  for (const [name, marks, axis] of [['xMarks', xMarks, 'x'], ['yMarks', yMarks, 'y']]) {
+    if (!Array.isArray(marks)) throw new Error(`${name} must be an array of { at, label?, side?, italic? }`)
+    const [lo, hi] = axis === 'x' ? [xMin, xMax] : [yMin, yMax]
+    const sides = axis === 'x' ? ['below', 'above'] : ['left', 'right']
+    const seen = []
+    marks.forEach((m, n) => {
+      const where = `${name}[${n}]`
+      if (!m || typeof m !== 'object' || Array.isArray(m)) throw new Error(`${where} must be an object { at, label?, side?, italic? }`)
+      for (const key of Object.keys(m)) {
+        if (!MARK_KEYS.has(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (a mark takes at, label, side, italic)`)
+      }
+      const { at, label, side, italic = true } = m
+      if (typeof at !== 'number' || !Number.isFinite(at) || at < lo || at > hi) {
+        throw new Error(`${where} needs a finite number at inside the window [${lo}, ${hi}]`)
+      }
+      if (label !== undefined && (typeof label !== 'string' || !label.trim())) {
+        throw new Error(`${where} label must be a non-empty string — omit it for a bare tick`)
+      }
+      if (side !== undefined && !sides.includes(side)) {
+        throw new Error(`${where} side must be '${sides[0]}' (the default) or '${sides[1]}'`)
+      }
+      if (italic !== true && italic !== false) throw new Error(`${where} italic must be true or false`)
+      if (digitAt[axis].some((v) => Math.abs(v - at) < GEOMETRY_EPSILON)) {
+        throw new Error(`${where} at ${at} sits on a numbered tick digit of the ${axis}-axis — turn that axis's digits off (tickLabels) or drop the mark`)
+      }
+      if (seen.some((v) => Math.abs(v - at) < GEOMETRY_EPSILON)) throw new Error(`${where} repeats at ${at} — one mark per position`)
+      seen.push(at)
+      const fontStyle = italic ? { fontStyle: 'italic' } : {}
+      let el
+      if (axis === 'x') {
+        const cx = px([at, 0])[0]
+        add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
+        if (label === undefined) return
+        const y = side === 'above' ? axisY - 4 - 0.2 * tickFS : axisY + 4 + tickFS + xTickOffset
+        el = { tag: 'text', attrs: { x: fmt(cx), y: fmt(y), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'middle', ...fontStyle }, text: mathMinus(label) }
+      } else {
+        const cy = px([0, at])[1]
+        add('line', segAttrs([axisX - 3, cy], [axisX + 3, cy], { strokeWidth: '1' }))
+        if (label === undefined) return
+        const [x, textAnchor] = side === 'right' ? [axisX + 6, 'start'] : [axisX - 6 - yTickOffset, 'end']
+        el = { tag: 'text', attrs: { x: fmt(x), y: fmt(cy + 4), fontSize: String(tickFS), fill: 'currentColor', textAnchor, ...fontStyle }, text: mathMinus(label) }
+      }
+      els.push(el)
+      const box = tightBox(+el.attrs.x, +el.attrs.y, el.text, el.attrs.textAnchor, tickFS, italic)
+      labelBoxes.push(box)
+      strokeGapBoxes.push(box)
+      tickDigits.push({ el, box, axis, italic, pinned: side !== undefined })
+    })
   }
 
   if (quadrantLabels) {
@@ -1855,12 +1936,14 @@ export function buildGraph(props) {
   for (const d of tickDigits) {
     // An offset row or column is the author's placement: leave it alone.
     if ((d.axis === 'x' ? xTickOffset : yTickOffset) !== 0) continue
+    // ... and so is a lettered mark whose `side` the author stated.
+    if (d.pinned) continue
     if (!solidCrosses(grownBy(d.box, 1))) continue
     const moved = d.axis === 'y'
       ? { x: fmt(axisX + 6), textAnchor: 'start' }
       : { y: fmt(axisY - 4 - 0.2 * tickFS) }
     const at = { ...d.el.attrs, ...moved }
-    const cand = tightBox(+at.x, +at.y, d.el.text, at.textAnchor, tickFS)
+    const cand = tightBox(+at.x, +at.y, d.el.text, at.textAnchor, tickFS, !!d.italic)
     if (inkCrosses(grownBy(cand, 1))) continue
     const room = grownBy(cand, 2)
     if (labelBoxes.some((o) => o !== d.box && boxOverlap(room, o)) || dotNear(room)) continue

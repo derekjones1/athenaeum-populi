@@ -78,7 +78,11 @@ element the table does not cover; do not improvise one.
   (JSON, so each LaTeX backslash is doubled). The key must print `correct`,
   the retype and the half-worked line `form` or `incorrect`.
 - Hints: every item has one; it names the method or the place to look,
-  never the result.
+  never the result, the verdict of a true/false, a counterexample, or the
+  worked example that answers the same question.
+- Before you finish, read down the page's multiple choices: the key's
+  position varies wherever the options have no natural order, and no option
+  prints a neighbouring item's key.
 
 ## Figures
 
@@ -86,7 +90,10 @@ Analytic primitives only (`math.md` "Static figures"; `calculus.md`
 "Figures" for shaded areas and three-dimensional drawings): a piecewise graph is
 separate trimmed primitives with open and closed endpoints as the source
 draws them; a "generic" curve is fitted to a formula recorded in your
-ledger; never `smoothCurves`. Render each spec while you work:
+ledger; never `smoothCurves`. A letter or expression the source sets at a
+tick on an axis ($a,$ $L,$ $L+\varepsilon$) is an `xMarks`/`yMarks` entry,
+never a `texts` entry beside a bare axis; a label the source prints with no
+tick stays text. Render each spec while you work:
 `node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`,
 and compare with the PDF page. `ariaLabel` describes what is drawn. Run
 `node tools/figures/check-figure-overlaps.mjs <your page>` before you

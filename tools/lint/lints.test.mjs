@@ -4318,3 +4318,62 @@ test('a Chemistry Knowledge Check self-check whose stem lists what to say is an 
   assert.equal(hits('Some chemists say nitric oxide is colorless. Why is it?').length, 0, 'the word inside a sentence is not a listing');
   assert.equal(hits('Why is nitric oxide colorless? Say how most substances exhibit color.', 'content/life-health-sciences/biology/knowledge-check-18-20.md').length, 0, 'another book\'s check is not read');
 });
+
+test('a part label is a lone parenthesized letter, never a function argument', () => {
+  const multipart = (source) => lintHugo(source, 'content/test.md').errors.filter((error) => error.includes('multi-part'));
+  const choice = (question) => `{{< multiplechoice question="${question}" answer="false" hint="Read the theorem." >}}\ntrue\nfalse\n{{< /multiplechoice >}}`;
+  const blank = (question) => `{{< fillin question="${question}" answer="3" answerForm="decimal" hint="Add." >}}`;
+  // Calculus Volume 1 Section 2.4, exercise 165: the theorem's own endpoints.
+  assert.equal(multipart(choice('If $f(x)$ is continuous such that $f(a)$ and $f(b)$ have opposite signs, then $f(x)=0$ has exactly one solution in $[a,b].$')).length, 0);
+  assert.equal(multipart(blank("Given $g'(a)=1$ and $g'(b)=2,$ find $g'(a)+g'(b).$")).length, 0);
+  // Real part labels still fire, in prose and at the head of the stem.
+  assert.equal(multipart(choice('(a) Is $f$ continuous? (b) Is $g$ continuous?')).length, 1);
+  assert.equal(multipart(blank('Find (a) the sum and (b) the product of $1$ and $2.$')).length, 1);
+});
+
+test('the infinity legend is not a printed subject of an Evaluate prompt', () => {
+  const retype = (source) => lintHugo(source, 'content/test.md').errors.filter((error) => /retyp|printed/.test(error));
+  const blank = (question, answer) => `{{< fillin question="${question}" answer="${answer}" hint="Look at the sign of the denominator near the point." >}}`;
+  // Calculus Volume 1 Checkpoint 2.18, in the source's own words.
+  assert.deepEqual(retype(blank('Evaluate $\\lim_{x\\to1}\\tfrac{x+2}{(x-1)^2}.$ Enter a number, $\\infty$, or $-\\infty$.', '\\infty')), []);
+  assert.deepEqual(retype(blank('Evaluate $\\lim_{x\\to1^-}\\tfrac{x+2}{x-1}.$ Enter a number, $\\infty$, or $-\\infty$.', '-\\infty')), []);
+  // Only the exact legend is exempt: the key printed anywhere else still fires.
+  assert.equal(retype(blank('Evaluate $\\infty$ as the limit of $\\tfrac{1}{x^2}$ at $0.$', '\\infty')).length, 1);
+});
+
+test('a page whose every free-order multiple choice keys its first option is refused', () => {
+  const position = (source) => lintHugo(source, 'content/test.md').errors.filter((error) => error.includes('vary the correct position'));
+  const choice = (n, key, options) => `{{< multiplechoice question="Which is right, case ${n}?" answer="${key}" hint="Work it out." >}}\n${options.join('\n')}\n{{< /multiplechoice >}}`;
+  const first = [1, 2, 3, 4].map((n) => choice(n, `right ${n}`, [`right ${n}`, `wrong ${n}a`, `wrong ${n}b`]));
+  assert.equal(position(first.join('\n\n')).length, 1);
+  // One key somewhere else is enough.
+  const varied = [...first.slice(0, 3), choice(4, 'right 4', ['wrong 4a', 'right 4', 'wrong 4b'])];
+  assert.equal(position(varied.join('\n\n')).length, 0);
+  // A closed class asked in one order every time is not a free order, and
+  // neither is a two-option true/false.
+  const closed = [1, 2, 3, 4].map((n) => choice(n, 'continuous', ['continuous', 'removable discontinuity', 'jump discontinuity', 'infinite discontinuity']));
+  assert.equal(position(closed.join('\n\n')).length, 0);
+  const truth = [1, 2, 3, 4].map((n) => `{{< multiplechoice question="Statement ${n} holds." answer="true" hint="Test it." >}}\ntrue\nfalse\n{{< /multiplechoice >}}`);
+  assert.equal(position(truth.join('\n\n')).length, 0);
+});
+
+test('the infinity legend stands on every limit fill-in of a Practice group that holds an infinite key', () => {
+  const legend = 'Enter a number, $\\infty$, or $-\\infty$.';
+  const lone = (source) => lintHugo(source, 'content/test.md').errors.filter((error) => error.includes('gives their answers away'));
+  const blank = (question, answer, form = '') => `{{< fillin question="${question}" answer="${answer}"${form ? ` answerForm="${form}"` : ''} hint="Substitute, then look at the signs." >}}`;
+  const infinite = blank(`Evaluate $\\lim_{x\\to1^-}\\tfrac{x+2}{x-1}.$ ${legend}`, '-\\infty');
+  const bare = blank('Evaluate $\\lim_{x\\to7}x^2.$', '49', 'decimal');
+  const marked = blank(`Evaluate $\\lim_{x\\to7}x^2.$ ${legend}`, '49', 'decimal');
+  const page = (...groups) => `## Practice\n\n${groups.map((items, n) => `### Objective ${n + 1}\n\n${items.join('\n\n')}`).join('\n\n')}\n`;
+  // The legend on the infinite item alone names its answer class.
+  assert.equal(lone(page([infinite, bare])).length, 1);
+  assert.equal(lone(page([infinite, marked])).length, 0);
+  // Another group, and a fill-in that asks no limit, owe nothing.
+  assert.equal(lone(page([infinite, marked], [bare])).length, 0);
+  assert.equal(lone(page([infinite, blank('Find the value of $k.$', '3', 'decimal')])).length, 0);
+  // A table-cell item names the limit and asks a functional value.
+  assert.equal(lone(page([infinite, blank('Set up a table of values for $\\lim_{z\\to0}\\tfrac{z-1}{z^2(z+3)}.$ Enter entry b, the value at $z=-0.01.$', '-3378.5', 'decimal')])).length, 0);
+  // A checkpoint in the body is outside Practice.
+  assert.equal(lone(`${infinite}\n\n${bare}\n\n${page([bare])}`).length, 0);
+});
+

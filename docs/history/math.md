@@ -1016,3 +1016,115 @@ on a phone is unchecked. Section 2.5 must settle `\varepsilon` against
 
 **Cost.** Subagent tokens: authors 473k and 208k, checkers 183k and 330k,
 solvers about 160k, the area primitive 171k, the errata Clerk 67k.
+
+## Calculus Volume 1, Chapter 2 finished: Sections 2.3 to 2.5 (December 13, 2026)
+
+The pilot went on through the chapter: "The Limit Laws", "Continuity", and
+"The Precise Definition of a Limit" (modules m53492, m53489, m53493), run
+from `docs/briefs/calculus/run.md` to find what the recipe lacked before a
+chapter is run at scale. Chapter 2 is whole; the book stays `scaffolded`.
+
+**How it ran.** Prep by a new tool; one Opus author per section, three fix
+rounds each; one independent Opus checker per section (2.3: 34 of 34 keys
+agree; 2.4: 24 of 24; 2.5: every key right and all twelve "largest
+$\delta$" keys confirmed largest by calculation); one fresh re-checker for
+the chapter after the second fix round, reading only what that round
+changed (11 findings, two of substance: the Student Project's angle arcs
+marked half the angle the steps use, and a refit had given the two panels
+of the infinite-limit figure different curves); then a fresh Fable solver
+on masked pages: 98 items — the three sections' 85, the pilot's 11 whose
+`[T]` marker left the stem, and 10 on three finished pages — 95 agree, 0
+disagree, 3 "also defensible" flags, all on 2.2 and all settled as the
+pilot settled them. Two items changed in the third round were solved again
+by a second fresh solver; four whose hints alone changed kept their answers
+(a multiple choice's hint is in its hash). Eight `selfcheck` records, the
+math shelf's first in a section's Practice, read by the parent.
+
+**What the chapter ruled** (now `docs/subjects/calculus.md`, rulings 13 to
+21, and its transcription table):
+- A proof or an explanation is graded on the one choice it turns on — the
+  $\delta$ a proof chooses, the condition of continuity that fails, the
+  interval the Intermediate Value Theorem needs — and is otherwise a
+  `selfcheck` whose model answer is the source solution.
+- A bound has one right answer: the source keys "$\delta\le2$", and an item
+  that took every smaller $\delta$ would take `0.001` everywhere, so the
+  stem is pinned "Enter the largest such $\delta$." and author and checker
+  each confirm the key is the largest. Exercise 181's printed bound is not
+  (the drawn curve gives $\sqrt5-2\approx0.236,$ the key says 0.25); it is
+  left unasked and logged.
+- Continuity questions are one multiple choice over a fixed class
+  (`continuous`, `removable`, `jump`, `infinite discontinuity`).
+- The infinity legend marks a Practice group, not a source set: regrouping
+  by objective had left it only on the infinite-keyed items of three
+  groups, where it gave their answers away.
+- A multiple choice with no natural option order varies its key's position.
+  The parent's own rulings had listed the key first, and every such item on
+  2.4 and 2.5 was keyed in position one.
+- A hint never states a true/false verdict or asks a question whose answer
+  is the key; an author item never asks for what the page prints.
+
+**What the tools learned**, each with a test:
+- `tools/source/calculus-prep.py` — `inventory`, `shapes`, `pages`,
+  `run-facts`: the chapter's modules, checkpoint and exercise numbers,
+  answer shapes, PDF renders, and a run-facts draft. It found that Section
+  2.3's first checkpoint is 2.11, which the parent had assumed was 2.10.
+- The grader reads `\epsilon`, `ε`, and `ϵ` as `\varepsilon` (MathLive's
+  "epsilon" shortcut types `\epsilon`; before, a right answer in the other
+  spelling was marked wrong), and a typed `δ` and `∞` as the commands.
+- graph-core gained `xMarks` and `yMarks`: a tick with a letter or an
+  expression at a named position on an axis ($a,$ $L+\varepsilon$), with
+  errors for a mark outside the window, on a numbered tick, or repeated.
+  All 1,588 existing specs build byte-identically. Sections 2.1 and 2.2
+  were brought to it (Figures 2.4 to 2.6 and 2.20).
+- Four lints: the infinity legend on every limit fill-in of a Practice
+  group that holds an infinite key; the key's position across a page's
+  free-order multiple choices; `$f(a)$` no longer read as a part label
+  "(a)"; and the legend no longer read as a retyped subject.
+- `verify-source-keys` reads a model answer that is one mathematical
+  statement by the characters it prints (Checkpoint 2.29's verbatim line
+  had been called a 50% departure), and `verify-replay` exempts the two
+  exact $\delta$ pins as it exempts the legend (`VARIABLE_PINS`).
+
+**Finished pages touched.** The key-position lint fired on three: Prealgebra
+5.7 (two estimate items, keys both fourth), Precalculus 3.6 (four
+Descartes' Rule items, keys all first), and Precalculus 4.2 (five end
+behavior and asymptote items, keys all first). Their options were put in a
+natural order (bounds ascending; the count of positive roots ascending;
+one fixed order for the four end behaviors), no stem or key changed, and
+the ten items were solved again with the chapter. On 2.2 the `[T]` marker
+left eleven stems, as the transcription table already said.
+
+**Source.** Errata 4275–4289: exercise 123's key against its drawn curve;
+a figure link that points at its own figure; "making sure that." before
+its condition; exercise 97's limit variable; "if the function continuous";
+the rocket exercise 171, whose key needs the magnitude of a negative force
+and a value of $g$ the book never gives; exercise 131's answer, which
+classifies nothing; Checkpoint 2.27's missing parentheses; Figure 2.40,
+which draws $y=3x$ under the label $2x+1$; exercise 181's bound; exercise
+195's sign; exercise 205's solution, which is not a proof; Figure 2.28's
+alt text and its misplaced tick labels; and a stray semicolon in
+Archimedes' dates. Ten suspicions reviewed and not errata.
+
+**Baselines.** Replayed 10,953 → 10,996; exercises 20,944 → 21,029;
+confirmed 9,501 → 9,504.
+
+**What the next chapter should know.**
+- Authors build their page from a template of their own: a parent edit to
+  a page between rounds is lost unless the fix message names it. Say
+  "re-read the file before editing" in every fix message, and check the
+  parent's edit survived.
+- `verify:replay` is not part of `verify-section` or `npm test`; it runs
+  inside `baseline:update`. Run it on each page before the blind solve.
+- A fitted curve was sent back three times in this chapter (a plateau, two
+  panels with different curves, a tip short of the grid). The checker's
+  brief now asks for the slope at both ends and, for a figure in panels,
+  whether the panels draw one curve.
+- Hollow dots are drawn unfilled, so an axis or a curve shows through
+  them, in every book; a knockout behind the dot is an engine change that
+  touches every graph and was left for Derek to decide.
+
+**Cost.** Subagent tokens, each agent's last reported figure: authors about
+430k, 319k, and 345k across three rounds each; checkers 280k, 233k, 205k;
+the re-checker 216k; solvers 259k and 62k; the prep tool 174k; the marks
+primitive 188k; the pilot-page fixer 97k; the errata Clerk 82k — about 2.9
+million for three sections and the kit, before the parent.
