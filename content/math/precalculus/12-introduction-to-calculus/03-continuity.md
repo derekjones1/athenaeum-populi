@@ -46,13 +46,13 @@ A function that has any hole or break in its graph is known as a **discontinuous
 So how can we decide if a function is continuous at a particular number? We can check three different conditions. Let's use the function $y=f(x)$ represented below as an example.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"An increasing curve on the window from x = -2 to 6, y = -1 to 7, with an open circle on the curve where x equals a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"An increasing curve on the window from x = -2 to 6, y = -1 to 7, with an open circle on the curve where x equals a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 **Condition 1** According to Condition 1, the function $f(a)$ defined at $x=a$ must exist. In other words, there is a $y$-coordinate at $x=a$ as in the figure below.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The same increasing curve, still with an open circle at x = a, plus a separate filled point directly below the hole, labeled f(a).","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true},{"at":[2,1],"label":"f(a)"}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"The same increasing curve, still with an open circle at x = a, plus a separate filled point directly below the hole, labeled f(a).","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true},{"at":[2,1],"label":"f(a)"}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 **Condition 2** According to Condition 2, at $x=a$ the limit, written $\lim_{x\to a}f(x)$, must exist. This means that at $x=a$ the left-hand limit must equal the right-hand limit. Notice as the graph of $f$ in the figures above approaches $x=a$ from the left and right, the same $y$-coordinate is approached. Therefore, Condition 2 is satisfied. However, there could still be a hole in the graph at $x=a$.
@@ -62,31 +62,31 @@ So how can we decide if a function is continuous at a particular number? We can 
 Satisfying all three conditions means that the function is continuous. All three conditions are satisfied for the function represented below, so the function is continuous at $x=a$.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The same increasing curve with a single filled point sitting on the curve itself at x = a, labeled f(a), with no hole anywhere.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"label":"f(a)","labelSide":"w"}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"The same increasing curve with a single filled point sitting on the curve itself at x = a, labeled f(a), with no hole anywhere.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"label":"f(a)","labelSide":"w"}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 The next several figures provide several examples of graphs of functions that are not continuous at $x=a$ and the condition or conditions that fail.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The increasing curve with an open circle at x = a and no filled point anywhere on the vertical line through a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"The increasing curve with an open circle at x = a and no filled point anywhere on the vertical line through a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *Condition 2 is satisfied. Conditions 1 and 3 both fail.*
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The increasing curve with an open circle at x = a and a separate filled point directly below it, labeled f(a).","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true},{"at":[2,1],"label":"f(a)"}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"The increasing curve with an open circle at x = a and a separate filled point directly below it, labeled f(a).","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true},{"at":[2,1],"label":"f(a)"}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *Conditions 1 and 2 are both satisfied. Condition 3 fails.*
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A piecewise increasing graph: one branch rises from the lower left to a filled point at x = a, and a second branch begins lower, at an open circle directly below that filled point, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3]},{"at":[2,2],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"A piecewise increasing graph: one branch rises from the lower left to a filled point at x = a, and a second branch begins lower, at an open circle directly below that filled point, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3]},{"at":[2,2],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *Condition 1 is satisfied. Conditions 2 and 3 fail.*
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A piecewise increasing graph like the previous one, but with no filled point anywhere: one branch rises from the lower left to an open circle at x = a, and a second branch begins lower, at a separate open circle directly below it, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3],"open":true},{"at":[2,2],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"A piecewise increasing graph like the previous one, but with no filled point anywhere: one branch rises from the lower left to an open circle at x = a, and a second branch begins lower, at a separate open circle directly below it, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3],"open":true},{"at":[2,2],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 *Conditions 1, 2, and 3 all fail.*
@@ -108,7 +108,7 @@ Discontinuity can occur in different ways. We saw in the previous section that a
 As an example, look at the graph of the function $y=f(x)$ below. Notice as $x$ approaches $a$ how the output approaches different values from the left and from the right.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A piecewise increasing graph: one branch rises from the lower left to a filled point at x = a, and a second branch begins lower, at an open circle directly below that filled point, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3]},{"at":[2,2],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"A piecewise increasing graph: one branch rises from the lower left to a filled point at x = a, and a second branch begins lower, at an open circle directly below that filled point, then continues rising to the upper right.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"to":2,"arrows":"start"},{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":2,"from":2,"arrows":"end"}],"points":[{"at":[2,3]},{"at":[2,2],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 {{< callout type="info" >}}
@@ -120,7 +120,7 @@ As an example, look at the graph of the function $y=f(x)$ below. Notice as $x$ a
 Some functions have a discontinuity, but it is possible to redefine the function at that point to make it continuous. This type of function is said to have a removable discontinuity. Let's look at the function $y=f(x)$ represented by the graph below. The function has a limit. However, there is a hole at $x=a$. The hole can be filled by extending the domain to include the input $x=a$ and defining the corresponding output of the function at that value as the limit of the function at $x=a$.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"The increasing curve with an open circle at x = a and no filled point anywhere on the vertical line through a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}
+{"ariaLabel":"The increasing curve with an open circle at x = a and no filled point anywhere on the vertical line through a.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"curves":[{"kind":"arctangent","a":3,"b":0.6,"h":2,"k":3,"arrows":true}],"points":[{"at":[2,3],"open":true}],"xMarks":[{"at":2,"label":"a"}]}
 {{< /apfigure >}}
 
 {{< callout type="info" >}}

@@ -2423,6 +2423,38 @@ test('figure-hand-ticks: three numeric text annotations on their own values are 
   assert.deepEqual(nl('{"ariaLabel":"x.","min":0,"max":6,"annotations":[{"kind":"text","at":0.5,"label":"← smaller"},{"kind":"text","at":5.5,"label":"larger →"}]}'), []);
 });
 
+// figure-axis-letter (December 13, 2026): Precalculus 12.1 and 12.3 named
+// x = a with a `texts` entry under a bare axis — no tick, the label size, a
+// guessed offset. xMarks / yMarks draw it; the lint refuses the old form.
+const axisLetters = (json) => lintHugo(APFIG('graph', json), SECTION).errors.filter((e) => e.includes('figure-axis-letter'));
+const BARE = '"ariaLabel":"A curve.","xMin":-2,"xMax":6,"yMin":-1,"yMax":7,"unit":26,"grid":false';
+
+test('figure-axis-letter: a letter under the x-axis where something stands is a hand-set mark', () => {
+  // 12.3: an open point on the curve above x = a
+  const hole = axisLetters(`{${BARE},"points":[{"at":[2,3],"open":true}],"texts":[{"at":[2,-0.45],"text":"a","anchor":"middle","italic":true}]}`);
+  assert.equal(hole.length, 1, hole.join('; '));
+  assert.match(hole[0], /^L1: apfigure: figure-axis-letter: the texts entry "a" names the position x = 2 on the x-axis by hand — a named axis position is a xMarks entry \(\{"at":2,"label":"a"\}\)/);
+  // Calculus 2.4: the letter stood 0.3 left of its dashed asymptote to dodge it
+  assert.equal(axisLetters('{"ariaLabel":"x.","xMin":-4.8,"xMax":4.8,"yMin":-4.8,"yMax":4.8,"unit":20,"grid":false,"lines":[{"x":2,"dashed":true,"arrows":false}],"texts":[{"at":[1.7,-0.6],"text":"a","italic":true,"fontSize":11}]}').length, 1);
+  // Precalculus 1.3: the ends of a curve, a guide, and f(b) left of the y-axis through dx
+  const span = axisLetters('{"ariaLabel":"x.","xMin":0,"xMax":8,"yMin":0,"yMax":6,"xUnit":34,"yUnit":30,"grid":false,"quadratics":[{"a":-0.555556,"b":4.444444,"c":-3.888889,"from":1,"to":7,"arrows":false}],"guides":[[4,5]],"texts":[{"at":[1,-0.15],"text":"a","dy":16},{"at":[4,-0.15],"text":"b","dy":16},{"at":[7,-0.15],"text":"c","dy":16},{"at":[0,5],"text":"f(b)","anchor":"end","dx":-6,"dy":4}]}');
+  assert.equal(span.length, 4, span.join('; '));
+  assert.match(span[3], /"f\(b\)" names the position y = 5 on the y-axis by hand — a named axis position is a yMarks entry/);
+  // Calculus 2.2: subscripts, and a dashed segment standing on the axis
+  assert.equal(axisLetters('{"ariaLabel":"x.","xMin":0,"xMax":10,"yMin":0,"yMax":6,"unit":22,"grid":false,"segments":[{"from":[0,4],"to":[5,4]},{"from":[5,0],"to":[5,5.2],"dashed":true}],"texts":[{"at":[-0.7,4],"text":"ρ₁"},{"at":[5,-0.7],"text":"xSF"},{"at":[5,-1.4],"text":"a − δ"}]}').length, 2, 'the third is 31px down, out of the digit row');
+});
+
+test('figure-axis-letter: a length, a curve name, a number, and a mark are not hand-set marks', () => {
+  // the δ between two feet, the c under an ellipse's leg: nothing stands at a midpoint
+  assert.deepEqual(axisLetters(`{${BARE},"segments":[{"from":[1,0],"to":[1,3]},{"from":[4,0],"to":[4,3]}],"texts":[{"at":[2.5,-0.45],"text":"δ"}]}`), []);
+  assert.deepEqual(axisLetters('{"ariaLabel":"x.","xMin":-7,"xMax":7,"yMin":-4,"yMax":4,"unit":30,"grid":false,"points":[{"at":[4,0]},{"at":[0,3]}],"segments":[{"from":[0,0],"to":[4,0]},{"from":[4,0],"to":[0,3]}],"texts":[{"at":[2,-0.55],"text":"c","anchor":"middle"}]}'), []);
+  // an arrow's tail that happens to share a height does not stand on the y-axis
+  assert.deepEqual(axisLetters(`{${BARE},"segments":[{"from":[4,4.6],"to":[3,0.1],"arrows":"end"}],"texts":[{"at":[-0.6,4.5],"text":"ε"}]}`), []);
+  // above the axis, a sentence, a number (figure-hand-ticks reads those), and the mark itself
+  assert.deepEqual(axisLetters(`{${BARE},"points":[{"at":[2,3]}],"texts":[{"at":[2,0.5],"text":"a"},{"at":[2,-0.45],"text":"the hole"},{"at":[2,-0.45],"text":"2"}]}`), []);
+  assert.deepEqual(axisLetters(`{${BARE},"points":[{"at":[2,3],"open":true}],"xMarks":[{"at":2,"label":"a"}]}`), []);
+});
+
 test('figure-hand-ticks: two π texts on one row are a hand tick row', () => {
   const errors = handTicks(`{${SINE},"texts":[{"at":[3.14159,-1.35],"text":"π"},{"at":[6.28319,-1.35],"text":"2π"}]}`);
   assert.equal(errors.length, 1, errors.join('; '));

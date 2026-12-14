@@ -152,6 +152,75 @@ function handTickErrors(spec) {
 }
 
 /**
+ * figure-axis-letter — a named position on an axis set as a `texts` entry.
+ * Until December 12, 2026 the engine could not name a position: Precalculus
+ * 12.1 and 12.3 (and 1.3, Calculus 2.1, 2.2, and 2.4 after them) wrote the
+ * letter — a, b, c, f(b), ρ₁ — as a `texts` entry under a bare axis. That
+ * letter has no tick, prints at the 13px label size unless the author set
+ * the size by hand, sits at an offset the author guessed (2.4's "a" stood
+ * 0.3 to the left of its asymptote to dodge it), and is outside the knockout
+ * and the relocation a tick digit gets. `xMarks` / `yMarks` draw it now.
+ *
+ * A `texts` entry is such a letter when all three hold:
+ *   1. its text is a name — a letter with at most three more letters,
+ *      subscripts, or primes (a, x₀, ρ₁, xSF), a function of one (f(a)), or
+ *      two of those and digits joined by + or − (a − δ, L + ε);
+ *   2. it stands where that axis's digits stand: 6 to 30px below the x-axis
+ *      or 4 to 40px left of the y-axis, offsets (dx, dy) included;
+ *   3. something the spec draws stands at its coordinate on that axis
+ *      (within 8px): a point, the end of a segment that touches the axis, a
+ *      guide, a line `x` / `y`, the `from` / `to` of a curve or an area.
+ * The third is what tells a position from a length: the δ between a and
+ * a + δ, the c under an ellipse's leg, the r under a radius sit at a
+ * midpoint, where nothing stands.
+ */
+const AXIS_NAME = '[A-Za-zα-ωΑ-Ω][A-Za-z₀-₉′\']{0,3}';
+const AXIS_TERM = `(?:[A-Za-z]\\(${AXIS_NAME}\\)|${AXIS_NAME}|\\d+)`;
+const AXIS_LETTER = new RegExp(`^(?=.*[A-Za-zα-ωΑ-Ω])${AXIS_TERM}(?: [+−–-] ${AXIS_TERM})?$`);
+const AXIS_CURVE_FAMILIES = Object.freeze(['quadratics', 'cubics', 'polynomials', 'rationals', 'curves', 'areas']);
+
+function axisLetterErrors(spec) {
+  const errors = [];
+  const list = (key) => (Array.isArray(spec[key]) ? spec[key] : []).filter((e) => e && typeof e === 'object');
+  const pair = (v) => Array.isArray(v) && Number.isFinite(v[0]) && Number.isFinite(v[1]);
+  const unit = Number.isFinite(spec.unit) ? spec.unit : 20;
+  const scale = [Number.isFinite(spec.xUnit) ? spec.xUnit : unit, Number.isFinite(spec.yUnit) ? spec.yUnit : unit];
+  // every coordinate something stands at, per axis: [x values, y values]
+  const stands = [[], []];
+  const put = (xy) => { if (pair(xy)) { stands[0].push(xy[0]); stands[1].push(xy[1]); } };
+  for (const p of list('points')) put(p.at);
+  // a segment stands on an axis where one of its ends touches that axis
+  for (const s of list('segments')) {
+    for (const end of [s.from, s.to]) {
+      if (!pair(end)) continue;
+      if (end[1] === 0) stands[0].push(end[0]);
+      if (end[0] === 0) stands[1].push(end[1]);
+    }
+  }
+  for (const g of Array.isArray(spec.guides) ? spec.guides : []) put(g);
+  for (const l of list('lines')) {
+    if (Number.isFinite(l.x)) stands[0].push(l.x);
+    if (Number.isFinite(l.y) && l.slope === undefined) stands[1].push(l.y);
+  }
+  for (const family of AXIS_CURVE_FAMILIES) {
+    for (const c of list(family)) for (const key of ['from', 'to']) if (Number.isFinite(c[key])) stands[0].push(c[key]);
+  }
+  for (const t of list('texts')) {
+    if (!pair(t.at) || typeof t.text !== 'string' || !AXIS_LETTER.test(t.text.trim())) continue;
+    const px = [t.at[0] * scale[0] + (Number(t.dx) || 0), -t.at[1] * scale[1] + (Number(t.dy) || 0)];
+    for (const [axis, along, band, prop] of [['x', 0, px[1] >= 6 && px[1] <= 30, 'xMarks'], ['y', 1, px[0] <= -4 && px[0] >= -40, 'yMarks']]) {
+      if (!band) continue;
+      const at = stands[along].find((v) => Math.abs(v - t.at[along]) * scale[along] <= 8);
+      if (at === undefined) continue;
+      errors.push(`figure-axis-letter: the texts entry "${t.text.trim()}" names the position ${axis} = ${+Number(at).toFixed(3)} on the ${axis}-axis by hand — `
+        + `a named axis position is a ${prop} entry ({"at":${+Number(at).toFixed(3)},"label":"${t.text.trim()}"}): the engine draws its tick and sets the letter in the digit row`);
+      break;
+    }
+  }
+  return errors;
+}
+
+/**
  * Validate one figure spec — an apfigure body, or a spec-JSON graph option in
  * a multiplechoice. One implementation for both callers, so the two rules can
  * never drift (tools/lib/content.mjs is the precedent: one shortcode grammar per
@@ -190,6 +259,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
       }
     }
     errors.push(...handTickErrors(spec));
+    errors.push(...axisLetterErrors(spec));
   }
   if (kind === 'numberline') errors.push(...handTickErrors(spec));
   try {

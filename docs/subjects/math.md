@@ -544,7 +544,16 @@ alone, in three ways:
    across its axis and pins it there, out of relocation. A mark where a
    numbered digit is drawn, two marks at one `at`, an `at` outside the window,
    and an unknown key are errors. A named axis position is never a `texts`
-   entry beside a bare axis: the letter needs its tick.
+   entry beside a bare axis: the letter needs its tick. The
+   `figure-axis-letter` lint refuses one — a `texts` entry that is a name
+   ($a,$ $x_0,$ $f(b),$ $a-\delta$), stands in the digit row or column, and
+   has something of the figure standing at its coordinate (a point, a
+   segment that touches the axis, a guide, a line, the end of a curve or an
+   area). A length between two feet (the $\delta$ under an interval, the
+   $c$ under an ellipse's leg) stays a `texts` entry. Where the label would
+   touch a stroke at its tick (5.3's 12/13 against the unit circle's rim), a
+   mark with no `label` draws the tick and the label stays a `texts` entry
+   clear of it.
 
 **Write line labels with no `labelSide`/`labelAt` pins first** and let the
 engine choose — a pin is honored even into a collision, so state one only to
@@ -754,7 +763,10 @@ grid is meant to show.
 compound set — $(-\infty,2)\cup(2,\infty)$, $[1,3]\cup(5,\infty)$ — with
 `intervals`: one entry per heavy stretch, each `{ from?, to?, fromType?,
 toType? }`. Omit `from` or `to` to run that end to the arrow, and mark
-excluded endpoints `'open'` so they render hollow. `fromType`/`toType` also
+excluded endpoints `'open'` so they render hollow (a hollow circle, like
+an open point of a graph — `"open": true` — is knocked out of every stroke
+under it: no baseline, axis, gridline, curve, or shading shows through the
+hole, and no spec fills it or stops a curve short of it by hand). `fromType`/`toType` also
 take `'paren'` or `'bracket'`, which draw the interval-notation glyph on
 the axis instead of a circle — `(` or `[` at a `from`, `)` or `]` at a
 `to` — with the stretch running from the glyph and, under a paren, no tick. The layout checker exempts a lone `(` `)` `[` `]`

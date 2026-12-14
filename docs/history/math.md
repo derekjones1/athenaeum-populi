@@ -1121,10 +1121,64 @@ confirmed 9,501 → 9,504.
   whether the panels draw one curve.
 - Hollow dots are drawn unfilled, so an axis or a curve shows through
   them, in every book; a knockout behind the dot is an engine change that
-  touches every graph and was left for Derek to decide.
+  touches every graph and was left for Derek to decide. (Decided and done
+  the same day: the next entry.)
 
 **Cost.** Subagent tokens, each agent's last reported figure: authors about
 430k, 319k, and 345k across three rounds each; checkers 280k, 233k, 205k;
 the re-checker 216k; solvers 259k and 62k; the prep tool 174k; the marks
 primitive 188k; the pilot-page fixer 97k; the errata Clerk 82k — about 2.9
 million for three sections and the kit, before the parent.
+
+## Hollow dots knocked out, and a lint for a letter on an axis (December 13, 2026)
+
+Derek's rulings on the chapter 2 close-out's three open items, applied by
+the parent in one session with no subagent.
+
+**Hollow dots.** A hollow dot was a ring with `fill: none`: the axis, a
+gridline, and the curve drawn to its open end ran through the hole. The
+engine cannot fill the ring with a page colour (tinted callouts, dark
+mode), so the strokes are masked out of the hole by the mask the tick
+digits already use: `knockout` is now `{ texts, dots }`, `dots` naming the
+hollow `<circle>` elements, and `figure-svg.mjs` adds a black disc per dot,
+out to the ring's centre line. It covers an open point of a graph and an
+open marker or interval end of a number line (whose baseline and shaded
+ray ran through the circle), and it is not an option: `tickKnockout: false`
+is about the digits. A figure with no hollow dot and no tick digit still
+serializes byte for byte as before (the capture's test now uses the
+capture with its one hollow dot filled). The fifteen pages that draw one —
+Calculus 2.2 to 2.5, Precalculus 1.2, 1.5, 2.4, 3.2, 3.4, 3.7, 12.1 to
+12.4, and Knowledge Check 7–12 — change on the page with no spec edit.
+The hand-authored inline `<svg>` circles of Prealgebra, Elementary
+Algebra, and Intermediate Algebra chapter 1 are counters and fraction
+circles, not dots, and are untouched.
+
+**A letter on an axis.** `figure-axis-letter` (an error, every book)
+refuses a `texts` entry that names an axis position — the rule is in
+`docs/subjects/math.md`, "Static figures", tick rule 5. It fired on 19
+figures of eight pages, all converted to `xMarks` / `yMarks`: Calculus
+2.1 (two: $a,$ $b$), 2.2 (the shock-wave figure: $\rho_1,$ $\rho_2,$
+$x_{SF}$), 2.4 (two: the asymptote's $a,$ which had stood 0.3 to the left
+of its line, and the Intermediate Value Theorem's $c$); Precalculus 1.3
+(one: $a,$ $b,$ $c,$ $f(b)$), 5.2 (one: the foot $x,$ and the hand-drawn
+tick and "3/7" on the $y$-axis with it), 5.3 (one: $y$ and both hand-drawn
+ticks; "12/13" keeps its `texts` entry beside a bare mark, because the
+label centred on its tick touches the circle's rim), 12.1 (two), and 12.3
+(nine). The first draft of the rule, without its third condition, fired
+on 49 pages — every $\theta,$ $t,$ $r,$ and $\delta$ near an axis — which
+is why the rule asks that something stand at the coordinate. Each of the
+19 was rendered and read against its `ariaLabel`; no label, item, key, or
+hint changed.
+
+**The worktree.** `.claude/worktrees/agent-aa34769bdbaf30e77` and its
+branch were removed after each of its five uncommitted files' added lines
+was found in the committed tree.
+
+**What the next chapter should know.**
+- A named axis position is a mark from the first draft; the lint's message
+  prints the entry to write.
+- A hollow dot needs nothing from the author: draw the curve to the point
+  and set `"open": true`.
+- A number that names one axis position by hand (5.2's "3/7" with its
+  drawn tick) is the same defect, and the lint cannot see it: one or two
+  numbers on a row are also a unit circle's intercept labels.

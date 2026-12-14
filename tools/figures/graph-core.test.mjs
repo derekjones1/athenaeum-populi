@@ -1537,8 +1537,71 @@ const NO_DIGIT_SVG_BEFORE = [
   '</svg>',
 ].join('\n');
 
-test('a figure with no tick digits serializes byte-identically to the pre-knockout engine', () => {
-  assert.equal(toSvgString(NO_DIGIT_SPEC), NO_DIGIT_SVG_BEFORE);
+// The capture holds one hollow dot, which has been knocked out of the strokes
+// since December 13, 2026 (below). With that dot filled the figure has
+// nothing to mask and is the capture, but for the dot's own line.
+const NO_HOLE_SPEC = { ...NO_DIGIT_SPEC, points: [{ at: [1, 2], label: 'P' }, { at: [-1, 0] }] };
+const NO_HOLE_SVG_BEFORE = NO_DIGIT_SVG_BEFORE.replace(
+  '<circle cx="66" cy="86" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>',
+  '<circle cx="66" cy="86" r="4" fill="currentColor"/>',
+);
+
+test('a figure with no tick digits and no hollow dot serializes byte-identically to the pre-knockout engine', () => {
+  assert.notEqual(NO_HOLE_SVG_BEFORE, NO_DIGIT_SVG_BEFORE);
+  assert.equal(buildGraph(NO_HOLE_SPEC).knockout, null);
+  assert.equal(toSvgString(NO_HOLE_SPEC), NO_HOLE_SVG_BEFORE);
+});
+
+// ---------------------------------------------------------------------------
+// Hollow-dot knockout (December 13, 2026). A hollow dot was a ring with
+// `fill: none`, so the axis, a gridline, and the curve drawn to its open end
+// all ran through the hole — in every book. The ring cannot be filled with a
+// page colour (tinted callouts, dark mode), so the strokes are masked out of
+// the hole instead, by the mask the tick digits already use.
+test('a hollow dot is knocked out of every stroke: a black disc in the mask, the ring unmasked', () => {
+  const g = buildGraph(NO_DIGIT_SPEC);
+  const ring = g.els.find((e) => e.tag === 'circle' && e.attrs.fill === 'none');
+  assert.deepEqual(g.knockout, { texts: [], dots: [ring] }, 'the SAME object as in els; the filled dot is not named');
+  const [mask, group, ...rest] = figureNodes(g, 'k');
+  assert.deepEqual(mask.children.slice(1), [{ tag: 'circle', attrs: { cx: 66, cy: 86, r: '4', fill: '#000' } }]);
+  assert.equal(group.attrs.mask, 'url(#k)');
+  assert.ok(group.children.every((n) => STROKE_TAG.test(n.tag)) && group.children.length > 0);
+  assert.ok(rest.includes(ring), 'the ring paints over the masked strokes');
+  assert.ok(!rest.some((n) => STROKE_TAG.test(n.tag)), 'no stroke escapes the mask');
+  // with the hole's disc and the mask's wrapper removed, the ink is the capture's
+  const ink = (svg) => svg.split('\n').map((l) => l.trim()).filter((l) => !/^<\/?(mask|g)[ >]|^<rect [^>]*fill="#fff"|fill="#000"/.test(l)).sort();
+  assert.deepEqual(ink(toSvgString(NO_DIGIT_SPEC)), ink(NO_DIGIT_SVG_BEFORE));
+});
+
+test('a hollow dot shares the mask with the tick digits, and tickKnockout: false keeps the hole', () => {
+  const spec = { ...RECIPROCAL, points: [{ at: [1, 1], open: true }, { at: [2, 0.5] }] };
+  const g = buildGraph(spec);
+  assert.equal(g.knockout.dots.length, 1);
+  assert.equal(g.knockout.texts.length, digitEls(g).length);
+  const svg = toSvgString(spec);
+  assert.equal(svg.match(/<mask /g).length, 1, 'one mask for both');
+  assert.equal(svg.slice(svg.indexOf('<mask '), svg.indexOf('</mask>')).match(/<circle [^>]*fill="#000"\/>/g).length, 1);
+  assert.deepEqual(figureNodes(g, 'k').slice(-g.knockout.texts.length), g.knockout.texts, 'the digits still paint last');
+  const off = buildGraph({ ...spec, tickKnockout: false });
+  assert.deepEqual(off.knockout.texts, [], 'the digits opted out');
+  assert.equal(off.knockout.dots.length, 1, 'a hollow dot is hollow regardless');
+});
+
+test('a number line knocks its open circles out of the baseline and the shaded ray', () => {
+  const ray = buildNumberLine({ min: -3, max: 3, ariaLabel: 't', marker: { at: 1, type: 'open' }, shade: 'right' });
+  assert.equal(ray.knockout.dots.length, 1);
+  const [mask, group] = figureNodes(ray, 'k');
+  const hole = mask.children[1];
+  assert.deepEqual([hole.tag, hole.attrs.r, hole.attrs.fill], ['circle', '5', '#000']);
+  assert.equal(hole.attrs.cx, ray.knockout.dots[0].attrs.cx);
+  assert.ok(group.children.some((n) => n.tag === 'line' && n.attrs.strokeWidth === '3.5'), 'the ray is masked');
+  const set = buildNumberLine({ min: -3, max: 3, ariaLabel: 't', intervals: [{ to: 0, toType: 'open' }, { from: 1, fromType: 'closed', to: 2, toType: 'open' }] });
+  assert.equal(set.knockout.dots.length, 2, 'the closed end is not a hole');
+  for (const spec of [{ marker: { at: 1, type: 'closed' }, shade: 'left' }, { marker: { at: 1, type: 'paren' }, shade: 'left' }, { points: [{ at: 2 }] }]) {
+    const g = buildNumberLine({ min: -3, max: 3, ariaLabel: 't', ...spec });
+    assert.equal(g.knockout, null);
+    assert.equal(figureNodes(g, 'k'), g.els, 'nothing hollow, the flat list as before');
+  }
 });
 
 // ---------------------------------------------------------------------------
@@ -2085,7 +2148,7 @@ test('xMarks / yMarks: malformed marks throw a clear error', () => {
 
 test('xMarks / yMarks: a spec with no marks (or empty arrays) serializes byte for byte as before', () => {
   // NO_DIGIT_SVG_BEFORE pins the no-marks output; empty arrays change nothing
-  assert.equal(toSvgString({ ...NO_DIGIT_SPEC, xMarks: [], yMarks: [] }), NO_DIGIT_SVG_BEFORE);
+  assert.equal(toSvgString({ ...NO_HOLE_SPEC, xMarks: [], yMarks: [] }), NO_HOLE_SVG_BEFORE);
   for (const spec of [RECIPROCAL, { ...GRID, ariaLabel: 't', tickLabels: true, xTickOffset: 4, quadratics: [{ a: 1 }] }]) {
     assert.equal(toSvgString({ ...spec, xMarks: [], yMarks: [] }), toSvgString(spec));
   }

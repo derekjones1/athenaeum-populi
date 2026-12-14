@@ -24,6 +24,13 @@
  *     3. everything else in order — texts and plotted dots (a dot stays
  *        unmasked so a digit's halo never nicks it) — with the knockout
  *        digits last.
+ *
+ *   knockout { dots } → the hollow dots (an open point, an excluded end of a
+ *   number-line interval). Each adds a black disc to the same mask, out to
+ *   the centre line of its ring, so no axis, gridline, curve, or shading
+ *   shows through the hole: the page shows through instead, whatever its
+ *   colour. The ring itself is a dot — unmasked, painted over the strokes —
+ *   and covers the disc's edge. `texts` and `dots` are each optional.
  */
 
 const SVGNS = 'http://www.w3.org/2000/svg'
@@ -48,14 +55,15 @@ const MASK_BOUNDS = { x: '-10000', y: '-10000', width: '20000', height: '20000' 
 export function figureNodes(g, knockoutId) {
   const knockout = g.knockout
   if (!knockout) return g.els
-  const digits = new Set(knockout.texts)
+  const texts = knockout.texts ?? []
+  const digits = new Set(texts)
   const strokes = [], rest = []
   for (const el of g.els) {
     if (digits.has(el)) continue
     if (STROKE_TAGS.has(el.tag)) strokes.push(el)
     else rest.push(el)
   }
-  const halo = knockout.texts.map(({ attrs, text }) => ({
+  const halo = texts.map(({ attrs, text }) => ({
     tag: 'text',
     attrs: {
       x: attrs.x, y: attrs.y, fontSize: attrs.fontSize,
@@ -65,15 +73,18 @@ export function figureNodes(g, knockoutId) {
     },
     text,
   }))
+  const holes = (knockout.dots ?? []).map(({ attrs }) => ({
+    tag: 'circle', attrs: { cx: attrs.cx, cy: attrs.cy, r: attrs.r, fill: '#000' },
+  }))
   return [
     {
       tag: 'mask',
       attrs: { id: knockoutId, maskUnits: 'userSpaceOnUse', ...MASK_BOUNDS },
-      children: [{ tag: 'rect', attrs: { ...MASK_BOUNDS, fill: '#fff' } }, ...halo],
+      children: [{ tag: 'rect', attrs: { ...MASK_BOUNDS, fill: '#fff' } }, ...halo, ...holes],
     },
     { tag: 'g', attrs: { mask: `url(#${knockoutId})` }, children: strokes },
     ...rest,
-    ...knockout.texts,
+    ...texts,
   ]
 }
 

@@ -639,7 +639,7 @@ Thus, according to the table above, if an object with mass 100 kg is traveling a
 Shock waves arise in many physical applications, ranging from supernovas to detonation waves. A graph of the density of a shock wave with respect to distance, $x,$ is shown here. We are mainly interested in the location of the front of the shock, labeled $x_{\text{SF}}$ in the diagram.
 
 {{< apfigure kind="graph" >}}
-{"ariaLabel":"A graph of the density ρ of a shock wave against distance x. The density is constant at the level ρ₁ from x = 0 up to the shock front x_SF, marked by a dashed vertical line, and constant at the lower level ρ₂ to the right of x_SF.","xMin":0,"xMax":10,"yMin":0,"yMax":6,"unit":22,"grid":false,"tickLabels":false,"yLabel":"ρ","segments":[{"from":[0,4],"to":[5,4]},{"from":[5,2],"to":[9,2]},{"from":[5,0],"to":[5,5.2],"dashed":true}],"texts":[{"at":[-0.7,4],"text":"ρ₁"},{"at":[-0.7,2],"text":"ρ₂"},{"at":[5,-0.7],"text":"xSF"}]}
+{"ariaLabel":"A graph of the density ρ of a shock wave against distance x. The density is constant at the level ρ₁ from x = 0 up to the shock front x_SF, marked by a dashed vertical line, and constant at the lower level ρ₂ to the right of x_SF.","xMin":0,"xMax":10,"yMin":0,"yMax":6,"unit":22,"grid":false,"tickLabels":false,"yLabel":"ρ","segments":[{"from":[0,4],"to":[5,4]},{"from":[5,2],"to":[9,2]},{"from":[5,0],"to":[5,5.2],"dashed":true}],"yMarks":[{"at":2,"label":"ρ₂"},{"at":4,"label":"ρ₁"}],"xMarks":[{"at":5,"label":"xSF"}]}
 {{< /apfigure >}}
 
 {{< fillin

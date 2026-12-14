@@ -10,9 +10,10 @@
  *
  * buildGraph(props)  → { viewBox, width, height, ariaLabel, els, knockout }
  *   els: [{ tag, attrs, text? }] with JavaScript-style attribute names —
- *   a FLAT list; `knockout` ({ texts } or null) names the tick-digit els
- *   every stroke passes behind, and figure-svg.mjs turns the two into SVG
- *   children (a mask and a masked group) for every renderer.
+ *   a FLAT list; `knockout` ({ texts, dots } or null) names the tick-digit
+ *   els every stroke passes behind and the hollow dots no stroke shows
+ *   through, and figure-svg.mjs turns them into SVG children (a mask and a
+ *   masked group) for every renderer.
  *   toSvgString(props) serializes them to a plain SVG document so QA
  *   scripts can rasterize figures without a browser runtime.
  *
@@ -95,7 +96,8 @@
  *             labelNudge: [dx,dy] px offset applied to the placed label —
  *             for the rare label that must sit a few px off its natural
  *             station to clear a curve (pair it with labelSide)
- *             open: true → hollow dot
+ *             open: true → hollow dot. Nothing shows through it: every
+ *             stroke and shading is masked out of its hole (`knockout.dots`)
  *   lines:    [{ through:[[x,y],[x,y]] | slope+intercept | x | y,
  *                label?, labelSide?, labelAt?, dashed?, arrows?, faint? }]
  *             x: a → vertical line; y: b → horizontal line
@@ -1751,6 +1753,7 @@ export function buildGraph(props) {
 
   // --- 8. points ---------------------------------------------------------------
   const placed = []
+  const hollowDots = [] // the open points' rings; strokes are masked out of each hole (step 10)
   for (const p of points) {
     const c = px(p.at)
     dotPx.push(c)
@@ -1758,6 +1761,7 @@ export function buildGraph(props) {
       cx: fmt(c[0]), cy: fmt(c[1]), r: '4',
       ...(p.open ? { fill: 'none', stroke: 'currentColor', strokeWidth: '1.8' } : { fill: 'currentColor' }),
     })
+    if (p.open) hollowDots.push(els[els.length - 1])
     if (p.label) placed.push({ p, c })
   }
 
@@ -1986,8 +1990,13 @@ export function buildGraph(props) {
     const rest = els.filter((e) => !moved.has(e))
     els.length = 0
     els.push(...rest, ...digitEls)
-    knockout = { texts: digitEls }
+    knockout = { texts: digitEls, dots: [] }
   }
+  // A hollow dot is hollow: the same mask takes a disc out of every stroke
+  // and shading under it, so no axis, gridline, or curve shows through the
+  // hole (a curve drawn to its open end used to run to the dot's centre).
+  // Not an option — `tickKnockout: false` is about the digits only.
+  if (hollowDots.length) knockout = { texts: knockout?.texts ?? [], dots: hollowDots }
 
   // Fit pass: no label can clip, ever. Coordinates are untouched — only the
   // viewBox grows to cover what the placement pass let stick out.
@@ -1999,8 +2008,9 @@ export function buildGraph(props) {
     maxWidth: props.maxWidth ?? Math.min(box.w + 20, 360),
     ariaLabel: props.ariaLabel || 'A coordinate-plane graph.',
     els,
-    // the tick-digit <text> els (the same objects as in `els`) every stroke
-    // passes behind, or null — see figure-svg.mjs
+    // the tick-digit <text> els every stroke passes behind and the hollow
+    // dots' <circle> els no stroke shows through (the same objects as in
+    // `els`), or null — see figure-svg.mjs
     knockout,
     // px↔math mapping, so the <graph-plot> interactive overlay shares the
     // exact same coordinate transform as the renderer.
@@ -2238,6 +2248,7 @@ export function buildNumberLine(props) {
   const L0 = X0 - EXT, L1 = X0 + LINE + EXT
   const els = []
   const add = (tag, attrs, text) => { els.push(text === undefined ? { tag, attrs } : { tag, attrs, text }) }
+  const hollowDots = [] // open circles; the strokes are masked out of each hole
 
   // baseline + outward chevron arrows (drawn as paths — no marker/orient
   // pitfalls; apex sits OUTSIDE the line so the head points away from it)
@@ -2253,8 +2264,9 @@ export function buildNumberLine(props) {
   }
 
   // heavy stretches for compound sets; an unbounded end runs to the chevron.
-  // An excluded end stops short of its hollow circle so the circle reads as
-  // hollow in both themes without needing a background fill to paint over.
+  // An excluded end stops short of its hollow circle; the baseline, a tick,
+  // and the shaded ray are masked out of the hole (`knockout.dots`), so the
+  // circle is hollow in both themes with no background fill to paint over.
   // A paren or bracket end runs the stretch to the glyph, as `marker` does.
   const DOT_R = 5
   for (const iv of intervals) {
@@ -2308,6 +2320,7 @@ export function buildNumberLine(props) {
           ? { fill: 'none', stroke: 'currentColor', strokeWidth: '1.8' }
           : { fill: 'currentColor' }),
       })
+      if (marker.type === 'open') hollowDots.push(els[els.length - 1])
     }
   }
 
@@ -2331,6 +2344,7 @@ export function buildNumberLine(props) {
           ? { fill: 'none', stroke: 'currentColor', strokeWidth: '1.8' }
           : { fill: 'currentColor' }),
       })
+      if (open) hollowDots.push(els[els.length - 1])
     }
   }
 
@@ -2451,6 +2465,8 @@ export function buildNumberLine(props) {
     maxWidth: props.maxWidth ?? Math.max(420, box.w + 20),
     ariaLabel: props.ariaLabel || 'A number line.',
     els,
+    // the hollow circles no stroke shows through, or null — see figure-svg.mjs
+    knockout: hollowDots.length ? { texts: [], dots: hollowDots } : null,
   }
 }
 const fmtN = (n) => String(+Number(n).toFixed(1))
