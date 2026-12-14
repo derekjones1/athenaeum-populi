@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 2,
-      "mappedSections": 5
+      "mappedSections": 10
     }
   },
   "sections": [
@@ -4815,6 +4815,51 @@
       "moduleId": "m58943",
       "sourceTitle": "Fungal and Parasitic Diseases of the Nervous System",
       "moduleSha256": "0329ab25d39e51f383d18184ecddbcb4d4a8b9acc6664500df32c63ff7ff9daf"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/01-review-of-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "1.1",
+      "moduleId": "m53477",
+      "sourceTitle": "Review of Functions",
+      "moduleSha256": "af2f69b144694d5aa48dc46f48f3e94d88bf85f4abfb6a533f379b8253a059c2"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/02-basic-classes-of-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "1.2",
+      "moduleId": "m53478",
+      "sourceTitle": "Basic Classes of Functions",
+      "moduleSha256": "37de695297aacaaf8277fd68d6a27a2d71d69e0affccc8aab9df28a0747ed9a7"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "1.3",
+      "moduleId": "m53479",
+      "sourceTitle": "Trigonometric Functions",
+      "moduleSha256": "04e80f39cee95421751643ad4f02b0916a4771dd6a116ed8727f84bf864f8c63"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/04-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "1.4",
+      "moduleId": "m53480",
+      "sourceTitle": "Inverse Functions",
+      "moduleSha256": "b76016d92c7e3f5f882e62a7b906fccba57cba710396f35948f7b0e7ce29ea6f"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "1.5",
+      "moduleId": "m53481",
+      "sourceTitle": "Exponential and Logarithmic Functions",
+      "moduleSha256": "a9cdb88a198412ac7b68e6fd6f39e851fddf16d58be308d76a27cf19420d8e7e"
     },
     {
       "localPath": "content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md",

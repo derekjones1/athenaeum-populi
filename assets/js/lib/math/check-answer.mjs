@@ -7694,10 +7694,41 @@ function intervalNotationSet(latex) {
  */
 const INEQUALITY_VARIABLE = /^(?:[a-zA-Z]|[a-zA-Z](?:_\{p+\})?\s*\(\s*[a-zA-Z]\s*\))$/;
 
+/**
+ * A domain written by what it leaves out: `x\ne4`, `x\neq0,-4`. The source
+ * of Calculus Volume 1, Chapter 1 prints its domains this way (`x\ne4`,
+ * `{x|x\ne\frac{5}{2}}`), and a learner who typed one against the key
+ * `(-\infty,4)\cup(4,\infty)` was told `incorrect` (December 13, 2026).
+ * One variable, one not-equal sign, one or more numbers: the reals with
+ * those points removed, as open intervals.
+ */
+const NOT_EQUAL = /^(?:\\neq?(?![a-zA-Z])|≠|!=)/;
+function excludedPointsSet(text) {
+  const sides = splitAtTopLevel(text, NOT_EQUAL);
+  if (sides.length !== 2 || !INEQUALITY_VARIABLE.test(sides[0])) return null;
+  // `x\ne\pm3` leaves out both: each ± member is its two branches.
+  const points = splitAtTopLevel(sides[1], /^,/)
+    .flatMap((member) => {
+      const signed = member.match(/^(?:\\pm(?![a-zA-Z])|±)\s*([\s\S]+)$/);
+      return signed ? [`-${signed[1]}`, signed[1]] : [member];
+    })
+    .map(finiteBound);
+  if (points.some((point) => !point)) return null;
+  points.sort((a, b) => a.value - b.value);
+  if (points.some((point, i) => i > 0 && point.value === points[i - 1].value)) return null;
+  const ends = [{ value: -Infinity }, ...points, { value: Infinity }];
+  return {
+    variable: sides[0].replace(/\s+/g, ''),
+    intervals: ends.slice(1).map((hi, i) => ({ lo: ends[i], hi, loClosed: false, hiClosed: false })),
+  };
+}
+
 /** `{ variable, intervals }` for a one-variable inequality response, or null. */
 function inequalitySet(latex) {
   const text = setWriting(latex);
   if (!text) return null;
+  const excluded = excludedPointsSet(text);
+  if (excluded) return excluded;
   let variable = null;
   const intervals = [];
   for (const disjunct of splitAtTopLevel(text, OR_CONNECTIVE)) {
@@ -9194,7 +9225,9 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   // A ± response is the set of its two branches (plusMinusExpansion). A key
   // written with ± itself is not read this way — none is authored.
   const branches = plusMinusExpansion(studentRaw);
-  if (branches && !String(answerRaw ?? '').match(PLUS_MINUS)) {
+  // … unless it is a domain written by its excluded points (`x\ne\pm3`),
+  // which the solution-set reading below decides.
+  if (branches && !String(answerRaw ?? '').match(PLUS_MINUS) && !excludedPointsSet(setWriting(studentRaw))) {
     const keyMembers = splitTopLevelCommas(answerRaw ?? '');
     if (keyMembers.length < 2 || keyMembers.length !== branches.length || commasAreAllGrouping(answerRaw)) {
       return 'incorrect';

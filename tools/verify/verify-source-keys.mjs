@@ -3387,6 +3387,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     sourcePrint: '2.06 × 10⁻²',
     reason: 'the source\'s answer to printed exercise 61(b) prints 2.06 × 10⁻² Ci, a further factor of ten from its own (a) divided by 3.7 × 10¹⁰ (0.2065); the stem\'s data give 1.76 × 10¹⁰ Bq, which is 0.475 Ci; the page keys 0.475, with the plural Source note after the exercise',
   },
+  {
+    page: 'content/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions.md',
+    exercise: 'fs-id1170572171308',
+    kind: 'solution',
+    erratum: 4295,
+    reason: 'the source solution to Checkpoint 1.21 prints its chain with every trigonometric function name dropped (1+θ = 1+θ/θ = … = θ); the page restores the names from the identity being proved, 1+cot²θ = csc²θ, with a Source note inside the self-check',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */

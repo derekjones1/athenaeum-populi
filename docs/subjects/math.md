@@ -251,7 +251,10 @@ both read as the set they describe. Against an interval key, an inequality
 naming the same set grades `form` with "That solution set is right — now
 write it in interval notation."; against an inequality key, an interval
 naming the same set grades `form` with "… — now write it as an inequality.";
-a different set is `incorrect`. An inequality typed against an inequality key
+a different set is `incorrect`. A domain typed by what it leaves out —
+`x\ne4`, `x\ne0,-4`, `x\ne\pm3`: one variable, one not-equal sign, one or more numbers —
+is read the same way against an interval key (`form`); the key itself is
+always the interval notation, never the not-equal sign. An inequality typed against an inequality key
 is decided by its set (and its variable letter): the engine drops the variable
 from a chain's first link, so `-2\le x<4` would otherwise grade `correct`
 against `-1\le x<4`. Two-variable inequalities (`y\ge-2x+3`), numeric statements

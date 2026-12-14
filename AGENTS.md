@@ -49,11 +49,12 @@ chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under
 `docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
 `scaffolded` (six chapters, 45 sections, pinned December 13, 2026, under
-`content/math/calculus-volume-1/`): Chapter 2, Limits, is authored — the
-pilot; `docs/subjects/calculus.md` holds its source, how its CNXML maps
+`content/math/calculus-volume-1/`): Chapters 1 and 2, Functions and Graphs and Limits, are authored (Chapter
+2 was the pilot); `docs/subjects/calculus.md` holds its source, how its CNXML maps
 to a page, and its rulings on item shapes (limits, infinite limits, sets
 that offer non-existence, table and graph readings, continuity classes,
-proofs and the $\delta$ a proof chooses) on top of
+proofs and the $\delta$ a proof chooses, domains and ranges in interval
+notation, closed classes, graphs to draw or recognize) on top of
 `docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
 with the briefs beside it, on the `calculus-volume-1` branch. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in

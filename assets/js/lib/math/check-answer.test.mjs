@@ -2542,6 +2542,40 @@ test('a solution set is read in inequality and interval notation alike', async (
   }
 });
 
+// A domain written by its excluded points (Calculus Volume 1, Chapter 1,
+// December 13, 2026). The key is the interval notation: a key written with
+// the not-equal sign is not read as a set by the other notations.
+const excludedPoints = [
+  ['x\\ne4', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'form'],
+  ['x\\neq 4', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'form'],
+  ['x≠4', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'form'],
+  ['x\\ne\\frac{5}{2}', '(-\\infty,\\frac{5}{2})\\cup(\\frac{5}{2},\\infty)', 'lowest-terms', 'form'],
+  ['x\\ne0,-4', '(-\\infty,-4)\\cup(-4,0)\\cup(0,\\infty)', undefined, 'form'],
+  ['x\\ne-4,0', '(-\\infty,-4)\\cup(-4,0)\\cup(0,\\infty)', undefined, 'form'],
+  ['x\\ne5', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'incorrect'],
+  ['x\\ne\\pm3', '(-\\infty,-3)\\cup(-3,3)\\cup(3,\\infty)', undefined, 'form'],
+  ['x≠±3', '(-\\infty,-3)\\cup(-3,3)\\cup(3,\\infty)', undefined, 'form'],
+  ['x\\ne\\pm\\frac{1}{2}', '(-\\infty,-\\frac{1}{2})\\cup(-\\frac{1}{2},\\frac{1}{2})\\cup(\\frac{1}{2},\\infty)', 'lowest-terms', 'form'],
+  ['x\\ne\\pm3', '-3,3', undefined, 'incorrect'],
+  ['x\\ne\\pm2', '(-\\infty,-3)\\cup(-3,3)\\cup(3,\\infty)', undefined, 'incorrect'],
+  ['x\\ne\\pm3', '(-\\infty,3)\\cup(3,\\infty)', undefined, 'incorrect'],
+  ['x\\ne0', '(-\\infty,-4)\\cup(-4,0)\\cup(0,\\infty)', undefined, 'incorrect'],
+  ['x\\ne4', '(-\\infty,\\infty)', undefined, 'incorrect'],
+  ['x\\ne4', '(-\\infty,4]', undefined, 'incorrect'],
+  ['4\\ne x', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'incorrect'],
+  ['(-\\infty,4)\\cup(4,\\infty)', '(-\\infty,4)\\cup(4,\\infty)', undefined, 'correct'],
+  ['x\\ne4', 'x\\ne4', undefined, 'correct'],
+  ['x\\ne3', 'x\\ne4', undefined, 'incorrect'],
+];
+test('a domain written by its excluded points is read as its set', async (t) => {
+  for (const [typed, key, form, expected] of excludedPoints) {
+    await t.test(`${typed}  vs  ${key}  [${form ?? 'none'}]`, () => {
+      assert.equal(checkAnswer(typed, key, { form }), expected);
+    });
+  }
+  assert.equal(describeFormFeedback('x\\ne4', '', '(-\\infty,4)\\cup(4,\\infty)'), 'That solution set is right — now write it in interval notation.');
+});
+
 test('the notation miss is named in the feedback', () => {
   assert.equal(describeFormFeedback('x\\le-0.5', '', '(-\\infty,-0.5]'), 'That solution set is right — now write it in interval notation.');
   assert.equal(describeFormFeedback('x\\le-\\frac12', 'decimal', '(-\\infty,-0.5]'), 'That solution set is right — now write it in interval notation.');

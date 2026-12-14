@@ -1182,3 +1182,107 @@ was found in the committed tree.
 - A number that names one axis position by hand (5.2's "3/7" with its
   drawn tick) is the same defect, and the lint cannot see it: one or two
   numbers on a row are also a unit circle's intercept labels.
+
+## Calculus Volume 1, Chapter 1 — Functions and Graphs (December 13–14, 2026)
+
+Sections 1.1 to 1.5 in one wave from `docs/briefs/calculus/run.md`, after
+`main` was fast-forwarded to the branch (Chapter 2 and the hollow-dot
+engine change). The chapter is the book's review of precalculus: 151 keyed
+section exercises and 35 checkpoints, 41 worked examples, about 120 figure
+specs. It ships 214 graded components and two self-checks.
+
+**What the chapter needed that Chapter 2 had not ruled.** Nothing here is a
+limit; nearly every shape is `math.md`'s. The run facts carried 25 rulings,
+and ten survive as `calculus.md` rulings 22 to 31: domains and ranges in
+interval notation whatever the source prints; closed classes as one
+multiple choice in one order; "find the values, if they exist" (the part
+that can fail is a multiple choice on every exercise of the set); a graph
+the learner draws (a `graphplot` for a line or parabola, a graph choice
+otherwise, never the lettered part); "match the equation to the graph";
+complete descriptions for a transformation, a piecewise formula, a phase
+shift; a general solution with $n$; change of base; a Practice item never
+re-asks the body; Practice size.
+
+**Grader.** A domain typed by what it leaves out — `x\ne4`, `x\ne0,-4`,
+`x\ne\pm3` — graded `incorrect` against the interval key, and the source
+prints its domains that way. `excludedPointsSet` reads it as the set
+(`form`, "now write it in interval notation"); a ± response reaches the set
+reader only when it is such a domain. `probe-answer.mjs` takes a fourth
+member, the `answerMode`, since a reordered unordered list probed
+`incorrect` without it.
+
+**What the checkers and the solve found.** No wrong key in 214: five
+independent checkers solved every item by script, and two blind solvers
+agreed with every key but one — 1.5's pH of eggs, where "Round answers to
+one digit" let 7.8 stand beside the key 8 (now pinned). The findings were
+of other kinds:
+- A Practice item that re-asked the body: 1.4's exercise 205 on Example
+  1.31's own function; 1.3's exercise 119, Checkpoint 1.17 run backwards.
+- An item settled by its neighbour: 1.1's even/odd items under each
+  graph's symmetry item (a parent ruling, R19's size cap, had also left the
+  increasing/decreasing definition ungraded; two interval items replaced
+  two parity items, and the solver then showed the page's non-strict
+  definition admits $(-\infty,\infty)$ — the pin says "strictly").
+- A false hint (1.5: "a base between 0 and 1 has a negative logarithm")
+  and two hints that gave the verdict.
+- A value-or-point ask (1.2's $y$-intercept: `(0,-5)` is `incorrect`
+  against `-5`; pinned "Enter its $y$-value.").
+- Figures: labels on the wrong curve (1.5's Figure 1.44, 1.2's Figure
+  1.18), dropped axis titles and unnumbered ticks, a ramp with five steps
+  for seven, paired panels at two scales.
+
+**Source.** Errata from 4290: "range of $f$" for $f\circ g$ (1.1); two
+alt texts, the Checkpoint 1.14 answer graph's slope, exercise 79's tick
+label, and "a,b are both not zero" (1.2); Checkpoint 1.21's solution with
+every function name dropped, and a table summary's $\cos0=0$ (1.3);
+exercise 221a's 92° for 91°, two alt texts, "We say a $f$" (1.4); "a=3 and
+e=3", a missing $f$, an identity with no "= 1", and $1/2e^{-x}$ beside
+$(1/2)e^x$ (1.5). The corrections printed on pages have their
+`reconciliation-decisions.json` entries — the book's first: Chapter 2's
+pages carry none, which is open below.
+
+**What the next chapter should know.**
+- The parent's instruction is checked against the art by the author: "draw
+  ovals" was wrong (the source draws rounded rectangles), and "print the
+  number ungrouped" met the lint. An author who says so is right.
+- A re-ask of the body and an item under the item that settles it are the
+  checker's to find; both are now rulings (23, 30).
+- `source:diff` reports a list item's bare MathML as ADDED; a graph-choice
+  option spec is not rendered by `render-page-figures` (render each with
+  `render-figure.mjs`); a point's `labelSide` takes compass keys and fails
+  opaquely on `right`.
+- A lone figure fix after the last round is still a message to the author:
+  the page is rebuilt from the author's template.
+
+**For Derek.**
+1. *Grader gaps left open.* `exponential-form` passes a trivially true
+   $b^y=b^y$ (`e^{-3}=e^{-3}`) on every item of 1.5's set, and no token
+   refuses $-\tfrac{2}{x}$ retyped as its unsimplified $f(-x)$ or
+   $\sqrt{6(a+h)+5}$ for $\sqrt{6a+6h+5}$ (1.1 asks sibling parts
+   instead). Recommendation: close the first with a "the other side is the
+   key's number" test in the token; leave the second until a chapter needs
+   it.
+2. *Chapter 2 has no `reconciliation-decisions.json` entries* for the
+   corrections its pages print. Recommendation: one Clerk pass from errata
+   4275–4289.
+3. *The rulings to look at on the pages*: interval notation for every
+   domain and range (1.1's "Determine the domain and range" group); the
+   graph choices (1.2's shifted-graph group, 1.4's inverse graphs); change
+   of base asked as a quotient of natural logarithms (1.5); $f(0)$ as a
+   multiple choice with `undefined` (1.1's first group).
+4. *The uncommitted symbol-names work* in the tree (not this run's) met
+   this chapter twice in `audit:build`. Its box named ∪ on Section 1.1,
+   where only a fill-in's `answerDisplay` prints it: `symbol-first.html`
+   counted a `<template>` and the audit does not. The parent added the one
+   line that strips it — an edit to that work's own uncommitted file, left
+   uncommitted with it. And 1.2's figure label printed ∛, a character the
+   library has no name for; the page writes ³√ beside its ⁵√.
+   Recommendation: keep the strip, and decide whether ∛ and the index
+   forms get an entry in `data/math-symbols.json`.
+
+**Cost.** Subagent tokens, each agent's last reported figure: authors about
+190k, 165k, 365k, 350k, and 355k across four rounds; checkers 317k, 328k,
+279k, 245k, 211k; the re-checker 227k; solvers 144k, 159k, and a third for
+seven items; the errata Clerk about 100k — about 3.5 million for five
+sections, before the parent.
+

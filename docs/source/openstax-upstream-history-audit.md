@@ -18,9 +18,9 @@
 
 ## Coverage
 
-- Mapped local sections: 897
-- Sections changed upstream: 86
-- Content-level changes: 56
+- Mapped local sections: 902
+- Sections changed upstream: 88
+- Content-level changes: 58
 - Markup/metadata-only changes: 30
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -36,7 +36,7 @@
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
-- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 5 sections mapped
+- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 10 sections mapped
 
 ## Changed mapped sections
 
@@ -208,6 +208,16 @@ Module `m66417`; content-changed. Changed lanes: instructionalText.
 ### biology 45.5 — [content/life-health-sciences/biology/45-population-and-community-ecology/05-human-population-growth.md](../../content/life-health-sciences/biology/45-population-and-community-ecology/05-human-population-growth.md)
 
 Module `m66696`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 1.2 — [content/math/calculus-volume-1/01-functions-and-graphs/02-basic-classes-of-functions.md](../../content/math/calculus-volume-1/01-functions-and-graphs/02-basic-classes-of-functions.md)
+
+Module `m53478`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 1.3 — [content/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions.md](../../content/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions.md)
+
+Module `m53479`; content-changed. Changed lanes: instructionalText.
 
 
 ### calculus-volume-1 2.1 — [content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md](../../content/math/calculus-volume-1/02-limits/01-a-preview-of-calculus.md)

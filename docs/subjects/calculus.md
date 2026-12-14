@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapter 2 made (December 13, 2026; the narrative is in
+Chapters 2 and 1 made (December 13 and 14, 2026; the narrative is in
 `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -34,7 +34,8 @@ wins. A chapter is run from `docs/briefs/calculus/run.md`.
 | `note class="checkpoint"` (the book's Try It) | a real graded component directly after the example it follows, source numbers and wording kept, the "Checkpoint 2.x" label dropped; the source's hint becomes the item's `hint`, rewritten where it would give a result |
 | `note class="theorem"` | a `callout type="info"` opening with the theorem's bold title, the statement verbatim; a proof stays as prose under a bold **Proof** lead-in |
 | a `<note>` titled "Definition" | a `callout type="info"` opening **Definition.** |
-| a class-less `<note>` with another title ("Continuity from the Right and from the Left") | a `callout type="info"` opening with the title in bold |
+| a class-less `<note>` with another title ("Continuity from the Right and from the Left"; "Rule: Vertical Line Test") | a `callout type="info"` opening with the title in bold |
+| a `<section>` nested in a section | a `## ` heading too: every section, at any depth, is `## ` with its source title, and its examples are `### Example:`; a section titled "Proof" is a bold **Proof** lead-in |
 | `note class="problem-solving"` | a bold lead-in and a numbered list |
 | `note class="media-2"` | one sentence with the link, kept in place |
 | `note class="project"` (Student Project) | transcribed in place, whole, under `### Student Project: <source title>`: its paragraphs, its figure as a `kind="figure"` drawing, its numbered steps; nothing in it is graded (it has no key) |
@@ -181,6 +182,72 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     concrete case needs; it never asks for a statement or a value the Key
     concepts, Key equations, or a worked example prints.
 
+22. **A domain or a range** is a `fillin` keyed in interval notation,
+    whatever the source solution prints (set-builder, an inequality, "all
+    real numbers", $x\ne4$), the stem in the source's wording followed by
+    the pin, exactly: `Enter the domain in interval notation.` / `Enter the
+    range in interval notation.` — one item each, never both in one field,
+    each finite endpoint under the value form. The grader reads an
+    inequality, `x\ne4`, `x\ne0,-4`, and `x\ne\pm3` as the set and answers
+    `form`; `\mathbb{R}` is not read and is never keyed. The body keeps the
+    source's notation, and the footer says Practice asks for intervals. A
+    finite set of numbers is an unordered list. An interval of increase or
+    decrease read off a graph is asked the same way; a part keyed "none" or
+    "not increasing" is not a fill-in.
+23. **A closed class is ONE `multiplechoice` over the class, in one order
+    on the page**: `yes`/`no`; `inverses`/`not inverses`;
+    `one-to-one`/`not one-to-one`; `even`, `odd`, `neither`; `increasing`,
+    `decreasing`, `horizontal`, `vertical`; `algebraic`/`transcendental`; a
+    symmetry ask over the instruction's own list; an end behaviour over the
+    four a polynomial has. An item is never placed directly under the item
+    that settles it (even/odd under the same graph's symmetry).
+24. **"Find the values, if they exist"**: the part that can fail to exist
+    ($f(0)$ in Chapter 1's exercises 7–13) is a `multiplechoice` — the
+    values a real mistake reaches, ascending, then `undefined` — on EVERY
+    exercise asked from the set, so the one undefined case is not marked by
+    its component.
+25. **A graph the learner draws.** A whole exercise keyed only a graph: a
+    `graphplot` where the curve is a line or a parabola; otherwise ONE
+    `multiplechoice mode="graph"` among the source's answer graph and the
+    graphs a real mistake reaches (a shift the wrong way, a reflection in
+    the wrong axis), on one window, every option drawn the same way (tick
+    digits, labels) so the key does not look different, at most two in a
+    Practice group. A given graph the stem reads is an `apfigure` above the
+    item. A graph that is one lettered part beside asked parts is ruling
+    17. An asymptote is a `fillin` keyed the equation under `solved:y` or
+    `solved:x`. An exercise's own answer graph is never drawn beside it.
+26. **"Match the equation to the graph"**: the lettered things (graphs, or
+    in 1.5 the equations) stand once in the source's order, and each keyed
+    item is ONE `multiplechoice` over the letters or the equations in that
+    order. No `ariaLabel` or caption names what a stem asks.
+27. **Words for a transformation, a piecewise formula, a phase shift**:
+    ONE `multiplechoice` among complete descriptions (or complete piecewise
+    definitions) that differ in a direction, a factor, an order, a value,
+    or which end is closed — never in wording alone, never one that
+    contradicts what the stem prints, and under ruling 19 never one that
+    prints a neighbouring key (a phase shift's missed-factor option that
+    would be the period just asked gives way to the inverted quotient).
+    Amplitude and period are fill-ins.
+28. **A general solution with $n$** is an unordered `fillin` list keyed as
+    the source prints it under `no-like-terms`, the stem pinning "Enter
+    every solution in the form $\theta=a+2n\pi$ with $0\le a<2\pi,$
+    separated by commas."
+29. **Change of base, "in exact form and in approximate form"**: the exact
+    form with the pin `Enter the exact form as a quotient of natural
+    logarithms.` under `natural-log single-fraction exact` (`exact-log`
+    passes the retyped `\log_7 82`), disclosed in the footer; then the
+    approximation under `decimal`. Where an argument is a decimal no exact
+    token takes the key and only the approximation is asked.
+30. **A Practice item never re-asks the body**: an exercise on a worked
+    example's own function (1.4's exercise 205 and Example 1.31), or a
+    checkpoint run backwards (1.3's exercise 119), is swapped for another
+    keyed exercise of the set or dropped.
+31. **Practice size.** Where a set is long and repetitive, a group takes
+    each distinct kind once or twice; a section's Practice holds roughly 25
+    to 45 graded components, and a group may run to ten where multipart
+    exercises stay whole. Ruling 10's author items are two, or three where
+    the objective needs both verdicts of a yes/no and an application.
+
 ## Figures
 
 - A shaded area — under a curve, a Riemann rectangle, between two curves —
@@ -202,6 +269,13 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   included — check the slope at both ends of the drawn interval.
 - An angle arc is a solid circular arc of the radius the source draws; two
   marked intervals the source draws unequal are drawn unequal.
+- A mapping diagram (sets as boxes or rounded boxes, arrows between
+  elements) is a `kind="figure"` drawing with the source's shapes: a
+  rounded corner or an oval is a closed polyline sampled from its equation
+  (120 points or more), a curved arrow a sampled circular arc.
+- A source axis title is kept (flat text beside the axis where the engine
+  cannot rotate it), and the source's unnumbered tick marks are bare
+  `xMarks`/`yMarks`.
 - A graph whose key the source art contradicts (2.3's exercise 123: the key
   and the alt text read $g(1)=-5,$ the curve passes through $-6$) is drawn
   from the art, and the exercise is left unasked under ruling 11 — never

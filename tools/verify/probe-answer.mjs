@@ -6,7 +6,8 @@
  *   node tools/verify/probe-answer.mjs '[["<response>","<key>","<answerForm>"],…]'
  *
  * The argument is JSON, so every LaTeX backslash is doubled. The third member
- * is optional. Prints one line per case: the response, the key, the form, and
+ * is optional, and a fourth is the item's `answerMode` (`"unordered"`: a
+ * reordered list is graded as the page grades it). Prints one line per case: the response, the key, the form, and
  * the verdict (`correct`, `form`, `unit`, `incorrect`, …). An author probes
  * the key as typed, the stem's own expression retyped, and a half-worked
  * line; a parent probes a new answer shape before ruling on it
@@ -15,14 +16,14 @@
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 
 export function probe(cases) {
-  return cases.map(([response, key, form]) => {
+  return cases.map(([response, key, form, mode]) => {
     let verdict;
     try {
-      verdict = checkAnswer(response, key, form ? { form } : {});
+      verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}) });
     } catch (error) {
       verdict = `threw: ${error.message}`;
     }
-    return { response, key, form: form || '', verdict: typeof verdict === 'object' ? JSON.stringify(verdict) : String(verdict) };
+    return { response, key, form: [form, mode].filter(Boolean).join(' '), verdict: typeof verdict === 'object' ? JSON.stringify(verdict) : String(verdict) };
   });
 }
 

@@ -15166,6 +15166,94 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4267,
       "rationale": "Hydrazine. The source's row prints a free energy of formation of 149.43 for N₂H₄(l); the NBS tables (1982, p. 2-65) print 149.34, the row's other two values unchanged. The page prints 149.34, named in its third Source note and its footer clause, with a `TABLE_NOTES` deviation for m68865; Section 18.5 follows it (erratum 3966). Decided December 13, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/01-review-of-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53477",
+      "sourceElementIds": [
+        "fs-id1170572481355"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4290,
+      "rationale": "Example 1.7 part c says “To find the range of f” for the range of f∘g, the function whose range the paragraph finds. The page prints “range of f∘g” with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/02-basic-classes-of-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53478",
+      "sourceElementIds": [
+        "fs-id1170573569346"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4293,
+      "rationale": "Checkpoint 1.14's answer graph draws the x+2 piece with slope 3/2 (to (4,7)). The page draws both pieces from the formula (x+2 from (2,4) to (5,7)) with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53479",
+      "sourceElementIds": [
+        "fs-id1170572171308"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4295,
+      "rationale": "Checkpoint 1.21's solution prints its chain with every trigonometric function name dropped. The page restores the names from the identity and the hint, with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53481",
+      "sourceElementIds": [
+        "fs-id1170572435001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4300,
+      "rationale": "The Changing Bases example prints “a=3 and e=3” for “a=3 and b=e”. The page prints b=e with a Source note and a footer clause. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53481",
+      "sourceElementIds": [
+        "fs-id1170572451705"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4301,
+      "rationale": "The sentence prints “the graph of at x=0”, omitting f. The page prints “the graph of f at x=0” and names the restoration in the footer's Changes clause; there is no separate Source note. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/04-inverse-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53480",
+      "sourceElementIds": [
+        "fs-id1170572229709"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4303,
+      "rationale": "The definition prints “We say a f is a one-to-one function”. The page prints “We say f is”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53481",
+      "sourceElementIds": [
+        "fs-id1170572433254"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4304,
+      "rationale": "The identity “cosh²t − sinh²t,” prints no “= 1”. The page restores “=1”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53481",
+      "sourceElementIds": [
+        "fs-id1170572171763"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4305,
+      "rationale": "The paragraph prints 1/2e^{−x} and −1/2e^{−x} without the parentheses of its own (1/2)e^x. The page writes every instance with parentheses, named in the footer. Decided December 14, 2026."
     }
   ]
 }
