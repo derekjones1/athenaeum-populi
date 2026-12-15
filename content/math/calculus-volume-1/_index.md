@@ -41,14 +41,14 @@ volume, and physical problems.
   trigonometric functions, the chain rule, derivatives of inverse functions,
   implicit differentiation, and derivatives of exponential and logarithmic
   functions.
-
-## Planned contents
-
 - **Applications of Derivatives** — related rates, linear approximations and
   differentials, maxima and minima, the Mean Value Theorem, derivatives and
   the shape of a graph, limits at infinity and asymptotes, applied
   optimization problems, L’Hôpital’s Rule, Newton’s method, and
   antiderivatives.
+
+## Planned contents
+
 - **Integration** — approximating areas, the definite integral, the
   Fundamental Theorem of Calculus, integration formulas and the Net Change
   Theorem, substitution, integrals involving exponential and logarithmic

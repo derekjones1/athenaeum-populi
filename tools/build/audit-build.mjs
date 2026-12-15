@@ -121,8 +121,17 @@ const filesWarnAt = 0.9;
 // included) with the ~21% margin the earlier ratchets kept still intact
 // after it. The sidebar remains the lever if growth outruns this.
 const maxTotalHtmlBytes = 600 * 1024 * 1024;
-const maxPageBytes = 1.5 * 1024 * 1024;
-const maxPageElements = 35_000;
+// The per-page budgets, raised December 14, 2026, deliberately and with a
+// measurement, on the Calculus Volume 1 chapter 4 commit (Derek chose the
+// raise over trimming the page): Section 4.6, Limits at Infinity and
+// Asymptotes, the book's longest section (11,000 words of source, 36
+// figures, 1,325 math expressions), is 1.66 MiB and 45,359 elements against
+// the 1.5 MiB and 35,000 set before; the next largest page of the corpus is
+// 1.42 MiB (Chemistry 13.2). 2.0 MiB and 55,000 keep ~20% over that page. A
+// page that trips these is a section to measure, not a number to move again
+// without one.
+const maxPageBytes = 2.0 * 1024 * 1024;
+const maxPageElements = 55_000;
 // Duplicated non-content markup, as an ABSOLUTE mean per page.
 //
 // `maxSidebarShare` below is kept — it is cheap and it matches the historical

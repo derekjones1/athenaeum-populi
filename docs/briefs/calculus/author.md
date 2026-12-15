@@ -42,7 +42,8 @@ model runs which agent").
    tokens and flattens subscripts — check any oddity against the raw file).
    The PDF page images `$SP/pdf/chNN/p-NNN.png` are the visual authority for
    figures, tables and layout; the PDF is OLDER than the CNXML, so where
-   they differ the CNXML wins and you report the difference.
+   they differ the CNXML wins and you report the difference. The answer
+   key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`.
 
 Do not read `AGENTS.md`, `docs/history/`, or other subjects' playbooks.
 
@@ -67,7 +68,11 @@ element the table does not cover; do not improvise one.
 - Practice: one `### ` group per objective, verbatim, in order; at least
   two items per group and five per section; prefer coverage of the
   exercise set's distinct kinds over repeats; a multipart exercise is one
-  component per part.
+  component per part. A group has no size cap: the section total of
+  ruling 31 governs, and a group may hold twenty.
+- A page's true/false items, and its yes/no items, are not all one
+  verdict (`calculus.md` ruling 8): plan the author item that supplies the
+  other in the first draft.
 - The shape of every item — limits, infinite limits, sets that offer
   non-existence, table cells, graph readings, chained exercises, true/false
   — is ruled in `docs/subjects/calculus.md`, "Rulings on item shapes".
@@ -86,6 +91,9 @@ element the table does not cover; do not improvise one.
   what the item above it asks.
 - Probe the SOURCE's own writing of every key, not only yours.
 - Shared given data stands once, in an instruction line above its stems.
+- Every corrected claim, value, or label has a visible `*Source note:*`
+  line at the place as well as its footer clause; a punctuation-only
+  correction has the footer clause alone (ruling 46).
 - Before you finish, read down the page's multiple choices: the key's
   position varies wherever the options have no natural order, and no option
   prints a neighbouring item's key.
@@ -104,7 +112,8 @@ tick stays text. Render each spec while you work:
 (an SVG; for a PNG to read beside the PDF page,
 `node tools/figures/render-page-figures.mjs <page> <out dir>`), and compare
 with the PDF page: a fitted curve's slope at both tips, every label clear
-of the curves and the tick digits, no tick digit's box cutting a curve. `ariaLabel` describes what is drawn. Run
+of the curves and the tick digits, no tick digit's box cutting a curve. `ariaLabel` describes what is drawn, and every number in it is read back
+from the function or spec it describes. Run
 `node tools/figures/check-figure-overlaps.mjs <your page>` before you
 finish.
 
@@ -116,10 +125,14 @@ finish.
    checkpoint id and number, component, key, form, your independent
    derivation in one line, probe results; for every figure — source figure
    id, PDF page, primitives used, any fitted formula; every source
-   difference (CNXML vs PDF vs your calculation) with element ids.
+   difference (CNXML vs PDF vs your calculation) with element ids. It ends
+   with a heading "For the errata Clerk": confirmed defects with element
+   ids and measurements, then "reviewed and not errata".
 3. Close with an account of at most 40 lines IN YOUR FINAL MESSAGE (a
    subagent cannot write a report file): counts (examples,
-   checkpoints, figures, tables, practice items by type), "Rule conflicts",
+   checkpoints, figures, tables, practice items by type — the graded and
+   self-check counts copied from `verify-section`'s output, never counted
+   by hand), "Rule conflicts",
    "Suspected source defects" (element id, what, evidence), "Things this
    brief got wrong or did not cover", "Decisions I made that the parent
    should rule on" — each with the line of the page it concerns.

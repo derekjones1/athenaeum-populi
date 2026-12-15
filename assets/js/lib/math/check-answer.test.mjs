@@ -466,7 +466,7 @@ test('a response in another variable than the key is incorrect', async (t) => {
     });
   }
   for (const [response, key] of [['\\arcsin x', '\\sin^{-1}x'], ['\\frac{\\pi}{2}-\\arccos x', '\\arcsin x'],
-    ['\\sin^{-1}(\\frac{x}{3})', '\\arcsin\\frac{x}{3}'], ['\\arccos(x)+\\arcsin(x)', '\\frac{\\pi}{2}']]) {
+    ['\\sin^{-1}(\\frac{x}{3})', '\\arcsin\\frac{x}{3}']]) {
     await t.test(`${response}  vs  ${key}`, () => assert.equal(checkAnswer(response, key), 'correct'));
   }
 });
@@ -479,7 +479,7 @@ test('under decimal, the exact value of a rounded key is told to round', async (
     ['\\frac{2}{3}', '0.6666', 'incorrect'], ['-\\frac{1}{2}', '-0.5926', 'incorrect'], ['\\frac{8}{3}', '-2.67', 'incorrect'],
     // a decimal rounded to another place keeps today's verdict
     ['-0.593', '-0.5926', 'incorrect'], ['-0.59259', '-0.5926', 'incorrect'], ['-0.5926', '-0.5926', 'correct'],
-    ['x', '0.785', 'incorrect'],
+    ['x', '0.785', 'form'],
   ]) {
     await t.test(`${response}  vs  ${key}`, () => assert.equal(checkAnswer(response, key, { form: 'decimal' }), expected));
   }
@@ -1686,6 +1686,14 @@ const formCases = [
   // whole-number: a count takes no decimal point (Chemistry 2e 1.6)
   ['2.0', '2', 'whole-number', 'form'],
   ['2', '2', 'whole-number', 'correct'],
+  // A differential without its dx, and a general antiderivative without its
+  // constant (Calculus Volume 1 4.2 and 4.10, December 14, 2026).
+  ['2xe^{x^2}', '2xe^{x^{2}}dx', 'differential', 'form'],
+  ['\\cos x-x\\sin x', '(\\cos x-x\\sin x)dx', 'differential', 'form'],
+  ['2xe^{x^2}dx', '2xe^{x^{2}}dx', 'differential', 'correct'],
+  ['-\\cos x', '-\\cos x+C', 'plus-constant', 'form'],
+  ['x+\\tan x', 'x+\\tan (x)+C', 'plus-constant', 'form'],
+  ['C-\\cos x', '-\\cos x+C', 'plus-constant', 'correct'],
   // no answerForm — grading is exactly what it was
   ['0.5', '\\frac{1}{2}', undefined, 'correct'],
   ['\\frac{2}{4}', '\\frac{1}{2}', undefined, 'correct'],
@@ -5568,3 +5576,232 @@ test('epsilon is one letter in every spelling, and a typed delta or infinity is 
   assert.equal(checkAnswer('\u221e', '-\\infty'), 'incorrect');
 });
 
+
+// ---- differentials and general antiderivatives (Calculus Volume 1 4.2, 4.10; December 14, 2026)
+import {
+  ce as gradingEngine, constantKeyProblem, CONSTANT_MISSING_FEEDBACK, CONSTANT_OTHER_FEEDBACK, differentialKeyProblem,
+  differentialMisplacedFeedback, differentialMissingFeedback, NUMBER_KEY_FEEDBACK, UNEVALUATED_INTEGRAL_FEEDBACK,
+} from './check-answer.mjs';
+
+const R = String.raw;
+const DIFFERENTIAL_CASES = [
+  [R`2xe^{x^{2}}dx`, [
+    [R`2xe^{x^{2}}dx`, 'correct'], [R`2xe^{x^2}\,dx`, 'correct'], [R`dy=2xe^{x^2}dx`, 'correct'],
+    [R`e^{x^2}\cdot2x\cdot dx`, 'correct'], [R`\mathrm{d}y=2xe^{x^2}\,\mathrm{d}x`, 'correct'], [R`dx\cdot 2xe^{x^2}`, 'correct'],
+    [R`2xe^{x^2}`, 'form'], [R`\frac{d}{dx}(e^{x^2})dx`, 'form'], [R`(e^{x^2})'dx`, 'form'],
+    [R`xe^{x^2}dx`, 'incorrect'], [R`2xe^{x^2}dt`, 'incorrect'], [R`2xe^{x^2}dx^2`, 'incorrect'], ['', 'empty'],
+  ]],
+  [R`(\cos x-x\sin x)dx`, [
+    [R`(\cos x-x\sin x)dx`, 'correct'], [R`\cos x\,dx-x\sin x\,dx`, 'correct'], [R`(-x\sin x+\cos x)dx`, 'correct'],
+    [R`dy=(\cos x-x\sin x)\,dx`, 'correct'], [R`\cos x-x\sin x dx`, 'form'], [R`\cos x\,dx-x\sin x`, 'form'],
+    [R`\cos x-x\sin x`, 'form'], [R`(\cos x+x\sin x)dx`, 'incorrect'],
+  ]],
+  [R`12x\,dx`, [[R`12x\,dx`, 'correct'], [R`12xdx`, 'correct'], [R`dy=12x\,dx`, 'correct'], [R`12\cdot x\cdot dx`, 'correct'],
+    [R`12x`, 'form'], [R`6x\,dx`, 'incorrect'], [R`12dx`, 'incorrect'], [R`12x\,dy`, 'incorrect']]],
+  [R`4\pi r^{2}dr`, [[R`4\pi r^{2}dr`, 'correct'], [R`4\pi r^2\,dr`, 'correct'], [R`dV=4\pi r^2dr`, 'correct'], [R`4r^2\pi\,dr`, 'correct'],
+    [R`4\pi r^2`, 'form'], [R`dV=4\pi r^2`, 'form'], [R`4\pi r\,dr`, 'incorrect']]],
+  [R`-\frac{1}{(x+1)^{2}}dx`, [[R`-\frac{1}{(x+1)^{2}}dx`, 'correct'], [R`\frac{-1}{(x+1)^2}\,dx`, 'correct'], [R`-\frac{dx}{(x+1)^2}`, 'correct'],
+    [R`dy=-(x+1)^{-2}dx`, 'correct'], [R`-\frac{1}{(x+1)^2}`, 'form'], [R`\frac{1}{(x+1)^2}dx`, 'incorrect']]],
+  [R`(3x^{2}+2-\frac{1}{x^{2}})dx`, [[R`(3x^{2}+2-\frac{1}{x^{2}})dx`, 'correct'], [R`\left(3x^2+2-x^{-2}\right)dx`, 'correct'],
+    [R`3x^2dx+2dx-\frac{1}{x^2}dx`, 'correct'], [R`3x^2dx+2dx-\frac{dx}{x^2}`, 'correct'], [R`dy=(3x^2+2-\frac{1}{x^2})dx`, 'correct'],
+    [R`3x^2+2-\frac{1}{x^2}`, 'form'], [R`3x^2+2-\frac{1}{x^2}dx`, 'form'], [R`(3x^2+2+\frac{1}{x^2})dx`, 'incorrect']]],
+  [R`\frac{9x^{2}+12x-2}{2(x+1)^{3/2}}dx`, [[R`\frac{9x^{2}+12x-2}{2(x+1)^{3/2}}dx`, 'correct'], [R`\frac{(9x^2+12x-2)dx}{2(x+1)^{3/2}}`, 'correct'],
+    [R`\frac{9x^2+12x-2}{2\sqrt{(x+1)^3}}\,dx`, 'correct'], [R`dy=\frac{9x^2+12x-2}{2(x+1)^{3/2}}dx`, 'correct'],
+    [R`\frac{9x^2+12x-2}{2(x+1)^{3/2}}`, 'form'], [R`\frac{9x^2+12x+2}{2(x+1)^{3/2}}dx`, 'incorrect']]],
+  [R`\frac{x^{2}-2x-2}{(x-1)^{2}}dx`, [[R`\frac{x^{2}-2x-2}{(x-1)^{2}}dx`, 'correct'], [R`\frac{x^2-2x-2}{x^2-2x+1}\,dx`, 'correct'],
+    [R`dy=\frac{(x^2-2x-2)dx}{(x-1)^2}`, 'correct'], [R`\frac{x^2dx-2xdx-2dx}{(x-1)^2}`, 'correct'],
+    [R`\frac{x^2-2x-2}{(x-1)^2}`, 'form'], [R`\frac{x^2-2x+2}{(x-1)^2}dx`, 'incorrect']]],
+  [R`3\cos(3\theta)d\theta`, [[R`dy=3\cos 3\theta\,d\theta`, 'correct'], [R`3\cos(3\theta)`, 'form'], [R`\cos(3\theta)d\theta`, 'incorrect']]],
+  [R`\frac{1}{2}dx`, [[R`0.5dx`, 'correct'], [R`\frac{dx}{2}`, 'correct'], [R`\frac{1}{2}`, 'form']]],
+];
+
+test('a differential is graded as its coefficient times the differential of the key\'s variable', async (t) => {
+  for (const [key, cases] of DIFFERENTIAL_CASES) {
+    assert.equal(differentialKeyProblem(key, 'differential'), null, `${key} is a differential key`);
+    for (const [typed, expected] of cases) {
+      await t.test(`${typed}  vs  ${key}`, () => assert.equal(checkAnswer(typed, key, { form: 'differential' }), expected));
+    }
+  }
+});
+
+test('a differential\'s form sentences name what the writing lacks', () => {
+  const key = R`(\cos x-x\sin x)dx`;
+  assert.equal(describeFormFeedback(R`\cos x-x\sin x`, 'differential', key), differentialMissingFeedback('x'));
+  assert.equal(describeFormFeedback(R`\cos x-x\sin x dx`, 'differential', key), differentialMisplacedFeedback('x'));
+  assert.equal(describeFormFeedback(R`4\pi r^2`, 'differential', R`4\pi r^{2}dr`), differentialMissingFeedback('r'));
+  assert.match(differentialMissingFeedback('r'), /\$dr\$/);
+  assert.equal(describeFormFeedback(R`\frac{d}{dx}(x\cos x)dx`, 'differential', key), UNEVALUATED_DERIVATIVE_FEEDBACK);
+  assert.match(describeAnswerForm('differential'), /as a differential/);
+});
+
+test('without the differential token a differential key grades as it did', () => {
+  assert.equal(checkAnswer(R`2xe^{x^2}\,dx`, R`2xe^{x^{2}}dx`), 'correct');
+  assert.equal(checkAnswer(R`2xe^{x^2}`, R`2xe^{x^{2}}dx`), 'incorrect');
+  assert.equal(checkAnswer(R`dy=2xe^{x^2}dx`, R`2xe^{x^{2}}dx`), 'incorrect');
+  assert.equal(checkAnswer(R`-\cos x`, R`-\cos x+C`), 'incorrect');
+  assert.equal(checkAnswer(R`-\cos x+5+C`, R`-\cos x+C`), 'incorrect');
+  assert.equal(checkAnswer(R`\int\sin x\,dx`, R`-\cos x+C`), 'incorrect');
+});
+
+test('a differential or plus-constant key that is not one is named', () => {
+  assert.match(differentialKeyProblem('2x', 'differential'), /does not end in one/);
+  assert.match(differentialKeyProblem(R`2x\,dx`, 'differential polynomial'), /beside it/);
+  assert.match(differentialKeyProblem(R`\cos x\,dx-x\sin x\,dx`, 'differential'), /more than once/);
+  assert.match(differentialKeyProblem(R`2x\,dx`, 'differential', { mode: 'unordered' }), /unordered/);
+  assert.equal(differentialKeyProblem('2x', 'polynomial'), null);
+  assert.match(constantKeyProblem(R`-\cos x`, 'plus-constant'), /no `\+C` term/);
+  assert.match(constantKeyProblem(R`-\cos x+C+C`, 'plus-constant'), /no `\+C` term/);
+  assert.match(constantKeyProblem(R`Cx+C`, 'plus-constant'), /inside its expression/);
+  assert.match(constantKeyProblem(R`-\cos x+C`, 'plus-constant exact'), /beside it/);
+  assert.match(constantKeyProblem(R`5+C`, 'plus-constant'), /no variable/);
+  assert.equal(constantKeyProblem(R`-\cos x+C`, 'plus-constant'), null);
+  assert.equal(constantKeyProblem(R`C-\cos x`, 'plus-constant'), null);
+});
+
+const CONSTANT_CASES = [
+  [R`-\cos x+C`, [
+    [R`-\cos x+C`, 'correct'], [R`C-\cos x`, 'correct'], [R`F(x)=-\cos x+C`, 'correct'], [R`y=-\cos x+C`, 'correct'],
+    [R`\int\sin x\,dx=-\cos x+C`, 'correct'], [R`-\cos x+c`, 'correct'], [R`-\cos x+5+C`, 'correct'], [R`-\cos x+\pi+C`, 'correct'],
+    [R`-\cos x`, 'form'], [R`-\cos x+K`, 'form'], [R`-\cos x+2C`, 'form'], [R`-\cos x-C`, 'form'], [R`-\cos x+C+C`, 'form'],
+    [R`-\cos x+C_1`, 'form'], [R`\int\sin x\,dx`, 'form'], [R`\int\sin x\,dx+C`, 'form'],
+    [R`\cos x+C`, 'incorrect'], [R`-\cos x+Cx`, 'incorrect'], [R`C`, 'incorrect'], [R`-\cos(x+C)`, 'incorrect'], [R`\sin x+C`, 'incorrect'],
+    ['', 'empty'],
+  ]],
+  [R`\frac{x^{2}}{2}-x-2\cos (2x)+C`, [[R`\frac{x^2}{2}-x+4\sin^2x+C`, 'correct'], [R`\frac{x^2-2x}{2}-2\cos 2x+C`, 'correct'],
+    [R`\frac{x^2}{2}-x+4\sin^2x`, 'form'], [R`\frac{x^2}{2}-x+2\cos(2x)+C`, 'incorrect']]],
+  // The response must be real wherever the key is: `\ln x` is no antiderivative of 1/x below zero.
+  [R`\ln|x|+C`, [[R`\ln|x|+C`, 'correct'], [R`\ln|2x|+C`, 'correct'], [R`\ln x+C`, 'incorrect'], [R`\ln(-x)+C`, 'incorrect']]],
+  [R`\ln x+C`, [[R`\ln|x|+C`, 'correct'], [R`\ln(3x)+C`, 'correct'], [R`\ln(-x)+C`, 'incorrect']]],
+  [R`\frac{2}{5}(\sqrt{x})^{5}+C`, [[R`\frac{2}{5}x^{5/2}+C`, 'correct'], [R`\frac{2}{5}x^2\sqrt{x}+C`, 'correct'], [R`\frac25x^{5/2}`, 'form'], [R`\frac{5}{2}x^{5/2}+C`, 'incorrect']]],
+  [R`\frac{3}{2}x^{2/3}+C`, [[R`\frac{3\sqrt[3]{x^2}}{2}+C`, 'correct'], [R`1.5x^{2/3}+C`, 'correct'], [R`\frac32x^{2/3}`, 'form'], [R`\frac{2}{3}x^{2/3}+C`, 'incorrect']]],
+  [R`-\frac{1}{2}\cot (x)-\frac{1}{x}+C`, [[R`-\frac{\cot x}{2}-\frac1x+C`, 'correct'], [R`C-\frac{1}{x}-\frac{\cos x}{2\sin x}`, 'correct'],
+    [R`-\frac12\cot x-\frac1x`, 'form'], [R`\frac{1}{2}\cot x-\frac{1}{x}+C`, 'incorrect']]],
+  [R`-\sec x-4\csc x+C`, [[R`-\frac{1}{\cos x}-\frac{4}{\sin x}+C`, 'correct'], [R`-4\csc x-\sec x+C`, 'correct'], [R`-\sec x-4\csc x`, 'form'], [R`\sec x-4\csc x+C`, 'incorrect']]],
+  // The engine numericizes `-\frac{1}{8e^{4x}}` as NaN at x = -7.83: no verdict on the response there.
+  [R`-\frac{1}{8}e^{-4x}-\cos x+C`, [[R`-\frac{e^{-4x}}{8}-\cos x+C`, 'correct'], [R`-\frac{1}{8e^{4x}}-\cos x+C`, 'correct'],
+    [R`-\frac18e^{-4x}-\cos x`, 'form'], [R`-\frac{1}{4}e^{-4x}-\cos x+C`, 'incorrect']]],
+  [R`\frac{1}{3}\sin ^{3}(x)+C`, [[R`\frac{\sin^3x}{3}+C`, 'correct'], [R`\frac13(\sin x)^3+c`, 'correct'], [R`\frac{1}{3}\sin^3(x)-\frac13+C`, 'correct'],
+    [R`\frac13\sin^3x`, 'form'], [R`\sin^3x+C`, 'incorrect']]],
+  [R`x+\tan (x)+C`, [[R`x+\tan x+C`, 'correct'], [R`\tan x+x+C`, 'correct'], [R`x+\frac{\sin x}{\cos x}+C`, 'correct'], [R`x+\tan x+1+C`, 'correct'],
+    [R`x+\tan x`, 'form'], [R`x-\tan x+C`, 'incorrect']]],
+];
+
+test('a general antiderivative is graded up to its constant', async (t) => {
+  for (const [key, cases] of CONSTANT_CASES) {
+    assert.equal(constantKeyProblem(key, 'plus-constant'), null, `${key} is a plus-constant key`);
+    for (const [typed, expected] of cases) {
+      await t.test(`${typed}  vs  ${key}`, () => assert.equal(checkAnswer(typed, key, { form: 'plus-constant' }), expected));
+    }
+  }
+});
+
+test('a general antiderivative\'s form sentences name what the writing lacks', () => {
+  const key = R`-\cos x+C`;
+  assert.equal(describeFormFeedback(R`-\cos x`, 'plus-constant', key), CONSTANT_MISSING_FEEDBACK);
+  assert.equal(describeFormFeedback(R`-\cos x+K`, 'plus-constant', key), CONSTANT_OTHER_FEEDBACK);
+  assert.equal(describeFormFeedback(R`-\cos x+2C`, 'plus-constant', key), CONSTANT_OTHER_FEEDBACK);
+  assert.equal(describeFormFeedback(R`\int\sin x\,dx`, 'plus-constant', key), UNEVALUATED_INTEGRAL_FEEDBACK);
+  assert.match(describeAnswerForm('plus-constant'), /\+C/);
+});
+
+test('a differential or a general antiderivative leaves no symbol declared', () => {
+  checkAnswer('1', '1');
+  const declared = () => [...gradingEngine.context.lexicalScope.bindings.keys()].sort().join(' ');
+  const before = declared();
+  const later = () => [checkAnswer(R`270x^4+39(x+1)^{-2}`, R`270x^{4}+\frac{39}{(x+1)^{2}}`), checkAnswer('2Q+C', 'C+2Q'),
+    checkAnswer('dx', 'xd'), checkAnswer('Qd', 'dQ'), checkAnswer('C^2', 'C\\cdot C')].join(' ');
+  const fresh = later();
+  for (const [key, cases] of [...DIFFERENTIAL_CASES.map((row) => [...row, 'differential']), ...CONSTANT_CASES.map((row) => [...row, 'plus-constant'])].map(([key, cases, form]) => [key, cases.map(([typed]) => [typed, form])])) {
+    for (const [typed, form] of cases) {
+      checkAnswer(typed, key, { form });
+      assert.equal(declared(), before, `${typed} against ${key} leaves the engine as it found it`);
+    }
+  }
+  assert.equal(later(), fresh);
+});
+
+test('the engine\'s unit letters hold no number after a grading (C, K, m, s)', () => {
+  // The compile fallback of isEqual, reached by a key in f'(x) and g(x), left
+  // its last sample point in C: `20000+C` then read as a number.
+  const key = R`\frac{3f'(x)(g(x)+2)-3f(x)g'(x)}{(g(x)+2)^2}`;
+  for (let i = 0; i < 6; i += 1) {
+    checkAnswer(`${key}+C+m+s+K`, key);
+    assert.deepEqual([...gradingEngine.parse('C+m+s+K').unknowns].sort(), ['C', 'K', 'm', 's']);
+    assert.equal(checkAnswer('20000+C', '20000', { form: 'sig-figs:2 last-digit:0' }), 'incorrect');
+    assert.equal(checkAnswer(R`C-\cos x`, R`-\cos x+C`), 'correct');
+  }
+});
+
+test('a one-member key under unordered grades as the same key with no mode', () => {
+  const unordered = (typed, key, form) => checkAnswer(typed, key, { mode: 'unordered', ...(form ? { form } : {}) });
+  for (const [typed, key, form] of [['2', '2', 'decimal-or-fraction'], ['2', '2'], ['x=2', 'x=2', 'solved:x'], ['3', '2'], ['2,3', '2'],
+    ['\\frac{4}{2}', '2', 'decimal-or-fraction'], ['(1,2)', '(1,2)'], ['(2,1)', '(1,2)'], ['\\pm2', '2'], ['', '2']]) {
+    assert.equal(unordered(typed, key, form), checkAnswer(typed, key, form ? { form } : {}), `${typed} against ${key}`);
+  }
+  assert.equal(unordered('2', '2', 'decimal-or-fraction'), 'correct');
+  assert.equal(unordered('x=2', 'x=2', 'solved:x'), 'correct');
+  assert.equal(unordered('3', '2'), 'incorrect');
+  assert.equal(checkAnswer('2', '2', { unordered: true }), 'correct');
+  assert.equal(unordered('1,2', '2,1', 'decimal-or-fraction'), 'correct');
+  assert.equal(unordered('2', '2,1'), 'incorrect');
+});
+
+// ---- a symbol under a bar beside a non-integer constant never reaches isEqual (Calculus Volume 1 4.1, December 14, 2026)
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+test('a response dividing by a letter beside pi or a root returns, in a bounded time', () => {
+  // isEqual never returns on these, so each is graded in a child process the
+  // test can kill: a hang fails here in seconds instead of stalling the suite.
+  const cases = [
+    [R`\frac{1}{2\pi r^2}`, R`\frac{1}{72\pi}`, 'no-like-terms', 'form'], [R`\frac{1}{2\pi r^2}`, R`\frac{1}{72\pi}`, '', 'form'],
+    [R`\frac{\pi}{r}`, '5', '', 'form'], [R`\frac{\sqrt2}{r}`, '5', '', 'form'], [R`\frac{e}{r}`, 'x', '', 'incorrect'],
+    [R`\frac{\sin 1}{r}`, '5', '', 'form'], [R`\frac{2\pi}{3r}`, R`\frac{2\pi}{3}`, '', 'form'], [R`\frac{1}{\pi}r^{-1}`, '5', '', 'form'],
+    [R`\frac{3}{\pi r}`, R`\frac{1}{r}`, '', 'incorrect'], [R`\frac{\pi+1}{x}`, '5', '', 'form'], [R`(\frac{\pi}{r},2)`, '(5,2)', '', 'incorrect'],
+    [R`\frac{1}{2\pi r^2}`, R`\frac{1}{2\pi x^2}`, '', 'incorrect'], [R`\frac{2}{4\pi r^2}`, R`\frac{1}{2\pi r^{2}}`, '', 'correct'],
+    [R`\frac{1}{2\pi}r^{-2}`, R`\frac{1}{2\pi r^{2}}`, '', 'correct'], [R`\frac{1}{72\pi}`, R`\frac{1}{72\pi}`, 'no-like-terms', 'correct'],
+    // A literal that is a whole number only as a float: a folded big decimal, an exact radical.
+    [R`\frac{4.8\cdot10^3}{q}`, R`4.8\cdot10^3`, 'scientific-notation', 'incorrect'], [R`\frac{10^{18}}{\sqrt{2}q}`, R`10^{18}`, 'single-power', 'form'],
+    [R`\frac{4800}{q}`, '4800', '', 'incorrect'],
+    // Against a key in a letter the number-key rule is not reached, and the comparison itself returns.
+    [R`\frac{\pi}{r}`, 'x+5', '', 'incorrect'], [R`\frac{1}{2\pi r^2}`, R`\frac{1}{72\pi}x`, '', 'incorrect'], [R`\frac{\sqrt2}{r}`, R`\frac{2}{x}`, '', 'incorrect'],
+    [R`\frac{4.8\cdot10^3}{q}`, 'q', '', 'incorrect'], [R`\frac{10^{18}}{\sqrt{2}q}`, R`\frac{1}{q}`, '', 'incorrect'], [R`\frac{\sin 1}{r}`, 'r', '', 'incorrect'], [R`\frac{9.6\cdot10^3}{2q}`, R`\frac{4800}{q}`, '', 'correct'],
+  ];
+  const script = `import { checkAnswer } from ${JSON.stringify(new URL('./check-answer.mjs', import.meta.url).href)};
+    const cases = JSON.parse(process.argv[1]);
+    console.log(JSON.stringify(cases.map(([typed, key, form]) => { const t = Date.now(); const verdict = checkAnswer(typed, key, form ? { form } : {}); return [verdict, Date.now() - t]; })));`;
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', script, JSON.stringify(cases)],
+    { timeout: 30000, encoding: 'utf8', cwd: fileURLToPath(new URL('.', import.meta.url)) });
+  assert.equal(run.signal, null, 'the grader hung on one of these responses');
+  const graded = JSON.parse(run.stdout.trim().split('\n').pop());
+  for (const [i, [typed, key, , expected]] of cases.entries()) {
+    assert.equal(graded[i][0], expected, `${typed} against ${key}`);
+    assert.ok(graded[i][1] < 2000, `${typed} against ${key} took ${graded[i][1]} ms`);
+  }
+});
+
+test('an exact value written with a decimal beside a constant is told to round', () => {
+  assert.equal(checkAnswer(R`-\frac{1.92}{\pi}`, '-0.61', { form: 'decimal' }), 'form');
+  assert.equal(describeFormFeedback(R`-\frac{1.92}{\pi}`, 'decimal', '-0.61'), EXACT_VALUE_FEEDBACK);
+  assert.equal(checkAnswer(R`\pi-3.14`, '0.001593', { form: 'decimal' }), 'form');
+  assert.equal(checkAnswer('0.6112', '-0.61', { form: 'decimal' }), 'incorrect');
+  assert.equal(checkAnswer('0.6112', '0.61', { form: 'decimal' }), 'incorrect');
+  assert.equal(checkAnswer('0.61+0.001', '0.61', { form: 'decimal' }), 'incorrect');
+  assert.equal(checkAnswer(R`-\frac{2.5}{\pi}`, '-0.61', { form: 'decimal' }), 'incorrect');
+});
+
+test('a response holding a letter against a number key is form, told the answer is a number', () => {
+  for (const [typed, key, form] of [[R`x^{1/\ln(x)}`, 'e'], [R`\frac{1}{2\pi r^2}`, R`\frac{1}{72\pi}`, 'no-like-terms'], ['x', '5'], ['x+5-x', '5'],
+    [R`\arccos(x)+\arcsin(x)`, R`\frac{\pi}{2}`], ['x', '0.785', 'decimal'], ['a', '2+3i'], [R`\sqrt{x}`, R`\sqrt{2}`, 'simplified-radical']]) {
+    assert.equal(checkAnswer(typed, key, form ? { form } : {}), 'form', `${typed} against ${key}`);
+    assert.equal(describeFormFeedback(typed, form, key), NUMBER_KEY_FEEDBACK, `${typed} against ${key}`);
+  }
+  // A label, a unit, a list, an equation, a key in a letter or with no finite value: as before.
+  for (const [typed, key, expected, form] of [['e', 'e', 'correct'], ['x=5', '5', 'correct'], ['y=5', '5', 'correct'], ['f(2)=5', '5', 'correct'],
+    [R`x\approx5`, '5', 'correct'], [R`\theta=\frac{\pi}{4}`, R`\frac{\pi}{4}`, 'correct'], [R`5\text{ cm}`, '5', 'unit'], [R`7\text{ cm}`, '5', 'incorrect'],
+    ['5m', '5', 'incorrect'], ['5x', '5', 'incorrect'], [R`\frac{1}{6}x`, R`\frac{1}{6}`, 'incorrect'], ['2x=10', '5', 'incorrect'], ['x>5', '5', 'incorrect'],
+    ['x', R`\infty`, 'incorrect'], ['x', 'x', 'correct'], ['y', 'x', 'incorrect'], ['2,x', '2,3', 'incorrect'], ['6', '5', 'incorrect'],
+    ['0 V', '0', 'unit', 'whole-number'], [R`\frac{0kJ}{mol}`, '0', 'unit', 'whole-number']]) {
+    assert.equal(checkAnswer(typed, key, form ? { form } : {}), expected, `${typed} against ${key}`);
+  }
+});

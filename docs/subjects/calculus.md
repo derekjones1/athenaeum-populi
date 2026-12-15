@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, and 3 made (December 13 and 14, 2026; the narrative is in
+Chapters 2, 1, 3, and 4 made (December 13 and 14, 2026; the narrative is in
 `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -98,7 +98,9 @@ module has it, and `## Key terms` from the module's `<glossary>`.
    question with "Briefly explain" takes `yes` and `no` the same way, and
    the footer says the explanation is not asked. The hint names what to
    test, never the verdict, a counterexample, or the worked example that
-   answers the same question.
+   answers the same question. A page's true/false items are not all one
+   verdict, nor its yes/no items: where the source's are, one author item
+   (rulings 10 and 21) supplies the other.
 9. **A key the source prints as a terminating decimal under an "exact"
    ask**, and a slope or value that is exactly a short fraction, takes
    `decimal-or-fraction`.
@@ -121,7 +123,8 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     interval the Intermediate Value Theorem guarantees a solution in (a
     `multiplechoice` over the section's own closed class). Otherwise it is a
     `selfcheck` whose model answer is the source solution verbatim, with its
-    rubric. A full-proof `selfcheck` may follow the fill-in that asks its
+    rubric — and so is an ask whose options all nest, any option that
+    implies the key being right too (4.9's exercise 437). A full-proof `selfcheck` may follow the fill-in that asks its
     $\delta$ — never precede it, and its question never prints the
     $\delta$ — on at most one exercise per Practice group. A "complete the
     proof by filling in the blanks" checkpoint prints the source's outline
@@ -133,10 +136,13 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     everywhere. Ask in the source's wording and add the pin, exactly:
     `Enter the largest such $\delta$.` (a number) or
     `Enter the largest $\delta$ that works, in terms of $\varepsilon$.`
-    (`$M$` for an infinite limit; `verify:replay` exempts these two exact
-    sentences, `VARIABLE_PINS`, since the pin names the variable on every
-    item and one key is the bare $\varepsilon$). Before keying, the author and the checker
-    each confirm by calculation that the keyed bound IS the largest; where
+    (`$M$` for an infinite limit); a limit at infinity's $N$ is pinned
+    `Enter the smallest $N$ that works, in terms of $\varepsilon$.` (or
+    `$M$`). `verify:replay` exempts these four exact sentences,
+    `VARIABLE_PINS`, since the pin names the variable on every item and
+    one key is the bare $\varepsilon$. Before keying, the author and the checker
+    each confirm by calculation that the keyed bound IS the largest (the
+    smallest $N$); where
     the source's bound is not (2.5's exercise 181, a graph estimate), the
     exercise is left unasked under ruling 11. A tolerance that must not be
     exceeded rounds down, and the pin says so (`math.md`, "A most you can
@@ -191,7 +197,10 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     inequality, `x\ne4`, `x\ne0,-4`, and `x\ne\pm3` as the set and answers
     `form`; `\mathbb{R}` is not read and is never keyed. The body keeps the
     source's notation, and the footer says Practice asks for intervals. A
-    finite set of numbers is an unordered list. An interval of increase or
+    finite set of numbers is an unordered list. A domain "of
+    consideration" the source keys closed, where the open interval is as
+    defensible (4.7's $[0,10]$), is pinned `Enter the domain as a closed
+    interval.` An interval of increase or
     decrease read off a graph is asked the same way; a part keyed "none" or
     "not increasing" is not a fill-in.
 23. **A closed class is ONE `multiplechoice` over the class, in one order
@@ -200,7 +209,9 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     `decreasing`, `horizontal`, `vertical`; `algebraic`/`transcendental`; a
     symmetry ask over the instruction's own list; an end behaviour over the
     four a polynomial has. An item is never placed directly under the item
-    that settles it (even/odd under the same graph's symmetry).
+    that settles it (even/odd under the same graph's symmetry). A class
+    asked several times on a page does not key one option nearly every
+    time.
 24. **"Find the values, if they exist"**: the part that can fail to exist
     ($f(0)$ in Chapter 1's exercises 7–13) is a `multiplechoice` — the
     values a real mistake reaches, ascending, then `undefined` — on EVERY
@@ -215,7 +226,9 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     Practice group. A given graph the stem reads is an `apfigure` above the
     item. A graph that is one lettered part beside asked parts is ruling
     17. An asymptote is a `fillin` keyed the equation under `solved:y` or
-    `solved:x`. An exercise's own answer graph is never drawn beside it.
+    `solved:x`, several of them an unordered list. An exercise's own
+    answer graph is never drawn beside it. Of a curve-sketching set keyed
+    only its graphs (4.6), at most two are asked on the page.
 26. **"Match the equation to the graph"**: the lettered things (graphs, or
     in 1.5 the equations) stand once in the source's order, and each keyed
     item is ONE `multiplechoice` over the letters or the equations in that
@@ -224,7 +237,9 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     ONE `multiplechoice` among complete descriptions (or complete piecewise
     definitions) that differ in a direction, a factor, an order, a value,
     or which end is closed — never in wording alone, never one that
-    contradicts what the stem prints, and under ruling 19 never one that
+    contradicts what the stem prints or is impossible on its face (a local
+    minimum below the absolute minimum), never a key that is the only
+    option of its shape, and under ruling 19 never one that
     prints a neighbouring key (a phase shift's missed-factor option that
     would be the period just asked gives way to the inverted quotient).
     Amplitude and period are fill-ins.
@@ -242,9 +257,11 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     example's own function (1.4's exercise 205 and Example 1.31), or a
     checkpoint run backwards (1.3's exercise 119), is swapped for another
     keyed exercise of the set or dropped.
-31. **Practice size.** Where a set is long and repetitive, a group takes
-    each distinct kind once or twice; a section's Practice holds roughly 25
-    to 45 graded components, and a group may run to ten where multipart
+31. **Practice size.** A section's Practice holds roughly 25 to 45 graded
+    components, and that total governs: there is no per-group cap, and a
+    group may hold twenty where a section has few objectives (3.7 has one
+    of 21). Where a set is long and repetitive, a group takes each distinct
+    kind once or twice and never drops a distinct kind for size; multipart
     exercises stay whole. Ruling 10's author items are two, or three where
     the objective needs both verdicts of a yes/no and an application.
 
@@ -303,14 +320,21 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     2×2 of the two features a confusion changes) so the key is never the
     majority pattern; where the source's sentence carries a computed
     number, the number is its own fill-in first. A part b's options never
-    restate what part a asks.
+    restate what part a asks. A sentence to interpret in terms of $f,$
+    $f',$ and $f''$ (4.5) is ONE `multiplechoice` among four sign triples,
+    a balanced set.
 41. **Intervals on which a motion or a function behaves one way**
     (speeding up, velocity positive, increasing) are one `fillin` per asked
-    set, pinned "Enter the open interval(s) in interval notation." — the
-    closed end a stated domain allows is otherwise as defensible as the
-    open key. "Velocity is zero" on an interval says "zero throughout".
-    Exact endpoints ($e$) add "with exact endpoints". A two- or
-    three-way verdict at one instant is ruling 23.
+    set, pinned `Enter the open interval(s) in interval notation. If there
+    is more than one interval, join them with $\cup.$` on every interval
+    item — the closed end a stated domain allows is otherwise as
+    defensible as the open key. "Velocity is zero" on an interval says
+    "zero throughout". Exact endpoints ($e,$ $\pi$) add ", with exact
+    endpoints" after "notation". A key that joins two intervals across an
+    interior point where $f'$ (or $f''$) is zero or undefined without a
+    sign change is not asked (4.5's exercise 203): the section's own
+    strategy yields the split answer, the grader takes one, and the footer
+    says so. A two- or three-way verdict at one instant is ruling 23.
 42. **An implicit derivative** is a `fillin` under ruling 32 in $x$ and
     $y,$ every stem of the set ending "Differentiate both sides as
     written.": the grader cannot use the curve's equation, so an answer
@@ -324,7 +348,8 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     unordered `fillin`, and stays a list where its members are equal (the
     slopes $-2,-2$ at two intercepts), so the stem does not say they are.
 44. **An exercise that needs regression or curve-fitting software** is not
-    asked, and the footer says so; a table of estimates the learner can
+    asked, and the footer says so; one that graphs on a calculator and
+    then computes is asked for what it computes; a table of estimates the learner can
     compute by hand from a printed table is ruling 5. A model whose
     coefficient the source rounds ($24395\cdot(1.05)^t$) is not keyed: the
     value the source goes on to compute is asked, its rounding pinned. An
@@ -335,13 +360,131 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     reaches, numbers ascending.
 46. **Hints and corrections.** A source hint is kept word for word unless
     it gives a result or names the wrong example; a rewritten or corrected
-    hint, label, cross-reference, or formula has its footer clause. A
+    hint, label, cross-reference, or formula has its footer clause, and a
+    corrected claim, value, or label also a visible `*Source note:*` line
+    at the place; a punctuation-only correction takes the footer clause
+    alone. A
     multiple choice's hint fits more than one option. Ruling 19 concerns a
     neighbouring FILL-IN's key: a value a real mistake reaches stays an
     option where a neighbouring multiple choice keys it. A numbered
     equation is written out or named ("the limit in the definition
     above"), its number dropped. A class-less note with any title ("Rule:
     …") is the table's titled-note row.
+
+47. **A rate with a direction** (4.1) is asked in the source's wording.
+    Where the ask is neutral ("at what rate is … changing", "how fast is
+    … changing", "find the rate of change"), the key is the SIGNED rate
+    and every such item of the page, whatever its sign, ends `Enter the
+    rate of change in <unit in words>, negative if the quantity is
+    decreasing.`; where the ask names the direction ("how fast is the
+    water level falling", "how fast is water leaking out"), the key is
+    the positive size, pinned `Enter the rate in <unit in words>.` Where
+    the source leaves the sign open — an angle's rate (exercise 41, the
+    angle between you and the bus), or a motion the stem does not say is
+    toward or away (the bird) — the item asks the size, `Enter the size of
+    the rate in <unit in words>, as a positive number.`, even where the
+    source's answer names a direction. A direction is never a second
+    item.
+48. **A key the source rounds without saying so** (62.50 ft/sec,
+    $-0.61,$ a Newton iterate): where the source also prints the exact
+    value, the exact value is the key; where it prints only the decimal,
+    the key is that decimal under `decimal`, pinned `Round to <n> decimal
+    places.` with the key's own places, once the author's script
+    reproduces it from the unrounded value — a decimal the script does not
+    reproduce is a finding for the parent, not a key. The footer has one
+    clause for the added rounding instructions. Every key with no
+    terminating decimal has "Enter the exact value." in its stem (ruling
+    51 for a list); an exact key holding $\pi$ takes `no-like-terms` (with
+    no form a half-worked line grades `correct`), a pure radical
+    `simplified-radical`. An exact key that every token refuses in some
+    right writing (4.4's exercise 185,
+    $\pm\tfrac1\pi\cos^{-1}(\tfrac{\sqrt\pi}{2})$) carries no token: a
+    half-worked writing graded `correct` is the lesser fault.
+49. **A linear approximation** (4.2) is a `fillin` keyed the right-hand
+    side of $L(x)$ as the source prints it, with no `answerForm` (the
+    stem's $f$ retyped is `incorrect` by value); one asked with exact
+    coefficients is pinned "Enter $L(x)$ with exact coefficients." —
+    never "Enter the exact value.", which asks for a number. A constant
+    $L$ is keyed as a function of $x$ (`1+0x`, `0x`), with no form and an
+    `answerDisplay` of the source's $L(x)=1$: against a number key the
+    grader answers `form` to any response holding a letter, which would
+    tell the learner $L$ is constant. "Compute the value … by evaluating
+    $L(x)$": the key is the value $L$ gives, the stem ending `Enter the
+    value the linear approximation gives.` with ruling 48's pin where the
+    source rounds, an exact terminating value under
+    `decimal-or-fraction`. "Calculate the numerical error": the error is a
+    second fill-in only where the author's script reproduces the source's
+    figure, pinned to its significant figures (`decimal`, or
+    `scientific-notation`); otherwise it is not asked. **A differential**
+    takes `differential` alone (`math.md`, the `answerForm` table); one
+    asked beside a given value of $x$ is pinned "Enter $dy$ in terms of
+    $x$ and $dx.$"
+50. **Extrema** (4.3). Of a continuous function on a closed bounded
+    interval: four fill-ins at most, in the source's wording — the absolute
+    maximum value, where it occurs (a list, ruling 51), the absolute
+    minimum value, where it occurs. Anything else — an open or unbounded
+    domain, "local and absolute extrema over $(-\infty,\infty)$", a
+    piecewise or generic function, an extremum attained on a whole
+    interval — is ONE `multiplechoice` among complete descriptions under
+    ruling 27, four options, a balanced set (ruling 40), differing in which
+    extrema exist, a value, a location, or local against absolute: the
+    mistakes are an endpoint value forgotten, a critical point that is no
+    extremum counted as one, maximum and minimum swapped, a local extremum
+    called absolute. Critical points, and the extrema of each kind read
+    off a graph ("Enter the $x$-value(s) where …"), are list fill-ins of
+    $x$-values, under ruling 52 where one exercise of the set has none.
+51. **A list whose length the stem does not give** (critical points,
+    inflection points, where an extremum occurs, every $c$) is pinned so
+    the wording does not give the count away — "Enter the exact value(s).",
+    "Enter the $x$-value(s) of every local maximum." A key of two or more
+    members is `answerMode="unordered"`; a one-member key takes no mode
+    (`math.md`, the solution-set notes; lint). A `\pm` key is its two
+    members as an unordered list, never `\pm` in the `answer` (the
+    learner's `\pm2` grades `correct`).
+52. **A part that one exercise of a set keys "none"** — no critical
+    points, no local extrema, no inflection points, nowhere decreasing, no
+    horizontal or no vertical asymptote: within ONE source set (one
+    instruction line), that part is ONE `multiplechoice` on EVERY exercise
+    the page takes from the set, among complete descriptions a real
+    mistake reaches with `none` (or `nowhere`) last, so the empty case is
+    not marked by its component (rulings 24 and 38); the set's other parts
+    stay fill-ins. Take exercises so that each group keeps fill-ins for
+    most parts.
+53. **The Mean Value Theorem** (4.4). "Determine whether the theorem
+    applies … justify" is ONE `multiplechoice` over one class in one order
+    on every item of the page — `applies`; `does not apply: not continuous
+    on the closed interval`; `does not apply: continuous but not
+    differentiable on the open interval` — the justification unasked
+    (footer); "show there is no $c$ … explain why the theorem does not
+    apply" is ruling 13 over the same class without `applies`. "Over what
+    intervals does it apply" is ONE `multiplechoice` among complete
+    descriptions; "find all $c$" a list `fillin`; "estimate the number of
+    points $c$" an integer `fillin`, asked only where the checker counts
+    the solutions of $f'(c)=$ the secant slope by script. A calculator
+    estimate of $c$ is ruling 48; a "prove" or "show that" with no single
+    choice is ruling 13's `selfcheck`, at most one on the page.
+54. **A model to write** (4.7: "$V(x)=x(20-2x)(30-2x)$", "write an
+    equation that models … do not solve") is a `fillin` keyed the
+    right-hand side with no `answerForm`, the stem naming the variable and
+    what it measures in the source's words; its domain is a second
+    `fillin` under ruling 22. Two dimensions ("100 ft by 100 ft") are two
+    fill-ins where the stem names which is which, else a list.
+55. **Newton's method** (4.9). An iterate is a `fillin`, $x_1$ and $x_2$
+    two of them: an exact fraction under `lowest-terms` where the source
+    keeps fractions, else ruling 48 with the source's places. "Solve to
+    four decimal places" keyed "3.1623 or −3.1623": the stem names a
+    starting value the page chooses so that one root is right (an author
+    item, disclosed under ruling 10), or, where the roots are few, asks
+    them all as a list. An iteration count depends on the stopping rule
+    and the software and is not asked. "If it does not work, explain why"
+    is ONE `multiplechoice` over what happens — `converges to a root`,
+    `enters a cycle`, `the iterates are undefined`, `there is no solution
+    to find` — on every exercise taken from the set.
+56. **An antiderivative** (4.10) is a `fillin` keyed the source's
+    right-hand side with its `+C` under `plus-constant` alone (`math.md`,
+    the `answerForm` table), `\ln|x|+C` as the book writes it. "Show that
+    $F$ is an antiderivative of $f$": the graded step is $F'(x),$ ruling
+    32. "Find two possible functions" is not asked.
 
 ## Figures
 
@@ -380,10 +523,24 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   window and must cross the digit row. Stacked panels are not "left" and
   "right". An axis break has no primitive: the axis is drawn unbroken and
   the footer says so.
+- No dot, label, or leader the art has is dropped, and none it lacks is
+  added; a curve whose behaviour runs to the window's edge reaches it; a
+  tick digit does not read as a mixed number. A four-digit number in a
+  label or an `ariaLabel` is grouped as in prose, and every number in an
+  `ariaLabel` (zeros, extrema, intercepts) is read back against its own
+  spec.
+- A diagram of people, vehicles, or scenery is drawn as dots and segments
+  with word labels ("man", "airplane"), the scenery dropped, and the
+  footer says so. A solid with stated dimensions is drawn to scale.
 - A graph whose key the source art contradicts (2.3's exercise 123: the key
   and the alt text read $g(1)=-5,$ the curve passes through $-6$) is drawn
-  from the art, and the exercise is left unasked under ruling 11 — never
-  keyed from the drawing, never redrawn to fit the key.
+  from the art, and the exercise — or only the part the art contradicts
+  (4.3's exercise 103) — is left unasked under ruling 11: never keyed
+  from the drawing, never redrawn to fit the key.
+- Where two readings of a source graph disagree (an author's and a
+  checker's), or an author calls the art wrong, the author measures the
+  art's pixels against its own ticks and records the measurement in the
+  ledger before anything is drawn or changed (4.6's Figure 4.42).
 
 ## Gates
 
@@ -393,3 +550,12 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   every graded item of a chapter. A multiple choice that asks one lettered
   part of a source exercise is read as a prose key on math pages
   (`partsNotOptions`).
+- A negative key pinned "negative if the quantity is decreasing" (ruling
+  47) is held to the size the source prints (gate: `verify:source-keys`;
+  a positive key against a printed negative still differs).
+- A root asked "to four decimal places" is a rounding ask, as "round" is
+  (gate: `verify:answers`, any "to <n> decimal places").
+- A stem number that equals the key by the source's own arithmetic (4.2's
+  exercise 55: $a=0$ and $L(x)=0$) is the parent's `SOUND_COINCIDENCES`
+  entry in `tools/verify/verify-replay.mjs`, with its reason; any other
+  key the stem prints is a page fix (gate: `verify:replay`).

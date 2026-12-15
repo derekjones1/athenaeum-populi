@@ -35,6 +35,7 @@ export const FALLS_THROUGH = new Map([
   ['\u226B', 'much greater than, in a model answer\'s order of concentrations (Chemistry 14.3); Inter 4.1 has no U+226B'],
   ['\u221D', '"∝" as the source artwork prints it, quoted in figure descriptions (Biology 3.4, 9.1)'],
   ['\u2A2F', 'the source\'s "10⨯" magnification glyph, quoted (Microbiology 2.1, 2.3, 17.1)'],
+  ['\u221B', 'the cube-root sign \u221B in a graph\'s curve label and description, as the source artwork prints it (Calculus Volume 1, 4.3, 4.7 and 4.8); Inter 4.1 has no U+221B'],
   ['\u2218', 'the composition sign ∘ in a mapping diagram\'s label and description, g∘f (Calculus Volume 1, 1.1 and 1.4)'],
   ['\u1D42', 'modifier capital W ᵂ in the allele Xᵂ (Biology 12.2)'],
   ['\u2640', 'female sign ♀ in figure descriptions (Biology 28.5, Microbiology 21.5)'],

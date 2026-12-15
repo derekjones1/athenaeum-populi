@@ -3394,6 +3394,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4295,
     reason: 'the source solution to Checkpoint 1.21 prints its chain with every trigonometric function name dropped (1+θ = 1+θ/θ = … = θ); the page restores the names from the identity being proved, 1+cot²θ = csc²θ, with a Source note inside the self-check',
   },
+  {
+    page: 'content/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem.md',
+    exercise: 'fs-id1165042595286',
+    kind: 'solution',
+    erratum: 4351,
+    reason: 'the source solution to the two-cars exercise (printed 191) is the one word "Yes"; the proof it asks for is printed under exercise 193 (solution fs-id1165042595447), whose own answer is not printed; the page gives that proof as the model answer of the self-check, with a Source note after it',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */
@@ -4472,7 +4479,14 @@ export function judgeFillin(item, source) {
   const denominator = String(item.question).match(/\bdenominator\s+(\d+)\b/i);
   const numerator = denominator ? String(item.answer).match(/^\s*-?\\[td]?frac\{(-?\d+)\}\{(\d+)\}\s*$/) : null;
   const candidates = numerator && numerator[2] === denominator[1] ? [Number(numerator[1])] : values;
-  const missing = candidates.filter((value) => !exercise.solutionValues.some((printed) => valuesAgree(value, printed)));
+  // A signed-rate pin (Calculus Volume 1, Section 4.1): the source words the
+  // direction ("shrinks at a rate of 1320/13 mph") and the page keys the
+  // signed rate under "negative if the quantity is decreasing", so the key is
+  // held to the SIZE the source prints. Only a negative key is read so; a
+  // positive key against a printed negative still differs.
+  const signedRate = /\bnegative if the quantity is decreasing\b/.test(String(item.question));
+  const sizeAgrees = (value, printed) => signedRate && value < 0 && printed > 0 && valuesAgree(-value, printed);
+  const missing = candidates.filter((value) => !exercise.solutionValues.some((printed) => valuesAgree(value, printed) || sizeAgrees(value, printed)));
   if (missing.length) {
     return {
       status: 'key-differs',

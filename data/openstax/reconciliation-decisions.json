@@ -15564,6 +15564,338 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4342,
       "rationale": "The theorem on general exponentials and logarithms prints “If, y=log_b x” with a stray comma. The page removes it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/01-related-rates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53604",
+      "sourceElementIds": [
+        "fs-id1165043116192"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4344,
+      "rationale": "Exercise 13 (“Using the previous problem”) names a direction of walking that reverses the earlier exercise’s. The page gives the exercise its own setup without the earlier direction and asks for the height of the shadow, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/01-related-rates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53604",
+      "sourceElementIds": [
+        "fs-id1165043116258"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4345,
+      "rationale": "Exercise 15 (“Using the previous problem”) gives an initial height of 30 ft where the earlier exercise has the helicopter start on the ground. The page gives the exercise its own setup without “starting on the ground”, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53605",
+      "sourceElementIds": [
+        "fs-id1165043422532"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4346,
+      "rationale": "The glossary entry for differential form names the function $y=f'(x),$ where the section’s definition has $y=f(x).$ The page writes $y=f(x)$ with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53605",
+      "sourceElementIds": [
+        "fs-id1165043253695"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4347,
+      "rationale": "The close-up of $1/x$ labels its fourth numbered tick 2.13 where it stands at 2.12. The page labels it 2.12, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53612",
+      "sourceElementIds": [
+        "fs-id1165043424696"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4350,
+      "rationale": "The definition of a decreasing function prints $f(x)_1>f(x_2)$ with a misplaced subscript. The page prints $f(x_1)>f(x_2),$ named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53612",
+      "sourceElementIds": [
+        "fs-id1165042595379",
+        "fs-id1165042595447"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4351,
+      "rationale": "The solution printed for the exercise on $\\csc^2x$ and $\\cot^2x$ is the proof for the two-cars exercise. The page gives the proof as the two-cars model answer with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53612",
+      "sourceElementIds": [
+        "fs-id1165043397752"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4352,
+      "rationale": "Figure 4.25’s art marks $c_1$ near the curve’s lowest point, where the tangent is not parallel to the secant. The page marks $c_1$ where the tangent is parallel, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/05-derivatives-and-the-shape-of-a-graph.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53613",
+      "sourceElementIds": [
+        "fs-id1165043180196"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4353,
+      "rationale": "The note after the Second Derivative Test says $f(x)=-x^4$ has a local maximum at $x,$ with no value. The page reads $x=0,$ as the other two cases do, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165042499577"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4356,
+      "rationale": "The end-behavior example writes the limit $\\frac27$ as $x\\to\\infty$ where its argument gives $x\\to-\\infty,$ and “the graph of approaches” lacks $f.$ The page corrects both with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165042711480"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4357,
+      "rationale": "Checkpoint 4.26’s hint writes $x\\to\\infty$ under both limits of $e^x$ where the second is the limit as $x\\to-\\infty.$ The page reads $x\\to-\\infty$ with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165043384128",
+        "fs-id1165043384406"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4358,
+      "rationale": "The rational-function sketch prints the middle interval as $(-1,-1)$ in the text and the concavity table. The page reads $(-1,1),$ with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165043327291"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4359,
+      "rationale": "Checkpoint 4.25 asks the limit as $x\\to\\infty$ and its solution prints $\\pm\\sqrt3.$ The page keys $\\sqrt3$ with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165042459472"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4360,
+      "rationale": "The paragraph on the exponential function carries three stray backticks before intervals. The page drops them, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165043384128"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4361,
+      "rationale": "The concavity step prints a stray period after $f''(x)$ in mid-sentence. The page drops it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165043183885"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4362,
+      "rationale": "The power-function example sets a product with a period. The page sets it with a multiplication dot, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53596",
+      "sourceElementIds": [
+        "fs-id1165043404361"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4363,
+      "rationale": "Exercise 307 prints a stray period after Q(x) in mid-sentence. The page drops it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/07-applied-optimization-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53614",
+      "sourceElementIds": [
+        "fs-id1165043173962"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4367,
+      "rationale": "The revenue example’s step 6 runs “the critical point is p=100” into the next sentence with no period. The page supplies it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/07-applied-optimization-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53614",
+      "sourceElementIds": [
+        "fs-id1165042318676"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4368,
+      "rationale": "Checkpoint 4.35’s hint calls the rectangle inscribed in the unit circle a square, twice. The page says rectangle, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/07-applied-optimization-problems.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53614",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_04_07_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4369,
+      "rationale": "The caption of Figure 4.70 reads “a box of given the volume”. The page reads “a box of the given volume”, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53619",
+      "sourceElementIds": [
+        "fs-id1165043390815"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4371,
+      "rationale": "The $\\infty^0$ example says “All limits x ≥ ∞”. The page reads “as x → ∞”, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53619",
+      "sourceElementIds": [
+        "fs-id1165043062373"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4372,
+      "rationale": "The paragraph before Figure 4.71 prints g′(a)≠0 and runs into the next sentence with no period. The page supplies it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53619",
+      "sourceElementIds": [
+        "fs-id1165042318672"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4373,
+      "rationale": "The paragraph on the ∞/∞ form carries a stray period after ∞/∞ in mid-sentence. The page drops it, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53619",
+      "sourceElementIds": [
+        "fs-id1165043352593"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4374,
+      "rationale": "The 0/0 case of L’Hôpital’s rule says the result holds “if a=∞ and −∞”. The page reads “or”, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53619",
+      "sourceElementIds": [
+        "fs-id1165042539249"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4375,
+      "rationale": "The glossary entry for L’Hôpital’s rule says “over an interval a”. The page reads “over an open interval containing a”, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/09-newtons-method.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53620",
+      "sourceElementIds": [
+        "fs-id1165043351657"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4376,
+      "rationale": "Checkpoint 4.48 defines the iterates for n ≥ 2, which leaves x₁ undefined where its own answer and Example 4.49 use n ≥ 1. The page reads n ≥ 1, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53621",
+      "sourceElementIds": [
+        "fs-id1165042367887"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4377,
+      "rationale": "The derivation for the constant multiple rule prints d/dx(kf(x)) = k d/dx F(x) = kf′(x), where F is the antiderivative. The page prints d/dx(kF(x)) = k d/dx F(x) = kf(x), with a source note. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53621",
+      "sourceElementIds": [
+        "fs-id1165042705917"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4378,
+      "rationale": "Part d of the indefinite-integrals example prints both integrals without dx. The page adds it, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53621",
+      "sourceElementIds": [
+        "fs-id1165042318817"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4379,
+      "rationale": "The initial-value example writes the condition as −cos x + C = 5, where the initial condition is at x = 0. The page prints −cos(0) + C = 5, with a source note. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53621",
+      "sourceElementIds": [
+        "fs-id1165042640764"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4380,
+      "rationale": "The decelerating-car example says “feet per seconds squared”. The page reads “feet per second squared”, with a source note, named in the footer. Decided December 14, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53605",
+      "sourceElementIds": [
+        "fs-id1165042966729"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4382,
+      "rationale": "The (1.01)³ example writes (1.01)³ = f(1.01), where f(x) = (1+x)³ makes it f(0.01). The page prints f(0.01), with a source note. Decided December 14, 2026."
     }
   ]
 }

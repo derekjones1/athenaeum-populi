@@ -852,6 +852,51 @@ function fractionTimesSymbolQuotient(expr) {
 }
 
 /**
+ * The FIFTH class, and the one that holds the third and fourth (Calculus
+ * Volume 1 4.1, December 14, 2026): `isEqual` never returns once an operand
+ * divides by a symbol and holds a constant that is not an integer — π, e, a
+ * root, a logarithm or sine of a numeral, a fraction — against ANY comparand.
+ * The hint's own formula on 4.1's first checkpoint, `\frac{1}{2\pi r^2}`,
+ * typed against the key `\frac{1}{72\pi}` froze the item. Measured against
+ * the pinned engine:
+ *
+ *   `\frac{\pi}{r}` vs `5`      — hangs     `\frac{3}{r}` vs `5`           — returns
+ *   `\frac{\sqrt2}{r}` vs `5`   — hangs     `\frac{1}{\pi+r}` vs `5`      — returns
+ *   `\frac{\pi+1}{x}` vs `5`    — hangs     `\frac{1}{\pi r}+1` vs `5`    — returns
+ *   `\frac{2\pi}{3r}`, `\frac{\sin 1}{r}`, `\frac{1}{\pi}r^{-1}` — hang
+ *
+ * The shapes that return are not told apart from the ones that hang: every
+ * operand with a symbol under a bar (or to a negative power) and a
+ * non-integer constant anywhere is decided by sampling, which terminates.
+ */
+const ENGINE_CONSTANTS = new Set(['Pi', 'ExponentialE', 'GoldenRatio', 'EulerGamma', 'CatalanConstant', 'ImaginaryUnit']);
+// A function LETTER applied or primed (`f(x)`, `f'(x)`, `g(2)`): no engine function.
+const holdsFunctionLetter = (expr) => (expr.ops !== undefined && expr.ops !== null
+  && (!/^[A-Z][a-zA-Z]+$/.test(expr.operator ?? '') || ['Derivative', 'D', 'Predicate'].includes(expr.operator)))
+  || (expr.ops ?? []).some(holdsFunctionLetter);
+function holdsNonIntegerConstant(expr) {
+  // A literal the engine holds as anything but a machine integer counts: a
+  // fraction, a decimal, an exact radical (`5e+17sqrt(2)`, whose float is a
+  // whole number), and the big decimal `4.8\\cdot10^3` folds to — 4800, and
+  // `\\frac{4.8\\cdot10^3}{q}` hung where `\\frac{4800}{q}` returned.
+  // (The engine holds an integer as a number or as the exact n/1 with no radical.)
+  if (expr.isNumberLiteral) {
+    const value = expr.numericValue;
+    if (typeof value === 'number') return !Number.isInteger(value);
+    return !(Array.isArray(value?.rational) && Number(value.rational[1]) === 1 && Number(value.radical ?? 1) === 1 && Number(value.im ?? 0) === 0);
+  }
+  if (expr.symbol) return ENGINE_CONSTANTS.has(expr.symbol);
+  if (!expr.ops) return false;
+  // An engine function of numerals alone (`\\sqrt2`, `\\sin 1`, `\\ln 2`). A
+  // function LETTER is no constant: `f'(x)` and `g(2)` cannot be sampled,
+  // and a key in them keeps the engine's reading (Calculus Volume 1 3.3).
+  // A sum over a bound letter is one too (`\\sum_{n=1}^{5}\\frac{1}{2^n}` over q hung).
+  if (!['Negate', 'Add', 'Multiply'].includes(expr.operator) && expr.unknowns.length === 0 && !holdsFunctionLetter(expr)) return true;
+  return expr.ops.some(holdsNonIntegerConstant);
+}
+const constantOverSymbolDenominator = (expr) => symbolDenominator(expr) && holdsNonIntegerConstant(expr);
+
+/**
  * Numeral arithmetic left written out — the unfinished step a shape token
  * must refuse, which the engine folds before any parse-based predicate sees
  * it (found by the Prealgebra chapters 2–11 re-review, September 2026):
@@ -1847,7 +1892,9 @@ function equivalent(studentExpr, answerExpr) {
       || logarithmOverSymbolDenominator(studentExpr)
       || logarithmOverSymbolDenominator(answerExpr)
       || fractionTimesSymbolQuotient(studentExpr)
-      || fractionTimesSymbolQuotient(answerExpr)) {
+      || fractionTimesSymbolQuotient(answerExpr)
+      || constantOverSymbolDenominator(studentExpr)
+      || constantOverSymbolDenominator(answerExpr)) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
     // A radical (or fractional power) over a symbol is decided by sampling
@@ -6909,6 +6956,22 @@ const FORM_PREDICATES = {
   // stops a bare `\circ` (function composition, which carries no angle) from
   // failing a form it never violated.
   radians: (latex) => !DEGREE_MARK_ANYWHERE.test(bareLatex(latex)),
+  // A differential, `<expression> d<variable>` (see "Differentials" above
+  // checkAnswer, where differentialVerdict grades the value and the writing
+  // together): for a caller that asks about the writing alone, it carries
+  // the differential of the key's variable — of any letter with no key.
+  differential: (latex, answerRaw) => {
+    const key = answerRaw === undefined ? null : readDifferentialKey(answerRaw);
+    const text = differentialText(latex).replace(DIFFERENTIAL_LABEL, '');
+    return key ? differentialMark(key.variable).test(text) : /(?<!\\[a-zA-Z]*)d\s*[a-zA-Z]/.test(text);
+  },
+  // A general antiderivative, `<expression>+C` (see "General antiderivatives"
+  // above checkAnswer; constantVerdict grades it): the writing alone carries
+  // one top-level `+C`.
+  'plus-constant': (latex) => {
+    const body = withoutAntiderivativeLabel(constantText(latex));
+    return body !== null && signedTopLevelTerms(body).filter((term) => PLAIN_CONSTANT_TERM.test(term)).length === 1;
+  },
 };
 
 /**
@@ -7246,6 +7309,8 @@ const FORM_PHRASES = {
   translation: 'as the sentence reads: the same numbers and operations, in the order the words give them',
   degrees: 'in degrees, with the degree symbol',
   radians: 'in radians, not degrees',
+  differential: 'as a differential, an expression multiplied by the differential of its variable, such as $dx$',
+  'plus-constant': 'as a general antiderivative, ending in $+C$',
 };
 
 export function describeAnswerForm(spec) {
@@ -7487,6 +7552,11 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   const operator = answerRaw === undefined ? null : unevaluatedOperator(studentRaw, answerRaw);
   if (operator === 'derivative') return UNEVALUATED_DERIVATIVE_FEEDBACK;
   if (operator === 'limit') return UNEVALUATED_LIMIT_FEEDBACK;
+  if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return NUMBER_KEY_FEEDBACK;
+  const differential = answerRaw === undefined ? null : differentialVerdict(studentRaw, answerRaw, { form: spec });
+  if (differential !== null) return (differential.verdict === 'form' && differentialFeedback(differential)) || describeAnswerForm(spec);
+  const constant = answerRaw === undefined ? null : constantVerdict(studentRaw, answerRaw, { form: spec });
+  if (constant !== null) return (constant.verdict === 'form' && constantFeedback(constant)) || describeAnswerForm(spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'form' ? charge.message : '';
   if (answerRaw !== undefined && signLastVerdict(studentRaw, answerRaw, spec) === 'form') return SIGN_LAST_FEEDBACK;
@@ -9491,7 +9561,12 @@ function exactValueOfRoundedKey(studentRaw, answerRaw, spec) {
   const key = /^-?\d*\.(\d+)$/.exec(preprocess(answerRaw ?? '').trim());
   if (!key) return false;
   const written = preprocess(studentRaw ?? '');
-  if (!written || written.includes('.') || written.includes('\\placeholder')) return false;
+  if (!written || written.includes('\\placeholder')) return false;
+  // A decimal point is the exact value's own only beside a constant or a
+  // function — `-\frac{1.92}{\pi}` for `-0.61`, `\pi-3.14` for `0.001593`
+  // (Calculus Volume 1 4.1, December 14, 2026); decimals alone
+  // (`0.6112`, `0.61+0.001`) are another rounding, not the exact value.
+  if (written.includes('.') && !/\\(?!(?:[tdc]?frac|cdot|times|left|right|div)(?![a-zA-Z]))[a-zA-Z]+|(?<![a-zA-Z\\])e(?![a-zA-Z])/.test(written)) return false;
   let value;
   try {
     const expr = parseLatex(written);
@@ -9504,6 +9579,371 @@ function exactValueOfRoundedKey(studentRaw, answerRaw, spec) {
   const target = Number(key[0]);
   const gap = Math.abs(value.re - target);
   return gap > 1e-12 * Math.max(1, Math.abs(target)) && gap <= 0.5 * 10 ** -key[1].length * (1 + 1e-9);
+}
+
+/* ---------------------------------------------------------------------------
+ * Differentials: `answerForm="differential"`
+ *
+ * "Find the differential of $y=e^{x^2}$" is keyed `2xe^{x^{2}}dx`, and "find
+ * $dV$" `4\pi r^{2}dr` (Calculus Volume 1 4.2). Read as any expression, `dx`
+ * is the product d·x: the key typed back graded `correct`, but the labelled
+ * `dy=2xe^{x^2}dx` and the distributed `\cos x\,dx-x\sin x\,dx` graded
+ * `incorrect`, and the derivative with its `dx` left off was a bare "Not
+ * quite". Under the token the key is `<expression> d<variable>` — the
+ * variable is the letter after the key's last `d` — and:
+ *
+ * - a leading label `d<letter>=` (`dy=`, `dV=`, `dA=`) is dropped;
+ * - every `d<variable>` of the response is read as ONE symbol, the
+ *   differential, and the response is compared with the key's coefficient
+ *   times that symbol as any two expressions are — so `(…)dx`, `…\cdot dx`,
+ *   a sum with `dx` on every term, `dx` in a numerator, and `dx` written
+ *   first all read, and a `dx` that multiplies only part of the sum does not;
+ * - the coefficient with no `d<variable>` at all is `form`
+ *   (reason `missing`), and so is the coefficient with a `d<variable>` that
+ *   does not multiply all of it (`\cos x-x\sin x\,dx`, reason `misplaced`):
+ *   the differentiation was right and the writing is not a differential;
+ * - an unevaluated `\frac{d}{dx}(…)` or `(…)'` is `form` before this is
+ *   reached (unevaluatedOperator).
+ *
+ * The token stands alone and reads one expression, never a list
+ * (differentialKeyProblem). The stand-in symbol is a letter neither writing
+ * uses, declared only for the call (forgetGradedSymbols).
+ * ------------------------------------------------------------------------ */
+const DIFFERENTIAL_FORM = /(?:^|\s)differential(?:\s|$)/;
+const DIFFERENTIAL_VARIABLE = String.raw`(?:[a-zA-Z]|${GREEK_LABEL_LETTER})`;
+const DIFFERENTIAL_KEY = new RegExp(String.raw`^([\s\S]*?)(?:\\cdot\s*)?d\s*(${DIFFERENTIAL_VARIABLE})$`);
+const DIFFERENTIAL_LABEL = /^d\s*([a-zA-Z])\s*=(?![=<>])\s*/;
+const DIFFERENTIAL_STAND_INS = ['Q', 'W', 'Z', 'J', 'U', 'H', 'K', 'M', 'G', 'B', 'Y', 'q', 'w', 'z', 'j', 'u'];
+
+/** A writing as the differential reader takes it: preprocessed, an upright `\mathrm{d}` as `d`. */
+// A thin space becomes a space before preprocess drops it: `\pi\,dr` must not
+// close up into the control word `\pidr`.
+const differentialText = (raw) => preprocess(bracketsAsParentheses(String(raw ?? '').replace(/\\[,;:!]/g, ' ')))
+  .replace(/\\(?:mathrm|operatorname|text)\s*\{\s*d\s*\}/g, 'd').trim();
+
+/** Every `d<variable>` of a writing — never the `d` inside a control word. */
+function differentialMark(variable) {
+  const letter = variable.replace(/\\/g, '\\\\');
+  return new RegExp(String.raw`(?:\\cdot\s*)?(?<!\\[a-zA-Z]*)d\s*${letter}${variable.startsWith('\\') ? '(?![a-zA-Z])' : ''}`, 'g');
+}
+
+/** A differential key's { coefficient, variable }, or null when the key is not `<expression> d<variable>`. */
+function readDifferentialKey(answerRaw) {
+  const text = differentialText(answerRaw).replace(DIFFERENTIAL_LABEL, '');
+  const shape = DIFFERENTIAL_KEY.exec(text);
+  if (!shape) return null;
+  let coefficient = shape[1].trim();
+  if (coefficient === '' || coefficient === '+') coefficient = '1';
+  else if (coefficient === '-') coefficient = '-1';
+  return { coefficient, variable: shape[2] };
+}
+
+/**
+ * The differential reading of a response: { verdict, reason?, variable }, or
+ * null when the item declares no `differential` or its key is not one (the
+ * lint refuses that key; the ordinary reading grades it).
+ */
+function differentialVerdict(studentRaw, answerRaw, options = {}) {
+  if (!DIFFERENTIAL_FORM.test(String(options.form ?? '')) || answerRaw == null) return null;
+  const key = readDifferentialKey(answerRaw);
+  if (key === null) return null;
+  const { variable } = key;
+  let written = differentialText(studentRaw);
+  if (!written) return { verdict: 'empty', variable };
+  if (written.includes('\\placeholder')) return { verdict: 'invalid', variable };
+  const label = DIFFERENTIAL_LABEL.exec(written);
+  if (label && label[1] !== variable) written = written.slice(label[0].length);
+  const mark = differentialMark(variable);
+  const settle = (verdict) => ({ verdict: verdict === 'invalid' || verdict === 'empty' ? verdict : 'incorrect', variable });
+  if (!mark.test(written)) {
+    const verdict = checkAnswer(written, key.coefficient);
+    return verdict === 'correct' || verdict === 'form' ? { verdict: 'form', reason: 'missing', variable } : settle(verdict);
+  }
+  const standIn = DIFFERENTIAL_STAND_INS.find((letter) => !written.includes(letter) && !key.coefficient.includes(letter));
+  if (!standIn) return settle('incorrect');
+  // `\cdot(Q)` rather than a bare letter: a bare trigonometric argument
+  // closes before a `\cdot` and would take a letter in (`\cos xQ`), and a
+  // bracket after a control word or a decimal is read as its argument or its
+  // repeating digits (`\pi(Q)`, `0.5(Q)`).
+  const read = written.replace(differentialMark(variable), (match, at, text) => `${/(?:^|[{(+\-*=])\s*$/.test(text.slice(0, at)) ? '' : '\\cdot'}(${standIn})`);
+  const verdict = checkAnswer(read, `(${key.coefficient})\\cdot ${standIn}`);
+  if (verdict === 'correct' || verdict === 'form') return { verdict, variable };
+  const erased = written.replace(differentialMark(variable), '');
+  if (erased.trim() && checkAnswer(erased, key.coefficient) === 'correct') return { verdict: 'form', reason: 'misplaced', variable };
+  return settle(verdict);
+}
+
+export const differentialMissingFeedback = (variable) => `That expression is right — now write it as a differential: multiply it by $d${variable}$.`;
+export const differentialMisplacedFeedback = (variable) => `That expression is right — now multiply all of it by $d${variable}$: put it in parentheses before $d${variable}$, or write $d${variable}$ on every term.`;
+function differentialFeedback(differential) {
+  if (differential.reason === 'missing') return differentialMissingFeedback(differential.variable);
+  if (differential.reason === 'misplaced') return differentialMisplacedFeedback(differential.variable);
+  return '';
+}
+
+const DIFFERENTIAL_PROBLEM = 'a `differential` key is one expression ending in the differential of its variable, `<expression> d<variable>` (`2xe^{x^{2}}dx`, `4\\pi r^{2}dr`), and `differential` is declared alone';
+
+/**
+ * Why a `differential` item's key cannot be graded as one, or null. The lint
+ * reports the sentence: declared on another key the token would grade nothing.
+ */
+export function differentialKeyProblem(answerRaw, spec, { mode } = {}) {
+  const { tokens } = parseAnswerForm(spec);
+  if (!tokens.includes('differential')) return null;
+  if (tokens.length > 1) return `${DIFFERENTIAL_PROBLEM} — this item declares ${tokens.filter((token) => token !== 'differential').map((token) => `\`${token}\``).join(', ')} beside it`;
+  if (mode === 'unordered') return `${DIFFERENTIAL_PROBLEM} — this item is an unordered list`;
+  const key = readDifferentialKey(answerRaw);
+  if (key === null) return `${DIFFERENTIAL_PROBLEM} — this key does not end in one`;
+  if (splitTopLevelCommas(key.coefficient).length > 1) return `${DIFFERENTIAL_PROBLEM} — this key is a list`;
+  if (differentialMark(key.variable).test(key.coefficient)) return `${DIFFERENTIAL_PROBLEM} — this key writes $d${key.variable}$ more than once; key it as (…)d${key.variable}`;
+  if (parseValid(key.coefficient) === null) return `${DIFFERENTIAL_PROBLEM} — what stands before this key's d${key.variable} is not an expression the grader reads`;
+  return null;
+}
+
+/* ---------------------------------------------------------------------------
+ * General antiderivatives: `answerForm="plus-constant"`
+ *
+ * "Find the general antiderivative of $\sin x$" is keyed `-\cos x+C`
+ * (Calculus Volume 1 4.10 and chapter 5). Read as any expression, `C` is one
+ * more variable: `-\cos x` with no constant was a bare "Not quite", and so
+ * were `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against
+ * `\frac{x^{2}}{2}-x-2\cos(2x)+C` — each of them the same family of
+ * functions as its key. Under the token the key is `<expression>+C`, and:
+ *
+ * - a label is dropped: a letter or a function application before `=`
+ *   (`y=`, `F(x)=`), or an integral (`\int\sin x\,dx=`);
+ * - the response's top-level terms that hold a letter and none of the key's
+ *   variables are its constants. With them and the key's `+C` set aside,
+ *   response minus key must be CONSTANT: the same number at every sample
+ *   point where the key is real, and the response real wherever the key is
+ *   (constantDifference);
+ * - then exactly one constant, written `+C` or `+c`, is `correct`; none is
+ *   `form` (reason `missing`); any other writing of it — `+K`, `+2C`, `-C`,
+ *   `+C_1`, two of them — is `form` (reason `other`): the item's constant is
+ *   the book's `+C`;
+ * - an `\int` left standing in what is graded is `form` (reason `integral`).
+ *
+ * The token stands alone and reads one expression (constantKeyProblem).
+ * ------------------------------------------------------------------------ */
+const PLUS_CONSTANT_FORM = /(?:^|\s)plus-constant(?:\s|$)/;
+const INTEGRAL_RE = /\\int(?![a-zA-Z])/;
+const ANTIDERIVATIVE_LABEL = /^[a-zA-Z](?:_\{p+\})?(?:\(\s*[a-zA-Z]\s*\))?$/;
+const PLAIN_CONSTANT_TERM = /^\+?\s*[Cc]$/;
+const CONSTANT_POINTS_REQUIRED = SAMPLES_REQUIRED + 1;
+
+const constantText = (raw) => preprocess(bracketsAsParentheses(String(raw ?? '').replace(/\\[,;:!]/g, ' '))).replace(/\\left\s*|\\right\s*/g, '').trim();
+
+/** The letters a writing uses as symbols: control words set aside, and Euler's e and the imaginary i. */
+const symbolLetters = (text) => (text.replace(/\\[a-zA-Z]+/g, ' ').match(/[a-zA-Z]/g) ?? []).filter((letter) => letter !== 'e' && letter !== 'i');
+
+/** What a response writes after its label, or null when it is an equation of another kind. */
+function withoutAntiderivativeLabel(text) {
+  const sides = splitAtTopLevel(text, /^=(?![=<>])/);
+  if (sides.length === 1) return text;
+  if (sides.length !== 2 || !sides[1]) return null;
+  return ANTIDERIVATIVE_LABEL.test(sides[0]) || INTEGRAL_RE.test(sides[0]) ? sides[1] : null;
+}
+
+/** A general antiderivative key's { expression, letters }, or null when the key is not `<expression>+C`. */
+function readConstantKey(answerRaw) {
+  const body = withoutAntiderivativeLabel(constantText(answerRaw));
+  if (body === null) return null;
+  const terms = signedTopLevelTerms(body);
+  const rest = terms.filter((term) => !/^\+?\s*C$/.test(term));
+  if (rest.length !== terms.length - 1 || rest.length === 0) return null;
+  const expression = rest.join('');
+  return { expression, letters: new Set(symbolLetters(expression)) };
+}
+
+/**
+ * Do two expressions differ by a constant? Read at the sample points of
+ * numericallyEquivalent, where the key is real: the response must be real
+ * there too, and response minus key the same number at every one of them, on
+ * four points at least (the first only sets the number). The key's domain is
+ * searched near zero and below it when the fixed points hold too few; where
+ * the positive points decided, the points below zero are still read for
+ * whether the response is real where the key is (`\ln x` is no
+ * antiderivative of 1/x where `\ln|x|` is keyed), but not for the number,
+ * which may honestly differ on the other side of a pole.
+ */
+function constantDifference(responseExpr, keyExpr) {
+  const vars = ce.box(['Subtract', responseExpr, keyExpr]).unknowns;
+  if (vars.length === 0) return false;
+  const real = (value, side, assignment) => Number.isFinite(value.re) && Math.abs(value.im ?? 0) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(value.re))
+    && !outsideRealDomain(side, assignment);
+  let offset = null;
+  let agreed = 0;
+  // 'agree', 'disagree', or 'skip'; `compare` false reads only whether the response is real.
+  const read = (point, compare) => {
+    const assignment = {};
+    vars.forEach((name, j) => { assignment[name] = point(j); });
+    const key = sampleValue(keyExpr, assignment);
+    if (!real(key, keyExpr, assignment)) return 'skip';
+    const response = sampleValue(responseExpr, assignment);
+    // Read only for whether the response is real, a value the engine cannot
+    // compute says nothing: it numericizes `-\frac{1}{8e^{4x}}` as NaN at
+    // x = -7.83, where the key `-\frac{1}{8}e^{-4x}` is an ordinary number.
+    if (!compare && !Number.isFinite(response.re) && !outsideRealDomain(responseExpr, assignment)) return 'skip';
+    if (!real(response, responseExpr, assignment)) return 'disagree';
+    if (!compare) return 'skip';
+    const difference = response.re - key.re;
+    if (offset === null) offset = difference;
+    return Math.abs(difference - offset) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(response.re), Math.abs(key.re)) ? 'agree' : 'disagree';
+  };
+  for (const shift of SAMPLE_SHIFTS) {
+    for (let i = 0; i < SAMPLE_POINTS.length && agreed < CONSTANT_POINTS_REQUIRED; i += 1) {
+      const verdict = read((j) => SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length] + shift, true);
+      if (verdict === 'disagree') return false;
+      if (verdict === 'agree') agreed += 1;
+    }
+  }
+  const search = (points, compare) => {
+    for (let i = 0; i < points.length; i += 1) {
+      if (compare && agreed >= CONSTANT_POINTS_REQUIRED) break;
+      const verdict = read((j) => points[(i + 3 * j) % points.length], compare);
+      if (verdict === 'disagree') return false;
+      if (verdict === 'agree') agreed += 1;
+    }
+    return true;
+  };
+  if (!search(DOMAIN_SEARCH_POINTS.filter((point) => point > 0), true)) return false;
+  const positiveDecided = agreed >= CONSTANT_POINTS_REQUIRED;
+  if (!search(DOMAIN_SEARCH_POINTS.filter((point) => point < 0), !positiveDecided)) return false;
+  return agreed >= CONSTANT_POINTS_REQUIRED;
+}
+
+/**
+ * The general-antiderivative reading of a response: { verdict, reason? }, or
+ * null when the item declares no `plus-constant` or its key is not
+ * `<expression>+C` (the lint refuses that key).
+ */
+function constantVerdict(studentRaw, answerRaw, options = {}) {
+  if (!PLUS_CONSTANT_FORM.test(String(options.form ?? '')) || answerRaw == null) return null;
+  const key = readConstantKey(answerRaw);
+  if (key === null) return null;
+  const written = constantText(studentRaw);
+  if (!written) return { verdict: 'empty' };
+  if (written.includes('\\placeholder')) return { verdict: 'invalid' };
+  const graded = withoutAntiderivativeLabel(written);
+  if (graded === null) return { verdict: 'incorrect' };
+  if (INTEGRAL_RE.test(graded)) return { verdict: 'form', reason: 'integral' };
+  const isConstant = (term) => {
+    const letters = symbolLetters(term);
+    return letters.length > 0 && letters.every((letter) => !key.letters.has(letter));
+  };
+  const terms = signedTopLevelTerms(graded);
+  const constants = terms.filter(isConstant);
+  const rest = terms.filter((term) => !isConstant(term));
+  if (rest.length === 0) return { verdict: 'incorrect' };
+  let responseExpr;
+  let keyExpr;
+  try {
+    responseExpr = parseLatex(readFunctionNotation(rest.join('')));
+    keyExpr = parseLatex(readFunctionNotation(key.expression));
+  } catch {
+    return { verdict: 'invalid' };
+  }
+  if (!responseExpr.isValid) return { verdict: 'invalid' };
+  if (!keyExpr.isValid) return { verdict: 'incorrect' };
+  let same;
+  try {
+    same = constantDifference(responseExpr, keyExpr);
+  } catch {
+    same = false;
+  }
+  if (!same) return { verdict: 'incorrect' };
+  if (constants.length === 0) return { verdict: 'form', reason: 'missing' };
+  if (constants.length === 1 && PLAIN_CONSTANT_TERM.test(constants[0])) return { verdict: 'correct' };
+  return { verdict: 'form', reason: 'other' };
+}
+
+export const CONSTANT_MISSING_FEEDBACK = 'That antiderivative is right — now add the arbitrary constant: a general antiderivative ends in $+C$.';
+export const CONSTANT_OTHER_FEEDBACK = 'That antiderivative is right — now write its arbitrary constant as $+C$, once.';
+export const UNEVALUATED_INTEGRAL_FEEDBACK = 'That still asks for the integral — carry out the integration and enter the result.';
+function constantFeedback(constant) {
+  if (constant.reason === 'missing') return CONSTANT_MISSING_FEEDBACK;
+  if (constant.reason === 'other') return CONSTANT_OTHER_FEEDBACK;
+  if (constant.reason === 'integral') return UNEVALUATED_INTEGRAL_FEEDBACK;
+  return '';
+}
+
+const PLUS_CONSTANT_PROBLEM = 'a `plus-constant` key is one expression with the arbitrary constant added once, `<expression>+C` (`-\\cos x+C`), and `plus-constant` is declared alone';
+
+/** Why a `plus-constant` item's key cannot be graded as one, or null (the lint reports it). */
+export function constantKeyProblem(answerRaw, spec, { mode } = {}) {
+  const { tokens } = parseAnswerForm(spec);
+  if (!tokens.includes('plus-constant')) return null;
+  if (tokens.length > 1) return `${PLUS_CONSTANT_PROBLEM} — this item declares ${tokens.filter((token) => token !== 'plus-constant').map((token) => `\`${token}\``).join(', ')} beside it`;
+  if (mode === 'unordered') return `${PLUS_CONSTANT_PROBLEM} — this item is an unordered list`;
+  const key = readConstantKey(answerRaw);
+  if (key === null) return `${PLUS_CONSTANT_PROBLEM} — this key has no \`+C\` term of its own, or more than one`;
+  if (splitTopLevelCommas(key.expression).length > 1) return `${PLUS_CONSTANT_PROBLEM} — this key is a list`;
+  if (key.letters.has('C')) return `${PLUS_CONSTANT_PROBLEM} — this key writes C inside its expression too`;
+  if (key.letters.size === 0) return `${PLUS_CONSTANT_PROBLEM} — this key's expression has no variable`;
+  if (INTEGRAL_RE.test(key.expression)) return `${PLUS_CONSTANT_PROBLEM} — this key leaves an integral standing`;
+  if (parseValid(key.expression) === null) return `${PLUS_CONSTANT_PROBLEM} — what this key adds C to is not an expression the grader reads`;
+  return null;
+}
+
+/* ---------------------------------------------------------------------------
+ * A number is asked for, and the response still holds a letter
+ *
+ * Calculus Volume 1 4.8's Checkpoint 4.42 asks $\lim_{x\to0^+}x^{1/\ln x}$
+ * and is keyed `e`; the stem's function typed without its limit,
+ * `x^{1/\ln(x)}`, is e wherever it is defined and graded `correct`
+ * (December 14, 2026). And the hint's formula `\frac{1}{2\pi r^2}` against
+ * 4.1's key `\frac{1}{72\pi}` is the right working, not yet a number.
+ *
+ * When the KEY is one finite number — digits, π, e, radicals, logarithms and
+ * trigonometric functions of numbers; no free letter, no list, point,
+ * interval, inequality or equation — and what the response writes after its
+ * label holds a free variable, the verdict is `form`, whatever the
+ * response's value: the answer is a number, and the engine is never asked
+ * whether an expression in a letter equals it. Left as they were: a numeral
+ * with a unit (`5\text{ cm}`, `5 m`: `unit` or `incorrect` by its number), a
+ * list, an equation or inequality other than a label (`2x=10`), and every
+ * item graded as a measured quantity, a graph reading, or a charge.
+ * ------------------------------------------------------------------------ */
+export const NUMBER_KEY_FEEDBACK = 'That still has a letter in it — the answer is a number. Evaluate it and enter the number.';
+const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|charge|differential|plus-constant)/;
+function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
+  if (answerRaw == null || studentRaw == null) return false;
+  if (options.mode === 'unordered' || options.unordered === true) return false;
+  if (NUMBER_KEY_EXEMPT_FORM.test(String(options.form ?? ''))) return false;
+  const keyText = String(answerRaw);
+  // Nor a key that is itself a writing with a bound letter — "write the sum
+  // in summation notation" keyed `\sum_{n=1}^{5}\frac{1}{n^3}`.
+  if (/\\(?:text|textrm|mathrm|operatorname|ce|sum|prod|int|lim)(?![a-zA-Z])/.test(keyText)) return false;
+  if (splitTopLevelCommas(keyText).length !== 1 || tupleKeyMembers(keyText) !== null || boundNumbers(keyText) !== null) return false;
+  // A key that writes a letter is no number key, whatever it evaluates to
+  // (`\\frac{x+1}{x+1}`); a function label before `=` is not the key's writing.
+  let keyWriting;
+  try { keyWriting = readFunctionNotation(preprocess(bracketsAsParentheses(keyText))); } catch { return false; }
+  if (symbolLetters(keyWriting).length > 0) return false;
+  const key = parseValid(bracketsAsParentheses(keyText));
+  if (key === null || key.unknowns.length !== 0 || key.operator === 'Equal' || orderedContainer(key) !== null) return false;
+  let keyValue;
+  try { keyValue = key.N(); } catch { return false; }
+  if (!Number.isFinite(keyValue.re) || !Number.isFinite(keyValue.im ?? 0)) return false;
+  const unlabelled = String(studentRaw)
+    .replace(APPROX_PREFIX, (match, label) => (label ? `${label}=` : ''))
+    .replace(CURRENCY_PREFIX, '$1');
+  let written = preprocess(bracketsAsParentheses(unlabelled));
+  if (!written || written.includes('\\placeholder')) return false;
+  if (splitTopLevelCommas(written).length !== 1) return false;
+  // A numeral with its unit keeps its own verdicts.
+  if (UNIT_TAIL.test(written) || FRACTION_UNIT_TAIL.test(unlabelled.trim())) return false;
+  const measured = readMeasuredWriting(unlabelled);
+  if (measured.numeral) return false;
+  const numeral = readNumeral(bareLatex(unlabelled));
+  if (numeral !== null && (numeral.rest.trim() === '' || MEASURED_UNIT_TAIL.test(numeral.rest.trim()))) return false;
+  if (/^[+-]?\s*(?:\d+\s*)?\\[tdc]?frac\s*(?:\{\s*\d+\s*\}|\d)\s*(?:\{\s*\d+\s*\}|\d)\s*[A-Za-z]$/.test(written)) return false;
+  written = readFunctionNotation(readExpressionLabel(readLabelChain(written, answerRaw), answerRaw))
+    .replace(LEADING_VARIABLE_LABEL, '').replace(TRAILING_VARIABLE_LABEL, '');
+  if (!written || splitAtTopLevel(written, /^=/).length > 1 || splitAtTopLevel(written, ORDER_RELATION).length > 1) return false;
+  let response;
+  try { response = parseLatex(written); } catch { return false; }
+  return response.isValid && response.unknowns.length > 0;
 }
 
 /* ---------------------------------------------------------------------------
@@ -9522,15 +9962,43 @@ function exactValueOfRoundedKey(studentRaw, answerRaw, spec) {
  * holds at its first grading are kept.
  * ------------------------------------------------------------------------ */
 let pageBindings = null;
+let pageUnsetSymbols = null;
 let gradingDepth = 0;
 function forgetGradedSymbols() {
   const bindings = ce.context?.lexicalScope?.bindings;
   if (!(bindings instanceof Map)) return;
-  if (pageBindings === null) pageBindings = new Set(bindings.keys());
+  if (pageBindings === null) {
+    pageBindings = new Set(bindings.keys());
+    pageUnsetSymbols = [];
+    for (let scope = ce.context.lexicalScope.parent; scope; scope = scope.parent) {
+      for (const [name, { value: definition }] of scope.bindings ?? []) {
+        if (/^[a-zA-Z]$/.test(name) && definition && definition._value === undefined && definition._isConstant === false) {
+          pageUnsetSymbols.push([definition, { type: definition._type, inferredType: definition.inferredType }]);
+        }
+      }
+    }
+  }
   let removed = false;
   for (const name of [...bindings.keys()]) {
     if (!pageBindings.has(name)) {
       bindings.delete(name);
+      removed = true;
+    }
+  }
+  // The engine's own unit letters — m, s, J, A, C, K, F, W — are declared
+  // in its system scope with no value, and are variables to a learner. The
+  // compile fallback of `isEqual` (reached by a key in `f'(x)` and `g(x)`)
+  // assigns its sample points to them and leaves the last one there: after
+  // `…+C` was graded against 3.3's quotient-rule key, C was the number −385
+  // on about every other run, and `20000+C` stopped being a response with a
+  // letter in it. A general antiderivative is written with that C on every
+  // item of 4.10 and chapter 5, so each is put back as the fresh page had it
+  // (December 14, 2026).
+  for (const [definition, fresh] of pageUnsetSymbols ?? []) {
+    if (definition._value !== undefined) {
+      definition._value = undefined;
+      definition._type = fresh.type;
+      definition.inferredType = fresh.inferredType;
       removed = true;
     }
   }
@@ -9549,7 +10017,22 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
 }
 
 function gradeAnswer(studentRaw, answerRaw, options = {}) {
+  // A solution set of ONE member keyed `unordered` — "find all critical
+  // points" where there is one — is that member: checkUnordered reads only
+  // lists of two or more, so `2` graded `incorrect` against the key `2`
+  // (Calculus Volume 1 4.3, December 14, 2026). It is graded as the same key
+  // with no mode.
+  if ((options.mode === 'unordered' || options.unordered === true) && answerRaw != null
+    && splitTopLevelCommas(String(answerRaw)).length === 1) {
+    const { mode, unordered, ...scalar } = options;
+    return gradeAnswer(studentRaw, answerRaw, scalar);
+  }
   if (unevaluatedOperator(studentRaw, answerRaw) !== null) return 'form';
+  if (letterAgainstNumberKey(studentRaw, answerRaw, options)) return 'form';
+  const differential = differentialVerdict(studentRaw, answerRaw, options);
+  if (differential !== null) return differential.verdict;
+  const constant = constantVerdict(studentRaw, answerRaw, options);
+  if (constant !== null) return constant.verdict;
   const charge = chargeVerdict(studentRaw, answerRaw, options.form);
   if (charge) return charge.verdict;
   const signLast = signLastVerdict(studentRaw, answerRaw, options.form);

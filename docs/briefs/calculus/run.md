@@ -74,7 +74,9 @@ Every fix message says "re-read the file before editing" and names any
 edit the parent made to the page since the author's last round: an author
 rebuilds its page from its own template, and an edit it was not told of is
 lost. A rule that fired on sound content is narrowed by the parent, with a test,
-before the fix round — never worked around on the page.
+before the fix round — never worked around on the page. The parent states
+no per-group cap on Practice: the section total of `calculus.md` ruling 31
+governs.
 
 ## 3. The independent check
 
@@ -171,3 +173,7 @@ figure: authors about 350k, 120k, 315k, 325k, 300k, 305k, 310k, 290k, and
 180k, 135k, 110k, and 50k; the errata Clerk 185k — about 5.2 million,
 before the parent and the kit (the grader agent 285k, the number-line path
 primitive 115k).
+
+Chapter 4, ten sections (December 14, 2026): about 6 million by Chapter 3's
+rates; the figures the parent still held at close-out are in
+`docs/history/math.md`.

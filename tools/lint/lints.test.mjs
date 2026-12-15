@@ -1031,6 +1031,12 @@ test('an exact-value trig or angle-conversion prompt is passable by retyping', (
   const fillin = (question, answer, form = '') =>
     `{{< fillin question="${question}" answer="${answer}"${form ? ` answerForm="${form}"` : ''} hint="Use the unit circle." >}}`;
 
+  // An identity in a letter keyed a number is closed by the grader itself:
+  // the printed `\\sin^2 x+\\cos^2 x` retyped against `1` is `form` ("the
+  // answer is a number"), token or no token (December 14, 2026).
+  assert.equal(lint(fillin('Simplify $\\sin^2 x+\\cos^2 x$.', '1')).filter(trivial).length, 0);
+  assert.equal(lint(fillin('Simplify $\\sin^2 x+\\cos^2 x$.', '1', 'evaluated-trig')).filter(trivial).length, 0);
+
   for (const [question, answer, form, reason] of [
     ['Find the exact value of $\\cos\\left(\\frac{\\pi}{4}\\right)$.', '\\frac{\\sqrt{2}}{2}', 'evaluated-trig',
       'the printed cosine evaluates to its own key'],
@@ -1038,8 +1044,6 @@ test('an exact-value trig or angle-conversion prompt is passable by retyping', (
       'the reciprocal functions are the same hazard'],
     ['Evaluate $\\sin^{-1}\\left(\\frac{1}{2}\\right)$.', '\\frac{\\pi}{6}', 'evaluated-trig',
       'an inverse application is unevaluated ink too'],
-    ['Simplify $\\sin^2 x+\\cos^2 x$.', '1', 'evaluated-trig',
-      'the simplify verb reaches this one, and the same token is what closes it'],
     ['Convert $\\frac{5\\pi}{4}$ radians to degrees.', '225^\\circ', 'degrees',
       'the engine grades the two spellings of one angle equal'],
     ['Convert $225^\\circ$ to radians.', '\\frac{5\\pi}{4}', 'radians',
@@ -4409,3 +4413,17 @@ test('the infinity legend stands on every limit fill-in of a Practice group that
   assert.equal(lone(`${infinite}\n\n${bare}\n\n${page([bare])}`).length, 0);
 });
 
+
+test('a differential or a general antiderivative declares its token alone, on a key of its shape (Calculus Volume 1 4.2, 4.10)', () => {
+  const lint = (source) => lintHugo(source, 'content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md').errors;
+  const fillin = (question, answer, form) => `---\ntitle: T\nweight: 2\n---\n\n## Practice\n\n{{< fillin question="${question}" answer="${answer}" answerForm="${form}" hint="Differentiate, then write the answer in the form asked." >}}\n`;
+  const about = (errors) => errors.filter((e) => /`differential`|`plus-constant`|name no form/.test(e));
+  const differential = (answer, form = 'differential') => about(lint(fillin('Find the differential $dy$ of $y=6x^{2}.$', answer, form)));
+  assert.deepEqual(differential('12x\\,dx'), []);
+  assert.match(differential('12x').join('\n'), /does not end in one/);
+  assert.match(differential('12x\\,dx', 'differential polynomial').join('\n'), /declared alone.*`polynomial` beside it/);
+  const constant = (answer, form = 'plus-constant') => about(lint(fillin('Find the general antiderivative of $f(x)=\\sin x.$', answer, form)));
+  assert.deepEqual(constant('-\\cos x+C'), []);
+  assert.match(constant('-\\cos x').join('\n'), /no `\+C` term/);
+  assert.match(constant('-\\cos x+C', 'plus-constant exact').join('\n'), /declared alone.*`exact` beside it/);
+});

@@ -16,7 +16,9 @@ step 6: your reading is independent.
 `docs/authoring-playbook.md` §0, §3, §4; `docs/subjects/math.md` (all);
 `docs/subjects/calculus.md` (all: the source-to-page table the author was
 given and the rulings on item shapes); `$SP/run-facts.md` (this run's facts
-and rulings).
+and rulings). The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`.
+Take the page's graded and self-check counts from
+`npm run verify-section -- <page>`, never by hand.
 
 ## The six readings, in order
 
@@ -48,10 +50,14 @@ and rulings).
    component the right one for the ask under `calculus.md`'s rulings? For a
    multiple choice under ruling 3: is every wrong option one a real mistake
    reaches, and does anything on the page settle the choice without the
-   mathematics?
+   mathematics? Are the page's true/false items, and its yes/no items, all
+   one verdict (ruling 8)? A group's size is no finding: there is no
+   per-group cap, and the section total of ruling 31 governs.
 4. **Leaks.** Does any figure, `ariaLabel`, table, worked example, hint, or
    neighbouring item print or give away an item's key? A hint that states
-   the result is a defect.
+   the result is a defect. Every corrected claim, value, or label has a
+   visible `*Source note:*` line at the place and its footer clause; a
+   punctuation-only correction has the clause alone (ruling 46).
 5. **Figures.** Render every `apfigure` on the page
    (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
    — if that flag differs, read the tool's usage; convert an SVG to PNG
@@ -65,8 +71,9 @@ and rulings).
    the source sets a letter at a tick on an axis, the page has an
    `xMarks`/`yMarks` tick there. For a graph that items read, measure the
    source art yourself and say, per item, whether the art, the source's alt
-   text, and the printed key agree. Check each
-   `ariaLabel` says what is drawn and no more.
+   text, and the printed key agree, with your pixel measurements against the
+   art's ticks. Check each `ariaLabel` says what is drawn and no more, and
+   read every number in it back from the function or spec.
 6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
    random, and every "suspected source defect" against the raw CNXML and
    the PDF.

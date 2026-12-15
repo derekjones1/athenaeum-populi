@@ -486,6 +486,12 @@ test('a fillin rounds against the source, reads number words, and is not judged 
   assert.equal(field('3.2').status, 'confirmed');
   assert.equal(field('7.2').status, 'key-differs');
   assert.match(field('7.2').detail, /ex-field/);
+  // A signed-rate pin holds a negative key to the size the source prints,
+  // and nothing else: without the pin, or with a wrong size, the key differs.
+  const fieldStem = 'The distance between opposite corners of a rectangular field is four more than the width of the field. The length of the field is twice its width. Find the distance between the opposite corners. Round to the nearest tenth.';
+  assert.equal(judgeFillin({ question: `${fieldStem} Enter the rate of change in miles per hour, negative if the quantity is decreasing.`, answer: '-3.2' }, source).status, 'confirmed');
+  assert.equal(judgeFillin({ question: `${fieldStem} Enter the rate of change in miles per hour, negative if the quantity is decreasing.`, answer: '-7.2' }, source).status, 'key-differs');
+  assert.equal(field('-3.2').status, 'key-differs');
   const stamps = judgeFillin({ question: 'Eric paid \\$19.88 for stamps. The number of 49-cent stamps was eight more than twice the number of 35-cent stamps. How many of each did he buy? Enter the 49-cent count, then the 35-cent count.', answer: '32, 12' }, source);
   assert.equal(stamps.status, 'confirmed');
   const system = judgeFillin({ question: 'Translate to a system of equations and solve: the sum of two numbers is negative twenty-three. One number is 7 less than the other. Find the smaller.', answer: '-15' }, source);

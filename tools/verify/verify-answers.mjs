@@ -417,6 +417,12 @@ function checkSolve(question, answer, explicitTarget = null) {
       equation.ops[0].subs({ [target]: value }),
       equation.ops[1].subs({ [target]: value }),
     );
+    // "Solve … to four decimal places using Newton's method": the key is a
+    // rounded root, which satisfies the equation only to its rounding
+    // (Calculus Volume 1, Section 4.9). The blind solve owns these.
+    if (equal === false && /\bto\s+\w+\s+decimal\s+places?\b/i.test(question)) {
+      return skip('solve', 'root asked to a number of decimal places');
+    }
     if (equal === false) {
       return fail('solve', `root ${JSON.stringify(part.raw)} does not satisfy the printed equation (${describePoint(witness)})`);
     }

@@ -100,11 +100,29 @@ comma-separated answer:
   it always needs `answerMode="unordered"`. The grader unwraps `x = 2` per
   member (a learner may type `2, 3` or `x=3, x=2`) and rejects a wrong
   variable.
+- A solution set of ONE member takes no mode: the lint refuses
+  `answerMode="unordered"` on a key with no top-level comma. The grader
+  grades such a key as the same key with no mode (it answered `incorrect`
+  to the key itself until December 14, 2026), so a set whose size the
+  question does not give away is keyed as its one member.
 - An answer whose commas all read as digit grouping (`answer="40,100"`) is
   graded as the single scalar 40100 — write the scalar without commas and put
   the grouped form in `answerDisplay`.
 - Inside any list answer, write members without digit-grouping commas
   (`1536`, not `1,536`); learners may still type either form.
+- **A letter against a number key is `form`**. When the key is one finite
+  number and writes no letter (digits, π, $e$, $i$, radicals, logarithms and
+  trigonometric functions of numbers; a `f(6)=` label aside) and the
+  response, after its label, holds a free variable, the verdict is `form`
+  whatever the response's value — "That still has a letter in it — the
+  answer is a number." So `x^{1/\ln(x)}` against the key `e`, an identity
+  typed against its constant (`\sin^2x+\cos^2x` against `1`), and a
+  formula not yet evaluated (`\frac{1}{2\pi r^2}` against
+  `\frac{1}{72\pi}`) are none of them `correct`. Left as they were: a
+  numeral with a unit (`5\text{ cm}`, `5m`, `\frac{4800}{s}`), a numeral
+  times one letter (`5x`), a list, an equation other than a label
+  (`2x=10`), a key that is a sum in $\Sigma$ notation or `\infty`, and every
+  measured quantity, graph reading, and charge *(December 14, 2026)*.
 - **A ± response is the set of its two branches**. Each comma-separated member
   holding exactly one `\pm` (or `\mp`, `±`) is read as its minus and plus
   branches — `\pm4`, `x=\pm4` (the label stripped as usual),
@@ -195,6 +213,8 @@ names):
 | `translation` | the key's own writing — same operands, same order, either side of the `=` — for "translate into an equation/proportion", where any true equation (`13=13`, `y=12`) grades equal in value. `exponential-form` and `logarithmic-form` read the key too |
 | `degrees` | one term, ending in $^\circ$, on a plain numeric head — for "convert $\tfrac{5\pi}{4}$ radians to degrees", where the engine grades the two spellings equal. The head is a finished count: a decimal, or a fraction or mixed number held to `lowest-terms`'s rule ($\tfrac{45}{2}^\circ$ and $22\tfrac12^\circ$ pass; $\tfrac{720}{3}^\circ$, $(600-360)^\circ$ fail); a labelled bare count (`A=27.7`) is `form` |
 | `radians` | no degree symbol anywhere — the mirror ask |
+| `differential` | alone, on a key `<expression> d<variable>` (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`, `(\cos x-x\sin x)dx`; the variable is the letter after the key's last `d`, a Greek letter included) — for "find the differential $dy$", where the engine reads `dx` as the product $d\cdot x$. It changes how the value is compared: a leading `d<letter>=` label (`dy=`, `dV=`) is dropped, every `d<variable>` of the response is read as one symbol, and the response is compared with the key's coefficient times it — so `(…)dx`, `…\,dx`, `…\cdot dx`, a sum with `dx` on every term (`\cos x\,dx-x\sin x\,dx`), `dx` in a numerator (`-\frac{dx}{(x+1)^2}`) and `dx` written first are all `correct` when the coefficient is an equivalent writing. The coefficient with no `dx` is `form` ("multiply it by $dx$"), and so is one whose `dx` does not multiply all of it (`\cos x-x\sin x\,dx`: "put it in parentheses before $dx$"); an unevaluated `\frac{d}{dx}(…)` or `(…)'` is `form` as on any key; a wrong coefficient, or the differential of another letter (`dt` for `dx`), is `incorrect`. Not read: another token beside it, a list, a key with two `d<variable>` (key the sum as `(…)dx`) — the lint refuses each (`differentialKeyProblem`) *(December 14, 2026)* |
+| `plus-constant` | alone, on a key `<expression>+C` (`-\cos x+C`) — for a general antiderivative or an indefinite integral, where the engine reads `C` as one more variable. It changes how the value is compared: a label is dropped (`y=`, `F(x)=`, `\int\sin x\,dx=`); the response's top-level terms holding a letter and none of the key's variables are its constants; with those and the key's `+C` set aside, response minus key must be CONSTANT — one number at every sample point where the key is real, the response real wherever the key is — so `C-\cos x`, `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against `\frac{x^{2}}{2}-x-2\cos(2x)+C` are `correct`. One constant written `+C` or `+c` is `correct`; none is `form` ("a general antiderivative ends in $+C$"); any other writing of it (`+K`, `+2C`, `-C`, `+C_1`, two constants) is `form` ("write its arbitrary constant as $+C$, once"); an `\int` left standing in the answer is `form`; a wrong antiderivative is `incorrect`. Against `\ln|x|+C` the response `\ln x+C` is `incorrect` (not real where the key is) and `\ln(-x)+C` too; against a key `\ln x+C`, `\ln|x|+C` is `correct` — key the book's `\ln|x|`. Not read: another token beside it, a list, a key with `C` inside its expression or with no `+C` term (`constantKeyProblem`, a lint error) *(December 14, 2026)* |
 | `denominator:<n>` | that exact denominator — for equivalent-fraction asks, which are deliberately **not** reduced |
 | `solved:<variable>` | one written equation with that variable alone on one side and absent from the other — for "Solve the formula $7x+y=11$ for $y$", where equation-equivalence grading accepts the printed formula retyped; the variable is named because a formula can arrive solved for the *other* side ($x=5y-10$). An inequality counts the same way (`y\ge-2x+3` is solved for $y$; `2x+y\ge3` is not). Composed with other tokens, those tokens read the side the variable equals (equation forms such as `slope-intercept-form` still read the whole): `solved:a single-fraction reduced-fraction` refuses `a=\frac{2b}{2bc-2}`, and `solved:w expanded distributed no-like-terms` refuses `w=2(v+3)+1` — `solved:` alone passes an unfinished right side, so a formula or variation key that is a fraction or a combined sum declares its value form too; the cleared variable denominator `xy=16` grades equal to `y=\frac{16}{x}`, which is why a solve-for key keeps its `solved:` form |
 
@@ -365,6 +385,8 @@ the half-worked line (probe each: the key `correct`, the retyped subject
 | an "evaluate" ask the engine evaluates (factorial, finite sum, limit, derivative) | `decimal` or `fraction`; `polynomial` on a polynomial derivative |
 | a three-sided estimate (`6<\sqrt{38}<7`) | `decimal` (the given middle is exempt) |
 | a measured or computed quantity keyed to its significant figures (Chemistry) | `sig-figs:<n> last-digit:<k>`, with `scientific-notation` when the stem asks for it. The key is one value, what the book's own data give (`docs/subjects/chemistry.md`, "Numeric keys"); the percent band `tolerance:<p>%` and the second value `worked:<value>` are retired and do not build |
+| a differential (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`; Calculus) | `differential`, alone — probe the key, the labelled `dy=…`, the sum with `dx` on each term, the coefficient alone (`form`), a wrong coefficient |
+| a general antiderivative or indefinite integral (`-\cos x+C`; Calculus) | `plus-constant`, alone — probe the key, a writing that differs by a constant, the key without `+C` (`form`), `+K` (`form`), a wrong antiderivative |
 | a value read off a graph (Chemistry) | `reading:<division>`, alone, on the value the figure's plotted data give (`docs/subjects/chemistry.md`, "Graph readings") |
 | a reflected log (`\log_2(-(x-1))`), a polar-form key | no form (the token grades the key `form` against itself) |
 

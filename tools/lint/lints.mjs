@@ -274,7 +274,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // grader itself, so the trivially-satisfiable-prompt check grades a printed
 // value exactly the way a learner's submission would be graded.
 import {
-  ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
+  ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
   splitTopLevelCommas, stripGroupingCommas,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
@@ -3011,6 +3011,12 @@ export function lintHugo(src, filename = '', options = {}) {
       // is not one number: readingKeyProblem()'s rules, beside the grader.
       const readingProblem = readingKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
       if (readingProblem) err(index, `${where}: ${readingProblem}`);
+      // ---- a differential or a general antiderivative declared on a key
+      // that is not one, or beside another token: the grader would fall back
+      // to the ordinary reading and the token would grade nothing.
+      const shapeProblem = differentialKeyProblem(params.answer, params.answerForm, { mode: params.answerMode })
+        ?? constantKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
+      if (shapeProblem) err(index, `${where}: ${shapeProblem}`);
       // A rule used to sit here forbidding `answerForm` beside a comma
       // answer, because the grader returned from its list paths before the
       // form was ever checked and the declared token silently graded nothing.

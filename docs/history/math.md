@@ -1402,7 +1402,127 @@ findings were of other kinds:
 **Cost.** About 5.2 million subagent tokens for nine sections, before the
 parent and the kit; the breakdown is at the foot of run.md.
 
+## Calculus Volume 1, Chapter 4 — Applications of Derivatives (December 14, 2026)
+
+Sections 4.1 to 4.10 from `docs/briefs/calculus/run.md`, in one wave of
+ten authors. The chapter ships 343 graded components and four self-checks;
+it asks 39 errata (4344 to 4382), 33 items reviewed and not errata, and 30
+reconciliation decisions of the source.
+
+**The grader, before the wave.** Probing the chapter's answer shapes found
+five things:
+- A differential ($dy=2x\,dx$) and a general antiderivative ($x^2+C$) had
+  no form: the bare coefficient and the antiderivative without its
+  constant graded `correct`. Two tokens, `differential` and
+  `plus-constant`, are in `math.md`'s table.
+- **A hang, live on every book.** The engine's `isEqual` never returns
+  when an operand divides by a symbol and holds a non-integer constant
+  (`\frac{1}{2\pi r^2}` against `\frac{1}{72\pi}` under `no-like-terms`):
+  the page would freeze on such an answer. The grader now screens that
+  shape before the engine sees it; a sweep of 37,728 gradings finds no
+  hang.
+- A one-member key under `answerMode="unordered"` graded itself
+  `incorrect`; it now grades as it would with no mode (no existing item
+  was affected, and the lint still refuses the mode on such a key).
+- A letter typed against a number key, and an exact value under a rounded
+  `decimal` key, are now `form` where they were `incorrect`. Three test
+  expectations changed on purpose.
+- Not fixed: `key+C` or `key dx` against 3.3's quotient-of-functions key
+  grades `correct`; `2\pi\,r` is invalid without a token.
+
+**Tools.** `verify-replay` knows the two $N$ pins of 4.6's precise
+definitions and one sound coincidence (4.2's exercise 55, $a=0$ keyed 0).
+`verify-answers` skips a root asked "to four decimal places" (4.9).
+`verify-source-keys` holds a signed-rate key to the size the source prints
+(4.1) and carries one disclosed deviation (4.4's two-cars proof, erratum
+4351). ∛ falls through the body font as the source art's own sign.
+
+**What the checkers and the solve found.** No wrong key in 343: ten
+checkers solved every item, and three blind solvers disagreed with none.
+The findings were of other kinds:
+- A second defensible answer: the bird of 4.1's exercise, whose stem does
+  not say which way it flies, now asks the size of the rate; three other
+  flags were two writings of one value, each graded correct.
+- A form that taught the answer: a constant $L(x)$ keyed 1 under
+  `decimal` answered `form` to a wrong linear answer, telling the learner
+  $L$ is constant. The key is `1+0x` with the source's $L(x)=1$ displayed
+  (ruling 49).
+- An item its own options answer: every option set for 4.9's exercise 437
+  nested, so it is a self-check with the source's answer.
+- Source slips the solvers read in the prose: $(1.01)^3=f(1.01)$ (4.2),
+  $\tfrac{d}{dx}(kf(x))=\dots=kf'(x)$ and "$-\cos x+C=5$" (4.10). Each is
+  corrected with a Source note.
+- A checker's figure reading that was wrong: the first check of 4.6 read
+  Figure 4.42's left branch as ending near $-0.1$; the fix made from it
+  was undone when the re-checker and the author's pixel measurement both
+  put it at $-0.5.$
+- Two figure labels wrote a fractional exponent with a look-alike slash
+  (U+141F), found only by the font-coverage test at close-out.
+
+**A budget raised.** Section 4.6 is the book's longest (11,000 words, 36
+figures, 1,325 math expressions): its page is 1.66 MiB and 45,359
+elements, over the per-page budget of 1.5 MiB and 35,000. Derek chose to
+raise the budget over trimming the page; it is 2.0 MiB and 55,000, with
+the measurement beside it in `tools/build/audit-build.mjs`.
+
+**Browser tests.** 223 pass; three fail, all in the uncommitted
+symbol-names work: they expect the book to print θ first in 2.3, and
+Chapter 1's Section 1.3 prints it earlier. They are not this run's.
+
+**The parent's errors.**
+- *A per-group cap that does not exist.* The parent told the wave "a
+  Practice group holds at most ten", misreading ruling 31. Section 4.4 cut
+  six exercises and 4.7 shipped ten Practice items before a checker's
+  count exposed it; the items were restored in the fix rounds. Ruling 31
+  and all three briefs now say there is no cap.
+- *A prep scan read as structure.* The parent grouped 4.7's truck exercise
+  under the lifeguard instruction from the flat exercise list; the
+  re-checker caught it and the author settled it from the CNXML.
+- *R3*, the constant $L(x)$ above.
+
+**What the next chapter should know.**
+- One wave of ten ran against the two-wave plan, with the usage limit
+  reached twice mid-run; each killed agent resumed from its transcript.
+- A count comes from `verify-section`, never from an agent's report: a
+  checker counted 40 for 44 and an author reported two self-checks that
+  did not exist.
+- The bird item's stem changed after its solve; the solver's magnitude is
+  the new key, and the item was not solved blind a second time.
+- The last edits to 4.1, 4.2, 4.5, 4.6 and 4.10 (pins, source notes, the
+  two labels) were the parent's by hand: those authors' templates are one
+  edit behind their pages.
+
+**For Derek.**
+1. *The constant linear approximations* (4.2's exercises 53 and 55) are
+   keyed `1+0x` and `0x`, shown as $L(x)=1$ and $L(x)=0.$ Recommendation:
+   keep; typing `1` is correct and a wrong line is `incorrect`.
+2. *4.4's exercise 185* carries no form token, so two half-worked writings
+   grade correct. Recommendation: keep — every token refused a right
+   writing of the arccosine answer.
+3. *Figure 4.28* (4.4) drops the digit at the tick $t=1,$ which read with
+   $\tfrac54$ as a mixed number; the footer says so. Recommendation: keep.
+4. *4.9's figures* draw two-ended axis arrows and an origin 0 where the
+   art has neither. Recommendation: leave; it is the engine's house style.
+5. *Grazes the overlap check accepts*: 4.5's exercise 205 graph and
+   Figure 4.32, 4.7's ellipse digits. Recommendation: look once at 100%.
+6. *The hang* was in the committed grader for every book until this run.
+   Recommendation: deploy this branch soon for that fix alone.
+7. *The two grader gaps left* (above). Recommendation: leave until a page
+   needs them.
+8. *4.6's last asymptote choice* offers "$P(0)\ne0$ and $Q(0)=0$" for
+   what $P$ and $Q$ "must" satisfy; it is the source's answer, and it is
+   sufficient, not necessary. Recommendation: leave as the source asks it.
+9. *The symbol-names work* is still uncommitted and not this run's.
+
+**Cost.** Subagent tokens, each agent's last reported figure where the
+parent still holds it: authors 4.2 to 4.9 about 355k, 125k, 105k, 170k,
+235k, 120k, 335k, and 110k; the checker of 4.2 210k and the chapter
+re-checker 300k; three solvers 155k, 175k, and 160k; the errata Clerk
+195k; the rulings agent 150k. The other nine checkers, two authors, the
+grader agent, and the prep Clerk were not carried through the parent's
+context summaries; by Chapter 3's rates the chapter is about 6 million.
+
 ### Next
 
-Chapter 4, Applications of Derivatives (ten sections, two waves), from
+Chapter 5, Integration (seven sections), from
 `docs/briefs/calculus/run.md`.

@@ -275,8 +275,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 6,
       "upstreamSections": 45,
-      "localChapters": 3,
-      "mappedSections": 19
+      "localChapters": 4,
+      "mappedSections": 29
     }
   },
   "sections": [
@@ -4986,6 +4986,96 @@
       "moduleId": "m53586",
       "sourceTitle": "Derivatives of Exponential and Logarithmic Functions",
       "moduleSha256": "6ac66df1d00f39513463ac330c27d2cfc16fe1a504c00191c20bad32c92cfbd5"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/01-related-rates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.1",
+      "moduleId": "m53604",
+      "sourceTitle": "Related Rates",
+      "moduleSha256": "a45b0319980a9a87d6ceada8455b978d16b5649f5c94959cfc5bafd2f44dc4e4"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/02-linear-approximations-and-differentials.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.2",
+      "moduleId": "m53605",
+      "sourceTitle": "Linear Approximations and Differentials",
+      "moduleSha256": "df59bda08501bba87803fb230ccf7a84b1d9a62c619ede857e67980de2ba4353"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/03-maxima-and-minima.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.3",
+      "moduleId": "m53611",
+      "sourceTitle": "Maxima and Minima",
+      "moduleSha256": "1061495484b3c95282956f3b04cfec055d7c6195076412e2b9f852ea83149032"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.4",
+      "moduleId": "m53612",
+      "sourceTitle": "The Mean Value Theorem",
+      "moduleSha256": "d58ce91644580683f02d63aeedb1fd0b8a9e5f681633f918375121ac5daefbf7"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/05-derivatives-and-the-shape-of-a-graph.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.5",
+      "moduleId": "m53613",
+      "sourceTitle": "Derivatives and the Shape of a Graph",
+      "moduleSha256": "9bde5f016c30a248b0f2494598e57cd910cda7635ef132a126a1218f297758cf"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.6",
+      "moduleId": "m53596",
+      "sourceTitle": "Limits at Infinity and Asymptotes",
+      "moduleSha256": "c0c4d3593c446f99d0700befaf92e1c75d2ba2114feb9711c9075bfeec3c50da"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/07-applied-optimization-problems.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.7",
+      "moduleId": "m53614",
+      "sourceTitle": "Applied Optimization Problems",
+      "moduleSha256": "259808940d85163d6636dea8954615d2ad92b045faeaf1b33e3f84d53d4d09b4"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/08-lhopitals-rule.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.8",
+      "moduleId": "m53619",
+      "sourceTitle": "L’Hôpital’s Rule",
+      "moduleSha256": "47a9cdb551f68cdd646df68ff7da9b9226fcd1d896af5e203ceb85d170ef9ce4"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/09-newtons-method.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.9",
+      "moduleId": "m53620",
+      "sourceTitle": "Newton’s Method",
+      "moduleSha256": "1fd0bdd555f10ef1c97e1c697dfbf16e18bd0e8dbe87b5eda11d86bf183b64e5"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "4.10",
+      "moduleId": "m53621",
+      "sourceTitle": "Antiderivatives",
+      "moduleSha256": "368612823e0e54e1f08bcdddcf0c9380d69ed13e6a3dea5075e01fef655a3eb1"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",
