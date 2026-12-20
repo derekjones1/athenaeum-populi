@@ -26,3 +26,5 @@ import './toc-drawer.js';
 import './figure-enlarge.js';
 // Site chrome: a table appendix opened over the page, with a row filter.
 import './reference-lookup.js';
+// Site chrome: the name of a Greek letter or a sign, shown over it under the pointer.
+import './symbol-names.js';

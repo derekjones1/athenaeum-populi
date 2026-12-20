@@ -4225,3 +4225,349 @@ test('a cell-schematic field reads back the schematic, refuses a concentration, 
   await expect.poll(status, { timeout: 5000 }).toBe('correct');
   await expect(feedback).toHaveText('Correct!');
 });
+
+// --- Greek letters and signs, named ------------------------------------------
+// Two things (December 13, 2026): the page where a book first prints a Greek
+// letter or a sign names it in a box above the text
+// (layouts/_partials/symbol-intro.html), and a pointer resting on ANY of
+// them shows its name over it (assets/js/symbol-names.js).
+// tools/build/audit-build.mjs holds every box to its book's pages; here the
+// two are seen in a browser.
+
+/** Every Greek letter a reader can see in the article, with where it is
+ * drawn and the centre of its own box in page coordinates. */
+async function greekGlyphs(page) {
+  return page.evaluate(() => {
+    const found = [];
+    const walker = document.createTreeWalker(document.querySelector('main#content'), NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement;
+      if (el.closest('.katex-mathml, script, style, template, noscript, details:not([open])')) continue;
+      for (const match of node.data.matchAll(/[\u0370-\u03ff]/g)) {
+        range.setStart(node, match.index);
+        range.setEnd(node, match.index + 1);
+        const rect = range.getClientRects()[0];
+        if (!rect || !rect.width || !rect.height) continue;
+        const where = el.closest('.ap-symbol-intro') ? 'box'
+          : el.closest('svg') ? 'figure'
+          : el.closest('.ap-mc-option') ? 'option'
+          : el.closest('.katex-display') ? 'display'
+          : el.closest('.katex') ? (el.closest('.vlist-t') ? 'stacked' : 'inline')
+          : 'prose';
+        found.push({ char: match[0], where, x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY });
+      }
+    }
+    return found;
+  });
+}
+
+/** Rest the pointer on a point of the page (page coordinates) and return the
+ * name showing over it, or null. */
+async function restOn(page, glyph) {
+  await page.evaluate((y) => window.scrollTo(0, Math.max(0, y - 400)), glyph.y);
+  // Off every letter first, so each reading starts from no name showing.
+  await page.mouse.move(2, 2);
+  await expect(page.locator('.ap-symbol-tip:popover-open')).toHaveCount(0);
+  const scrollY = await page.evaluate(() => window.scrollY);
+  await page.mouse.move(glyph.x - 1, glyph.y - scrollY);
+  await page.mouse.move(glyph.x, glyph.y - scrollY);
+  const tip = page.locator('.ap-symbol-tip:popover-open');
+  try {
+    await tip.waitFor({ state: 'visible', timeout: 1500 });
+  } catch {
+    return null;
+  }
+  return tip.evaluate((el) => ({
+    name: el.querySelector('.ap-symbol-tip-name').textContent,
+    say: el.querySelector('.ap-symbol-tip-say').textContent,
+    box: el.getBoundingClientRect().toJSON(),
+  }));
+}
+
+test('the page where a book first prints a Greek letter names it; a later page, and another book, do their own', async ({ page }) => {
+  const lines = () => page.locator('.ap-symbol-intro-list li').evaluateAll((items) => items.map((li) => [
+    li.querySelector('.ap-symbol-intro-glyph .katex-html, .ap-symbol-intro-glyph').textContent.trim().slice(-1),
+    li.querySelector('.ap-symbol-intro-name').textContent,
+    li.querySelector('.ap-symbol-intro-say').textContent,
+  ].join(' | ')));
+
+  // Calculus Volume 1 first prints θ in 1.3. (Until Chapter 1 was authored,
+  // December 14, 2026, that was 2.3: the box moves with the book's first use,
+  // and no page was edited to move it.)
+  await gotoBuiltPage(page, '/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions/');
+  const box = page.locator('.ap-symbol-intro');
+  await expect(box).toHaveCount(1);
+  await expect(box.locator('.ap-symbol-intro-title')).toHaveText('Greek letters first used on this page');
+  expect(await lines()).toEqual(['θ | theta | say “THAY-tuh”', 'α | alpha | say “AL-fuh”', 'β | beta | say “BAY-tuh”']);
+  // Above the page's text: the box is the first thing after the title.
+  expect(await box.evaluate((el) => el.previousElementSibling?.querySelector('h1') !== null && el.parentElement.classList.contains('content'))).toBe(true);
+  // The line about pointing is printed hidden and shown by the script.
+  await expect(box.locator('.ap-symbol-intro-tip')).toBeVisible();
+
+  // 2.3 prints θ again and does not name it again: its box holds the one
+  // letter the book first prints there.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/03-the-limit-laws/');
+  expect((await greekGlyphs(page)).filter((glyph) => glyph.where !== 'box' && glyph.char === 'θ').length, '2.3 prints θ').toBeGreaterThan(0);
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A Greek letter first used on this page');
+  expect(await lines()).toEqual(['ε | epsilon | say “EP-sih-lon”']);
+
+  // The title says what the box holds, and a letter and signs share one box:
+  // 1.1, the book's first page.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/01-functions-and-graphs/01-review-of-functions/');
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A Greek letter and symbols first used on this page');
+  expect(await lines()).toEqual([
+    'R | double-struck R | read “the real numbers”',
+    '∞ | infinity sign | read “infinity”',
+    'π | pi | say “PIE”',
+    '∈ | element sign | read “is an element of” or “is in”',
+  ]);
+  await expect(page.locator('.ap-symbol-intro-glyph .katex')).toHaveCount(4);
+
+  // A sign a page prints in the body face is drawn in the box that way, not
+  // by KaTeX: the end-of-proof mark of 1.5.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/01-functions-and-graphs/05-exponential-and-logarithmic-functions/');
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A symbol first used on this page');
+  expect(await lines()).toEqual(['□ | end-of-proof mark | the proof ends here']);
+  await expect(page.locator('.ap-symbol-intro-glyph .katex')).toHaveCount(0);
+
+  // 2.5 first prints one of each.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit/');
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A Greek letter and a symbol first used on this page');
+  expect(await lines()).toEqual(['δ | delta | say “DEL-tuh”', '⇒ | implies arrow | read “implies” or “so”']);
+
+  // Another book names θ for itself, on its own first page for it — with one
+  // way to say φ — and its next page, which prints θ on every line, names nothing.
+  await gotoBuiltPage(page, '/math/precalculus/05-trigonometric-functions/01-angles/');
+  expect(await lines()).toContain('θ | theta | say “THAY-tuh”');
+  expect(await lines()).toContain('φ | phi | say “FYE”');
+  expect(await lines()).toContain('∠ | angle sign | read “angle”');
+  await gotoBuiltPage(page, '/math/precalculus/05-trigonometric-functions/02-unit-circle-sine-and-cosine-functions/');
+  expect((await greekGlyphs(page)).length, 'Precalculus 5.2 prints Greek letters').toBeGreaterThan(0);
+  await expect(page.locator('.ap-symbol-intro')).toHaveCount(0);
+
+  // The sign this began with: \sum is named where a book first prints it.
+  await gotoBuiltPage(page, '/math/intermediate-algebra/12-sequences-series-and-binomial-theorem/01-sequences/');
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A symbol first used on this page');
+  expect(await lines()).toEqual(['∑ | summation sign | read “the sum of” (a large capital sigma)']);
+
+  // A sign KaTeX has no character for is found from what KaTeX prints, and
+  // drawn by KaTeX in the box: the double-struck R of Precalculus 1.2.
+  await gotoBuiltPage(page, '/math/precalculus/01-functions/02-domain-and-range/');
+  expect(await lines()).toContain('R | double-struck R | read “the real numbers”');
+  await expect(page.locator('.ap-symbol-intro-glyph .mathbb')).toHaveText('R');
+
+  // A letter a prose book prints in a word is drawn in the body face, not as math.
+  await gotoBuiltPage(page, '/life-health-sciences/microbiology/03-the-cell/03-unique-characteristics-of-prokaryotic-cells/');
+  await expect(page.locator('.ap-symbol-intro-title')).toHaveText('A Greek letter first used on this page');
+  expect(await lines()).toEqual(['β | beta | say “BAY-tuh”']);
+  await expect(page.locator('.ap-symbol-intro-glyph .katex')).toHaveCount(0);
+});
+
+test('a pointer resting on a Greek letter shows its name — in a formula, a stacked limit, a figure, an option — and Escape takes it away', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/05-the-precise-definition-of-a-limit/');
+  await expect(page.locator('ap-figure svg').first()).toBeVisible();
+  const glyphs = await greekGlyphs(page);
+  const NAMES = { ε: 'epsilon', δ: 'delta', θ: 'theta', π: 'pi', α: 'alpha', ρ: 'rho', φ: 'phi' };
+
+  // Three letters of every kind of place the page draws one, spread down the page.
+  for (const where of ['box', 'inline', 'stacked', 'display', 'figure', 'option']) {
+    const here = glyphs.filter((glyph) => glyph.where === where);
+    expect(here.length, `2.5 draws a Greek letter in: ${where}`).toBeGreaterThan(0);
+    const step = Math.max(1, Math.floor(here.length / 3));
+    for (const glyph of here.filter((_, index) => index % step === 0).slice(0, 3)) {
+      const tip = await restOn(page, glyph);
+      expect(tip, `a name over ${glyph.char} (${where}) at y=${Math.round(glyph.y)}`).not.toBeNull();
+      expect(tip.name).toBe(NAMES[glyph.char]);
+      expect(tip.say).toMatch(/^say “[A-Za-z-]+”/);
+      // Over the letter, inside the window.
+      const scrollY = await page.evaluate(() => window.scrollY);
+      expect(tip.box.bottom).toBeLessThanOrEqual(glyph.y - scrollY);
+      expect(tip.box.left).toBeGreaterThanOrEqual(0);
+      expect(tip.box.right).toBeLessThanOrEqual(1280);
+    }
+  }
+
+  // The box's own line and the name over its glyph are one sentence, for a
+  // letter and for a sign: Hugo writes the first from the data files, the
+  // script the second.
+  const boxLines = page.locator('.ap-symbol-intro-list li');
+  expect(await boxLines.count()).toBe(2);
+  for (let index = 0; index < 2; index += 1) {
+    const line = boxLines.nth(index);
+    const centre = await line.locator('.ap-symbol-intro-glyph .katex-html .base > span:not(.strut)').first().evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return { x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY };
+    });
+    const overBox = await restOn(page, centre);
+    expect(overBox, `a name over the glyph of the box's line ${index + 1}`).not.toBeNull();
+    expect(overBox.name).toBe(await line.locator('.ap-symbol-intro-name').textContent());
+    expect(overBox.say).toBe(await line.locator('.ap-symbol-intro-say').textContent());
+  }
+
+  // Escape takes the name away with the pointer still on the letter.
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.ap-symbol-tip:popover-open')).toHaveCount(0);
+
+  // A name is for a Greek letter or a sign: resting on a Latin letter shows nothing.
+  const latin = await page.evaluate(() => {
+    const el = [...document.querySelectorAll('main#content p .katex-html .mord.mathnormal')].find((span) => span.textContent === 'x');
+    el.scrollIntoView({ block: 'center' });
+    const rect = el.getBoundingClientRect();
+    return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 };
+  });
+  await page.mouse.move(latin.x - 1, latin.y);
+  await page.mouse.move(latin.x, latin.y);
+  await page.waitForTimeout(700);
+  await expect(page.locator('.ap-symbol-tip:popover-open')).toHaveCount(0);
+
+  // The name leaves when the page scrolls under it.
+  expect(await restOn(page, glyphs.find((glyph) => glyph.where === 'inline'))).not.toBeNull();
+  await page.mouse.wheel(0, 200);
+  await expect(page.locator('.ap-symbol-tip:popover-open')).toHaveCount(0);
+});
+
+test('a Greek letter in a sentence, and the micro sign of a unit, are named under the pointer too', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await gotoBuiltPage(page, '/life-health-sciences/microbiology/03-the-cell/03-unique-characteristics-of-prokaryotic-cells/');
+  const prose = (await greekGlyphs(page)).filter((glyph) => glyph.where === 'prose');
+  const beta = prose.find((glyph) => glyph.char === 'β');
+  expect(beta, 'Microbiology 3.3 prints β in a sentence').toBeTruthy();
+  expect((await restOn(page, beta)).name).toBe('beta');
+
+  // "µm" is typed with the micro sign (U+00B5), which is not in the Greek
+  // block; the script reads it as mu, whose note says how a unit is read.
+  // Microbiology 2.3 prints one in a sentence ("thin (<1 µm)").
+  await gotoBuiltPage(page, '/life-health-sciences/microbiology/02-how-we-see-the-invisible-world/03-instruments-of-microscopy/');
+  const micro = await page.evaluate(() => {
+    const walker = document.createTreeWalker(document.querySelector('main#content .content'), NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const at = node.data.indexOf('\u00b5');
+      if (at === -1 || node.parentElement.closest('script, style, template, noscript, details:not([open]), small')) continue;
+      range.setStart(node, at);
+      range.setEnd(node, at + 1);
+      const rect = range.getClientRects()[0];
+      if (rect && rect.width) return { x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY };
+    }
+    return null;
+  });
+  expect(micro, 'Microbiology 2.3 prints a µ in its text').not.toBeNull();
+  const tip = await restOn(page, micro);
+  expect(tip.name).toBe('mu');
+  expect(tip.say).toBe('say “MYOO” (before a unit, as in μm, read “micro”)');
+});
+
+/** The centre, in page coordinates, of the first place the article prints a
+ * character outside its box and its hidden layers — optionally only where
+ * the character's parent matches a selector, or after a number of earlier
+ * ones. Null when the page does not print it. */
+async function signGlyph(page, char, { within = '*', skip = 0 } = {}) {
+  return page.evaluate(({ char, within, skip }) => {
+    const walker = document.createTreeWalker(document.querySelector('main#content .content'), NodeFilter.SHOW_TEXT);
+    const range = document.createRange();
+    let passed = 0;
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      const el = node.parentElement;
+      if (el.closest('.katex-mathml, .ap-symbol-intro, script, style, template, noscript, details:not([open]), small') || !el.closest(within)) continue;
+      for (let at = node.data.indexOf(char); at !== -1; at = node.data.indexOf(char, at + 1)) {
+        range.setStart(node, at);
+        range.setEnd(node, at + char.length);
+        const rect = [...range.getClientRects()].find((one) => one.width > 0 && one.height > 0);
+        if (!rect) continue;
+        passed += 1;
+        if (passed > skip) return { x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY };
+      }
+    }
+    return null;
+  }, { char, within, skip });
+}
+
+test('a pointer resting on a sign shows its name: an operator, a sign read by its place, and the signs KaTeX composes', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+
+  // \sum, where "a typed Σ was capital sigma and ∑ was nothing".
+  await gotoBuiltPage(page, '/math/intermediate-algebra/12-sequences-series-and-binomial-theorem/01-sequences/');
+  const sum = await signGlyph(page, '∑');
+  expect(sum, 'Intermediate Algebra 12.1 prints a summation sign').not.toBeNull();
+  expect(await restOn(page, sum)).toMatchObject({ name: 'summation sign', say: 'read “the sum of” (a large capital sigma)' });
+
+  // Calculus 2.2: the arrow of a limit is read by its place, so the name
+  // carries a sentence — which wraps inside the window and stays over the sign.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/02-the-limit-of-a-function/');
+  const arrow = await restOn(page, await signGlyph(page, '→', { within: '.katex-html' }));
+  expect(arrow).toMatchObject({ name: 'arrow', say: 'in a limit, read “approaches”; in a reaction, “yields”' });
+  expect(arrow.box.left).toBeGreaterThanOrEqual(0);
+  expect(arrow.box.right).toBeLessThanOrEqual(1280);
+  expect(await restOn(page, await signGlyph(page, '∞'))).toMatchObject({ name: 'infinity sign', say: 'read “infinity”' });
+  // A sign a school teaches is named under the pointer and in no box.
+  expect(await restOn(page, await signGlyph(page, '±'))).toMatchObject({ name: 'plus-or-minus sign', say: 'read “plus or minus”' });
+  // An arithmetic sign is declared unnamed: nothing shows.
+  const minus = await signGlyph(page, '−', { within: '.katex-html' });
+  expect(minus).not.toBeNull();
+  expect(await restOn(page, minus)).toBeNull();
+
+  // KaTeX prints ≠ as a stroke across an equals sign: the pointer on the
+  // equals sign under the stroke is on "≠", not on nothing.
+  await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/03-the-limit-laws/');
+  const stroke = String.fromCharCode(0xe020);
+  expect(await signGlyph(page, '≠', { within: '.katex-html' }), 'no formula prints the character ≠').toBeNull();
+  const struck = await page.evaluate((stroke) => {
+    const walker = document.createTreeWalker(document.querySelector('main#content .content'), NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (node.data !== stroke || !node.parentElement.closest('.katex-html')) continue;
+      // The equals sign is the next glyph of the formula.
+      const formula = node.parentElement.closest('.katex-html');
+      const glyphs = document.createTreeWalker(formula, NodeFilter.SHOW_TEXT);
+      glyphs.currentNode = node;
+      const next = glyphs.nextNode();
+      if (!next || next.data !== '=') return { next: next?.data };
+      const rect = next.parentElement.getBoundingClientRect();
+      if (!rect.width) continue;
+      return { next: '=', x: rect.left + rect.width / 2 + window.scrollX, y: rect.top + rect.height / 2 + window.scrollY };
+    }
+    return null;
+  }, stroke);
+  expect(struck, 'Calculus 2.3 prints a \\neq').toMatchObject({ next: '=' });
+  expect(await restOn(page, struck)).toMatchObject({ name: 'not-equal sign', say: 'read “is not equal to”' });
+
+  // The R KaTeX sets double-struck is ℝ; a plain R beside it is a letter.
+  await gotoBuiltPage(page, '/math/precalculus/01-functions/02-domain-and-range/');
+  expect(await restOn(page, await signGlyph(page, 'R', { within: '.mathbb' }))).toMatchObject({ name: 'double-struck R', say: 'read “the real numbers”' });
+
+  // Chemistry 10.6 prints the angstrom sign both ways: typed in a sentence,
+  // in the body face, and in a formula, where KaTeX sets an A under a ring.
+  await gotoBuiltPage(page, '/physical-sciences/chemistry/10-liquids-and-solids/06-lattice-structures-in-crystalline-solids/');
+  const angstrom = { name: 'angstrom sign', say: 'read “angstroms” (a unit of length, one ten-billionth of a meter)' };
+  const typed = await signGlyph(page, 'Å');
+  expect(typed, 'Chemistry 10.6 types an Å in a sentence').not.toBeNull();
+  expect(await restOn(page, typed)).toMatchObject(angstrom);
+  const ring = await signGlyph(page, String.fromCharCode(0x2da), { within: '.katex-html' });
+  expect(ring, 'Chemistry 10.6 sets an Å in a formula').not.toBeNull();
+  expect(await restOn(page, ring)).toMatchObject(angstrom);
+});
+
+test('on a touch screen a tap on a Greek letter shows its name, and a tap elsewhere takes it away', async ({ browser }) => {
+  const context = await browser.newContext({ hasTouch: true, viewport: { width: 390, height: 800 } });
+  const page = await context.newPage();
+  try {
+    await gotoBuiltPage(page, '/math/calculus-volume-1/02-limits/03-the-limit-laws/');
+    const theta = (await greekGlyphs(page)).find((glyph) => glyph.where === 'inline' && glyph.char === 'θ');
+    await page.evaluate((y) => window.scrollTo(0, y - 300), theta.y);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    const tip = page.locator('.ap-symbol-tip:popover-open');
+    await page.touchscreen.tap(theta.x, theta.y - scrollY);
+    await expect(tip).toHaveCount(1);
+    await expect(tip.locator('.ap-symbol-tip-name')).toHaveText('theta');
+    // Inside a 390-pixel window, whichever side the letter is on.
+    const box = await tip.evaluate((el) => el.getBoundingClientRect().toJSON());
+    expect(box.left).toBeGreaterThanOrEqual(0);
+    expect(box.right).toBeLessThanOrEqual(390);
+    // A tap on the title is a tap elsewhere.
+    await page.touchscreen.tap(195, 20);
+    await expect(tip).toHaveCount(0);
+  } finally {
+    await context.close();
+  }
+});

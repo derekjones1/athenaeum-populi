@@ -1554,10 +1554,21 @@ reports.
 **For Derek.**
 1. *Six commits are on local `main` and not on `origin/main`*, the grader
    hang fix among them. Recommendation: `git push`.
-2. *The symbol-names work* is still uncommitted, another session's, and
-   three of its browser tests expect θ first in 2.3 where 1.3 now prints
-   it. Recommendation: finish it in its own session — point the three
-   tests at 1.3 and commit — before Chapter 5 adds more pages under it.
+2. *The symbol-names work* — done the same day, at Derek's word: see the
+   paragraph below.
+
+**Greek letters and signs, named — committed.** The work begun December 13
+(the box above the page where a book first prints a letter or a sign, the
+name under the pointer, the build audit, `docs/architecture.md`) was whole
+but for three browser tests written when Chapter 2 was the book's first:
+they looked for θ's box on 2.3, and Chapter 1 moved it to 1.3 with no page
+edited, as designed. The tests now read 1.3 (θ, α, β), 2.3 (ε alone, with θ
+printed and not named again), 1.1 (a letter and signs in one box), and 1.5
+(the end-of-proof mark in the body face). The three pass, with the suite's other
+223 passing on the same build an hour before (two skipped). Calculus Volume 1's boxes today: 1.1 ℝ ∞ π ∈; 1.2
+Δ; 1.3 θ α β; 1.4 μ; 1.5 □; 2.1 φ; 2.2 ρ; 2.3 ε; 2.4 ∪; 2.5 δ ⇒; 4.10 ∫.
+A test that names a book's first page for a letter moves when an earlier
+chapter is authored; Chapter 5 adds none before 1.1, so none moves.
 
 ### Next
 

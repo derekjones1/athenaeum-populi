@@ -1,0 +1,35 @@
+{{- /* A book's pages in the order a reader meets them: the cover, then each
+     chapter's landing page followed by its sections, with every book-level
+     page (a Knowledge Check) where its weight puts it among the chapters.
+
+     The flat sequence is built from composite weight keys: the cover sorts
+     first at "00000", a chapter at "00003", its section at "00003.00002",
+     a book-level Knowledge Check at "00007".
+
+     One order, two readers: the book-linear pager (components/pager.html),
+     which wrote this walk first, and utils/symbol-first.html, which names a
+     Greek letter or a sign on the page where a book first prints it. They must agree
+     — a letter named on the page AFTER the one that first prints it helps
+     nobody — so both call this partial.
+
+     Call it cached, once per book:
+       partialCached "utils/reading-order.html" $book $book.Path
+     Returns a slice of pages. */ -}}
+{{- $book := . -}}
+{{- $flat := slice (dict "key" "00000" "page" $book) -}}
+{{- range $child := sort (union $book.Sections $book.RegularPages) "Weight" -}}
+  {{- if $child.IsSection -}}
+    {{- $ck := printf "%05d" $child.Weight -}}
+    {{- $flat = $flat | append (dict "key" $ck "page" $child) -}}
+    {{- range $sec := sort (union $child.RegularPages $child.Sections) "Weight" -}}
+      {{- $flat = $flat | append (dict "key" (printf "%s.%05d" $ck $sec.Weight) "page" $sec) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $flat = $flat | append (dict "key" (printf "%05d" $child.Weight) "page" $child) -}}
+  {{- end -}}
+{{- end -}}
+{{- $pages := slice -}}
+{{- range sort $flat "key" -}}
+  {{- $pages = $pages | append .page -}}
+{{- end -}}
+{{- return $pages -}}

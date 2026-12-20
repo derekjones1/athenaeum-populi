@@ -1435,3 +1435,54 @@ test('every mediafigure image has alt text, and a longdesc summary is keyboard-o
     }
   }
 });
+
+test('the box that names Greek letters and signs, and the name showing over one, have no serious or critical axe violations', async ({
+  page,
+}, testInfo) => {
+  // The box above a page's text (layouts/_partials/symbol-intro.html) is on
+  // the Chemistry page among REPRESENTATIVE_PAGES; the name over a letter
+  // under the pointer (assets/js/symbol-names.js) is a state no scan there
+  // reaches. Calculus 1.3 has both: scan the box with its line about
+  // pointing shown, then the name while it is open — its colours are the
+  // reverse of the page's in each theme.
+  const path = '/math/calculus-volume-1/01-functions-and-graphs/03-trigonometric-functions/';
+  await page.goto(path, { waitUntil: 'domcontentloaded' });
+  await assertProductionBuild(page, path);
+  await waitForPageReady(page);
+  await expect(page.locator('.ap-symbol-intro-tip')).toBeVisible();
+
+  const glyph = page.locator('.ap-symbol-intro-glyph .katex-html').first();
+  await glyph.hover();
+  const tip = page.locator('.ap-symbol-tip:popover-open');
+  await expect(tip).toHaveCount(1);
+  await expect(tip).toHaveText(/^theta/);
+  // Seen, not announced: a screen reader already says "theta" from the MathML.
+  await expect(tip).toHaveAttribute('aria-hidden', 'true');
+
+  const results = await new AxeBuilder({ page })
+    .include('.ap-symbol-intro')
+    .include('.ap-symbol-tip')
+    .withTags(WCAG_TAGS)
+    .analyze();
+  const blockingViolations = results.violations.filter((violation) =>
+    BLOCKING_IMPACTS.has(violation.impact),
+  );
+  expect(
+    blockingViolations.length,
+    `Blocking axe violations in the Greek-letter box or the name over a letter (${currentTheme(testInfo)} theme):\n\n` +
+      formatViolations(blockingViolations),
+  ).toBe(0);
+
+  // The name's own contrast, measured: axe leaves an aria-hidden box alone.
+  const contrast = await tip.evaluate((el) => {
+    const parse = (value) => value.match(/[\d.]+/g).slice(0, 3).map(Number);
+    const luminance = ([r, g, b]) => [r, g, b]
+      .map((channel) => channel / 255)
+      .map((channel) => (channel <= 0.03928 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4))
+      .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
+    const style = getComputedStyle(el);
+    const [light, dark] = [luminance(parse(style.color)), luminance(parse(style.backgroundColor))].sort((a, b) => b - a);
+    return (light + 0.05) / (dark + 0.05);
+  });
+  expect(contrast, `the name's text against its box (${currentTheme(testInfo)} theme)`).toBeGreaterThanOrEqual(7);
+});

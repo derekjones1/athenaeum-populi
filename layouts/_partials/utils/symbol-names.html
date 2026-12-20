@@ -1,0 +1,113 @@
+{{- /* The names the library has: the Greek alphabet of
+     data/greek-letters.json and the signs of data/math-symbols.json.
+
+     Returns a dict:
+       byChar      character → dict
+         key     "theta-lower" — one per letter and case, so ε and ϵ are
+                 one; "symbol-arrow" — one per sign, so → and ⟶ are one
+         kind    "letter" or "symbol"
+         name    "theta", "capital delta", "summation sign"
+         how     the rest of the line, as printed: say “TOW” (rhymes with
+                 “now”); read “the sum of” (a large capital sigma)
+         tex     the TeX command KaTeX draws the character from ("" for a
+                 sign no formula prints)
+         box     whether the page where a book first prints it names it in
+                 the box: every letter, and a sign whose entry says so
+         katex   the text KaTeX's HTML layer prints for a sign it has no
+                 character for ("∈/" for ∉; a \not stroke and = for ≠)
+         bb      the Latin letter KaTeX sets double-struck for it (R for ℝ)
+       composites  slice of dicts (text, char): each `katex` above with the
+                   character it stands for, longest first
+       bb          slice of dicts (letter, char)
+
+     `how` is the sentence assets/js/lib/shared/symbol-names.mjs builds as
+     howText() from the same files; the browser suite holds the two together.
+
+     Call it cached:  partialCached "utils/symbol-names.html" "names"
+     Caller: utils/symbol-first.html. */ -}}
+{{- $s := newScratch -}}
+{{- $s.Set "index" dict -}}
+{{- $s.Set "composites" slice -}}
+{{- $s.Set "bb" slice -}}
+{{- range (index hugo.Data "greek-letters").letters -}}
+  {{- $letter := . -}}
+  {{- $said := slice -}}
+  {{- range $letter.say -}}
+    {{- $said = $said | append (printf "“%s”" .) -}}
+  {{- end -}}
+  {{- $how := printf "say %s" (delimit $said " or ") -}}
+  {{- with $letter.note -}}
+    {{- $how = printf "%s (%s)" $how . -}}
+  {{- end -}}
+  {{- range $case := slice "lower" "upper" -}}
+    {{- $upper := eq $case "upper" -}}
+    {{- range $char := split (index $letter $case) "" -}}
+      {{- $tex := printf `\%s` (cond $upper (strings.FirstUpper $letter.name) $letter.name) -}}
+      {{- with $letter.tex -}}
+        {{- with index . $char -}}
+          {{- $tex = . -}}
+        {{- end -}}
+      {{- end -}}
+      {{- $s.SetInMap "index" $char (dict
+        "key" (printf "%s-%s" $letter.name $case)
+        "kind" "letter"
+        "name" (cond $upper (printf "capital %s" $letter.name) $letter.name)
+        "how" $how
+        "tex" $tex
+        "box" true) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* KaTeX's \not is a private glyph, U+E020, drawn across what follows. */ -}}
+{{- $stroke := printf "%c" 57376 -}}
+{{- range (index hugo.Data "math-symbols").symbols -}}
+  {{- $symbol := . -}}
+  {{- $how := "" -}}
+  {{- with $symbol.read -}}
+    {{- $read := slice -}}
+    {{- range . -}}
+      {{- $read = $read | append (printf "“%s”" .) -}}
+    {{- end -}}
+    {{- $how = printf "read %s" (delimit $read " or ") -}}
+    {{- with $symbol.note -}}
+      {{- $how = printf "%s (%s)" $how . -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $how = $symbol.note | default "" -}}
+  {{- end -}}
+  {{- $chars := split $symbol.chars "" -}}
+  {{- $composed := "" -}}
+  {{- with $symbol.katex -}}
+    {{- $composed = . -}}
+  {{- end -}}
+  {{- with $symbol.struck -}}
+    {{- $composed = printf "%s%s" $stroke . -}}
+  {{- end -}}
+  {{- range $char := $chars -}}
+    {{- $tex := "" -}}
+    {{- with $symbol.tex -}}
+      {{- with index . $char -}}
+        {{- $tex = . -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $s.SetInMap "index" $char (dict
+      "key" (printf "symbol-%s" $symbol.name)
+      "kind" "symbol"
+      "name" $symbol.name
+      "how" $how
+      "tex" $tex
+      "box" (eq $symbol.box true)
+      "katex" $composed
+      "bb" ($symbol.bb | default "")) -}}
+  {{- end -}}
+  {{- with $composed -}}
+    {{- $s.Add "composites" (dict "text" . "char" (index $chars 0) "length" (strings.RuneCount .)) -}}
+  {{- end -}}
+  {{- with $symbol.bb -}}
+    {{- $s.Add "bb" (dict "letter" . "char" (index $chars 0)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict
+  "byChar" ($s.Get "index")
+  "composites" (sort ($s.Get "composites") "length" "desc")
+  "bb" ($s.Get "bb")) -}}

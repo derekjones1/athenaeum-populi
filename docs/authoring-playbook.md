@@ -234,6 +234,16 @@ The content lint enforces the descriptive bullet shape.
 Notation, math, and table conventions are per subject: `docs/subjects/math.md`
 "Writing patterns" for the math books, `docs/subjects/life-sciences.md` "Notation" for the life sciences.
 
+**A sign the library has no name for does not build.** Every character
+outside ASCII that a page prints is a Greek letter, a sign named in
+`data/math-symbols.json`, or of a kind that file declares `unnamed`; a
+sign new to the library is added to its `symbols` — name, how it is read,
+TeX command, and `box: true` when it has one reading a learner must be
+told — and the page itself adds nothing: the box above the page and the
+name under the pointer come from the file (gate: `audit:build`, which
+names the character to type in place of a twin such as ∆ for Δ;
+`tools/build/symbol-names.test.mjs` holds the entry to KaTeX).
+
 **Footnotes.** A source `<footnote>` that is a citation becomes an inline
 parenthetical citation after the sentence it supports — author, title,
 publication, year, pages — with a bare access URL dropped and a DOI kept.

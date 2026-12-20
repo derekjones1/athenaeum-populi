@@ -5,6 +5,7 @@ import { join, relative, sep } from 'node:path';
 import { parseCliArgs } from '../lib/cli.mjs';
 import { loadMediaManifests, walkFiles } from '../lib/content.mjs';
 import { htmlAttribute, hasFileBackedCssImage, MAIN_CONTENT_RE, openTagRe, openTagSource } from '../lib/html.mjs';
+import { NOT_STROKE, ZERO_WIDTH, nameSpans, symbolIndex, unnamedTest } from '../../assets/js/lib/shared/symbol-names.mjs';
 
 let cli;
 try {
@@ -1074,6 +1075,127 @@ if (!existsSync(join(root, 'pagefind', 'pagefind.js'))) problems.push('Pagefind 
         if (actual !== hash) problems.push(`content hash mismatch on ${relative(root, file)} (name says ${hash.slice(0, 12)}…, content is ${actual.slice(0, 12)}…)`);
       }
     }
+  }
+}
+{
+  // Greek letters and signs, named on the page where a book first prints them.
+  //
+  // layouts/_partials/utils/symbol-first.html decides, inside Hugo, which
+  // page of a book introduces each Greek letter and each sign whose entry
+  // in data/math-symbols.json says `box`, and symbol-intro.html prints the
+  // box. This is the same question asked of the built pages by other
+  // means: each book is walked from its cover along the pager's rel="next"
+  // links, what each page prints is read from its HTML, and a page's box
+  // must name exactly the letters and signs no earlier page printed, in
+  // the order the page prints them. That one comparison refuses a name
+  // given twice in a book, a name on a page that does not print the
+  // character, a letter a book prints and never names (a layout that
+  // prints .Content without the partial), and a name later than the first
+  // use.
+  //
+  // "Prints" is the partial's rule: the page's title and its text with the
+  // tags taken away — so no attribute — less the attribution footer's
+  // <small>. A letter and its variant shape are one letter; a capital is
+  // its own. The cover introduces nothing and what it prints is not
+  // counted. A sign KaTeX has no character for is read from what KaTeX
+  // prints (nameSpans, the function the pointer's script reads a formula
+  // with): its "∈/" is ∉, never ∈.
+  //
+  // And every character outside ASCII that any page prints is one the
+  // library has decided about: a letter or a sign it names, or a kind of
+  // character data/math-symbols.json declares `unnamed`, with why. A sign
+  // new to the library — the first ∯, a typed ∆ — fails here until it is
+  // named or declared, so no page ships a symbol a learner cannot ask the
+  // name of by accident.
+  const data = (name) => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8'));
+  const { symbols, unnamed, instead } = data('math-symbols');
+  const typeInstead = new Map(instead.map((twin) => [String.fromCodePoint(parseInt(twin.code, 16)), twin]));
+  const names = symbolIndex(data('greek-letters').letters, symbols);
+  const isUnnamed = unnamedTest(unnamed);
+  const MICRO = String.fromCharCode(0xb5);
+  const BOX = /<div class=(?:"ap-symbol-intro"|ap-symbol-intro)[\s>][\s\S]*?<p class=(?:"ap-symbol-intro-tip[\s"]|ap-symbol-intro-tip[\s>])[^>]*>[^<]*<\/p>\s*<\/div>/;
+  const BOX_NAME = /<span class=(?:"ap-symbol-intro-name"|ap-symbol-intro-name)>([^<]*)<\/span>/g;
+  const NEXT = /<a\b(?=[^>]*\srel=(?:"next"|next)[\s>])[^>]*\shref=(?:"([^"]*)"|([^\s>]+))/;
+  const ENTITY = { '&lt;': '<', '&gt;': '>', '&amp;': '&', '&quot;': '"', '&#39;': "'", '&nbsp;': String.fromCharCode(0xa0) };
+  // The characters a stretch of HTML prints, one each: the letters KaTeX
+  // sets double-struck as the characters they stand for, tags and what no
+  // reader is shown taken away, its zero-width space left out.
+  const printedChars = (html) => {
+    let body = html.replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, ' ');
+    for (const [letter, char] of names.bb) {
+      body = body.replaceAll(`<span class="mord mathbb">${letter}</span>`, char);
+    }
+    const text = body.replace(/<[^>]*>/g, '').replace(/&(?:lt|gt|amp|quot|nbsp|#39);/g, (entity) => ENTITY[entity]);
+    return [...text].filter((char) => char !== ZERO_WIDTH);
+  };
+  const pageOf = new Map(htmlFiles.map((file, index) => [relative(root, file).split(sep).join('/'), index]));
+  const read = (index) => {
+    const main = mainContent(htmlDocuments[index]);
+    const start = main.search(/<div class=(?:"content"|content)>/);
+    const pager = main.search(/<div class=(?:"ap-pager[\s"]|ap-pager[\s>])/);
+    const body = main.slice(Math.max(0, start), pager === -1 ? main.length : pager);
+    const box = BOX.exec(body);
+    const introduced = box ? [...box[0].matchAll(BOX_NAME)].map(([, name]) => name.trim()) : [];
+    const chars = printedChars(body.replace(BOX, '').replace(/<small>[\s\S]*?<\/small>/g, ''));
+    const printed = [];
+    for (const { start: at, entry } of nameSpans(chars, names)) {
+      // The micro sign of a unit is read as μ under the pointer; it is not
+      // the letter's first use.
+      if (entry.box && chars[at] !== MICRO && !printed.includes(entry.name)) printed.push(entry.name);
+    }
+    const next = NEXT.exec(main.slice(pager === -1 ? main.length : pager));
+    return { introduced, printed, next: next ? (next[1] ?? next[2]) : '' };
+  };
+  const wrong = [];
+  const walked = new Set();
+  // A book's cover is two folders down: <shelf>/<book>/index.html.
+  for (const cover of [...pageOf.keys()].filter((file) => file.split('/').length === 3 && file.endsWith('/index.html'))) {
+    const book = cover.slice(0, -'index.html'.length);
+    const seen = new Set();
+    let file = cover;
+    while (file && pageOf.has(file) && !walked.has(file)) {
+      walked.add(file);
+      const { introduced, printed, next } = read(pageOf.get(file));
+      const first = file === cover ? [] : printed.filter((name) => !seen.has(name));
+      for (const name of first) seen.add(name);
+      if (introduced.join(', ') !== first.join(', ')) {
+        wrong.push(`${file.slice(0, -'/index.html'.length)} names [${introduced.join(', ')}] where its book first prints [${first.join(', ')}]`);
+      }
+      const path = next.replace(/^\//, '').replace(/[?#].*$/, '');
+      file = path.startsWith(book) ? `${path.replace(/\/$/, '')}/index.html` : '';
+    }
+  }
+  // A box on a page the walk never reached was checked against nothing.
+  for (const [file, index] of pageOf) {
+    if (!walked.has(file) && BOX.test(htmlDocuments[index])) wrong.push(`${file} names Greek letters or symbols but is on no book's pager chain`);
+  }
+  if (wrong.length) {
+    problems.push(`Greek letters and symbols are not named where a book first prints them on ${wrong.length} page(s) (layouts/_partials/utils/symbol-first.html; a box and the page's own text disagree): ${wrong.slice(0, 3).join('; ')}`);
+  }
+
+  // Every character outside ASCII, on every page: named, or declared
+  // unnamed. Less the attribution footer, as above: a Changes note quotes
+  // the source's own character ("∆ written as Δ") that the page does not
+  // print to be read.
+  const undecided = new Map();
+  for (const [file, index] of pageOf) {
+    const chars = printedChars(mainContent(htmlDocuments[index]).replace(/<small>[\s\S]*?<\/small>/g, ''));
+    const named = new Set();
+    for (const { start: at, length } of nameSpans(chars, names)) {
+      for (let offset = 0; offset < length; offset += 1) named.add(at + offset);
+    }
+    chars.forEach((char, at) => {
+      if (char.codePointAt(0) < 0x80 || named.has(at)) return;
+      // A \not stroke nameSpans did not take is across a relation with no name.
+      const what = char === NOT_STROKE ? `a \\not stroke across ${chars[at + 1] ?? 'nothing'}` : null;
+      const twin = typeInstead.get(char);
+      if (!what && !twin && isUnnamed(char)) return;
+      const label = what ?? `${char} (U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')}${twin ? `; type ${twin.type} instead — ${twin.why}` : ''})`;
+      if (!undecided.has(label)) undecided.set(label, file.slice(0, -'/index.html'.length) || 'the home page');
+    });
+  }
+  if (undecided.size) {
+    problems.push(`${undecided.size} character(s) a page prints are neither named nor declared unnamed (data/math-symbols.json: add the sign to \`symbols\` with its name and how it is read, or its kind to \`unnamed\` with why it needs no name): ${[...undecided].slice(0, 8).map(([label, file]) => `${label} on ${file}`).join('; ')}`);
   }
 }
 if (problems.length) {

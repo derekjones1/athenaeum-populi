@@ -3,9 +3,15 @@
 
   Hextra's default pager uses .PrevInSection/.NextInSection, which stops at
   chapter boundaries. This project requires continuous book reading order
-  (last section of a chapter → next chapter's first section), so this rebuilds
-  the flat book sequence, including weighted knowledge checks. Labels come from
-  utils/title, the same helper used by the theme.
+  (last section of a chapter → next chapter's first section), so this reads
+  the flat book sequence, including weighted knowledge checks, from
+  utils/reading-order.html. Labels come from utils/title, the same helper
+  used by the theme.
+
+  The wrapper's `ap-pager` class and the links' `rel="prev"` / `rel="next"`
+  are how tools/build/audit-build.mjs finds the end of a page's text and
+  walks a book in reading order (its check of named letters and signs); `rel` also tells
+  a browser and a crawler what the two links are.
 */ -}}
 {{- $page := . -}}
 {{- $subject := $page.FirstSection -}}
@@ -19,40 +25,29 @@
 {{- end -}}
 
 {{- if $book -}}
-  {{- /* flatten the book into reading order via composite weight keys:
-         chapter -> "00003", its section -> "00003.00002", book-level KC ->
-         "00007". Book cover sorts first at "00000". */ -}}
-  {{- $flat := slice (dict "key" "00000" "page" $book) -}}
-  {{- range $child := sort (union $book.Sections $book.RegularPages) "Weight" -}}
-    {{- if $child.IsSection -}}
-      {{- $ck := printf "%05d" $child.Weight -}}
-      {{- $flat = $flat | append (dict "key" $ck "page" $child) -}}
-      {{- range $sec := sort (union $child.RegularPages $child.Sections) "Weight" -}}
-        {{- $flat = $flat | append (dict "key" (printf "%s.%05d" $ck $sec.Weight) "page" $sec) -}}
-      {{- end -}}
-    {{- else -}}
-      {{- $flat = $flat | append (dict "key" (printf "%05d" $child.Weight) "page" $child) -}}
-    {{- end -}}
-  {{- end -}}
-  {{- $flat = sort $flat "key" -}}
+  {{- /* the book in reading order — cover, chapter, its sections, weighted
+         knowledge checks — from the one walk utils/symbol-first.html also
+         reads, built once per book rather than once per page */ -}}
+  {{- $flat := partialCached "utils/reading-order.html" $book $book.Path -}}
 
   {{- $idx := -1 -}}
   {{- range $i, $e := $flat -}}
-    {{- if eq $e.page.RelPermalink $page.RelPermalink -}}{{- $idx = $i -}}{{- end -}}
+    {{- if eq $e.RelPermalink $page.RelPermalink -}}{{- $idx = $i -}}{{- end -}}
   {{- end -}}
   {{- $prev := "" -}}
   {{- $next := "" -}}
   {{- if ge $idx 0 -}}
-    {{- if gt $idx 0 -}}{{- $prev = (index $flat (sub $idx 1)).page -}}{{- end -}}
-    {{- if lt $idx (sub (len $flat) 1) -}}{{- $next = (index $flat (add $idx 1)).page -}}{{- end -}}
+    {{- if gt $idx 0 -}}{{- $prev = index $flat (sub $idx 1) -}}{{- end -}}
+    {{- if lt $idx (sub (len $flat) 1) -}}{{- $next = index $flat (add $idx 1) -}}{{- end -}}
   {{- end -}}
 
   {{- if or $prev $next -}}
-    <div class="hx:mb-8 hx:flex hx:items-center hx:border-t hx:pt-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-neutral-400 hx:dark:contrast-more:border-neutral-400 hx:print:hidden">
+    <div class="ap-pager hx:mb-8 hx:flex hx:items-center hx:border-t hx:pt-8 hx:border-gray-200 hx:dark:border-neutral-800 hx:contrast-more:border-neutral-400 hx:dark:contrast-more:border-neutral-400 hx:print:hidden">
       {{- with $prev -}}
         {{- $linkTitle := partial "utils/title" . -}}
         <a
           href="{{ .RelPermalink }}"
+          rel="prev"
           title="{{ $linkTitle }}"
           class="hx:flex hx:max-w-[50%] hx:items-center hx:gap-1 hx:py-4 hx:text-base hx:font-medium hx:text-gray-600 hx:transition-colors [word-break:break-word] hx:hover:text-primary-600 hx:dark:text-gray-300 hx:md:text-lg hx:ltr:pr-4 hx:rtl:pl-4"
         >
@@ -64,6 +59,7 @@
         {{- $linkTitle := partial "utils/title" . -}}
         <a
           href="{{ .RelPermalink }}"
+          rel="next"
           title="{{ $linkTitle }}"
           class="hx:flex hx:max-w-[50%] hx:items-center hx:gap-1 hx:py-4 hx:text-base hx:font-medium hx:text-gray-600 hx:transition-colors [word-break:break-word] hx:hover:text-primary-600 hx:dark:text-gray-300 hx:md:text-lg hx:ltr:ml-auto hx:ltr:pl-4 hx:ltr:text-right hx:rtl:mr-auto hx:rtl:pr-4 hx:rtl:text-left"
         >

@@ -1496,16 +1496,18 @@ test('the Chemistry Knowledge Check edition states what the lint, the gate, and 
 // to its punctuation by a partial that only a layout can call, so the two
 // `docs` layouts are copies of the vendored theme's with that one call. A
 // theme upgrade that changes the originals must fail here, not ship a page
-// whose chrome has quietly fallen behind.
-test('the docs layouts are the theme\'s, with the content passed through glue-math', () => {
+// whose chrome has quietly fallen behind. The second change (December 13,
+// 2026) is the line above the content: the box that names the Greek letters
+// and the signs a book first prints on the page (tools/build/symbol-names.test.mjs).
+test('the docs layouts are the theme\'s, with the content passed through glue-math under the box that names letters and signs', () => {
   for (const name of ['single.html', 'list.html']) {
     const theme = read(`themes/hextra/layouts/docs/${name}`).trimEnd();
     const ours = read(`layouts/docs/${name}`);
     assert.equal(theme.split('{{ .Content }}').length, 2, `the theme's docs/${name} prints .Content once`);
     const body = ours.replace(/^\{\{- \/\*[\s\S]*?\*\/ -\}\}\n/, '').trimEnd();
     assert.notEqual(body, ours.trimEnd(), `layouts/docs/${name} opens with its comment`);
-    assert.equal(body, theme.replace('{{ .Content }}', '{{ partial "glue-math.html" .Content }}'),
-      `layouts/docs/${name} is the theme's template with one change`);
+    assert.equal(body, theme.replace('{{ .Content }}', '{{ partial "symbol-intro.html" . }}\n          {{ partial "glue-math.html" .Content }}'),
+      `layouts/docs/${name} is the theme's template with two changes`);
   }
   const hook = read('layouts/_markup/render-passthrough.html');
   const partial = read('layouts/_partials/glue-math.html');

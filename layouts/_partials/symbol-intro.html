@@ -1,0 +1,68 @@
+{{- /*
+  Athenaeum Populi — the Greek letters and the signs a book first prints on
+  this page, each with its name and how to say or read it.
+
+  utils/symbol-first.html says which page that is for each one and why the
+  box exists. It stands above the page's text, under the title: the letter
+  is named before the reader meets it. A page that introduces nothing
+  prints nothing.
+
+  The glyph is drawn the way the page draws it — by KaTeX, from its TeX
+  command, where the page sets it in a formula; in the body face where it
+  is prose (the β of "β-lactam", the ♀ of a table). The KaTeX stylesheet
+  is on the page whenever the first case holds: the character was found in
+  the page's own rendered math.
+
+  The title says what the box holds: Greek letters, symbols, or both.
+
+  The last line tells the reader about the name shown over any letter or
+  sign under the pointer (assets/js/symbol-names.js). It is true only with
+  that script running, so it is printed `hidden` and the script shows it;
+  and never on paper, where there is no pointer.
+
+  `role="note"`, not <aside>: a complementary landmark inside <main> is one
+  axe refuses. Kept out of the search index — it is not the page's text.
+
+  Call:  {{ partial "symbol-intro.html" . }}   (layouts/docs/single.html, list.html)
+*/ -}}
+{{- $book := partial "utils/book-root.html" . -}}
+{{- if $book -}}
+  {{- $first := partialCached "utils/symbol-first.html" $book $book.Path -}}
+  {{- $path := .Path -}}
+  {{- with index $first $path -}}
+    {{- $letters := len (where . "kind" "letter") -}}
+    {{- $symbols := len (where . "kind" "symbol") -}}
+    {{- $what := slice -}}
+    {{- if $letters -}}
+      {{- $what = $what | append (cond (eq $letters 1) "a Greek letter" "Greek letters") -}}
+    {{- end -}}
+    {{- if $symbols -}}
+      {{- $what = $what | append (cond (eq $symbols 1) "a symbol" "symbols") -}}
+    {{- end -}}
+    <div class="ap-symbol-intro" role="note" aria-labelledby="ap-symbol-intro-title" data-pagefind-ignore>
+      <p class="ap-symbol-intro-title" id="ap-symbol-intro-title">{{ delimit $what " and " | strings.FirstUpper }} first used on this page</p>
+      <ul class="ap-symbol-intro-list">
+        {{- range $letter := . }}
+        <li>
+          <span class="ap-symbol-intro-glyph">
+            {{- if .math -}}
+              {{- $opts := dict "output" "htmlAndMathml" "displayMode" false -}}
+              {{- with try (transform.ToMath .tex $opts) -}}
+                {{- with .Err -}}
+                  {{- errorf "symbol-intro: KaTeX failed on %q (%s): %s" $letter.tex $path . -}}
+                {{- else -}}
+                  {{- .Value -}}
+                {{- end -}}
+              {{- end -}}
+            {{- else -}}
+              {{- .char -}}
+            {{- end -}}
+          </span>
+          <span class="ap-symbol-intro-text"><span class="ap-symbol-intro-name">{{ .name }}</span> <span class="ap-symbol-intro-say">{{ .how }}</span></span>
+        </li>
+        {{- end }}
+      </ul>
+      <p class="ap-symbol-intro-tip hx:print:hidden" hidden>Point at a Greek letter or a symbol anywhere in the book, or tap it, to see its name again.</p>
+    </div>
+  {{- end -}}
+{{- end -}}

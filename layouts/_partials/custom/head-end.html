@@ -11,6 +11,10 @@
          - main.js (components entry): tiny; registers the custom elements. The
            engine's URL is injected via `params` (read as @params) so the entry
            never bundles MathLive.
+           The Greek alphabet of data/greek-letters.json and the signs of
+           data/math-symbols.json ride the same params, for
+           assets/js/symbol-names.js: the same files name a letter or a
+           sign for the script and for _partials/symbol-intro.html.
        js.Build has no working `splitting` option, hence the two-bundle split.
 
        All three outputs are fingerprinted in production, and the entry script
@@ -46,7 +50,7 @@
     {{- end -}}
   {{- end -}}
   {{- with resources.Get "js/main.js" -}}
-    {{- $opts := dict "minify" hugo.IsProduction "targetPath" "js/components.js" "format" "esm" "params" (dict "engineUrl" $engineURL "graphplotEngineUrl" $graphplotURL) -}}
+    {{- $opts := dict "minify" hugo.IsProduction "targetPath" "js/components.js" "format" "esm" "params" (dict "engineUrl" $engineURL "graphplotEngineUrl" $graphplotURL "greekLetters" (index hugo.Data "greek-letters").letters "mathSymbols" (index hugo.Data "math-symbols").symbols) -}}
     {{- with try (. | js.Build $opts) -}}
       {{- with .Err -}}
         {{- errorf "js.Build failed for components bundle: %s" . -}}

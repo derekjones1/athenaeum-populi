@@ -1,0 +1,29 @@
+{
+  "//": "The Greek alphabet as the library names it: one entry per letter, in alphabet order. `lower` and `upper` are every character that prints the letter in that case (ε and ϵ are both a lowercase epsilon). `say` is one or more respellings of the usual American classroom pronunciation, the stressed syllable in capitals; `note` adds what a respelling does not say — a rhyme where it can be read two ways, and that μ before a unit is read “micro”. `tex` names the TeX command that draws a character where it is not the letter's own name (\\theta, \\Delta): KaTeX draws ε for \\varepsilon and ϵ for \\epsilon. Readers: layouts/_partials/utils/symbol-names.html (for the box on the page where a book first prints a letter), assets/js/symbol-names.js (the name shown over a letter under the pointer), which receives this file through js.Build's params, and the build audit. The operators ∑ and ∏ are not letters: data/math-symbols.json names them, with every other sign. The micro sign (µ, U+00B5) is not a letter either, and the script alone reads it as μ. tools/build/symbol-names.test.mjs holds the file's shape and that KaTeX draws each character from its command.",
+  "letters": [
+    {"name": "alpha", "say": ["AL-fuh"], "lower": "α", "upper": "Α"},
+    {"name": "beta", "say": ["BAY-tuh"], "lower": "β", "upper": "Β"},
+    {"name": "gamma", "say": ["GAM-uh"], "lower": "γ", "upper": "Γ"},
+    {"name": "delta", "say": ["DEL-tuh"], "lower": "δ", "upper": "Δ"},
+    {"name": "epsilon", "say": ["EP-sih-lon"], "lower": "εϵ", "upper": "Ε", "tex": {"ε": "\\varepsilon", "ϵ": "\\epsilon"}},
+    {"name": "zeta", "say": ["ZAY-tuh"], "lower": "ζ", "upper": "Ζ"},
+    {"name": "eta", "say": ["AY-tuh"], "lower": "η", "upper": "Η"},
+    {"name": "theta", "say": ["THAY-tuh"], "lower": "θϑ", "upper": "Θ", "tex": {"ϑ": "\\vartheta"}},
+    {"name": "iota", "say": ["eye-OH-tuh"], "lower": "ι", "upper": "Ι"},
+    {"name": "kappa", "say": ["KAP-uh"], "lower": "κϰ", "upper": "Κ", "tex": {"ϰ": "\\varkappa"}},
+    {"name": "lambda", "say": ["LAM-duh"], "lower": "λ", "upper": "Λ"},
+    {"name": "mu", "say": ["MYOO"], "note": "before a unit, as in μm, read “micro”", "lower": "μ", "upper": "Μ"},
+    {"name": "nu", "say": ["NOO"], "lower": "ν", "upper": "Ν"},
+    {"name": "xi", "say": ["ZYE"], "lower": "ξ", "upper": "Ξ"},
+    {"name": "omicron", "say": ["OM-ih-kron"], "lower": "ο", "upper": "Ο"},
+    {"name": "pi", "say": ["PIE"], "lower": "πϖ", "upper": "Π", "tex": {"ϖ": "\\varpi"}},
+    {"name": "rho", "say": ["ROH"], "lower": "ρϱ", "upper": "Ρ", "tex": {"ϱ": "\\varrho"}},
+    {"name": "sigma", "say": ["SIG-muh"], "lower": "σς", "upper": "Σ", "tex": {"ς": "\\varsigma"}},
+    {"name": "tau", "say": ["TOW"], "note": "rhymes with “now”", "lower": "τ", "upper": "Τ"},
+    {"name": "upsilon", "say": ["UP-sih-lon"], "lower": "υ", "upper": "Υ"},
+    {"name": "phi", "say": ["FYE"], "lower": "φϕ", "upper": "Φ", "tex": {"φ": "\\varphi", "ϕ": "\\phi"}},
+    {"name": "chi", "say": ["KYE"], "note": "rhymes with “sky”", "lower": "χ", "upper": "Χ"},
+    {"name": "psi", "say": ["SYE"], "note": "rhymes with “sigh”", "lower": "ψ", "upper": "Ψ"},
+    {"name": "omega", "say": ["oh-MAY-guh"], "lower": "ω", "upper": "Ω"}
+  ]
+}

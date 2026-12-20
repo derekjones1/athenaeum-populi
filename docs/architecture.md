@@ -87,6 +87,55 @@ the production architecture.
   items, carried by the `ap-item-correct` event
   (`assets/js/lib/shared/item-events.mjs`); nothing is stored.
 
+- **Greek letters and signs are named.** A learner who cannot say θ, or
+  does not know that ∑ is read "the sum of", cannot read the line aloud,
+  ask about it, or search for it. Two things answer that, from two files:
+  `data/greek-letters.json` (each letter's characters, name, respelled
+  pronunciation, and the TeX command KaTeX draws it from) and
+  `data/math-symbols.json` (each sign of mathematics and the sciences: its
+  characters, name, how it is read, and its command). First, the page on
+  which a book first prints a letter or a sign names it in a box above the
+  page's text — "θ theta, say “THAY-tuh”", "∑ summation sign, read “the sum
+  of”" — and "first" is per book, in the pager's reading order, so Calculus
+  Volume 2 names θ again for the reader who starts there. Every letter is
+  named there; a sign is when its entry says `box`: a sign with one reading
+  a learner must be told (∑, ∂, ∈, ℏ), not a sign a school teaches (≤, ±)
+  or one read by its place (→ is "approaches" in a limit and "yields" in a
+  reaction). `layouts/_partials/utils/symbol-first.html` decides the page
+  (the title and the rendered text count; an attribute, and so a key, does
+  not, nor does the attribution footer; ε and ϵ are one letter, a capital
+  is its own; the cover introduces nothing) and
+  `_partials/symbol-intro.html` prints the box, called by the two `docs`
+  layouts just above the content — their second change from the theme's
+  templates. No page of `content/` is edited and no exercise's hash moves.
+  The pager and this walk read one order, `utils/reading-order.html`.
+  Second, a pointer resting on any Greek letter or named sign — in a
+  formula, a sentence, a table, a figure's label — or a tap on one, shows
+  the same name over it (`assets/js/symbol-names.js`), the signs of the
+  second kind included. No markup carries that either: the script asks
+  which character is under the pointer, reading the glyphs of the one
+  formula or element there, because KaTeX's invisible struts win the hit
+  test over the glyph beside them. KaTeX has no character for some signs —
+  it prints ≠ as a stroke across an equals sign, ∉ as ∈ and a slash, Å as
+  an A under a ring, ℝ as a double-struck R — and a sign's entry says so
+  (`struck`, `katex`, `bb`); one function, `nameSpans` in
+  `assets/js/lib/shared/symbol-names.mjs`, reads a run of printed
+  characters for the script and for the build audit, so the ∈ of a ∉ is
+  never named "is an element of". The micro sign of "µm" is read as μ,
+  whose note says a unit's μ is read "micro". The name is seen, not
+  announced: a screen reader already reads θ as "theta" from the MathML.
+  The build audit walks every book along its pager's `rel="next"` links and
+  refuses a box that does not name exactly what its book first prints on
+  that page. It also refuses any character outside ASCII that a page
+  prints and the library has not decided about: one that is neither named
+  nor of a kind `data/math-symbols.json` declares `unnamed` with its reason
+  (an accented Latin letter, a dash, a raised digit, arithmetic, a piece of
+  a tall brace), so a sign new to the library is named before it ships;
+  for a twin of a character the library prints (the increment sign ∆ for
+  Δ) its message says what to type. `tools/build/symbol-names.test.mjs`
+  holds both data files to the pinned KaTeX; the browser suite rests a
+  pointer on letters and signs in each kind of place.
+
 ## Browser runtime
 
 The browser runtime is vanilla JavaScript and Web Components under

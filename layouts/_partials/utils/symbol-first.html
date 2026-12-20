@@ -1,0 +1,86 @@
+{{- /* Where a book first prints each Greek letter and each named sign.
+
+     A learner who has never met θ cannot say it, and a symbol with no sound
+     is hard to hold in mind (Derek, December 13, 2026); the same holds for
+     ∑ and ∂. So the page on which a book first prints a letter or a sign
+     names it and says how it is pronounced or read, in a box above the
+     page's text (_partials/symbol-intro.html). "First" is per book —
+     Calculus Volume 2 names θ again, for the reader who starts there — and
+     in reading order (utils/reading-order.html). The cover is not a place
+     a letter is met: it lists the book, and a letter in a chapter's summary
+     there is named on the page that uses it.
+
+     Which signs: the ones whose entry in data/math-symbols.json says
+     `box` — a sign with a name a learner must be told and one reading
+     wherever it is printed. The signs a school teaches (≤, ±) and the signs
+     read by their place (→, ∘) are named under the pointer only.
+
+     What counts as printed: the letter in the page's rendered text — a
+     formula, a sentence, a table cell, the written-out form of a figure.
+     Not an attribute, so not a key, an accept list, or a label that exists
+     only in a figure's spec. The page's title counts: it is printed above
+     the text. And not the attribution footer, the <small>
+     every page ends with: its Changes note can name a letter ("σ and π
+     written with their names") that the page never prints to be read.
+
+     A sign KaTeX has no character for is read from what KaTeX prints: the
+     R it sets double-struck is ℝ, its "∈/" is ∉ and not ∈, the A under a
+     ring is Å. utils/symbol-names.html lists them.
+
+     A letter and its variant shape (ε and ϵ, φ and ϕ) are one letter, named
+     once, shown in the shape the page prints first; a capital is named
+     apart from its lowercase. A sign's shapes (⇒ and ⟹) are one sign.
+
+     Returns a dict: page .Path → slice of dicts, in the order the page
+     prints them:
+       char    the character as the page prints it
+       math    true when the page sets it in a formula: KaTeX drew it
+       key, kind, name, how, tex   from utils/symbol-names.html
+
+     Call it cached, once per book:
+       partialCached "utils/symbol-first.html" $book $book.Path */ -}}
+{{- $book := . -}}
+{{- $names := partialCached "utils/symbol-names.html" "names" -}}
+{{- $index := $names.byChar -}}
+{{- $s := newScratch -}}
+{{- $s.Set "seen" dict -}}
+{{- $s.Set "first" dict -}}
+{{- range $page := partialCached "utils/reading-order.html" $book $book.Path -}}
+  {{- if ne $page.Path $book.Path -}}
+    {{- $new := slice -}}
+    {{- $content := replaceRE `(?s)<small>.*?</small>` "" $page.Content -}}
+    {{- /* A <template> holds what no reader is shown until an item is
+         graded — a fill-in's answerDisplay — and the build audit does not
+         count it either: a ∪ that only a key prints is not the page's
+         first use (Calculus Volume 1, Section 1.1, December 14, 2026). */ -}}
+    {{- $content = replaceRE `(?s)<template\b.*?</template>` "" $content -}}
+    {{- range $names.bb -}}
+      {{- $content = replace $content (printf `<span class="mord mathbb">%s</span>` .letter) .char -}}
+    {{- end -}}
+    {{- $printed := printf "%s %s" $page.Title ($content | plainify | htmlUnescape) -}}
+    {{- $text := $printed -}}
+    {{- range $names.composites -}}
+      {{- $text = replace $text .text .char -}}
+    {{- end -}}
+    {{- range $char := findRE `[^\x{00}-\x{7F}]` $text | uniq -}}
+      {{- with index $index $char -}}
+        {{- if and .box (not (index ($s.Get "seen") .key)) -}}
+          {{- $s.SetInMap "seen" .key true -}}
+          {{- $math := false -}}
+          {{- if .katex -}}
+            {{- $math = strings.Contains $printed .katex -}}
+          {{- else if .bb -}}
+            {{- $math = strings.Contains $page.Content (printf `<span class="mord mathbb">%s</span>` .bb) -}}
+          {{- else -}}
+            {{- $math = gt (len (findRE (printf `<span class="m(?:ord|op|rel|bin|open|close|punct|inner)[^"]*"[^>]*>%s</span>` $char) $page.Content 1)) 0 -}}
+          {{- end -}}
+          {{- $new = $new | append (merge . (dict "char" $char "math" (and $math (ne .tex "")))) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- with $new -}}
+      {{- $s.SetInMap "first" $page.Path . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return ($s.Get "first") -}}

@@ -517,3 +517,125 @@ test('build audit: content images, duplicated chrome, and missing no-JavaScript 
 
   console.log('build audit: content images, duplicated chrome, and missing no-JavaScript notices rejected');
 });
+
+// Greek letters are named on the page where a book first prints them
+// (layouts/_partials/utils/symbol-first.html decides inside Hugo; the audit
+// asks the built pages the same question by walking each book along its
+// pager). A three-page book, right once and then wrong four ways.
+test('build audit: a Greek letter is named once per book, on the page that first prints it', () => {
+  const box = (...names) => (names.length
+    ? `<div class=ap-symbol-intro role=note data-pagefind-ignore><p class=ap-symbol-intro-title>Greek letters first used on this page</p><ul class=ap-symbol-intro-list>${names.map((name) => `<li><span class=ap-symbol-intro-glyph>x</span> <span class=ap-symbol-intro-name>${name}</span> <span class=ap-symbol-intro-say>say “…”</span></li>`).join('')}</ul><p class=ap-symbol-intro-tip hidden>Point at a Greek letter.</p></div>`
+    : '');
+  const bookPage = (path, { title = 'A page', names = [], text, next = '' }) => {
+    const file = join(fixture, path, 'index.html');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `<!doctype html><head></head><main id="content"><div class=content><h1>${title}</h1>${box(...names)}${text}</div>${next ? `<div class="ap-pager hx:mb-8"><a href=/${next}/ rel=next title="Next">Next θ Ω</a></div>` : ''}</main>`);
+  };
+  // The book: a cover that prints θ in a chapter summary (not an
+  // introduction, and not counted), a section that first prints θ and — in
+  // either shape — ε, and a section that prints θ again and first prints Δ.
+  // The second section's footer names σ, which is not the page's text, and
+  // the pager's own label prints letters that are no page's text either.
+  const write = ({ first = ['theta', 'epsilon'], second = ['capital delta'], firstText = '<p>An angle θ, and <span class=katex>ϵ</span> then ε.</p>' } = {}) => {
+    prepare('<p>Home.</p>');
+    bookPage('math/book', { text: '<p>Chapter 1 measures an angle θ.</p>', next: 'math/book/01/a' });
+    bookPage('math/book/01/a', { names: first, text: firstText, next: 'math/book/01/b' });
+    bookPage('math/book/01/b', { names: second, text: '<p data-answer="λ">Again θ, and a change Δ.</p><p><small>Changes: σ written with its name.</small></p>' });
+  };
+  const failure = /Greek letters and symbols are not named where a book first prints them on (\d+) page/;
+  try {
+    write();
+    const sound = audit();
+    assert.equal(sound.status, 0, `a book that names each letter where it first prints it passes: ${sound.stderr}`);
+
+    write({ second: ['theta', 'capital delta'] });
+    assert.match(audit().stderr, failure, 'a letter named a second time in one book fails');
+    assert.match(audit().stderr, /math\/book\/01\/b names \[theta, capital delta\] where its book first prints \[capital delta\]/);
+
+    write({ first: ['theta'] });
+    assert.match(audit().stderr, /math\/book\/01\/a names \[theta\] where its book first prints \[theta, epsilon\]/, 'a letter the page prints and does not name fails');
+
+    write({ first: [] });
+    assert.match(audit().stderr, failure, 'a page with no box at all (a layout that prints .Content bare) fails');
+
+    write({ second: ['capital delta', 'sigma'] });
+    assert.match(audit().stderr, /names \[capital delta, sigma\] where its book first prints \[capital delta\]/, 'a letter only the attribution footer names is not the page\'s to introduce');
+
+    write({ second: ['capital delta', 'lambda'] });
+    assert.match(audit().stderr, failure, 'a letter that exists only in an attribute is not printed');
+
+    // A page with a box that no pager chain reaches was checked against nothing.
+    write();
+    bookPage('math/book/01/stray', { names: ['omega'], text: '<p>An ω.</p>' });
+    assert.match(audit().stderr, /math\/book\/01\/stray\/index\.html names Greek letters or symbols but is on no book's pager chain/);
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});
+
+// The same box names a sign (data/math-symbols.json) where a book first
+// prints it — a sign whose entry says `box`; one read by its place or
+// taught in school is named under the pointer only. And a sign KaTeX has no
+// character for is read from what KaTeX prints. Then the gate behind the
+// list: a character outside ASCII that no name covers and no `unnamed` kind
+// declares fails, wherever a reader would see it.
+test('build audit: a sign is named where a book first prints it, and a character the library has not decided about is refused', () => {
+  const stroke = String.fromCharCode(0xe020);
+  const box = (...names) => (names.length
+    ? `<div class=ap-symbol-intro role=note data-pagefind-ignore><p class=ap-symbol-intro-title>Symbols first used on this page</p><ul class=ap-symbol-intro-list>${names.map((name) => `<li><span class=ap-symbol-intro-glyph>x</span> <span class=ap-symbol-intro-name>${name}</span> <span class=ap-symbol-intro-say>read “…”</span></li>`).join('')}</ul><p class=ap-symbol-intro-tip hidden>Point at a Greek letter or a symbol.</p></div>`
+    : '');
+  const bookPage = (path, { names = [], text, next = '' }) => {
+    const file = join(fixture, path, 'index.html');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, `<!doctype html><head></head><main id="content"><div class=content><h1>A page</h1>${box(...names)}${text}</div>${next ? `<div class="ap-pager hx:mb-8"><a href=/${next}/ rel=next title="Next">Next</a></div>` : ''}</main>`);
+  };
+  // What KaTeX prints, as the minifier leaves it: a sum; ≤, which no box
+  // names; R set double-struck; \notin as ∈ and a slash; \neq as a stroke
+  // and an equals sign. The second page prints ∈ itself, and ∑ again.
+  const formula = `<p><span class=base><span class="mop op-symbol small-op">∑</span><span class=mrel>≤</span><span class="mord mathbb">R</span><span class=mrel><span class=mord><span class=mrel>∈</span></span><span class=mord>/</span></span><span class=mrel><span class=mrel>${stroke}</span><span class=mrel>=</span></span></span></p>`;
+  const write = ({ first = ['summation sign', 'double-struck R', 'not-an-element sign'], second = ['element sign'], secondText = '<p data-answer="∯">A member, x <span class=mrel>∈</span> S, and a sum ∑ again: 5 − 3 ≥ 2, 40 µm.</p>' } = {}) => {
+    prepare('<p>Home.</p>');
+    bookPage('math/book', { text: '<p>The cover.</p>', next: 'math/book/01/a' });
+    bookPage('math/book/01/a', { names: first, text: formula, next: 'math/book/01/b' });
+    bookPage('math/book/01/b', { names: second, text: secondText });
+  };
+  const failure = /Greek letters and symbols are not named where a book first prints them on (\d+) page/;
+  const undecided = /character\(s\) a page prints are neither named nor declared unnamed/;
+  try {
+    write();
+    const sound = audit();
+    assert.equal(sound.status, 0, `a book that names each sign where it first prints it passes: ${sound.stderr}`);
+
+    write({ first: ['summation sign', 'double-struck R', 'element sign'], second: [] });
+    assert.match(audit().stderr, /math\/book\/01\/a names \[summation sign, double-struck R, element sign\] where its book first prints \[summation sign, double-struck R, not-an-element sign\]/, 'the ∈ of a \\notin is not the element sign');
+
+    write({ first: ['summation sign', 'not-an-element sign'] });
+    assert.match(audit().stderr, failure, 'a double-struck letter the page prints and does not name fails');
+
+    write({ first: ['summation sign', 'less-than-or-equal sign', 'double-struck R', 'not-an-element sign'] });
+    assert.match(audit().stderr, failure, 'a sign named under the pointer only is not the box\'s to name');
+
+    write({ second: ['element sign', 'summation sign'] });
+    assert.match(audit().stderr, failure, 'a sign named a second time in one book fails');
+
+    write({ second: ['element sign', 'mu'] });
+    assert.match(audit().stderr, failure, 'the micro sign of a unit is not the first use of mu');
+
+    // The gate. An attribute is not printed, and the attribution footer
+    // quotes the source's own characters: neither is read.
+    write({ secondText: '<p>x <span class=mrel>∈</span> S.</p><p><small>Changes: ∆ written as Δ.</small></p>' });
+    assert.equal(audit().status, 0, 'a character only the attribution footer quotes is not the page\'s');
+
+    write({ secondText: '<p>x <span class=mrel>∈</span> S, and a surface integral ∯.</p>' });
+    assert.match(audit().stderr, undecided, 'a sign with no name and no declaration fails');
+    assert.match(audit().stderr, /1 character\(s\).*∯ \(U\+222F\) on math\/book\/01\/b/);
+
+    write({ secondText: '<p>x <span class=mrel>∈</span> S, and a change ∆G.</p>' });
+    assert.match(audit().stderr, /∆ \(U\+2206; type Δ instead — the increment sign/, 'a twin of a character the library prints says what to type');
+
+    write({ secondText: `<p>x <span class=mrel>∈</span> S, and <span class=mrel>${stroke}</span><span class=mrel>≡</span>.</p>` });
+    assert.match(audit().stderr, /a \\not stroke across ≡ on math\/book\/01\/b/, 'a struck relation with no name fails, and the relation under it is not taken for itself');
+  } finally {
+    rmSync(fixture, { recursive: true, force: true });
+  }
+});
