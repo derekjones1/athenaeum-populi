@@ -740,6 +740,13 @@ test('an in-bounds figure keeps its natural 0 0 W H viewBox byte for byte', () =
   assert.equal(out.viewBox, '0 0 252 252'); // 10 units * 20px + 2 * 26 margin
 });
 
+test('a point label side outside the compass keys is refused by name', () => {
+  assert.throws(
+    () => buildGraph({ ...GRID, points: [{ at: [1, 1], label: 'P', labelSide: 'right' }] }),
+    /Graph label "P": labelSide must be one of e, w, n, s, ne, nw, se, sw — got "right"/,
+  );
+});
+
 test('a long edge label expands the viewBox instead of clipping', () => {
   const out = buildGraph({
     ...GRID,

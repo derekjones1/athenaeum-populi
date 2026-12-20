@@ -186,3 +186,17 @@ test('findNearMissWords ignores inflections, the page\'s cross-reference words, 
   // Two edits in a long word still count: a silently corrected spelling.
   assert.deepEqual(findNearMissWords('minimally expandable lungs', 'minimally expandible lungs'), [{ page: 'expandable', source: 'expandible' }]);
 });
+
+test('extractPageProse drops a spec figure: its JSON is not page prose', () => {
+  const page = [
+    '---', 'title: T', '---', '',
+    'Before the figure.', '',
+    '{{< apfigure kind="graph" >}}',
+    '{"ariaLabel":"A line rising. It crosses at 2.5.","texts":[{"text":"f(x) = 2x"}]}',
+    '{{< /apfigure >}}', '',
+    'After the figure.',
+  ].join('\n');
+  const { sentences, text } = extractPageProse(page);
+  assert.deepEqual(sentences, ['Before the figure.', 'After the figure.']);
+  assert.doesNotMatch(text, /ariaLabel|rising/);
+});

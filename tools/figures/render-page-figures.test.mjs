@@ -44,3 +44,31 @@ test('finds apfigure shortcodes with their kind and parsed spec, and reports a b
   assert.equal(specs[1].spec, null);
   assert.match(specs[1].error, /JSON/);
 });
+
+test('finds each option graph of a graph choice, numbered, and skips a text choice', () => {
+  const page = [
+    '{{< multiplechoice', // 1
+    '  question="Which graph?"', // 2
+    '  mode="graph"', // 3
+    '  answerIndex="1"', // 4
+    '>}}', // 5
+    '{"ariaLabel":"first","lines":[{"slope":1,"intercept":0}]}', // 6
+    '===OPT===', // 7
+    '{"ariaLabel":"second","lines":[{"slope":2,"intercept":0}]}', // 8
+    '===OPT===', // 9
+    '{bad', // 10
+    '{{< /multiplechoice >}}', // 11
+    '{{< multiplechoice', // 12
+    '  question="Which word?"', // 13
+    '>}}', // 14
+    'one', // 15
+    '===OPT===', // 16
+    'two', // 17
+    '{{< /multiplechoice >}}', // 18
+  ].join('\n');
+  const { specs } = extractRenderables(page);
+  assert.deepEqual(specs.map((s) => [s.line, s.kind, s.option, s.choiceLine]),
+    [[6, 'graph', 1, 1], [8, 'graph', 2, 1], [10, 'graph', 3, 1]]);
+  assert.equal(specs[1].spec.ariaLabel, 'second');
+  assert.match(specs[2].error, /JSON/);
+});

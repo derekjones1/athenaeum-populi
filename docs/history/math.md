@@ -1522,7 +1522,48 @@ re-checker 300k; three solvers 155k, 175k, and 160k; the errata Clerk
 grader agent, and the prep Clerk were not carried through the parent's
 context summaries; by Chapter 3's rates the chapter is about 6 million.
 
+## Calculus Volume 1: a review of the week before Chapter 5 (December 20, 2026)
+
+Derek asked for a look over Chapters 1 to 4 before authoring goes on, and
+ruled that a close-out's recommendations are applied in the run when they
+lie inside the subject being authored, and reported afterwards (run.md §5,
+step 6). No page changed; `npm test` is green.
+
+**Applied.** Four tool defects that two chapters' notes had carried forward
+as "what the next chapter should know" instead of closing, each with a test:
+- A graph label's `labelSide` outside the compass keys (`right`) failed as
+  "undefined is not iterable"; the engine now names the label and the keys.
+- `verify-section`'s facts panel read `figures 0` on a page of `apfigure`s;
+  it prints `spec figures N` beside the media figures.
+- `render-page-figures` skipped the option graphs of a
+  `multiplechoice mode="graph"`; each renders to `A<line>.png` with its
+  option number (1.4: 11 graphs of three choices).
+- `source:diff` split every figure spec's JSON at its full stops and
+  reported the pieces ADDED; a spec figure is dropped from page prose
+  (3.3: 7 → 2; 1.3: 23 → 12; 4.10: 8 → 6, the rest being source notes and
+  sentences to explain).
+
+**The bird of 4.1**, whose stem changed after its solve, was solved by a
+fresh solver from the stem alone: $\tfrac{400}{1681},$ the key, with no
+second reading.
+
+**The recipe.** run.md says the two-wave split is not the parent's to
+waive, and that each agent's token figure goes to `PARENT-NOTES.md` as it
+reports.
+
+**For Derek.**
+1. *Six commits are on local `main` and not on `origin/main`*, the grader
+   hang fix among them. Recommendation: `git push`.
+2. *The symbol-names work* is still uncommitted, another session's, and
+   three of its browser tests expect θ first in 2.3 where 1.3 now prints
+   it. Recommendation: finish it in its own session — point the three
+   tests at 1.3 and commit — before Chapter 5 adds more pages under it.
+
 ### Next
 
-Chapter 5, Integration (seven sections), from
-`docs/briefs/calculus/run.md`.
+Chapter 5, Integration (seven sections; two waves), from
+`docs/briefs/calculus/run.md`. Before the wave, on the grader: an evaluated
+definite integral under the value forms, `plus-constant` against 5.5 to
+5.7's substitution and logarithm keys, and what 5.2's "express the limit as
+an integral" asks of a learner — MathLive types `\int`, and the on-screen
+keyboard's reach to it on a phone is still unchecked.

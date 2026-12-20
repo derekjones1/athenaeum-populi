@@ -123,6 +123,9 @@ function factsPanel(src, interactiveSrc) {
       if (stem) longdescStems.push(stem);
     }
   }
+  // Spec figures are counted beside the media figures: a calculus page draws
+  // every figure as an `apfigure`, and the panel read "figures 0" on it.
+  const specFigures = [...shortcodes(interactiveSrc, 'apfigure')].length;
   const kindPart = [...byKind.entries()].map(([kind, n]) => `${kind} ${n}`).join(', ');
   const longdescPart = `longdesc ${longdescStems.length}`
     + (longdescStems.length ? `: ${longdescStems.join(', ')}` : '');
@@ -145,7 +148,10 @@ function factsPanel(src, interactiveSrc) {
 
   const crossLinks = [...src.matchAll(/\[[^\]]*\]\((\/[^)\s]*)\)/g)].length;
 
-  return `  facts: figures ${figures.length} (${kindPart}, ${longdescPart}), `
+  const figurePart = figures.length
+    ? `figures ${figures.length} (${kindPart}, ${longdescPart})`
+    : 'figures 0';
+  return `  facts: ${figurePart}, spec figures ${specFigures}, `
     + `body selfchecks ${bodySelfchecks}, `
     + (bodyFillins ? `body fillins ${bodyFillins}, ` : '')
     + `practice items ${practiceTotal} (multiplechoice ${multiplechoice}, textin ${textin}, `

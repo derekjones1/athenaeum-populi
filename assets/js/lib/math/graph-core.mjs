@@ -1841,6 +1841,11 @@ export function buildGraph(props) {
 
   function placeLabel(c, text, prefer, nudge) {
     const [nx, ny] = nudge || [0, 0]
+    // 'right' or 'above' here used to fail as "undefined is not iterable"
+    // (Calculus chapters 1 and 3 both lost a round to it).
+    if (prefer && !SIDES[prefer]) {
+      throw new Error(`Graph label "${text}": labelSide must be one of ${Object.keys(SIDES).join(', ')} — got ${JSON.stringify(prefer)}`)
+    }
     const order = prefer ? [prefer, ...Object.keys(SIDES).filter((k) => k !== prefer)]
       : ['e', 'ne', 'se', 'w', 'nw', 'sw', 'n', 's']
     let best = null

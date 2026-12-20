@@ -27,7 +27,9 @@
  * the Precalculus chapters 11–12 re-review's figure checkers found the brief
  * pointing here and wrote their own helper, so a reviewer who only ran this
  * tool saw a page's inline SVGs and none of its spec-first figures. A single
- * spec renders by hand with `render-figure.mjs`.
+ * spec renders by hand with `render-figure.mjs`. The option graphs of a
+ * `multiplechoice mode="graph"` render the same way, each to `A<line>.png`
+ * at its own spec line, printed with its option number.
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
@@ -54,6 +56,27 @@ export function extractRenderables(markdown) {
       try { spec = JSON.parse(lines[j] || ''); } catch (err) { error = err.message; }
       specs.push({ line: i + 1, kind: ap[1], spec, error });
       continue;
+    }
+    // A graph choice (`multiplechoice mode="graph"`) holds one graph spec per
+    // option, split by `===OPT===`. They were not rendered until December 20,
+    // 2026: a checker saw the page's figures and none of the graphs a learner
+    // chooses among.
+    if (/^\{\{<\s*multiplechoice\b/.test(line)) {
+      let j = i;
+      while (j < lines.length && !/>\}\}\s*$/.test(lines[j])) j++;
+      if (/mode="graph"/.test(lines.slice(i, j + 1).join('\n'))) {
+        let option = 0;
+        for (j += 1; j < lines.length && !/^\{\{<\s*\/multiplechoice/.test(lines[j]); j++) {
+          const text = lines[j].trim();
+          if (!text || text === '===OPT===') continue;
+          option += 1;
+          let spec = null; let error = null;
+          try { spec = JSON.parse(text); } catch (err) { error = err.message; }
+          specs.push({ line: j + 1, kind: 'graph', spec, error, option, choiceLine: i + 1 });
+        }
+        i = j;
+        continue;
+      }
     }
     if (/<svg[\s>]/.test(line)) {
       let j = i;
@@ -102,7 +125,7 @@ async function main() {
   if (!args.includes('--math-only') && specs.length) {
     const core = await import(pathToFileURL(join(ROOT, 'assets/js/lib/math/graph-core.mjs')).href);
     const builders = { graph: core.buildGraph, numberline: core.buildNumberLine, figure: core.buildFigure };
-    for (const { line, kind, spec, error } of specs) {
+    for (const { line, kind, spec, error, option, choiceLine } of specs) {
       if (error) { console.log(`A${line} SPEC ERROR: ${error}`); continue; }
       let svg;
       try {
@@ -119,7 +142,8 @@ async function main() {
       const html = join(out, `A${line}.html`);
       writeFileSync(html, `<!doctype html><html><body style="${BODY};width:600px">${svg}</body></html>`);
       shoot(html, join(out, `A${line}.png`), 620, Math.ceil(h * (drawn / w)) + 60);
-      console.log(`A${line} ${spec.ariaLabel || '(no ariaLabel)'}`);
+      const where = option ? `[option ${option} of the graph choice at line ${choiceLine}] ` : '';
+      console.log(`A${line} ${where}${spec.ariaLabel || '(no ariaLabel)'}`);
     }
   }
 

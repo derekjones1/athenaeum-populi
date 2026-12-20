@@ -128,6 +128,8 @@ function stripMath(source) {
  */
 const SELFCHECK_RE = /\{\{<\s*selfcheck\b[^]*?>\}\}([^]*?)\{\{<\s*\/selfcheck\s*>\}\}/g;
 
+const APFIGURE_RE = /\{\{<\s*apfigure\b[^]*?>\}\}[^]*?\{\{<\s*\/apfigure\s*>\}\}/g;
+
 /** Clean one run of Markdown into prose: markup gone, structural boundaries
  * marked. Shared by the page extractor and the model-answer extractor. */
 function cleanMarkdown(source) {
@@ -168,6 +170,10 @@ export function extractPageProse(markdown) {
   // it is checked on its own by `extractModelAnswers`; drop the whole paired
   // block here so its inner Markdown never counts as page prose.
   text = text.replace(SELFCHECK_RE, BOUNDARY);
+  // A spec figure's JSON is a drawing, not prose: its `ariaLabel` and labels
+  // were split at every full stop and reported ADDED, a dozen lines a
+  // calculus page (the checker reads each figure against the art instead).
+  text = text.replace(APFIGURE_RE, BOUNDARY);
 
   const marked = cleanMarkdown(text);
   return {

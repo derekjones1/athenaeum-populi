@@ -58,6 +58,8 @@ chapter Derek approves.
    the chapter landing and remove its `authoring_status`.
 8. A chapter of more than five sections is run as two waves: the first
    through the solve, then the rest with its lessons in the run facts.
+   Chapter 4 ran ten authors in one wave and met the usage limit twice
+   mid-run; the split is not the parent's to waive.
 
 ## 2. The wave
 
@@ -65,7 +67,10 @@ One Author per section, launched together, each prompt five lines: section
 number, module id, output path, PDF page files, "read
 `docs/briefs/calculus/author.md` first". An agent's closing account comes
 back in its final message (a subagent cannot write a report file); its
-ledger is `$SP/ledger-<N.M>.md`.
+ledger is `$SP/ledger-<N.M>.md`. As each agent of the run reports — author,
+checker, solver, Clerk — the parent writes its token figure on one line of
+`$SP/PARENT-NOTES.md`: Chapter 4's cost could not be totalled, because the
+figures lived only in the parent's context and a summary dropped them.
 
 The parent reads each account, rules on every "decision the parent should
 rule on", writes the rulings into `$SP/run-facts.md`, and sends each author
@@ -147,9 +152,22 @@ new hash with a parent note.
 5. Lessons: a ruling that survived moves from the run facts to
    `calculus.md`; a brief that was wrong is corrected; the narrative goes
    to `docs/history/math.md`. The book's cover lists the chapter.
-6. Serve the build (`PORT=1315 npm run serve:public`), open each page for
-   Derek, and show every decision left to him with the heading and item to
-   look at. Commit the run's own files on the branch at green.
+6. **Apply the recommendations, then report** (Derek, December 20, 2026).
+   Every open item is written with its recommendation. Where the
+   recommendation is a change the parent can make and it lies inside the
+   subject being authored — a calculus or math page, ruling, brief, lint,
+   grader or figure-engine change with its tests — the parent makes it in
+   this run, before the commit, and the history entry and the closing
+   message say what was done ("Applied"), not what could be. What stays
+   "For Derek" is only what is his: a recommendation to leave something as
+   it is (stated once, with the item to look at), a change outside the
+   subject (another shelf's pages, site work, another session's
+   uncommitted files), a push or deploy, and a choice between two sound
+   options.
+7. Serve the build (`PORT=1315 npm run serve:public`), open each page for
+   Derek, and show what was applied and every decision left to him with
+   the heading and item to look at. Commit the run's own files on the
+   branch at green.
 
 An item whose `question=` changed after the solve is found by emitting the
 page again and listing the hashes the answers file lacks; the answers of
