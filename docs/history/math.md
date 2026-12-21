@@ -2309,3 +2309,106 @@ with bare axes; `run.md` (the cost). Nothing in the kit changed.
 308k, and 280k, checkers 271k, 227k, and 210k, the re-checker 134k, the
 blind solver 136k, the errata Clerk 87k — about 1.81 million for three
 sections.
+
+## Calculus Volume 1, Chapter 6 — Section 6.9, Calculus of the Hyperbolic Functions (December 21, 2026)
+
+The chapter's last section, run from `docs/briefs/calculus/run.md` as a
+wave of one (arm A of Derek's three-arm model test, on the branch
+`model-test/6.9-opus-author`, the Author kind on Opus 5.6). With it every
+numbered section of the book has a page: 45 of 45. Counts from
+`verify-section`: 29 graded items (9 in the body from five checkpoints, 20
+in Practice: 18 fill-ins and 2 multiple choices), no self-check, 13 spec
+figures (two six-panel figures and the catenary), 1 key term.
+
+Four errata (4441 to 4444), five items reviewed and not errata, three
+reconciliation decisions. Eighteen rulings before the wave, five on the
+author's account, four on the checker's; the survivors are `calculus.md`
+ruling 80 and one "Figures" bullet.
+
+**The kit.** The probes before the wave found three grader defects, fixed
+in prep with a test: `\operatorname{csch}x` was boxed as the product
+csch·x (the engine knows `\operatorname{sech}` alone), so a key holding
+`csch` refused its own writing; a bare trig argument read on through a
+following `\operatorname{sech}x` (`\tanh x\operatorname{sech}x` was
+$\tanh(x\operatorname{sech}x)$); and `\coth^{-1}u` never evaluated. The
+grader now spells `\operatorname{sinh|cosh|tanh|coth|sech|csch}` as the
+engine's command before parsing and reads `\coth^{-1}` as `Arcoth`.
+Nothing else in the kit changed.
+
+**What the readings found.** The author, the checker, and the blind
+solver each solved every item; no printed key is wrong.
+- *A printed estimate that rests on what the stem does not say.* Exercise
+  421 prints 37.30 for the distance fallen in 12 seconds under
+  $dv/dt=g-v^2.$ The stem gives no $g$; the exact distance is 36.87 at
+  $g=9.8,$ and 37.30 is a midpoint sum of twelve strips there (author and
+  checker each reproduced it by script). Unasked, erratum 4443.
+- *"Range restrictions."* The source says the hyperbolic functions have
+  inverses "with appropriate range restrictions", three times; it is the
+  domain that is restricted, as Section 1.5 and the section's own table
+  say. Corrected with a Source note, erratum 4444.
+- *Volume 2's section number.* Example 6.51 recalls the arc length
+  formula "from Section 2.4" (the module is shared with Volume 2; the
+  Volume 1 PDF prints it too). The page links to Section 6.4 by title;
+  erratum 4441.
+- *An alt text that contradicts its art* (Figure 6.82: $\cosh^{-1}$
+  "beginning at 2", $\coth^{-1}$'s asymptote "at the y-axis"): the page
+  draws the functions; erratum 4442.
+- *Two right answers.* Exercise 413, $\int\tfrac{dx}{a^2-x^2},$ is keyed
+  the source's $\tanh^{-1}$ and accepts $\coth^{-1}$: the stem names no
+  domain. The blind solver answered the key and offered the other.
+- *Keys that are the stem's own function.* 377 ($\cosh x+\sinh x$ and
+  $\cosh x-\sinh x$ as exponentials) was ruled a multiple choice before
+  the wave, since the stem retyped grades `correct`; the checker found the
+  same of 403 (the antiderivative of $\cosh x+\sinh x$ is the stem plus
+  $C$), now a multiple choice too.
+- *A repeat of the body.* Exercise 397 is Example 6.48(a) itself; the
+  parent's rulings had named it, the author caught it, dropped (ruling
+  30).
+- *A hint that pointed at the key.* 387's hint sent the learner to the
+  table row that prints the derivative; rewritten.
+- *Tick digits on a curve.* On the $\cosh x$ and
+  $\operatorname{sech}x$ panels and the catenary figure the $y$ digit sat
+  on the curve, as in the art; moved clear with `yTickOffset`.
+- *The blind solve*: 29 items, 24 agreed outright, 5 "also defensible"
+  flags (a logarithm writing of an inverse hyperbolic key, twice;
+  $2\sinh(2x)$; an unsimplified $-\csc x$; 413's $\coth^{-1}$), each the
+  key itself with an alternative that also grades `correct`. No
+  disagreement, no page change, no item solved twice.
+- *Not asked:* 379, 381, 383, and 419 ("show", "derive", "prove", keyed
+  "Answers may vary"); 397; 421; every graph the exercises ask for as a
+  check; "What do you notice?" on 427.
+
+**Applied.** The grader change with its test; `calculus.md` ruling 80 and
+the figure rule for hyperbolic curves; the chapter landing and the cover
+list the section (the cover's "Planned contents" list, now empty, is
+gone); `run.md` (the cost).
+
+**For Derek.**
+1. *The book is whole: 45 of 45 sections.* Its cover still says "This
+   book is being written" and it is `scaffolded` in the cover, the source
+   lock, and `AGENTS.md` (whose paragraph on the book still names only
+   Chapters 1 and 2). Recommendation: mark it `complete` as its own step
+   once Chapter 6 is approved and merged — `complete` turns on book-wide
+   parity and the documentation test for a finished book's cover, and
+   this run was held to one branch with no merge.
+2. *Exercise 413* (second Practice group) accepts
+   $\tfrac1a\coth^{-1}\tfrac xa+C$ beside the keyed $\tanh^{-1}.$
+   Recommendation: keep — the section's own formula gives both, by
+   domain, and the stem names none.
+3. *Exercises 377 and 403* (first Practice group) are multiple choices
+   over four sign-and-factor patterns, because each key is the stem's own
+   function. Recommendation: keep (ruling 33).
+4. *Practice is 20 items*, under ruling 31's 25: every keyed exercise the
+   rulings allow. Recommendation: leave, as in 6.6 and 6.8.
+5. *Exercise 425* is pinned to the source's six decimal places; a longer
+   decimal (`-0.5210953`) is marked wrong, not "now round it".
+   Recommendation: leave (ruling 79's last sentence).
+6. *Three $y$ tick digits* stand clear of their curves where the art
+   prints them on the curve (the $\cosh x$ and $\operatorname{sech}x$
+   panels; the catenary). Recommendation: keep; in the two panels the
+   moved "−1" sits just under the $x$-axis's "−1" without touching.
+
+**Cost.** Subagent tokens as written to `PARENT-NOTES.md`: the author
+335k across three rounds (13 figures), the checker 248k, the re-checker
+105k, the blind solver 110k (29 items), the errata Clerk 77k — about 875k
+for the section, before the parent, which made the grader change itself.

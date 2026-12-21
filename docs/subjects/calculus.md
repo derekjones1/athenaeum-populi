@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 (so far, through 6.8) made (December 13, 14, 20, and 21, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -846,6 +846,29 @@ author writes nothing for it.
     …"). Against a whole-number key the grader answers `incorrect`, not
     "now round it", to the exact expression (`500e^{12}`): it cannot tell
     a rounded integer key from an exact one, and that is left as it is.
+80. **Hyperbolic functions** (6.9). `\sinh`, `\cosh`, `\tanh`, `\coth` are
+    TeX commands; `sech` and `csch` are `\operatorname{sech}`,
+    `\operatorname{csch}` on the page and in every key, an inverse
+    `\sinh^{-1}x`, `\operatorname{sech}^{-1}x`. The grader reads all of
+    them since December 21, 2026 (before, `\operatorname{csch}x` was a
+    product, a bare argument ran on through a following
+    `\operatorname{sech}x`, and `\coth^{-1}` never evaluated). Derivatives
+    are ruling 32 and integrals ruling 56; an exponential or logarithm
+    writing of a right answer grades `correct`, an inverse on the wrong
+    domain ($\tanh^{-1}$ for $\coth^{-1}$) `incorrect`. **An
+    antiderivative of $\tfrac{1}{a^2-x^2}$ with no domain stated** (413)
+    is keyed the source's $\tanh^{-1}$ with the $\coth^{-1}$ writing in
+    `accept` (ruling 77's use: both are right by the stem), disclosed in
+    the footer. **A key that is the stem's own function** — the sum
+    $\cosh x+\sinh x$ asked as an expression (377), or as its own
+    antiderivative plus $C$ (403) — is ruling 33's ONE `multiplechoice`,
+    a 2×2 of the features a mistake changes, the two keys in different
+    positions. A "show that" or "prove" keyed "Answers may vary" is not
+    asked (ruling 75's last case). A printed estimate that rests on an
+    unstated constant and method (421: 37.30 is a twelve-strip midpoint
+    sum at $g=9.8$) is left unasked and logged as an erratum. An exercise
+    on a worked example's own integrand (397) is ruling 30. A hint never
+    sends the learner to the table row that prints the key.
 
 ## Figures
 
@@ -899,6 +922,12 @@ author writes nothing for it.
   fitted to the source art from measured corner and edge points: silhouette,
   corner heights, edge curvature, and which edges the source draws solid
   must agree, set side by side, before it is accepted.
+- A hyperbolic or inverse hyperbolic curve (6.9; 1.5) has no engine kind:
+  it is a `polylines` entry sampled by script from the exact formula at
+  a step of 0.025 or finer, and along $y$ from the inverse relation where
+  the curve is steep (a vertical tangent, an asymptote), every sample
+  outside the window dropped; the script is in the ledger. A tick digit
+  the art prints on such a curve is moved clear with `yTickOffset`.
 - A "generic" curve is fitted to a formula (`math.md`); a fitted piece may
   not show a plateau, kink, or crossing the source art lacks, at its tips
   included — check the slope at both ends of the drawn interval.

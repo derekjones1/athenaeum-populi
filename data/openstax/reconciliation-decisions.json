@@ -16308,6 +16308,39 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4440,
       "rationale": "Checkpoint 6.46 and exercise 369 set the gram unit as a math variable run into the number (“20g”, “10g”). The page prints “20 g” and “10 g” with an upright unit, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167793307481"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4441,
+      "rationale": "The cable example says “Recall from Section 2.4” for the arc length formula, Volume 2’s number; in this volume it is Section 6.4. The page writes a link to the section by its title, Arc Length of a Curve and Surface Area, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167793316091"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4443,
+      "rationale": "Exercise 421 prints 37.30, which rests on an unstated g and an unstated method (g = 9.8 with a midpoint sum of 12 strips gives 37.3033; the exact distance is 36.87). The exercise is not asked on the page and the footer names it as the exercise on the distance a body falls in 12 seconds. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167794211009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4444,
+      "rationale": "The source writes “range restrictions” twice in the first paragraph on inverse hyperbolic functions and once in the third Key Concept, where the domain is what is restricted. The page writes “domain restrictions” in all three places, with a source note and a footer clause. Decided December 21, 2026."
     }
   ]
 }

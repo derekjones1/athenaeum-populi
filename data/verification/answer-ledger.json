@@ -748,6 +748,14 @@
   "013e1e8f17977fcd": {
    "verdict": "ok"
   },
+  "013e7a68ac442c69": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "013e944a65dcdd0c": {
    "verdict": "ok",
    "solved": {
@@ -4554,6 +4562,14 @@
     "result": "agrees"
    }
   },
+  "0728bbfa53e653e5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "072dc5d16e8a7b46": {
    "verdict": "ok",
    "note": "RQ fs-id1406518, key A homunculus (fs-id1849742); fs-id2796985 topographical map, homunculus, similar to primary somatosensory cortex.",
@@ -6341,6 +6357,14 @@
   "09fb762333ac9696": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "09fb81f6e7c3297d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "09fbc118c8476bc4": {
    "verdict": "ok"
@@ -14543,6 +14567,14 @@
     "result": "agrees"
    }
   },
+  "16d2faf6ce6b2f5c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "16d31e4c28774711": {
    "verdict": "ok",
    "note": "body CYU (Copper/Nickel/Zinc); selfcheck, two-paragraph synthesis (binding mechanism + non-selective toxicity), no new claim | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -21047,6 +21079,14 @@
    "verdict": "ok",
    "note": "source Short Answer fs-id1167661293033, unkeyed upstream; selfcheck fully worked against the genetic-code figure (antisense 3′-TACTGACTGACGATC-5′ -> mRNA 5′-AUGACUGACUGCUAG-3′ -> Met-Thr-Asp-Cys, stop at UAG); re-derived independently, agrees. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "20f64edfdaa4d661": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "20fb052b00f0e029": {
    "verdict": "ok",
    "note": "source exercise fs-idm104559776; 4.84 kJ/mol = source [fillin L875: 4.84] | round 3: fill-in drops the \"Describe...\" sentence (16.4-3); key unchanged; Source note on K_P after self-check (16.4-15) | carried 2026-12-04 (ledger-carry): re-hashed by a hint/accept/answerForm/answerDisplay edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -24845,6 +24885,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm39373072, model answer = solution fs-idm189652432 verbatim; one sentence added on fission (parent ruling), built on body para fs-idm313917616 \"is induced by bombardment with neutrons\", disclosed with Source note and footer"
   },
+  "275882f27946bac7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "27597e5cdf3d018c": {
    "verdict": "ok",
    "note": "KC 3 16.2 § Language and Speech, m46650",
@@ -27493,6 +27541,14 @@
   },
   "2b935a16c49e3a58": {
    "verdict": "ok"
+  },
+  "2b94cee3268ffca4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2b998932d6dc6f34": {
    "verdict": "ok",
@@ -31131,6 +31187,15 @@
   "3170cc15f3d8b634": {
    "verdict": "ok",
    "note": "Algebraic exercise 47 (fs-id1165135394188): f(x+h)-f(x) = [(x+h)^2+4(x+h)-100]-[x^2+4x-100] = h(2x+h+4); divided by h gives 2x+h+4; matches CNXML solution 2x+h+4. Confirmed via node: f=(x,h)=>x*x+4*x-100; (f(x+h)-f(x))/h equals 2x+h+4 numerically for several (x,h) pairs. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "3171d8bf529b1fc2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Exercise 409: the CNXML prints -csc(x), the key; the unsimplified quotient is the same function and grades correct (probed)."
+   }
   },
   "3172f8b428cb8b02": {
    "verdict": "ok",
@@ -38278,6 +38343,14 @@
     "result": "agrees"
    }
   },
+  "3de3206e40a3bcb1": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3de4bbb9543fad31": {
    "verdict": "ok",
    "note": "source exercise fs-idm22310960 (printed 73); model answer = source image C6H8ans_img + source sentence + added description; 32 valence electrons counted"
@@ -40447,6 +40520,14 @@
    }
   },
   "411ed7172d3fa7da": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "412885dd0e674932": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -68465,6 +68546,14 @@
     "result": "agrees"
    }
   },
+  "6ffba571fc323fb6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6fffbc14beac4988": {
    "verdict": "ok",
    "note": "table fs-id1167661316692 row conversion, key 'Tinea corporis (ringworm)' = body, from the table | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -70209,6 +70298,14 @@
     "result": "agrees"
    }
   },
+  "72b538d9cd25142b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "72b61ee73850d989": {
    "verdict": "ok",
    "note": "author-built from § Fungal Diversity: \"This and other Saccharomyces species are used for brewing beer.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -71711,6 +71808,14 @@
     "result": "agrees"
    }
   },
+  "7504a025a1a923e9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7504d70a931aa9f0": {
    "verdict": "ok",
    "note": "model answer = source solution verbatim: Offer a theory to explain why segmentation occurs and peristalsis slows in the s"
@@ -72100,6 +72205,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "75beba66fed0f1cd": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Exercise 413: the CNXML solution prints (1/a)tanh^-1(x/a)+C; the stem names no domain and the section's own formula gives coth^-1 for |x|>a, so the page keys the source's answer and takes the coth^-1 writing through accept (run ruling 8). Both grade correct; the solver's answer is the key."
    }
   },
   "75bf6cf36c48a6a0": {
@@ -76857,6 +76971,14 @@
    }
   },
   "7d6a1e6a807fbf30": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7d6bf6e8a4b520fb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -83361,6 +83483,14 @@
   "88664b5fd10588c0": {
    "verdict": "ok",
    "note": "source exercise fs-idm31331424; 30.0/(0.08206*301.15)*31.998 = 38.845 -> 38.8, source 38.8 g",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8866a737c421ced7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -90111,6 +90241,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm101720816, model answer = source solution verbatim"
   },
+  "93107015090e7084": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9319343da83e01b5": {
    "verdict": "ok",
    "note": "RQ1 fs-id2052012 key B Hydrostatic; fs-id2279054 'the only pressure moving fluid ... is hydrostatic pressure'",
@@ -92410,6 +92548,14 @@
   "969b7e7118b58ef5": {
    "verdict": "ok",
    "note": "author MC from fs-id1448861 'It is not strictly a part of the skin'; distractors dermis/epidermis/papillary layer are skin layers per module",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "969e0229e5e4ab8e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -104728,6 +104874,15 @@
    "verdict": "ok",
    "note": "KC 3 7.5 § Bond Strength: Covalent Bonds, m68741"
   },
+  "ab4634d8b51732a0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver's answer is the key (the CNXML's writing); the logarithm writing is the same function up to a constant and grades correct under plus-constant (probed)."
+   }
+  },
   "ab493bb7b2c20c73": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -113780,6 +113935,14 @@
     "result": "agrees"
    }
   },
+  "ba5682ef4b523e72": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ba580096b01a7729": {
    "verdict": "ok",
    "note": "CT fs-id1961118 solution verbatim"
@@ -115906,6 +116069,15 @@
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
+   }
+  },
+  "bdae007c0ecce8a4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver's answer is the key (the CNXML's writing); the logarithm writing is the same function up to a constant and grades correct under plus-constant (probed)."
    }
   },
   "bdb46858154f6076": {
@@ -127514,6 +127686,14 @@
     "result": "agrees"
    }
   },
+  "d10f97fdb6333c40": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d1135609e6784188": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -132342,6 +132522,14 @@
     "result": "agrees"
    }
   },
+  "d9895535cac18ee6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d98af77e0f07e5f5": {
    "verdict": "ok",
    "note": "source exercise fs-id1167794036522 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -134572,6 +134760,14 @@
     "result": "agrees"
    }
   },
+  "dd6ce0e0f818ee51": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dd6d1414ee00cb28": {
    "verdict": "ok",
    "note": "source exercise fs-id1167661568286 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -136193,6 +136389,14 @@
   "e0192466cb2be887": {
    "verdict": "ok",
    "note": "selfcheck = CNXML fs-idp224129680 (critical thinking); model answer is the CNXML solution verbatim in three sentences, decomposed into three checkpoint clauses with no new claims. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "e01a8e6ac6106206": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e01c7a7cb3b23389": {
    "verdict": "ok",
@@ -140010,6 +140214,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm103127008 (printed 47), solution fs-idm106679184 verbatim"
   },
+  "e6659d2642b2a4a7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e66a6a168f1a90ea": {
    "verdict": "ok",
    "note": "KC 4 20.3 § Blood Typing and Cross-Matching, m58902"
@@ -140895,6 +141107,14 @@
    "note": "KC 3 15.4 § body Pre-mRNA Splicing (fs-id2117424), m66500 — parent re-read against the module",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "e80d5949e387f386": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -143802,6 +144022,15 @@
    "solved": {
     "by": "fable-blind-solver",
     "result": "agrees"
+   }
+  },
+  "ecbe246c2fa0ab11": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "Exercise 389: the CNXML prints 4cosh(x)sinh(x), the key; 2sinh(2x) is the same function and grades correct (probed)."
    }
   },
   "ecbe82229e3a22b2": {
@@ -153341,6 +153570,14 @@
   "fbee01d3d316394a": {
    "verdict": "ok",
    "note": "Body CYU selfcheck; model answer combines the intracranial-pressure mechanism sentence with the blindness/deafness/coma/death consequence sentence. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "fbf222f69bbabd51": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "fbfbe3e2b03659b6": {
    "verdict": "ok",

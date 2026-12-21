@@ -259,3 +259,10 @@ figures; 6.6's figure is its last shown, after a summary); checkers 271k,
 solved twice); the errata Clerk 87k — about 1.81 million. No kit change
 was needed: 26 rulings before the wave, every shape on the grader as it
 stood.
+
+Chapter 6, fifth wave, Section 6.9 alone (December 21, 2026; the Author
+kind on Opus 5.6): the author 335k across three rounds (13 figures); the
+checker 248k; the re-checker 105k; the blind solver 110k (29 items, none
+solved twice); the errata Clerk 77k — about 875k. The parent made the
+kit's change itself (the grader's reading of `\operatorname{csch}` and
+`\coth^{-1}`).

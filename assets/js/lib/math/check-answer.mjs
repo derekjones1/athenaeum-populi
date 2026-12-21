@@ -118,10 +118,15 @@ const isUnreadCot = (json) => Array.isArray(json) && json[0] === 'Apply' && json
   && Array.isArray(json[1]) && json[1][0] === 'InverseFunction' && json[1][1] === 'Cot';
 const isUnreadCsc = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
   && Array.isArray(json[1]) && json[1][0] === 'Error' && /Arccsc/.test(JSON.stringify(json[1]));
+// `\coth^{-1}u` boxes the same way, `Apply(InverseFunction(Coth), u)`, and
+// is the engine's own `Arcoth` (Calculus Volume 1 6.9, December 21, 2026).
+const isUnreadCoth = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
+  && Array.isArray(json[1]) && json[1][0] === 'InverseFunction' && json[1][1] === 'Coth';
 const holdsUnreadInverse = (json) => Array.isArray(json)
-  && (json[0] === 'Arccot' || isUnreadCot(json) || isUnreadCsc(json) || json.some(holdsUnreadInverse));
+  && (json[0] === 'Arccot' || isUnreadCot(json) || isUnreadCoth(json) || isUnreadCsc(json) || json.some(holdsUnreadInverse));
 function readInverses(json) {
   if (!Array.isArray(json)) return json;
+  if (isUnreadCoth(json)) return ['Arcoth', readInverses(json[2])];
   if (isUnreadCot(json)) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[2])]];
   if (json[0] === 'Arccot' && json.length === 2) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[1])]];
   if (isUnreadCsc(json)) return ['Arcsin', ['Divide', 1, readInverses(json[2])]];
@@ -534,6 +539,15 @@ export function preprocess(raw) {
     // exists to refuse.
     .replace(/(?<!\\)\\(?:qquad|quad|thinspace|enspace|space| )(?![a-zA-Z])/g, ' ')
     .replace(/~/g, ' ')
+    // A hyperbolic function written `\operatorname{csch}` — how the page and
+    // KaTeX write `sech` and `csch`, which have no TeX command — is the
+    // engine's own command. The pinned engine knows `\operatorname{sech}`
+    // alone: `\operatorname{csch}x` boxed as the product csch·x, so the key
+    // `-\operatorname{csch}u+C` graded its own writing `incorrect`, and a bare
+    // trig argument read on through a following `\operatorname{sech}x`
+    // (`\tanh x\operatorname{sech}x` was tanh(x·sech x)) where `\sech x`
+    // ends it (Calculus Volume 1 6.9 preparation, December 21, 2026).
+    .replace(/\\operatorname\s*\{\s*((?:sin|cos|tan|cot|sec|csc)h)\s*\}/g, '\\$1 ')
     // A bold single letter is the letter: the textbook writes its basis
     // vectors `\mathbf{i}`, `\mathbf{j}`, and the unit-vector key
     // `-\frac{3\sqrt{10}}{10}i-\frac{\sqrt{10}}{10}j` graded the bold

@@ -20,7 +20,7 @@ volume, and physical problems.
 
 {{< callout type="warning" >}}
   **This book is being written.** Chapters are published as they are
-  finished and verified; the list below shows what is planned.
+  finished and verified.
 {{< /callout >}}
 
 {{< callout type="info" >}}
@@ -54,10 +54,6 @@ volume, and physical problems.
 - **Applications of Integration** — areas between curves, determining
   volumes by slicing, volumes of revolution by cylindrical shells, arc
   length of a curve and surface area, physical applications, moments and
-  centers of mass, integrals, exponential functions, and logarithms, and
-  exponential growth and decay; the chapter's last section is listed below.
-
-## Planned contents
-
-- **Applications of Integration, continued** — the calculus of the
-  hyperbolic functions.
+  centers of mass, integrals, exponential functions, and logarithms,
+  exponential growth and decay, and the calculus of the hyperbolic
+  functions.

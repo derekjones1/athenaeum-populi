@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 6,
-      "mappedSections": 44
+      "mappedSections": 45
     }
   },
   "sections": [
@@ -5211,6 +5211,15 @@
       "moduleId": "m53651",
       "sourceTitle": "Exponential Growth and Decay",
       "moduleSha256": "84a7a02e945d5e6e911911c5b2235d099e0604c685ec44623db942ecdb2ae8b1"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.9",
+      "moduleId": "m53653",
+      "sourceTitle": "Calculus of the Hyperbolic Functions",
+      "moduleSha256": "050043b3b4aa95d1b9eb40ee4a3f1b7cb4bb987248852b1ab9765b55334e2474"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

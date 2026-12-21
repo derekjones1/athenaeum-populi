@@ -5854,6 +5854,31 @@ test('the inverse cotangent and cosecant evaluate on the book\'s ranges', () => 
   assert.equal(checkAnswer('\\sec^{-1}(-2)', '\\frac{2\\pi}{3}'), 'correct');
 });
 
+// Calculus Volume 1 6.9 preparation (December 21, 2026): `\operatorname{csch}`
+// boxed as the product csch·x, a bare trig argument read on through a
+// following `\operatorname{sech}x`, and `\coth^{-1}` never evaluated.
+test('a hyperbolic function written with \\operatorname, and the inverse hyperbolic cotangent, are read', () => {
+  assert.equal(checkAnswer('\\operatorname{csch}x', '\\frac{1}{\\sinh x}'), 'correct');
+  assert.equal(checkAnswer('\\operatorname{csch}(x)', '\\frac{1}{\\sinh x}'), 'correct');
+  assert.equal(checkAnswer('\\operatorname{csch}^2x', '\\frac{1}{\\sinh^2x}'), 'correct');
+  assert.equal(checkAnswer('\\operatorname{coth}x', '\\frac{\\cosh x}{\\sinh x}'), 'correct');
+  assert.equal(checkAnswer('\\operatorname{sinh}x', '\\frac{e^x-e^{-x}}{2}'), 'correct');
+  assert.equal(checkAnswer('-2\\coth x\\operatorname{csch}^2x', '-2(\\sinh x)^{-3}\\cosh x'), 'correct');
+  assert.equal(checkAnswer('-\\tanh x\\operatorname{sech}x', '-\\tanh(x)\\operatorname{sech}(x)'), 'correct');
+  assert.equal(checkAnswer('-\\tanh(x\\operatorname{sech}x)', '-\\tanh(x)\\operatorname{sech}(x)'), 'incorrect');
+  assert.equal(checkAnswer('\\operatorname{csch}x', '\\operatorname{sech}x'), 'incorrect');
+  assert.equal(checkAnswer('\\operatorname{csch}^{-1}x', '\\sinh^{-1}\\frac1x'), 'correct');
+  assert.equal(checkAnswer('\\coth^{-1}x', '\\frac12\\ln\\frac{x+1}{x-1}'), 'correct');
+  assert.equal(checkAnswer('-\\frac{3(\\coth^{-1}(x))^2}{x^2-1}', '\\frac{3(\\coth^{-1}x)^2}{1-x^2}'), 'correct');
+  assert.equal(checkAnswer('\\frac{3(\\tanh^{-1}x)^2}{1-x^2}', '\\frac{3(\\coth^{-1}x)^2}{1-x^2}'), 'incorrect');
+  assert.equal(checkAnswer('\\frac{1}{\\coth x}', '\\coth^{-1}x'), 'incorrect');
+  const plus = { form: 'plus-constant' };
+  assert.equal(checkAnswer('-\\operatorname{csch}x+C', '-\\operatorname{csch}(x)+C', plus), 'correct');
+  assert.equal(checkAnswer('\\frac{1}{a}\\coth^{-1}(\\frac{x}{a})+C', '\\frac{1}{a}\\tanh^{-1}(\\frac{x}{a})+C', plus), 'incorrect');
+  assert.equal(checkAnswer('\\frac{1}{a}\\coth^{-1}(\\frac{x}{a})+C', '\\frac{1}{a}\\tanh^{-1}(\\frac{x}{a})+C',
+    { ...plus, accept: '\\frac{1}{a}\\coth^{-1}(\\frac{x}{a})+C' }), 'correct');
+});
+
 // …and a general antiderivative compared below zero as well: the offset
 // there may differ from the positive side's, but must be one number.
 test('plus-constant reads the difference below zero as one number too', () => {
