@@ -4042,17 +4042,41 @@ const POSITION_WORDS = /\bthe\s+(?:item\s+before\s+the\s+previous\s+one|(?:(?:tw
  * nothing to count there — its only "words" are the control words, which
  * the source's MathML does not print — so it called a verbatim line a 50%
  * departure (December 13, 2026). `null` for a model answer with any prose.
+ * An integral sign prints as ∫ and a fraction prints no word of its own —
+ * MathML's <mfrac> is its two parts — so `\int_a^b\tfrac{dx}{x}` reads
+ * "∫abdxx" as the source does (Calculus Volume 1, Exercise 5.6's
+ * fs-id1170572448465, December 20, 2026: "int" and "tfrac" left in made a
+ * verbatim chain a 29% departure).
  */
-const MATH_GLYPHS = { varepsilon: 'ε', epsilon: 'ε', delta: 'δ', cdot: '·', times: '×', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', infty: '∞', to: '→', pm: '±', pi: 'π', theta: 'θ' };
+const MATH_GLYPHS = { varepsilon: 'ε', epsilon: 'ε', delta: 'δ', cdot: '·', times: '×', le: '≤', leq: '≤', ge: '≥', geq: '≥', ne: '≠', neq: '≠', infty: '∞', to: '→', pm: '±', pi: 'π', theta: 'θ', int: '∫' };
 export function printedMath(model) {
   const text = String(model ?? '').trim();
   if (!/^\$\$?[^$]+\$\$?[.,;]?$/.test(text)) return null;
   return text
-    .replace(/\\(?:left|right|limits|displaystyle|,|;|!|:| )/g, '')
+    .replace(/\\(?:left|right|limits|displaystyle|[dt]?frac(?![a-zA-Z])|,|;|!|:| )/g, '')
     .replace(/\\([a-zA-Z]+)/g, (_, word) => MATH_GLYPHS[word] ?? word)
     .replace(/[\s${}^_]/g, '')
     .replace(/[\u2212\u2013]/g, '-')
     .replace(/[.,;]$/, '');
+}
+
+/**
+ * A model answer with its math read letter by letter, as MathML prints it:
+ * the source's `<mi>c</mi><mi>x</mi>` is two one-letter tokens, which the
+ * word matcher passes over, while TeX's `$u=cx$` is the one token "cx" the
+ * source never prints (Calculus Volume 1, Exercise 5.5's fs-id1170571276371,
+ * December 20, 2026: a verbatim "Setting u = cx and du = c dx gets you …"
+ * read 45%). Control words and the words of `\text{…}` stay whole; the
+ * prose around the math is untouched. The source's single letters are
+ * already invisible to the matcher, so this reading only makes the page's
+ * math as invisible as the source's is — numbers and prose still count.
+ * Not for a model answer that is all mathematics (see judgeSelfcheck).
+ */
+export function mathLettersApart(model) {
+  return texAsText(String(model ?? '').replace(/\$\$([\s\S]*?)\$\$|\$([^$]*)\$/g, (match) => match.replace(
+    /\\(?:text|mathrm|textrm|mathit|operatorname)\s*\{[^{}]*\}|\\[A-Za-z]+|(\p{L}{2,})/gu,
+    (whole, run) => (run ? run.split('').join(' ') : whole),
+  )));
 }
 
 export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
@@ -4079,7 +4103,12 @@ export function judgeSelfcheck(item, source, { leadIn = false } = {}) {
   const positional = /\bparts?\s+\([a-z]\)/i.test(exercise.solution) && POSITION_WORDS.test(item.model)
     ? phraseCoverage(item.model.replace(new RegExp(POSITION_WORDS.source, 'gi'), ' '), exercise.solution.replace(/\bparts?\s+\([a-z]\)/gi, ' '))
     : 0;
-  const coverage = Math.max(phraseCoverage(item.model, exercise.solution), positional);
+  // A model answer that is all mathematics is printedMath's to read, by its
+  // characters in order; a token set would pass a swapped pair of limits.
+  // A chemical equation's letters are formulas and state symbols, words to
+  // keep (17.3's Example 2: Br₂(aq) for the source's Br₂(l)).
+  const lettersApart = printedMath(item.model) || /\\ce\s*\{/.test(String(item.model ?? '')) ? 0 : phraseCoverage(mathLettersApart(item.model), exercise.solution);
+  const coverage = Math.max(phraseCoverage(item.model, exercise.solution), positional, lettersApart);
   if (coverage >= 0.95) return { status: 'verbatim', exercise, coverage };
   {
     const printed = printedMath(item.model);

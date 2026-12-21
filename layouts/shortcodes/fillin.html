@@ -68,6 +68,7 @@
   data-answer="{{ $answer }}"
   data-answer-mode="{{ $answerMode }}"
   {{ with $answerForm }}data-answer-form="{{ . }}"{{ end }}
+  {{ with .Get "accept" }}data-accept="{{ . }}"{{ end }}
   data-placeholder="{{ $placeholder }}"
   data-question="{{ $question }}">
   <div class="ap-fillin">

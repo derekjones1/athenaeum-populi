@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 921
-- Sections changed upstream: 93
+- Mapped local sections: 928
+- Sections changed upstream: 98
 - Content-level changes: 61
-- Markup/metadata-only changes: 32
+- Markup/metadata-only changes: 37
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -36,7 +36,7 @@
 - microbiology (`microbiology`): `633850257fbd3ccf6187b9428c55e80b69236382`
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
-- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 29 sections mapped
+- calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 36 sections mapped
 
 ## Changed mapped sections
 
@@ -258,6 +258,31 @@ Module `m53613`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-1 4.6 — [content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md](../../content/math/calculus-volume-1/04-applications-of-derivatives/06-limits-at-infinity-and-asymptotes.md)
 
 Module `m53596`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-1 5.1 — [content/math/calculus-volume-1/05-integration/01-approximating-areas.md](../../content/math/calculus-volume-1/05-integration/01-approximating-areas.md)
+
+Module `m53624`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 5.3 — [content/math/calculus-volume-1/05-integration/03-the-fundamental-theorem-of-calculus.md](../../content/math/calculus-volume-1/05-integration/03-the-fundamental-theorem-of-calculus.md)
+
+Module `m53632`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 5.4 — [content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md](../../content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md)
+
+Module `m53633`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 5.5 — [content/math/calculus-volume-1/05-integration/05-substitution.md](../../content/math/calculus-volume-1/05-integration/05-substitution.md)
+
+Module `m53634`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-1 5.7 — [content/math/calculus-volume-1/05-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md](../../content/math/calculus-volume-1/05-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md)
+
+Module `m53636`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

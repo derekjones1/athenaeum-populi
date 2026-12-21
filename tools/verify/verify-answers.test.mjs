@@ -400,6 +400,22 @@ test('verify-answers: every prompt class re-derives its answers from the printed
   assert.equal(analyze('Simplify: $2(x+3)$.', '2x+6').status, 'pass');
   assert.equal(analyze('Simplify: $2(x+3)$.', '2x+5').status, 'fail');
 
+  // A letter the stem declares an index over a range is not the imaginary
+  // unit: "the sum of the values of 4+3i for i=1,2,…,100" is 15550, not a
+  // complex re-expression (Calculus Volume 1 §5.1, December 20, 2026).
+  for (const question of [
+    'Find the sum of the values of $4+3i$ for $i=1,2,\\ldots,100.$',
+    'Find the sum of the values of $4+3i$ for $i=1$ to $100$.',
+    'Find the sum $\\sum_{i=1}^{100}(4+3i)$ of the values of $4+3i$.',
+  ]) {
+    assert.equal(analyze(question, '15550').status, 'skip', question);
+  }
+  // …while a genuine complex re-expression is still checked both ways.
+  assert.equal(analyze('Find the sum: $(4+3i)+(2-i)$.', '6+2i').status, 'pass');
+  assert.equal(analyze('Find the sum: $(4+3i)+(2-i)$.', '6+3i').status, 'fail');
+  assert.equal(analyze('Simplify: $(4+3i)+(2-i)$.', '6+2i').status, 'pass');
+  assert.equal(analyze('Simplify: $(4+3i)+(2-i)$.', '6-2i').status, 'fail');
+
   const doc = [
     '# Section',
     '',

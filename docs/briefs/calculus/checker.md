@@ -16,7 +16,8 @@ step 6: your reading is independent.
 `docs/authoring-playbook.md` §0, §3, §4; `docs/subjects/math.md` (all);
 `docs/subjects/calculus.md` (all: the source-to-page table the author was
 given and the rulings on item shapes); `$SP/run-facts.md` (this run's facts
-and rulings). The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`.
+and rulings). The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`;
+a section's key can run onto the next section's first key page.
 Take the page's graded and self-check counts from
 `npm run verify-section -- <page>`, never by hand.
 
@@ -30,7 +31,9 @@ Take the page's graded and self-check counts from
    key equation, glossary term. List what is missing, condensed,
    paraphrased, reordered, or added. Run
    `npm run source:diff -- <page>` and explain every ADDED sentence and
-   NEAR-MISS word.
+   NEAR-MISS word (a worked example's `<solution>` is read as source prose,
+   so an ADDED sentence inside an example is a real one). The PDF prints a module's Key Equations in the chapter review,
+   not after the section.
 2. **Mathematics.** Read every formula on the page against the raw MathML,
    not the preview. Signs, subscripts, one-sided marks (`^-`/`^+`),
    inequality directions, table cells digit by digit against the PDF.
@@ -57,7 +60,8 @@ Take the page's graded and self-check counts from
    neighbouring item print or give away an item's key? A hint that states
    the result is a defect. Every corrected claim, value, or label has a
    visible `*Source note:*` line at the place and its footer clause; a
-   punctuation-only correction has the clause alone (ruling 46).
+   punctuation-only correction has the clause alone (ruling 46). Neither
+   prints a key of the page (ruling 66).
 5. **Figures.** Render every `apfigure` on the page
    (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
    — if that flag differs, read the tool's usage; convert an SVG to PNG

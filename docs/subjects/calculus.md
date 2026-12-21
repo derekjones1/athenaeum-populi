@@ -5,8 +5,8 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, and 4 made (December 13 and 14, 2026; the narrative is in
-`docs/history/math.md`). Where this file and `math.md` differ, this file
+Chapters 2, 1, 3, 4, and 5 made (December 13, 14, and 20, 2026; the
+narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
 ## Source
@@ -49,6 +49,10 @@ wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
 The page's end matter is `## Key concepts`, `## Key equations` where the
 module has it, and `## Key terms` from the module's `<glossary>`.
+
+The box above the page where the book first prints a Greek letter or a sign
+(Σ in 5.1, ∫ in 4.10) is made by the build from the page's own KaTeX; an
+author writes nothing for it.
 
 ## Rulings on item shapes
 
@@ -140,7 +144,11 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     `Enter the smallest $N$ that works, in terms of $\varepsilon$.` (or
     `$M$`). `verify:replay` exempts these four exact sentences,
     `VARIABLE_PINS`, since the pin names the variable on every item and
-    one key is the bare $\varepsilon$. Before keying, the author and the checker
+    one key is the bare $\varepsilon$. A count of subintervals that makes an
+    error small enough (5.6's exercise 377, "the smallest $N$" whose Riemann
+    sum is within the tolerance) is pinned `Enter the smallest whole number
+    $N$ that works.` and computed by script at every $N$ up to the key.
+    Before keying, the author and the checker
     each confirm by calculation that the keyed bound IS the largest (the
     smallest $N$); where
     the source's bound is not (2.5's exercise 181, a graph estimate), the
@@ -205,7 +213,8 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     "not increasing" is not a fill-in.
 23. **A closed class is ONE `multiplechoice` over the class, in one order
     on the page**: `yes`/`no`; `inverses`/`not inverses`;
-    `one-to-one`/`not one-to-one`; `even`, `odd`, `neither`; `increasing`,
+    `one-to-one`/`not one-to-one`; `equal`/`not equal` (5.1's "are they
+    equal", the explanation unasked); `even`, `odd`, `neither`; `increasing`,
     `decreasing`, `horizontal`, `vertical`; `algebraic`/`transcendental`; a
     symmetry ask over the instruction's own list; an end behaviour over the
     four a polynomial has. An item is never placed directly under the item
@@ -275,7 +284,13 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     `answer`. A key holding $f(x),$ $f'(x),$ $g(x)$ writes the prime as
     `'`. A constant key ($-3,$ $0$) carries its value form. Probe every
     key as typed, in the source's own writing, in one other ordinary
-    writing, and with the stem retyped.
+    writing, and with the stem retyped. A derivative by the Fundamental
+    Theorem of Calculus, Part 1 (5.3) is this item: the grader answers
+    `form` to a `\frac{d}{dx}\int` left standing and `incorrect` to the
+    integral alone. An absolute value in a key (`|\sin x|\sin x`) is typed
+    as the source prints it and probed in both orders written
+    `\left|…\right|`, which is what the keyboard types; a bare
+    `\sin x|\sin x|` misparses.
 33. **A key equal to the stem's own function** (the fourth derivative of
     $\cos x$) is ONE `multiplechoice` over the derivatives in the cycle, in
     the cycle's order.
@@ -284,9 +299,12 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     quotient); the source's own "simplified" is not said twice.
 35. **A number** — a slope, $f'(a),$ a rate — follows ruling 9:
     `decimal-or-fraction` for an exact terminating decimal or short
-    fraction (`17/2` grades `correct` against `8.5`), `decimal` only for a
+    fraction (`17/2` grades `correct` against `8.5`), `decimal` for a
     value the stem asks rounded, with the rounding pinned in the source's
-    words (an exact value typed there is answered `form`). The unit is
+    words (an exact value typed there is answered `form`), and `decimal`
+    for an integer key of a computed quantity — a total, a distance, a count
+    the learner works out (5.1–5.4) — which refuses the unfinished `900/5`
+    and needs no rounding pin. The unit is
     named in the pin in the source's spelling ("in feet per second") and
     never typed. A mixed number in a source key is keyed as its fraction.
     A radical key the source writes `\frac18(25+\sqrt{965})` takes
@@ -391,11 +409,20 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     the key is that decimal under `decimal`, pinned `Round to <n> decimal
     places.` with the key's own places, once the author's script
     reproduces it from the unrounded value — a decimal the script does not
-    reproduce is a finding for the parent, not a key. The footer has one
+    reproduce is a finding for the parent, not a key. A value that
+    terminates where the source prints it rounded (5.1's 8.03125, printed
+    8.0313) is keyed exact under `decimal-or-fraction`, the stem ending
+    "Enter the exact value." A rounded key in scientific notation takes
+    `sig-figs:<n> last-digit:0 scientific-notation` (5.3's exercise 199(b):
+    under `scientific-notation` alone the unrounded $1.3452\times10^{11}$
+    grades `incorrect`). The footer has one
     clause for the added rounding instructions. Every key with no
     terminating decimal has "Enter the exact value." in its stem (ruling
     51 for a list); an exact key holding $\pi$ takes `no-like-terms` (with
-    no form a half-worked line grades `correct`), a pure radical
+    no form a half-worked line grades `correct`) where it is a sum or a
+    quotient ($10-2\pi,$ $\tfrac{2}{3\pi}$), and `single-term` where it is
+    a multiple of $\pi$ ($2\pi,$ $12\pi R^2$), since `no-like-terms` takes
+    the half-worked $\tfrac12\pi\cdot2^2$ (5.2). A pure radical takes
     `simplified-radical`. An exact key that every token refuses in some
     right writing (4.4's exercise 185,
     $\pm\tfrac1\pi\cos^{-1}(\tfrac{\sqrt\pi}{2})$) carries no token: a
@@ -484,14 +511,211 @@ module has it, and `## Key terms` from the module's `<glossary>`.
     right-hand side with its `+C` under `plus-constant` alone (`math.md`,
     the `answerForm` table), `\ln|x|+C` as the book writes it. "Show that
     $F$ is an antiderivative of $f$": the graded step is $F'(x),$ ruling
-    32. "Find two possible functions" is not asked.
+    32. "Find two possible functions" is not asked. **An indefinite
+    integral** (5.5 to 5.7) is the same item, keyed as the source prints
+    it — with `\ln|x|` where the source writes the bars, without where it
+    does not (`\ln(x\cos x)+C` takes `\ln|x\cos x|+C` too; the reverse does
+    not hold, ruling 68). Probe the source's writing, one writing that
+    differs by a constant (an expanded power, $\tfrac14\sin^2$ for
+    $-\tfrac14\cos^2$), and the key without `+C` (`form`). A source key
+    printed without its `+C` (5.6's checkpoints 5.32 and 5.33) is keyed
+    with it: a corrected key, with its Source note, footer clause, and
+    errata line. An answer whose method the stem names is pinned to it
+    (5.7's exercise 435, "in terms of $\cot x$").
+    - **An inverse-secant antiderivative** of an integrand with no bars on
+      $u$ (5.7's exercise 417, $\tfrac{1}{x\sqrt{x^2-4}}$) is keyed in the
+      form of the module's own rule, $\tfrac12\sec^{-1}\tfrac{|x|}{2}+C,$
+      right on both sides of the domain; the source's barless writing,
+      right only for $x>2,$ goes in the fill-in's `accept`. It is a
+      corrected key, with its Source note (which prints no key, ruling
+      66), footer clause, and errata line. Where the integrand itself
+      carries $|u|$ (5.7's exercises 401 and 415), the source's barless
+      key is right on both sides and stands as printed; the barred writing
+      is rightly `incorrect` there.
+    - **`accept`** holds further keys, separated by `;;`, each graded as
+      the key is and held to the same key rules (`math.md`, the
+      `plus-constant` row; lint). Chapter 5 used it for two things: the
+      source's second writing beside a corrected key (417 above), and the
+      unsimplified result of a substitution whose domain is smaller than
+      the key's — 5.6's exercise 341, $\int\tfrac{e^{\ln(1-t)}}{1-t}\,dt$
+      keyed `t+C` with `accept="-e^{\ln(1-t)}+C"`, the substitution's own
+      result, which is otherwise `incorrect` because it is not defined
+      where the key is (ruling 68). Like a pin, it never accepts a family
+      of answers wholesale.
+57. **A definite integral, an area, or an average value that is a number**
+    (5.1 to 5.7) is a `fillin`. The retyped integral (`\int_0^2x\,dx`) is
+    answered `form` under every value form, so the form is chosen by the
+    key alone:
+    - an integer, a terminating decimal, or a short fraction:
+      `decimal-or-fraction` (rulings 9 and 35); an integer key of a
+      computed quantity, ruling 35's `decimal`;
+    - a key holding $e$ or a logarithm ($\tfrac12(e^4-1),$
+      $\tfrac13\ln\tfrac{26}{7},$ $\ln(\sqrt3-1),$ $\tfrac{1}{\ln65536}$):
+      `exact`, the stem ending "Enter the exact value." `exact-log` and
+      `no-like-terms` each refuse some of these keys as typed; `exact`
+      takes $\tfrac13(\ln26-\ln7)$ and $\tfrac{1}{16\ln2},$ refuses a
+      decimal, and takes some half-worked writings ($(\tfrac12e^2-4)-
+      (\tfrac12-0)$), the lesser fault of ruling 48. A key holds no
+      digit-group comma (`\ln(65536)`, shown grouped through
+      `answerDisplay`) and no decimal point: the source's
+      $4\ln4-7.5+\tfrac{e^2}{2}$ is keyed with `\frac{15}{2}`;
+    - a multiple of $\pi$ that an inverse trigonometric value gives (5.7):
+      `evaluated-trig radians single-term`, "Enter the exact value." — it
+      refuses `\sin^{-1}(\frac{\sqrt3}{2})` and
+      `\frac{\pi}{4}-\frac{\pi}{3}`; a list of such values takes
+      `evaluated-trig radians no-like-terms` (5.2's exercise 115;
+      `verify-section` requires `radians` beside `evaluated-trig`);
+    - another key holding $\pi$: ruling 48 (`single-term` for a multiple of
+      $\pi,$ `no-like-terms` for a sum or quotient);
+    - a radical: `simplified-radical`, except a key the source leaves
+      unrationalized ($1-\tfrac{2}{\sqrt5}$), which takes `exact`.
+
+    An average value and "a point $c$ where $f(c)=f_{\text{ave}}$" are two
+    fill-ins: the value, then $c$ as a list under ruling 51 ("Enter the
+    value(s) of $c$."). An unevaluated integral is never a fill-in key
+    (ruling 59).
+58. **A sum.** A sum to compute ("use the rules for sums of powers", a
+    sigma to evaluate) is a `fillin` under `decimal`, which refuses the
+    retyped `\sum_{i=1}^{10}i` and the unworked `385-30` (`integer` and no
+    form take both); a grouped response (`40,375`) is `correct`, and the
+    key is written without the comma. "Express the endpoint sum in sigma
+    notation but do not evaluate" (5.1's 24 to 27) is a `fillin` under
+    `summation`, the stem ending "Enter the sum in sigma notation." — a
+    re-indexed sum and another index letter are `correct`, the other
+    endpoint `incorrect`; the coefficient may be any nonzero constant
+    (`0.4\sum…`, `\frac{e-1}{100}\sum…`; `math.md`, the `answerForm`
+    table). 5.1's exercise 27, ruled before the form took a coefficient
+    holding $e,$ stands as ONE `multiplechoice` among complete sums that
+    differ in the endpoint or the width. A sum whose general form is a
+    "show that" (exercise 135, $\tfrac{N(N+1)(2N+1)}{6}$) is not a fill-in.
+59. **"Express the limit as an integral"** — a limit of $L_n$ or $R_n$ as a
+    definite integral (5.2's 60 to 69), and a checkpoint keyed a sum of
+    integrals (5.11) — is ONE `multiplechoice` among complete integrals that
+    differ in a limit of integration or the integrand, as a real mistake
+    reaches them (ruling 39's discipline; the key's position varies, ruling
+    18).
+60. **Riemann sums.** $L_n,$ $R_n,$ an upper or a lower sum is a `fillin`,
+    exact where the value terminates (`decimal-or-fraction`, ruling 48 where
+    the source prints it rounded), else ruling 48 with the source's places
+    once the author's script reproduces the source's figure. A sum of 100
+    terms "on a calculator or a computer program" is asked at most twice on
+    a page (ruling 44), and only where the script reproduces it. "Is the
+    sum an overestimate or an underestimate" is ONE `multiplechoice` over
+    `overestimate`, `underestimate` (ruling 23), and where the instruction
+    itself offers a third verdict ('if the two agree, say "neither"'), over
+    the instruction's own three on every item of the set; the page's items
+    are not all one verdict, and the explanation is not asked. A count of
+    grid squares for a lower and an upper bound (5.1's exercise 57) is
+    asked where the author's count by script reproduces the key; a graph
+    whose count does not reproduce is left unasked under ruling 11. A
+    "graph the function" part is ruling 17; a checkpoint's two
+    approximations are two fill-ins.
+61. **"Use a change of variables to show that the definite integral is
+    equal to zero"** (5.5's 306 to 311): under ruling 13 the graded choice
+    is the integral the substitution gives — ONE `multiplechoice` among
+    four complete transformed integrals, no two the same integral, at most
+    three such items on the page. At least two have equal limits (the
+    source's and one a $du$ mistake reaches), so the key is never the only
+    option whose value is zero; and the four form a 2×2 of two features
+    (the coefficient right or wrong × the limits converted or left in the
+    old variable), so the key is not the one option that shares a feature
+    with every other (5.5's exercises 307 and 309; 315's choice is the
+    model). The comparison-theorem "show that" exercises (5.2's 104 to
+    109) are ruling 13 as it stands.
+62. **"Use the evaluation theorem to express the integral as a function
+    $F(x)$"** (5.3's 190 to 193) is a `fillin` keyed the right-hand side,
+    no form, no `+C`; a constant key ($F(x)=0$) is ruling 49's `0x` with
+    `answerDisplay`.
+63. **"Evaluate $\int f$ with $C=0$ …, graph …, find a value of $C,$ if
+    possible"** (5.5's 298 to 305; 5.7's 407 to 410 and 417 to 422): the
+    antiderivative is a `fillin` under ruling 56, general, with `+C`,
+    pinned "Enter the general antiderivative, ending in $+C.$"; the graph
+    is ruling 17. Where the set's keys differ on whether a $C$ can be found
+    (5.5), "can a value of $C$ be found" is ONE `multiplechoice` over
+    `yes`, `no` on EVERY exercise taken from the set (ruling 38), and the
+    value of $C$ is not asked (it depends on which antiderivative the
+    learner wrote); where every key finds one (5.7), only the
+    antiderivative is asked. The footer says what is not asked.
+64. **Displacement and distance, a net change with a unit** are ruling 35:
+    the unit named in the pin, never typed; net displacement and total
+    distance are two fill-ins; a key the source rounds is ruling 48. A
+    function of time ($v(t),$ $h(t),$ $Q(t)$) is a `fillin` with no form
+    (ruling 54).
+65. **"Write an integral that expresses the increase … and evaluate"**
+    (5.4's 213 to 221): the value is the fill-in — a one-term expression in
+    $s,$ $p,$ or $R$ ($36p,$ $18s^2,$ $12\pi R^2$) under `single-term`,
+    which refuses the half-worked $6(4s^2-s^2)$; the integral is not a
+    second item.
+66. **A `*Source note:*` line and a footer clause say what the source got
+    wrong and never print a key of the page** — not the corrected formula
+    or value where that is what an item asks (5.4's exercise 225 and
+    checkpoint 5.23; 5.1's footer printed 8.03125). The key-print lint
+    (`tools/lint/lints-leaks.mjs`) reads both: a Source note that prints
+    the adjacent item's key, and a footer that prints a fill-in's key, are
+    errors on the books named in `KEY_PRINT_SCOPES` — Calculus Volume 1
+    alone since December 20, 2026 (the footer rule is not run on
+    Chemistry). Another book is added by its path once its hits are ruled.
+67. **An unasked part of an asked exercise** keeps the source's sentence in
+    the stem, and the footer names the parts not asked, by exercise. A
+    keyed exercise of a kind the section has nowhere else is not dropped
+    (ruling 31; 5.1's exercises 41 and 57); one left unasked for a reason
+    (a key that does not reproduce, ruling 11) has its reason in the
+    ledger.
+68. **What the grader does with an integration answer** (December 20,
+    2026; probe before relying on any of it):
+    - A response holding an unevaluated `\int` against a key holding none
+      is `form`, before anything is evaluated (a typed integral with
+      symbolic limits took about 90 seconds before; 5.4's 219 and 221).
+    - A response defined on less than the key's domain is `incorrect`:
+      `\ln x+C` against `\ln|x|+C`, `-e^{\ln(1-t)}+C` against `t+C`. Where
+      the integrand's own domain is the smaller one, `accept` carries the
+      unsimplified writing (ruling 56).
+    - `plus-constant` compares each side of the domain with its own
+      constant, so a writing right only for $x>a$ ($\sec^{-1}\tfrac x3$
+      against $\sec^{-1}\tfrac{|x|}{3}$) is `incorrect` in both directions.
+      Nested bars (`\ln\left|\ln\left|x\right|\right|`) are read.
+    - Inverse cotangent is evaluated on $(0,\pi)$ (it was never evaluated
+      before) and inverse cosecant is read, on the book's ranges:
+      $-\tfrac1{10}\cot^{-1}\tfrac{2x}{5}+C$ against
+      $\tfrac1{10}\tan^{-1}\tfrac{2x}{5}+C$ is `correct`; so is
+      $-\tfrac13\csc^{-1}\tfrac x3$ beside $\tfrac13\sec^{-1}\tfrac x3,$
+      after a coefficient as well.
+    - In a list, an exact member typed against a decimal key's member is
+      `form` (5.7's exercise 437).
+    - A Greek-letter key ($\theta$ terms under `plus-constant`) passes the
+      constant-key check.
+    - Not read (`invalid`): a key in $N$ followed by a bracket
+      (`\frac{N(N+1)(2N+1)}{6}`), `\ln^2x`, and `e^u|_0^4`; a hint never
+      suggests them. A key of `N` alone is reserved (5.4's exercise 215
+      went unasked).
 
 ## Figures
 
 - A shaded area — under a curve, a Riemann rectangle, between two curves —
   is the engine's `areas` primitive (`math.md`, "Static figures"), with the
   bounding curve and verticals stroked by the author. Shade exactly what the
-  source shades.
+  source shades; Riemann rectangles are drawn at the source's count and
+  endpoints.
+- A shaded area's edge is never a fitted curve. `areas` takes a `circle`
+  (with `arc`), a vertical `hyperbola` (with `branch`), and a `polyline`
+  (the same `through` as the stroked entry) beside the function families
+  (`math.md`, "Static figures", the `areas` paragraph; 5.2's Figures 5.16
+  and 5.24(b), 5.3's Figure 5.29).
+- Axes and ticks as the art has them: `"xAxis":false` / `"yAxis":false`
+  leaves out an axis whose zero line is outside the window (5.2's Figures
+  5.23(b) and 5.24(b)), and `"xBareTicks"` / `"yBareTicks"` draw a regular
+  tick without its digit (`math.md`, graph-core tick rules 6 and 7). A
+  window is never trimmed to lose a digit, and a tick the art draws
+  unnumbered is drawn unnumbered. The engine does not print the origin's
+  "0" where an axis would strike it: a `yMarks` "0" the axis runs through
+  is left out, or the window starts at the axis as the art's does.
+- Schematic art that contradicts the function the text states (5.1's
+  Figures 5.8 to 5.13, rectangles not drawn to $f(x)=(x-1)^3+4$) is drawn
+  from the stated function where no key reads the figure, and the footer
+  says so — unlike a graph an item reads, which is drawn from the art
+  (below).
+- A `texts` entry is anchored at its start, not its centre: its `at` is
+  where the label begins.
 - A named position on an axis — $a,$ $L,$ $f(a),$ $L+\varepsilon$ — is an
   `xMarks`/`yMarks` entry (`math.md`, "Static figures", tick rule 5): the
   engine draws the tick and sets the letter in the digit row, so the letter is
@@ -513,7 +737,8 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   (120 points or more), a curved arrow a sampled circular arc.
 - A source axis title is kept (flat text beside the axis where the engine
   cannot rotate it), and the source's unnumbered tick marks are bare
-  `xMarks`/`yMarks`.
+  `xMarks`/`yMarks`, or `xBareTicks`/`yBareTicks` where they fall on the
+  axis's regular step.
 - A path of motion along a coordinate axis is the number line's `path`
   key (`math.md`, after the sign chart): every leg is drawn.
 - A fitted curve's slope is checked against the art at both tips; a label
@@ -559,3 +784,9 @@ module has it, and `## Key terms` from the module's `<glossary>`.
   exercise 55: $a=0$ and $L(x)=0$) is the parent's `SOUND_COINCIDENCES`
   entry in `tools/verify/verify-replay.mjs`, with its reason; any other
   key the stem prints is a page fix (gate: `verify:replay`).
+- A stem that declares a summation index over a range ("$4+3i$ for
+  $i=1,2,\ldots,100$", "for $i=1$ to $n$", a `\sum_{i=…}`) is not read as
+  a re-expression of its key: the engine would take that $i$ for the
+  imaginary unit (gate: `verify:answers`, December 20, 2026).
+- A Source note or a footer that prints a key is an error on this book
+  (ruling 66; gate: the key-print lint, `KEY_PRINT_SCOPES`).

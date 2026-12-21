@@ -8,6 +8,7 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import {
   buildGraph, buildFigure, buildNumberLine, toSvgString, GRAPH_PLOT_RENDER_DEFAULTS,
 } from '../../assets/js/lib/math/graph-core.mjs';
@@ -2050,7 +2051,7 @@ test('areas: malformed entries throw a clear error', () => {
   assert.throws(area({ top: 1, from: 0, to: Infinity }), /from < to/);
   assert.throws(area({ from: 0, to: 1 }), /needs a top/);
   assert.throws(area({ top: NaN, from: 0, to: 1 }), /finite number/);
-  assert.throws(area({ top: { hyperbola: { at: [0, 0], a: 1, b: 1 } }, from: 0, to: 1 }), /exactly one of the keys/);
+  assert.throws(area({ top: { ellipse: { at: [0, 0], rx: 1, ry: 1 } }, from: 0, to: 1 }), /exactly one of the keys/);
   assert.throws(area({ top: { quadratic: { a: 1 }, cubic: { a: 1 } }, from: 0, to: 1 }), /exactly one of the keys/);
   assert.throws(area({ top: { curve: { kind: 'sinh' } }, from: 0, to: 1 }), /unknown curve kind/);
   assert.throws(area({ top: { quadratic: { a: 0 } }, from: 0, to: 1 }), /nonzero numeric a/);
@@ -2089,6 +2090,213 @@ test('areas: the fill paints before every stroke, point, and text', () => {
     if (!gridline && i !== fill) assert.ok(i > fill, `${e.tag} ${JSON.stringify(e.attrs).slice(0, 60)} paints before the fill`);
   });
   assert.equal(out.els[fill].attrs.stroke, 'none', 'the fill has no stroke of its own');
+});
+
+test('areas: a circle edge is the upper arc — the quarter of (x − 3)² + y² = 9 on [3, 6]', () => {
+  const out = buildGraph({
+    ...GRID, xMin: -1, xMax: 7, yMin: -1, yMax: 4,
+    circles: [{ at: [3, 0], r: 3, from: 0, to: 180 }],
+    areas: [{ top: { circle: { at: [3, 0], r: 3, from: 0, to: 180, arc: 'upper' } }, from: 3, to: 6 }],
+  });
+  const [pg] = fills(out);
+  const P = ([x, y]) => [46 + x * 20, 106 - y * 20]; // this window's px map
+  assert.deepEqual(pg[0], P([3, 3]), 'starts at the top of the circle');
+  const topEnd = pg.findIndex((p, i) => i > 0 && p[1] === P([0, 0])[1]);
+  assert.deepEqual(pg[topEnd], P([6, 0]), 'meets the axis at the vertical tangent x = 6');
+  assert.deepEqual(pg.slice(topEnd + 1), [P([3, 0])], 'then back along y = 0');
+  const edge = pg.slice(0, topEnd + 1);
+  const [cx, cy] = P([3, 0]);
+  for (const [x, y] of edge) {
+    // both coordinates are rounded to 0.1px, so a vertex is within 0.071px of the arc
+    assert.ok(Math.abs(Math.hypot(x - cx, y - cy) - 60) <= 0.071, `vertex (${x}, ${y}) is off the circle`);
+  }
+  // sampled in angle, so the run into the vertical tangent has no corner: no
+  // chord is longer than half a pixel, there or anywhere
+  for (let i = 1; i < edge.length; i++) {
+    assert.ok(Math.hypot(edge[i][0] - edge[i - 1][0], edge[i][1] - edge[i - 1][1]) <= 0.5, `chord ${i} is long`);
+  }
+  const nearTangent = edge.filter(([x]) => x >= P([5.9, 0])[0]);
+  assert.ok(nearTangent.length >= 40, `the last 0.1 of x near the tangent holds ${nearTangent.length} vertices`);
+});
+
+test('areas: a circle edge is the lower arc — the semicircle y = −√(4 − (x − 2)²) below the axis', () => {
+  const out = buildGraph({
+    ...GRID, circles: [{ at: [2, 0], r: 2, from: 180, to: 360 }],
+    areas: [{ top: 0, bottom: { circle: { at: [2, 0], r: 2, arc: 'lower' } }, from: 0, to: 4 }],
+  });
+  const [pg] = fills(out);
+  assert.notEqual(winding(pg, at([2, -1.9])), 0, 'inside the semicircle');
+  assert.notEqual(winding(pg, at([0.2, -0.5])), 0, 'near the left vertical tangent');
+  assert.equal(winding(pg, at([2, 0.5])), 0, 'above the axis is unfilled');
+  assert.equal(winding(pg, at([0.2, -1])), 0, 'outside the circle is unfilled');
+  const [cx, cy] = at([2, 0]);
+  const arc = pg.filter(([, y]) => y > cy);
+  assert.ok(arc.length > 300);
+  for (const [x, y] of arc) assert.ok(Math.abs(Math.hypot(x - cx, y - cy) - 40) <= 0.071, `vertex (${x}, ${y}) is off the circle`);
+  // an ellipse (rx/ry) is a circle entry too
+  const [half] = fills(buildGraph({ ...GRID, areas: [{ top: { circle: { at: [0, 0], rx: 4, ry: 2, arc: 'upper' } }, from: -4, to: 4 }] }));
+  assert.deepEqual(half.find(([x]) => x === at([0, 0])[0]), at([0, 2]), 'the upper ellipse peaks at (0, ry)');
+});
+
+test('areas: a vertical hyperbola branch against a sqrt curve — the sliver between √(1 + x²) and √(1 + x) on [0, 1]', () => {
+  const W = { xMin: -0.5, xMax: 2, yMin: -0.5, yMax: 2, unit: 100, grid: false };
+  const hyp = { at: [0, 0], a: 1, b: 1, vertical: true };
+  const out = buildGraph({
+    ...W, hyperbolas: [hyp], curves: [{ kind: 'sqrt', h: -1 }],
+    areas: [{ top: { curve: { kind: 'sqrt', h: -1 } }, bottom: { hyperbola: { ...hyp, branch: 'upper' } }, from: 0, to: 1 }],
+  });
+  const [pg] = fills(out);
+  const P = ([x, y]) => [76 + x * 100, 226 - y * 100]; // W's px map
+  assert.deepEqual(pg[0], P([0, 1]), 'both edges start at (0, 1)');
+  assert.notEqual(winding(pg, P([0.5, (Math.sqrt(1.5) + Math.sqrt(1.25)) / 2])), 0, 'between the curves');
+  assert.equal(winding(pg, P([0.5, 1.3])), 0, 'above √(1 + x) is unfilled');
+  assert.equal(winding(pg, P([0.5, 1.05])), 0, 'below √(1 + x²) is unfilled');
+  // both edges run through the stroke vertices of their own entries
+  const strokeVertices = new Set(polylines(out).flat().map((p) => p.join(',')));
+  const interior = pg.filter(([x]) => x > P([0, 0])[0] && x < P([1, 0])[0]);
+  assert.ok(interior.length > 200);
+  for (const p of interior) assert.ok(strokeVertices.has(p.join(',')), `fill vertex ${p} is not a stroke vertex`);
+  // the lower branch is a function of x too
+  const [low] = fills(buildGraph({ ...GRID, areas: [{ top: 0, bottom: { hyperbola: { ...hyp, branch: 'lower' } }, from: -1, to: 1 }] }));
+  assert.notEqual(winding(low, at([0, -0.5])), 0);
+  assert.equal(winding(low, at([0, -1.2])), 0);
+});
+
+test('areas: circle and hyperbola edges refuse what is not a function of x on the interval', () => {
+  const area = (top, from = 0, to = 1) => () => buildGraph({ ...GRID, areas: [{ top, from, to }] });
+  const circle = { at: [3, 0], r: 3 };
+  assert.throws(area({ circle }), /needs arc: 'upper' or 'lower'/);
+  assert.throws(area({ circle: { ...circle, arc: 'left' } }), /needs arc: 'upper' or 'lower'/);
+  assert.throws(area({ circle: { ...circle, arc: 'upper' } }, 3, 6.5), /undefined on part of \[3, 6\.5\]: its x-extent is \[0, 6\]/);
+  assert.throws(area({ circle: { ...circle, arc: 'lower' } }, -0.5, 2), /x-extent is \[0, 6\]/);
+  assert.throws(area({ circle: { at: [0, 0], r: 0, arc: 'upper' } }), /positive r/);
+  assert.throws(area({ circle: { at: [0], r: 1, arc: 'upper' } }), /finite at/);
+  const hyp = { at: [0, 0], a: 1, b: 1 };
+  assert.throws(area({ hyperbola: { ...hyp, branch: 'upper' } }), /opens left\/right .* neither is a function of x/);
+  assert.throws(area({ hyperbola: { ...hyp, branch: 'right' } }, 1, 2), /opens left\/right/);
+  assert.throws(area({ hyperbola: { ...hyp, vertical: true } }), /needs branch: 'upper' or 'lower'/);
+  assert.throws(area({ hyperbola: { ...hyp, vertical: true, branch: 'left' } }), /needs branch/);
+  assert.throws(area({ hyperbola: { at: [0, 0], a: 1, b: -1, vertical: true, branch: 'upper' } }), /positive semi-axes/);
+});
+
+test('areas: a polyline edge fills along the stroke\'s own vertices — under y = (x − 1)/√x', () => {
+  // sampled exactly from the formula, as a page strokes it
+  const through = Array.from({ length: 41 }, (_, i) => {
+    const x = 0.25 + (i * 4.75) / 40;
+    return [x, (x - 1) / Math.sqrt(x)];
+  });
+  const out = buildGraph({
+    ...GRID, polylines: [{ through, arrows: false }],
+    areas: [{ top: { polyline: { through, arrows: false } }, from: 1, to: 4 }],
+  });
+  const [pg] = fills(out);
+  assert.deepEqual(pg[0], at([1, 0]), 'interpolated at from: (1, 0) on the chord');
+  const topEnd = pg.findIndex((p) => p[0] === at([4, 0])[0]);
+  assert.deepEqual(pg[topEnd], at([4, 1.5]), 'ends at (4, f(4)) = (4, 1.5)');
+  assert.deepEqual(pg.slice(topEnd + 1), [at([4, 0]), at([1, 0])], 'then back along y = 0');
+  const strokeVertices = new Set(polylines(out).flat().map((p) => p.join(',')));
+  const inner = pg.slice(1, topEnd);
+  assert.equal(inner.length, through.filter(([x]) => x > 1 && x < 4).length, 'one fill vertex per stroke vertex inside (1, 4)');
+  for (const p of inner) assert.ok(strokeVertices.has(p.join(',')), `fill vertex ${p} is not a stroke vertex`);
+  // a from/to between vertices is interpolated on the chord, not the formula
+  const [part] = fills(buildGraph({ ...GRID, areas: [{ top: { polyline: { through: [[0, 0], [2, 2], [4, 0]] } }, from: 1, to: 3 }] }));
+  assert.deepEqual([part[0], part.at(-3)], [at([1, 1]), at([3, 1])]);
+  assert.ok(part.some((p) => p.join() === at([2, 2]).join()), 'the corner vertex is kept');
+});
+
+test('areas: a polyline edge refuses a non-function or an interval outside its extent', () => {
+  const area = (through, from, to) => () => buildGraph({ ...GRID, areas: [{ top: { polyline: { through } }, from, to }] });
+  const vee = [[0, 0], [2, 2], [4, 0]];
+  assert.throws(area(vee, -1, 2), /undefined on part of \[-1, 2\]: its x-extent is \[0, 4\]/);
+  assert.throws(area(vee, 1, 4.5), /x-extent is \[0, 4\]/);
+  assert.throws(area([[0, 0], [2, 2], [1, 3], [4, 1]], 0.5, 3), /not a function of x on \[0\.5, 3\]: its x-values must strictly increase/);
+  assert.throws(area([[0, 0], [1, 1], [1, 2], [3, 2]], 0, 3), /strictly increase/, 'a vertical step is not a function');
+  assert.throws(area([[4, 0], [0, 0]], 1, 2), /strictly increase/, 'a right-to-left polyline is refused');
+  assert.throws(area([[0, 0]], 0, 1), /at least two finite/);
+  // a polyline that doubles back OUTSIDE the interval is fine
+  assert.equal(fills(buildGraph({ ...GRID, areas: [{ top: { polyline: { through: [[0, 1], [3, 1], [2, 2]] } }, from: 0.5, to: 1.5 }] })).length, 1);
+});
+
+test('areas: adding the circle, hyperbola, and polyline edges leaves an existing spec byte-identical', () => {
+  // the SHA-256 of this spec's SVG as the engine rendered it before the two
+  // families existed (graph-core.mjs at 724fae28)
+  const spec = {
+    xMin: -1, xMax: 4, yMin: -1, yMax: 5, unit: 30, tickLabels: true,
+    quadratics: [{ a: 1, arrows: false }], curves: [{ kind: 'sqrt', h: -1 }],
+    segments: [{ from: [2, 0], to: [2, 4] }],
+    areas: [
+      { top: { quadratic: { a: 1, arrows: false } }, bottom: { curve: { kind: 'sqrt', h: -1 } }, from: 1, to: 2 },
+      { top: 1.5, bottom: 0.5, from: -0.5, to: 0.5 },
+    ],
+  };
+  assert.equal(createHash('sha256').update(toSvgString(spec)).digest('hex'),
+    '93ee6f26fe9e9148f0ca9ef1f5007c92192e4de8b08b43c538cf14e0b2aac87c');
+});
+
+// --- xAxis / yAxis: false and xBareTicks / yBareTicks -------------------------
+// Source art often shows only the axis its window contains, and draws ticks
+// it does not number. Both options are opt-in: the default output is pinned
+// by the 1485-figure byte comparison and by every test above.
+
+/** the ±3px tick marks crossing a horizontal axis at px y = ay */
+const xTickMarks = (out, ay) => out.els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1'
+  && e.attrs.x1 === e.attrs.x2 && +e.attrs.y1 === ay - 3 && +e.attrs.y2 === ay + 3).map((e) => +e.attrs.x1);
+const yTickMarks = (out, ax) => out.els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1'
+  && e.attrs.y1 === e.attrs.y2 && +e.attrs.x1 === ax - 3 && +e.attrs.x2 === ax + 3).map((e) => +e.attrs.y1);
+
+test('xAxis: false leaves out an x-axis the window does not contain', () => {
+  const W = { xMin: -0.475, xMax: 1.137, yMin: 0.426, yMax: 1.93, unit: 100, grid: false, tickLabels: 'y', yTickStep: 0.5 };
+  const shown = buildGraph(W), hidden = buildGraph({ ...W, xAxis: false });
+  const horizontal = (out) => out.els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1' && e.attrs.y1 === e.attrs.y2 && +e.attrs.x2 - +e.attrs.x1 > 20);
+  assert.equal(horizontal(shown).length, 1, 'by default an x-axis runs along the bottom edge');
+  assert.equal(horizontal(hidden).length, 0, 'xAxis: false draws no x-axis line');
+  const letters = (out) => out.els.filter((e) => e.tag === 'text' && e.attrs.fontStyle === 'italic').map((e) => e.text);
+  assert.deepEqual(letters(hidden), ['y'], 'nor its letter');
+  const heads = (out) => out.els.filter((e) => e.tag === 'polygon').length;
+  assert.equal(heads(shown) - heads(hidden), 2, 'nor its two arrowheads');
+  assert.deepEqual(digitEls(hidden).map((e) => e.text), digitEls(shown).map((e) => e.text), 'the y digits are untouched');
+  // yAxis: false likewise, for a window right of x = 0
+  const yHidden = buildGraph({ xMin: 1, xMax: 4, yMin: -1, yMax: 2, tickLabels: 'x', yAxis: false });
+  assert.deepEqual(yHidden.els.filter((e) => e.tag === 'text' && e.attrs.fontStyle === 'italic').map((e) => e.text), ['x']);
+  assert.equal(toSvgString({ ...W, xAxis: true, yAxis: true }), toSvgString(W), 'true is the default');
+});
+
+test('xAxis / yAxis: false is refused where the axis is in the window or something rides it', () => {
+  assert.throws(() => buildGraph({ ...GRID, xAxis: false }), /xAxis: false hides the x-axis, but its line y = 0 is inside the window/);
+  assert.throws(() => buildGraph({ ...GRID, yAxis: false }), /line x = 0 is inside the window/);
+  const W = { xMin: -1, xMax: 1, yMin: 1, yMax: 3 };
+  assert.throws(() => buildGraph({ ...W, xAxis: false, tickLabels: true }), /set tickLabels to 'y' or false/);
+  assert.throws(() => buildGraph({ ...W, xAxis: false, xMarks: [{ at: 0.5 }] }), /xMarks have nothing to ride/);
+  assert.throws(() => buildGraph({ ...W, xAxis: 'no' }), /xAxis must be true \(the default\) or false/);
+});
+
+test('xBareTicks / yBareTicks: listed regular ticks are drawn without their digit', () => {
+  const W = { xMin: -4, xMax: 9, yMin: -10, yMax: 10, unit: 10, grid: false, tickLabels: true, xTickStep: 1, yTickStep: 3 };
+  const plain = buildGraph(W);
+  const bare = buildGraph({ ...W, xBareTicks: [-3, 3, 8], yBareTicks: [-9, 9] });
+  const row = (out, anchor) => digitEls(out).filter((e) => e.attrs.textAnchor === anchor).map((e) => e.text);
+  assert.deepEqual(row(bare, 'middle'), row(plain, 'middle').filter((t) => !['−3', '3', '8'].includes(t)), 'x loses only −3, 3, 8');
+  assert.deepEqual(row(bare, 'end'), ['−6', '−3', '3', '6'], 'y loses only −9 and 9');
+  assert.deepEqual(row(plain, 'end'), ['−9', '−6', '−3', '3', '6', '9']);
+  const ax = 46 + 4 * 10, ay = 26 + 10 * 10; // x = 0 and y = 0 in px
+  assert.deepEqual(xTickMarks(bare, ay), xTickMarks(plain, ay), 'every x tick mark is still drawn');
+  assert.deepEqual(yTickMarks(bare, ax), yTickMarks(plain, ax), 'every y tick mark is still drawn');
+  // the digit a window edge brings in (xMax 6.3 → a "6") is left off the same way
+  const edge = buildGraph({ ...GRID, xMax: 6.3, tickLabels: 'x', xBareTicks: [6] });
+  assert.ok(!digitEls(edge).some((e) => e.text === '6'));
+  // a 'pi' axis states its bare ticks in π units, like its step
+  const pi = buildGraph({ xMin: -0.5, xMax: 7, yMin: -1, yMax: 1, tickLabels: 'x', xTickFormat: 'pi', xTickStep: 0.5, xBareTicks: [1.5] });
+  assert.ok(!digitEls(pi).some((e) => e.text === '3π/2') && digitEls(pi).some((e) => e.text === 'π'));
+});
+
+test('xBareTicks / yBareTicks: a value that is not a numbered tick is refused', () => {
+  const W = { ...GRID, tickLabels: true };
+  assert.throws(() => buildGraph({ ...W, xBareTicks: [2.5] }), /xBareTicks 2\.5 is not a numbered tick of the x-axis/);
+  assert.throws(() => buildGraph({ ...W, yBareTicks: [7] }), /yBareTicks 7 is not a numbered tick/, 'outside the window');
+  assert.throws(() => buildGraph({ ...W, xBareTicks: [0] }), /xBareTicks 0 is not a numbered tick/, 'the unnumbered origin');
+  assert.throws(() => buildGraph({ ...GRID, tickLabels: 'y', xBareTicks: [2] }), /that axis has no numbered ticks/);
+  assert.throws(() => buildGraph({ ...W, xBareTicks: ['2'] }), /finite tick values/);
+  assert.throws(() => buildGraph({ ...W, xBareTicks: [2], xMarks: [{ at: 2, label: 'a' }] }), /already drawn bare by xBareTicks/);
 });
 
 // --- xMarks / yMarks: lettered axis marks ------------------------------------

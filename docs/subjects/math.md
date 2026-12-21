@@ -169,7 +169,7 @@ names):
 | `exact-log` | the WHOLE response is `integer? logarithm` or `\frac{logarithm}{logarithm or integer}`, optionally plus or minus one integer (in either order: `2+\ln9`), each logarithm taking a single variable, a numeral whose logarithm is irrational (`\log 100` fails), or a finished numeral fraction — integer halves in lowest terms, or a simplified numeral root over an integer or the reverse (`\ln\frac{1}{\sqrt2}`, `\tfrac12\ln\tfrac12`) — **and no decimal point anywhere**; the minus may sit on the numerator's logarithm (`\frac{-\ln 2}{2}`) but not twice or in the denominator, and the integer company is never 0 — for "enter the exact answer" asks whose key is a logarithm |
 | `exact-radical` | the WHOLE response is `coefficient? \sqrt[n]{radicand}` with no decimal point anywhere, and `simplified-radical` besides — for "enter the exact form" asks whose key is a radical. `simplified-radical` alone cannot serve them: it passes any response holding no radical, including a rational approximation $\tfrac{1140175425099138}{100000000000000}$ |
 | `exact` | no decimal point anywhere in the response, and nothing else — for an "in exact form" ask whose answer is a CONTAINER with no single shape: "Enter both solutions in exact form" keyed $(-\sqrt3,0),(\sqrt3,0)$, where demanding a radical would reject the $0$ member. The weakest of this family — compose it with a shape token whenever the response has a shape worth naming |
-| `summation` | the WHOLE response is `coefficient? \sum_{lower}^{upper} body`, one term and one factor, both bounds written — for "write the sum using summation notation" |
+| `summation` | the WHOLE response is `coefficient? \sum_{lower}^{upper} body`, one term and one factor, both bounds written, the coefficient any nonzero constant (`0.4`, `\frac{e-1}{100}`, `\frac{\pi}{12}`; never the index or another variable) — for "write the sum using summation notation" |
 | `single-logarithm` | exactly one logarithm in one term, and the term IS the logarithm (no outside coefficient — $2\log_2\sqrt{5x/y}$ is the Power Property left unapplied) — for "condense to one logarithm"; the argument's numeral work is finished — no numeral power or product (`\log_3(4^2)`, `\log_3(4\cdot4)`), no exponent arithmetic, every fraction reduced (`\ln\frac{6x^9}{3x^2}`, `\log_b\frac{28}{7}`, `\log\frac{15}{24}` fail); a `\cdot` inside the argument passes unless it multiplies two numerals (`\log_8(5x\cdot13y)` fails against `\log_8(65xy)`) |
 | `mixed-number` | a whole number and a proper fraction |
 | `improper-fraction` | $\tfrac{a}{b}$ with $\lvert a\rvert \ge \lvert b\rvert$ |
@@ -214,7 +214,7 @@ names):
 | `degrees` | one term, ending in $^\circ$, on a plain numeric head — for "convert $\tfrac{5\pi}{4}$ radians to degrees", where the engine grades the two spellings equal. The head is a finished count: a decimal, or a fraction or mixed number held to `lowest-terms`'s rule ($\tfrac{45}{2}^\circ$ and $22\tfrac12^\circ$ pass; $\tfrac{720}{3}^\circ$, $(600-360)^\circ$ fail); a labelled bare count (`A=27.7`) is `form` |
 | `radians` | no degree symbol anywhere — the mirror ask |
 | `differential` | alone, on a key `<expression> d<variable>` (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`, `(\cos x-x\sin x)dx`; the variable is the letter after the key's last `d`, a Greek letter included) — for "find the differential $dy$", where the engine reads `dx` as the product $d\cdot x$. It changes how the value is compared: a leading `d<letter>=` label (`dy=`, `dV=`) is dropped, every `d<variable>` of the response is read as one symbol, and the response is compared with the key's coefficient times it — so `(…)dx`, `…\,dx`, `…\cdot dx`, a sum with `dx` on every term (`\cos x\,dx-x\sin x\,dx`), `dx` in a numerator (`-\frac{dx}{(x+1)^2}`) and `dx` written first are all `correct` when the coefficient is an equivalent writing. The coefficient with no `dx` is `form` ("multiply it by $dx$"), and so is one whose `dx` does not multiply all of it (`\cos x-x\sin x\,dx`: "put it in parentheses before $dx$"); an unevaluated `\frac{d}{dx}(…)` or `(…)'` is `form` as on any key; a wrong coefficient, or the differential of another letter (`dt` for `dx`), is `incorrect`. Not read: another token beside it, a list, a key with two `d<variable>` (key the sum as `(…)dx`) — the lint refuses each (`differentialKeyProblem`) *(December 14, 2026)* |
-| `plus-constant` | alone, on a key `<expression>+C` (`-\cos x+C`) — for a general antiderivative or an indefinite integral, where the engine reads `C` as one more variable. It changes how the value is compared: a label is dropped (`y=`, `F(x)=`, `\int\sin x\,dx=`); the response's top-level terms holding a letter and none of the key's variables are its constants; with those and the key's `+C` set aside, response minus key must be CONSTANT — one number at every sample point where the key is real, the response real wherever the key is — so `C-\cos x`, `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against `\frac{x^{2}}{2}-x-2\cos(2x)+C` are `correct`. One constant written `+C` or `+c` is `correct`; none is `form` ("a general antiderivative ends in $+C$"); any other writing of it (`+K`, `+2C`, `-C`, `+C_1`, two constants) is `form` ("write its arbitrary constant as $+C$, once"); an `\int` left standing in the answer is `form`; a wrong antiderivative is `incorrect`. Against `\ln|x|+C` the response `\ln x+C` is `incorrect` (not real where the key is) and `\ln(-x)+C` too; against a key `\ln x+C`, `\ln|x|+C` is `correct` — key the book's `\ln|x|`. Not read: another token beside it, a list, a key with `C` inside its expression or with no `+C` term (`constantKeyProblem`, a lint error) *(December 14, 2026)* |
+| `plus-constant` | alone, on a key `<expression>+C` (`-\cos x+C`) — for a general antiderivative or an indefinite integral, where the engine reads `C` as one more variable. It changes how the value is compared: a label is dropped (`y=`, `F(x)=`, `\int\sin x\,dx=`); the response's top-level terms holding a letter and none of the key's variables are its constants; with those and the key's `+C` set aside, response minus key must be CONSTANT — one number at every sample point where the key is real, the response real wherever the key is — so `C-\cos x`, `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against `\frac{x^{2}}{2}-x-2\cos(2x)+C` are `correct`. One constant written `+C` or `+c` is `correct`; none is `form` ("a general antiderivative ends in $+C$"); any other writing of it (`+K`, `+2C`, `-C`, `+C_1`, two constants) is `form` ("write its arbitrary constant as $+C$, once"); an `\int` left standing in the answer is `form`; a wrong antiderivative is `incorrect`. Against `\ln|x|+C` the response `\ln x+C` is `incorrect` (not real where the key is) and `\ln(-x)+C` too; against a key `\ln x+C`, `\ln|x|+C` is `correct` — key the book's `\ln|x|`. Not read: another token beside it, a list, a key with `C` inside its expression or with no `+C` term (`constantKeyProblem`, a lint error) *(December 14, 2026)* A second writing the book prints (the answer key's barless `\frac13\sec^{-1}(\frac{x}{3})+C` beside the rule's `|x|` key) goes in the fill-in's `accept="…"`, further keys separated by `;;`, each graded as the key is and held to the same key rules; an `\int` left standing in a response against a key holding none is `form` before anything is evaluated. |
 | `denominator:<n>` | that exact denominator — for equivalent-fraction asks, which are deliberately **not** reduced |
 | `solved:<variable>` | one written equation with that variable alone on one side and absent from the other — for "Solve the formula $7x+y=11$ for $y$", where equation-equivalence grading accepts the printed formula retyped; the variable is named because a formula can arrive solved for the *other* side ($x=5y-10$). An inequality counts the same way (`y\ge-2x+3` is solved for $y$; `2x+y\ge3` is not). Composed with other tokens, those tokens read the side the variable equals (equation forms such as `slope-intercept-form` still read the whole): `solved:a single-fraction reduced-fraction` refuses `a=\frac{2b}{2bc-2}`, and `solved:w expanded distributed no-like-terms` refuses `w=2(v+3)+1` — `solved:` alone passes an unfinished right side, so a formula or variation key that is a fraction or a combined sum declares its value form too; the cleared variable denominator `xy=16` grades equal to `y=\frac{16}{x}`, which is why a solve-for key keeps its `solved:` form |
 
@@ -579,6 +579,16 @@ alone, in three ways:
    touch a stroke at its tick (5.3's 12/13 against the unit circle's rim), a
    mark with no `label` draws the tick and the label stays a `texts` entry
    clear of it.
+6. **`xBareTicks` / `yBareTicks` draw regular ticks without their digit** —
+   the source's unnumbered ticks, or a digit a window edge brings in that the
+   art lacks: `"xBareTicks":[-3,3,8],"yBareTicks":[-9,9]` (π units on a
+   `'pi'` axis). Never trim the window to suppress a digit; a value that is not
+   a numbered tick of that axis is an error.
+7. **`xAxis: false` / `yAxis: false` leave out an axis the window does not
+   contain** — the one the engine would otherwise draw along the grid edge
+   (a window $y\in[0.43,1.93]$ whose art shows only the y-axis:
+   `"xAxis":false,"tickLabels":"y"`). It is an error where the axis's zero
+   line is inside the window, or where that axis is numbered or carries marks.
 
 **Write line labels with no `labelSide`/`labelAt` pins first** and let the
 engine choose — a pin is honored even into a collision, so state one only to
@@ -723,7 +733,16 @@ cross, both lobes fill). A function is a bare number (a constant;
 `bottom` defaults to `0`) or one entry of an analytic family tagged by
 its singular name: `line`
 (non-vertical), `quadratic` (not `sideways`), `cubic`, `polynomial`,
-`rational`, or `curve`, written exactly as in that family's list. The edge
+`rational`, `curve`, `circle`, `hyperbola`, or `polyline`, written exactly as in that
+family's list. A `circle` adds `arc: "upper"` or `"lower"` and refuses an
+interval outside $h\pm r$ — `{"circle":{"at":[3,0],"r":3,"arc":"upper"}}`
+on $[3,6]$ is the quarter of $(x-3)^2+y^2=9$; a `hyperbola` must be
+`vertical: true` and adds `branch: "upper"` or `"lower"` —
+`{"hyperbola":{"at":[0,0],"a":1,"b":1,"vertical":true,"branch":"upper"}}`
+is $y=\sqrt{1+x^2}$; a `polyline` fills along its own `through` vertices,
+interpolated at `from` and `to`, and refuses x-values that do not strictly
+increase over the interval or an interval outside its x-extent —
+`{"polyline":{"through":[[0,0],[2,2],[4,0]]}}`. The edge
 runs through the vertices of the same entry's stroke, and the fill is
 clipped to the grid; a function undefined anywhere on the interval (a pole,
 a square root of a negative) is an error. An area has no stroke and no
@@ -764,8 +783,9 @@ When a graph's window never reaches the origin — a year axis, a dollar axis �
 grouping off per axis with `xTickGrouping: false` so a year reads 1975 rather
 than 1,975. Where the source numbers only one axis, `tickLabels` also takes
 `'x'` or `'y'` to label that axis alone. The tick options `xTickOffset` /
-`yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, and the
-lettered marks `xMarks` / `yMarks` are described under the graph-core rules
+`yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, the
+lettered marks `xMarks` / `yMarks`, `xBareTicks` / `yBareTicks`, and
+`xAxis` / `yAxis` are described under the graph-core rules
 above.
 Every arrowhead the engine draws — axis, line, curve, `figure` arrow mark,
 number-line annotation — is one shape, 10 px long and 7 wide (apex 39°; a

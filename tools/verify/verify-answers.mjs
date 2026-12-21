@@ -107,6 +107,23 @@ function asAssignment(expr) {
   return null;
 }
 
+/**
+ * Letters the question declares as an index over a range: `$i=1,2,\ldots,n$`,
+ * "for $i=1$ to $n$", or a `\sum_{i=…}` printed in the stem.
+ */
+const INDEX_DECLARATIONS = [
+  /(?<![\\a-zA-Z])([a-zA-Z])\s*=\s*-?\w+\s*,\s*-?\w+\s*,\s*(?:\\[lc]?dots|\.\.\.|…)/g,
+  /\bfor\s+\$?\s*([a-zA-Z])\s*=\s*[^$]{1,20}?\$?\s+to\b/gi,
+  /\\sum\s*_\s*\{?\s*([a-zA-Z])\s*=/g,
+];
+function declaredIndices(question) {
+  const letters = new Set();
+  for (const pattern of INDEX_DECLARATIONS) {
+    for (const match of String(question ?? '').matchAll(pattern)) letters.add(match[1]);
+  }
+  return letters;
+}
+
 const RELATION_OPERATORS = new Set(['Equal', 'NotEqual', 'Less', 'LessEqual', 'Greater', 'GreaterEqual']);
 
 /**
@@ -506,6 +523,15 @@ function checkReexpression(question, answer, answerMode) {
       && !expr.symbol); // a bare symbol names the unknown; it is not a subject
   if (candidates.length !== 1) {
     return skip('re-expression', candidates.length === 0 ? 'no printed subject expression' : 'several printed expressions');
+  }
+  // "Find the sum of the values of $4+3i$ for $i=1,2,\ldots,100$" declares its
+  // letter an INDEX over a range — a given range of values, the same tell as a
+  // given value above — and the engine would read that `i` as the imaginary
+  // unit and compare a complex subject with the sum (Calculus Volume 1 §5.1,
+  // December 20, 2026). Only a subject spelling the declared letter is skipped.
+  const indices = declaredIndices(question);
+  if (indices.size > 0 && [...indices].some((letter) => new RegExp(`(?<![\\\\a-zA-Z])${letter}(?![a-zA-Z])`).test(candidates[0].raw))) {
+    return skip('re-expression', 'prompt declares a summation index over a range');
   }
   if (MIXED_NUMBER_PRODUCT_RE.test(candidates[0].raw) || MIXED_NUMBER_PRODUCT_RE.test(answer)) {
     return skip('re-expression', 'mixed-number product (engine misparse)');

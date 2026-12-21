@@ -95,8 +95,13 @@ re-hashed. After the second fix round, ONE fresh re-checker for the chapter
 reads exactly what that round changed — each redrawn figure against the
 art, each replaced item, each rewritten hint — from a list the parent
 writes; it may run beside the blind solve, and an item it sends back is
-solved again. Its findings are a third fix message, which says that no
+solved again. The list also names every grader change made during the
+wave (a form, a range, a new parameter), so the re-checker re-probes the
+keys those changes reach. Its findings are a third fix message, which says that no
 `question=`, option, or key line may change except the ones it names.
+Every figure round finishes before the solve: a figure redrawn or a hint
+edited after it changes the item's hash and costs a second solver
+(Chapter 5: five items of 5.1 and 5.2).
 
 ## 4. The blind solve
 
@@ -137,7 +142,11 @@ new hash with a parent note.
 
 ## 5. Close-out
 
-1. `npm run ledger:merge -- $SP/solve/results`; each `selfcheck` gets a
+1. After any fix round that follows the blind solve (a re-checker's, a
+   flag's page fix), emit every page again and compare its hashes with the
+   answers file before anything is merged; each hash the file lacks goes
+   to a second fresh solver (the note at the end of this section). Then
+   `npm run ledger:merge -- $SP/solve/results`; each `selfcheck` gets a
    record with a note naming its source solution or, for an author item,
    the section text it rests on (`npm run ledger:list -- --unverified`
    must print none).
@@ -195,3 +204,16 @@ primitive 115k).
 Chapter 4, ten sections (December 14, 2026): about 6 million by Chapter 3's
 rates; the figures the parent still held at close-out are in
 `docs/history/math.md`.
+
+Chapter 5, seven sections in two waves (December 20, 2026), each agent's
+figure as written to `PARENT-NOTES.md` (an author's last round is missing
+where it was not shown): authors about 505k, 200k, 160k, 315k, 315k,
+325k, and 295k across two to four rounds; checkers 230k, 275k, 235k,
+205k, 180k, 160k, and 195k; two re-checkers 260k and 125k; four blind
+solvers 160k, 95k, 115k, and 55k (the fourth on five items changed after
+the solve); the errata Clerk 115k and the prep Clerk 50k — about 4.6
+million, before the parent and the kit (the engine agent 130k, the tools
+agent more than 185k across its grader and lint rounds), about 4.9
+million with it. A fifth solver, on 5.5's exercises 307 and 309 after
+their options changed, cost 58k; the self-check record Clerk 60k; the
+close-out documentation agent 190k.

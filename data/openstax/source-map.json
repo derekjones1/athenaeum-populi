@@ -275,8 +275,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 6,
       "upstreamSections": 45,
-      "localChapters": 4,
-      "mappedSections": 29
+      "localChapters": 5,
+      "mappedSections": 36
     }
   },
   "sections": [
@@ -5076,6 +5076,69 @@
       "moduleId": "m53621",
       "sourceTitle": "Antiderivatives",
       "moduleSha256": "368612823e0e54e1f08bcdddcf0c9380d69ed13e6a3dea5075e01fef655a3eb1"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/01-approximating-areas.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.1",
+      "moduleId": "m53624",
+      "sourceTitle": "Approximating Areas",
+      "moduleSha256": "1043f5fad230e8fb0edf56188fa5ab6db09e493d48e3e489a73800d7d7dc825d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/02-the-definite-integral.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.2",
+      "moduleId": "m53631",
+      "sourceTitle": "The Definite Integral",
+      "moduleSha256": "12ffeaa33f9f990dedc128214239abb7fbef92d13556990bb1c79a6ec0ed223e"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/03-the-fundamental-theorem-of-calculus.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.3",
+      "moduleId": "m53632",
+      "sourceTitle": "The Fundamental Theorem of Calculus",
+      "moduleSha256": "be66e23207f24db0023b1fbb77de0807b3c8975c241a0694184c2aae02cf9abb"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.4",
+      "moduleId": "m53633",
+      "sourceTitle": "Integration Formulas and the Net Change Theorem",
+      "moduleSha256": "4c3a1b98efe28ee255f4a79670bf6d0535a522d0f6e9fbdf32aa2443f4bc33d6"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.5",
+      "moduleId": "m53634",
+      "sourceTitle": "Substitution",
+      "moduleSha256": "27089fed58e031e900aef0418adf6d417db2469a08e57d684f88adadb0d6ea17"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.6",
+      "moduleId": "m53635",
+      "sourceTitle": "Integrals Involving Exponential and Logarithmic Functions",
+      "moduleSha256": "7d1610ed9b7395c74669784cbaac9ba1ee74ce9e91788827b18837ad519539e0"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/05-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "5.7",
+      "moduleId": "m53636",
+      "sourceTitle": "Integrals Resulting in Inverse Trigonometric Functions",
+      "moduleSha256": "3446384aafb186d2242b5a722f1880b60f9ef923b176f8db4e0a7c7411eee123"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

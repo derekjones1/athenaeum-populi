@@ -200,3 +200,32 @@ test('extractPageProse drops a spec figure: its JSON is not page prose', () => {
   assert.deepEqual(sentences, ['Before the figure.', 'After the figure.']);
   assert.doesNotMatch(text, /ariaLabel|rising/);
 });
+
+test('a worked example\'s <solution> is source prose; an exercise\'s or a checkpoint\'s stays out', () => {
+  // Calculus Volume 1, Chapter 5 (December 20, 2026): every worked example's
+  // solution read ADDED because the module side dropped every <solution>.
+  const module = `<document xmlns="http://cnx.rice.edu/cnxml">
+  <metadata><content-id>m00000</content-id></metadata>
+  <content>
+    <example id="ex1"><exercise id="ex1-x">
+      <problem><para>Use substitution to find the antiderivative.</para></problem>
+      <solution><para>Then we integrate in the usual way and simplify the result.</para></solution>
+    </exercise></example>
+    <note class="checkpoint"><exercise id="cp1">
+      <problem><para>Use substitution to evaluate the integral.</para></problem>
+      <solution><para>The checkpoint answer is a quiet secret.</para></solution>
+    </exercise></note>
+    <section class="section-exercises"><exercise id="e1">
+      <problem><para>Evaluate the integral.</para></problem>
+      <solution><para>An exercise answer the page keys in a widget.</para></solution>
+    </exercise></section>
+  </content>
+</document>`;
+  const { text } = extractModuleProse(module);
+  assert.match(text, /integrate in the usual way and simplify the result/);
+  assert.doesNotMatch(text, /quiet secret/);
+  assert.doesNotMatch(text, /page keys in a widget/);
+  const whole = extractModuleProse(module, { includeSolutions: true }).text;
+  assert.match(whole, /quiet secret/);
+  assert.match(whole, /page keys in a widget/);
+});

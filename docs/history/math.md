@@ -1578,3 +1578,269 @@ definite integral under the value forms, `plus-constant` against 5.5 to
 5.7's substitution and logarithm keys, and what 5.2's "express the limit as
 an integral" asks of a learner — MathLive types `\int`, and the on-screen
 keyboard's reach to it on a phone is still unchecked.
+
+## Calculus Volume 1, Chapter 5 — Integration (December 20, 2026)
+
+Sections 5.1 to 5.7 from `docs/briefs/calculus/run.md`, in two waves (5.1
+to 5.4, then 5.5 to 5.7 with the first wave's rulings in the run facts).
+The chapter ships 294 graded components, 12 self-checks, and 52 figures;
+it asks 41 errata (4383 to 4423), 35 items reviewed and not errata, and 24
+reconciliation decisions of the source. Counts from `verify-section`:
+
+| Section | Graded (body + Practice) | Self-checks | Figures |
+|---|---|---|---|
+| 5.1 Approximating Areas | 49 (8 + 41: 31 fill-ins, 10 multiple choice) | 1 | 19 |
+| 5.2 The Definite Integral | 45 (7 + 38: 28 fill-ins, 10 multiple choice) | 3 | 16 |
+| 5.3 The Fundamental Theorem of Calculus | 52 (10 + 42: 36 fill-ins, 6 multiple choice) | 3 | 6 |
+| 5.4 Integration Formulas and the Net Change Theorem | 36 (5 + 31, all fill-ins) | 0 | 7 |
+| 5.5 Substitution | 41 (6 + 35: 25 fill-ins, 10 multiple choice) | 1 | 1 |
+| 5.6 Integrals Involving Exponential and Logarithmic Functions | 44 (9 + 35: 33 fill-ins, 2 multiple choice) | 3 | 3 |
+| 5.7 Integrals Resulting in Inverse Trigonometric Functions | 27 (5 + 22: 20 fill-ins, 2 multiple choice) | 1 | 0 |
+
+Twenty-eight run rulings were made (R1 to R17 before the wave on the
+grader, R18 to R27 in the first wave, R28 in the second; R8 amended twice,
+R13 corrected, R28 amended). The survivors are `calculus.md` rulings 57 to
+68, with additions to rulings 14, 23, 32, 35, 48, and 56, the "Figures"
+list, and the "Gates" list.
+
+**The grader, before the wave.** The probes found the shapes the chapter
+needed and four it could not take, each ruled rather than worked around:
+`summation` refused a coefficient holding $e$ (5.1's exercise 27, made a
+multiple choice); a key in $N$ followed by a bracket is invalid
+(`\frac{N(N+1)(2N+1)}{6}`); a bare `\sin x|\sin x|` misparses where
+MathLive's `\left|…\right|` reads; `\ln^2x` is invalid. A retyped definite
+integral is `form` under every value form, so an integral's form is chosen
+by its key alone (ruling 57).
+
+**Tools, during the run.**
+- *Figure engine* (`assets/js/lib/math/graph-core.mjs`,
+  `tools/figures/graph-core.test.mjs`, `docs/subjects/math.md`): `areas`
+  takes a `circle` edge (with `arc`), a vertical `hyperbola` (with
+  `branch`), and a `polyline` along the stroked entry's own vertices, so no
+  shaded edge is a fitted curve (5.2's Figures 5.16 and 5.24(b), 5.3's
+  Figure 5.29, which had been a degree-7 fit); `"xAxis":false` /
+  `"yAxis":false` leave out an axis whose zero line is outside the window;
+  `"xBareTicks"` / `"yBareTicks"` draw a regular tick without its digit
+  (graph-core tick rules 6 and 7). 1,484 existing figures render byte for
+  byte as before; 327 engine tests.
+- *Grader* (`assets/js/lib/math/check-answer.mjs` and its tests):
+  `summation` takes a decimal or constant coefficient (`0.4\sum…`,
+  `\frac{e-1}{100}\sum…`); inverse cotangent is evaluated on $(0,\pi)$ —
+  it had never been evaluated (NaN) — and inverse cosecant is read, after
+  a coefficient as well; `plus-constant` keeps a separate constant on each
+  side of the domain, so $\sec^{-1}\tfrac x3$ and $\sec^{-1}\tfrac{|x|}{3}$
+  now differ, both directions `incorrect`; an exact member typed against a
+  decimal list key's member is `form`; a Greek-letter key passes the
+  constant-key check; nested `\left|…\right|` bars are read under
+  `plus-constant`; and any response holding `\int` against a key holding
+  none is `form` before evaluation — **a hang on every book**: a typed
+  integral with symbolic limits (5.4's exercises 219 and 221) kept the
+  engine's `isEqual` busy for 90 seconds to two minutes and then answered
+  `incorrect`; it now answers in 0 to 2 ms.
+- *A new fill-in parameter, `accept`*: further keys, separated by `;;`,
+  each graded as the key is and held to the key rules (the shortcode
+  `layouts/shortcodes/fillin.html`, `assets/js/components/math/fill-in.js`,
+  `tools/lib/content.mjs`, `tools/lint/lints.mjs`, `check-answer.mjs`,
+  `tools/verify/probe-answer.mjs`; `math.md`, the `plus-constant` row). It
+  is opt-in and on two items: 5.7's exercise 417 and 5.6's exercise 341
+  (ruling 56).
+- *Lints and gates*: the rubric-coverage measure reads a superscript digit
+  and a Greek letter as their own tokens, so "sin²θ" covers `\sin^2\theta`
+  without the author spacing them apart (`tools/lint/lints.mjs`,
+  `rubricCoverageText`); the key-print lint (`tools/lint/lints-leaks.mjs`)
+  makes a Source note that prints the adjacent item's key, and a footer
+  that prints a fill-in's key, errors on the books in `KEY_PRINT_SCOPES` —
+  Calculus Volume 1 only, with no hit on it (ruling 66); `verify-answers`
+  skips the re-expression check where the stem declares a summation index
+  over a range, which it had read as the imaginary unit (5.1's checkpoint
+  5.2, "$4+3i$ for $i=1,2,\ldots,100$"; `tools/verify/verify-answers.mjs`).
+  Each with tests; 11,679 tests passed after the last grader round.
+
+**What the checkers and the solve found.** No wrong key in 294: seven
+checkers solved every item, two re-checkers read every change of the
+second and third fix rounds, and five blind solvers disagreed with none —
+294 graded items, 278 agree, 16 flagged and adjudicated, 0 disagree.
+5.5's exercises 307 and 309 were solved again by a fifth, fresh solver
+after the wave-2 re-checker's finding changed their options; both agree
+with the keys, and the counts are those of the final `solve:compare`
+over the seven pages. Twelve flags were two writings of
+one value, each graded correct; two flags were the grader and are ruled
+(below). The findings were of other kinds:
+- *The grader*, three times. The hang above (the wave-1 re-checker).
+  Exercises 417 and 401 of 5.7 graded right answers `incorrect` while the
+  side-constant change was landing (the 5.7 checker); the cause in 417 was
+  the source's key, $\tfrac12\sec^{-1}\tfrac x2+C,$ right only for $x>2$
+  where the integrand is defined for $x<-2$ too, so it is keyed in the
+  rule's own $|x|$ form with the barless writing in `accept` (R28, ruling
+  56); 401 and 415, whose integrands carry $|x|$ and $|t|$, keep the
+  source's barless keys. 5.3's exercise 199(b) graded the exact unrounded
+  total `incorrect` under `scientific-notation`; it takes `sig-figs:3
+  last-digit:0 scientific-notation` (ruling 48).
+- *A response defined on less than the key's domain*, found by the solve:
+  5.6's exercise 341, $\int\tfrac{e^{\ln(1-t)}}{1-t}\,dt$ keyed `t+C`,
+  graded the substitution's own result `-e^{\ln(1-t)}+C` `incorrect`. The
+  parent added it as the item's `accept` and remapped the solver's answer
+  to the new hash with a note.
+- *Leaks.* Source notes printed the corrected keys (5.4's exercise 225,
+  checkpoint 5.23), and 5.1's footer printed 8.03125: ruling 66 and the
+  key-print lint. 5.2's author item on the variable of integration keyed
+  the stem's one number. 5.3's exercise 163 had a hint that ruled out
+  every option but one, and two multiple choices that printed a
+  neighbouring fill-in's key.
+- *An item settled without the mathematics*, twice on the same two items.
+  5.5's exercises 307 and 309 ("show that the integral is zero") first had
+  the key as the only option with equal limits (the 5.5 checker); then,
+  with two equal-limit options, the key was the one option sharing a
+  feature with every other (the wave-2 re-checker). They are a 2×2 of two
+  features now (ruling 61).
+- *Kinds dropped.* 5.1's exercises 41 (a population table) and 57 (grid
+  squares) were the section's only exercises of their kinds; both are
+  asked (ruling 67), 57's third graph left unasked because the count does
+  not reproduce.
+- *Figures to the art.* 5.2's Figures 5.23(b) and 5.24(b) invented an
+  $x$-axis the art lacks, and several windows had been trimmed to lose a
+  digit the art draws unnumbered: the engine's axis and bare-tick opt-ins.
+  5.2's Figure 5.16 label had drifted off the grid because a `texts`
+  entry is anchored at its start, which the brief did not say.
+- *Errata wording.* The 417 erratum first called the source's answer
+  wrong; on the exercise's own interval $[2,6]$ it is right. Erratum 4421
+  says it departs from the form of the module's own rule and fails for
+  $x<-2.$
+
+**The parent's errors.**
+- *R8's first form* asked for "the source's transformed integral, the one
+  with the limits left in the old variable, one with a factor missed",
+  which left the key the only option with equal limits; the 5.5 checker
+  caught it, and its amendment still left the key identifiable by shape.
+- *R28's first scope* named exercises 401 and 415 beside 417; the 5.7
+  author found that their integrands carry the bars and their keys are
+  right as printed.
+- *R13* first sent a one-term expression key in $s,$ $p,$ or $R$ to ruling
+  32 (no form), and the parent's fix message then ruled `single-term`
+  without amending the run facts; the 5.4 checker reported the mismatch,
+  and R13 was corrected.
+- *Five items changed after the solve*: 5.1's two Graph 1 fill-ins (a hint
+  edit) and 5.2's exercises 71, 73, and 75 (figures redrawn for bare
+  ticks). A hash check before `ledger:merge` found them, and a fourth
+  solver solved them. run.md now has every figure round finish before the
+  solve and the hash check before the merge.
+
+**What the next chapter should know.**
+- The two-wave split held, and the second wave began with the first
+  wave's rulings in the run facts.
+- A grader change made during a wave can flip a key's probe; the
+  re-checker's list names the change and the keys it reaches.
+- `source:diff` omitted `<solution>` text through this chapter, so every
+  worked example's solution showed as ADDED. The tool was fixed at
+  close-out (below, "Applied") and the briefs say what it now reads.
+
+**Applied.**
+- `source:diff` reads an example's `<solution>` as source prose
+  (`tools/source/source-diff.mjs`, with a test); exercise and checkpoint
+  solutions stay out, since a page keys them in a widget. On 5.5 the ADDED
+  count fell from 5 to 0.
+- The source-key word comparison (`tools/verify/verify-source-keys.mjs`)
+  read two self-check answers that are the source's solutions verbatim as
+  departures (5.6 exercise 379, all mathematics; 5.5 exercise 313, prose
+  with mathematics): `\int` is now the integral glyph, the fraction
+  commands are dropped, and letter runs inside mathematics are read one
+  letter at a time, as MathML prints them. A chain with its limits swapped
+  and a reworded answer are still reported (tests).
+- A stray `$` in a footer passed `verify-section` and `npm run lint` and
+  stopped only the build. A new lint (`tools/lint/stray-dollar.mjs`, an
+  error under `content/math/calculus-volume-1/`, `STRAY_DOLLAR_SCOPES`)
+  refuses a paragraph or a `question=`, `hint=`, or `answerDisplay=` value
+  with an odd count of unescaped `$`.
+- The key-print lint is on for Calculus Volume 1, with no hit; the
+  other books' hits are below.
+- The grader's hang on a typed integral, the side constants, the inverse
+  cotangent and cosecant, nested bars, list-member exactness, and the
+  Greek-letter key check are fixed with tests.
+- The rubric-coverage tokenizer reads "sin²θ" whole, and the parent's
+  spacing workaround on 5.3's exercise 203 was removed.
+- 5.6's exercise 341 carries the substitution's own result in `accept`.
+- `calculus.md`, `author.md`, `checker.md`, and `run.md` carry the run's
+  rulings and corrections; the book's cover lists Chapter 5.
+
+**For Derek.**
+1. *The key-print lint finds 59 hits in other books*, where a footer or a
+   Source note prints a key of its own page. It is scoped to Calculus
+   Volume 1 until each book's hits are ruled (`KEY_PRINT_SCOPES` in
+   `tools/lint/lints-leaks.mjs`). Recommendation: a re-review pass per
+   book (`docs/re-review/README.md`) that rewords each clause to name the
+   item by where it is or what it asks, then that book's path added to the
+   scope. The hits, by book (page, line of the clause, key printed):
+   - *Precalculus (39), every one a footer:* 2.2 L1195 $x=-3$; 3.2 L1111
+     $x^2-4x+1$ and $-2x^2+8x-1$; 3.4 L1073
+     $-\tfrac18(x-2)^3(x+1)^2(x-4)$; 4.1 L992 $\sqrt2(\sqrt2)^x$; 4.2 L784
+     $(-\infty,\infty)$, $y=-2$, and $-2^x+3$; 4.7 L951 $-0.0666$ and
+     $x\ln(b)$; 5.1 L1182 $150^\circ$; 5.2 L752
+     $\left(-\tfrac{\sqrt2}{2},\tfrac{\sqrt2}{2}\right)$, $60^\circ$, and
+     $45^\circ$; 6.1 L736 $\sin(x)+2$; 6.2 L796
+     $\tfrac\pi8-\tfrac12$; 7.1 L518 $\cos\theta$; 7.2 L736 $-\tan\theta$;
+     7.3 L651 $\cos(2\theta)$; 7.4 L403 $\sin^2\theta$ and
+     $\tfrac{1+\sqrt3}{4}$; 7.6 L755 $8\sin(\tfrac{\pi}{12}t)+32$,
+     $5\cos(6\pi t)$, and 15.5; 8.2 L447 14.9 and 177.56; 8.6 L539
+     $5-\sqrt{\tfrac12x-3}$; 10.2 L776
+     $\tfrac{x^2}{400}-\tfrac{y^2}{3600}=1$; 10.4 L705
+     $\tfrac{x'^2}{3}+\tfrac{y'^2}{7}=1$ and
+     $\tfrac{y'^2}{4}-\tfrac{x'^2}{6}=1$; 10.5 L464 $x=-2$ and
+     $y=\tfrac52$; 11.1 L614 $a_n=a_{n-1}+n$; 11.2 L516 $a_n=a_{n-1}+9$;
+     11.3 L442 $293\cdot1.026^n$ and $a_n=\tfrac12a_{n-1}$; 12.1 L558
+     $2x^2+1$; 12.2 L519 $6+\sqrt5$; Knowledge Check 1–6 L629 3.43.
+   - *Intermediate Algebra (9), footers:* 3.4 L757 $15x+10y\ge500$; 5.3
+     L767 $y^3-8y^2+17y-6$ and $2x^3+5x^2-7x+20$; 6.1 L468
+     $3p(p^2-2pq+3q^3)$; 8.5 L561
+     $\tfrac{(\sqrt p+\sqrt2)^2}{p-2}$ and
+     $\tfrac{(\sqrt q-\sqrt{10})^2}{q-10}$; 9.2 L749
+     $(m-\tfrac52)^2$; 9.8 L608 $[1-\sqrt2,1+\sqrt2]$; Knowledge Check
+     1–6 L686 55.55.
+   - *Prealgebra (4), footers:* 4.5 L623 $\tfrac{11}{24}$ (two items);
+     9.6 L576 128.22; Knowledge Check 7–11 L700 9.32.
+   - *Elementary Algebra (3), footers:* 1.6 L616 $-\tfrac{13}{9}$ and
+     $\tfrac{17}{8}$; 3.6 L333 $s>1200000$.
+   - *Anatomy and Physiology (2), Source notes:* 9.1 L152 "the first
+     sternocostal joint"; 17.8 L83 "inhibin".
+   - *Chemistry (2), Source notes:* 6.4 L270 "Both Si and S"; 19.1 L563
+     "Al".
+2. *The `accept` parameter* is a change to the site's shared fill-in
+   component made during a content run: opt-in, on two items, linted like
+   a key. Recommendation: keep.
+3. *5.1's Figures 5.8 to 5.13* are drawn from the stated
+   $f(x)=(x-1)^3+4$ where the source's rectangles are not to scale
+   (erratum 4384); no key reads them, and the footer says so.
+   Recommendation: keep; look once at 5.1, "Forming Riemann Sums".
+4. *Engine limits accepted.* The origin's "0" is not printed where an axis
+   would strike it (5.1's exercises 43 and 45, 5.3's Figure 5.26, 5.5's
+   exercise 319); 5.2's Figures 5.23(b) and 5.24(b) keep a $y$-axis
+   arrowhead the art's plain line lacks; 5.5's 319 keeps a bottom
+   arrowhead and sets its $\tfrac{7\pi}{4}$ digit above the axis; 5.1's
+   $\Delta x$ braces are double-headed segments (there is no brace
+   primitive) and its $x_0,\dots,x_6$ rows are text under numbered ticks;
+   5.1's Figure 5.2 keeps its ticks and drops the art's stubs.
+   Recommendation: leave; they are the engine's house style, and a brace
+   primitive waits for a chapter that needs more than 5.1's.
+5. *Grader strictness accepted as the lesser fault.* Under `single-term`,
+   `36\cdot p`, `36\times p`, and `p\cdot36` are `form` (5.4); `\ln x+\ln(\cos x)+C`
+   against `\ln(x\cos x)+C` is `incorrect` where `\ln|x|+\ln|\cos x|+C` is
+   `correct` (5.6's exercise 333, by ruling 56's design); `exact` takes
+   some half-worked writings (5.4's checkpoint 5.22, 5.6's checkpoint
+   5.34). Recommendation: leave until a page needs otherwise.
+6. *The stray-`$` lint has one hit outside this book:* Biology 17.3,
+   `content/life-health-sciences/biology/17-biotechnology-and-genomics/03-whole-genome-sequencing.md`
+   line 21, "for about $1000", money written without `\$` and the only
+   `$` on the page (it renders, since nothing pairs with it). The lint is
+   an error under Calculus Volume 1 only (`STRAY_DOLLAR_SCOPES` in
+   `tools/lint/lints-leaks.mjs`). Recommendation: write it `\$1000` under
+   the re-review recipe, then drop the scope so the lint is an error on
+   every book.
+
+**Cost.** Every agent's figure was written to `PARENT-NOTES.md` as it
+reported, as run.md now asks: about 4.6 million subagent tokens for seven
+sections before the parent and the kit, about 4.9 million with the engine
+and tools agents — two waves, seven authors, seven checkers, two
+re-checkers, four blind solvers, a tools agent, an engine agent, and two
+Clerks. The per-agent figures are in run.md, "What the pilot cost".
+The fifth solver (307 and 309) cost 58k, the self-check record Clerk 60k,
+the close-out documentation agent 190k, and the agent that narrowed the
+source-key word comparison is counted in run.md.

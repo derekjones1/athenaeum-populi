@@ -241,7 +241,7 @@ export const PAIRED_SHORTCODES = Object.freeze({
  * grading nothing. `callout` is Hextra's own shortcode and is not listed.
  */
 export const SHORTCODE_PARAMS = Object.freeze({
-  fillin: new Set(['question', 'answer', 'answerDisplay', 'answerForm', 'answerMode', 'hint', 'placeholder']),
+  fillin: new Set(['question', 'answer', 'accept', 'answerDisplay', 'answerForm', 'answerMode', 'hint', 'placeholder']),
   multiplechoice: new Set(['question', 'answer', 'answerIndex', 'hint', 'mode']),
   graphplot: new Set(['question', 'answerDisplay', 'ariaLabel', 'hint', 'snap']),
   apfigure: new Set(['kind']),

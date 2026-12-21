@@ -8,7 +8,7 @@ import {
   DISCLOSED_DEVIATIONS, MODEL_COVERAGE_FLOOR,
   answerValues, checkCorpus, compact, isLifeSciencesPage, judgeFillin, judgeMultipleChoice, judgeSelfcheck, judgeTextin,
   keyedOptionIndex, keyedOptionIndices, keyPrintedInBody, latexNumbers, latexShape, mathmlValues, numberWords,
-  pageItems, readModule, skipLines, summaryLine, termAlternates, textNumbers, unitTotals, unprintableFillInTheBlank,
+  mathLettersApart, pageItems, printedMath, readModule, skipLines, summaryLine, termAlternates, textNumbers, unitTotals, unprintableFillInTheBlank,
   valuesAgree,
 } from './verify-source-keys.mjs';
 import { parseXml } from '../lib/openstax-source.mjs';
@@ -22,6 +22,41 @@ const mappedSections = JSON.parse(readFileSync(path.join(repositoryRoot, 'data/o
 const absentBundles = lock.bundleKeys.filter(
   (bundle) => !existsSync(bundleSourceDirectory(repositoryRoot, lock, bundle)),
 );
+
+/* ---- an all-mathematics model answer --------------------------------------- */
+
+test('an integral sign and a fraction read as the source MathML prints them', () => {
+  // Calculus Volume 1, Exercise 5.6 (fs-id1170572448465, December 20, 2026):
+  // the page's model answer is the source's chain verbatim, and "int" and
+  // "tfrac" left in the printed characters called it a 29% departure.
+  const question = 'Show that the integral from a to b of dt over t equals the integral from 1/b to 1/a of dt over t when 0 < a ≤ b.';
+  const solution = '∫ a b d x x = ln ( b ) \u2212 ln ( a ) = ln ( 1 a ) \u2212 ln ( 1 b ) = ∫ 1 / b 1 / a d x x';
+  const source = { checkQuestions: null, exercises: [{ id: 'fs-id1', problem: question, solution, options: [] }] };
+  const model = String.raw`$$\int_a^b\tfrac{dx}{x}=\ln(b)-\ln(a)=\ln\left(\tfrac{1}{a}\right)-\ln\left(\tfrac{1}{b}\right)=\int_{1/b}^{1/a}\tfrac{dx}{x}$$`;
+  assert.equal(printedMath(model), '∫abdxx=ln(b)-ln(a)=ln(1a)-ln(1b)=∫1/b1/adxx');
+  assert.equal(judgeSelfcheck({ question, model }, source).status, 'verbatim');
+  // \frac and \dfrac print no word either; a command that only begins with "frac" is not dropped.
+  assert.equal(printedMath(String.raw`$\dfrac{1}{a}=\frac{1}{a}$`), '1a=1a');
+  // A genuinely different all-mathematics answer — the limits left unswapped — is still reported.
+  const wrong = String.raw`$$\int_a^b\tfrac{dx}{x}=\ln(b)-\ln(a)=\ln\left(\tfrac{1}{a}\right)-\ln\left(\tfrac{1}{b}\right)=\int_{1/a}^{1/b}\tfrac{dx}{x}$$`;
+  assert.equal(judgeSelfcheck({ question, model: wrong }, source).status, 'diverges');
+});
+
+test('math in a prose model answer is read letter by letter, as MathML prints it', () => {
+  // Calculus Volume 1, Exercise 5.5 (fs-id1170571276371, December 20, 2026):
+  // TeX's "cx", "du", "dx" are one token each, the source's <mi>s one letter
+  // each, so a verbatim answer read 45%.
+  const question = 'Show that the average value of f(x) over an interval [a,b] is the same as the average value of f(cx) over the interval [a/c, b/c] for c > 0.';
+  const solution = 'Setting u = c x and d u = c d x gets you 1 b c \u2212 a c ∫ a / c b / c f ( c x ) d x = c b \u2212 a ∫ u = a u = b f ( u ) d u c = 1 b \u2212 a ∫ a b f ( u ) d u .';
+  const source = { checkQuestions: null, exercises: [{ id: 'fs-id1', problem: question, solution, options: [] }] };
+  const model = String.raw`Setting $u=cx$ and $du=c\,dx$ gets you $\tfrac{1}{\tfrac{b}{c}-\tfrac{a}{c}}\int_{a/c}^{b/c}f(cx)\,dx=\tfrac{c}{b-a}\int_{u=a}^{u=b}f(u)\tfrac{du}{c}=\tfrac{1}{b-a}\int_a^bf(u)\,du.$`;
+  assert.equal(judgeSelfcheck({ question, model }, source).status, 'verbatim');
+  // Prose outside the math and the words of \text{…} stay whole.
+  assert.match(mathLettersApart(String.raw`Setting $cx\text{ mol}$`), /Setting\s+c x\s+mol/);
+  // An answer whose words are not the source's is still reported.
+  const other = String.raw`Substituting $u=cx$ shows both averages equal $\tfrac{1}{b-a}\int_a^bf(u)\,du$ by linearity of integration over rescaled intervals.`;
+  assert.equal(judgeSelfcheck({ question, model: other }, source).status, 'diverges');
+});
 
 /* ---- the source's ways of naming an option -------------------------------- */
 

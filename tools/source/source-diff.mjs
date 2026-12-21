@@ -35,8 +35,9 @@
  *
  * MODULE prose: every XML tag under `<content>` is stripped after dropping
  * `<section class="…">` end-matter (multiple-choice, fill-in-the-blank,
- * true-false, matching, short-answer, critical-thinking) and `<solution>`
- * wholesale; everything else — notes, captions, glossary text — stays,
+ * true-false, matching, short-answer, critical-thinking) and every
+ * `<solution>` outside an `<example>` (a worked example's solution is body
+ * prose the page prints); everything else — notes, captions, glossary text — stays,
  * every `alt` attribute value is appended as its own sentence, and so are
  * the `<md:abstract>` list items (a Biology 2e module's objectives live
  * there, outside `<content>`; Microbiology's are a content section).
@@ -221,20 +222,25 @@ export function extractModuleProse(cnxml, { includeSolutions = false } = {}) {
     for (const child of node.children || []) collectText(child);
   };
   if (abstract) { collectText(abstract); parts.push('. '); }
-  const walk = (node) => {
+  const walk = (node, inExample = false) => {
     if (typeof node === 'string') { parts.push(node); return; }
     const name = localName(node);
     // With `includeSolutions` the end matter and its answers stay: that is
     // the text a page's model answers are traced against, since a Biology 2e
     // self-check's answer IS the source's solution to that exercise.
+    // A worked example's <solution> is body prose the page prints in full
+    // (a calculus example's "Let u = …, then …"), so it stays either way:
+    // dropping it reported every worked solution ADDED (Calculus Volume 1,
+    // Chapter 5, December 20, 2026). An exercise's or a checkpoint's solution
+    // stays out — the page keys it in a widget, never prints it as prose.
     if (!includeSolutions) {
       if (name === 'section' && EXCLUDED_END_MATTER_CLASSES.has((node.attributes?.class || '').toLowerCase())) {
         return;
       }
-      if (name === 'solution') return;
+      if (name === 'solution' && !inExample) return;
     }
     if (node.attributes?.alt) alts.push(node.attributes.alt);
-    for (const child of node.children || []) walk(child);
+    for (const child of node.children || []) walk(child, inExample || name === 'example');
   };
   if (content) walk(content);
   const raw = decodeXmlEntities(`${parts.join(' ')} ${alts.join('. ')}`);

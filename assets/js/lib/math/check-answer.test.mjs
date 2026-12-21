@@ -14,7 +14,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   ce, foldPrimes,
-  ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
+  acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
   preprocess, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, EXACT_VALUE_FEEDBACK,
 } from './check-answer.mjs';
@@ -3539,6 +3539,39 @@ test('two sigma sums compare term by term', async (t) => {
   }
 });
 
+// A sum's coefficient is any nonzero constant — a Riemann sum's Δx written as
+// a decimal or holding e (Calculus Volume 1 §5.1, December 20, 2026).
+const riemannLeft = '\\frac{4}{10}\\sum_{i=1}^{10}\\sqrt{4-(-2+4\\frac{(i-1)}{10})^2}';
+const logLeft = '\\frac{e-1}{100}\\sum_{i=1}^{100}\\ln(1+(e-1)\\frac{i}{100})';
+const sigmaCoefficients = [
+  [riemannLeft, riemannLeft, 'correct'],
+  ['0.4\\sum_{k=1}^{10}\\sqrt{4-(-2+0.4(k-1))^2}', riemannLeft, 'correct'],
+  ['0.4\\sum_{k=1}^{10}\\sqrt{4-(-2+0.4k)^2}', riemannLeft, 'incorrect'], // right endpoints
+  [logLeft, logLeft, 'correct'],
+  ['\\frac{e-1}{100}\\sum_{i=1}^{100}\\ln(1+(e-1)\\frac{i-1}{100})', logLeft, 'incorrect'], // left endpoints
+  ['\\frac{\\pi}{12}\\sum_{i=1}^{6}\\sin(\\frac{\\pi i}{12})', '\\frac{\\pi}{12}\\sum_{i=1}^{6}\\sin(\\frac{\\pi i}{12})', 'correct'],
+  // still refused: a bare number, two sums, a coefficient holding a variable
+  ['15', '\\sum_{n=1}^{5}n', 'form'],
+  ['\\sum_{n=1}^{2}n+\\sum_{n=3}^{5}n', '\\sum_{n=1}^{5}n', 'form'],
+  ['\\frac{x}{x}\\sum_{n=1}^{5}n', '\\sum_{n=1}^{5}n', 'form'],
+  ['\\frac{n}{n}\\sum_{n=1}^{5}n', '\\sum_{n=1}^{5}n', 'form'],
+];
+test('a sigma sum takes any constant coefficient', async (t) => {
+  for (const [typed, key, expected] of sigmaCoefficients) {
+    await t.test(`${typed}  vs  ${key}`, () => {
+      assert.equal(checkAnswer(typed, key, { form: 'summation' }), expected);
+    });
+  }
+  // shapes the value check would call incorrect first: the form alone refuses them
+  for (const typed of ['\\sum_{n=1}n', '\\sum^{5}n', 'i\\sum_{i=1}^{5}i', 'x\\sum_{i=1}^{5}i',
+    '\\theta\\sum_{n=1}^{5}n', '0\\sum_{n=1}^{5}n', '0.0\\sum_{n=1}^{5}n', '\\frac{\\sum_{n=1}^{2}n}{3}\\sum_{n=1}^{5}n']) {
+    assert.equal(checkFormAsGraded(typed, 'summation'), false, typed);
+  }
+  for (const typed of ['0.4\\sum_{k=1}^{10}k', '\\pi\\sum_{k=1}^{3}k', '2\\sqrt{3}\\sum_{k=1}^{3}k', '\\frac{e-1}{100}\\sum_{i=1}^{100}i']) {
+    assert.equal(checkFormAsGraded(typed, 'summation'), true, typed);
+  }
+});
+
 // A point with a ± in each coordinate names every sign combination
 // (Intermediate Algebra chapters 11–12 re-review, October 4, 2026).
 const independentSigns = [
@@ -5640,7 +5673,9 @@ test('without the differential token a differential key grades as it did', () =>
   assert.equal(checkAnswer(R`dy=2xe^{x^2}dx`, R`2xe^{x^{2}}dx`), 'incorrect');
   assert.equal(checkAnswer(R`-\cos x`, R`-\cos x+C`), 'incorrect');
   assert.equal(checkAnswer(R`-\cos x+5+C`, R`-\cos x+C`), 'incorrect');
-  assert.equal(checkAnswer(R`\int\sin x\,dx`, R`-\cos x+C`), 'incorrect');
+  // …except an integral left standing, `form` on every key that holds none
+  // (December 20, 2026: it is answered before anything evaluates it).
+  assert.equal(checkAnswer(R`\int\sin x\,dx`, R`-\cos x+C`), 'form');
 });
 
 test('a differential or plus-constant key that is not one is named', () => {
@@ -5804,4 +5839,112 @@ test('a response holding a letter against a number key is form, told the answer 
     ['0 V', '0', 'unit', 'whole-number'], [R`\frac{0kJ}{mol}`, '0', 'unit', 'whole-number']]) {
     assert.equal(checkAnswer(typed, key, form ? { form } : {}), expected, `${typed} against ${key}`);
   }
+});
+
+// Calculus Volume 1 §5.7 (December 20, 2026): the inverse cotangent on the
+// book's range (0, π), and the inverse cosecant, read at all.
+test('the inverse cotangent and cosecant evaluate on the book\'s ranges', () => {
+  const plus = { form: 'plus-constant' };
+  assert.equal(checkAnswer('-\\frac{1}{10}\\cot^{-1}(\\frac{2x}{5})+C', '\\frac{1}{10}\\tan^{-1}(\\frac{2x}{5})+C', plus), 'correct');
+  assert.equal(checkAnswer('-\\cot^{-1}x+C', '\\tan^{-1}x+C', plus), 'correct');
+  assert.equal(checkAnswer('\\cot^{-1}x+C', '\\tan^{-1}x+C', plus), 'incorrect');
+  assert.equal(checkAnswer('\\cot^{-1}(-1)', '\\frac{3\\pi}{4}'), 'correct');
+  assert.equal(checkAnswer('\\cot^{-1}(-1)', '-\\frac{\\pi}{4}'), 'incorrect');
+  assert.equal(checkAnswer('\\csc^{-1}(-2)', '-\\frac{\\pi}{6}'), 'correct');
+  assert.equal(checkAnswer('\\sec^{-1}(-2)', '\\frac{2\\pi}{3}'), 'correct');
+});
+
+// …and a general antiderivative compared below zero as well: the offset
+// there may differ from the positive side's, but must be one number.
+test('plus-constant reads the difference below zero as one number too', () => {
+  const plus = { form: 'plus-constant' };
+  assert.equal(checkAnswer('\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C', '\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})+C', plus), 'incorrect');
+  assert.equal(checkAnswer('\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})+C', '\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C', plus), 'incorrect');
+  assert.equal(checkAnswer('\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C', '\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C', plus), 'correct');
+  // a different constant on each side of a pole is still one antiderivative
+  assert.equal(checkAnswer('-\\tan^{-1}(\\frac{1}{x})+C', '\\tan^{-1}x+C', plus), 'correct');
+  assert.equal(checkAnswer('\\ln|2x|+C', '\\ln|x|+C', plus), 'correct');
+});
+
+// …and an exact list member against a rounded key is told to round.
+test('an exact member of a list against a rounded decimal key is form', () => {
+  const unordered = { form: 'decimal', mode: 'unordered' };
+  assert.equal(checkAnswer('-\\sqrt3,\\sqrt3', '-1.7321,1.7321', unordered), 'form');
+  assert.equal(checkAnswer('\\sqrt3,-\\sqrt3', '-1.7321,1.7321', unordered), 'form');
+  assert.equal(checkAnswer('-1.7321,\\sqrt3', '-1.7321,1.7321', unordered), 'form');
+  assert.equal(checkAnswer('-\\sqrt2,\\sqrt3', '-1.7321,1.7321', unordered), 'incorrect');
+  assert.equal(checkAnswer('-1.7321,1.7321', '-1.7321,1.7321', unordered), 'correct');
+  assert.equal(checkAnswer('-\\sqrt3,\\sqrt3', '-1.7321,1.7321', { form: 'decimal' }), 'form');
+  assert.equal(checkAnswer('\\sqrt3,-\\sqrt3', '-1.7321,1.7321', { form: 'decimal' }), 'incorrect');
+  assert.equal(describeFormFeedback('-\\sqrt3,\\sqrt3', 'decimal', '-1.7321,1.7321'), EXACT_VALUE_FEEDBACK);
+});
+
+// A plus-constant key in θ has a variable (Calculus Volume 1 §5.5, December 20, 2026).
+test('a plus-constant key written in a Greek letter is a key', () => {
+  const plus = { form: 'plus-constant' };
+  for (const [key, bare, wrong] of [
+    ['\\sin\\theta-\\frac{\\sin^3\\theta}{3}+C', '\\sin\\theta-\\frac{\\sin^3\\theta}{3}', '\\sin\\theta-\\frac{\\sin^3\\theta}{2}+C'],
+    ['\\frac{1}{33}(1-\\cos^3\\theta)^{11}+C', '\\frac{1}{33}(1-\\cos^3\\theta)^{11}', '\\frac{1}{3}(1-\\cos^3\\theta)^{11}+C'],
+  ]) {
+    assert.equal(constantKeyProblem(key, 'plus-constant'), null, key);
+    assert.equal(checkAnswer(key, key, plus), 'correct', key);
+    assert.equal(checkAnswer(bare, key, plus), 'form', bare);
+    assert.equal(checkAnswer(wrong, key, plus), 'incorrect', wrong);
+  }
+  assert.equal(constantKeyProblem('\\sin θ+C', 'plus-constant'), null);
+  assert.match(constantKeyProblem('\\pi+C', 'plus-constant'), /has no variable/);
+  assert.match(constantKeyProblem('π+C', 'plus-constant'), /has no variable/);
+});
+
+// Nested absolute-value bars as MathLive types them (Calculus Volume 1 §5.6, December 20, 2026).
+test('nested \\left|…\\right| bars are read', () => {
+  const plus = { form: 'plus-constant' };
+  assert.equal(checkAnswer('\\ln\\left|\\ln\\left|\\ln x\\right|\\right|+C', '\\ln(\\ln(\\ln x))+C', plus), 'correct');
+  assert.equal(checkAnswer('\\ln\\left|\\ln x\\right|+C', '\\ln(\\ln x)+C', plus), 'correct');
+  assert.equal(checkAnswer('\\left|\\left|x\\right|-1\\right|', '||x|-1|'), 'correct');
+  assert.equal(checkAnswer('\\left|\\left|x\\right|-1\\right|', '|x|-1'), 'incorrect');
+  assert.equal(checkAnswer('\\ln\\left|\\ln x+C', '\\ln(\\ln x)+C', plus), 'invalid');
+  assert.equal(checkAnswer('|x|-1|', '||x|-1|'), 'invalid');
+});
+
+// An integral left standing is `form` before anything evaluates it: the
+// engine's isEqual on `6\int_s^{2s}2x\,dx` against `18s^2` ran ~90 s
+// (Calculus Volume 1 §5.3, December 20, 2026).
+test('a typed integral against a key with none is form at once', () => {
+  for (const [typed, key, form] of [
+    ['6\\int_s^{2s}2x\\,dx', '18s^2', 'single-term'],
+    ['\\int_s^{2s}12x\\,dx', '18s^2', 'single-term'],
+    ['6\\left(\\int_{s}^{2s}2x\\,dx\\right)', '18s^2', 'single-term'],
+    ['\\int 2x\\,dx', 'x^2+C', 'plus-constant'],
+  ]) {
+    const started = Date.now();
+    assert.equal(checkAnswer(typed, key, { form }), 'form', typed);
+    assert(Date.now() - started < 2000, `${typed} took ${Date.now() - started} ms`);
+    assert.equal(describeFormFeedback(typed, form, key), 'That still asks for the integral — carry out the integration and enter the result.');
+  }
+  // the numeric case keeps its verdict and its sentence
+  assert.equal(checkAnswer('\\int_0^2x\\,dx', '2'), 'form');
+  assert.match(describeFormFeedback('\\int_0^2x\\,dx', '', '2'), /the answer is a number/);
+  // a key that holds the integral is graded as before
+  assert.equal(checkAnswer('\\int_0^2x\\,dx', '\\int_0^2x\\,dx'), 'correct');
+});
+
+// A fill-in's `accept` keys grade as the key does (Calculus Volume 1 §5.7,
+// December 20, 2026): the book's |x| rule keyed, the answer key's barless
+// writing accepted.
+test('an accept member is graded as the key is', () => {
+  const key = '\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C';
+  const options = { form: 'plus-constant', accept: '\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})+C' };
+  for (const typed of ['\\frac13\\sec^{-1}(\\frac{|x|}{3})+C', '\\frac13\\sec^{-1}(\\frac{x}{3})+C', '-\\frac13\\csc^{-1}(\\frac{x}{3})+C',
+    '-\\frac13\\csc^{-1}(\\frac{|x|}{3})+C', '\\frac13\\cos^{-1}(\\frac{3}{|x|})+C']) {
+    assert.equal(checkAnswer(typed, key, options), 'correct', typed);
+  }
+  assert.equal(checkAnswer('\\frac13\\sec^{-1}(\\frac{x}{3})', key, options), 'form');
+  assert.equal(checkAnswer('\\frac13\\sec^{-1}(3x)+C', key, options), 'incorrect');
+  // without the accept the barless writing is wrong for x < -3
+  assert.equal(checkAnswer('\\frac13\\sec^{-1}(\\frac{x}{3})+C', key, { form: 'plus-constant' }), 'incorrect');
+  // the inverse cosecant differs from the barless key by π/6 on both sides
+  assert.equal(checkAnswer('-\\frac13\\csc^{-1}(\\frac{x}{3})+C', '\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})+C', { form: 'plus-constant' }), 'correct');
+  assert.deepEqual(acceptedKeys(' a ;; b;;'), ['a', 'b']);
+  assert.equal(constantKeyProblem(options.accept, 'plus-constant'), null);
 });

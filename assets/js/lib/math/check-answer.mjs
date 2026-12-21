@@ -103,12 +103,40 @@ export const spellFractionPercents = (latex) => latex.replace(
     `${lead}\\left(${whole ? `${whole}+` : ''}\\frac{${numerator}}{${denominator}}\\right)\\cdot\\frac{1}{100}`,
 );
 
+/**
+ * The pinned engine boxes `\cot^{-1}u` as `Apply(InverseFunction(Cot), u)`
+ * and `\csc^{-1}u` as `Apply(Error(… Arccsc), u)`, neither of which evaluates
+ * (NaN), so every inverse-cotangent answer graded `incorrect` — the
+ * antiderivative `-\frac{1}{10}\cot^{-1}(\frac{2x}{5})+C` against its
+ * `\tan^{-1}` key included (Calculus Volume 1 §5.7, December 20, 2026). Each
+ * is spelled in the book's convention: $\cot^{-1}u=\tfrac{\pi}{2}-\tan^{-1}u$
+ * (range $(0,\pi)$, continuous at 0) and $\csc^{-1}u=\sin^{-1}(1/u)$ (range
+ * $[-\tfrac{\pi}{2},\tfrac{\pi}{2}]$ without 0, the engine's own `Arccsc`).
+ * `\sec^{-1}` already boxes to `Arcsec`, range $[0,\pi]$ without $\tfrac{\pi}{2}$.
+ */
+const isUnreadCot = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
+  && Array.isArray(json[1]) && json[1][0] === 'InverseFunction' && json[1][1] === 'Cot';
+const isUnreadCsc = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
+  && Array.isArray(json[1]) && json[1][0] === 'Error' && /Arccsc/.test(JSON.stringify(json[1]));
+const holdsUnreadInverse = (json) => Array.isArray(json)
+  && (json[0] === 'Arccot' || isUnreadCot(json) || isUnreadCsc(json) || json.some(holdsUnreadInverse));
+function readInverses(json) {
+  if (!Array.isArray(json)) return json;
+  if (isUnreadCot(json)) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[2])]];
+  if (json[0] === 'Arccot' && json.length === 2) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[1])]];
+  if (isUnreadCsc(json)) return ['Arcsin', ['Divide', 1, readInverses(json[2])]];
+  return json.map(readInverses);
+}
+
 const PARSE_CACHE_LIMIT = 256;
 const parseCache = new Map();
 function parseLatex(source) {
   if (parseCache.has(source)) return parseCache.get(source);
   const latex = spellFractionPercents(spellDegreesAsQuantity(source));
-  let expr = ce.parse(latex);
+  // `\csc^{-1}` is spelled as the engine's own `Arccsc` before parsing: its
+  // parse error turned `-\frac13\csc^{-1}(\frac{x}{3})` into a Tuple.
+  let expr = ce.parse(latex.replace(/\\csc\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arccsc}'));
+  if (holdsUnreadInverse(expr.json)) expr = ce.box(readInverses(expr.json));
   if (holdsNaN(expr.json)) expr = splitComplexQuotients(latex) ?? expr;
   if (parseCache.size >= PARSE_CACHE_LIMIT) parseCache.clear();
   parseCache.set(source, expr);
@@ -4032,6 +4060,28 @@ function isExactScalarFactor(factor) {
   return false;
 }
 
+/** Commands a constant coefficient may spell; any other (`\theta`, `\sum`) is refused. */
+const CONSTANT_COEFFICIENT_COMMANDS = new Set([
+  'frac', 'dfrac', 'tfrac', 'sqrt', 'pi', 'ln', 'log', 'sin', 'cos', 'tan', 'cdot', 'times', 'left', 'right',
+]);
+
+/**
+ * The coefficient written before a `\sum`: one or more factors that read as a
+ * nonzero constant — numerals (decimals too), fractions, radicals, π and the
+ * letter e, and nothing else. A free letter (the index or any variable), a
+ * second sum, or an unreadable prefix is not a constant.
+ */
+function isConstantCoefficient(prefix) {
+  const text = String(prefix ?? '').trim();
+  if (!text || !parseShapeFactors(text)) return false;
+  for (const [, name] of text.matchAll(/\\([a-zA-Z]+)/g)) {
+    if (!CONSTANT_COEFFICIENT_COMMANDS.has(name)) return false;
+  }
+  if (/[a-df-zA-Z]/.test(text.replace(/\\[a-zA-Z]+/g, ' '))) return false;
+  // A zero coefficient is the oldest decoration of all.
+  return !/^[\s0.]+$/.test(text.replace(/\\(?:cdot|times)\s*$/, ''));
+}
+
 /**
  * The one factor a single-term response rests on: `coefficient? factor`, where
  * the coefficient — when written at all — is an exact scalar. Null for
@@ -5360,15 +5410,25 @@ const FORM_PREDICATES = {
   // the question is value-equal to the sigma form, so the notation IS the
   // exercise.
   //
-  //   response := exact-scalar-coefficient? \sum_{lower}^{upper} body
+  //   response := constant-coefficient? \sum_{lower}^{upper} body
   //
-  // One term, one carrying factor, both bounds written and a non-empty body,
-  // so a sigma cannot be stapled onto the expanded sum it is meant to replace.
+  // One term, one sum, both bounds written and a non-empty body, so a sigma
+  // cannot be stapled onto the expanded sum it is meant to replace. The
+  // coefficient is any nonzero CONSTANT factor — a numeral (`2`, `0.4`,
+  // `\frac{4}{10}`) or a closed expression (`\frac{e-1}{100}`,
+  // `\frac{\pi}{12}`): a Riemann sum's Δx is the source's own coefficient
+  // (Calculus Volume 1 §5.1, December 20, 2026). Never one holding the index
+  // or another variable, and never a second `\sum`.
   summation: (latex) => {
-    const factor = singleCarryingFactor(bareLatex(latex));
+    const shape = formShape(bareLatex(latex));
+    if (!shape || shape.terms.length !== 1) return false;
+    const { text, factors } = shape.terms[0];
+    const factor = factors.at(-1);
     if (!factor || factor.exponent !== null || factor.atom.kind !== 'sum') return false;
     const { lower, upper, body } = factor.atom;
-    return Boolean(lower?.trim()) && Boolean(upper?.trim()) && Boolean(body.trim());
+    if (!(Boolean(lower?.trim()) && Boolean(upper?.trim()) && Boolean(body.trim()))) return false;
+    if (factors.length === 1) return true;
+    return isConstantCoefficient(text.slice(0, text.indexOf('\\sum')));
   },
   // "Condense … to one logarithm": the printed multi-log sum is value-equal
   // to the condensed form, so the response must be exactly one logarithm in
@@ -7548,10 +7608,13 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
 }
 
 export function describeFormFeedback(studentRaw, spec, answerRaw) {
-  if (answerRaw !== undefined && exactValueOfRoundedKey(studentRaw, answerRaw, spec)) return EXACT_VALUE_FEEDBACK;
+  if (answerRaw !== undefined && (exactValueOfRoundedKey(studentRaw, answerRaw, spec)
+    || exactMembersOfRoundedList(studentRaw, answerRaw, spec, true))) return EXACT_VALUE_FEEDBACK;
   const operator = answerRaw === undefined ? null : unevaluatedOperator(studentRaw, answerRaw);
   if (operator === 'derivative') return UNEVALUATED_DERIVATIVE_FEEDBACK;
   if (operator === 'limit') return UNEVALUATED_LIMIT_FEEDBACK;
+  // Against a number key the integral keeps the letter sentence it had.
+  if (operator === 'integral') return letterAgainstNumberKey(studentRaw, answerRaw, { form: spec }) ? NUMBER_KEY_FEEDBACK : UNEVALUATED_INTEGRAL_FEEDBACK;
   if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return NUMBER_KEY_FEEDBACK;
   const differential = answerRaw === undefined ? null : differentialVerdict(studentRaw, answerRaw, { form: spec });
   if (differential !== null) return (differential.verdict === 'form' && differentialFeedback(differential)) || describeAnswerForm(spec);
@@ -9529,11 +9592,19 @@ function writtenOperators(latex) {
   return { derivative: differentiates, limit: LIMIT_RE.test(text) };
 }
 
-/** 'derivative' or 'limit' when the response leaves one standing that the key does not, else null. */
+/** Any integral sign: `\int`, `\iint`, `\iiint`, `\oint`, or the glyph. */
+const WRITTEN_INTEGRAL_RE = /\\(?:i{1,3}nt|oint)(?![a-zA-Z])|[∫∬∭∮]/;
+
+/** 'derivative', 'limit' or 'integral' when the response leaves one standing that the key does not, else null. */
 function unevaluatedOperator(studentRaw, answerRaw) {
   if (answerRaw == null || studentRaw == null) return null;
   const sides = splitAtTopLevel(String(studentRaw), /^=/);
   const graded = sides.length > 1 ? sides.slice(1).join('=') : String(studentRaw);
+  // An integral left standing, against a key that holds none, is `form`
+  // before anything evaluates it: the engine's own integration of
+  // `6\int_s^{2s}2x\,dx` against `18s^2` ran two minutes (Calculus Volume 1
+  // §5.3, December 20, 2026) — a frozen tab — to return `incorrect`.
+  if (WRITTEN_INTEGRAL_RE.test(graded) && !WRITTEN_INTEGRAL_RE.test(String(answerRaw))) return 'integral';
   const response = writtenOperators(graded);
   if (!response.derivative && !response.limit) return null;
   const key = writtenOperators(answerRaw);
@@ -9579,6 +9650,38 @@ function exactValueOfRoundedKey(studentRaw, answerRaw, spec) {
   const target = Number(key[0]);
   const gap = Math.abs(value.re - target);
   return gap > 1e-12 * Math.max(1, Math.abs(target)) && gap <= 0.5 * 10 ** -key[1].length * (1 + 1e-9);
+}
+
+/**
+ * The same courtesy per member of a list: `-\sqrt3,\sqrt3` against the
+ * `decimal` key `-1.7321,1.7321` graded `incorrect` where `\sqrt3` against
+ * `1.7321` is told to round (Calculus Volume 1 §5.7, December 20, 2026).
+ * Every member must be right — as the key writes it, or as the exact value
+ * of its rounded member — and one at least exact; unordered keys match in
+ * any order.
+ */
+function exactMembersOfRoundedList(studentRaw, answerRaw, spec, unordered) {
+  if (!parseAnswerForm(spec).tokens.includes('decimal')) return false;
+  const keys = splitTopLevelCommas(answerRaw ?? '');
+  const members = splitTopLevelCommas(studentRaw ?? '');
+  if (keys.length < 2 || members.length !== keys.length || keys.length > 8) return false;
+  if (!keys.every((key) => /^-?\d*\.?\d+$/.test(preprocess(key).trim()))) return false;
+  // 'exact', 'same', or null for each member against each key member.
+  const fit = members.map((member) => keys.map((key) => {
+    if (exactValueOfRoundedKey(member, key, spec)) return 'exact';
+    return checkAnswer(member, key, {}) === 'correct' ? 'same' : null;
+  }));
+  const assign = (i, used, sawExact) => {
+    if (i === members.length) return sawExact;
+    for (let j = 0; j < keys.length; j += 1) {
+      if (used.has(j) || (!unordered && j !== i) || !fit[i][j]) continue;
+      used.add(j);
+      if (assign(i + 1, used, sawExact || fit[i][j] === 'exact')) return true;
+      used.delete(j);
+    }
+    return false;
+  };
+  return assign(0, new Set(), false);
 }
 
 /* ---------------------------------------------------------------------------
@@ -9731,7 +9834,12 @@ const ANTIDERIVATIVE_LABEL = /^[a-zA-Z](?:_\{p+\})?(?:\(\s*[a-zA-Z]\s*\))?$/;
 const PLAIN_CONSTANT_TERM = /^\+?\s*[Cc]$/;
 const CONSTANT_POINTS_REQUIRED = SAMPLES_REQUIRED + 1;
 
-const constantText = (raw) => preprocess(bracketsAsParentheses(String(raw ?? '').replace(/\\[,;:!]/g, ' '))).replace(/\\left\s*|\\right\s*/g, '').trim();
+const constantText = (raw) => preprocess(bracketsAsParentheses(String(raw ?? '').replace(/\\[,;:!]/g, ' '))).replace(/\\left\s*(?!\|)|\\right\s*(?!\|)/g, '').trim();
+
+// `\left|`/`\right|` are kept: with them dropped, nested bars
+// (`\ln\left|\ln\left|\ln x\right|\right|`, as MathLive types them) became
+// `\ln|\ln|\ln x||`, which the engine cannot pair, and graded `invalid`
+// (Calculus Volume 1 §5.6, December 20, 2026).
 
 /** The letters a writing uses as symbols: control words set aside, and Euler's e and the imaginary i. */
 const symbolLetters = (text) => (text.replace(/\\[a-zA-Z]+/g, ' ').match(/[a-zA-Z]/g) ?? []).filter((letter) => letter !== 'e' && letter !== 'i');
@@ -9771,10 +9879,11 @@ function constantDifference(responseExpr, keyExpr) {
   if (vars.length === 0) return false;
   const real = (value, side, assignment) => Number.isFinite(value.re) && Math.abs(value.im ?? 0) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(value.re))
     && !outsideRealDomain(side, assignment);
-  let offset = null;
+  const shared = { offset: null };
   let agreed = 0;
-  // 'agree', 'disagree', or 'skip'; `compare` false reads only whether the response is real.
-  const read = (point, compare) => {
+  // 'agree', 'disagree', or 'skip'; `compare` false reads only whether the
+  // response is real, and `state` holds the offset the points compare with.
+  const read = (point, compare, state = shared) => {
     const assignment = {};
     vars.forEach((name, j) => { assignment[name] = point(j); });
     const key = sampleValue(keyExpr, assignment);
@@ -9783,12 +9892,12 @@ function constantDifference(responseExpr, keyExpr) {
     // Read only for whether the response is real, a value the engine cannot
     // compute says nothing: it numericizes `-\frac{1}{8e^{4x}}` as NaN at
     // x = -7.83, where the key `-\frac{1}{8}e^{-4x}` is an ordinary number.
-    if (!compare && !Number.isFinite(response.re) && !outsideRealDomain(responseExpr, assignment)) return 'skip';
+    if ((!compare || state !== shared) && !Number.isFinite(response.re) && !outsideRealDomain(responseExpr, assignment)) return 'skip';
     if (!real(response, responseExpr, assignment)) return 'disagree';
     if (!compare) return 'skip';
     const difference = response.re - key.re;
-    if (offset === null) offset = difference;
-    return Math.abs(difference - offset) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(response.re), Math.abs(key.re)) ? 'agree' : 'disagree';
+    if (state.offset === null) state.offset = difference;
+    return Math.abs(difference - state.offset) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(response.re), Math.abs(key.re)) ? 'agree' : 'disagree';
   };
   for (const shift of SAMPLE_SHIFTS) {
     for (let i = 0; i < SAMPLE_POINTS.length && agreed < CONSTANT_POINTS_REQUIRED; i += 1) {
@@ -9797,18 +9906,24 @@ function constantDifference(responseExpr, keyExpr) {
       if (verdict === 'agree') agreed += 1;
     }
   }
-  const search = (points, compare) => {
+  const search = (points, compare, state = shared) => {
     for (let i = 0; i < points.length; i += 1) {
-      if (compare && agreed >= CONSTANT_POINTS_REQUIRED) break;
-      const verdict = read((j) => points[(i + 3 * j) % points.length], compare);
+      if (compare && state === shared && agreed >= CONSTANT_POINTS_REQUIRED) break;
+      const verdict = read((j) => points[(i + 3 * j) % points.length], compare, state);
       if (verdict === 'disagree') return false;
-      if (verdict === 'agree') agreed += 1;
+      if (verdict === 'agree' && state === shared) agreed += 1;
     }
     return true;
   };
   if (!search(DOMAIN_SEARCH_POINTS.filter((point) => point > 0), true)) return false;
   const positiveDecided = agreed >= CONSTANT_POINTS_REQUIRED;
-  if (!search(DOMAIN_SEARCH_POINTS.filter((point) => point < 0), !positiveDecided)) return false;
+  // Where the positive points decided, the points below zero keep an offset
+  // of their own: it may honestly differ across a pole, but it is still ONE
+  // number there. `\frac13\sec^{-1}(\frac{|x|}{3})` and
+  // `\frac13\sec^{-1}(\frac{x}{3})` agree for x > 3 and differ by
+  // $\pi-2\sec^{-1}(|x|/3)$ for x < -3, which no constant is (Calculus
+  // Volume 1 §5.7, December 20, 2026).
+  if (!search(DOMAIN_SEARCH_POINTS.filter((point) => point < 0), true, positiveDecided ? { offset: null } : shared)) return false;
   return agreed >= CONSTANT_POINTS_REQUIRED;
 }
 
@@ -9870,6 +9985,14 @@ function constantFeedback(constant) {
 const PLUS_CONSTANT_PROBLEM = 'a `plus-constant` key is one expression with the arbitrary constant added once, `<expression>+C` (`-\\cos x+C`), and `plus-constant` is declared alone';
 
 /** Why a `plus-constant` item's key cannot be graded as one, or null (the lint reports it). */
+/**
+ * A Greek-letter variable, named or typed — `\theta`, `\phi`, `θ` — and never
+ * `\pi`: a key in θ (`\sin\theta-\frac{\sin^3\theta}{3}+C`, Calculus Volume
+ * 1 §5.5, December 20, 2026) has a variable though `symbolLetters` counts only
+ * Latin letters. Read here alone, so the grading's own reading is unchanged.
+ */
+const GREEK_VARIABLE = /\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega)(?![a-zA-Z])|[α-ωϑϕ](?<!π)/;
+
 export function constantKeyProblem(answerRaw, spec, { mode } = {}) {
   const { tokens } = parseAnswerForm(spec);
   if (!tokens.includes('plus-constant')) return null;
@@ -9879,7 +10002,7 @@ export function constantKeyProblem(answerRaw, spec, { mode } = {}) {
   if (key === null) return `${PLUS_CONSTANT_PROBLEM} — this key has no \`+C\` term of its own, or more than one`;
   if (splitTopLevelCommas(key.expression).length > 1) return `${PLUS_CONSTANT_PROBLEM} — this key is a list`;
   if (key.letters.has('C')) return `${PLUS_CONSTANT_PROBLEM} — this key writes C inside its expression too`;
-  if (key.letters.size === 0) return `${PLUS_CONSTANT_PROBLEM} — this key's expression has no variable`;
+  if (key.letters.size === 0 && !GREEK_VARIABLE.test(key.expression)) return `${PLUS_CONSTANT_PROBLEM} — this key's expression has no variable`;
   if (INTEGRAL_RE.test(key.expression)) return `${PLUS_CONSTANT_PROBLEM} — this key leaves an integral standing`;
   if (parseValid(key.expression) === null) return `${PLUS_CONSTANT_PROBLEM} — what this key adds C to is not an expression the grader reads`;
   return null;
@@ -10009,11 +10132,36 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) forgetGradedSymbols();
   gradingDepth += 1;
   try {
-    return gradeAnswer(studentRaw, answerRaw, options);
+    return gradeWithAccepted(studentRaw, answerRaw, options);
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) forgetGradedSymbols();
   }
+}
+
+/**
+ * A fill-in's `accept`: further keys, separated by `;;` (a bar is TeX's
+ * absolute value), each graded exactly as the key is — the same answerForm
+ * and mode. "Find $\int\frac{dx}{x\sqrt{x^2-9}}$" is keyed with the book's
+ * rule `\frac13\sec^{-1}(\frac{|x|}{3})+C` and accepts the answer key's
+ * barless `\frac13\sec^{-1}(\frac{x}{3})+C`, right for x > 3 (Calculus
+ * Volume 1 §5.7, December 20, 2026).
+ */
+export const acceptedKeys = (accept) => String(accept ?? '').split(';;').map((member) => member.trim()).filter(Boolean);
+
+/** The key's verdict, or the best an accepted key gives: `correct` from any, else `form`/`unit` over `incorrect`. */
+function gradeWithAccepted(studentRaw, answerRaw, options) {
+  const { accept, ...rest } = options;
+  const verdict = gradeAnswer(studentRaw, answerRaw, rest);
+  const members = acceptedKeys(accept);
+  if (verdict === 'correct' || members.length === 0) return verdict;
+  let best = verdict;
+  for (const member of members) {
+    const other = gradeAnswer(studentRaw, member, rest);
+    if (other === 'correct') return 'correct';
+    if (best === 'incorrect' && (other === 'form' || other === 'unit')) best = other;
+  }
+  return best;
 }
 
 function gradeAnswer(studentRaw, answerRaw, options = {}) {
@@ -10090,6 +10238,8 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
       studentRaw = String(studentRaw ?? '').replace(APPROX_MEMBER_PREFIX, (match, lead, label) => `${lead}${label ? `${label}=` : ''}`);
     }
     const verdict = gradeResponse(studentRaw, answerRaw, options);
+    if (verdict === 'incorrect' && exactMembersOfRoundedList(studentRaw, answerRaw, options.form,
+      options.unordered === true || options.mode === 'unordered')) return 'form';
     // The right exponential model with its decimals not yet rounded as the
     // key rounds them is `form` (overPreciseModel), never `correct`.
     if (verdict === 'incorrect' && parseAnswerForm(options.form).tokens.includes('exponential-model')
@@ -10177,3 +10327,4 @@ function gradeResponse(rawStudent, answerRaw, options = {}) {
   // is wrong is never told to reduce a fraction that was not the answer.
   return formAcceptedAsWritten(written, options.form, answerRaw) ? 'correct' : 'form';
 }
+

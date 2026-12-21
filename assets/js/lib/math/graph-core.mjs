@@ -91,6 +91,17 @@
  *                        numbered tick digit is drawn, two marks at one `at`,
  *                        and an unknown key all throw.
  *
+ *   xBareTicks,yBareTicks [values] — regular ticks of a numbered axis drawn
+ *                        WITHOUT their digit (in step units: π units on a
+ *                        'pi' axis); every other tick is numbered as usual.
+ *                        A value that is not a numbered tick of that axis
+ *                        (or an axis tickLabels does not number) throws
+ *   xAxis,yAxis          false → leave out that axis (line, arrowheads,
+ *                        letter) where its zero line lies outside the window
+ *                        and the engine would draw it along the grid edge.
+ *                        Throws if the zero line is inside the window, or if
+ *                        that axis is numbered (tickLabels) or has marks
+ *
  *   points:  [{ at:[x,y], label?, labelSide?, labelNudge?, open? }]
  *             labelSide: 'e','w','n','s','ne','nw','se','sw' (else auto)
  *             labelNudge: [dx,dy] px offset applied to the placed label —
@@ -207,9 +218,16 @@
  *             entry of an existing family tagged by its singular name:
  *             { line:<lines entry> } (not vertical), { quadratic:… } (not
  *             sideways), { cubic:… }, { polynomial:… }, { rational:… }, or
- *             { curve:<curves entry> }. The edge is sampled on that family's
+ *             { curve:<curves entry> }, { circle:<circles entry + arc:
+ *             'upper'|'lower'> } (from/to inside the x-extent h ± rx), or
+ *             { hyperbola:<hyperbolas entry with vertical:true + branch:
+ *             'upper'|'lower'> }, or { polyline:<polylines entry> } (x
+ *             strictly increasing over [from, to], inside its x-extent;
+ *             the edge is its own vertices, interpolated at from and to).
+ *             The edge is sampled on that family's
  *             own stroke lattice, so it runs through the vertices of the same
- *             entry drawn as a stroke. Where top dips below bottom the fill
+ *             entry drawn as a stroke (a circle's exact arc is sampled
+ *             uniformly in angle, densest at its vertical tangents). Where top dips below bottom the fill
  *             still lies between them; the fill is clipped to the grid. It
  *             has NO stroke and no label (throws) — draw the bounding curve,
  *             the verticals, and any rectangle outline as strokes, and name
@@ -480,7 +498,7 @@ export function buildGraph(props) {
     smoothCurves = [], segments = [], guides = [],
     circles = [], hyperbolas = [], polylines = [], curves = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
-    xMarks = [], yMarks = [],
+    xMarks = [], yMarks = [], xAxis = true, yAxis = true, xBareTicks = [], yBareTicks = [],
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -835,8 +853,109 @@ export function buildGraph(props) {
   // so the fill's boundary runs through the stroke's own vertices. Top below
   // bottom is filled too (nonzero winding fills both lobes of a crossing),
   // and the polygon is clipped to the grid window.
-  const AREA_FAMILIES = ['line', 'quadratic', 'cubic', 'polynomial', 'rational', 'curve']
+  const AREA_FAMILIES = ['line', 'quadratic', 'cubic', 'polynomial', 'rational', 'curve', 'circle', 'hyperbola', 'polyline']
   const AREA_KEYS = new Set(['top', 'bottom', 'from', 'to'])
+  // The samples of a stroke lattice strictly inside [lo, hi], plus both ends.
+  function latticeEdge({ independentMin: m0, independentMax: m1, samples }, lo, hi) {
+    const ts = [lo]
+    for (let i = 0; i <= samples; i++) {
+      const t = m0 + (m1 - m0) * i / samples
+      if (t > lo && t < hi) ts.push(t)
+    }
+    ts.push(hi)
+    return ts
+  }
+  // { circle:{ at, r | rx+ry, arc:'upper'|'lower' } } — one half of a circles
+  // entry as y = k ± ry·√(1 − ((x−h)/rx)²). The stroke is an exact SVG arc, so
+  // every point of the equation lies on it; the edge is sampled uniformly in
+  // the ANGLE (≤ 0.25° and ≤ ½ px of arc per step), which crowds samples
+  // toward the vertical tangents at x = h ± rx where x-uniform sampling
+  // would leave a visible corner. The circle entry's own from/to (degrees,
+  // its stroked arc) play no part: the area's from/to choose the interval.
+  function circleEdge(c, where, from, to) {
+    const rx = c.rx ?? c.r, ry = c.ry ?? c.r
+    if (!Array.isArray(c.at) || c.at.length !== 2 || !c.at.every(Number.isFinite)
+      || !Number.isFinite(rx) || rx <= 0 || !Number.isFinite(ry) || ry <= 0) {
+      throw new Error(`${where} circle needs a finite at:[x,y] centre and a positive r (or rx and ry)`)
+    }
+    if (c.arc !== 'upper' && c.arc !== 'lower') {
+      throw new Error(`${where} circle needs arc: 'upper' or 'lower' — the half of the circle that is the function of x (got ${JSON.stringify(c.arc)})`)
+    }
+    const [h, k] = c.at
+    const eps = 1e-9 * rx
+    if (from < h - rx - eps || to > h + rx + eps) {
+      throw new Error(`${where} circle is undefined on part of [${from}, ${to}]: its x-extent is [${h - rx}, ${h + rx}]`)
+    }
+    const sign = c.arc === 'upper' ? 1 : -1
+    const angle = (x) => Math.acos(Math.min(1, Math.max(-1, (x - h) / rx)))
+    const t0 = angle(from), t1 = angle(to) // t0 > t1: angle falls as x rises
+    const span = t0 - t1
+    const n = Math.max(16, Math.ceil(span * (180 / Math.PI) * 4), Math.ceil(span * Math.max(rx * ux, ry * uy) * 2))
+    if (n > MAX_GENERATED_STEPS) throw new Error(`${where} circle would generate too many samples`)
+    const pts = []
+    for (let i = 0; i <= n; i++) {
+      const t = t0 - (span * i) / n
+      pts.push([i === 0 ? from : i === n ? to : h + rx * Math.cos(t), k + sign * ry * Math.sin(t)])
+    }
+    return pts
+  }
+  // { hyperbola:{ at, a, b, vertical:true, branch:'upper'|'lower' } } — one
+  // branch of a vertical hyperbolas entry, y = k ± a·√(1 + ((x−h)/b)²),
+  // sampled on that branch's own stroke lattice. A left/right opener's branch
+  // takes two y values at each x of its extent, so it is never a function of x.
+  function hyperbolaEdge(hyp, where, from, to) {
+    if (!Array.isArray(hyp.at) || hyp.at.length !== 2 || !hyp.at.every(Number.isFinite)
+      || !Number.isFinite(hyp.a) || hyp.a <= 0 || !Number.isFinite(hyp.b) || hyp.b <= 0) {
+      throw new Error(`${where} hyperbola needs a finite at:[h,k] centre and positive semi-axes a and b`)
+    }
+    if (!hyp.vertical) {
+      throw new Error(`${where} hyperbola opens left/right — each branch takes two y values at every x, so neither is a function of x (only a vertical: true hyperbola's upper or lower branch is)`)
+    }
+    if (hyp.branch !== 'upper' && hyp.branch !== 'lower') {
+      throw new Error(`${where} hyperbola needs branch: 'upper' or 'lower' (got ${JSON.stringify(hyp.branch)})`)
+    }
+    const [h, k] = hyp.at
+    const { a, b } = hyp
+    const sign = hyp.branch === 'upper' ? 1 : -1
+    const pointAt = (x) => [x, k + sign * a * Math.hypot(1, (x - h) / b)]
+    // the very lattice section 6c' strokes the branch on
+    const lattice = sampledDomain({ a }, { independentMin: xMin, independentMax: xMax, errorName: 'hyperbola' })
+    return latticeEdge(lattice, from, to).map(pointAt)
+  }
+  // { polyline:<polylines entry> } — the entry's own through points (its
+  // stroke vertices) strictly inside [from, to], with the edge interpolated
+  // linearly at from and to, so the fill is the stroke's own chords. Every
+  // segment that reaches into [from, to] must run left to right — one that
+  // doubles back makes the polyline no function of x there.
+  function polylineEdge(p, where, from, to) {
+    const through = p.through
+    if (!Array.isArray(through) || through.length < 2
+      || through.some((q) => !Array.isArray(q) || q.length !== 2 || q.some((n) => !Number.isFinite(n)))) {
+      throw new Error(`${where} polyline needs at least two finite [x,y] through points`)
+    }
+    let first = -1, last = -1
+    for (let i = 0; i + 1 < through.length; i++) {
+      const x0 = through[i][0], x1 = through[i + 1][0]
+      if (Math.min(x0, x1) > to || Math.max(x0, x1) < from) continue
+      if (!(x1 > x0)) {
+        throw new Error(`${where} polyline is not a function of x on [${from}, ${to}]: its x-values must strictly increase there (through[${i}] x = ${x0}, through[${i + 1}] x = ${x1})`)
+      }
+      if (first < 0) first = i
+      last = i + 1
+    }
+    const lo = first < 0 ? NaN : through[first][0], hi = first < 0 ? NaN : through[last][0]
+    if (!(lo <= from && hi >= to)) {
+      const xs = through.map((q) => q[0])
+      throw new Error(`${where} polyline is undefined on part of [${from}, ${to}]: its x-extent is [${Math.min(...xs)}, ${Math.max(...xs)}]`)
+    }
+    const run = through.slice(first, last + 1)
+    const yAt = (x) => {
+      const j = run.findIndex((q, i) => i > 0 && q[0] >= x)
+      const [x0, y0] = run[j - 1], [x1, y1] = run[j]
+      return x === x1 ? y1 : x === x0 ? y0 : y0 + ((y1 - y0) * (x - x0)) / (x1 - x0)
+    }
+    return [[from, yAt(from)], ...run.filter(([x]) => x > from && x < to), [to, yAt(to)]]
+  }
   function areaEdge(fn, where, from, to) {
     if (typeof fn === 'number') {
       if (!Number.isFinite(fn)) throw new Error(`${where} must be a finite number or a curve entry`)
@@ -848,6 +967,9 @@ export function buildGraph(props) {
     }
     const family = keys[0], entry = fn[family]
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`${where} ${family} must be a ${family} spec object`)
+    if (family === 'circle') return circleEdge(entry, where, from, to)
+    if (family === 'hyperbola') return hyperbolaEdge(entry, where, from, to)
+    if (family === 'polyline') return polylineEdge(entry, where, from, to)
     if (family === 'line') {
       const [A, B] = lineAnchors(entry)
       if (![...A, ...B].every(Number.isFinite)) throw new Error(`${where} line needs finite anchors`)
@@ -873,14 +995,7 @@ export function buildGraph(props) {
           && trimmed.independentMax >= Math.min(hi, full.independentMax)) lattice = trimmed
       } catch { /* an unusable trim: keep the window's lattice */ }
     }
-    const { independentMin: m0, independentMax: m1, samples } = lattice
-    const ts = [lo]
-    for (let i = 0; i <= samples; i++) {
-      const t = m0 + (m1 - m0) * i / samples
-      if (t > lo && t < hi) ts.push(t)
-    }
-    ts.push(hi)
-    const pts = ts.map(opts.pointAt)
+    const pts = latticeEdge(lattice, lo, hi).map(opts.pointAt)
     if (!pts.every((p) => Number.isFinite(p[0]) && Number.isFinite(p[1]))) {
       throw new Error(`${where} ${family} is undefined on part of [${from}, ${to}]`)
     }
@@ -920,16 +1035,39 @@ export function buildGraph(props) {
   const axisX = xMin <= 0 && xMax >= 0
     ? px([0, 0])[0]
     : xMax < 0 ? gx1 : gx0 // negative-only: zero is right; positive-only: left
+  // xAxis: false / yAxis: false leave out an axis whose zero line lies
+  // outside the window — the one the engine would otherwise draw along the
+  // grid edge, which source art often does not show (a window y ∈ [0.4, 2]
+  // drawn with only its y-axis). An axis the window contains is never left
+  // out, and a left-out axis carries nothing that rides it.
+  for (const [name, show, lo, hi, axis] of [['xAxis', xAxis, yMin, yMax, 'x'], ['yAxis', yAxis, xMin, xMax, 'y']]) {
+    if (show !== true && show !== false) throw new Error(`${name} must be true (the default) or false`)
+    if (show) continue
+    const zero = axis === 'x' ? 'y = 0' : 'x = 0'
+    if (lo <= 0 && hi >= 0) throw new Error(`${name}: false hides the ${axis}-axis, but its line ${zero} is inside the window — only an axis drawn along the grid edge may be left out`)
+    if (tickLabels === true || tickLabels === axis) throw new Error(`${name}: false leaves out the ${axis}-axis, so its ticks have nothing to ride — set tickLabels to '${axis === 'x' ? 'y' : 'x'}' or false`)
+    if ((axis === 'x' ? xMarks : yMarks).length) throw new Error(`${name}: false leaves out the ${axis}-axis, so ${axis}Marks have nothing to ride`)
+  }
   const xA0 = xMin < 0 ? gx0 - OVER + AH : axisX
   const yA1 = yMin < 0 ? gy1 + OVER - AH : axisY
-  add('line', segAttrs([xA0, axisY], [gx1 + OVER - AH, axisY], { strokeWidth: '1' }))
-  add('line', segAttrs([axisX, gy0 - OVER + AH], [axisX, yA1], { strokeWidth: '1' }))
-  arrowhead([gx1 + OVER, axisY], [1, 0], AW)
-  arrowhead([axisX, gy0 - OVER], [0, -1], AW)
-  if (xMin < 0) arrowhead([gx0 - OVER, axisY], [-1, 0], AW)
-  if (yMin < 0) arrowhead([axisX, gy1 + OVER], [0, 1], AW)
-  obstacles.push([[gx0 - OVER, axisY], [gx1 + OVER, axisY]], [[axisX, gy0 - OVER], [axisX, gy1 + OVER]])
-  solidInk.push([[xA0, axisY], [gx1 + OVER - AH, axisY]], [[axisX, gy0 - OVER + AH], [axisX, yA1]])
+  if (xAxis) {
+    add('line', segAttrs([xA0, axisY], [gx1 + OVER - AH, axisY], { strokeWidth: '1' }))
+  }
+  if (yAxis) {
+    add('line', segAttrs([axisX, gy0 - OVER + AH], [axisX, yA1], { strokeWidth: '1' }))
+  }
+  if (xAxis) arrowhead([gx1 + OVER, axisY], [1, 0], AW)
+  if (yAxis) arrowhead([axisX, gy0 - OVER], [0, -1], AW)
+  if (xAxis && xMin < 0) arrowhead([gx0 - OVER, axisY], [-1, 0], AW)
+  if (yAxis && yMin < 0) arrowhead([axisX, gy1 + OVER], [0, 1], AW)
+  if (xAxis) {
+    obstacles.push([[gx0 - OVER, axisY], [gx1 + OVER, axisY]])
+    solidInk.push([[xA0, axisY], [gx1 + OVER - AH, axisY]])
+  }
+  if (yAxis) {
+    obstacles.push([[axisX, gy0 - OVER], [axisX, gy1 + OVER]])
+    solidInk.push([[axisX, gy0 - OVER + AH], [axisX, yA1]])
+  }
   // Tight ink box of a text node, for collision scoring. Exact advance
   // widths (no fit-pass safety), ascent/descent bounds of the glyphs this
   // stack actually inks — the fit pass keeps its own wider margins.
@@ -941,12 +1079,14 @@ export function buildGraph(props) {
 
   // axis letters just off the arrow tips — registered as label obstacles, so
   // an auto-placed label cannot print over the x/y letter
-  add('text', { x: fmt(gx1 + OVER - 2), y: fmt(axisY - 8), fontSize: String(FS), fill: 'currentColor', textAnchor: 'end', fontStyle: 'italic' }, xLabel)
-  add('text', { x: fmt(axisX + 8), y: fmt(gy0 - OVER + 10), fontSize: String(FS), fill: 'currentColor', fontStyle: 'italic' }, yLabel)
-  const xLetterBox = tightBox(gx1 + OVER - 2, axisY - 8, xLabel, 'end', FS, true)
-  const yLetterBox = tightBox(axisX + 8, gy0 - OVER + 10, yLabel, 'start', FS, true)
-  labelBoxes.push(xLetterBox, yLetterBox)
-  strokeGapBoxes.push(xLetterBox, yLetterBox)
+  if (xAxis) add('text', { x: fmt(gx1 + OVER - 2), y: fmt(axisY - 8), fontSize: String(FS), fill: 'currentColor', textAnchor: 'end', fontStyle: 'italic' }, xLabel)
+  if (yAxis) add('text', { x: fmt(axisX + 8), y: fmt(gy0 - OVER + 10), fontSize: String(FS), fill: 'currentColor', fontStyle: 'italic' }, yLabel)
+  const letterBoxes = [
+    ...(xAxis ? [tightBox(gx1 + OVER - 2, axisY - 8, xLabel, 'end', FS, true)] : []),
+    ...(yAxis ? [tightBox(axisX + 8, gy0 - OVER + 10, yLabel, 'start', FS, true)] : []),
+  ]
+  labelBoxes.push(...letterBoxes)
+  strokeGapBoxes.push(...letterBoxes)
   if (caption) labelBoxes.push(tightBox(W / 2, 14, caption, 'middle', FS))
 
   if (tickLabels !== undefined && tickLabels !== true && tickLabels !== false
@@ -954,6 +1094,29 @@ export function buildGraph(props) {
     throw new Error("tickLabels must be true, false, 'x', or 'y'")
   }
   const digitAt = { x: [], y: [] } // math positions where a numbered tick digit is drawn
+  const bareAt = { x: [], y: [] } // regular ticks drawn without their digit (xBareTicks / yBareTicks)
+  // xBareTicks / yBareTicks: regular ticks of a numbered axis that are drawn
+  // but not numbered (source art's unnumbered ticks, or a digit at a window
+  // edge the art lacks). Values are tick positions in that axis's step units
+  // (π units on a 'pi' axis), each one a tick the axis actually draws.
+  const bareLists = { x: xBareTicks, y: yBareTicks }
+  for (const axis of ['x', 'y']) {
+    const name = `${axis}BareTicks`, list = bareLists[axis]
+    if (!Array.isArray(list) || !list.every((v) => typeof v === 'number' && Number.isFinite(v))) {
+      throw new Error(`${name} must be an array of finite tick values`)
+    }
+    if (list.length && !(tickLabels === true || tickLabels === axis)) {
+      throw new Error(`${name} leaves regular ticks of the ${axis}-axis unnumbered, but that axis has no numbered ticks — turn them on with tickLabels, or draw bare ticks as ${axis}Marks`)
+    }
+  }
+  const bareMatched = { x: new Set(), y: new Set() }
+  const isBare = (axis, m, format) => {
+    const scale = format === 'pi' ? Math.PI : 1
+    const i = bareLists[axis].findIndex((v) => Math.abs(v * scale - m) < 1e-9 * Math.max(1, Math.abs(m)))
+    if (i < 0) return false
+    bareMatched[axis].add(i)
+    return true
+  }
   if (tickLabels) {
     // `true` labels both axes; 'x' or 'y' labels one — source art sometimes
     // numbers only the axis the discussion reads from.
@@ -1009,6 +1172,11 @@ export function buildGraph(props) {
     for (const [mx, text] of xTicks) {
       if (originShown && Math.abs(mx) < GEOMETRY_EPSILON) continue
       const cx = px([mx, 0])[0]
+      if (isBare('x', mx, xTickFormat)) {
+        bareAt.x.push(mx)
+        add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
+        continue
+      }
       digitAt.x.push(mx)
       add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(cx), y: fmt(axisY + 4 + tickFS + xTickOffset), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'middle' }, text }
@@ -1018,6 +1186,11 @@ export function buildGraph(props) {
     for (const [my, text] of yTicks) {
       if (originShown && Math.abs(my) < GEOMETRY_EPSILON) continue
       const cy = px([0, my])[1]
+      if (isBare('y', my, yTickFormat)) {
+        bareAt.y.push(my)
+        add('line', segAttrs([axisX - 3, cy], [axisX + 3, cy], { strokeWidth: '1' }))
+        continue
+      }
       digitAt.y.push(my)
       add('line', segAttrs([axisX - 3, cy], [axisX + 3, cy], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(axisX - 6 - yTickOffset), y: fmt(cy + 4), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'end' }, text }
@@ -1052,6 +1225,12 @@ export function buildGraph(props) {
       el.attrs.y = fmt(+el.attrs.y + (clearTop - bb[1]))
       yDigitBoxes[i] = dropped
     })
+    for (const axis of ['x', 'y']) {
+      const bad = bareLists[axis].find((_, i) => !bareMatched[axis].has(i))
+      if (bad !== undefined) {
+        throw new Error(`${axis}BareTicks ${bad} is not a numbered tick of the ${axis}-axis (its ticks are multiples of ${axis}TickStep inside the window, the origin excepted)`)
+      }
+    }
     labelBoxes.push(...xDigitBoxes, ...yDigitBoxes)
     strokeGapBoxes.push(...xDigitBoxes, ...yDigitBoxes)
     xDigits.forEach((el, i) => tickDigits.push({ el, box: xDigitBoxes[i], axis: 'x' }))
@@ -1094,6 +1273,9 @@ export function buildGraph(props) {
       if (italic !== true && italic !== false) throw new Error(`${where} italic must be true or false`)
       if (digitAt[axis].some((v) => Math.abs(v - at) < GEOMETRY_EPSILON)) {
         throw new Error(`${where} at ${at} sits on a numbered tick digit of the ${axis}-axis — turn that axis's digits off (tickLabels) or drop the mark`)
+      }
+      if (bareAt[axis].some((v) => Math.abs(v - at) < GEOMETRY_EPSILON)) {
+        throw new Error(`${where} at ${at} is a regular tick already drawn bare by ${axis}BareTicks — drop one of the two`)
       }
       if (seen.some((v) => Math.abs(v - at) < GEOMETRY_EPSILON)) throw new Error(`${where} repeats at ${at} — one mark per position`)
       seen.push(at)

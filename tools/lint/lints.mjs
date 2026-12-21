@@ -274,7 +274,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // grader itself, so the trivially-satisfiable-prompt check grades a printed
 // value exactly the way a learner's submission would be graded.
 import {
-  ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
+  acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
   splitTopLevelCommas, stripGroupingCommas,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
@@ -314,6 +314,20 @@ import { phraseCoverage } from '../lib/openstax-source.mjs';
 // Chemistry holds a checkpoint to the stricter reading: a run of the model
 // answer's words, read through its TeX and markup.
 import { isWordRun } from '../lib/rubric-run.mjs';
+
+/**
+ * A checkpoint and its model answer as the coverage measure reads them: a
+ * superscript digit glyph and a Greek letter each stand as their own token,
+ * so the checkpoint "sin²θ" reads as "sin² θ" and the model answer's
+ * `\sin^2\theta`, and "dθ" as "d θ" and `d\theta` — the author need not
+ * space notation apart to pass (Calculus Volume 1 Chapter 5, December 20,
+ * 2026). Applied to both sides alike.
+ */
+export function rubricCoverageText(text) {
+  return String(text ?? '')
+    .replace(/[\u00B2\u00B3\u00B9\u2070\u2074-\u2079]/g, (glyph) => ` ${glyph} `)
+    .replace(/[\u0391-\u03A9\u03B1-\u03C9]/g, (letter) => ` ${letter} `);
+}
 import { OUTCOME_LEGEND, withoutOutcomeLegend } from '../verify/verify-replay.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -3017,6 +3031,12 @@ export function lintHugo(src, filename = '', options = {}) {
       const shapeProblem = differentialKeyProblem(params.answer, params.answerForm, { mode: params.answerMode })
         ?? constantKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
       if (shapeProblem) err(index, `${where}: ${shapeProblem}`);
+      // …and each `accept` member is a key of the same shape (`;;`-separated).
+      for (const member of acceptedKeys(params.accept)) {
+        const memberProblem = differentialKeyProblem(member, params.answerForm, { mode: params.answerMode })
+          ?? constantKeyProblem(member, params.answerForm, { mode: params.answerMode });
+        if (memberProblem) err(index, `${where}: accept member ${JSON.stringify(member)}: ${memberProblem}`);
+      }
       // A rule used to sit here forbidding `answerForm` beside a comma
       // answer, because the grader returned from its list paths before the
       // form was ever checked and the declared token silently graded nothing.
@@ -3722,7 +3742,7 @@ export function lintHugo(src, filename = '', options = {}) {
           if (!isWordRun(checkpoint, modelPart)) {
             err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} is not a run of the model answer's words — copy the clause from the model answer (capitals, punctuation, and the plain-text spelling of its math aside); do not reword it, and do not join two runs over the words between them`);
           }
-        } else if (phraseCoverage(checkpoint, modelPart) < 0.8) {
+        } else if (phraseCoverage(rubricCoverageText(checkpoint), rubricCoverageText(modelPart)) < 0.8) {
           err(index, `${where}: checkpoint ${JSON.stringify(checkpoint)} is not covered by the model answer's own words — a checkpoint restates a clause of the model answer, never adds one`);
         }
       }

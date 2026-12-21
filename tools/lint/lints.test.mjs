@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOOK_RULES, bookRulesFor, lintHugo, NAMED_FORM_ASKS, unworkedKey } from './lints.mjs';
+import { BOOK_RULES, bookRulesFor, lintHugo, NAMED_FORM_ASKS, rubricCoverageText, unworkedKey } from './lints.mjs';
+import { normalizeText } from '../lib/openstax-source.mjs';
 import { buildPracticeIndex, practiceItems } from '../lib/practice-index.mjs';
 import { checkAnswer, parseAnswerForm } from '../../assets/js/lib/math/check-answer.mjs';
 
@@ -3130,6 +3131,24 @@ test('selfcheck rubric checkpoints — covered clauses pass, everything else is 
   );
 });
 
+test('selfcheck rubric checkpoints — a superscript glyph or a glued Greek letter reads as its own token', () => {
+  const model = 'Substitute $u=\\sin\\theta$, so the integrand $\\sin^2\\theta\\cos\\theta\\,d\\theta$ becomes $u^2\\,du$.';
+  for (const [glued, spaced] of [['sin²θ', 'sin² θ'], ['dθ', 'd θ']]) {
+    for (const clause of [glued, spaced]) {
+      const errors = lintHugo(checkpointed(`${model}\n===CHECKS===\nthe integrand ${clause}\nbecomes u² du`), 'content/test.md').errors;
+      assert.equal(errors.length, 0, `${clause}: ${errors.join('; ')}`);
+    }
+    assert.equal(normalizeText(rubricCoverageText(glued)), normalizeText(rubricCoverageText(spaced)), glued);
+  }
+  assert.equal(normalizeText(rubricCoverageText('$\\sin^2\\theta$')), 'sin 2 theta');
+  assert.equal(normalizeText(rubricCoverageText('sin²θ')), 'sin 2 θ');
+  // a checkpoint bringing its own claim is still refused
+  assert(
+    lintHugo(checkpointed(`${model}\n===CHECKS===\nthe integrand tan²θ sec θ\nbecomes u² du`), 'content/test.md')
+      .errors.some((e) => e.includes('is not covered by the model answer')),
+  );
+});
+
 
 // ---- per-book practice floors and rubric requirements -----------------------
 
@@ -4426,4 +4445,11 @@ test('a differential or a general antiderivative declares its token alone, on a 
   assert.deepEqual(constant('-\\cos x+C'), []);
   assert.match(constant('-\\cos x').join('\n'), /no `\+C` term/);
   assert.match(constant('-\\cos x+C', 'plus-constant exact').join('\n'), /declared alone.*`exact` beside it/);
+});
+
+test('a fill-in may carry accept keys, each held to the key\'s shape', () => {
+  const item = (accept) => `{{< fillin\n  question="Find $\\int\\frac{dx}{x\\sqrt{x^2-9}}$."\n  answer="\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C"\n  accept="${accept}"\n  answerForm="plus-constant"\n  hint="Use the inverse secant rule."\n>}}`;
+  const errors = (accept) => lintHugo(item(accept), 'content/test.md').errors;
+  assert.deepEqual(errors('\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})+C').filter((e) => /accept|unknown|param/i.test(e)), []);
+  assert(errors('\\frac{1}{3}\\sec^{-1}(\\frac{x}{3})').some((e) => /accept member .*has no `\+C` term/.test(e)));
 });

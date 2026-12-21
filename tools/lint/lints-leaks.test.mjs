@@ -1,7 +1,8 @@
 import test from 'node:test';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import assert from 'node:assert/strict';
-import { ceTrailingPunctuation, directlyAboveLeak, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
+import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, handSetFormulas, keyPrintInScope, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
+import { shortcodes } from '../lib/content.mjs';
 
 const BIO = 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md';
 const AP = 'content/life-health-sciences/anatomy-physiology/01-an-introduction-to-the-human-body/07-medical-imaging.md';
@@ -1121,4 +1122,69 @@ test('life sciences: a Key-terms parenthesis between the headword and the dash i
   assert.ok(!hasError(page('- **protozoan** — (plural: protozoa) a unicellular eukaryotic organism, usually motile.'), /between the headword and the dash/, MICRO), 'after the dash');
   assert.ok(!hasError(page('- **lysis** — destruction of the host cell (by a phage).'), /between the headword and the dash/, MICRO), 'a parenthesis in the definition');
   assert.ok(!hasError('- **F plasmid** (fertility factor) — no Key terms heading.\n', /between the headword and the dash/, MICRO));
+});
+
+// ---- a Source note or the footer printing a key -----------------------------
+// Calculus Volume 1 §5.4 (December 20, 2026): a Source note printed its
+// fill-in's key and the next one's, another a checkpoint's "17.5", and the
+// footer a key — no gate caught them.
+
+test('a Source note may not print an adjacent fill-in or multiple-choice key; the footer no expression key', () => {
+  const fill = (question, answer) => `{{< fillin\n  question="${question}"\n  answer="${answer}"\n  hint="Reread the example."\n>}}`;
+  const page = (...parts) => `## Practice\n\n### Integrate\n\n${parts.join('\n\n')}\n`;
+  const items = (src) => ['fillin', 'multiplechoice'].flatMap((kind) => [...shortcodes(src, kind)].map((sc) => ({ kind, ...sc })))
+    .sort((a, b) => a.index - b.index);
+  const noteHits = (src) => sourceNoteKeyHits(src, items(src)).map((hit) => hit.key);
+
+  // the item's key and the next item's, spacing and \tfrac aside
+  const leak = page(
+    fill('Find $F(t)$.', 't^2-6t+18'),
+    '*Source note:* the source keys this $t^{2} - 6t + 18$ and the next $\\tfrac{3}{4}$.',
+    fill('Find the ratio.', '\\frac{3}{4}'),
+  );
+  assert.deepEqual(noteHits(leak), ['t^2-6t+18', '\\frac{3}{4}']);
+  assert.deepEqual(noteHits(page(fill('Find the time.', '17.5'), '*Source note:* the source prints 17.5 seconds.')), ['17.5']);
+  assert.deepEqual(noteHits(page(fill('Find the count.', '12500'), '*Source note:* the source prints $12{,}500$.')), ['12500']);
+  assert.deepEqual(noteHits(page(mc('Which is it?', 'the radius', ['the radius', 'the diameter']), '*Source note:* the source keys the radius.')), ['the radius']);
+  // a key inside a longer number, or across a heading, is not printed
+  assert.deepEqual(noteHits(page(fill('Find the time.', '17.5'), '*Source note:* the source prints 17.55 seconds.')), []);
+  assert.deepEqual(noteHits(page(fill('Find $F(t)$.', 't^2-6t+18'), '*Source note:* $t^2-6t+180$.')), []);
+  assert.deepEqual(noteHits(`## Practice\n\n### One\n\n${fill('Find it.', '17.5')}\n\n### Two\n\n*Source note:* 17.5 is the source's.\n`), []);
+  // only the nearest fill-in each way
+  assert.deepEqual(noteHits(page(fill('First.', '17.5'), fill('Second.', '4'), '*Source note:* the source prints 17.5.')), []);
+
+  // the footer: an expression or a 3+-figure decimal or fraction, never a count
+  assert.equal(footerExpressionKey('t^2-6t+18'), true);
+  assert.equal(footerExpressionKey('17.5'), true);
+  assert.equal(footerExpressionKey('\\frac{125}{4}'), true);
+  assert.equal(footerExpressionKey('2'), false);
+  assert.equal(footerExpressionKey('2019'), false);
+  assert.equal(footerExpressionKey('\\frac{1}{2}'), false);
+  assert.equal(footerExpressionKey('2.5'), false);
+  const footed = (answer, footer) => {
+    const src = `${page(fill('Find it.', answer))}\n<small>${footer}</small>\n`;
+    return footerExpressionKeyHits(src, items(src)).map((hit) => hit.key);
+  };
+  assert.deepEqual(footed('t^2-6t+18', 'Changes: the key $t^2 - 6t + 18$ is the source\'s.'), ['t^2-6t+18']);
+  assert.deepEqual(footed('17.5', 'Changes: the checkpoint is keyed 17.5.'), ['17.5']);
+  assert.deepEqual(footed('2', 'Changes: 2 items are added.'), []);
+
+  // narrowed: a short key or a lone constant or radical in the footer, a
+  // one-digit key or a yes/no option in a note
+  for (const key of ['2\\pi', '\\frac{\\pi}{2}', '3e', '\\frac{3\\pi}{4}', '\\pi', '-\\infty', '\\sqrt3', '\\frac{\\sqrt2}{2}', 'y=3', 'x^2', 'a']) {
+    assert.equal(footerExpressionKey(key), false, key);
+  }
+  assert.equal(footerExpressionKey('2\\sqrt{3}x'), true);
+  assert.deepEqual(noteHits(page(fill('Find the state.', '5'), '*Source note:* the source prints 5.')), []);
+  assert.deepEqual(noteHits(page(mc('Is it?', 'no', ['yes', 'no']), '*Source note:* the source says no.')), []);
+
+  // errors on the scoped book only
+  const CALC = 'content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md';
+  assert.equal(keyPrintInScope(CALC), true);
+  assert.equal(keyPrintInScope(MATH), false);
+  assert(errorsOf(leak, CALC).some((e) => /a Source note prints "t\^2 - 6t \+ 18", the key of the adjacent fillin/.test(e)));
+  const footer = `${page(fill('Find it.', '17.5'))}\n<small>keyed 17.5</small>\n`;
+  assert(errorsOf(footer, CALC).some((e) => /the footer prints "17\.5"/.test(e)));
+  assert(!errorsOf(leak, MATH).some((e) => /a Source note prints/.test(e)), 'off outside the scope');
+  assert(!errorsOf(footer, MATH).some((e) => /the footer prints "17\.5"/.test(e)), 'off outside the scope');
 });

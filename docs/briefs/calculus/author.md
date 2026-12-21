@@ -43,7 +43,12 @@ model runs which agent").
    The PDF page images `$SP/pdf/chNN/p-NNN.png` are the visual authority for
    figures, tables and layout; the PDF is OLDER than the CNXML, so where
    they differ the CNXML wins and you report the difference. The answer
-   key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`.
+   key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`; a section's key can run
+   onto the page after the one the run facts list, the next section's
+   first key page (5.5's onto ak-743, 5.7's onto ak-747): open it before
+   you report a key missing. The PDF prints a module's Key Equations in
+   the chapter review at the chapter's end, not after the section; the
+   CNXML's table is the one you transcribe.
 
 Do not read `AGENTS.md`, `docs/history/`, or other subjects' playbooks.
 
@@ -93,7 +98,12 @@ element the table does not cover; do not improvise one.
 - Shared given data stands once, in an instruction line above its stems.
 - Every corrected claim, value, or label has a visible `*Source note:*`
   line at the place as well as its footer clause; a punctuation-only
-  correction has the footer clause alone (ruling 46).
+  correction has the footer clause alone (ruling 46). The note and the
+  clause say what the source got wrong and never print a key of the page
+  — not the corrected value or formula where an item asks it (ruling 66;
+  the key-print lint).
+- A key may be a Greek-letter expression ($\theta$ terms under
+  `plus-constant`); the grader and the constant-key check take it.
 - Before you finish, read down the page's multiple choices: the key's
   position varies wherever the options have no natural order, and no option
   prints a neighbouring item's key.
@@ -107,7 +117,8 @@ draws them; a "generic" curve is fitted to a formula recorded in your
 ledger; never `smoothCurves`. A letter or expression the source sets at a
 tick on an axis ($a,$ $L,$ $L+\varepsilon$) is an `xMarks`/`yMarks` entry,
 never a `texts` entry beside a bare axis; a label the source prints with no
-tick stays text. Render each spec while you work:
+tick stays text. A `texts` entry is anchored at its start, not its centre:
+its `at` is where the label begins. Render each spec while you work:
 `node tools/figures/render-figure.mjs graph '<spec>' > $SP/fig-<n>.svg`
 (an SVG; for a PNG to read beside the PDF page,
 `node tools/figures/render-page-figures.mjs <page> <out dir>`), and compare
@@ -121,6 +132,14 @@ finish.
 
 1. `npm run verify-section -- <page>` with zero ✗, `npm run lint` with no
    error on your page, `npm run source:diff -- <page>` read line by line.
+   `source:diff` reads a worked example's `<solution>` as source prose
+   (an exercise's or a checkpoint's solution stays out: the page keys it
+   in a widget), so an ADDED sentence inside an example is a real one.
+   Settle every figure against the art (window, axes, every tick the art
+   draws) in the first rounds: the blind solve reads the page after the
+   last fix round, and a hint edit or a figure redrawn after it changes
+   the item's hash and costs a second solve (5.1's and 5.2's five items in
+   Chapter 5).
 2. Write `$SP/ledger-<N.M>.md`: for every graded item — source exercise or
    checkpoint id and number, component, key, form, your independent
    derivation in one line, probe results; for every figure — source figure

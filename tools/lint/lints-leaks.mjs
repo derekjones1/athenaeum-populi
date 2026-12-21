@@ -84,6 +84,7 @@
  */
 import { bookKeyOf, blankPreservingOffsets, maskCode, mathSpans, shortcodes, SHORTCODE_PARAMS } from '../lib/content.mjs';
 import { strictTextProblems } from '../lib/katex.mjs';
+import { strayDollarHits } from './stray-dollar.mjs';
 // The real textin grading normalizer, so a "printed key" here means printed
 // in exactly the sense check-text.mjs would grade a retyped copy of it.
 import { foldedForms, matchesForm, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
@@ -853,6 +854,127 @@ function footerPrints(footer, spelling) {
   }
   const FORMULA_CHAR = '[\\p{L}\\p{N}₀-₉⁰¹²³⁴-⁹⁺⁻·([\\]]';
   return new RegExp(`(?<!${FORMULA_CHAR})${escaped}(?!${FORMULA_CHAR})`, 'u').test(footer);
+}
+
+// ---- a key printed by a Source note or the footer ----------------------------
+
+/**
+ * A key or a note as the comparison reads it: no `$`, no KaTeX spacing or
+ * `\left`/`\right`, `\tfrac`/`\dfrac` read as `\frac`, braces around a single
+ * character or command dropped, digit-group commas dropped, a Unicode minus
+ * and superscript digit read as typed.
+ */
+export function keyComparable(value) {
+  let s = String(value ?? '')
+    .replace(/\$/g, ' ')
+    .replace(/\\(?:,|;|:|!|quad|qquad|thinspace|medspace)|\\ (?=\S)/g, ' ')
+    .replace(/\\(?:left|right)(?![a-zA-Z])/g, '')
+    .replace(/\\[dt]frac(?![a-zA-Z])/g, '\\frac')
+    .replace(/\{,\}/g, '')
+    .replace(/(?<=\d),(?=\d{3}(?!\d))/g, '')
+    .replace(/[−–]/g, '-')
+    .replace(/[²³¹⁰⁴-⁹]/g, (glyph) => `^${glyph.normalize('NFKC')}`);
+  for (let previous = null; previous !== s;) {
+    previous = s;
+    s = s.replace(/\{\s*(\\[a-zA-Z]+|[^{}\s\\])\s*\}/g, '$1');
+  }
+  return s;
+}
+
+/** Where `key` (raw) stands whole in `text` (raw), spacing aside; null when it does not. */
+export function printsKey(text, key) {
+  const needle = keyComparable(key).replace(/\s+/g, '');
+  if (!needle) return null;
+  const body = [...needle].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*');
+  const re = new RegExp(`(?<![A-Za-z0-9.\\\\])${body}(?![A-Za-z0-9]|\\.\\d)`);
+  const m = re.exec(keyComparable(text));
+  return m ? m[0] : null;
+}
+
+/**
+ * Source notes that print the key of an adjacent graded item: the `answer`
+ * of the nearest `fillin` above and below the note, and the key option of the
+ * nearest `multiplechoice` above and below, inside the note's `##`/`###`
+ * block. A Source note is read on the page the item is answered on (Calculus
+ * Volume 1 §5.4, December 20, 2026: a note printed "t^2-6t+18" and the next
+ * item's key, another "17.5").
+ */
+export function sourceNoteKeyHits(text, items) {
+  const hits = [];
+  const headings = [...text.matchAll(/^#{2,3}[ \t]/gm)].map((m) => m.index);
+  const blockOf = (index) => headings.filter((h) => h <= index).length;
+  for (const note of text.matchAll(/\*Source note:\*[^\n]*|\*\(Source note:[\s\S]*?\)\*/g)) {
+    const block = blockOf(note.index);
+    const near = [];
+    for (const kind of ['fillin', 'multiplechoice']) {
+      const same = items.filter((item) => item.kind === kind && blockOf(item.index) === block && String(item.params.answer ?? '').trim());
+      const above = same.filter((item) => item.index < note.index).at(-1);
+      const below = same.find((item) => item.index > note.index);
+      near.push(...[above, below].filter(Boolean));
+    }
+    for (const item of near) {
+      // A one-digit key or a yes/no option is in any sentence about its item.
+      const key = String(item.params.answer).trim();
+      if (/^\d$/.test(key) || /^(?:yes|no|true|false)\.?$/i.test(key)) continue;
+      const printed = printsKey(note[0], item.params.answer);
+      if (printed) hits.push({ index: note.index, item, key: item.params.answer, printed });
+    }
+  }
+  return hits;
+}
+
+/**
+ * A fill-in key the footer must not print, beyond the chemistry rule's
+ * measured numbers: an expression (a letter or a backslash command) or a
+ * number of three or more significant digits written with a decimal point
+ * or as a fraction — so "2 items" and "2019" never fire.
+ */
+export function footerExpressionKey(answer) {
+  const key = keyComparable(answer).replace(/\s+/g, '');
+  // Fewer than four characters, or a lone constant or radical (`\pi`,
+  // `-\infty`, `\sqrt3`, `\frac{\sqrt2}2`, a letter): any trigonometry or
+  // limits footer prints those (measured December 20, 2026: ~70 such hits).
+  if (key.length < 4 || LONE_CONSTANT.some((re) => re.test(key))) return false;
+  const numeral = key.replace(/\\frac/g, '');
+  if (/^[-+]?[\d.{}/]+$/.test(numeral) && (key.includes('.') || /\\frac|\//.test(key))) {
+    return numeral.replace(/\D/g, '').replace(/^0+/, '').length >= 3;
+  }
+  return /[A-Za-z]/.test(key);
+}
+
+/** A key that is one constant or radical, normalized and unspaced. */
+const LONE_CONSTANT = [
+  /^-?[A-Za-z]$/,
+  /^-?\\[A-Za-z]+$/,
+  /^-?\d*\\sqrt(?:\d+|\{\d+\}|[A-Za-z])$/,
+  /^-?\\frac\{?\d*\\sqrt\{?\d+\}?\}?\{?\d+\}?$/,
+  // …with a whole-number or simple-fraction coefficient: `2\pi`, `3e`, `\frac{\pi}{2}`, `\frac{3\pi}{4}`
+  /^-?\d+(?:\\[A-Za-z]+|[A-Za-z])$/,
+  /^-?\\frac\{?\d*(?:\\[A-Za-z]+|[A-Za-z])\}?\{?\d+\}?$/,
+];
+
+/**
+ * The books both key-print rules are errors on, by content path; another book
+ * is added by adding its path. Off elsewhere until its hits are ruled.
+ */
+export const KEY_PRINT_SCOPES = ['content/math/calculus-volume-1/'];
+/** Books the stray-`$` rule errors on. Outside them, on December 20, 2026, one
+ * hit stood: Biology 17.3's unescaped "$1000" (no content edits in that run). */
+export const STRAY_DOLLAR_SCOPES = ['content/math/calculus-volume-1/'];
+export const strayDollarInScope = (filename) => STRAY_DOLLAR_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
+export const keyPrintInScope = (filename) => KEY_PRINT_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
+
+/** Footers that print a fill-in key `footerExpressionKey` admits. */
+export function footerExpressionKeyHits(text, items) {
+  const hits = [];
+  const keys = items.filter((item) => item.kind === 'fillin' && footerExpressionKey(item.params.answer));
+  for (const footer of text.matchAll(/<small>[\s\S]*?<\/small>/g)) {
+    for (const item of keys) {
+      const printed = printsKey(footer[0], item.params.answer);
+      if (printed) hits.push({ index: footer.index, item, key: item.params.answer, printed });
+    }
+  }
+  return hits;
 }
 
 /** A power of ten in a stem's inline math followed, inside the same span, by a unit set as text. */
@@ -1951,5 +2073,25 @@ export function lintLeaks(src, filename = '') {
     }
   }
 
+  // ---- a Source note or the footer printing a key (every book) --------------
+  // Errors on the books in `KEY_PRINT_SCOPES` (December 20, 2026).
+  const keyPrintScoped = keyPrintInScope(filename);
+  if (keyPrintScoped) for (const hit of sourceNoteKeyHits(text, items)) {
+    err(hit.index, `a Source note prints ${JSON.stringify(hit.printed)}, the key of the adjacent ${labelOf(hit.item.kind, hit.item.params)} — a note is read on the page the item is answered on; say what the source printed and THAT the page differs, never the answer`);
+  }
+  if (keyPrintScoped && !chemistry) {
+    for (const hit of footerExpressionKeyHits(text, items)) {
+      err(hit.index, `the footer prints ${JSON.stringify(hit.printed)}, the key of ${labelOf(hit.item.kind, hit.item.params)} (line ${lineOf(src, hit.item.index)}) — name an item by where it is or what it asks, never by its key`);
+    }
+  }
+
+  // ---- a stray `$` (tools/lint/stray-dollar.mjs) ----------------------------
+  // Errors on the books in `STRAY_DOLLAR_SCOPES` (December 20, 2026).
+  if (strayDollarInScope(filename)) for (const hit of strayDollarHits(src)) {
+    const what = hit.param
+      ? `${hit.param} ${JSON.stringify(hit.excerpt)} holds a "$" nothing closes`
+      : `the paragraph starting ${JSON.stringify(hit.excerpt)} holds ${hit.count} unescaped "$", an odd number`;
+    err(hit.index, `${what} — Hugo's KaTeX pass refuses the page; close the math span, delete the stray "$", or escape money as \\$`);
+  }
   return { errors };
 }

@@ -46,13 +46,13 @@ volume, and physical problems.
   the shape of a graph, limits at infinity and asymptotes, applied
   optimization problems, L’Hôpital’s Rule, Newton’s method, and
   antiderivatives.
-
-## Planned contents
-
 - **Integration** — approximating areas, the definite integral, the
   Fundamental Theorem of Calculus, integration formulas and the Net Change
   Theorem, substitution, integrals involving exponential and logarithmic
   functions, and integrals resulting in inverse trigonometric functions.
+
+## Planned contents
+
 - **Applications of Integration** — areas between curves, volumes by slicing
   and by cylindrical shells, arc length and surface area, physical
   applications, moments and centers of mass, integrals, exponential
