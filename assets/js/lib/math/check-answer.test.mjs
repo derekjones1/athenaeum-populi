@@ -6042,3 +6042,108 @@ test('an unbraced fraction over e followed by a signed numeral is the fraction',
   assert.equal(preprocess('\\frac1e-2'), '\\frac1e-2');
   assert.equal(preprocess('1e-2'), '1{e}-2');
 });
+
+test('the hyperbolic functions are read by name, and the inverse hyperbolic cotangent evaluates', () => {
+  // Calculus Volume 1 §6.9 (December 21, 2026): `\operatorname{csch}` and
+  // `\operatorname{coth}` boxed as variables, and `\coth^{-1}` never evaluated.
+  const R = String.raw;
+  const derivative = R`-2(\sinh x)^{-3}\cosh x`;
+  const cube = R`\frac{3(\coth^{-1}x)^2}{1-x^2}`;
+  const rows = [
+    [R`-2\coth x\operatorname{csch}^2x`, derivative, undefined, 'correct'],
+    [R`-2\operatorname{coth}(x)\operatorname{csch}^2(x)`, derivative, undefined, 'correct'],
+    [R`-2\coth x\text{csch}^2x`, derivative, undefined, 'correct'],
+    [R`2\coth x\operatorname{csch}^2x`, derivative, undefined, 'incorrect'],
+    [R`-2\cot x\operatorname{csch}^2x`, derivative, undefined, 'incorrect'],
+    [R`-\operatorname{sech}x\tanh x`, R`-\frac{\sinh x}{\cosh^2x}`, undefined, 'correct'],
+    [R`-\operatorname{sech}x\tanh x`, R`-\sec x\tan x`, undefined, 'incorrect'],
+    [R`\operatorname{csch}x`, R`\operatorname{csch}(3x)`, undefined, 'incorrect'],
+    [cube, cube, undefined, 'correct'],
+    [R`\frac{3(\operatorname{coth}^{-1}x)^2}{1-x^2}`, cube, undefined, 'correct'],
+    [R`-\frac{3(\coth^{-1}(x))^2}{x^2-1}`, cube, undefined, 'correct'],
+    [R`\frac{3(\operatorname{arcoth}x)^2}{1-x^2}`, cube, undefined, 'correct'],
+    [R`\frac{3(\tanh^{-1}(\frac1x))^2}{1-x^2}`, cube, undefined, 'correct'],
+    [R`\frac{3(\tanh^{-1}x)^2}{1-x^2}`, cube, undefined, 'incorrect'],
+    [R`3(\coth^{-1}x)^2`, cube, undefined, 'incorrect'],
+    [R`(\coth^{-1}x)^3`, cube, undefined, 'incorrect'],
+    [R`\coth^{-1}x+C`, R`\frac12\ln\frac{x+1}{x-1}+C`, 'plus-constant', 'correct'],
+    [R`-\operatorname{csch}^{-1}x+C`, R`-\sinh^{-1}(\frac1x)+C`, 'plus-constant', 'correct'],
+  ];
+  for (const [response, key, form, expected] of rows) {
+    assert.equal(checkAnswer(response, key, form ? { form } : {}), expected, `${response} vs ${key}`);
+  }
+});
+
+test('a hyperbolic identity grades the same on every call', () => {
+  // `isEqual` samples at random and refused these one call in seven to thirty
+  // (Calculus Volume 1 §6.9, December 21, 2026).
+  const R = String.raw;
+  const rows = [
+    [R`\cosh x-\sinh x`, 'e^{-x}', undefined, 'correct'],
+    [R`\cosh x-\sinh x`, 'e^{-x}', 'exponential-model', 'form'],
+    [R`\cosh x+\sinh x`, 'e^{x}', 'exponential-model', 'form'],
+    [R`\frac{e^x-e^{-x}}{2}`, R`\sinh x`, undefined, 'correct'],
+    [R`2\sinh(2x)`, R`4\cosh(x)\sinh(x)`, undefined, 'correct'],
+    [R`1-\tanh^2x`, R`\operatorname{sech}^2x`, undefined, 'correct'],
+    [R`\cosh x-\sinh x`, 'e^{x}', undefined, 'incorrect'],
+    [R`\sinh x`, R`\cosh x`, undefined, 'incorrect'],
+    [R`\sinh(cx)`, R`\frac1c\cosh(cx)`, undefined, 'incorrect'],
+    // as the answer field serializes a typed csch or sech
+    [R`-2\operatorname{\mathrm{csch}}\left(x\right)^2\coth\left(x\right)`, R`-2(\sinh x)^{-3}\cosh x`, undefined, 'correct'],
+    [R`-\tanh\left(x\right)\operatorname{\mathrm{sech}}\left(x\right)`, R`-\tanh(x)\operatorname{sech}(x)`, undefined, 'correct'],
+    // both sides of zero are read, and large coefficients
+    [R`4\cosh(x)|\sinh(x)|`, R`4\cosh(x)\sinh(x)`, undefined, 'incorrect'],
+    [R`3|\sinh(3x+1)|`, R`3\sinh(3x+1)`, undefined, 'incorrect'],
+    [R`\tanh|x|`, R`\tanh x`, undefined, 'incorrect'],
+    [R`\cosh|x|`, R`\cosh x`, undefined, 'correct'],
+    [R`\sinh(18x)`, R`\cosh(18x)`, undefined, 'incorrect'],
+    [R`2\operatorname{sech}^2(20x)`, R`\operatorname{sech}^2(20x)`, undefined, 'incorrect'],
+    [R`\frac{e^{100x}+e^{-100x}}{2}`, R`\cosh(100x)`, undefined, 'correct'],
+    [R`\frac{\cosh(100x)}{100}`, R`\frac{e^{100x}+e^{-100x}}{200}`, undefined, 'correct'],
+    [R`-\frac{2\cosh x}{\sinh^3x}`, R`-2(\sinh x)^{-3}\cosh x`, undefined, 'correct'],
+    [R`\frac{1}{1-\tanh^2(3x)}`, R`\cosh^2(3x)`, undefined, 'correct'],
+    [R`\sinh(\cosh^{-1}x)`, R`\sqrt{x^2-1}`, undefined, 'correct'],
+    [R`\frac{e^{cx}+e^{-cx}}{2c}`, R`\frac1c\cosh(cx)`, undefined, 'correct'],
+  ];
+  for (const [response, key, form, expected] of rows) {
+    const verdicts = new Set(Array.from({ length: 60 }, () => checkAnswer(response, key, form ? { form } : {})));
+    assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
+  }
+});
+
+test('a hyperbolic answer that parts from its key past a kink is refused', () => {
+  // The branch's own points lie in [−0.61, 2.47]: bars or a root that turn
+  // outside it agreed at every one, and graded `correct` (December 21, 2026).
+  const R = String.raw;
+  const rows = [
+    [R`|x-3|\sinh x`, R`(3-x)\sinh x`, 'incorrect'],
+    [R`|x+1|\sinh x`, R`(x+1)\sinh x`, 'incorrect'],
+    [R`|x+2|\cosh(2x)`, R`(x+2)\cosh(2x)`, 'incorrect'],
+    [R`\sqrt{(x-3)^2}\cosh x`, R`(3-x)\cosh x`, 'incorrect'],
+    [R`\tanh|x-4|`, R`\tanh(4-x)`, 'incorrect'],
+    // the same function written with bars or a root stays right
+    [R`|x-3|\sinh x`, R`|3-x|\sinh x`, 'correct'],
+    [R`\sqrt{(x-3)^2}\cosh x`, R`|x-3|\cosh x`, 'correct'],
+    [R`\frac{\tanh x}{\sqrt{1+\operatorname{sech}^2x}}`, R`\frac{\sinh(x)}{\sqrt{\cosh^{2}(x)+1}}`, 'correct'],
+    [R`\frac{x}{\sqrt{x^{2}+1}\cosh^{2}(\sqrt{x^{2}+1})}`, R`\frac{x\operatorname{sech}^{2}(\sqrt{x^{2}+1})}{\sqrt{x^{2}+1}}`, 'correct'],
+    [R`\sqrt{x^2-1}`, R`\sinh(\cosh^{-1}x)`, 'correct'],
+    [R`\sqrt{\cosh^2x-1}`, R`|\sinh x|`, 'correct'],
+    [R`\sqrt{\cosh^2x-1}`, R`\sinh x`, 'incorrect'],
+    // a radical or a negative power beside a hyperbolic function is read below zero too
+    [R`4\cosh(x)\sqrt{\cosh^2x-1}`, R`4\cosh(x)\sinh(x)`, 'incorrect'],
+    [R`\frac{\sqrt{\cosh^2x-1}}{\sqrt{\cosh^2x+1}}`, R`\frac{\sinh(x)}{\sqrt{\cosh^{2}(x)+1}}`, 'incorrect'],
+    [R`-2|\sinh x|^{-3}\cosh x`, R`-2(\sinh x)^{-3}\cosh x`, 'incorrect'],
+    [R`\frac{-2\cosh x}{\sinh^3x}`, R`-2(\sinh x)^{-3}\cosh x`, 'correct'],
+    [R`-2\coth x\operatorname{csch}^2x`, R`-2(\sinh x)^{-3}\cosh x`, 'correct'],
+    [R`\frac{\sinh x}{\sqrt{\sinh^2x+2}}`, R`\frac{\sinh(x)}{\sqrt{\cosh^{2}(x)+1}}`, 'correct'],
+    // no hyperbolic function: the radicals chapters' nonnegative convention stands
+    [R`\sqrt{x^2}`, 'x', 'correct'],
+    // the engine's far values: a zero where the value is 5.4e-8, an infinite cosh
+    [R`\sqrt{\frac{4\cosh^2x}{\sinh^6x}}`, R`|\frac{2\cosh x}{\sinh^{3}x}|`, 'correct'],
+    [R`\sqrt{\cosh^2(100x)}`, R`\frac{e^{100x}+e^{-100x}}{2}`, 'correct'],
+  ];
+  for (const [response, key, expected] of rows) {
+    const verdicts = new Set(Array.from({ length: 20 }, () => checkAnswer(response, key)));
+    assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
+  }
+});

@@ -118,15 +118,10 @@ const isUnreadCot = (json) => Array.isArray(json) && json[0] === 'Apply' && json
   && Array.isArray(json[1]) && json[1][0] === 'InverseFunction' && json[1][1] === 'Cot';
 const isUnreadCsc = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
   && Array.isArray(json[1]) && json[1][0] === 'Error' && /Arccsc/.test(JSON.stringify(json[1]));
-// `\coth^{-1}u` boxes the same way, `Apply(InverseFunction(Coth), u)`, and
-// is the engine's own `Arcoth` (Calculus Volume 1 6.9, December 21, 2026).
-const isUnreadCoth = (json) => Array.isArray(json) && json[0] === 'Apply' && json.length === 3
-  && Array.isArray(json[1]) && json[1][0] === 'InverseFunction' && json[1][1] === 'Coth';
 const holdsUnreadInverse = (json) => Array.isArray(json)
-  && (json[0] === 'Arccot' || isUnreadCot(json) || isUnreadCoth(json) || isUnreadCsc(json) || json.some(holdsUnreadInverse));
+  && (json[0] === 'Arccot' || isUnreadCot(json) || isUnreadCsc(json) || json.some(holdsUnreadInverse));
 function readInverses(json) {
   if (!Array.isArray(json)) return json;
-  if (isUnreadCoth(json)) return ['Arcoth', readInverses(json[2])];
   if (isUnreadCot(json)) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[2])]];
   if (json[0] === 'Arccot' && json.length === 2) return ['Subtract', ['Divide', 'Pi', 2], ['Arctan', readInverses(json[1])]];
   if (isUnreadCsc(json)) return ['Arcsin', ['Divide', 1, readInverses(json[2])]];
@@ -140,7 +135,14 @@ function parseLatex(source) {
   const latex = spellFractionPercents(spellDegreesAsQuantity(source));
   // `\csc^{-1}` is spelled as the engine's own `Arccsc` before parsing: its
   // parse error turned `-\frac13\csc^{-1}(\frac{x}{3})` into a Tuple.
-  let expr = ce.parse(latex.replace(/\\csc\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arccsc}'));
+  // `\coth^{-1}` is spelled `Arcoth` for the same reason: it boxed as
+  // `Apply(InverseFunction(Coth), u)`, which never evaluates, so
+  // `\operatorname{arcoth}` and the logarithm form graded `incorrect`
+  // against it (§6.9, December 21, 2026). The other five hyperbolic inverses
+  // are read as written.
+  let expr = ce.parse(latex
+    .replace(/\\csc\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arccsc}')
+    .replace(/\\coth\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arcoth}'));
   if (holdsUnreadInverse(expr.json)) expr = ce.box(readInverses(expr.json));
   if (holdsNaN(expr.json)) expr = splitComplexQuotients(latex) ?? expr;
   if (parseCache.size >= PARSE_CACHE_LIMIT) parseCache.clear();
@@ -539,15 +541,6 @@ export function preprocess(raw) {
     // exists to refuse.
     .replace(/(?<!\\)\\(?:qquad|quad|thinspace|enspace|space| )(?![a-zA-Z])/g, ' ')
     .replace(/~/g, ' ')
-    // A hyperbolic function written `\operatorname{csch}` — how the page and
-    // KaTeX write `sech` and `csch`, which have no TeX command — is the
-    // engine's own command. The pinned engine knows `\operatorname{sech}`
-    // alone: `\operatorname{csch}x` boxed as the product csch·x, so the key
-    // `-\operatorname{csch}u+C` graded its own writing `incorrect`, and a bare
-    // trig argument read on through a following `\operatorname{sech}x`
-    // (`\tanh x\operatorname{sech}x` was tanh(x·sech x)) where `\sech x`
-    // ends it (Calculus Volume 1 6.9 preparation, December 21, 2026).
-    .replace(/\\operatorname\s*\{\s*((?:sin|cos|tan|cot|sec|csc)h)\s*\}/g, '\\$1 ')
     // A bold single letter is the letter: the textbook writes its basis
     // vectors `\mathbf{i}`, `\mathbf{j}`, and the unit-vector key
     // `-\frac{3\sqrt{10}}{10}i-\frac{\sqrt{10}}{10}j` graded the bold
@@ -555,7 +548,19 @@ export function preprocess(raw) {
     // 12, 2026). The letter keeps exactly the reading the plain spelling has
     // (a space parts it from a command name before it, `\sin\mathbf{x}`).
     .replace(/\\(?:mathbf|boldsymbol|bm)\s*(?:\{\s*([a-zA-Z])\s*\}|([a-zA-Z])(?![a-zA-Z]))/g,
-      (match, braced, bare, at, text) => `${/\\[a-zA-Z]+$/.test(text.slice(0, at)) ? ' ' : ''}${braced ?? bare}`);
+      (match, braced, bare, at, text) => `${/\\[a-zA-Z]+$/.test(text.slice(0, at)) ? ' ' : ''}${braced ?? bare}`)
+    // A hyperbolic function by its name in letters is the function. TeX has
+    // no `\csch` or `\sech`, so the page and MathLive write
+    // `\operatorname{csch}`, and the engine reads that spelling for `sech`
+    // alone: `-2\coth x\operatorname{csch}^2x` boxed as a product with a
+    // variable named csch and graded `incorrect` against
+    // `-2(\sinh x)^{-3}\cosh x` (Calculus Volume 1 §6.9, December 21, 2026).
+    // The commands are the spelling the engine and closeTrigArguments read.
+    // MathLive serializes the name it holds as `\operatorname{\mathrm{csch}}`,
+    // which graded `invalid`, so the inner wrapper is taken off first.
+    .replace(/\\operatorname\s*\{\s*(\\mathrm\s*\{\s*(?:sinh|cosh|tanh|coth|sech|csch)\s*\})\s*\}/g, '$1')
+    .replace(/\\(?:operatorname|mathrm|textrm|text)\s*\{\s*(sinh|cosh|tanh|coth|sech|csch)\s*\}(\s*[a-zA-Z])?/g,
+      (match, name, next) => `\\${name}${next ? ` ${next.trim()}` : ''}`);
   const despacedTail = fixLoneDifferentialNumerator(despaced)
     .replace(/(^|[^\d.\w])(\d+) +(\d+)\/(\d+)/g, '$1$2\\frac{$3}{$4}')
     // A mixed number that multiplies by juxtaposition loses its whole part in
@@ -928,6 +933,18 @@ const containsReciprocalTrig = (expr) => (
 const RESTRICTED_INVERSES = ['Arcsin', 'Arccos', 'Arcsec', 'Arccsc', 'Arcosh', 'Artanh', 'Arcoth', 'Arsech', 'Arccosh', 'Arctanh'];
 const containsRestrictedInverse = (expr) => (
   RESTRICTED_INVERSES.includes(expr.operator) || (expr.ops ?? []).some(containsRestrictedInverse)
+);
+
+/**
+ * Does the expression apply a hyperbolic function? The pinned engine's
+ * `isEqual` samples random points, and where exponentials nearly cancel it
+ * refused a true equality one call in seven: `\cosh x-\sinh x` against
+ * `e^{-x}`, `\frac{e^x-e^{-x}}{2}` against `\sinh x` (Calculus Volume 1 6.9,
+ * December 21, 2026). Such a pair is decided by hyperbolicEquivalent().
+ */
+const HYPERBOLICS = ['Sinh', 'Cosh', 'Tanh', 'Coth', 'Sech', 'Csch'];
+const containsHyperbolic = (expr) => (
+  HYPERBOLICS.includes(expr.operator) || (expr.ops ?? []).some(containsHyperbolic)
 );
 
 /**
@@ -1314,6 +1331,108 @@ function numericallyEquivalent(studentExpr, answerExpr) {
   }
   if (agreed < SAMPLES_REQUIRED) return false;
   return !negativesInScope(answerExpr) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
+}
+
+/**
+ * Equality of a pair that holds a hyperbolic function (containsHyperbolic),
+ * at small points on both sides of zero, every one of them read.
+ * numericallyEquivalent()'s own points serve badly here: they are positive,
+ * and `|\sinh x|` is not `\sinh x`; and by x = 7.83 the exponentials have
+ * run away, so `\sinh(18x)` and `\cosh(18x)` agree within the tolerance and
+ * the engine calls a cosecant 0. Where too few of the points lie in the key's
+ * domain (an inverse hyperbolic cosine, x ≥ 1), that function decides. The
+ * points below zero stay near it: the engine's `\cosh(-143)` is infinite.
+ */
+const HYPERBOLIC_POINTS = [0.23, -0.61, 1.19, -0.07, 0.83, -0.37, 0.07, -0.53, 0.61, -0.23, 2.47, -0.46];
+const HYPERBOLIC_SAMPLES_REQUIRED = 5;
+function hyperbolicEquivalent(studentExpr, answerExpr) {
+  const vars = [...new Set([...studentExpr.unknowns, ...answerExpr.unknowns])];
+  let agreed = 0;
+  for (let i = 0; i < HYPERBOLIC_POINTS.length; i += 1) {
+    const assignment = {};
+    vars.forEach((name, j) => {
+      assignment[name] = HYPERBOLIC_POINTS[(i + 5 * j) % HYPERBOLIC_POINTS.length];
+    });
+    const verdict = samplePointVerdict(studentExpr, answerExpr, assignment);
+    if (verdict === 'disagree') return false;
+    if (verdict === 'agree') agreed += 1;
+  }
+  if (agreed < HYPERBOLIC_SAMPLES_REQUIRED) return numericallyEquivalent(studentExpr, answerExpr);
+  return !holdsKink(studentExpr, answerExpr) || !grosslyApartFurtherOut(vars, studentExpr, answerExpr);
+}
+
+/**
+ * HYPERBOLIC_POINTS lie in [−0.61, 2.47], so a response that parts from the
+ * key only past a kink outside that interval agreed at every one of them:
+ * `|x-3|\sinh x` graded `correct` against `(3-x)\sinh x`, and `|x+1|\sinh x`
+ * against `(x+1)\sinh x`, which `isEqual` had refused (the port of this
+ * branch, December 21, 2026). Only bars or a root make such a kink, so a
+ * pair that writes one is read further out as well, on both sides of zero.
+ *
+ * Out there the engine's values cannot be trusted to the sampling tolerance —
+ * `-2(\sinh x)^{-3}\cosh x` is 0 at x = 9.41 where its value is 5.4e-8, and
+ * `\cosh(100x)` is infinite at every point below zero — so only a GROSS
+ * difference there refuses the pair, and nothing out there counts as an
+ * agreement (realValuesPart).
+ */
+const HYPERBOLIC_FAR_POINTS = [-1.19, 4.52, -2.47, 7.83, -4.52, -7.83];
+const HYPERBOLIC_FAR_TOLERANCE = 1e-6;
+const holdsKink = (...sides) => sides.some((side) => ['Abs', 'Sqrt', 'Root']
+  .some((operator) => containsOperator(side, operator)));
+const grosslyApartFurtherOut = (vars, studentExpr, answerExpr) => (
+  realValuesPart(HYPERBOLIC_FAR_POINTS, HYPERBOLIC_FAR_TOLERANCE, vars, studentExpr, answerExpr)
+);
+
+/**
+ * Do the two sides differ at one of `points`, by more than `tolerance` of the
+ * larger value? A point counts only where BOTH sides are finite and real and
+ * neither takes an even root of a negative; every other point is passed
+ * over, so this can refute an equality and never proves one. A pair that
+ * holds a restricted inverse is not read at all: `\sinh(\cosh^{-1}x)` is the
+ * real number −2.26 at x = −2.47, outside its key's domain, and would refuse
+ * the right `\sqrt{x^2-1}`.
+ */
+function realValuesPart(points, tolerance, vars, studentExpr, answerExpr) {
+  if (containsRestrictedInverse(studentExpr) || containsRestrictedInverse(answerExpr)) return false;
+  const real = (value) => Number.isFinite(value.re) && Number.isFinite(value.im)
+    && Math.abs(value.im) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(value.re));
+  for (let i = 0; i < points.length; i += 1) {
+    const assignment = {};
+    vars.forEach((name, j) => {
+      assignment[name] = points[(i + j) % points.length];
+    });
+    if (outsideRealDomain(studentExpr, assignment) || outsideRealDomain(answerExpr, assignment)) continue;
+    let student;
+    let answer;
+    try {
+      [student, answer] = [studentExpr, answerExpr].map((side) => sampleValue(side, assignment));
+    } catch {
+      continue;
+    }
+    if (!real(student) || !real(answer)) continue;
+    if (Math.abs(student.re - answer.re)
+      > tolerance * Math.max(1, Math.abs(student.re), Math.abs(answer.re))) return true;
+  }
+  return false;
+}
+
+/**
+ * numericallyEquivalent() decides a radical or a negative power over a symbol
+ * at positive points alone, by the radicals chapters' convention that a
+ * variable under a square root is nonnegative. A pair that writes a
+ * hyperbolic function is from no such chapter: its variable runs over every
+ * real, and `\sqrt{\cosh^2x-1}` is `|\sinh x|`. On the positive points it
+ * graded `correct` against `\sinh x`, and `4\cosh(x)\sqrt{\cosh^2x-1}`
+ * against the keyed `4\cosh(x)\sinh(x)` (Calculus Volume 1 6.9, exercise 389;
+ * December 21, 2026). Such a pair must also agree at hyperbolicEquivalent()'s
+ * points, below zero as well as above, and show no gross difference further
+ * out. A pair with no hyperbolic function keeps the convention untouched.
+ */
+function agreesWhereHyperbolic(studentExpr, answerExpr) {
+  if (!containsHyperbolic(studentExpr) && !containsHyperbolic(answerExpr)) return true;
+  const vars = [...new Set([...studentExpr.unknowns, ...answerExpr.unknowns])];
+  return !realValuesPart(HYPERBOLIC_POINTS, SAMPLE_TOLERANCE, vars, studentExpr, answerExpr)
+    && !grosslyApartFurtherOut(vars, studentExpr, answerExpr);
 }
 
 // numericallyEquivalent's search of a short domain: inside (0, 1), then just
@@ -1995,7 +2114,7 @@ function equivalent(studentExpr, answerExpr) {
       || fractionTimesSymbolQuotient(answerExpr)
       || constantOverSymbolDenominator(studentExpr)
       || constantOverSymbolDenominator(answerExpr)) {
-      return numericallyEquivalent(studentExpr, answerExpr);
+      return numericallyEquivalent(studentExpr, answerExpr) && agreesWhereHyperbolic(studentExpr, answerExpr);
     }
     // A radical (or fractional power) over a symbol is decided by sampling
     // ALONE, and before `isEqual` is ever asked. The pinned engine's `N()`
@@ -2018,8 +2137,10 @@ function equivalent(studentExpr, answerExpr) {
     // prompt) — which is why every radical re-expression exercise MUST carry
     // an answerForm: the lint's passable-by-retyping rule now sees those
     // pastes grade as value-equal.
+    // Where the pair writes a hyperbolic function the convention does not
+    // hold, and both sides of zero are read (agreesWhereHyperbolic).
     if (radicalOverSymbol(studentExpr) || radicalOverSymbol(answerExpr)) {
-      return numericallyEquivalent(studentExpr, answerExpr);
+      return numericallyEquivalent(studentExpr, answerExpr) && agreesWhereHyperbolic(studentExpr, answerExpr);
     }
     // A third `isEqual` hang class (Elementary Algebra knowledge check 6–10,
     // September 27, 2026): a negative power over a symbol times a rational
@@ -2031,7 +2152,7 @@ function equivalent(studentExpr, answerExpr) {
     // sampling (`subs().N()`, measured terminating on every shape) decides
     // these value-equalities as well as the engine did.
     if (negativePowerOverSymbol(studentExpr) || negativePowerOverSymbol(answerExpr)) {
-      return numericallyEquivalent(studentExpr, answerExpr);
+      return numericallyEquivalent(studentExpr, answerExpr) && agreesWhereHyperbolic(studentExpr, answerExpr);
     }
     // Two CONSTANT complex values compare by their numeric parts, within the
     // sampling tolerance. `isEqual` compared the engine's floats exactly, and
@@ -2073,6 +2194,12 @@ function equivalent(studentExpr, answerExpr) {
     if ((containsReciprocalTrig(studentExpr) || containsReciprocalTrig(answerExpr))
       && (studentExpr.unknowns.length > 0 || answerExpr.unknowns.length > 0)) {
       return numericallyEquivalent(studentExpr, answerExpr);
+    }
+    // A hyperbolic function over a variable: `isEqual` is not repeatable
+    // there (containsHyperbolic).
+    if ((containsHyperbolic(studentExpr) || containsHyperbolic(answerExpr))
+      && (studentExpr.unknowns.length > 0 || answerExpr.unknowns.length > 0)) {
+      return hyperbolicEquivalent(studentExpr, answerExpr);
     }
     // Only against a key over a variable: a constant key (`\frac{\pi}{2}` for
     // `\arccos x+\arcsin x`) is real where the response is not, and keeps

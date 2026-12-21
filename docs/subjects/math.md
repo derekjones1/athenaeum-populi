@@ -948,6 +948,7 @@ or extend `preprocess()` first and add the test with it.
 | `D`, `N` as variables | `D` for distance, `N` for a count | reserved by the engine as the derivative and numeric-evaluation operators; any answer using them is ungradeable. Rename the variable (`d`, `n`). |
 | `x'`, `x^{\prime}` (a primed variable) | rotated axes (Precalculus §10.4) | **taken**, by folding: `preprocess()` rewrites every spelling of a primed letter — `x'`, MathLive's `x^{\prime}` / `x^{\doubleprime}` / `x^{\prime2}`, `\theta'` — onto one subscripted symbol (`x_{p}`, `x_{pp}`) on both sides, so a primed answer grades on value and shape. A genuine `f'(x)` derivative is folded too (the symbol $f_p$ applied to $x$), so derivative answers key the resulting expression. A learner's written label is stripped before grading the way `f(x)=` is: `f'(x)=2x+3`, `f^{\prime}\left(x\right)=2x+3`, `f'(3)=6`, `f(2)=5` (a numeral argument is a label, never the output $y$), and `\frac{dy}{dx}=2x+3` all grade on the value that follows |
 | `\ln^5(2)`, `\ln^2x`, `\ln^2\left|x\right|`, `\log_b^2x` (a power of a logarithm) | integrals and derivatives of logarithms (Calculus) | **taken**: `preprocess()` reads a logarithm to a positive whole power as the power of the logarithm (`\left(\ln(2)\right)^{5}`) in a response, a key, and an `accept` member. `\ln(x)^2` was already $(\ln x)^2$. `\ln^{-1}(x)` stays invalid, never a silent reciprocal |
+| `\sinh`, `\cosh`, `\tanh`, `\coth`, `\operatorname{sech}`, `\operatorname{csch}` and their inverses | hyperbolic functions (Calculus §6.9) | **taken** in every spelling: `\operatorname{…}`, `\text{…}`, `\mathrm{…}`, the field's own `\operatorname{\mathrm{csch}}`, and `\coth^{-1}`. The answer field types all six by name (browser test). Still refused: a name alone in braces (`{\operatorname{sinh}}x`) |
 | a polar-form key `r(\cos\theta+i\sin\theta)` (products, quotients, roots; Precalculus §8.5) | complex numbers in polar form | **no `polar-form` token**: the key grades by value, so the rectangular $a+bi$ entry and a coterminal argument outside $[0,2\pi)$ both grade `correct`; the 8.5 page and the chapter 7–12 knowledge check accept that and say so in their footers |
 
 `^\circ` is exact: the engine converts it, so `30^\circ` and `\frac{\pi}{6}`
@@ -1051,6 +1052,20 @@ Each explains a lint error or a grader behavior an author will still meet:
   `isEqual()` hang: a negative power over a symbol times a rational with no
   terminating decimal — `(6u)^{-3}`, `(3u)^{-2}`, `\tfrac13u^{-1}`, against
   any comparand; every negative power over a symbol is sampled too.
+- **The engine's `isEqual()` guesses on hyperbolic functions.** It samples at
+  random points, large ones included, and gave a true identity
+  ($\tfrac{e^x-e^{-x}}{2}=\sinh x$) either verdict from call to call, so one
+  passing probe proved nothing. A comparison over a variable that holds a
+  hyperbolic function is read at fixed small points on both sides of zero
+  (`hyperbolicEquivalent()`). For a new function family, run each probe many
+  times and require one verdict, and include an answer that is wrong only for
+  negative $x$ ($|\sinh x|$ against $\sinh x$). Those points lie in
+  $[-0.61,2.47]$: a pair that writes bars or a root is also read further out
+  for a gross difference ($|x-3|\sinh x$ against $(3-x)\sinh x$), and a
+  radical or a negative power beside a hyperbolic function is read below zero
+  as well, where the radicals chapters' nonnegative convention does not hold
+  ($\sqrt{\cosh^2x-1}$ is $|\sinh x|,$ not $\sinh x$). Probe a kink outside
+  the sampled interval too.
 - **Complex arithmetic: author the answer in $a+bi$ form.** The pinned engine
   has two silent defects: it divides by the denominator's modulus rather than
   its square, so $\tfrac{2+5i}{4-i}$ evaluates wrong; and a coefficient times

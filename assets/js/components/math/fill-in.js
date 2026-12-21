@@ -163,6 +163,10 @@ class FillInElement extends HTMLElement {
       // import, when <math-field> is defined and the property is its own.
       if (/(?:^|\s)(?:sig-figs|decimal-places):/.test(this.answerForm)) this.field.smartSuperscript = false;
 
+      // MathLive has a shortcut for five of the six hyperbolic functions and
+      // none for the cosecant: a typed `csch` became `\csc h`.
+      this.field.inlineShortcuts = { ...this.field.inlineShortcuts, csch: '\\operatorname{csch}' };
+
       // Replace the interim label (raw TeX minus delimiters) with spoken
       // math now the serializer is here — BEFORE the Check button enables,
       // so "ready" implies the accessible name is final.

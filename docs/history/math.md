@@ -2412,3 +2412,31 @@ gone); `run.md` (the cost).
 335k across three rounds (13 figures), the checker 248k, the re-checker
 105k, the blind solver 110k (29 items), the errata Clerk 77k — about 875k
 for the section, before the parent, which made the grader change itself.
+
+**The grader, after the run (December 21, 2026).** Section 6.9 was authored
+three times the same day, as a test of models (this entry is the regular
+process; the two other arms used a Sonnet 5.6 section author, and an Opus 5.6
+parent). The three pages agreed on every key they share. The third arm's
+checker found what this run's probes had not: the engine's `isEqual` gave a
+true hyperbolic identity either verdict from call to call
+(`\cosh x-\sinh x` against `e^{-x}` refused 6 calls in 40 on this run's
+grader), because one passing probe had been taken as proof. That arm's
+grader change replaces this run's narrower one here: every spelling of the
+six names is read (`\operatorname`, `\text`, `\mathrm`, the answer field's
+own `\operatorname{\mathrm{csch}}`), `\coth^{-1}` evaluates, the field
+types `csch` (a typed `csch` had become `\csc h`; browser test), and a pair
+that holds a hyperbolic function is decided at fixed small points on both
+sides of zero (`hyperbolicEquivalent()`).
+
+Reading that change before it was brought over found two more wrong answers
+that passed, both fixed with tests. Its points lie in $[-0.61,2.47],$ so
+`|x-3|\sinh x` graded `correct` against `(3-x)\sinh x`, which the engine
+had refused: a pair that writes bars or a root is now read further out for a
+gross difference. And a radical or a negative power beside a hyperbolic
+function was decided at positive points alone, by the radicals chapters'
+convention, so `4\cosh(x)\sqrt{\cosh^2x-1}` graded `correct` against
+exercise 389's `4\cosh(x)\sinh(x)` — before any of the day's changes too:
+such a pair is now read below zero as well. A pair with no hyperbolic
+function is graded as before. The lesson is in `docs/subjects/math.md`
+("The engine's `isEqual()` guesses on hyperbolic functions"). No key, stem,
+or option on the page changed.

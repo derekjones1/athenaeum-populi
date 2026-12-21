@@ -4571,3 +4571,29 @@ test('on a touch screen a tap on a Greek letter shows its name, and a tap elsewh
     await context.close();
   }
 });
+
+test('typed "csch" and "sech" are the hyperbolic functions, and answers written with them grade correct', async ({ page }) => {
+  // MathLive has a shortcut for the other five hyperbolic functions; without
+  // one for this the field read `csc` and left an h behind (Calculus Volume 1
+  // §6.9, December 21, 2026).
+  await gotoBuiltPage(page, '/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions/');
+  const card = page.locator('fill-in[data-question*="sinh x)^2}"]');
+  await expect(card).toHaveCount(1);
+  const field = card.locator('math-field');
+  await focusMathField(page, field);
+  await page.keyboard.type('-2csch(x)^2coth(x)', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toMatch(/\\operatorname\{(?:\\mathrm\{)?csch\}/);
+  await card.getByRole('button', { name: /check/i }).click();
+  await expect
+    .poll(async () => card.evaluate((el) => el.status), { timeout: 5000 })
+    .toBe('correct');
+
+  const secant = page.locator('fill-in[data-answer$="sech}(x)"]');
+  await expect(secant).toHaveCount(1);
+  await focusMathField(page, secant.locator('math-field'));
+  await page.keyboard.type('-tanh(x)sech(x)', { delay: 20 });
+  await secant.getByRole('button', { name: /check/i }).click();
+  await expect
+    .poll(async () => secant.evaluate((el) => el.status), { timeout: 5000 })
+    .toBe('correct');
+});
