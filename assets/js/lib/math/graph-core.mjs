@@ -1871,7 +1871,9 @@ export function buildGraph(props) {
       const t = (deg * Math.PI) / 180
       return [cx + pxRx * Math.cos(t), cy - pxRy * Math.sin(t)]
     }
-    if (arc) {
+    // a full turn is the whole ellipse: an SVG arc whose ends coincide draws
+    // nothing (Calculus Volume 1, 6.3's Figure 6.32(b), December 20, 2026)
+    if (arc && Math.abs(a1 - a0) !== 360) {
       const [x0, y0] = at(a0), [x1, y1] = at(a1)
       const large = Math.abs(a1 - a0) > 180 ? 1 : 0
       // y is flipped in px space, so increasing math angle sweeps clockwise
@@ -3041,9 +3043,14 @@ export function buildFigure(props) {
       }
       const end = (deg) => px([c.at[0] + c.r * Math.cos(rad(deg)), c.at[1] + c.r * Math.sin(rad(deg))])
       const [x0, y0] = end(a0), [x1, y1] = end(a1)
+      const sw = a1 > a0 ? 0 : 1, R = fmtN(c.r * u)
+      // a full turn is two half arcs: an SVG arc whose ends coincide draws nothing
+      const [xm, ym] = end((a0 + a1) / 2)
       // y is flipped in px space, so increasing math angle sweeps clockwise
       add('path', {
-        d: `M ${fmtN(x0)} ${fmtN(y0)} A ${fmtN(c.r * u)} ${fmtN(c.r * u)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 0 : 1} ${fmtN(x1)} ${fmtN(y1)}`,
+        d: Math.abs(a1 - a0) === 360
+          ? `M ${fmtN(x0)} ${fmtN(y0)} A ${R} ${R} 0 0 ${sw} ${fmtN(xm)} ${fmtN(ym)} A ${R} ${R} 0 0 ${sw} ${fmtN(x1)} ${fmtN(y1)}`
+          : `M ${fmtN(x0)} ${fmtN(y0)} A ${R} ${R} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${sw} ${fmtN(x1)} ${fmtN(y1)}`,
         fill: 'none', stroke: 'currentColor', strokeWidth: '1.5',
         ...(c.dashed ? DASH : {}),
       })

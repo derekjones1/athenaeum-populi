@@ -2527,3 +2527,18 @@ test('xMarks / yMarks: an ε–δ window marks L − ε, L, L + ε and a − δ,
   }
   assert.equal(out.knockout.texts.length, 6);
 });
+
+// Calculus Volume 1, 6.3's Figure 6.32(b) (December 20, 2026): a dashed foot
+// ellipse written from 0 to 360 came out as an SVG arc whose two ends
+// coincide, which a browser does not draw; the ariaLabel said it was there.
+test('a full-turn arc is the whole circle, in a graph and in a figure', () => {
+  const g = buildGraph({ ...GRID, grid: false, circles: [{ at: [-1, 0], rx: 2, ry: 0.3, from: 0, to: 360, dashed: true }] });
+  const e = g.els.filter((x) => x.tag === 'ellipse');
+  assert.equal(e.length, 1);
+  assert.ok(e[0].attrs.strokeDasharray, 'the full turn keeps its dash');
+  assert.equal(g.els.filter((x) => x.tag === 'path' && / A /.test(x.attrs.d || '')).length, 0);
+  const f = buildFigure({ width: 200, height: 200, unit: 20, origin: [100, 100], circles: [{ at: [0, 0], r: 2, from: 0, to: 360 }] });
+  const p = f.els.filter((x) => x.tag === 'path' && / A /.test(x.attrs.d || ''));
+  assert.equal(p.length, 1);
+  assert.equal(p[0].attrs.d.match(/ A /g).length, 2, 'two half arcs, neither with coincident ends');
+});

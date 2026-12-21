@@ -1,6 +1,6 @@
 ---
 title: Applications of Integration
-description: Areas between curves and volumes by slicing, the first sections of a chapter on the geometric and physical applications of the definite integral.
+description: Areas between curves and volumes by slicing and by cylindrical shells, the first sections of a chapter on the geometric and physical applications of the definite integral.
 source_chapter: "6"
 weight: 6
 ---
@@ -22,6 +22,7 @@ and model the world around us.
 
 - **Areas between Curves** — determine the area of a region between two curves by integrating with respect to the independent variable, find the area of a compound region, and determine the area of a region between two curves by integrating with respect to the dependent variable.
 - **Determining Volumes by Slicing** — determine the volume of a solid by integrating a cross-section (the slicing method), find the volume of a solid of revolution using the disk method, and find the volume of a solid of revolution with a cavity using the washer method.
+- **Volumes of Revolution: Cylindrical Shells** — calculate the volume of a solid of revolution by using the method of cylindrical shells, and compare the different methods for calculating a volume of revolution.
 
 ---
 

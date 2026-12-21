@@ -2453,6 +2453,9 @@ test('figure-axis-letter: a length, a curve name, a number, and a mark are not h
   // the δ between two feet, the c under an ellipse's leg: nothing stands at a midpoint
   assert.deepEqual(axisLetters(`{${BARE},"segments":[{"from":[1,0],"to":[1,3]},{"from":[4,0],"to":[4,3]}],"texts":[{"at":[2.5,-0.45],"text":"δ"}]}`), []);
   assert.deepEqual(axisLetters('{"ariaLabel":"x.","xMin":-7,"xMax":7,"yMin":-4,"yMax":4,"unit":30,"grid":false,"points":[{"at":[4,0]},{"at":[0,3]}],"segments":[{"from":[0,0],"to":[4,0]},{"from":[4,0],"to":[0,3]}],"texts":[{"at":[2,-0.55],"text":"c","anchor":"middle"}]}'), []);
+  // an increment under a thin rectangle is a length, though both feet stand within 8px of it; a letter there is still a mark
+  assert.deepEqual(axisLetters(`{${BARE},"segments":[{"from":[2,0],"to":[2,3]},{"from":[2.2,0],"to":[2.2,3]}],"texts":[{"at":[2.1,-0.45],"text":"Δx"}]}`), []);
+  assert.equal(axisLetters(`{${BARE},"segments":[{"from":[2,0],"to":[2,3]},{"from":[2.2,0],"to":[2.2,3]}],"texts":[{"at":[2.1,-0.45],"text":"a"}]}`).length, 1);
   // an arrow's tail that happens to share a height does not stand on the y-axis
   assert.deepEqual(axisLetters(`{${BARE},"segments":[{"from":[4,4.6],"to":[3,0.1],"arrows":"end"}],"texts":[{"at":[-0.6,4.5],"text":"ε"}]}`), []);
   // above the axis, a sentence, a number (figure-hand-ticks reads those), and the mark itself

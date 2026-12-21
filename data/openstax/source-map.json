@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 6,
-      "mappedSections": 38
+      "mappedSections": 39
     }
   },
   "sections": [
@@ -5157,6 +5157,15 @@
       "moduleId": "m53642",
       "sourceTitle": "Determining Volumes by Slicing",
       "moduleSha256": "965a361040bc86a54092b9b04a67d142fda3fd8433674ffdfa074c4e87112476"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.3",
+      "moduleId": "m53643",
+      "sourceTitle": "Volumes of Revolution: Cylindrical Shells",
+      "moduleSha256": "c5d9c149a2a2e6f68284e212016a941555e7cf8552388e2f86dd9ea2ce14e317"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

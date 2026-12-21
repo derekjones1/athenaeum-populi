@@ -96,6 +96,13 @@ def render(e):
         cap = next((((c.text or '') + ''.join(render(k) + (k.tail or '') for k in c)).strip()
                     for c in e if re.sub(r'\{[^}]*\}', '', c.tag) == 'caption'), '')
         return f'\n[FIGURE {e.get("id", "")} | alt: {alt} | caption: {cap}]\n'
+    if t == 'media':
+        # an image outside a <figure> — an exercise's own drawing, an answer
+        # graph — printed nothing before December 20, 2026, and Calculus
+        # Volume 1's 6.3 was ruled "the source prints no figure" from it
+        src = next((i.get('src', '').rsplit('/', 1)[-1] for i in e
+                    if re.sub(r'\{[^}]*\}', '', i.tag) == 'image'), '')
+        return f'\n[MEDIA {src} | alt: {e.get("alt", "")}]\n'
     if t == 'table':
         return (f'\n[TABLE {e.get("id", "")} | summary: {e.get("summary", "")}]\n'
                 + inner() + '\n[/TABLE]\n')

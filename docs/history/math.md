@@ -2041,3 +2041,94 @@ and 331k across three and four rounds, checkers 241k and 337k, the
 re-checker 218k, the blind solver 134k, the errata Clerk 70k — about 1.46
 million for two sections; the kit (two grader agents 79k and 57k, the
 engine agent 78k, two lint and tool agents 62k and 87k) 363k more.
+
+## Calculus Volume 1, Chapter 6 — Section 6.3, Volumes of Revolution: Cylindrical Shells (December 20, 2026)
+
+Derek asked for "the next section": 6.3, run from
+`docs/briefs/calculus/run.md` as a wave of one. Sections 6.4 to 6.9
+remain; the chapter landing and the cover list the section. Counts from
+`verify-section`:
+
+| Section | Graded (body + Practice) | Self-checks | Figures |
+|---|---|---|---|
+| 6.3 Volumes of Revolution: Cylindrical Shells | 30 (6 + 24: 29 fill-ins, 1 multiple choice) | 0 | 30 |
+
+Five errata (4428 to 4432), nine items reviewed and not errata, two
+reconciliation decisions. Twelve rulings before the wave, each shape tried
+on the grader (no grader change was needed), six in it, and the rulings on
+the checker's thirteen findings and the re-checker's seven; the survivors
+are `calculus.md` ruling 74 and an addition to the "Figures" bullet on
+solids of revolution.
+
+**What the readings found.** No wrong key in 30: the parent computed the
+25 printed exercise keys before the wave, the author and the checker each
+solved every item, and the blind solver agreed with 29 and flagged one.
+- *Three regions for one key.* Exercise 157's curves ($x=y^2,$
+  $x=y^2-2y+1,$ $x=2$) bound three regions, each touching all three; the
+  printed 15.9074 is one. Unasked, erratum 4428 (ruling 73).
+- *The flag.* Exercise 137 ($x=y^3-2y^2,$ $x=0,$ $x=9$): the solver
+  answered the key and marked it unsure, offering the strip for
+  $2\le y\le3.$ Adjudicated for the key: "between the given curve and
+  $y=0$" with the two verticals as sides is one region, and the strip's
+  lower edge is no named boundary.
+- *An instruction that misfits its set.* The solver also noticed that the
+  130–139 instruction's "$y=0$" bounds nothing in exercise 135. The stem
+  keeps the source's words; a Source note under the item, a footer
+  clause, erratum 4432.
+- *A multiple choice a count could answer.* Checkpoint 6.17's first draft
+  (the parent's R7) had the key alone on the majority method and the
+  majority limits; it is a 2×2 now (ruling 74).
+- *Figures to the art* (twenty findings over two rounds): end ellipses
+  fitted per end, dashed axis spans measured to the front of a rim, a
+  curve run past or stopped at a rim as the art has it, a shell panel of
+  Figure 6.34 that shaded less than the art, a disk curve that needed its
+  own fit.
+- *A primitive that drew nothing.* Figure 6.32(b)'s inner foot, written
+  as an arc from 0 to 360, came out as an SVG arc with coincident ends;
+  its `ariaLabel` said it was there (the re-checker).
+
+**The parent's errors.**
+- *R8* said the source prints no figure with exercises 158 to 162. It
+  prints a drawing and a photograph with each; the preview dropped an
+  image outside a `<figure>`. The author caught it.
+- *The solver's prompt* gave `\frac{15\pi}{2}` as an example of an
+  answer's shape — Checkpoint 6.12's key. That item went to a second
+  fresh solver with no example (it answered the key), and its ledger
+  record carries the second answer.
+
+**Applied.**
+- *Engine* (`graph-core.mjs`, with a test): a full-turn arc is the whole
+  ellipse in a graph and two half arcs in a figure. One of 2,092 figures
+  renders differently — 6.32(b), the intended one.
+- *Lint* (`figure-axis-letter`, with a test): an increment label (Δx) is
+  a length, not a named position; Figure 6.27's label went back under the
+  axis instead of being moved to dodge the rule.
+- *Preview tool* (`cnxml-preview.py`): an image outside a `<figure>` is
+  printed `[MEDIA …]`.
+- `calculus.md` ruling 74 and the "Figures" addition; `math.md` (the
+  lint's exemption); `run.md` (no key-shaped example in a solver's
+  prompt; a "no figure" ruling is made from the raw CNXML; the cost).
+
+**For Derek.**
+1. *Exercise 137* stands on the adjudication above, though the checker
+   (low) and the solver (unsure) both paused on it. Recommendation:
+   leave the source's wording; look once at the item and its hint.
+2. *Figure 6.26(c)* shows seven rims for eight shells: on the page's
+   geometry the innermost rim lies behind the next one's front edge, and
+   the `ariaLabel` says so. The art shows every ring inside its dish.
+   Recommendation: leave.
+3. *Figure 6.34's washer panels*: $f$ and $g$ run 0.1 to 0.24 of a unit
+   below the art's, the gap between them kept (generic curves, no item
+   reads them). Recommendation: leave.
+4. *One line weight.* Figure 6.31(b)'s lower reflection is thin in the
+   art and the engine's graph strokes have one weight; the footer says
+   so. A second weight is an engine option, on every book.
+   Recommendation: leave until a second figure needs it.
+5. *Tick digits the art itself sets on a curve or a rim* (6.29(b)'s 1,
+   6.31(b)'s −1, 6.32(b)'s 1 and 2, 6.36's 4) are left where the art has
+   them; the others were moved clear.
+
+**Cost.** Subagent tokens as written to `PARENT-NOTES.md`: the author
+229k across four rounds, the checker 316k, the re-checker 188k, the blind
+solver 97k and the second solver 79k, the errata Clerk 70k — about 980k
+for one section. The parent made the kit's three changes itself.

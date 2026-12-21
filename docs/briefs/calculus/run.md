@@ -47,7 +47,10 @@ chapter Derek approves.
    `… run-facts <V> <N>` prints the table rows for the run facts. A
    section's range runs to the next section's first page.
 5. **Previews.** `python3 tools/source/cnxml-preview.py <module>/index.cnxml
-   > $SP/src/<module>.preview.txt` per section.
+   > $SP/src/<module>.preview.txt` per section. An image outside a
+   `<figure>` — an exercise's own drawing — is printed `[MEDIA …]`: a
+   ruling that "the source prints no figure" is made from the raw CNXML
+   (`grep -c '<media' …`), not from the preview's silence.
 6. **The chapter landing**: its introduction from the chapter's
    introduction module, `authoring_status: scaffolded` until the first
    section page exists.
@@ -180,6 +183,11 @@ new hash with a parent note.
    the heading and item to look at. Commit the run's own files on the
    branch at green.
 
+The solver's prompt carries no value that could be a key: an example of an
+answer's shape is written with letters (`\frac{a\pi}{b}`), never with
+numbers — 6.3's prompt gave `\frac{15\pi}{2}` as its example, which was
+Checkpoint 6.12's key, and that item went to a second fresh solver.
+
 An item whose `question=` changed after the solve is found by emitting the
 page again and listing the hashes the answers file lacks; the answers of
 the two solvers are merged into one file (stale hashes dropped) before
@@ -225,3 +233,9 @@ Chapter 6, first wave, Sections 6.1 and 6.2 (December 20, 2026): authors
 241k and 337k; the re-checker 218k; the blind solver 134k (75 items); the
 errata Clerk 70k — about 1.46 million, and 363k more for the kit (two
 grader agents, the engine agent, two lint and tool agents).
+
+Chapter 6, second wave, Section 6.3 alone (December 20, 2026): the author
+229k across four rounds (30 figures); the checker 316k; the re-checker
+188k; the blind solver 97k (30 items) and a second on one item 79k; the
+errata Clerk 70k — about 980k. The parent made the kit's changes itself
+(a lint narrowed, the engine's full-turn arc, the preview's bare media).

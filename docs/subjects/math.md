@@ -575,7 +575,9 @@ alone, in three ways:
    has something of the figure standing at its coordinate (a point, a
    segment that touches the axis, a guide, a line, the end of a curve or an
    area). A length between two feet (the $\delta$ under an interval, the
-   $c$ under an ellipse's leg) stays a `texts` entry. Where the label would
+   $c$ under an ellipse's leg) stays a `texts` entry, and so does an
+   increment ($\Delta x$ under a thin rectangle, whose midpoint is within
+   8px of both feet: the lint does not read a Δ label). Where the label would
    touch a stroke at its tick (5.3's 12/13 against the unit circle's rim), a
    mark with no `label` draws the tick and the label stays a `texts` entry
    clear of it.

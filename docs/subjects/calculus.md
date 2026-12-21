@@ -739,6 +739,24 @@ author writes nothing for it.
     and, unlike ruling 11's unsettled values, it is a confirmed defect in
     the errata file; the footer names the exercise by its curves and
     prints no key.
+74. **Volumes by shells** (6.3). A volume is ruling 69; a volume in
+    letters, ruling 72; a calculator key (149) ruling 70's "Round to four
+    decimal places." under `decimal`; a key with a fractional power
+    ($\pi\left(\tfrac{6\cdot2^{2/3}}{5}-\tfrac{11}{10}\right)$) is `exact`
+    in the source's first writing (`no-like-terms` answers `form` to the
+    key's own factored writing). **"Select the best method … and set up
+    the integral (do not evaluate)"** (Checkpoint 6.17) is ruling 59's ONE
+    `multiplechoice`, a 2×2 of two methods and two pairs of limits, in
+    which only the key equals the volume — each distractor's value is
+    computed in the ledger — so the "best" method is never a matter of
+    taste. "Use both methods", "graph with technology", "draw a typical
+    slice", and "determine which method you think would be easiest" are
+    not asked (rulings 17 and 67): the volume is the item. **Three curves
+    that bound more than one region** (exercise 157) are ruling 73. Where
+    a set's instruction names a boundary that an exercise of the set does
+    not have (130 to 139's "$y=0$" on exercise 135), the stem keeps the
+    source's words and a `*Source note:*` line under the item says which
+    boundary the exercise itself names.
 
 ## Figures
 
@@ -780,6 +798,13 @@ author writes nothing for it.
   halves — so the art's ticks are the engine's own; each end ellipse is
   fitted to the art's width and each dashed axis span is measured from the
   art to the ellipse it meets. A solid without axes is `kind="figure"`.
+  Each end is fitted separately — the art draws a base fatter than a top
+  rim (6.3: a base's front depth about half its radius, a top rim's a
+  quarter or less) — and an axis seen through an open top is solid down
+  to the FRONT edge of the rim and dashed only below it. A curve drawn in
+  an opening starts clear of the inner front rim and ends where the art
+  ends it. A full ellipse may be written `"from":0,"to":360`; the engine
+  draws the whole turn.
 - A three-dimensional figure is a `kind="figure"` drawing under an oblique
   projection, its edges sampled from formulas recorded in the ledger and
   fitted to the source art from measured corner and edge points: silhouette,

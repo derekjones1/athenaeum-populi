@@ -16196,6 +16196,29 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4427,
       "rationale": "In both panels of the washer-method figure the first x-axis tick right of the origin is labelled −1 where it stands at x = 1. The page numbers it 1, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53643",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_06_03_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4430,
+      "rationale": "The art's title for the method-comparison table reads “…the Volume of a Solid Revolution around the x-axis”, missing “of”. The page's table title supplies “of”, with a source note. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53643",
+      "sourceElementIds": [
+        "fs-id1167793569055",
+        "fs-id1167793511887"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4432,
+      "rationale": "The instruction for exercises 130–139 names “the regions between the given curve and y=0”; in exercise 135 the line y=0 bounds no part of the region, which lies between the curve and the y-axis as the exercise itself says (the printed 48π). The page keeps the source's wording in the stem and says so in a source note under the item. Decided December 20, 2026."
     }
   ]
 }

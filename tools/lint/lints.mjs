@@ -172,7 +172,9 @@ function handTickErrors(spec) {
  *      guide, a line `x` / `y`, the `from` / `to` of a curve or an area.
  * The third is what tells a position from a length: the δ between a and
  * a + δ, the c under an ellipse's leg, the r under a radius sit at a
- * midpoint, where nothing stands.
+ * midpoint, where nothing stands. An increment — Δx, Δy, Δt — is a length
+ * whatever stands near it: under a thin Riemann rectangle its midpoint is
+ * within 8px of both feet (Calculus Volume 1, 6.3's Figure 6.27).
  */
 const AXIS_NAME = '[A-Za-zα-ωΑ-Ω][A-Za-z₀-₉′\']{0,3}';
 const AXIS_TERM = `(?:[A-Za-z]\\(${AXIS_NAME}\\)|${AXIS_NAME}|\\d+)`;
@@ -207,6 +209,7 @@ function axisLetterErrors(spec) {
   }
   for (const t of list('texts')) {
     if (!pair(t.at) || typeof t.text !== 'string' || !AXIS_LETTER.test(t.text.trim())) continue;
+    if (/^Δ[A-Za-z]/.test(t.text.trim())) continue; // an increment is a length, never a position
     const px = [t.at[0] * scale[0] + (Number(t.dx) || 0), -t.at[1] * scale[1] + (Number(t.dy) || 0)];
     for (const [axis, along, band, prop] of [['x', 0, px[1] >= 6 && px[1] <= 30, 'xMarks'], ['y', 1, px[0] <= -4 && px[0] >= -40, 'yMarks']]) {
       if (!band) continue;
