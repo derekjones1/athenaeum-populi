@@ -443,9 +443,9 @@ here once.
 
 | Kind | Model | `model:` | What it covers |
 |---|---|---|---|
-| **Author** — writes or judges content: a section author, a per-section checker, a claim-pass reader, a Knowledge Check author or checker, a reverse-recall sweep, a re-review fixer, any agent that reads a figure, alt, or `longdesc` against its image (the alt-errata verifier, the alt-pass checkers, the errata compiler-verifier) | Opus 5.5 | `opus` | anything whose output is a page, a key, an accept list, a hint, a figure description, or a verdict on one |
-| **Blind solver** — the orchestrator's own third reading, in a fresh subagent with only the masked packets in its context | Fable 5.1 | `fable` | `solve.md` / `solve-math.md` only; one per chapter or batch, never reused |
-| **Clerk** — checklist-shaped text work from material already verified: the landing page, the run-facts drafter (Parts A and B), the errata drafter from verdicts, the pins and cover updater, the history writer, a media sweep, a footer tally, any fixer applying exact old→new sentences the parent has already accepted | Sonnet 5.5 | `sonnet` | reads and rearranges text; makes no judgment about content, keys, or images |
+| **Author** — writes or judges content: a section author, a per-section checker, a claim-pass reader, a Knowledge Check author or checker, a reverse-recall sweep, a re-review fixer, any agent that reads a figure, alt, or `longdesc` against its image (the alt-errata verifier, the alt-pass checkers, the errata compiler-verifier) | Opus 5.6 | `opus` | anything whose output is a page, a key, an accept list, a hint, a figure description, or a verdict on one |
+| **Blind solver** — the orchestrator's own third reading, in a fresh subagent with only the masked packets in its context | Fable 5.2 | `fable` | `solve.md` / `solve-math.md` only; one per chapter or batch, never reused |
+| **Clerk** — checklist-shaped text work from material already verified: the landing page, the run-facts drafter (Parts A and B), the errata drafter from verdicts, the pins and cover updater, the history writer, a media sweep, a footer tally, any fixer applying exact old→new sentences the parent has already accepted | Sonnet 5.6 | `sonnet` | reads and rearranges text; makes no judgment about content, keys, or images |
 
 Three rules decide the border cases:
 
@@ -466,6 +466,16 @@ Three rules decide the border cases:
 
 After the first unit of any agent on a task new to its model, the parent
 spot-checks one of its "clean" verdicts itself.
+
+The table was tested on December 21, 2026: Calculus Volume 1, Section 6.9
+was authored three times from one commit — by this table, with a Sonnet 5.6
+section author, and with an Opus 5.6 parent. The three pages agreed on every
+key they share, and no arm wrote a wrong one. At list prices the Sonnet
+author made its run about 15 percent cheaper ($14.77 against $17.34) and the
+Opus parent none ($18.17); the parent session was about half of each run's
+cost. The table stood: one section proves little, and 6.9 has no figure a
+model must read, which is where a Sonnet reader failed before. A test that
+could move the Author row is a figure-heavy section.
 
 ## Reviews and verification protocol
 
