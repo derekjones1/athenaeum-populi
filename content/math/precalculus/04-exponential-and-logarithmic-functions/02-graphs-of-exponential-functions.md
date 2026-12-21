@@ -803,7 +803,7 @@ $f(x)=4\left(\tfrac{1}{2}\right)^x$ of Example 4; the
 reflection-about-$x$-axis and reflection-about-$y$-axis panels $g(x)=-2^x$
 and $h(x)=2^{-x}$ against $f(x)=2^x$; the reflected curve
 $g(x)=-\left(\tfrac{1}{4}\right)^x$ of Example 5; and the unlabeled Practice
-graph of $y=-2^x+3$. The reflection panel's caption names the
+graph whose equation the reader writes. The reflection panel's caption names the
 $y$-axis reflection $h(x)=2^{-x}$, as the prose does, where the source
 caption calls it $g(x)$; and the translations box reads "stretched
 vertically by a factor of $|a|$ if $|a|>1$" where the source prints
@@ -817,8 +817,8 @@ on a half-unit grid), while the other Try Its that ask to "sketch" or
 points — instead ask for the domain, range, asymptote, or a derived
 equation that the source's own solution states in words, with the curve
 itself not graded. After the first full domain/range/asymptote drill
-(Try It 1), later Try Its omit repeating the domain, which is $(-\infty,
-\infty)$ for every function in this section and so carries no new
+(Try It 1), later Try Its omit repeating the domain, which is the same
+for every function in this section and so carries no new
 information once established. Adapted thirteen selected end-of-section
 exercises — the horizontal-asymptote conceptual question, two numeric
 evaluations, two algebraic reflect-and-stretch/reflect-and-shift

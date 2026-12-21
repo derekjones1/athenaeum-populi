@@ -267,7 +267,7 @@ Both Mg and S
 Both Si and S
 {{< /multiplechoice >}}
 
-*Source note:* the source’s stem ends at its question, and its answer says that Si and S are each correct and that “Both Si and S” is the best answer; the closing sentence is added here so that only that option answers the stem.
+*Source note:* the source’s stem ends at its question, and its answer says that two of the listed atoms are each correct and that the option naming both is the best answer; the closing sentence is added here so that only that option answers the stem.
 
 {{< fillin
   question="Cobalt–60 and iodine–131 are radioactive isotopes commonly used in nuclear medicine. How many protons, neutrons, and electrons are in atoms of these isotopes? Write the complete electron configuration for each isotope. Enter the number of protons in an atom of cobalt–60."

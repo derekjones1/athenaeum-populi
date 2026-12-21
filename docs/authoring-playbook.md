@@ -91,6 +91,13 @@ Before writing:
        `verify-source-keys` reports the item `unmatched` and stops checking
        its key. Inside an italic note, write a species name plain — a
        nested `*` closes the italics.
+     - **Neither the note nor the footer prints a key of the page.** A
+       note says what the source printed and that the page differs; a
+       footer `Changes:` clause names an item by where it is or what it
+       asks, never by its answer. The content lint refuses a Source note
+       that prints the adjacent item's key and a footer that prints a
+       fill-in's key, on every book (December 20, 2026: 59 such clauses
+       in six finished books were reworded).
      - **A one-word typo** — a misspelling, a malformed binomial, a wrong
        journal volume — is corrected in place with no inline note and no
        decisions entry (a mid-sentence note costs the reader more than it

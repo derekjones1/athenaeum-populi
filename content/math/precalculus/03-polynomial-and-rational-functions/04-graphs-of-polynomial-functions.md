@@ -1091,7 +1091,7 @@ four-step progressive sketch of $f(x)=-2(x+3)^2(x-5)$ (the three schematic
 stages and the complete graph), $f(x)=x^3-3x^2+1$ for the generic Intermediate
 Value Theorem illustration, $f(x)=x^3-5x^2+3x+6$ with $f(1)$, $f(3)$, and
 $f(4)$ labeled, $f(x)=\tfrac{1}{30}(x+3)(x-2)^2(x-5)$, the Try-It graph for
-$f(x)=-\tfrac18(x-2)^3(x+1)^2(x-4)$ with its intercepts labeled, a fitted
+the least-degree factored-formula question with its intercepts labeled, a fitted
 degree-4 local/global extrema illustration, the corner-cutout box diagram, and
 $V(w)=280w-68w^2+4w^3$ at full scale and zoomed near its maximum; added a
 graph of $f(x)=-0.2(x-2)^3(x+1)^2(x-4)$ on $[-1,4]$ beside the "use

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import assert from 'node:assert/strict';
-import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, handSetFormulas, keyPrintInScope, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
+import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
 import { shortcodes } from '../lib/content.mjs';
 
 const BIO = 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md';
@@ -650,7 +650,8 @@ test('in the Chemistry book the footer never prints a graded item\'s key', () =>
   assert.equal(printed(page(formula('2NH₄NO₃ ⟶ 2N₂ + O₂ + 4H₂O', 'equation'), 'Keyed 2NH₄NO₃ ⟶ 2N₂ + O₂ + 4H₂O.')).length, 1);
   assert.equal(printed(page(formula('CuCO₃', 'formula'), 'The item keyed CuCO₃.')).length, 1);
   // Not a hit: counts, years, a two-figure key, a number inside a longer one,
-  // a formula inside a longer one, and every other book.
+  // and a formula inside a longer one. Every other book has the footer
+  // rule of `footerExpressionKeyHits`, which reads the same clause.
   assert.deepEqual(printed(page(cyl, 'Changes: 38 items, 4 formula text-recall items; source 2019.')), []);
   assert.deepEqual(printed(page(cyl, 'Changes: the figure at 118.860 px.')), []);
   assert.deepEqual(printed(page(fillin('38', 'whole-number', '$38$'), 'Changes: 38 items.')), []);
@@ -658,7 +659,7 @@ test('in the Chemistry book the footer never prints a graded item\'s key', () =>
   assert.deepEqual(printed(page(fillin('1.4', 'sig-figs:2 last-digit:0', '$1.4\\ \\text{g}$'), 'Rounded to 1.4 g.')), []);
   assert.deepEqual(printed(page(formula('CO₂', 'formula'), 'The CO₂⁻ and the H₂CO₂ figures re-encoded.')), []);
   assert.deepEqual(printed(page(cyl, 'Changes: the Check Your Learning of the copper carbonate example.')), []);
-  assert.deepEqual(printed(page(cyl, 'Changes: keyed with the source’s 18.86.'), BIO), []);
+  assert.equal(printed(page(cyl, 'Changes: keyed with the source’s 18.86.'), BIO).length, 1);
 });
 
 test('practicePeriodHeadings reads only the Practice block\'s objective headings', async () => {
@@ -1178,13 +1179,11 @@ test('a Source note may not print an adjacent fill-in or multiple-choice key; th
   assert.deepEqual(noteHits(page(fill('Find the state.', '5'), '*Source note:* the source prints 5.')), []);
   assert.deepEqual(noteHits(page(mc('Is it?', 'no', ['yes', 'no']), '*Source note:* the source says no.')), []);
 
-  // errors on the scoped book only
+  // errors on every book
   const CALC = 'content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md';
-  assert.equal(keyPrintInScope(CALC), true);
-  assert.equal(keyPrintInScope(MATH), false);
   assert(errorsOf(leak, CALC).some((e) => /a Source note prints "t\^2 - 6t \+ 18", the key of the adjacent fillin/.test(e)));
   const footer = `${page(fill('Find it.', '17.5'))}\n<small>keyed 17.5</small>\n`;
   assert(errorsOf(footer, CALC).some((e) => /the footer prints "17\.5"/.test(e)));
-  assert(!errorsOf(leak, MATH).some((e) => /a Source note prints/.test(e)), 'off outside the scope');
-  assert(!errorsOf(footer, MATH).some((e) => /the footer prints "17\.5"/.test(e)), 'off outside the scope');
+  assert(errorsOf(leak, MATH).some((e) => /a Source note prints/.test(e)), 'on outside Calculus');
+  assert(errorsOf(footer, MATH).some((e) => /the footer prints "17\.5"/.test(e)), 'on outside Calculus');
 });

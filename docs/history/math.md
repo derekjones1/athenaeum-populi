@@ -1844,3 +1844,53 @@ Clerks. The per-agent figures are in run.md, "What the pilot cost".
 The fifth solver (307 and 309) cost 58k, the self-check record Clerk 60k,
 the close-out documentation agent 190k, and the agent that narrowed the
 source-key word comparison is counted in run.md.
+
+## The key-print and stray-dollar lints switched on for every book (December 20, 2026)
+
+Chapter 5's close-out left two lints scoped to Calculus Volume 1 (its "For
+Derek" items on the key-print lint and the stray `$`). Derek's call the
+same day: reword the other books' hits in one sweep, not a re-review per
+book, and make both rules errors everywhere.
+
+- **59 clauses reworded on 42 pages**, each the flagged footer or Source
+  note clause and nothing else — no item, key, hint, accept list, figure,
+  or body sentence changed: Precalculus 39 on 26 pages, Intermediate
+  Algebra 9 on 7, Prealgebra 4 on 3, Elementary Algebra 3 on 2, Anatomy
+  and Physiology 2, Chemistry 2. A clause now names its item by where it
+  is or what it asks; the source's own wrong printed value stays, and a
+  derived value that gives the key away went with the key (Precalculus
+  7.6's $t\approx15.51$, 10.4's vertices and angle).
+- **Nine hits were coincidences** — a footer describing a figure
+  or a stem by an expression some item on the page keys (Precalculus 2.2,
+  4.7, 5.2, 6.1, 7.1, 10.5, 12.1). Each had an equally true wording that
+  names the figure by its place or its function in words; none needed a
+  ruling and the lint was not narrowed.
+- **The parent read every before-and-after** and changed three: Intermediate
+  Algebra's Knowledge Check 1–6 ("keys one cent less" beside the source's
+  \$55.56), 3.4 (intercepts "on the opposite axes"), and Precalculus 7.4
+  (the source's own correct form of the key).
+- **Biology 17.3's "\$1000"** is escaped; it was the one stray `$` outside
+  Calculus.
+- **The scope switch is gone.** `KEY_PRINT_SCOPES`, `STRAY_DOLLAR_SCOPES`
+  and their two tests are removed from `tools/lint/lints-leaks.mjs`; both
+  rules are errors on every book (Chemistry keeps its own footer rule in
+  place of the fill-in footer rule). The rule is in
+  `docs/authoring-playbook.md` beside the source-note rule, and ruling 66
+  in `docs/subjects/calculus.md` says "every book". `npm test` is green.
+- **No re-solve and no figure check:** nothing an item grades or a figure
+  draws changed, and `verify:ledger` passes unchanged.
+
+**For Derek.**
+1. *The rule is wider than the lint.* The footer rule reads fill-in keys
+   of expression shape only, so footers still print multiple-choice keys
+   and short numeric keys: Precalculus 7.6 ("its key, 8 AM"; $a=5$, $c=6$,
+   $\tfrac{2}{\pi}$), 12.2 (a multiple-choice key and a keyed quotient),
+   11.3 (two source keys and a five-term list), 11.2 ($d=2.7$), 10.2
+   ($b^2=3{,}600$). Recommendation: teach the footer rule multiple-choice
+   keys first (a keyed option printed whole is unambiguous), reword what
+   it finds, and leave short numbers alone — a count or a year would hit
+   on every page.
+
+**Cost.** Four agents, about 290k subagent tokens: two Opus for Precalculus
+(73k and 116k), two Sonnet for the algebra books (55k) and the four Source
+notes (46k).

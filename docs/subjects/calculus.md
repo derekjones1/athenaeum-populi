@@ -652,9 +652,9 @@ author writes nothing for it.
     checkpoint 5.23; 5.1's footer printed 8.03125). The key-print lint
     (`tools/lint/lints-leaks.mjs`) reads both: a Source note that prints
     the adjacent item's key, and a footer that prints a fill-in's key, are
-    errors on the books named in `KEY_PRINT_SCOPES` — Calculus Volume 1
-    alone since December 20, 2026 (the footer rule is not run on
-    Chemistry). Another book is added by its path once its hits are ruled.
+    errors on every book since December 20, 2026, when the other books'
+    59 hits were reworded (Chemistry keeps its own footer rule in place
+    of this one).
 67. **An unasked part of an asked exercise** keeps the source's sentence in
     the stem, and the footer names the parts not asked, by exercise. A
     keyed exercise of a kind the section has nowhere else is not dropped
@@ -788,5 +788,5 @@ author writes nothing for it.
   $i=1,2,\ldots,100$", "for $i=1$ to $n$", a `\sum_{i=…}`) is not read as
   a re-expression of its key: the engine would take that $i$ for the
   imaginary unit (gate: `verify:answers`, December 20, 2026).
-- A Source note or a footer that prints a key is an error on this book
-  (ruling 66; gate: the key-print lint, `KEY_PRINT_SCOPES`).
+- A Source note or a footer that prints a key is an error on every book
+  (ruling 66; gate: the key-print lint).

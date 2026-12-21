@@ -12,10 +12,10 @@ test('a paragraph with an odd count of unescaped $ is a stray', () => {
   assert.equal(hits.length, 1);
   assert.match(hits[0].excerpt, /^<small>Adapted from OpenStax/);
   assert.equal(hits[0].count, 3);
-  // The error is reported on the scoped book, and not elsewhere.
+  // The error is reported on every book.
   const stray = (filename) => lintLeaks(page(footer), filename).errors.filter((e) => /unescaped "\$", an odd number/.test(e)).length;
   assert.equal(stray('content/math/calculus-volume-1/05-integration/01-x.md'), 1);
-  assert.equal(stray('content/life-health-sciences/biology/01-x/01-y.md'), 0);
+  assert.equal(stray('content/life-health-sciences/biology/01-x/01-y.md'), 1);
 });
 
 test('closed spans, money, code, display blocks, comments, and tags are no stray', () => {

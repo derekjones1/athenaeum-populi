@@ -560,7 +560,7 @@ Al is used because it is the strongest reducing agent
 the only option listed that can provide sufficient driving force to convert La(III) into La
 {{< /selfcheck >}}
 
-*Source note:* [Appendix L](/physical-sciences/chemistry/appendices/l-standard-electrode-half-cell-potentials/) lists the standard reduction potential of La³⁺ to La as −2.52 V and that of Al³⁺ to Al as −1.662 V; by those two rows alone, the reduction of La³⁺ by aluminum is not spontaneous under standard conditions, though the answer above says aluminum provides the driving force for it.
+*Source note:* [Appendix L](/physical-sciences/chemistry/appendices/l-standard-electrode-half-cell-potentials/) lists the standard reduction potential of La³⁺ to La as −2.52 V, more negative than that of either metal in the item; by those rows alone, no metal listed reduces La³⁺ under standard conditions, though the answer above says one of them provides the driving force for it.
 
 {{< textin
   question="Complete the sentence from the Isolation of Copper subsection, on the roasted copper ore: “The remaining mixture, which consists of Cu₂S, FeS, FeO, and SiO₂, is mixed with limestone, which serves as a ________ (a material that aids in the removal of impurities), and heated.”"

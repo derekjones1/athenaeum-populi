@@ -149,7 +149,7 @@ An amphiarthrosis is a slightly moveable joint, such as the pubic symphysis or a
 A diarthrosis is a freely moveable joint. These are subdivided into three categories
 {{< /selfcheck >}}
 
-*(Source note: the source’s model answer gives the manubriosternal joint as the example of a synarthrosis; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and so an amphiarthrosis, so the first sternocostal joint, a synchondrosis, stands in its place.)*
+*(Source note: the source’s model answer gives the manubriosternal joint as the example of a synarthrosis; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and so an amphiarthrosis, so a different joint stands in its place.)*
 
 {{< selfcheck
   question="Explain the reasons for why joints differ in their degree of mobility."

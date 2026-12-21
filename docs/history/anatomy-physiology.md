@@ -4137,3 +4137,11 @@ model answer changed; each item's ledger record was carried by a script
 that asserts the question, the hint, and the model answer byte for byte.
 The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
 Three one-point answers (10.8, 20.1, 25.2) were split to keep the two-clause minimum; whether such a rubric may carry one clause is open for Derek in the Chemistry entry. `npm test` green at that run's close-out.
+
+## The key-print lint switched on for every book (December 20, 2026)
+
+The lint that refuses a Source note or a footer printing a key is an error
+on this book. Its two hits were reworded: 9.1's note no longer names the
+joint that stands in the source's place, and 17.8's note no longer names
+the hormone a later item keys. The run, with the other books' 57 clauses, is recorded in
+`docs/history/math.md` under the same heading date.

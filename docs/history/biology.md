@@ -132,3 +132,10 @@ model answer changed; each item's ledger record was carried by a script
 that asserts the question, the hint, and the model answer byte for byte.
 The lint is now on for this book (`CH13B_LINTS_LIFE_SCIENCES`).
 Section 15.2's clause “they could never be identical in base sequence” was a false positive (it answers the stem's “Could they ever be?”): the lint no longer reads “never” as “not”, and the clause stands. `npm test` green at that run's close-out.
+
+## The stray-dollar lint switched on for every book (December 20, 2026)
+
+17.3's "for about \$1000" is escaped — the one unescaped `$` outside
+Calculus Volume 1 — and the lint that refuses a paragraph with an odd count
+of unescaped `$` is an error on every book. The key-print lint is on for
+this book too, with no hit. Recorded in `docs/history/math.md`.

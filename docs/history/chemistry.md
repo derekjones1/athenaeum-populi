@@ -20647,3 +20647,11 @@ records the browser's answer either way.
 
 The next book. A physical-sciences book starts from
 `docs/briefs/chemistry/` and `docs/subjects/chemistry.md`.
+
+## The key-print lint switched on for every book (December 20, 2026)
+
+The lint that refuses a Source note printing the adjacent item's key is an
+error on this book. Its two hits were reworded: 6.4's note no longer names
+the keyed option, and 19.1's note keeps Appendix L's value for La³⁺ and
+no longer names the keyed metal or its potential. The run, with the other books' 57 clauses, is recorded in
+`docs/history/math.md` under the same heading date.

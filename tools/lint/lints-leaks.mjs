@@ -953,17 +953,6 @@ const LONE_CONSTANT = [
   /^-?\\frac\{?\d*(?:\\[A-Za-z]+|[A-Za-z])\}?\{?\d+\}?$/,
 ];
 
-/**
- * The books both key-print rules are errors on, by content path; another book
- * is added by adding its path. Off elsewhere until its hits are ruled.
- */
-export const KEY_PRINT_SCOPES = ['content/math/calculus-volume-1/'];
-/** Books the stray-`$` rule errors on. Outside them, on December 20, 2026, one
- * hit stood: Biology 17.3's unescaped "$1000" (no content edits in that run). */
-export const STRAY_DOLLAR_SCOPES = ['content/math/calculus-volume-1/'];
-export const strayDollarInScope = (filename) => STRAY_DOLLAR_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
-export const keyPrintInScope = (filename) => KEY_PRINT_SCOPES.some((scope) => String(filename ?? '').replace(/\\/g, '/').includes(scope));
-
 /** Footers that print a fill-in key `footerExpressionKey` admits. */
 export function footerExpressionKeyHits(text, items) {
   const hits = [];
@@ -2074,20 +2063,20 @@ export function lintLeaks(src, filename = '') {
   }
 
   // ---- a Source note or the footer printing a key (every book) --------------
-  // Errors on the books in `KEY_PRINT_SCOPES` (December 20, 2026).
-  const keyPrintScoped = keyPrintInScope(filename);
-  if (keyPrintScoped) for (const hit of sourceNoteKeyHits(text, items)) {
+  // Errors on every book (December 20, 2026: the other books' 59 hits were
+  // reworded); the footer rule is not run on Chemistry.
+  for (const hit of sourceNoteKeyHits(text, items)) {
     err(hit.index, `a Source note prints ${JSON.stringify(hit.printed)}, the key of the adjacent ${labelOf(hit.item.kind, hit.item.params)} — a note is read on the page the item is answered on; say what the source printed and THAT the page differs, never the answer`);
   }
-  if (keyPrintScoped && !chemistry) {
+  if (!chemistry) {
     for (const hit of footerExpressionKeyHits(text, items)) {
       err(hit.index, `the footer prints ${JSON.stringify(hit.printed)}, the key of ${labelOf(hit.item.kind, hit.item.params)} (line ${lineOf(src, hit.item.index)}) — name an item by where it is or what it asks, never by its key`);
     }
   }
 
   // ---- a stray `$` (tools/lint/stray-dollar.mjs) ----------------------------
-  // Errors on the books in `STRAY_DOLLAR_SCOPES` (December 20, 2026).
-  if (strayDollarInScope(filename)) for (const hit of strayDollarHits(src)) {
+  // Errors on every book (December 20, 2026: Biology 17.3's "$1000" escaped).
+  for (const hit of strayDollarHits(src)) {
     const what = hit.param
       ? `${hit.param} ${JSON.stringify(hit.excerpt)} holds a "$" nothing closes`
       : `the paragraph starting ${JSON.stringify(hit.excerpt)} holds ${hit.count} unescaped "$", an odd number`;
