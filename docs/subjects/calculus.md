@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 (so far) made (December 13, 14, 20, and 21, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 (so far, through 6.8) made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -794,6 +794,58 @@ author writes nothing for it.
     (ruling 7) keeps the verb of the unkeyed exercise: 241's first stem
     dropped 240's "winding up", and the blind solver could then read "lift
     the cable 50 ft" as raising the whole cable.
+77. **Centers of mass and the theorem of Pappus** (6.6). A center of mass
+    or centroid that is a point is ONE `fillin` keyed the ordered pair as
+    the source prints it, the value form applied per coordinate:
+    `decimal-or-fraction` for fractions (it takes `(1.5,1.2)`, answers
+    `form` to a pair typed without its parentheses), `decimal` for an
+    integer pair, `no-like-terms` for a pair holding $\pi$ with "Enter the
+    exact coordinates.", no form for a pair in letters ("Enter the center
+    of mass in terms of $a$ and $b.$"). A moment is ruling 35, its unit in
+    the pin. A center of mass on a line and a Pappus volume are rulings 57
+    and 72 by key. **Curves that enclose two mirror-image regions** (277,
+    285, 289, 291: $y=0$ and an ellipse; a quarter-circle's $y=0$ and
+    $x=0$) are asked in the source's words, the key the source's centroid
+    and the reflected centroid in `accept`: two answers are right and both
+    are taken, the footer says which exercises accept the reflection, and
+    each goes on the "reviewed and not errata" list. This is not ruling
+    73: regions that are not one reflection apart (6.3's 157), and a
+    region the named curves do not close (273, which needs an unnamed
+    $x$-axis), stay unasked. "Find the area $M$ and the centroid", keyed
+    only the centroid, keeps the source's sentence and asks the centroid
+    (ruling 67). A hint never says which coordinate symmetry settles. A
+    free-standing instruction line is removed, and its words carried in
+    the stems, where the group goes on to exercises of another set
+    (ruling 20; 281 and 283 above 291 and 293).
+78. **Logarithms and exponentials** (6.7). Derivatives are ruling 32 — a
+    checkpoint keeps the source's $\tfrac{d}{dx}(\ldots)$ in its stem (the
+    retyped stem is `form`), a lettered checkpoint is one fill-in a
+    letter, a constant derivative is keyed the number under `decimal`.
+    Indefinite integrals are ruling 56, the bars as the source prints
+    them; a key printed without `+C` (319) is corrected. "Simplify into a
+    single logarithm" keyed $4\ln2$ is `exact-log`, which takes `\ln16`
+    and answers `form` to the stem retyped. Definite integrals and areas
+    with logarithms are ruling 57's `exact`. An author item that asks for
+    a limit of integration $b$ from an area under $y=1/t$ pins the side
+    ("the number $b>1$"): the area is the same at $b$ and at its
+    reciprocal image, and the first draft keyed one of the two.
+79. **Growth and decay** (6.8). A number with a unit is rulings 35 and 48;
+    a two-question checkpoint is two fill-ins that each carry the whole
+    stem and say which question to answer. A time the source prints in
+    days, hours, and minutes (359, 367) is ONE `fillin` in the larger
+    unit, rounded to two decimal places, the footer saying how the source
+    prints it. A rate keyed a percent is `percent`, pinned "Enter the rate
+    as a percent, including the % sign, rounded to three decimal places."
+    A yes/no settled by a computed number (355's age of the relic) asks
+    the number and not the verdict. A growth "at 1% a year" under "use
+    $y=y_0e^{kt}$" (357) has two sound readings — annual factors, the
+    source's 73, and $k=0.01,$ 72: the key is the source's and the other
+    is in `accept`. A derivative whose coefficient the source rounds (371,
+    375) asks the coefficient, the exponential printed in the stem
+    ("Find the derivative $P'(t)=ce^{0.01604t}.$ Enter $c,$ rounded to
+    …"). Against a whole-number key the grader answers `incorrect`, not
+    "now round it", to the exact expression (`500e^{12}`): it cannot tell
+    a rounded integer key from an exact one, and that is left as it is.
 
 ## Figures
 
@@ -875,6 +927,13 @@ author writes nothing for it.
   label or an `ariaLabel` is grouped as in prose, and every number in an
   `ariaLabel` (zeros, extrema, intercepts) is read back against its own
   spec.
+- Art with two bare axis lines and no numbers (6.6's Skywalk) is a
+  `kind="figure"` drawing, its axes plain segments with arrowheads only
+  where the art has them and broken where the art sets a label on them: a
+  graph panel cannot leave out an axis that lies inside its window, and
+  would add arrowheads and digits the art lacks. A panel on numbered axes
+  draws arrowheads at both ends of each axis; that is the engine's, and
+  is left.
 - A diagram of people, vehicles, or scenery is drawn as dots and segments
   with word labels ("man", "airplane"), the scenery dropped, and the
   footer says so. A solid with stated dimensions is drawn to scale.

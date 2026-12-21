@@ -251,3 +251,11 @@ and 231k; the re-checker 171k; the blind solver 126k (53 items) and a
 second on one reworded item 89k; the errata Clerk 66k — about 1.33
 million. The parent made the kit's changes itself (two readings of the
 source-key gate, three sound coincidences).
+
+Chapter 6, fourth wave, Sections 6.6 to 6.8 (December 21, 2026): authors
+158k, 308k, and 280k across three, two, and two rounds (15, 5, and 2
+figures; 6.6's figure is its last shown, after a summary); checkers 271k,
+227k, and 210k; the re-checker 134k; the blind solver 136k (90 items, none
+solved twice); the errata Clerk 87k — about 1.81 million. No kit change
+was needed: 26 rulings before the wave, every shape on the grader as it
+stood.

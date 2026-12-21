@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 6,
-      "mappedSections": 41
+      "mappedSections": 44
     }
   },
   "sections": [
@@ -5184,6 +5184,33 @@
       "moduleId": "m53648",
       "sourceTitle": "Physical Applications",
       "moduleSha256": "8621f071e8cb3fafe0150ec362e0e8d396f71db97bc65649759491aa651d6aeb"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/06-moments-and-centers-of-mass.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.6",
+      "moduleId": "m53649",
+      "sourceTitle": "Moments and Centers of Mass",
+      "moduleSha256": "1ffe7d12e97bf6ac2effff7f09fabe72b409b0c40eded66b2e78078c64b9d1bc"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.7",
+      "moduleId": "m53650",
+      "sourceTitle": "Integrals, Exponential Functions, and Logarithms",
+      "moduleSha256": "515078b6f5ba2824e7f57f771b278c3aebfc95a9d69485065a17fcad380f7c83"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/08-exponential-growth-and-decay.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.8",
+      "moduleId": "m53651",
+      "sourceTitle": "Exponential Growth and Decay",
+      "moduleSha256": "84a7a02e945d5e6e911911c5b2235d099e0604c685ec44623db942ecdb2ae8b1"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

@@ -2217,3 +2217,95 @@ nothing only because neither needed a page change.
 and 227k, checkers 262k and 231k, the re-checker 171k, the blind solver
 126k and the second solver 89k, the errata Clerk 66k — about 1.33 million
 for two sections.
+
+## Calculus Volume 1, Chapter 6 — Sections 6.6 to 6.8, Moments and Centers of Mass, Integrals, Exponential Functions, and Logarithms, and Exponential Growth and Decay (December 21, 2026)
+
+Derek asked for "the next 3 sections": 6.6, 6.7, and 6.8, run from
+`docs/briefs/calculus/run.md` as a wave of three. Section 6.9 remains; the
+chapter landing and the cover list all three. Counts from `verify-section`:
+
+| Section | Graded (body + Practice) | Self-checks | Figures |
+|---|---|---|---|
+| 6.6 Moments and Centers of Mass | 27 (7 + 20, all fill-ins) | 0 | 15 |
+| 6.7 Integrals, Exponential Functions, and Logarithms | 39 (10 + 29, all fill-ins) | 0 | 5 |
+| 6.8 Exponential Growth and Decay | 24 (9 + 15: 12 fill-ins, 3 true/false) | 0 | 2 |
+
+Seven errata (4434 to 4440), fourteen items reviewed and not errata, seven
+reconciliation decisions. Twenty-six rulings before the wave, every shape
+tried on the grader, and no grader, lint, or engine change was needed; the
+survivors are `calculus.md` rulings 77, 78, and 79 and one "Figures"
+bullet.
+
+**What the readings found.** The parent computed the printed numeric keys
+by script before the wave; the authors, the checkers, and the blind solver
+each solved every item. No printed value is wrong.
+- *A region the curves do not close.* Exercise 273 ($y=\cos(2x),$
+  $x=\pm\tfrac{\pi}{4}$) meets the $x$-axis exactly at its two lines; its
+  key needs the axis, which the stem never names. Unasked, erratum 4435
+  (ruling 73).
+- *Mirror-image regions.* Exercises 277, 285, 289, and 291 name curves
+  that enclose two regions one reflection apart, and the source keys one.
+  Each is asked in the source's words with the reflected centroid in
+  `accept` (ruling 77). The blind solver answered the key on all four and
+  offered the reflection on two; both grade correct.
+- *A key printed without its constant.* Exercise 319's antiderivative
+  lacks `+C`: corrected key, Source note, erratum 4437.
+- *Two author items with two right answers.* 6.7's items on $e$ as a
+  limit of integration ("the area under $y=1/t$ between $t=1$ and $t=b$
+  is 3") were also true at $b=e^{-3}$; the checker found it, and each stem
+  now pins its side (ruling 78).
+- *Two readings of a growth rate.* Exercise 357 prints 73 years, from
+  annual factors; the section's own $y=y_0e^{kt}$ with $k=0.01$ gives 72.
+  The key is 73 and 72 is accepted; the blind solver answered 72.
+- *Three flags adjudicated.* 281 ("rotating $y=mx$ around the $y$-axis
+  between $x=0$ and $x=1$"): the solver answered the key and offered the
+  cone's $\tfrac{\pi m}{3}$; adjudicated for the key, the chapter's
+  standing reading of a curve over an interval. Checkpoint 6.37: $\ln16$
+  and $4\ln2$ are one value and both grade correct.
+- *Source words dropped.* 6.6's first draft cut "Find the area $M$ and"
+  from the 285–289 instruction; restored (ruling 67).
+- *Figures to the art.* The Student Project's Skywalk was first a graph
+  panel, which added arrowheads and moved two labels off the axis; redrawn
+  as a `kind="figure"` with the art's own axis lines, and the re-checker
+  measured it within 2 ft at every landmark. Figure 6.74's tick digits no
+  longer cut the circle, and panel (b) has the art's window.
+- *Hints.* Three hints of 6.6 said which coordinate symmetry settles;
+  rewritten, two of them twice.
+- *Not asked:* 6.6's 273; 6.7's 343–347 (unkeyed "verify" exercises); in
+  6.8, the yes/no of 355 (the age is asked), the explanations of 371, 373,
+  and 375, and every graph.
+
+**Applied.** `calculus.md` rulings 77 to 79 and the figure rule for art
+with bare axes; `run.md` (the cost). Nothing in the kit changed.
+
+**For Derek.**
+1. *Mirror-image regions accept the reflection* (6.6, "Use symmetry to
+   help locate the centroid of a thin plate": the ellipse, the
+   quarter-circle, the half-ring; and the $y=a^2-x^2$ item under Pappus).
+   This is a new use of `accept`, where 6.3's exercise 157 was left
+   unasked. Recommendation: keep — both answers are right by the stem,
+   and the alternative loses four of the section's twenty exercises.
+2. *Exercise 357* (6.8, first Practice group) is keyed 73 and accepts 72.
+   Recommendation: keep.
+3. *Exercise 281* (6.6, Pappus group) stands as printed, keyed
+   $\tfrac{2m\pi}{3}$; a learner who takes the cone gets
+   $\tfrac{\pi m}{3}$ and is marked wrong. Recommendation: leave — the
+   chapter reads "the curve between $x=a$ and $x=b$" as the region under
+   it throughout.
+4. *Checkpoint 6.40(b)* (6.7): `\frac{x}{\ln3(x^2+1)}` typed without
+   parentheses around the logarithm is read as $\ln(3(x^2+1))$ and marked
+   wrong. Recommendation: leave; the key writes $(\ln3)(x^2+1)$ as the
+   source does.
+5. *A whole-number key and "now round it".* `500e^{12}` against
+   81,377,396 is `incorrect`, not a prompt to round. Recommendation:
+   leave (ruling 79 says why).
+6. *6.6 and 6.8's Practice are 20 and 15 items*, under ruling 31's 25:
+   each is every keyed exercise the rulings allow. Recommendation: leave.
+7. *Figure 6.74's panels* have arrowheads at both ends of each axis where
+   the art has them at one. Recommendation: leave; it is the graph
+   engine's on every numbered panel of the book.
+
+**Cost.** Subagent tokens as written to `PARENT-NOTES.md`: authors 158k,
+308k, and 280k, checkers 271k, 227k, and 210k, the re-checker 134k, the
+blind solver 136k, the errata Clerk 87k — about 1.81 million for three
+sections.

@@ -1,6 +1,6 @@
 ---
 title: Applications of Integration
-description: Areas between curves, volumes by slicing and by cylindrical shells, arc length and surface area, and mass, work, and hydrostatic force, the first sections of a chapter on the geometric and physical applications of the definite integral.
+description: Areas between curves, volumes by slicing and by cylindrical shells, arc length and surface area, mass, work, and hydrostatic force, moments and centers of mass, the natural logarithm as an integral, and exponential growth and decay, the first eight sections of a chapter on the geometric and physical applications of the definite integral.
 source_chapter: "6"
 weight: 6
 ---
@@ -25,6 +25,9 @@ and model the world around us.
 - **Volumes of Revolution: Cylindrical Shells** — calculate the volume of a solid of revolution by using the method of cylindrical shells, and compare the different methods for calculating a volume of revolution.
 - **Arc Length of a Curve and Surface Area** — determine the length of a curve $y=f(x)$ between two points, determine the length of a curve $x=g(y)$ between two points, and find the surface area of a solid of revolution.
 - **Physical Applications** — determine the mass of a one-dimensional object from its linear density function and of a two-dimensional circular object from its radial density function, calculate the work done by a variable force acting along a line and the work done in pumping a liquid from one height to another, and find the hydrostatic force against a submerged vertical plate.
+- **Moments and Centers of Mass** — find the center of mass of objects distributed along a line, locate the center of mass of a thin plate, use symmetry to help locate the centroid of a thin plate, and apply the theorem of Pappus for volume.
+- **Integrals, Exponential Functions, and Logarithms** — write the definition of the natural logarithm as an integral, recognize its derivative, integrate functions involving the natural logarithmic function, define the number $e$ through an integral, recognize the derivative and integral of the exponential function, prove properties of logarithms and exponential functions using integrals, and express general logarithmic and exponential functions in terms of natural logarithms and exponentials.
+- **Exponential Growth and Decay** — use the exponential growth model in applications, including population growth and compound interest, explain the concept of doubling time, use the exponential decay model in applications, including radioactive decay and Newton’s law of cooling, and explain the concept of half-life.
 
 ---
 
