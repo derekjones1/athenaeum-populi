@@ -76,7 +76,11 @@ Take the page's graded and self-check counts from
    `xMarks`/`yMarks` tick there. For a graph that items read, measure the
    source art yourself and say, per item, whether the art, the source's alt
    text, and the printed key agree, with your pixel measurements against the
-   art's ticks. Check each `ariaLabel` says what is drawn and no more, and
+   art's ticks. A measurement is converted with each axis's OWN scale
+   (pixels per unit along $x$ and along $y$ are measured separately; art
+   without ticks is scaled from two points the text fixes on each axis):
+   6.4's checker converted a height with the horizontal scale and reported
+   two figures as off the art that were on it. Check each `ariaLabel` says what is drawn and no more, and
    read every number in it back from the function or spec.
 6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
    random, and every "suspected source defect" against the raw CNXML and

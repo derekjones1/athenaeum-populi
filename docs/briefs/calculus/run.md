@@ -113,6 +113,11 @@ edited after it changes the item's hash and costs a second solver
 After the last fix round, `node tools/verify/verify-replay.mjs --file
 <page>` on each page (it runs in `baseline:update`, not in
 `verify-section`: a key the stem prints is found at close-out otherwise).
+Run `npm run verify:source-keys` here too: a key the gate cannot pair with
+the source's print (6.5: a fraction the source writes with a slash, an
+exact key beside the source's rounded figure in `accept`) is a gate
+reading to add or a disclosed deviation, and either is cheaper before the
+solve than at close-out.
 A sound coincidence — the key IS a number the stem prints, by the
 mathematics (a limit of 1 at $x=1$; $s(0)=a$ with the position given) —
 is the parent's entry in `SOUND_COINCIDENCES` with its reason; anything
@@ -239,3 +244,10 @@ Chapter 6, second wave, Section 6.3 alone (December 20, 2026): the author
 188k; the blind solver 97k (30 items) and a second on one item 79k; the
 errata Clerk 70k — about 980k. The parent made the kit's changes itself
 (a lint narrowed, the engine's full-turn arc, the preview's bare media).
+
+Chapter 6, third wave, Sections 6.4 and 6.5 (December 21, 2026): authors
+158k and 227k across three rounds each (15 and 19 figures); checkers 262k
+and 231k; the re-checker 171k; the blind solver 126k (53 items) and a
+second on one reworded item 89k; the errata Clerk 66k — about 1.33
+million. The parent made the kit's changes itself (two readings of the
+source-key gate, three sound coincidences).

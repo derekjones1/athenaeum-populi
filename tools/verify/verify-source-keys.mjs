@@ -3624,6 +3624,7 @@ export function pageItems(markdown) {
       figure: figureOf('fillin', sc),
       question: sc.params.question || '',
       answer: sc.params.answer || '',
+      accept: sc.params.accept || '',
       form: sc.params.answerForm || '',
     });
   }
@@ -4336,6 +4337,16 @@ export function mathmlValues(node) {
       if (typeof kid === 'string') { values.push(...proseValues(kid)); continue; }
       const prev = kids[i - 1];
       const negated = prev !== undefined && isElement(prev, 'mo') && /^[\u2212\u2013-]$/.test(textContent(prev).trim());
+      // A quotient the source writes with a slash, mn 70 · mtext "/" · mn 3
+      // (Calculus Volume 1, Checkpoint 6.23): the value is printed, as an
+      // mfrac's is. Only a bare number on each side is read so.
+      if ((isElement(kid, 'mtext') || isElement(kid, 'mo')) && textContent(kid).trim() === '/' && prev !== undefined && kids[i + 1] !== undefined
+        && typeof prev !== 'string' && typeof kids[i + 1] !== 'string') {
+        const bare = (node) => (/^\s*\d+(?:\.\d+)?\s*$/.test(textContent(node)) ? Number(textContent(node)) : null);
+        const top = bare(prev);
+        const bottom = bare(kids[i + 1]);
+        if (top !== null && bottom) values.push(top / bottom);
+      }
       if (isElement(kid, 'mfrac')) {
         const quotient = fracValue(kid);
         if (quotient !== null) {
@@ -4516,6 +4527,16 @@ export function judgeFillin(item, source) {
   const signedRate = /\bnegative if the quantity is decreasing\b/.test(String(item.question));
   const sizeAgrees = (value, printed) => signedRate && value < 0 && printed > 0 && valuesAgree(-value, printed);
   const missing = candidates.filter((value) => !exercise.solutionValues.some((printed) => valuesAgree(value, printed) || sizeAgrees(value, printed)));
+  // A fill-in that keeps the source's print as an `accept` member grades the
+  // source's own answer correct: the key beside it is the unrounded value of
+  // a figure the source prints "approximately" (Calculus Volume 1, Checkpoint
+  // 6.28), not a correction. Every value of that member must be printed.
+  const printedMember = () => String(item.accept || '').split(';;').map((member) => member.trim()).filter(Boolean).some((member) => {
+    const memberValues = answerValues(member);
+    return Boolean(memberValues) && memberValues.length > 0
+      && memberValues.every((value) => exercise.solutionValues.some((printed) => valuesAgree(value, printed)));
+  });
+  if (missing.length && printedMember()) return { status: 'confirmed', exercise, through: 'accept' };
   if (missing.length) {
     return {
       status: 'key-differs',

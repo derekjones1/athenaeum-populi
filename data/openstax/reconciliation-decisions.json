@@ -16219,6 +16219,17 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4432,
       "rationale": "The instruction for exercises 130–139 names “the regions between the given curve and y=0”; in exercise 135 the line y=0 bounds no part of the region, which lies between the curve and the y-axis as the exercise itself says (the printed 48π). The page keeps the source's wording in the stem and says so in a source note under the item. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/05-physical-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53648",
+      "sourceElementIds": [
+        "fs-id1167794011556"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4433,
+      "rationale": "The printed answer to exercise 245, 9.71×10^8 N m, does not follow from the stem: with G = 6.67×10^-11, M = 6×10^24, m = 1000 kg and x from 6.4×10^6 to 6.5×10^6 m, GMm(1/x₁ − 1/x₂) = 9.62×10^8 J (962,019,231); no other reading the checker tried gives 9.71. The page keys 9.62×10^8 with a source note saying the printed answer differs from the value the stem's own numbers give, and a footer sentence. Decided December 21, 2026."
     }
   ]
 }

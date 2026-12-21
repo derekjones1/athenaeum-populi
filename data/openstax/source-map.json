@@ -276,7 +276,7 @@
       "upstreamChapters": 6,
       "upstreamSections": 45,
       "localChapters": 6,
-      "mappedSections": 39
+      "mappedSections": 41
     }
   },
   "sections": [
@@ -5166,6 +5166,24 @@
       "moduleId": "m53643",
       "sourceTitle": "Volumes of Revolution: Cylindrical Shells",
       "moduleSha256": "c5d9c149a2a2e6f68284e212016a941555e7cf8552388e2f86dd9ea2ce14e317"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/04-arc-length-of-a-curve-and-surface-area.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.4",
+      "moduleId": "m53644",
+      "sourceTitle": "Arc Length of a Curve and Surface Area",
+      "moduleSha256": "8501f4128fc33fd683745d010d6495c5ccf655810a2d90ad131e709b15ddf4e2"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/05-physical-applications.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.5",
+      "moduleId": "m53648",
+      "sourceTitle": "Physical Applications",
+      "moduleSha256": "8621f071e8cb3fafe0150ec362e0e8d396f71db97bc65649759491aa651d6aeb"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

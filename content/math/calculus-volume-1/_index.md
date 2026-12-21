@@ -52,12 +52,13 @@ volume, and physical problems.
   functions, and integrals resulting in inverse trigonometric functions.
 
 - **Applications of Integration** — areas between curves, determining
-  volumes by slicing, and volumes of revolution by cylindrical shells; the
+  volumes by slicing, volumes of revolution by cylindrical shells, arc
+  length of a curve and surface area, and physical applications; the
   chapter's remaining sections are listed below.
 
 ## Planned contents
 
-- **Applications of Integration, continued** — arc length and surface area,
-  physical applications, moments and centers of mass, integrals, exponential functions, and logarithms,
+- **Applications of Integration, continued** — moments and centers of mass,
+  integrals, exponential functions, and logarithms,
   exponential growth and decay, and the calculus of the hyperbolic
   functions.

@@ -2132,3 +2132,88 @@ solved every item, and the blind solver agreed with 29 and flagged one.
 229k across four rounds, the checker 316k, the re-checker 188k, the blind
 solver 97k and the second solver 79k, the errata Clerk 70k — about 980k
 for one section. The parent made the kit's three changes itself.
+
+## Calculus Volume 1, Chapter 6 — Sections 6.4 and 6.5, Arc Length and Surface Area, and Physical Applications (December 21, 2026)
+
+Derek asked for "the next 2 sections": 6.4 and 6.5, run from
+`docs/briefs/calculus/run.md` as a wave of two. Sections 6.6 to 6.9
+remain; the chapter landing and the cover list both sections. Counts from
+`verify-section`:
+
+| Section | Graded (body + Practice) | Self-checks | Figures |
+|---|---|---|---|
+| 6.4 Arc Length of a Curve and Surface Area | 29 (5 + 24, all fill-ins) | 0 | 15 |
+| 6.5 Physical Applications | 24 (6 + 18, all fill-ins) | 0 | 19 |
+
+One erratum (4433), ten items reviewed and not errata, one reconciliation
+decision. Twenty-four rulings before the wave, every shape tried on the
+grader (no grader change was needed); the survivors are `calculus.md`
+rulings 75 and 76.
+
+**What the readings found.** The parent computed the printed keys by
+script before the wave; the authors, the checkers, and the blind solver
+each solved every item.
+- *One wrong printed key.* Exercise 245 (the rocket lifted from 6,400 to
+  6,500 km) prints $9.71\times10^8$ N m; the stem's own $G,$ $M,$ and $m$
+  give $9.62\times10^8$ J, and no reading the parent, the author, or the
+  checker tried gives 9.71. Corrected key, Source note, erratum 4433.
+- *A folded stem that lost its verb.* Exercise 241 builds on the unkeyed
+  240 ("Find the work done by winding up a hanging cable"). The page's
+  first stem carried the cable's data and not "winding up", and the blind
+  solver, answering the key, offered 25,000 ft-lb for the whole cable
+  raised 50 ft. The parent restored the source's words; a second fresh
+  solver answered the key without a flag (ruling 76).
+- *Two flags adjudicated for the key.* The rope of exercise 211 is
+  23.0489 ft and is bought "in a whole number of feet": 24, not the
+  nearest foot. Checkpoint 6.28's force is exactly 7,164,518,400 lb and
+  the source prints "approximately 7,164,520,000": the page keys the exact
+  value and accepts the source's.
+- *A checker's measurements that did not hold.* The 6.4 checker reported
+  Figures 6.38 and 6.45 off the art; the author's pixel measurements
+  contradicted both, and the re-checker, measuring before it read either,
+  agreed with the author. The checker had converted a height with the
+  horizontal scale.
+- *Figures to the art* (eight findings over two rounds, all on 6.5): the
+  cone tank's axis solid to the front of its rim, the plate figure's two
+  ellipses 10 to 18 percent too flat and its label moved out of the rim to
+  dodge an overlap, extension lines and an arrow's end ticks on the dam
+  drawings, labels on arrowheads.
+- *Not asked:* 6.4's exercise 169 (it is Example 6.21), 215 and 6.5's 253
+  ("Answers may vary"), and 217, whose printed answer is "look up
+  Gabriel's Horn".
+
+**The parent's error.** The source-key gate was first run at close-out,
+after the solve. It refused two sound keys of 6.5 — a fraction the source
+writes with a slash, and the exact key of Checkpoint 6.28 — which cost
+nothing only because neither needed a page change.
+
+**Applied.**
+- *Source-key gate* (`verify-source-keys.mjs`, with tests): a quotient
+  the source's MathML writes number, slash, number is a printed value; a
+  fill-in whose `accept` member is the source's print is confirmed
+  through it.
+- *Replay gate*: three `SOUND_COINCIDENCES` on 6.5 (Checkpoint 6.25's 8,
+  exercise 223's 1, exercise 237's 5), each with its arithmetic.
+- `calculus.md` rulings 75 and 76; `checker.md` (each axis's own scale);
+  `run.md` (the source-key gate before the solve; the cost).
+
+**For Derek.**
+1. *Exercise 193* ($y=7x$ from $-1$ to $1$ around the $x$-axis, key
+   $70\pi\sqrt2$) needs the radius taken as $|y|,$ and the section's
+   formula is stated for a nonnegative $f.$ The key stands as printed and
+   the hint says a radius is a distance; the solver noted it without a
+   second value. Recommendation: leave.
+2. *Figure 6.56's plate* is drawn a shade darker than the water where
+   the art has it white (the engine has no hole in a fill); the footer
+   says so. Recommendation: leave until a second figure needs a knockout.
+3. *Figures 6.38 and 6.39* draw the axis unbroken under the $\Delta x$
+   and $\Delta y$ labels the art breaks it for (no axis-break primitive;
+   footer). Recommendation: leave.
+4. *6.5's Practice is 18 items*, under ruling 31's 25: it is every keyed
+   exercise but one. Recommendation: leave; unkeyed exercises are not
+   keyed from an author's derivation.
+
+**Cost.** Subagent tokens as written to `PARENT-NOTES.md`: authors 158k
+and 227k, checkers 262k and 231k, the re-checker 171k, the blind solver
+126k and the second solver 89k, the errata Clerk 66k — about 1.33 million
+for two sections.

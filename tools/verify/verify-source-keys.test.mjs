@@ -515,6 +515,15 @@ test('a fillin is confirmed by the source solution, matched by prose, numbers in
   assert.equal(sequence('3^n+4', '7,13,31,85,247').status, 'unmatched');
 });
 
+test('a quotient the source writes with a slash is a printed value', () => {
+  const m = (inner) => parseXml(`<m:math xmlns:m="http://www.w3.org/1998/Math/MathML"><m:mrow>${inner}</m:mrow></m:math>`);
+  const near = (values, want) => values.some((value) => Math.abs(value - want) < 1e-9);
+  assert.ok(near(mathmlValues(m('<m:mrow><m:mn>70</m:mn></m:mrow><m:mtext>/</m:mtext><m:mn>3</m:mn>')), 70 / 3));
+  assert.ok(near(mathmlValues(m('<m:mn>1</m:mn><m:mo>/</m:mo><m:mn>4</m:mn>')), 0.25));
+  // A letter on either side is no number: nothing is added.
+  assert.ok(!near(mathmlValues(m('<m:mi>x</m:mi><m:mtext>/</m:mtext><m:mn>3</m:mn>')), 1 / 3));
+});
+
 test('a fillin rounds against the source, reads number words, and is not judged from a figure or a restated problem', () => {
   const source = readModule(MATH_MODULE);
   const field = (answer) => judgeFillin({ question: 'The distance between opposite corners of a rectangular field is four more than the width of the field. The length of the field is twice its width. Find the distance between the opposite corners. Round to the nearest tenth.', answer }, source);
@@ -527,6 +536,11 @@ test('a fillin rounds against the source, reads number words, and is not judged 
   assert.equal(judgeFillin({ question: `${fieldStem} Enter the rate of change in miles per hour, negative if the quantity is decreasing.`, answer: '-3.2' }, source).status, 'confirmed');
   assert.equal(judgeFillin({ question: `${fieldStem} Enter the rate of change in miles per hour, negative if the quantity is decreasing.`, answer: '-7.2' }, source).status, 'key-differs');
   assert.equal(field('-3.2').status, 'key-differs');
+  // The source's print kept as an `accept` member confirms the item; an
+  // accept member the source does not print does not.
+  assert.equal(judgeFillin({ question: fieldStem, answer: '5.5', accept: '3.2' }, source).status, 'confirmed');
+  assert.equal(judgeFillin({ question: fieldStem, answer: '5.5', accept: '7.2;;3.2' }, source).through, 'accept');
+  assert.equal(judgeFillin({ question: fieldStem, answer: '5.5', accept: '7.2' }, source).status, 'key-differs');
   const stamps = judgeFillin({ question: 'Eric paid \\$19.88 for stamps. The number of 49-cent stamps was eight more than twice the number of 35-cent stamps. How many of each did he buy? Enter the 49-cent count, then the 35-cent count.', answer: '32, 12' }, source);
   assert.equal(stamps.status, 'confirmed');
   const system = judgeFillin({ question: 'Translate to a system of equations and solve: the sum of two numbers is negative twenty-three. One number is 7 less than the other. Find the smaller.', answer: '-15' }, source);

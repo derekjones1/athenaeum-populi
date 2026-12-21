@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 (so far) made (December 13, 14, and 20, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 (so far) made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -757,6 +757,43 @@ author writes nothing for it.
     not have (130 to 139's "$y=0$" on exercise 135), the stem keeps the
     source's words and a `*Source note:*` line under the item says which
     boundary the exercise itself names.
+75. **Arc length and surface area** (6.4). A length or an area that is a
+    number is ruling 57's `fillin`, its "units" neither typed nor pinned:
+    a pure radical under `simplified-radical`; a radical with a logarithm
+    ($\tfrac18(4\sqrt5+\ln(9+4\sqrt5))$) under `exact`; a one-term
+    multiple of $\pi$ under `single-term`; $\pi$ times a bracket of
+    radicals ($\tfrac{\pi}{6}(17\sqrt{17}-1)$) under `exact`, keyed as the
+    source writes it — `no-like-terms` answers `form` to the key's own
+    writing, and `simplified-radical` to the $17^{3/2}$ the section's own
+    example prints. "If you cannot evaluate the integral exactly, use
+    technology" is ruling 70, every calculator key of the section asked
+    once the script reproduces it; a checkpoint that says "use a computer
+    or calculator" is pinned to the source's own places. A length "to
+    buy, measured in a whole number of feet" (211) rounds up, and its hint
+    says the length bought cannot fall short. An exercise keyed only the
+    number a family of lengths approaches (213) is ONE `fillin` pinned
+    "Enter the number the arc length approaches as $n$ increases." A
+    printed answer that is a reference ("look up Gabriel's Horn") is no
+    model answer, and the exercise is not asked. "As seen here" is dropped
+    from a stem whose picture is omitted, with a footer clause.
+76. **Mass, work, and force** (6.5) are ruling 35: the unit in the pin in
+    words ("Enter the work in foot-pounds.", "… in joules.", "Enter the
+    force in newtons."), never typed; an integer of a computed quantity
+    under `decimal`, typed without group commas and shown grouped through
+    `answerDisplay`. A key the source prints "approximately" where the
+    integral terminates (Checkpoint 6.28's 7,164,520,000 lb against the
+    exact 7,164,518,400) is keyed exact with the source's rounded figure
+    in `accept`. A key in millions ("$23.25\pi$ million ft-lb") is keyed
+    written out (`23250000\pi`, `single-term`), the pin naming the unit so
+    the learner does not enter millions. A fraction times a power of ten
+    ($\tfrac43\times10^{12}$) is `exact`, pinned "Enter the exact work in
+    foot-pounds." A printed key that the stem's own numbers do not give by
+    any reading (245: $9.71\times10^8$ printed) is a corrected key under
+    `sig-figs:3 last-digit:0 scientific-notation`, with its Source note,
+    footer clause, reconciliation entry, and errata line. A folded stem
+    (ruling 7) keeps the verb of the unkeyed exercise: 241's first stem
+    dropped 240's "winding up", and the blind solver could then read "lift
+    the cable 50 ft" as raising the whole cable.
 
 ## Figures
 
