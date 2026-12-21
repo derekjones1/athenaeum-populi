@@ -589,12 +589,28 @@ alone, in three ways:
    (a window $y\in[0.43,1.93]$ whose art shows only the y-axis:
    `"xAxis":false,"tickLabels":"y"`). It is an error where the axis's zero
    line is inside the window, or where that axis is numbered or carries marks.
+8. **`xAxisDashed` / `yAxisDashed` dash an axis line along the spans the art
+   dashes** — an axis hidden inside a solid: `"xAxisDashed":[[1,4]]`,
+   `"yAxisDashed":[[0,4]]` (`[from, to]` in axis units, the `6 5` dash of a
+   `dashed` stroke; ticks, digits, letter and arrowheads unchanged). A span is
+   clipped to the window; one reaching the window's end dashes on to the
+   arrowhead's base and the head stays solid. A span that is not two numbers
+   with from < to, spans that overlap or touch, a span wholly outside the
+   window, or a left-out axis is an error.
 
 **Write line labels with no `labelSide`/`labelAt` pins first** and let the
 engine choose — a pin is honored even into a collision, so state one only to
 express meaning the engine cannot know. For a point label that must sit a few pixels off its chosen side,
 `labelNudge: [dx, dy]` (px) shifts it without giving up placement scoring; a
 `texts` entry remains the full escape hatch and is never moved.
+
+**A word hyphen in a drawn label is the Unicode hyphen U+2010 (‐).** The
+engine prints every ASCII `-` in a label, caption, title, or `texts` entry as
+the minus sign U+2212, so "x-axis" would render as "x−axis"; type `-` or
+U+2212 (−) only for a minus ("R-h", "b-a"), and the `figure-hyphen` lint
+(`tools/lint/figure-hyphen.mjs`, every math page) refuses an ASCII hyphen
+between a letter and two or more letters (`ariaLabel` is not drawn and is
+exempt).
 
 **The grid bounds are not a clip.** The fit pass sizes the viewBox around
 everything drawn, so an object bigger than the window enlarges the figure: a
@@ -784,8 +800,8 @@ grouping off per axis with `xTickGrouping: false` so a year reads 1975 rather
 than 1,975. Where the source numbers only one axis, `tickLabels` also takes
 `'x'` or `'y'` to label that axis alone. The tick options `xTickOffset` /
 `yTickOffset`, `tickKnockout`, `xTickFormat` / `yTickFormat`, the
-lettered marks `xMarks` / `yMarks`, `xBareTicks` / `yBareTicks`, and
-`xAxis` / `yAxis` are described under the graph-core rules
+lettered marks `xMarks` / `yMarks`, `xBareTicks` / `yBareTicks`,
+`xAxis` / `yAxis`, and `xAxisDashed` / `yAxisDashed` are described under the graph-core rules
 above.
 Every arrowhead the engine draws — axis, line, curve, `figure` arrow mark,
 number-line annotation — is one shape, 10 px long and 7 wide (apex 39°; a
@@ -887,6 +903,18 @@ requires `freeform: true` in each entry; a spline's rendered output that
 fails the content lint is a lint error, and so is an unacknowledged
 `smoothCurves` in a figure spec. `tools/figures/graph-core.test.mjs` guards this geometry.
 
+**An engine change is checked by a snapshot before and a compare after;
+every existing figure must render byte for byte.** Before touching
+`assets/js/lib/math/graph-core.mjs`, run `npm run figures:snapshot --
+<before.json>` (every `apfigure` body, `mode="graph"` option, and legacy
+`data-spec` under `content/`, serialized through `toSvgString`); after it,
+`npm run figures:compare -- <before.json>` lists every figure whose SVG
+changed and exits 1 on any. Pass `--exclude <path>` to both for a page being
+edited during the change. A difference is a regression unless the change
+was meant to move that figure, and each intended one is named in the run's
+report (`tools/figures/figure-regression.mjs`; 2,062 figures, December 20,
+2026).
+
 The lint validates every `apfigure` body (JSON that parses, a non-empty
 `ariaLabel`, a spec the engine accepts; any `smoothCurves` entry must carry
 `freeform: true`).
@@ -917,6 +945,7 @@ or extend `preprocess()` first and add the test with it.
 | `2(4i-3j)-(2i-j)` (an unsimplified vector combination) | vectors (Precalculus §8.8) | `i` is the engine's imaginary unit and its complex arithmetic is wrong (see `tools/verify/verify-answers.mjs` `hasComplexDivision`), so a parenthesized combination grades `incorrect` against its keyed result. The distributed spelling (`8i-6j-2i+j`) and the simplified result grade correct — key vector results as bare $ai+bj$. Folding `i`/`j` into basis symbols would make every "compute $2\mathbf{u}-\mathbf{v}$" item passable by retyping its prompt, so it would need a form token on each of those keys |
 | `D`, `N` as variables | `D` for distance, `N` for a count | reserved by the engine as the derivative and numeric-evaluation operators; any answer using them is ungradeable. Rename the variable (`d`, `n`). |
 | `x'`, `x^{\prime}` (a primed variable) | rotated axes (Precalculus §10.4) | **taken**, by folding: `preprocess()` rewrites every spelling of a primed letter — `x'`, MathLive's `x^{\prime}` / `x^{\doubleprime}` / `x^{\prime2}`, `\theta'` — onto one subscripted symbol (`x_{p}`, `x_{pp}`) on both sides, so a primed answer grades on value and shape. A genuine `f'(x)` derivative is folded too (the symbol $f_p$ applied to $x$), so derivative answers key the resulting expression. A learner's written label is stripped before grading the way `f(x)=` is: `f'(x)=2x+3`, `f^{\prime}\left(x\right)=2x+3`, `f'(3)=6`, `f(2)=5` (a numeral argument is a label, never the output $y$), and `\frac{dy}{dx}=2x+3` all grade on the value that follows |
+| `\ln^5(2)`, `\ln^2x`, `\ln^2\left|x\right|`, `\log_b^2x` (a power of a logarithm) | integrals and derivatives of logarithms (Calculus) | **taken**: `preprocess()` reads a logarithm to a positive whole power as the power of the logarithm (`\left(\ln(2)\right)^{5}`) in a response, a key, and an `accept` member. `\ln(x)^2` was already $(\ln x)^2$. `\ln^{-1}(x)` stays invalid, never a silent reciprocal |
 | a polar-form key `r(\cos\theta+i\sin\theta)` (products, quotients, roots; Precalculus §8.5) | complex numbers in polar form | **no `polar-form` token**: the key grades by value, so the rectangular $a+bi$ entry and a coterminal argument outside $[0,2\pi)$ both grade `correct`; the 8.5 page and the chapter 7–12 knowledge check accept that and say so in their footers |
 
 `^\circ` is exact: the engine converts it, so `30^\circ` and `\frac{\pi}{6}`

@@ -1932,3 +1932,112 @@ recommendation — which measurement then narrowed.
 2. *Short numeric keys in footers are still unread* (Precalculus 7.6's
    $a=5$ and $c=6$, 11.2's $d=2.7$, 11.3's two source keys). Recommendation:
    leave — a count or a year would hit on every page.
+
+## Calculus Volume 1, Chapter 6 begun — Sections 6.1 and 6.2 (December 20, 2026)
+
+Derek asked for "the next 2 sections": Areas between Curves and Determining
+Volumes by Slicing, run from `docs/briefs/calculus/run.md` as the chapter's
+first wave. Sections 6.3 to 6.9 remain; the chapter landing lists the two
+pages and the cover lists the chapter with the rest under "Planned
+contents". Counts from `verify-section`:
+
+| Section | Graded (body + Practice) | Self-checks | Figures |
+|---|---|---|---|
+| 6.1 Areas between Curves | 35 (5 + 30: 28 fill-ins, 2 multiple choice) | 0 | 17 |
+| 6.2 Determining Volumes by Slicing | 32 (6 + 26, all fill-ins) | 0 | 39 |
+
+Four errata (4424 to 4427), nine items reviewed and not errata, three
+reconciliation decisions. Twenty-two run rulings (R1 to R15 before the
+wave on the grader, R16 to R22 in it; R4 amended, R6 corrected, R15
+amended); the survivors are `calculus.md` rulings 69 to 73 and a "Figures"
+bullet on solids of revolution.
+
+**Tools, during the run.**
+- *Grader* (`assets/js/lib/math/check-answer.mjs` and its tests): a power
+  of a logarithm in the textbook's notation, `\ln^5(2)`, `\ln^2x`,
+  `\log^n`, is read as the power of the logarithm (it was `invalid`, and
+  6.2's exercise 101 prints its key that way); `\frac1e-2` and its
+  kin are read — the scientific-notation guard had rewritten them into a
+  brace mix the engine refuses (the 6.1 checker's finding). Left `invalid`
+  and not changed: `\ln^{-1}(x)`, `\ln^2\sqrt{x}`, `\ln^2e^x`,
+  `\frac1{e}-2` typed directly, `\frac{x}2e-1`, `\cdot2e-3`.
+- *Figure engine* (`assets/js/lib/math/graph-core.mjs`, graph-core tick
+  rule 8): `"xAxisDashed"` / `"yAxisDashed"`, spans along which the
+  engine's own axis is drawn dashed, for an axis the art dashes inside a
+  solid. 2,006 existing figures rendered byte for byte as before.
+- *A figure regression tool* (`tools/figures/figure-regression.mjs`,
+  `npm run figures:snapshot` / `figures:compare`): the engine agent found
+  the repository had no byte-for-byte check and wrote one in the
+  scratchpad; it is kept, with a test (2,062 figures).
+- *Lints*: `exact-pin` (`tools/lint/exact-pin.mjs`) — a
+  `decimal-or-fraction` key with no terminating decimal needs "exact" in
+  its stem, an error under Calculus Volume 1 (no other math book uses the
+  form); `figure-hyphen` (`tools/lint/figure-hyphen.mjs`) — a word hyphen
+  in a drawn figure label, which the engine prints as a minus sign, is an
+  error on every math page.
+
+**What the checkers and the solve found.** No wrong key in 67: two
+checkers solved every item, the re-checker read every change of the second
+round, and the blind solver agreed with all 67 (75 with the eight earlier
+items below; 0 disagree, 0 flagged). The findings were of other kinds:
+- *A region the curves do not enclose.* 6.1's exercise 41 keys 1.605, which
+  needs the $y$-axis as a boundary and counts two pieces; the author's
+  first draft settled it in the hint. It is unasked and an erratum
+  (ruling 73).
+- *A pin that settled half a choice.* 6.1's exercise 51 asked the area "in
+  miles" and then offered miles against miles per hour (ruling 71).
+- *The exact-value pin.* Seven fraction keys of 6.1 lacked "Enter the exact
+  value." (ruling 48), so a rounded answer was `incorrect` untold. The
+  parent measured the book: eight earlier items lacked it too.
+- *Figures to the art.* 6.2's solids drew the axis solid where the art
+  dashes it (eight figures; the engine option); end ellipses narrower than
+  the art's and dashed spans that ran into an end face (the re-checker);
+  ticks the art lacks on two of 6.1's figures; a label touching its curve;
+  an `ariaLabel` that printed the corners its hint asks for.
+- *Hyphens as minus signs.* Eight labels of 6.2 printed "x−axis"; so did
+  two labels of the finished 2.5 page.
+
+**The parent's errors.**
+- *R6* warned that exercise 55's key looked wrong; the curves the parent
+  had computed were exercise 54's, which has no key. The author caught it.
+- *R4's cap* of four calculator items was written without seeing that 51
+  is another kind; amended.
+
+**Applied.**
+- "Enter the exact value." added to eight earlier fill-ins — 3.1 (two),
+  3.5, 3.7 (three), 5.2, 5.5 — under `docs/re-review/README.md`: ledger
+  snapshot first, the eight solved blind with this wave (all agree). 3.1's
+  "simplified expression for the average velocity", keyed $\tfrac13,$ is
+  not pinned (the pin would say the expression is constant); the lint
+  exempts an "expression" ask.
+- 2.5's two figure labels carry the Unicode hyphen (no item's hash moved).
+- The grader, engine, lint, and regression-tool changes above, each with
+  tests; `calculus.md` rulings 69 to 73; `author.md` (the hyphen, the
+  dashed axis, a module with no glossary); `run.md` (the re-checker and
+  its fix round finish before the solve is emitted — holding the solve
+  this time meant no item was solved twice).
+
+**For Derek.**
+1. *A rounded decimal against an exact fraction key* is `incorrect` under
+   `decimal-or-fraction`; the pin and its lint now tell the learner
+   beforehand. The grader could answer `form` instead, on every book.
+   Two sound options; recommendation: keep the pin, and take the grader
+   change only if a learner report asks for it.
+2. *Exercise 65 of 6.2* ("a tetrahedron with a base side of 4 units") is
+   keyed on the regular tetrahedron, as the source's answer is; the blind
+   solver marked it unsure because the stem never says "regular".
+   Recommendation: leave the source's wording; look once at the item.
+3. *Exercise 39 of 6.1* is asked to three decimal places as the source
+   keys it, though its intersection has a closed form. Recommendation:
+   leave.
+4. *Engine house style accepted*: the left arrowhead on Figures 6.8 and
+   6.9's $x$-axis; the Bundt-cake figure's thin fork at the shoulder
+   (true to the projected geometry).
+5. *`AGENTS.md`* gained one bullet in its tools list (the figure
+   regression commands), written by the tools agent.
+
+**Cost.** Subagent tokens as written to `PARENT-NOTES.md`: authors 124k
+and 331k across three and four rounds, checkers 241k and 337k, the
+re-checker 218k, the blind solver 134k, the errata Clerk 70k — about 1.46
+million for two sections; the kit (two grader agents 79k and 57k, the
+engine agent 78k, two lint and tool agents 62k and 87k) 363k more.

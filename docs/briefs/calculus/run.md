@@ -94,8 +94,10 @@ earlier pages in the same run, by a fixer who reports every item it
 re-hashed. After the second fix round, ONE fresh re-checker for the chapter
 reads exactly what that round changed — each redrawn figure against the
 art, each replaced item, each rewritten hint — from a list the parent
-writes; it may run beside the blind solve, and an item it sends back is
-solved again. The list also names every grader change made during the
+writes. It finishes, and its fix round with it, BEFORE the blind solve is
+emitted: Chapter 6's first wave held the solve, the re-checker sent back
+eight figure findings (one on a figure above a graded item), and no item
+was solved twice. The list also names every grader change made during the
 wave (a form, a range, a new parameter), so the re-checker re-probes the
 keys those changes reach. Its findings are a third fix message, which says that no
 `question=`, option, or key line may change except the ones it names.
@@ -217,3 +219,9 @@ agent more than 185k across its grader and lint rounds), about 4.9
 million with it. A fifth solver, on 5.5's exercises 307 and 309 after
 their options changed, cost 58k; the self-check record Clerk 60k; the
 close-out documentation agent 190k.
+
+Chapter 6, first wave, Sections 6.1 and 6.2 (December 20, 2026): authors
+124k and 331k across three and four rounds (6.2 has 39 figures); checkers
+241k and 337k; the re-checker 218k; the blind solver 134k (75 items); the
+errata Clerk 70k — about 1.46 million, and 363k more for the kit (two
+grader agents, the engine agent, two lint and tool agents).

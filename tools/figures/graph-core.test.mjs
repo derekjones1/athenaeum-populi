@@ -2299,6 +2299,70 @@ test('xBareTicks / yBareTicks: a value that is not a numbered tick is refused', 
   assert.throws(() => buildGraph({ ...W, xBareTicks: [2], xMarks: [{ at: 2, label: 'a' }] }), /already drawn bare by xBareTicks/);
 });
 
+// --- xAxisDashed / yAxisDashed -----------------------------------------------
+// Solids of revolution (Calculus 6.2) dash the stretch of an axis hidden
+// inside the solid. GRID with grid off: axes cross at px (126, 126), 20 px a
+// unit; each axis line runs 24 → 228 (12 px overhang less the 10 px head).
+
+/** the x-axis (horizontal, y = 126) and y-axis (vertical, x = 126) line pieces as [from, to, dashed] */
+const axisLines = (out, axis) => out.els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1'
+  && (axis === 'x' ? e.attrs.y1 === 126 && e.attrs.y2 === 126 && e.attrs.x2 - e.attrs.x1 > 6
+    : e.attrs.x1 === 126 && e.attrs.x2 === 126 && e.attrs.y2 - e.attrs.y1 > 6))
+  .map((e) => [axis === 'x' ? e.attrs.x1 : e.attrs.y1, axis === 'x' ? e.attrs.x2 : e.attrs.y2, e.attrs.strokeDasharray === '6 5']);
+const DG = { ...GRID, grid: false };
+
+test('xAxisDashed: one span dashes that stretch of the x-axis, solid either side, abutting', () => {
+  const out = buildGraph({ ...DG, xAxisDashed: [[1, 4]] });
+  assert.deepEqual(axisLines(out, 'x'), [[24, 146, false], [146, 206, true], [206, 228, false]]);
+  assert.deepEqual(axisLines(out, 'y'), [[24, 228, false]], 'the y-axis is untouched');
+  assert.equal(out.els.filter((e) => e.tag === 'polygon').length, buildGraph(DG).els.filter((e) => e.tag === 'polygon').length, 'every arrowhead is still drawn');
+});
+
+test('yAxisDashed: one span dashes that stretch of the y-axis, drawn top to bottom', () => {
+  const out = buildGraph({ ...DG, yAxisDashed: [[0, 4]] });
+  assert.deepEqual(axisLines(out, 'y'), [[24, 46, false], [46, 126, true], [126, 228, false]]);
+  assert.deepEqual(axisLines(out, 'x'), [[24, 228, false]]);
+});
+
+test('xAxisDashed: two spans, given in any order', () => {
+  const out = buildGraph({ ...DG, xAxisDashed: [[2, 3], [-4, -1]] });
+  assert.deepEqual(axisLines(out, 'x'), [[24, 46, false], [46, 106, true], [106, 166, false], [166, 186, true], [186, 228, false]]);
+});
+
+test('xAxisDashed / yAxisDashed: a span reaching the window end dashes through to the arrowhead base', () => {
+  assert.deepEqual(axisLines(buildGraph({ ...DG, xAxisDashed: [[1, 5]] }), 'x'), [[24, 146, false], [146, 228, true]]);
+  assert.deepEqual(axisLines(buildGraph({ ...DG, yAxisDashed: [[-5, 0]] }), 'y'), [[24, 126, false], [126, 228, true]]);
+  // a positive-only window starts the axis at the window edge itself
+  const pos = { xMin: 0, xMax: 5, yMin: 0, yMax: 5, unit: 20, grid: false };
+  const xs = buildGraph({ ...pos, xAxisDashed: [[0, 2]] }).els.filter((e) => e.tag === 'line' && e.attrs.strokeWidth === '1' && e.attrs.y1 === e.attrs.y2 && e.attrs.x2 - e.attrs.x1 > 6);
+  assert.deepEqual(xs.map((e) => [e.attrs.x1, e.attrs.x2, !!e.attrs.strokeDasharray]), [[26, 66, true], [66, 128, false]]);
+});
+
+test('xAxisDashed: a span past the window is clipped to it', () => {
+  assert.deepEqual(axisLines(buildGraph({ ...DG, xAxisDashed: [[3, 9]] }), 'x'), axisLines(buildGraph({ ...DG, xAxisDashed: [[3, 5]] }), 'x'));
+  assert.deepEqual(axisLines(buildGraph({ ...DG, xAxisDashed: [[-20, -2]] }), 'x'), [[24, 86, true], [86, 228, false]]);
+});
+
+test('xAxisDashed / yAxisDashed: absent or empty renders byte for byte as before', () => {
+  const plain = toSvgString({ ...GRID, tickLabels: true });
+  assert.equal(toSvgString({ ...GRID, tickLabels: true, xAxisDashed: [], yAxisDashed: [] }), plain);
+  assert.ok(!plain.includes('stroke-dasharray'));
+});
+
+test('xAxisDashed / yAxisDashed: a malformed span is refused', () => {
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [1, 4] }), /xAxisDashed must be an array of \[from, to\] pairs/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[1, 2, 3]] }), /pairs of finite numbers/);
+  assert.throws(() => buildGraph({ ...DG, yAxisDashed: [['0', 4]] }), /yAxisDashed must be an array/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[1, Infinity]] }), /finite numbers/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: '1,4' }), /must be an array/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[4, 1]] }), /span \[4, 1\] must have from < to/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[2, 2]] }), /from < to/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[0, 2], [1, 3]] }), /overlap or touch/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[0, 2], [2, 3]] }), /overlap or touch/);
+  assert.throws(() => buildGraph({ ...DG, xAxisDashed: [[6, 8]] }), /wholly outside the window/);
+  assert.throws(() => buildGraph({ xMin: -1, xMax: 1, yMin: 1, yMax: 3, xAxis: false, xAxisDashed: [[0, 1]] }), /x-axis is left out/);
+});
+
 // --- xMarks / yMarks: lettered axis marks ------------------------------------
 // Calculus figures name a position on an axis — a tick at x = a labelled "a",
 // a tick on the y-axis labelled "L" or "L + ε". The engine draws that tick in

@@ -122,6 +122,10 @@ campaign, the figure-alt passes, and their kit — are archived under
   every math page is spec-first or carries `data-pictorial`; a hand `<svg>`
   with no spec is a regression, fixed by authoring the spec (workflow in
   `docs/subjects/math.md`)
+- `npm run figures:snapshot -- <out.json>` / `npm run figures:compare --
+  <before.json>` — the figure regression check for an engine change: every
+  figure renders byte for byte or is listed (`--exclude <path>` skips a page
+  being edited; `docs/subjects/math.md`, "Static figures")
 - `npm run figures:numberlines -- [--dry-run] [--gallery out.html] <path>` —
   the number-line converter (the conversion backlog closed October 2026;
   `docs/archive/re-review.md`)

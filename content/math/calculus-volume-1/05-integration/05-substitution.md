@@ -278,7 +278,7 @@ $$
 $$
 
 {{< fillin
-  question="Use substitution to evaluate the definite integral $\int_{-1}^0y\left(2y^2-3\right)^5dy.$"
+  question="Use substitution to evaluate the definite integral $\int_{-1}^0y\left(2y^2-3\right)^5dy.$ Enter the exact value."
   answer="\frac{91}{3}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{91}{3}$"

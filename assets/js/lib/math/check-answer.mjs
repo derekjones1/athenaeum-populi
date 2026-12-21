@@ -560,7 +560,12 @@ export function preprocess(raw) {
     // — so brace the letter and the engine reads the product. A decimal
     // mantissa or an unsigned exponent (`2.0794e0`, `1.5e-3`) is a
     // calculator readout and stays a number for the exact tokens to refuse.
-    .replace(/(^|[^\d.])(\d+)\s*([eE])(?=\s*[+-]\s*\d)/g, '$1$2{$3}')
+    // A numeral that is the first unbraced argument of a fraction,
+    // `\frac1e-2`, is not a coefficient: the engine reads `\frac1e` as 1/e on
+    // its own, but the brace made it `\frac1{e}`, which it refuses, so
+    // `\frac1e-2` graded `invalid` (Calculus Volume 1 chapter 6, December 20,
+    // 2026). The lookbehind leaves that numeral alone.
+    .replace(/(^|[^\d.])(?<!\\[tdc]?frac\s*)(\d+)\s*([eE])(?=\s*[+-]\s*\d)/g, '$1$2{$3}')
     .replace(/−/g, '-')
     // Epsilon has two TeX spellings and two code points, and they are one
     // letter: the page prints `\varepsilon` (the book's glyph), MathLive's
@@ -633,8 +638,50 @@ function closeTrigArguments(text) {
     const logarithm = !TRIG_COMMAND_NAME.test(head[0].slice(1));
     // The parenthesis goes right after the head: `\log_2 (x)\sin x`, with a
     // space before it, still read as log₂(x sin x).
-    const headEnd = afterExponent(afterExponent(head.index + head[0].length, '_'));
+    const subscriptEnd = afterExponent(head.index + head[0].length, '_');
+    const headEnd = afterExponent(subscriptEnd);
     const start = skipSpaces(headEnd);
+    // A logarithm raised to a whole-number power, `\ln^5(2)`, `\ln^2x`,
+    // `\log_3^2|x|`, is the power of the logarithm — the textbook's
+    // notation for (ln 2)⁵ — and the engine refuses it (`invalid`) where it
+    // reads `\sin^2x` (Calculus Volume 1 chapter 6 preparation, December 20,
+    // 2026). It is rewritten `\left(\ln(2)\right)^{5}`. Only a positive whole
+    // power qualifies: `\ln^{-1}` stays as the engine reads it, never a
+    // silent reciprocal.
+    const power = logarithm
+      ? text.slice(subscriptEnd, headEnd).match(/^\s*\^\s*(?:\{\s*([1-9]\d*)\s*\}|([1-9]))$/)
+      : null;
+    const liftedHead = power && `${text.slice(copied, head.index)}\\left(${text.slice(head.index, subscriptEnd).trimEnd()}`;
+    const liftedPower = power && `\\right)^{${power[1] ?? power[2]}}`;
+    if (power) {
+      // A delimited argument: `(…)`, `\left(…\right)`, `|…|`, `\left|…\right|`.
+      let groupEnd = -1;
+      if (text[start] === '(') {
+        for (let i = start, depth = 0; i < text.length; i += 1) {
+          if (text[i] === '(') depth += 1;
+          else if (text[i] === ')' && (depth -= 1) === 0) { groupEnd = i + 1; break; }
+        }
+      } else if (text[start] === '|') {
+        const close = text.indexOf('|', start + 1);
+        if (close > start + 1) groupEnd = close + 1;
+      } else if (/^\\left\s*(?:\(|\||\\vert(?![a-zA-Z]))/.test(text.slice(start))) {
+        const delimiters = /\\(left|right)(?![a-zA-Z])/g;
+        delimiters.lastIndex = start;
+        for (let depth = 0, mark; (mark = delimiters.exec(text));) {
+          if (mark[1] === 'left') depth += 1;
+          else if ((depth -= 1) === 0) {
+            const closer = text.slice(delimiters.lastIndex).match(/^\s*(?:\)|\||\\vert(?![a-zA-Z]))/);
+            if (closer) groupEnd = delimiters.lastIndex + closer[0].length;
+            break;
+          }
+        }
+      }
+      if (groupEnd > 0) {
+        out += `${liftedHead}${closeTrigArguments(text.slice(start, groupEnd))}${liftedPower}`;
+        copied = groupEnd;
+        continue;
+      }
+    }
     let at = start;
     let end = start;
     let atoms = 0;
@@ -664,6 +711,17 @@ function closeTrigArguments(text) {
       at = afterExponent(at);
       end = at;
       atoms += 1;
+    }
+    if (power) {
+      // A bare argument is the run, however it ended — unless a bracketed
+      // group follows a run of numerals the engine would read on into
+      // (`\ln^2 2(x+1)`), which is left as written.
+      const next = text[at] === '(' || text[at] === '[' || commandAt(at) === 'left';
+      if (atoms > 0 && (closed || !next)) {
+        out += `${liftedHead}(${text.slice(start, end).trim()})${liftedPower}`;
+        copied = end;
+      }
+      continue;
     }
     if (!closed) continue;
     out += `${text.slice(copied, headEnd).trimEnd()}(${text.slice(start, end).trim()})`;

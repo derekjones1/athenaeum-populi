@@ -51,10 +51,13 @@ volume, and physical problems.
   Theorem, substitution, integrals involving exponential and logarithmic
   functions, and integrals resulting in inverse trigonometric functions.
 
+- **Applications of Integration** — areas between curves and determining
+  volumes by slicing; the chapter's remaining sections are listed below.
+
 ## Planned contents
 
-- **Applications of Integration** — areas between curves, volumes by slicing
-  and by cylindrical shells, arc length and surface area, physical
-  applications, moments and centers of mass, integrals, exponential
-  functions, and logarithms, exponential growth and decay, and the calculus
-  of the hyperbolic functions.
+- **Applications of Integration, continued** — volumes by cylindrical
+  shells, arc length and surface area, physical applications, moments and
+  centers of mass, integrals, exponential functions, and logarithms,
+  exponential growth and decay, and the calculus of the hyperbolic
+  functions.

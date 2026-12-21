@@ -275,8 +275,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 6,
       "upstreamSections": 45,
-      "localChapters": 5,
-      "mappedSections": 36
+      "localChapters": 6,
+      "mappedSections": 38
     }
   },
   "sections": [
@@ -5139,6 +5139,24 @@
       "moduleId": "m53636",
       "sourceTitle": "Integrals Resulting in Inverse Trigonometric Functions",
       "moduleSha256": "3446384aafb186d2242b5a722f1880b60f9ef923b176f8db4e0a7c7411eee123"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/01-areas-between-curves.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.1",
+      "moduleId": "m53640",
+      "sourceTitle": "Areas between Curves",
+      "moduleSha256": "d270f289d4561d23e61650451f74ba57368415c825cdd1947c450c35938bbb32"
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-1",
+      "sourceSection": "6.2",
+      "moduleId": "m53642",
+      "sourceTitle": "Determining Volumes by Slicing",
+      "moduleSha256": "965a361040bc86a54092b9b04a67d142fda3fd8433674ffdfa074c4e87112476"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

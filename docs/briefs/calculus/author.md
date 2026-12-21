@@ -58,7 +58,8 @@ Transcribe the whole instructional body in source order: every paragraph,
 definition, theorem, proof, worked example with every solution step, table,
 and figure. Do not condense or paraphrase exposition. Then the end matter
 (`## Key concepts`, `## Key equations` where the module has it, and
-`## Key terms` from the module's `<glossary>`), then `## Practice`, then the
+`## Key terms` from the module's `<glossary>` — a module with no glossary
+has no Key terms section), then `## Practice`, then the
 footer.
 
 How each CNXML element becomes a part of the page is the table in
@@ -126,7 +127,10 @@ with the PDF page: a fitted curve's slope at both tips, every label clear
 of the curves and the tick digits, no tick digit's box cutting a curve. `ariaLabel` describes what is drawn, and every number in it is read back
 from the function or spec it describes. Run
 `node tools/figures/check-figure-overlaps.mjs <your page>` before you
-finish.
+finish. A word hyphen in a drawn label ("x‐axis", "Three‐dimensional") is
+typed as the Unicode hyphen U+2010: the engine prints every ASCII `-` as a
+minus sign (lint `figure-hyphen`). An axis the art dashes inside a solid is
+`xAxisDashed` / `yAxisDashed`, each span measured from the art.
 
 ## Finish
 

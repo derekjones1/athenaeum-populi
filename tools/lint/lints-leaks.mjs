@@ -85,6 +85,8 @@
 import { bookKeyOf, blankPreservingOffsets, maskCode, mathSpans, shortcodes, SHORTCODE_PARAMS } from '../lib/content.mjs';
 import { strictTextProblems } from '../lib/katex.mjs';
 import { strayDollarHits } from './stray-dollar.mjs';
+import { exactPinHits, exactPinInScope } from './exact-pin.mjs';
+import { figureHyphenHits, figureHyphenInScope } from './figure-hyphen.mjs';
 // The real textin grading normalizer, so a "printed key" here means printed
 // in exactly the sense check-text.mjs would grade a retyped copy of it.
 import { foldedForms, matchesForm, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
@@ -2115,6 +2117,24 @@ export function lintLeaks(src, filename = '') {
       ? `${hit.param} ${JSON.stringify(hit.excerpt)} holds a "$" nothing closes`
       : `the paragraph starting ${JSON.stringify(hit.excerpt)} holds ${hit.count} unescaped "$", an odd number`;
     err(hit.index, `${what} — Hugo's KaTeX pass refuses the page; close the math span, delete the stray "$", or escape money as \\$`);
+  }
+
+  // ---- a non-terminating fraction key with no exact-value pin ---------------
+  // (tools/lint/exact-pin.mjs). Errors on the books in `EXACT_PIN_SCOPES`
+  // (December 20, 2026; docs/subjects/calculus.md, ruling 48).
+  if (exactPinInScope(filename)) {
+    for (const hit of exactPinHits(src)) {
+      err(hit.index, `fillin: the key ${JSON.stringify(hit.answer)} has no terminating decimal and the stem never asks for an exact value — a learner who types the rounded decimal is marked incorrect untold; end the stem with "Enter the exact value."`);
+    }
+  }
+
+  // ---- a word hyphen typed as ASCII "-" in a drawn figure label -------------
+  // (tools/lint/figure-hyphen.mjs). Errors on every math page (December 20,
+  // 2026; the engine prints every ASCII "-" in a label as U+2212).
+  if (figureHyphenInScope(filename)) {
+    for (const hit of figureHyphenHits(src)) {
+      err(hit.index, `figure label ${JSON.stringify(hit.text)}: the hyphen in ${JSON.stringify(hit.word)} would print as a minus sign — type the Unicode hyphen U+2010 (\u2010) for a word, or U+2212 (\u2212) if a minus is meant`);
+    }
   }
   return { errors };
 }

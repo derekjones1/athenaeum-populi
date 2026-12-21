@@ -16163,6 +16163,39 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4423,
       "rationale": "The solution drops a minus sign when it writes its antiderivative back in terms of x (and its du lacks dx). The page keys the sign the substitution gives, with a source note. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/01-areas-between-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53640",
+      "sourceElementIds": [
+        "fs-id1167793634260"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4425,
+      "rationale": "The factory exercise prints “cell phonesFind the area”, with no period or space. The page restores “. Find”, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53642",
+      "sourceElementIds": [
+        "fs-id1167794142153"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4426,
+      "rationale": "The paragraph prints the partition as {x₀, x₁…, Xₙ}, with a capital X for the last point and no comma before the ellipsis, and “i = 1, 2, … n” with no comma after the ellipsis, twice. The page writes {x₀, x₁, …, xₙ} with a source note and supplies the commas, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/06-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53642",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_06_02_015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4427,
+      "rationale": "In both panels of the washer-method figure the first x-axis tick right of the origin is labelled −1 where it stands at x = 1. The page numbers it 1, with a source note, named in the footer. Decided December 20, 2026."
     }
   ]
 }

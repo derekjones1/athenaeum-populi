@@ -255,7 +255,7 @@ $$f'(x)=-\csc x\cot x+\tan x+x\sec^2x.$$
 >}}
 
 {{< fillin
-  question="Find the slope of the line tangent to the graph of $f(x)=\tan x$ at $x=\tfrac{\pi}{6}.$"
+  question="Find the slope of the line tangent to the graph of $f(x)=\tan x$ at $x=\tfrac{\pi}{6}.$ Enter the exact value."
   answer="\frac{4}{3}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{4}{3}$"

@@ -348,7 +348,7 @@ $\sqrt{15}$
 >}}
 
 {{< fillin
-  question="For $f(x)=2x^3-3,$ use the inverse function $x=f^{-1}(y)$ to find $\tfrac{df^{-1}}{dy}$ at $y=f(1).$"
+  question="For $f(x)=2x^3-3,$ use the inverse function $x=f^{-1}(y)$ to find $\tfrac{df^{-1}}{dy}$ at $y=f(1).$ Enter the exact value."
   answer="\frac{1}{6}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{1}{6}$"
@@ -364,7 +364,7 @@ $\sqrt{15}$
 >}}
 
 {{< fillin
-  question="Find $\left(f^{-1}\right)'(a)$ for $f(x)=x-\tfrac{2}{x},$ $x<0,$ $a=1.$"
+  question="Find $\left(f^{-1}\right)'(a)$ for $f(x)=x-\tfrac{2}{x},$ $x<0,$ $a=1.$ Enter the exact value."
   answer="\frac{1}{3}"
   answerForm="decimal-or-fraction"
   answerDisplay="$\tfrac{1}{3}$"
@@ -388,7 +388,7 @@ $\sqrt{15}$
 >}}
 
 {{< fillin
-  question="For the function $y=f(x)=-x^3-x+2,$ find the slope of the tangent line to its inverse function $f^{-1}$ at the indicated point $P(-8,2).$"
+  question="For the function $y=f(x)=-x^3-x+2,$ find the slope of the tangent line to its inverse function $f^{-1}$ at the indicated point $P(-8,2).$ Enter the exact value."
   answer="-\frac{1}{13}"
   answerForm="decimal-or-fraction"
   answerDisplay="$-\tfrac{1}{13}$"

@@ -1,0 +1,28 @@
+---
+title: Applications of Integration
+description: Areas between curves and volumes by slicing, the first sections of a chapter on the geometric and physical applications of the definite integral.
+source_chapter: "6"
+weight: 6
+---
+
+The Hoover Dam is an engineering marvel. When Lake Mead, the reservoir behind
+the dam, is full, the dam withstands a great deal of force. However, water
+levels in the lake vary considerably as a result of droughts and varying
+water demands. Later in this chapter, we use definite integrals to calculate
+the force exerted on the dam when the reservoir is full and we examine how
+changing water levels affect that force.
+
+Hydrostatic force is only one of the many applications of definite integrals
+we explore in this chapter. From geometric applications such as surface area
+and volume, to physical applications such as mass and work, to growth and
+decay models, definite integrals are a powerful tool to help us understand
+and model the world around us.
+
+## Sections
+
+- **Areas between Curves** — determine the area of a region between two curves by integrating with respect to the independent variable, find the area of a compound region, and determine the area of a region between two curves by integrating with respect to the dependent variable.
+- **Determining Volumes by Slicing** — determine the volume of a solid by integrating a cross-section (the slicing method), find the volume of a solid of revolution using the disk method, and find the volume of a solid of revolution with a cavity using the washer method.
+
+---
+
+<small>The sections above are adapted from [Calculus Volume 1, Chapter 6](https://openstax.org/books/calculus-volume-1/pages/6-introduction) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-1). The chapter opener’s picture of the Hoover Dam is omitted, and its cross-reference to a later example is dropped; its introduction is reproduced above.</small>

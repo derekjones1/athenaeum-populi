@@ -489,7 +489,7 @@ Use the following graph to evaluate $f'(1)$ and $f'(6).$
 >}}
 
 {{< fillin
-  question="For $f(x)=\tfrac{7}{x},$ $a=3,$ use $m_{\tan}=\lim_{h\to0}\tfrac{f(a+h)-f(a)}{h}$ to find the slope of the tangent line $m_{\tan}=f'(a).$"
+  question="For $f(x)=\tfrac{7}{x},$ $a=3,$ use $m_{\tan}=\lim_{h\to0}\tfrac{f(a+h)-f(a)}{h}$ to find the slope of the tangent line $m_{\tan}=f'(a).$ Enter the exact value."
   answer="-\frac{7}{9}"
   answerForm="decimal-or-fraction"
   answerDisplay="$-\tfrac{7}{9}$"
@@ -621,7 +621,7 @@ Use the following graph to evaluate $f'(1)$ and $f'(6).$
 >}}
 
 {{< fillin
-  question="Suppose that $N(x)$ computes the number of gallons of gas used by a vehicle traveling $x$ miles. Suppose the vehicle gets $30$ mpg. What is $N'(100)?$"
+  question="Suppose that $N(x)$ computes the number of gallons of gas used by a vehicle traveling $x$ miles. Suppose the vehicle gets $30$ mpg. What is $N'(100)?$ Enter the exact value."
   answer="\frac{1}{30}"
   answerForm="decimal-or-fraction"
   answerDisplay="$N'(100)=\tfrac{1}{30}$"

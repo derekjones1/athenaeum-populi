@@ -754,7 +754,7 @@ Suppose that $\int_{0}^{4}f(x)\,dx=5$ and $\int_{0}^{2}f(x)\,dx=-3,$ and $\int_{
 In the following exercises, given that $\int_{0}^{1}x\,dx=\tfrac{1}{2},$ $\int_{0}^{1}x^2\,dx=\tfrac{1}{3},$ and $\int_{0}^{1}x^3\,dx=\tfrac{1}{4},$ compute the integrals.
 
 {{< fillin
-  question="Compute $\int_{0}^{1}(1-x+x^2-x^3)\,dx.$"
+  question="Compute $\int_{0}^{1}(1-x+x^2-x^3)\,dx.$ Enter the exact value."
   answer="\frac{7}{12}"
   answerForm="decimal-or-fraction"
   answerDisplay="$1-\tfrac{1}{2}+\tfrac{1}{3}-\tfrac{1}{4}=\tfrac{7}{12}$"

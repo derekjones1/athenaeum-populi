@@ -5,7 +5,7 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, and 5 made (December 13, 14, and 20, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 (so far) made (December 13, 14, and 20, 2026; the
 narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`.
 
@@ -418,7 +418,11 @@ author writes nothing for it.
     grades `incorrect`). The footer has one
     clause for the added rounding instructions. Every key with no
     terminating decimal has "Enter the exact value." in its stem (ruling
-    51 for a list); an exact key holding $\pi$ takes `no-like-terms` (with
+    51 for a list) (gate: the exact-pin lint, `tools/lint/exact-pin.mjs`,
+    an error on this book since December 20, 2026: a
+    `decimal-or-fraction` fill-in keyed with such a fraction and no
+    "exact" in its stem; a stem that asks for an expression is exempt,
+    3.1's average velocity keyed $\tfrac13$); an exact key holding $\pi$ takes `no-like-terms` (with
     no form a half-worked line grades `correct`) where it is a sum or a
     quotient ($10-2\pi,$ $\tfrac{2}{3\pi}$), and `single-term` where it is
     a multiple of $\pi$ ($2\pi,$ $12\pi R^2$), since `no-like-terms` takes
@@ -686,9 +690,55 @@ author writes nothing for it.
     - A Greek-letter key ($\theta$ terms under `plus-constant`) passes the
       constant-key check.
     - Not read (`invalid`): a key in $N$ followed by a bracket
-      (`\frac{N(N+1)(2N+1)}{6}`), `\ln^2x`, and `e^u|_0^4`; a hint never
-      suggests them. A key of `N` alone is reserved (5.4's exercise 215
+      (`\frac{N(N+1)(2N+1)}{6}`) and `e^u|_0^4`; a hint never
+      suggests them. A logarithm to a positive whole power is read as the
+      power of the logarithm, in a response, a key, and an `accept` member:
+      `\ln^5(2)`, `\ln^5 2`, `\ln^2x`, `\ln^2|x|`, `\log^2x`, `\log_3^2x`
+      are $(\ln 2)^5$, $(\ln x)^2$, …; `\ln^{-1}` stays `invalid`. A key of `N` alone is reserved (5.4's exercise 215
       went unasked).
+69. **An area between curves or a volume that is a number** (6.1, 6.2)
+    is ruling 57's `fillin`; the source's "units²" and "units³" are
+    neither typed nor pinned. A volume that is a multiple of $\pi$
+    ($8\pi,$ $\tfrac{4096\pi}{5},$ $2\sqrt6\pi,$ $2\pi^2$) is
+    `single-term` with "Enter the exact value." — it takes `819.2\pi` and
+    `\pi\sqrt{24}`, refuses a decimal and a standing integral, answers
+    `form` to `\pi\cdot8`, and takes the half-worked `\pi(16-8)`, the
+    lesser fault. A key the source factors with a leading minus
+    ($-2(\sqrt2-\pi)$) is `form` to its own writing under
+    `no-like-terms`: it is keyed `2\pi-2\sqrt2` under
+    `simplified-radical`, the source's writing in `answerDisplay`. A power
+    of a logarithm in a key is typed `(\ln2)^5`, the source's
+    $\ln^5(2)$ in `answerDisplay` (the grader reads both since December
+    20, 2026). A four-digit number in a key is typed without its group
+    comma and shown grouped through `answerDisplay`.
+70. **"Find the exact area … if possible; if you are unable to determine
+    the intersection points analytically, use a calculator"** (6.1's 38 to
+    47): each item ends with its own pin — "Enter the exact value." for an
+    exact key, "Round to three decimal places." under `decimal` for a
+    calculator key once the author's script reproduces it (ruling 48) —
+    and at most four calculator items of the set are asked. The pin tells
+    the learner which case an item is; that is accepted.
+71. **A number and what it represents** (6.1's 49 and 51): the number is
+    its own `fillin` first, its unit in the pin; the meaning is ruling
+    40's ONE `multiplechoice`, a 2×2 in which EVERY option carries the
+    unit the fill-in's pin names (a unit feature is settled by the pin
+    above it: 51's first draft varied miles against miles per hour) and no
+    option prints the number or a limit of integration the fill-in needs.
+72. **A volume in letters** (6.2's 67, 103 to 113): the stem names the
+    letters in the source's words and ends "Enter the volume in terms of
+    $r$ and $h.$"; a one-term key is `single-term` (ruling 65), a factored
+    key takes no form (ruling 54), a printed "V=" is not part of the key.
+    The author and the checker each derive it by their own integral and
+    test it at two parameter sets. **A "derive the formula" checkpoint
+    with no printed solution** (6.6, the cone) is ruling 13's one choice:
+    a `fillin` for the cross-section's area $A(x)$ under the set-up of the
+    worked example it follows, an author item disclosed in the footer.
+73. **A region the stated curves do not enclose** (6.1's exercise 41: the
+    printed key needs the $y$-axis as a boundary the stem never names) is
+    left unasked under ruling 11 — a stem is never settled by its hint —
+    and, unlike ruling 11's unsettled values, it is a confirmed defect in
+    the errata file; the footer names the exercise by its curves and
+    prints no key.
 
 ## Figures
 
@@ -705,7 +755,9 @@ author writes nothing for it.
 - Axes and ticks as the art has them: `"xAxis":false` / `"yAxis":false`
   leaves out an axis whose zero line is outside the window (5.2's Figures
   5.23(b) and 5.24(b)), and `"xBareTicks"` / `"yBareTicks"` draw a regular
-  tick without its digit (`math.md`, graph-core tick rules 6 and 7). A
+  tick without its digit (`math.md`, graph-core tick rules 6 and 7). An
+  axis the art dashes inside a solid is `"xAxisDashed"` / `"yAxisDashed"`,
+  a list of `[from, to]` spans (rule 8). A
   window is never trimmed to lose a digit, and a tick the art draws
   unnumbered is drawn unnumbered. The engine does not print the origin's
   "0" where an axis would strike it: a `yMarks` "0" the axis runs through
@@ -722,6 +774,12 @@ author writes nothing for it.
   engine draws the tick and sets the letter in the digit row, so the letter is
   never a `texts` entry beside a bare axis. Where the source also numbers that
   axis, a mark may not stand on a numbered digit.
+- A solid of revolution that the source sets on numbered axes (6.2) may be
+  a `kind="graph"` panel — the reflected curves, ellipse ends (`circles`
+  with `rx`, `ry`, the back half dashed), `areas` bounded by ellipse
+  halves — so the art's ticks are the engine's own; each end ellipse is
+  fitted to the art's width and each dashed axis span is measured from the
+  art to the ellipse it meets. A solid without axes is `kind="figure"`.
 - A three-dimensional figure is a `kind="figure"` drawing under an oblique
   projection, its edges sampled from formulas recorded in the ledger and
   fitted to the source art from measured corner and edge points: silhouette,

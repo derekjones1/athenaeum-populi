@@ -5948,3 +5948,72 @@ test('an accept member is graded as the key is', () => {
   assert.deepEqual(acceptedKeys(' a ;; b;;'), ['a', 'b']);
   assert.equal(constantKeyProblem(options.accept, 'plus-constant'), null);
 });
+
+// A power of a logarithm in the textbook's notation, `\ln^5(2)` for (ln 2)⁵,
+// read `invalid` where `\sin^2x` was read (Calculus Volume 1 chapter 6
+// preparation, December 20, 2026).
+test('a logarithm raised to a whole power is the power of the logarithm', () => {
+  const rows = [
+    ['\\frac{\\pi}{20}(75-4\\ln^5(2))', '\\frac{\\pi}{20}(75-4(\\ln2)^5)', 'exact', 'correct'],
+    ['\\ln^2(x)+C', '(\\ln x)^2+C', 'plus-constant', 'correct'],
+    ['\\sin^2(x)+C', '\\sin^2x+C', 'plus-constant', 'correct'],
+    ['\\ln^5(2)', '(\\ln2)^5', 'exact', 'correct'],
+    ['\\ln^5 2', '(\\ln2)^5', 'exact', 'correct'],
+    ['\\ln^{5}\\left(2\\right)', '(\\ln2)^5', 'exact', 'correct'],
+    ['\\ln^4(2)', '(\\ln2)^5', 'exact', 'incorrect'],
+    ['\\ln^2x+C', '(\\ln x)^2+C', 'plus-constant', 'correct'],
+    ['2\\ln x+C', '\\ln^2x+C', 'plus-constant', 'incorrect'],
+    ['(\\ln x)^2+C', '\\ln^2(x)+C', 'plus-constant', 'correct'],
+    ['\\ln^2\\left|x\\right|+C', '(\\ln|x|)^2+C', 'plus-constant', 'correct'],
+    ['\\ln^2|x|+C', '(\\ln|x|)^2+C', 'plus-constant', 'correct'],
+    ['\\log^2x', '(\\log x)^2', undefined, 'correct'],
+    ['\\log_3^2 x', '(\\log_3 x)^2', undefined, 'correct'],
+    ['\\ln^2x\\sin x', '\\sin x(\\ln x)^2', undefined, 'correct'],
+    // unchanged: `\ln(x)^2` was already (ln x)², and `\ln^{-1}` stays unread
+    ['\\ln(x)^2', '(\\ln x)^2', undefined, 'correct'],
+    ['\\ln(x)^2', '\\ln(x^2)', undefined, 'incorrect'],
+    ['\\ln(x)^2+C', '2\\ln x+C', 'plus-constant', 'incorrect'],
+    ['\\ln^{-1}(x)', '\\frac{1}{\\ln x}', undefined, 'invalid'],
+  ];
+  for (const [response, key, form, expected] of rows) {
+    assert.equal(checkAnswer(response, key, form ? { form } : {}), expected, `${response} vs ${key}`);
+  }
+  assert.equal(checkAnswer('(\\ln2)^5', '\\ln 32', { form: 'exact', accept: '\\ln^5 2' }), 'correct');
+  assert.equal(preprocess('\\ln^5(2)'), '\\left(\\ln(2)\\right)^{5}');
+  assert.equal(preprocess('\\ln^{-1}(x)'), '\\ln^{-1}(x)');
+});
+
+test('an unbraced fraction over e followed by a signed numeral is the fraction', () => {
+  // The scientific-notation guard braced the `e` of `\frac1e-2` into
+  // `\frac1{e}-2`, which the engine refuses: every row below graded `invalid`
+  // (Calculus Volume 1 chapter 6, December 20, 2026).
+  const rows = [
+    ['\\frac1e-2', '\\frac{1}{e}-2', 'correct'],
+    ['\\frac1e+2', '\\frac{1}{e}+2', 'correct'],
+    ['\\frac1e-1', '\\frac{1}{e}-1', 'correct'],
+    ['e+\\frac1e-2', 'e+\\frac{1}{e}-2', 'correct'],
+    ['2(e+\\frac1e-2)', '\\frac{2(e-1)^2}{e}', 'correct'],
+    ['\\tfrac1e-2', '\\frac{1}{e}-2', 'correct'],
+    ['\\dfrac1e-2', '\\frac{1}{e}-2', 'correct'],
+    ['\\frac 1e-2', '\\frac{1}{e}-2', 'correct'],
+    ['\\frac1e-3', '\\frac{1}{e}-2', 'incorrect'],
+    // unchanged
+    ['\\frac1x-2', '\\frac{1}{x}-2', 'correct'],
+    ['\\frac12e-2', '\\frac{1}{2}e-2', 'correct'],
+    ['\\frac1e^2', '\\frac{1}{e^2}', 'correct'],
+    ['\\frac1x^2', '\\frac{1}{x^2}', 'correct'],
+    // a numeral, `e`, a signed numeral outside a fraction is still the
+    // coefficient times e (the guard), and a decimal mantissa or an unsigned
+    // exponent is still a number
+    ['1e-2', 'e-2', 'correct'],
+    ['1e-2', '0.01', 'incorrect'],
+    ['3e+2', '2+3e', 'correct'],
+    ['3.2e5', '320000', 'form'],
+    ['1.5e-3', '0.0015', 'form'],
+  ];
+  for (const [response, key, expected] of rows) {
+    assert.equal(checkAnswer(response, key, { form: 'exact' }), expected, `${response} vs ${key}`);
+  }
+  assert.equal(preprocess('\\frac1e-2'), '\\frac1e-2');
+  assert.equal(preprocess('1e-2'), '1{e}-2');
+});

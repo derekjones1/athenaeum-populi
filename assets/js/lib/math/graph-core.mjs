@@ -101,6 +101,17 @@
  *                        and the engine would draw it along the grid edge.
  *                        Throws if the zero line is inside the window, or if
  *                        that axis is numbered (tickLabels) or has marks
+ *   xAxisDashed,yAxisDashed [[from, to], …] — spans, in that axis's math
+ *                        units, along which the axis LINE is drawn dashed
+ *                        ('6 5', the dashed-stroke pattern) — the art's
+ *                        hidden axis inside a solid; solid elsewhere. Ticks,
+ *                        digits, letter and arrowheads are unchanged. A span
+ *                        is clipped to the window; one that reaches the
+ *                        window's end dashes on through the overhang to the
+ *                        arrowhead's base, and the arrowhead stays solid.
+ *                        Throws on a span that is not two finite numbers
+ *                        with from < to, spans that overlap or touch, a span
+ *                        wholly outside the window, or a left-out axis
  *
  *   points:  [{ at:[x,y], label?, labelSide?, labelNudge?, open? }]
  *             labelSide: 'e','w','n','s','ne','nw','se','sw' (else auto)
@@ -499,6 +510,7 @@ export function buildGraph(props) {
     circles = [], hyperbolas = [], polylines = [], curves = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
     xMarks = [], yMarks = [], xAxis = true, yAxis = true, xBareTicks = [], yBareTicks = [],
+    xAxisDashed = [], yAxisDashed = [],
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -1050,11 +1062,50 @@ export function buildGraph(props) {
   }
   const xA0 = xMin < 0 ? gx0 - OVER + AH : axisX
   const yA1 = yMin < 0 ? gy1 + OVER - AH : axisY
+  // xAxisDashed / yAxisDashed: spans of an axis drawn dashed — source art
+  // dashes the stretch of an axis hidden inside a solid of revolution. Each
+  // span is clipped to the window; a span reaching the window's end runs on
+  // through the overhang to the arrowhead's base (the head stays solid). An
+  // empty list draws the one solid line exactly as before.
+  const axisPieces = (axis, spans, show, lo, hi, startPx, endPx, toPx) => {
+    const name = `${axis}AxisDashed`
+    if (!Array.isArray(spans) || !spans.every((s) => Array.isArray(s) && s.length === 2
+      && s.every((v) => typeof v === 'number' && Number.isFinite(v)))) {
+      throw new Error(`${name} must be an array of [from, to] pairs of finite numbers`)
+    }
+    if (!spans.length) return [[startPx, endPx, false]]
+    if (!show) throw new Error(`${name}: the ${axis}-axis is left out (${axis}Axis: false), so it has no line to dash`)
+    const sorted = [...spans].sort((a, b) => a[0] - b[0])
+    sorted.forEach(([from, to], i) => {
+      if (!(from < to)) throw new Error(`${name} span [${from}, ${to}] must have from < to`)
+      if (to <= lo || from >= hi) throw new Error(`${name} span [${from}, ${to}] lies wholly outside the window [${lo}, ${hi}]`)
+      if (i && from <= sorted[i - 1][1]) throw new Error(`${name} spans [${sorted[i - 1]}] and [${from}, ${to}] overlap or touch — write them as one span`)
+    })
+    const pieces = []
+    let at = startPx
+    for (const [from, to] of sorted) {
+      const a = from <= lo ? startPx : toPx(from)
+      const b = to >= hi ? endPx : toPx(to)
+      if (a !== at) pieces.push([at, a, false])
+      pieces.push([a, b, true])
+      at = b
+    }
+    if (at !== endPx) pieces.push([at, endPx, false])
+    return pieces
+  }
+  const xPieces = axisPieces('x', xAxisDashed, xAxis, xMin, xMax, xA0, gx1 + OVER - AH, (v) => px([v, 0])[0])
+  const yPieces = axisPieces('y', yAxisDashed, yAxis, yMin, yMax, yA1, gy0 - OVER + AH, (v) => px([0, v])[1])
+  const AXIS_DASH = { strokeDasharray: '6 5' }
   if (xAxis) {
-    add('line', segAttrs([xA0, axisY], [gx1 + OVER - AH, axisY], { strokeWidth: '1' }))
+    for (const [a, b, dashed] of xPieces) {
+      add('line', segAttrs([a, axisY], [b, axisY], { strokeWidth: '1', ...(dashed ? AXIS_DASH : {}) }))
+    }
   }
   if (yAxis) {
-    add('line', segAttrs([axisX, gy0 - OVER + AH], [axisX, yA1], { strokeWidth: '1' }))
+    // drawn top to bottom, as the single solid axis always was
+    for (const [a, b, dashed] of [...yPieces].reverse()) {
+      add('line', segAttrs([axisX, b], [axisX, a], { strokeWidth: '1', ...(dashed ? AXIS_DASH : {}) }))
+    }
   }
   if (xAxis) arrowhead([gx1 + OVER, axisY], [1, 0], AW)
   if (yAxis) arrowhead([axisX, gy0 - OVER], [0, -1], AW)
@@ -1062,11 +1113,11 @@ export function buildGraph(props) {
   if (yAxis && yMin < 0) arrowhead([axisX, gy1 + OVER], [0, 1], AW)
   if (xAxis) {
     obstacles.push([[gx0 - OVER, axisY], [gx1 + OVER, axisY]])
-    solidInk.push([[xA0, axisY], [gx1 + OVER - AH, axisY]])
+    for (const [a, b, dashed] of xPieces) if (!dashed) solidInk.push([[a, axisY], [b, axisY]])
   }
   if (yAxis) {
     obstacles.push([[axisX, gy0 - OVER], [axisX, gy1 + OVER]])
-    solidInk.push([[axisX, gy0 - OVER + AH], [axisX, yA1]])
+    for (const [a, b, dashed] of [...yPieces].reverse()) if (!dashed) solidInk.push([[axisX, b], [axisX, a]])
   }
   // Tight ink box of a text node, for collision scoring. Exact advance
   // widths (no fit-pass safety), ascent/descent bounds of the glyphs this
