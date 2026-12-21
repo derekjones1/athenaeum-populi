@@ -966,6 +966,37 @@ export function footerExpressionKeyHits(text, items) {
   return hits;
 }
 
+/**
+ * A multiple-choice key the footer must not print: the keyed option when it
+ * is written as mathematics and `footerExpressionKey` admits it (Precalculus
+ * 12.2, December 20, 2026: a keyed difference quotient printed whole).
+ *
+ * An option in words is not read. Measured the same day over every book, the
+ * keyed option of two or more words printed in the footer came to 468 hits,
+ * of two kinds and neither a leak the page does not already carry: an answer
+ * every item of its kind offers ("no solution", "does not exist", "no
+ * change" — about 60), and the life-sciences footers' own disclosure, which
+ * quotes the module sentence each added item is keyed from and lists the
+ * key terms (about 400; the sentence stands in the page's body).
+ */
+export function footerOptionKey(answer) {
+  const option = String(answer ?? '').trim().replace(/\.$/, '');
+  return /[$\\^_=]/.test(option) && footerExpressionKey(option);
+}
+
+/** Footers that print a multiple-choice key `footerOptionKey` admits. */
+export function footerOptionKeyHits(text, items) {
+  const hits = [];
+  const keys = items.filter((item) => item.kind === 'multiplechoice' && item.params.mode !== 'graph' && footerOptionKey(item.params.answer));
+  for (const footer of text.matchAll(/<small>[\s\S]*?<\/small>/g)) {
+    for (const item of keys) {
+      const printed = printsKey(footer[0], String(item.params.answer).trim().replace(/\.$/, ''));
+      if (printed) hits.push({ index: footer.index, item, key: item.params.answer, printed });
+    }
+  }
+  return hits;
+}
+
 /** A power of ten in a stem's inline math followed, inside the same span, by a unit set as text. */
 export const STEM_POWER_UNIT = /\\times\s*10\s*\^\s*(?:\{[^{}]*\}|-?\d)\s*(?:\\ |\\,)\s*\\(?:text|mathrm)\s*\{/;
 /** Any number in a stem's inline math followed, inside the same span, by a unit set as text: `$\Delta H = -314\ \text{kJ}$` (chapter 5). */
@@ -2072,6 +2103,9 @@ export function lintLeaks(src, filename = '') {
     for (const hit of footerExpressionKeyHits(text, items)) {
       err(hit.index, `the footer prints ${JSON.stringify(hit.printed)}, the key of ${labelOf(hit.item.kind, hit.item.params)} (line ${lineOf(src, hit.item.index)}) — name an item by where it is or what it asks, never by its key`);
     }
+  }
+  for (const hit of footerOptionKeyHits(text, items)) {
+    err(hit.index, `the footer prints ${JSON.stringify(hit.printed)}, the keyed option of ${labelOf(hit.item.kind, hit.item.params)} (line ${lineOf(src, hit.item.index)}) — name an item by where it is or what it asks, never by its key`);
   }
 
   // ---- a stray `$` (tools/lint/stray-dollar.mjs) ----------------------------

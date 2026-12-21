@@ -651,7 +651,8 @@ author writes nothing for it.
     or value where that is what an item asks (5.4's exercise 225 and
     checkpoint 5.23; 5.1's footer printed 8.03125). The key-print lint
     (`tools/lint/lints-leaks.mjs`) reads both: a Source note that prints
-    the adjacent item's key, and a footer that prints a fill-in's key, are
+    the adjacent item's key, and a footer that prints a fill-in's key or a
+    multiple-choice key written as mathematics, are
     errors on every book since December 20, 2026, when the other books'
     59 hits were reworded (Chemistry keeps its own footer rule in place
     of this one).

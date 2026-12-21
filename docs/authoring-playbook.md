@@ -96,7 +96,8 @@ Before writing:
        footer `Changes:` clause names an item by where it is or what it
        asks, never by its answer. The content lint refuses a Source note
        that prints the adjacent item's key and a footer that prints a
-       fill-in's key, on every book (December 20, 2026: 59 such clauses
+       fill-in's key or a multiple-choice key written as mathematics, on
+       every book (December 20, 2026: 59 such clauses
        in six finished books were reworded).
      - **A one-word typo** — a misspelling, a malformed binomial, a wrong
        journal volume — is corrected in place with no inline note and no

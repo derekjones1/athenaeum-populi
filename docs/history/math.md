@@ -1894,3 +1894,41 @@ book, and make both rules errors everywhere.
 **Cost.** Four agents, about 290k subagent tokens: two Opus for Precalculus
 (73k and 116k), two Sonnet for the algebra books (55k) and the four Source
 notes (46k).
+
+## The footer rule reads multiple-choice keys written as mathematics (December 20, 2026)
+
+The follow-up to the entry above, on Derek's go-ahead for its
+recommendation — which measurement then narrowed.
+
+- **As recommended, it did not hold.** "A keyed option printed whole is
+  unambiguous" was wrong: read on every book, the keyed option of two or
+  more words printed in the footer came to 468 hits (Anatomy and
+  Physiology 199, Biology 108, Microbiology 96, Chemistry 27, the math
+  books 38), and three expression hits beside them. They are two kinds.
+  About 60 are an answer every item of its kind offers — "no solution",
+  "does not exist", "no change", "no effect". About 400 are the
+  life-sciences footers' own disclosure, which quotes the module sentence
+  each added item is keyed from and lists the key-term recall items; the
+  quoted sentence stands in the page's body, so the footer prints nothing
+  the page does not.
+- **What is on:** `footerOptionKey` and `footerOptionKeyHits` in
+  `tools/lint/lints-leaks.mjs` — a multiple-choice key written as
+  mathematics that `footerExpressionKey` admits, an error on every book,
+  Chemistry included, with a test. An option in words is not read, and the
+  measurement is in the function's comment.
+- **Two hits, both reworded by the parent:** Precalculus 1.1's footer (the
+  keyed function notation, in a sentence on why the item is multiple
+  choice) and 12.2's (the corrected difference quotient and its
+  rationalized form; the source's wrong printed key stays).
+- `npm test` is green.
+
+**For Derek.**
+1. *The life-sciences footers quote the sentence an added item is keyed
+   from* — by design, in all three books, about 400 clauses. Under ruling
+   66 read strictly that is a key in a footer; in practice the same
+   sentence is in the body above. Recommendation: leave them, and do not
+   widen the lint to options in words. If you want them gone, that is a
+   re-review per book, not a sweep.
+2. *Short numeric keys in footers are still unread* (Precalculus 7.6's
+   $a=5$ and $c=6$, 11.2's $d=2.7$, 11.3's two source keys). Recommendation:
+   leave — a count or a year would hit on every page.

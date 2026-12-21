@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { normalizeText } from '../../assets/js/lib/text/check-text.mjs';
 import assert from 'node:assert/strict';
-import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
+import { ceTrailingPunctuation, directlyAboveLeak, footerExpressionKey, footerExpressionKeyHits, footerOptionKey, handSetFormulas, lintLeaks, numericKey, selfcheckForwardLeak, sourceNoteKeyHits, symbolValueUnit, unicodeFormula } from './lints-leaks.mjs';
 import { shortcodes } from '../lib/content.mjs';
 
 const BIO = 'content/life-health-sciences/biology/01-the-study-of-life/01-the-science-of-biology.md';
@@ -1186,4 +1186,22 @@ test('a Source note may not print an adjacent fill-in or multiple-choice key; th
   assert(errorsOf(footer, CALC).some((e) => /the footer prints "17\.5"/.test(e)));
   assert(errorsOf(leak, MATH).some((e) => /a Source note prints/.test(e)), 'on outside Calculus');
   assert(errorsOf(footer, MATH).some((e) => /the footer prints "17\.5"/.test(e)), 'on outside Calculus');
+});
+
+test('the footer never prints a multiple-choice key written as mathematics', () => {
+  const MATH_PAGE = 'content/math/precalculus/12-introduction-to-calculus/02-x.md';
+  const page = (item, footer) => `Body text.\n\n## Practice\n\n### Find the thing\n\n${item}\n\n---\n\n<small>${footer}</small>\n`;
+  const printed = (src, file = MATH_PAGE) => errorsOf(src, file).filter((e) => /the footer prints ".*the keyed option of/.test(e));
+  const quotient = mc('Find the average rate of change.', '$\\tfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$', ['$\\tfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$', '$\\tfrac{-1}{\\sqrt{x+h}+\\sqrt{x}}$']);
+  // Precalculus 12.2's footer as it stood: the correct option printed whole.
+  assert.equal(printed(page(quotient, 'Its correct option, $\\tfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$, corrects a sign.')).length, 1);
+  assert.equal(printed(page(quotient, 'Its correct option, $\\tfrac{1}{\\sqrt{x+h}+\\sqrt{x}}$, corrects a sign.'), CHEM).length, 1, 'every book');
+  // The source's wrong option, and the item named by what it asks, are no hit.
+  assert.deepEqual(printed(page(quotient, 'Its correct option corrects the printed $\\tfrac{-1}{\\sqrt{x+h}+\\sqrt{x}}$.')), []);
+  // An option in words, a short one, and a lone constant are not read.
+  assert.equal(footerOptionKey('$w=f(d)$'), true);
+  for (const option of ['no solution', 'does not exist', 'the law of multiple proportions', '$x^2$', '$\\pi$', '8 AM', '12']) {
+    assert.equal(footerOptionKey(option), false, option);
+  }
+  assert.deepEqual(printed(page(mc('How many solutions?', 'no solution', ['no solution', 'one solution']), 'Items offering no solution are multiple choice.')), []);
 });
