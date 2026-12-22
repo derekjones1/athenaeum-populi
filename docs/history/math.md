@@ -3355,3 +3355,120 @@ close-out documentation.
 Chapter 7, Parametric Equations and Polar Coordinates (Sections 7.1 to
 7.5), which Volume 3's Chapter 1 will be derived from; then the Knowledge
 Check for Chapters 5–7. Errata begin at 4825; rulings at 146.
+
+## Calculus Volume 2, Chapter 7 — Parametric Equations and Polar Coordinates, Sections 7.1 to 7.5 (December 22, 2026)
+
+One wave of five sections by `docs/briefs/calculus/run.md`: prep, 25
+rulings and two kit changes before the wave, an author and an independent
+checker per section, one re-checker, one blind solver. Volume 3's Chapter 1
+is derived from these pages.
+
+| Section | Graded items | Self-checks | Figures |
+|---|---|---|---|
+| 7.1 Parametric Equations | 33 | 0 | 19, and 16 graph options |
+| 7.2 Calculus of Parametric Curves | 44 | 0 | 11 |
+| 7.3 Polar Coordinates | 32 | 0 | 21, and 16 graph options |
+| 7.4 Area and Arc Length in Polar Coordinates | 35 | 1 | 4 |
+| 7.5 Conic Sections | 42 (one a `graphplot`) | 0 | 23, and 16 graph options |
+
+**The blind solve: 185 of 185.** 182 answers agreed outright. Two were
+flagged "also defensible" and are equivalent writings the grader takes
+(Checkpoint 7.2's equation solved for the other variable; 7.3's 159 with a
+secant). One disagreed: on 7.4's 253 the solver left the pole out of the
+cardioid's vertical tangents, where both derivatives vanish and the source
+keys it. The stem did not say how to treat such a point, so both tangent
+stems now say the tangent there is the one the limit of the slope gives,
+and a second fresh solver answered the two reworded items as keyed. The
+self-check (235) and the `graphplot` (303) have ledger records.
+
+**The checkers found no wrong key on any page.** They found right answers
+refused in another writing (7.1's 5, 27, 31, 37 and 7.3's 159: `accept`
+members, ruling 176), an option set with two equal integrals (7.4's 197), a
+multiple choice settled by $t=0$ alone (7.1's wheel), stems that dropped
+the unasked half of the source's sentence, and one wrong figure whose cause
+was a tool (below).
+
+**Errata 4825 to 4872** (48: 11, 8, 8, 4, and 17 by section), with 17
+reconciliation entries. Those that change a graded answer or its stem:
+7.1's 35 (the domain ignores $t\ge1$); 7.3's 177 ("no symmetry" holds only
+for $\theta\ge0$); 7.4's 243 (the slope is printed as "undefined at" its
+own value); 7.5's 319 (2.616 for 2.623). Unasked as defective: 7.1's 21,
+7.2's 103 (ruling 73), 7.3's 165. The source's statement that the cycloid's
+negative signs reverse the wheel's rotation is false and carries a Source
+note.
+
+### What the run taught the kit
+
+- **The figure engine draws parametric and polar curves** (`parametric`:
+  `{x,y,from,to}` or `{r,from,to}`, with `orientation` arrows and `areas`
+  for a polar region; `math.md`). Built by an engine agent before the
+  wave; all 2,485 existing figures render byte-identical. No curve of the
+  chapter is a sampled polyline.
+- **The grader reads a secant, cosecant, cotangent, or tangent in an
+  equation as a division**, so `r^2=16\sec(2\theta)` is the key
+  `r^2\cos(2\theta)=16` (24 tests; the whole tree replays green).
+- **The cone schematic's ellipse was off its cone** (a sign in
+  `tools/figures/cone-schematic.mjs`), found by 7.5's checker. Fixed with a
+  test that every trace point satisfies the cone's equation, and the figure
+  regenerated on Precalculus 10.1 and 10.4, where only the ellipse's 37
+  trace segments changed.
+- `render-page-figures.mjs` wrote HTML with no charset, so π and θ were
+  garbled in an agent's preview renders (never on a page).
+
+### What the parent got wrong
+
+Three rulings written before the wave did not survive it. Ruling 147 gave
+an orientation four options, and a line runs both left to right and bottom
+to top (now two options). Ruling 152 keyed `y=8` and `x=2` with no form,
+which the lint refuses (`y=8+1-1` passes; now `solved:y decimal`). Ruling
+164 sent an exercise with no printed solution (254) to ruling 13. Each was
+caught by its author in the first round, before a checker read the page.
+7.2's author asked 103 under ruling 116 and the parent held it to ruling
+73, re-read first.
+
+### Applied
+
+- Rulings 146 to 176 in `docs/subjects/calculus.md`; the `parametric`
+  paragraph and the reciprocal-trig equation note in `docs/subjects/math.md`.
+- `run.md`: this run's costs, and the curve primitive checked before the
+  wave.
+- The cover lists the chapter; the upstream audit and the section count
+  (980) are regenerated.
+- Precalculus 10.1 and 10.4: the cone figure regenerated from the fixed
+  tool (a math page, no graded item touched).
+
+### Costs
+
+The prep Clerk 69k; authors 169k, 365k, 338k, 313k, and 206k across three
+to four rounds (7.1's and 7.5's are their last shown, after a summary);
+checkers 251k, 245k, 323k, 256k, and 146k (7.5's its last shown); the
+re-checker 201k; the blind solver 234k (185 items) and a second on two
+reworded items 59k; the errata Clerk 160k — about 3.3 million before the
+parent, and 199k more for the kit (the engine agent 130k, the cone
+regeneration 69k). The parent made the grader change, the cone tool's fix,
+and the render tool's itself, and wrote the close-out documentation.
+
+### For Derek
+
+1. **The cone figure on Precalculus 10.1 and 10.4 changed.** The ellipse
+   now lies inside its cone. Recommendation: accept; look at 10.4's first
+   figure.
+2. **7.5's cone views are plainer than the source's** (three outline
+   figures from the cone tool; the source shades its cones and puts three
+   sections on one). Recommendation: leave them; the tool is the book's
+   rule for these. Look at 7.5's first three figures.
+3. **7.4's slopes and tangents stand in the arc length group**, since no
+   objective names them. Recommendation: leave it; the alternative is a
+   heading the source does not have.
+4. **A hyperbolic curve is still a sampled polyline on finished pages**
+   (`calculus.md`, Figures). `functions` or `parametric` could draw them
+   now. Recommendation: leave the finished pages; decide when a new page
+   needs one.
+5. The push.
+
+### Next
+
+The Knowledge Check for Chapters 5–7 of Volume 2; then Volume 3, whose
+Chapter 1 is derived from this chapter
+(`node tools/source/calculus-shared.mjs write 7.1 …`). Errata begin at
+4873; rulings at 177.

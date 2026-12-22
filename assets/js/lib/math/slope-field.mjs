@@ -74,6 +74,7 @@ function tokenize(src, [indep, dep]) {
     }
     if (ch === '\\') throw new Error(`a TeX control word at character ${i + 1} — write sin(x), sqrt(y), e^(-x), not TeX`)
     if (ch === 'π') { tokens.push({ type: 'const', value: Math.PI, at: i }); i++; continue }
+    if (ch === 'θ' && indep === 'θ') { tokens.push({ type: 'var', index: 0, at: i }); i++; continue }
     if (/[A-Za-z]/.test(ch)) {
       const run = /^[A-Za-z]+/.exec(src.slice(i))[0]
       let j = 0
@@ -85,12 +86,14 @@ function tokenize(src, [indep, dep]) {
           throw new Error('log is not read (natural or base 10?) — write ln(x), or ln(x)/ln(10)')
         }
         if (rest.startsWith('pi')) { tokens.push({ type: 'const', value: Math.PI, at: i + j }); j += 2; continue }
-        const letter = rest[0]
+        if (indep === 'θ' && rest.startsWith('theta')) { tokens.push({ type: 'var', index: 0, at: i + j }); j += 5; continue }
+        // never t·h·e·t·a: the author meant θ where the variable is another letter
+        const letter = rest.startsWith('theta') ? '' : rest[0]
         if (letter === indep) tokens.push({ type: 'var', index: 0, at: i + j })
         else if (letter === dep) tokens.push({ type: 'var', index: 1, at: i + j })
         else if (letter === 'e') tokens.push({ type: 'const', value: Math.E, at: i + j })
         else {
-          const variables = dep === undefined ? `the variable is ${indep}` : `the variables are ${indep} and ${dep}`
+          const variables = indep === undefined ? 'a number has no variable' : dep === undefined ? `the variable is ${indep === 'θ' ? 'theta (or θ)' : indep}` : `the variables are ${indep} and ${dep}`
           throw new Error(`unknown name ${JSON.stringify(rest)} at character ${i + j + 1} — ${variables}, the constants e and pi, the functions ${Object.keys(FUNCTIONS).join(', ')}`)
         }
         j++
@@ -131,9 +134,32 @@ export function compileFunctionExpression(source, variable = 'x') {
   return (x) => fn(x, NaN)
 }
 
-function compile(source, names, what) {
-  if (typeof source !== 'string' || !source.trim()) throw new Error(`f must be a non-empty string, ${what}`)
-  if (source.length > MAX_EXPRESSION_LENGTH) throw new Error(`f is longer than ${MAX_EXPRESSION_LENGTH} characters`)
+/**
+ * compileParameterExpression(source, variable, name) → (t) => number
+ *
+ * The same form for a coordinate of a graph's `parametric` entry: x(t), y(t)
+ * or r(theta). `variable` is a single letter or `theta`, which reads both
+ * spellings, `theta` and `θ`. `name` ("x", "y", "r") is what an error calls it.
+ */
+export function compileParameterExpression(source, variable = 't', name = 'x') {
+  const theta = variable === 'theta' || variable === 'θ'
+  if (!theta && (typeof variable !== 'string' || !/^[A-Za-z]$/.test(variable) || variable === 'e')) {
+    throw new Error('var must be a single letter — "t", "u" — or "theta", and not e, the constant')
+  }
+  const fn = compile(source, [theta ? 'θ' : variable], `a formula in ${variable}`, name)
+  return (t) => fn(t, NaN)
+}
+
+/** compileNumber("2pi", name) → number: the same form with no variable. */
+export function compileNumber(source, name = 'from') {
+  const value = compile(source, [], 'a number such as "2pi" or "-pi/2"', name)(NaN, NaN)
+  if (!Number.isFinite(value)) throw new Error(`${name} is not a finite number`)
+  return value
+}
+
+function compile(source, names, what, name = 'f') {
+  if (typeof source !== 'string' || !source.trim()) throw new Error(`${name} must be a non-empty string, ${what}`)
+  if (source.length > MAX_EXPRESSION_LENGTH) throw new Error(`${name} is longer than ${MAX_EXPRESSION_LENGTH} characters`)
   const tokens = tokenize(source, names)
   let pos = 0
   const peek = () => tokens[pos]
@@ -367,7 +393,6 @@ export function traceSolution(f, {
 export function sampleFunction(f, {
   from, to, xMin, xMax, yLo, yHi, ux = 20, uy = 20, step = 0.5, maxPoints = 100_000,
 }) {
-  const MAX_DEPTH = 14
   const lattice = Math.max(240, Math.ceil((xMax - xMin) * ux * 4))
   const xs = [from]
   for (let i = 0; i <= lattice; i++) {
@@ -375,38 +400,99 @@ export function sampleFunction(f, {
     if (x > from && x < to) xs.push(x)
   }
   xs.push(to)
-  const at = (x) => { const y = f(x); return { x, y, inside: Number.isFinite(y) && y >= yLo && y <= yHi } }
+  return followCurve((x) => [x, f(x)], xs, { xLo: -Infinity, xHi: Infinity, yLo, yHi, ux, uy, step, maxPoints })
+    .map((run) => run.map(([x, y]) => [x, y]))
+}
+
+/**
+ * THE CURVE OF A PARAMETER (`sampleParametric`)
+ *
+ * (x(t), y(t)) for t in [from, to], as runs of [x, y, t] for buildGraph's
+ * `parametric`. `pointAt(t)` returns [x, y]. The parameter is stepped
+ * uniformly — PARAMETER_STEPS intervals, so a cusp at a simple fraction of
+ * the range is itself a sample and any other is missed by far less than a
+ * pixel — and bisected and broken exactly as sampleFunction's x is, with all
+ * four edges of the window cutting a run. A stretch between two samples that
+ * are both outside, on different sides of the window, is bisected too: a
+ * fast curve may cross the window between them.
+ */
+const PARAMETER_STEPS = 2880
+export function sampleParametric(pointAt, {
+  from, to, xLo, xHi, yLo, yHi, ux = 20, uy = 20, step = 0.5, maxPoints = 100_000,
+}) {
+  const ts = []
+  for (let i = 0; i < PARAMETER_STEPS; i++) ts.push(from + ((to - from) * i) / PARAMETER_STEPS)
+  ts.push(to)
+  return followCurve(pointAt, ts, {
+    xLo, xHi, yLo, yHi, ux, uy, step, maxPoints,
+    // a curve tangent to the window's edge (5cos t in a window to 5) stays whole through rounding
+    slack: 1e-9, followOutside: true, maxEvaluations: 2_000_000,
+  })
+}
+
+/** The bisection both samplers share: `pointAt` over the ascending lattice
+    `ts`, cut on the window's edges — see sampleFunction. Runs of [x, y, t]. */
+function followCurve(pointAt, ts, {
+  xLo, xHi, yLo, yHi, ux, uy, step, maxPoints, slack = 0, followOutside = false, maxEvaluations = Infinity,
+}) {
+  const MAX_DEPTH = 14
+  const TOO_MANY = 'the curve needs too many samples — it oscillates more than the window can show'
+  const slackX = slack && Number.isFinite(xHi - xLo) ? slack * (xHi - xLo) : 0
+  const slackY = slack && Number.isFinite(yHi - yLo) ? slack * (yHi - yLo) : 0
+  let evaluations = 0
+  const at = (t) => {
+    if (++evaluations > maxEvaluations) throw new Error(TOO_MANY)
+    const [x, y] = pointAt(t)
+    const finite = Number.isFinite(x) && Number.isFinite(y)
+    return {
+      t, x, y, finite,
+      inside: finite && x >= xLo - slackX && x <= xHi + slackX && y >= yLo - slackY && y <= yHi + slackY,
+    }
+  }
   const runs = []
   let run = null, last = null, count = 0
-  const emit = (a, b, pa = [a.x, a.y], pb = [b.x, b.y]) => {
+  const emit = (a, b, pa = [a.x, a.y, a.t], pb = [b.x, b.y, b.t]) => {
     if (!run || last !== a) { run = [pa]; runs.push(run) }
     run.push(pb)
     last = b
-    if (++count > maxPoints) throw new Error('the curve needs too many samples — it oscillates more than the window can show')
+    if (++count > maxPoints) throw new Error(TOO_MANY)
   }
-  // the point where the chord from an inside point p to an outside point q meets the window's edge
+  // the point where the chord from an inside point p to an outside point q
+  // meets the window: on whichever edge it reaches first
   const onEdge = (p, q) => {
-    const edge = q.y > yHi ? yHi : yLo
-    return [p.x + ((q.x - p.x) * (edge - p.y)) / (q.y - p.y), edge]
+    let hit = null
+    for (const [axis, lo, hi] of [['x', xLo, xHi], ['y', yLo, yHi]]) {
+      if (q[axis] >= lo && q[axis] <= hi) continue
+      const edge = q[axis] > hi ? hi : lo
+      const num = edge - p[axis], den = q[axis] - p[axis]
+      if (!hit || num / den < hit.num / hit.den) hit = { axis, edge, num, den }
+    }
+    const { axis, edge, num, den } = hit
+    const along = (key) => p[key] + ((q[key] - p[key]) * num) / den
+    return axis === 'x' ? [edge, along('y'), along('t')] : [along('x'), edge, along('t')]
   }
+  // both points beyond the same edge: the stretch between them stays outside
+  const sameSide = (a, b) => (a.x < xLo && b.x < xLo) || (a.x > xHi && b.x > xHi)
+    || (a.y < yLo && b.y < yLo) || (a.y > yHi && b.y > yHi)
   const refine = (a, b, depth) => {
-    if (!a.inside && !b.inside) return
-    const near = Number.isFinite(a.y) && Number.isFinite(b.y)
-      && Math.hypot((b.x - a.x) * ux, (b.y - a.y) * uy) <= step
+    const outside = !a.inside && !b.inside
+    if (outside && !(followOutside && a.finite && b.finite && !sameSide(a, b))) return
+    const near = a.finite && b.finite && Math.hypot((b.x - a.x) * ux, (b.y - a.y) * uy) <= step
     if (near) {
+      if (outside) return
       if (a.inside && b.inside) emit(a, b)
       else if (a.inside) { emit(a, b, undefined, onEdge(a, b)); last = null } // left the window: the run ends
       else emit(a, b, onEdge(b, a))
       return
     }
     if (depth >= MAX_DEPTH) return
-    const mid = at((a.x + b.x) / 2)
+    const mid = at((a.t + b.t) / 2)
     refine(a, mid, depth + 1)
     refine(mid, b, depth + 1)
   }
-  let prev = at(xs[0])
-  for (let i = 1; i < xs.length; i++) {
-    const next = at(xs[i])
+  let prev = at(ts[0])
+  for (let i = 1; i < ts.length; i++) {
+    const next = at(ts[i])
     refine(prev, next, 0)
     prev = next
   }

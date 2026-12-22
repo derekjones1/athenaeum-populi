@@ -1480,6 +1480,274 @@ author writes nothing for it.
     each at two values, the key one of the four — and each distractor's
     failure is computed in the ledger.
 
+146. **A rectangular equation** (Volume 2, chapter 7) — a parameter eliminated (7.1's 5, 21–38,
+     Checkpoint 7.2), a polar equation converted (7.3's 154–157, 163–166,
+     Checkpoint 7.13) — is a `fillin` keyed the source's equation AS AN
+     EQUATION with NO `answerForm`, the stem ending "Enter the rectangular
+     equation." Any equivalent equation is right (`4y=x^2+4`,
+     `9x^2+16y^2=144`, `x=1-2y^2`, `x^2+(y-2)^2=4`); the parametric or
+     polar equation retyped is `incorrect`. A key the source prints as one
+     branch with a radical (21's $y=\tfrac{\sqrt{x+1}}{2}$, 29's
+     $y=\sqrt{x^2-1}$) is keyed as printed once you have confirmed the
+     parameter's interval gives exactly that branch; the squared equation
+     is a different set and is refused, which is accepted. Where the
+     parameter's interval gives more or less than the printed equation,
+     report it — do not key around it. "State the domain" is a second
+     `fillin` under ruling 22, its key computed by you from the parameter's
+     interval; where your domain differs from the print (look hard at 35)
+     it is a corrected key under ruling 66, reported. "Describe the graph"
+     beside a conversion (154–157) is not asked apart: the equation is the
+     answer; the stem keeps the source's sentence.
+147. **Sketches** (7.1's 1–20 and 51–61; 7.3's 125–131 and 158–187; 7.5's
+     289–305). Ruling 25 governs: an exercise keyed only its graph is ONE
+     `multiplechoice mode="graph"` among the answer graph and the graphs a
+     real mistake reaches (an orientation reversed, a reflection, the wrong
+     petal count, a cardioid turned, the conic on the other axis), at most
+     two a Practice group and at most FOUR on the page; the rest of a
+     graph-only set is not asked, and the footer says so. A keyed part
+     beside the graph IS asked: the orientation (7.1's 1, 3) as ONE
+     `multiplechoice` of exactly two options, the source's direction and
+     its opposite (`left to right`, `right to left`, or `bottom to top`,
+     `top to bottom`, in that order) — a line runs both left to right and
+     bottom to top, so four options hold two right ones; the eliminated equation (5) under
+     146; asymptotes (15) as an unordered `fillin` list under `solved:y`
+     ("Enter the equations of the asymptotes."; `y=\pm x` is taken); a
+     symmetry under 159; a curve's name (51) as ONE `multiplechoice` among
+     names of curves the section itself names. An exercise's own answer
+     graph is never drawn beside its item. "[T]" is dropped where the item
+     asks nothing a calculator is needed for. 187 ("answers vary") is
+     ruling 17.
+148. **"Name the type of basic curve"** (7.1's 39–50) is ruling 23: ONE
+     `multiplechoice` over `line`, `parabola`, `circle`, `ellipse`,
+     `hyperbola`, in that order on every item. 7.5's "identify the conic"
+     and "which of the conic sections is described" (279–284, 306–311,
+     Checkpoints 7.22 and 7.23) are ONE `multiplechoice` over `parabola`,
+     `ellipse`, `hyperbola`, in that order.
+149. **A parameterization to find** (Checkpoint 7.3: "one possibility is…")
+     has many right answers and is pinned to one: the source's ask, then
+     "With $x(t)=t,$ enter $y(t).$" — a `fillin` keyed the expression, no
+     form — and a second `fillin` "With $x(t)=2t-3,$ enter $y(t)$ in
+     expanded form." under `expanded no-like-terms`, the source's two
+     possibilities. No exercise is keyed "a set of parametric equations"
+     otherwise (50 is unkeyed: not asked).
+150. **7.1's 55** (the bullet) is two `fillin`s, the time first: "Round to
+     the nearest second." and "Round to the nearest meter.", each `decimal`
+     once your script reproduces the print from unrounded values (ruling
+     48). 52's unkeyed neighbours are not asked.
+151. **Derivatives of a parametric curve** (7.2). $\tfrac{dy}{dx}$ and
+     $\tfrac{d^2y}{dx^2}$ as expressions are ruling 32 in the parameter (no
+     form; the stem prints $x=…,$ $y=…$). A value at a parameter is ruling
+     35, 57, or 90 by its key. "Slope and concavity" (83, 85): the slope, the
+     second derivative's value, then ONE `multiplechoice` over `concave up`,
+     `concave down`, `neither`.
+152. **Slope, then tangent line** (7.2's 66–70). One exercise of the set
+     keys an undefined slope and a vertical tangent, so on EVERY exercise
+     taken from the set the slope is ONE `multiplechoice` (ruling 24: the
+     values a real mistake reaches, ascending, then `undefined`) and the
+     line is a `fillin` keyed the equation under `solved:y decimal`
+     (`y=8`) or `solved:x decimal` (`x=2`) — with no form `y=8+1-1`
+     passes — the stem ending "Enter an equation of the tangent line." — ruling 36's
+     "$y=mx+b$" pin would mark the vertical one. Take 69 and at least one
+     other. Elsewhere (75–83, Checkpoint 7.5) a tangent line is ruling 36
+     as written (`solved:y` "with exact coefficients" for 75).
+153. **"Find all points on the curve that have the given slope"** (71–74):
+     73 keys "no points", so every exercise taken from the set is ONE
+     `multiplechoice` under ruling 52 among complete lists of points a
+     real mistake reaches, `none` last. 71's printed key repeats one point
+     and prints "tant=−2": key what your own solution gives and report the
+     print.
+154. **Horizontal and vertical tangents** (7.2's 79, 87, 91; Checkpoint
+     7.6). Values of $t$ are an unordered `fillin` list under ruling 51;
+     points are an unordered list of ordered pairs (`(\pm2,-6)` is taken
+     for its two points), one `fillin` for the horizontal and one for the
+     vertical. 87 keys "no horizontal tangents": its horizontal part is ONE
+     `multiplechoice` under ruling 52 (`none` last), its vertical part the
+     list.
+155. **Area, arc length, surface area of a parametric curve** (7.2) are
+     rulings 57, 75, and 90 by the key. A key in letters (105's $6\pi a^2,$
+     107's $2\pi ab,$ 113's $6a$) is ruling 72 under `single-term`, the stem
+     naming the letters as positive constants. Calculator keys (111, 121)
+     are ruling 70. Checkpoint 7.8 is keyed `2(10^{3/2}-2^{3/2})` under
+     `exact` ("Enter the exact value."; `20\sqrt{10}-4\sqrt2` is taken),
+     the source's decimal unasked.
+156. **Polar coordinates of a point** have many right pairs, and a pin
+     gives one. Rectangular to polar (Checkpoint 7.10(a), examples'
+     kin): the stem ends "Enter polar coordinates $(r,\theta)$ with $r>0$
+     and $0\le\theta<2\pi.$", an ordered-pair `fillin` under `evaluated-trig
+     radians simplified-radical no-like-terms`. "Find two sets of polar
+     coordinates for the point in $(0,2\pi]$" (136–141) is two `fillin`s,
+     "Enter the pair with $r>0.$" then "Enter the pair with $r<0.$" — under
+     `decimal` for a key rounded to three places (script-reproduced), and
+     for 141, which the source prints exactly, exact under the form above
+     with "Enter exact values." in place of the rounding. Points read off
+     the polar graph (132–135, the source's figure as an `apfigure` above
+     the group) are the same two `fillin`s pinned "with $r>0$ and
+     $0\le\theta<2\pi$" and "with $r<0$ and $0\le\theta<2\pi$": where the
+     print's pair lies outside the pin (133's $(3,-\tfrac{\pi}{3})$) the key
+     is the pinned pair $(3,\tfrac{5\pi}{3})$ and the footer says the pin
+     was added. A response with the other sign of $r$ or a coterminal angle
+     is `incorrect`: the pin is why.
+157. **Rectangular coordinates of a polar point** (142–148, Checkpoint
+     7.10(b)) are an ordered-pair `fillin` under `evaluated-trig
+     simplified-radical` (`(0,0)` for 147).
+158. **"Plot the point"** (125–131), keyed only the plot: ruling 147's
+     graph choice, each option one polar grid with one point (the angle's
+     sign missed, a negative $r$ read as positive), at most two.
+159. **Symmetry of a polar graph** (149–153, the symmetry part of
+     167–187, Checkpoint 7.14) is ONE `multiplechoice` over, in this order:
+     `the polar axis only`, `the line $\theta=\frac{\pi}{2}$ only`, `the
+     pole only`, `all three`, `none of the three` — two of the three
+     symmetries give the third, so the list is complete. The stem keeps the
+     source's sentence; where it says "$x$-axis, $y$-axis, or origin"
+     (149–153) the options are `the $x$-axis only`, `the $y$-axis only`,
+     `the origin only`, `all three`, `none of the three`. Take exercises so
+     that no option is the key nearly every time (ruling 23), and verify
+     each key from the curve itself, not from the tests alone (a test can
+     fail on a symmetric graph).
+160. **A polar equation as an answer** (158–162; 7.5's 285–288, 319, 321).
+     Rectangular to polar: a `fillin` keyed the source's equation with NO
+     form, "Enter the polar equation."; `accept` holds another writing of
+     the same curve that is not the key cleared of fractions (`r^2=16` for
+     `r=4`); the rectangular equation retyped is `incorrect`. A polar
+     conic from its eccentricity and directrix (285–288) is `solved:r
+     no-like-terms`, the stem ending "Enter the equation in the form
+     $r=…$ with whole-number coefficients." (the uncleared
+     $\frac{4/5}{1+\frac15\cos\theta}$ is answered `form`). An orbit (319,
+     321) is `solved:r` alone, pinned "Enter the equation in the form
+     $r=\frac{p}{1+e\cos\theta},$ with $p$ rounded to three decimal
+     places.", keyed once your script reproduces $p=a(1-e^2)$ (ruling 48):
+     the parent's arithmetic gives 2.623 for 319 where the print has 2.616 —
+     if yours agrees, 319 takes the corrected key with a `*Source note:*`
+     (ruling 66) and is reported as an erratum; 321's 5.192 reproduces.
+     165 ($r=\theta$) is not asked: its printed key
+     $x\tan\sqrt{x^2+y^2}=y$ holds more than the spiral and the natural
+     answer holds less; the footer says so.
+161. **An integral that represents an area or an arc length** (7.4's
+     188–200, 214–217) is ruling 59: ONE `multiplechoice` among complete
+     integrals that differ in a limit, the integrand, or the factor
+     $\tfrac12$. Before keying, integrate the printed key numerically and
+     compare it with the region described; a key that is not the region's
+     area is reported, not keyed.
+162. **Areas and lengths in polar coordinates** (7.4) are rulings 57, 75,
+     and 90: $\pi$ beside a radical (207, 209, 211, Checkpoint 7.16) under
+     `exact`; a multiple of $\pi$ `evaluated-trig radians single-term`;
+     $2\pi-4$ `evaluated-trig radians no-like-terms`; 219 `exact`; 221
+     `decimal`. "Use the integration capabilities of a calculator" (223–227)
+     is ruling 70, pinned to the key's own places once the script
+     reproduces it. "Use the familiar formula from geometry … then confirm"
+     (228–234) is ONE `fillin`, the number.
+163. **The slope of a polar curve** (7.4's 235–249). 235 (derive the
+     formula) is a `selfcheck`, the source solution its model answer. The
+     set 236–245 keys an undefined slope (241), so the slope is ONE
+     `multiplechoice` on every exercise taken from it (ruling 24: values
+     ascending, then `undefined`); 241 is two such items, one a tip. 243's
+     print, "the slope is undefined at $\frac{4+\pi}{4-\pi}$", reads as the
+     slope's value: compute it; if the slope IS $\frac{4+\pi}{4-\pi}$ that
+     is the key (an option, written so) with a `*Source note:*`, reported.
+     246–249 are `fillin`s: an exact key under ruling 90 or `exact`
+     ("Enter the exact value."), 249 `decimal` "Round to three decimal
+     places."
+164. **Horizontal and vertical tangents of a polar curve** (250–254). 253
+     is two unordered `fillin` lists of angles, "Enter the value(s) of
+     $\theta$ in $[0,2\pi)$ at which the tangent line is horizontal." and
+     "…vertical.", `evaluated-trig radians single-term`; settle the pole
+     ($\theta=\tfrac{3\pi}{2}$) by the limit of the slope and key what the
+     mathematics gives, reporting any difference from the print. 251, keyed
+     polar points with $\pm$, is ONE `multiplechoice` among complete lists
+     for the horizontal tangents only (the print keys no vertical ones;
+     report whether the curve has them). 254 is ruling 13.
+165. **The equation of a conic** (7.5's 255–278, Checkpoints 7.18 to 7.20).
+     A parabola: `parabola-standard-form no-like-terms`; an ellipse or a
+     hyperbola: `conic-standard-form`; each stem ends "Enter the equation
+     in standard form." Checkpoint 7.18, which the source keys
+     $x=2(y+3)^2-2,$ takes `vertex-form` (the general form retyped is
+     `form`). Asymptotes (Checkpoint 7.20) are ruling 147's list. An
+     eccentricity is a `fillin`: `simplified-radical` for a radical,
+     `decimal-or-fraction` otherwise, "Enter the exact value." where
+     ruling 48 asks it.
+166. **Eccentricity and conic from a polar equation** (279–284): the conic
+     (ruling 148's choice) and then the eccentricity (a `fillin`), two
+     items; the choice is not placed under the eccentricity that settles
+     it. Checkpoint 7.23: the conic, then the angle as a `fillin` "in
+     degrees" under `decimal-or-fraction`.
+167. **7.5's word problems** (313–317) are ruling 35: the unit in the pin,
+     a rounded key pinned to the print's places once reproduced (317's
+     height), 317 two `fillin`s.
+168. **Every parametric or polar curve is the engine's `parametric`
+     primitive** (new for this chapter, December 22, 2026; `math.md`,
+     "A parametric or polar curve is a `parametric` entry, never a sampled
+     polyline" — read that paragraph): `{x,y,from,to}` in `t`, or
+     `{r,from,to}` in `theta`, the formulas the text states, the range the
+     art draws. No curve of this chapter is a hand-sampled `polylines`
+     entry: a cycloid, a rose, a cardioid, a limaçon, a spiral, a
+     lemniscate (two entries, $r=\pm\sqrt{\cdots}$ on the stretch where it
+     is defined), a polar conic, a rotated conic (its rotated
+     parameterization) all take it; a circle, an unrotated ellipse or
+     hyperbola, a parabola, and a line keep their own families. The
+     source's direction arrows are `orientation` values at the parameters
+     where the art draws them; `arrows:'end'` only where the art ends in a
+     head. A shaded polar region is `areas` with `{"parametric":…}`
+     (`"toPole": true` for a sector, `"inner"` between two curves), shading
+     exactly what the source shades. A polar grid is `faint` circles and
+     lines (`math.md`, "A polar grid is `faint`"), its ring and spoke
+     count the art's; angle labels are `texts`.
+169. **A graph-choice option** (ruling 147) is an ordinary figure spec with
+     the same window, grid, and tick style as its siblings, so the key does
+     not look different; each wrong option is the curve a named mistake
+     gives, drawn from that mistake's own formula.
+170. Render every figure you write
+     (`node tools/figures/render-page-figures.mjs`, as the brief says),
+     open the render beside the art in `$SP/art/`, and compare: intercepts,
+     cusps, petal count and direction, where the curve starts and ends,
+     the arrow directions. If the primitive refuses a spec or draws
+     something wrong, report it in one line under "Rule conflicts" and go
+     on with the rest; do not fall back to a sampled polyline.
+171. (7.4) $\pi$ beside a radical (207, 209, 211, Checkpoint 7.16) takes
+     `evaluated-trig radians exact`: the key as the source writes it and
+     the one-fraction writing are `correct`, an unevaluated sine is `form`.
+     Exercises that match no objective (7.4's slopes and tangents, 235–253)
+     stand in the last objective's group under their own instruction line,
+     and the footer says so. An exercise with no `<solution>` is never a
+     ruling-13 `selfcheck` (254).
+172. (7.3) A horizontal or vertical line keyed `y=1` takes `solved:y
+     decimal` (with no form `y=1+1-1` passes). A curve the source keys by a
+     property true only of the part its art draws (177, $r=2\theta,$ "no
+     symmetry") has the range added to the stem ("for $\theta\ge0$") with a
+     `*Source note:*`. The plot exercises give way where the checkpoints'
+     graph choices spend ruling 147's four.
+173. (7.2) Ruling 152 amended: the tangent-line keys of 66–70 take
+     `solved:y decimal` (`y=8`) and `solved:x decimal` (`x=2`), stems
+     unchanged — with no form `y=8+1-1` passes. 103, whose curve alone
+     encloses no region, is ruling 73: unasked, an erratum.
+174. (7.1) Ruling 147 amended: an orientation item offers exactly two
+     options, the source's direction and its opposite, in the order `left
+     to right`, `right to left` or `bottom to top`, `top to bottom` — a
+     line can run both left to right and bottom to top.
+175. (7.5) Ruling 165 amended: the section calls $y=\frac{1}{4p}(x-h)^2+k$
+     the standard form, so a parabola stem spells out the form the key
+     takes, "Enter the equation in the form $(x-h)^2=4p(y-k)$" (or the
+     $y$ form), and does not say "standard form". An orbit's numerator is
+     written $k$ ($p$ is the focal parameter here), and the stem says the
+     Sun is at the origin, with a footer clause. A parabola to sketch is a
+     `graphplot` (ruling 25). `verify-section` does not count a `graphplot`.
+176. **What chapter 7's checkers taught** (December 22, 2026). An equation
+     key that holds both branches of a curve ($y^2=\tfrac{1-x}{2},$
+     $x^2+y^2=4,$ $r^2\cos2\theta=16$) takes in `accept` the solved
+     writings a learner types: the `\pm` form and the two roots as a pair
+     in BOTH orders (`;;` between), and for a polar key
+     `r=\pm\frac{4}{\sqrt{\cos(2\theta)}}` and its secant writings; one
+     root alone stays `incorrect`. A key the source solves for $y$ takes
+     the equation solved for $x$ where the parameter's interval makes it
+     the same curve (`x=2\sqrt{y-1}`). Ruling 67 holds in a checkpoint's
+     stem too: "and graph the resulting ellipse" stays before the pin. An
+     option set for "an integral that represents the area" never holds
+     two integrals equal to each other. A multiple choice among parametric
+     equations is not settled by $t=0$ alone: every option passes through
+     the starting point. A footer never says how many items of a set key
+     `undefined`. The cone schematic's ellipse is checked in the render to
+     lie inside the cone's outline (the tool's sign error, fixed this run,
+     had put it outside on two finished Precalculus pages).
+
 ## Figures
 
 - A shaded area — under a curve, a Riemann rectangle, between two curves —

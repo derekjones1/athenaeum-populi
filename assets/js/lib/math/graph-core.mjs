@@ -244,6 +244,13 @@
  *             the verticals, and any rectangle outline as strokes, and name
  *             the area with a texts entry. A function undefined anywhere on
  *             [from, to] (a pole, a square root of a negative) throws.
+ *         or [{ parametric:<parametric entry>, toPole? | inner? }]
+ *             the region a parametric or polar curve bounds over its own
+ *             from/to, closed by joining its ends; toPole:true closes it
+ *             through the origin (a polar sector), and inner:<parametric
+ *             entry> closes it back along a second curve traced the same way
+ *             (the region between two polar curves). Clipped to the grid; a
+ *             curve that breaks on its from/to throws.
  *   slopeField: { f, xStep, yStep, xFrom?, xTo?, yFrom?, yTo?, length?,
  *                 arrows?, vars?, solutions?: [{ through:[x0,y0], from?, to?,
  *                 dashed?, arrows?, point? }] }
@@ -295,6 +302,22 @@
  *             that draws nothing in the window throws; so does a `label`
  *             (name the curve with a texts entry). `areas` takes
  *             { function:<functions entry> } as a top or bottom.
+ *   parametric: [{ x, y, from, to, var?, dashed?, arrows?, orientation? }]
+ *            or [{ r, from, to, var?, dashed?, arrows?, orientation? }]
+ *             the curve (x(t), y(t)) for the parameter from `from` to `to`
+ *             (both required, from < to; numbers, or text such as "2pi" and
+ *             "-pi/2"), or the polar curve r(theta), a negative r drawn on
+ *             the opposite ray. The formulas are in the `functions` form; the
+ *             variable is t (theta for r) unless `var` names another letter
+ *             or "theta". Sampled uniformly in the parameter and bisected
+ *             until no chord is longer than half a pixel; cut exactly on the
+ *             window's edge, broken at a pole, a jump, and where undefined.
+ *             arrows default false; true | 'start' | 'end' put the ordinary
+ *             outward head where the drawn curve begins and/or ends.
+ *             orientation: [t, …] (or true, the middle of the range) puts a
+ *             head centred on the curve at each value, pointing the way the
+ *             parameter increases; a value out of the window or at a cusp
+ *             throws. An entry that draws nothing throws; so does a `label`.
  *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, fontSize? }]
  *             escape hatch for axis words, quadrant notes, etc.
  */
@@ -302,7 +325,7 @@
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
 import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
-import { compileFieldExpression, compileFunctionExpression, sampleFunction, traceSolution } from './slope-field.mjs'
+import { compileFieldExpression, compileFunctionExpression, compileNumber, compileParameterExpression, sampleFunction, sampleParametric, traceSolution } from './slope-field.mjs'
 
 const FONT = 13
 
@@ -560,7 +583,7 @@ export function buildGraph(props) {
     quadrantLabels = false,
     points = [], lines = [], quadratics = [], cubics = [], polynomials = [], rationals = [],
     smoothCurves = [], segments = [], guides = [],
-    circles = [], hyperbolas = [], polylines = [], curves = [], functions = [],
+    circles = [], hyperbolas = [], polylines = [], curves = [], functions = [], parametric = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
     xMarks = [], yMarks = [], xAxis = true, yAxis = true, xBareTicks = [], yBareTicks = [],
     xAxisDashed = [], yAxisDashed = [], slopeField,
@@ -1071,6 +1094,10 @@ export function buildGraph(props) {
     const where = `areas[${n}]`
     if (!ar || typeof ar !== 'object' || Array.isArray(ar)) throw new Error(`${where} must be an object { top, bottom?, from, to }`)
     if (ar.label !== undefined) throw new Error(`${where}: an area cannot carry a label — name it with a texts entry`)
+    if (ar.parametric !== undefined) {
+      if (!fillArea(parametricRegion(ar, where))) throw new Error(`${where} fills nothing in the window`)
+      return
+    }
     for (const key of Object.keys(ar)) {
       if (!AREA_KEYS.has(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (an area takes top, bottom, from, to)`)
     }
@@ -1081,18 +1108,23 @@ export function buildGraph(props) {
     if (ar.top === undefined) throw new Error(`${where} needs a top function`)
     const top = areaEdge(ar.top, `${where} top`, from, to)
     const bottom = areaEdge(ar.bottom ?? 0, `${where} bottom`, from, to)
-    const clipped = clipPolygonToRect([...top, ...bottom.reverse()].map(px), gx0, gy0, gx1, gy1)
+    fillArea([...top, ...bottom.reverse()])
+  })
+  // Fill a closed ring of math points, clipped to the grid; false if nothing is left.
+  function fillArea(ring) {
+    const clipped = clipPolygonToRect(ring.map(px), gx0, gy0, gx1, gy1)
     const pts = []
     for (const p of clipped) {
       const q = p.map(fmt), last = pts.at(-1)
       if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q)
     }
-    if (pts.length < 3) return
+    if (pts.length < 3) return false
     add('polygon', {
       points: pts.map((q) => q.join(',')).join(' '),
       fill: 'currentColor', opacity: '0.12', stroke: 'none',
     })
-  })
+    return true
+  }
 
   // --- 3. axes --------------------------------------------------------------
   const axisY = yMin <= 0 && yMax >= 0
@@ -2167,6 +2199,131 @@ export function buildGraph(props) {
         startArrow: wantArrows && fn.arrows !== false && fn.arrows !== 'end',
         endArrow: wantArrows && fn.arrows !== false && fn.arrows !== 'start',
       })
+    }
+  })
+
+  // --- 6f. parametric and polar curves ----------------------------------------
+  // compiledParametric is the one reader of an entry, for the stroke here and
+  // for an area's boundary (parametricRegion) alike; sampleParametric is
+  // sampleFunction's bisection with the parameter in place of x.
+  function compiledParametric(entry, where) {
+    const KEYS = ['x', 'y', 'r', 'var', 'from', 'to', 'dashed', 'arrows', 'orientation']
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`${where} must be an object { x, y, from, to } or { r, from, to }`)
+    if (entry.label !== undefined) throw new Error(`${where}: a curve cannot carry a label — curve strokes draw no text; name it with a texts entry`)
+    for (const key of Object.keys(entry)) {
+      if (!KEYS.includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (it takes ${KEYS.join(', ')})`)
+    }
+    const polar = entry.r !== undefined
+    if (polar && (entry.x !== undefined || entry.y !== undefined)) throw new Error(`${where} has both r and x or y — a polar curve is { r }, a parametric one { x, y }`)
+    if (!polar && (entry.x === undefined || entry.y === undefined)) throw new Error(`${where} needs x and y, formulas in the parameter — "t-sin(t)", "1-cos(t)" — or r, a formula in theta`)
+    const formula = (key) => {
+      try { return compileParameterExpression(entry[key], entry.var ?? (polar ? 'theta' : 't'), key) } catch (error) {
+        throw new Error(`${where} ${key} ${JSON.stringify(entry[key])} cannot be read — ${error.message}`)
+      }
+    }
+    const parameter = (value, name) => {
+      if (Number.isFinite(value)) return value
+      if (typeof value !== 'string') throw new Error(`${where} ${name} must be a finite number, or text such as "2pi"`)
+      try { return compileNumber(value, name) } catch (error) {
+        throw new Error(`${where} ${name} ${JSON.stringify(value)} cannot be read — ${error.message}`)
+      }
+    }
+    let pointAt
+    if (polar) {
+      const r = formula('r')
+      pointAt = (t) => { const v = r(t); return [v * Math.cos(t), v * Math.sin(t)] }
+    } else {
+      const x = formula('x'), y = formula('y')
+      pointAt = (t) => [x(t), y(t)]
+    }
+    for (const key of ['from', 'to']) {
+      if (entry[key] === undefined) throw new Error(`${where} needs from and to, the range of the parameter`)
+    }
+    const from = parameter(entry.from, 'from'), to = parameter(entry.to, 'to')
+    if (!(from < to)) throw new Error(`${where} needs from < to (the curve is traced as the parameter increases)`)
+    if (![undefined, true, false, 'start', 'end'].includes(entry.arrows)) throw new Error(`${where} arrows must be true, false, 'start', or 'end'`)
+    const o = entry.orientation
+    if (![undefined, true, false].includes(o) && !Array.isArray(o)) throw new Error(`${where} orientation must be true or a list of parameter values`)
+    const orientation = (o === true ? [(from + to) / 2] : o || []).map((value, i) => parameter(value, `orientation[${i}]`))
+    for (const t of orientation) {
+      if (t < from || t > to) throw new Error(`${where} orientation ${t} is outside the parameter's range [${from}, ${to}]`)
+    }
+    return { pointAt, from, to, orientation }
+  }
+  // An area's closed boundary: the curve over its whole from/to, unclipped,
+  // then the way back — the straight join, the pole, or the inner curve
+  // reversed. Its dashed/arrows/orientation play no part, so an entry may be
+  // copied from the stroke whole.
+  function parametricRegion(ar, where) {
+    for (const key of Object.keys(ar)) {
+      if (!['parametric', 'toPole', 'inner'].includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (a parametric area takes parametric, toPole, inner; from and to go inside the curve's entry)`)
+    }
+    if (![undefined, true, false].includes(ar.toPole)) throw new Error(`${where} toPole must be true or false`)
+    if (ar.toPole && ar.inner !== undefined) throw new Error(`${where} takes toPole or inner, not both`)
+    const boundary = (entry, name) => {
+      const { pointAt, from, to } = compiledParametric(entry, `${where} ${name}`)
+      let runs
+      try {
+        runs = sampleParametric(pointAt, { from, to, xLo: -Infinity, xHi: Infinity, yLo: -Infinity, yHi: Infinity, ux, uy })
+      } catch { runs = [] }
+      if (runs.length !== 1 || runs[0][0][2] !== from || runs[0].at(-1)[2] !== to) {
+        throw new Error(`${where} ${name} is undefined or unbounded on part of [${from}, ${to}]`)
+      }
+      return runs[0]
+    }
+    const ring = boundary(ar.parametric, 'parametric')
+    if (ar.toPole) return [...ring, [0, 0]]
+    return ar.inner === undefined ? ring : [...ring, ...boundary(ar.inner, 'inner').reverse()]
+  }
+  /** A head AH long centred on the px path at its vertex `index`, along the
+      chord it covers (kept whole inside the path near an end). Null where
+      the path is too short or doubles back — a cusp has no direction. */
+  function headOnPath(pts, index) {
+    const upTo = [0]
+    for (let i = 1; i < pts.length; i++) upTo.push(upTo[i - 1] + len(sub(pts[i], pts[i - 1])))
+    const total = upTo.at(-1)
+    const at = (d) => {
+      const i = Math.max(1, upTo.findIndex((u) => u >= d))
+      const a = pts[i - 1], b = pts[i], k = (d - upTo[i - 1]) / (upTo[i] - upTo[i - 1] || 1)
+      return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]
+    }
+    if (total < AH) return null
+    const mid = Math.min(total - AH / 2, Math.max(AH / 2, upTo[index]))
+    const tip = at(Math.min(total, mid + AH / 2)), dir = sub(tip, at(mid - AH / 2))
+    return len(dir) < 0.8 * AH ? null : { tip, dir }
+  }
+  if (!Array.isArray(parametric)) throw new Error('parametric must be a list [{ x, y, from, to }, …]')
+  parametric.forEach((entry, n) => {
+    const where = `parametric[${n}]`
+    const { pointAt, from, to, orientation } = compiledParametric(entry, where)
+    let runs
+    try {
+      runs = sampleParametric(pointAt, { from, to, xLo: xMin, xHi: xMax, yLo: yMin, yHi: yMax, ux, uy })
+    } catch (error) { throw new Error(`${where}: ${error.message}`) }
+    if (!runs.length) throw new Error(`${where} draws nothing in the window for the parameter in [${from}, ${to}]`)
+    runs.forEach((run, i) => {
+      // a slow stretch puts many samples on one printed coordinate: keep one
+      const pts = []
+      let printed = ''
+      for (const p of run) {
+        const q = px(p), key = q.map(fmt).join(',')
+        if (key !== printed) pts.push(q)
+        printed = key
+      }
+      if (pts.length < 2) return
+      const wantArrows = pts.length > 2
+      strokePolyline(pts, {
+        dashed: !!entry.dashed,
+        startArrow: wantArrows && i === 0 && (entry.arrows === true || entry.arrows === 'start'),
+        endArrow: wantArrows && i === runs.length - 1 && (entry.arrows === true || entry.arrows === 'end'),
+      })
+    })
+    for (const t of orientation) {
+      const run = runs.find((r) => r[0][2] <= t && r.at(-1)[2] >= t)
+      if (!run) throw new Error(`${where} orientation ${t}: the curve is not in the window there`)
+      const head = headOnPath(run.map(px), run.findIndex((p) => p[2] >= t))
+      if (!head) throw new Error(`${where} orientation ${t}: the curve has no one direction there (a cusp, or a piece shorter than the arrowhead) — choose another value`)
+      arrowhead(head.tip, head.dir)
     }
   })
 

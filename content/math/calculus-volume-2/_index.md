@@ -51,9 +51,6 @@ equations and in polar coordinates.
   root tests.
 - **Power Series** — power series and functions, properties of power series,
   Taylor and Maclaurin series, and working with Taylor series.
-
-## Planned contents
-
 - **Parametric Equations and Polar Coordinates** — parametric equations, the
   calculus of parametric curves, polar coordinates, area and arc length in
   polar coordinates, and conic sections.

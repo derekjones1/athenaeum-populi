@@ -6745,3 +6745,38 @@ test('a capital letter before the keyboard\'s bars multiplies them', async (t) =
   }
   assert.equal(describeFormFeedback(R`\left|x\right|e^{-\frac{1}{x}}`, 'general-solution', R`Cxe^{-1/x}`), SOLUTION_MISSING_FEEDBACK);
 });
+
+// Calculus Volume 2 §7.3 (December 22, 2026): a secant, cosecant, cotangent, or tangent in an equation is a division by the cosine or sine.
+test('an equation written with a reciprocal trigonometric function is the equation cleared of it', async (t) => {
+  const rows = [
+    [R`r^2=16\sec(2\theta)`, R`r^2\cos(2\theta)=16`, 'correct'],
+    [R`r^2\cos(2\theta)=16`, R`r^2=16\sec(2\theta)`, 'correct'],
+    [R`r^2=16\csc(2\theta)`, R`r^2\cos(2\theta)=16`, 'incorrect'],
+    [R`r^2=8\sec(2\theta)`, R`r^2\cos(2\theta)=16`, 'incorrect'],
+    [R`r\cos\theta=8`, R`r=8\sec\theta`, 'correct'],
+    [R`r=8\sec\theta`, R`r\cos\theta=8`, 'correct'],
+    [R`r\sin\theta=8`, R`r=8\sec\theta`, 'incorrect'],
+    [R`r=8\csc\theta`, R`r=8\sec\theta`, 'incorrect'],
+    [R`r\sin^2\theta=\cos\theta`, R`r=\cot\theta\csc\theta`, 'correct'],
+    [R`r=\frac{\cos\theta}{\sin^2\theta}`, R`r=\cot\theta\csc\theta`, 'correct'],
+    [R`r=\cot\theta\csc\theta`, R`r=\frac{\cos\theta}{\sin^2\theta}`, 'correct'],
+    [R`r=\cot\theta\sec\theta`, R`r=\cot\theta\csc\theta`, 'incorrect'],
+    [R`r=4\cot\theta\csc\theta`, R`r\sin^2\theta=4\cos\theta`, 'correct'],
+    [R`r=\sec^2\theta`, R`r\cos^2\theta=1`, 'correct'],
+    [R`r=\sec^2\theta`, R`r\cos\theta=1`, 'incorrect'],
+    [R`r=\sec\theta\tan\theta`, R`r\cos^2\theta=\sin\theta`, 'correct'],
+    [R`y=x\tan\theta`, R`y\cos\theta=x\sin\theta`, 'correct'],
+    [R`r=\csc\theta`, R`r\sin\theta=1`, 'correct'],
+    [R`r=\csc\theta`, R`r=\sec\theta`, 'incorrect'],
+    [R`r=2\csc\theta`, R`r\sin\theta=1`, 'incorrect'],
+    [R`r=\tan\theta`, R`r=\tan\theta`, 'correct'],
+    [R`r=\sin\theta`, R`r=\tan\theta`, 'incorrect'],
+    [R`r^2=\sec\theta\csc\theta`, R`r^2\sin\theta\cos\theta=1`, 'correct'],
+    [R`r^2=2\csc(2\theta)`, R`r^2\sin\theta\cos\theta=1`, 'correct'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(checkAnswer(typed, key, variables ? { variables } : {}), expected));
+    }
+  }
+});

@@ -284,8 +284,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 6,
-      "mappedSections": 38
+      "localChapters": 7,
+      "mappedSections": 43
     }
   },
   "sections": [
@@ -5571,6 +5571,51 @@
       "moduleId": "m53769",
       "sourceTitle": "Working with Taylor Series",
       "moduleSha256": "10631bc55542e599c11187e33daa540c37a4043086e3d590fb9f2e44edd9f0d1"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "7.1",
+      "moduleId": "m53834",
+      "sourceTitle": "Parametric Equations",
+      "moduleSha256": "92ab5b51883546ae6bf98f77d692f53243aa2a65ce9e3f8f17f468212a74db55"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "7.2",
+      "moduleId": "m53850",
+      "sourceTitle": "Calculus of Parametric Curves",
+      "moduleSha256": "40d8de4ea460550f808e06efac381bc53662435c661cbae716d16cc499c38347"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "7.3",
+      "moduleId": "m53852",
+      "sourceTitle": "Polar Coordinates",
+      "moduleSha256": "8067da91ea97d585e842cff79e3bfc24150137d0fe7dc632c267ab07436a1c9b"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "7.4",
+      "moduleId": "m53840",
+      "sourceTitle": "Area and Arc Length in Polar Coordinates",
+      "moduleSha256": "c77724fe91612caa15a58b6e9d3e24800fe082b8971a822de5bd66044d41a528"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "7.5",
+      "moduleId": "m53846",
+      "sourceTitle": "Conic Sections",
+      "moduleSha256": "86f061ee3413836bf2b37a5da40b8f5a85116f0cf71e155caf294fdf3a0ccb2d"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

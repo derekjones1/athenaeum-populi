@@ -2109,8 +2109,39 @@ function equationsEquivalent(studentExpr, answerExpr) {
  * by — a `Divide`'s divisor, or the base of a negative power (raised to the
  * matching positive power) — read off the boxed expression.
  */
+const RECIPROCAL_TRIG_DENOMINATOR = { Sec: 'Cos', Csc: 'Sin', Cot: 'Sin', Tan: 'Cos' };
 function variableDenominators(expr) {
   const found = new Map();
+  // A secant, cosecant, cotangent, or tangent is a division by the cosine or
+  // sine of its argument: `r^2=16\sec(2\theta)` IS `r^2\cos(2\theta)=16`,
+  // and `r\cos\theta=8` IS `r=8\sec\theta` (Calculus Volume 2, Section
+  // 7.3's rectangular-to-polar keys, which graded each incorrect against the
+  // other, December 22, 2026). The power is the most one product divides by:
+  // `\cot\theta\csc\theta` and `\csc^2\theta` divide by `\sin^2\theta`.
+  const trig = new Map();
+  const reciprocal = (e) => {
+    if (RECIPROCAL_TRIG_DENOMINATOR[e.operator] && e.unknowns.length) {
+      return { denominator: ce.box([RECIPROCAL_TRIG_DENOMINATOR[e.operator], e.ops[0]]), power: 1 };
+    }
+    if (e.operator === 'Power' && RECIPROCAL_TRIG_DENOMINATOR[e.ops[0].operator] && e.ops[0].unknowns.length
+      && e.ops[1].isNumberLiteral && Number.isInteger(e.ops[1].re) && e.ops[1].re > 0) {
+      return { denominator: ce.box([RECIPROCAL_TRIG_DENOMINATOR[e.ops[0].operator], e.ops[0].ops[0]]), power: e.ops[1].re };
+    }
+    return null;
+  };
+  const note = (counts) => counts.forEach(({ denominator, power }, key) => {
+    if (!trig.has(key) || trig.get(key).power < power) trig.set(key, { denominator, power });
+  });
+  const count = (factors) => {
+    const counts = new Map();
+    factors.forEach((factor) => {
+      const r = reciprocal(factor);
+      if (!r) return;
+      const key = r.denominator.toString();
+      counts.set(key, { denominator: r.denominator, power: (counts.get(key)?.power ?? 0) + r.power });
+    });
+    return counts;
+  };
   const visit = (e) => {
     if (e.operator === 'Divide' && e.ops[1].unknowns.length) {
       found.set(e.ops[1].toString(), e.ops[1]);
@@ -2118,9 +2149,14 @@ function variableDenominators(expr) {
       const denominator = ce.box(['Power', e.ops[0], -e.ops[1].re]);
       found.set(denominator.toString(), denominator);
     }
+    note(count(e.operator === 'Multiply' ? e.ops : [e]));
     (e.ops ?? []).forEach(visit);
   };
   visit(expr);
+  trig.forEach(({ denominator, power }) => {
+    const factor = power === 1 ? denominator : ce.box(['Power', denominator, power]);
+    found.set(`trig:${factor.toString()}`, factor);
+  });
   return [...found.values()];
 }
 

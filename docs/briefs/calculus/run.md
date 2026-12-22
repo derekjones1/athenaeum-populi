@@ -386,3 +386,16 @@ about 2.7 million. The parent made the kit's changes itself (eight grader
 changes found by the authors and checkers, three to the replay, the probe
 tool's unknown-form answer) and wrote the close-out documentation. The
 errata Clerk ran beside the blind solver, on other files.
+
+Volume 2, Chapter 7, five sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 69k; authors
+169k, 365k, 338k, 313k, and 206k across three to four rounds (19, 11, 21,
+4, and 23 figures, and 16 graph options on each of 7.1, 7.3, and 7.5);
+checkers 251k, 245k, 323k, 256k, and 146k; the re-checker 201k; the blind
+solver 234k (185 items) and a second on two reworded items 59k; the errata
+Clerk 160k — about 3.3 million, and 199k more for the kit (the engine
+agent's `parametric` primitive 130k, the cone figures regenerated 69k).
+The parent made the grader's change and two tool fixes itself and wrote
+the close-out documentation. A chapter whose curves no primitive draws
+gets its primitive BEFORE the wave: the engine agent ran beside the
+rulings, and the authors drew every curve with it from their first draft.

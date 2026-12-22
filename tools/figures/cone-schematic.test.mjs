@@ -63,3 +63,21 @@ test('a closed trace keeps no rim contact, and the sample options set the counts
   const out = compose([{ kind: 'parabola', rimSamples: 60, traceSamples: 40 }], 'x', 44);
   assert.equal(out.segments.length, 215, 'the 10.3 figure as emitted');
 });
+
+// December 22, 2026 (Calculus Volume 2 §7.5's checker): the ellipse trace was
+// sampled with `1 - k·m·sin t` for `1 + k·m·sin t`, so it lay up to 0.42 units
+// off its cone and bulged past the silhouette. Every trace point of the
+// tilted and the horizontal section must satisfy the cone's equation.
+test('the ellipse and circle traces lie on the cone', () => {
+  for (const [kind, m] of [['ellipse', 0.35], ['circle', 0]]) {
+    const c = -1.7;
+    const segs = trace(panel(kind, 0, {}).segments);
+    assert.ok(segs.length > 20, `${kind}: a trace is drawn`);
+    for (const s of segs) {
+      for (const [X, Z] of [s.from, s.to]) {
+        const y = (Z - c) / (m + 0.28), x = X - 0.42 * y, z = m * y + c;
+        assert.ok(Math.abs(Math.hypot(x, y) - k * Math.abs(z)) < 0.01, `${kind}: (${X}, ${Z}) is ${Math.hypot(x, y) - k * Math.abs(z)} off the cone`);
+      }
+    }
+  }
+});

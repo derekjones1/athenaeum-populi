@@ -237,6 +237,20 @@ the typed rotation substitution and `8x'^2-x'^2+…` are `form`), and a
 polar-to-rectangular key (`3x^2+4y^2-2x-1=0`) takes `expanded no-like-terms`,
 which refuses `4x^2+4y^2=(1+x)^2` and `4x^2+4y^2=1+2x+x^2`.
 
+**An equation written with a secant, cosecant, cotangent, or tangent is the
+equation cleared of it** (December 22, 2026). Two equations are the same
+answer when their moved-to-one-side forms are constant multiples, after a
+side's own variable denominators are multiplied through; a reciprocal
+trigonometric function now counts as such a denominator (the cosine or sine
+of its argument, to the power one product divides by). So
+`r^2=16\sec(2\theta)` is `correct` against `r^2\cos(2\theta)=16`,
+`r\cos\theta=8` against `r=8\sec\theta`, and `r\sin^2\theta=\cos\theta`
+against `r=\cot\theta\csc\theta`; each was `incorrect` before (Calculus
+Volume 2, Section 7.3). A `\pm` equation is still not read as its two
+equations against a squared key: `r=\pm\frac{4}{\sqrt{\cos(2\theta)}}`
+goes in `accept`. In an ordered pair under `decimal`, an exact or unrounded
+coordinate is `incorrect`, not `form`.
+
 **A form applies to every member of a list answer.** An `answer` holding a
 top-level comma (`"\frac{\sqrt3}{2},\frac12"`, or any `answerMode="unordered"`
 key) is graded member by member, and the declared form is required of each
@@ -855,13 +869,56 @@ Figure 4.15 and Figure 4.22:
 "functions":[{"f":"10117551e^(0.2311x)/(9.43129e^(0.2311x)-1)","from":-3.421,"to":25,"arrows":false}]
 ```
 
+**A parametric or polar curve is a `parametric` entry, never a sampled
+polyline** (December 22, 2026). `{ x, y, from, to }` takes two formulas in
+the `functions` form with the variable `t`; `{ r, from, to }` is the polar
+curve $x=r\cos\theta,$ $y=r\sin\theta$ with the variable `theta` (or `θ`), a
+negative $r$ drawn on the opposite ray. `var` names another single letter,
+or `"theta"`. `from` and `to` are required, `from` < `to`: numbers, or text
+such as `"2pi"`, `"-pi/2"`, `"5pi/6"`. The engine steps the parameter
+uniformly and bisects until no chord is longer than half a pixel, so cusps
+and fast stretches are exact; it cuts the curve on the window's edge and
+breaks it at a pole, a jump, and where a coordinate is undefined. The
+asymptotes are not drawn for you (dashed `lines`). Options:
+
+- `dashed`.
+- `arrows` — `false` by default, because a parametric curve has real ends;
+  `true`, `'start'`, `'end'` put the ordinary OUTWARD head where the drawn
+  curve begins and ends (one pair for the whole entry, not one per branch).
+  A curve traced from a starting point takes `'end'`, not `true`.
+- `orientation` — the source's direction marks: a list of parameter values
+  (`[1, "3pi/2"]`), each a head centred on the curve there and pointing the
+  way the parameter increases; `true` is one at the middle of the range. A
+  value where the curve is out of the window, or at a cusp, is refused. To
+  trace a curve the other way, rewrite the formulas (`-t` for `t`).
+
+`areas` takes `{"parametric":<entry>}` in place of `top`/`bottom`/`from`/`to`
+and fills what the curve encloses over the entry's own `from`/`to`, closed by
+joining its ends (a cardioid, one petal). `"toPole": true` closes it through
+the origin instead (a polar sector), and `"inner":<entry>` closes it back
+along a second curve traced in the same direction: between two polar curves,
+or down to the axis with `{"x":<the same x>,"y":"0",…}`. A region common to
+two curves is two or more sectors, one per stretch where a single curve is
+the nearer. A curve that breaks inside its range is refused as a boundary.
+The entry is not a `top` or `bottom`.
+
+Also refused: `r` together with `x` or `y`, a missing `from` or `to`, a
+`label` (a `texts` entry names it), an unknown key, a curve or a fill with
+nothing in the window. A cycloid with its orientation, and a rose on a faint
+polar grid with one petal shaded:
+
+```
+{"ariaLabel":"…","xMin":-1,"xMax":14,"yMin":-1,"yMax":4,"unit":30,"xTickFormat":"pi","xTickStep":1,"xGridStep":1,"tickLabels":true,"parametric":[{"x":"t-sin(t)","y":"1-cos(t)","from":0,"to":"4pi","orientation":["pi","3pi"]}]}
+{"ariaLabel":"…","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":40,"grid":false,"circles":[{"at":[0,0],"r":1,"faint":true},{"at":[0,0],"r":2,"faint":true},{"at":[0,0],"r":3,"faint":true}],"lines":[{"slope":1,"faint":true},{"slope":-1,"faint":true}],"parametric":[{"r":"3sin(2theta)","from":0,"to":"2pi","orientation":["pi/8"]}],"areas":[{"parametric":{"r":"3sin(2theta)","from":0,"to":"pi/2"}}]}
+```
+
 **Curves with no primitive are sampled from their exact equation into
-`polylines`, and `polylines` are NOT clipped to the grid.** That is for a curve
-that is not the graph of a function of $x$ — a $y=f(x)$ is a `functions`
-entry, above. Rotated conics
-(sampled parametrically and rotated), polar conics ($r(\theta)$ sampled with
-hyperbola branches split where the denominator changes sign), damped waves,
-and polar roses ship this way; the sampling is analytic, not a spline. Drop
+`polylines`, and `polylines` are NOT clipped to the grid.** That is now for
+a curve with neither form above: a $y=f(x)$ is a `functions` entry, and a
+parametric or polar curve — a polar conic, a rose — is a `parametric` entry,
+as a rotated conic may be too (its rotated $x(t),$ $y(t)$). Finished pages
+whose rotated conics, polar conics, damped waves, and roses are sampled
+`polylines` stand; the sampling is analytic, not a spline. Drop
 every sample outside the window (splitting a branch into separate runs where
 it leaves) or the curve runs off the figure. In `figure` mode, which has no
 ellipse primitive, sample ≥120 points for a closed ellipse — a 24-point

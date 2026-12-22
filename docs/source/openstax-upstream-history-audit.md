@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 975
-- Sections changed upstream: 120
-- Content-level changes: 71
-- Markup/metadata-only changes: 49
+- Mapped local sections: 980
+- Sections changed upstream: 122
+- Content-level changes: 72
+- Markup/metadata-only changes: 50
 - Changed Try It records: 4
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -37,7 +37,7 @@
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 38 sections mapped
+- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 43 sections mapped
 
 ## Changed mapped sections
 
@@ -398,6 +398,16 @@ Module `m53817`; content-changed. Changed lanes: tries.
 ### calculus-volume-2 6.4 — [content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md](../../content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md)
 
 Module `m53769`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 7.2 — [content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md](../../content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md)
+
+Module `m53850`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 7.5 — [content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md](../../content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md)
+
+Module `m53846`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

@@ -19042,6 +19042,194 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4822,
       "rationale": "$\\frac{4}{2\\pi}\\cdot\\frac38\\cdot\\frac{3\\pi}{16}=\\frac{9}{64}$. The page keys $9/64$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169295591562"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4825,
+      "rationale": "$4\\sin t=-2$ at $t=7\\pi/6$ and $11\\pi/6$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169293200728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4829,
+      "rationale": "$t\\ge1$ gives $x\\ge1$; the page keys $[1,\\infty)$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169293314055"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4830,
+      "rationale": "The duplicated “$=9.8$” is removed. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169295557735"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4832,
+      "rationale": "Both sign choices are clockwise; the note says the signs set the starting point. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id11677940383122"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4836,
+      "rationale": "The second integral needs limits $b$ to $a$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794064704"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4837,
+      "rationale": "The height is $y(\\bar t_i)$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794135267"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4838,
+      "rationale": "$s^{\\prime}(t)$ has $-32t$; the speed is $140.27$ ft/s. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794074320"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4840,
+      "rationale": "$x(t)$ decreases on $[0,\\pi]$ only. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53852",
+      "sourceElementIds": [
+        "fs-id1167794052334"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4846,
+      "rationale": "$2\\sqrt3$ rounds to $3.5$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53852",
+      "sourceElementIds": [
+        "fs-id1167793299653"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4848,
+      "rationale": "The printed answer holds for $\\theta\\ge0$, which the page states. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53840",
+      "sourceElementIds": [
+        "fs-id1167793262008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4852,
+      "rationale": "The example’s circle is $r=6\\sin\\theta$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53840",
+      "sourceElementIds": [
+        "fs-id1167793371338"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4853,
+      "rationale": "The slope is $(4+\\pi)/(4-\\pi)$, which is defined. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167793300582"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4856,
+      "rationale": "The hypotenuse is $a$: $c^2+b^2=a^2$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167793369366",
+        "fs-id1167793369369"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4857,
+      "rationale": "The radicals are exchanged in the source; the signs of $c$ follow from the starting equation. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_11_05_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4858,
+      "rationale": "The caption describes a hyperbola. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794119115"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4859,
+      "rationale": "$9.75+4.5+1.75=16$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794052507"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4862,
+      "rationale": "$a(1-e^2)=2.62298$. The page carries a `*Source note:*`. Decided December 22, 2026."
     }
   ]
 }

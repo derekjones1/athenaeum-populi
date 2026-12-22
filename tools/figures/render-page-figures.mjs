@@ -140,7 +140,7 @@ async function main() {
       // scales down to it on the page, so draw it at the column width here too
       if (drawn < w) svg = svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${drawn}" height="${(h * drawn / w).toFixed(1)}"`);
       const html = join(out, `A${line}.html`);
-      writeFileSync(html, `<!doctype html><html><body style="${BODY};width:600px">${svg}</body></html>`);
+      writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"></head><body style="${BODY};width:600px">${svg}</body></html>`);
       shoot(html, join(out, `A${line}.png`), 620, Math.ceil(h * (drawn / w)) + 60);
       const where = option ? `[option ${option} of the graph choice at line ${choiceLine}] ` : '';
       console.log(`A${line} ${where}${spec.ariaLabel || '(no ariaLabel)'}`);
@@ -158,7 +158,7 @@ async function main() {
       const drawn = Math.min(600, maxWidth, /(^|;)\s*width:\s*100%/.test(style) ? Infinity : w);
       const scale = drawn / w;
       const html = join(out, `L${line}.html`);
-      writeFileSync(html, `<!doctype html><html><body style="${BODY};width:600px">${text}</body></html>`);
+      writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"></head><body style="${BODY};width:600px">${text}</body></html>`);
       shoot(html, join(out, `L${line}.png`), 620, Math.ceil(h * scale) + 60);
       console.log(`L${line} ${(text.match(/aria-label="([^"]*)"/) || [, '(no aria-label)'])[1]}`);
     }
@@ -175,7 +175,7 @@ async function main() {
         continue;
       }
       const html = join(out, `B${line}.html`);
-      writeFileSync(html, `<!doctype html><html><head><link rel="stylesheet" href="${css}"></head><body style="${BODY};font-size:24px;width:max-content;min-width:600px">${body}</body></html>`);
+      writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="${css}"></head><body style="${BODY};font-size:24px;width:max-content;min-width:600px">${body}</body></html>`);
       const rows = (tex.match(/\\\\/g) || []).length + 1;
       // A wide step table overflows a 600px column and the screenshot crops
       // it (three fixers re-shot at 1,500px in the EA chapter 8–9 re-review):
