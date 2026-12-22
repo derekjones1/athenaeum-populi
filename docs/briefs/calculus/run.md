@@ -7,8 +7,9 @@ solve. The book's rules are `docs/subjects/calculus.md`; do not paste them,
 or the playbooks, into an agent prompt — each brief names what its agent
 reads. Notes go to `$SP/PARENT-NOTES.md`, long outputs to files.
 
-Work on the `calculus-volume-<V>` branch and merge it into `main` at each
-chapter Derek approves.
+Work on `main`, with no branch for the volume. Commit each run at green as
+usual; push only when Derek has approved the chapter, because a push to
+`main` deploys the live site.
 
 ## 1. Prep (parent, with a Clerk for the checklist parts)
 
@@ -188,8 +189,8 @@ new hash with a parent note.
    options.
 7. Serve the build (`PORT=1315 npm run serve:public`), open each page for
    Derek, and show what was applied and every decision left to him with
-   the heading and item to look at. Commit the run's own files on the
-   branch at green.
+   the heading and item to look at. Commit the run's own files on
+   `main` at green; the push waits for his approval.
 
 The solver's prompt carries no value that could be a key: an example of an
 answer's shape is written with letters (`\frac{a\pi}{b}`), never with

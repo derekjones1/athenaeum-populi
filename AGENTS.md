@@ -57,7 +57,7 @@ that offer non-existence, table and graph readings, continuity classes,
 proofs and the $\delta$ a proof chooses, domains and ranges in interval
 notation, closed classes, graphs to draw or recognize) on top of
 `docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
-with the briefs beside it, on the volume's own branch, and a Knowledge
+with the briefs beside it, on `main`, and a Knowledge
 Check from `docs/briefs/calculus/kc-run.md`. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in
 `docs/history/`, one file per playbook; the playbooks keep only what is
