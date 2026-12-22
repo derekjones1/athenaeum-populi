@@ -68,7 +68,9 @@ another chapter's scratch directory.
    form…") is kept, the hint it mentions is not written. Three departures a
    check makes:
    - True/false statements are kept as the source keys them even where
-     every keyed one is false; ruling 8's author item is not written on a
+     every keyed one is false (one whose verdict turns on how strictly
+     its words are read is reported under "Decisions for the parent",
+     not keyed); ruling 8's author item is not written on a
      check, and nothing on the page says so.
    - An exercise whose printed answer is a set of dates, a sketch, or a
      paragraph no ruling gives a graded shape for is left out, with the
@@ -132,8 +134,9 @@ one entry per item on your page (a substitution under rule 3 writes
   (a JSON list of `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>"]`)
   — the key as typed, one other ordinary writing, the stem's own
   expression retyped (must NOT be `correct` when it is not the answer), a
-  half-worked line, and one wrong answer. Paste the final table into
-  `ledger.md`.
+  half-worked line, one wrong answer, and — where the stem prints a
+  four-digit number the key holds — the key typed with that number's
+  comma. Paste the final table into `ledger.md`.
 - `node tools/verify/verify-replay.mjs --file __SCRATCH__` — a key the stem
   prints is a page fix unless it is a coincidence of the mathematics, which
   you report with the reason.

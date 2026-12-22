@@ -55,6 +55,18 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   4441). `list` shows what is shared and what is derived. A shared chapter's landing is
   written by hand from the origin's (chapter number, weight, footer). The
   source map holds one page per module in each book.
+- **A shared chapter's block of a Knowledge Check is derived too.** The
+  chapter's review set is the same module, so the higher volume's check
+  takes the origin check's `## Chapter N` block under its own chapter and
+  section numbers: `node tools/source/calculus-shared.mjs check-block
+  <chapter> [--volume V] --out <scratch page>`, handed to `assemble` beside
+  the authored chapters. Every item keeps its hash and its ledger record;
+  no author, checker, or solver reads the block, and `calculus-shared.mjs
+  check` fails when it differs from the derivation. The head and the footer
+  are the page's own, written by the parent: the footer repeats, under this
+  volume's section numbers, each clause of the origin's footer that
+  concerns the block. A block edited at the origin is derived and
+  assembled again.
 - Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
   seven chapters, 43 sections) is `scaffolded`; its PDF index is the
   printed folio plus 8.

@@ -120,6 +120,11 @@ const REPRESENTATIVE_PAGES = [
     path: '/math/calculus-volume-1/knowledge-check-04-06/',
   },
   {
+    // A check with two derived chapters and a direction-field graph choice.
+    name: 'calculus volume 2 knowledge check (chapters 1–4)',
+    path: '/math/calculus-volume-2/knowledge-check-01-04/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

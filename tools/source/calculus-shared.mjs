@@ -16,10 +16,17 @@
  *   node tools/source/calculus-shared.mjs write <N.M> [<N.M> …] [--volume 2]
  *       write the derived page of each section of that volume (default 2), and
  *       a twin of each of the origin's reconciliation decisions
+ *   node tools/source/calculus-shared.mjs check-block <chapter> [--volume 2] [--out <file>]
+ *       a shared chapter's block of the origin volume's Knowledge Check under
+ *       this volume's chapter and section numbers, for `knowledge-check.mjs
+ *       assemble`: the chapter's review set is the same module, so its items
+ *       are the origin's and keep their ledger hashes
  *   node tools/source/calculus-shared.mjs check
  *       offline, from the committed source map: every derived page equals the
  *       derivation of its origin as it stands now, and every decision of the
  *       origin has its twin. An edit to an origin page is followed by `write`.
+ *       A shared chapter's block of a derived volume's Knowledge Check equals
+ *       the derivation of the origin's block.
  *
  * A link to another page of the site is the one reference the body carries.
  * One into a chapter both volumes hold (`SHARED_CHAPTERS`) is renumbered to
@@ -115,6 +122,72 @@ export function derivePage(text, from, to) {
   return page;
 }
 
+/** The `## Chapter N` block of a Knowledge Check page, to the next chapter or the footer's rule; null when absent. */
+export function checkBlock(text, chapter) {
+  const lines = text.split('\n');
+  const start = lines.findIndex((line) => line.startsWith(`## Chapter ${chapter}: `));
+  if (start < 0) return null;
+  let end = lines.findIndex((line, index) => index > start && (/^## /.test(line) || line === '---'));
+  if (end < 0) end = lines.length;
+  return `${lines.slice(start, end).join('\n').replace(/\n+$/, '')}\n`;
+}
+
+/**
+ * A shared chapter's block of the origin's Knowledge Check as the other
+ * volume's block: the chapter's review set is the same module, so its items
+ * are the origin's, unchanged, under this volume's chapter and section
+ * numbers. `from` and `to` are `{ volume, chapter }`.
+ */
+export function deriveCheckBlock(text, from, to) {
+  const block = checkBlock(text, from.chapter);
+  if (block === null) throw new Error(`the origin's check has no "## Chapter ${from.chapter}" block`);
+  const left = [];
+  const lines = block.split('\n').map((line, index) => {
+    if (index === 0) return line.replace(`## Chapter ${from.chapter}: `, `## Chapter ${to.chapter}: `);
+    const heading = line.match(/^### (\d+)\.(\d+) /);
+    if (heading) {
+      if (Number(heading[1]) !== from.chapter) throw new Error(`"${line}" is not a section of Chapter ${from.chapter}`);
+      return line.replace(/^### \d+\./, `### ${to.chapter}.`);
+    }
+    const found = line.match(/\]\(\/math\/|calculus-volume-\d+|Calculus Volume \d+|\b(?:Sections?|Chapters?) \d+|\b(?:Examples?|Figures?|Tables?|Theorems?|Checkpoints?|Exercises?|Equations?) \d+\.\d+/);
+    if (found) left.push(`line ${index + 1}: "${found[0]}"`);
+    return line;
+  });
+  if (left.length > 0) throw new Error(`a reference deriveCheckBlock cannot renumber — ${left.join('; ')}`);
+  return lines.join('\n');
+}
+
+const CHECK_FILE = /^knowledge-check-(\d\d)-(\d\d)\.md$/;
+
+/** The check of `bookDir` (under `root`) whose range holds `chapter`; null when none is authored. */
+function checkHolding(root, bookDir, chapter) {
+  const directory = path.join(root, bookDir);
+  if (!existsSync(directory)) return null;
+  const name = readdirSync(directory).find((file) => {
+    const range = file.match(CHECK_FILE);
+    return range && Number(range[1]) <= chapter && chapter <= Number(range[2]);
+  });
+  return name ? `${bookDir}/${name}` : null;
+}
+
+/** Every shared chapter whose derived volume has a Knowledge Check over it, with the origin's check. */
+export function sharedCheckBlocks(map, root = REPO) {
+  const seen = new Map();
+  for (const { origin, derived } of sharedPairs(map)) {
+    const from = { volume: sideOf(origin).volume, chapter: Number(origin.sourceSection.split('.')[0]) };
+    const to = { volume: sideOf(derived).volume, chapter: Number(derived.sourceSection.split('.')[0]) };
+    const key = `${from.volume}.${from.chapter}→${to.volume}.${to.chapter}`;
+    if (seen.has(key)) continue;
+    const bookOf = (entry) => path.dirname(path.dirname(entry.localPath));
+    seen.set(key, {
+      from, to,
+      originCheck: checkHolding(root, bookOf(origin), from.chapter),
+      derivedCheck: checkHolding(root, bookOf(derived), to.chapter),
+    });
+  }
+  return [...seen.values()];
+}
+
 /**
  * Errata that are a defect only in the origin's volume, so the derived page
  * carries no twin of their decision. 4441: 6.9's "Recall from Section 2.4" is
@@ -192,6 +265,24 @@ export function checkShared(root = REPO) {
       if (JSON.stringify(have) !== JSON.stringify(twins[list])) {
         errors.push(`${derived.localPath}: its ${list} are not the twins of ${origin.localPath}'s (${have.length} against ${twins[list].length})`);
       }
+    }
+  }
+  for (const { from, to, originCheck, derivedCheck } of sharedCheckBlocks(readJson('data/openstax/source-map.json', root), root)) {
+    if (!derivedCheck) continue;
+    if (!originCheck) {
+      errors.push(`${derivedCheck}: Volume ${from.volume} has no Knowledge Check over its Chapter ${from.chapter} to derive Chapter ${to.chapter}'s block from`);
+      continue;
+    }
+    let expected;
+    try {
+      expected = deriveCheckBlock(readFileSync(path.join(root, originCheck), 'utf8'), from, to);
+    } catch (error) {
+      errors.push(`${derivedCheck}: ${error.message}`);
+      continue;
+    }
+    if (checkBlock(readFileSync(path.join(root, derivedCheck), 'utf8'), to.chapter) !== expected) {
+      errors.push(`${derivedCheck}: its Chapter ${to.chapter} block differs from the derivation of ${originCheck}'s Chapter ${from.chapter} block — `
+        + `a derived block is not edited by hand; edit the origin and run \`node tools/source/calculus-shared.mjs check-block ${to.chapter} --volume ${to.volume} --out <file>\`, then assemble again`);
     }
   }
   return errors;
@@ -290,7 +381,24 @@ async function main(argv) {
     writeFileSync(decisionsFile, `${JSON.stringify(decisions, null, 2)}\n`);
     return 0;
   }
-  console.error('usage: calculus-shared.mjs list | write <N.M>… [--volume V] | check');
+  if (command === 'check-block') {
+    const volumeFlag = rest.indexOf('--volume');
+    const volume = volumeFlag < 0 ? 2 : Number(rest[volumeFlag + 1]);
+    const outFlag = rest.indexOf('--out');
+    const chapter = Number(rest[0]);
+    const block = sharedCheckBlocks(readJson('data/openstax/source-map.json')).find((entry) => entry.to.volume === volume && entry.to.chapter === chapter);
+    if (!block) throw new Error(`Volume ${volume} Chapter ${chapter} is not a chapter an earlier volume holds`);
+    if (!block.originCheck) throw new Error(`Volume ${block.from.volume} has no Knowledge Check over its Chapter ${block.from.chapter}`);
+    const text = deriveCheckBlock(readFileSync(path.join(REPO, block.originCheck), 'utf8'), block.from, block.to);
+    if (outFlag < 0) process.stdout.write(text);
+    else {
+      mkdirSync(path.dirname(path.resolve(rest[outFlag + 1])), { recursive: true });
+      writeFileSync(path.resolve(rest[outFlag + 1]), text);
+      console.log(`${rest[outFlag + 1]}  ← ${block.originCheck}, Chapter ${block.from.chapter}`);
+    }
+    return 0;
+  }
+  console.error('usage: calculus-shared.mjs list | write <N.M>… [--volume V] | check-block <chapter> [--volume V] [--out file] | check');
   return 2;
 }
 

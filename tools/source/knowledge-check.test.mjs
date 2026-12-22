@@ -104,6 +104,19 @@ test('notes match provenance by stem, keep the ledger\'s verdict and solve, and 
   assert.throws(() => provenanceResults(exercises.slice(0, 1), { 'The 2 italic stem ________.': 'from the membranes section' }), /does not open "KC <n> <N\.M> § …"/);
 });
 
+test('an item with no provenance keeps a solved check record it already holds, and only that', () => {
+  const solved = { by: 'orchestrator-solver', result: 'agrees' };
+  const exercises = ['a', 'b', 'c'].map((letter, index) => ({ hash: letter.repeat(16), line: index + 1, kind: 'fillin', params: { question: `Item ${letter}?` } }));
+  const { results, missing, kept } = provenanceResults(exercises, {}, {
+    ['a'.repeat(16)]: { verdict: 'ok', note: 'KC 2 5.1 § Review Exercise 441, m53636', solved },
+    ['b'.repeat(16)]: { verdict: 'ok', note: 'KC 2 5.1 § Review Exercise 443, m53636' },
+    ['c'.repeat(16)]: { verdict: 'ok', note: 'orchestrator solve (solve-check.mjs)', solved },
+  });
+  assert.deepEqual(results, []);
+  assert.deepEqual(kept, ['a'.repeat(16)], 'a block derived from another volume\'s check');
+  assert.deepEqual(missing.map((item) => item.line), [2, 3], 'unsolved, or not a check record');
+});
+
 test('leaks report a key printed by another item, through the plural fold, but not an item\'s own options or a count', () => {
   const page = [
     '{{< textin question="A structure that ________." answer="dermatophyte" >}}',

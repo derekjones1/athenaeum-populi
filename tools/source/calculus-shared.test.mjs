@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { checkShared, deriveDecisions, derivePage, originPath, sharedPairs } from './calculus-shared.mjs';
+import { checkBlock, checkShared, deriveCheckBlock, deriveDecisions, derivePage, originPath, sharedCheckBlocks, sharedPairs } from './calculus-shared.mjs';
 
 const repo = (path) => fileURLToPath(new URL(`../../${path}`, import.meta.url));
 
@@ -127,6 +127,79 @@ test('the pairs are read from the map: one module on two calculus books, the low
     entry('precalculus', '1.1', 'm53624', 'college-algebra-bundle'),
   ] });
   assert.deepEqual(pairs.map(({ origin, derived }) => [origin.localPath, derived.localPath]), [['calculus-volume-1/5.1.md', 'calculus-volume-2/1.1.md']]);
+});
+
+const CHECK = [
+  '---',
+  'title: \'Knowledge Check: Chapters 4–6\'',
+  'source_chapters: "4-6"',
+  '---',
+  '',
+  '## Chapter 4: Applications of Derivatives',
+  '',
+  '### 4.1 Related Rates',
+  '',
+  '{{< fillin question="Find the rate." answer="2" >}}',
+  '',
+  '## Chapter 5: Integration',
+  '',
+  '### 5.1 Approximating Areas',
+  '',
+  '{{< fillin question="Find $L_4$ for $f(x)=5.1x$ on $[0,5]$." answer="15" >}}',
+  '',
+  '### 5.10 A Tenth Section',
+  '',
+  '{{< fillin question="Find $\\sum_{i=1}^{5} i$." answer="15" >}}',
+  '',
+  '*Source note: the source prints 14.*',
+  '',
+  '---',
+  '',
+  '<small>This knowledge check is adapted from the Chapter 4–6 Chapter Review Exercises of Calculus Volume 1. In Section 5.1 a sum is split.</small>',
+  '',
+].join('\n');
+
+test('a shared chapter\'s block of the origin\'s check is the other volume\'s block under its own chapter and section numbers', () => {
+  const block = deriveCheckBlock(CHECK, { volume: 1, chapter: 5 }, { volume: 2, chapter: 1 });
+  assert.equal(block, [
+    '## Chapter 1: Integration',
+    '',
+    '### 1.1 Approximating Areas',
+    '',
+    '{{< fillin question="Find $L_4$ for $f(x)=5.1x$ on $[0,5]$." answer="15" >}}',
+    '',
+    '### 1.10 A Tenth Section',
+    '',
+    '{{< fillin question="Find $\\sum_{i=1}^{5} i$." answer="15" >}}',
+    '',
+    '*Source note: the source prints 14.*',
+    '',
+  ].join('\n'), 'the headings move; an item keeps its text, so its ledger hash; the footer and the other chapters are not in the block');
+  assert.equal(checkBlock(CHECK, 4).split('\n')[0], '## Chapter 4: Applications of Derivatives');
+  assert.equal(checkBlock(CHECK, 7), null);
+  assert.throws(() => deriveCheckBlock(CHECK, { volume: 1, chapter: 7 }, { volume: 2, chapter: 3 }), /no "## Chapter 7" block/);
+});
+
+test('a block with a numbered reference, or a section of another chapter, stops the derivation', () => {
+  const from = { volume: 1, chapter: 5 };
+  const to = { volume: 2, chapter: 1 };
+  for (const [line, found] of [
+    ['*Source note: Section 5.4 gives the rule.*', 'Section 5'],
+    ['As in Example 5.12.', 'Example 5.12'],
+    ['See [Substitution](/math/calculus-volume-1/05-integration/05-substitution/).', '\\]\\(/math/'],
+  ]) {
+    assert.throws(() => deriveCheckBlock(CHECK.replace('*Source note: the source prints 14.*', line), from, to), new RegExp(`cannot renumber — line 11: "${found}"`), line);
+  }
+  assert.throws(() => deriveCheckBlock(CHECK.replace('### 5.10 ', '### 6.1 '), from, to), /is not a section of Chapter 5/);
+});
+
+test('the shared chapters of a check are read from the map, with each volume\'s check over them', () => {
+  const blocks = sharedCheckBlocks(JSON.parse(readFileSync(repo('data/openstax/source-map.json'), 'utf8')));
+  const pair = (block) => `${block.from.volume}.${block.from.chapter}→${block.to.volume}.${block.to.chapter}`;
+  assert.deepEqual(blocks.map(pair).filter((name) => name.endsWith('→2.1') || name.endsWith('→2.2')), ['1.5→2.1', '1.6→2.2']);
+  for (const block of blocks.filter((entry) => entry.to.volume === 2)) {
+    assert.equal(block.originCheck, 'content/math/calculus-volume-1/knowledge-check-04-06.md');
+  }
 });
 
 test('every derived page in the tree equals the derivation of its origin, and Volume 2 has begun', () => {

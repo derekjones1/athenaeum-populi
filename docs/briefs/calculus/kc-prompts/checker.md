@@ -38,7 +38,8 @@ compare, and you say in the report that you did.
    Answer Key as printed (the image and the CNXML `<solution>`). Three
    things must agree; where they do not, say which is right and how you
    know. A multiple choice: every distractor is wrong, exactly one option
-   is right, and no option is right "also".
+   is right, and no option is right "also". A true/false you can agree
+   with only "in the section's sense" is a `key` finding.
 2. **The stem** against the source's wording: nothing the source gives is
    missing (an interval, a unit, "exactly"), nothing added changes the
    question, the instruction line is carried, the pin a ruling requires is

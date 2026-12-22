@@ -3141,3 +3141,108 @@ test` (14,590 passed), `verify:replay` (13,584 spans), `npm run build`,
 The Knowledge Check for chapters 1–4 if Derek takes recommendation 5;
 otherwise Chapter 6, Power Series (Sections 6.1 to 6.4). Errata for the
 next run begin at 4749; rulings at 134.
+
+## Calculus Volume 2 — the Knowledge Check for Chapters 1–4 (December 22, 2026)
+
+`knowledge-check-01-04.md`, by `docs/briefs/calculus/kc-run.md`: 68 items
+over 28 sections, none with a hint. Volume 2 divides 1–4 and 5–7 (Derek
+took the recommendation of the Chapter 5 entry by asking for this check).
+
+| Chapter | Items | How |
+|---|---|---|
+| 1 Integration | 17 | derived from Volume 1's check, Chapter 5 |
+| 2 Applications of Integration | 22 | derived from Volume 1's check, Chapter 6 |
+| 3 Techniques of Integration | 13 | authored, checked, blind-solved |
+| 4 Introduction to Differential Equations | 16 | authored, checked, blind-solved |
+
+**Chapters 1 and 2 were not authored again.** Their review sets are the
+modules Volume 1's Chapters 5 and 6 end with, and Volume 1's check for
+Chapters 4–6 already asks them. `calculus-shared.mjs check-block <chapter>`
+writes the origin check's block under this volume's chapter and section
+numbers, `assemble` takes it beside the authored chapters, and
+`calculus-shared.mjs check` (in `node --test`) fails when a derived block
+differs from its derivation. Each of the 39 items keeps its hash and the
+ledger record its origin earned; `kc notes` passes such an item over and
+counts it. The footer repeats the origin footer's clauses for the two
+blocks under this volume's numbers, and the origin check's two decisions
+(errata 4454 and 4457) have twins on this page. The rule is in
+`calculus.md`, "Source", and in `kc-run.md`.
+
+**The pool of Chapters 3 and 4**: 11 and 14 keyed review exercises. 23 are
+asked, several as two items. Not asked: Chapter 3's 431 (an answer that
+"may vary", resting on a curve fitted by eye) and Chapter 4's 265 (below).
+Section 3.2 has no keyed review exercise and takes end-of-section exercise
+103, which its page does not ask — a plain case of rule 3, beside the
+derived exception in 2.7; the head says "the two exceptions".
+
+### What the checks found
+
+- **Six printed answers of the 25 are wrong, five of them in Chapter 4**
+  (errata 4749 to 4754): 417's last term ($-\tfrac{x}{2}$ for an inverse
+  sine); 271's family, which leaves out $y=1$ and $0<y<1$; 277's
+  coefficient of $x$; 281's Euler value (0.6939 for 0.9051); 283's time in
+  the air (the time to the top); 285, which prints the height where the
+  distance fallen is asked, with the exponent inverted. The parent's first
+  reading of the pool flagged all six before the wave, each author
+  recomputed without it, each checker confirmed against the CNXML and the
+  PDF, and the blind solver reached each corrected key from the stem. Each
+  has a Source note that prints no key, a footer clause, and a decision.
+  Erratum 4755: 287 never says the tank is well mixed; the stem adds it.
+- **The two checkers agreed with every key** and changed three things: a
+  second accepted writing for 415 ($\ln(x-2)$ for the printed $\ln(2-x),$
+  ruling 87); "well mixed" and "Type 1000 without a comma" on 287.
+- **The blind solve: 29 of 29, after one item was withdrawn.** The solver
+  answered "false" to 265, "You can determine the behavior of all
+  first-order differential equations using directional fields or Euler’s
+  method," which the source keys true; the checker had agreed only "in the
+  section's sense". The item is not asked and the footer says so.
+- **The probe before the wave** (120 cases, 25 runs each) gave one verdict
+  a case. Two of the parent's "differs only past a point" cases were taken
+  as `correct`, and both are rulings, not grader changes: 415's printed key
+  is real only on $-1<x<2,$ so a kink at 9 lies outside its domain; and
+  against a key that grows like $e^{3x}$ a bounded difference past about
+  $x=5$ is inside the comparison's relative tolerance. A kink inside the
+  domain, at 1 or 2, is refused in both.
+
+### Applied
+
+- `tools/source/calculus-shared.mjs`: `checkBlock`, `deriveCheckBlock`,
+  `sharedCheckBlocks`, the `check-block` command, and the block comparison
+  in `check`, with three tests.
+- `tools/source/knowledge-check.mjs notes`: an item with no provenance
+  keeps a solved `KC` record it already holds, with a test.
+- `kc-run.md`: Volume 2's split, the derived blocks, and this run in §5;
+  `kc-prompts/author.md` and `checker.md`: a four-digit number of the stem
+  typed with its comma is probed, and a true/false whose verdict turns on
+  how strictly it is read is reported, not keyed.
+- The check's route in `tests/accessibility.spec.mjs`.
+
+### Costs
+
+Two authors 224k and 258k tokens, one round each; two checkers 149k and
+163k; the blind solver 54k (30 items); the errata Clerk 121k — about
+970k before the parent, and about 13 minutes of agent wall time. Deriving
+Chapters 1 and 2 saved two authors and two checkers.
+
+### For Derek
+
+1. **265 is not asked.** Recommendation: leave it out; a learner who
+   reads "determine the behavior of all" strictly answers "false" and
+   would be marked wrong. The alternative is to key it true as the source
+   does. Look at 4.2 on the check and the footer's clause.
+2. **Chapters 1 and 2 repeat Volume 1's check item for item.**
+   Recommendation: keep it; the two chapters are the same modules, and the
+   section pages are derived the same way. Look at the page's first two
+   chapters.
+3. **285 is keyed to the distance fallen**, not the height the source
+   prints. Recommendation: keep it; the stem asks for the distance. Look
+   at 4.5, the last two items.
+4. **The grader's relative tolerance on a fast-growing key** (above).
+   Recommendation: leave it; no learner writes a bar that opens past
+   $x=5.$
+5. The push.
+
+### Next
+
+Chapter 6, Power Series (Sections 6.1 to 6.4). Errata begin at 4756;
+rulings at 134. The check for Chapters 5–7 follows Chapter 7.

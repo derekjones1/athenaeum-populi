@@ -2,7 +2,7 @@
 title: Sequences and Series
 description: Sequences, infinite series, the divergence and integral tests, comparison tests, alternating series, and the ratio and root tests.
 source_chapter: "5"
-weight: 5
+weight: 6
 ---
 
 The Koch snowflake is constructed from an infinite number of nonoverlapping

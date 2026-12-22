@@ -11,7 +11,18 @@ each agent's token figure as it reports, no git from an agent, a rule that
 fired on sound content narrowed with a test and never worked around.
 
 A volume takes one check per half of the book (Volume 1: chapters 1–3 and
-4–6), authored after the last chapter of the half.
+4–6; Volume 2: chapters 1–4 and 5–7), authored after the last chapter of
+the half.
+
+**A chapter another volume already holds is not authored again**
+(`calculus.md`, "Source"): its block is derived from the origin volume's
+check with `calculus-shared.mjs check-block <chapter> --out
+$SP/$KC/chNN/content/…/knowledge-check-XX-YY.md` and assembled beside the
+authored chapters. It takes no author, checker, or solver, and no
+provenance file: its items keep the origin's ledger records, which `kc
+notes` passes over and counts. The parent carries
+the origin footer's clauses for that block into this page's footer, under
+this volume's section numbers, and the head counts its exception.
 
 ## 0. What is different from a section, and from a Chemistry check
 
@@ -226,3 +237,26 @@ playbook with Chemistry's recipe as its shape).**
   three checkers 166k, 137k, and 182k; the blind solver 69k (61 items) and
   a second on one item 42k; the errata Clerk for both checks 103k — about
   1.34 million, before the parent.
+
+**Volume 2, chapters 1–4 (December 22, 2026; the first check with derived
+chapters).**
+
+- **Two of four chapters were derived**, not authored: 39 of 68 items came
+  from Volume 1's check by `check-block`, at no agent cost.
+- **Six of 25 printed answers were wrong** (one in Chapter 3, five in
+  Chapter 4). The parent's own computation of every keyed answer while it
+  read the pool flagged all six before the wave; the run facts named them
+  as suspected, without the parent's values, and each author recomputed.
+- **A true/false the blind solver answers the other way is withdrawn**
+  when its verdict turns on how strictly the statement is read (Chapter
+  4's 265). The checker's "true, in the section's sense" was the earlier
+  sign; a checker now reports such a verdict as a finding.
+- **A "differs only past a point" probe needs its kink inside the key's
+  real domain and before the key outgrows the tolerance**: at 1 or 2, not
+  at 9, for a logarithm keyed without bars or a key in $e^{3x}.$
+- **A stem that groups a four-digit number** the learner types inside an
+  exponent says to type it without a comma (ruling 125); the author's
+  probe had no comma case.
+- **Costs**: two authors 224k and 258k tokens; two checkers 149k and 163k;
+  the blind solver 54k (30 items); the errata Clerk 121k — about 970k,
+  before the parent.

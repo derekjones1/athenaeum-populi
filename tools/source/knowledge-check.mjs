@@ -28,7 +28,9 @@
  *       <N.M> § <subsection>, m<module>", … }` — into a merge-ready ledger
  *       result for every item on the assembled page (matched by the stem with
  *       Markdown and HTML stripped), keeping any verdict and `solved` the
- *       ledger already holds. Lists items with no provenance and provenance
+ *       ledger already holds. An item with no provenance whose record is
+ *       already a solved `KC <n> <N.M> §` record (a block derived from another
+ *       volume's check) keeps it. Lists items with no provenance and provenance
  *       that matched no item; exit 1 on either.
  *   leaks <page>
  *       Report only: every item whose key or accept member (or its regular
@@ -170,10 +172,16 @@ export function provenanceResults(exercises, provenance, entries = {}) {
   const used = new Set();
   const results = [];
   const missing = [];
+  const kept = [];
   for (const exercise of exercises) {
     const found = byStem.get(stemKey(exercise.params?.question));
     if (!found) {
-      missing.push({ line: exercise.line, kind: exercise.kind, question: exercise.params?.question ?? '' });
+      // An item of a block derived from another volume's check (calculus-shared.mjs
+      // check-block) keeps the record its origin earned: the note already ties it to
+      // the origin's check and it was solved there.
+      const held = entries[exercise.hash];
+      if (held?.solved && /^KC \d+ \d+\.\d+ § /.test(held.note ?? '')) kept.push(exercise.hash);
+      else missing.push({ line: exercise.line, kind: exercise.kind, question: exercise.params?.question ?? '' });
       continue;
     }
     if (!/^KC \d+ \d+\.\d+ § /.test(found.note)) throw new Error(`provenance for "${found.stem}" does not open "KC <n> <N.M> § …": ${found.note}`);
@@ -187,7 +195,7 @@ export function provenanceResults(exercises, provenance, entries = {}) {
     });
   }
   const unused = [...byStem.values()].filter((entry) => !used.has(entry.stem)).map((entry) => entry.stem);
-  return { results, missing, unused };
+  return { results, missing, unused, kept };
 }
 
 /* ---- leaks ----------------------------------------------------------------- */
@@ -880,12 +888,12 @@ function main() {
     const provenance = Object.assign({}, ...files.map((file) => JSON.parse(readFileSync(file, 'utf8'))));
     const wanted = path.relative(process.cwd(), path.resolve(page));
     const exercises = extractExercises(path.dirname(path.resolve(page))).filter((exercise) => exercise.path === wanted);
-    const { results, missing, unused } = provenanceResults(exercises, provenance, readLedger().entries);
+    const { results, missing, unused, kept } = provenanceResults(exercises, provenance, readLedger().entries);
     mkdirSync(flag('out'), { recursive: true });
     writeFileSync(path.join(flag('out'), 'kc-notes.json'), `${JSON.stringify({ results }, null, 1)}\n`);
     for (const item of missing) console.error(`  no provenance: ${page}:${item.line} (${item.kind}) ${item.question.slice(0, 80)}`);
     for (const stem of unused) console.error(`  provenance matched no item: ${stem.slice(0, 80)}`);
-    console.log(`${results.length} note(s) written to ${path.join(flag('out'), 'kc-notes.json')}; ${missing.length} item(s) without provenance, ${unused.length} unused`);
+    console.log(`${results.length} note(s) written to ${path.join(flag('out'), 'kc-notes.json')}; ${kept.length} item(s) keep the record another check earned; ${missing.length} item(s) without provenance, ${unused.length} unused`);
     process.exit(missing.length || unused.length ? 1 : 0);
   }
   if (command === 'leaks') {

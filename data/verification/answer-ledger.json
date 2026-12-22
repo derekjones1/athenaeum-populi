@@ -4794,6 +4794,14 @@
     "result": "agrees"
    }
   },
+  "0735b219bf85bb22": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Review Exercise 285, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "073b88f36cea4edb": {
    "verdict": "ok",
    "note": "source exercise fs-id1167585795324 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -5991,6 +5999,14 @@
   },
   "090f76e06783e19c": {
    "verdict": "ok"
+  },
+  "090ff99dd4444751": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Review Exercise 425, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0910a9aba16de0c8": {
    "verdict": "ok",
@@ -23353,6 +23369,14 @@
     "result": "agrees"
    }
   },
+  "234b5b452e49a998": {
+   "verdict": "ok",
+   "note": "KC 1 3.5 § Review Exercise 417, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "234c0094043bfee3": {
    "verdict": "ok",
    "note": "MC = Review Question fs-id1722302; solution key 'C' = third option 'plasmodesmata', confirmed by section text (plasmodesmata are plant-only; the other three are animal-cell junctions). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -38179,6 +38203,14 @@
     "result": "agrees"
    }
   },
+  "3aca04bd79b60c3e": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Review Exercise 279, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3acad6c7e2872107": {
    "verdict": "ok",
    "note": "KC 1 3.4 § body From RNA to Protein: Translation (fs-id1527007), m46032",
@@ -42762,6 +42794,14 @@
   "41da1b785c1522b6": {
    "verdict": "ok",
    "note": "source exercise fs-idp189641568(b) — Enter the change for N₂; re-derived against the CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "41da6e60203086fc": {
+   "verdict": "ok",
+   "note": "KC 1 3.2 § Section Exercise 103, m53657",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -51268,6 +51308,14 @@
   "4f22a3cb14d72f02": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4f24abbd719657ff": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Review Exercise 285, m53713",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -63435,6 +63483,14 @@
     "result": "agrees"
    }
   },
+  "6273a5aced7eab16": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § Review Exercise 267, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "627455c3f31e6b19": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -64850,6 +64906,14 @@
   "6536f299b4fd73ad": {
    "verdict": "ok",
    "note": "cloze of fs-id2645119 second sentence, It -> the blank; body prints Relaxin",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "653bd97abec8cf62": {
+   "verdict": "ok",
+   "note": "KC 1 4.2 § Review Exercise 281, m53713",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -66592,12 +66656,28 @@
     "result": "agrees"
    }
   },
+  "680f9ecc15f66b1b": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Review Exercise 415, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "68100209d97249c8": {
    "verdict": "ok"
   },
   "6816303de90893c0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "6816a275122972ad": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Review Exercise 423, m53686",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -75321,6 +75401,14 @@
    "verdict": "ok",
    "note": "Practice #25: change-of-base formula with n=e gives ln(15)/ln(7). Matches CNXML solution. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "75d0503c73a55d2a": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § Review Exercise 273, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "75d1e7588810dfe5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -81265,6 +81353,14 @@
   "7f0326feb3749a4f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7f0600e5727d1bfb": {
+   "verdict": "ok",
+   "note": "KC 1 4.1 § Review Exercise 283, m53713",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -89395,6 +89491,14 @@
     "result": "agrees"
    }
   },
+  "8c0e46f15b18e22d": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Review Exercise 269, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8c124101c7c0a19c": {
    "verdict": "ok",
    "note": "glossary recall: suspensor (fs-idp74663776) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -94582,6 +94686,14 @@
     "result": "agrees"
    }
   },
+  "93dffc7e89bc69a6": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Review Exercise 287, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "93e46ea9614058f5": {
    "verdict": "ok"
   },
@@ -98564,6 +98676,14 @@
    "verdict": "ok",
    "note": "CNXML fs-id1172102030088 SA, source prints no key; selfcheck — figure's 5 numbered stages do not map 1:1 onto the 5 lettered items (stage 4 bundles A and D)"
   },
+  "9a2c4f6155f0a2e2": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Review Exercise 263, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9a2c6ea7f76da473": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98839,6 +98959,14 @@
   "9a8f9c77425d85ab": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9a915ee42c900d03": {
+   "verdict": "ok",
+   "note": "KC 1 3.1 § Review Exercise 419, m53686",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -108218,6 +108346,14 @@
     "result": "agrees"
    }
   },
+  "a95a0d5885e3ba3f": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Review Exercise 275, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a95c6c86f9ccec91": {
    "verdict": "ok",
    "note": "KC 2 9.4 § Saddle Joint, m46394",
@@ -112664,6 +112800,14 @@
    "verdict": "ok",
    "note": "m66430 Critical Thinking Q2 <solution id=fs-idp140338797191968>: 'Hydrogen bonds and van der Waals interactions form weak associations... They provide the structure and shape necessary for proteins and DNA within cells so that they function properly.' Page model answer matches verbatim; both CHECKS clauses restate this with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "b12d2b097f96dbcb": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Review Exercise 281, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b130631a6cbf75b5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -114302,6 +114446,14 @@
   "b3b26a24fd849590": {
    "verdict": "ok",
    "note": "Body Visual Connection m66654 fs-idm62414080 (varicose veins); model answer transcribes the <solution> verbatim; note copy and <exercise> copy are word-identical. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "b3b374bf01627746": {
+   "verdict": "ok",
+   "note": "KC 1 3.7 § Review Exercise 427, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "b3b4975b637f0d32": {
    "verdict": "ok",
@@ -122179,6 +122331,14 @@
     "result": "agrees"
    }
   },
+  "bffe912f25191249": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Review Exercise 423, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c0022972d8d2b178": {
    "verdict": "ok",
    "note": "m66651 fs-idm32162688 CTQ, model answer reuses source solution fs-idm85451968 verbatim; 3 checkpoints each a clause of it. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -122738,6 +122898,14 @@
     "result": "agrees"
    }
   },
+  "c0da016dd1c85e87": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Review Exercise 421, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c0de6bba3e3a61e7": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -122808,6 +122976,14 @@
   "c0f0afc52b48fb21": {
    "verdict": "ok",
    "note": "KC 6 27.3 § Development of the Sexual Organs in the Embryo and Fetus, m46408"
+  },
+  "c0f7b3a93ed96e91": {
+   "verdict": "ok",
+   "note": "KC 1 4.4 § Review Exercise 289, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "c0fce1fe1aec41fd": {
    "verdict": "ok",
@@ -124085,6 +124261,14 @@
   "c326039448ad6cdf": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c32ccfde71598c19": {
+   "verdict": "ok",
+   "note": "KC 1 3.6 § Review Exercise 425, m53686",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -132970,6 +133154,14 @@
     "note": "\"semimetal\" is graded correct: the item's accept holds it, from the body's own \"semimetals or metalloids\" (m68829). Key stands."
    }
   },
+  "d1646e709e6ef7c0": {
+   "verdict": "ok",
+   "note": "KC 1 4.2 § Review Exercise 279, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d1648fa91402bd26": {
    "verdict": "ok",
    "note": "cotangent is odd: cot(-t)=-cot(t)=-√3 | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -139867,6 +140059,14 @@
     "result": "agrees"
    }
   },
+  "dce70660a2773746": {
+   "verdict": "ok",
+   "note": "KC 1 3.1 § Review Exercise 411, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dce815301b3aac8e": {
    "verdict": "ok",
    "note": "Review fs-id2309520, key D = scaphoid, source order",
@@ -144539,6 +144739,14 @@
   "e42c11eb3491242c": {
    "verdict": "ok",
    "note": "KC 5 25.7 § Sympathetic Nerves, m46435"
+  },
+  "e4321b9f798c3aa3": {
+   "verdict": "ok",
+   "note": "KC 1 4.3 § Review Exercise 271, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e43b99f80f540c39": {
    "verdict": "ok",
@@ -151091,6 +151299,14 @@
     "result": "agrees"
    }
   },
+  "eeb0d6c999e8fc93": {
+   "verdict": "ok",
+   "note": "KC 1 3.3 § Review Exercise 413, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eeb6970587008c5d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -151125,6 +151341,14 @@
   "eeca063d463116c8": {
    "verdict": "ok",
    "note": "KC 3 14.1 § body Avery, MacLeod, and McCarty transformation (fs-id2890946), m66386 — parent re-read against the module"
+  },
+  "eecb28281de98139": {
+   "verdict": "ok",
+   "note": "KC 1 4.5 § Review Exercise 277, m53713",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "eed2df56e4916aaf": {
    "verdict": "ok",
@@ -159502,6 +159726,14 @@
    "verdict": "ok",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "fb7c365b900e7dc2": {
+   "verdict": "ok",
+   "note": "KC 1 3.4 § Review Exercise 409, m53686",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
