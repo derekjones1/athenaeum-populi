@@ -215,7 +215,7 @@ class FillInElement extends HTMLElement {
     // The question goes along: a measured quantity's field does not answer a
     // number of its own stem "that value is right" (check-answer.mjs stemEcho).
     // `accept` holds further keys, `;;`-separated, graded as the key is.
-    const status = this._check(latex, this.answer, { mode: this.answerMode, form: this.answerForm, question: this.dataset.question || '', accept: this.dataset.accept || '' });
+    const status = this._check(latex, this.answer, { mode: this.answerMode, form: this.answerForm, question: this.dataset.question || '', accept: this.dataset.accept || '', variables: this.dataset.variables || '' });
     // The key goes along too: a right solution set typed in the other
     // notation earns 'form' with no answerForm declared, and its sentence
     // ("now write it in interval notation") is read off the key.

@@ -2529,7 +2529,7 @@ square-root sections of the algebra books assume nonnegative variables and
 the grader cannot tell the books apart. Closing it needs a per-book or
 per-item switch that turns the convention off for calculus; recommendation,
 add the switch before Volume 2, as its own change with a replay of all three
-algebra books' radical keys.
+algebra books' radical keys. (Closed the same day: the next entry.)
 
 **The kit.** `tools/verify/probe-answer.mjs --runs <n> --file <cases>`
 (many runs, one verdict, an expected verdict a case); `calculus-prep.py
@@ -2548,6 +2548,74 @@ check — authors 256k, 181k, 203k; checkers 166k, 137k, 182k; blind solver
 69k and a second on one item 42k. Errata Clerk 103k. About 2.5 million
 tokens, before the parent, which made the grader, tool, and recipe changes
 itself.
+
+## The grader reads a radical over every real in Precalculus and Calculus — a per-book rule, and the replay of every math key (December 21, 2026)
+
+The limit the Knowledge Check run left standing is closed. The square-root
+sections of the three algebra books assume a variable under a radical is
+nonnegative, so the grader compared a radical at positive points alone, and
+on a calculus page took `\frac{1}{2\sqrt{|x|+4}}` for `\frac{1}{2\sqrt{x+4}}`
+and $x$ for $\sqrt{x^2}$.
+
+**The rule.** `data/grader.json` lists, under `realVariables`, the books
+whose variables run over every real: `math/precalculus` and
+`math/calculus-volume-1`. The `fillin` shortcode reads it and writes
+`data-variables="real"` on each fill-in of those books; the component passes
+it to `checkAnswer(…, { variables: 'real' })`; and every tool that grades an
+item (`lints.mjs`, `verify-section.mjs`, `verify-replay.mjs`,
+`solve-check.mjs`, `ledger-carry.mjs`) reads the same list through
+`graderOptionsFor(file)` in `tools/lib/grader-options.mjs`.
+`probe-answer.mjs` takes `--page <page>` and prints the rule in force; the
+calculus briefs' probe commands all carry it. Under the rule a pair that
+reaches `numericallyEquivalent()` must also agree at the mirrored points
+wherever both sides are real. The rule is held for one outermost
+`checkAnswer()` call, so an accepted key and a list member are graded by it
+too. A book not listed is graded exactly as before.
+
+**One change reaches every book**: at a mirrored point a side that takes a
+square root of a negative is now passed over. The engine multiplies two
+imaginary roots into a real number, so `\sqrt{x}\sqrt{x+1}` "disagreed" with
+`\sqrt{x^2+x}` at $x=-2.47$ where `\sqrt{x}\sqrt{x+5}` was skipped.
+
+**The replay.** Every `fillin` of the five math books — 8,590 items, 14,104
+gradings — was graded by the grader as committed, by the new grader with no
+rule, and by the new grader with the rule: the key as typed and as written,
+each `accept` member, the `answerDisplay`, and, for a key with a radical, a
+fractional power, or a bar, the stem's own expressions, the key with each
+radical written as a power, the key with bars put on its first variable, and
+the key with its bars taken off.
+
+- Old grader against new, no rule: **no verdict changed in any book**.
+- Calculus Volume 1 under the rule (1,391 items, 2,952 gradings): 11
+  changed, every one a key with bars added that is another function below
+  zero and went from `correct` to `incorrect` (`4|x|\sqrt{1-x^2}`,
+  `(2|t|+1)^{-1/2}`, `\frac{4|x|-12}{\sqrt{4x^2-24x+3}}`, the Knowledge
+  Check's `\frac{1}{2\sqrt{|x|+4}}`, …). No key, accepted key, display, or
+  power writing changed.
+- Precalculus under the rule (1,390 items, 2,552 gradings): 2 changed, both
+  the same kind (`\sqrt{|x|+3}-1` in 3.8, `\frac{4|x|}{\sqrt{16x^2+1}}` in
+  6.3). Nothing right was refused, so the book is on the list. **For
+  Derek**: this is a finished book graded more strictly; recommendation,
+  keep it listed — its functions are over the reals and no key leans on the
+  convention. Taking it off is one line of `data/grader.json`.
+- The algebra books under the rule, to show why they are not listed: 12
+  would change in Elementary and Intermediate Algebra, among them stems
+  such as $\sqrt{98a^7b^5}$, which goes from `form` to `incorrect` against
+  its own key $7a^3b^2\sqrt{2ab}$. The convention is theirs and stays.
+
+**Tests.** The grader's (both rules on seventeen pairs, the rule ending
+with its call, an accepted key, a list, a response that does not parse);
+`tools/lib/grader-options.test.mjs` (paths, the list naming real books,
+**every `content/math/calculus-volume-N` listed** — Volume 2 fails it until
+it is added — and the algebra books kept off); the probe's.
+
+**Not changed.** `verify-answers.mjs`, the stem-against-key verifier, still
+samples a radical at positive points in every book: it has no page in hand
+and its engine arithmetic below zero is the kind this grader guards against
+one case at a time. It can pass a calculus key that is right only for
+positive $x$; the checker and the blind solve are what stand against that.
+Recommendation: give it the page and the mirrored points as its own change
+when Volume 2's radical-heavy chapters (trigonometric substitution) begin.
 
 ### Next
 

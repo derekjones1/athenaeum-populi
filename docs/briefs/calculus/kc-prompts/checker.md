@@ -44,7 +44,7 @@ compare, and you say in the report that you did.
    question, the instruction line is carried, the pin a ruling requires is
    there, and no print-only label or `(a)` marker survives.
 3. **The grader.** Probe each fill-in, five runs, one verdict a case —
-   `node tools/verify/probe-answer.mjs --runs 5 --file <your cases.json>`
+   `node tools/verify/probe-answer.mjs --page <the check's page> --runs 5 --file <your cases.json>`
    (a JSON list of `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>"]`)
    — with the key as typed, two other ordinary writings a learner would
    type, the stem's own expression retyped, an unfinished line, a sign

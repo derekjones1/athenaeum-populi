@@ -288,6 +288,7 @@ import {
   SHORTCODE_PARAMS, shortcodeParams, shortcodeParamSpans, shortcodes,
 } from '../lib/content.mjs';
 import { decodeHtmlEntities, hasFileBackedCssImage, htmlAttribute, openTagRe } from '../lib/html.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { duplicatesOf, practiceItems, sameItem, isKnowledgeCheckPage } from '../lib/practice-index.mjs';
 // The figure/table binding the answer ledger builds identity from: a stem
 // that names "the graph above" must have a graph above it.
@@ -3198,7 +3199,7 @@ export function lintHugo(src, filename = '', options = {}) {
       // with it on every function-shaped candidate.
       const printed = candidates
         .find((value) => checkFormAsGraded(value, params.answerForm, params.answer)
-          && checkAnswer(value, params.answer, { mode: params.answerMode, form: params.answerForm }) === 'correct');
+          && checkAnswer(value, params.answer, { mode: params.answerMode, form: params.answerForm, ...graderOptionsFor(filename) }) === 'correct');
       if (printed !== undefined) {
         const remedy = parseAnswerForm(params.answerForm).valid
           ? `the declared answerForm ${JSON.stringify(params.answerForm)} does not rule that value out — tighten it`
@@ -3224,7 +3225,7 @@ export function lintHugo(src, filename = '', options = {}) {
     if (unworked !== null) {
       let verdict;
       try {
-        verdict = checkAnswer(unworked, params.answer, { mode: params.answerMode, form: params.answerForm });
+        verdict = checkAnswer(unworked, params.answer, { mode: params.answerMode, form: params.answerForm, ...graderOptionsFor(filename) });
       } catch {
         verdict = 'error';
       }

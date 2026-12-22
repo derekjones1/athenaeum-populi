@@ -22,15 +22,23 @@
  * functions"), so a shape is ruled on many runs, never one. A sixth member
  * of a case is the verdict expected. Exit 1 when a case gave two verdicts
  * or not the one expected (docs/briefs/calculus/kc-run.md §1).
+ *
+ *   node tools/verify/probe-answer.mjs --page <content page> …
+ *
+ * grades by the rule of that page's book (data/grader.json): a calculus
+ * page's variables run over every real, so `|x|` for `x` beside a radical is
+ * refused there and taken on an algebra page. Give it in either form; every
+ * probe of a calculus item does. The rule in force is printed first.
  */
 import { readFileSync } from 'node:fs';
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 
-export function probe(cases) {
+export function probe(cases, book = {}) {
   return cases.map(([response, key, form, mode, accept]) => {
     let verdict;
     try {
-      verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(accept ? { accept } : {}) });
+      verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(accept ? { accept } : {}), ...book });
     } catch (error) {
       verdict = `threw: ${error.message}`;
     }
@@ -39,9 +47,9 @@ export function probe(cases) {
 }
 
 /** Every case graded `runs` times: { response, key, form, verdicts, expected, ok } per case. */
-export function probeMany(cases, runs = 25) {
+export function probeMany(cases, runs = 25, book = {}) {
   const seen = cases.map(() => new Set());
-  for (let i = 0; i < runs; i += 1) probe(cases.map((entry) => entry.slice(0, 5))).forEach((row, k) => seen[k].add(row.verdict));
+  for (let i = 0; i < runs; i += 1) probe(cases.map((entry) => entry.slice(0, 5)), book).forEach((row, k) => seen[k].add(row.verdict));
   return cases.map((entry, k) => {
     const verdicts = [...seen[k]];
     const expected = entry[5] ?? null;
@@ -49,8 +57,16 @@ export function probeMany(cases, runs = 25) {
   });
 }
 
+const argument = (name) => process.argv[process.argv.indexOf(name) + 1];
+/** `--page <file>`: that book's rule, announced; {} without the flag. */
+function pageRule() {
+  if (!process.argv.includes('--page')) return {};
+  const rule = graderOptionsFor(argument('--page'));
+  console.log(`graded as ${argument('--page')}: ${rule.variables === 'real' ? 'variables over every real' : 'variables under a radical nonnegative'}`);
+  return rule;
+}
+
 if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--runs')) {
-  const argument = (name) => process.argv[process.argv.indexOf(name) + 1];
   const runs = Number(argument('--runs'));
   let cases;
   try {
@@ -60,7 +76,7 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--
     console.error(`probe-answer: ${error.message}`);
     process.exit(2);
   }
-  const rows = probeMany(cases, runs);
+  const rows = probeMany(cases, runs, pageRule());
   for (const row of rows) {
     console.log(`${row.ok ? 'ok  ' : 'FAIL'} ${JSON.stringify(row.response)} vs ${JSON.stringify(row.key)} ${row.form} => ${row.verdicts.join(' | ')}${row.expected ? ` (expected ${row.expected})` : ''}`);
   }
@@ -70,13 +86,13 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--
 } else if (import.meta.url === `file://${process.argv[1]}`) {
   let cases;
   try {
-    cases = JSON.parse(process.argv[2] ?? '');
+    cases = JSON.parse(process.argv.slice(2).filter((entry, i, all) => entry !== '--page' && all[i - 1] !== '--page')[0] ?? '');
     if (!Array.isArray(cases) || cases.some((entry) => !Array.isArray(entry) || entry.length < 2)) throw new Error('not a list of [response, key, form?]');
   } catch (error) {
     console.error(`probe-answer: the argument must be JSON like [["x+1","x+1","expanded"]] — ${error.message}`);
     process.exit(2);
   }
-  for (const row of probe(cases)) {
+  for (const row of probe(cases, pageRule())) {
     console.log(`${JSON.stringify(row.response)} vs ${JSON.stringify(row.key)} ${row.form} => ${row.verdict}`);
   }
 }

@@ -1072,12 +1072,29 @@ Each explains a lint error or a grader behavior an author will still meet:
   graded `correct` against its key, and `|x|\sec^2x` against `x\sec^2x`
   (Calculus Volume 1 Knowledge Checks, December 21, 2026). Where exactly
   one side writes an absolute value, every fixed point and shift is read,
-  and the mirrored points too (`agreesBeyondABar()`) — except in a purely
-  algebraic pair with a radical over a variable, where the square-root
-  sections' nonnegative convention still holds: there `|x|` for `x` is
-  taken (`\frac{1}{2\sqrt{|x|+4}}` for `\frac{1}{2\sqrt{x+4}}`), a standing
-  limit on a calculus key. Probe both for every key in a variable:
-  `node tools/verify/probe-answer.mjs --runs 25 --file <cases.json>`.
+  and the mirrored points too (`agreesBeyondABar()`) — except, in the
+  algebra books, in a purely algebraic pair with a radical over a variable,
+  where the square-root sections' nonnegative convention holds: there `|x|`
+  for `x` is taken. Probe both for every key in a variable:
+  `node tools/verify/probe-answer.mjs --page <the page> --runs 25 --file <cases.json>`.
+- **A variable under a radical is nonnegative in the algebra books and any
+  real in Precalculus and Calculus.** The square-root sections of
+  Prealgebra, Elementary Algebra, and Intermediate Algebra assume it
+  ($\sqrt{x^2}$ is $x$ there, and "Simplify $\sqrt{98a^7b^5}$" is keyed
+  $7a^3b^2\sqrt{2ab}$), so the grader compares a radical at positive points
+  alone. That took `\frac{1}{2\sqrt{|x|+4}}` for the calculus key
+  `\frac{1}{2\sqrt{x+4}}`. `data/grader.json` lists, under
+  `realVariables`, the books graded over every real: there a pair must
+  also agree at the mirrored points, wherever both sides are real
+  (`checkAnswer(…, { variables: 'real' })`), so $x$ for $\sqrt{x^2}$ and
+  `|x|` for `x` beside a radical are refused. The `fillin` shortcode reads
+  the list for the page (`data-variables="real"`) and every tool that
+  grades an item reads it through `graderOptionsFor(file)`
+  (`tools/lib/grader-options.mjs`); a tool that grades without it grades
+  by the algebra rule. **A new calculus volume is added to the list when
+  it is scaffolded** — a test fails until it is — and a probe of a calculus
+  or precalculus key is always given `--page`. The replay that set the list
+  (December 21, 2026) is in `docs/history/math.md`.
 - **Complex arithmetic: author the answer in $a+bi$ form.** The pinned engine
   has two silent defects: it divides by the denominator's modulus rather than
   its square, so $\tfrac{2+5i}{4-i}$ evaluates wrong; and a coefficient times

@@ -128,7 +128,7 @@ one entry per item on your page (a substitution under rule 3 writes
   because the scratch page is one chapter of the range is reported, not
   fixed.)
 - Probe every fill-in key on the real grader, five runs, one verdict a
-  case: `node tools/verify/probe-answer.mjs --runs 5 --file __DIR__/cases.json`
+  case: `node tools/verify/probe-answer.mjs --page <the check's page> --runs 5 --file __DIR__/cases.json`
   (a JSON list of `["<response>","<key>","<form>","<mode>","<accept>","<verdict you expect>"]`)
   — the key as typed, one other ordinary writing, the stem's own
   expression retyped (must NOT be `correct` when it is not the answer), a

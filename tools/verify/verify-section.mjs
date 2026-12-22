@@ -42,6 +42,7 @@ import { checkSortbins, parseSortbinsConfig } from '../../assets/js/lib/text/che
 import { lintHugo } from '../lint/lints.mjs';
 import { lintLeaks } from '../lint/lints-leaks.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { renderMath } from '../lib/katex.mjs';
 import { hasUnpairedDollar, maskCode, mathSpans, shortcodes } from '../lib/content.mjs';
 import { loadPracticeIndexForBook } from '../lib/practice-index.mjs';
@@ -201,7 +202,7 @@ export function verifySection(src, f, { skipLint = false } = {}) {
       // mistagged form: an answer that does not satisfy the shape it declares
       // is one no learner could ever submit, and it fails here rather than in
       // the browser.
-      try { status = checkAnswer(keyAsTyped(p.answer, p.answerForm), p.answer, { mode: p.answerMode, form: p.answerForm }); } catch (e) { status = 'threw: ' + e.message.slice(0, 40); }
+      try { status = checkAnswer(keyAsTyped(p.answer, p.answerForm), p.answer, { mode: p.answerMode, form: p.answerForm, ...graderOptionsFor(f) }); } catch (e) { status = 'threw: ' + e.message.slice(0, 40); }
       if (status === 'form') {
         bad(`${where}: answer ${JSON.stringify(p.answer)} is not written in its own answerForm ${JSON.stringify(p.answerForm)} — the exercise would reject its own answer`);
       } else if (status !== 'correct') {

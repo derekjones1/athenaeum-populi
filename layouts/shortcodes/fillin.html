@@ -59,6 +59,16 @@
   {{- end -}}
 {{- end -}}
 {{- $placeholder := .Get "placeholder" | default "Your answer" -}}
+{{- /* A book listed in data/grader.json (realVariables) is graded over every
+     real: a variable under a radical is not assumed nonnegative, as the
+     algebra books' square-root sections assume it. The tools read the same
+     list (tools/lib/grader-options.mjs). */ -}}
+{{- $pagePath := "" -}}
+{{- with .Page.File -}}{{- $pagePath = .Path -}}{{- end -}}
+{{- $realVariables := false -}}
+{{- range hugo.Data.grader.realVariables -}}
+  {{- if hasPrefix $pagePath (printf "%s/" .) -}}{{- $realVariables = true -}}{{- end -}}
+{{- end -}}
 {{- /* The question travels verbatim, delimiters and all: the component needs
      the `$...$` boundaries to build the field's accessible name — prose kept
      as prose, each math segment serialized to spoken math by MathLive. The
@@ -69,6 +79,7 @@
   data-answer-mode="{{ $answerMode }}"
   {{ with $answerForm }}data-answer-form="{{ . }}"{{ end }}
   {{ with .Get "accept" }}data-accept="{{ . }}"{{ end }}
+  {{ if $realVariables }}data-variables="real"{{ end }}
   data-placeholder="{{ $placeholder }}"
   data-question="{{ $question }}">
   <div class="ap-fillin">

@@ -76,6 +76,7 @@ import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { checkAnswer, checkFormAsGraded, describeFormFeedback } from '../../assets/js/lib/math/check-answer.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 
 // file (repo-relative) + a question prefix that names ONE fillin + the exact
 // printed SPAN that coincides + why that coincidence is sound.
@@ -405,7 +406,7 @@ function replayFile(file) {
         // when a span is really graded.
         graded = true;
         try {
-          if (checkAnswer(spelling, answer, { mode: sc.params.answerMode, form: sc.params.answerForm }) === 'correct') {
+          if (checkAnswer(spelling, answer, { mode: sc.params.answerMode, form: sc.params.answerForm, ...graderOptionsFor(rel) }) === 'correct') {
             const line = src.slice(0, sc.index).split('\n').length;
             failures.push(`${rel}:${line} accepts its own printed ${JSON.stringify(spelling.slice(0, 50))} (answerForm=${JSON.stringify(sc.params.answerForm || '')})`);
             break;

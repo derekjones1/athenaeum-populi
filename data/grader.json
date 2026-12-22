@@ -1,0 +1,7 @@
+{
+  "//": "Per-book grading rules, read by layouts/shortcodes/fillin.html (the page) and tools/lib/grader-options.mjs (every tool that grades a page's items). realVariables: books, as paths under content/, whose variables run over every real number, so a radical is also compared below zero (checkAnswer's `variables: 'real'`). A book not listed keeps the algebra books' convention that a variable under a square root is nonnegative.",
+  "realVariables": [
+    "math/precalculus",
+    "math/calculus-volume-1"
+  ]
+}

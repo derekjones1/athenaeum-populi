@@ -32,7 +32,10 @@ chapter Derek approves.
    shape classes are a reading aid: open the CNXML for any class the rulings
    do not cover.
 3. **Rule every new answer shape before the wave, on the grader**:
-   `node tools/verify/probe-answer.mjs '[[response,key,form],…]'` with the
+   `node tools/verify/probe-answer.mjs --page <a page of the chapter> '[[response,key,form],…]'`
+   (`--page` makes the probe grade by the book's rule in `data/grader.json`,
+   a variable under a radical any real; the first line printed names the
+   rule in force) with the
    key as typed, a second ordinary writing of it, the stem's expression
    retyped, and a wrong answer. A shape the grader cannot take is a grader
    change with its tests, or a ruling for a multiple choice — decided here,

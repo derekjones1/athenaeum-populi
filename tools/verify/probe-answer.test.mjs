@@ -29,3 +29,10 @@ test('probeMany grades each case many times and holds it to one expected verdict
   assert.deepEqual(rows.map((row) => row.ok), [true, true, false]);
   assert.deepEqual(rows[2].verdicts, ['incorrect']);
 });
+
+test('a probe given a book\'s rule grades as that book\'s pages do', () => {
+  const cases = [['\\frac{1}{2\\sqrt{|x|+4}}', '\\frac{1}{2\\sqrt{x+4}}']];
+  assert.equal(probe(cases)[0].verdict, 'correct', 'the algebra books\' rule');
+  assert.equal(probe(cases, { variables: 'real' })[0].verdict, 'incorrect', 'a calculus page');
+  assert.equal(probeMany([[...cases[0], null, null, null, 'incorrect']], 3, { variables: 'real' })[0].ok, true);
+});

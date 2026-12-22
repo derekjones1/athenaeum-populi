@@ -42,7 +42,8 @@ Take the page's graded and self-check counts from
    SOLVE IT YOURSELF without looking at the key (compute with a script —
    never mental arithmetic), then compare with the page key and the source
    `<solution>`. For each `fillin`, run the probe
-   (`node tools/verify/probe-answer.mjs '[[response,key,form],…]'`)
+   (`node tools/verify/probe-answer.mjs --page <your page> '[[response,key,form],…]'`;
+   always with `--page`, which grades by the book's rule)
    on: the key as a learner would type it, one other ordinary writing of
    the right answer (must be `correct` or `form` with a sensible form), the
    stem's own expression retyped (must not be `correct`), and one plausible

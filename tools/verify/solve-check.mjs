@@ -84,6 +84,7 @@ import { NUCLEAR_MASS_MISSING } from '../../assets/js/lib/text/check-nuclear.mjs
 import { normalizeText } from '../lib/openstax-source.mjs';
 import { checkSortbins, parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs';
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { analyzeFillin } from './verify-answers.mjs';
 
 export const SOLVED_KINDS = Object.freeze(['multiplechoice', 'textin', 'sortbins', 'fillin']);
@@ -265,7 +266,7 @@ export function gradeAnswer(exercise, written) {
     if (typeof written !== 'string' || !written.trim()) return { status: 'unrecognized', detail: 'a fillin answer is the LaTeX a learner would type' };
     let verdict;
     try {
-      verdict = checkAnswer(written, exercise.params.answer || '', { mode: exercise.params.answerMode, form: exercise.params.answerForm });
+      verdict = checkAnswer(written, exercise.params.answer || '', { mode: exercise.params.answerMode, form: exercise.params.answerForm, ...graderOptionsFor(exercise.path) });
     } catch (error) {
       return { status: 'unrecognized', detail: `grader threw on "${written}": ${error.message.slice(0, 80)}` };
     }
@@ -283,7 +284,7 @@ export function gradeAnswer(exercise, written) {
       if (ALLOWANCE.test(form)) {
         let exact;
         try {
-          exact = checkAnswer(written, exercise.params.answer || '', { mode: exercise.params.answerMode, form: form.replace(ALLOWANCE, '$1last-digit:0$2') });
+          exact = checkAnswer(written, exercise.params.answer || '', { mode: exercise.params.answerMode, form: form.replace(ALLOWANCE, '$1last-digit:0$2'), ...graderOptionsFor(exercise.path) });
         } catch { exact = 'correct'; }
         if (exact !== 'correct' && exact !== 'form') agreed.allowance = `solver: "${written}"; key: "${exercise.params.answer}"`;
       }

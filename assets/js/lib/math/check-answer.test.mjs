@@ -6163,8 +6163,9 @@ test('a bar written on one side only is read past its kink and below zero', () =
     [R`\left|x\right|\csc x`, R`x\csc x`, 'incorrect'],
     [R`\cot\left|x\right|`, R`\cot x`, 'incorrect'],
     [R`\sec\left|x\right|`, R`\sec x`, 'correct'],
-    // the square-root sections' nonnegative convention still holds where a
-    // radical over a variable is written: a standing limit on a calculus key
+    // the square-root sections' nonnegative convention holds where a radical
+    // over a variable is written — the default, and the algebra books' rule;
+    // a calculus page turns it off (`variables: 'real'`, tested below)
     [R`\left|x\right|`, R`\sqrt{x^2}`, 'correct'],
     [R`\frac{1}{2\sqrt{\left|x\right|+4}}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct'],
     // beside a trigonometric or inverse trigonometric function it does not
@@ -6190,4 +6191,55 @@ test('a bar written on one side only is read past its kink and below zero', () =
     const verdicts = new Set(Array.from({ length: 10 }, () => checkAnswer(response, key, { form: 'plus-constant' })));
     assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
   }
+});
+
+test("a book whose variables run over every real reads a radical below zero as well (variables: 'real')", () => {
+  const R = String.raw;
+  // [response, key, the algebra books' verdict, the calculus verdict]
+  const rows = [
+    // the limit that stood on a calculus key: |x| for x in a purely algebraic pair with a radical
+    [R`\frac{1}{2\sqrt{\left|x\right|+4}}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct', 'incorrect'],
+    [R`\frac{4\left|x\right|-12}{\sqrt{4x^2-24x+3}}`, R`\frac{4x-12}{\sqrt{4x^2-24x+3}}`, 'correct', 'incorrect'],
+    [R`(2\left|t\right|+1)^{-1/2}`, R`(2t+1)^{-1/2}`, 'correct', 'incorrect'],
+    [R`4\left|x\right|\sqrt{1-x^2}`, R`4x\sqrt{1-x^2}`, 'correct', 'incorrect'],
+    // with no bar at all: the square root of a square is the absolute value
+    [R`x`, R`\sqrt{x^2}`, 'correct', 'incorrect'],
+    [R`\left|x\right|`, R`\sqrt{x^2}`, 'correct', 'correct'],
+    [R`x\sqrt{x^2+1}`, R`\sqrt{x^4+x^2}`, 'correct', 'incorrect'],
+    [R`\left|x\right|\sqrt{x^2+1}`, R`\sqrt{x^4+x^2}`, 'correct', 'correct'],
+    // the right rewritings of a radical key stay right
+    [R`\frac{\sqrt{x+4}}{2(x+4)}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct', 'correct'],
+    [R`\frac12(x+4)^{-\frac12}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct', 'correct'],
+    [R`4x^3\sqrt{x}`, R`\sqrt{16x^7}`, 'correct', 'correct'],
+    [R`x^{\frac23}`, R`\sqrt[3]{x^2}`, 'correct', 'correct'],
+    [R`\frac{1}{3x^{\frac23}}`, R`\frac{1}{3\sqrt[3]{x^2}}`, 'correct', 'correct'],
+    [R`\frac{\sqrt{x}}{x}`, R`\frac{1}{\sqrt{x}}`, 'correct', 'correct'],
+    // bars that the radicand already makes redundant
+    [R`\frac{\sqrt{x}}{\left|x\right|}`, R`\frac{1}{\sqrt{x}}`, 'correct', 'correct'],
+    // a point where either side takes a square root of a negative is outside
+    // the common domain, whatever real number the engine's product comes to
+    [R`\sqrt{x}\sqrt{x+1}`, R`\sqrt{x^2+x}`, 'correct', 'correct'],
+    [R`\sqrt{x}\sqrt{y}`, R`\sqrt{xy}`, 'correct', 'correct'],
+  ];
+  for (const [response, key, algebra, calculus] of rows) {
+    assert.equal(checkAnswer(response, key), algebra, `${response} vs ${key}, the default`);
+    assert.equal(checkAnswer(response, key, { variables: 'real' }), calculus, `${response} vs ${key}, variables: real`);
+    assert.equal(checkAnswer(response, key), algebra, `${response} vs ${key}: the rule ends with its call`);
+  }
+});
+
+test("variables: 'real' reaches an accepted key and a list member, and never outlives a call that throws", () => {
+  const R = String.raw;
+  const real = { variables: 'real' };
+  // the accepted key is graded by the same rule as the key
+  assert.equal(checkAnswer(R`\sqrt{\left|x\right|+4}`, R`(x+4)^{\frac12}`, { accept: R`\sqrt{x+4}` }), 'correct');
+  assert.equal(checkAnswer(R`\sqrt{\left|x\right|+4}`, R`(x+4)^{\frac12}`, { accept: R`\sqrt{x+4}`, ...real }), 'incorrect');
+  assert.equal(checkAnswer(R`\sqrt{x+4}`, R`(x+4)^{\frac12}`, { accept: R`\sqrt{x+4}`, ...real }), 'correct');
+  // each member of a list
+  assert.equal(checkAnswer(R`\sqrt{x+4},x`, R`x,\sqrt{x+4}`, { mode: 'unordered', ...real }), 'correct');
+  assert.equal(checkAnswer(R`\sqrt{\left|x\right|+4},x`, R`x,\sqrt{x+4}`, { mode: 'unordered', ...real }), 'incorrect');
+  assert.equal(checkAnswer(R`\sqrt{\left|x\right|+4},x`, R`x,\sqrt{x+4}`, { mode: 'unordered' }), 'correct');
+  // a response that does not parse, then the default again
+  assert.equal(checkAnswer(R`\frac{`, R`\sqrt{x^2}`, real), 'invalid');
+  assert.equal(checkAnswer(R`x`, R`\sqrt{x^2}`), 'correct');
 });

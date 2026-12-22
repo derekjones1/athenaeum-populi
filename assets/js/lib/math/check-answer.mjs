@@ -1243,6 +1243,23 @@ const logarithmOverSymbolDenominator = (expr) => containsLogarithm(expr) && symb
 // from the small integers the corpus uses in denominators like `x - 3`, so a
 // singularity at one point cannot exhaust the sample set.
 const SAMPLE_POINTS = [2.47, 0.61, 7.83, 1.19, 4.52, 0.23, 9.41];
+
+/**
+ * The book's rule for a variable under a radical. The square-root sections
+ * of the algebra books assume it nonnegative, so `\sqrt{x^2}` is `x` there
+ * and the positive points decide; that is the default. A calculus variable
+ * runs over every real: `\sqrt{x^2}` is `|x|`, and against the key
+ * `\frac{1}{2\sqrt{x+4}}` the response `\frac{1}{2\sqrt{|x|+4}}` is another
+ * function, which the default graded `correct`. A book listed in
+ * data/grader.json (`realVariables`) is graded with
+ * `checkAnswer(…, { variables: 'real' })`: every pair that reaches
+ * numericallyEquivalent() must also agree at the mirrored points
+ * (agreesAtNegativePoints), wherever both sides are real there. Held for the
+ * length of one outermost checkAnswer() call, so the gradings that call
+ * makes of its own — an accepted key, a list member, a reflected pair — are
+ * read by the same rule whatever options they pass (December 21, 2026).
+ */
+let realVariables = false;
 const SAMPLE_TOLERANCE = 1e-9;
 const SAMPLES_REQUIRED = 3;
 
@@ -1331,7 +1348,7 @@ function numericallyEquivalent(studentExpr, answerExpr) {
   }
   if (agreed < SAMPLES_REQUIRED) return false;
   if (!agreesBeyondABar(vars, studentExpr, answerExpr, options)) return false;
-  return !negativesInScope(answerExpr) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
+  return !(realVariables || negativesInScope(answerExpr)) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
 }
 
 /**
@@ -1358,7 +1375,7 @@ function agreesBeyondABar(vars, studentExpr, answerExpr, options) {
       if (samplePointVerdict(studentExpr, answerExpr, assignment, options) === 'disagree') return false;
     }
   }
-  if ((radicalOverSymbol(studentExpr) || radicalOverSymbol(answerExpr))
+  if (!realVariables && (radicalOverSymbol(studentExpr) || radicalOverSymbol(answerExpr))
     && !transcendentalOverSymbol(studentExpr) && !transcendentalOverSymbol(answerExpr)) return true;
   return agreesAtNegativePoints(vars, studentExpr, answerExpr);
 }
@@ -1636,6 +1653,12 @@ function agreesAtNegativePoints(vars, studentExpr, answerExpr) {
       // Each side is evaluated on its own: the engine may fold the
       // difference into one fractional power (`c^3\sqrt[3]{c}` → `c^{10/3}`)
       // that is non-real at a negative point where both sides are real.
+      // A side that takes a square root of a negative there is outside the
+      // common domain whatever its value: the engine multiplies two
+      // imaginary roots into a real, so `\sqrt{x}\sqrt{x+1}` was the real
+      // −1.9 at x = −2.47 and "disagreed" with `\sqrt{x^2+x}`, where
+      // `\sqrt{x}\sqrt{x+5}`, imaginary there, was skipped.
+      if ([studentExpr, answerExpr].some((side) => outsideRealDomain(side, assignment))) continue;
       const values = [studentExpr, answerExpr].map((side) => sampleValue(side, assignment));
       if (!values.every((v) => Number.isFinite(v.re) && Number.isFinite(v.im)
         && Math.abs(v.im) <= SAMPLE_TOLERANCE)) continue;
@@ -10376,13 +10399,19 @@ function forgetGradedSymbols() {
 }
 
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
-  if (gradingDepth === 0) forgetGradedSymbols();
+  if (gradingDepth === 0) {
+    forgetGradedSymbols();
+    realVariables = options.variables === 'real';
+  }
   gradingDepth += 1;
   try {
     return gradeWithAccepted(studentRaw, answerRaw, options);
   } finally {
     gradingDepth -= 1;
-    if (gradingDepth === 0) forgetGradedSymbols();
+    if (gradingDepth === 0) {
+      forgetGradedSymbols();
+      realVariables = false;
+    }
   }
 }
 

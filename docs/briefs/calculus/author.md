@@ -85,7 +85,7 @@ element the table does not cover; do not improvise one.
   Report an ask no ruling covers; do not improvise a shape.
 - Every fill-in key: probe the key as typed, the retyped stem expression,
   and one half-worked line through the real grader:
-  `node tools/verify/probe-answer.mjs '[["<response>","<key>","<form or empty>"]]'`
+  `node tools/verify/probe-answer.mjs --page <your page> '[["<response>","<key>","<form or empty>"]]'`
   (JSON, so each LaTeX backslash is doubled). The key must print `correct`,
   the retype and the half-worked line `form` or `incorrect`.
 - Hints: every item has one; it names the method or the place to look,

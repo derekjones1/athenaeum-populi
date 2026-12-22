@@ -60,7 +60,9 @@ A volume takes one check per half of the book (Volume 1: chapters 1–3 and
 3. **Rule every answer shape on the grader**, before any author starts:
    a cases file of `[response, key, form, mode, accept, expected verdict]`
    rows for every keyed answer of the pool that is not a plain number, run
-   `node tools/verify/probe-answer.mjs --runs 25 --file <cases.json>`. One
+   `node tools/verify/probe-answer.mjs --page <the check's page> --runs 25 --file <cases.json>`
+   (`--page` makes the probe grade by the book's rule, a variable under a
+   radical any real; without it `|x|` for `x` beside a radical passes). One
    verdict a case over the runs is required (`math.md`, "The engine's
    `isEqual()` guesses on hyperbolic functions"). For each key in a
    variable include: a second ordinary writing; the stem retyped; a sign
@@ -182,10 +184,10 @@ playbook with Chemistry's recipe as its shape).**
   under `plus-constant` (the sampler stopped at its first three or four
   points, all below 9); `|x|\sec^2x` for `x\sec^2x`; and `|x|` for `x`
   beside a radical and a trigonometric or inverse trigonometric function.
-  One limit stands: against a purely algebraic key with a radical, `|x|`
-  for `x` is still taken (the square-root sections' nonnegative
-  convention), so `\frac{1}{2\sqrt{|x|+4}}` grades `correct` against
-  `\frac{1}{2\sqrt{x+4}}`.
+  The one limit that stood then — `|x|` for `x` against a purely algebraic
+  key with a radical, by the algebra books' nonnegative convention — was
+  closed the same day: the book is listed in `data/grader.json`
+  (`realVariables`), and a probe given `--page` grades by that rule.
 - **`calculus-prep.py pages` did not render the review set** and the first
   run facts named the wrong pages for all three chapters; it now writes
   `r-NNN.png` and the key's overflow page.

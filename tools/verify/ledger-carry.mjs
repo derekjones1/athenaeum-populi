@@ -72,6 +72,7 @@ import { join, relative, resolve } from 'node:path';
 import { checkAnswer, keyAsTyped } from '../../assets/js/lib/math/check-answer.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import { parseCliArgs } from '../lib/cli.mjs';
+import { graderOptionsFor } from '../lib/grader-options.mjs';
 import { maskCode, shortcodes, walkMarkdown } from '../lib/content.mjs';
 import { figureLikeBlocks } from '../lib/exercise-context.mjs';
 import { LedgerFormatError } from '../lib/ledger.mjs';
@@ -145,7 +146,7 @@ export function formNeutral(before, now) {
   if (now.kind !== 'fillin') return false;
   const answer = now.params?.answer ?? '';
   try {
-    return checkAnswer(keyAsTyped(answer, form), answer, { mode: now.params?.answerMode, form }) === 'correct';
+    return checkAnswer(keyAsTyped(answer, form), answer, { mode: now.params?.answerMode, form, ...graderOptionsFor(now.path) }) === 'correct';
   } catch {
     return false;
   }
