@@ -2,7 +2,7 @@
 title: Applications of Derivatives
 description: Related rates, linear approximations and differentials, maxima and minima, the Mean Value Theorem, the shape of a graph, limits at infinity and asymptotes, applied optimization, L’Hôpital’s rule, Newton’s method, and antiderivatives.
 source_chapter: "4"
-weight: 4
+weight: 5
 ---
 
 A rocket is being launched from the ground and cameras are recording the

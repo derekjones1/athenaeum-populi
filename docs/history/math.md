@@ -2440,3 +2440,118 @@ such a pair is now read below zero as well. A pair with no hyperbolic
 function is graded as before. The lesson is in `docs/subjects/math.md`
 ("The engine's `isEqual()` guesses on hyperbolic functions"). No key, stem,
 or option on the page changed.
+
+## Calculus Volume 1 — the two Knowledge Checks, Chapters 1–3 and Chapters 4–6, and the recipe for a calculus check (December 21, 2026)
+
+The book's last pages: `knowledge-check-01-03.md` (46 items: Chapter 1 has
+18, Chapter 2 has 12, Chapter 3 has 16) and `knowledge-check-04-06.md` (61
+items: 22, 17, and 22). Every one of the 45 sections has at least one item
+and no item has a hint. The first check was a pilot, run from
+`docs/knowledge-check-playbook-math.md` with Chemistry's `kc-run.md` as its
+shape; what it taught is `docs/briefs/calculus/kc-run.md` with the prompts in
+`kc-prompts/` beside it, and the second check was run by that recipe.
+`CLAUDE.md`, `docs/subjects/calculus.md`, and the math playbook point to it.
+
+**The source.** A chapter's Chapter Review Exercises are one mixed list at
+the end of its last section module, 25 to 28 exercises with 12 to 14 keyed,
+not grouped by section. All 78 keyed exercises were read; 77 are asked
+(Chapter 1's exercise on the population of Ocean City, keyed to calendar
+dates, is not), several as more than one item. Each was placed under the
+section a learner who missed it should re-read.
+
+**Two sections have no keyed review exercise, 3.8 and 6.7**, and each
+section's page already asks every keyed end-of-section exercise, which the
+check's duplicate-stem lint refuses to repeat. Each takes one keyed
+end-of-section exercise asked for its printed derivative at a point the page
+does not print (3.8: exercise 305 at $(0,4)$; 6.7: exercise 323 at
+$x=\tfrac12$). They are the two items of the 107 whose value the Answer Key
+does not print outright; each page's callout and footer say so. **For
+Derek**: the alternatives are a section heading with no item, or lifting the
+duplicate lint for a sourced repeat. Recommendation: keep the two items —
+the printed key still backs each, and three readers reached each value.
+
+**All six keyed true/false statements of Chapters 1–3 are false** (Chapters
+4–6: three true, three false). `calculus.md` ruling 8 would add an author
+item for the other verdict; a check's pool is source-keyed only, so none was
+written. **For Derek**: recommendation, leave it; the alternative is one
+unkeyed true statement of the review set on the first check (review 370,
+"If a function is differentiable, it is continuous", a theorem 3.2 states).
+
+**The checkers** (one fresh reader a chapter) agreed with every key.
+Settled findings, first check: the two domain-and-range items on
+$\ln(x-5)$ moved from 1.1 to 1.5 and the tangent line to $x+e^x-1/x$ from
+3.1 to 3.9, where the rule each needs is taught; the head's claim that every
+question is a review exercise reworded; the hurricane table given its title
+and source line; a footer clause that named the inverse of $1/x$ reworded,
+since it answered a question. Second check: the zeros choice for
+$1/(x(x+1)^2)$ printed the vertical-asymptote key in its options and was
+dropped, an inflection option reworded, and the horizontal asymptote made a
+choice so that "none" is not always the key; the $f'$ graph's last point
+moved to the height its label states; the two exact values of 6.4 given the
+antiderivative each needs, which the volume never supplies (**For Derek**:
+a sentence in the stem, not a hint; the alternative is the source's bare
+wording, under which a learner cannot reach the exact key by the book's
+methods — recommendation, keep the sentence). The parent cut Section 4.5
+from eleven items to seven: two of the four parts of each interval
+exercise.
+
+**The blind solves** (one fresh Fable solver a page): 46 of 46 and 60 of 61
+agreed at once. The one flag was the car compactor: "walls move toward each
+other at a rate of 0.25 m/sec" also reads as each wall moving at 0.25, which
+gives $+\tfrac14$ where the source keys a decrease of 0.125. The printed key
+settles the source's reading; the stem now says that the length and the
+width each decrease at 0.25 m/sec, the footer says so, and a second fresh
+solver answered the reworded item with the key and no flag.
+
+**Corrected keys.** The 1980 cost of RAM is keyed \$6,328,125: the table's
+changes sum to −6,328,113 and the 2010 cost is \$12, and the source prints
+the size of the change alone (author, checker, and solver each reached it).
+The inverses of $1/x$ and $x^2+3x+4$ are keyed in $x$ where the source
+prints $y$; the cooling constant is asked per minute. Each has its
+`reconciliation-decisions.json` entry.
+
+**Errata**: entries 4445–4458 (fourteen), with six more reviewed and not
+errata, among them two places where the PDF differs from the CNXML.
+
+**The grader.** The probes before each wave ran every case 25 times; no
+case gave two verdicts. They did find wrong answers taken, fixed in
+`check-answer.mjs` with tests (`agreesBeyondABar`): the sampler stopped at
+its first three points (four under `plus-constant`), all below 9, so an
+answer that leaves the key only past $x=9$ graded `correct` against a key
+with a radical or a `+C`; `|x|\sec^2x` passed for `x\sec^2x`; and `|x|`
+passed for `x` beside a radical together with a trigonometric or inverse
+trigonometric function. A bar written on one side only is now read at every
+point and shift and, unless the pair is purely algebraic with a radical, at
+the mirrored points. **One limit stands, for Derek**: against a purely
+algebraic key with a radical, `|x|` for `x` is still taken
+(`\frac{1}{2\sqrt{|x|+4}}` against `\frac{1}{2\sqrt{x+4}}`), because the
+square-root sections of the algebra books assume nonnegative variables and
+the grader cannot tell the books apart. Closing it needs a per-book or
+per-item switch that turns the convention off for calculus; recommendation,
+add the switch before Volume 2, as its own change with a replay of all three
+algebra books' radical keys.
+
+**The kit.** `tools/verify/probe-answer.mjs --runs <n> --file <cases>`
+(many runs, one verdict, an expected verdict a case); `calculus-prep.py
+pages` renders the chapter review as `r-NNN.png` and the key's overflow page
+(the first run facts named the wrong pages for all three chapters);
+`verify-answers.mjs` no longer reads the `^{-1}` of an inverse sine as an
+inverse function to find; one sound coincidence (the break-even key 100 in
+"\$1000 for 100 shirts"). Of `npm run kc`, `assemble`, `weights`, and
+`notes` serve a math book; `sources` and `verify:source-keys` do not read a
+calculus check, so the checker's three-way comparison is the source gate;
+`leaks` is read with the true/false keys filtered out.
+
+**Cost**, each agent's figure as reported: first check — authors 191k, 215k,
+218k (one round each); checkers 144k, 140k, 187k; blind solver 62k. Second
+check — authors 256k, 181k, 203k; checkers 166k, 137k, 182k; blind solver
+69k and a second on one item 42k. Errata Clerk 103k. About 2.5 million
+tokens, before the parent, which made the grader, tool, and recipe changes
+itself.
+
+### Next
+
+Marking the book `complete` (the source lock's `authoringStatus` and the
+cover's `authoring_status`), the merge into `main`, and the push are
+Derek's. Then Calculus Volume 2, whose checks run from
+`docs/briefs/calculus/kc-run.md`.

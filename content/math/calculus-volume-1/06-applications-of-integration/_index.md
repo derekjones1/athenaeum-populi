@@ -2,7 +2,7 @@
 title: Applications of Integration
 description: Areas between curves, volumes by slicing and by cylindrical shells, arc length and surface area, mass, work, and hydrostatic force, moments and centers of mass, the natural logarithm as an integral, exponential growth and decay, and the calculus of the hyperbolic functions, a chapter on the geometric and physical applications of the definite integral.
 source_chapter: "6"
-weight: 6
+weight: 7
 ---
 
 The Hoover Dam is an engineering marvel. When Lake Mead, the reservoir behind

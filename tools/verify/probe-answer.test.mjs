@@ -3,7 +3,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { probe } from './probe-answer.mjs';
+import { probe, probeMany } from './probe-answer.mjs';
 
 test('the probe reports the real grader\'s verdict for each case', () => {
   const [key, retype, wrong, infinite, refused] = probe([
@@ -18,4 +18,14 @@ test('the probe reports the real grader\'s verdict for each case', () => {
   assert.equal(wrong.verdict, 'incorrect');
   assert.equal(infinite.verdict, 'correct', 'an infinite key grades with no form');
   assert.equal(refused.verdict, 'form', 'decimal refuses an infinite key');
+});
+
+test('probeMany grades each case many times and holds it to one expected verdict', () => {
+  const rows = probeMany([
+    ['\\frac{e^x-e^{-x}}{2}', '\\sinh x', null, null, null, 'correct'],
+    ['\\left|x\\right|\\sec^2(x)', 'x\\sec^2(x)', null, null, null, 'incorrect'],
+    ['6', '5', 'decimal', null, null, 'correct'],
+  ], 10);
+  assert.deepEqual(rows.map((row) => row.ok), [true, true, false]);
+  assert.deepEqual(rows[2].verdicts, ['incorrect']);
 });

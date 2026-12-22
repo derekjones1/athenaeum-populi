@@ -13,7 +13,17 @@
  * the key as typed, the stem's own expression retyped, and a half-worked
  * line; a parent probes a new answer shape before ruling on it
  * (docs/briefs/calculus/run.md).
+ *
+ *   node tools/verify/probe-answer.mjs --runs <n> --file <cases.json>
+ *
+ * grades every case n times and prints the SET of verdicts each gave: the
+ * engine has given one comparison both verdicts from call to call
+ * (docs/subjects/math.md, "The engine's `isEqual()` guesses on hyperbolic
+ * functions"), so a shape is ruled on many runs, never one. A sixth member
+ * of a case is the verdict expected. Exit 1 when a case gave two verdicts
+ * or not the one expected (docs/briefs/calculus/kc-run.md §1).
  */
+import { readFileSync } from 'node:fs';
 import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
 
 export function probe(cases) {
@@ -28,7 +38,36 @@ export function probe(cases) {
   });
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+/** Every case graded `runs` times: { response, key, form, verdicts, expected, ok } per case. */
+export function probeMany(cases, runs = 25) {
+  const seen = cases.map(() => new Set());
+  for (let i = 0; i < runs; i += 1) probe(cases.map((entry) => entry.slice(0, 5))).forEach((row, k) => seen[k].add(row.verdict));
+  return cases.map((entry, k) => {
+    const verdicts = [...seen[k]];
+    const expected = entry[5] ?? null;
+    return { response: entry[0], key: entry[1], form: [entry[2], entry[3]].filter(Boolean).join(' '), verdicts, expected, ok: verdicts.length === 1 && (!expected || verdicts[0] === expected) };
+  });
+}
+
+if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--runs')) {
+  const argument = (name) => process.argv[process.argv.indexOf(name) + 1];
+  const runs = Number(argument('--runs'));
+  let cases;
+  try {
+    cases = JSON.parse(readFileSync(argument('--file'), 'utf8'));
+    if (!Number.isInteger(runs) || runs < 1 || !Array.isArray(cases) || cases.some((entry) => !Array.isArray(entry) || entry.length < 2)) throw new Error('not --runs <n> --file <a JSON list of [response, key, form?, mode?, accept?, expected?]>');
+  } catch (error) {
+    console.error(`probe-answer: ${error.message}`);
+    process.exit(2);
+  }
+  const rows = probeMany(cases, runs);
+  for (const row of rows) {
+    console.log(`${row.ok ? 'ok  ' : 'FAIL'} ${JSON.stringify(row.response)} vs ${JSON.stringify(row.key)} ${row.form} => ${row.verdicts.join(' | ')}${row.expected ? ` (expected ${row.expected})` : ''}`);
+  }
+  const bad = rows.filter((row) => !row.ok).length;
+  console.log(bad ? `${bad} case(s) gave two verdicts or not the one expected` : `all ${rows.length} case(s): one verdict each over ${runs} run(s)`);
+  process.exit(bad ? 1 : 0);
+} else if (import.meta.url === `file://${process.argv[1]}`) {
   let cases;
   try {
     cases = JSON.parse(process.argv[2] ?? '');

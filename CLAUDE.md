@@ -43,6 +43,9 @@ follow `docs/briefs/calculus/run.md`: the briefs beside it, the book's rules
 in `docs/subjects/calculus.md` on top of `math.md`, every new answer shape
 ruled on the grader (`tools/verify/probe-answer.mjs`) before the wave, an
 independent checker per section, and the blind solve of every graded item.
+A volume's Knowledge Checks follow the last chapter of each half of the
+book ("author the Knowledge Check for chapters X–Y of Calculus Volume V"):
+`docs/briefs/calculus/kc-run.md` and the prompts in `kc-prompts/` beside it.
 
 To edit or re-review a finished book's page, follow `docs/re-review/README.md`
 and record the run in the subject's `docs/history/` file.

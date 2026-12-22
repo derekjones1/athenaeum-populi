@@ -960,7 +960,10 @@ function checkFunctionCombination(question, answer) {
  * passing verifies; a wrong inverse fails both.
  */
 function checkInverseFormula(question, answer) {
-  if (!/\^\{?-1\}?\(\s*[a-zA-Z]\s*\)/.test(unfenced(question)) && !/\bthe inverse of\b/i.test(question)) return null;
+  // `f^{-1}(x)` after a one-letter function name — never the `^{-1}` of an
+  // inverse trigonometric function (`\sin^{-1}(x)` in a function to
+  // differentiate: Calculus Volume 1 Knowledge Check 1–3, December 21, 2026).
+  if (!/(?<![a-zA-Z\\])[a-zA-Z]\^\{?-1\}?\(\s*[a-zA-Z]\s*\)/.test(unfenced(question)) && !/\bthe inverse of\b/i.test(question)) return null;
   const defs = printedDefinitions(question);
   if (defs.size !== 1) return null;
   const def = [...defs.values()][0];

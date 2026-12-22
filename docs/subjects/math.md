@@ -1066,6 +1066,18 @@ Each explains a lint error or a grader behavior an author will still meet:
   as well, where the radicals chapters' nonnegative convention does not hold
   ($\sqrt{\cosh^2x-1}$ is $|\sinh x|,$ not $\sinh x$). Probe a kink outside
   the sampled interval too.
+- **A bar written on one side only is read past its kink and below zero.**
+  The sampler stops at its first three agreeing points (four under
+  `plus-constant`), all below 9, so `\frac{1}{2\sqrt{x+4}}+|x-9|-(9-x)`
+  graded `correct` against its key, and `|x|\sec^2x` against `x\sec^2x`
+  (Calculus Volume 1 Knowledge Checks, December 21, 2026). Where exactly
+  one side writes an absolute value, every fixed point and shift is read,
+  and the mirrored points too (`agreesBeyondABar()`) — except in a purely
+  algebraic pair with a radical over a variable, where the square-root
+  sections' nonnegative convention still holds: there `|x|` for `x` is
+  taken (`\frac{1}{2\sqrt{|x|+4}}` for `\frac{1}{2\sqrt{x+4}}`), a standing
+  limit on a calculus key. Probe both for every key in a variable:
+  `node tools/verify/probe-answer.mjs --runs 25 --file <cases.json>`.
 - **Complex arithmetic: author the answer in $a+bi$ form.** The pinned engine
   has two silent defects: it divides by the denominator's modulus rather than
   its square, so $\tfrac{2+5i}{4-i}$ evaluates wrong; and a coefficient times

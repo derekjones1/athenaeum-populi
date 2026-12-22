@@ -10,6 +10,11 @@ mathematics books; the life-sciences books use
 `docs/knowledge-check-playbook-life-sciences.md` and Chemistry 2e uses
 `docs/knowledge-check-playbook-chemistry.md`.
 
+A Calculus volume's check is run from `docs/briefs/calculus/kc-run.md`: its
+review sets are one mixed list a chapter, not grouped by section, and
+`kc-prompts/author.md` beside the recipe says how an exercise is placed and
+what stands under a section the keyed pool does not reach.
+
 ## Placement
 
 The placement and identity rules every edition shares — file name and

@@ -1330,7 +1330,51 @@ function numericallyEquivalent(studentExpr, answerExpr) {
     if (verdict === 'agree') agreed += 1;
   }
   if (agreed < SAMPLES_REQUIRED) return false;
+  if (!agreesBeyondABar(vars, studentExpr, answerExpr, options)) return false;
   return !negativesInScope(answerExpr) || agreesAtNegativePoints(vars, studentExpr, answerExpr);
+}
+
+/**
+ * An absolute value written on ONE side only is where two expressions can
+ * agree at the first three points and differ elsewhere: past the bar's kink,
+ * or below zero. The loop above stops at three agreeing points — 2.47, 0.61,
+ * 7.83 — so against the key `\frac{1}{2\sqrt{x+4}}` a response adding
+ * `|x-9|-(9-x)` (zero up to 9) graded `correct`, and against
+ * `x\sec^2x+\tan x` the response `|x|\sec^2x+\tan x` did (Calculus Volume 1
+ * Knowledge Check preparation, December 21, 2026). Such a pair is read at
+ * EVERY fixed point and shift, and — unless a radical over a symbol in an
+ * algebraic pair puts the square-root sections' nonnegative convention in
+ * force (negativesInScope, transcendentalOverSymbol) — at the mirrored
+ * points as well. These points can only refute.
+ */
+function agreesBeyondABar(vars, studentExpr, answerExpr, options) {
+  if (containsOperator(studentExpr, 'Abs') === containsOperator(answerExpr, 'Abs')) return true;
+  for (const shift of SAMPLE_SHIFTS) {
+    for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {
+      const assignment = {};
+      vars.forEach((name, j) => {
+        assignment[name] = SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length] + shift;
+      });
+      if (samplePointVerdict(studentExpr, answerExpr, assignment, options) === 'disagree') return false;
+    }
+  }
+  if ((radicalOverSymbol(studentExpr) || radicalOverSymbol(answerExpr))
+    && !transcendentalOverSymbol(studentExpr) && !transcendentalOverSymbol(answerExpr)) return true;
+  return agreesAtNegativePoints(vars, studentExpr, answerExpr);
+}
+
+/**
+ * A trigonometric, inverse trigonometric, exponential, or logarithmic
+ * function of a variable, anywhere in the tree. The square-root sections'
+ * nonnegative convention belongs to algebraic expressions; a pair that
+ * writes one of these beside its radical (`\frac{x}{\sqrt{1-x^2}}+\sin^{-1}x`,
+ * `\frac{\sin t}{\sqrt{1+t^2}}`) is a function on both sides of zero.
+ */
+const TRANSCENDENTAL_OPERATOR = /^(?:Sin|Cos|Tan|Sec|Csc|Cot|Arc[a-z]+|Ln|Log|Lb|Lg|Exp)$/;
+function transcendentalOverSymbol(expr) {
+  if (TRANSCENDENTAL_OPERATOR.test(expr.operator ?? '') && (expr.ops ?? []).some(containsSymbol)) return true;
+  if (expr.operator === 'Power' && expr.ops?.[1] && containsSymbol(expr.ops[1])) return true;
+  return (expr.ops ?? []).some(transcendentalOverSymbol);
 }
 
 /**
@@ -10098,8 +10142,12 @@ function constantDifference(responseExpr, keyExpr) {
     if (state.offset === null) state.offset = difference;
     return Math.abs(difference - state.offset) <= SAMPLE_TOLERANCE * Math.max(1, Math.abs(response.re), Math.abs(key.re)) ? 'agree' : 'disagree';
   };
+  // A bar on one side only is read at every fixed point and shift, never
+  // only the first four: `|x-9|-(9-x)` added to a key is zero up to 9
+  // (agreesBeyondABar, December 21, 2026).
+  const oneSidedBar = containsOperator(responseExpr, 'Abs') !== containsOperator(keyExpr, 'Abs');
   for (const shift of SAMPLE_SHIFTS) {
-    for (let i = 0; i < SAMPLE_POINTS.length && agreed < CONSTANT_POINTS_REQUIRED; i += 1) {
+    for (let i = 0; i < SAMPLE_POINTS.length && (oneSidedBar || agreed < CONSTANT_POINTS_REQUIRED); i += 1) {
       const verdict = read((j) => SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length] + shift, true);
       if (verdict === 'disagree') return false;
       if (verdict === 'agree') agreed += 1;

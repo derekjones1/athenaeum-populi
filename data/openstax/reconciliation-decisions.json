@@ -16341,6 +16341,42 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4444,
       "rationale": "The source writes “range restrictions” twice in the first paragraph on inverse hyperbolic functions and once in the third Key Concept, where the domain is what is restricted. The page writes “domain restrictions” in all three places, with a source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/knowledge-check-01-03.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53481",
+      "sourceElementIds": [
+        "fs-id1170572139146",
+        "fs-id1170572139303"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4445,
+      "rationale": "The Chapter 1 review exercises on the inverses of 1/x and of x^2+3x+4 print their answers with y on the right-hand side (f^{-1}(x)=1/y; f^{-1}(x)=-3/2+(1/2)sqrt(4y-7)). This page keys both in x (errata 4445 and 4446): the first as the keyed option of a multiple choice, the second as a fill-in with a visible Source note; the attribution footer discloses the correction. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/knowledge-check-04-06.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "fs-id1170571638140",
+        "fs-id1170571638150"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4454,
+      "rationale": "The Chapter 5 review exercise on the cost of RAM prints $6,328,113 for the 1980 cost. The table's five-year changes sum to -6,328,113 and the stated 2010 cost is $12, so the 1980 cost is 12 + 6,328,113 = $6,328,125: the printed answer is the size of the change alone. This page keys 6328125, with a visible Source note that prints neither figure and a footer clause. Found by the author, confirmed by the independent checker, and reached by the blind solver from the stem. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-1/knowledge-check-04-06.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167794210529",
+        "fs-id1167794210533"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4457,
+      "rationale": "The Chapter 6 review exercise on the time of death prints the cooling constant as k=0.00824 °F/min. The constant of Newton's law of cooling is a rate per minute (kt has no unit), and the printed answer 11:02 a.m. uses it so: ln(53/33)/0.00824 = 57.498 minutes. This page writes the constant as a rate per minute, with a visible Source note and a footer clause. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 21, 2026."
     }
   ]
 }

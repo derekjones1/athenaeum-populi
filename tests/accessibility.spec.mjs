@@ -111,6 +111,15 @@ const REPRESENTATIVE_PAGES = [
     path: '/physical-sciences/chemistry/knowledge-check-18-21/',
   },
   {
+    // A calculus check: a table, a graph choice, and a figure above fill-ins.
+    name: 'calculus volume 1 knowledge check (chapters 1–3)',
+    path: '/math/calculus-volume-1/knowledge-check-01-03/',
+  },
+  {
+    name: 'calculus volume 1 knowledge check (chapters 4–6)',
+    path: '/math/calculus-volume-1/knowledge-check-04-06/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

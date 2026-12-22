@@ -6147,3 +6147,47 @@ test('a hyperbolic answer that parts from its key past a kink is refused', () =>
     assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
   }
 });
+
+test('a bar written on one side only is read past its kink and below zero', () => {
+  // Three agreeing positive points once decided these (Calculus Volume 1
+  // Knowledge Check preparation, December 21, 2026).
+  const R = String.raw;
+  const trig = R`x\sec^2(x)+2x\cos(x)+\tan(x)-x^2\sin(x)`;
+  const rows = [
+    [R`\left|x\right|\sec^2(x)+2x\cos(x)+\tan(x)-x^2\sin(x)`, trig, 'incorrect'],
+    [R`${trig}+\left|x-7\right|-(7-x)`, trig, 'incorrect'],
+    [R`2x\cos x-x^2\sin x+\tan x+\frac{x}{\cos^2x}`, trig, 'correct'],
+    [R`\frac{1}{2\sqrt{x+4}}+\left|x-9\right|-(9-x)`, R`\frac{1}{2\sqrt{x+4}}`, 'incorrect'],
+    [R`\frac{1}{2\sqrt{x+4}}+\left|x-60\right|-(60-x)`, R`\frac{1}{2\sqrt{x+4}}`, 'incorrect'],
+    [R`\frac{\sqrt{x+4}}{2x+8}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct'],
+    [R`\left|x\right|\csc x`, R`x\csc x`, 'incorrect'],
+    [R`\cot\left|x\right|`, R`\cot x`, 'incorrect'],
+    [R`\sec\left|x\right|`, R`\sec x`, 'correct'],
+    // the square-root sections' nonnegative convention still holds where a
+    // radical over a variable is written: a standing limit on a calculus key
+    [R`\left|x\right|`, R`\sqrt{x^2}`, 'correct'],
+    [R`\frac{1}{2\sqrt{\left|x\right|+4}}`, R`\frac{1}{2\sqrt{x+4}}`, 'correct'],
+    // beside a trigonometric or inverse trigonometric function it does not
+    [R`\frac{\left|x\right|}{4\sqrt{1-x^2}}+\frac{\arcsin x}{4}`, R`\frac{1}{4}\left(\frac{x}{\sqrt{1-x^2}}+\sin^{-1}(x)\right)`, 'incorrect'],
+    [R`\frac{x}{4\sqrt{1-x^2}}+\frac{\arcsin x}{4}`, R`\frac{1}{4}\left(\frac{x}{\sqrt{1-x^2}}+\sin^{-1}(x)\right)`, 'correct'],
+    [R`\frac{\sin\left|t\right|}{\sqrt{1+t^2}}`, R`\frac{\sin t}{\sqrt{1+t^2}}`, 'incorrect'],
+    [R`\frac{\cos\left|t\right|}{\sqrt{1+t^2}}`, R`\frac{\cos t}{\sqrt{1+t^2}}`, 'correct'],
+    // a logarithm's bar is read on the union of the two domains, as before
+    [R`\ln\left|x\right|`, R`\ln x`, 'incorrect'],
+  ];
+  for (const [response, key, expected] of rows) {
+    const verdicts = new Set(Array.from({ length: 20 }, () => checkAnswer(response, key)));
+    assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
+  }
+  const constants = [
+    [R`-\frac{1}{2(x+4)^2}+\left|x-9\right|-(9-x)+C`, R`-\frac{1}{2(x+4)^2}+C`, 'incorrect'],
+    [R`\frac{2x^{3/2}}{3}+\frac{1}{x}+\left|x-9\right|-(9-x)+C`, R`\frac{2x^{3/2}}{3}+\frac{1}{x}+C`, 'incorrect'],
+    [R`-\frac12(x+4)^{-2}+C`, R`-\frac{1}{2(x+4)^2}+C`, 'correct'],
+    [R`\ln\left|x\right|+C`, R`\ln\left|x\right|+C`, 'correct'],
+    [R`\ln\left|2x\right|+C`, R`\ln\left|x\right|+C`, 'correct'],
+  ];
+  for (const [response, key, expected] of constants) {
+    const verdicts = new Set(Array.from({ length: 10 }, () => checkAnswer(response, key, { form: 'plus-constant' })));
+    assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
+  }
+});

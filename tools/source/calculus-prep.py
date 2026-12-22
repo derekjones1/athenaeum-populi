@@ -58,8 +58,10 @@ Subcommands (all read-only except `pages --out`, which writes PNGs):
       the page before "Chapter Review"), the chapter introduction and review
       pages, and the chapter's answer-key pages with the headings each holds
       (Checkpoint, Section N.M Exercises, Review Exercises). With --out, renders
-      them with `pdftoppm -r 110 -png` to <dir>/p-NNN.png and <dir>/ak-NNN.png
-      (NNN = PDF index).
+      them with `pdftoppm -r 110 -png` to <dir>/p-NNN.png (sections),
+      <dir>/r-NNN.png (the chapter review, where the Chapter Review Exercises
+      a Knowledge Check draws on are printed) and <dir>/ak-NNN.png (the answer
+      key and the page after its last heading; NNN = PDF index).
 
   run-facts <volume> <chapter>
       The section rows for docs/briefs/calculus/run-facts-template.md
@@ -861,9 +863,13 @@ def pages_command(bundle, volume, number, out_dir):
         spans = [r for k, r in found.items() if k not in ("answer_key", "review") and r]
         if spans:
             render(pdf, min(a for a, _ in spans), max(b for _, b in spans), os.path.join(out_dir, "p"))
+        if "review" in found:
+            render(pdf, found["review"][0], found["review"][1], os.path.join(out_dir, "r"))
         if keys:
-            render(pdf, keys[0][0], keys[-1][0], os.path.join(out_dir, "ak"))
-        print(f"rendered to {out_dir} (p-NNN.png, ak-NNN.png)")
+            # The review set's key often runs onto the page after the one its
+            # heading is on (Volume 1: 699 after 698, 707 after 706).
+            render(pdf, keys[0][0], keys[-1][0] + 1, os.path.join(out_dir, "ak"))
+        print(f"rendered to {out_dir} (p-NNN.png sections, r-NNN.png chapter review, ak-NNN.png answer key and the page after it)")
 
 
 def render(pdf, first, last, prefix):

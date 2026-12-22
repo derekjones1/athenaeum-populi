@@ -221,6 +221,9 @@ test('verify-answers: every prompt class re-derives its answers from the printed
   // a restricted-domain inverse verifies through the answer∘definition direction
   assert.equal(analyze('What is the inverse of the function $f(x)=2-\\sqrt{x}$?', '(2-x)^2').status, 'pass');
 
+  // an inverse sine in a function to differentiate is not an inverse to find
+  assert.notEqual(analyze('Find the derivative of $f(x)=\\tfrac{x}{4}\\sin^{-1}(x).$', '\\frac{1}{4}\\left(\\frac{x}{\\sqrt{1-x^2}}+\\sin^{-1}(x)\\right)').status, 'fail');
+
   /* ---- inverse-swap: pure notation, no computation */
 
   assert.equal(analyze('Given that $h^{-1}(6)=2$, find $h(2)$.', '6').status, 'pass');

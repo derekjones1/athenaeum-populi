@@ -2,7 +2,7 @@
 title: Integration
 description: Approximating areas, the definite integral, the Fundamental Theorem of Calculus, integration formulas and the net change theorem, substitution, integrals involving exponential and logarithmic functions, and integrals resulting in inverse trigonometric functions.
 source_chapter: "5"
-weight: 5
+weight: 6
 ---
 
 Iceboats are a common sight on the lakes of Wisconsin and Minnesota on winter
