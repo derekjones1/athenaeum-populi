@@ -67,7 +67,16 @@ Take the page's graded and self-check counts from
    reaches, and does anything on the page settle the choice without the
    mathematics? Are the page's true/false items, and its yes/no items, all
    one verdict (ruling 8)? A group's size is no finding: there is no
-   per-group cap, and the section total of ruling 31 governs.
+   per-group cap, and the section total of ruling 31 governs. For a word
+   problem that runs a process in steps (a loan's interest and payment, a
+   population's growth and harvest), solve it in each order the stem's
+   words allow: two answers mean the stem must state the order (Volume 2's
+   5.1, exercise 61, flagged only at the blind solve). For a rounded key
+   (a partial sum, an estimate), round the neighbouring values too — the
+   sum one term shorter and longer, the series' own value: one that
+   rounds to the key is a finding (5.3's 179 and 181). For a multiple
+   choice whose key differs in shape from every other option (the only
+   fractional exponent), say so.
 4. **Leaks.** Does any figure, `ariaLabel`, table, worked example, hint, or
    neighbouring item print or give away an item's key? Read every
    Practice integrand, derivative, or limit against the body's worked

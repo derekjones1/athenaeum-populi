@@ -67,6 +67,20 @@ until the other session says its files are committed.
    of") is given one right answer by a pin, never accepted wholesale. Where
    a ruling leaves an exercise unasked, compute its key first and say why in
    the run facts. Write the rulings into `$SP/run-facts.md`.
+   A group in the `shapes` list whose key shapes do not fit its
+   instruction (Volume 2's 5.1: formulas under "find the first six terms")
+   is opened in the preview before it is ruled on: an exercise can carry
+   its own ask inside its problem.
+   **A grader change made by the parent is probed twice and replayed.**
+   After the patch and its tests, run again every probe file of the run
+   (each shape ruled so far), then `npm run verify:replay` on the whole
+   tree, before an author is told of it. In Volume 2's Chapter 5 the
+   parent's patch for a variable exponent refused `(-1)^{n-1}` for
+   `(-1)^{n+1}` — a shape its own first probe file held — and its
+   comparison of infinite series took a finite sum of the same twelve
+   terms; a checker and a re-checker found them. A new comparison is
+   tested in both directions and at its boundary (the finite sum of
+   exactly as many terms as are compared).
 4. **PDF pages and the section table.**
    `python3 tools/source/calculus-prep.py pages <V> <N> --out $SP/pdf/ch<NN>`
    finds each section's index range from the running heads and the
@@ -150,6 +164,11 @@ edited after it changes the item's hash and costs a second solver
 (Chapter 5: five items of 5.1 and 5.2).
 
 ## 4. The blind solve
+
+A stem that leaves out the order of two steps the answer depends on (a
+loan's interest and payment, Volume 2's 5.1) is a flag at the solve and two
+items solved twice: the checker's brief asks for it, and the parent reads
+every word problem's stem for it before the solve.
 
 After the last fix round, `node tools/verify/verify-replay.mjs --file
 <page>` on each page (it runs in `baseline:update`, not in
@@ -338,3 +357,14 @@ more for the kit (the grader agent 281k, the engine agent 283k), about 4.2
 million with it. The parent made two small gate changes itself (the
 source-key span reading, one sound coincidence). The close-out
 documentation agent cost 214k.
+
+Volume 2, Chapter 5, six sections in two waves of three (December 21,
+2026): the prep Clerk 63k; authors 321k, 372k (and 214k more after
+summaries), 340k, 307k, 316k, and 322k across two to three rounds (9, 3,
+6, 2, 2, and 0 figures); checkers 313k, 295k, 203k, 218k, 219k, and 239k;
+two re-checkers 167k each; two blind solvers 141k (143 items) and 115k
+(131 items, two of them reworded); the errata Clerk 218k — about 4.55
+million. The parent made the six grader changes and wrote the close-out
+documentation itself. `probe-answer.mjs --file <cases>` needs `--runs <n>`
+beside it. The printed answer key of a chapter runs onto the next
+chapter's first key page: render one page more.

@@ -16,7 +16,7 @@ import {
   ce, foldPrimes,
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
-  preprocess, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, EXACT_VALUE_FEEDBACK,
+  preprocess, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -3582,6 +3582,97 @@ test('a sigma sum takes any constant coefficient', async (t) => {
   }
   for (const typed of ['0.4\\sum_{k=1}^{10}k', '\\pi\\sum_{k=1}^{3}k', '2\\sqrt{3}\\sum_{k=1}^{3}k', '\\frac{e-1}{100}\\sum_{i=1}^{100}i']) {
     assert.equal(checkFormAsGraded(typed, 'summation'), true, typed);
+  }
+});
+
+// An infinite series is compared by its first terms, as a finite sum is by
+// all of them: before, a renamed index was `incorrect` (Calculus Volume 2
+// §5.2, December 21, 2026). A factor in another variable may stand outside.
+const harmonic = '\\sum_{n=1}^{\\infty}\\frac{1}{n}';
+const alternating = '\\sum_{n=1}^{\\infty}\\frac{(-1)^{n-1}}{n}';
+const geometricX = '\\sum_{n=1}^{\\infty}(-1)^{n-1}x^{n}';
+const infiniteSigmas = [
+  [harmonic, harmonic, 'correct'],
+  ['\\sum_{k=1}^{\\infty}\\frac{1}{k}', harmonic, 'correct'],
+  ['\\sum_{n=0}^{\\infty}\\frac{1}{n+1}', harmonic, 'correct'],
+  ['\\sum_{n=1}^{\\infty}\\frac{1}{n^2}', harmonic, 'incorrect'],
+  ['\\sum_{n=2}^{\\infty}\\frac{1}{n}', harmonic, 'incorrect'],
+  ['\\sum_{n=1}^{1000}\\frac{1}{n}', harmonic, 'incorrect'],
+  // a finite sum of exactly as many terms as are compared, in both directions
+  ['\\sum_{n=1}^{12}\\frac{1}{n}', harmonic, 'incorrect'],
+  ['\\sum_{n=0}^{11}\\frac{1}{n+1}', harmonic, 'incorrect'],
+  [harmonic, '\\sum_{n=1}^{12}\\frac{1}{n}', 'incorrect'],
+  ['\\sum_{n=1}^{\\infty}\\frac{(-1)^{n+1}}{n}', alternating, 'correct'],
+  ['\\sum_{n=0}^{\\infty}\\frac{(-1)^{n}}{n+1}', alternating, 'correct'],
+  ['\\sum_{n=1}^{\\infty}\\frac{(-1)^{n}}{n}', alternating, 'incorrect'],
+  ['\\sum_{n=1}^{\\infty}\\frac{(-1)^n}{5^{n-1}}', '\\sum_{n=1}^{\\infty}5\\left(-\\frac{1}{5}\\right)^n', 'correct'],
+  ['\\sum_{n=0}^{\\infty}(-\\sin^2x)^n', '\\sum_{n=0}^{\\infty}(-1)^{n}\\sin^{2n}(x)', 'correct'],
+  ['x\\sum_{n=0}^{\\infty}(-x)^n', geometricX, 'correct'],
+  ['\\sum_{n=1}^{\\infty}-(-x)^n', geometricX, 'correct'],
+  ['-\\sum_{n=1}^{\\infty}(-x)^n', geometricX, 'correct'],
+  ['\\sum_{n=1}^{\\infty}-\\left(-\\frac15\\right)^{n-1}', '\\sum_{n=1}^{\\infty}5\\left(-\\frac{1}{5}\\right)^n', 'correct'],
+  ['\\sum_{n=1}^{\\infty}-x^n', geometricX, 'incorrect'],
+  ['\\sum_{n=0}^{\\infty}(-x)^n', geometricX, 'incorrect'],
+  // refused by value before the form is read: the closed form, the index outside
+  ['\\frac{x}{1+x}', geometricX, 'incorrect'],
+  ['n\\sum_{n=1}^{\\infty}\\frac{1}{n^2}', harmonic, 'incorrect'],
+];
+test('an infinite series left standing against a key with no sum is form', () => {
+  for (const [typed, key, form] of [
+    ['\\sum_{n=1}^{\\infty}\\frac{1}{n!}', 'e-1', 'exact'],
+    ['\\sum_{n=1}^{\\infty}(\\frac{-2}{5})^{n-1}', '\\frac{5}{7}', 'decimal-or-fraction'],
+    ['\\sum_{n=1}^\\infty\\frac{1}{2^n}', '1', undefined],
+    ['S=\\sum^{\\infty}_{n=1}\\frac{1}{2^n}', '1', 'decimal'],
+  ]) {
+    assert.equal(checkAnswer(typed, key, form ? { form } : {}), 'form', typed);
+    assert.equal(describeFormFeedback(typed, form ?? '', key), UNEVALUATED_SERIES_FEEDBACK, typed);
+  }
+  assert.equal(checkAnswer('e-1', 'e-1', { form: 'exact' }), 'correct');
+  // a finite sum left standing against a closed form in letters
+  assert.equal(checkAnswer('\\sum_{n=1}^{k}\\frac{1}{2^n}', '1-\\frac{1}{2^k}'), 'form');
+  assert.equal(checkAnswer('1-2^{-k}', '1-\\frac{1}{2^k}'), 'correct');
+});
+
+test('a variable exponent on both sides is decided by sampling, the same every time', () => {
+  for (let run = 0; run < 6; run += 1) {
+    for (const options of [{}, { variables: 'real' }]) {
+      assert.equal(checkAnswer('\\frac{9^n-8^n}{9^n}', '1-\\left(\\frac{8}{9}\\right)^n', options), 'correct');
+      assert.equal(checkAnswer('1-\\frac{8^n}{9^n}', '1-\\left(\\frac{8}{9}\\right)^n', options), 'correct');
+      assert.equal(checkAnswer('4+\\frac{4(8^n-3^n)}{5\\cdot3^n}', '4+\\frac{4}{5}\\left(\\left(\\frac{8}{3}\\right)^n-1\\right)', options), 'correct');
+      assert.equal(checkAnswer('1-\\frac{8^n}{9^{n+1}}', '1-\\left(\\frac{8}{9}\\right)^n', options), 'incorrect');
+      assert.equal(checkAnswer('2^{n-1}', '\\frac{2^n}{2}', options), 'correct');
+      // a negative base is real only at integers: not sampled
+      assert.equal(checkAnswer('\\frac{(-1)^{n-1}}{2n+3}', '\\frac{(-1)^{n+1}}{3+2n}', options), 'correct');
+      assert.equal(checkAnswer('\\frac{(-1)^{n}}{2n+3}', '\\frac{(-1)^{n+1}}{3+2n}', options), 'incorrect');
+      assert.equal(checkAnswer('(-1)^{n-1}2^{n}', '-(-2)^{n}', options), 'correct');
+    }
+  }
+});
+
+test('an absolute-value inequality is read as its set', () => {
+  for (const [typed, key, expected] of [
+    ['|x|<1', '(-1,1)', 'form'],
+    ['\\left|x\\right|<1', '(-1,1)', 'form'],
+    ['|x|\\le1', '(-1,1)', 'incorrect'],
+    ['|x|\\le1', '[-1,1]', 'form'],
+    ['|x|<2', '(-1,1)', 'incorrect'],
+    ['|x|<\\frac{1}{2}', '\\left(-\\frac{1}{2},\\frac{1}{2}\\right)', 'form'],
+    ['|x|>3', '(-\\infty,-3)\\cup(3,\\infty)', 'form'],
+    ['|x|\\ge3', '(-\\infty,-3)\\cup(3,\\infty)', 'incorrect'],
+    ['1>|x|', '(-1,1)', 'form'],
+    ['1\\ge|x|', '(-1,1)', 'incorrect'],
+    ['3<|x|', '(-\\infty,-3)\\cup(3,\\infty)', 'form'],
+    ['|x|<\\infty', '(-\\infty,\\infty)', 'form'],
+    ['|x|<\\infty', '(-1,1)', 'incorrect'],
+    ['(-1,1)', '(-1,1)', 'correct'],
+  ]) assert.equal(checkAnswer(typed, key), expected, `${typed} vs ${key}`);
+});
+
+test('two infinite series compare by their first terms', async (t) => {
+  for (const [typed, key, expected] of infiniteSigmas) {
+    await t.test(`${typed}  vs  ${key}`, () => {
+      assert.equal(checkAnswer(typed, key, { form: 'summation' }), expected);
+    });
   }
 });
 

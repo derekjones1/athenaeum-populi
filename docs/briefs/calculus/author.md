@@ -84,6 +84,17 @@ element the table does not cover; do not improvise one.
 - A page's true/false items, and its yes/no items, are not all one
   verdict (`calculus.md` ruling 8): plan the author item that supplies the
   other in the first draft.
+- A footer clause is true of the source as it is: "the source's hint"
+  only where the CNXML has a hint; and every change has one — a corrected
+  cross-reference, a point the art misplots, a dropped `[T]`, a corrected
+  word, a sentence added to an instruction, a part of a checkpoint that is
+  not asked (Volume 2's Chapter 5: the six checkers' findings were mostly
+  missing or false clauses). A page has `## Key terms` wherever its module
+  has a `<glossary>`.
+- A rounded key (a partial sum, an estimate) is keyed at enough places
+  that the neighbouring values — one term fewer, one more, the series'
+  own value — do not round to it; a word problem that runs in steps
+  states their order where the answer depends on it.
 - The shape of every item — limits, infinite limits, sets that offer
   non-existence, table cells, graph readings, chained exercises, true/false
   — is ruled in `docs/subjects/calculus.md`, "Rulings on item shapes".

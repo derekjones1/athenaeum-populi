@@ -17818,6 +17818,598 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4599,
       "rationale": "The exercise says “your equation for terminal velocity” where the velocity equation is meant. The page words it so, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169739335796",
+        "fs-id1169738993786"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4674,
+      "rationale": "$a_2$ is never defined, and the solution computes it from $a_1$ by this rule. The page prints $n\\ge1$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_01_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4675,
+      "rationale": "The caption and the Squeeze Theorem have $a_n\\le b_n\\le c_n.$ The page exchanges the two row labels, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_01_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4676,
+      "rationale": "The point above it is $(a_1,f(a_1)).$ The page labels the first tick $a_1$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736605032"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4677,
+      "rationale": "At $n=2$ the rule needs $a_0$, and $a_2$ is already given. The page prints $n\\ge3$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736854831"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4683,
+      "rationale": "The order of interest and payment is not given, and it changes the answers (about \\$9,383 and month 139 with interest first; \\$9,377 and month 138 with the payment first). The page’s two loan questions state that each payment follows that month’s interest, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736790431"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4684,
+      "rationale": "The test for $b_2$ is on $x_1$, and the digit that $x_n$ decides is $b_{n+1}.$ The page tests $x_1$ and writes $b_{n+1}$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736846257"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4685,
+      "rationale": "The variable of $r^x$ is $x.$ The page writes $x\\to\\infty$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736858566"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4686,
+      "rationale": "A parenthesis is missing. The page supplies the parenthesis, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169738941818"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4687,
+      "rationale": "Two sentences run together. The page supplies the period, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169736685730",
+        "fs-id1169736725554"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4688,
+      "rationale": "A period reads as a decimal point. The page prints product dots, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169739344213"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4689,
+      "rationale": "The subscript is the digit 0. The page prints $x_0$, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "fs-id1169739016261"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4691,
+      "rationale": "That figure shows neither sequence; both are drawn in `CNX_Calc_Figure_09_01_002`. The page’s reference points to the four-sequence graphs, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53758",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_01_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4692,
+      "rationale": "$-\\tfrac15$ is about 15 px below the axis. The page draws the point at its labelled height, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_02_001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4693,
+      "rationale": "The text beside it has $S_1=1.$ The page plots $S_1$ to $S_5$ at their own indices, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169738171242"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4694,
+      "rationale": "`fs-id1169738057265` is the harmonic series. The page points to the definition of a geometric series, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169737178277"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4695,
+      "rationale": "At $r=1$ the sequence is constant and converges to 1. The page prints $r=-1$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169738068351"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4696,
+      "rationale": "At $k=1$ the two sides are equal, as the solution’s first line shows. The page states the range of $k$ correctly, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169737201478"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4697,
+      "rationale": "The example referred to stops at $S_5.$ The page says $S_5$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_08_00_003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4698,
+      "rationale": "Art and caption disagree. The page draws the four figures the caption names, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169737904556"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4702,
+      "rationale": "The summand uses $N$ under a sum in $n$; the factor $\\frac18$ should be $\\frac19$ (as printed the removed area tends to $\\frac98$); the perimeter sum has no upper limit; and the stem’s wording is garbled. The page computes both answers from the squares removed and rewords the perimeter question, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169738155023"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4703,
+      "rationale": "A fraction is meant. The page restores the fraction, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169737934742"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4705,
+      "rationale": "The display that follows multiplies the equation for $S_k$, not the infinite series. The page points to the equation for $S_k$, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53739",
+      "sourceElementIds": [
+        "fs-id1169738240458"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4706,
+      "rationale": "The verb does not agree with its subject. The page writes “makes”, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53754",
+      "sourceElementIds": [
+        "fs-id1169738249584"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4707,
+      "rationale": "The five terms give $1.08035$; the whole series is $\\pi^4/90=1.08232\\ldots$ The page keys the sum of the five terms, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53754",
+      "sourceElementIds": [
+        "fs-id1169738180622"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4708,
+      "rationale": "$S_{15}=1.08223\\ldots$; $1.08226\\ldots$ is $S_{17}.$ The page keys the sum of exactly fifteen terms, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53754",
+      "sourceElementIds": [
+        "fs-id1169737392470"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4709,
+      "rationale": "The result is in $N$, so both integrals start at $N.$ The page writes the lower limit $N$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169739044243"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4712,
+      "rationale": "$1+\\frac12+\\frac13+\\frac14=\\frac{25}{12}=2.0833\\ldots$ The page’s table prints 2.0833, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169736627072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4713,
+      "rationale": "At $d=1$ it gives 2 and at $d=2$ it gives 11; the smallest numbers are 1 and 10. The page keys $10^{d-1}$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169736627072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4714,
+      "rationale": "The question asks for the number, which is $8\\cdot9^{d-1}$; the solution’s own “smaller than 80” comes from summing $8\\cdot9^{d-1}/10^{d-1}.$ The page keys the exact count $8\\cdot9^{d-1}$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169738895467",
+        "fs-id1169739006239",
+        "fs-id1169736627072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4717,
+      "rationale": "A period is missing in the first and two are stray. The page supplies the missing period and drops the two stray ones, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_04_001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4719,
+      "rationale": "The sum is $2.083\\ldots$ The page plots every point at its table value, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169739210323"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4720,
+      "rationale": "At $n=1$ the term is $(\\ln1)^{-\\ln1}=0^0$, which is not defined. The page starts the series at $n=2$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169736592441"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4721,
+      "rationale": "A limit equals its value; an arrow belongs to the sequence, as the module’s theorem prints it. The page’s key term prints “=”, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53751",
+      "sourceElementIds": [
+        "fs-id1169736627072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4722,
+      "rationale": "Counting 0 as a one-digit number changes the answers at $d=1.$ The page adds that the whole numbers start at 1, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737790066"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4723,
+      "rationale": "The term between $S_N$ and $S_{N+1}$ is $b_{N+1}.$ The page prints $b_{N+1}$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169738153895"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4724,
+      "rationale": "Theorem 5.13 is the alternating series test; the step uses the definition of absolute convergence. The page names the definition of absolute convergence, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169738226127"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4725,
+      "rationale": "The expansion is $1-\\frac1{2n^2}.$ The page’s hint restores the factor 2, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737167800"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4726,
+      "rationale": "The sum is $0.5403025\\ldots$ The page keys 0.540303, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737236587"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4727,
+      "rationale": "With $k$ from 0 to 6 the sum is $0.90692$; $0.9068$ is the sum to $k=5$, whose estimate $1.0552\\times10^{-4}$ exceeds $0.0001.$ The page keys $S_6$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737195168"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4728,
+      "rationale": "The unknown sum is $S$ and the coefficient is 12. The page puts $S$ and 12 back in their places, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737152003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4729,
+      "rationale": "As printed, the alternating harmonic case gives $\\ln\\frac43=0.2877$; with $(-1)^m$ in the inner sum it gives $\\ln2$ and the printed $\\sum\\frac1{n2^n}.$ The page prints the factor $(-1)^m$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53743",
+      "sourceElementIds": [
+        "fs-id1169737286637"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4732,
+      "rationale": "$S_{1000}=0.82246653\\ldots$ rounds to $0.822467.$ The page asks for seven places, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "para-00001",
+        "para-00002",
+        "para-00003",
+        "para-00004",
+        "para-00005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4735,
+      "rationale": "$\\rho$ is the limit of the ratio; “$n-$” stands for $n+1$; and the last two sentences repeat each other where the limit of the terms is meant. The page supplies the limits and subscripts and removes the bars in the last line, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169739097736",
+        "fs-id1169739001004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4736,
+      "rationale": "The sentence begins at the display, left over from an older proof. The page supplies the opening words, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169738907603"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4737,
+      "rationale": "It contradicts the next sentence and the theorem. The page prints $\\rho>1$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736685653"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4738,
+      "rationale": "The terms are $\\frac{(-1)^{n+1}(3n+1)}{n!}.$ The page prints $\\sum\\frac{3n+1}{n!}$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736685653"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4739,
+      "rationale": "Replacing $n$ by $n+1$ in $3n+1$ gives $3n+4.$ The limit is still 0. The page prints the numerator $3n+4$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736685653"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4740,
+      "rationale": "A space is missing. The page adds the space, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736852676"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4741,
+      "rationale": "The $n\\text{th}$ root of $1/n^n$ is exactly $1/n$, which needs no rule. The page’s hint does not call for L’Hôpital’s rule, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169739335773"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4742,
+      "rationale": "It is $a_{n+1}/a_n$ that tends to $1/e^2.$ The page keys the limit of $a_{n+1}/a_n$, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736605120"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4743,
+      "rationale": "The ratio test gives $|x|<1$; at $|x|=1$, $\\rho=1$ and it is inconclusive (the series converges there as a $p$-series). The page keys $(-1,1)$, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736776280"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4746,
+      "rationale": "At $n=1$ the ratio is $\\frac1{2+x}>e^{-x/2}/2$ for every $x>0$ (at $x=1$: 0.3333 against 0.3033); $(1+x/(2n))^{-n}$ approaches $e^{-x/2}$ from above. The conclusion, convergence for $x>0$, stands. The page leaves the inequality out, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53747",
+      "sourceElementIds": [
+        "fs-id1169736791456"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4747,
+      "rationale": "With $a_{2^jm}=4^{-j}/m$ ($m$ odd), $a_{2n}/a_n=\\frac14$, yet the odd terms alone diverge. It holds for positive decreasing terms. The page adds that the terms are positive and decreasing, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
     }
   ]
 }

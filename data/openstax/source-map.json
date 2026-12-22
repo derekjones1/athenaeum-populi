@@ -284,8 +284,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 4,
-      "mappedSections": 28
+      "localChapters": 5,
+      "mappedSections": 34
     }
   },
   "sections": [
@@ -5481,6 +5481,60 @@
       "moduleId": "m53713",
       "sourceTitle": "First-Order Linear Equations",
       "moduleSha256": "5a092e8b8be7ac7253c08629a8fb8803fec7ee4a133ef3e622b16ec03c8f28e5"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.1",
+      "moduleId": "m53758",
+      "sourceTitle": "Sequences",
+      "moduleSha256": "e0f6e51ec97216a29b62cab1a2fd55e2e5a392bde0ecbcde50c4a28fced2b58f"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.2",
+      "moduleId": "m53739",
+      "sourceTitle": "Infinite Series",
+      "moduleSha256": "492a5c009b686b3d8853545decbd0d09db288593b79859c7676b2e447e598371"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.3",
+      "moduleId": "m53754",
+      "sourceTitle": "The Divergence and Integral Tests",
+      "moduleSha256": "5276a298d252c013daeafc4c06de90e47b57e15b0ae4f9caeafce5f5221941a2"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.4",
+      "moduleId": "m53751",
+      "sourceTitle": "Comparison Tests",
+      "moduleSha256": "7c7ea46ef0e3e2338c1d719ca89eb3487021a81618f2acfaa464cd3139f4332d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/05-alternating-series.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.5",
+      "moduleId": "m53743",
+      "sourceTitle": "Alternating Series",
+      "moduleSha256": "52c94e492a422d57757e0011b4e6bfd39a004c1ab76bf4c80067ad271ac65f99"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/05-sequences-and-series/06-ratio-and-root-tests.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "5.6",
+      "moduleId": "m53747",
+      "sourceTitle": "Ratio and Root Tests",
+      "moduleSha256": "4fc4da8685343197f2ef46c0dfe34b3e90b5f8f4d781889a11aa31e78ca81de3"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

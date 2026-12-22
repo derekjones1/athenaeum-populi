@@ -46,12 +46,12 @@ equations and in polar coordinates.
 - **Introduction to Differential Equations** — the basics of differential
   equations, direction fields and numerical methods, separable equations,
   the logistic equation, and first-order linear equations.
-
-## Planned contents
-
 - **Sequences and Series** — sequences, infinite series, the divergence and
   integral tests, comparison tests, alternating series, and the ratio and
   root tests.
+
+## Planned contents
+
 - **Power Series** — power series and functions, properties of power series,
   Taylor and Maclaurin series, and working with Taylor series.
 - **Parametric Equations and Polar Coordinates** — parametric equations, the

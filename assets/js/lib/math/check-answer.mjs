@@ -1721,6 +1721,19 @@ function outsideRealDomain(expr, assignment) {
   return (expr.ops ?? []).some((op) => outsideRealDomain(op, assignment));
 }
 
+/** A power (or `e^…`) whose exponent holds an unknown. */
+const variableExponent = (expr) => ((expr.operator === 'Power' && (expr.ops[1]?.unknowns?.length ?? 0) > 0)
+  || (expr.operator === 'Exp' && (expr.ops[0]?.unknowns?.length ?? 0) > 0))
+  || (expr.ops ?? []).some(variableExponent);
+/**
+ * A negative constant to a variable power (`(-1)^{n+1}`, `(-\frac{1}{5})^n`):
+ * real only at integers, so the fixed sample points cannot read it and the
+ * pair keeps the engine's comparison — sampling refused `(-1)^{n-1}` for
+ * `(-1)^{n+1}` (the 5.1 checker, December 21, 2026).
+ */
+const negativeBasePower = (expr) => (expr.operator === 'Power' && (expr.ops[1]?.unknowns?.length ?? 0) > 0
+  && (expr.ops[0]?.unknowns?.length ?? 0) === 0 && expr.ops[0].N().re < 0)
+  || (expr.ops ?? []).some(negativeBasePower);
 const containsOperator = (expr, operator) => expr.operator === operator
   || (expr.ops ?? []).some((op) => containsOperator(op, operator));
 const oddRootOverSymbol = (expr) => (expr.operator === 'Root' && expr.ops[1]?.isNumberLiteral
@@ -2117,8 +2130,11 @@ const orderedContainer = (expr) => (ORDERED_CONTAINERS.has(expr.operator) ? expr
  * The terms a finite sigma sum lists, in order: `\sum_{n=1}^{5}(-1)^{n+1}n^2`
  * is 1, −4, 9, −16, 25. A constant coefficient outside (`3\sum…`, `-\sum…`)
  * multiplies every term. null when the expression is not one sigma with
- * integer bounds and at most SIGMA_TERM_LIMIT terms (an infinite series is
- * read by its value).
+ * integer bounds and at most SIGMA_TERM_LIMIT terms. An infinite series
+ * (upper bound `\\infty`) lists its first INFINITE_SIGMA_TERMS terms: before
+ * December 21, 2026 it was read by its value, which the engine cannot find,
+ * so `\\sum_{k=1}^{\\infty}\\frac{1}{k}` was refused against the same series
+ * in $n$ (Calculus Volume 2, Section 5.2).
  *
  * Two sigma sums are the same answer when they list the same terms, not when
  * their totals agree: "write $1-4+9-16+25$ in summation notation" accepted
@@ -2129,6 +2145,7 @@ const orderedContainer = (expr) => (ORDERED_CONTAINERS.has(expr.operator) ? expr
  * reading, which the `summation` form then refuses.
  */
 const SIGMA_TERM_LIMIT = 500;
+const INFINITE_SIGMA_TERMS = 12;
 function sigmaTerms(expr) {
   let coefficient = 1;
   let sum = expr;
@@ -2137,7 +2154,13 @@ function sigmaTerms(expr) {
     sum = sum.ops[0];
   } else if (sum.operator === 'Multiply') {
     const sums = sum.ops.filter((op) => op.operator === 'Sum');
-    if (sums.length !== 1 || !sum.ops.every((op) => op === sums[0] || isConstantExpr(op))) return null;
+    // A series may carry a factor in another variable (`x\\sum_{n=0}^{\\infty}(-x)^n`),
+    // never one holding its own index.
+    const sumIndex = sums[0]?.ops?.[1]?.ops?.[0]?.symbol;
+    const sumUpper = sums[0]?.ops?.[1]?.ops?.[2];
+    const series = Boolean(sumIndex) && (sumUpper?.symbol === 'PositiveInfinity' || sumUpper?.re === Infinity);
+    const factorOk = (op) => isConstantExpr(op) || (series && !op.has(sumIndex));
+    if (sums.length !== 1 || !sum.ops.every((op) => op === sums[0] || factorOk(op))) return null;
     coefficient = ce.box(['Multiply', ...sum.ops.filter((op) => op !== sums[0])]);
     sum = sums[0];
   }
@@ -2146,12 +2169,16 @@ function sigmaTerms(expr) {
   if (limits.operator !== 'Limits' || limits.ops?.length !== 3) return null;
   const [index, lower, upper] = limits.ops;
   const bound = (e) => (e.isNumberLiteral && e.im === 0 && Number.isInteger(e.re) ? e.re : null);
-  const [from, to] = [bound(lower), bound(upper)];
+  const from = bound(lower);
+  const infinite = upper.symbol === 'PositiveInfinity' || upper.re === Infinity;
+  const to = infinite && from !== null ? from + INFINITE_SIGMA_TERMS - 1 : bound(upper);
   if (!index.symbol || from === null || to === null || to < from || to - from >= SIGMA_TERM_LIMIT) return null;
   const terms = [];
   for (let k = from; k <= to; k += 1) {
     terms.push(ce.box(['Multiply', coefficient, body.subs({ [index.symbol]: ce.number(k) })]).evaluate());
   }
+  // A series is never a finite sum of as many terms: the caller compares the flag.
+  terms.infinite = infinite;
   return terms;
 }
 
@@ -2261,6 +2288,7 @@ function equivalent(studentExpr, answerExpr) {
     const answerTerms = studentTerms && sigmaTerms(answerExpr);
     if (studentTerms && answerTerms) {
       return studentTerms.length === answerTerms.length
+        && studentTerms.infinite === answerTerms.infinite
         && studentTerms.every((term, i) => equivalent(term, answerTerms[i]));
     }
     const studentMembers = orderedContainer(studentExpr);
@@ -2385,6 +2413,16 @@ function equivalent(studentExpr, answerExpr) {
     // the engine's reading.
     if ((containsRestrictedInverse(studentExpr) || containsRestrictedInverse(answerExpr))
       && answerExpr.unknowns.length > 0) {
+      return numericallyEquivalent(studentExpr, answerExpr);
+    }
+    // A variable in an exponent on BOTH sides, with different canonical
+    // forms: `isEqual` is not repeatable there either. `\frac{9^n-8^n}{9^n}`
+    // against `1-(\frac{8}{9})^n` gave `correct` and `incorrect` from call to
+    // call, and `4+\frac{4(8^n-3^n)}{5\cdot3^n}` was refused against
+    // `4+\frac{4}{5}((\frac{8}{3})^n-1)` every time (Calculus Volume 2 §5.2,
+    // December 21, 2026). Sampling decides the pair.
+    if (variableExponent(studentExpr) && variableExponent(answerExpr)
+      && !negativeBasePower(studentExpr) && !negativeBasePower(answerExpr)) {
       return numericallyEquivalent(studentExpr, answerExpr);
     }
     if (!holdsSubscript(studentExpr.json) && !holdsSubscript(answerExpr.json)
@@ -5803,7 +5841,14 @@ const FORM_PREDICATES = {
   // (Calculus Volume 1 §5.1, December 20, 2026). Never one holding the index
   // or another variable, and never a second `\sum`.
   summation: (latex) => {
-    const shape = formShape(bareLatex(latex));
+    // A summand that opens with a bare minus (`\\sum_{n=1}^{\\infty}-(-x)^n`) is
+    // one sigma still: the sign is read as the factor −1 (Calculus Volume 2
+    // §5.2, December 21, 2026 — it split into two terms and was refused).
+    const signed = bareLatex(latex).replace(
+      /(\\sum(?![a-zA-Z])\s*_\s*(?:\{[^{}]*\}|[^{}\s])\s*\^\s*(?:\{[^{}]*\}|\\infty|[^{}\s\\]))\s*-/,
+      '$1(-1)',
+    );
+    const shape = formShape(signed);
     if (!shape || shape.terms.length !== 1) return false;
     const { text, factors } = shape.terms[0];
     const factor = factors.at(-1);
@@ -5811,7 +5856,12 @@ const FORM_PREDICATES = {
     const { lower, upper, body } = factor.atom;
     if (!(Boolean(lower?.trim()) && Boolean(upper?.trim()) && Boolean(body.trim()))) return false;
     if (factors.length === 1) return true;
-    return isConstantCoefficient(text.slice(0, text.indexOf('\\sum')));
+    const coefficient = text.slice(0, text.indexOf('\\sum'));
+    if (isConstantCoefficient(coefficient)) return true;
+    // An infinite series may carry a factor in another variable, never its index.
+    const index = /^\s*\\?([a-zA-Z]+)\s*=/.exec(lower)?.[1];
+    return upper.trim() === '\\infty' && Boolean(index) && Boolean(coefficient.trim())
+      && !coefficient.replace(/\\[a-zA-Z]+/g, '').includes(index);
   },
   // "Condense … to one logarithm": the printed multi-log sum is value-equal
   // to the condensed form, so the response must be exactly one logarithm in
@@ -8000,6 +8050,7 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   const operator = answerRaw === undefined ? null : unevaluatedOperator(studentRaw, answerRaw);
   if (operator === 'derivative') return UNEVALUATED_DERIVATIVE_FEEDBACK;
   if (operator === 'limit') return UNEVALUATED_LIMIT_FEEDBACK;
+  if (operator === 'series') return UNEVALUATED_SERIES_FEEDBACK;
   // Against a number key the integral keeps the letter sentence it had.
   if (operator === 'integral') return letterAgainstNumberKey(studentRaw, answerRaw, { form: spec }) ? NUMBER_KEY_FEEDBACK : UNEVALUATED_INTEGRAL_FEEDBACK;
   if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return NUMBER_KEY_FEEDBACK;
@@ -8438,12 +8489,35 @@ function excludedPointsSet(text) {
   };
 }
 
+const ABSOLUTE_INEQUALITY = /^(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*([\s\S]+)$/;
+const ABSOLUTE_INEQUALITY_FLIPPED = /^([\s\S]+?)\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:\||\\[lr]?vert(?![a-zA-Z]))$/;
+
 /** `{ variable, intervals }` for a one-variable inequality response, or null. */
 function inequalitySet(latex) {
   const text = setWriting(latex);
   if (!text) return null;
   const excluded = excludedPointsSet(text);
   if (excluded) return excluded;
+  // `|x|<a` is the set `-a<x<a`, and `|x|>a` its complement's two rays: the
+  // source of Calculus Volume 2 §5.6 writes a range of convergence this way,
+  // and `|x|<1` was `incorrect` against `(-1,1)` where `-1<x<1` got the
+  // interval-notation nudge (December 21, 2026). One letter between the
+  // bars, a positive number on the other side.
+  // Either order: `|x|<1` or `1>|x|`. `|x|<\infty` is every real.
+  const flippedBars = ABSOLUTE_INEQUALITY_FLIPPED.exec(text);
+  const bars = ABSOLUTE_INEQUALITY.exec(text)
+    ?? (flippedBars && [flippedBars[0], flippedBars[3], flippedBars[2], flippedBars[1]]);
+  if (bars) {
+    const [, letter, relation, boundText] = bars;
+    const kind = flippedBars && !ABSOLUTE_INEQUALITY.test(text) ? FLIPPED_RELATION[relationKind(relation)] : relationKind(relation);
+    if (kind === 'lt' && POSITIVE_INFINITY.test(boundText.trim())) return inequalitySet(`-\\infty<${letter}<\\infty`);
+    const bound = finiteBound(boundText);
+    if (!kind || !bound || !(bound.value > 0)) return null;
+    const strict = kind === 'lt' || kind === 'gt';
+    return kind === 'lt' || kind === 'le'
+      ? inequalitySet(`-(${boundText})${strict ? '<' : '\\le '}${letter}${strict ? '<' : '\\le '}${boundText}`)
+      : inequalitySet(`${letter}${strict ? '<' : '\\le '}-(${boundText})\\lor ${letter}${strict ? '>' : '\\ge '}${boundText}`);
+  }
   let variable = null;
   const intervals = [];
   for (const disjunct of splitAtTopLevel(text, OR_CONNECTIVE)) {
@@ -9978,6 +10052,7 @@ export function readingKeyProblem(answerRaw, spec, { mode } = {}) {
  * read: what is graded is what follows it.
  * ------------------------------------------------------------------------ */
 export const UNEVALUATED_DERIVATIVE_FEEDBACK = 'That still asks for the derivative — carry out the differentiation and enter the result.';
+export const UNEVALUATED_SERIES_FEEDBACK = 'That still asks for the sum of the series — find the sum and enter the result.';
 export const UNEVALUATED_LIMIT_FEEDBACK = 'That still asks for the limit — evaluate the limit and enter its value.';
 const DIFFERENTIAL_D = String.raw`(?:\\mathrm\s*\{\s*d\s*\}|d)`;
 const DERIVATIVE_OPERATOR_RE = new RegExp(String.raw`\\[tdc]?frac\s*\{\s*${DIFFERENTIAL_D}\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}\s*\{\s*${DIFFERENTIAL_D}\s*[a-zA-Z]\s*(?:\^\s*(?:\{\s*\d+\s*\}|\d))?\s*\}`);
@@ -10015,7 +10090,10 @@ function writtenOperators(latex) {
 /** Any integral sign: `\int`, `\iint`, `\iiint`, `\oint`, or the glyph. */
 const WRITTEN_INTEGRAL_RE = /\\(?:i{1,3}nt|oint)(?![a-zA-Z])|[∫∬∭∮]/;
 
-/** 'derivative', 'limit' or 'integral' when the response leaves one standing that the key does not, else null. */
+/** A sigma whose upper bound is infinity, in either order of its bounds. */
+const WRITTEN_SERIES_RE = /\\sum(?![a-zA-Z])\s*(?:_(?:\{[^{}]*\}|[^{}\s])\s*)?\^\s*(?:\{\s*\+?\\infty\s*\}|\\infty|∞)|\\sum(?![a-zA-Z])\s*\^\s*(?:\{\s*\+?\\infty\s*\}|\\infty|∞)/;
+
+/** 'derivative', 'limit', 'integral' or 'series' when the response leaves one standing that the key does not, else null. */
 function unevaluatedOperator(studentRaw, answerRaw) {
   if (answerRaw == null || studentRaw == null) return null;
   const sides = splitAtTopLevel(String(studentRaw), /^=/);
@@ -10025,6 +10103,15 @@ function unevaluatedOperator(studentRaw, answerRaw) {
   // `6\int_s^{2s}2x\,dx` against `18s^2` ran two minutes (Calculus Volume 1
   // §5.3, December 20, 2026) — a frozen tab — to return `incorrect`.
   if (WRITTEN_INTEGRAL_RE.test(graded) && !WRITTEN_INTEGRAL_RE.test(String(answerRaw))) return 'integral';
+  // An infinite series left standing, against a key that holds no sum, is
+  // `form` the same way: the engine ran `\\sum_{n=1}^{\\infty}\\frac{1}{n!}`
+  // against `e-1` to its timeout (Calculus Volume 2 §5.2, December 21, 2026).
+  if (WRITTEN_SERIES_RE.test(graded) && !/\\sum(?![a-zA-Z])/.test(String(answerRaw))) return 'series';
+  // A finite sum left standing against a key in letters (a closed form for
+  // $S_k$) is `form` too; against a number key it keeps the value reading
+  // the `decimal` and `fraction` forms refuse.
+  if (/\\sum(?![a-zA-Z])/.test(graded) && !/\\sum(?![a-zA-Z])/.test(String(answerRaw))
+    && /[a-zA-Z]/.test(String(answerRaw).replace(/\\[a-zA-Z]+/g, ''))) return 'series';
   const response = writtenOperators(graded);
   if (!response.derivative && !response.limit) return null;
   const key = writtenOperators(answerRaw);

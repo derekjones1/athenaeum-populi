@@ -3001,7 +3001,7 @@ not pushed.
    Recommendation: accept it. Look at 4.2, Practice.
 6. The push.
 
-### Next
+### Next (done in the entry below; its Knowledge Check question stands)
 
 Chapter 5, Sequences and Series. `docs/briefs/calculus/kc-run.md` calls for
 one Knowledge Check per half of a volume, after the last chapter of the
@@ -3010,3 +3010,134 @@ Volume 2's seven chapters divide. Recommendation: chapters 1–4 and 5–7,
 which makes the check for 1–4 due now. Its Chapters 1 and 2 have the review
 exercises Volume 1's check for 4–6 already drew on, so that overlap is
 ruled before its wave.
+
+## Calculus Volume 2: Chapter 5 (December 21, 2026)
+
+Sequences and Series, Sections 5.1 to 5.6, by
+`docs/briefs/calculus/run.md`, in two waves of three sections. One Opus
+author and one Opus checker per section, a re-checker per wave, two fresh
+Fable solvers.
+
+| Section | Figures | Graded items |
+|---|---|---|
+| 5.1 Sequences | 9 | 51 |
+| 5.2 Infinite Series | 3 | 51 (and 1 self-check) |
+| 5.3 The Divergence and Integral Tests | 6 | 41 |
+| 5.4 Comparison Tests | 2 | 34 (and 2 self-checks) |
+| 5.5 Alternating Series | 2 | 45 (and 1 self-check) |
+| 5.6 Ratio and Root Tests | 0 | 50 |
+
+272 graded items. Rulings 118 to 133 are in `docs/subjects/calculus.md`:
+the general term as a formula in $n,$ first terms as an ordered list,
+"converges or diverges, and its limit" as ruling 92's choice and follow-up,
+a series typed in sigma notation, the $N$ of a remainder estimate with its
+defining inequality in the stem, the divergence test as two choices, a
+verdict by a named test, absolute and conditional convergence, the ratio
+and root tests as a limit and a three-way choice, and the range of $x$
+keyed to what the ratio test itself gives.
+
+### What the checks found
+
+- **No wrong key on any page.** Each checker solved every item without the
+  key; each author's source defects were confirmed against the CNXML.
+- **The blind solve: 272 of 272.** 266 agreed outright; six were flagged
+  for a second writing of the same number ($\tfrac{1}{10!}$ written out,
+  $e^{-2}$ for $\tfrac{1}{e^2}$), each probed `correct` under `exact` and
+  adjudicated. The first solver's one real flag was 5.1's loan (exercise
+  61): the source does not say whether the payment follows the month's
+  interest, and the two orders give 138 and 139 months. Both stems now
+  state the order, with a Source note, and the second solver answered them
+  again and agreed.
+- **Six grader changes, two of them corrections of the parent's own.**
+  (1) Two infinite series compare by their first twelve terms, so a renamed
+  or shifted index is `correct`; (2) an infinite series typed against a
+  key with no sum is `form`, before the engine tries to evaluate it (it
+  timed out); (3) a variable exponent on both sides is decided by sampling,
+  because the engine gave `\frac{9^n-8^n}{9^n}` against
+  `1-(\frac{8}{9})^n` both verdicts; (4) a summand that opens with a bare
+  minus is read; (5) `|x|<1`, `1>|x|`, and `|x|<\infty` are read as sets
+  against an interval key. The parent's first patch for (3) refused
+  `(-1)^{n-1}` for `(-1)^{n+1}` — 5.1's checker found it, and it would
+  have reached finished books — and is now skipped for a negative constant
+  base; the first patch for (1) took a finite sum of the same twelve terms
+  — the first re-checker found it. Each has tests (12,162 in the grader's
+  file), and the whole tree replays green.
+- **Corrected against the source**: 75 errata (4674 to 4748) and 30
+  "reviewed and not errata" lines; 53 entries in
+  `reconciliation-decisions.json`. Among them: 5.6's exercise 365, keyed
+  $|x|\le1$ where the ratio test gives only the open interval; 5.2's 137
+  (the carpet's area and perimeter); 5.3's Checkpoint 5.15 and exercise
+  181; 5.4's table value 2.0933 for 2.0833 and exercise 247 (b) and (c);
+  5.1's 55 and 57 (the source's $n=5$ where a script gives 3 by rounding
+  and by truncating — not asked) and 5.2's 117 and 119 (not asked).
+- **Footers.** Most of the checkers' findings were footer clauses missing
+  or untrue of the source; the author's brief now says so.
+
+### Departures from the recipe
+
+- The checkers of 5.1, 5.2, and 5.6 were launched beside a small fix
+  round, not after it, each told to read Practice last.
+- The second wave's authors were launched before the first wave's blind
+  solve had finished; the first wave's lessons were in the run facts.
+- 5.4's checker opened the author's ledger before its own numeric script
+  had run, and said so. The blind solve, which saw no key, followed and
+  agreed on all of 5.4.
+- The solver noted that 5.6's group on the range of $x$ says the $k$th
+  term "has a factor $x^k$" where one series has $x^{2k}$: the source's
+  sentence, kept.
+
+### Gates at close-out
+
+`ledger:merge` wrote 276 records (272 solved, 4 self-checks; 23,272 in
+all, none unverified); the map holds 971 sections, Volume 2 at 34 of 43;
+`baseline:update` moved the replayed floor from 13,403 to 13,584, the
+ledger's exercises from 22,996 to 23,272, and the confirmed source keys
+from 9,621 to 9,627; the upstream-history audit was regenerated. `npm
+test` (14,590 passed), `verify:replay` (13,584 spans), `npm run build`,
+`check:build`, and the browser tests (231 passed, 2 skipped) were green. Committed on `main`, not pushed.
+
+### Applied
+
+- The six grader changes above, in the grader and its tests, with the
+  behaviour written into `docs/subjects/math.md`.
+- A new test, `tools/source/calculus-key-terms.test.mjs`: a calculus page
+  lists at least as many key terms as its module's glossary defines. 5.4
+  had passed `verify-section` without the section.
+- `data/math-symbols.json` names the struck arrow of 5.3.
+- 5.3's exercise 181 is keyed at five decimal places, and 179 at six: at
+  four, neighbouring partial sums rounded to the key.
+- 5.2's exercise 109, whose key is written in $f(1)$ and $f(2),$ is a
+  multiple choice: the grader reads `f(1)` as a product.
+- The briefs: a grader change by the parent is probed against every probe
+  file of the run and replayed before an author hears of it; the checker
+  solves a stepwise word problem in each order its words allow and rounds
+  a key's neighbours; the author's footer rules; a misgrouped instruction
+  in the prep's shapes is opened in the preview.
+
+### For Derek
+
+1. **The Sierpinski carpet of 5.2's exercise 137 is not drawn.** It has
+   585 holes and the figure engine has no solid fill for them; the stem
+   gives the construction in words and the footer says the picture is
+   omitted. Recommendation: leave it. Look at 5.2, Practice, the last
+   exercise.
+2. **5.4 has 8 typed answers among 34 items.** The section's keys are
+   nearly all "converges" or "diverges"; four fill-ins for the $p$ of the
+   comparison series were added (ruling 127). Recommendation: leave it.
+   Look at 5.4, Practice.
+3. **The variable-exponent sampling reaches every math book**, not only
+   this one. The whole tree replays green and the grader's tests pass.
+   Recommendation: accept it; the engine's own comparison was not
+   repeatable.
+4. **The three departures above.** Recommendation: accept them; every
+   item of the three sections was then solved blind and agreed.
+5. **The Knowledge Check for Volume 2's chapters 1 to 4 is due**, if the
+   volume divides 1–4 and 5–7 as the entry above recommends.
+   Recommendation: author it next, before Chapter 6.
+6. The push.
+
+### Next
+
+The Knowledge Check for chapters 1–4 if Derek takes recommendation 5;
+otherwise Chapter 6, Power Series (Sections 6.1 to 6.4). Errata for the
+next run begin at 4749; rulings at 134.

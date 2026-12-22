@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 965
-- Sections changed upstream: 113
-- Content-level changes: 66
-- Markup/metadata-only changes: 47
+- Mapped local sections: 971
+- Sections changed upstream: 117
+- Content-level changes: 68
+- Markup/metadata-only changes: 49
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -37,7 +37,7 @@
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 28 sections mapped
+- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 34 sections mapped
 
 ## Changed mapped sections
 
@@ -359,6 +359,26 @@ Module `m53704`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-2 4.5 — [content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md](../../content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md)
 
 Module `m53713`; content-changed. Changed lanes: title.
+
+
+### calculus-volume-2 5.1 — [content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md](../../content/math/calculus-volume-2/05-sequences-and-series/01-sequences.md)
+
+Module `m53758`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 5.2 — [content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md](../../content/math/calculus-volume-2/05-sequences-and-series/02-infinite-series.md)
+
+Module `m53739`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 5.3 — [content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md](../../content/math/calculus-volume-2/05-sequences-and-series/03-the-divergence-and-integral-tests.md)
+
+Module `m53754`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-2 5.4 — [content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md](../../content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md)
+
+Module `m53751`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

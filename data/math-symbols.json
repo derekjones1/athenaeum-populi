@@ -72,6 +72,7 @@
     {"chars": "‴", "name": "triple prime", "read": ["triple prime"], "tex": {"‴": "\\prime\\prime\\prime"}, "katex": "′′′"},
 
     {"chars": "∘", "name": "small circle", "note": "raised after a number, read “degrees”; between two functions, “composed with”", "tex": {"∘": "\\circ"}},
+    {"chars": "↛", "name": "struck arrow", "read": ["does not approach"], "tex": {"↛": "\\nrightarrow"}, "box": true},
     {"chars": "→⟶", "name": "arrow", "note": "in a limit, read “approaches”; in a reaction, “yields”", "tex": {"→": "\\to", "⟶": "\\longrightarrow"}},
     {"chars": "≡", "name": "triple bar", "note": "between two atoms, a triple bond; between two expressions, read “is identical to”", "tex": {"≡": "\\equiv"}},
     {"chars": "∼", "name": "tilde", "note": "before a number, read “about”; between two figures, “is similar to”", "tex": {"∼": "\\sim"}},

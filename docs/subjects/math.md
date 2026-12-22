@@ -169,7 +169,7 @@ names):
 | `exact-log` | the WHOLE response is `integer? logarithm` or `\frac{logarithm}{logarithm or integer}`, optionally plus or minus one integer (in either order: `2+\ln9`), each logarithm taking a single variable, a numeral whose logarithm is irrational (`\log 100` fails), or a finished numeral fraction — integer halves in lowest terms, or a simplified numeral root over an integer or the reverse (`\ln\frac{1}{\sqrt2}`, `\tfrac12\ln\tfrac12`) — **and no decimal point anywhere**; the minus may sit on the numerator's logarithm (`\frac{-\ln 2}{2}`) but not twice or in the denominator, and the integer company is never 0 — for "enter the exact answer" asks whose key is a logarithm |
 | `exact-radical` | the WHOLE response is `coefficient? \sqrt[n]{radicand}` with no decimal point anywhere, and `simplified-radical` besides — for "enter the exact form" asks whose key is a radical. `simplified-radical` alone cannot serve them: it passes any response holding no radical, including a rational approximation $\tfrac{1140175425099138}{100000000000000}$ |
 | `exact` | no decimal point anywhere in the response, and nothing else — for an "in exact form" ask whose answer is a CONTAINER with no single shape: "Enter both solutions in exact form" keyed $(-\sqrt3,0),(\sqrt3,0)$, where demanding a radical would reject the $0$ member. The weakest of this family — compose it with a shape token whenever the response has a shape worth naming |
-| `summation` | the WHOLE response is `coefficient? \sum_{lower}^{upper} body`, one term and one factor, both bounds written, the coefficient any nonzero constant (`0.4`, `\frac{e-1}{100}`, `\frac{\pi}{12}`; never the index or another variable) — for "write the sum using summation notation" |
+| `summation` | the WHOLE response is `coefficient? \sum_{lower}^{upper} body`, one term and one factor, both bounds written, the coefficient any nonzero constant (`0.4`, `\frac{e-1}{100}`, `\frac{\pi}{12}`; never the index or another variable) — for "write the sum using summation notation". An infinite series (`^{\infty}`) may also carry a factor in another variable, never its own index (`x\sum_{n=0}^{\infty}(-x)^n`), and a summand that opens with a bare minus is read (`\sum_{n=1}^{\infty}-(-x)^n`). Two infinite series are equal when their first twelve terms agree — a renamed or shifted index passes, a finite sum of the same terms does not (Calculus Volume 2 §5.2, December 21, 2026) |
 | `single-logarithm` | exactly one logarithm in one term, and the term IS the logarithm (no outside coefficient — $2\log_2\sqrt{5x/y}$ is the Power Property left unapplied) — for "condense to one logarithm"; the argument's numeral work is finished — no numeral power or product (`\log_3(4^2)`, `\log_3(4\cdot4)`), no exponent arithmetic, every fraction reduced (`\ln\frac{6x^9}{3x^2}`, `\log_b\frac{28}{7}`, `\log\frac{15}{24}` fail); a `\cdot` inside the argument passes unless it multiplies two numerals (`\log_8(5x\cdot13y)` fails against `\log_8(65xy)`) |
 | `mixed-number` | a whole number and a proper fraction |
 | `improper-fraction` | $\tfrac{a}{b}$ with $\lvert a\rvert \ge \lvert b\rvert$ |
@@ -275,7 +275,10 @@ naming the same set grades `form` with "… — now write it as an inequality.";
 a different set is `incorrect`. A domain typed by what it leaves out —
 `x\ne4`, `x\ne0,-4`, `x\ne\pm3`: one variable, one not-equal sign, one or more numbers —
 is read the same way against an interval key (`form`); the key itself is
-always the interval notation, never the not-equal sign. An inequality typed against an inequality key
+always the interval notation, never the not-equal sign. `|x|<a` and `|x|\le a`
+(either order: `a>|x|`) are read as the interval, `|x|>a` as its two rays,
+and `|x|<\infty` as every real (one letter between the bars, a positive
+number on the other side; December 21, 2026). An inequality typed against an inequality key
 is decided by its set (and its variable letter): the engine drops the variable
 from a chain's first link, so `-2\le x<4` would otherwise grade `correct`
 against `-1\le x<4`. Two-variable inequalities (`y\ge-2x+3`), numeric statements
@@ -1137,6 +1140,22 @@ Each explains a lint error or a grader behavior an author will still meet:
   `isEqual()` hang: a negative power over a symbol times a rational with no
   terminating decimal — `(6u)^{-3}`, `(3u)^{-2}`, `\tfrac13u^{-1}`, against
   any comparand; every negative power over a symbol is sampled too.
+- **The engine's `isEqual()` guesses on a variable exponent too.**
+  `\frac{9^n-8^n}{9^n}` against `1-(\frac{8}{9})^n` gave `correct` and
+  `incorrect` from call to call (Calculus Volume 2 §5.2, December 21, 2026).
+  A pair in which BOTH sides hold a variable in an exponent is decided by
+  sampling — unless a base is a negative constant (`(-1)^{n+1}`), which is
+  real only at integers and keeps the engine's comparison: sampled, it
+  refused `(-1)^{n-1}` for `(-1)^{n+1}`. `-\cos(n\pi)` for `(-1)^{n+1}` is
+  `incorrect`; a hint never suggests it.
+- **A sum left standing.** An infinite series typed against a key that
+  holds no `\sum` is `form` ("That still asks for the sum of the series…")
+  under every form and none, before the engine tries to evaluate it; a
+  finite `\sum` against a closed form in letters ($S_k$) is `form` the same
+  way, and against a number key keeps the value reading that `decimal` and
+  `fraction` refuse. A key written in `f(1)`, `f(2)` is read as products
+  (`f(2)-f(3)` graded `correct` against `f(1)-f(2)`): such a key is a
+  multiple choice.
 - **The engine's `isEqual()` guesses on hyperbolic functions.** It samples at
   random points, large ones included, and gave a true identity
   ($\tfrac{e^x-e^{-x}}{2}=\sinh x$) either verdict from call to call, so one

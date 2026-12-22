@@ -5,8 +5,8 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 of Volume 1 and the pilot of Volume 2's
-Chapter 3 made (December 13, 14, 20, and 21, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 of Volume 1 and Chapters 3, 4, and 5 of
+Volume 2 made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Volume 1 is complete (December
 21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
 govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
@@ -1198,6 +1198,159 @@ author writes nothing for it.
     alone, need software, or are defective. 4.4 has 22 graded items for that
     reason; three unkeyed exercises (168, 172, 176) added to reach 25 were
     taken out again.
+
+118. **A formula for the general term** (Volume 2, chapter 5: "find an
+    explicit formula for $a_n$", "find a function $f(n)$", the general term
+    from a partial sum) is a `fillin` keyed the source's right-hand side
+    with NO `answerForm`, the stem ending "Enter the formula as an
+    expression in $n.$" A typed `a_n=` is taken, and `(-1)^{n-1}` for
+    `(-1)^{n+1}`, `30\cdot10^{-n}` for `3\cdot10^{1-n}`. A partial sum $S_k$
+    in closed form is the same item in $k;$ a finite `\sum` left standing is
+    `form`. A key written in $f(1),$ $f(2)$ (5.2's 109) is ONE
+    `multiplechoice` (ruling 33): the grader reads `f(1)` as a product. A
+    key holding `N` is `invalid` (ruling 68): the letter is renamed in the
+    stem, with a footer clause (5.2's 127 and 137).
+119. **The first terms of a sequence, and the first partial sums** are ONE
+    ordered `fillin` list (no `answerMode`), `decimal` for whole numbers,
+    `decimal-or-fraction` for fractions, the stem ending "Enter the six
+    terms in order, separated by commas." The key is the terms the stem's
+    formula gives, by the author's script.
+120. **"Determine whether the sequence (or series) converges or diverges; if
+    it converges, find its limit (its sum)"** is ruling 92 exactly: ONE
+    `multiplechoice` over `converges` and `diverges`, and — where the key is
+    a value — a `followup` holding ONE `fillin` with the whole sequence or
+    series again, "… converges. Enter its limit." ("its sum"; "exact" where
+    the key holds $e,$ $\pi,$ a logarithm, or a radical). The stem ends
+    "Does the sequence converge or diverge?" only where the source's own
+    sentence does not already ask it: the question is asked once. Never a
+    legend, never `\infty` as a key. A set whose instruction does not offer
+    divergence is plain fill-ins under ruling 1 or 57. A page's verdicts
+    are not one option nearly every time (ruling 23): exercises are chosen
+    across sets so both appear, and where the keyed ones still run six to
+    one, items written for the page supply the other (ruling 10; 5.1 has
+    two, one that oscillates and one unbounded).
+121. **"Evaluate the limit, or state that the limit does not exist"** (5.1's
+    23 to 26) is ruling 3. **"Bounded? Eventually monotone, increasing, or
+    decreasing?"** (5.1's 31 to 37) is two `multiplechoice`s per exercise,
+    each a closed class in one order on the page: `bounded`, `not bounded`;
+    then `eventually increasing`, `eventually decreasing`, `not eventually
+    monotone`.
+122. **A plot of terms, and Newton's method as a sequence** (5.1). "Plot the
+    first $N$ terms … does the graphical evidence suggest the sequence
+    converges or diverges": the plot is not asked and the verdict is ruling
+    120's choice; a limit the printed answer names exactly is the
+    `followup`. Newton's method (54 to 58): asked are the exact solution
+    the sequence approaches and "the limit accurate to four decimal places"
+    (`decimal`); the formula for $x_{n+1}$ is not a fill-in. The smallest
+    $n$ is asked only where the author's script reproduces the source's
+    $n$ both by rounding and by truncating; 55 and 57 print 5 where the
+    script gives 3 both ways, so it is unasked there and an erratum.
+123. **A series in sigma notation** ("write as an infinite series", "as a
+    geometric series of the form $\sum_{n=1}^{\infty}ar^n$", "express the
+    function as a geometric series") is a `fillin` under `summation`, keyed
+    as the source prints it, the stem ending "Enter the series in sigma
+    notation." Two series are equal when their first twelve terms agree
+    (`math.md`, the `summation` row); probe the key, another index letter, a
+    shifted index, the finite sum of the first twelve terms (`incorrect`),
+    and one wrong series.
+124. **The sum of a series that is a number** is ruling 57 by its key; the
+    retyped series is `form` by the grader itself. "Evaluate the telescoping
+    series or state whether the series diverges" is ruling 120. "State
+    whether the series converges and explain why" is the choice alone.
+    "Use the sequence of partial sums to determine whether the series
+    converges or diverges": where the printed answer gives $S_k$ in closed
+    form, $S_k$ is its own `fillin` BEFORE the choice, never after it.
+125. **"Find the minimum $N$ …" and remainder estimates** (5.2, 5.3, 5.5)
+    follow rulings 14 and 91. The $N$ a remainder estimate guarantees is a
+    `fillin` under `whole-number` whose stem states the inequality that
+    defines it — "the smallest whole number $N$ with
+    $\int_N^{\infty}f<10^{-4}$" (5.3's 173 to 181), "$b_{N+1}<\ldots$" with
+    the strict sign where the source writes it (5.5's 315) — because "the
+    $N$ the estimate guarantees" left $N$ and $N-1$ both right where the
+    estimate itself is strict. A key too large to type ($10^{600}$) is not
+    asked. "The first $N$ whose partial sum agrees to the stated places"
+    (5.2's 117, 119) is asked only where the script reproduces the source's
+    $N$ under one stated reading; neither did, and both are errata. The
+    partial sum $S_N$ is a second `fillin` under `decimal`, at ENOUGH
+    places that neither a neighbouring partial sum nor the series' own
+    value rounds to the key (5.3's 179 at six places, 181 at five, 5.5's
+    285 at seven), once the script reproduces it; where an index could
+    count terms or name the last term, the stem writes the sum out (5.5's
+    307). An error bound is ruling 91's one sentence, exact where the
+    integral or the term gives an exact value (5.5's 301: $\tfrac{1}{10!}$).
+    A stem that prints a four-digit number the learner types inside a
+    function says to type it without a comma (5.3's 171).
+126. **The divergence test** (5.3's 138 to 151). Each exercise is two
+    items: ONE `multiplechoice` for $\lim_{n\to\infty}a_n$ under ruling 3
+    on EVERY exercise of the set — the values a real mistake reaches,
+    ascending, then `$\infty$`, `does not exist`, with one line above the
+    group saying which is chosen for an infinite limit — then ONE
+    `multiplechoice` over `the series diverges` and `the divergence test
+    does not apply`, whose stem does not print the limit.
+127. **A convergence verdict by a named test** (5.3, 5.4, 5.6's "use an
+    appropriate test") is ONE `multiplechoice` over `converges`, `diverges`,
+    the reason not asked; every exercise of one set has the same options
+    (5.6's 349, keyed "converges absolutely", is asked over the two). In
+    5.4, three exercises ask instead "which series does the comparison
+    test compare it with" as ONE `multiplechoice` among four named series
+    with their outcome, exactly one both valid and sufficient, each
+    distractor's failure computed in the ledger, the key never the only
+    option of its shape (205 and 207 each have two fractional exponents);
+    and where the printed answer names a $p$-series, the exercise is a
+    `fillin` first — "The series is compared with $\sum\frac{1}{n^p},$ with
+    $p$ chosen so that the limit of the ratio of the terms is finite and
+    not zero. Enter $p.$" (`decimal-or-fraction`) — then the verdict. A key
+    that is a range of a parameter ("converges for $p>1$") is ONE
+    `multiplechoice` among complete descriptions (ruling 27).
+128. **Absolute and conditional convergence** (5.5) is ONE `multiplechoice`
+    over `converges absolutely`, `converges conditionally`, `diverges`, in
+    that order every time. Where the printed answer says only "converges by
+    alternating series test" (263), the author settles absolute convergence
+    by calculation and the checker repeats it. "State which hypothesis is
+    not satisfied. State whether the series converges absolutely." is two
+    `multiplechoice`s: the hypothesis over the theorem's own list, then
+    `converges absolutely`, `does not converge absolutely`. Every keyed
+    true/false of 5.5 is `true`, so one item written for the page supplies
+    `false` (ruling 8), its hint naming no counterexample or its family.
+129. **The ratio and root tests** (5.6). Each exercise is two items: the
+    limit the test computes — a `fillin`, "Enter
+    $\rho=\lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|.$" (or the
+    root's limit), its value form by ruling 57 — then ONE `multiplechoice`
+    over `converges`, `diverges`, `the test is inconclusive`, in that order
+    on every exercise that uses either test; the choice is not a
+    `followup`. No keyed ratio-test exercise diverges, so one written for
+    the page does. "Which test … explain" (Checkpoint 5.23) is ONE
+    `multiplechoice` among four test-and-reason pairs, exactly one valid
+    and sufficient.
+130. **"Find the range of $x$ for which the ratio test implies that the
+    series converges"** (5.6's 364 to 367) is a `fillin` in interval
+    notation keyed what the RATIO TEST gives, the open interval where
+    $\rho<1,$ pinned "Enter the set of $x$ where the ratio test gives
+    $\rho<1,$ in interval notation." The source's $|x|\le1$ for 365
+    includes endpoints where the test is inconclusive: a corrected key. A
+    typed `|x|<1` or `-1<x<1` is `form`.
+131. **Word problems and the "advanced" sets of chapter 5**: a number or
+    closed form the printed answer ends in is asked by its ruling, with the
+    unit in the pin; an explanation or a proof is ruling 13 — a `selfcheck`,
+    at most two on a page, or the one choice it turns on (5.4's 239), or
+    not asked. An exercise that needs a random-number source or is a plot
+    alone is not asked. A loan or population recurrence whose order of
+    steps the source leaves out (5.1's 61: interest, then payment) states
+    it in the stem, with a Source note (ruling 116; the blind solver's
+    flag).
+132. **A chapter of verdicts keeps typed answers.** Every keyed exercise
+    that ends in a number, a formula, a list, or a series is taken before
+    verdict-only items fill the page; 5.4, whose keys are nearly all
+    verdicts, gained four `fillin`s for $p$ (ruling 127) and stands at 8
+    typed answers of 32.
+133. **Figures of chapter 5.** A plot of a sequence's terms is `points` at
+    the integer points, never a curve through them unless the art draws
+    one. Rectangles for the integral test are `areas` at the art's count,
+    their outlines `polylines`. A point the art misplots against its own
+    label (5.1's graph (d); 5.2's partial sums drawn one step late; 5.4's
+    harmonic sum at $k=4$) is drawn at the value the text gives, with a
+    footer clause and an erratum. The Sierpinski carpet of 5.2's exercise
+    137 is omitted (585 holes, no solid fill) and the footer says so.
 
 ## Figures
 
