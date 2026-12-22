@@ -6243,3 +6243,32 @@ test("variables: 'real' reaches an accepted key and a list member, and never out
   assert.equal(checkAnswer(R`\frac{`, R`\sqrt{x^2}`, real), 'invalid');
   assert.equal(checkAnswer(R`x`, R`\sqrt{x^2}`), 'correct');
 });
+
+test('a factor the engine rounds away far from zero never refuses a right rewriting', () => {
+  // `-2(\\sinh x)^{-3}\\cosh x` is 0 in the engine at x = ±9.41 and ∓5.4e-8 in
+  // fact, so under `variables: 'real'` every right answer to Calculus Volume 1
+  // §6.9's derivative of 1/(sinh x)^2 graded `incorrect` (December 21, 2026).
+  const R = String.raw;
+  const sinhKey = R`-2(\sinh x)^{-3}\cosh x`;
+  const rows = [
+    [R`-2\operatorname{\mathrm{csch}}\left(x\right)^2\coth\left(x\right)`, sinhKey, 'correct'],
+    [R`-\frac{2\cosh x}{\sinh^3x}`, sinhKey, 'correct'],
+    [R`2\operatorname{csch}^2x\coth x`, sinhKey, 'incorrect'],
+    [R`-2\operatorname{csch}^2x`, sinhKey, 'incorrect'],
+    [R`-2\operatorname{csch}^2x\left|\coth x\right|`, sinhKey, 'incorrect'],
+    [R`-3\operatorname{sech}^3x\tanh x`, R`-3(\cosh x)^{-4}\sinh x`, 'correct'],
+    [R`3\operatorname{sech}^3x\tanh x`, R`-3(\cosh x)^{-4}\sinh x`, 'incorrect'],
+    [R`\frac{2e^{-x}}{(1+e^{-x})^3}`, R`2e^{-x}(1+e^{-x})^{-3}`, 'correct'],
+    [R`\frac{-2e^{x}}{(1+e^{x})^3}`, R`-2e^{x}(1+e^{x})^{-3}`, 'correct'],
+    [R`\frac{-2e^{x}}{(1+e^{x})^2}`, R`-2e^{x}(1+e^{x})^{-3}`, 'incorrect'],
+    [R`2\csc^3x+2\csc x\cot^2x`, R`2\csc x(\csc^{2}x+\cot^{2}x)`, 'correct'],
+    [R`2\csc^3x+2\csc x\cot x`, R`2\csc x(\csc^{2}x+\cot^{2}x)`, 'incorrect'],
+    // a coefficient rounded in its seventh digit is no agreement at any point
+    [R`0.3333333\sqrt{x}`, R`\frac{\sqrt{x}}{3}`, 'incorrect'],
+  ];
+  for (const [response, key, expected] of rows) {
+    for (const options of [{}, { variables: 'real' }]) {
+      assert.equal(checkAnswer(response, key, options), expected, `${response} vs ${key} ${JSON.stringify(options)}`);
+    }
+  }
+});

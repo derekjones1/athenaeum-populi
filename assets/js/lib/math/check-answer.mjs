@@ -1261,6 +1261,17 @@ const SAMPLE_POINTS = [2.47, 0.61, 7.83, 1.19, 4.52, 0.23, 9.41];
  */
 let realVariables = false;
 const SAMPLE_TOLERANCE = 1e-9;
+/**
+ * The engine drops a factor below its own 1e-10 while it multiplies, so
+ * `-2(\sinh x)^{-3}\cosh x` is 0 at x = ±9.41, where its value is ∓5.4e-8,
+ * and `2\csc x(\csc^2x+\cot^2x)` is off in its eighth digit there. A point
+ * where numericallyEquivalent()'s two sides differ by more than
+ * SAMPLE_TOLERANCE and no more than this is a near miss: it neither refutes
+ * the pair nor counts toward the floor of strict agreements. Read as a
+ * disagreement, it refused every right rewriting of the first key once a
+ * calculus page was also sampled below zero (December 21, 2026).
+ */
+const NEAR_MISS_TOLERANCE = 1e-6;
 const SAMPLES_REQUIRED = 3;
 
 const sampleIsZero = (value) => Number.isFinite(value.re) && Number.isFinite(value.im)
@@ -1292,7 +1303,7 @@ function numericallyEquivalent(studentExpr, answerExpr) {
   // round 2, October 4, 2026). A log property that moves the domain without
   // a bar (condense/expand) keeps the common-domain reading.
   const unionDomain = logarithms && logOfAbsoluteValue(studentExpr) !== logOfAbsoluteValue(answerExpr);
-  const options = { commonDomain: logarithms, unionDomain };
+  const options = { commonDomain: logarithms, unionDomain, nearMiss: true };
   let agreed = 0;
   for (const shift of SAMPLE_SHIFTS) {
     for (let i = 0; i < SAMPLE_POINTS.length && agreed < SAMPLES_REQUIRED; i += 1) {
@@ -1524,15 +1535,16 @@ const DOMAIN_SEARCH_POINTS = [0.37, 0.13, 0.52, 0.83, 0.29, 0.71, 0.07, 0.94, 1.
  * - Otherwise the two values compare within a relative tolerance (the shifted
  *   points grow the values); a complex key compares both parts.
  */
-function samplePointVerdict(studentExpr, answerExpr, assignment, { commonDomain = false, unionDomain = false } = {}) {
+function samplePointVerdict(studentExpr, answerExpr, assignment, { commonDomain = false, unionDomain = false, nearMiss = false } = {}) {
   const [student, answer] = [studentExpr, answerExpr].map((side) => sampleValue(side, assignment));
   const defined = (value, side) => Number.isFinite(value.re) && Number.isFinite(value.im)
     && !outsideRealDomain(side, assignment);
   if (!defined(answer, answerExpr)) return unionDomain && defined(student, studentExpr) ? 'disagree' : 'skip';
   if (!defined(student, studentExpr)) return commonDomain && !unionDomain ? 'skip' : 'disagree';
   const scale = Math.max(1, Math.abs(student.re), Math.abs(student.im), Math.abs(answer.re), Math.abs(answer.im));
-  return Math.abs(student.re - answer.re) <= SAMPLE_TOLERANCE * scale
-    && Math.abs(student.im - answer.im) <= SAMPLE_TOLERANCE * scale ? 'agree' : 'disagree';
+  const apart = Math.max(Math.abs(student.re - answer.re), Math.abs(student.im - answer.im));
+  if (apart <= SAMPLE_TOLERANCE * scale) return 'agree';
+  return nearMiss && apart <= NEAR_MISS_TOLERANCE * scale ? 'skip' : 'disagree';
 }
 
 /**
@@ -1663,7 +1675,7 @@ function agreesAtNegativePoints(vars, studentExpr, answerExpr) {
       if (!values.every((v) => Number.isFinite(v.re) && Number.isFinite(v.im)
         && Math.abs(v.im) <= SAMPLE_TOLERANCE)) continue;
       const [student, answer] = values.map((v) => v.re);
-      if (Math.abs(student - answer) > SAMPLE_TOLERANCE * Math.max(1, Math.abs(student), Math.abs(answer))) {
+      if (Math.abs(student - answer) > NEAR_MISS_TOLERANCE * Math.max(1, Math.abs(student), Math.abs(answer))) {
         if ([studentExpr, answerExpr].some((side) => evenRootOfNegative(side, assignment))) continue;
         return false;
       }
