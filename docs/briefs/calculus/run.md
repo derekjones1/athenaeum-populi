@@ -19,6 +19,14 @@ Volume 2's 7: `node tools/source/calculus-shared.mjs list` shows them, and
 `build-map`, the page gates, and `baseline:update`; no author, checker, or
 solver reads a derived page.
 
+**Two sessions in one worktree** (Volume 2's Chapters 3 and 4, December
+21–22, 2026). Each stays in its chapter folder; errata and ruling numbers
+are reserved in blocks before the wave; `build-map` is run freely;
+`ledger:merge`, `baseline:update`, a decisions insert, and a kit change
+are each announced by message first. The first to close out verifies and
+commits from a clean worktree of HEAD plus its own files (the other's
+pages left out), so its baselines count only what it commits.
+
 ## 1. Prep (parent, with a Clerk for the checklist parts)
 
 1. `SP` = a fresh scratchpad directory. Copy `run-facts-template.md` to
@@ -287,3 +295,12 @@ derived from Volume 1's 5.1 and 5.2, cost no agent. The parent made the
 kit's changes itself (the shared-section tool, the map's per-book rule, two
 heading lints, the prep tool's "Rule" title).
 
+Volume 2, Chapter 3's second wave, Sections 3.3 to 3.7 (December 21–22,
+2026): authors about 360k (and about 140k more after a summary), 343k,
+272k, 339k, and 341k (and about 80k more) across four to six rounds (8, 1,
+1, 6, and 9 figures); checkers 235k, 270k, 186k, 290k, and 196k; the
+re-checker 228k; two blind solvers 126k and 110k (174 items, none solved
+twice); the errata Clerk 139k — about 3.6 million. The fourteen derived
+sections of Chapters 1 and 2 cost no agent. The parent made the kit's
+changes itself (the shared-section tool's links, the replay's origin
+lookup, the grader's unbraced function power).

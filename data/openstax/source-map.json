@@ -285,7 +285,7 @@
       "upstreamChapters": 7,
       "upstreamSections": 43,
       "localChapters": 3,
-      "mappedSections": 4
+      "mappedSections": 23
     }
   },
   "sections": [
@@ -5249,6 +5249,132 @@
       "moduleSha256": "12ffeaa33f9f990dedc128214239abb7fbef92d13556990bb1c79a6ec0ed223e"
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/03-the-fundamental-theorem-of-calculus.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.3",
+      "moduleId": "m53632",
+      "sourceTitle": "The Fundamental Theorem of Calculus",
+      "moduleSha256": "be66e23207f24db0023b1fbb77de0807b3c8975c241a0694184c2aae02cf9abb"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.4",
+      "moduleId": "m53633",
+      "sourceTitle": "Integration Formulas and the Net Change Theorem",
+      "moduleSha256": "4c3a1b98efe28ee255f4a79670bf6d0535a522d0f6e9fbdf32aa2443f4bc33d6"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.5",
+      "moduleId": "m53634",
+      "sourceTitle": "Substitution",
+      "moduleSha256": "27089fed58e031e900aef0418adf6d417db2469a08e57d684f88adadb0d6ea17"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.6",
+      "moduleId": "m53635",
+      "sourceTitle": "Integrals Involving Exponential and Logarithmic Functions",
+      "moduleSha256": "7d1610ed9b7395c74669784cbaac9ba1ee74ce9e91788827b18837ad519539e0"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.7",
+      "moduleId": "m53636",
+      "sourceTitle": "Integrals Resulting in Inverse Trigonometric Functions",
+      "moduleSha256": "3446384aafb186d2242b5a722f1880b60f9ef923b176f8db4e0a7c7411eee123"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/01-areas-between-curves.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.1",
+      "moduleId": "m53640",
+      "sourceTitle": "Areas between Curves",
+      "moduleSha256": "d270f289d4561d23e61650451f74ba57368415c825cdd1947c450c35938bbb32"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.2",
+      "moduleId": "m53642",
+      "sourceTitle": "Determining Volumes by Slicing",
+      "moduleSha256": "965a361040bc86a54092b9b04a67d142fda3fd8433674ffdfa074c4e87112476"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.3",
+      "moduleId": "m53643",
+      "sourceTitle": "Volumes of Revolution: Cylindrical Shells",
+      "moduleSha256": "c5d9c149a2a2e6f68284e212016a941555e7cf8552388e2f86dd9ea2ce14e317"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/04-arc-length-of-a-curve-and-surface-area.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.4",
+      "moduleId": "m53644",
+      "sourceTitle": "Arc Length of a Curve and Surface Area",
+      "moduleSha256": "8501f4128fc33fd683745d010d6495c5ccf655810a2d90ad131e709b15ddf4e2"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/05-physical-applications.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.5",
+      "moduleId": "m53648",
+      "sourceTitle": "Physical Applications",
+      "moduleSha256": "8621f071e8cb3fafe0150ec362e0e8d396f71db97bc65649759491aa651d6aeb"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/06-moments-and-centers-of-mass.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.6",
+      "moduleId": "m53649",
+      "sourceTitle": "Moments and Centers of Mass",
+      "moduleSha256": "1ffe7d12e97bf6ac2effff7f09fabe72b409b0c40eded66b2e78078c64b9d1bc"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.7",
+      "moduleId": "m53650",
+      "sourceTitle": "Integrals, Exponential Functions, and Logarithms",
+      "moduleSha256": "515078b6f5ba2824e7f57f771b278c3aebfc95a9d69485065a17fcad380f7c83"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/08-exponential-growth-and-decay.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.8",
+      "moduleId": "m53651",
+      "sourceTitle": "Exponential Growth and Decay",
+      "moduleSha256": "84a7a02e945d5e6e911911c5b2235d099e0604c685ec44623db942ecdb2ae8b1"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "2.9",
+      "moduleId": "m53653",
+      "sourceTitle": "Calculus of the Hyperbolic Functions",
+      "moduleSha256": "050043b3b4aa95d1b9eb40ee4a3f1b7cb4bb987248852b1ab9765b55334e2474"
+    },
+    {
       "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
       "bundle": "calculus-bundle",
       "book": "calculus-volume-2",
@@ -5265,6 +5391,51 @@
       "moduleId": "m53657",
       "sourceTitle": "Trigonometric Integrals",
       "moduleSha256": "dc9e7bd1693ed4c07fdaa71623e868927fdc7b4d117945ba2d297f222eade060"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.3",
+      "moduleId": "m53659",
+      "sourceTitle": "Trigonometric Substitution",
+      "moduleSha256": "8a24d1d7220a77bb047c463517bacf7a7213ee13c1ccbc159e94bbb7a9d65199"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/04-partial-fractions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.4",
+      "moduleId": "m53681",
+      "sourceTitle": "Partial Fractions",
+      "moduleSha256": "d9999886670c204739f6405b9ba406443903a4f2162a4b0b115eeb057f4168bc"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/05-other-strategies-for-integration.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.5",
+      "moduleId": "m53684",
+      "sourceTitle": "Other Strategies for Integration",
+      "moduleSha256": "8832af61f7b4a96cbc218fe624176f354739237f5ce6045b49c4341196bf50d3"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.6",
+      "moduleId": "m53685",
+      "sourceTitle": "Numerical Integration",
+      "moduleSha256": "be5ebbbb972fc2f70ee414e5fb67647ee4b86a657c00bcae76e657592501fb9f"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.7",
+      "moduleId": "m53686",
+      "sourceTitle": "Improper Integrals",
+      "moduleSha256": "59c9ff7dd8ddb1f93e761aad6e2fe489f47e448dd075f699d557461b97f3811d"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

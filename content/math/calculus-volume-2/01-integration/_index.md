@@ -26,6 +26,11 @@ examine some applications.
 
 - **Approximating Areas** — use sigma (summation) notation to calculate sums and powers of integers, use the sum of rectangular areas to approximate the area under a curve, and use Riemann sums to approximate area.
 - **The Definite Integral** — state the definition of the definite integral, explain the terms integrand, limits of integration, and variable of integration, explain when a function is integrable, describe the relationship between the definite integral and net area, use geometry and the properties of definite integrals to evaluate them, and calculate the average value of a function.
+- **The Fundamental Theorem of Calculus** — describe the meaning of the Mean Value Theorem for Integrals, state the meaning of the Fundamental Theorem of Calculus, Part 1, and use it to evaluate derivatives of integrals, state the meaning of Part 2 and use it to evaluate definite integrals, and explain the relationship between differentiation and integration.
+- **Integration Formulas and the Net Change Theorem** — apply the basic integration formulas, explain the significance of the net change theorem and use it to solve applied problems, and apply the integrals of odd and even functions.
+- **Substitution** — use substitution to evaluate indefinite integrals and to evaluate definite integrals.
+- **Integrals Involving Exponential and Logarithmic Functions** — integrate functions involving exponential functions and functions involving logarithmic functions.
+- **Integrals Resulting in Inverse Trigonometric Functions** — integrate functions resulting in inverse trigonometric functions.
 
 ---
 

@@ -244,6 +244,57 @@
  *             the verticals, and any rectangle outline as strokes, and name
  *             the area with a texts entry. A function undefined anywhere on
  *             [from, to] (a pole, a square root of a negative) throws.
+ *   slopeField: { f, xStep, yStep, xFrom?, xTo?, yFrom?, yTo?, length?,
+ *                 arrows?, vars?, solutions?: [{ through:[x0,y0], from?, to?,
+ *                 dashed?, arrows?, point? }] }
+ *             the direction field of y′ = f(x, y): at every lattice point
+ *             (xFrom + i·xStep, yFrom + j·yStep) a short stroke centred on
+ *             the point along the solution's tangent there. `f` is the
+ *             right-hand side as a string — "3x+2y-4", "(x-3)(y^2-4)",
+ *             "x/y", "sin(x)cos(y)", "e^(-x)" — read by slope-field.mjs's own
+ *             small parser (never eval); `vars` renames the two variables,
+ *             independent first (["t","P"]). xFrom…yTo default to the
+ *             multiples of the step inside the window and must lie in it;
+ *             each span must be a whole number of steps, and a field of
+ *             more than 2,500 points throws. Every stroke is `length` px
+ *             long ON SCREEN (default 0.6 of the smaller lattice spacing),
+ *             so steep and shallow slopes read alike and the tangent is true
+ *             under unequal xUnit/yUnit; it is vertical where f is ±∞ and
+ *             omitted where f is undefined (NaN). arrows:true adds a small
+ *             head at the end of increasing x (none on a vertical stroke) —
+ *             for source art that draws arrows. Strokes are thin (1px)
+ *             and are soft placement obstacles; one that a label or `texts`
+ *             box would print across is left out whole, the way a dashed
+ *             guide gaps behind label ink. Tick digits knock out of it like
+ *             any stroke.
+ *             solutions: the solution curve through each `through` point,
+ *             integrated from the SAME f (RK4 in screen arc length, half a
+ *             pixel a step — slope-field.mjs), both ways from the point, in
+ *             the ordinary curve stroke. It ends at the window's edge, at
+ *             from/to (math x) if given, and where f stops being defined or
+ *             the solution meets a pole of f. arrows default false (true |
+ *             'start' | 'end'); point:true plots the initial condition as a
+ *             `points` entry, and point:{ label?, labelSide?, labelNudge?,
+ *             open? } labels it the way a point is labelled. A solution
+ *             draws no text of its own (a `label` throws) — name the curve
+ *             with a texts entry. An equilibrium solution is an ordinary
+ *             horizontal `lines` entry.
+ *   functions: [{ f, var?, from?, to?, dashed?, arrows? }]
+ *             the curve y = f(x) of a formula no family above draws, `f`
+ *             written as text in slope-field.mjs's expression form with one
+ *             variable — "(4+14e^(x^2+x))/(1-7e^(x^2+x))" — `x` unless `var`
+ *             names another letter. Drawn in the ordinary curve stroke with
+ *             the families' options: from/to (math x) trim the domain,
+ *             dashed, and arrows (both ends of every branch by default, as
+ *             the families draw them; false | 'start' | 'end'). Sampled from
+ *             the families' quarter-pixel lattice and bisected until no
+ *             chord is longer than half a pixel on screen; a branch is cut
+ *             exactly on the window's edge where it leaves, and the curve
+ *             breaks at a pole, where f is undefined, and at a jump —
+ *             asymptotes are NOT drawn for you (dashed `lines`). A formula
+ *             that draws nothing in the window throws; so does a `label`
+ *             (name the curve with a texts entry). `areas` takes
+ *             { function:<functions entry> } as a top or bottom.
  *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, fontSize? }]
  *             escape hatch for axis words, quadrant notes, etc.
  */
@@ -251,6 +302,7 @@
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
 import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
+import { compileFieldExpression, compileFunctionExpression, sampleFunction, traceSolution } from './slope-field.mjs'
 
 const FONT = 13
 
@@ -289,6 +341,7 @@ function segmentRunsOutsideBoxes(a, b, pad, boxes) {
 }
 const MIN_EFFECTIVE_FONT = 12 // px on screen, after any CSS max-width shrink
 const MAX_GENERATED_STEPS = 10_000
+const MAX_FIELD_POINTS = 2_500
 
 /**
  * Text can be placed only from measured widths, never estimated ones, and a
@@ -507,10 +560,10 @@ export function buildGraph(props) {
     quadrantLabels = false,
     points = [], lines = [], quadratics = [], cubics = [], polynomials = [], rationals = [],
     smoothCurves = [], segments = [], guides = [],
-    circles = [], hyperbolas = [], polylines = [], curves = [],
+    circles = [], hyperbolas = [], polylines = [], curves = [], functions = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
     xMarks = [], yMarks = [], xAxis = true, yAxis = true, xBareTicks = [], yBareTicks = [],
-    xAxisDashed = [], yAxisDashed = [],
+    xAxisDashed = [], yAxisDashed = [], slopeField,
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -865,7 +918,7 @@ export function buildGraph(props) {
   // so the fill's boundary runs through the stroke's own vertices. Top below
   // bottom is filled too (nonzero winding fills both lobes of a crossing),
   // and the polygon is clipped to the grid window.
-  const AREA_FAMILIES = ['line', 'quadratic', 'cubic', 'polynomial', 'rational', 'curve', 'circle', 'hyperbola', 'polyline']
+  const AREA_FAMILIES = ['line', 'quadratic', 'cubic', 'polynomial', 'rational', 'curve', 'circle', 'hyperbola', 'polyline', 'function']
   const AREA_KEYS = new Set(['top', 'bottom', 'from', 'to'])
   // The samples of a stroke lattice strictly inside [lo, hi], plus both ends.
   function latticeEdge({ independentMin: m0, independentMax: m1, samples }, lo, hi) {
@@ -982,6 +1035,7 @@ export function buildGraph(props) {
     if (family === 'circle') return circleEdge(entry, where, from, to)
     if (family === 'hyperbola') return hyperbolaEdge(entry, where, from, to)
     if (family === 'polyline') return polylineEdge(entry, where, from, to)
+    if (family === 'function') return functionEdge(entry, where, from, to)
     if (family === 'line') {
       const [A, B] = lineAnchors(entry)
       if (![...A, ...B].every(Number.isFinite)) throw new Error(`${where} line needs finite anchors`)
@@ -1370,6 +1424,125 @@ export function buildGraph(props) {
     addGappedLine([p[0], axisY], p, { strokeWidth: '1', strokeDasharray: '4 3', opacity: '0.7' })
     addGappedLine([axisX, p[1]], p, { strokeWidth: '1', strokeDasharray: '4 3', opacity: '0.7' })
     obstacles.push([[p[0], axisY], p], [[axisX, p[1]], p])
+  }
+
+  // --- 4b. slope field ---------------------------------------------------------
+  // The direction field of y′ = f(x, y) and the solution curves through it.
+  // Field strokes are computed here and EMITTED after label placement (8b),
+  // spliced back at this index, so one a label would print across can be
+  // left out; the solution curves are ordinary curve strokes, drawn now.
+  const allPoints = [...points] // a solution's `point` appends its initial condition
+  const fieldStrokes = [] // { a, b, head? } px, in lattice order
+  const fieldIndex = els.length
+  if (slopeField !== undefined) drawSlopeField(slopeField)
+  function drawSlopeField(sf) {
+    const FIELD_KEYS = ['f', 'xFrom', 'xTo', 'xStep', 'yFrom', 'yTo', 'yStep', 'length', 'arrows', 'vars', 'solutions']
+    const SOLUTION_KEYS = ['through', 'from', 'to', 'dashed', 'arrows', 'point']
+    const POINT_KEYS = ['label', 'labelSide', 'labelNudge', 'open']
+    if (!sf || typeof sf !== 'object' || Array.isArray(sf)) throw new Error('slopeField must be an object { f, xStep, yStep, … }')
+    for (const key of Object.keys(sf)) {
+      if (!FIELD_KEYS.includes(key)) throw new Error(`slopeField has an unknown key ${JSON.stringify(key)} (a slope field takes ${FIELD_KEYS.join(', ')})`)
+    }
+    if (sf.f === undefined) throw new Error('slopeField needs f, the right-hand side of y′ = f(x, y) as a string — "3x+2y-4"')
+    let f
+    try { f = compileFieldExpression(sf.f, sf.vars) } catch (error) {
+      throw new Error(`slopeField f ${JSON.stringify(sf.f)} cannot be read — ${error.message}`)
+    }
+    // The lattice of one axis: from + i·step, snapped so 0.1 + 0.2 is 0.3 and
+    // a point meant to sit on y = 0 does (x/y there is a pole, not 5e16).
+    const lattice = (axis, lo, hi, unitPx) => {
+      const step = sf[`${axis}Step`]
+      if (!Number.isFinite(step) || step <= 0) throw new Error(`slopeField ${axis}Step must be a positive number (got ${JSON.stringify(step)})`)
+      const from = sf[`${axis}From`] ?? Math.ceil(lo / step - 1e-9) * step
+      const to = sf[`${axis}To`] ?? Math.floor(hi / step + 1e-9) * step
+      if (!Number.isFinite(from) || !Number.isFinite(to) || from > to) throw new Error(`slopeField needs finite numbers ${axis}From ≤ ${axis}To`)
+      const eps = 1e-9 * Math.max(1, Math.abs(lo), Math.abs(hi))
+      if (from < lo - eps || to > hi + eps) throw new Error(`slopeField ${axis}From…${axis}To [${from}, ${to}] must lie inside the window [${lo}, ${hi}]`)
+      const count = (to - from) / step
+      if (Math.abs(count - Math.round(count)) > 1e-6) throw new Error(`slopeField ${axis}To − ${axis}From must be a whole number of ${axis}Steps (${from} to ${to} by ${step})`)
+      if (count > MAX_FIELD_POINTS) throw new Error(`slopeField would draw more than ${MAX_FIELD_POINTS} points`)
+      const values = Array.from({ length: Math.round(count) + 1 }, (_, i) => +(from + i * step).toFixed(10) + 0)
+      return { values, spacing: step * unitPx }
+    }
+    const xs = lattice('x', xMin, xMax, ux), ys = lattice('y', yMin, yMax, uy)
+    if (xs.values.length * ys.values.length > MAX_FIELD_POINTS) {
+      throw new Error(`slopeField would draw ${xs.values.length} × ${ys.values.length} points — more than ${MAX_FIELD_POINTS}; widen the steps`)
+    }
+    const length = sf.length ?? 0.6 * Math.min(xs.spacing, ys.spacing)
+    if (!Number.isFinite(length) || length <= 0) throw new Error('slopeField length must be a number of px above 0')
+    if (sf.arrows !== undefined && sf.arrows !== true && sf.arrows !== false) throw new Error('slopeField arrows must be true or false')
+    const headLength = Math.min(6, 0.45 * length), headHalfWidth = 0.4 * headLength
+    for (const my of ys.values) {
+      for (const mx of xs.values) {
+        const slope = f(mx, my)
+        if (Number.isNaN(slope)) continue // f is undefined here: nothing to draw
+        // the tangent in px: y runs down the screen, and each axis has its own unit
+        const d = Number.isFinite(slope) ? norm([ux, -uy * slope]) : [0, -1]
+        const c = px([mx, my])
+        const a = [c[0] - (length / 2) * d[0], c[1] - (length / 2) * d[1]]
+        const b = [c[0] + (length / 2) * d[0], c[1] + (length / 2) * d[1]]
+        const stroke = { a, b }
+        // No head where the slope is infinite: a vertical stroke has no
+        // direction of increasing x to point along.
+        if (sf.arrows && Number.isFinite(slope)) {
+          const base = [b[0] - headLength * d[0], b[1] - headLength * d[1]]
+          stroke.head = [
+            b,
+            [base[0] - headHalfWidth * d[1], base[1] + headHalfWidth * d[0]],
+            [base[0] + headHalfWidth * d[1], base[1] - headHalfWidth * d[0]],
+          ]
+          // the shaft stops inside the head, so its square end never shows past the apex
+          stroke.b = [b[0] - (headLength - 1) * d[0], b[1] - (headLength - 1) * d[1]]
+        }
+        fieldStrokes.push(stroke)
+        obstacles.push({ seg: [a, b], soft: true })
+      }
+    }
+
+    if (sf.solutions === undefined) return
+    if (!Array.isArray(sf.solutions)) throw new Error('slopeField solutions must be a list [{ through:[x0, y0] }, …]')
+    sf.solutions.forEach((sol, n) => {
+      const where = `slopeField solutions[${n}]`
+      if (!sol || typeof sol !== 'object' || Array.isArray(sol)) throw new Error(`${where} must be an object { through:[x0, y0] }`)
+      if (sol.label !== undefined) throw new Error(`${where}: a solution curve cannot carry a label — curve strokes draw no text; label its point (point:{ label }) or name it with a texts entry`)
+      for (const key of Object.keys(sol)) {
+        if (!SOLUTION_KEYS.includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (a solution takes ${SOLUTION_KEYS.join(', ')})`)
+      }
+      const through = sol.through
+      if (!Array.isArray(through) || through.length !== 2 || !through.every(Number.isFinite)) throw new Error(`${where} needs through:[x0, y0], the point the solution passes through`)
+      const [x0, y0] = through
+      for (const key of ['from', 'to']) {
+        if (sol[key] !== undefined && !Number.isFinite(sol[key])) throw new Error(`${where} ${key} must be a finite number`)
+      }
+      const xLo = Math.max(xMin, sol.from ?? -Infinity), xHi = Math.min(xMax, sol.to ?? Infinity)
+      if (x0 < xLo || x0 > xHi || y0 < yMin || y0 > yMax) {
+        throw new Error(`${where} through (${x0}, ${y0}) must lie inside the window${sol.from !== undefined || sol.to !== undefined ? ' and between from and to' : ''}`)
+      }
+      if (!Number.isFinite(f(x0, y0))) throw new Error(`${where}: f has no finite value at (${x0}, ${y0}), so no solution passes through it`)
+      if (![undefined, true, false, 'start', 'end'].includes(sol.arrows)) throw new Error(`${where} arrows must be true, false, 'start', or 'end'`)
+      const trace = (direction) => {
+        const run = traceSolution(f, { x0, y0, direction, ux, uy, xLo, xHi, yLo: yMin, yHi: yMax })
+        if (run.end === 'limit') throw new Error(`${where} is too long to draw — the curve oscillates more than the window can show`)
+        return run.points
+      }
+      const back = trace(-1), forward = trace(1)
+      const pts = [...back.reverse(), ...forward.slice(1)].map(px)
+      if (pts.length < 2) throw new Error(`${where} leaves no curve to draw`)
+      strokePolyline(pts, {
+        dashed: !!sol.dashed,
+        startArrow: sol.arrows === true || sol.arrows === 'start',
+        endArrow: sol.arrows === true || sol.arrows === 'end',
+      })
+      if (sol.point === undefined || sol.point === false) return
+      if (sol.point !== true && (!sol.point || typeof sol.point !== 'object' || Array.isArray(sol.point))) {
+        throw new Error(`${where} point must be true or { label?, labelSide?, labelNudge?, open? }`)
+      }
+      const marker = sol.point === true ? {} : sol.point
+      for (const key of Object.keys(marker)) {
+        if (!POINT_KEYS.includes(key)) throw new Error(`${where} point has an unknown key ${JSON.stringify(key)} (it takes ${POINT_KEYS.join(', ')})`)
+      }
+      allPoints.push({ ...marker, at: through })
+    })
   }
 
   // --- 5. lines --------------------------------------------------------------
@@ -1940,6 +2113,63 @@ export function buildGraph(props) {
     drawPolynomialCurve(spec, opts)
   }
 
+  // --- 6e. the curve of a formula ---------------------------------------------
+  // y = f(x) for a formula no family draws, read by slope-field.mjs's parser
+  // and sampled by its sampleFunction: the families' lattice, bisected until
+  // every chord is half a pixel or less, cut on the window's edge, broken at
+  // a pole. compiledFunction is the one reader of an entry, for the stroke
+  // here and for an `areas` edge (functionEdge) alike.
+  function compiledFunction(entry, where) {
+    const KEYS = ['f', 'var', 'from', 'to', 'dashed', 'arrows']
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`${where} must be an object { f, from?, to? }`)
+    if (entry.label !== undefined) throw new Error(`${where}: a curve cannot carry a label — curve strokes draw no text; name it with a texts entry`)
+    for (const key of Object.keys(entry)) {
+      if (!KEYS.includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (it takes ${KEYS.join(', ')})`)
+    }
+    if (entry.f === undefined) throw new Error(`${where} needs f, the formula of y = f(x) as a string — "x^2 e^(-x)"`)
+    try { return compileFunctionExpression(entry.f, entry.var) } catch (error) {
+      throw new Error(`${where} f ${JSON.stringify(entry.f)} cannot be read — ${error.message}`)
+    }
+  }
+  // { function:<functions entry> } as an area's edge: the same samples, on
+  // [from, to] with no clip in y. The entry's own from/to (its stroked
+  // domain) play no part, as a circle's do not.
+  function functionEdge(entry, where, from, to) {
+    const f = compiledFunction(entry, `${where} function`)
+    let runs
+    try {
+      runs = sampleFunction(f, { from, to, xMin, xMax, yLo: -Infinity, yHi: Infinity, ux, uy })
+    } catch { runs = [] }
+    if (runs.length !== 1 || runs[0][0][0] !== from || runs[0].at(-1)[0] !== to) {
+      throw new Error(`${where} function is undefined or unbounded on part of [${from}, ${to}]`)
+    }
+    return runs[0]
+  }
+  if (!Array.isArray(functions)) throw new Error('functions must be a list [{ f }, …]')
+  functions.forEach((fn, n) => {
+    const where = `functions[${n}]`
+    const f = compiledFunction(fn, where)
+    for (const key of ['from', 'to']) {
+      if (fn[key] !== undefined && !Number.isFinite(fn[key])) throw new Error(`${where} ${key} must be a finite number`)
+    }
+    if (![undefined, true, false, 'start', 'end'].includes(fn.arrows)) throw new Error(`${where} arrows must be true, false, 'start', or 'end'`)
+    const from = Math.max(xMin, fn.from ?? xMin), to = Math.min(xMax, fn.to ?? xMax)
+    if (!(to > from)) throw new Error(`${where} from/to leave no domain to draw`)
+    let runs
+    try {
+      runs = sampleFunction(f, { from, to, xMin, xMax, yLo: yMin, yHi: yMax, ux, uy })
+    } catch (error) { throw new Error(`${where}: ${error.message}`) }
+    if (!runs.length) throw new Error(`${where} draws nothing in the window — f has no finite value between y = ${yMin} and y = ${yMax} for x in [${from}, ${to}]`)
+    for (const run of runs) {
+      const wantArrows = run.length > 2
+      strokePolyline(run.map(px), {
+        dashed: !!fn.dashed,
+        startArrow: wantArrows && fn.arrows !== false && fn.arrows !== 'end',
+        endArrow: wantArrows && fn.arrows !== false && fn.arrows !== 'start',
+      })
+    }
+  })
+
   // --- 7. segments & slope triangles -----------------------------------------
   for (const t of slopeTriangles) {
     const order = t.order || 'vh'
@@ -1989,7 +2219,7 @@ export function buildGraph(props) {
   // --- 8. points ---------------------------------------------------------------
   const placed = []
   const hollowDots = [] // the open points' rings; strokes are masked out of each hole (step 10)
-  for (const p of points) {
+  for (const p of allPoints) {
     const c = px(p.at)
     dotPx.push(c)
     add('circle', {
@@ -2209,6 +2439,24 @@ export function buildGraph(props) {
       parts.push({ tag: 'line', attrs: segAttrs(p, q, d.extra) })
     }
     els.splice(d.index, 0, ...parts)
+  }
+  // The slope field, at its own (earlier) index, so after the splices above:
+  // every stroke clear of label ink — a placed label, a `texts` entry, an
+  // axis letter, the caption. One a box would cut is left out whole (a stub
+  // of a 12px stroke reads as dirt, not as a slope). Tick digits are not in
+  // the list: a field stroke passes behind a digit like any solid stroke.
+  if (fieldStrokes.length) {
+    const digitBoxes = new Set(tickDigits.map((d) => d.box))
+    const inkBoxes = labelBoxes.filter((bb) => !digitBoxes.has(bb)).map((bb) => [bb[0] - 2, bb[1] - 2, bb[2] + 2, bb[3] + 2])
+    const parts = []
+    for (const { a, b, head } of fieldStrokes) {
+      const tip = head ? head[0] : b
+      if (inkBoxes.some((bb) => segBoxInterval(a, tip, bb)
+        || (head && head.some((q, i) => segBoxInterval(q, head[(i + 1) % 3], bb))))) continue
+      parts.push({ tag: 'line', attrs: segAttrs(a, b, { strokeWidth: '1' }) })
+      if (head) parts.push({ tag: 'polygon', attrs: { points: head.map((q) => q.map(fmt).join(',')).join(' '), fill: 'currentColor' } })
+    }
+    els.splice(fieldIndex, 0, ...parts)
   }
 
   // --- 9. raw text annotations (attrs computed above, before placement) -----

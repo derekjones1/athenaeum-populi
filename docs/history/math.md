@@ -2739,10 +2739,128 @@ Volume 1's 5.5): its matcher does not pair an integral's stem with its
 `verify:fillin-residual` requires, so nothing is unread; the gate is simply
 not one of this book's readings.
 
+### Next (superseded by the entry below)
+
+Derek approved the four pages on December 21 and asked for the rest.
+
+## Calculus Volume 2: Chapters 1 and 2 derived, Chapter 3 finished (December 21–22, 2026)
+
+Derek: "derive the remaining sections that are shared from calc 1 then
+finish chapter 3 for calc 2." A second session authored Chapter 4 in the
+same worktree at the same time; the two agreed by message who touches
+which file, reserved errata and ruling numbers in blocks (this run: errata
+4478 to 4539, rulings 86 to 105), and told each other before every kit
+change.
+
+**Chapters 1 and 2 are derived.** `calculus-shared.mjs write` wrote the
+fourteen remaining pages (1.3 to 1.7, 2.1 to 2.9) from Volume 1's 5.3 to
+5.7 and 6.1 to 6.9; the two landings list their sections from the
+origins'. No agent read them and no ledger record was added. The tool
+learned three things on the way, each with a test:
+
+- A link to another page of the site. One into a chapter both volumes hold
+  goes to Volume 2's own page (6.9's link to Arc Length); one into
+  Volume 1's Chapters 1 to 4 stays, as the cross-book link the source
+  prints (5.3's to Maxima and Minima, 5.7's to Derivatives).
+- A description folded between any two words of "Calculus Volume V,
+  Section N.M".
+- A footer clause must be true in both volumes. Volume 1's 6.9 said the
+  source's "Section 2.4" was "a number that does not belong to this
+  volume" — false in Volume 2, where 2.4 is the arc length section. The
+  clause on the origin now says only that the reference is a link by
+  title (the one edit to a finished page in this run), and erratum 4441's
+  decision has no twin (`ORIGIN_ONLY_ERRATA`).
+
+`verify-replay` reads a derived page's `SOUND_COINCIDENCES` from its
+origin (`originPath`): 2.5 had failed on Volume 1 6.5's three entries.
+
+**Sections 3.3 to 3.7** (Trigonometric Substitution, Partial Fractions,
+Other Strategies for Integration, Numerical Integration, Improper
+Integrals) by `docs/briefs/calculus/run.md`, five sections in one wave.
+Twenty-five rulings before the wave, every shape probed on the grader as
+it stood. One Opus author and one independent Opus checker per section, a
+re-checker on 27 items, two fresh Fable solvers: 174 items, 142 agree, 30
+"also defensible" flags and 2 disagreements — every one a second writing
+that grades `correct` against the page's key and accept list (probed), so
+no key changed after the solve. No checker found a wrong key, formula, or
+figure. Graded items: 3.3 has 33, 3.4 has 34, 3.5 has 28, 3.6 has 35, 3.7
+has 44.
+
+**What the run ruled** (now `calculus.md` rulings 86 to 93, and a clause in
+ruling 71):
+
+- An improper integral whose instruction offers divergence is a
+  `converges`/`diverges` choice with the value in a `followup` — hidden
+  until the first answer is right, which is why it is not ruling 3.
+- An error bound and "find n so that the error is less than" are pinned
+  to the one answer the theorem gives.
+- The table of integrals: the site has no Appendix A, so 3.5 prints the
+  formulas it needs.
+- A key with a parameter, and an antiderivative right on the part of the
+  domain the section's own substitution covers, go in `accept`: three
+  checkers found a right answer refused (3.3's 135 and 149, 3.5's 263)
+  before the solver could.
+- The parent's first ruling on 3.3's exercise 145 was wrong (it called the
+  source's key right only for x > 0; the integrand is |x|³√(1−x²) and the
+  source's form is the one right on both sides). The author caught it.
+- 3.3's exercise 165 ("evaluate without calculus", then which region):
+  the choice named the method, so it stands in a `followup` — the blind
+  solver's catch.
+
+**Corrected keys**: 3.5's exercise 291 (1273.37 for the source's 1276.14,
+a lower-limit term left out) and 247 (a form undefined for x < −6), 3.6's
+exercise 333 (0.1554 for 0.1544). Errata 4478 to 4506 (29 entries), 24
+reconciliation decisions, one `DISCLOSED_DEVIATIONS` line (291).
+
+**What the tools learned**, each with a test: the grader read an unbraced
+power on a function name before a parenthesized argument (`\sin^2(x)`,
+`9\tan^2(\theta)`) as a numeral times a group and answered `form` to a
+right answer under `single-trig-function` and `no-like-terms` (3.3's
+author, exercise 127); the three shared-section rules above; the replay's
+origin lookup. The Chapter 4 session's kit changes are in the same commit
+because the files are shared: the `general-solution` form, a capital
+letter before a bracket, a −0 radicand, a Greek function label, and the
+figure engine's `slopeField` and `functions` primitives — its own history
+entry describes them. `functions` arrived mid-wave and two Chapter 3
+figures were redrawn with it (3.3's Figure 3.10, 3.5's Figure 3.12).
+
+**Display width.** The re-checker measured two displays of 3.3 wider than
+the 704 px column; the authors then broke every over-wide display on 3.3
+to 3.7 (an author's scratch script renders each `$$` block with the repo's
+KaTeX in system Chrome and sums the box widths). The site scrolls a wide
+display in its own box, so this is finish, not a defect.
+
+**Cost**, subagent tokens, each agent's last reported figure: authors
+about 360k (and about 140k more after a summary), 343k, 272k, 339k, and
+341k (and about 80k more) across four to six rounds; checkers 235k, 270k,
+186k, 290k, and 196k; the re-checker 228k; two blind solvers 126k and
+110k (174 items, none solved twice); the errata Clerk 139k — about 3.6
+million for five sections. The fourteen derived sections cost no agent.
+
+**Baselines** (without Chapter 4's pages, which are the other session's):
+verified 3217 → 3218, replayed 12401 → 13007, exercises 22654 → 22828,
+confirmed 9574 → 9618; the map holds 960 sections.
+
+### For Derek
+
+1. **A logarithm the source prints without bars** (3.4's exercise 243,
+   3.3's 155, 3.5's 283). Ruling 56 keys it as printed and the grader takes
+   the bars form too, so no learner is misgraded; but the answer shown is
+   undefined on part of the integrand's domain, and 3.4's author and
+   checker each recommended bars with a Source note and an erratum.
+   Recommendation: leave ruling 56 as it is — it is the rule Volume 1's
+   finished pages follow, and changing it is a book-wide re-key. Look at
+   3.4, the last Practice item (exercise 243).
+2. **Appendix A, the table of integrals.** Recommendation: author it as a
+   page of Volume 2 when Chapter 7 is done (Chapters 5 to 7 cite it too);
+   3.5 stands on its own until then.
+3. **Display width on 3.1 and 3.2.** Nine displays there are wider than the
+   column (720 to 827 px) and scroll in their own box. Recommendation:
+   break them in the next run that touches those pages and promote the
+   measuring script to `tools/`; not Volume 1 unless you want the sweep.
+4. The push.
+
 ### Next
 
-Derek's review of the four pages. Then: derive the other sixteen shared
-sections of Chapters 1 and 2 (`calculus-shared.mjs write`), with their
-landings; the rest of Chapter 3 (3.3 to 3.7) as the second wave. The push
-is Derek's.
-
+Chapter 4 is the other session's. Then Chapter 5 (Sequences and Series),
+whose converge/diverge items can take ruling 92's shape.

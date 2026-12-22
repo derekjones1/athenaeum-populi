@@ -277,7 +277,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // grader itself, so the trivially-satisfiable-prompt check grades a printed
 // value exactly the way a learner's submission would be graded.
 import {
-  acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, stemValueProblem,
+  acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, solutionKeyProblem, stemValueProblem,
   splitTopLevelCommas, stripGroupingCommas,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
@@ -3032,16 +3032,20 @@ export function lintHugo(src, filename = '', options = {}) {
       // is not one number: readingKeyProblem()'s rules, beside the grader.
       const readingProblem = readingKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
       if (readingProblem) err(index, `${where}: ${readingProblem}`);
-      // ---- a differential or a general antiderivative declared on a key
-      // that is not one, or beside another token: the grader would fall back
-      // to the ordinary reading and the token would grade nothing.
+      // ---- a differential, a general antiderivative, or a general solution
+      // declared on a key that is not one, or beside another token: the
+      // grader would fall back to the ordinary reading and the token would
+      // grade nothing. A general solution's key is read by the page's own
+      // rule (data/grader.json), and must match its own family.
       const shapeProblem = differentialKeyProblem(params.answer, params.answerForm, { mode: params.answerMode })
-        ?? constantKeyProblem(params.answer, params.answerForm, { mode: params.answerMode });
+        ?? constantKeyProblem(params.answer, params.answerForm, { mode: params.answerMode })
+        ?? solutionKeyProblem(params.answer, params.answerForm, { mode: params.answerMode, ...graderOptionsFor(filename) });
       if (shapeProblem) err(index, `${where}: ${shapeProblem}`);
       // …and each `accept` member is a key of the same shape (`;;`-separated).
       for (const member of acceptedKeys(params.accept)) {
         const memberProblem = differentialKeyProblem(member, params.answerForm, { mode: params.answerMode })
-          ?? constantKeyProblem(member, params.answerForm, { mode: params.answerMode });
+          ?? constantKeyProblem(member, params.answerForm, { mode: params.answerMode })
+          ?? solutionKeyProblem(member, params.answerForm, { mode: params.answerMode, ...graderOptionsFor(filename) });
         if (memberProblem) err(index, `${where}: accept member ${JSON.stringify(member)}: ${memberProblem}`);
       }
       // A rule used to sit here forbidding `answerForm` beside a comma

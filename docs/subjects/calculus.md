@@ -41,9 +41,18 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   `docs/re-review/README.md`) and run `write` again. `calculus-shared.mjs
   check` (in `node --test`) fails on a derived page that differs from its
   derivation, and `write` stops on a reference it cannot renumber — a
-  "Section 2.4", an "Example 6.51", a link into the origin's volume — which
-  is then a rule for `derivePage`, with a test, not a hand edit. `list`
-  shows what is shared and what is derived. A shared chapter's landing is
+  "Section 2.4", an "Example 6.51" — which is then a rule for `derivePage`,
+  with a test, not a hand edit. A link to another page of the site is
+  renumbered when it points into a chapter both volumes hold (Volume 1's
+  `05-integration/…` becomes Volume 2's `01-integration/…`) and stays when
+  it points into a chapter only the origin's volume holds (Volume 1's
+  Chapters 1 to 4, from Volume 2: the cross-book link the source prints).
+  A footer clause must be true in both volumes: it names what the page
+  does, never the origin's number for it (6.9's cable example, whose
+  "Section 2.4" is wrong in Volume 1 and right in Volume 2, is "a link to
+  that section by its title" on both pages). A decision about a defect of
+  the origin's numbering alone has no twin (`ORIGIN_ONLY_ERRATA`: erratum
+  4441). `list` shows what is shared and what is derived. A shared chapter's landing is
   written by hand from the origin's (chapter number, weight, footer). The
   source map holds one page per module in each book.
 - Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
@@ -750,6 +759,11 @@ author writes nothing for it.
     unit the fill-in's pin names (a unit feature is settled by the pin
     above it: 51's first draft varied miles against miles per hour) and no
     option prints the number or a limit of integration the fill-in needs.
+    Where naming the meaning names the method (Volume 2, 3.3's exercise
+    165: "evaluate without using calculus", keyed $\tfrac{9\pi}{2}$ and
+    "area of a semicircle with radius 3"), the choice stands in a
+    `followup` directly after the fill-in, hidden until the number is
+    right (the blind solver's catch).
 72. **A volume in letters** (6.2's 67, 103 to 113): the stem names the
     letters in the source's words and ends "Enter the volume in terms of
     $r$ and $h.$"; a one-term key is `single-term` (ruling 65), a factored
@@ -950,6 +964,104 @@ author writes nothing for it.
 85. **A Practice heading whose objective ends in math** drops the period
     inside the math: `…and $\cos x$` for the objective's `…and $\cos x.$`
     (lint, December 21, 2026).
+86. **Trigonometric substitution** (Volume 2, 3.3). "Write using a single
+    trigonometric function" is a `fillin` under `single-trig-function`
+    (the retyped `9\sec^2\theta-9` is `form`); the form does not read
+    hyperbolic functions, so a key such as $a^2\cosh^2\theta$ is ONE
+    `multiplechoice` (ruling 82). "Complete the square" keyed a squared
+    binomial plus a constant is `vertex-form`. A substitution that turns
+    one integral into another, "do not evaluate", is ruling 59's ONE
+    `multiplechoice` among complete integrals. In a choice of technique
+    that offers `trigonometric substitution`, Section 1.5's substitution
+    is the option `$u$-substitution`: "substitution" alone is true of both.
+87. **A key with a parameter, and a key right on part of the domain.** The
+    grader reads a letter such as $a$ as a variable, so
+    `\ln|x+\sqrt{x^2-a^2}|+C` is `incorrect` against the source's
+    $\ln\left|\frac{\sqrt{x^2-a^2}+x}{a}\right|+C$ though they differ by
+    the constant $\ln|a|$: key the form without the division and put the
+    source's in `accept`. An antiderivative a learner reaches by the
+    section's own substitution and that is right on the part of the domain
+    the substitution covers (a logarithm without bars where the stem
+    assumes $x>2$; $\cosh^{-1}x$ where the stem names that substitution;
+    the ordinary form of 3.3's exercise 145, whose printed key
+    $\frac{(-1+x^2)(2+3x^2)\sqrt{x^6-x^8}}{15x^3}+C$ is the one right on
+    both sides) goes in `accept`, and the footer names the exercises. The
+    checker probes, for every logarithm key, the same answer without bars
+    and its inverse-hyperbolic writing. A key whose FORM is undefined on
+    part of the integrand's domain (3.5's 247, $\cosh^{-1}\frac{x+3}{3}$
+    for $x<-6$) is ruling 56's inverse-secant case: a corrected key. A
+    logarithm merely printed without bars stays ruling 56, keyed as
+    printed (3.3's 155, 3.4's 243, 3.5's 283) — an author and a checker
+    each argued for bars on 243; the question is open with Derek. An
+    initial-value problem's `accept` takes its logarithms without bars
+    where they are right on the solution's interval.
+88. **Partial fractions** (3.4). A decomposition is a `fillin` under
+    `expanded no-like-terms`, the stem ending "Enter the partial fraction
+    decomposition."; the retyped rational function is `form`, and a sum
+    with two of its fractions left combined is `correct` (the form cannot
+    count fractions; accepted). "Give the form of the decomposition; do
+    not solve for the constants" is ruling 59's ONE `multiplechoice`: the
+    key and the forms the two classic mistakes give. An instruction that
+    says "two simpler rational expressions" above keys of three and four
+    fractions drops "two" (ruling 84).
+89. **The table of integrals and a CAS** (3.5). The site has no Appendix A:
+    the body prints each numbered formula its examples cite, and Practice
+    opens the table groups with ONE displayed list of the formulas the
+    asked items need, in the table's letters, taken exactly from module
+    `m54049`, without saying which item uses which. "Use a CAS" drops its
+    `[T]`; an item keyed an antiderivative the chapter's techniques reach
+    is asked as "Evaluate", with the hand computation's form in `accept`
+    where the CAS form differs; a numeric CAS key is ruling 70.
+90. **An exact number.** A single multiple of $\pi$ takes `evaluated-trig
+    radians single-term` (it answers `form` to `\sin^{-1}(1)` and
+    `\arctan(\infty)`, which `exact` takes); a multiple of $\pi$ beside a
+    number takes `evaluated-trig radians no-like-terms` (`no-like-terms`
+    alone takes the half-worked `2\tan(\frac{\pi}{4})-\frac{\pi}{2}`); a
+    sum with a logarithm or a radical takes `exact`. A decimal the source
+    prints for an exact number ("6.0", "1.5") is keyed the number, no
+    rounding pin.
+91. **Numerical integration** (3.6). An estimate is a `fillin` under
+    `decimal` at the source's places, reproduced by the author's script
+    and recomputed by the checker's own; a key printed with fewer places
+    than the set asks ("1.0" under "three decimal places") is keyed at the
+    set's places when the script reproduces it. Absolute and relative
+    error are two `fillin`s, the second under `percent`. A checkpoint stem
+    never prints an earlier checkpoint's key: it names the estimate and
+    the learner recomputes it. **An error bound** has every larger number
+    as a right answer, so it is pinned in one sentence: "Use the error
+    bound, with $M$ the maximum value of $|f''(x)|$ over the interval, to
+    find an upper bound for the error in … Enter the bound." ($f^{(4)}$
+    for Simpson's rule). **"Find $n$ so that the error is less than …"**
+    is ruling 57 under `whole-number`, pinned exactly "Enter the smallest
+    whole number $n$ the error bound guarantees." ("smallest even whole
+    number" for Simpson's rule), the script showing the bound fails at the
+    admissible $n$ below the key. A one-word key naming a curve
+    ("parabola") is ONE `multiplechoice` over what the section names.
+92. **Improper integrals** (3.7). Where the instruction offers divergence
+    ("if the integral is not convergent, answer 'divergent'"; "determine
+    whether … converge or diverge. If possible, determine the value";
+    "state whether the improper integral converges or diverges"), the
+    item is ONE `multiplechoice` with exactly `converges` and `diverges`,
+    the stem ending "Does the integral converge or diverge?", and — where
+    the key is a value — a `followup` directly after it holding ONE
+    `fillin` with the whole integral again, "… converges. Enter its
+    value." ("exact value" where the key holds $\pi$, $e$, a logarithm or
+    a radical). A divergent key, and a key that is only "converges", is
+    the choice alone. Never a legend, never `\infty` as an integral's key.
+    This is not ruling 3: a `followup` is hidden until the first answer is
+    right, so the value item gives nothing away. A set whose instruction
+    does not offer divergence is plain `fillin`s unless a keyed member
+    diverges. A hint shared by a set's choices is one wording on every
+    item of the set, so none is marked. "Use a comparison to show…" is
+    ONE `multiplechoice` among complete statements (an inequality and the
+    known integral's outcome), exactly one both true and sufficient, each
+    distractor's failure computed in the ledger. A Laplace transform is a
+    `fillin` in $s$ (`single-fraction`), its condition on $s$ given in the
+    stem. Ruling 83 keeps an integral over a worked integrand when its
+    interval differs.
+93. **A source hint that names no method or prints the answer's
+    coefficients** ("Answers may vary."; a finished division) is replaced
+    by one that names the route (ruling 46); the footer says so.
 
 ## Figures
 
@@ -963,6 +1075,22 @@ author writes nothing for it.
   (the same `through` as the stroked entry) beside the function families
   (`math.md`, "Static figures", the `areas` paragraph; 5.2's Figures 5.16
   and 5.24(b), 5.3's Figure 5.29).
+- A direction field (Volume 2, chapter 4) is the engine's `slopeField`
+  primitive (`math.md`, "Static figures", the `slopeField` paragraphs), its
+  `f` the right-hand side the text states, its lattice and stroke length
+  the art's, with `"arrows": true` where the art draws arrows. A solution
+  curve on a field is that entry's own `solutions` — `{"through":[x0,y0]}`,
+  integrated by the engine from the same `f` — never a fitted curve, a
+  `curves` kind, or a `polyline` sampled by script; an equilibrium solution
+  is a horizontal `lines` entry. The art sets some exercise fields' arrows
+  with their tails on the lattice points; the engine centres every stroke
+  on its point, and that is left.
+- A curve $y=f(x)$ no family draws — a solution that is a quotient of
+  exponentials (Volume 2's Figure 4.15), a logistic curve with a negative
+  shape (Figure 4.22) — is a `functions` entry, `{"f":"…"}` with the
+  formula the text states (`math.md`, "Static figures", the `functions`
+  paragraph), never a sampled polyline; `from`/`to` end it where the art
+  ends it.
 - Axes and ticks as the art has them: `"xAxis":false` / `"yAxis":false`
   leaves out an axis whose zero line is outside the window (5.2's Figures
   5.23(b) and 5.24(b)), and `"xBareTicks"` / `"yBareTicks"` draw a regular

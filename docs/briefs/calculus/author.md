@@ -101,6 +101,15 @@ element the table does not cover; do not improvise one.
   that offers non-existence are the same on every item; a hint never names
   what the item above it asks.
 - Probe the SOURCE's own writing of every key, not only yours.
+- An antiderivative key holding a logarithm or an inverse hyperbolic
+  function: probe the same answer with the logarithm's bars dropped, with
+  the constant factor inside the logarithm dropped (`\ln|x+\sqrt{x^2-a^2}|`
+  for a key divided by $a$), and in its other writing (`\cosh^{-1}`,
+  `\sinh^{-1}`, `\tanh^{-1}` for the logarithm and the reverse). One that
+  is right on the domain the stem or the section's substitution gives and
+  grades `incorrect` goes in `accept` (`calculus.md`, ruling 87).
+- A checkpoint's stem never prints the key of an earlier checkpoint on the
+  page: name the earlier result and let the learner recompute it.
 - Shared given data stands once, in an instruction line above its stems.
 - Every corrected claim, value, or label has a visible `*Source note:*`
   line at the place as well as its footer clause; a punctuation-only

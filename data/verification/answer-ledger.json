@@ -233,6 +233,14 @@
    "verdict": "ok",
    "note": "re-read against CNXML m46023 and current page"
   },
+  "005a1b14a2165607": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "005c89748b200fc4": {
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
@@ -502,6 +510,14 @@
    "verdict": "ok"
   },
   "00db153eb3795a1d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "00e15bb0b6823d4e": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -916,6 +932,14 @@
   },
   "0160928d5a3a2969": {
    "verdict": "ok"
+  },
+  "0161988fa995fdb1": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0162f11b67961333": {
    "verdict": "ok",
@@ -1762,6 +1786,14 @@
    "note": "textin recall from glossary definition fs-id1994591 (extracellular matrix); prompt is the meaning, answer is the term, term does not appear in prompt. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "02c3827b06f9797d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -3046,6 +3078,14 @@
     "result": "agrees"
    }
   },
+  "04b8a25956ebd529": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "04b8cbacb2549835": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -3320,6 +3360,14 @@
   "0510dde537be8744": {
    "verdict": "ok",
    "note": "author-built from § Multidrug-Resistant Microbes and Cross Resistance: \"MDRs are colloquially known as “ superbugs ” and carry one or more resistance mechanism(s), making them resistant to multiple antimicrobial…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0512c4a672c3f747": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -4574,6 +4622,14 @@
   "0717867f3a1e1cca": {
    "verdict": "ok"
   },
+  "0719f60c4d161365": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "071b96a0db7fee25": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -4637,6 +4693,14 @@
   "073b88f36cea4edb": {
    "verdict": "ok",
    "note": "source exercise fs-id1167585795324 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "073ff6f840eef18f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -5856,6 +5920,14 @@
     "result": "agrees"
    }
   },
+  "0923b65c6c0bb305": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "09240e42c3450c44": {
    "verdict": "ok",
    "note": "(x+2)^2=-20(y-3) already standard form: h=-2,k=3 -> vertex (-2,3); matches source TI5. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -6446,6 +6518,14 @@
   "0a13d3c84cc7bbe5": {
    "verdict": "ok"
   },
+  "0a159de4b13bc0c3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0a1a63fbc8926f90": {
    "verdict": "ok",
    "note": "graded from the bacterial/viral superantigen examples sentence | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -6721,6 +6801,14 @@
   "0a83f4dc565c93ba": {
    "verdict": "ok",
    "note": "KC 2 10.9 § body introduction, development paragraph (fs-id1959103); distractors fs-id1605365, fs-id2329008, m46407",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0a85e397b47e0f77": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -8212,6 +8300,14 @@
    "verdict": "ok",
    "note": "Practice filler, selfcheck — reasoning built from the capsule-staining heat-fix sentence, § Capsule Staining (no exact source exercise)."
   },
+  "0ce0ab1a56548e3d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0ce1ec7453cbadf6": {
    "verdict": "ok",
    "note": "source exercise fs-id1172098780413 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -8837,6 +8933,14 @@
    "verdict": "ok",
    "note": "source exercise fs-idm9916608 part (a) drawing self-check, image SulfManuf1_img"
   },
+  "0dc78fcae1fcff36": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0dc9e49700502fdb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -9006,6 +9110,14 @@
    "note": "glossary definition fs-id2897379 (contig).; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "0e06b50264fc13a2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -9357,6 +9469,14 @@
    }
   },
   "0e9c6b1ade3a8647": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0ea17afdab0a0ee5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -10167,6 +10287,14 @@
     "result": "agrees"
    }
   },
+  "0fbbc5e6a70cb5d6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "0fc41e9db81e76d6": {
    "verdict": "ok",
    "note": "RQ fs-id2302721 key C spinal accessory",
@@ -10771,6 +10899,14 @@
     "result": "agrees"
    }
   },
+  "10b1deb648ff11ec": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "10b2e691a1f09653": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm49336656, 0.00 mL: 1.000",
@@ -11049,6 +11185,14 @@
    "note": "author-built from § Characteristics of Protists: \"In schizogony , the nucleus of a cell divides multiple times before the cell divides into many smaller cells.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "113e1e3d1992f70f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -13089,6 +13233,15 @@
     "result": "agrees"
    }
   },
+  "1454eacd2c831ff8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "14550d66912b429e": {
    "verdict": "ok",
    "note": "source exercise fs-idm11390416 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -13539,6 +13692,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "1504df84a91161b6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "15068f730b373d30": {
@@ -17292,6 +17454,14 @@
     "result": "agrees"
    }
   },
+  "1a8f5a38112431a2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1a91d15649f9538e": {
    "verdict": "ok",
    "note": "KC 4 17.4 § Pathogen Degradation, m58880",
@@ -17788,6 +17958,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "1b58f64962d8fcbf": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "1b590da2bbd1b970": {
@@ -18951,6 +19130,14 @@
   "1d56be38fbf6b201": {
    "verdict": "ok",
    "note": "m66374 solution fs-id1777919 (normal saline/lactated Ringer's isotonicity importance): model answer verbatim match. Two CHECKS clauses restate no osmotic-balance perturbation and no water taken from/added to tissues. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "1d571be246e2f367": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "1d5d6e72c7796ac3": {
    "verdict": "ok",
@@ -20327,6 +20514,14 @@
     "result": "agrees"
    }
   },
+  "1f94efe432e4d632": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1f954591a9d712a2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20460,6 +20655,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "1fcd8c748c12739f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "1fce347e3c667792": {
@@ -21669,6 +21873,15 @@
    "verdict": "ok",
    "note": "parent: option order set for position balance; answer re-derived in this session (conic type from A,C / discriminant B^2-4AC; rotation effect; theta from cot 2theta) — Which conic section is represented by $x^2-10x+4y-10=0$? | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "21c8fa37cfef76e7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "21d1a3feb7997a65": {
    "verdict": "ok",
    "note": "table tbl-ch18_08 rows: Kidneys Renin/Erythropoietin; Liver IGF-1/Angiotensinogen/Thrombopoietin/Hepcidin; GI Secretin, cholecystokinin, GLP-1; Skeleton FGF23/Osteocalcin; each name in exactly one row",
@@ -22516,6 +22729,14 @@
     "result": "agrees"
    }
   },
+  "233d4d24f19f7e7e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "233db43f3fb84323": {
    "verdict": "ok",
    "note": "RQ1 (fs-idm35076832): CNXML solution keys B = 'prokaryotes'. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -22621,6 +22842,14 @@
    "note": "KC 6 32.2 § body Development of Fruit and Fruit Types (fs-idp46770944), m66608 — parent re-read against the module"
   },
   "23525ace0dfbf9f0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "235339e35594d8d5": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -22953,6 +23182,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-A",
+    "result": "agrees"
+   }
+  },
+  "23e8817c0ec99d9e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -23618,6 +23855,14 @@
    "verdict": "ok",
    "note": "cos(105deg)=cos(45+60); Math.cos(105 deg in rad) vs (sqrt2-sqrt6)/4 agree to 1e-12. | carried 2026-10-06 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "2518bfc706f1574d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "251d74ec4013774d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -23664,6 +23909,14 @@
    "note": "source exercise fs-id1167660133127 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "252a4197b8a5657d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -24510,6 +24763,14 @@
     "result": "agrees"
    }
   },
+  "2672189e894941d4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2676318e0bc6669a": {
    "verdict": "ok",
    "note": "KC 7 39.3 § note Avian Respiration (fs-idp533232), m66647 — parent re-read against the module"
@@ -25151,6 +25412,14 @@
   "277b1bd450cfa8d8": {
    "verdict": "ok",
    "note": "selfcheck model answer = CNXML solution fs-id2626001 verbatim (exercise fs-id1696275, Critical Thinking Q2). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "2781926c1be5663c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "2789d1b0cac0df95": {
    "verdict": "ok",
@@ -27122,6 +27391,15 @@
    "verdict": "ok",
    "note": "KC 7-12 (fillin, line 771): re-derived by the parent from the printed question with exact/numeric computation, independently re-derived by a checker agent, and matched to the printed Answer Key. | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "2ac06272a7b2704a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "2ac23feecf826e4d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -27694,6 +27972,14 @@
   "2b935a16c49e3a58": {
    "verdict": "ok"
   },
+  "2b93b24246bc0d87": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2b94cee3268ffca4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -27795,6 +28081,14 @@
     "result": "agrees"
    }
   },
+  "2bc9ecc24b9c0726": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2bca142db5019e03": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -27887,6 +28181,14 @@
    }
   },
   "2bef4671285cc2d3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "2bf1b622d83024c8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -28971,6 +29273,14 @@
    "note": "summary cloze from § summary: \"Antibodies (immunoglobulins) are the molecules secreted from plasma cells that mediate the humoral immune response.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solve",
+    "result": "agrees"
+   }
+  },
+  "2dcb5edcedba4fd8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -32018,6 +32328,14 @@
     "result": "agrees"
    }
   },
+  "3276355234f46af0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "32767e9c9e157131": {
    "verdict": "ok",
    "note": "re-read against m46549 CNXML and the page: transpulmonary pressure",
@@ -32320,6 +32638,14 @@
   "33072a8b73967a6c": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm66260928 (Amontons): 600 torr x 200.15 K / 300.15 K = 400.10 -> 400 torr, source 400 torr; sig-figs:3 per run-facts decision 14 | Hint clause added November 17, 2026 (count each temperature's significant figures from its kelvin value); stem, key, and form unchanged | Hint clause added November 17, 2026 (count each temperature's significant figures from its kelvin value); stem, key, and form unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "330b9fcce7e21dcf": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -32928,6 +33254,14 @@
     "result": "agrees"
    }
   },
+  "342a95a58079720c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "342c7c7df2307d45": {
    "verdict": "ok",
    "note": "glossary recall: ossicle (fs-idp157411280) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -33110,6 +33444,14 @@
   "3470d056dda11e3b": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm33428592 (para fs-idp36454672); key -35 = 611 + 464 - 345 - 415 - 350 from the page's bond-energy table; source prints –35 kJ",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "34716d6bb6b9b5ac": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -33384,6 +33726,14 @@
     "result": "agrees"
    }
   },
+  "34e80d1596565d42": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "34ebfee5f3a56879": {
    "verdict": "ok",
    "note": "Practice selfcheck, source Short Answer fs-id1167661729037, unkeyed; model answer assembled from the type I and type II mechanism paragraphs, no single sentence fixes both | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -33587,6 +33937,14 @@
    }
   },
   "353cdf1a24ba48ac": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "353d371dbf8ab222": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -35214,6 +35572,14 @@
   "37d86d1107054a92": {
    "verdict": "ok"
   },
+  "37db9b6b27624982": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "37dbe3b2d9c516d4": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -35281,6 +35647,14 @@
    "note": "source exercise fs-idp52580272 part (e)"
   },
   "3812bf755c115bad": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "381d6519b4be9f3d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -36234,6 +36608,14 @@
    "verdict": "ok"
   },
   "39bf6e1a96065c0e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "39c0433d56aab2f2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -38632,6 +39014,14 @@
     "result": "agrees"
    }
   },
+  "3dece851788cd413": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3df178e3b83ff01f": {
    "verdict": "ok",
    "note": "7.5 body cloze, m46348 fs-id1652582: 'The manubrium and body of the sternum are converted into bone first, with the xiphoid process remaining as cartilage until late in life.' accept xiphoid.",
@@ -39776,6 +40166,14 @@
     "result": "agrees"
    }
   },
+  "3f823e7c0a113be5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3f8c1448f771d457": {
    "verdict": "ok",
    "note": "Review fs-id2365924 key D; fs-id2279191 abductor (moves the bone away from the midline).",
@@ -40809,6 +41207,14 @@
     "result": "agrees"
    }
   },
+  "4123bb8639aca9f4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "412885dd0e674932": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -41186,6 +41592,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "419deb088b094335": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "41a2bf3241380645": {
@@ -42396,6 +42811,15 @@
     "result": "agrees"
    }
   },
+  "438b541405e09362": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "438d3e40c52713b3": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -43197,6 +43621,14 @@
    "verdict": "ok",
    "note": "KC 5 22.2 § note Evolution Connection (fs-idm42143488), m66545 — parent re-read against the module"
   },
+  "44cc8257bba6f3ac": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "44cf59ca15edca31": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -43300,6 +43732,14 @@
   "44f6ce39cd973de6": {
    "verdict": "ok",
    "note": "source exercise fs-idm268031984 part (b) (printed 78): model answer, 'part (a)' named by position"
+  },
+  "44fa739e85384ee7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4502daaf525fe9bc": {
    "verdict": "ok",
@@ -43440,6 +43880,14 @@
   "45418c65fcfd3541": {
    "verdict": "ok",
    "note": "sin^2x-2sinx-4=0: quadratic formula roots = 1+-sqrt5 = 3.236 and -1.236 (node-computed), both outside [-1,1], so no real solution for sin x; matches source key 'There are no solutions.' Authored as multiplechoice since a nonexistence claim has no free-response answer."
+  },
+  "4546b8f958679f1b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "454d12973cb79254": {
    "verdict": "ok",
@@ -43816,6 +44264,14 @@
    }
   },
   "45c7503054ff49f9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "45ce6216eb362b9d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -45807,6 +46263,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "48f57f3f540637e9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "48f59f12eed1abfd": {
@@ -47879,6 +48344,15 @@
    "verdict": "ok",
    "note": "body CYU selfcheck (BV box); model answer joins the vaginitis-definition and BV-definition sentences, two sentences, no new claim | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "4c5d487049573bab": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "4c5f9784311dc223": {
    "verdict": "ok",
    "note": "KC 2 7.6 § body Connections of Proteins to Glucose Metabolism (fs-id1506941), m66470 — parent re-read against the module",
@@ -47890,6 +48364,14 @@
   "4c616f059e57e355": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "4c618836e57998c7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4c6749cba68dfce5": {
    "verdict": "ok",
@@ -48553,6 +49035,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "4d5c6727a1aa2c8e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "4d5e0249d2b960bc": {
@@ -49337,6 +49828,14 @@
     "result": "agrees"
    }
   },
+  "4eba89c6f72f65d5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4ec0d842c6fd6001": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -49858,6 +50357,14 @@
     "result": "agrees"
    }
   },
+  "4fac4c60402fcf90": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4faea2d599961481": {
    "verdict": "ok",
    "note": "source exercise fs-id1172099736093 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -49899,6 +50406,14 @@
    "note": "source exercise fs-idp69205744 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "fable-blind-solve",
+    "result": "agrees"
+   }
+  },
+  "4fc3b49498c4953e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -50373,6 +50888,14 @@
     "result": "agrees"
    }
   },
+  "5053c081758cdfe6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "50553d7285723f77": {
    "verdict": "ok",
    "note": "body cloze from § introduction: \"Despite the relative lack of detailed mechanisms, the stages of pathogenesis and general mechanisms of virulence involved in disease produc…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -50628,6 +51151,14 @@
     "result": "agrees"
    }
   },
+  "50c1be55b8dc7f01": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "50c3d3c2e0dcd6ad": {
    "verdict": "ok"
   },
@@ -50736,6 +51267,14 @@
   "50fba343027ea30a": {
    "verdict": "ok",
    "note": "source exercise fs-idm80933584 part (e) (number of electrons); key 15 | carried Nov 16 2026 (chapter 8 run, lint sweep): answerDisplay set as math (display only; question, key, form, and hint unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "51014d056faa14cc": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -51273,6 +51812,14 @@
    "verdict": "ok",
    "note": "body CYU selfcheck (Dental Caries subsection); model answer and 5 checkpoints assembled from the mechanism paragraph (plaque -> sucrose -> glucose/fructose -> dextran/lactic acid -> demineralization); no single sentence fixes the whole list, stays selfcheck | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "51e158dcf7482d37": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "51ea608c8650c6dc": {
    "verdict": "ok",
    "note": "RQ fs-id1881662 key D; fs-id1482787 Peyer's patches 'serve to keep bacteria from entering the bloodstream'",
@@ -51314,6 +51861,14 @@
    }
   },
   "52030a6c62cc19ad": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "520369fdf758dc9f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -53508,6 +54063,14 @@
     "result": "agrees"
    }
   },
+  "55a32f40dd76eb61": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "55a3c4756bd84271": {
    "verdict": "ok",
    "note": "glossary recall spinocerebellar tract; body fs-id2242057; accept spinocerebellar, spino-cerebellar tract | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -54082,6 +54645,15 @@
     "result": "agrees"
    }
   },
+  "566df01c97bef0ec": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "56749f4f3ef96494": {
    "verdict": "ok",
    "note": "source exercise fs-idp14091664 part (d); key = source solution, re-derived against the CNXML and recomputed from the periodic table; graded by answerForm tolerance:0.05% (decision 1): source key and the periodic-table value both correct, one hydrogen miscounted incorrect | carried 2026-11-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried 2026-11-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -54518,6 +55090,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-blind-solver",
+    "result": "agrees"
+   }
+  },
+  "57381159c0c71295": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -56574,6 +57154,14 @@
     "result": "agrees"
    }
   },
+  "5a571573bd546427": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5a632d1a78ec996f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -56727,6 +57315,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "5a96b26c52ad6267": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "5a9b0996f1fd67b7": {
@@ -58004,6 +58601,14 @@
     "result": "agrees"
    }
   },
+  "5c7bcc4d6bc9dc0c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5c81029e7f15c0a7": {
    "verdict": "ok",
    "note": "source exercise fs-idm101514016 part (e) key 3.76 × 10^−1 m | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | carried 2026-11-14 (ledger-carry): re-hashed when a reference to another section became a link; the stem's words, options, key, and dependency unchanged",
@@ -58307,6 +58912,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "5d17b78e65b7e118": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5d1dfea1eec11dfd": {
    "verdict": "ok",
    "note": "Review fs-id1752256 key C",
@@ -58552,6 +59165,14 @@
     "result": "agrees"
    }
   },
+  "5d79d9a528186207": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5d80d73951399900": {
    "verdict": "ok",
    "note": "Try It 4 (CNXML ti_09_04_04, source solution (x-2)/(x^2-2x+3)+(2x+1)/(x^2-2x+3)^2). Independently solved via x^3-4x^2+9x-5=(Ax+B)(x^2-2x+3)+(Cx+D), expand and compare coefficients (A=1,B=-2,C=2,D=1), matching the source decomposition (x-2)/(...)+ (2x+1)/(...)^2. Cross-checked as exact-rational identity via node (no real poles, sampled at 17 points). Grader: self=correct, retype-of-printed=form. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
@@ -58698,6 +59319,15 @@
    "solved": {
     "by": "fable-solver-C",
     "result": "agrees"
+   }
+  },
+  "5db8afe872a153e5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "5db8f2edb499d824": {
@@ -60281,6 +60911,14 @@
    "note": "Expanded x(4-x^2)(2x+1) by hand and with node: = -2x^4-x^3+8x^2+4x. Highest power is 4. Matches CNXML fs-id1165137742433 (\"Degree = 4\"). | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
   "60973fb4e43e79aa": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "609a171b1418dd76": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -63481,6 +64119,14 @@
     "result": "agrees"
    }
   },
+  "6676f19967a537ed": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6678adc2154a2324": {
    "verdict": "ok",
    "note": "key-term recall: minimum permissive oxygen concentration; printed in § Oxygen Requirements of Microorganisms: \"The lowest concentration of oxygen that allows growth is called the minimum permissive oxygen concentration .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -64294,6 +64940,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "67d346d86bc2b758": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "67d6d43acc7b0334": {
@@ -65563,6 +66218,14 @@
     "result": "agrees"
    }
   },
+  "6a140a37d7ebd3fa": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6a18f2b7f3c4a095": {
    "verdict": "ok",
    "note": "Review Q fs-id3112360: source options and key (a) transcribed verbatim; key matches section text (epigenetic marks are reversible additions to histones/DNA, never sequence mutation). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -66445,6 +67108,14 @@
     "result": "agrees"
    }
   },
+  "6bb6f59ea8ca5f81": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6bb8740f36e7ffbd": {
    "verdict": "ok"
   },
@@ -67028,6 +67699,14 @@
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "6cb06b5da8f0e738": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -68342,6 +69021,14 @@
     "result": "agrees"
    }
   },
+  "6ec83b3e7474987e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "6eccd8254994b407": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm90070400, pH 2.4; -log(4e-3)=2.398",
@@ -68475,6 +69162,14 @@
   },
   "6f017bb3128a3d77": {
    "verdict": "ok"
+  },
+  "6f05490b5ef77e9d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "6f0878d07dff9df4": {
    "verdict": "ok",
@@ -69769,6 +70464,14 @@
     "result": "agrees"
    }
   },
+  "70f29c5f7a551972": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "70f3e611f55d4f35": {
    "verdict": "ok",
    "note": "Review Question fs-id2062496, source key B (TATA box) matches section text (both prokaryotes and eukaryotes have a TATA-box-like element). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -69899,6 +70602,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "7136e2a1fdbb724b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "71372b87d3f0c594": {
@@ -70057,6 +70769,14 @@
   "7160dcf6a7017fca": {
    "verdict": "ok",
    "note": "c+a=1650, 4c+12a=14200. Substituting a=1650-c: 4c+12(1650-c)=14200 -> -8c=14200-19800=-5600 -> c=700. Node-verified c=700,a=950 satisfy both equations. | carried 2026-10-08 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "71647c7eb08ed28d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "716a2107679b17e6": {
    "verdict": "ok",
@@ -70340,6 +71060,14 @@
    }
   },
   "71caaf057f824213": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "71ce91deacc35efb": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -71074,6 +71802,14 @@
     "result": "agrees"
    }
   },
+  "72ff313a149ef821": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7303d98d4d0adeb4": {
    "verdict": "ok",
    "note": "body CYU4, selfcheck: needs two module facts (RNA polymerase difference + DNA gyrase) assembled, so stays selfcheck per the one-sentence rule | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -71192,6 +71928,14 @@
   "73309b86bad35ff6": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "7332bf5f149fe357": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "7335081b2ffe2bb0": {
    "verdict": "ok",
@@ -71540,6 +72284,14 @@
     "result": "agrees"
    }
   },
+  "73db96309cf8504c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "73dde11bc8aba4e8": {
    "verdict": "ok",
    "note": "carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -71810,6 +72562,14 @@
   "7444a78cae7e3dee": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm94442464#check — Enter the equilibrium concentration of OH⁻; re-derived against the CNXML; form sig-figs:2 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "744c04d1ed403bf7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -72569,6 +73329,14 @@
     "result": "agrees"
    }
   },
+  "75536bfb50959319": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "755e1b78c7040490": {
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -73275,6 +74043,15 @@
   "768654d0c44d91c8": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "7688e3b9420b7961": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
   },
   "768dbec8c3589aaf": {
    "verdict": "ok",
@@ -74486,6 +75263,14 @@
     "result": "agrees"
    }
   },
+  "787e29e5f1ea49f3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "78831e12e3a41e84": {
    "verdict": "ok",
    "note": "KC 5 22.7 § Birth, m46518"
@@ -74511,6 +75296,14 @@
    }
   },
   "788dd3824b8d2c60": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "788e4085af078f92": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -74781,6 +75574,14 @@
   "78fb5194ea205a3e": {
    "verdict": "ok",
    "note": "selfcheck, Practice filler (source Short Answer fs-id1172100966893, unkeyed upstream). Stays a selfcheck: the honest answer assembles the compaction-necessity sentence and the supercoiling/packaging process sentences across two subsections. Model answer traces only to this module. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
+  },
+  "78fcd6a23b42e0c4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "79022ecfe389f3a1": {
    "verdict": "ok",
@@ -78070,6 +78871,14 @@
   "7e18c9cdc2fd09a7": {
    "verdict": "ok"
   },
+  "7e1d6cb4ae7b3bee": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7e20ac55d8a10e63": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -78100,6 +78909,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "7e3358ee96bf20e2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "7e378245e304ae67": {
@@ -78301,6 +79119,14 @@
     "result": "agrees"
    }
   },
+  "7e926ea71391760d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "7e95958bc4ce8d29": {
    "verdict": "ok",
    "note": "KC 1 4.4 § Lactobacillales, m58798 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
@@ -78432,6 +79258,14 @@
   "7ec727da9d2d1137": {
    "verdict": "ok",
    "note": "figure-keyed 2520: Certain Amino Acids box arrows to/from Krebs cycle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "7ec871682998f3bb": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -79723,6 +80557,14 @@
    }
   },
   "80e33d5a800db932": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "80e5d3cd679244a1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -82172,6 +83014,14 @@
     "result": "agrees"
    }
   },
+  "84b274aad64d5fca": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "84b7320eeda5c552": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -83533,6 +84383,14 @@
     "result": "agrees"
    }
   },
+  "870dcc2803f90a34": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "871697c2626292dc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -84101,6 +84959,14 @@
   "8833657675d7d8bb": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "8836a85061406583": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "883742ce1d3cc00c": {
    "verdict": "ok",
@@ -85061,6 +85927,14 @@
     "result": "agrees"
    }
   },
+  "899680167c0a2396": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8996e6bf5fab9b49": {
    "verdict": "ok",
    "note": "re-derived: line through (2,-2) slope 4/3 -> y=(4/3)x-14/3 (intercept -14/3=-4.666666666666667); grid xMin-7..11 yMin-8..10 gives 5 reachable snap-lattice points [(-1,-6),(2,-2),(5,2),(8,6),(11,10)] for plotPoints:3, slack 2 (gpcheck). | carried 2026-09-28 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -85119,6 +85993,14 @@
   "89ad51d26e05e46b": {
    "verdict": "ok",
    "note": "CT fs-id1805124, model answer = solution fs-id1197943 verbatim; checks are its clauses."
+  },
+  "89af9f8e9e121b09": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "89b083ccf0932f47": {
    "verdict": "ok",
@@ -85364,6 +86246,14 @@
   "8a1c1b1f49f1fa2b": {
    "verdict": "ok",
    "note": "source exercise fs-idm415648752 part (a): name krypton | re-stemmed November 14, 2026: the stem's words \"periodic table\" linked to Appendix A; key unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8a1e7383cda9be9d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -85939,6 +86829,14 @@
    "note": "multiplechoice: answer 'cytogenetic mapping' matches CNXML solution fs-id2762999 (D) for exercise fs-id2386026, source option order preserved. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "8b2b38cfc49007fd": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -88007,6 +88905,14 @@
     "result": "agrees"
    }
   },
+  "8e86fb8182c4998b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8e88abb1a7ba41c0": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm223269056; fillin keyed 1.2\\times10^{-2}; re-derived against the pinned CNXML",
@@ -88975,6 +89881,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "8fe9ea4df43b6c9b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "8feb854e8c53bd50": {
@@ -93056,6 +93971,14 @@
     "result": "agrees"
    }
   },
+  "96285a2c457ea091": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "962991b7896ecaf8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -93264,6 +94187,14 @@
   "9676ba71ebee4ec8": {
    "verdict": "ok",
    "note": "source exercise fs-idm32929264 part (d): formal charge S 0 (6 − 4 − 2)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9679609de52e4e7c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -93932,6 +94863,14 @@
   "978bfb1e05a5ff94": {
    "verdict": "ok",
    "note": "glossary recall: amniote (fs-idm20069328) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "978f29b704833f28": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -95697,6 +96636,15 @@
     "result": "agrees"
    }
   },
+  "9a97ec783b3ef812": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "9a986538879e550e": {
    "verdict": "ok",
    "note": "source exercise fs-idp3008704, part \"0\"; fillin keyed 6.3\\times10^{-6}; re-derived against the pinned CNXML",
@@ -96298,6 +97246,14 @@
   "9ba7c35f6dbd405b": {
    "verdict": "ok",
    "note": "KC 6 28.5 § Circulatory Adjustments, m46335",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9bac029cdaeaf77a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97308,6 +98264,14 @@
     "result": "agrees"
    }
   },
+  "9d57eaa9c3de4c75": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9d58649e870c5222": {
    "verdict": "ok",
    "note": "key-term recall from the Glossary appendix: etiology (m58950) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -97550,6 +98514,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "9dcc503e33b0caa6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The page's key stands: the source's printed form (CNXML m53659, exercise 145) is the one right on both sides of zero, since the integrand is |x|^3 sqrt(1-x^2); the solver's form, right for x >= 0, is the item's own accept member and grades correct (probed three runs, with the accept list). Parent, December 22, 2026."
    }
   },
   "9dcd25a3bf08ba5d": {
@@ -98662,6 +99635,22 @@
    }
   },
   "9fa6d99bdf397e92": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9fa950e763a286d2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9fae4be6d126aebc": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -100648,6 +101637,14 @@
     "result": "agrees"
    }
   },
+  "a2c797b82b23ed9e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a2c871af12b09b81": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -100797,6 +101794,14 @@
    "note": "Glossary recall (hyperplasia, fs-idm56235312), meaning-to-term textin. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "a302e7eed6f2ed99": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -101995,6 +103000,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "a4df1f1d0b4b7717": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "a4e3cd756cbc021f": {
@@ -104800,6 +105814,14 @@
     "result": "agrees"
    }
   },
+  "a969fdaedc4f734b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a96d033e88485214": {
    "verdict": "ok",
    "note": "KC 5 23.1 § General Signs and Symptoms of Urogenital Infections, m58917 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -106262,6 +107284,14 @@
   "ac17c911ca25869b": {
    "verdict": "ok",
    "note": "Author-written question for the closing sentence of source exercise fs-idp201703744 (printed 13.42): model answer is that sentence, part letters named by position (parent ruling); re-derived against the CNXML solution"
+  },
+  "ac1a0ed0ca24af6d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ac1a4a930aafc395": {
    "verdict": "ok",
@@ -110725,6 +111755,14 @@
    "verdict": "ok",
    "note": "ILQ fs-id1953153 (lumbarpuncture): model answer = solution fs-id1118719 verbatim; fixing sentence fs-id320754 'Because the spinal cord does not extend through the lower lumbar region...'"
   },
+  "b3ad9d812c392ff0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b3b21276a8b9d050": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): Figure triangle base 12 / height 5 / hyp 13; α is opposite the base (12) and adjacent to the height (5): sinα=12/13, cosα=5/13. sin2α=120/169, cos2α=-119/169, tan2α=-120/119 (node-checked; the negative cos2α is correct since α>45°).",
@@ -110975,6 +112013,14 @@
    }
   },
   "b416df81afc44ca7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b4179fc794fb3e97": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -114438,6 +115484,14 @@
     "result": "agrees"
    }
   },
+  "b9a60ed90112081d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b9b3b230523a7096": {
    "verdict": "ok",
    "solved": {
@@ -116508,6 +117562,15 @@
     "result": "agrees"
    }
   },
+  "bcc0f09fb749bff2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "bcc71126710da83c": {
    "verdict": "ok",
    "note": "source exercise fs-id1171359085770 (unkeyed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -116912,6 +117975,14 @@
    "note": "author-built from § Glomeromycota: \"The Glomeromycota is a newly established phylum that comprises about 230 species, all of which are involved in close associations with the…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "bd6be301edcc6670": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -117362,6 +118433,14 @@
   "be316544d0adfbfc": {
    "verdict": "ok",
    "note": "author-built from § Abdominal Regions and Quadrants: \"There are nine resulting regions.\" (low confidence) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "be3500f164dfeb71": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119626,6 +120705,14 @@
     "result": "agrees"
    }
   },
+  "c20ea85a7d387462": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c210078ded3bdf24": {
    "verdict": "ok",
    "note": "glossary recall fs-id1196804; body fs-id1178293",
@@ -120633,6 +121720,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "c3971b68e58ed419": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "c39898aed46147cd": {
@@ -122696,6 +123792,15 @@
     "result": "agrees"
    }
   },
+  "c70130aa5a1470d0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "c704cbf105adda38": {
    "verdict": "ok",
    "note": "source exercise fs-idm54656592 part (d): geometry label printed under the source drawing; key tetrahedral, accept tetrahedron",
@@ -123637,6 +124742,14 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "c8b0d308de8a324e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c8b0de8fb4721d0f": {
    "verdict": "ok",
    "note": "source exercise fs-idm119922592 (printed 79), member Kr; solution \"Se, As-\" lists it: no | carried December 1, 2026: the stem gained only its closing period (lint stem-unpunctuated); options, key, and bound block unchanged byte for byte",
@@ -124444,6 +125557,14 @@
     "result": "agrees"
    }
   },
+  "c9f3adcda8d57bbe": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c9f5cb1b189d80ad": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -125050,6 +126171,14 @@
   "cac515037f5b94d9": {
    "verdict": "ok",
    "note": "glossary fs-id1853538 micelle",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cacab0f613a51ee4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -125756,6 +126885,14 @@
   "cc14ec631dc430b4": {
    "verdict": "ok",
    "note": "glossary recall fs-id2029540",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "cc166faa3b1d33f9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -128014,6 +129151,14 @@
     "result": "agrees"
    }
   },
+  "cfb883c2448af524": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "cfbd5b46e63ba645": {
    "verdict": "ok",
    "note": "source exercise fs-idp50984592 part (c) standard free energy change; key -602.8 recomputed from this book's Appendix G (values-18.3.md, parent decision 6), corrected key differing from the source print",
@@ -129865,6 +131010,14 @@
     "result": "agrees"
    }
   },
+  "d31f33724bde6934": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d320cf55e15094c4": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
@@ -130251,6 +131404,15 @@
     "result": "agrees"
    }
   },
+  "d3d1c5739ac56b66": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "d3d528677aa529d8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -130487,6 +131649,14 @@
    "verdict": "ok"
   },
   "d429e1959fe86db5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d42b7a5a69fb4a91": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -131063,6 +132233,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "d4feced82ddb2a43": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "d4ff64eadf970bd8": {
@@ -132467,6 +133646,14 @@
     "result": "agrees"
    }
   },
+  "d745fcd64a584b0f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d749570eace7fb24": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -133179,6 +134366,14 @@
   "d86c6958ab3b0ca0": {
    "verdict": "ok",
    "note": "Stem gained a closing period only (G15). Souring milk: bacteria convert lactose to lactic acid, a new substance -> chemical; matches key-1135 ex 27(c). | carried Nov 16 2026 (after chapter 8): straight apostrophes set curly in hint (typography only; every word, the key, and the options unchanged)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d86cf4b28f65b273": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -133997,6 +135192,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver-1",
+    "result": "agrees"
+   }
+  },
+  "da05998eecfd4f34": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -134920,6 +136123,14 @@
     "result": "agrees"
    }
   },
+  "db8aaf56eef74b0c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db8b2709e279afcd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -134991,6 +136202,14 @@
   "db9ea8ec86a1e7d2": {
    "verdict": "ok",
    "note": "cloze § Pleura 'The pleura (plural = pleurae) is a serous membrane that surrounds the lung', 'serous' blanked (re-blanked after checker: 'membrane' alone was correct by the Summary)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "db9fbf5f06ce5853": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -135579,6 +136798,14 @@
    "verdict": "ok",
    "note": "unkeyed SA fs-id1167584653853; selfcheck, model answer is the iodophor-definition sentence | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "dccffac47e818d4a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dcd01fdf7836fb8c": {
    "verdict": "ok",
    "note": "glossary recall: liverworts (fs-idm6505248) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -136107,6 +137334,15 @@
   "ddb02bf7652b3ed7": {
    "verdict": "ok"
   },
+  "ddb07ba90ac6d2e8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "ddb3b2003350e715": {
    "verdict": "ok",
    "note": "source exercise fs-idm21893728 (printed 3), model answer = solution fs-idm5881648 verbatim"
@@ -136481,6 +137717,14 @@
   },
   "de41467a00e089de": {
    "verdict": "ok"
+  },
+  "de45f2107c9ab2a3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "de4606a52b14bbb7": {
    "verdict": "ok",
@@ -137915,6 +139159,14 @@
     "result": "agrees"
    }
   },
+  "e09444255319c2eb": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e0958f538aac85df": {
    "verdict": "ok",
    "note": "author sortbins from image table 1128 (fig-ch11_04_06): Bulbospongiosus and Ischiocavernosus under 'Superficial muscles'; External urethral sphincter and External anal sphincter under 'Deep muscles' (read from the 1600 px WebP and PDF p-0451) | rebound 2026-11-16 (ledger-carry): \"the table\" now binds to the Markdown table, a named table to the table of that name; stem, options, key, and the page's blocks unchanged",
@@ -138226,6 +139478,14 @@
    }
   },
   "e101ec24ac58fada": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e1072fe242998ade": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -138656,6 +139916,14 @@
   },
   "e1ca76fb17ce98cd": {
    "verdict": "ok"
+  },
+  "e1cb1b7303986285": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e1cb6cb0a7a88e47": {
    "verdict": "ok",
@@ -139395,6 +140663,14 @@
   "e302ed1e3042df8a": {
    "verdict": "ok",
    "note": "Table (x=1,3,5,7,9,11; y=1,9,28,65,125,216) grows at rate 6.75/unit between x=1 and x=5 but 37.75/unit between x=7 and x=11 — clearly accelerating, not constant — so 'Nonlinear', matching the declared answer."
+  },
+  "e3037f603c21de6d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e304f895874893c0": {
    "verdict": "ok",
@@ -140826,6 +142102,14 @@
    "verdict": "ok",
    "note": "Bio 21.1 rabies/HIV-1 selfcheck: HIV-1 checkpoint made verbatim to the source solution (m66534); parent re-read Sep 23 2026"
   },
+  "e5473a0215d994e5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e549b2e5a439e404": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -141094,6 +142378,14 @@
   "e5b703f4cff70ba9": {
    "verdict": "ok",
    "note": "glossary recall: molecule (fs-id1253913) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e5c4e3a96ee0c36f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -141518,6 +142810,14 @@
     "result": "agrees"
    }
   },
+  "e675a51b05250085": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e67c1fd4d4c679a6": {
    "verdict": "ok",
    "note": "parent re-read after a checker-driven edit (accept list, wording, or description); key unchanged and re-checked against the CNXML solution/glossary — 35.04 line 133 | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -141748,6 +143048,14 @@
   "e6e63217e80faafd": {
    "verdict": "ok",
    "note": "Calculus Volume 1 §2.5 (m53493), Checkpoint 2.27: the model answer is the printed completed proof, with the parentheses of its last line restored (erratum 4282; footer). Read against the raw CNXML by the section author and the independent checker, and re-read by the parent after the last fix round (December 13, 2026)."
+  },
+  "e6ea2c8fba24c635": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e6ec3df80c273288": {
    "verdict": "ok",
@@ -142434,6 +143742,15 @@
    "verdict": "ok",
    "note": "carried 2026-10-03 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "e83078168ba3085c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The page's key stands (the source's CAS form, CNXML m53684, exercise 269); the solver's form differs from it by a constant, is the item's own accept member, and grades correct, as does the alternative (probed three runs, with the accept list). Parent, December 22, 2026."
+   }
+  },
   "e831ba2a226f2f87": {
    "verdict": "ok",
    "note": "Model answer paraphrases the electrolyte sentence in fs-id2103101 with no new claim."
@@ -142711,6 +144028,14 @@
   "e8cfec50bd2c2471": {
    "verdict": "ok",
    "note": "source exercise fs-idp149682416 — model answer the source solution; ecule might have. Give an example of a molecule or ion for each shape. | re-read November 24, 2026 (fix pass after the deep audit): the fixer changed this self-check (model answer, rubric, hint, or question) to the audit finding and the rulings; an independent Opus reader then read the changed text against the question, the module, and the fixer’s evidence, and its corrections were applied"
+  },
+  "e8d1dc2a48a700db": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e8d46c27bf947cc7": {
    "verdict": "ok",
@@ -143284,6 +144609,14 @@
     "result": "agrees"
    }
   },
+  "e9b27b81ca743188": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e9b309525421216b": {
    "verdict": "ok",
    "note": "Practice (source fs-id1165135664922, building height, angles 35/53deg, 250ft closer): angle at closer point (interior)=180-53=127; angle at top=180-35-127=18; distance from closer point to top=250*sin(35)/sin(18)=464.033; height=that*sin(53)=370.593 -> 371 ft (nearest foot). Matches CNXML answer 371 ft."
@@ -143731,6 +145064,14 @@
   "ea79052c5db9ce4e": {
    "verdict": "ok",
    "note": "12!/6! = 479001600/720 = 665280 (source Algebraic #41, printed solution 665,280 matches). Replayed the printed span through check-answer.mjs with form=decimal: reports form, not correct."
+  },
+  "ea7dd8fb8807d466": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ea818079f85ec7d4": {
    "verdict": "ok",
@@ -144627,6 +145968,14 @@
   "ebd583a03eacc64f": {
    "verdict": "ok",
    "note": "Microbiology re-review Sep 24 2026 (ch19–26, KC 01-06, 07-12): parent re-read of the fixer-edited model answer and rubric against the module; every clause is a module sentence or a disclosed cross-section sentence"
+  },
+  "ebd7f8d5dbb1115c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ebdbd20fa0bca9cb": {
    "verdict": "ok",
@@ -146508,6 +147857,14 @@
     "result": "agrees"
    }
   },
+  "eeab96152415c8b4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "eeb6970587008c5d": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -146572,6 +147929,14 @@
    "note": "multiplechoice, source-keyed. CNXML exercise fs-id1172100660607, KEY D (eukaryotes and archaea); options verbatim source order. Confirmed against 'histones perform various levels of DNA wrapping' (eukaryotes) and the module's earlier note that archaea also use DNA supercoiling/packaging mechanisms alongside eukaryotes per the Summary ('Eukaryotes and archaea use histone proteins'). | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "eeddcb6133912f30": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -147812,6 +149177,14 @@
    }
   },
   "f1075cc534d72e40": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f10cbabc6feedd63": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -149927,6 +151300,15 @@
     "result": "agrees"
    }
   },
+  "f44a13e2b79e8d47": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
+   }
+  },
   "f450ae450d663881": {
    "verdict": "ok"
   },
@@ -151962,6 +153344,14 @@
     "result": "agrees"
    }
   },
+  "f76929d49a5aaa32": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f76ad14054c9d2c1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -152028,6 +153418,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "f777291b97a88050": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "f77764204dbcdb01": {
@@ -153654,6 +155053,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "f9df56e1c075d391": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "A second writing of the same answer, not a second answer: the solver's answer and its alternative both grade correct against the page's key and accept list on the real grader (probed three runs), and the key is the source's own form or the ruled whole-domain form. Parent, December 22, 2026."
    }
   },
   "f9e9a2695b090e0c": {
@@ -155475,6 +156883,14 @@
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "fable-solver (blind, masked pages)",
+    "result": "agrees"
+   }
+  },
+  "fcdca06c0865d78f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -157367,6 +158783,14 @@
   "ffece0e069f085f4": {
    "verdict": "ok",
    "note": "Critical Thinking Question 2 (exercise fs-idp49947168): model answer is the CNXML solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "ffed2fe674c004b5": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ffeda99698eb881d": {
    "verdict": "ok",

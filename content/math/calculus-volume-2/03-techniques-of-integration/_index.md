@@ -27,6 +27,11 @@ integrals when normal techniques do not work.
 
 - **Integration by Parts** — recognize when to use integration by parts, use the integration-by-parts formula to solve integration problems, and use the integration-by-parts formula for definite integrals.
 - **Trigonometric Integrals** — solve integration problems involving products and powers of $\sin x$ and $\cos x,$ solve integration problems involving products and powers of $\tan x$ and $\sec x,$ and use reduction formulas to solve trigonometric integrals.
+- **Trigonometric Substitution** — solve integration problems involving the square root of a sum or difference of two squares.
+- **Partial Fractions** — integrate a rational function using the method of partial fractions, and recognize simple linear factors, repeated linear factors, and quadratic factors in a rational function.
+- **Other Strategies for Integration** — use a table of integrals to solve integration problems, and use a computer algebra system (CAS) to solve integration problems.
+- **Numerical Integration** — approximate the value of a definite integral by using the midpoint and trapezoidal rules, determine the absolute and relative error in using a numerical integration technique, estimate the absolute and relative error using an error-bound formula, recognize when the midpoint and trapezoidal rules over- or underestimate the true value of an integral, and use Simpson’s rule to approximate the value of a definite integral to a given accuracy.
+- **Improper Integrals** — evaluate an integral over an infinite interval, evaluate an integral over a closed interval with an infinite discontinuity within the interval, and use the comparison theorem to determine whether a definite integral is convergent.
 
 ---
 

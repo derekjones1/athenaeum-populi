@@ -128,9 +128,102 @@ function readInverses(json) {
   return json.map(readInverses);
 }
 
+/* ---------------------------------------------------------------------------
+ * A capital letter before a bracket, where the letter is a variable
+ *
+ * The engine reads a capital letter followed by `(` as a function applied to
+ * the group, and from then on that letter is a function everywhere in the
+ * writing: a bare occurrence beside it is the error `incompatible-type`, and
+ * the whole writing is not valid. The logistic right-hand side
+ * `0.04P(1-\frac{P}{750})` graded `invalid` against the key
+ * `0.04P\cdot(1-\frac{P}{750})`, and the key `cL+(I-cL)e^{-rt/L}` typed
+ * back, or factored as `cL(1-e^{-rt/L})+Ie^{-rt/L}`, did too; with `K` the
+ * engine kept both readings and the product graded `incorrect` (Calculus
+ * Volume 2 chapter 4, December 21, 2026). A lowercase letter is a product
+ * already.
+ *
+ * So a capital letter that stands bare somewhere — in the same writing, or
+ * in the key the writing is graded against (keyVariableLetters) — is a
+ * variable, and its `L(` is read as the product `L\cdot(`. Left as they
+ * were: a letter that is only ever applied (`P(1+r)^{t}`, `F(x)G(x)`), a
+ * primed, numbered, or powered application (`F'(x)`, `P_0(…)`, `F^{-1}(x)`),
+ * a label `P(t)=`, and everything inside `\text{…}` and its kin. The same
+ * letters are a product before `\left|` (capitalLetterUses).
+ * ------------------------------------------------------------------------ */
+const UPRIGHT_GROUP = /^\\(?:text[a-z]*|mathrm|mathit|mathbf|mathsf|operatorname\*?|ce|mbox)\s*\{/;
+const groupEnd = (source, open, [opening, closing]) => {
+  let depth = 0;
+  for (let i = open; i < source.length; i += 1) {
+    if (source[i] === '\\') i += 1;
+    else if (source[i] === opening) depth += 1;
+    else if (source[i] === closing && (depth -= 1) === 0) return i;
+  }
+  return source.length - 1;
+};
+/** A writing's capital letters: { bare: the letters that stand as variables, calls: [{ letter, at }] where one is followed by a bracket }. */
+function capitalLetterUses(source) {
+  const bare = new Set();
+  const calls = [];
+  const tokenEnd = (i) => {
+    if (source[i] === '{') return groupEnd(source, i, '{}') + 1;
+    if (source[i] === '\\') return i + Math.max(2, (/^\\[a-zA-Z]+/.exec(source.slice(i)) ?? [''])[0].length);
+    return i + 1;
+  };
+  const spaces = (i) => { let j = i; while (source[j] === ' ') j += 1; return j; };
+  for (let i = 0; i < source.length; i += 1) {
+    const char = source[i];
+    if (char === '\\') {
+      const upright = UPRIGHT_GROUP.exec(source.slice(i));
+      i = (upright ? groupEnd(source, i + upright[0].length - 1, '{}') + 1 : tokenEnd(i)) - 1;
+    } else if (char === '_') {
+      i = tokenEnd(spaces(i + 1)) - 1;
+    } else if (char >= 'A' && char <= 'Z' && char !== 'N') {
+      // Not N: it is the engine's own function, no variable even when
+      // multiplied (`0.04N\\cdot(1-\\frac{N}{750})` is not valid), so its
+      // readings are left as they were.
+      let next = spaces(i + 1);
+      const applied = (at) => source[at] === '(' || source.startsWith('\\left(', at);
+      // …and before `\left|`, the bars as the keyboard writes them, where the
+      // engine drops the group altogether: `C\left|x\right|e^{x}` was read
+      // as C·e^x, and `C\left|x\right|` graded `incorrect` against `C|x|`.
+      if (/^\\left\s*\|/.test(source.slice(next, next + 12))) calls.push({ letter: char, at: i + 1, open: -1 });
+      else if (applied(next)) calls.push({ letter: char, at: i + 1, open: source.indexOf('(', next) });
+      else if (source[next] === "'" || source[next] === '_') continue;
+      else if (source[next] === '^') {
+        next = spaces(tokenEnd(spaces(next + 1)));
+        if (!applied(next)) bare.add(char);
+      } else bare.add(char);
+    }
+  }
+  return { bare, calls };
+}
+/** `source` with `L(` spelled `L\cdot(` for each capital letter of `letters` — or bare in `source` itself — that is not a label `L(t)=`. */
+function spellLetterProducts(source, letters) {
+  if (!/[A-Z]\s*(?:(?:\\left\s*)?\(|\\left\s*\|)/.test(source)) return source;
+  const { bare, calls } = capitalLetterUses(source);
+  let spelled = source;
+  for (const { letter, at, open } of calls.reverse()) {
+    if (!bare.has(letter) && !letters.has(letter)) continue;
+    const close = open < 0 ? -1 : groupEnd(source, open, '()');
+    if (open >= 0 && /^\(\s*[a-zA-Z]\s*\)$/.test(source.slice(open, close + 1)) && /^\s*=/.test(source.slice(close + 1))) continue;
+    spelled = `${spelled.slice(0, at)}\\cdot${spelled.slice(at)}`;
+  }
+  return spelled;
+}
+/** The capital letters that stand bare in the key being graded, and in its accepted keys: held for one outermost checkAnswer(). */
+let keyVariableLetters = new Set();
+const keyVariables = (answerRaw, accept) => {
+  const letters = new Set();
+  for (const key of [answerRaw, ...String(accept ?? '').split(';;')]) {
+    if (typeof key === 'string' && /[A-Z]/.test(key)) for (const letter of capitalLetterUses(key).bare) letters.add(letter);
+  }
+  return letters;
+};
+
 const PARSE_CACHE_LIMIT = 256;
 const parseCache = new Map();
-function parseLatex(source) {
+function parseLatex(written) {
+  const source = spellLetterProducts(written, keyVariableLetters);
   if (parseCache.has(source)) return parseCache.get(source);
   const latex = spellFractionPercents(spellDegreesAsQuantity(source));
   // `\csc^{-1}` is spelled as the engine's own `Arccsc` before parsing: its
@@ -1598,8 +1691,15 @@ function outsideRealDomain(expr, assignment) {
     || (Array.isArray(exponent) && exponent[0] === 'Rational' && exponent[2] % 2 === 0);
   if (evenRoot) {
     const radicand = expr.ops[0].subs(assignment).N();
+    // A radicand of NEGATIVE zero is a negative number that underflowed:
+    // `\frac{1}{\sqrt{2-e^{x^{2}}}}` is boxed as the root of 1/(2 − e^{x²}),
+    // and past x = 26.7 the exponential is infinite and the quotient −0. The
+    // key read as the real number 0 at the points shifted by 100, where it
+    // has no value, so its right rewritings `(2-e^{x^2})^{-1/2}` (NaN there)
+    // and `\frac{\sqrt{2-e^{x^2}}}{2-e^{x^2}}` (−∞) "disagreed" and graded
+    // `incorrect` (Calculus Volume 2 chapter 4, December 21, 2026).
     if (Number.isFinite(radicand.re) && Math.abs(radicand.im ?? 0) <= SAMPLE_TOLERANCE
-      && radicand.re < 0) return true;
+      && (radicand.re < 0 || Object.is(radicand.re, -0))) return true;
   }
   // A logarithm of a non-positive argument, or to a non-positive base or
   // base 1, is not real either — but the engine numericizes `\ln(-2.47)` as
@@ -3914,6 +4014,11 @@ function writesUnfinishedTerms(bare) {
     if (sum && variableFree && /^\s*\^/.test(bare.slice(group[1]))) return true;
     const before = bare.slice(0, i).trimEnd();
     if (!/(?:\d|\})$/.test(before) || /(?:\^|_)\s*\{[^{}]*\}$/.test(before)) continue;
+    // A function's power written without braces is its exponent, not a
+    // coefficient: `\sin^2(x)` and `9\tan^2(\theta)` were refused as a
+    // numeral times a group, where `\sin^{2}(x)` passed (Calculus Volume 2
+    // 3.3, exercise 127, December 21, 2026).
+    if (/\\[a-zA-Z]+\s*\^\s*\d$/.test(before)) continue;
     // One term in parentheses after a numeral or a fraction is a product not
     // yet carried out — `2(\frac{\sqrt2}{2})\cos31^\circ`,
     // `\frac14(\frac{1-\cos(4x)}{2})` (same re-review).
@@ -7310,6 +7415,9 @@ const FORM_PREDICATES = {
     const body = withoutAntiderivativeLabel(constantText(latex));
     return body !== null && signedTopLevelTerms(body).filter((term) => PLAIN_CONSTANT_TERM.test(term)).length === 1;
   },
+  // A general solution (see "General solutions" above checkAnswer;
+  // solutionVerdict grades the family): the writing alone holds a `C`.
+  'general-solution': (latex) => symbolLetters(constantText(latex)).some((letter) => letter === 'C' || letter === 'c'),
 };
 
 /**
@@ -7426,7 +7534,7 @@ function writtenPower(side) {
 function writtenLogarithm(side) {
   let json;
   try {
-    const expr = ce.parse(side, { canonical: false });
+    const expr = ce.parse(spellLetterProducts(side, keyVariableLetters), { canonical: false });
     if (!expr.isValid) return null;
     json = expr.json;
   } catch {
@@ -7649,6 +7757,7 @@ const FORM_PHRASES = {
   radians: 'in radians, not degrees',
   differential: 'as a differential, an expression multiplied by the differential of its variable, such as $dx$',
   'plus-constant': 'as a general antiderivative, ending in $+C$',
+  'general-solution': 'as a general solution, with one arbitrary constant $C$',
 };
 
 export function describeAnswerForm(spec) {
@@ -7898,6 +8007,8 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   if (differential !== null) return (differential.verdict === 'form' && differentialFeedback(differential)) || describeAnswerForm(spec);
   const constant = answerRaw === undefined ? null : constantVerdict(studentRaw, answerRaw, { form: spec });
   if (constant !== null) return (constant.verdict === 'form' && constantFeedback(constant)) || describeAnswerForm(spec);
+  const solution = answerRaw === undefined ? null : solutionVerdict(studentRaw, answerRaw, { form: spec });
+  if (solution !== null) return (solution.verdict === 'form' && solutionFeedback(solution)) || describeAnswerForm(spec);
   const charge = answerRaw === undefined ? null : chargeVerdict(studentRaw, answerRaw, spec);
   if (charge) return charge.verdict === 'form' ? charge.message : '';
   if (answerRaw !== undefined && signLastVerdict(studentRaw, answerRaw, spec) === 'form') return SIGN_LAST_FEEDBACK;
@@ -8835,13 +8946,44 @@ const LEIBNIZ_LABEL_RE = /^\\[tdc]?frac\s*\{\s*d\s*(?:\^\s*(?:\{\s*\d\s*\}|\d))?
  */
 const writesY = (latex) => latex.replace(/\\[a-zA-Z]+/g, ' ').includes('y');
 
+/**
+ * A Greek letter applied to a variable, as a label: `\mu(x)=e^{e^{x}}`, the
+ * integrating factor in the page's own notation, graded `incorrect` against
+ * the key `e^{e^{x}}` where `\mu=…`, `p(x)=…` and `m(x)=…` were read
+ * (Calculus Volume 2 §4.5, December 21, 2026). The letter is any of
+ * `\alpha`…`\omega` or a capital, never `\pi`, with the `_{p…}` of a prime
+ * as a Latin label takes it. It is a label only where a Latin one is — an
+ * `=` after the application and no other — and only when the letter is
+ * written nowhere else: not in the rest of the writing, and not in the key
+ * being graded beyond the key's own such label (keyGreekLetters). So
+ * `\lambda(x+1)=2`, `\pi(x+1)`, `\theta(t)` with no `=`, and `\alpha(t)=…`
+ * against a key in `\alpha` are the products they were.
+ */
+const GREEK_FUNCTION_LETTER = String.raw`\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Sigma|Upsilon|Phi|Psi|Omega)(?![a-zA-Z])`;
+const GREEK_APPLICATION = String.raw`(${GREEK_FUNCTION_LETTER})\s*(?:_\{p+\})?\s*(?:\\left\s*)?\(\s*[a-zA-Z]\s*(?:\\right\s*)?\)`;
+const GREEK_APPLICATION_LABEL_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*=(?![=<>])`);
+const GREEK_APPLICATION_ONLY_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*$`);
+const writesGreek = (text, letter) => new RegExp(String.raw`${letter.replace(/\\/g, '\\\\')}(?![a-zA-Z])`).test(text);
+/** The Greek letters the key being graded writes outside a leading label of its own: held for one outermost checkAnswer(). */
+let keyGreekLetters = '';
+const keyGreek = (answerRaw, accept) => [answerRaw, ...String(accept ?? '').split(';;')].filter((key) => typeof key === 'string' && key.includes('\\'))
+  .map((key) => { const label = GREEK_APPLICATION_LABEL_RE.exec(key); return label ? key.slice(label[0].length) : key; }).join(' ');
+/** What follows a leading Greek application label, or null when the writing does not begin with one. */
+function afterGreekLabel(latex) {
+  const label = GREEK_APPLICATION_LABEL_RE.exec(latex);
+  if (!label) return null;
+  const rest = latex.slice(label[0].length);
+  if (!rest.trim() || rest.includes('=') || writesGreek(rest, label[1]) || writesGreek(keyGreekLetters, label[1])) return null;
+  return rest.trim();
+}
+
 function readFunctionNotation(latex) {
   const leibniz = latex.match(LEIBNIZ_LABEL_RE);
   if (leibniz && !latex.slice(leibniz[0].length).includes('=')) {
     return latex.slice(leibniz[0].length).trim();
   }
   const application = latex.match(FUNCTION_APPLICATION_RE);
-  if (!application) return latex;
+  if (!application) return afterGreekLabel(latex) ?? latex;
   const rest = latex.slice(application[0].length);
   if (/^=(?![=<>])/.test(rest) && !rest.slice(1).includes('=')) {
     return rest.slice(1).trim();
@@ -9862,7 +10004,7 @@ function writtenOperators(latex) {
   let differentiates = DERIVATIVE_OPERATOR_RE.test(text) || BRACKET_PRIME_RE.test(text);
   if (!differentiates && text.trim()) {
     try {
-      differentiates = treeDifferentiates(ce.parse(text, { canonical: false }).json);
+      differentiates = treeDifferentiates(ce.parse(spellLetterProducts(text, keyVariableLetters), { canonical: false }).json);
     } catch {
       differentiates = false;
     }
@@ -10127,7 +10269,10 @@ function withoutAntiderivativeLabel(text) {
   const sides = splitAtTopLevel(text, /^=(?![=<>])/);
   if (sides.length === 1) return text;
   if (sides.length !== 2 || !sides[1]) return null;
-  return ANTIDERIVATIVE_LABEL.test(sides[0]) || INTEGRAL_RE.test(sides[0]) ? sides[1] : null;
+  if (ANTIDERIVATIVE_LABEL.test(sides[0]) || INTEGRAL_RE.test(sides[0])) return sides[1];
+  // A Greek letter applied to a variable labels as a Latin one does (afterGreekLabel).
+  const greek = GREEK_APPLICATION_ONLY_RE.exec(sides[0]);
+  return greek && !writesGreek(sides[1], greek[1]) && !writesGreek(keyGreekLetters, greek[1]) ? sides[1] : null;
 }
 
 /** A general antiderivative key's { expression, letters }, or null when the key is not `<expression>+C`. */
@@ -10291,6 +10436,461 @@ export function constantKeyProblem(answerRaw, spec, { mode } = {}) {
 }
 
 /* ---------------------------------------------------------------------------
+ * General solutions: `answerForm="general-solution"`
+ *
+ * "Find the general solution of $y'=3y+2$" is keyed `Ce^{3x}-\frac{2}{3}`,
+ * and Calculus Volume 2 chapter 4 keys `\frac{1}{C-x^{2}}`,
+ * `\sin(\ln t+C)`, `\ln(C-\cos x)`: one arbitrary constant, and not an added
+ * term, so `plus-constant` refuses the key. Read as any expression, `C` is
+ * one more variable, and `-\frac{1}{x^{2}+C}` — the same family, its
+ * constant renamed — was "Not quite". Under the token the key is one
+ * expression that holds the letter `C` anywhere, and what is compared is the
+ * one-parameter FAMILY of functions (December 21, 2026):
+ *
+ * - a label is dropped as `plus-constant` drops one (`y=`, `P(t)=`);
+ * - the response's symbols that the key does not hold beside its `C` are its
+ *   constants. None is `form` (reason `missing`); two or more written as
+ *   constants (`C_1`, `K`) are `form` (reason `several`). A letter the key
+ *   holds beside its `C` and its independent variable is a parameter of the
+ *   problem, held at a value while the family is compared
+ *   (solutionAssignments);
+ * - for each sampled value c of the key's C (both signs, several sizes;
+ *   one where the key is real at fewer than four sample points is passed
+ *   over) some real c' must make the response equal the key at every sample
+ *   point where the key is real: c' is solved at one point, the one where
+ *   the key moves most with its constant (a scan of the real line for sign
+ *   changes, then bisection), and verified at all the others;
+ * - and the converse, for sampled values of the response's constant, read
+ *   at the points where the key's family is real: some value of the key's C
+ *   gives that function wherever the key is real;
+ * - both hold: `correct` when the constant is written `C` or `c`, and `form`
+ *   (reason `other`) under any other name. Some of the key's constants
+ *   matched and not all: `form` (reason `part`) — `e^{x+C}` for `Ce^{x}`
+ *   gives only the positive solutions. None matched, or the response's
+ *   family holds functions the key's does not: `incorrect`.
+ *
+ * Every value is computed here, over the reals, never by the engine
+ * (realFunction): a logarithm of a non-positive number, an even root or a
+ * non-integer power of a negative one, and a division by zero are no value.
+ * The token stands alone and reads one expression (solutionKeyProblem, which
+ * also holds the key to its own reading: its family must match itself).
+ * ------------------------------------------------------------------------ */
+const GENERAL_SOLUTION_FORM = /(?:^|\s)general-solution(?:\s|$)/;
+const SOLUTION_CONSTANTS = [1.3, -0.7, 2.9, -2.1, 0.4, -4.6, 6.3, -0.15, 11.7, -13.2, 0.85, -1.4];
+const SOLUTION_POINTS = [...new Set([...SAMPLE_POINTS, ...DOMAIN_SEARCH_POINTS, ...SAMPLE_POINTS.map((point) => -point),
+  3.31, -3.31, 5.73, -5.73, 12.47, -12.47])];
+const SOLUTION_POINTS_REQUIRED = SAMPLES_REQUIRED + 1;
+const SOLUTION_CONSTANTS_REQUIRED = 3;
+const SOLUTION_TOLERANCE = SAMPLE_TOLERANCE;
+// Where a constant is looked for: every 0.05 across (−30, 30), and
+// twenty-four values a decade from ±1e-12 out to ±1e12.
+const SOLUTION_SCAN = (() => {
+  const values = [0];
+  for (let k = 1; k <= 600; k += 1) values.push(k * 0.05, -k * 0.05);
+  for (let k = -288; k <= 288; k += 1) values.push(10 ** (k / 24), -(10 ** (k / 24)));
+  return [...new Set(values)].sort((a, b) => a - b);
+})();
+
+// What a writing holds after its label (null: an equation of another kind).
+// A capital letter before a bracket is then a product: the engine reads
+// `C(x+2)` as a function C applied to x+2.
+function solutionBody(text) {
+  const body = withoutAntiderivativeLabel(text);
+  return body === null ? null : body.replace(/(?<![_\\]|\\[a-zA-Z]+)([A-Z])\s*(\(|\\left\s*\|)/g, '$1\\cdot$2');
+}
+
+const REAL_UNARY = {
+  Negate: (x) => -x,
+  Sqrt: (x) => (x < 0 ? NaN : Math.sqrt(x)),
+  Square: (x) => x * x,
+  Exp: Math.exp,
+  Ln: (x) => (x > 0 ? Math.log(x) : NaN),
+  Lb: (x) => (x > 0 ? Math.log2(x) : NaN),
+  Lg: (x) => (x > 0 ? Math.log10(x) : NaN),
+  Abs: Math.abs,
+  Sin: Math.sin,
+  Cos: Math.cos,
+  Tan: (x) => Math.sin(x) / Math.cos(x),
+  Cot: (x) => Math.cos(x) / Math.sin(x),
+  Sec: (x) => 1 / Math.cos(x),
+  Csc: (x) => 1 / Math.sin(x),
+  Arcsin: (x) => (Math.abs(x) <= 1 ? Math.asin(x) : NaN),
+  Arccos: (x) => (Math.abs(x) <= 1 ? Math.acos(x) : NaN),
+  Arctan: Math.atan,
+  Arccot: (x) => Math.PI / 2 - Math.atan(x),
+  Arcsec: (x) => (Math.abs(x) >= 1 ? Math.acos(1 / x) : NaN),
+  Arccsc: (x) => (Math.abs(x) >= 1 ? Math.asin(1 / x) : NaN),
+  Sinh: Math.sinh,
+  Cosh: Math.cosh,
+  Tanh: Math.tanh,
+  Coth: (x) => 1 / Math.tanh(x),
+  Sech: (x) => 1 / Math.cosh(x),
+  Csch: (x) => 1 / Math.sinh(x),
+  Arsinh: Math.asinh,
+  Arcosh: (x) => (x >= 1 ? Math.acosh(x) : NaN),
+  Artanh: (x) => (Math.abs(x) < 1 ? Math.atanh(x) : NaN),
+  Arcoth: (x) => (Math.abs(x) > 1 ? Math.atanh(1 / x) : NaN),
+  Arsech: (x) => (x > 0 && x <= 1 ? Math.acosh(1 / x) : NaN),
+  Arcsch: (x) => (x !== 0 ? Math.asinh(1 / x) : NaN),
+};
+const REAL_CONSTANTS = { Pi: Math.PI, ExponentialE: Math.E, Half: 0.5, GoldenRatio: (1 + Math.sqrt(5)) / 2 };
+
+/** A literal fraction p/q in lowest terms as [p, q], or null: what decides the sign of a negative base's power. */
+function literalFraction(json) {
+  if (typeof json === 'number') return Number.isInteger(json) ? [json, 1] : null;
+  if (!Array.isArray(json)) return null;
+  if (json[0] === 'Negate' && json.length === 2) {
+    const inner = literalFraction(json[1]);
+    return inner && [-inner[0], inner[1]];
+  }
+  if ((json[0] !== 'Rational' && json[0] !== 'Divide') || json.length !== 3) return null;
+  const [p, q] = [json[1], json[2]];
+  if (!Number.isInteger(p) || !Number.isInteger(q) || q === 0) return null;
+  let [a, b] = [Math.abs(p), Math.abs(q)];
+  while (b) [a, b] = [b, a % b];
+  return [(p / a) * Math.sign(q), Math.abs(q) / a];
+}
+
+/** A real power: of a negative base only to an integer or to a literal fraction with an odd denominator. */
+function realPower(base, exponent, fraction) {
+  if (base > 0) return base ** exponent;
+  if (base === 0) return exponent > 0 ? 0 : NaN;
+  if (Number.isInteger(exponent)) return base ** exponent;
+  if (!fraction || fraction[1] % 2 === 0) return NaN;
+  return (fraction[0] % 2 === 0 ? 1 : -1) * (-base) ** exponent;
+}
+
+/**
+ * A MathJSON expression as a function of an assignment, over the reals: NaN
+ * wherever the expression is no real number. Throws on what it does not
+ * read (a sum, an integral, an unknown function, the imaginary unit).
+ */
+function realFunction(json) {
+  if (typeof json === 'number') return () => json;
+  if (typeof json === 'string') {
+    if (Object.hasOwn(REAL_CONSTANTS, json)) { const value = REAL_CONSTANTS[json]; return () => value; }
+    // A letter, numbered or not, or a Greek letter's name — never `ImaginaryUnit`, `NaN`, `ComplexInfinity`.
+    if (!/^[a-zA-Z](?:_[a-zA-Z0-9]+)?$/.test(json) && !/^[a-z]+$/.test(json)) throw new Error(`unread symbol ${json}`);
+    return (env) => (Object.hasOwn(env, json) ? env[json] : NaN);
+  }
+  if (!Array.isArray(json)) {
+    if (json && typeof json.num === 'string') { const value = Number(json.num.replace(/n$/, '')); return () => value; }
+    if (json && typeof json.sym === 'string') return realFunction(json.sym);
+    throw new Error('unread literal');
+  }
+  const [head, ...rest] = json;
+  if (typeof head !== 'string') throw new Error('unread application');
+  if (head === 'Power' && rest.length === 2) {
+    const exponent = realFunction(rest[1]);
+    if (rest[0] === 'ExponentialE') return (env) => Math.exp(exponent(env));
+    const base = realFunction(rest[0]);
+    const fraction = literalFraction(rest[1]);
+    return (env) => realPower(base(env), exponent(env), fraction);
+  }
+  const ops = rest.map(realFunction);
+  if (head === 'Add') return (env) => { let sum = 0; for (const op of ops) sum += op(env); return sum; };
+  if (head === 'Multiply') return (env) => { let product = 1; for (const op of ops) product *= op(env); return product; };
+  if (ops.length === 2) {
+    const [a, b] = ops;
+    if (head === 'Subtract') return (env) => a(env) - b(env);
+    if (head === 'Divide' || head === 'Rational') return (env) => { const divisor = b(env); return divisor === 0 ? NaN : a(env) / divisor; };
+    if (head === 'Root') {
+      return (env) => {
+        const [radicand, index] = [a(env), b(env)];
+        if (radicand >= 0) return radicand ** (1 / index);
+        return Number.isInteger(index) && Math.abs(index % 2) === 1 ? -((-radicand) ** (1 / index)) : NaN;
+      };
+    }
+    if (head === 'Log') {
+      return (env) => {
+        const [argument, base] = [a(env), b(env)];
+        return argument > 0 && base > 0 && base !== 1 ? Math.log(argument) / Math.log(base) : NaN;
+      };
+    }
+  }
+  if (ops.length === 1) {
+    const [a] = ops;
+    if (head === 'Log') return (env) => { const x = a(env); return x > 0 ? Math.log10(x) : NaN; };
+    if (head === 'Delimiter' || head === 'Hold') return a;
+    if (Object.hasOwn(REAL_UNARY, head)) { const f = REAL_UNARY[head]; return (env) => f(a(env)); }
+  }
+  throw new Error(`unread operator ${head}`);
+}
+
+/** A family as the sampler reads it: { names, constant, at(i, c) } over shared sample assignments, or null. */
+function solutionFamily(expr, constant, assignments) {
+  let value;
+  try { value = realFunction(expr.json); } catch { return null; }
+  return {
+    constant,
+    at: (i, c) => {
+      const env = assignments[i];
+      env[constant] = c;
+      const result = value(env);
+      return Number.isFinite(result) ? result : NaN;
+    },
+  };
+}
+
+/**
+ * The sample assignments of a family's variables, one list per setting; the
+ * book's rule keeps a radical's points positive. A key in one variable has
+ * one setting. With more letters, the independent variable — the one a
+ * key's label names (`P(t)=`), else `x`, else `t` — runs over the points
+ * while the others, the problem's parameters, are held at one value each, in
+ * two settings: the constant may then take a parameter in (`Cae^{x}` for
+ * `Ce^{x}` beside a parameter a). With no such variable every letter moves
+ * together, in one setting, and the constant takes none in.
+ */
+const SOLUTION_PARAMETERS = [[1.37, 0.61, 2.47, 0.83], [-0.71, 1.19, -2.47, 0.52]];
+function solutionAssignments(variables, independent, positiveOnly) {
+  const points = positiveOnly ? SOLUTION_POINTS.filter((point) => point > 0) : SOLUTION_POINTS;
+  if (variables.length > 1 && independent !== null) {
+    const parameters = variables.filter((name) => name !== independent);
+    return SOLUTION_PARAMETERS.map((values) => points.map((point) => ({
+      [independent]: point, ...Object.fromEntries(parameters.map((name, j) => [name, values[j % values.length] + 0.29 * Math.floor(j / values.length)])),
+    })));
+  }
+  return [points.map((_, i) => Object.fromEntries(variables.map((name, j) => [name, points[(i + 3 * j) % points.length]])))];
+}
+
+/** compareFamilies over every setting the key is read in: the least of them — none, more, part, equal — or 'unread'. */
+function compareSolutions(keyExpr, responseExpr, responseConstant, settings) {
+  const order = ['none', 'more', 'part', 'equal'];
+  let least = null;
+  for (const assignments of settings) {
+    const key = solutionFamily(keyExpr, 'C', assignments);
+    const response = solutionFamily(responseExpr, responseConstant, assignments);
+    if (key === null) return 'unread';
+    if (response === null) return 'none';
+    const relation = compareFamilies(key, response, assignments.length);
+    if (relation === 'unread') continue;
+    if (least === null || order.indexOf(relation) < order.indexOf(least)) least = relation;
+    if (least === 'none') break;
+  }
+  return least ?? 'unread';
+}
+
+const solutionClose = (a, b) => Math.abs(a - b) <= SOLUTION_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b));
+
+/** Every real zero of g that the scan brackets: a sign change between two scan values, or just inside the edge of g's domain. */
+function scannedRoots(g, scale) {
+  const roots = [];
+  const settle = (low, high, gLow, gHigh) => {
+    let [a, b, ga, gb] = [low, high, gLow, gHigh];
+    for (let step = 0; step < 200; step += 1) {
+      const middle = a + (b - a) / 2;
+      if (middle <= a || middle >= b) break;
+      const gm = g(middle);
+      if (Number.isNaN(gm)) return;
+      if ((gm > 0) === (ga > 0)) [a, ga] = [middle, gm]; else [b, gb] = [middle, gm];
+    }
+    const [root, residue] = Math.abs(ga) <= Math.abs(gb) ? [a, ga] : [b, gb];
+    if (Math.abs(residue) <= SOLUTION_TOLERANCE * scale) roots.push(root);
+  };
+  // The last real value of g toward a scan value where it has none.
+  const edge = (inside, outside) => {
+    let [a, b] = [inside, outside];
+    for (let step = 0; step < 80; step += 1) {
+      const middle = a + (b - a) / 2;
+      if (middle === a || middle === b) break;
+      if (Number.isNaN(g(middle))) b = middle; else a = middle;
+    }
+    return a;
+  };
+  let previous = NaN;
+  for (let k = 0; k < SOLUTION_SCAN.length; k += 1) {
+    const value = g(SOLUTION_SCAN[k]);
+    if (value === 0) roots.push(SOLUTION_SCAN[k]);
+    if (k > 0) {
+      const [low, high] = [SOLUTION_SCAN[k - 1], SOLUTION_SCAN[k]];
+      if (!Number.isNaN(previous) && !Number.isNaN(value)) {
+        if (previous !== 0 && value !== 0 && (previous > 0) !== (value > 0)) settle(low, high, previous, value);
+      } else if (!Number.isNaN(value)) {
+        const start = edge(high, low);
+        const gStart = g(start);
+        if (start !== high && gStart !== 0 && value !== 0 && (gStart > 0) !== (value > 0)) settle(start, high, gStart, value);
+        else if (gStart === 0) roots.push(start);
+      } else if (!Number.isNaN(previous)) {
+        const end = edge(low, high);
+        const gEnd = g(end);
+        if (end !== low && gEnd !== 0 && previous !== 0 && (gEnd > 0) !== (previous > 0)) settle(low, end, previous, gEnd);
+        else if (gEnd === 0) roots.push(end);
+      }
+    }
+    previous = value;
+  }
+  return roots.sort((a, b) => Math.abs(a) - Math.abs(b));
+}
+
+/**
+ * Is the member of `family` at the constant c one of `other`'s functions?
+ * `other`'s constant is solved at the points where the member moves most
+ * with c, and verified on the KEY's side's real domain: the member's when
+ * `family` is the key (`keyIsMember`), else the found function's.
+ */
+function memberOfFamily(family, c, other, count, keyIsMember, domain = null) {
+  const targets = Array.from({ length: count }, (_, i) => family.at(i, c));
+  const nudged = c + 1e-3 * Math.max(1, Math.abs(c));
+  const real = targets.map((_, i) => i).filter((i) => !Number.isNaN(targets[i]) && (domain === null || domain[i]));
+  const moved = (i) => { const value = family.at(i, nudged); return Number.isNaN(value) ? 0 : Math.abs(value - targets[i]) / Math.max(Math.abs(targets[i]), 1e-9); };
+  const movement = new Map(real.map((i) => [i, moved(i)]));
+  // The three points that move most, then two from further down the order:
+  // a pole of `other` in its constant can sit beside the root at one point
+  // (`\frac{C}{1-Cx^{2}}` for the key `\frac{1}{C-x^{2}}`), not at them all.
+  const ordered = [...real].sort((a, b) => movement.get(b) - movement.get(a));
+  const starts = [...new Set([0, 1, 2, Math.floor(ordered.length / 3), Math.floor((2 * ordered.length) / 3)])]
+    .filter((rank) => rank < ordered.length).map((rank) => ordered[rank]);
+  for (const start of starts) {
+    const target = targets[start];
+    const roots = scannedRoots((value) => other.at(start, value) - target, Math.max(1, Math.abs(target)));
+    for (const root of roots.slice(0, 200)) {
+      let agreed = 0;
+      let holds = true;
+      for (let i = 0; i < count && holds; i += 1) {
+        const found = other.at(i, root);
+        if (keyIsMember ? Number.isNaN(targets[i]) : Number.isNaN(found)) continue;
+        if (Number.isNaN(found) || Number.isNaN(targets[i]) || !solutionClose(found, targets[i])) holds = false;
+        else agreed += 1;
+      }
+      if (holds && agreed >= SOLUTION_POINTS_REQUIRED) return true;
+    }
+  }
+  return false;
+}
+
+/** The sampled constants at which a family is real at enough points (of `domain`, when given) to be compared. */
+const usableConstants = (family, count, domain = null) => SOLUTION_CONSTANTS.filter((c) => {
+  let real = 0;
+  for (let i = 0; i < count; i += 1) if ((domain === null || domain[i]) && !Number.isNaN(family.at(i, c))) real += 1;
+  return real >= SOLUTION_POINTS_REQUIRED;
+});
+
+/**
+ * Two one-parameter families compared: 'equal', 'part' (the response gives
+ * some of the key's functions and not all), 'more' (all of them, and others),
+ * 'none', or 'unread' when the key is real for too few sampled constants.
+ */
+function compareFamilies(key, response, count) {
+  const keyConstants = usableConstants(key, count);
+  if (keyConstants.length < SOLUTION_CONSTANTS_REQUIRED) return 'unread';
+  let matched = 0;
+  for (let k = 0; k < keyConstants.length; k += 1) {
+    if (memberOfFamily(key, keyConstants[k], response, count, true)) matched += 1;
+    else if (matched > 0) return 'part';
+    // Six constants of both signs and no match: the rest are not read.
+    if (matched === 0 && k >= 5) return 'none';
+  }
+  if (matched === 0) return 'none';
+  if (matched < keyConstants.length) return 'part';
+  // The converse is read where the key's family lives: `\sin(\ln(Ct))` with
+  // C < 0 is a function of t < 0, where the key `\sin(\ln t+C)` has none.
+  const domain = Array.from({ length: count }, (_, i) => keyConstants.some((c) => !Number.isNaN(key.at(i, c))));
+  for (const c of usableConstants(response, count, domain)) {
+    if (!memberOfFamily(response, c, key, count, false, domain)) return 'more';
+  }
+  return 'equal';
+}
+
+/** A general-solution key's { text, expr, variables }, or null when the key is not one expression holding `C`. */
+function readSolutionKey(answerRaw) {
+  const text = solutionBody(constantText(answerRaw));
+  if (text === null || !symbolLetters(text).includes('C')) return null;
+  let expr;
+  try { expr = parseLatex(readFunctionNotation(text)); } catch { return null; }
+  if (!expr.isValid || !expr.unknowns.includes('C')) return null;
+  const variables = expr.unknowns.filter((name) => name !== 'C');
+  const label = /^[a-zA-Z](?:_\{p+\})?\(\s*([a-zA-Z])\s*\)\s*=/.exec(constantText(answerRaw));
+  const independent = [label?.[1], 'x', 't'].find((name) => variables.includes(name)) ?? null;
+  return { text, expr, variables, independent };
+}
+
+/**
+ * The general-solution reading of a response: { verdict, reason? }, or null
+ * when the item declares no `general-solution` or its key holds no `C` (the
+ * lint refuses that key).
+ */
+function solutionVerdict(studentRaw, answerRaw, options = {}) {
+  if (!GENERAL_SOLUTION_FORM.test(String(options.form ?? '')) || answerRaw == null) return null;
+  const key = readSolutionKey(answerRaw);
+  if (key === null) return null;
+  const written = constantText(studentRaw);
+  if (!written) return { verdict: 'empty' };
+  if (written.includes('\\placeholder')) return { verdict: 'invalid' };
+  const graded = solutionBody(written);
+  if (graded === null) return { verdict: 'incorrect' };
+  if (INTEGRAL_RE.test(graded)) return { verdict: 'form', reason: 'integral' };
+  let responseExpr;
+  try { responseExpr = parseLatex(readFunctionNotation(graded)); } catch { return { verdict: 'invalid' }; }
+  if (!responseExpr.isValid) return { verdict: 'invalid' };
+  const constants = responseExpr.unknowns.filter((name) => !key.variables.includes(name));
+  if (constants.length === 0) return { verdict: 'form', reason: 'missing' };
+  if (constants.length > 1) {
+    return constants.every((name) => /^(?:[A-Z]|c)(?:_.+)?$/.test(name)) ? { verdict: 'form', reason: 'several' } : { verdict: 'incorrect' };
+  }
+  const positiveOnly = !realVariables && (radicalOverSymbol(key.expr) || radicalOverSymbol(responseExpr));
+  const relation = compareSolutions(key.expr, responseExpr, constants[0], solutionAssignments(key.variables, key.independent, positiveOnly));
+  if (relation === 'part') return { verdict: 'form', reason: 'part' };
+  if (relation !== 'equal') return { verdict: 'incorrect' };
+  return constants[0] === 'C' || constants[0] === 'c' ? { verdict: 'correct' } : { verdict: 'form', reason: 'other' };
+}
+
+export const SOLUTION_MISSING_FEEDBACK = 'A general solution holds one arbitrary constant, $C$ — this answer has none.';
+export const SOLUTION_OTHER_FEEDBACK = 'That general solution is right — now write its arbitrary constant as $C$.';
+export const SOLUTION_SEVERAL_FEEDBACK = 'A general solution here holds one arbitrary constant — write it as $C$, once.';
+export const SOLUTION_PART_FEEDBACK = 'This gives only some of the solutions — write the constant so that every solution is included.';
+function solutionFeedback(solution) {
+  if (solution.reason === 'missing') return SOLUTION_MISSING_FEEDBACK;
+  if (solution.reason === 'other') return SOLUTION_OTHER_FEEDBACK;
+  if (solution.reason === 'several') return SOLUTION_SEVERAL_FEEDBACK;
+  if (solution.reason === 'part') return SOLUTION_PART_FEEDBACK;
+  if (solution.reason === 'integral') return UNEVALUATED_INTEGRAL_FEEDBACK;
+  return '';
+}
+
+const GENERAL_SOLUTION_PROBLEM = 'a `general-solution` key is one expression that holds the arbitrary constant `C`, anywhere in it (`Ce^{3x}-\\frac{2}{3}`, `\\frac{1}{C-x^{2}}`), and `general-solution` is declared alone';
+
+/**
+ * Why a `general-solution` item's key cannot be graded as one, or null (the
+ * lint reports it). `variables: 'real'` reads the key by a calculus book's
+ * rule, as the page will.
+ */
+export function solutionKeyProblem(answerRaw, spec, { mode, variables } = {}) {
+  const { tokens } = parseAnswerForm(spec);
+  if (!tokens.includes('general-solution')) return null;
+  if (tokens.length > 1) return `${GENERAL_SOLUTION_PROBLEM} — this item declares ${tokens.filter((token) => token !== 'general-solution').map((token) => `\`${token}\``).join(', ')} beside it`;
+  if (mode === 'unordered') return `${GENERAL_SOLUTION_PROBLEM} — this item is an unordered list`;
+  const text = solutionBody(constantText(answerRaw));
+  if (text === null) return `${GENERAL_SOLUTION_PROBLEM} — this key is an equation; key the solution itself, \`y=…\` at most`;
+  if (splitTopLevelCommas(text).length > 1) return `${GENERAL_SOLUTION_PROBLEM} — this key is a list`;
+  const letters = symbolLetters(text);
+  if (!letters.includes('C')) return `${GENERAL_SOLUTION_PROBLEM} — this key holds no \`C\``;
+  if (INTEGRAL_RE.test(text)) return `${GENERAL_SOLUTION_PROBLEM} — this key leaves an integral standing`;
+  if (/(?<!\\[a-zA-Z]*)[Cc]\s*_/.test(text) || letters.includes('c')) {
+    return `${GENERAL_SOLUTION_PROBLEM} — this key holds more than one constant (a numbered \`C\`, or \`c\` beside \`C\`)`;
+  }
+  const key = readSolutionKey(answerRaw);
+  if (key === null) return `${GENERAL_SOLUTION_PROBLEM} — this key is not an expression the grader reads`;
+  if (key.variables.length === 0) return `${GENERAL_SOLUTION_PROBLEM} — this key has no variable`;
+  const outermost = gradingDepth === 0;
+  if (outermost) realVariables = variables === 'real';
+  try {
+    const settings = solutionAssignments(key.variables, key.independent, !realVariables && radicalOverSymbol(key.expr));
+    if (solutionFamily(key.expr, 'C', settings[0]) === null) return `${GENERAL_SOLUTION_PROBLEM} — this key holds an operation the family reading does not compute`;
+    const read = settings.map((assignments) => [solutionFamily(key.expr, 'C', assignments), assignments.length])
+      .map(([family, count]) => [family, count, usableConstants(family, count)]).filter(([, , constants]) => constants.length >= SOLUTION_CONSTANTS_REQUIRED);
+    if (read.length === 0) return `${GENERAL_SOLUTION_PROBLEM} — this key is real at too few sample points for too many values of C to be compared`;
+    const moves = read.some(([family, count, constants]) => Array.from({ length: count }, (_, i) => i).some((i) => constants.some((c) => !Number.isNaN(family.at(i, c))
+      && !Number.isNaN(family.at(i, constants[0])) && !solutionClose(family.at(i, c), family.at(i, constants[0])))));
+    if (!moves) return `${GENERAL_SOLUTION_PROBLEM} — this key does not change with its C`;
+    if (compareSolutions(key.expr, key.expr, 'C', settings) !== 'equal') return `${GENERAL_SOLUTION_PROBLEM} — the grader cannot match this key's family against itself, so no response would be right`;
+  } finally {
+    if (outermost) realVariables = false;
+  }
+  return null;
+}
+
+/* ---------------------------------------------------------------------------
  * A number is asked for, and the response still holds a letter
  *
  * Calculus Volume 1 4.8's Checkpoint 4.42 asks $\lim_{x\to0^+}x^{1/\ln x}$
@@ -10310,7 +10910,7 @@ export function constantKeyProblem(answerRaw, spec, { mode } = {}) {
  * item graded as a measured quantity, a graph reading, or a charge.
  * ------------------------------------------------------------------------ */
 export const NUMBER_KEY_FEEDBACK = 'That still has a letter in it — the answer is a number. Evaluate it and enter the number.';
-const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|charge|differential|plus-constant)/;
+const NUMBER_KEY_EXEMPT_FORM = /(?:^|\s)(?:sig-figs:|decimal-places:|last-digit:|reading:|stem-value|charge|differential|plus-constant|general-solution)/;
 function letterAgainstNumberKey(studentRaw, answerRaw, options = {}) {
   if (answerRaw == null || studentRaw == null) return false;
   if (options.mode === 'unordered' || options.unordered === true) return false;
@@ -10414,6 +11014,8 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
     forgetGradedSymbols();
     realVariables = options.variables === 'real';
+    keyVariableLetters = keyVariables(answerRaw, options.accept);
+    keyGreekLetters = keyGreek(answerRaw, options.accept);
   }
   gradingDepth += 1;
   try {
@@ -10423,6 +11025,8 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
     if (gradingDepth === 0) {
       forgetGradedSymbols();
       realVariables = false;
+      keyVariableLetters = new Set();
+      keyGreekLetters = '';
     }
   }
 }
@@ -10469,6 +11073,8 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
   if (differential !== null) return differential.verdict;
   const constant = constantVerdict(studentRaw, answerRaw, options);
   if (constant !== null) return constant.verdict;
+  const solution = solutionVerdict(studentRaw, answerRaw, options);
+  if (solution !== null) return solution.verdict;
   const charge = chargeVerdict(studentRaw, answerRaw, options.form);
   if (charge) return charge.verdict;
   const signLast = signLastVerdict(studentRaw, answerRaw, options.form);

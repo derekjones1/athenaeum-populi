@@ -15981,6 +15981,17 @@
       "rationale": "The roller-skating example prints the antiderivative’s value at t = 0 as (0 − (2/π) sin 0); the antiderivative gives 0 + (2/π) sin 0. The page writes the plus sign, with a source note and a footer clause; the value, 0, is unchanged. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/03-the-fundamental-theorem-of-calculus.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53632",
+      "sourceElementIds": [
+        "fs-id1170571597327"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4394,
+      "rationale": "The roller-skating example prints the antiderivative’s value at t = 0 as (0 − (2/π) sin 0); the antiderivative gives 0 + (2/π) sin 0. The page writes the plus sign, with a source note and a footer clause; the value, 0, is unchanged. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/05-integration/04-integration-formulas-and-the-net-change-theorem.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53633",
@@ -16036,6 +16047,61 @@
       "rationale": "The fuel-efficiency exercise reads “at given a horsepower”. The page reads “at a given horsepower”, named in the footer. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53633",
+      "sourceElementIds": [
+        "fs-id1170571609276"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4396,
+      "rationale": "Checkpoint 5.23’s sentence names v(t) = −10t + 20, where its piecewise definition and its answer use −10t + 15. The page’s sentence names −10t + 15, with a source note that prints no key, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53633",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_05_04_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4397,
+      "rationale": "Figure 5.36 labels the curve f(x) = 5 sin x; the curve drawn, and the example, are −5 sin x. The page labels it f(x) = −5 sin x, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53633",
+      "sourceElementIds": [
+        "fs-id1170572373389"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4399,
+      "rationale": "The solution for t > 3 evaluates the antiderivative with the fixed upper limit 6 where the displacement at time t needs the upper limit t. The page keys the displacement with the upper limit t, with a source note that prints no key, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53633",
+      "sourceElementIds": [
+        "fs-id1170572235269"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4400,
+      "rationale": "The ball’s height h(t) = 1.5 + 40t − 4.9t² is given the unit m/s. The page gives the unit as m, with a source note and a footer clause. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/04-integration-formulas-and-the-net-change-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53633",
+      "sourceElementIds": [
+        "fs-id1170572434960"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4403,
+      "rationale": "The fuel-efficiency exercise reads “at given a horsepower”. The page reads “at a given horsepower”, named in the footer. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/05-integration/05-substitution.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53634",
@@ -16070,6 +16136,50 @@
     },
     {
       "localPath": "content/math/calculus-volume-1/05-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "sourceElementIds": [
+        "fs-id1170571249467"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4410,
+      "rationale": "The last exercise writes “f(x) = a cos(nt) + b cos(mt)”, where the variable is t. The page writes f(t), named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "sourceElementIds": [
+        "fs-id1170573391210"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4405,
+      "rationale": "The example on substitution with alteration reads “by ½. we can solve this problem”, a period for a comma. The page writes the comma, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "sourceElementIds": [
+        "fs-id1170573575169"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4406,
+      "rationale": "The chain-rule exercise opens with a stray “2.” left from list numbering. The page drops it, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53634",
+      "sourceElementIds": [
+        "fs-id1170573497142"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4409,
+      "rationale": "The solution integrates the estimated function over [0, π] where the exercise asks for [0, π/2]; the integral over [0, π/2] is −2/3. The page keys −2/3, with a source note and a footer clause that print no key. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/05-substitution.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53634",
       "sourceElementIds": [
@@ -16146,6 +16256,72 @@
       "rationale": "The paragraph reads “u = 1 + cos x,,” with a doubled comma. The page prints one, named in the footer. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170571655282"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4411,
+      "rationale": "The source’s answer to Checkpoint 5.32 omits the constant of integration + C that an indefinite integral carries. The page keys the answer with + C, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170572141909"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4412,
+      "rationale": "The hint of Checkpoint 5.32 prints its substitution twice (“Let u = 3eˣ − 2 u = 3eˣ − 2.”). The page prints it once, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170572294922"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4413,
+      "rationale": "The source’s answer to Checkpoint 5.33 omits the constant of integration + C that an indefinite integral carries. The page keys the answer with + C, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170572216534"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4414,
+      "rationale": "The example’s paragraph ends du = 6x² dx with a doubled period. The page prints one, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170571597871"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4415,
+      "rationale": "The marginal price–demand example writes the compound with an em dash, where the section uses an en dash elsewhere. The page writes the en dash, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/06-integrals-involving-exponential-and-logarithmic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53635",
+      "sourceElementIds": [
+        "fs-id1170571636148"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4416,
+      "rationale": "The paragraph reads “u = 1 + cos x,,” with a doubled comma. The page prints one, named in the footer. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/05-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53636",
@@ -16201,7 +16377,73 @@
       "rationale": "The solution drops a minus sign when it writes its antiderivative back in terms of x (and its du lacks dx). The page keys the sign the substitution gives, with a source note. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "fs-id1170571573238"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4418,
+      "rationale": "The Key Concepts pointer names the section of the inverse trigonometric derivatives as Derivatives of Exponential and Logarithmic Functions, on a link to Derivatives of Inverse Functions. The page names Derivatives of Inverse Functions, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "eip-503"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4419,
+      "rationale": "The Key Equations table writes the inverse secant formula with u/a where the rule above it writes |u|/a, so the table’s formula fails for u < −a. The page’s table follows the rule, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "fs-id1170572601262"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4421,
+      "rationale": "The answer to the inverse secant antiderivative of 1/(x√(x² − 4)) is right on the exercise’s own interval [2, 6], but it departs from the form of the module’s own rule, sec⁻¹(|u|/a), and is not an antiderivative for x < −2, though the instruction asks for the general antiderivative. The page keys the rule’s form, (1/2) sec⁻¹(|x|/2) + C, accepts the source’s barless writing, and carries a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "fs-id1170572415152"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4422,
+      "rationale": "The improper-area exercise writes the interval [−∞, ∞]. The page writes (−∞, ∞), named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/07-integrals-resulting-in-inverse-trigonometric-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53636",
+      "sourceElementIds": [
+        "fs-id1170572569940"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4423,
+      "rationale": "The solution drops a minus sign when it writes its antiderivative back in terms of x (and its du lacks dx). The page keys the sign the substitution gives, with a source note. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/01-areas-between-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53640",
+      "sourceElementIds": [
+        "fs-id1167793634260"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4425,
+      "rationale": "The factory exercise prints “cell phonesFind the area”, with no period or space. The page restores “. Find”, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/01-areas-between-curves.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53640",
       "sourceElementIds": [
@@ -16224,6 +16466,28 @@
     },
     {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53642",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_06_02_015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4427,
+      "rationale": "In both panels of the washer-method figure the first x-axis tick right of the origin is labelled −1 where it stands at x = 1. The page numbers it 1, with a source note, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/02-determining-volumes-by-slicing.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53642",
+      "sourceElementIds": [
+        "fs-id1167794142153"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4426,
+      "rationale": "The paragraph prints the partition as {x₀, x₁…, Xₙ}, with a capital X for the last point and no comma before the ellipsis, and “i = 1, 2, … n” with no comma after the ellipsis, twice. The page writes {x₀, x₁, …, xₙ} with a source note and supplies the commas, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/02-determining-volumes-by-slicing.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53642",
       "sourceElementIds": [
@@ -16257,7 +16521,41 @@
       "rationale": "The instruction for exercises 130–139 names “the regions between the given curve and y=0”; in exercise 135 the line y=0 bounds no part of the region, which lies between the curve and the y-axis as the exercise itself says (the printed 48π). The page keeps the source's wording in the stem and says so in a source note under the item. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53643",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_06_03_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4430,
+      "rationale": "The art's title for the method-comparison table reads “…the Volume of a Solid Revolution around the x-axis”, missing “of”. The page's table title supplies “of”, with a source note. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/03-volumes-of-revolution-cylindrical-shells.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53643",
+      "sourceElementIds": [
+        "fs-id1167793569055",
+        "fs-id1167793511887"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4432,
+      "rationale": "The instruction for exercises 130–139 names “the regions between the given curve and y=0”; in exercise 135 the line y=0 bounds no part of the region, which lies between the curve and the y-axis as the exercise itself says (the printed 48π). The page keeps the source's wording in the stem and says so in a source note under the item. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/05-physical-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53648",
+      "sourceElementIds": [
+        "fs-id1167794011556"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4433,
+      "rationale": "The printed answer to exercise 245, 9.71×10^8 N m, does not follow from the stem: with G = 6.67×10^-11, M = 6×10^24, m = 1000 kg and x from 6.4×10^6 to 6.5×10^6 m, GMm(1/x₁ − 1/x₂) = 9.62×10^8 J (962,019,231); no other reading the checker tried gives 9.71. The page keys 9.62×10^8 with a source note saying the printed answer differs from the value the stem's own numbers give, and a footer sentence. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/05-physical-applications.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53648",
       "sourceElementIds": [
@@ -16290,6 +16588,28 @@
       "rationale": "Exercise 273 names the region bounded by y=cos(2x), x=−π/4 and x=π/4, which enclose no region (cos 2x is 0 at ±π/4); the printed answer (0, π/8) needs y=0 as a boundary. The exercise is not asked on the page and the footer names it by its curves. Decided December 21, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/06-moments-and-centers-of-mass.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53649",
+      "sourceElementIds": [
+        "fs-id1167794147586"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4434,
+      "rationale": "Checkpoint 6.30 says its three masses, each given as a point of the plane, are placed “on a number line”. The page says they are placed in the plane, with a source note under the checkpoint and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/06-moments-and-centers-of-mass.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53649",
+      "sourceElementIds": [
+        "fs-id1167793270517"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4435,
+      "rationale": "Exercise 273 names the region bounded by y=cos(2x), x=−π/4 and x=π/4, which enclose no region (cos 2x is 0 at ±π/4); the printed answer (0, π/8) needs y=0 as a boundary. The exercise is not asked on the page and the footer names it by its curves. Decided December 21, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53650",
@@ -16302,6 +16622,28 @@
     },
     {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53650",
+      "sourceElementIds": [
+        "fs-id1167794291581"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4437,
+      "rationale": "The source’s answer to the exercise on the integral of (ln x)²/x omits the constant of integration +C that an indefinite integral carries. The page keys (1/3)(ln x)³+C, with a source note under the item. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53650",
+      "sourceElementIds": [
+        "fs-id1167794139011"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4436,
+      "rationale": "The paragraph reads “as a result of to the Fundamental Theorem of Calculus”. The page drops the stray “to”, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/07-integrals-exponential-functions-and-logarithms.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53650",
       "sourceElementIds": [
@@ -16346,6 +16688,40 @@
       "rationale": "Checkpoint 6.46 and exercise 369 set the gram unit as a math variable run into the number (“20g”, “10g”). The page prints “20 g” and “10 g” with an upright unit, named in the footer. Decided December 21, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/08-exponential-growth-and-decay.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53651",
+      "sourceElementIds": [
+        "fs-id1167793360852"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4438,
+      "rationale": "Checkpoint 6.45 asks “When is the coffee be too cold to serve?”. The page drops the stray “be”, named in the footer. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/08-exponential-growth-and-decay.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53651",
+      "sourceElementIds": [
+        "fs-id1167793400844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4439,
+      "rationale": "The solution of exercise 351 prints “True; k=ln(2)/t”, where the statement it calls true is k=ln(1/2)/t; the sign is wrong (e^{(ln 2/t)t}=2, not 1/2). The page asks the verdict only and does not print the elaboration. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/08-exponential-growth-and-decay.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53651",
+      "sourceElementIds": [
+        "fs-id1167793932265",
+        "fs-id1167793931550"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4440,
+      "rationale": "Checkpoint 6.46 and exercise 369 set the gram unit as a math variable run into the number (“20g”, “10g”). The page prints “20 g” and “10 g” with an upright unit, named in the footer. Decided December 21, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53653",
@@ -16369,6 +16745,28 @@
     },
     {
       "localPath": "content/math/calculus-volume-1/06-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167794211009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4444,
+      "rationale": "The source writes “range restrictions” twice in the first paragraph on inverse hyperbolic functions and once in the third Key Concept, where the domain is what is restricted. The page writes “domain restrictions” in all three places, with a source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53653",
+      "sourceElementIds": [
+        "fs-id1167793316091"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4443,
+      "rationale": "Exercise 421 prints 37.30, which rests on an unstated g and an unstated method (g = 9.8 with a midpoint sum of 12 strips gives 37.3033; the exact distance is 36.87). The exercise is not asked on the page and the footer names it as the exercise on the distance a body falls in 12 seconds. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/02-applications-of-integration/09-calculus-of-the-hyperbolic-functions.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53653",
       "sourceElementIds": [
@@ -16568,6 +16966,273 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4477,
       "rationale": "The source’s answer prints sec x^2 for sec^2 x, which fails the derivative check. The page keys the corrected expression, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165042128862"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4478,
+      "rationale": "The source writes dx = a cos θ without its dθ. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165040639553"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4479,
+      "rationale": "The arc length example’s label gives the radical √(1+4x²) as tan θ. The page writes the radical it becomes, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165042235602"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4480,
+      "rationale": "Step 1 of the strategy for √(x²−a²) says “cannot be evaluated”, reversing the advice. The page says “can”, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165041831018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4481,
+      "rationale": "The area example’s label writes tan²θ = 1 − sec²θ. The page writes sec²θ − 1, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165042278317"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4482,
+      "rationale": "The source sets a sentence comma inside the radical √(a²+x²). The page moves it outside, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/03-trigonometric-substitution.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53659",
+      "sourceElementIds": [
+        "fs-id1165042235602"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4483,
+      "rationale": "The strategy for √(x²−a²) types an en dash for the minus sign in sec²θ − 1. The page sets a minus sign, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/04-partial-fractions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53681",
+      "sourceElementIds": [
+        "fs-id1165042092059",
+        "fs-id1165040671939"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4484,
+      "rationale": "The source leaves out the comma before A_n in two lists of constants. The page supplies it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/04-partial-fractions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53681",
+      "sourceElementIds": [
+        "fs-id1165042028268"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4485,
+      "rationale": "The instruction says “two simpler rational expressions” where some answers have three or four. The page drops “two”, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/04-partial-fractions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53681",
+      "sourceElementIds": [
+        "fs-id1165042038802"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4486,
+      "rationale": "The source lists an integral with denominator x²(x+2) among those with irreducible quadratic factors. The page does not describe it so, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/05-other-strategies-for-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53684",
+      "sourceElementIds": [
+        "fs-id1165040797018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4488,
+      "rationale": "The source’s key cosh⁻¹((x+3)/3)+C is undefined for x < −6, where the integrand is defined. The page keys ln|x+3+√(x²+6x)|+C and accepts the source’s form, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/05-other-strategies-for-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53684",
+      "sourceElementIds": [
+        "fs-id1165040757800"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4489,
+      "rationale": "The source prints 1276.14 where the area is 1273.37 (a lower-limit term is left out). The page keys 1273.37, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165042129188"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4492,
+      "rationale": "The list of endpoints in the trapezoidal rule lacks a comma after x₂. The page supplies it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165042133506"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4493,
+      "rationale": "The source says 24/35 was found with T₂; it is the midpoint estimate M₂. The page names M₂, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165041831950"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4494,
+      "rationale": "The checkpoint on the error bound for M₄ links the trapezoidal rule’s bound. The page names the midpoint rule’s bound, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165042092359"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4495,
+      "rationale": "The combined Simpson display has lower limit x₂ and an equals sign. The page writes x₀ and ≈, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165041962775"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4496,
+      "rationale": "The source labels a two-subinterval estimate S₄. The page writes S₂, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165042002716"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4497,
+      "rationale": "The hint of the last checkpoint has an unmatched parenthesis. The page’s hint is balanced, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165040777086",
+        "fs-id1165040742872",
+        "fs-id1165042029584"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4498,
+      "rationale": "The instruction asks for three decimal places and the three answers are printed to four. The page asks for four, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165042235475"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4499,
+      "rationale": "The source prints 0.1544 where Simpson’s rule gives 0.1554. The page keys 0.1554, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/06-numerical-integration.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53685",
+      "sourceElementIds": [
+        "fs-id1165041825148"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4501,
+      "rationale": "The glossary runs the trapezoidal rule into the meaning of Simpson’s rule. The page gives it its own key term, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53686",
+      "sourceElementIds": [
+        "fs-id1165043423045"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4503,
+      "rationale": "The formula for P(x>a) ends with a comma where a new sentence follows. The page ends it with a period, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53686",
+      "sourceElementIds": [
+        "fs-id1165042479655"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4504,
+      "rationale": "The traffic example’s last paragraph gives 3.8×10⁻¹¹ and 8 months beside a calculation of 0.0357 for 10 months. The page follows the calculation, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53686",
+      "sourceElementIds": [
+        "fs-id1165042316105"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4505,
+      "rationale": "The first limit is written x → −∞ where the variable is t. The page writes t, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53686",
+      "sourceElementIds": [
+        "fs-id1165042633985"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4506,
+      "rationale": "The instruction says every integral of its set has an infinite discontinuity, which is false for two of them. The page leaves the sentence out, with a footer clause. Decided December 21, 2026."
     }
   ]
 }

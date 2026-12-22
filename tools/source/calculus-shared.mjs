@@ -21,6 +21,12 @@
  *       derivation of its origin as it stands now, and every decision of the
  *       origin has its twin. An edit to an origin page is followed by `write`.
  *
+ * A link to another page of the site is the one reference the body carries.
+ * One into a chapter both volumes hold (`SHARED_CHAPTERS`) is renumbered to
+ * the derived volume's own page; one into a chapter only the origin's volume
+ * holds (Volume 1's Chapters 1 to 4, from Volume 2) stays, as the cross-book
+ * link the source itself prints.
+ *
  * A derived page is never edited by hand. A reference this tool does not know
  * how to renumber ("Section 2.4", "Example 6.51", a link into the origin's
  * volume) stops the derivation: teach `derivePage` the reference, with a
@@ -34,6 +40,25 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const BUNDLE = 'calculus-bundle';
 const BOOK = /^calculus-volume-(\d+)$/;
 const DECISION_LISTS = ['metadataDecisions', 'upstreamDriftDecisions', 'sourceDefectDecisions'];
+
+/** The chapters two volumes share: `'<origin volume>→<derived volume>'` to origin chapter → derived chapter. */
+export const SHARED_CHAPTERS = { '1→2': { 5: 1, 6: 2 }, '2→3': { 7: 1 } };
+
+/**
+ * The origin's path for a derived page's path, and any other path unchanged:
+ * a list keyed by page (verify-replay's sound coincidences) names the origin,
+ * and its derived page is the same page.
+ */
+export function originPath(relative) {
+  return relative.replace(/calculus-volume-(\d+)\/(\d\d)-/, (whole, volume, chapter) => {
+    for (const [pair, chapters] of Object.entries(SHARED_CHAPTERS)) {
+      const [from, to] = pair.split('→');
+      const origin = Object.entries(chapters).find(([, derived]) => to === volume && derived === Number(chapter));
+      if (origin) return `calculus-volume-${from}/${origin[0].padStart(2, '0')}-`;
+    }
+    return whole;
+  });
+}
 
 const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const dashed = (section) => section.replace('.', '-');
@@ -61,17 +86,25 @@ export function derivePage(text, from, to) {
   let page = text;
   page = replaceCounted(page, new RegExp(`^source_section: "${escape(from.section)}"$`, 'm'),
     `source_section: "${to.section}"`, 1, 'source_section');
-  // The description and the footer, each once; the description may break its line after the comma.
-  page = replaceCounted(page, new RegExp(`Calculus Volume ${from.volume},(\\s+)Section ${escape(from.section)}(?!\\d)`, 'g'),
-    (_, gap) => `Calculus Volume ${to.volume},${gap}Section ${to.section}`, 2, '"Calculus Volume V, Section N.M" (description and footer)');
+  // The description and the footer, each once; the folded description may break its line between any two words.
+  page = replaceCounted(page, new RegExp(`Calculus(\\s+)Volume(\\s+)${from.volume},(\\s+)Section(\\s+)${escape(from.section)}(?!\\d)`, 'g'),
+    (_, a, b, c, d) => `Calculus${a}Volume${b}${to.volume},${c}Section${d}${to.section}`, 2, '"Calculus Volume V, Section N.M" (description and footer)');
   page = replaceCounted(page, new RegExp(`/books/${fromBook}/pages/${dashed(from.section)}-`, 'g'),
     `/books/${toBook}/pages/${dashed(to.section)}-`, 1, 'the footer\'s link to the section');
   page = replaceCounted(page, new RegExp(`/details/books/${fromBook}(?!\\d)`, 'g'),
     `/details/books/${toBook}`, 1, 'the footer\'s link to the book');
+  // A site link into a chapter both volumes hold goes to this volume's page;
+  // one into a chapter only the origin's volume holds is a cross-book link and stays.
+  const chapters = SHARED_CHAPTERS[`${from.volume}→${to.volume}`] || {};
+  const siteLink = new RegExp(`\\]\\(/math/${fromBook}/(\\d\\d)-`, 'g');
+  page = page.replace(siteLink, (link, chapter) => {
+    const shared = chapters[Number(chapter)];
+    return shared ? `](/math/${toBook}/${String(shared).padStart(2, '0')}-` : link;
+  });
 
   const left = [];
   for (const [index, line] of page.split('\n').entries()) {
-    const stripped = line.replaceAll(`Calculus Volume ${to.volume}`, '').replaceAll(toBook, '')
+    const stripped = line.replace(siteLink, '](').replaceAll(`Calculus Volume ${to.volume}`, '').replaceAll(toBook, '')
       .replaceAll(`Section ${to.section}`, '');
     const found = stripped.match(/calculus-volume-\d+|Calculus Volume \d+|\b(?:Sections?|Chapters?) \d+|\b(?:Examples?|Figures?|Tables?|Theorems?|Checkpoints?|Exercises?|Equations?) \d+\.\d+/);
     if (found) left.push(`line ${index + 1}: "${found[0]}"`);
@@ -82,12 +115,20 @@ export function derivePage(text, from, to) {
   return page;
 }
 
+/**
+ * Errata that are a defect only in the origin's volume, so the derived page
+ * carries no twin of their decision. 4441: 6.9's "Recall from Section 2.4" is
+ * Volume 2's number for the arc length section — wrong in Volume 1, right in
+ * Volume 2, and a link by title on both pages.
+ */
+export const ORIGIN_ONLY_ERRATA = new Set([4441]);
+
 /** Twins of the origin's decisions, for the derived page. */
 export function deriveDecisions(decisions, originPath, derivedPath) {
   const twins = {};
   for (const list of DECISION_LISTS) {
     twins[list] = (decisions[list] || [])
-      .filter((decision) => decision.localPath === originPath)
+      .filter((decision) => decision.localPath === originPath && !ORIGIN_ONLY_ERRATA.has(decision.errataEntry))
       .map((decision) => ({ ...decision, localPath: derivedPath }));
   }
   return twins;

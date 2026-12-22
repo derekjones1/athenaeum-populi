@@ -76,6 +76,7 @@ import { walkMarkdown, mathSpans, shortcodes } from '../lib/content.mjs';
 import { checkAnswer, checkFormAsGraded, describeFormFeedback } from '../../assets/js/lib/math/check-answer.mjs';
 import { checkText } from '../../assets/js/lib/text/check-text.mjs';
 import { plainStateSymbols } from '../lib/keyed-units.mjs';
+import { originPath } from '../source/calculus-shared.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 
 // file (repo-relative) + a question prefix that names ONE fillin + the exact
@@ -355,7 +356,7 @@ function replayFile(file) {
     // Allowlist entries are read per SPAN, so a fillin with one sound
     // coincidence still has every other span it prints replayed.
     const exempt = new Set(SOUND_COINCIDENCES
-      .filter(([f, prefix]) => rel.endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
+      .filter(([f, prefix]) => originPath(rel).endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
       .map(([, , span]) => span));
     const spans = [];
     let prose = q;
@@ -434,7 +435,7 @@ function replayFile(file) {
       // formula or equation is replayed; a sound one is listed like a
       // fill-in's.
       const exempt = new Set(SOUND_COINCIDENCES
-        .filter(([f, prefix]) => rel.endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
+        .filter(([f, prefix]) => originPath(rel).endsWith(f) && plainStateSymbols(q).startsWith(plainStateSymbols(prefix)))
         .map(([, , span]) => span));
       for (const span of chemSpans(q, form)) {
         if (exempt.has(span)) { skipped['allowlisted span'] += 1; continue; }

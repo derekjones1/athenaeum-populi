@@ -4460,6 +4460,25 @@ test('a differential or a general antiderivative declares its token alone, on a 
   assert.match(constant('-\\cos x+C', 'plus-constant exact').join('\n'), /declared alone.*`exact` beside it/);
 });
 
+test('a general solution declares its token alone, on a key that holds its C (Calculus Volume 2 chapter 4)', () => {
+  const page = 'content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md';
+  const fillin = (answer, form, more = '') => `---\ntitle: T\nweight: 2\n---\n\n## Practice\n\n{{< fillin question="Find the general solution of $y'=3y+2.$" answer="${answer}" answerForm="${form}"${more} hint="Separate the variables, then solve for $y$." >}}\n`;
+  const about = (source, file = page) => lintHugo(source, file).errors.filter((e) => /`general-solution`|`plus-constant`|name no form/.test(e));
+  const solution = (answer, form = 'general-solution', more = '') => about(fillin(answer, form, more));
+  assert.deepEqual(solution('Ce^{3x}-\\frac{2}{3}'), []);
+  assert.deepEqual(about(fillin('Ce^{3x}-\\frac{2}{3}', 'general-solution'), 'content/math/elementary-algebra/test.md'), []);
+  assert.deepEqual(solution('\\frac{1}{\\sqrt{2}\\sqrt{C-e^{x}}}'), []);
+  assert.deepEqual(solution('y=\\frac{1}{C-x^{2}}'), []);
+  assert.match(solution('Ce^{3x}-\\frac{2}{3}', 'plus-constant').join('\n'), /no `\+C` term/);
+  assert.match(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution exact').join('\n'), /declared alone.*`exact` beside it/);
+  assert.match(solution('e^{3x}-\\frac{2}{3}').join('\n'), /holds no `C`/);
+  assert.match(solution('C_1e^{3x}+C_2').join('\n'), /more than one constant/);
+  assert.match(solution('Ce^{3x},Cx').join('\n'), /is a list/);
+  assert.match(solution('Ce^{3x}/C').join('\n'), /does not change with its C/);
+  assert.deepEqual(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution', ' accept=\"\\frac{3Ce^{3x}-2}{3}\"'), []);
+  assert(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution', ' accept=\"e^{3x}-\\frac{2}{3}\"').some((e) => /accept member .*holds no `C`/.test(e)));
+});
+
 test('a fill-in may carry accept keys, each held to the key\'s shape', () => {
   const item = (accept) => `{{< fillin\n  question="Find $\\int\\frac{dx}{x\\sqrt{x^2-9}}$."\n  answer="\\frac{1}{3}\\sec^{-1}(\\frac{|x|}{3})+C"\n  accept="${accept}"\n  answerForm="plus-constant"\n  hint="Use the inverse secant rule."\n>}}`;
   const errors = (accept) => lintHugo(item(accept), 'content/test.md').errors;

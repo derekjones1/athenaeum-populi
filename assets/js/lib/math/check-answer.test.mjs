@@ -1627,6 +1627,14 @@ const formCases = [
   ['\\frac{\\sin t}{\\cos t}', '\\tan t', 'single-trig-function', 'form'],
   // a coefficient is part of a simplified result, not an unapplied step
   ['2\\sin t', '2\\sin t', 'single-trig-function', 'correct'],
+  // An unbraced power on the function name before a parenthesized argument
+  // is the exponent, not a coefficient of the group (Calculus Volume 2 3.3).
+  ['9\\tan^2(\\theta)', '9\\tan^2\\theta', 'single-trig-function', 'correct'],
+  ['9\\tan^2\\left(\\theta\\right)', '9\\tan^2\\theta', 'single-trig-function', 'correct'],
+  ['\\sin^3(2x)', '\\sin^3(2x)', 'single-trig-function', 'correct'],
+  ['\\sin^2(x)+\\cos(x)', '\\sin^2x+\\cos x', 'no-like-terms', 'correct'],
+  ['9(\\sec^2(\\theta)-1)', '9\\tan^2\\theta', 'single-trig-function', 'form'],
+  ['2(\\frac{\\sqrt2}{2})\\cos^2(x)', '\\sqrt2\\cos^2x', 'no-like-terms', 'form'],
   // no-trig-products — product-to-sum and power reduction: the printed
   // product or power is value-equal to the sum the ask names
   ['\\frac{1}{2}\\sin(2x)+\\frac{1}{2}\\sin(2y)', '\\frac{1}{2}\\sin(2x)+\\frac{1}{2}\\sin(2y)', 'no-trig-products', 'correct'],
@@ -1694,6 +1702,11 @@ const formCases = [
   ['-\\cos x', '-\\cos x+C', 'plus-constant', 'form'],
   ['x+\\tan x', 'x+\\tan (x)+C', 'plus-constant', 'form'],
   ['C-\\cos x', '-\\cos x+C', 'plus-constant', 'correct'],
+  // A general solution without its constant, and one that gives only part
+  // of the family (Calculus Volume 2 chapter 4, December 21, 2026).
+  ['e^{3x}-\\frac{2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'form'],
+  ['e^{3x+C}-\\frac{2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'form'],
+  ['\\frac{3Ce^{3x}-2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'correct'],
   // no answerForm — grading is exactly what it was
   ['0.5', '\\frac{1}{2}', undefined, 'correct'],
   ['\\frac{2}{4}', '\\frac{1}{2}', undefined, 'correct'],
@@ -6271,4 +6284,280 @@ test('a factor the engine rounds away far from zero never refuses a right rewrit
       assert.equal(checkAnswer(response, key, options), expected, `${response} vs ${key} ${JSON.stringify(options)}`);
     }
   }
+});
+
+/* ---------------------------------------------------------------------------
+ * General solutions: `answerForm="general-solution"` (Calculus Volume 2
+ * chapter 4, December 21, 2026). The key holds its one arbitrary constant C
+ * anywhere, and the response is compared as a one-parameter family.
+ * ------------------------------------------------------------------------ */
+import {
+  solutionKeyProblem, SOLUTION_MISSING_FEEDBACK, SOLUTION_OTHER_FEEDBACK, SOLUTION_SEVERAL_FEEDBACK, SOLUTION_PART_FEEDBACK,
+  UNEVALUATED_INTEGRAL_FEEDBACK as SOLUTION_INTEGRAL_FEEDBACK,
+} from './check-answer.mjs';
+
+// [key, an honest rewriting, a near miss] — the chapter's keys.
+const SOLUTION_KEYS = [
+  [R`Ce^{3x}-\frac{2}{3}`, R`\frac{3Ce^{3x}-2}{3}`, R`Ce^{2x}-\frac{2}{3}`],
+  [R`Cx`, R`\frac{x}{C}`, R`Cx^{2}`],
+  [R`2+Ce^{x^{2}+3x}`, R`2+Ce^{x(x+3)}`, R`2+Ce^{x^{2}+2x}`],
+  [R`\frac{1}{C-x^{2}}`, R`-\frac{1}{x^{2}+C}`, R`\frac{1}{C-x}`],
+  [R`-\frac{2}{C+\ln x}`, R`\frac{2}{C-\ln x}`, R`-\frac{1}{C+\ln x}`],
+  [R`Cxe^{-1/x}`, R`\frac{Cx}{e^{1/x}}`, R`Cxe^{1/x}`],
+  [R`Ce^{x}(x+1)+1`, R`1+C(x+1)e^{x}`, R`Ce^{x}(x-1)+1`],
+  [R`\sin(\ln t+C)`, R`\sin(\ln(Ct))`, R`\sin(\ln t)+C`],
+  [R`\frac{1}{\sqrt{2}\sqrt{C-e^{x}}}`, R`\frac{1}{\sqrt{C-2e^{x}}}`, R`\frac{1}{\sqrt{2}\sqrt{C+e^{x}}}`],
+  [R`Ce^{-x}x^{x}`, R`C\left(\frac{x}{e}\right)^{x}`, R`Ce^{x}x^{x}`],
+  [R`\frac{x^{3}+x^{2}+C}{x-2}`, R`\frac{x^{2}(x+1)-C}{x-2}`, R`\frac{x^{3}+x^{2}+C}{x+2}`],
+  [R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\sin(\frac{x}{2}))`, R`\tan(\frac{x}{2})(C+4\ln(\sin(\frac{x}{2})))-2x`,
+    R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\cos(\frac{x}{2}))`],
+  [R`C(x+2)^{2}+\frac{1}{2}`, R`\frac{2C(x+2)^{2}+1}{2}`, R`C(x+2)^{2}-\frac{1}{2}`],
+  [R`Ce^{\sinh^{-1}x}-2`, R`C(x+\sqrt{x^{2}+1})-2`, R`Ce^{\sinh x}-2`],
+  [R`Ce^{x}-a(x+1)`, R`Ce^{x}-ax-a`, R`Ce^{x}-a(x-1)`],
+  [R`\ln(C-\cos x)`, R`\ln(2C-\cos x)`, R`\ln(C+\sin x)`],
+  [R`e^{e^{C+x}}`, R`e^{e^{C}e^{x}}`, R`e^{e^{C-x}}`],
+];
+
+test('a general solution key grades its own writing, an honest rewriting, and a near miss, under both books\' rules', async (t) => {
+  for (const variables of [undefined, 'real']) {
+    for (const [key, rewriting, miss] of SOLUTION_KEYS) {
+      await t.test(`${key} (${variables ?? 'default'})`, () => {
+        const options = { form: 'general-solution', ...(variables ? { variables } : {}) };
+        assert.equal(solutionKeyProblem(key, 'general-solution', { variables }), null, 'is a general-solution key');
+        assert.equal(checkAnswer(key, key, options), 'correct', 'itself');
+        assert.equal(checkAnswer(rewriting, key, options), 'correct', rewriting);
+        assert.equal(checkAnswer(miss, key, options), 'incorrect', miss);
+      });
+    }
+  }
+});
+
+const SOLUTION_CASES = [
+  [R`Ce^{3x}-\frac{2}{3}`, [
+    // a label is dropped; the constant is C or c, wherever it is written
+    [R`y=Ce^{3x}-\frac23`, 'correct'], [R`y(x)=Ce^{3x}-\frac23`, 'correct'], [R`P(t)=Ce^{3x}-\frac23`, 'correct'], [R`ce^{3x}-\frac23`, 'correct'],
+    // the same family, its constant renamed
+    [R`(3Ce^{3x}-2)/3`, 'correct'], [R`2Ce^{3x}-\frac23`, 'correct'], [R`e^{3x}C-\frac{2}{3}`, 'correct'], [R`-Ce^{3x}-\frac23`, 'correct'],
+    [R`C^{3}e^{3x}-\frac23`, 'correct'], [R`\frac{Ce^{3x}}{3}-\frac23`, 'correct'],
+    // no constant; another writing of it
+    [R`-\frac23`, 'form'], [R`e^{3x}-\frac23`, 'form'], [R`Ke^{3x}-\frac23`, 'form'], [R`C_1e^{3x}-\frac23`, 'form'],
+    [R`C_1e^{3x}-C_2`, 'form'], [R`Ce^{3x}-\frac23+K`, 'form'], [R`\int 3y+2\,dx`, 'form'],
+    // a proper part of the family
+    [R`e^{3x+C}-\frac23`, 'form'], [R`C^{2}e^{3x}-\frac23`, 'form'], [R`-C^{2}e^{3x}-\frac23`, 'form'],
+    // another family; a constant that cancels; another variable
+    [R`Ce^{2x}-\frac23`, 'incorrect'], [R`Ce^{3x}+\frac23`, 'incorrect'], [R`C+e^{3x}-\frac23`, 'incorrect'], [R`\frac{Ce^{3x}}{C}-\frac23`, 'incorrect'],
+    [R`Ke^{2x}-\frac23`, 'incorrect'], [R`Ce^{3t}-\frac23`, 'incorrect'], [R`Ce^{3x}-0.667`, 'incorrect'], [R`y^2=Ce^{3x}`, 'incorrect'], [R`x^2+C`, 'incorrect'],
+    ['', 'empty'],
+  ]],
+  [R`Ce^{x}`, [[R`e^{x+C}`, 'form'], [R`Ce^{x}/C`, 'incorrect'], [R`\frac{C}{e^{-x}}`, 'correct'], [R`e^{x}`, 'form'], [R`Ce^{-x}`, 'incorrect']]],
+  // an added constant is a special case
+  [R`x^{2}+C`, [[R`x^2+C`, 'correct'], [R`x^2+5+C`, 'correct'], [R`C-x^2`, 'incorrect'], [R`x^2`, 'form'], [R`x^2+C^2`, 'form'], [R`Cx^2`, 'incorrect']]],
+  [R`\frac{1}{C-x^{2}}`, [[R`-\frac{1}{x^2+C}`, 'correct'], [R`\frac{1}{C-x^2}`, 'correct'], [R`\frac{2}{C-2x^2}`, 'correct'],
+    [R`\frac{1}{(C-x)(C+x)}`, 'form'], [R`\frac{1}{C+x^2}`, 'incorrect'], [R`\frac{C}{1-Cx^{2}}`, 'correct'], [R`\frac{1}{x^2}`, 'form'], [R`\frac{C}{1-x^2}`, 'incorrect']]],
+  [R`\sin(\ln t+C)`, [[R`\sin(\ln(Ct))`, 'correct'], [R`\cos(\ln t+C)`, 'correct'], [R`-\sin(\ln t+C)`, 'correct'], [R`\sin(C+\ln|t|)`, 'correct'],
+    [R`\sin(\ln t)`, 'form'], [R`C\sin(\ln t)`, 'incorrect'], [R`\sin(C\ln t)`, 'incorrect']]],
+  // real where the key is: a bar the key does not write passes, and one that adds functions does not
+  [R`-\frac{2}{C+\ln x}`, [[R`-\frac{2}{C+\ln|x|}`, 'correct'], [R`-\frac{2}{\ln(Cx)}`, 'correct'], [R`-\frac{2}{C^{2}+\ln x}`, 'form'], [R`-\frac{2}{C+\ln(-x)}`, 'incorrect']]],
+  [R`\ln(C-\cos x)`, [[R`\ln|C-\cos x|`, 'incorrect'], [R`\ln(C)-\cos x`, 'incorrect'], [R`\ln(e^{C}-\cos x)`, 'form']]],
+  // a second letter is the problem's parameter, not a constant — and the constant may take it in
+  [R`Ce^{x}-a(x+1)`, [[R`-a(x+1)+Ce^{x}`, 'correct'], [R`Cae^{x}-a(x+1)`, 'correct'], [R`Ce^{x+a}-a(x+1)`, 'correct'], [R`Ce^{x}-a(x+1)+a`, 'incorrect'],
+    [R`Ce^{x}-a^{2}(x+1)`, 'incorrect'], [R`C-a(x+1)`, 'incorrect'], [R`ae^{x}-a(x+1)`, 'form'], [R`Ce^{x}-C(x+1)`, 'incorrect']]],
+  [R`P(t)=\frac{K}{1+Ce^{-rt}}`, [[R`\frac{Ke^{rt}}{e^{rt}+C}`, 'correct'], [R`P=\frac{K}{1+Ce^{-r(t-1)}}`, 'correct'], [R`\frac{K}{1+e^{C-rt}}`, 'form'],
+    [R`\frac{K}{1+Ce^{rt}}`, 'incorrect'], [R`\frac{C}{1+Ke^{-rt}}`, 'incorrect']]],
+  // a pole of the response in its constant beside the root; a tangent family; a decimal for the key's fraction
+  [R`\tan(x+C)`, [[R`-\cot(x+C)`, 'correct'], [R`\frac{\tan x+C}{1-C\tan x}`, 'correct'], [R`\tan(x)+C`, 'incorrect']]],
+  [R`\sqrt{x^{2}+C}`, [[R`\sqrt{x^2-C}`, 'correct'], [R`\sqrt{x^2+C^2}`, 'form'], [R`-\sqrt{x^2+C}`, 'incorrect'], [R`(x^2+C)^{1/2}`, 'correct']]],
+  [R`C(x+2)^{2}+\frac{1}{2}`, [[R`K(x+2)^{2}+\frac12`, 'form'], [R`C(x^2+4x+4)+0.5`, 'correct'], [R`C(x+2)+\frac12`, 'incorrect']]],
+  // the key's own family and no more: the response that also gives y = 1 and the functions below it is another family
+  [R`e^{e^{C+x}}`, [[R`e^{Ce^{x}}`, 'incorrect'], [R`e^{e^{x+C}}`, 'correct']]],
+];
+
+test('a general solution is graded as a one-parameter family', async (t) => {
+  for (const [key, cases] of SOLUTION_CASES) {
+    assert.equal(solutionKeyProblem(key, 'general-solution'), null, `${key} is a general-solution key`);
+    for (const [typed, expected] of cases) {
+      await t.test(`${typed}  vs  ${key}`, () => assert.equal(checkAnswer(typed, key, { form: 'general-solution' }), expected));
+    }
+  }
+});
+
+test('a general solution\'s form sentences name what the writing lacks', () => {
+  const key = R`Ce^{3x}-\frac{2}{3}`;
+  const sentence = (typed) => describeFormFeedback(typed, 'general-solution', key);
+  assert.equal(sentence(R`e^{3x}-\frac23`), SOLUTION_MISSING_FEEDBACK);
+  assert.equal(sentence(R`Ke^{3x}-\frac23`), SOLUTION_OTHER_FEEDBACK);
+  assert.equal(sentence(R`C_1e^{3x}-\frac23`), SOLUTION_OTHER_FEEDBACK);
+  assert.equal(sentence(R`C_1e^{3x}+C_2`), SOLUTION_SEVERAL_FEEDBACK);
+  assert.equal(sentence(R`e^{3x+C}-\frac23`), SOLUTION_PART_FEEDBACK);
+  assert.equal(sentence(R`\int 3y+2\,dx`), SOLUTION_INTEGRAL_FEEDBACK);
+  assert.match(SOLUTION_MISSING_FEEDBACK, /one arbitrary constant, \$C\$/);
+  assert.match(SOLUTION_PART_FEEDBACK, /only some of the solutions/);
+  assert.match(describeAnswerForm('general-solution'), /\$C\$/);
+  assert(ANSWER_FORM_TOKENS.includes('general-solution'));
+});
+
+test('a general-solution key that is not one is named', () => {
+  const problem = (key, spec = 'general-solution', options) => solutionKeyProblem(key, spec, options);
+  assert.equal(problem(R`Ce^{3x}-\frac{2}{3}`), null);
+  assert.equal(problem(R`y=Ce^{3x}-\frac{2}{3}`), null);
+  assert.equal(problem(R`C\theta`), null);
+  assert.equal(problem(R`Ce^{x}`, 'polynomial'), null);
+  assert.match(problem(R`Ce^{x}`, 'general-solution exact'), /declared alone.*`exact` beside it/);
+  assert.match(problem(R`Ce^{x}`, 'general-solution', { mode: 'unordered' }), /unordered/);
+  assert.match(problem(R`e^{x}`), /holds no `C`/);
+  assert.match(problem(R`C_1e^{x}+C_2`), /more than one constant/);
+  assert.match(problem(R`Ce^{x}+c`), /more than one constant/);
+  assert.match(problem(R`Ce^{x},Cx`), /is a list/);
+  assert.match(problem(R`y^2=Cx`), /is an equation/);
+  assert.match(problem(R`C+5`), /no variable/);
+  assert.match(problem(R`Ce^{x}/C`), /does not change with its C/);
+  assert.match(problem(R`C\int x\,dx`), /integral/);
+  assert.match(problem(R`C\Gamma(x)`), /does not compute/);
+  assert.match(problem(R`\sqrt{-C^{2}-x^{2}}`), /too few sample points/);
+  // plus-constant still refuses a C that is not an added term, and reads its own keys as before.
+  assert.match(constantKeyProblem(R`Ce^{3x}-\frac{2}{3}`, 'plus-constant'), /no `\+C` term/);
+  assert.equal(solutionKeyProblem(R`-\cos x+C`, 'plus-constant'), null);
+  assert.equal(constantKeyProblem(R`Ce^{x}`, 'general-solution'), null);
+});
+
+test('a general solution is graded the same on every run, and leaves no symbol declared', () => {
+  checkAnswer('1', '1');
+  const declared = () => [...gradingEngine.context.lexicalScope.bindings.keys()].sort().join(' ');
+  const before = declared();
+  for (const [key, rewriting, miss] of SOLUTION_KEYS) {
+    for (const [typed, expected] of [[key, 'correct'], [rewriting, 'correct'], [miss, 'incorrect']]) {
+      const verdicts = new Set(Array.from({ length: 3 }, () => checkAnswer(typed, key, { form: 'general-solution' })));
+      assert.deepEqual([...verdicts], [expected], `${typed} vs ${key}`);
+      assert.equal(declared(), before, `${typed} against ${key} leaves the engine as it found it`);
+    }
+  }
+  // Without the token the key is read as any expression, as before.
+  assert.equal(checkAnswer(R`-\frac{1}{x^2+C}`, R`\frac{1}{C-x^{2}}`), 'incorrect');
+  assert.equal(checkAnswer(R`\frac{1}{C-x^2}`, R`\frac{1}{C-x^{2}}`), 'correct');
+});
+
+// Findings from Calculus Volume 2 chapter 4's authors (December 21, 2026).
+test('a general solution reads C before a bracket as a product, key and response', async (t) => {
+  const rows = [
+    [R`C(x^2+4x+4)+\frac12`, R`C(x+2)^{2}+\frac{1}{2}`, 'correct'], [R`Cx^2+4Cx+4C+\frac12`, R`C(x+2)^{2}+\frac{1}{2}`, 'correct'],
+    [R`C\left(x+2\right)^{2}+\frac{1}{2}`, R`C(x+2)^{2}+\frac{1}{2}`, 'correct'], [R`C(x+2)+\frac12`, R`C(x+2)^{2}+\frac{1}{2}`, 'incorrect'],
+    [R`C(x+1)^{3}-x^{2}-2x-1`, R`C(x+1)^{3}-x^{2}-2x-1`, 'correct'], [R`C(x+1)^3-(x+1)^2`, R`C(x+1)^{3}-x^{2}-2x-1`, 'correct'],
+    [R`(x+1)^2(C(x+1)-1)`, R`C(x+1)^{3}-x^{2}-2x-1`, 'correct'], [R`C(x+1)^{3}-x^{2}-2x+1`, R`C(x+1)^{3}-x^{2}-2x-1`, 'incorrect'],
+    [R`C(x+1)e^{x}+1`, R`Ce^{x}(x+1)+1`, 'correct'], [R`Ce^{x}(x+1)+1`, R`Ce^{x}(x+1)+1`, 'correct'],
+    [R`\tan(\frac{x}{2})(C+4\ln(\sin(\frac{x}{2})))-2x`, R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\sin(\frac{x}{2}))`, 'correct'],
+    // the accept of `Ce^{\sinh^{-1}x}-2`, as a response and as a key
+    [R`C(x+\sqrt{x^{2}+1})-2`, R`Ce^{\sinh^{-1}x}-2`, 'correct'], [R`Ce^{\sinh^{-1}x}-2`, R`C(x+\sqrt{x^{2}+1})-2`, 'correct'],
+    [R`C(x+\sqrt{x^{2}+1})-2`, R`C(x+\sqrt{x^{2}+1})-2`, 'correct'], [R`C(x-\sqrt{x^{2}+1})-2`, R`C(x+\sqrt{x^{2}+1})-2`, 'incorrect'],
+    // bars against a barless key pass; a barless response against a key with bars is not real where the key is
+    [R`-\frac{2}{C+\ln|x|}`, R`-\frac{2}{C+\ln x}`, 'correct'], [R`-\frac{2}{C+\ln x}`, R`-\frac{2}{C+\ln|x|}`, 'incorrect'],
+    [R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln|\sin(\frac{x}{2})|`, R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\sin(\frac{x}{2}))`, 'correct'],
+    [R`C\tan\left(\frac{x}{2}\right)-2x+4\tan\left(\frac{x}{2}\right)\ln\left|\sin\left(\frac{x}{2}\right)\right|`, R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\sin(\frac{x}{2}))`, 'correct'],
+    [R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln(\sin(\frac{x}{2}))`, R`C\tan(\frac{x}{2})-2x+4\tan(\frac{x}{2})\ln|\sin(\frac{x}{2})|`, 'incorrect'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => {
+        assert.equal(solutionKeyProblem(key, 'general-solution', { variables }), null);
+        assert.equal(checkAnswer(typed, key, { form: 'general-solution', ...(variables ? { variables } : {}) }), expected);
+      });
+    }
+  }
+  assert.equal(checkAnswer(R`Ce^{\sinh^{-1}x}-2`, R`\frac{C}{x}`, { form: 'general-solution', accept: R`C(x+\sqrt{x^{2}+1})-2` }), 'correct');
+});
+
+test('a capital letter that is a variable multiplies the bracket after it', async (t) => {
+  const logistic = (l) => [
+    [`0.04${l}(1-\\frac{${l}}{750})`, `0.04${l}\\cdot(1-\\frac{${l}}{750})`, 'correct'],
+    [`0.04${l}\\left(1-\\frac{${l}}{750}\\right)`, `0.04${l}\\cdot(1-\\frac{${l}}{750})`, 'correct'],
+    [`0.04${l}(1-\\frac{${l}}{750})`, `0.04${l}(1-\\frac{${l}}{750})`, 'correct'],
+    [`0.04${l}-\\frac{0.04${l}^2}{750}`, `0.04${l}(1-\\frac{${l}}{750})`, 'correct'],
+    // the key's variable, though the response writes it only before its bracket
+    [`0.04${l}(1-\\frac{1}{750})`, `0.04${l}\\cdot\\frac{749}{750}`, 'correct'],
+    [`0.04${l}(1+\\frac{${l}}{750})`, `0.04${l}\\cdot(1-\\frac{${l}}{750})`, 'incorrect'],
+  ];
+  const rows = [...'PQTKLAR'].flatMap(logistic).concat([
+    [R`cL(1-e^{-rt/L})+Ie^{-rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'correct'], [R`cL+(I-cL)e^{-rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'correct'],
+    [R`cL(1-e^{-rt/L})+Ie^{rt/L}`, R`cL+(I-cL)e^{-rt/L}`, 'incorrect'], [R`cL+(I-cL)e^{-rt/L}`, R`cL(1-e^{-rt/L})+Ie^{-rt/L}`, 'correct'],
+    // as before: a label, a letter that is only ever applied, a primed application, a lowercase letter
+    [R`P(t)=P_0e^{kt}`, R`P_0e^{kt}`, 'correct'], [R`F(x)=x^2+C`, R`x^2+C`, 'correct'], [R`A(t)=500e^{0.05t}`, R`500e^{0.05t}`, 'correct'],
+    [R`P(1+r)^{t}`, R`P(1+r)^{t}`, 'correct'], [R`P\cdot(1+r)^{t}`, R`P(1+r)^{t}`, 'incorrect'], [R`R(x)-C(x)`, R`R(x)-C(x)`, 'correct'],
+    [R`F'(x)G(x)+F(x)G'(x)`, R`F'(x)G(x)+F(x)G'(x)`, 'correct'], [R`0.04y(1-\frac{y}{750})`, R`0.04y\cdot(1-\frac{y}{750})`, 'correct'],
+    // N is the engine's own function: its readings are untouched
+    [R`0.04N(1-\frac{N}{750})`, R`0.04N\cdot(1-\frac{N}{750})`, 'incorrect'],
+  ]);
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    for (const [typed, key, expected] of rows) {
+      await t.test(`${typed}  vs  ${key}`, () => assert.equal(checkAnswer(typed, key), expected));
+    }
+  } finally {
+    console.warn = warn;
+  }
+  // The key's letters are held for one grading only.
+  assert.equal(checkAnswer(R`0.04P(1-\frac{1}{750})`, R`0.04P\cdot\frac{749}{750}`), 'correct');
+  assert.equal(checkAnswer(R`P(1+r)^{t}`, R`P(1+r)^{t}`), 'correct');
+});
+
+test('a key real only on a short interval is not read where its radicand underflows to negative zero', async (t) => {
+  const rows = [
+    [R`(2-e^{x^2})^{-1/2}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'correct'], [R`\frac{\sqrt{2-e^{x^2}}}{2-e^{x^2}}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'correct'],
+    [R`\frac{1}{\sqrt{2-e^{x^2}}}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'correct'], [R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, R`(2-e^{x^2})^{-1/2}`, 'correct'],
+    [R`(2-e^{x^2})^{1/2}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'incorrect'], [R`(3-e^{x^2})^{-1/2}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'incorrect'],
+    [R`\frac{1}{\sqrt{2-e^{x}}}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'incorrect'], [R`-(2-e^{x^2})^{-1/2}`, R`\frac{1}{\sqrt{2-e^{x^{2}}}}`, 'incorrect'],
+    // the shapes that passed already
+    [R`(2-e^{x})^{-1/2}`, R`\frac{1}{\sqrt{2-e^{x}}}`, 'correct'], [R`(4-x)^{-1/2}`, R`\frac{1}{\sqrt{4-x}}`, 'correct'], [R`-(1-x^2)^{-1/2}`, R`\frac{-1}{\sqrt{1-x^2}}`, 'correct'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(checkAnswer(typed, key, variables ? { variables } : {}), expected));
+    }
+  }
+});
+
+// Calculus Volume 2 §4.5 checker (December 21, 2026): the page's own label, a Greek letter applied to a variable.
+test('a Greek letter applied to a variable is a label where a Latin one is', async (t) => {
+  const rows = [
+    [R`\mu(x)=e^{e^{x}}`, R`e^{e^{x}}`, 'correct'], [R`\mu(x)=\operatorname{sech}x`, R`\operatorname{sech}x`, 'correct'],
+    [R`\mu (x) = \frac{1}{\cosh x}`, R`\operatorname{sech}x`, 'correct'], [R`\mu\left(x\right)=e^{e^{x}}`, R`e^{e^{x}}`, 'correct'],
+    [R`\Phi(x)=e^{e^{x}}`, R`e^{e^{x}}`, 'correct'], [R`\mu(x)=e^{x}`, R`e^{e^{x}}`, 'incorrect'], [R`\mu(x)=\cosh x`, R`\operatorname{sech}x`, 'incorrect'],
+    [R`\mu(x)=x^2+C`, R`x^2+C`, 'correct', 'plus-constant'], [R`\mu(x)=x^2`, R`x^2+C`, 'form', 'plus-constant'],
+    [R`\mu(x)=Ce^{3x}`, R`Ce^{3x}`, 'correct', 'general-solution'], [R`\mu(x)=Ce^{2x}`, R`Ce^{3x}`, 'incorrect', 'general-solution'],
+    // as before: the Latin labels, a Greek letter alone before `=`, and a key that carries the label itself
+    [R`\mu=e^{e^{x}}`, R`e^{e^{x}}`, 'correct'], [R`p(x)=e^{e^{x}}`, R`e^{e^{x}}`, 'correct'], [R`\mu(x)=e^{e^{x}}`, R`\mu(x)=e^{e^{x}}`, 'correct'],
+    [R`e^{e^{x}}`, R`\mu(x)=e^{e^{x}}`, 'correct'], [R`\theta=\frac{\pi}{4}`, R`\frac{\pi}{4}`, 'correct'], [R`\theta=\frac{\pi}{4}`, R`\theta=\frac{\pi}{4}`, 'correct'],
+    [R`\alpha=0.0405`, R`0.0405`, 'correct'], [R`r=0.0405`, R`0.0405`, 'correct'],
+    // a product, never a label: no `=`, π, a letter the key or the rest of the writing holds, an argument that is no variable
+    [R`\pi(x+1)`, R`\pi x+\pi`, 'correct'], [R`\pi(x)`, R`\pi x`, 'correct'], [R`\pi(x)=3`, R`x=\frac{3}{\pi}`, 'correct'], [R`\theta(t)`, R`\theta t`, 'correct'],
+    [R`\alpha(t+1)`, R`\alpha t+\alpha`, 'correct'], [R`\lambda(x+1)=2`, R`x=\frac{2}{\lambda}-1`, 'correct'], [R`\lambda(x)=2`, R`x=\frac{2}{\lambda}`, 'correct'],
+    [R`\alpha(t)=2\alpha`, R`t=2`, 'incorrect'], [R`\alpha(t)=2t`, R`\alpha t`, 'incorrect'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, expected, form] of rows) {
+      await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+});
+
+// Calculus Volume 2 §4.3 checker (December 21, 2026): the engine drops a bar group written `\left|…\right|` after a capital letter.
+test('a capital letter before the keyboard\'s bars multiplies them', async (t) => {
+  const solution = { form: 'general-solution' };
+  const accepted = { ...solution, accept: R`C|x|e^{-\frac{1}{x}}` };
+  const rows = [
+    [R`C\left|x\right|e^{-\frac{1}{x}}`, R`Cxe^{-1/x}`, accepted, 'correct'], [R`C|x|e^{-\frac{1}{x}}`, R`Cxe^{-1/x}`, accepted, 'correct'],
+    [R`\left|x\right|e^{-\frac{1}{x}}`, R`Cxe^{-1/x}`, accepted, 'form'], [R`C\left|x\right|e^{\frac{1}{x}}`, R`Cxe^{-1/x}`, accepted, 'incorrect'],
+    [R`C\left|x\right|e^{-\frac{1}{x}}`, R`Cxe^{-1/x}`, solution, 'incorrect'],
+    [R`C\left|x+1\right|e^{x}+1`, R`C|x+1|e^{x}+1`, solution, 'correct'], [R`C\left|x+1\right|e^{x}+1`, R`C\left|x+1\right|e^{x}+1`, solution, 'correct'],
+    [R`C\left|x+1\right|e^{-x}+1`, R`C|x+1|e^{x}+1`, solution, 'incorrect'], [R`K\left|x+1\right|e^{x}+1`, R`C|x+1|e^{x}+1`, solution, 'form'],
+    // with no form: a key variable before the bars
+    [R`C\left|x\right|`, R`C|x|`, {}, 'correct'], [R`A\left|x\right|`, R`A|x|`, {}, 'correct'], [R`K\left|x\right|+C`, R`K|x|+C`, {}, 'correct'],
+    [R`C\left|x\right|`, R`C\left|x\right|`, {}, 'correct'], [R`C\left|x\right|`, R`Cx`, {}, 'incorrect'], [R`C\left|x\right|`, R`C`, {}, 'incorrect'],
+    // as before: a lowercase letter, a numeral, a function's bars
+    [R`a\left|x\right|`, R`a|x|`, {}, 'correct'], [R`2\left|x\right|`, R`2|x|`, {}, 'correct'], [R`x\left|x\right|`, R`x|x|`, {}, 'correct'],
+    [R`\ln\left|x\right|+C`, R`\ln|x|+C`, { form: 'plus-constant' }, 'correct'], [R`x\ln\left|x\right|-x+C`, R`x\ln|x|-x+C`, { form: 'plus-constant' }, 'correct'],
+  ];
+  for (const [typed, key, options, expected] of rows) {
+    await t.test(`${typed}  vs  ${key} [${options.form ?? ''}]`, () => assert.equal(checkAnswer(typed, key, options), expected));
+  }
+  assert.equal(describeFormFeedback(R`\left|x\right|e^{-\frac{1}{x}}`, 'general-solution', R`Cxe^{-1/x}`), SOLUTION_MISSING_FEEDBACK);
 });

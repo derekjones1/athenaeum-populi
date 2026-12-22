@@ -29,25 +29,23 @@ equations and in polar coordinates.
 
 ## Chapters
 
-- **Integration** — approximating areas and the definite integral.
-- **Applications of Integration** — not written yet: areas between curves,
-  determining volumes by slicing, volumes of revolution by cylindrical shells, arc
+- **Integration** — approximating areas, the definite integral, the
+  Fundamental Theorem of Calculus, integration formulas and the Net Change
+  Theorem, substitution, integrals involving exponential and logarithmic
+  functions, and integrals resulting in inverse trigonometric functions.
+- **Applications of Integration** — areas between curves, determining
+  volumes by slicing, volumes of revolution by cylindrical shells, arc
   length of a curve and surface area, physical applications, moments and
   centers of mass, integrals, exponential functions, and logarithms,
   exponential growth and decay, and the calculus of the hyperbolic
   functions.
-- **Techniques of Integration** — integration by parts and trigonometric
+- **Techniques of Integration** — integration by parts, trigonometric
+  integrals, trigonometric substitution, partial fractions, other
+  strategies for integration, numerical integration, and improper
   integrals.
 
 ## Planned contents
 
-- **Integration**, the rest of the chapter — the Fundamental Theorem of
-  Calculus, integration formulas and the Net Change Theorem, substitution,
-  integrals involving exponential and logarithmic functions, and integrals
-  resulting in inverse trigonometric functions.
-- **Techniques of Integration**, the rest of the chapter — trigonometric
-  substitution, partial fractions, other strategies for integration,
-  numerical integration, and improper integrals.
 - **Introduction to Differential Equations** — the basics of differential
   equations, direction fields and numerical methods, separable equations,
   the logistic equation, and first-order linear equations.

@@ -215,6 +215,7 @@ names):
 | `radians` | no degree symbol anywhere — the mirror ask |
 | `differential` | alone, on a key `<expression> d<variable>` (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`, `(\cos x-x\sin x)dx`; the variable is the letter after the key's last `d`, a Greek letter included) — for "find the differential $dy$", where the engine reads `dx` as the product $d\cdot x$. It changes how the value is compared: a leading `d<letter>=` label (`dy=`, `dV=`) is dropped, every `d<variable>` of the response is read as one symbol, and the response is compared with the key's coefficient times it — so `(…)dx`, `…\,dx`, `…\cdot dx`, a sum with `dx` on every term (`\cos x\,dx-x\sin x\,dx`), `dx` in a numerator (`-\frac{dx}{(x+1)^2}`) and `dx` written first are all `correct` when the coefficient is an equivalent writing. The coefficient with no `dx` is `form` ("multiply it by $dx$"), and so is one whose `dx` does not multiply all of it (`\cos x-x\sin x\,dx`: "put it in parentheses before $dx$"); an unevaluated `\frac{d}{dx}(…)` or `(…)'` is `form` as on any key; a wrong coefficient, or the differential of another letter (`dt` for `dx`), is `incorrect`. Not read: another token beside it, a list, a key with two `d<variable>` (key the sum as `(…)dx`) — the lint refuses each (`differentialKeyProblem`) *(December 14, 2026)* |
 | `plus-constant` | alone, on a key `<expression>+C` (`-\cos x+C`) — for a general antiderivative or an indefinite integral, where the engine reads `C` as one more variable. It changes how the value is compared: a label is dropped (`y=`, `F(x)=`, `\int\sin x\,dx=`); the response's top-level terms holding a letter and none of the key's variables are its constants; with those and the key's `+C` set aside, response minus key must be CONSTANT — one number at every sample point where the key is real, the response real wherever the key is — so `C-\cos x`, `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against `\frac{x^{2}}{2}-x-2\cos(2x)+C` are `correct`. One constant written `+C` or `+c` is `correct`; none is `form` ("a general antiderivative ends in $+C$"); any other writing of it (`+K`, `+2C`, `-C`, `+C_1`, two constants) is `form` ("write its arbitrary constant as $+C$, once"); an `\int` left standing in the answer is `form`; a wrong antiderivative is `incorrect`. Against `\ln|x|+C` the response `\ln x+C` is `incorrect` (not real where the key is) and `\ln(-x)+C` too; against a key `\ln x+C`, `\ln|x|+C` is `correct` — key the book's `\ln|x|`. Not read: another token beside it, a list, a key with `C` inside its expression or with no `+C` term (`constantKeyProblem`, a lint error) *(December 14, 2026)* A second writing the book prints (the answer key's barless `\frac13\sec^{-1}(\frac{x}{3})+C` beside the rule's `|x|` key) goes in the fill-in's `accept="…"`, further keys separated by `;;`, each graded as the key is and held to the same key rules; an `\int` left standing in a response against a key holding none is `form` before anything is evaluated. |
+| `general-solution` | alone, on a key that is one expression holding the arbitrary constant `C` anywhere in it (`Ce^{3x}-\frac{2}{3}`, `\frac{1}{C-x^{2}}`, `\sin(\ln t+C)`, `Ce^{x}-a(x+1)`) — for the general solution of a differential equation, where the constant is not an added term and `plus-constant` refuses the key. It changes how the value is compared: a label is dropped (`y=`, `y(x)=`, `P(t)=`), and the response's symbols that the key does not hold beside its `C` are its constants — a parameter the key writes (`a`, `k`) is not one, and with the independent variable known (the one the key's label names, `P(t)=`, else `x`, else `t`) each parameter is held at a value while the families are compared, so the constant may take one in (`Cae^{x}-a(x+1)` for `Ce^{x}-a(x+1)`). With one constant, the two one-parameter FAMILIES are compared: for each sampled value of the key's `C` (both signs, several sizes, passing over a value where the key is real at fewer than four sample points) some real value of the response's constant must give the key's function at every sample point where the key is real — solved at one point, verified at the others, each value computed over the reals — and the converse for sampled values of the response's constant, read where the key's family is real. Both hold and the constant is `C` or `c`: `correct` — `-\frac{1}{x^{2}+C}` for `\frac{1}{C-x^{2}}`, `\sin(\ln(Ct))` for `\sin(\ln t+C)`, `(3Ce^{3x}-2)/3`, `2Ce^{3x}-\frac23`; an added constant is a special case (`x^{2}+5+C` for `x^{2}+C`). No constant is `form` ("a general solution holds one arbitrary constant, $C$") whatever the rest; the right family under another name (`K`, `C_1`) is `form`, and so are two constants; a proper part of the family is `form` ("this gives only some of the solutions") — `e^{x+C}` for `Ce^{x}`, `C^{2}e^{3x}-\frac23`. A wrong family, a constant that cancels (`Ce^{x}/C`), a single other letter on a wrong family, and a response whose family holds every function of the key's and others besides (`e^{Ce^{x}}` against `e^{e^{C+x}}`, `\ln|C-\cos x|` against `\ln(C-\cos x)`) are `incorrect`: key the widest family the book means, and put a second writing the book prints in `accept`. A bar the key does not write passes where it adds no function (`-\frac{2}{C+\ln|x|}` for `-\frac{2}{C+\ln x}`). Not read: another token beside it, a list, an equation (`y^{2}=Cx`), a key with no `C`, with a numbered `C_1` or a `c` beside its `C`, with no variable, that does not change with its `C`, that holds an operation the family reading does not compute (a sum, an integral, a function it does not know), or whose family the grader cannot match against itself (`solutionKeyProblem`, a lint error, read by the page's own rule in `data/grader.json`) *(December 21, 2026)* |
 | `denominator:<n>` | that exact denominator — for equivalent-fraction asks, which are deliberately **not** reduced |
 | `solved:<variable>` | one written equation with that variable alone on one side and absent from the other — for "Solve the formula $7x+y=11$ for $y$", where equation-equivalence grading accepts the printed formula retyped; the variable is named because a formula can arrive solved for the *other* side ($x=5y-10$). An inequality counts the same way (`y\ge-2x+3` is solved for $y$; `2x+y\ge3` is not). Composed with other tokens, those tokens read the side the variable equals (equation forms such as `slope-intercept-form` still read the whole): `solved:a single-fraction reduced-fraction` refuses `a=\frac{2b}{2bc-2}`, and `solved:w expanded distributed no-like-terms` refuses `w=2(v+3)+1` — `solved:` alone passes an unfinished right side, so a formula or variation key that is a fraction or a combined sum declares its value form too; the cleared variable denominator `xy=16` grades equal to `y=\frac{16}{x}`, which is why a solve-for key keeps its `solved:` form |
 
@@ -387,6 +388,7 @@ the half-worked line (probe each: the key `correct`, the retyped subject
 | a measured or computed quantity keyed to its significant figures (Chemistry) | `sig-figs:<n> last-digit:<k>`, with `scientific-notation` when the stem asks for it. The key is one value, what the book's own data give (`docs/subjects/chemistry.md`, "Numeric keys"); the percent band `tolerance:<p>%` and the second value `worked:<value>` are retired and do not build |
 | a differential (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`; Calculus) | `differential`, alone — probe the key, the labelled `dy=…`, the sum with `dx` on each term, the coefficient alone (`form`), a wrong coefficient |
 | a general antiderivative or indefinite integral (`-\cos x+C`; Calculus) | `plus-constant`, alone — probe the key, a writing that differs by a constant, the key without `+C` (`form`), `+K` (`form`), a wrong antiderivative |
+| the general solution of a differential equation, its constant not an added term (`Ce^{3x}-\frac{2}{3}`, `\frac{1}{C-x^{2}}`; Calculus) | `general-solution`, alone — probe the key, a rewriting with the constant renamed (`2C`, `-C`), a proper part of the family (`e^{x+C}` for `Ce^{x}`: `form`), the key without its constant (`form`), `K` for `C` (`form`), a wrong family *(December 21, 2026)* |
 | a value read off a graph (Chemistry) | `reading:<division>`, alone, on the value the figure's plotted data give (`docs/subjects/chemistry.md`, "Graph readings") |
 | a reflected log (`\log_2(-(x-1))`), a polar-form key | no form (the token grades the key `form` against itself) |
 
@@ -629,7 +631,8 @@ unreadable, say so rather than shipping four unreadable figures.
 for it. A curve family — `quadratics`, `cubics`, `polynomials`, `rationals`,
 `curves`, `circles`, `polylines` — draws its stroke and nothing else, so a
 `label` on one is text the engine never draws; the lint rejects it. Name a
-curve with a `texts` entry. (`kind="figure"` is out of scope: `buildFigure`
+curve with a `texts` entry. (A `slopeField` solution labels only its
+`point`.) (`kind="figure"` is out of scope: `buildFigure`
 labels its own families — a figure circle's `label` is a sub-object drawn
 outside the rim with a leader line — and the lint knows the difference.)
 An angle mark in a `kind="figure"` drawing is a figure circle with `from`/`to`
@@ -769,8 +772,90 @@ yourself, and name it with a `texts` entry —
 `"areas":[{"top":{"quadratic":{"a":1,"c":1}},"from":0,"to":2}]` beside
 `"quadratics":[{"a":1,"c":1}]` and `"segments":[{"from":[2,0],"to":[2,5]}]`.
 
+**A direction field is `slopeField`, and a solution curve on it is the
+field's own `solutions`** (December 21, 2026). One entry per graph,
+`{ f, xStep, yStep }`, draws the direction field of $y'=f(x,y)$: at each
+lattice point a short stroke centred on the point along the solution's
+tangent there, every stroke the same length on screen, so steep and shallow
+slopes read alike and the tangent stays true under unequal `xUnit`/`yUnit`.
+`f` is the right-hand side as plain text — `"3x+2y-4"`, `"(x-3)(y^2-4)"`,
+`"y^2-2y"`, `"x/y"`, `"sin(x)cos(y)"`, `"e^(-x)"`, `"0.2y(1-y/10)"` — read
+by the engine's own small parser (`assets/js/lib/math/slope-field.mjs`;
+never evaluated as code): numbers, the two variables, `e` and `pi`,
+`+ - * / ^`, juxtaposition for a product, `( )` or `{ }`, and `sin cos tan
+cot sec csc arcsin arccos arctan sinh cosh tanh sqrt cbrt abs ln exp`, each
+with its parentheses. Two spellings that read two ways are errors, not
+guesses: `1/2x` (write `(1/2)x` or `1/(2x)`) and `e^2x` or `x^2y` (write
+`e^(2x)`, `x^2*y`); so are `log`, a TeX control word, and any other name.
+`vars` renames the variables, independent first: `"f":"-0.4(T-72)",
+"vars":["t","T"]`. The lattice is `xFrom`…`xTo` by `xStep` and `yFrom`…`yTo`
+by `yStep`; the ends default to the multiples of the step inside the
+window, must lie in the window, and must be a whole number of steps apart —
+set them where the art's field stops short of the frame, since a stroke on
+the window's edge runs half its length past it. `length` is the stroke's
+length in px (default 0.6 of the smaller lattice spacing); a field of more
+than 2,500 points is an error. A stroke is vertical where $f$ is infinite
+(`x/y` on $y=0$) and left out where $f$ is undefined (`sqrt(y)` below the
+axis, `x/y` at the origin). `"arrows": true` adds a small head at the end
+of increasing $x$, for source art that draws arrows (OpenStax's direction
+fields do); a vertical stroke takes none. The strokes are thin (1px), paint
+over the axes and under every line, curve, and point; a stroke that a
+label, a `texts` entry, or an axis letter would print across is left out
+whole, and a tick digit knocks out of one like any solid stroke.
+
+`solutions` — `[{ through: [x0, y0] }]` inside the same entry — draws the
+solution through each point by integrating that same `f` in the engine
+(fourth-order Runge–Kutta in screen arc length, half a pixel a step, each
+step checked against its two halves), both ways from the point, in the
+ordinary curve stroke. The curve is by construction a solution of the field
+it lies on: never fit one, sample one into a `polyline`, or draw one with a
+`curves` kind beside a field. It ends at the window's edge (a blow-up
+leaves through the top or bottom), at `from`/`to` (math $x$) where the art
+trims it, and where the solution as a function of $x$ ends — $f$ undefined,
+or a pole of $f$ met (the circle $y'=-x/y$ stops on the axis). `arrows`
+defaults to `false` (`true`, `'start'`, `'end'`); `dashed` dashes it.
+`"point": true` plots the initial condition as a point, and
+`"point": {"label":"(0, 1)"}` (with `labelSide`, `labelNudge`, `open`)
+labels it as a `points` entry is labelled. A solution carries no label of
+its own — name it with a `texts` entry. An equilibrium solution is an
+ordinary horizontal `lines` entry. The field of $y'=3x+2y-4$ with its
+solution through $(0,1)$ (Calculus Volume 2, 4.2):
+
+```
+{"ariaLabel":"…","xMin":-5,"xMax":5,"yMin":-5,"yMax":5,"unit":44,"gridStep":0.5,"slopeField":{"f":"3x+2y-4","xStep":0.5,"yStep":0.5,"xFrom":-4.5,"xTo":4.5,"yFrom":-4.5,"yTo":4.5,"arrows":true,"solutions":[{"through":[0,1]}]}}
+```
+
+**A curve $y=f(x)$ that no family draws is a `functions` entry, never a
+sampled polyline** (December 21, 2026). `{ f }` takes the formula as plain
+text in the `slopeField` expression form, with one variable — `x`, or the
+letter `var` names — and draws it in the ordinary curve stroke with the
+families' options: `from`/`to` trim the domain, `dashed`, and `arrows`
+(both ends of every branch by default, as the families draw them; `false`,
+`'start'`, `'end'`). The engine samples it on the families' quarter-pixel
+lattice and bisects until no chord is longer than half a pixel on screen,
+so a steep stretch is as smooth as a flat one; a branch is cut exactly on
+the window's edge where it leaves, and the curve breaks at a pole, where
+$f$ is undefined, and at a jump. Its asymptotes are not drawn for you
+(dashed `lines`), a formula that draws nothing in the window is an error,
+and it carries no label (a `texts` entry names it). `areas` takes
+`{"function":{"f":"…"}}` as a top or bottom, refused where the function is
+undefined or unbounded on the interval. Use a family where one fits — its
+entry says what the curve is; reach for `functions` when none does: a
+quotient of exponentials, a logistic solution whose shape parameter is
+negative (which `logistic` refuses), a product such as $xe^{-x}.$ Write the
+formula so that it does not overflow where it is drawn (`e^(40x)` over
+itself is ∞/∞, undefined, and the curve stops there). Calculus Volume 2's
+Figure 4.15 and Figure 4.22:
+
+```
+"functions":[{"f":"(2-6e^(4x^2+12x))/(1+3e^(4x^2+12x))","from":-5,"to":3,"arrows":false}]
+"functions":[{"f":"10117551e^(0.2311x)/(9.43129e^(0.2311x)-1)","from":-3.421,"to":25,"arrows":false}]
+```
+
 **Curves with no primitive are sampled from their exact equation into
-`polylines`, and `polylines` are NOT clipped to the grid.** Rotated conics
+`polylines`, and `polylines` are NOT clipped to the grid.** That is for a curve
+that is not the graph of a function of $x$ — a $y=f(x)$ is a `functions`
+entry, above. Rotated conics
 (sampled parametrically and rotated), polar conics ($r(\theta)$ sampled with
 hyperbola branches split where the denominator changes sign), damped waves,
 and polar roses ship this way; the sampling is analytic, not a spline. Drop

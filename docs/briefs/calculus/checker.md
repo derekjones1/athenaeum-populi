@@ -47,7 +47,13 @@ Take the page's graded and self-check counts from
    on: the key as a learner would type it, one other ordinary writing of
    the right answer (must be `correct` or `form` with a sensible form), the
    stem's own expression retyped (must not be `correct`), and one plausible
-   wrong answer. For each `multiplechoice`: exactly one option true, no
+   wrong answer. For an antiderivative key holding a logarithm or an
+   inverse hyperbolic function, also probe it with the bars dropped, with
+   a constant factor inside the logarithm dropped, and in its other
+   writing (`\cosh^{-1}` for the logarithm and the reverse): one that is
+   right on the domain in play and grades `incorrect` is a "wrong" finding
+   with the `accept` that fixes it (ruling 87; three of Volume 2's 3.3 to
+   3.5 items needed one). For each `multiplechoice`: exactly one option true, no
    option judged by its own wording, no two options the same expression in
    different writing, key position not leaking (list the key's position in
    every multiple choice of the page). Is the
