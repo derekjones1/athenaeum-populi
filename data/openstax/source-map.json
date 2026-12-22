@@ -284,8 +284,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 5,
-      "mappedSections": 34
+      "localChapters": 6,
+      "mappedSections": 38
     }
   },
   "sections": [
@@ -5535,6 +5535,42 @@
       "moduleId": "m53747",
       "sourceTitle": "Ratio and Root Tests",
       "moduleSha256": "4fc4da8685343197f2ef46c0dfe34b3e90b5f8f4d781889a11aa31e78ca81de3"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "6.1",
+      "moduleId": "m53761",
+      "sourceTitle": "Power Series and Functions",
+      "moduleSha256": "fc8d060e4ee0c230ff3f6031e3db997ab14ae4f207b928caf47aaaf4e12c5341"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "6.2",
+      "moduleId": "m53762",
+      "sourceTitle": "Properties of Power Series",
+      "moduleSha256": "297f80834c530032e15e724f5374a0d1bf8cc10782ef58be0ffd2cdbfa3ebc38"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "6.3",
+      "moduleId": "m53817",
+      "sourceTitle": "Taylor and Maclaurin Series",
+      "moduleSha256": "d8cf3263d7647fa8f85c63858a529ee37a0c08b2304c8b81cd5f885b925f0488"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "6.4",
+      "moduleId": "m53769",
+      "sourceTitle": "Working with Taylor Series",
+      "moduleSha256": "10631bc55542e599c11187e33daa540c37a4043086e3d590fb9f2e44edd9f0d1"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

@@ -18,11 +18,11 @@
 
 ## Coverage
 
-- Mapped local sections: 971
-- Sections changed upstream: 117
-- Content-level changes: 68
+- Mapped local sections: 975
+- Sections changed upstream: 120
+- Content-level changes: 71
 - Markup/metadata-only changes: 49
-- Changed Try It records: 3
+- Changed Try It records: 4
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -37,7 +37,7 @@
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 34 sections mapped
+- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 38 sections mapped
 
 ## Changed mapped sections
 
@@ -379,6 +379,25 @@ Module `m53754`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-2 5.4 — [content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md](../../content/math/calculus-volume-2/05-sequences-and-series/04-comparison-tests.md)
 
 Module `m53751`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-2 6.2 — [content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md](../../content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md)
+
+Module `m53762`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 6.3 — [content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md](../../content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md)
+
+Module `m53817`; content-changed. Changed lanes: tries.
+
+- Try It `fs-id1167024969269` (math-unchanged-or-both)
+  - Before solution: ∑n=0∞(((2-x))^(n))/((2)^((x-2))). The interval of convergence is (0,4).
+  - Current solution: ∑n=0∞(((2-x))^(n))/((2)^(n+1)). The interval of convergence is (0,4).
+  - Local: Find the Taylor series for $f(x)=\tfrac{1}{2x}$ at $x=2.$ Enter the series in sigma notation.
+
+### calculus-volume-2 6.4 — [content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md](../../content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md)
+
+Module `m53769`; content-changed. Changed lanes: instructionalText.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

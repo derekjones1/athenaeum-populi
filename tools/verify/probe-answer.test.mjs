@@ -36,3 +36,9 @@ test('a probe given a book\'s rule grades as that book\'s pages do', () => {
   assert.equal(probe(cases, { variables: 'real' })[0].verdict, 'incorrect', 'a calculus page');
   assert.equal(probeMany([[...cases[0], null, null, null, 'incorrect']], 3, { variables: 'real' })[0].ok, true);
 });
+
+test('a form the grader does not know is named, never graded as no form', () => {
+  const [row] = probe([['(1-2,1)', '(-1,1)', 'interval']]);
+  assert.match(row.verdict, /unknown answerForm "interval"/);
+  assert.equal(probe([['(-1,1)', '(-1,1)', 'decimal']])[0].verdict, 'correct');
+});

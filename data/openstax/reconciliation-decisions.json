@@ -18506,6 +18506,542 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4747,
       "rationale": "With $a_{2^jm}=4^{-j}/m$ ($m$ odd), $a_{2n}/a_n=\\frac14$, yet the odd terms alone diverge. It holds for positive decreasing terms. The page adds that the terms are positive and decreasing, with a `*Source note:*` and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572370004",
+        "fs-id1170571667073"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4756,
+      "rationale": "The interval $(0,6]$ does not contain $0$. With $a_n=(-1)^n/(n\\,3^n)$, $n\\ge1$, the series converges at $x=6$ and diverges at $x=0$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170571526581",
+        "fs-id1170572548213"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4757,
+      "rationale": "$p$ is given to converge on $(-1,1]$ only; $x=0$ gives $y=-1$. The page keys $(0,1]$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572176149",
+        "fs-id1170572387668"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4758,
+      "rationale": "The stem makes $a_n=0$ for $n$ odd, so these terms are all zero. Corrected in the model answer, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572504560"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4759,
+      "rationale": "The “$a_n=$” does not belong in the series. Removed, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572476611",
+        "fs-id1170571673452"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4760,
+      "rationale": "It shows convergence only, so $R\\ge1/r$; divergence for $|x|>1/r$ is not shown. A sentence on divergence is added to the model answer, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572370635"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4761,
+      "rationale": "The series meant is the geometric series in equation (6.3), `fs-id1170572443573`. The page names the geometric series; named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170572107834"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4762,
+      "rationale": "It leaves out $c_0$; the theorem’s series starts at $n=0$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/01-power-series-and-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53761",
+      "sourceElementIds": [
+        "fs-id1170571781586"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4763,
+      "rationale": "“One” takes a singular verb. Corrected, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023766302"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4767,
+      "rationale": "The coefficient of $x^2$ is $-\\frac{15}{16}$; the printed form gives $-\\frac78$. The multiplication dot is also misplaced. The page keys the corrected series, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023809386"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4768,
+      "rationale": "The series of $\\frac{2x}{(1+x^2)^2}$ begins $2x$, not $-2x$. The answer’s two sides differ in sign, and an integral from zero to $x$ must be $0$ at $x=0$. Stem and key corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023766613"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4771,
+      "rationale": "That example’s function is $\\frac{1}{(1-x)(1-x^2)}$; the series for $\\frac{1}{(1-x)^2}$ is in the checkpoint `fs-id1167023797330`. The page points to the exercise after that example, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023805859"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4772,
+      "rationale": "The minus sign is stray. Removed, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023711689"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4773,
+      "rationale": "The powers are of $\\frac{1}{1+r}$, not of $r$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023788085"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4774,
+      "rationale": "The indefinite integral needs $+C$. The page says to take the constant to be $0$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023917437",
+        "fs-id1167023801056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4776,
+      "rationale": "They differ by factors of $2$ and $4$; the source’s own solutions divide by these. Both stems are reworded, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023917976"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4777,
+      "rationale": "95’s sums have no limits; in 97 an equals sign is missing before the second sum and the variable of integration is $t$. The page gives 95’s answer with limits, named in the footer; 97’s printed working is not shown. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023913273"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4778,
+      "rationale": "The series is a power series in $2^{-x}$, and it converges for $x>0$, an interval with no radius. The page asks where the series converges; named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/02-properties-of-power-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53762",
+      "sourceElementIds": [
+        "fs-id1167023780287"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4780,
+      "rationale": "The sum named is $-0.69306$; $0.69306$ is the partial sum for $\\ln2$. The page asks for the partial sum for $\\ln(2)$; named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167024969273"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4781,
+      "rationale": "The first term must be $f(2)=\\frac14$; at $x=2$ the printed series gives $\\frac12$. The page keys the corrected series and replaces the hint, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167024999712"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4782,
+      "rationale": "$f^{\\prime\\prime\\prime}(8)\\approx0.0014468$, printed two lines above, and only it gives the printed bound; $0.0011468$ gives $0.00516$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167024997849"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4783,
+      "rationale": "The formula uses the derivative of order $n+1$, and the theorem asks for $n+1$ derivatives. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025234167"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4784,
+      "rationale": "Every term in the definition of $g$ is subtracted. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025234124"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4785,
+      "rationale": "$g$ contains $f(t)$, $f^{\\prime}(t)$, …, so it is a polynomial only when $f$ is. The reason is corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025118489"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4786,
+      "rationale": "The $(0)$ is missing, and the formulas are in $m$. Both corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025089130"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4787,
+      "rationale": "The remainder formula is Taylor’s theorem with remainder, `fs-id1167025239317`. The page names Taylor’s theorem with remainder; named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_10_03_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4788,
+      "rationale": "$p_3(-2)=-\\frac13$, and the zero is near $-1.60$. Drawn from the formula, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_09_03_003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4789,
+      "rationale": "$p_5(2)\\approx0.93$ and $p_5(-2)\\approx-0.93$. Drawn from the formula, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025005419",
+        "fs-id1167025235065",
+        "fs-id1167025235256"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4796,
+      "rationale": "No $f$ is named; in 161 $x=2$ and in 163 $x=2\\pi$. The function and the value of $x$ are stated, with `*Source note:*`s and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167024980427"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4798,
+      "rationale": "A sum from $n=1$ leaves out $a_0$, the value of the limit. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/03-taylor-and-maclaurin-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53817",
+      "sourceElementIds": [
+        "fs-id1167025111745"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4799,
+      "rationale": "A misspelling. Corrected, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167024038504",
+        "fs-id1167024038568"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4800,
+      "rationale": "$\\sinh x=\\frac{e^x-e^{-x}}{2}$, so each term is half of what is printed. The series it arrives at is right. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023914389"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4801,
+      "rationale": "It is the sum of the preceding example, for $\\frac{1}{\\sqrt{1+x}}$. The page keys the corrected series, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167024039191"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4802,
+      "rationale": "The derivative of $c_4x^4$ is $4c_4x^3$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023779815"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4803,
+      "rationale": "$y^{\\prime}=2y$ gives $(n+1)c_{n+1}=2c_n$. The hint is corrected, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023808285"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4804,
+      "rationale": "$\\int_0^1\\cos\\sqrt x\\,dx=2(\\sin1+\\cos1-1)=0.763547$. The page keys $0.7639$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023790566"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4805,
+      "rationale": "The bound printed after it, $0.00546$, is the six-term bound; six terms give $0.4729$ and five give $0.4922$. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023794977"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4806,
+      "rationale": "The $1$ is already counted by the first-order estimate, and with it the bound that follows does not hold. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023795106"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4807,
+      "rationale": "The integrand is constant, so the two sides are equal. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_10_04_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4808,
+      "rationale": "The labels disagree. Labeled $a$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023916291"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4810,
+      "rationale": "$1001^{1/3}=10.0033322228\\ldots$, and the periods stand for multiplication dots. The printed working is not shown; the page keys the two-term value $10.003333$, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023755649"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4811,
+      "rationale": "The second correction term is $\\frac{16x^2}{9}$; the $x^5$ term comes from a truncated product (the true coefficient is $-\\frac{8192}{729}$). The page asks for five terms, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023778819"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4812,
+      "rationale": "The period stands for a multiplication dot. Written with a multiplication dot, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023776912"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4814,
+      "rationale": "The binomial series of $(1-t^2)^{-1/2}$ is $\\sum(-1)^k\\binom{-1/2}{k}t^{2k}$ (the printed series gives $0.30447$ against $\\sin^{-1}0.3=0.30469$). Stem and key corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023785664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4816,
+      "rationale": "That sum is $y^{\\prime\\prime}$, and the product asked is $x^2y^{\\prime\\prime}$. The page keys the series for $x^2y^{\\prime\\prime}$; the printed working is not shown. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023858990"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4818,
+      "rationale": "$(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0$ gives $a_2=-\\frac12$, $a_3=-\\frac16$, $a_5=\\frac{1}{120}$. The page keys the values from the relation, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023829504"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4819,
+      "rationale": "The polynomial has degree $8$; $1.8526-1.85194$ is about $0.0006$. The page names the polynomial $P_8$, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167024042105"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4820,
+      "rationale": "The coefficient of $x^4$ is $\\frac{5}{128}$, as the solution has it. Corrected, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167024045994"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4822,
+      "rationale": "$\\frac{4}{2\\pi}\\cdot\\frac38\\cdot\\frac{3\\pi}{16}=\\frac{9}{64}$. The page keys $9/64$, with a `*Source note:*` and a footer clause. Decided December 22, 2026."
     }
   ]
 }

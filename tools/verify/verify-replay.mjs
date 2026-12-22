@@ -191,7 +191,8 @@ export function tellsOnStem(spelling, params, question = params.question) {
   try { status = checkAnswer(spelling, params.answer, { mode: params.answerMode, form, question }); } catch { return null; }
   if (status !== 'form') return null;
   const sentence = describeFormFeedback(spelling, form, params.answer) || 'a form sentence';
-  return /finish the calculation/.test(sentence) ? null : sentence;
+  // A series the stem prints, typed back unsummed, is the same: not a tell.
+  return /finish the calculation|still asks for the sum of the series/.test(sentence) ? null : sentence;
 }
 
 /**
@@ -218,10 +219,17 @@ export const VARIABLE_PINS = [
   'Enter the smallest $N$ that works, in terms of $\\varepsilon$.',
   'Enter the smallest $N$ that works, in terms of $M$.',
 ];
-export const withoutOutcomeLegend = (question) => [OUTCOME_LEGEND, ...VARIABLE_PINS]
+/**
+ * The legend every radius-of-convergence fill-in ends with (Calculus Volume
+ * 2, chapter 6; `docs/subjects/calculus.md`, ruling 136): on every radius
+ * item whatever its key, so it names the alphabet as OUTCOME_LEGEND does.
+ */
+export const RADIUS_LEGEND = 'Enter a number or $\\infty$.';
+export const withoutOutcomeLegend = (question) => [OUTCOME_LEGEND, RADIUS_LEGEND, ...VARIABLE_PINS]
   .reduce((text, sentence) => text.split(sentence).join(''), String(question ?? '')).trimEnd();
 
 export const SOUND_COINCIDENCES = [
+  ["content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md", "Find the $99\\text{th}$ derivative at $x=0$ of $f(x)=(1+x^4)^{25}.$", "x=0", "a coincidence of the source's numbers: the Maclaurin series of (1+x^4)^25 holds only powers x^(4k), so the coefficient of x^99 and with it the 99th derivative at 0 is 0, the point the stem names"],
   ["content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md", "Use the limit definition of derivative to show that the derivative does not exist at $x=1$ for $f(x)=\\begin{cases}1,&x<1\\\\x,&x\\ge1\\end{cases}.$ Find the limit of $\\tfrac{f(x)-f(1)}{x-1}$ as $x$ approaches $1$ from the right.", "x=1", "a coincidence of the source's numbers: for x > 1 the quotient (x - 1)/(x - 1) is 1, so the right-hand limit equals the point x = 1 the stem names as a number (source exercise 43); the left-hand limit beside it is 0"],
   ["content/math/calculus-volume-1/03-derivatives/01-defining-the-derivative.md", "Use the limit definition of derivative to show that the derivative does not exist at $x=1$ for $f(x)=\\begin{cases}1,&x<1\\\\x,&x\\ge1\\end{cases}.$ Find the limit of $\\tfrac{f(x)-f(1)}{x-1}$ as $x$ approaches $1$ from the right.", "1", "a coincidence of the source's numbers: for x > 1 the quotient (x - 1)/(x - 1) is 1, so the right-hand limit equals the point x = 1 the stem names as a number (source exercise 43); the left-hand limit beside it is 0"],
   ["content/math/calculus-volume-1/03-derivatives/02-the-derivative-as-a-function.md", "For $f(x)=\\begin{cases}3, & x<1\\\\ 3x, & x\\ge1\\end{cases}$ use the definition of a derivative to show that the function is not differentiable at $x=1.$ Enter the limit of $\\tfrac{f(1+h)-f(1)}{h}$ as $h$ approaches $0$ from the left.", "0", "a coincidence of the source's numbers: left of 1 the function is the constant 3, so the left-hand limit of the difference quotient is 0, the number the stem prints as the value h approaches (source exercise 75); the right-hand limit beside it is 3"],

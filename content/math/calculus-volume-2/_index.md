@@ -49,11 +49,11 @@ equations and in polar coordinates.
 - **Sequences and Series** — sequences, infinite series, the divergence and
   integral tests, comparison tests, alternating series, and the ratio and
   root tests.
+- **Power Series** — power series and functions, properties of power series,
+  Taylor and Maclaurin series, and working with Taylor series.
 
 ## Planned contents
 
-- **Power Series** — power series and functions, properties of power series,
-  Taylor and Maclaurin series, and working with Taylor series.
 - **Parametric Equations and Polar Coordinates** — parametric equations, the
   calculus of parametric curves, polar coordinates, area and arc length in
   polar coordinates, and conic sections.

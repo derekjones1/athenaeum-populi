@@ -1721,6 +1721,54 @@ function outsideRealDomain(expr, assignment) {
   return (expr.ops ?? []).some((op) => outsideRealDomain(op, assignment));
 }
 
+const FACTORIAL_OPERATORS = new Set(['Factorial', 'Factorial2', 'Binomial', 'Gamma']);
+const factorialOverSymbol = (expr) => (FACTORIAL_OPERATORS.has(expr.operator)
+  && (expr.ops ?? []).some((op) => (op.unknowns?.length ?? 0) > 0))
+  || (expr.ops ?? []).some(factorialOverSymbol);
+const factorialLetters = (expr, found = new Set()) => {
+  if (FACTORIAL_OPERATORS.has(expr.operator)) (expr.ops ?? []).forEach((op) => (op.unknowns ?? []).forEach((name) => found.add(name)));
+  (expr.ops ?? []).forEach((op) => factorialLetters(op, found));
+  return found;
+};
+/**
+ * Value equality of a pair that writes a factorial over a letter: each such
+ * letter takes whole numbers (a factorial is read nowhere else, and the
+ * engine floors a fraction under one), every other letter the usual sample
+ * points. Three finite agreements and no disagreement, within the sampling
+ * tolerance relative to the larger value; anything else is not equivalent.
+ */
+const WHOLE_SAMPLE_POINTS = [3, 4, 5, 6, 7, 8, 9, 10];
+function agreesAtWholeNumbers(studentExpr, answerExpr) {
+  const whole = new Set([...factorialLetters(studentExpr), ...factorialLetters(answerExpr)]);
+  const vars = [...new Set([...studentExpr.unknowns, ...answerExpr.unknowns])];
+  let agreed = 0;
+  for (let i = 0; i < WHOLE_SAMPLE_POINTS.length; i += 1) {
+    const assignment = {};
+    vars.forEach((name, j) => {
+      assignment[name] = ce.number(whole.has(name)
+        ? WHOLE_SAMPLE_POINTS[(i + j) % WHOLE_SAMPLE_POINTS.length]
+        : SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length]);
+    });
+    let student;
+    let answer;
+    try {
+      [student, answer] = [studentExpr, answerExpr].map((side) => side.subs(assignment).N());
+    } catch {
+      continue;
+    }
+    const finite = (v) => Number.isFinite(v?.re) && Number.isFinite(v?.im ?? 0);
+    if (!finite(student) || !finite(answer)) {
+      if (finite(student) !== finite(answer)) return false;
+      continue;
+    }
+    const scale = Math.max(1, Math.abs(student.re), Math.abs(answer.re));
+    if (Math.abs(student.re - answer.re) > SAMPLE_TOLERANCE * scale
+      || Math.abs((student.im ?? 0) - (answer.im ?? 0)) > SAMPLE_TOLERANCE * scale) return false;
+    agreed += 1;
+  }
+  return agreed >= SAMPLES_REQUIRED;
+}
+
 /** A power (or `e^…`) whose exponent holds an unknown. */
 const variableExponent = (expr) => ((expr.operator === 'Power' && (expr.ops[1]?.unknowns?.length ?? 0) > 0)
   || (expr.operator === 'Exp' && (expr.ops[0]?.unknowns?.length ?? 0) > 0))
@@ -2146,6 +2194,7 @@ const orderedContainer = (expr) => (ORDERED_CONTAINERS.has(expr.operator) ? expr
  */
 const SIGMA_TERM_LIMIT = 500;
 const INFINITE_SIGMA_TERMS = 12;
+const INFINITE_SIGMA_SCAN = 48;
 function sigmaTerms(expr) {
   let coefficient = 1;
   let sum = expr;
@@ -2171,11 +2220,19 @@ function sigmaTerms(expr) {
   const bound = (e) => (e.isNumberLiteral && e.im === 0 && Number.isInteger(e.re) ? e.re : null);
   const from = bound(lower);
   const infinite = upper.symbol === 'PositiveInfinity' || upper.re === Infinity;
-  const to = infinite && from !== null ? from + INFINITE_SIGMA_TERMS - 1 : bound(upper);
+  // A series lists its first INFINITE_SIGMA_TERMS terms that are not zero,
+  // looked for among its first INFINITE_SIGMA_SCAN: a term that vanishes adds
+  // nothing, so `\\sum_{n=0}^{\\infty}n(n+1)x^n` is the same series from
+  // $n=1$ — it was `incorrect` (Calculus Volume 2 §6.2, December 22, 2026).
+  const to = infinite && from !== null ? from + INFINITE_SIGMA_SCAN - 1 : bound(upper);
   if (!index.symbol || from === null || to === null || to < from || to - from >= SIGMA_TERM_LIMIT) return null;
   const terms = [];
+  const zero = ce.number(0);
   for (let k = from; k <= to; k += 1) {
-    terms.push(ce.box(['Multiply', coefficient, body.subs({ [index.symbol]: ce.number(k) })]).evaluate());
+    const term = ce.box(['Multiply', coefficient, body.subs({ [index.symbol]: ce.number(k) })]).evaluate();
+    if (infinite && (term.isSame(zero) || term.simplify().isSame(zero))) continue;
+    terms.push(term);
+    if (infinite && terms.length === INFINITE_SIGMA_TERMS) break;
   }
   // A series is never a finite sum of as many terms: the caller compares the flag.
   terms.infinite = infinite;
@@ -2414,6 +2471,14 @@ function equivalent(studentExpr, answerExpr) {
     if ((containsRestrictedInverse(studentExpr) || containsRestrictedInverse(answerExpr))
       && answerExpr.unknowns.length > 0) {
       return numericallyEquivalent(studentExpr, answerExpr);
+    }
+    // A factorial over a variable never reaches `isEqual`: the pinned engine
+    // called `\\frac{n}{n!}` equal to `n`, and `\\frac{(-1)^kx^k}{k!}` equal to
+    // `(-1)^kx^k` — a general term with its factorial dropped, or added, was
+    // marked right (Calculus Volume 2 §6.3, December 22, 2026). The pair is
+    // decided at whole-number values of the letters under a factorial.
+    if (factorialOverSymbol(studentExpr) || factorialOverSymbol(answerExpr)) {
+      return agreesAtWholeNumbers(studentExpr, answerExpr);
     }
     // A variable in an exponent on BOTH sides, with different canonical
     // forms: `isEqual` is not repeatable there either. `\frac{9^n-8^n}{9^n}`
@@ -2868,7 +2933,13 @@ function stripWrittenLabel(bare) {
   // `f^{-1}(x)=` is a label too: an inverse-formula ask answered in the
   // notation the question used.
   const label = bare.match(/^[a-zA-Z](?:_\{p+\})?(?:\^\{-1\})?\s*(?:\(\s*(?:[a-zA-Z]|-?\d+(?:\.\d+)?)\s*\))?\s*=/);
-  return label ? bare.slice(label[0].length) : bare;
+  if (label) return bare.slice(label[0].length);
+  // A subscripted name WITH its argument is a label as well: `p_3(x)=`,
+  // `p_{2}(6)=`, `S_{10}(x)=` before a right Taylor polynomial or its value
+  // graded `incorrect` (Calculus Volume 2 §6.3, December 22, 2026). Without
+  // an argument (`a_n=`, `x_1=`) the reading is left to the paths that own it.
+  const indexed = bare.match(/^[a-zA-Z]_(?:\{[a-zA-Z0-9]+\}|[a-zA-Z0-9])\s*\(\s*(?:[a-zA-Z]|-?\d+(?:\.\d+)?)\s*\)\s*=/);
+  return indexed ? bare.slice(indexed[0].length) : bare;
 }
 
 /**
@@ -5844,7 +5915,8 @@ const FORM_PREDICATES = {
     // A summand that opens with a bare minus (`\\sum_{n=1}^{\\infty}-(-x)^n`) is
     // one sigma still: the sign is read as the factor −1 (Calculus Volume 2
     // §5.2, December 21, 2026 — it split into two terms and was refused).
-    const signed = bareLatex(latex).replace(
+    // A written label (`f(x)=`, `y=`, `p_n(x)=`) before the sigma is not a second term.
+    const signed = stripWrittenLabel(bareLatex(latex)).replace(
       /(\\sum(?![a-zA-Z])\s*_\s*(?:\{[^{}]*\}|[^{}\s])\s*\^\s*(?:\{[^{}]*\}|\\infty|[^{}\s\\]))\s*-/,
       '$1(-1)',
     );
@@ -8489,9 +8561,10 @@ function excludedPointsSet(text) {
   };
 }
 
-const ABSOLUTE_INEQUALITY = /^(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*([\s\S]+)$/;
-const ABSOLUTE_INEQUALITY_FLIPPED = /^([\s\S]+?)\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:\||\\[lr]?vert(?![a-zA-Z]))$/;
+const ABSOLUTE_INEQUALITY = /^(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:([+-])\s*([^|<>≤≥=]+?))?\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*([\s\S]+)$/;
+const ABSOLUTE_INEQUALITY_FLIPPED = /^([\s\S]+?)\s*(<=|>=|[<>≤≥]|\\(?:leqslant|geqslant|leq?|geq?|lt|gt)(?![a-zA-Z]))\s*(?:\||\\[lr]?vert(?![a-zA-Z]))\s*([a-zA-Z])\s*(?:([+-])\s*([^|<>≤≥=]+?))?\s*(?:\||\\[lr]?vert(?![a-zA-Z]))$/;
 
+const REVERSED_CENTRE = /^(?:\||\\[lr]?vert(?![a-zA-Z]))\s*((?:\\[a-zA-Z]+|[^|<>≤≥=a-zA-Z\\])+?)\s*-\s*([a-zA-Z])\s*(?:\||\\[lr]?vert(?![a-zA-Z]))([\s\S]+)$/;
 /** `{ variable, intervals }` for a one-variable inequality response, or null. */
 function inequalitySet(latex) {
   const text = setWriting(latex);
@@ -8504,16 +8577,37 @@ function inequalitySet(latex) {
   // interval-notation nudge (December 21, 2026). One letter between the
   // bars, a positive number on the other side.
   // Either order: `|x|<1` or `1>|x|`. `|x|<\infty` is every real.
+  // `|1-x|<1` is `|x-1|<1`: the series $\\sum(1-x)^n$ leads a learner to write it.
+  const reversed = REVERSED_CENTRE.exec(text);
+  if (reversed) return inequalitySet(`|${reversed[2]}-(${reversed[1]})|${reversed[3]}`);
   const flippedBars = ABSOLUTE_INEQUALITY_FLIPPED.exec(text);
   const bars = ABSOLUTE_INEQUALITY.exec(text)
-    ?? (flippedBars && [flippedBars[0], flippedBars[3], flippedBars[2], flippedBars[1]]);
+    ?? (flippedBars && [flippedBars[0], flippedBars[3], flippedBars[4], flippedBars[5], flippedBars[2], flippedBars[1]]);
   if (bars) {
-    const [, letter, relation, boundText] = bars;
+    const [, letter, sign, centreText, relation, boundText] = bars;
     const kind = flippedBars && !ABSOLUTE_INEQUALITY.test(text) ? FLIPPED_RELATION[relationKind(relation)] : relationKind(relation);
     if (kind === 'lt' && POSITIVE_INFINITY.test(boundText.trim())) return inequalitySet(`-\\infty<${letter}<\\infty`);
     const bound = finiteBound(boundText);
     if (!kind || !bound || !(bound.value > 0)) return null;
     const strict = kind === 'lt' || kind === 'gt';
+    // `|x-c|<a` is the interval about $c$: an interval of convergence is
+    // written this way, and `|x-1|<1` was `incorrect` against `(0,2)` where
+    // `|x|<2` got the interval-notation nudge against `(-2,2)` (Calculus
+    // Volume 2 §6.1, December 22, 2026). The ends are numbers, worked here.
+    if (sign) {
+      const centre = finiteBound(centreText);
+      if (!centre) return null;
+      const c = sign === '-' ? `(${centreText})` : `-(${centreText})`;
+      const [lo, hi] = [`${c}-(${boundText})`, `${c}+(${boundText})`];
+      const [less, more] = strict ? ['<', '>'] : ['\\le ', '\\ge '];
+      // Written about a centre it is still the stem's own inequality where
+      // the exercise is to solve one: against a key written without bars it
+      // is never `correct` (solutionSetVerdict reads `centred`).
+      const set = kind === 'lt' || kind === 'le'
+        ? inequalitySet(`${lo}${less}${letter}${less}${hi}`)
+        : inequalitySet(`${letter}${less}${lo}\\lor ${letter}${more}${hi}`);
+      return set && { ...set, centred: true };
+    }
     return kind === 'lt' || kind === 'le'
       ? inequalitySet(`-(${boundText})${strict ? '<' : '\\le '}${letter}${strict ? '<' : '\\le '}${boundText}`)
       : inequalitySet(`${letter}${strict ? '<' : '\\le '}-(${boundText})\\lor ${letter}${strict ? '>' : '\\ge '}${boundText}`);
@@ -8623,6 +8717,8 @@ function solutionSetVerdict(studentRaw, answerRaw, options) {
       if (typed.variable !== keyInequality.variable || !sameSolutionSet(typed.intervals, keyInequality.intervals)) {
         return 'incorrect';
       }
+      // "Solve $|x+2|\\le6$": the stem retyped is the right set unsolved.
+      if (typed.centred && !keyInequality.centred) return 'form';
       return checkFormAsGraded(bracketsAsParentheses(studentRaw), options.form, answerRaw) ? 'correct' : 'form';
     }
   }
@@ -9006,7 +9102,8 @@ function topLevelEquationSides(latex) {
  */
 // `f^{-1}(x)` is an application too — an inverse-formula ask answered in
 // the notation the question used.
-const FUNCTION_APPLICATION_RE = /^[a-zA-Z](?:_\{p+\})?(?:\^\{-1\})?\s*(?:\\left\s*)?\(\s*([a-zA-Z]|-?\d+(?:\.\d+)?)\s*(?:\\right\s*)?\)\s*/;
+// A subscripted name is one too (`p_3(x)=`, `p_{2}(6)=`, `S_{10}(x)=`): it has its argument here.
+const FUNCTION_APPLICATION_RE = /^[a-zA-Z](?:_(?:\{[a-zA-Z0-9]+\}|[a-zA-Z0-9]))?(?:\^\{-1\})?\s*(?:\\left\s*)?\(\s*([a-zA-Z]|-?\d+(?:\.\d+)?)\s*(?:\\right\s*)?\)\s*/;
 /** A written Leibniz label, `\frac{dy}{dx}=…` or `\frac{d^2y}{dx^2}=…` — stripped the way `f'(x)=` is. */
 const LEIBNIZ_LABEL_RE = /^\\[tdc]?frac\s*\{\s*d\s*(?:\^\s*(?:\{\s*\d\s*\}|\d))?\s*[a-zA-Z]?\s*\}\s*\{\s*d[a-zA-Z]\s*(?:\^\s*(?:\{\s*\d\s*\}|\d))?\s*\}\s*=(?![=<>])/;
 
@@ -10093,6 +10190,36 @@ const WRITTEN_INTEGRAL_RE = /\\(?:i{1,3}nt|oint)(?![a-zA-Z])|[∫∬∭∮]/;
 /** A sigma whose upper bound is infinity, in either order of its bounds. */
 const WRITTEN_SERIES_RE = /\\sum(?![a-zA-Z])\s*(?:_(?:\{[^{}]*\}|[^{}\s])\s*)?\^\s*(?:\{\s*\+?\\infty\s*\}|\\infty|∞)|\\sum(?![a-zA-Z])\s*\^\s*(?:\{\s*\+?\\infty\s*\}|\\infty|∞)/;
 
+const CONSTANT_APPLICATION_LABEL_RE = /^\s*[a-zA-Z]_(?:\{[a-zA-Z0-9]+\}|[a-zA-Z0-9])\s*(?:\\left\s*)?\((?:\\(?:pi|[tdc]?frac|sqrt)(?![a-zA-Z])|[0-9{}.+\-\/\s])+(?:\\right\s*)?\)\s*=(?![=<>])/;
+/** The right side of `<no sigma> = <one sigma>` against a key that is one infinite series, else null. */
+function seriesAfterEquals(studentRaw, answerRaw) {
+  if (answerRaw == null || studentRaw == null) return null;
+  const key = String(answerRaw);
+  if (!WRITTEN_SERIES_RE.test(key) || !FORM_PREDICATES.summation(key)) return null;
+  const sides = splitAtTopLevel(String(studentRaw), /^=/);
+  if (sides.length !== 2 || !sides[0].trim() || /\\sum(?![a-zA-Z])/.test(sides[0])) return null;
+  return FORM_PREDICATES.summation(sides[1]) ? sides[1] : null;
+}
+
+/**
+ * Against a key that is ONE infinite series in sigma notation, is the
+ * response anything else — a closed form, two sigmas added, a sigma squared?
+ * It is `form` before anything evaluates it: the engine took 13 seconds over
+ * `-\\frac{1}{(1+x)^2}` and 21 over a squared sigma against a power series,
+ * a frozen tab, and returned `form` for one closed form and `incorrect` for
+ * another (Calculus Volume 2 §6.2, December 22, 2026). A finite sigma is one
+ * sigma and is still compared (and refused) term by term.
+ */
+function notOneSigmaAgainstSeriesKey(studentRaw, answerRaw) {
+  if (answerRaw == null || studentRaw == null) return false;
+  const key = String(answerRaw);
+  if (!WRITTEN_SERIES_RE.test(key) || !FORM_PREDICATES.summation(key)) return false;
+  const sides = splitAtTopLevel(String(studentRaw), /^=/);
+  const graded = sides.length > 1 ? sides.slice(1).join('=') : String(studentRaw);
+  if (!graded.trim()) return false;
+  return !FORM_PREDICATES.summation(graded);
+}
+
 /** 'derivative', 'limit', 'integral' or 'series' when the response leaves one standing that the key does not, else null. */
 function unevaluatedOperator(studentRaw, answerRaw) {
   if (answerRaw == null || studentRaw == null) return null;
@@ -11155,6 +11282,21 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
     return gradeAnswer(studentRaw, answerRaw, scalar);
   }
   if (unevaluatedOperator(studentRaw, answerRaw) !== null) return 'form';
+  // `\\cos x=\\sum…` against a series key: the source prints its answers so,
+  // and the series after the one `=` is what is graded (Calculus Volume 2
+  // §6.3, December 22, 2026 — it was `incorrect` before the right series).
+  // `p_4(\\frac{\\pi}{12})=0.9659` and `S_{10}(2\\pi)=…`: a subscripted name at a
+  // CONSTANT argument is a label too (the 6.3 re-checker; FUNCTION_APPLICATION_RE
+  // reads only a letter or a numeral there).
+  if (studentRaw != null && answerRaw != null && !String(answerRaw).includes('=')) {
+    const valueLabel = CONSTANT_APPLICATION_LABEL_RE.exec(String(studentRaw));
+    if (valueLabel && !String(studentRaw).slice(valueLabel[0].length).includes('=')) {
+      return gradeAnswer(String(studentRaw).slice(valueLabel[0].length), answerRaw, options);
+    }
+  }
+  const afterEquals = seriesAfterEquals(studentRaw, answerRaw);
+  if (afterEquals !== null) return gradeAnswer(afterEquals, answerRaw, options);
+  if (notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) return 'form';
   if (letterAgainstNumberKey(studentRaw, answerRaw, options)) return 'form';
   const differential = differentialVerdict(studentRaw, answerRaw, options);
   if (differential !== null) return differential.verdict;

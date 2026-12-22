@@ -71,6 +71,14 @@ until the other session says its files are committed.
    instruction (Volume 2's 5.1: formulas under "find the first six terms")
    is opened in the preview before it is ruled on: an exercise can carry
    its own ask inside its problem.
+   **A form a ruling names is looked up before it is probed.** An
+   `answerForm` the grader does not know is graded as no form, so every
+   case passes: Volume 2's Chapter 6 ruled intervals under `interval`, no
+   such token, and 6.1's author found `(1-2,1)` taken. The probe tool now
+   answers `unknown answerForm`; read `math.md`'s table for the token all
+   the same. A legend a ruling puts on every item of a kind ("Enter a
+   number or $\infty$.") is added to the replay's legends in the same
+   step, or the replay refuses every key the legend prints.
    **A grader change made by the parent is probed twice and replayed.**
    After the patch and its tests, run again every probe file of the run
    (each shape ruled so far), then `npm run verify:replay` on the whole
@@ -368,3 +376,13 @@ million. The parent made the six grader changes and wrote the close-out
 documentation itself. `probe-answer.mjs --file <cases>` needs `--runs <n>`
 beside it. The printed answer key of a chapter runs onto the next
 chapter's first key page: render one page more.
+
+Volume 2, Chapter 6, four sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 65k; authors
+189k, 425k, 159k, and 225k across two to three rounds (4, 0, 5, and 3
+figures); checkers 270k, 244k, 261k, and 310k; the re-checker 198k; the
+blind solver 182k (171 items, none solved twice); the errata Clerk 191k —
+about 2.7 million. The parent made the kit's changes itself (eight grader
+changes found by the authors and checkers, three to the replay, the probe
+tool's unknown-form answer) and wrote the close-out documentation. The
+errata Clerk ran beside the blind solver, on other files.

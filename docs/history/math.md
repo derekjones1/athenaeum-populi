@@ -3246,3 +3246,112 @@ Chapters 1 and 2 saved two authors and two checkers.
 
 Chapter 6, Power Series (Sections 6.1 to 6.4). Errata begin at 4756;
 rulings at 134. The check for Chapters 5–7 follows Chapter 7.
+
+## Calculus Volume 2, Chapter 6 — Power Series, Sections 6.1 to 6.4 (December 22, 2026)
+
+One wave of four sections by `docs/briefs/calculus/run.md`: prep and ten
+rulings before the wave, an author and an independent checker per section,
+one re-checker, one blind solver.
+
+| Section | Graded items | Self-checks | Figures |
+|---|---|---|---|
+| 6.1 Power Series and Functions | 42 | 2 | 4 |
+| 6.2 Properties of Power Series | 41 | 0 | 0 |
+| 6.3 Taylor and Maclaurin Series | 39 | 1 | 5 |
+| 6.4 Working with Taylor Series | 49 | 0 | 3 |
+
+**The blind solve: 171 of 171.** 166 answers agreed outright and five were
+flagged "also defensible", none a page change: three of 6.2 were the same
+function unsimplified or factored, which the grader takes; two of 6.3 were
+another value under a reading the stem rules out (the stem names $|R_4|$;
+the instruction above 137 says where $\max|f''|$ occurs). No item was
+solved twice. The three self-checks have ledger records naming their source
+solutions.
+
+**The checkers found no wrong key on any page.** Their findings were
+presentation, disclosure, one unstated payment timing (6.2's 77, ruling
+142), and the option sets of 6.4's binomial series, where each distractor
+changed one feature of the key and the commonest features gave it away
+(now ruling 145: a 2 by 2).
+
+**Errata 4756 to 4824** (69: 11, 14, 19, and 25 by section), with 48
+reconciliation entries and two disclosed deviations for 6.1's corrected
+model answers. Those that change a graded answer: 6.1's 5 (lists $x=0$
+against its own interval), 49, and 51; 6.2's 67 and 89; 6.3's Checkpoint
+6.14 (a factor of 2); 6.4's Checkpoints 6.18 and 6.21 (0.514 printed for
+0.7639), 187, 195, 213, 235, 241, and 251.
+
+### What the run taught the grader
+
+Every change is in `assets/js/lib/math/check-answer.mjs` with tests; the
+whole tree was replayed after each.
+
+- **A series is compared by its first twelve nonzero terms.**
+  `\sum_{n=0}^{\infty}n(n+1)x^n` was `incorrect` against the same series
+  from $n=1$ (6.2's author; seven `accept` values came off the page).
+- **Against a key that is one infinite sigma, anything that is not one
+  sigma is `form` at once.** A closed form took 4 to 40 seconds and came
+  back `form` for one function and `incorrect` for another.
+- **A factorial over a letter is compared at whole numbers.** The engine's
+  `isEqual` called `\frac{n}{n!}` equal to `n`, so a general term with its
+  factorial dropped was marked right (6.3's author). This reaches every
+  math book; the tree replays green.
+- **`|x-c|<a` and `|c-x|<a` are read as their interval** (`form` against
+  an interval key). The first version of this accepted the stem of
+  Precalculus 1.6's "solve $|x+2|\le6$" retyped; the replay caught it, and
+  such a response against an inequality key written without bars is `form`.
+- **Labels**: `p_3(x)=`, `p_4(\frac{\pi}{12})=`, `S_{10}(2\pi)=` before a
+  right answer, and `f(x)=` or `\cos x=` before a right series, are read.
+- The replay: "Enter a number or $\infty$." is a legend; a stem's series
+  typed back unsummed is not a tell; one sound coincidence (6.4's
+  $f^{(99)}(0)=0$).
+
+### What the parent got wrong
+
+**Ruling 136 named an `interval` answer form that does not exist.** The
+probe passed all 65 cases because an unknown form is graded as no form;
+6.1's author found `(1-2,1)` taken and keyed intervals by their endpoints'
+value form. Applied: `probe-answer.mjs` now answers `unknown answerForm`
+for a token the grader does not know, with a test, and the corrected
+ruling is in `calculus.md`.
+
+### Applied
+
+- Rulings 134 to 145 in `docs/subjects/calculus.md`; the `summation` and
+  inequality rows and a standing note on factorials in
+  `docs/subjects/math.md`.
+- `run.md`: the form check before a ruling, the legend added to the replay
+  with the ruling that prints it, and this run's costs.
+- The cover lists Power Series; the upstream audit and the section count
+  (975) are regenerated.
+
+### Costs
+
+The prep Clerk 65k; authors 189k, 425k, 159k, and 225k across two to three
+rounds (4, 0, 5, and 3 figures; 6.2's is its first round plus a second
+after a summary); checkers 270k, 244k, 261k, and 310k; the re-checker 198k;
+the blind solver 182k (171 items, none solved twice); the errata Clerk 191k
+— about 2.7 million before the parent. The parent made the eight grader
+changes, the replay's three, and the probe tool's itself, and wrote the
+close-out documentation.
+
+### For Derek
+
+1. **The grader's factorial comparison and its series changes reach every
+   math book.** Recommendation: accept them; 12,166 grader tests pass and
+   the whole tree replays green.
+2. **6.4 asks its binomial series as multiple choices** (ruling 135: 177 to
+   183, 213, Checkpoint 6.18). `\binom` cannot be typed in the field.
+   Recommendation: leave it. Look at 6.4, Practice, the first two groups.
+3. **Known limits left in the grader**, each rare and none marking a wrong
+   answer right: `|R_n|=` before a right bound is `incorrect`; a finite
+   sigma with $e$ in front takes 4 seconds to be refused; `|x/2|<1` against
+   its interval is `incorrect`, not `form`; `\ln^n(2)` is `invalid`.
+   Recommendation: leave them until a page needs one.
+4. The push.
+
+### Next
+
+Chapter 7, Parametric Equations and Polar Coordinates (Sections 7.1 to
+7.5), which Volume 3's Chapter 1 will be derived from; then the Knowledge
+Check for Chapters 5–7. Errata begin at 4825; rulings at 146.

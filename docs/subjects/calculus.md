@@ -1363,6 +1363,122 @@ author writes nothing for it.
     harmonic sum at $k=4$) is drawn at the value the text gives, with a
     footer clause and an erratum. The Sierpinski carpet of 5.2's exercise
     137 is omitted (585 holes, no solid fill) and the footer says so.
+134. **A power series as an answer** ("find the power series", "find the
+    Taylor/Maclaurin series", term-by-term derivative or integral) is
+    ruling 123: a `fillin` under `summation`, keyed as the source prints
+    it, the stem ending "Enter the series in sigma notation." The grader
+    takes another index letter, a shifted index, a factor in $x$ or a
+    constant ($e,$ $e^2$) outside the sigma, a leading minus, `(1-x)^n`
+    for `(-1)^n(x-1)^n`; a written label (`f(x)=`, `\cos x=`), and a zero term (the same series
+    from $n=0$ or $n=1$); a closed form or two sigmas added is `form` at
+    once; the finite sum and `2n!` for `(2n)!` are `incorrect`. Probe each
+    key as ruling 123 says. A key that is a SUM OF TWO sigmas is `form`
+    against itself: combine it into one sigma where the two have the same
+    powers (6.2's Checkpoint 6.5), ask two fill-ins where the source
+    gives two series (63), otherwise ONE `multiplechoice` (ruling 33).
+135. **A series with a binomial coefficient or an open product**
+    ($\binom{1/2}{n},$ $1\cdot3\cdot5\cdots(2n-1)$: 6.4's 175 to 185, 213,
+    Checkpoint 6.18) is ONE `multiplechoice` among four series in the same
+    notation, the distractors differing where a real mistake does (the
+    sign, the power of the constant, the exponent of $x,$ the upper entry):
+    `\binom` is `invalid` on the grader and cannot be typed in the field.
+    An exercise that prints `(\frac{1}{2}n)` for the coefficient (185) is
+    read against the raw CNXML before it is called an erratum.
+136. **Radius and interval of convergence.** "Find the radius of
+    convergence $R$ and interval of convergence" is TWO fill-ins per
+    exercise, the radius first: "Enter the radius of convergence $R.$ Enter
+    a number or $\infty$." — that legend on EVERY radius item of the
+    chapter, whatever its key — keyed by ruling 57's form for a number
+    (`decimal-or-fraction`, `exact` for $e,$ $\tfrac{e}{\pi},$
+    $\tfrac{1}{\pi}$) and `\infty` with NO `answerForm`; then "Enter the
+    interval of convergence in interval notation." keyed in interval
+    notation under the VALUE FORM of its endpoints (`math.md`, "Which form
+    for which key": `decimal`, `decimal-or-fraction` for $\pm\tfrac12,$
+    `exact` for $\pm\tfrac1\pi$), and `(-\infty,\infty)` with NO
+    `answerForm` for all reals. There is no `interval` form: an unknown form is no form, and
+    `(1-2,1)` was taken under it. Endpoints are the source's; the
+    author's ledger shows each endpoint's test, and the checker repeats it.
+    A typed `|x|<\frac12`, `|x-1|<1`, or `|1-x|<1` is `form`. Where the exercise asks only the
+    radius, only the radius. "Find the power series … and its interval of
+    convergence" is the series (ruling 134), then the interval. Never
+    `\infty` as an interval's lone key, never a `multiplechoice` for a
+    radius.
+137. **A Taylor polynomial, or the Taylor series of a polynomial.** Where
+    $f$ is not a polynomial, $p_n$ is a `fillin` with no `answerForm`,
+    keyed as the source prints it, "Enter $p_2(x).$"; the expanded
+    polynomial (`\pi-2x`) is taken and $f$ retyped is `incorrect`. Where
+    $f$ IS a polynomial (117, 141, 151, 153, review-style), $f$ retyped
+    equals the key, so the item is ONE ordered `fillin` list of the
+    coefficients: "… $=c_0+c_1(x+1)+c_2(x+1)^2+c_3(x+1)^3.$ Enter
+    $c_0,c_1,c_2,c_3$ in order, separated by commas." (`decimal`, or
+    `decimal-or-fraction`). Several polynomials asked in one checkpoint
+    ($p_0$ to $p_3$): the highest is the item, the others are in the
+    Show Solution.
+138. **"The first three nonzero terms"** (6.4's 194 to 201, 218 to 225) is a
+    `fillin` with no `answerForm` keyed the terms WITHOUT the ellipsis
+    (`+\cdots` is `invalid`), the stem ending "Enter the first three
+    nonzero terms as a sum, without an ellipsis." — the count the source's
+    key shows. A short or long sum is `incorrect`; say so in no hint.
+139. **Sums, estimates, and remainders.** "Express the series as a rational
+    function / in terms of elementary functions" is a `fillin` with no
+    form (the series retyped is `form` by the grader); a radius asked
+    beside it is ruling 136. A value of a series (91, 93), a limit (171,
+    173), $f^{(99)}(0)$ (201), an estimate to stated places (6.13, 131,
+    193, 247; binomial approximations 187 to 191), and a remainder bound
+    (6.12, 6.21, 6.22) follow rulings 57, 91, and 125: every decimal is
+    reproduced by the author's script before it is keyed, at places where
+    no neighbouring partial sum rounds to the key, and "the smallest $n$"
+    (133, 135) is a `whole-number` whose stem states the inequality that
+    defines it, asked only where the script reproduces the source's $n.$ A
+    value the script does not reproduce (check 161's $x$ and $S_{10},$
+    163, 189, 191) is not asked and goes to the errata list.
+140. **Verdict sets of 6.1.** 1 to 6 are the book's true/false ruling.
+    5's lettered points ("must it converge at …") are ONE `multiplechoice`
+    per point only if the source's instruction asks that; otherwise as the
+    source asks. 52 to 62 ("converges on the full interval $(-1,1),$ or
+    not enough information") is ONE `multiplechoice` over a closed class in
+    one order on the page, both options keyed at least once (ruling 23; an
+    author item supplies the missing one, ruling 10). A [T] plot of
+    partial sums (57 to 62, 111, 137, 139, 165, 167, 233, 239, 245) is not
+    asked; a number its printed answer ends in is asked by its ruling.
+141. **Differential equations by series** (6.4's Checkpoints 6.19, 6.20,
+    235 to 241). A closed-form solution ($y=5e^{2x}$) is a `fillin`,
+    "Enter $y$ as a function of $x.$" A solution left as two series in
+    arbitrary $a$ and $b$ with ellipses is ONE `multiplechoice` among four
+    such solutions, or the recurrence's next coefficient as a `fillin`
+    where the printed answer gives one. A proof is ruling 13.
+142. **Annuities** (6.2's 73 to 78; the chapter opener's question). A
+    dollar amount or a rate is ruling 131's: the unit in the pin (`\$` is
+    not typed; "Enter the amount in dollars, to the nearest dollar"), the
+    author's script reproducing the source's figure, and the timing of the
+    first payment (end of year one) stated in the stem where the source's
+    formula assumes it.
+143. **Figures of chapter 6.** Partial sums or Taylor polynomials beside
+    their function are `curves`, one per polynomial, at the art's window,
+    each labelled as the art labels it; a curve the art clips at the
+    window is clipped there. In m53769 the files `10_04_002` and
+    `10_04_003` are attached to each other's figure ids: draw each figure
+    from the file the CNXML names for it, check it against the caption,
+    and report a mismatch as an erratum candidate.
+144. **What chapter 6 taught the grader** (December 22, 2026; tests in
+    `check-answer.test.mjs`). A series is compared by its first twelve
+    nonzero terms. A factorial over a letter is compared at whole numbers,
+    never by the engine, which called `\frac{n}{n!}` equal to `n`: a
+    general term with a factorial is a safe `fillin`. A subscripted label
+    with its argument (`p_3(x)=`, `p_4(\frac{\pi}{12})=`, `S_{10}(2\pi)=`)
+    is read. A finite sigma whose upper bound is a letter (6.3's
+    Checkpoint 6.11, $p_n$) is NOT compared by terms and is ONE
+    `multiplechoice`. `C+\sum…` is refused under `plus-constant` and under
+    no form: an indefinite integral as a series is asked with the constant
+    taken as $0$ (6.2's Checkpoint 6.9) or without it (6.4's 6.21).
+    `\ln^n(2)` is `invalid`; the key writes `(\ln 2)^n`. A series whose
+    coefficients are the unknown $a_n$ of a differential equation, and a
+    recurrence, are `multiplechoice` (ruling 141).
+145. **Option sets for a series choice** (6.4's 177 to 183, 213). Four
+    options that each change ONE feature of the key give the key away as
+    the option of commonest features: the set is a 2 by 2 — two features,
+    each at two values, the key one of the four — and each distractor's
+    failure is computed in the ledger.
 
 ## Figures
 

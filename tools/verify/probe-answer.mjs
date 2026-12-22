@@ -31,12 +31,18 @@
  * probe of a calculus item does. The rule in force is printed first.
  */
 import { readFileSync } from 'node:fs';
-import { checkAnswer } from '../../assets/js/lib/math/check-answer.mjs';
+import { checkAnswer, parseAnswerForm } from '../../assets/js/lib/math/check-answer.mjs';
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 
 export function probe(cases, book = {}) {
   return cases.map(([response, key, form, mode, accept]) => {
     let verdict;
+    // A form the grader does not know is graded as no form at all: a ruling
+    // probed under `interval` (no such token) passed every case, `(1-2,1)`
+    // included (Calculus Volume 2 chapter 6, December 22, 2026).
+    if (form && !parseAnswerForm(form).valid) {
+      return { response, key, form: [form, mode].filter(Boolean).join(' '), verdict: `unknown answerForm ${JSON.stringify(form)}` };
+    }
     try {
       verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(accept ? { accept } : {}), ...book });
     } catch (error) {

@@ -3614,9 +3614,102 @@ const infiniteSigmas = [
   ['\\sum_{n=1}^{\\infty}-x^n', geometricX, 'incorrect'],
   ['\\sum_{n=0}^{\\infty}(-x)^n', geometricX, 'incorrect'],
   // refused by value before the form is read: the closed form, the index outside
-  ['\\frac{x}{1+x}', geometricX, 'incorrect'],
-  ['n\\sum_{n=1}^{\\infty}\\frac{1}{n^2}', harmonic, 'incorrect'],
+  ['\\frac{x}{1+x}', geometricX, 'form'],
+  ['n\\sum_{n=1}^{\\infty}\\frac{1}{n^2}', harmonic, 'form'],
 ];
+test('a series drops its zero terms, and only one sigma is compared with a series key', () => {
+  const key = '\\sum_{n=1}^{\\infty}n(n+1)x^{n}';
+  for (const options of [{ form: 'summation' }, { form: 'summation', variables: 'real' }]) {
+    // a zero first term, and zero terms between the others
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}n(n+1)x^n', key, options), 'correct');
+    assert.equal(checkAnswer(key, '\\sum_{n=0}^{\\infty}n(n+1)x^{n}', options), 'correct');
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}\\frac{1+(-1)^n}{2}x^n', '\\sum_{n=0}^{\\infty}x^{2n}', options), 'correct');
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}x^{2n}', '\\sum_{n=0}^{\\infty}\\frac{1+(-1)^n}{2}x^n', options), 'correct');
+    // the same nonzero coefficients on other powers is another series
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}n(n+1)x^{n+1}', key, options), 'incorrect');
+    assert.equal(checkAnswer('\\sum_{n=2}^{\\infty}n(n+1)x^n', key, options), 'incorrect');
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}x^{n}', '\\sum_{n=0}^{\\infty}x^{2n}', options), 'incorrect');
+    // the boundary: the finite sum of exactly the terms compared, with and without the zero term
+    assert.equal(checkAnswer('\\sum_{n=1}^{12}n(n+1)x^n', key, options), 'incorrect');
+    assert.equal(checkAnswer('\\sum_{n=0}^{12}n(n+1)x^n', key, options), 'incorrect');
+    // anything that is not one sigma is form, at once
+    const started = Date.now();
+    assert.equal(checkAnswer('-\\frac{1}{(1+x)^2}', '-\\sum_{n=0}^{\\infty}(-1)^n(n+1)x^n', options), 'form');
+    assert.equal(checkAnswer('\\cos x', '\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n}}{(2n)!}', options), 'form');
+    assert.equal(checkAnswer('\\left(\\sum_{n=0}^{\\infty}x^n\\right)^2', '\\sum_{n=0}^{\\infty}(n+1)x^n', options), 'form');
+    assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}x^n+\\sum_{n=0}^{\\infty}x^n', '\\sum_{n=0}^{\\infty}2x^n', options), 'form');
+    assert.ok(Date.now() - started < 2000, 'no engine evaluation of a closed form against a series');
+  }
+  // numeric series: a zero term is dropped there too
+  assert.equal(checkAnswer('\\sum_{n=0}^{\\infty}\\frac{n}{2^n}', '\\sum_{n=1}^{\\infty}\\frac{n}{2^n}', { form: 'summation' }), 'correct');
+  assert.equal(checkAnswer('\\sum_{n=2}^{\\infty}\\frac{1}{n}', '\\sum_{n=1}^{\\infty}\\frac{1}{n}', { form: 'summation' }), 'incorrect');
+});
+
+test('an absolute-value inequality about a centre is read as its interval', () => {
+  for (const [typed, key, expected] of [
+    ['|x-1|<1', '(0,2)', 'form'],
+    ['1>|x-1|', '(0,2)', 'form'],
+    ['|1-x|<1', '(0,2)', 'form'],
+    ['|1-x|<2', '(0,2)', 'incorrect'],
+    ['|\\frac{1}{2}-x|<\\frac{1}{2}', '(0,1)', 'form'],
+    ['|x-1|\\le1', '[0,2]', 'form'],
+    ['|x-1|\\le1', '(0,2)', 'incorrect'],
+    ['|x-1|<2', '(0,2)', 'incorrect'],
+    ['|x+1|<1', '(0,2)', 'incorrect'],
+    ['|x+3|<\\frac{1}{2}', '\\left(-\\frac{7}{2},-\\frac{5}{2}\\right)', 'form'],
+    ['|x|<2', '(-2,2)', 'form'],
+    ['\\lvert x+2\\rvert\\le 6', '-8\\le x\\le4', 'form'],
+    ['|x+2|\\le6', '-8\\le x\\le4', 'form'],
+    ['-8\\le x\\le4', '-8\\le x\\le4', 'correct'],
+    ['(0,2)', '(0,2)', 'correct'],
+  ]) for (const options of [{}, { form: 'decimal-or-fraction', variables: 'real' }]) {
+    assert.equal(checkAnswer(typed, key, options), expected, `${typed} vs ${key}`);
+  }
+});
+
+test('a factorial over a letter is compared at whole numbers, never by the engine', () => {
+  for (let run = 0; run < 4; run += 1) {
+    for (const options of [{}, { variables: 'real' }]) {
+      for (const [typed, key, expected] of [
+        ['\\frac{n}{n!}', 'n', 'incorrect'],
+        ['n', '\\frac{n}{n!}', 'incorrect'],
+        ['\\frac{(-1)^kx^k}{k!}', '(-1)^kx^k', 'incorrect'],
+        ['(-1)^kx^k', '\\frac{(-1)^kx^k}{k!}', 'incorrect'],
+        ['\\frac{x^n}{n!}', '\\frac{x^n}{n!}', 'correct'],
+        ['\\frac{1}{n!}x^n', '\\frac{x^n}{n!}', 'correct'],
+        ['\\frac{x^n}{(n+1)!}', '\\frac{x^n}{n!}', 'incorrect'],
+        ['\\frac{(n+1)!}{n!}', 'n+1', 'correct'],
+        ['\\frac{1}{n(n-1)!}', '\\frac{1}{n!}', 'correct'],
+        ['\\frac{(-1)^{n-1}x^{2n}}{(2n)!}', '\\frac{(-1)^{n+1}x^{2n}}{(2n)!}', 'correct'],
+        ['\\frac{(-1)^{n}x^{2n}}{(2n)!}', '\\frac{(-1)^{n+1}x^{2n}}{(2n)!}', 'incorrect'],
+        ['\\frac{x^{2n}}{2n!}', '\\frac{x^{2n}}{(2n)!}', 'incorrect'],
+        ['\\frac{2^n}{n!}', '\\frac{2^n}{n!}', 'correct'],
+        ['\\frac{e}{n!}', '\\frac{e}{n!}', 'correct'],
+        ['\\frac{e}{n!}', '\\frac{1}{n!}', 'incorrect'],
+      ]) assert.equal(checkAnswer(typed, key, options), expected, `${typed} vs ${key}`);
+    }
+  }
+});
+
+test('a subscripted label with its argument, and a label before a series, are read', () => {
+  for (const options of [{}, { variables: 'real' }]) {
+    assert.equal(checkAnswer('p_3(x)=1-x+x^2-x^3', '1-x+x^2-x^3', options), 'correct');
+    assert.equal(checkAnswer('p_{3}(x)=1-x+x^2-x^3', '1-x+x^2-x^3', options), 'correct');
+    assert.equal(checkAnswer('p_3(x)=1-x+x^2', '1-x+x^2-x^3', options), 'incorrect');
+    assert.equal(checkAnswer('p_2(6)=2.4375', '2.4375', { ...options, form: 'decimal' }), 'correct');
+    assert.equal(checkAnswer('p_2(6)=2.5', '2.4375', { ...options, form: 'decimal' }), 'incorrect');
+    assert.equal(checkAnswer('p_4(\\frac{\\pi}{12})=0.9659263', '0.9659263', { ...options, form: 'decimal' }), 'correct');
+    assert.equal(checkAnswer('p_4\\left(\\frac{\\pi}{12}\\right)=0.9659263', '0.9659263', { ...options, form: 'decimal' }), 'correct');
+    assert.equal(checkAnswer('p_4(\\frac{\\pi}{12})=0.96', '0.9659263', { ...options, form: 'decimal' }), 'incorrect');
+    assert.equal(checkAnswer('S_{10}(2\\pi)=8.27\\times10^{-5}', '8.27\\times10^{-5}', options), 'correct');
+    const series = '\\sum_{n=0}^{\\infty}\\frac{(-1)^nx^{2n}}{(2n)!}';
+    for (const label of ['f(x)=', 'y=', 'p_n(x)=', '\\cos x=', '\\cos(x)=']) {
+      assert.equal(checkAnswer(label + series, series, { ...options, form: 'summation' }), 'correct', label);
+      assert.equal(checkAnswer(label + series.replace('2n}}{', '2n+1}}{'), series, { ...options, form: 'summation' }), 'incorrect', label);
+    }
+  }
+});
+
 test('an infinite series left standing against a key with no sum is form', () => {
   for (const [typed, key, form] of [
     ['\\sum_{n=1}^{\\infty}\\frac{1}{n!}', 'e-1', 'exact'],
