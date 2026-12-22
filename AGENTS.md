@@ -50,8 +50,10 @@ chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under
 `docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
 `complete` (six chapters, 45 sections, pinned December 13, 2026, under
-`content/math/calculus-volume-1/`, with two Knowledge Checks);
-`docs/subjects/calculus.md` holds its source, how its CNXML maps
+`content/math/calculus-volume-1/`, with two Knowledge Checks), and
+Calculus Volume 2 is `scaffolded` (begun December 21, 2026: Sections 1.1,
+1.2, 3.1, and 3.2);
+`docs/subjects/calculus.md` holds the volumes' source, how its CNXML maps
 to a page, and its rulings on item shapes (limits, infinite limits, sets
 that offer non-existence, table and graph readings, continuity classes,
 proofs and the $\delta$ a proof chooses, domains and ranges in interval
@@ -89,10 +91,13 @@ campaign, the figure-alt passes, and their kit — are archived under
   Microbiology, `anatomy-physiology` for Anatomy and Physiology 2e (those
   two are single-book repositories, e.g. `osbooks-microbiology`, so
   their keys have no `-bundle` suffix), `chemistry-bundle` for
-  Chemistry 2e, and `calculus-bundle` for Calculus Volume 1. Each lock entry carries a
+  Chemistry 2e, and `calculus-bundle` for Calculus Volumes 1 and 2. Each lock entry carries a
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
-  `authoringStatus: complete` — today every pinned book —
+  `authoringStatus: complete` — today every pinned book but Calculus
+  Volume 2, begun December 21, 2026 (its sections that Volume 1 also holds
+  are derived pages: `node tools/source/calculus-shared.mjs`,
+  `docs/subjects/calculus.md` "Source") —
   has a local page for every upstream numbered section, chapter parity
   enforced book-wide, and full coverage in `build-map`/`verify-map`. A book
   still being written follows the scaffolded-chapter procedure in

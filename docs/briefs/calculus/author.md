@@ -76,6 +76,11 @@ element the table does not cover; do not improvise one.
   exercise set's distinct kinds over repeats; a multipart exercise is one
   component per part. A group has no size cap: the section total of
   ruling 31 governs, and a group may hold twenty.
+- Before the first draft, list the body's worked integrands (examples
+  and checkpoints) and drop every Practice exercise whose key the body
+  prints or asks (ruling 30); a definite integral, area, or average value
+  over one of them stays (ruling 83). Volume 2's 3.1 and 3.2 lost three
+  items to the checkers this way.
 - A page's true/false items, and its yes/no items, are not all one
   verdict (`calculus.md` ruling 8): plan the author item that supplies the
   other in the first draft.

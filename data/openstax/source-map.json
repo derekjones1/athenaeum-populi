@@ -277,6 +277,15 @@
       "upstreamSections": 45,
       "localChapters": 6,
       "mappedSections": 45
+    },
+    "calculus-volume-2": {
+      "bundle": "calculus-bundle",
+      "contentPath": "content/math/calculus-volume-2",
+      "authoringStatus": "scaffolded",
+      "upstreamChapters": 7,
+      "upstreamSections": 43,
+      "localChapters": 3,
+      "mappedSections": 4
     }
   },
   "sections": [
@@ -5220,6 +5229,42 @@
       "moduleId": "m53653",
       "sourceTitle": "Calculus of the Hyperbolic Functions",
       "moduleSha256": "050043b3b4aa95d1b9eb40ee4a3f1b7cb4bb987248852b1ab9765b55334e2474"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/01-approximating-areas.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.1",
+      "moduleId": "m53624",
+      "sourceTitle": "Approximating Areas",
+      "moduleSha256": "1043f5fad230e8fb0edf56188fa5ab6db09e493d48e3e489a73800d7d7dc825d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/02-the-definite-integral.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "1.2",
+      "moduleId": "m53631",
+      "sourceTitle": "The Definite Integral",
+      "moduleSha256": "12ffeaa33f9f990dedc128214239abb7fbef92d13556990bb1c79a6ec0ed223e"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.1",
+      "moduleId": "m53656",
+      "sourceTitle": "Integration by Parts",
+      "moduleSha256": "1a5687db35d297d966b060133293c34c7167fe8abe1246de759273832fa9bf78"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "3.2",
+      "moduleId": "m53657",
+      "sourceTitle": "Trigonometric Integrals",
+      "moduleSha256": "dc9e7bd1693ed4c07fdaa71623e868927fdc7b4d117945ba2d297f222eade060"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

@@ -191,6 +191,15 @@
           "authoredBaselineCommit": "9a3f443b5ccf97e9be5da0e6df79120f1525fa94",
           "authoredBaselineConfidence": "inferred-from-local-pdf-metadata",
           "authoringStatus": "complete"
+        },
+        "calculus-volume-2": {
+          "sourceSlug": "calculus-volume-2",
+          "collectionId": "col11965",
+          "collectionPath": "collections/calculus-volume-2.collection.xml",
+          "contentPath": "content/math/calculus-volume-2",
+          "authoredBaselineCommit": "9a3f443b5ccf97e9be5da0e6df79120f1525fa94",
+          "authoredBaselineConfidence": "inferred-from-local-pdf-metadata",
+          "authoringStatus": "scaffolded"
         }
       }
     }

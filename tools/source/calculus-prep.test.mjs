@@ -56,7 +56,8 @@ test('inventory reads the mapped classes from the playbook table "The CNXML, ele
   const mapped = out.split('\n')[1];
   for (const cls of ['checkpoint', 'theorem', 'problem-solving', 'media-2', 'project']) assert.match(mapped, new RegExp(`note \\[[^\\]]*'${cls}'`));
   for (const cls of ['section-exercises', 'review-exercises', 'key-concepts', 'key-equations']) assert.match(mapped, new RegExp(`section \\[[^\\]]*'${cls}'`));
-  assert.match(mapped, /class-less note titles \['Definition'\]/);
+  // "Rule" joined the table with Volume 2's 3.2 (two class-less notes titled "Rule").
+  assert.match(mapped, /class-less note titles \['Definition', 'Rule'\]/);
   // 2.4's class-less "Continuity from the Right and from the Left" note is not in the table.
   assert.match(out, /^2\.4 .*UNMAPPED note titled "Continuity from the Right and from the Left"/m);
   assert.doesNotMatch(out.split('\n').find((l) => l.startsWith('2.3 ')), /UNMAPPED/);
@@ -147,7 +148,8 @@ test('run-facts prints the template rows with the existing page names and URL sl
 });
 
 test('a missing module, an unknown module, and a missing pdftotext give clean errors', () => {
-  const missing = run(['inventory', '2', '3']);
+  // Volume 3's Chapter 2: the first chapter of the bundle that no pinned book holds.
+  const missing = run(['inventory', '3', '2']);
   assert.equal(missing.status, 2);
   assert.match(missing.err, /module m\d+ is not checked out/);
   assert.equal(missing.out, '', 'nothing is printed before the error');

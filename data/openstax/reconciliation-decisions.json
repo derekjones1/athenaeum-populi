@@ -15925,7 +15925,43 @@
       "rationale": "The six rectangle figures are not drawn to the stated f(x) = (x − 1)³ + 4 (heights 1 : 2 : about 3.2 where the function gives 3 : 4 : 5). The page draws them from the formula at true scale and omits the art’s unnumbered ticks, named in the footer. Decided December 20, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-2/01-integration/01-approximating-areas.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53624",
+      "sourceElementIds": [
+        "fs-id1170571577580"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4383,
+      "rationale": "The key-terms entry prints the proper name in lowercase, “riemann sum”. The page prints “Riemann sum”, named in the footer. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/01-approximating-areas.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53624",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_05_01_008",
+        "CNX_Calc_Figure_05_01_009",
+        "CNX_Calc_Figure_05_01_010",
+        "CNX_Calc_Figure_05_01_011",
+        "CNX_Calc_Figure_05_01_012",
+        "CNX_Calc_Figure_05_01_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4384,
+      "rationale": "The six rectangle figures are not drawn to the stated f(x) = (x − 1)³ + 4 (heights 1 : 2 : about 3.2 where the function gives 3 : 4 : 5). The page draws them from the formula at true scale and omits the art’s unnumbered ticks, named in the footer. Decided December 20, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-1/05-integration/02-the-definite-integral.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53631",
+      "sourceElementIds": [],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4392,
+      "rationale": "The Total Area paragraph writes “back at it starting position”. The page reads “back at its starting position”, named in the footer. The paragraph has no element id of its own recorded. Decided December 20, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/01-integration/02-the-definite-integral.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53631",
       "sourceElementIds": [],
@@ -16377,6 +16413,161 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4457,
       "rationale": "The Chapter 6 review exercise on the time of death prints the cooling constant as k=0.00824 °F/min. The constant of Newton's law of cooling is a rate per minute (kt has no unit), and the printed answer 11:02 a.m. uses it so: ln(53/33)/0.00824 = 57.498 minutes. This page writes the constant as a rate per minute, with a visible Source note and a footer clause. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165041979164"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4459,
+      "rationale": "The source prints a stray comma after the “If” that opens the derivation of the formula (“If, h(x)=f(x)g(x), then”). The page drops it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165041973005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4460,
+      "rationale": "The source prints the alternative choice dv = x without its dx. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165042128805"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4461,
+      "rationale": "The source labels the last step “Rewrite with positive integers” where the step makes the exponents positive. The page writes “exponents”, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165042110131"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4463,
+      "rationale": "The source types an em dash for the minus sign before the inner integral in the sin(ln x) example. The page sets a minus sign, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165042304286"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4464,
+      "rationale": "In the area example the source runs the closing absolute-value bar and the evaluation bar together as one bar. The page prints them separately, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165042058966"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4465,
+      "rationale": "The volume example prints dv = e^{-x} and v = ∫e^{-x} without dx. The page supplies both, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165040671747"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4468,
+      "rationale": "The list of curves in the exercise on rotating about x=1 is missing two commas. The page adds them, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/01-integration-by-parts.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53656",
+      "sourceElementIds": [
+        "fs-id1165040671890",
+        "fs-id1165040671935"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4469,
+      "rationale": "The exercise asks for two significant digits (2.1) and prints 2.05, which is rounded to two decimal places (the area is 2.0543329). The page asks for two decimal places and keys 2.05, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165043089888"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4470,
+      "rationale": "The last line of the display in the sin^4 x example lacks a closing parenthesis. The page supplies it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165042713984"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4471,
+      "rationale": "The hint of the checkpoint on tan^5 x sec^2 x prints du = sec^2 x without dx. The page supplies it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165042377401"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4472,
+      "rationale": "The sec^3 x example prints du = sec x tan x without dx. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165042259273"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4473,
+      "rationale": "The source’s answer to the checkpoint on sec^5 x leaves out the dx of the remaining integral. The page’s choices write it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165042658405"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4476,
+      "rationale": "The source’s answer in θ is labelled f(x). The page asks for y and keys the θ expression, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53657",
+      "sourceElementIds": [
+        "fs-id1165042549214"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4477,
+      "rationale": "The source’s answer prints sec x^2 for sec^2 x, which fails the derivative check. The page keys the corrected expression, with a visible Source note and a footer clause. Decided December 21, 2026."
     }
   ]
 }

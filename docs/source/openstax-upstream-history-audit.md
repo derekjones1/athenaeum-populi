@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 937
-- Sections changed upstream: 100
+- Mapped local sections: 941
+- Sections changed upstream: 102
 - Content-level changes: 62
-- Markup/metadata-only changes: 38
+- Markup/metadata-only changes: 40
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -37,6 +37,7 @@
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
+- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 4 sections mapped
 
 ## Changed mapped sections
 
@@ -293,6 +294,16 @@ Module `m53643`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-1 6.4 — [content/math/calculus-volume-1/06-applications-of-integration/04-arc-length-of-a-curve-and-surface-area.md](../../content/math/calculus-volume-1/06-applications-of-integration/04-arc-length-of-a-curve-and-surface-area.md)
 
 Module `m53644`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 1.1 — [content/math/calculus-volume-2/01-integration/01-approximating-areas.md](../../content/math/calculus-volume-2/01-integration/01-approximating-areas.md)
+
+Module `m53624`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-2 3.2 — [content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md](../../content/math/calculus-volume-2/03-techniques-of-integration/02-trigonometric-integrals.md)
+
+Module `m53657`; markup-or-metadata-only. Changed lanes: raw XML only.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

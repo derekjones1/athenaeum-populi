@@ -1464,6 +1464,14 @@
     "result": "agrees"
    }
   },
+  "0252909c03ebdb1a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "025454edbc4d53a2": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -2519,6 +2527,14 @@
   "03d0b3222b9bd3b9": {
    "verdict": "ok",
    "note": "glossary recall: nonparental type — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried October 27, 2026: hyphenated accept member removed after the grader began folding a hyphen to nothing (closedForm); the removed spelling still grades correct",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "03d4e3745386e65f": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -4447,6 +4463,14 @@
   },
   "06eb33584dce0869": {
    "verdict": "ok"
+  },
+  "06eeea275cf7a2e3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "06f0c8a88c4fb969": {
    "verdict": "ok",
@@ -6439,6 +6463,14 @@
    }
   },
   "0a26ed99ca33e003": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "0a29d9128d82a094": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -13807,6 +13839,14 @@
    "verdict": "ok",
    "note": "02-sexual-reproduction.md line 196, model answer matches CNXML solution id=\"fs-id1431524\" verbatim; checks (diploid-dominant organisms make gametes by meiosis, alternation-of-generations organisms make gametes during the haploid stage, chromosome number/meiosis not involved there) restate that solution's clauses. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "1587b2523e70a0a7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1593c409aec90256": {
    "verdict": "ok",
    "note": "source exercise fs-idp15761856; key (self-check model answer)"
@@ -16879,6 +16919,14 @@
    }
   },
   "1a1d218f2a740eea": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "1a1d62fc36abd917": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -19999,6 +20047,14 @@
    "verdict": "ok",
    "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L241 of 07-probability.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution | carried 2026-10-13 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "1f3552e750727032": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1f38249c79ba3c21": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -22376,6 +22432,14 @@
   "230578fac9740ac7": {
    "verdict": "ok",
    "note": "source exercise fs-idp90797744 (printed 27): k*9*(1-1/4) = 1.4715e-17 exactly, a tie; Appendix B rule (5 after odd digit rounds up) -> 1.472e-17 (decision 3); source 1.471e-17 (k = 2.179), within last-digit:1; correction with Source note | Carried across the November 29, 2026 notation sweep: a symbol given a number is the symbol in math and the number in prose; nothing else in the item changed.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "230a560c92036279": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -29052,6 +29116,14 @@
     "result": "agrees"
    }
   },
+  "2e11cc33ab965eda": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "2e1527aae10694ea": {
    "verdict": "ok",
    "note": "pattern-fit to -3/4,-9/8,-27/12,-81/16,-243/20,...; verified -3^n/(4n) reproduces all five terms by loop, -27/12 reduces to -9/4 matching CNXML's unreduced spelling (CNXML Try It ti_11_01_05). | carried Oct 12 2026 (Precalculus ch11–12 re-review): re-hashed by a form, stem, or hint edit, key unchanged; re-solved blind (fable-solver, 77/77)",
@@ -32403,6 +32475,14 @@
     "result": "agrees"
    }
   },
+  "3351115d4b34f65b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3351c22ecd12869f": {
    "verdict": "ok",
    "note": "source exercise eip-983 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -34401,6 +34481,14 @@
     "result": "agrees"
    }
   },
+  "36a332df3f9c164d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "36af825525b8fc23": {
    "verdict": "ok",
    "note": "m66474 critical-thinking solution fs-idm123143120 (roles of ATP/NADPH). Page model answer is a faithful paraphrase; three CHECKS clauses (both carry energy, NADPH has reducing power, fuels light-independent carbohydrate synthesis) restate it with no added claim. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -34683,6 +34771,14 @@
    "note": "author-built from § introduction, Check Your Understanding: \"What temperature requirements do most bacterial human pathogens have?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "371f4b443df2f195": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -37380,6 +37476,14 @@
     "result": "agrees"
    }
   },
+  "3bd7556b08980371": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "3bd8a5b940fde0ae": {
    "verdict": "ok",
    "note": "KC 1 1.3 § body Movement (fs-id2621560), paragraph fs-id1960688, m45986"
@@ -37620,6 +37724,14 @@
    }
   },
   "3c3b79525f2b4261": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "3c43be7c95f9b3ea": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -38094,6 +38206,15 @@
     "result": "agrees"
    }
   },
+  "3d1dc33da0218c9a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML fs-id1165041787483 keys u=sin(2x), and the stem pins \"use the guidelines in this section\" (LIATE: trigonometric before exponential); e^{3x} also leads to the integral but is not the guideline's choice. Key stands; solver agrees with it."
+   }
+  },
   "3d268bacfa325fb1": {
    "verdict": "ok",
    "note": "Glossary recall built from definition fs-idp84880944 (lacuna: 'space in cartilage and bone that contains living cells'). Prompt/hint do not contain the answer.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -38123,6 +38244,14 @@
    "note": "source exercise fs-id1167663732757 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "3d362808a50419d0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -40663,6 +40792,15 @@
     "result": "agrees"
    }
   },
+  "411e768acf08764a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML prints the reduction-formula writing and tan x + tan^3x/3 as equal; both grade correct under plus-constant. Key stands."
+   }
+  },
   "411ed7172d3fa7da": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -41613,6 +41751,14 @@
   "428fec5262ec64cf": {
    "verdict": "ok",
    "note": "source exercise fs-idp48794032 step 1 of 7",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "428fee7c6dc4fcdf": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -44019,6 +44165,14 @@
     "result": "agrees"
    }
   },
+  "464ca9c605da8dde": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "464ee70d412dfb0c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -45285,6 +45439,14 @@
    }
   },
   "4864ee682a5bba43": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4865dbd309e264a9": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -47323,6 +47485,14 @@
    }
   },
   "4bb85599072ef01a": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "4bb94c96088fde1f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -49414,6 +49584,14 @@
     "result": "agrees"
    }
   },
+  "4f3a6ac7b0e561d6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4f3cf45cc1a48689": {
    "verdict": "ok",
    "note": "KC 7 33.2 § body Loose/Areolar Connective Tissue (fs-idm11804576), m66612 — parent re-read against the module; replaced in the September 5, 2026 reverse-recall sweep (the earlier item re-asked a section Practice fact)"
@@ -50064,6 +50242,14 @@
   "5023a0c67ec7fb10": {
    "verdict": "ok",
    "note": "source exercise fs-idm419056816 part (b): Be Hint reworded after the blind solve (parent): it now also sends the learner to the text for which elements of the column the group's name covers; question, key, and form unchanged. The stem's words “periodic table” linked to Appendix A (November 13, 2026); question, options, key, and form otherwise unchanged.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "50272d48da8ef919": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -50742,6 +50928,14 @@
   "5158d2e680e5b5a0": {
    "verdict": "ok",
    "note": "source exercise fs-idp52580272 part (d)"
+  },
+  "515a9949634648b8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "515ae1e1830bc2a6": {
    "verdict": "ok",
@@ -54999,6 +55193,14 @@
    "verdict": "ok",
    "note": "Practice selfcheck, source Critical Thinking fs-id1167661730304, unkeyed; module explains the type IV/memory-T-cell mechanism but not BCG itself, model answer states what the module gives and stops | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "582f16c65e8afad8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5833f23ee7510e12": {
    "verdict": "ok",
    "note": "source exercise fs-idm61658912 part (d): computed 0.995745 -> 0.996; source 0.997 (register row)",
@@ -55058,6 +55260,14 @@
    }
   },
   "584e0a02810a5065": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "584f99cac4dc2159": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -55395,6 +55605,15 @@
    "solved": {
     "by": "orchestrator",
     "result": "agrees"
+   }
+  },
+  "58df06b92e8fe714": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML prints both forms joined by \"or\"; they differ by a constant and plus-constant takes either. Key stands."
    }
   },
   "58e0571d8a467154": {
@@ -58147,6 +58366,14 @@
     "result": "agrees"
    }
   },
+  "5d3421a0541a4732": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5d3bc54d1dcdb174": {
    "verdict": "ok",
    "note": "unkeyed CT fs-id1167583903156; selfcheck, model answer assembled from the CDC-handwashing purpose sentence and the surgical-scrubbing goal sentence in the Handwashing Micro Connection | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
@@ -59248,6 +59475,14 @@
    "verdict": "ok",
    "note": "Cancelled factor (x-1) gives a hole at x=1; reduced value (1+3)/(1+1)=2, so (1,2); matches CNXML source answer. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "5f0f8c60f7b3c04e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5f13e05274a6e538": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -59557,6 +59792,15 @@
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
+   }
+  },
+  "5fa1113046db5e0c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML keys ln(sqrt 3); (1/2)ln 3 is the same value and grades correct under exact (probed before the wave). Key stands."
    }
   },
   "5fa2081ecf1cfef8": {
@@ -61682,6 +61926,15 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "637a1654093ae3bb": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "The solver's writing is the item's own `accept` member, which the page grades correct: it is right for x>1, as the solver notes. The CNXML key (fs-id of exercise 35), right on both sides of the domain, stays the key (run ruling 3; calculus.md ruling 81)."
+   }
+  },
   "637a3791fb60b17a": {
    "verdict": "ok"
   },
@@ -62837,6 +63090,14 @@
    "verdict": "ok",
    "note": "Solved y=x^3+5 for x: f^{-1}(x)=cbrt(x-5). Checked composition symbolically (standard cubic/cube-root inverse pair). Matches CNXML exercise fs-id1165137725343 (source #13), which has a solution. | carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
   },
+  "65d9377cfd49a62c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "65dc29b220f19723": {
    "verdict": "ok",
    "note": "key-term recall: petechiae; printed in § Infections of the Circulatory System: \"Although somewhat rare, vasculitis can cause blood vessels to become damaged and rupture; as blood is released, small red or purple spots c…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -62891,6 +63152,14 @@
   "65f20abafbf8e079": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp157656016#check; re-derived against the CNXML; form sig-figs:1 last-digit:0",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "65fa1c3ccc30dc8b": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -68927,6 +69196,14 @@
    "note": "source exercise fs-idm51172912 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "701c8b809c45e4b8": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -79901,6 +80178,14 @@
     "result": "agrees"
    }
   },
+  "81be55a262bf54bb": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "81bee4c2c7662c81": {
    "verdict": "ok",
    "note": "Prefix table (module m68674, Common Unit Prefixes) row for symbol d: deci; only symbol quoted.",
@@ -80362,6 +80647,15 @@
     "result": "agrees"
    }
   },
+  "8269a975a2ef3e84": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML keys both methods (2/5)(1+x)(-3+2x)^{3/2}+C; the solver's two writings are that function, and each grades correct under plus-constant (probed before the wave). Key stands."
+   }
+  },
   "826e4e201e99b4f0": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -80640,6 +80934,14 @@
    "note": "KC 8 46.1 § Research into Ecosystem Dynamics: Ecosystem Experimentation and Modeling, m66701 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Biology KC re-review Sep 24 2026 (knowledge-check-44-47.md:342): self-check replaced or its model answer/rubric edited by an Opus fixer; model answer re-read by the parent against the module CNXML sentences it quotes, rubric clauses checked against the model answer; second Opus checker over all replacements"
   },
   "82d856e5bc7625e7": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "82da776c63002149": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -87423,6 +87725,14 @@
     "result": "agrees"
    }
   },
+  "8e0353bc7d3951d2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8e0631d1ca1689e8": {
    "verdict": "ok",
    "note": "matches Section 6.4 table and source key; graded through gradeText configuration form",
@@ -87764,6 +88074,14 @@
   "8e9ed0c406094f06": {
    "verdict": "ok",
    "note": "author-built from § Dilution Tests: \"However, antibacterial dilution tests can be used to determine a particular drug’s minimal inhibitory concentration (MIC) , the lowest conc…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "8ea372805e113f15": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -90681,6 +90999,14 @@
     "result": "agrees"
    }
   },
+  "9318b94228931416": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9319343da83e01b5": {
    "verdict": "ok",
    "note": "RQ1 fs-id2052012 key B Hydrostatic; fs-id2279054 'the only pressure moving fluid ... is hydrostatic pressure'",
@@ -92084,6 +92410,15 @@
   "9520f318810d8523": {
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
+  },
+  "952674d6f31957fc": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML keys -ln|cot x+csc x|+C; ln|csc x-cot x|+C is the same function and grades correct (probed before the wave). Key stands."
+   }
   },
   "952a412c68192ce2": {
    "verdict": "ok"
@@ -93602,6 +93937,14 @@
     "result": "agrees"
    }
   },
+  "97924bec61d4bfc9": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9792d0ad509378ef": {
    "verdict": "ok",
    "note": "source exercise fs-idp12526608: −85 °C, the answer's opening value",
@@ -93627,6 +93970,14 @@
    "note": "Check Your Learning of example fs-idm15460912 (note fs-idp31141792), the answer whole as model answer"
   },
   "979fd900c8e48e70": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "97a4e40e1ddafb68": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -94903,9 +95254,25 @@
    "verdict": "ok",
    "note": "Critical Thinking fs-id1853828, model answer is the source solution verbatim; hint reworded ('isotopes' -> 'All three') and item reordered after the isotope textin to fix a directly-above leak (was eafa5314ae6cf47d)."
   },
+  "99d9e344bec953e4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "99de8c2eb90a5068": {
    "verdict": "ok",
    "note": "6.2 CT selfcheck; Sep 23 2026 close-out: hint replaced with a location (The Lytic Cycle and The Lysogenic Cycle subsections); model answer, rubric, and hint re-read against the module"
+  },
+  "99e857c89a88d2f2": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "99ef6b6c893c892d": {
    "verdict": "ok",
@@ -95035,6 +95402,14 @@
    "note": "CNXML fs-id1172102030088 SA, source prints no key; selfcheck — figure's 5 numbered stages do not map 1:1 onto the 5 lettered items (stage 4 bundles A and D)"
   },
   "9a2c6ea7f76da473": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9a2d1e0ade3bde9c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -95724,6 +96099,14 @@
   "9b456fd64782fc0b": {
    "verdict": "ok",
    "note": "KC 1 1.5 § Review Exercise 325, m53481",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9b4a646ffde1ad65": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -97472,6 +97855,14 @@
     "result": "agrees"
    }
   },
+  "9e5c4fc12a9376d4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9e5d355925d901db": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -98306,6 +98697,14 @@
    }
   },
   "9fb7ed9c2d4b7253": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "9fbe0264265524d1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -104506,6 +104905,14 @@
     "result": "agrees"
    }
   },
+  "a99ca673d4e1d1ca": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a9a01ce226a8e979": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idm494886672 (note fs-idm366642224): 0.0028/(2*1.3e-6) s = 17.9 min -> 18; source 18 min; last-digit:1 per P4-2; closing dropped (stem names min) (Hint reworded by the parent after the fix check or the solve; question and key unchanged.)",
@@ -105824,6 +106231,14 @@
     "result": "agrees"
    }
   },
+  "ac11acf2f6c37d80": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ac130bd453542936": {
    "verdict": "ok",
    "note": "Source Short Answer, module m58806, exercise fs-id1172101626222 ('What are three ways that lichens are environmentally valuable?'). Source prints no key. Model answer and its three rubric checkpoints are the module's own § Summary sentence: 'Lichens are environmentally important, helping to create soil, providing food, and acting as indicators of air pollution.' Stays a selfcheck: the honest answer is a coordinate three-item list, not a single gradable fact."
@@ -105858,6 +106273,14 @@
   },
   "ac1c0a99a26d42ac": {
    "verdict": "ok"
+  },
+  "ac1fdd67f5d3cb53": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "ac24998af35fd2aa": {
    "verdict": "ok",
@@ -108317,6 +108740,14 @@
     "result": "agrees"
    }
   },
+  "b06805c8828800e4": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b06baad0928f1d22": {
    "verdict": "ok",
    "note": "author-built from § Protein Catabolism: \"For example, the production of the extracellular protease gelatinase by members of the genera Proteus and Serratia can be used to distingui…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -109488,6 +109919,14 @@
   "b265fbeef437399d": {
    "verdict": "ok",
    "note": "glossary recall fs-id1288273 perineum; body fs-id2570487 prints 'The perineum is the diamond-shaped space between the pubic symphysis…, the coccyx…, and the ischial tuberosities'",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b2666bf57f56042e": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -113418,6 +113857,14 @@
     "result": "agrees"
    }
   },
+  "b8c1f742b557fa51": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b8c374d8823496c2": {
    "verdict": "ok",
    "note": "textin carbonate (accept calcium carbonate); cloze from para fs-id1942371 'You already know that calcium is a critical component of bone, especially in the form of calcium phosphate and calcium carbonate.'",
@@ -116259,6 +116706,14 @@
    }
   },
   "bd0e325cdeb646cb": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bd11b3cd6225832c": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -119603,6 +120058,15 @@
    "verdict": "ok",
    "note": "author-written from § Prokaryotic Gene Regulation (the operon-regulatory-region paragraph): promoter, operator, structural genes. | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
+  "c2b0e2fa53dc7487": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "adjudicated",
+    "note": "CNXML prints two forms joined by \"or\"; the page keys the one printed whole, sec^2(x/2)+C, and the solver's tan^2(x/2)+C differs from it by the constant 1 and grades correct. Key stands."
+   }
+  },
   "c2ba8a206c775c52": {
    "verdict": "ok",
    "note": "[hash rebuilt after a parent edit; was e80ca6f2e521abf8] CT fs-id2577567, solution fs-id1761838 with F7 correction 'pulmonary capillaries' -> 'pulmonary arterioles' in model answer and checkpoint; Source note in model answer"
@@ -121016,6 +121480,14 @@
     "result": "agrees"
    }
   },
+  "c4d1b7cb5911b7c0": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c4d24c458c086b3e": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663603833 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -121856,6 +122328,14 @@
   "c669820570f8cfd0": {
    "verdict": "ok",
    "note": "KC 3 15.3 § glossary, m46581",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "c66b9f7b0b442107": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -131123,6 +131603,14 @@
     "result": "agrees"
    }
   },
+  "d5f31ba9a04d3461": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d5f70b839bb6b4af": {
    "verdict": "ok",
    "note": "glossary recall: reception — 'receipt of a signal (such as light or sound) by sensory receptors'. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -131647,6 +132135,14 @@
     "result": "agrees"
    }
   },
+  "d6ce581390a558b6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "d6cf07d6eb903651": {
    "verdict": "ok",
    "note": "pi/9 rad * 180/pi = 180/9 = 20 deg"
@@ -131948,6 +132444,14 @@
    }
   },
   "d742c9d976a279d3": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "d7459053055a5109": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -132583,6 +133087,14 @@
   "d83a2bb3d2d576d7": {
    "verdict": "ok",
    "note": "KC 6 28.1 § The Zygote, m46308"
+  },
+  "d841ab0934392bef": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "d845b6e0045cdfc6": {
    "verdict": "ok",
@@ -135552,6 +136064,14 @@
     "result": "agrees"
    }
   },
+  "dda2e4e3cdabdb65": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "dda6b95e91fda596": {
    "verdict": "ok",
    "note": "cloze of fs-id1592078 sentence; renal fascia",
@@ -138009,6 +138529,14 @@
   "e1a3a6e9fa5b4773": {
    "verdict": "ok",
    "note": "source RQ: stem, options, order, key match CNXML",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e1a5ad239ad8c0cc": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -141379,6 +141907,14 @@
   "e72c2c180e4a51e1": {
    "verdict": "ok",
    "note": "source exercise fs-idp135248 — corrected key 4e-21 from Appendix K Kf 2e43 (source 4.4e-22), decision 8",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e72e4451572d454c": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -145861,6 +146397,14 @@
     "note": "Key stands. The pinned CNXML Fill-in-the-Blank key for m58915 is \"aspergillomas\"; the solver wrote the singular, which the text grader folds as a regular plural (plural folding, Sep 6 2026)."
    }
   },
+  "ee78346c9b6525d6": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "ee793ff0a0575f84": {
    "verdict": "ok",
    "note": "source exercise fs-idm287695728 part (b) (key 0.94635 L / 1 qt) | stem re-worded November 14, 2026: the sentence naming the table of common conversion factors added; key unchanged, re-solved | rebound 2026-11-16 (ledger-carry): \"the table\" now binds to the Markdown table, a named table to the table of that name; stem, options, key, and the page's blocks unchanged",
@@ -147484,6 +148028,14 @@
    }
   },
   "f15eaf6ef5bf94cd": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f1604169af3da1ee": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -149201,6 +149753,14 @@
     "result": "agrees"
    }
   },
+  "f408b62d318d4f43": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f40be7748fd35050": {
    "verdict": "ok",
    "note": "glossary recall: proprioceptor; body Structural Receptor Types para 2",
@@ -149676,6 +150236,14 @@
     "result": "agrees"
    }
   },
+  "f4c8f94c95c1899d": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f4cffc41dc193d03": {
    "verdict": "ok",
    "note": "CT fs-id2727302 solution fs-id1507328, notation normalized"
@@ -149872,6 +150440,14 @@
    }
   },
   "f50ec50f54fd5a63": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "f511181e170347bd": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {
@@ -153429,6 +154005,14 @@
    "note": "Bio 45.6 selfcheck \"Describe the competitive exclusion principle and i\": hint location-only, model answer and rubric checked against the module; parent re-read Sep 24 2026"
   },
   "fa96e6f5c3908e16": {
+   "verdict": "ok",
+   "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "fa9b1a4948296e9f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
    "solved": {

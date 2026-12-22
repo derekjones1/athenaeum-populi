@@ -11,6 +11,14 @@ Work on `main`, with no branch for the volume. Commit each run at green as
 usual; push only when Derek has approved the chapter, because a push to
 `main` deploys the live site.
 
+**A chapter another volume already holds is not run.** Volume 2's
+Chapters 1 and 2 are Volume 1's 5 and 6, and Volume 3's Chapter 1 is
+Volume 2's 7: `node tools/source/calculus-shared.mjs list` shows them, and
+`write <N.M>…` derives each page from the finished one (`calculus.md`,
+"Source"). The parent writes the chapter landing from the origin's, runs
+`build-map`, the page gates, and `baseline:update`; no author, checker, or
+solver reads a derived page.
+
 ## 1. Prep (parent, with a Clerk for the checklist parts)
 
 1. `SP` = a fresh scratchpad directory. Copy `run-facts-template.md` to
@@ -270,3 +278,12 @@ checker 248k; the re-checker 105k; the blind solver 110k (29 items, none
 solved twice); the errata Clerk 77k — about 875k. The parent made the
 kit's change itself (the grader's reading of `\operatorname{csch}` and
 `\coth^{-1}`).
+
+Volume 2's pilot, Sections 3.1 and 3.2 (December 21, 2026): authors 294k
+and 289k across four rounds each (2 figures and none); checkers 237k and
+222k; the re-checker 114k; the blind solver 87k (72 items, none solved
+twice); the errata Clerk 117k — about 1.36 million. Sections 1.1 and 1.2,
+derived from Volume 1's 5.1 and 5.2, cost no agent. The parent made the
+kit's changes itself (the shared-section tool, the map's per-book rule, two
+heading lints, the prep tool's "Rule" title).
+

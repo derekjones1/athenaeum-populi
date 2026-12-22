@@ -2660,3 +2660,89 @@ change is closed on the browser suite as well as the replay.
 ### Next
 
 The merge into `main` and the push are Derek's. Then Calculus Volume 2.
+
+## Calculus Volume 2 begins: the pilot (December 21, 2026)
+
+Derek asked for a pilot of the volume's first two sections. Sections 1.1 and
+1.2 are the modules of Volume 1's 5.1 and 5.2 (all of Volume 2's Chapters 1
+and 2 are Volume 1's 5 and 6), so the pilot was put to him as a choice and he
+took both halves: derive 1.1 and 1.2 from the finished pages, then run the
+full recipe on the first two sections that are new, 3.1 and 3.2.
+
+**The book.** `calculus-volume-2` is in the source lock (`scaffolded`, same
+pin `a1d4e43b`, same PDF-era baseline; seven chapters, 43 sections), the
+checkout is scoped to both volumes' collections (88 modules), and the book
+is in `data/grader.json` (variables over every real). It has a cover, a shelf
+card, and three chapter landings (Chapter 2's `scaffolded`). `source:verify`
+prints "calculus-volume-2: scaffolded — 3/7 chapters, 4/43 sections mapped".
+
+**A shared section is authored once.** `tools/source/calculus-shared.mjs`
+(`list`, `write <N.M>`, `check`) writes the higher volume's page from the
+lower's: the volume and section number change in the description, the
+`source_section`, and the footer, and nothing else, so every exercise keeps
+its hash and the ledger verifies it once — 1.1 and 1.2 added no ledger
+record. `write` also twins the origin's reconciliation decisions (four
+here) and stops on a reference it cannot renumber; `check`, in `node
+--test`, fails on a derived page that differs from its derivation
+(sabotaged once: one character added to 1.1, caught, restored). The source
+map's rule became one page per module in each BOOK, not in the bundle
+(`buildSourceMap`, `verifyCommittedSourceMap`, with a test). The other
+sixteen shared sections are one command when Derek has seen these two; a
+shared chapter's landing is written by hand from the origin's.
+
+**Sections 3.1 and 3.2** (Integration by Parts, Trigonometric Integrals) by
+`docs/briefs/calculus/run.md`. Thirteen rulings before the wave, every shape
+probed on the grader as it stood (no grader change). One Opus author and
+one independent Opus checker per section, a re-checker, a fresh Fable
+solver: 72 items, 64 agree, 7 "also defensible" flags (each a second
+writing the grader already takes, or the choice of $u$ the stem pins to
+the section's guideline) and 1 disagreement (the solver's writing of
+$\int x\sec^{-1}x\,dx$ is the item's own `accept` member), all settled for
+the page's keys. 3.1 has 35 graded items, 3.2 has 37; neither checker
+found a wrong key, formula, or figure.
+
+**What the run ruled** (now `calculus.md` rulings 81 to 85): the shapes of
+3.1 and 3.2; where ruling 30 stops — an item goes when the body prints its
+KEY, and a definite integral over a worked integrand is a new ask (the
+parent first dropped 3.2's exercise 97 on a checker's argument from
+consistency, then restored it when the re-checker's same argument reached
+three more items and showed where the line had to be); a footer never names
+an author item by its integral or its reason; the orthogonality exercise,
+first ruled a fill-in for the inner product, gave its answer away under the
+group's own definition and became a multiple choice on the product-to-sum
+step (the author's catch).
+
+**What the tools learned**, each with a test: the map's one-page-per-book
+rule; the Practice-heading lints read a period inside closing math
+(`…and $\cos x.$` was required by one lint and invisible to the other);
+`calculus-prep.py` maps a class-less note titled "Rule"; its "not checked
+out" test moved to Volume 3. The briefs gained the ruling-30 reading
+(author and checker).
+
+**Source.** Errata 4459 to 4477 (19 entries; among them 3.2's exercise 77
+and 123 keys, Checkpoint 3.13's missing $dx$, 3.1's exercise 63 instruction,
+and exercise 59's answer graph, which draws $e^{x}\sin(\pi x)$), 14
+reconciliation decisions, a seven-item "reviewed and not errata" list.
+
+**Cost**, subagent tokens: authors 294k and 289k across four rounds each;
+checkers 237k and 222k; the re-checker 114k; the blind solver 87k (72
+items, none solved twice); the errata Clerk 117k — about 1.36 million for
+the two authored sections. The two derived sections cost no agent.
+
+**Baselines.** Replayed 12356 → 12401, exercises 22582 → 22654, confirmed
+9571 → 9574; the map holds 941 sections.
+
+**Noticed, not changed.** `verify:source-keys` confirms almost none of a
+calculus integration page's fill-ins (0 of 72 on 3.1 and 3.2; 1 of 39 on
+Volume 1's 5.5): its matcher does not pair an integral's stem with its
+`<solution>`. Their third reading is the blind solve, which
+`verify:fillin-residual` requires, so nothing is unread; the gate is simply
+not one of this book's readings.
+
+### Next
+
+Derek's review of the four pages. Then: derive the other sixteen shared
+sections of Chapters 1 and 2 (`calculus-shared.mjs write`), with their
+landings; the rest of Chapter 3 (3.3 to 3.7) as the second wave. The push
+is Derek's.
+

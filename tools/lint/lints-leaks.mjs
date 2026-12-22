@@ -795,7 +795,8 @@ export function practicePeriodHeadings(text) {
   const next = /^## /m.exec(text.slice(start));
   const block = text.slice(start, next ? start + next.index : text.length);
   return [...block.matchAll(/^###[ \t]+(.*?)[ \t]*$/gm)]
-    .filter((m) => /\.$/.test(m[1]) && !/\.\.\.$|…$/.test(m[1]))
+    // A heading that ends in math carries its period inside it: `$\cos x.$`.
+    .filter((m) => /\.\$?$/.test(m[1]) && !/\.\.\.$|…$/.test(m[1]))
     .map((m) => ({ index: start + m.index, heading: m[1] }));
 }
 

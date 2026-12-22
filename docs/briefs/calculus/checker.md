@@ -58,7 +58,15 @@ Take the page's graded and self-check counts from
    one verdict (ruling 8)? A group's size is no finding: there is no
    per-group cap, and the section total of ruling 31 governs.
 4. **Leaks.** Does any figure, `ariaLabel`, table, worked example, hint, or
-   neighbouring item print or give away an item's key? A hint that states
+   neighbouring item print or give away an item's key? Read every
+   Practice integrand, derivative, or limit against the body's worked
+   ones: an item whose KEY the body prints (an indefinite integral an
+   example works out, a checkpoint asked again) is a finding under ruling
+   30; a definite integral, area, or average value over a worked integrand
+   is a new ask and no finding (ruling 83). A definition or instruction
+   line above an item that states its answer is a finding. A footer that
+   names an author item by its content or its reason is a finding (ruling
+   84). A hint that states
    the result is a defect. Every corrected claim, value, or label has a
    visible `*Source note:*` line at the place and its footer clause; a
    punctuation-only correction has the clause alone (ruling 46). Neither

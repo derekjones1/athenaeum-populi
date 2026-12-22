@@ -1048,8 +1048,10 @@ export function buildSourceMap(repositoryRoot, sourceDirectories, lock = loadSou
   appendixEntries.sort((left, right) => left.localPath.localeCompare(right.localPath));
   const ids = new Set();
   for (const entry of [...entries, ...appendixEntries]) {
-    const key = `${entry.bundle}:${entry.moduleId}`;
-    if (ids.has(key)) errors.push(`duplicate upstream module mapping: ${entry.bundle} ${entry.moduleId}`);
+    // One page per module in a BOOK: two books of a bundle may share a
+    // module (Calculus Volume 1's Chapters 5 and 6 are Volume 2's 1 and 2).
+    const key = `${entry.book}:${entry.moduleId}`;
+    if (ids.has(key)) errors.push(`duplicate upstream module mapping: ${entry.book} ${entry.moduleId}`);
     ids.add(key);
   }
 
@@ -1196,8 +1198,8 @@ export function verifyCommittedSourceMap(repositoryRoot, lock = loadSourceLock(r
 
   const moduleIds = new Set();
   for (const entry of [...actual.values(), ...actualAppendices.values()]) {
-    const key = `${entry.bundle}:${entry.moduleId}`;
-    if (moduleIds.has(key)) errors.push(`duplicate mapped module id: ${entry.bundle} ${entry.moduleId}`);
+    const key = `${entry.book}:${entry.moduleId}`;
+    if (moduleIds.has(key)) errors.push(`duplicate mapped module id: ${entry.book} ${entry.moduleId}`);
     moduleIds.add(key);
   }
 

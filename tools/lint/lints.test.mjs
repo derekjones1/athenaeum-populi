@@ -1608,6 +1608,16 @@ test('the section-final Practice block is enforced', () => {
     'a group title that is not the matching objective is an error',
   );
 
+  // An objective ending in math keeps its period inside the math; the group
+  // heading drops it there (Calculus Volume 2, 3.2: `$\\cos x.$`).
+  const mathHead = head.replace('Round whole numbers', 'Add $\\sin x$ and $\\cos x.$');
+  assert.notEqual(mathHead, head);
+  const mathPage = (title) => `${mathHead}\n\n${keyTerms}\n\n## Practice\n\n### Add whole numbers\n\n${[fillin('a1'), fillin('a2'), fillin('a3')].join('\n\n')}\n\n### ${title}\n\n${[fillin('r1'), fillin('r2')].join('\n\n')}`;
+  assert(
+    !lintHugo(mathPage('Add $\\sin x$ and $\\cos x$'), sectionPath).errors.some((e) => e.includes('it must be') || e.includes('ends with a period')),
+    'a heading that drops the period inside its closing math matches its objective',
+  );
+
   assert(
     lintHugo(
       `${head}\n\n${keyTerms}\n\n## Practice\n\n### Round whole numbers\n\n${[fillin('r1'), fillin('r2'), fillin('r3')].join('\n\n')}\n\n### Add whole numbers\n\n${[fillin('a1'), fillin('a2')].join('\n\n')}`,

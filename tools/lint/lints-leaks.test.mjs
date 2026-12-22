@@ -667,6 +667,8 @@ test('practicePeriodHeadings reads only the Practice block\'s objective headings
   const src = '## Summary\n\n### Body heading.\n\n## Practice\n\n### Balance chemical equations.\n\nText.\n\n### Write net ionic equations\n\n### Wait...\n\n## Key terms\n\n### Later heading.\n';
   assert.deepEqual(practicePeriodHeadings(src).map((h) => h.heading), ['Balance chemical equations.']);
   assert.deepEqual(practicePeriodHeadings('### No practice.\n'), []);
+  // A heading that ends in math hides its period inside the math (Calculus Volume 2, 3.2).
+  assert.deepEqual(practicePeriodHeadings('## Practice\n\n### Powers of $\\sin x$ and $\\cos x.$\n\n### Powers of $\\tan x$ and $\\sec x$\n').map((h) => h.heading), ['Powers of $\\sin x$ and $\\cos x.$']);
 });
 
 test('in every book a Practice heading never ends with a period', () => {
@@ -680,6 +682,9 @@ test('in every book a Practice heading never ends with a period', () => {
     assert.equal(period(page('Derive chemical equations.'), file).length, 1, file);
     assert.deepEqual(period(page('Derive chemical equations'), file), [], file);
   }
+  // The period may hide inside the heading's closing math (Calculus Volume 2, 3.2).
+  assert.equal(period(page('Powers of $\\sin x$ and $\\cos x.$'), MATH).length, 1);
+  assert.deepEqual(period(page('Powers of $\\sin x$ and $\\cos x$'), MATH), []);
 });
 
 test('in the Chemistry book a stem never sets a unit inside its math after a power of ten', () => {

@@ -20,4 +20,5 @@ prerequisites on its cover page.
   {{< card link="/math/intermediate-algebra" title="Intermediate Algebra" subtitle="A second course in algebra — functions, systems, polynomials, radicals, quadratics, exponential and logarithmic functions, conics, and sequences. Follows on from Elementary Algebra." >}}
   {{< card link="/math/precalculus" title="Precalculus" subtitle="The bridge into calculus — functions and their transformations, trigonometry, analytic geometry, sequences and probability, and a first look at limits. Follows on from Intermediate Algebra." >}}
   {{< card link="/math/calculus-volume-1" title="Calculus Volume 1" subtitle="The first semester of calculus — limits, derivatives, integrals, and their applications. Follows on from Precalculus." >}}
+  {{< card link="/math/calculus-volume-2" title="Calculus Volume 2" subtitle="The second semester of calculus — techniques of integration, differential equations, sequences and series, and parametric and polar curves. Follows on from Calculus Volume 1. Being written." >}}
 {{< /cards >}}

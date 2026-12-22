@@ -5,7 +5,8 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
-Chapters 2, 1, 3, 4, 5, and 6 made (December 13, 14, 20, and 21, 2026; the
+Chapters 2, 1, 3, 4, 5, and 6 of Volume 1 and the pilot of Volume 2's
+Chapter 3 made (December 13, 14, 20, and 21, 2026; the
 narrative is in `docs/history/math.md`). Volume 1 is complete (December
 21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
 govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
@@ -18,16 +19,36 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 
 - Bundle `calculus-bundle` (`openstax/osbooks-calculus-bundle`), pinned in
   `data/openstax/source-lock.json`; the checkout is scoped to the Volume 1
-  collection (55 modules: a preface, 6 chapter introductions, 45 numbered
-  sections, three appendices). Authors: Gilbert Strang and Edwin “Jed”
+  and Volume 2 collections (88 modules; Volume 1's are a preface, 6
+  chapter introductions, 45 numbered sections, three appendices). Authors: Gilbert Strang and Edwin “Jed”
   Herman.
 - PDFs: `sources/Math/calculus-volume-<n>_-_WEB.pdf`. The Volume 1 PDF index
   is the printed folio plus 8. The PDF is older than the pin, so where they
   differ the CNXML is the text and the difference is reported.
 - The answer key prints odd-numbered exercises only; the CNXML `<solution>`
   is the same key and is the authority.
-- Volume 1's Chapters 5 and 6 are also Volume 2's Chapters 1 and 2 (21
-  shared modules), and Volume 2's last chapter is Volume 3's first.
+- Volume 1's Chapters 5 and 6 are also Volume 2's Chapters 1 and 2 (16
+  section modules and two introductions), and Volume 2's last chapter is
+  Volume 3's first (five sections).
+- **A section two volumes share is authored once.** The page in the lower
+  volume is the origin; the higher volume's page is derived from it by
+  `node tools/source/calculus-shared.mjs write <N.M> [--volume V]`, which
+  changes the volume and section number in the description, the
+  `source_section`, and the footer and nothing else, and twins the
+  origin's reconciliation decisions. Every exercise keeps its hash, so the
+  ledger verifies it once and no checker or solver reads the derived page.
+  A derived page is never edited by hand: edit the origin (by
+  `docs/re-review/README.md`) and run `write` again. `calculus-shared.mjs
+  check` (in `node --test`) fails on a derived page that differs from its
+  derivation, and `write` stops on a reference it cannot renumber — a
+  "Section 2.4", an "Example 6.51", a link into the origin's volume — which
+  is then a rule for `derivePage`, with a test, not a hand edit. `list`
+  shows what is shared and what is derived. A shared chapter's landing is
+  written by hand from the origin's (chapter number, weight, footer). The
+  source map holds one page per module in each book.
+- Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
+  seven chapters, 43 sections) is `scaffolded`; its PDF index is the
+  printed folio plus 8.
 
 ## The CNXML, element by element
 
@@ -39,9 +60,9 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 | `note class="checkpoint"` (the book's Try It) | a real graded component directly after the example it follows, source numbers and wording kept, the "Checkpoint 2.x" label dropped; the source's hint becomes the item's `hint`, rewritten where it would give a result |
 | `note class="theorem"` | a `callout type="info"` opening with the theorem's bold title, the statement verbatim; a proof stays as prose under a bold **Proof** lead-in |
 | a `<note>` titled "Definition" | a `callout type="info"` opening **Definition.** |
-| a class-less `<note>` with another title ("Continuity from the Right and from the Left"; "Rule: Vertical Line Test") | a `callout type="info"` opening with the title in bold |
+| a class-less `<note>` with another title ("Continuity from the Right and from the Left"; "Rule: Vertical Line Test"), a `<note>` titled "Rule" among them (Volume 2, 3.2: "Rule: Integrating Products of Sines and Cosines of Different Angles") | a `callout type="info"` opening with the title in bold |
 | a `<section>` nested in a section | a `## ` heading too: every section, at any depth, is `## ` with its source title, and its examples are `### Example:`; a section titled "Proof" is a bold **Proof** lead-in |
-| `note class="problem-solving"` | a bold lead-in and a numbered list |
+| `note class="problem-solving"` | a `callout type="info"` opening **Problem-Solving Strategy: <source title>**, then the numbered list |
 | `note class="media-2"` | one sentence with the link, kept in place |
 | `note class="project"` (Student Project) | transcribed in place, whole, under `### Student Project: <source title>`: its paragraphs, its figure as a `kind="figure"` drawing, its numbered steps; nothing in it is graded (it has no key) |
 | a sentence that names a colour of the source art ("shown in blue", "marked in brown") | reworded to name the thing or where it is — figures are drawn in one colour — and the footer says so |
@@ -874,6 +895,61 @@ author writes nothing for it.
     sum at $g=9.8$) is left unasked and logged as an erratum. An exercise
     on a worked example's own integrand (397) is ruling 30. A hint never
     sends the learner to the table row that prints the key.
+
+81. **Integration by parts** (Volume 2, 3.1). "Use the guidelines in this
+    section to choose $u$" is a `fillin` with no `answerForm`, keyed the
+    expression alone, the stem ending "Enter the expression you choose for
+    $u.$"; the hint may name the guideline, never the factor. "State
+    whether you would use integration by parts… If not, describe the
+    technique" is ONE `multiplechoice` over the techniques the keyed
+    answers and the section name (`integration by parts`,
+    `substitution`), the $u$ not asked; where the keyed answers are all one
+    technique, ruling 8's author item supplies the other. "Integrate using
+    two methods", both parts keyed one expression, is ONE `fillin` under
+    ruling 56 ending "Enter the antiderivative both methods give." A
+    reduction formula to derive, keyed "Answers vary", is not asked. An
+    inverse-secant key the source prints in a form right on both sides of
+    the domain ($\tfrac12x(-\sqrt{1-\tfrac{1}{x^2}}+x\sec^{-1}x)+C$)
+    stands, with the ordinary writing right only for $x>1$ in `accept`.
+82. **Trigonometric integrals** (Volume 2, 3.2). A reduction formula
+    applied once, keyed with an integral left standing (Checkpoint 3.13),
+    is ruling 59's ONE `multiplechoice` among complete right-hand sides
+    that differ in a coefficient or the remaining power. "Fill in the
+    blank to make a true statement" and "use an identity to reduce the
+    power" are each ONE `multiplechoice` (ruling 33): as fill-ins the
+    grader takes `1-\sin^2x` for `\cos^2x` and the stem's own `\sin^2x`
+    for `\frac{1-\cos(2x)}{2}`. A key the source prints as two forms joined
+    by "or" is ONE `fillin` under ruling 56 keyed a form the source prints
+    whole — the two differ by a constant, and `plus-constant` takes either.
+    A differential equation keyed "… $+C=f(x)$" is ruling 56: the general
+    solution, keyed the expression with `+C` in the equation's own
+    variable. "Show that $f$ and $g$ are orthogonal", where the group's
+    definition prints that the inner product is 0, is ONE `multiplechoice`
+    on the step the argument turns on (the sum the integrand becomes): a
+    fill-in for the value would be answered by the definition above it.
+    "Determine which one is more difficult to evaluate. Explain your
+    reasoning." is ONE `multiplechoice` over `the first integral` and `the
+    second integral`, the explanation not asked.
+83. **Where ruling 30 stops.** It removes a Practice item whose KEY the
+    body prints or asks: an indefinite integral a worked example works out,
+    an exercise that repeats a checkpoint, an integral the section lists. A
+    definite integral, an area, a volume, or an average value over an
+    integrand the body integrates is a new ask and stays (3.1's 43 and 45;
+    3.2's 97 and 115). The checker reads every Practice integrand against
+    the body's worked integrands for the first kind.
+84. **Small corrections and what a footer may say.** A `dx` the source
+    drops from a worked line, and a wrong word in a step label, are
+    corrected with a visible Source note and a footer clause; one inside a
+    hint, and stray or missing punctuation, take the footer clause alone
+    (ruling 46). A footer names an author item as "written for this page"
+    and never by its integral or the reason it was written, which would
+    mark it as the odd one out of its set (ruling 66). A rounding
+    instruction that disagrees with the printed key ("two significant
+    digits" beside 2.05) follows the key the script reproduces (ruling
+    48), with its Source note.
+85. **A Practice heading whose objective ends in math** drops the period
+    inside the math: `…and $\cos x$` for the objective's `…and $\cos x.$`
+    (lint, December 21, 2026).
 
 ## Figures
 

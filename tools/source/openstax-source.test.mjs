@@ -194,7 +194,7 @@ test('the source lock pins one upstream bundle per book', () => {
   assert.deepEqual(lock.bundleKeys, ['prealgebra-bundle', 'college-algebra-bundle', 'biology-bundle', 'microbiology', 'anatomy-physiology', 'chemistry-bundle', 'calculus-bundle']);
   assert.deepEqual(
     [...lock.books.keys()].sort(),
-    ['anatomy-physiology', 'biology', 'calculus-volume-1', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'precalculus', 'prealgebra'].sort(),
+    ['anatomy-physiology', 'biology', 'calculus-volume-1', 'calculus-volume-2', 'chemistry', 'elementary-algebra', 'intermediate-algebra', 'microbiology', 'precalculus', 'prealgebra'].sort(),
   );
   for (const [book, config] of lock.books) {
     assert.ok(lock.bundles[config.bundleKey], `${book} resolves to a declared bundle`);
@@ -276,11 +276,11 @@ test('formatTriesCoverage reports n/a rather than 0/0 for a book with no note.tr
   assert.equal(formatTriesCoverage(3, 5), '3/5');
 });
 
-test('committed provenance maps all 937 local sections exactly once', () => {
+test('committed provenance maps all 941 local sections exactly once', () => {
   const result = verifyCommittedSourceMap(repositoryRoot);
   assert.deepEqual(result.errors, []);
-  assert.equal(result.expectedCount, 937);
-  assert.equal(result.actualCount, 937);
+  assert.equal(result.expectedCount, 941);
+  assert.equal(result.actualCount, 941);
   const counts = Object.groupBy(result.map.sections, (entry) => entry.book);
   assert.equal(counts.prealgebra.length, 60);
   assert.equal(counts['elementary-algebra'].length, 71);
@@ -300,6 +300,7 @@ test('committed provenance maps all 937 local sections exactly once', () => {
     'intermediate-algebra': 'prealgebra-bundle',
     precalculus: 'college-algebra-bundle',
     'calculus-volume-1': 'calculus-bundle',
+    'calculus-volume-2': 'calculus-bundle',
     biology: 'biology-bundle',
     // a single-book upstream repository: the bundle key is the book key
     microbiology: 'microbiology',
@@ -341,6 +342,24 @@ test('the Calculus Volume 1 book is mapped complete, every upstream section auth
     localChapters: 6,
     mappedSections: 45,
   });
+});
+
+test('Calculus Volume 2 is pinned and begun: its first two sections are Volume 1\'s modules, mapped once in each book', () => {
+  const lock = loadSourceLock(repositoryRoot);
+  assert.equal(lock.books.get('calculus-volume-2').bundleKey, 'calculus-bundle');
+  assert.equal(lock.books.get('calculus-volume-2').contentPath, 'content/math/calculus-volume-2');
+  const result = verifyCommittedSourceMap(repositoryRoot);
+  assert.deepEqual(result.errors, []);
+  const book = result.map.books['calculus-volume-2'];
+  assert.equal(book.upstreamChapters, 7);
+  assert.equal(book.upstreamSections, 43);
+  const modulesOf = (key) => result.map.sections.filter((entry) => entry.book === key).map((entry) => entry.moduleId);
+  const shared = modulesOf('calculus-volume-2').filter((moduleId) => modulesOf('calculus-volume-1').includes(moduleId));
+  assert.ok(shared.includes('m53624') && shared.includes('m53631'), 'Sections 1.1 and 1.2 are Volume 1\'s 5.1 and 5.2');
+  // One page per module in a book — two books may share a module, one book may not map it twice.
+  for (const key of ['calculus-volume-1', 'calculus-volume-2']) {
+    assert.equal(new Set(modulesOf(key)).size, modulesOf(key).length, `${key} maps each module once`);
+  }
 });
 
 test('the Anatomy and Physiology book is pinned and complete, its authored chapters mapped', () => {

@@ -2708,7 +2708,10 @@ export function lintHugo(src, filename = '', options = {}) {
   }
   // Compare group titles to objectives loosely: the author copies the callout
   // item, so only case, spacing, and trailing punctuation should vary.
-  const normalizeTitle = (t) => t.toLowerCase().replace(/\s+/g, ' ').replace(/[.:;,]+$/, '').trim();
+  // An objective that ends in math keeps its period inside the math
+  // (`…and $\cos x.$`); the heading drops it there too (`…and $\cos x$`).
+  const dropFinalPeriod = (t) => t.trim().replace(/\.\$$/, '$').replace(/[.:;,]+$/, '');
+  const normalizeTitle = (t) => dropFinalPeriod(t.toLowerCase().replace(/\s+/g, ' ')).trim();
   let practiceRange = null;
   if (isRegularSection) {
     const practiceHeadings = headings.filter((h) => h.title === 'Practice');
@@ -2780,7 +2783,7 @@ export function lintHugo(src, filename = '', options = {}) {
           if (at !== -1) {
             err(
               at < groups.length ? groups[at].index : practice.index,
-              `Practice group ${at + 1} is \`### ${groups[at]?.title ?? '(missing)'}\` — it must be \`### ${objectives[at]}\`, matching the objectives callout in order`,
+              `Practice group ${at + 1} is \`### ${groups[at]?.title ?? '(missing)'}\` — it must be \`### ${dropFinalPeriod(objectives[at])}\`, matching the objectives callout in order`,
             );
           } else if (groups.length > wanted.length) {
             err(groups[wanted.length].index, `\`### ${groups[wanted.length].title}\` is not a section objective — the Practice block has one group per objective`);
