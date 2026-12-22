@@ -48,10 +48,9 @@ section is authored locally and chapter-by-chapter parity is enforced;
 pages are still being written, so parity is only checked for what exists,
 and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
-"0 errors" run. Eight books are `complete` (Chemistry 2e was the
-last, on December 13, 2026; pinned November 9, 2026) — the first book
-whose appendices are mapped (`verify-map` prints the count on its line).
-Calculus Volume 1 is `scaffolded` (below).
+"0 errors" run. All nine books are `complete` (Calculus Volume 1 was the last, on
+December 21, 2026). Chemistry 2e is the first book whose appendices are
+mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example
 `content/math/precalculus`, `content/life-health-sciences/biology`): the
@@ -238,18 +237,16 @@ the six-unit `units` list recorded in the map. Its subject playbook is
 
 OpenStax Calculus Volume 1 was pinned on December 13, 2026 at
 `a1d4e43b56e53f7022f9eb04f727ee3b7d2c3ea3` (the upstream head of that day,
-December 11, 2026) in the `calculus-bundle`, and is `scaffolded`: its pilot,
-Chapter 2 (Sections 2.1 to 2.5), is authored, and `verify-map` prints the partial
-count on its line. Its `authoredBaselineCommit` is
+December 11, 2026) in the `calculus-bundle`, and is `complete`
+*(December 21, 2026)*: all 45 upstream numbered sections are authored
+locally, so chapter-by-chapter parity is enforced. Its `authoredBaselineCommit` is
 `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` (February 6, 2026), the last
 upstream commit on or before the local
 `sources/Math/calculus-volume-1_-_WEB.pdf` build date of April 20, 2026, so
 the pin is newer than the PDF and `npm run source:history -- --bundle
 calculus-bundle` shows what the PDF lacks. The collection is flat (six
 chapters, no units). Its practice prompts are `note class="checkpoint"`,
-which the audit reads as it reads the algebra books' `note.try`. Chapter 1
-has a `scaffolded` landing because the pilot began at Chapter 2 and chapter
-folders may not skip a number.
+which the audit reads as it reads the algebra books' `note.try`. Its three appendices are not mapped.
 
 ## Precalculus 2e
 

@@ -7,8 +7,9 @@ playbook under `docs/subjects/` for the book you are authoring; for
 knowledge checks, also the subject's edition —
 `docs/knowledge-check-playbook-math.md`,
 `docs/knowledge-check-playbook-life-sciences.md`, or
-`docs/knowledge-check-playbook-chemistry.md`. The four OpenStax math
-books — the three algebra books and Precalculus 2e — are `complete`; also
+`docs/knowledge-check-playbook-chemistry.md`. The five OpenStax math
+books — the three algebra books, Precalculus 2e, and Calculus Volume 1 —
+are `complete`; also
 follow `docs/subjects/math.md` and `docs/source/openstax-source-workflow.md`.
 Biology 2e is `complete` (47 chapters, 208 sections); its rules are
 `docs/subjects/life-sciences.md` (the shelf's baseline) plus
@@ -48,15 +49,16 @@ the agent briefs beside it, and a Knowledge Check (one per block of
 chapters, two to three items per section, its calculation items re-asking
 worked examples) from `docs/briefs/chemistry/kc-run.md` under
 `docs/knowledge-check-playbook-chemistry.md`. Calculus Volume 1 is
-`scaffolded` (six chapters, 45 sections, pinned December 13, 2026, under
-`content/math/calculus-volume-1/`): Chapters 1 and 2, Functions and Graphs and Limits, are authored (Chapter
-2 was the pilot); `docs/subjects/calculus.md` holds its source, how its CNXML maps
+`complete` (six chapters, 45 sections, pinned December 13, 2026, under
+`content/math/calculus-volume-1/`, with two Knowledge Checks);
+`docs/subjects/calculus.md` holds its source, how its CNXML maps
 to a page, and its rulings on item shapes (limits, infinite limits, sets
 that offer non-existence, table and graph readings, continuity classes,
 proofs and the $\delta$ a proof chooses, domains and ranges in interval
 notation, closed classes, graphs to draw or recognize) on top of
 `docs/subjects/math.md`; a chapter is run from `docs/briefs/calculus/run.md`
-with the briefs beside it, on the `calculus-volume-1` branch. Dated
+with the briefs beside it, on the volume's own branch, and a Knowledge
+Check from `docs/briefs/calculus/kc-run.md`. Dated
 narrative — retrospectives, per-chapter logs, closed programmes — lives in
 `docs/history/`, one file per playbook; the playbooks keep only what is
 operative. Closed programmes that no run reads any more — the re-review
@@ -90,7 +92,7 @@ campaign, the figure-alt passes, and their kit — are archived under
   Chemistry 2e, and `calculus-bundle` for Calculus Volume 1. Each lock entry carries a
   `contentPath`, so a book need not live under `content/math` (Biology 2e:
   `content/life-health-sciences/biology`). A book with
-  `authoringStatus: complete` — every pinned book but Calculus Volume 1 —
+  `authoringStatus: complete` — today every pinned book —
   has a local page for every upstream numbered section, chapter parity
   enforced book-wide, and full coverage in `build-map`/`verify-map`. A book
   still being written follows the scaffolded-chapter procedure in

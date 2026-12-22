@@ -4,8 +4,6 @@ description: A free, open-source library of openly licensed textbooks with inter
 toc: false
 ---
 
-**Under Construction**
-
 ## Browse the library
 
 <div class="ap-library">
@@ -18,10 +16,6 @@ toc: false
   {{< card link="/humanities" title="Humanities" subtitle="Coming soon." >}}
 {{< /cards >}}
 </div>
-
-## What makes it different
-
-**Under Construction**
 
 ## How it is organized
 

@@ -50,9 +50,9 @@ or
 — for cumulative knowledge checks. Content lives under `content/` in the
 hierarchy Subject → Book → Chapter → Section.
 
-Every book — the four OpenStax math books, Biology 2e, OpenStax
-Microbiology, Anatomy and Physiology 2e, and Chemistry 2e, all complete, and
-Calculus Volume 1, in progress — has a pinned,
+Every book — the four OpenStax algebra and precalculus books, Calculus
+Volume 1, Biology 2e, OpenStax Microbiology, Anatomy and Physiology 2e, and
+Chemistry 2e, all complete — has a pinned,
 report-only source reconciliation workflow. See
 [docs/source/openstax-source-workflow.md](docs/source/openstax-source-workflow.md) before
 changing a book. `npm run source:verify` checks the committed section map

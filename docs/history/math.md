@@ -2623,3 +2623,40 @@ Marking the book `complete` (the source lock's `authoringStatus` and the
 cover's `authoring_status`), the merge into `main`, and the push are
 Derek's. Then Calculus Volume 2, whose checks run from
 `docs/briefs/calculus/kc-run.md`.
+
+## Calculus Volume 1 is `complete` (December 21, 2026)
+
+The status change, at Derek's request, from commit bdd75772. No section
+page, key, or rule changed.
+
+- `data/openstax/source-lock.json`: `authoringStatus` is `complete`; the map
+  rebuilt, and `npm run source:verify` prints "calculus-volume-1: complete —
+  6/6 chapters, 45/45 sections mapped".
+- The cover lost its `authoring_status` line and its "This book is being
+  written" callout, and gained the "About this edition" attribution
+  Precalculus's cover has; the shelf card no longer says "Being written".
+- The library's home page lost its two "Under Construction" lines, and with
+  the second the heading "What makes it different", which had no other text.
+  "Coming soon" stays on the three shelves that hold no book.
+- `AGENTS.md`, `README.md`, the source workflow, and `calculus.md` say the
+  same; `tools/source/openstax-source.test.mjs` asserts the lock and the map
+  complete.
+
+**A grader defect the close-out found.** The browser suite's typed `csch`
+test failed on every run: 6.9's derivative of $\frac{1}{(\sinh x)^2}$
+refused `-2\operatorname{csch}^2x\coth x` and every other right rewriting
+of its key `-2(\sinh x)^{-3}\cosh x`. Commit bdd75772 had begun sampling a
+calculus page below zero, and the engine rounds that key to 0 at x = −9.41,
+where its value is 5.4e-8; the replay of the written keys does not type a
+rewriting, so it stayed green. In `numericallyEquivalent()` a sample point
+where the sides differ by more than 1e-9 and at most 1e-6 is now a near miss,
+neither an agreement nor a disagreement, and three strict agreements are
+still required. The same change takes
+`-3\operatorname{sech}^3x\tanh x` against `-3(\cosh x)^{-4}\sinh x` and the
+exponential twins, which the default rule refused too. Thirteen pairs, right
+and wrong, are tested under both rules in `check-answer.test.mjs`. A grader
+change is closed on the browser suite as well as the replay.
+
+### Next
+
+The merge into `main` and the push are Derek's. Then Calculus Volume 2.

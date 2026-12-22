@@ -236,6 +236,7 @@ test('the source lock pins one upstream bundle per book', () => {
   // ships Volumes 2 and 3, so the checkout is scoped to the Volume 1 collection.
   assert.equal(lock.books.get('calculus-volume-1').bundleKey, 'calculus-bundle');
   assert.equal(lock.books.get('calculus-volume-1').contentPath, 'content/math/calculus-volume-1');
+  assert.equal(lock.books.get('calculus-volume-1').authoringStatus, 'complete');
   assert.equal(lock.bundles['calculus-bundle'].moduleScope, 'mapped-collections');
 });
 
@@ -326,6 +327,20 @@ test('the Precalculus book is mapped complete, every upstream section authored',
     Object.keys(result.map.bundles).sort(),
     ['anatomy-physiology', 'biology-bundle', 'calculus-bundle', 'chemistry-bundle', 'college-algebra-bundle', 'microbiology', 'prealgebra-bundle'],
   );
+});
+
+test('the Calculus Volume 1 book is mapped complete, every upstream section authored', () => {
+  const result = verifyCommittedSourceMap(repositoryRoot);
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.map.books['calculus-volume-1'], {
+    bundle: 'calculus-bundle',
+    contentPath: 'content/math/calculus-volume-1',
+    authoringStatus: 'complete',
+    upstreamChapters: 6,
+    upstreamSections: 45,
+    localChapters: 6,
+    mappedSections: 45,
+  });
 });
 
 test('the Anatomy and Physiology book is pinned and complete, its authored chapters mapped', () => {

@@ -6,7 +6,10 @@ The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
 vocabulary, `graphplot` and graph-core rules all hold here. This file
 records the book's source, how its CNXML maps to a page, and the rulings
 Chapters 2, 1, 3, 4, 5, and 6 made (December 13, 14, 20, and 21, 2026; the
-narrative is in `docs/history/math.md`). Where this file and `math.md` differ, this file
+narrative is in `docs/history/math.md`). Volume 1 is complete (December
+21, 2026: six chapters, 45 sections, two Knowledge Checks), so these rules
+govern edits and re-reviews of its pages (`docs/re-review/README.md`) and
+are the template for Volumes 2 and 3. Where this file and `math.md` differ, this file
 wins. A chapter is run from `docs/briefs/calculus/run.md`, and a
 volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 `kc-prompts/author.md` holds the rules a calculus check adds to these.

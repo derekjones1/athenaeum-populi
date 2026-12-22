@@ -5,7 +5,6 @@ prerequisites: [Precalculus]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 1
 linkTitle: "Overview"
-authoring_status: scaffolded
 cascade:
   type: docs
 ---
@@ -17,11 +16,6 @@ uses limits to define the derivative and the integral. Along the way it
 develops the rules for differentiating and integrating the elementary
 functions and applies them to motion, optimization, approximation, area,
 volume, and physical problems.
-
-{{< callout type="warning" >}}
-  **This book is being written.** Chapters are published as they are
-  finished and verified.
-{{< /callout >}}
 
 {{< callout type="info" >}}
   **Prerequisites:** Precalculus, or comfort with functions and their
@@ -50,10 +44,15 @@ volume, and physical problems.
   Fundamental Theorem of Calculus, integration formulas and the Net Change
   Theorem, substitution, integrals involving exponential and logarithmic
   functions, and integrals resulting in inverse trigonometric functions.
-
 - **Applications of Integration** — areas between curves, determining
   volumes by slicing, volumes of revolution by cylindrical shells, arc
   length of a curve and surface area, physical applications, moments and
   centers of mass, integrals, exponential functions, and logarithms,
   exponential growth and decay, and the calculus of the hyperbolic
   functions.
+
+## About this edition
+
+This book is adapted from **OpenStax Calculus Volume 1** by Gilbert Strang
+and Edwin “Jed” Herman, used under the terms of its **Creative Commons
+Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 4.0)** license.
