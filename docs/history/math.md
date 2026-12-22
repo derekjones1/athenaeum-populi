@@ -2864,3 +2864,149 @@ confirmed 9574 → 9618; the map holds 960 sections.
 
 Chapter 4 is the other session's. Then Chapter 5 (Sequences and Series),
 whose converge/diverge items can take ruling 92's shape.
+
+## Calculus Volume 2: Chapter 4 (December 21–22, 2026)
+
+Introduction to Differential Equations, Sections 4.1 to 4.5, by
+`docs/briefs/calculus/run.md`, five sections in one wave, while the session
+of the entry above finished Chapter 3 in the same worktree. One Opus author
+and one Opus checker per section, a re-checker, two fresh Fable solvers.
+
+| Section | Figures | Graded items |
+|---|---|---|
+| 4.1 Basics of Differential Equations | 4 | 43 |
+| 4.2 Direction Fields and Numerical Methods | 22 | 33 |
+| 4.3 Separable Equations | 3 | 34 |
+| 4.4 The Logistic Equation | 5 | 22 |
+| 4.5 First-Order Linear Equations | 3 | 36 |
+
+168 graded items and 37 figures (4.2 also has four option graphs); no
+self-checks.
+
+**Two sessions, one tree.** Each kept to its chapter folder, and errata and
+ruling numbers were split beforehand (this run: errata from 4540, rulings
+from 106; 94 to 105 were left to the other session). Kit changes were built
+by agents in isolated worktrees and applied to the shared tree as patches
+after a message, on top of the other session's uncommitted line in
+`check-answer.mjs`. Whole-tree commands waited for a message.
+
+**What the kit gained**, each with tests:
+
+- **`general-solution`**, an answer form for a general solution whose
+  constant is not an added term ($Cx,$ $\tfrac{1}{C-x^2}$). It compares the
+  two one-parameter families, not two expressions; 21 items use it.
+- Four narrow grader fixes: a capital letter before a bracket is a product
+  where the letter is a variable (`0.04P(1-\frac{P}{750})` was `invalid`);
+  the same before `\left|` (`C\left|x\right|` lost its $C$); a radicand of
+  −0; a Greek function label (`\mu(x)=…`) is dropped as a Latin one is. A
+  before-and-after comparison of the `\left|` and Greek-label patch moved
+  three verdicts, all from `incorrect` to `form` and all on stem
+  expressions (`\rho(x)=…`) of Volume 1's 6.5.
+- **`slopeField`** and **`functions`** in the figure engine: a direction
+  field from its $f(x,y)$ with solutions integrated from the same $f,$ and
+  a curve $y=f(x)$ no family draws, from its formula.
+- `verify:source-keys` reads a time printed in two units as a span
+  (`unitSpans`), and `SOUND_COINCIDENCES` has one entry (4.2's exercise
+  109, a one-step Euler estimate that equals the initial value).
+
+**The checks.** No checker found a wrong key or a wrong figure. What they
+rated "wrong" was a false sentence in a Source note (4.1's exercise 57), a
+right answer refused (4.3's 123 written with bars, now in `accept`), and
+the two grader faults on `C\left|x\right|` and `\mu(x)=`. The re-checker
+read the second round's changes and found two small things. The first
+solver agreed on 167 of 168 items and flagged one: 4.4's fishing item at
+$k=0.4,$ stable or semi-stable according to whether negative populations
+count. Its stem now says which sides are read, and so do the two stability
+stems of 4.2's Checkpoint 4.8, which had the same gap at $x=-5.$ A second
+fresh solver took those three: 168 of 168 agree.
+
+**What the run ruled** (now `calculus.md` rulings 106 to 117): particular
+and general solutions; order and "verify"; the "at what time" set;
+direction fields; equilibria and stability; Euler's method; standard form
+and integrating factors; the logistic section; a time in two units; a given
+the source omits; a thin section is not filled from unkeyed exercises.
+
+**Corrected keys** (each with its Source note): 4.1's 57 and both answers
+of 59; 4.2's 95, 103, and 117; 4.3's Checkpoint 4.12 and exercises 121,
+151, and 157; 4.4's Checkpoint 4.14(a) and exercises 181, 187, and 199;
+4.5's 221. Errata 4540 to 4600 (61 entries), 53 reconciliation decisions.
+
+**Mistakes in the run.**
+
+- The parent contradicted the book's own rulings three times. It had 4.4's
+  author key three unkeyed exercises to reach 25 items, and planned 4.5's
+  unkeyed 212 as the "not linear" item, both against ruling 7; and it gave
+  the choice "reaches neither" to 4.1's exercise 47 alone, against ruling
+  52. The 4.4 and 4.1 checkers caught the first and the last; all three
+  were undone before the solve.
+- The parent also reported a `C\left|x\right|` answer as still refused
+  after the fix; its probe was mistyped, and the re-checker's was right.
+- The 4.2 checker opened the author's ledger in its first batch of reads,
+  against the brief, and said so. It still computed every key by its own
+  script from the CNXML, but its reading was not independent of the
+  author's.
+
+**Cost**, subagent tokens: about 3.65 million for the five sections and
+564k for the kit; each agent's figure is in `run.md`, "What the pilot
+cost".
+
+### Gates at close-out
+
+After the other session's commit (3c375c48): `ledger:merge` wrote 168
+records (22,996 in all, none unverified); the map holds 965 sections,
+Volume 2 at 28 of 43; `baseline:update` moved the replayed floor from 13,007
+to 13,403, the ledger's exercises from 22,828 to 22,996, and the confirmed
+source keys from 9,618 to 9,621; the upstream-history audit was regenerated.
+`npm test`, `verify:replay`, `npm run build`, `check:build`, and the browser
+tests (231 passed, 2 skipped) were green on that tree. Committed on `main`,
+not pushed.
+
+### Applied
+
+- The three grader faults the checkers and authors met were fixed in the
+  grader, not worked around on the pages; the affected keys were probed
+  again.
+- Figures 4.3, 4.15, 4.22, and 4.26, first drawn as sampled polylines or
+  fitted curves, were redrawn with `functions`.
+- 4.1's time set asks the same three-way choice on all three exercises, and
+  4.5 has an author item for "not linear".
+- The briefs: the chapter's art is fetched at prep; the ledger is the last
+  file a checker opens; the parent re-reads a ruling before citing it; an
+  author probes a general solution in the writing the method gives; the run
+  facts have a section for a second session.
+
+### For Derek
+
+1. **4.4 has 22 graded items**, under the 25 of ruling 31. The keyed
+   exercises left over are answered by a picture alone, need curve-fitting
+   software, or are misprinted (193). Recommendation: leave it. The
+   alternative is to let unkeyed exercises in with keys we compute, which
+   ruling 7 forbids. Look at 4.4, Practice.
+2. **Volume 1's hyperbolic curves are sampled polylines** (6.9 and 1.5),
+   and `calculus.md`, "Figures", still sends a hyperbolic curve there,
+   while the new rule draws any formula with `functions`. Recommendation: a
+   re-review pass that converts them and then drops that bullet; it changes
+   finished pages, so it is your call. Look at Volume 1, 6.9, the graphs of
+   the hyperbolic functions.
+3. **4.1's Figure 4.2**: the lowest parabola runs through the axis digits
+   −2 and 2, which the engine clears around the curve; the author's trial
+   at moving the digits did not work. Recommendation: leave it. Look at 4.1,
+   the first graph.
+4. **`general-solution` accepts a family that misses one isolated
+   solution** ($\tfrac{x}{C}$ for $Cx,$ which leaves out $y=0$).
+   Recommendation: leave it; a learner who writes it has solved the
+   equation. Look at 4.1, Practice, $y'=\tfrac{y}{x}.$
+5. **The 4.2 checker's lapse.** The check was not run again, because the
+   blind solve, which saw no key, followed and agreed on all of 4.2.
+   Recommendation: accept it. Look at 4.2, Practice.
+6. The push.
+
+### Next
+
+Chapter 5, Sequences and Series. `docs/briefs/calculus/kc-run.md` calls for
+one Knowledge Check per half of a volume, after the last chapter of the
+half, and gives only Volume 1's split (1–3 and 4–6); it does not say where
+Volume 2's seven chapters divide. Recommendation: chapters 1–4 and 5–7,
+which makes the check for 1–4 due now. Its Chapters 1 and 2 have the review
+exercises Volume 1's check for 4–6 already drew on, so that overlap is
+ruled before its wave.

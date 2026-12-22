@@ -1062,6 +1062,142 @@ author writes nothing for it.
 93. **A source hint that names no method or prints the answer's
     coefficients** ("Answers may vary."; a finished division) is replaced
     by one that names the route (ruling 46); the footer says so.
+106. **A particular solution** (Volume 2, chapter 4: the answer to an
+    initial-value problem) is a `fillin` on ruling 32's terms: keyed the
+    source's right-hand side, no `answerForm`, the stem ending "Enter the
+    solution as an expression in $x.$" (or the equation's own variable). A
+    typed `y=` is taken. "Verify the general solution and find the
+    particular solution" (4.1's 19 to 27) asks the particular solution
+    alone, the general one given in the stem.
+107. **A general solution.** Where the constant is an added term (4.1's 29
+    to 35, 4.2's 75 and 77) it is ruling 56: `plus-constant`, pinned "Enter
+    the general solution, ending in $+C.$" Anywhere else ($Cx,$
+    $2+Ce^{x^2+3x},$ $\tfrac{1}{C-x^2}$; 21 items of 4.1, 4.3, and 4.5) it
+    is `general-solution`, declared alone (`math.md`, the `answerForm`
+    table), pinned "Enter the general solution as an expression in $x$ with
+    the arbitrary constant $C.$" A letter the equation holds (257 and 259's
+    $a$) is named in the pin beside $x.$
+    - Key the widest family that is right. A response with bars passes
+      against a barless key where the bars add no function (127, 131). A
+      second right writing that is not the same family over the reals goes
+      in `accept`: `C|x|e^{-\frac{1}{x}}` beside 123's
+      `Cxe^{-\frac{1}{x}}`, and the same for 129, since the learner who
+      separates the variables arrives at the bars.
+    - A family that misses one isolated solution ($\tfrac{x}{C}$ for $Cx,$
+      without $y=0$) grades `correct`: sampling cannot see one missing
+      member, and that is left.
+    - A general solution the source prints where its instruction gave an
+      initial condition (4.3's 121) is a source inconsistency: key the
+      particular solution (ruling 106), a corrected key with its Source
+      note, footer clause, decision, and errata line.
+108. **Order, and "verify that the function is a solution"** (4.1). The
+    order of an equation is an integer `fillin`. A "verify" checkpoint (4.1
+    and 4.4) asks the derivative the verification rests on: "Enter the
+    derivative $y'$ that you substitute into the left-hand side." The
+    unkeyed verify exercises (8 to 17) are not asked; the objective takes
+    ruling 10's TWO author items, each a `multiplechoice` whose wrong
+    options are checked by substitution in the ledger.
+109. **Two initial conditions, and "at what time does $y$ increase to 100 or
+    drop to 1"** (4.1). One equation with two conditions (39, 41) is two
+    `fillin`s, each with the whole stem and its own condition; the graph is
+    not asked. The time set (43, 45, 47) is ruling 52, because 47 is keyed
+    "never": on EVERY exercise of the set the solution (ruling 106), then
+    the same `multiplechoice` — `reaches 100`, `drops to 1`, `reaches
+    neither`, one hint for all — and, where there is a time, a `followup`
+    holding its `fillin`, exact. The run first gave the choice to 47 alone,
+    which marked the empty case by its component.
+110. **Direction fields** (4.2, 4.4). Drawing a field or sketching a
+    solution on it is ruling 25, and is not asked. What is asked is what the
+    printed answer states beside its picture: the equilibrium solutions and
+    their stability (ruling 111), or the general solution (75, 77). An
+    exercise keyed the picture alone is dropped (Checkpoints 4.7 and
+    4.14(b)). Where an objective is the solution curve itself, ONE
+    `multiplechoice mode="graph"` asks which curve passes through the stated
+    point (71). "Match the field with the equation" (84 to 88, 89 to 93) is
+    ruling 26: the five fields once above the group, the choice over their
+    letters, the explanation not asked. The figure is `slopeField`
+    ("Figures", below), with arrows where the art has them. The `ariaLabel`
+    of a field a stem asks about describes its flat rows, signs, and
+    steepness as rendered, and never names the equation.
+111. **Equilibrium solutions and stability** (4.2's Checkpoint 4.8, 69, 73;
+    4.4's 169, 181 to 185). The equilibria are a `fillin`, "Enter every
+    equilibrium solution in the form $y=c,$ separated by commas", under
+    `solved:y decimal` (`solved:P decimal` in 4.4), unordered where there
+    are several. Then ONE
+    `multiplechoice` per equilibrium over `stable`, `unstable`,
+    `semi-stable`, in that order throughout (a scale, ruling 18).
+    - The stability stem says "the lowest" or "the highest of the
+      equilibria", or $P_1$ and $P_2,$ and never prints the value the
+      `fillin` asks. That it gives away how many there are is accepted.
+    - Where the classification depends on the side or the region, the stem
+      states it. Checkpoint 4.8's factor $x+5$ changes sign, so its stems
+      say "judging it where $x>-5$"; 185's equilibrium at $0$ is
+      semi-stable only if negative $P$ counts, so its stem says "from the
+      sign of $P'$ on both sides of it" (the blind solver's flag).
+    - `semi-stable` is defined in the section, or restated above the group
+      with a link (4.4), before an item offers it.
+112. **Euler's method** (4.2). A table in the body is recomputed by script
+    from unrounded values; a checkpoint's table is printed with its blanks
+    and asks three entries. "Estimate with $n=5$ steps, compare with the
+    exact solution" (95 to 103) is two `fillin`s: the estimate at the
+    source's places (ruling 48) and the exact value at the right end of the
+    interval (ruling 35), the exact solution given in the stem where the
+    source gives it; "how accurate is the method" is not asked. A printed
+    value that belongs to another step size leaves its exercise unasked
+    (111, and 113's table of errors; 113 keeps the exact value). A power of
+    $e$ printed from a calculator's E-notation (117, `4.0741e^{-10}`) is
+    keyed in scientific notation (ruling 48's token), a corrected key. An
+    estimate that equals the initial value because the first slope is zero
+    (109) is a `SOUND_COINCIDENCES` entry.
+113. **Standard form and integrating factors** (4.5). "Write in standard
+    form" (Checkpoint 4.15, 213, 215) is two `fillin`s, "… in the standard
+    form $y'+p(x)y=q(x).$ Enter $p(x).$" and "Enter $q(x).$": a whole
+    equation typed would let the stem's own pass (ruling 33). A $q(x)$ that
+    stands in the stem as printed (213's $\sin x$) is kept. An integrating
+    factor (219, 221) is a `fillin` pinned "Enter the integrating factor
+    $\mu(x)$ with constant of integration $0.$"; a printed key that is only
+    the exponent (221) is a corrected key. "Is the equation linear?" (209,
+    211) is ONE `multiplechoice` over `linear` and `not linear`; both keyed
+    ones are linear, so ruling 8's author item supplies the other verdict
+    with an equation written for the page, never the set's unkeyed 212.
+114. **The logistic equation** (4.4). A model to write (Checkpoint 4.14(a))
+    is ruling 54, the stem printing "$\tfrac{dP}{dt}=\ldots$"; a population
+    formula is ruling 106 in the letter the source's key uses (171 in $x$).
+    A calendar date computed from a model (199, "September 2008") asks the
+    time in years after the stem's own starting year. A comparison question
+    whose data would print the key (199: "world population reached 7 billion
+    on October 31, 2011") is left out of the stem and named in the footer.
+    The whooping-crane set (203 to 207) is ruling 44; the Student Project is
+    transcribed and not graded.
+115. **A time printed in two units** ("69 hours 5 minutes", "8 years 11
+    months"; 4.4's 175 and 177) is ruling 79's one `fillin` in the larger
+    unit. `verify:source-keys` reads such a print as a span, half a smaller
+    unit either way (`unitSpans`), and a key inside it agrees with the
+    source: 8.94 years needs no `DISCLOSED_DEVIATIONS` line and is no
+    erratum. A key outside the span is a corrected key: 4.3's 157, 24.91
+    hours from the exact constant against "24 hours 57 minutes" from a
+    rounded one, and 4.1's 59, 2 hours against "2 hours 1 minute".
+116. **A given the source omits, and a key that answers another question.**
+    A value or condition the key needs and the source never states is
+    supplied in the stem, with a visible Source note that prints no key and
+    a footer clause: $g$ and the radius's unit (4.3's 155), the room's
+    temperature (161), bare ground at time 0 (167), $y>0$ where the key
+    holds only those solutions (145). An assumption that only keeps a
+    formula defined ($k\ne1$ in 4.5's 261) takes the footer clause alone. A
+    printed answer that gives the amount where the question asks the
+    concentration (Checkpoint 4.12, 151) is two `fillin`s: the amount, the
+    source's key, then the concentration, a corrected key. One letter used
+    for two things in a stem (149's $d$) is reworded, with its footer
+    clause and erratum.
+117. **A thin section is not filled from unkeyed exercises.** Ruling 7 holds
+    when a page falls short of ruling 31's range and when it lacks a
+    verdict: an exercise the source leaves without an answer is never keyed
+    from a derivation, whoever derives it. A missing verdict or an unserved
+    objective is an author item (rulings 8 and 10); a short total stands
+    where the section's remaining keyed exercises are answered by a picture
+    alone, need software, or are defective. 4.4 has 22 graded items for that
+    reason; three unkeyed exercises (168, 172, 176) added to reach 25 were
+    taken out again.
 
 ## Figures
 

@@ -8,7 +8,7 @@ import {
   DISCLOSED_DEVIATIONS, MODEL_COVERAGE_FLOOR,
   answerValues, checkCorpus, compact, isLifeSciencesPage, judgeFillin, judgeMultipleChoice, judgeSelfcheck, judgeTextin,
   keyedOptionIndex, keyedOptionIndices, keyPrintedInBody, latexNumbers, latexShape, mathmlValues, numberWords,
-  mathLettersApart, pageItems, printedMath, readModule, skipLines, summaryLine, termAlternates, textNumbers, unitTotals, unprintableFillInTheBlank,
+  mathLettersApart, pageItems, printedMath, readModule, skipLines, summaryLine, termAlternates, textNumbers, unitSpans, unitTotals, unprintableFillInTheBlank,
   valuesAgree,
 } from './verify-source-keys.mjs';
 import { parseXml } from '../lib/openstax-source.mjs';
@@ -912,3 +912,13 @@ test('further items under only some parts of one multiple choice must be held in
   assert.deepEqual(items(page).map((item) => [item.type, Boolean(item.followup)]), [['multiplechoice', false], ['textin', true], ['textin', false]]);
 });
 
+
+test('a mixed-unit time spans half a smaller unit either way in the larger unit', () => {
+  const [[low, high]] = unitSpans('8 years 11 months');
+  assert.ok(Math.abs(low - (8 + 10.5 / 12)) < 1e-12 && Math.abs(high - (8 + 11.5 / 12)) < 1e-12);
+  assert.ok(8.94 >= low && 8.94 <= high, 'the larger-unit key of the logistic exercise lies in the span');
+  assert.ok(!(8.99 <= high), 'a key half a month past the print does not');
+  const [[from, to]] = unitSpans('24 hours 57 minutes');
+  assert.ok(24.95 >= from && 24.95 <= to && !(24.91 >= from));
+  assert.deepEqual(unitSpans('8 years; 11 months later; 3 hours 75 minutes'), []);
+});

@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 960
-- Sections changed upstream: 109
-- Content-level changes: 64
-- Markup/metadata-only changes: 45
+- Mapped local sections: 965
+- Sections changed upstream: 113
+- Content-level changes: 66
+- Markup/metadata-only changes: 47
 - Changed Try It records: 3
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -37,7 +37,7 @@
 - anatomy-physiology (`anatomy-physiology`): `716383a4c6c16037b14d75a156c65145e75e895e`
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 23 sections mapped
+- calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 28 sections mapped
 
 ## Changed mapped sections
 
@@ -339,6 +339,26 @@ Module `m53657`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-2 3.7 — [content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md](../../content/math/calculus-volume-2/03-techniques-of-integration/07-improper-integrals.md)
 
 Module `m53686`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 4.1 — [content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md](../../content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md)
+
+Module `m53697`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-2 4.2 — [content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md](../../content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md)
+
+Module `m53701`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-2 4.3 — [content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md](../../content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md)
+
+Module `m53704`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-2 4.5 — [content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md](../../content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md)
+
+Module `m53713`; content-changed. Changed lanes: title.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

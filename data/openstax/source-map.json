@@ -284,8 +284,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 3,
-      "mappedSections": 23
+      "localChapters": 4,
+      "mappedSections": 28
     }
   },
   "sections": [
@@ -5436,6 +5436,51 @@
       "moduleId": "m53686",
       "sourceTitle": "Improper Integrals",
       "moduleSha256": "59c9ff7dd8ddb1f93e761aad6e2fe489f47e448dd075f699d557461b97f3811d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "4.1",
+      "moduleId": "m53697",
+      "sourceTitle": "Basics of Differential Equations",
+      "moduleSha256": "6ab186c9da2540191d4f61503c9954ca55bf2928228f4556b27da5e466f16c86"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "4.2",
+      "moduleId": "m53701",
+      "sourceTitle": "Direction Fields and Numerical Methods",
+      "moduleSha256": "146e390e4543b40824f5254db84a7b7feb942d7f8b96f1dad1b02db52eea3b4d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "4.3",
+      "moduleId": "m53704",
+      "sourceTitle": "Separable Equations",
+      "moduleSha256": "62d6f65d3d0bd1704318a1e80444964ab8cd92ab69702d063b65f76f9e359b81"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "4.4",
+      "moduleId": "m53710",
+      "sourceTitle": "The Logistic Equation",
+      "moduleSha256": "46522fd61fcac4395a302fa07ecfd92e63b92c16e1904a27083cfeebecd2ab0e"
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-2",
+      "sourceSection": "4.5",
+      "moduleId": "m53713",
+      "sourceTitle": "First-Order Linear Equations",
+      "moduleSha256": "5a092e8b8be7ac7253c08629a8fb8803fec7ee4a133ef3e622b16ec03c8f28e5"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

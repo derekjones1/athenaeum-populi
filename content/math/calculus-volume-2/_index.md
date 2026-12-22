@@ -43,12 +43,12 @@ equations and in polar coordinates.
   integrals, trigonometric substitution, partial fractions, other
   strategies for integration, numerical integration, and improper
   integrals.
-
-## Planned contents
-
 - **Introduction to Differential Equations** — the basics of differential
   equations, direction fields and numerical methods, separable equations,
   the logistic equation, and first-order linear equations.
+
+## Planned contents
+
 - **Sequences and Series** — sequences, infinite series, the divergence and
   integral tests, comparison tests, alternating series, and the ratio and
   root tests.

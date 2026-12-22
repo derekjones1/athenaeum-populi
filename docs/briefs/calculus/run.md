@@ -27,6 +27,13 @@ are each announced by message first. The first to close out verifies and
 commits from a clean worktree of HEAD plus its own files (the other's
 pages left out), so its baselines count only what it commits.
 
+From Chapter 4's side of that run: a kit change (grader, figure engine,
+lint, gate) is built and tested by its agent in an isolated worktree and
+applied to the shared tree as a patch, after the message and on top of
+whatever the other session has uncommitted in the same file; its tests are
+run again there. A command that reads or rewrites the whole tree waits
+until the other session says its files are committed.
+
 ## 1. Prep (parent, with a Clerk for the checklist parts)
 
 1. `SP` = a fresh scratchpad directory. Copy `run-facts-template.md` to
@@ -66,6 +73,11 @@ pages left out), so its baselines count only what it commits.
    chapter's answer-key pages and renders them (`p-NNN.png`, `ak-NNN.png`);
    `… run-facts <V> <N>` prints the table rows for the run facts. A
    section's range runs to the next section's first page.
+   **Fetch the chapter's art too**: the scoped checkout holds no media, and
+   the PDF is older than the CNXML (Volume 2's Figure 4.3 is a different
+   family there). Download every image the modules name from the public
+   OpenStax repository at the pinned commit into `$SP/art/`, and name that
+   folder in every author and checker prompt.
 5. **Previews.** `python3 tools/source/cnxml-preview.py <module>/index.cnxml
    > $SP/src/<module>.preview.txt` per section. An image outside a
    `<figure>` — an exercise's own drawing — is printed `[MEDIA …]`: a
@@ -78,7 +90,8 @@ pages left out), so its baselines count only what it commits.
    with `title`, `source_section`, `weight`, and one line of body) and run
    `node tools/source/openstax-source.mjs build-map`, so an author's
    `source:diff` reads the page from its first draft. List the sections on
-   the chapter landing and remove its `authoring_status`.
+   the chapter landing and remove its `authoring_status`; each bullet is
+   `- **Title** — description` (lint).
 8. A chapter of more than five sections is run as two waves: the first
    through the solve, then the rest with its lessons in the run facts.
    Chapter 4 ran ten authors in one wave and met the usage limit twice
@@ -105,6 +118,14 @@ lost. A rule that fired on sound content is narrowed by the parent, with a test,
 before the fix round — never worked around on the page. The parent states
 no per-group cap on Practice: the section total of `calculus.md` ruling 31
 governs.
+
+The parent opens and re-reads a numbered ruling before it cites one or
+writes a run ruling beside it. In Volume 2's Chapter 4 three of the
+parent's own rulings contradicted the book's: two set ruling 7 aside
+(unkeyed exercises keyed to fill 4.4, and 4.5's 212 for a second verdict)
+and one ruling 52 (the "never" exercise of 4.1's time set given its own
+component). Checkers found the 4.1 and 4.4 ones after the pages were built
+on them.
 
 ## 3. The independent check
 
@@ -137,7 +158,9 @@ Run `npm run verify:source-keys` here too: a key the gate cannot pair with
 the source's print (6.5: a fraction the source writes with a slash, an
 exact key beside the source's rounded figure in `accept`) is a gate
 reading to add or a disclosed deviation, and either is cheaper before the
-solve than at close-out.
+solve than at close-out. A time the source prints in two units ("8 years 11
+months") is confirmed by the gate's own span reading (`calculus.md`, ruling
+115), not by a deviation line.
 A sound coincidence — the key IS a number the stem prints, by the
 mathematics (a limit of 1 at $x=1$; $s(0)=a$ with the position given) —
 is the parent's entry in `SOUND_COINCIDENCES` with its reason; anything
@@ -304,3 +327,14 @@ twice); the errata Clerk 139k — about 3.6 million. The fourteen derived
 sections of Chapters 1 and 2 cost no agent. The parent made the kit's
 changes itself (the shared-section tool's links, the replay's origin
 lookup, the grader's unbraced function power).
+
+Volume 2, Chapter 4, five sections in one wave (December 21–22, 2026),
+each agent's figure as written to `PARENT-NOTES.md`:
+authors 348k, 360k, 338k, 343k, and 359k across three to four rounds (4,
+22, 3, 5, and 3 figures); checkers 217k, 242k, 225k, 261k, and 273k; the
+re-checker 215k; the blind solver 186k (168 items) and a second on three
+reworded items 91k; the errata Clerk 198k — about 3.65 million, and 564k
+more for the kit (the grader agent 281k, the engine agent 283k), about 4.2
+million with it. The parent made two small gate changes itself (the
+source-key span reading, one sound coincidence). The close-out
+documentation agent cost 214k.

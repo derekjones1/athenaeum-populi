@@ -17233,6 +17233,591 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4506,
       "rationale": "The instruction says every integral of its set has an infinite discontinuity, which is false for two of them. The page leaves the sentence out, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571232747"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4540,
+      "rationale": "The baseball example announces an initial-value problem and prints none. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571207187"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4541,
+      "rationale": "The integrand in the baseball example has no parentheses. The page adds them, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571122530"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4542,
+      "rationale": "Two references in an initial-value example point to the equation with two constants. The page points to the equation with one, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571041164"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4544,
+      "rationale": "The question on the Mars ball gives Earth’s value of g for Mars and does not name Earth. The page names Earth, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571041164"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4545,
+      "rationale": "The printed 52.354 meters is what g = 9.81 gives; the stated values give 52.321, which the page keys, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571335736"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4546,
+      "rationale": "The printed distance ends in 3/π², so it is not zero at t = 0; the page keys 15/π², with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571335736"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4547,
+      "rationale": "The printed time, 2 hours 1 minute, follows from the wrong constant; the page keys 2 hours, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/01-basics-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53697",
+      "sourceElementIds": [
+        "fs-id1170571277917"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4548,
+      "rationale": "The second solution is printed as y = x in a problem in t. The page keys t, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170573255134"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4600,
+      "rationale": "The checkpoint’s answer classifies the equilibrium solutions without saying where, and the factor x + 5 changes sign at x = −5. The page’s questions say x > −5, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170573401360"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4550,
+      "rationale": "The Euler table’s values y6 to y10 are wrong. The page prints the computed values, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170570999107"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4551,
+      "rationale": "The Euler’s Method example says “with n = 0” where the first use is n = 1. The page writes n = 1, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170573721407"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4552,
+      "rationale": "The exact value is printed as 2, the initial value; the solution gives 7/3 at t = 1, which the page keys, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170573736135"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4553,
+      "rationale": "The exact value is printed as −1/2; the stated solution gives −9/2 at t = 1, which the page keys, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170571433817"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4554,
+      "rationale": "The solution is labelled y′. The page asks for y, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/02-direction-fields-and-numerical-methods.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53701",
+      "sourceElementIds": [
+        "fs-id1170571021757"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4557,
+      "rationale": "The answer prints a power of e for a power of ten. The page keys 4.0741×10⁻¹⁰, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571369024"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4558,
+      "rationale": "Step 5 of the initial-value example leaves the x off 12x in an exponent. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571052876"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4559,
+      "rationale": "The brine-tank limit drops its limit sign on the right. The page supplies it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571198014"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4560,
+      "rationale": "The pizza example prints 6.12 minutes for 6.126…. The page prints 6.13, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571198014",
+        "fs-id1170571110821"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4561,
+      "rationale": "The pizza example and the cake checkpoint’s hint link an integral where the initial-value problem of Newton’s law of cooling is meant. The page points to that problem, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571290127"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4562,
+      "rationale": "The checkpoint gives the amount of salt as its concentration. The page asks both, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571503132"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4563,
+      "rationale": "The answer gives the amount of salt where the concentration is asked, and writes x for t. The page asks both in t, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571227046"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4564,
+      "rationale": "The answer keeps an arbitrary constant although the initial condition fixes it. The page keys 1 − e^(−t), with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571169446"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4565,
+      "rationale": "The answer gives only the positive solutions. The page asks for y > 0, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571146758"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4566,
+      "rationale": "The printed 24 hours 57 minutes comes from a rounded cooling constant. The page keys 24.91 hours, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170570991542"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4567,
+      "rationale": "The coffee exercise gives no room temperature. The page supplies 20°C from the first exercise of its set, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170573756861"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4568,
+      "rationale": "The tank’s radius has no unit and g has no value. The page supplies both in the exercise that asks the draining time, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170573742107"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4569,
+      "rationale": "The leaf-litter exercise does not say the ground starts bare, which its answer assumes. The page states it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571334905"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4570,
+      "rationale": "The drug exercise uses d for both the amount of drug and the constant of proportionality. The page uses it only for the constant, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571302542"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4571,
+      "rationale": "The first example defines C2 with a small c in the exponent. The page writes the capital, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/03-separable-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53704",
+      "sourceElementIds": [
+        "fs-id1170571101640"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4572,
+      "rationale": "A stray period follows “Step 4” in the strategy note. The page drops it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1167024121600"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4573,
+      "rationale": "The checkpoint’s answer drops the factor P from the logistic equation. The page keys it with P, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170572134608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4574,
+      "rationale": "A stray minus sign stands before the third expression for P(t). The page removes it, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571610954"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4575,
+      "rationale": "The constant C1 is defined with a small c. The page writes C, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571592911",
+        "CNX_Calc_Figure_08_04_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4576,
+      "rationale": "The exponential curve drawn is not the one with initial population 900,000 that the text and caption name. The page draws the source’s curve and says how it differs, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571637513"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4577,
+      "rationale": "Step 2 of the deer example says “multiply both sides by” and names nothing. The page supplies dt, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571637513"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4578,
+      "rationale": "The deer example says “solve for” and names nothing. The page supplies P, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170572601342"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4579,
+      "rationale": "For 400 trout a year the answer names one semi-stable equilibrium where there are two, unstable and stable. The page keys both, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571616654"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4580,
+      "rationale": "The printed solution does not have the initial value 2,000. The page keys the solution of the stated problem, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/04-the-logistic-equation.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53710",
+      "sourceElementIds": [
+        "fs-id1170571597413"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4582,
+      "rationale": "The printed date, September 2008, is not what the exercise’s numbers give. The page keys 52.79 years after 1959, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572290309"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4583,
+      "rationale": "The printed integrating factor −ln(cosh x) is the exponent. The page keys sech x, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170571553391"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4584,
+      "rationale": "Step 5 of the circuit example names the initial condition v(0) = 2 from another example. The page writes i(0) = 0, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170571829525"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4586,
+      "rationale": "The last line of the racquetball example leaves t unsubstituted. The page substitutes 0.104, with a visible Source note and a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_08_05_003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4585,
+      "rationale": "The graph of the current leaves out the exponential term. The page draws the solution, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572539811"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4587,
+      "rationale": "An equals sign stands inside an exponent in the analysis of the first solved equation. The page sets it on the line, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572130093"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4588,
+      "rationale": "“The left-hand side” links the standard form instead of the multiplied equation. The page words it for the equation meant, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572554001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4589,
+      "rationale": "“Inside the brackets in” links an equation with no brackets. The page words it for the solution formula, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572539811"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4590,
+      "rationale": "The analysis links an equation that is not the formula for the integrating factor. The page words it for the formula meant, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170571681325"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4591,
+      "rationale": "The circuits passage links the solution formula where it rewrites the circuit equation. The page words it for the equation meant, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170571553391"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4592,
+      "rationale": "The circuit example links the equation with a capacitor for a circuit without one. The page words it for the equation meant, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572241891"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4593,
+      "rationale": "The circuit checkpoint’s hint links the LR equation for an RC circuit. The page names the RC equation, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572447597"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4594,
+      "rationale": "The penny checkpoint’s hint links the standard-form example instead of the racquetball one. The page names the racquetball example, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170572505498"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4595,
+      "rationale": "No comma separates the equation from its initial condition. The page adds it, with a footer clause. Decided December 21, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/04-introduction-to-differential-equations/05-first-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53713",
+      "sourceElementIds": [
+        "fs-id1170571814983"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4599,
+      "rationale": "The exercise says “your equation for terminal velocity” where the velocity equation is meant. The page words it so, with a footer clause. Decided December 21, 2026."
     }
   ]
 }

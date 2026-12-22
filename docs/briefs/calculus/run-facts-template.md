@@ -20,6 +20,22 @@ is true of THIS run only; the book's standing rules are
 |---|---|---|---|
 | <N.M Title> | <m…> | `<NN-slug>/<MM-slug>.md` | <first–last; the last page is the next section's first> |
 
+Source art: `$SP/art/` (the chapter's image files at the pinned commit,
+`run.md` §1 step 4; the PDF is older and its art can differ).
+
+## Another session is authoring in this worktree
+
+<Delete this section when no other session is running (`run.md`, "Two
+sessions in one worktree").> A second session is authoring `<folder>` and
+holds uncommitted files under `<folders>`. Every agent of this run writes
+only its own page and files under `$SP`; reports a needed change to any
+other file to the parent instead of making it; runs no git command that
+changes state and no whole-tree regenerating command (`baseline:update`,
+`ledger:merge`, `build-map`, `calculus-shared.mjs write`, the upstream
+audit); and reports a gate that fails on a path outside its chapter folder
+in one line without fixing it. Errata numbers for this run start at
+`<number>`, ruling numbers at `<number>`.
+
 ## What this chapter holds that the rulings may not cover
 
 <From the prep scan: note classes, exercise instructions, and answer shapes

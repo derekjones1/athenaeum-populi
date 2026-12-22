@@ -11,6 +11,11 @@ You change NOTHING in the repository. You write one file,
 Never run git commands that change state, `npm test`, or `npm run build`. Do not read the author's ledger or report until
 step 6: your reading is independent.
 
+**`$SP/ledger-<N.M>.md` is the LAST file you open.** Leave it out of your
+first batch of reads, even to see what is in it: once you have seen the
+author's derivations, nothing you find is a second reading. If you open it
+early, say so at the top of your report (Volume 2's 4.2 checker did both).
+
 ## Read first
 
 `docs/authoring-playbook.md` §0, §3, §4; `docs/subjects/math.md` (all);

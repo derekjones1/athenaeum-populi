@@ -101,6 +101,12 @@ element the table does not cover; do not improvise one.
   that offers non-existence are the same on every item; a hint never names
   what the item above it asks.
 - Probe the SOURCE's own writing of every key, not only yours.
+- A general solution of a differential equation (`calculus.md`, ruling
+  107): probe also the writing your own method arrives at, bars and all
+  (`C|x|e^{-1/x}` from separating the variables), and the same typed with
+  `\left|…\right|`, which is what the keyboard types. A right one that
+  grades `incorrect` goes in `accept`, or to the parent as a grader fault
+  (Volume 2's 4.3, exercises 123 and 129).
 - An antiderivative key holding a logarithm or an inverse hyperbolic
   function: probe the same answer with the logarithm's bars dropped, with
   the constant factor inside the logarithm dropped (`\ln|x+\sqrt{x^2-a^2}|`

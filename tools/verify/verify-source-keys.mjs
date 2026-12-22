@@ -3528,6 +3528,7 @@ export function readModule(xml) {
       problemValues: problem ? mathmlValues(problem) : [],
       problemShape: problem ? mathmlShape(problem) : [0, 0, 0, 0],
       solutionValues: solution ? mathmlValues(solution).concat(unitTotals(solutionText)) : [],
+      solutionSpans: solution ? unitSpans(solutionText) : [],
       // A problem that shows a figure may be answered from a figure the page
       // draws differently (its own graph, its own fraction diagram), so its
       // solution cannot confirm the page's key.
@@ -4309,6 +4310,21 @@ export function unitTotals(text) {
   return totals;
 }
 
+/** A mixed-unit time's span in the LARGER unit, half a smaller unit either
+ * way: "8 years 11 months" is 8.875 to 8.9583 years, "2 hours 15 minutes" is
+ * 2.2417 to 2.2583 hours. A page that keys the time as one number in the
+ * larger unit (Calculus, ruling 79: 8.94 years where the model gives 8.9357)
+ * agrees with a source that prints it to the smaller unit when its key lies
+ * in the span. */
+export function unitSpans(text) {
+  const spans = [];
+  const plain = String(text).replace(/[\u2212\u2013]/g, '-');
+  const push = (whole, part, per) => { if (part < per) spans.push([whole + (part - 0.5) / per, whole + (part + 0.5) / per]); };
+  for (const m of plain.matchAll(/(\d+)\s*(?:years?|yr)\.?\s*(?:,|and)?\s*(\d+)\s*(?:months?|mo)\b/gi)) push(Number(m[1]), Number(m[2]), 12);
+  for (const m of plain.matchAll(/(\d+)\s*(?:hours?|hr|h)\.?\s*(?:,|and)?\s*(\d+)\s*(?:minutes?|min)\b/gi)) push(Number(m[1]), Number(m[2]), 60);
+  return spans;
+}
+
 /** Numbers and number words in the order the text prints them — order is
  * what tells a Try It from the Example it shadows. */
 export function proseValues(text) {
@@ -4534,7 +4550,8 @@ export function judgeFillin(item, source) {
   // positive key against a printed negative still differs.
   const signedRate = /\bnegative if the quantity is decreasing\b/.test(String(item.question));
   const sizeAgrees = (value, printed) => signedRate && value < 0 && printed > 0 && valuesAgree(-value, printed);
-  const missing = candidates.filter((value) => !exercise.solutionValues.some((printed) => valuesAgree(value, printed) || sizeAgrees(value, printed)));
+  const inSpan = (value) => (exercise.solutionSpans || []).some(([low, high]) => value >= low - 1e-9 && value <= high + 1e-9);
+  const missing = candidates.filter((value) => !inSpan(value) && !exercise.solutionValues.some((printed) => valuesAgree(value, printed) || sizeAgrees(value, printed)));
   // A fill-in that keeps the source's print as an `accept` member grades the
   // source's own answer correct: the key beside it is the unrounded value of
   // a figure the source prints "approximately" (Calculus Volume 1, Checkpoint
