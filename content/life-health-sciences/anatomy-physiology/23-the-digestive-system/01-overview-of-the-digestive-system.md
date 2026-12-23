@@ -71,15 +71,15 @@ The **mucosa** is referred to as a mucous membrane, because mucus production is 
 
 As its name implies, the **submucosa** lies immediately beneath the mucosa. A broad layer of dense connective tissue, it connects the overlying mucosa to the underlying muscularis. It includes blood and lymphatic vessels (which transport absorbed nutrients), and a scattering of submucosal glands that release digestive secretions. Additionally, it serves as a conduit for a dense branching network of nerves, the submucosal plexus, which functions as described below.
 
-*Source note: the source’s text says that the submucosa is “a broad layer of loose connective tissue”. The page says “dense connective tissue”, as the module’s own key term for the submucosa (“layer of dense connective tissue”) and the printed edition of the book say.*
+*Source note:* The source’s text says that the submucosa is “a broad layer of loose connective tissue”. The page says “dense connective tissue”, as the module’s own key term for the submucosa (“layer of dense connective tissue”) and the printed edition of the book say.
 
 The third layer of the alimentary canal is the **muscularis** (also called the muscularis externa). The muscularis in the small intestine is made up of a double layer of smooth muscle: an inner circular layer and an outer longitudinal layer. The contractions of these layers promote mechanical digestion, expose more of the food to digestive chemicals, and move the food along the canal. In the most proximal and distal regions of the alimentary canal, including the mouth, pharynx, upper part of the esophagus, and external anal sphincter, the muscularis is made up of skeletal muscle, which gives you voluntary control over swallowing and defecation. The basic two-layer structure found in the small intestine is modified in the organs proximal and distal to it. The stomach is equipped for its churning function by the addition of a third layer, the oblique muscle. While the colon has two layers like the small intestine, its longitudinal layer is segregated into three narrow parallel bands, the teniae coli, which make it look like a series of pouches rather than a simple tube.
 
-*Source note: the source says “anterior part of the esophagus” in this paragraph and “the more anterior parts of the alimentary canal” in Blood Supply below. The page says “upper part of the esophagus” and “the more proximal parts”, since the parts meant lie toward the mouth end of the canal, not toward the front of the body, and [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) says that in the upper third of the esophagus the muscularis is skeletal muscle.*
+*Source note:* The source says “anterior part of the esophagus” in this paragraph and “the more anterior parts of the alimentary canal” in Blood Supply below. The page says “upper part of the esophagus” and “the more proximal parts”, since the parts meant lie toward the mouth end of the canal, not toward the front of the body, and [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) says that in the upper third of the esophagus the muscularis is skeletal muscle.
 
 The **serosa** is the portion of the alimentary canal superficial to the muscularis. Present only in the region of the alimentary canal within the abdominal cavity, it consists of a layer of visceral peritoneum overlying a layer of loose connective tissue. Instead of serosa, the mouth, pharynx, and esophagus have a sheath of loose connective tissue called the adventitia. These tissues serve to hold the alimentary canal in place near the ventral surface of the vertebral column.
 
-*Source note: the source says that the mouth, pharynx, and esophagus have “a dense sheath of collagen fibers called the adventitia”. The page says “a sheath of loose connective tissue”, as [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) describes “the loose connective tissue of the adventitia”.*
+*Source note:* The source says that the mouth, pharynx, and esophagus have “a dense sheath of collagen fibers called the adventitia”. The page says “a sheath of loose connective tissue”, as [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) describes “the loose connective tissue of the adventitia”.
 
 ## Nerve Supply
 
@@ -129,7 +129,7 @@ The visceral peritoneum includes multiple large folds that envelope various abdo
 By clicking on this [link (a short video of food’s passage from the mouth to the intestine)](http://openstax.org/l/fooddigestion) you can watch a short video of what happens to the food you eat, as it passes from your mouth to your intestine. Along the way, note how the food changes consistency and form. How does this change in consistency facilitate your gaining nutrients from food?
 {{< /callout >}}
 
-*Source note: the source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.*
+*Source note:* The source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.
 
 ## Summary
 

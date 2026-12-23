@@ -27,7 +27,7 @@ On average, a person needs 1,500 to 2,000 calories per day to sustain (or carry 
 
 The type of food ingested also affects the body’s metabolic rate. Processing of carbohydrates requires less energy than processing of proteins. In fact, the processing of fats requires the least amount of energy, whereas the processing of proteins demands the most energy. In general, the amount of calories ingested and the amount of calories burned determines the overall weight. To lose weight, the number of calories burned per day must exceed the number ingested. Calories are in almost everything you ingest, so when considering calorie intake, beverages must also be considered.
 
-*Source note: the source says that the breakdown of carbohydrates requires the least amount of energy. The page says fats, since the energy the body spends processing food is lowest for fats, intermediate for carbohydrates, and highest for proteins (Westerterp, 2004, doi:10.1186/1743-7075-1-5).*
+*Source note:* The source says that the breakdown of carbohydrates requires the least amount of energy. The page says fats, since the energy the body spends processing food is lowest for fats, intermediate for carbohydrates, and highest for proteins (Westerterp, 2004, doi:10.1186/1743-7075-1-5).
 
 To help provide guidelines regarding the types and quantities of food that should be eaten every day, the USDA has updated their food guidelines from MyPyramid to MyPlate. They have put the recommended elements of a healthy meal into the context of a place setting of food. MyPlate categorizes food into the standard six food groups: fruits, vegetables, grains, protein foods, dairy, and oils. The accompanying website gives clear recommendations regarding quantity and type of each food that you should consume each day, as well as identifying which foods belong in each category. The accompanying graphic (see the figure below) gives a clear visual with general recommendations for a healthy and balanced meal. The guidelines recommend to “Make half your plate fruits and vegetables.” The other half is grains and protein, with a slightly higher quantity of grains than protein. Dairy products are represented by a drink, but the quantity can be applied to other dairy products as well.
 
@@ -37,18 +37,18 @@ The U.S. Department of Agriculture developed food guidelines called MyPlate to h
 
 ChooseMyPlate.gov provides extensive online resources for planning a healthy diet and lifestyle, including offering weight management tips and recommendations for physical activity. It also included the SuperTracker, a web-based application to help you analyze your own diet and physical activity, until USDA discontinued it in 2018.
 
-*Source note: the source says that the site “also includes” the SuperTracker; the USDA discontinued the application on June 30, 2018, so the page puts the sentence in the past tense.*
+*Source note:* The source says that the site “also includes” the SuperTracker; the USDA discontinued the application on June 30, 2018, so the page puts the sentence in the past tense.
 
 {{< callout type="info" >}}
 **Everyday Connection.** *Metabolism and Obesity.*
 
 Obesity in the United States is epidemic. The rate of obesity has been steadily rising since the 1980s. In 1990, no state reported that 15 percent or more of its population was obese, and ten states reported less than 10 percent. By 2010, the U.S. Centers for Disease Control and Prevention reported that nearly 36 percent of adults over 20 years old were obese and an additional 33 percent were overweight, leaving only about 30 percent of the population at a healthy weight. These studies find the highest levels of obesity are concentrated in the southern states. They also find the level of childhood obesity is rising.
 
-*Source note: the source says that in the 1990s most states reported less than 10 percent of their populations obese, the highest rate being 15 percent. The page gives the CDC’s figures for 1990: ten states under 10 percent and none at 15 percent or more.*
+*Source note:* The source says that in the 1990s most states reported less than 10 percent of their populations obese, the highest rate being 15 percent. The page gives the CDC’s figures for 1990: ten states under 10 percent and none at 15 percent or more.
 
 Obesity is defined by the **body mass index (BMI)**, which is a measure of a person’s weight in kilograms divided by height in meters squared. The normal, or healthy, BMI range is between 18.5 and 24.9 kg/m². Overweight is defined as a BMI of 25 to 29.9 kg/m², and obesity is considered to be a BMI greater than 30 kg/m². Obesity can arise from a number of factors, including overeating, poor diet, sedentary lifestyle, limited sleep, genetic factors, and even diseases or drugs. Severe obesity (morbid obesity) or long-term obesity can result in serious medical conditions, including coronary heart disease; type 2 diabetes; endometrial, breast, or colon cancer; hypertension (high blood pressure); dyslipidemia (high cholesterol or elevated triglycerides); stroke; liver disease; gall bladder disease; sleep apnea or respiratory diseases; osteoarthritis; and infertility. Research has shown that losing weight can help reduce or reverse the complications associated with these conditions.
 
-*Source note: the source gives the healthy range’s lower bound as 18; the page gives 18.5, the CDC’s lower bound for a healthy adult weight, as it does in the Key terms.*
+*Source note:* The source gives the healthy range’s lower bound as 18; the page gives 18.5, the CDC’s lower bound for a healthy adult weight, as it does in the Key terms.
 {{< /callout >}}
 
 ## Vitamins
@@ -122,7 +122,7 @@ Like vitamins, minerals can be consumed in toxic quantities (although it is rare
 - Nutrition and diet affect your metabolism. More energy is required to break down proteins than carbohydrates or fats; however, all excess calories that are ingested will be stored as fat in the body. On average, a person requires 1,500 to 2,000 calories for normal daily activity, although routine exercise will increase that amount. If you ingest more than that, the remainder is stored for later use. Conversely, if you ingest less than that, the energy stores in your body will be depleted. Both the quantity and quality of the food you eat affect your metabolism and can affect your overall health. Eating too much or too little can result in serious medical conditions, including cardiovascular disease, cancer, and diabetes.
 - Vitamins and minerals are essential parts of the diet. They are needed for the proper function of metabolic pathways in the body. Water-soluble vitamins are not stored in the body, so they must be obtained regularly from the diet or synthesized from precursors available in the diet. Minerals are also obtained from the diet, but they are also stored, primarily in skeletal tissues.
 
-*Source note: the source’s Summary says that more energy is required to break down fats and proteins than carbohydrates, and that vitamins are not stored in the body. The page corrects the first to proteins, as the Food and Metabolism note above explains, and limits the second to the water-soluble vitamins, since the fat-soluble vitamins accumulate in the body’s lipid stores, as the Vitamins section says.*
+*Source note:* The source’s Summary says that more energy is required to break down fats and proteins than carbohydrates, and that vitamins are not stored in the body. The page corrects the first to proteins, as the Food and Metabolism note above explains, and limits the second to the water-soluble vitamins, since the fat-soluble vitamins accumulate in the body’s lipid stores, as the Vitamins section says.
 
 ## Key terms
 
@@ -131,7 +131,7 @@ Like vitamins, minerals can be consumed in toxic quantities (although it is rare
 - **minerals** — inorganic compounds required by the body to ensure proper function of the body.
 - **vitamins** — organic compounds required by the body to perform biochemical reactions like metabolism and bone, cell, and tissue growth.
 
-*Source note: the source’s glossary gives the normal-weight range as 18–24.9; the page gives 18.5–24.9, the CDC’s healthy-weight range.*
+*Source note:* The source’s glossary gives the normal-weight range as 18–24.9; the page gives 18.5–24.9, the CDC’s healthy-weight range.
 
 ## Practice
 
@@ -224,7 +224,7 @@ improper eye development or sight
 all of the above
 {{< /multiplechoice >}}
 
-*Source note: the source’s first option is replaced, since the vitamin A row of the vitamin tables lists bone development among the vitamin’s functions, which made that option true as well.*
+*Source note:* The source’s first option is replaced, since the vitamin A row of the vitamin tables lists bone development among the vitamin’s functions, which made that option true as well.
 
 {{< multiplechoice
   question="Rickets results in improper bone development in children that arises from the malabsorption of calcium and a deficiency in ________."

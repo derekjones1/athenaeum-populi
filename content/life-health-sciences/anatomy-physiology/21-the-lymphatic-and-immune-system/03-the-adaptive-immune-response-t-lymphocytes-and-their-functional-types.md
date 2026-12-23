@@ -97,7 +97,7 @@ Immature T-cells, called thymocytes, enter the thymus and go through a series of
 
 The surviving double positives then move from the cortex to the junction between the cortex and medulla. It is here that negative selection takes place. In **negative selection**, self-antigens are brought into the thymus from other parts of the body by professional antigen-presenting cells. The T cells that bind to these self-antigens are selected for negatively and are killed by apoptosis. In summary, the only T cells left are those that can bind to MHC molecules of the body with foreign antigens presented on their binding clefts, preventing an attack on one’s own body tissues, at least under normal circumstances. Tolerance can be broken, however, by the development of an autoimmune response, to be discussed later in this chapter.
 
-*Source note: the source says that positive selection acts on “double-negative thymocytes” and that only “later” do the cells become double positives that express both CD4 and CD8 and move to the junction between the cortex and medulla. The page says the thymocytes arrive in the cortex as double negatives, become double positives there, and undergo positive selection as double positives, the surviving double positives then moving to that junction: the module’s own figure of T cell differentiation in the thymus labels the thymocyte that binds MHC in positive selection CD4⁺ CD8⁺, and the immunology literature agrees (Trends in Immunology, 2020, doi:10.1016/j.it.2020.09.006).*
+*Source note:* The source says that positive selection acts on “double-negative thymocytes” and that only “later” do the cells become double positives that express both CD4 and CD8 and move to the junction between the cortex and medulla. The page says the thymocytes arrive in the cortex as double negatives, become double positives there, and undergo positive selection as double positives, the surviving double positives then moving to that junction: the module’s own figure of T cell differentiation in the thymus labels the thymocyte that binds MHC in positive selection CD4⁺ CD8⁺, and the immunology literature agrees (Trends in Immunology, 2020, doi:10.1016/j.it.2020.09.006).
 
 The cells that leave the thymus become single positives, expressing either CD4 or CD8, but not both (see the figure above). The CD4⁺ T cells will bind to class II MHC and the CD8⁺ cells will bind to class I MHC. The discussion that follows explains the functions of these molecules and how they can be used to differentiate between the different T cell functional types.
 
@@ -158,7 +158,7 @@ Not only do T cells directly destroy pathogens, but they regulate nearly all oth
 | Th2 | B cell | Helper inducer | Extracellular | CD4 | Class II | IL-4, IL-6, IL-10, and others |
 | Treg | Th cell | Suppressor | None | CD4, CD25 | ? | TGF-β and IL-10 |
 
-*Source note: the source’s table gives the Th1 row’s pathogen as “Extracellular”. The page prints “Intracellular”: Section 21.5 of this book has infected macrophages, receiving cytokine signals from Th1 cells, turn on a metabolism that is hostile to intracellular bacteria.*
+*Source note:* The source’s table gives the Th1 row’s pathogen as “Extracellular”. The page prints “Intracellular”: Section 21.5 of this book has infected macrophages, receiving cytokine signals from Th1 cells, turn on a metabolism that is hostile to intracellular bacteria.
 
 ## Summary
 
@@ -308,7 +308,7 @@ clonal expansion.
 clonal selection.
 {{< /multiplechoice >}}
 
-*Source note: the source’s third option, “tolerance.”, is replaced by “clonal expansion.” because the module calls the process of eliminating T cells that might attack the cells of one’s own body T cell tolerance, which made that option a second correct answer.*
+*Source note:* The source’s third option, “tolerance.”, is replaced by “clonal expansion.” because the module calls the process of eliminating T cells that might attack the cells of one’s own body T cell tolerance, which made that option a second correct answer.
 
 ### Describe the major T cell types and their functions
 

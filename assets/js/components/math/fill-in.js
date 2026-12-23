@@ -27,7 +27,7 @@ import { mountHintToggle } from '../../lib/shared/hint-toggle.mjs';
 import { TONE } from '../../lib/shared/colors.mjs';
 import { focusGuard } from '../../lib/shared/focus.mjs';
 import { announceCorrect } from '../../lib/shared/item-events.mjs';
-import { fractionHoldsSeparator, FRACTION_CARET_HELP } from '../../lib/math/fraction-caret.mjs';
+import { typingHelp } from '../../lib/math/fraction-caret.mjs';
 import { fieldSettings } from '../../lib/math/field-settings.mjs';
 
 
@@ -125,7 +125,7 @@ class FillInElement extends HTMLElement {
     // --- typing help -------------------------------------------------------
     // One line, shown only while it applies: a comma, an equals sign,
     // or an inequality sign typed with the caret still under a fraction's bar
-    // (lib/math/fraction-caret.mjs).
+    // or still raised in an exponent (lib/math/fraction-caret.mjs).
     // Its own polite region, so it is said once when it appears and the
     // verdict line stays the verdict's.
     const help = document.createElement('p');
@@ -222,7 +222,7 @@ class FillInElement extends HTMLElement {
 
   /** Show the typing help while the field holds what it describes; empty otherwise. */
   _showTypingHelp() {
-    const text = !this.done && fractionHoldsSeparator(this.field.value ?? '') ? FRACTION_CARET_HELP : '';
+    const text = this.done ? '' : typingHelp(this.field.value ?? '');
     if (this.help.textContent !== text) this.help.textContent = text;
   }
 

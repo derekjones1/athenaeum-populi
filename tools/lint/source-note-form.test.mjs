@@ -1,8 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { SOURCE_NOTE_FORM_EXEMPT, SOURCE_NOTE_KEY_PENDING, sourceNoteFormHits, sourceNoteFormInScope } from './source-note-form.mjs';
+import { sourceNoteFormHits } from './source-note-form.mjs';
 import { lintLeaks } from './lints-leaks.mjs';
 
 const CH6 = 'content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md';
@@ -60,7 +58,7 @@ test('a Source note that starts inside a line is an error in every form, the rig
     assert.equal(errors.length, 1, note);
     assert.match(errors[0], /^L3: .*starts inside a line/, note);
     assert.equal(sourceNoteFormHits(src)[0].index, src.indexOf(note), note);
-    assert.deepEqual(formErrors(src, 'content/life-health-sciences/biology/01-a/01-b.md'), [], 'exempt shelf');
+    assert.equal(formErrors(src, 'content/life-health-sciences/biology/01-a/01-b.md').length, 1, 'life sciences too');
   }
   assert.equal(formErrors(page(`3. The matrix has none. *(Source note: ${SENTENCE})*`)).length, 1, 'in a list item');
   assert.deepEqual(formErrors(page('3. The matrix has none.\n\n   *Source note:* The source prints a minus sign.')), [], 'its own paragraph in a list item');
@@ -83,18 +81,16 @@ test('"source note" in prose, a footer, a comment, or code is not flagged', () =
   }
 });
 
-test('the form is an error on every page outside the exempt list', () => {
-  for (const file of [CH6, CHEM, NEW, 'content/math/calculus-volume-3/knowledge-check-05-06.md', `/Users/x/repo/${CH6}`]) {
-    assert.equal(formErrors(page(WRONG[0]), file).length, 1, file);
-  }
-  const root = fileURLToPath(new URL('../../content/', import.meta.url));
-  for (const prefix of SOURCE_NOTE_FORM_EXEMPT) {
-    assert.equal(sourceNoteFormInScope(`content/${prefix}01-x.md`), false, prefix);
-    assert.ok(existsSync(root + prefix), `${prefix} names a directory`);
+test('the form is an error on every page of every book', () => {
+  // The three life-sciences books were exempt until their 587 notes were swept (December 23, 2026).
+  const LIFE = ['anatomy-physiology/22-the-respiratory-system/04-gas-exchange.md', 'biology/01-a/01-b.md', 'microbiology/01-a/01-b.md']
+    .map((path) => `content/life-health-sciences/${path}`);
+  for (const file of [CH6, CHEM, NEW, ...LIFE, 'content/math/calculus-volume-3/knowledge-check-05-06.md', `/Users/x/repo/${CH6}`]) {
+    for (const note of WRONG) assert.equal(formErrors(page(note), file).length, 1, `${file}: ${note}`);
   }
 });
 
-test('a note in another form is still read for a printed key, on exempt books too', () => {
+test('a note in another form is still read for a printed key, on every book', () => {
   const fill = '{{< fillin\n  question="Find the time."\n  answer="17.5"\n  hint="Reread the example."\n>}}';
   const keyErrors = (note, file) => lintLeaks(`## Practice\n\n### Integrate\n\n${fill}\n\n${note}\n`, file).errors
     .filter((e) => /a Source note prints "17\.5"/.test(e));
@@ -106,9 +102,10 @@ test('a note in another form is still read for a printed key, on exempt books to
   for (const note of forms.filter((form) => /^[*_(<S]/.test(form))) {
     assert.equal(keyErrors(`The answer is checked. ${note}`, CH6).length, 1, `inside a line: ${note}`);
   }
-  for (const path of SOURCE_NOTE_KEY_PENDING) {
-    assert.equal(keyErrors('*Source note: the source prints 17.5 seconds.*', `content/${path}`).length, 0, path);
-    assert.equal(keyErrors('*Source note:* The source prints 17.5 seconds.', `content/${path}`).length, 1, `${path}: the right form is read`);
+  // The two pages once let by for a whole-italic note (Anatomy and Physiology 22.4 and 22.5) are read like any other.
+  for (const page22 of ['04-gas-exchange.md', '05-transport-of-gases.md']) {
+    const file = `content/life-health-sciences/anatomy-physiology/22-the-respiratory-system/${page22}`;
+    for (const note of forms) assert.equal(keyErrors(note, file).length, 1, `${file}: ${note}`);
   }
   assert.equal(keyErrors('A source note may say 17.5 seconds.', CH6).length, 0, 'prose');
 });

@@ -53,7 +53,9 @@ Changing the status of the RNA or the protein itself can affect the amount of pr
 ## Key terms
 
 - **eukaryotic initiation factor-2 (eIF-2)** — protein that binds first to an mRNA to initiate translation
-- **guanosine diphosphate (GDP)** — molecule that is left after the energy is used to start translation *(Source note: the source glossary says "guanine diphosphate"; GDP is guanosine diphosphate, as this page's GTP entry and the rest of this book name the nucleotide.)*
+- **guanosine diphosphate (GDP)** — molecule that is left after the energy is used to start translation
+
+  *Source note:* The source glossary says "guanine diphosphate"; GDP is guanosine diphosphate, as this page's GTP entry and the rest of this book name the nucleotide.
 - **guanosine triphosphate (GTP)** — energy-providing molecule that binds to eIF-2 and is needed for translation
 - **initiation complex** — protein complex containing eIF-2 that starts translation
 - **large 60S ribosomal subunit** — second, larger ribosomal subunit that binds to the RNA to translate it into protein

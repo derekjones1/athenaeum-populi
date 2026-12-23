@@ -265,7 +265,9 @@ After two days of rehydration therapy, Carli's signs and symptoms began to fade.
 - **strongyloidiasis** — soil-transmitted intestinal infection caused by the helminth *Strongyloides stercoralis*.
 - **enterobiasis** — intestinal infection caused by the pinworm *Enterobius vermicularis*.
 - **trichuriasis** — intestinal infection caused by the whipworm *Trichuris trichiura*.
-- **trichinosis** — intestinal infection caused by the nematode *Trichinella spiralis*, transmitted through consumption of undercooked meat; associated with cyst formation. *(Source note: the book's Glossary appendix prints this entry as "soil-transmitted intestinal infection caused by the nematode Trichinella spiralis"; this section's own text states the infection "develops following consumption of food that contains Trichinella spiralis" and is "most commonly transmitted in meat, especially pork, that has not been cooked thoroughly," never through soil — the appendix's "soil-transmitted" appears to have been copied from the entries for the genuinely soil-transmitted helminths earlier in the same list.)*
+- **trichinosis** — intestinal infection caused by the nematode *Trichinella spiralis*, transmitted through consumption of undercooked meat; associated with cyst formation.
+
+  *Source note:* The book's Glossary appendix prints this entry as "soil-transmitted intestinal infection caused by the nematode *Trichinella spiralis*"; this section's own text states the infection "develops following consumption of food that contains *Trichinella spiralis*" and is "most commonly transmitted in meat, especially pork, that has not been cooked thoroughly," never through soil — the appendix's "soil-transmitted" appears to have been copied from the entries for the genuinely soil-transmitted helminths earlier in the same list.
 - **taeniasis** — infection caused by *Taenia* or *Diphyllobothrium*.
 - **hydatid disease** — cystic echinococcosis, an infection caused by the tapeworm *Echinococcus granulosus*.
 - **cystic echinococcosis** — hydatid disease, an infection caused by the tapeworm *Echinococcus granulosus* that can cause cyst formation.

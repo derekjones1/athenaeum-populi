@@ -114,7 +114,7 @@ fascicle arrangement
 the load a muscle can carry
 {{< /multiplechoice >}}
 
-*(Source note: the source’s option c reads “muscle name,” which is also true by this module’s own sentence “The location of a muscle’s attachment can also appear in its name”; it is replaced by “fascicle arrangement,” which [Section 11.1](/life-health-sciences/anatomy-physiology/11-the-muscular-system/01-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems/) describes and this module never ties to where a muscle attaches, so that only the key is true.)*
+*Source note:* The source’s option c reads “muscle name,” which is also true by this module’s own sentence “The location of a muscle’s attachment can also appear in its name”; it is replaced by “fascicle arrangement,” which [Section 11.1](/life-health-sciences/anatomy-physiology/11-the-muscular-system/01-interactions-of-skeletal-muscles-their-fascicle-arrangement-and-their-lever-systems/) describes and this module never ties to where a muscle attaches, so that only the key is true.
 
 {{< sortbins
   question="Sort each word used in muscle names under the feature of the muscle it describes."

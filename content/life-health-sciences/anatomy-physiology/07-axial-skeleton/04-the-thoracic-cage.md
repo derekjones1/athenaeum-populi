@@ -191,7 +191,7 @@ The body (shaft) of a rib extends anteriorly and terminates at the attachment to
 The shallow costal groove runs along the inferior margin of a rib and carries blood vessels and a nerve
 {{< /selfcheck >}}
 
-*(Source note: the source’s answer says the angle “forms the largest portion of the thoracic cage”; this section’s Parts of a Typical Rib subsection, its glossary, and its Summary say the angles of the ribs form the most posterior extent of the thoracic cage, and the model answer above follows them.)*
+*Source note:* The source’s answer says the angle “forms the largest portion of the thoracic cage”; this section’s Parts of a Typical Rib subsection, its glossary, and its Summary say the angles of the ribs form the most posterior extent of the thoracic cage, and the model answer above follows them.
 
 {{< selfcheck
   question="Define the classes of ribs."

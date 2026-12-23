@@ -109,7 +109,7 @@ In some cases, infectious microbes can cause a variety of rashes or lesions that
 | vesicle | small, fluid-filled lesion |
 | wheal | swollen, inflamed skin that itches or burns, such as from an insect bite |
 
-*(Source note: the source table defines a bulla as a blister "no more than 5 mm in diameter," which describes a vesicle; the book's next section says bullae "measure at least 5 mm in diameter.")*
+*Source note:* The source table defines a bulla as a blister "no more than 5 mm in diameter," which describes a vesicle; the book's next section says bullae "measure at least 5 mm in diameter."
 
 {{< mediafigure src="microbiology/OSC_Microbio_21_01_Lesion" alt="(a) A photo of a person's cheek with acne, a whitehead labeled at an inflamed hair follicle near the center. (b) A drawn cross-section of skin with a raised area at the surface and a bright yellow, pus-filled sphere labeled underneath it." kind="diagram" >}}
 (a) Acne is a bacterial infection of the skin that manifests as a rash of inflamed hair follicles (folliculitis). The large whitehead near the center of the cheek is an infected hair follicle that has become purulent (or suppurative), leading to the formation of a furuncle. (b) An abscess is a pus-filled lesion. (credit b: modification of work by Bruce Blaus)

@@ -4145,3 +4145,78 @@ on this book. Its two hits were reworded: 9.1's note no longer names the
 joint that stands in the source's place, and 17.8's note no longer names
 the hormone a later item keys. The run, with the other books' 57 clauses, is recorded in
 `docs/history/math.md` under the same heading date.
+
+## Source notes put in the documented form on the life-sciences shelf (December 23, 2026)
+
+Asked for by Derek from the "For Derek" list of Calculus Volume 3, Chapter 6
+(`docs/history/math.md`, items 2 and 3), and run by `docs/re-review/README.md`
+as a form sweep: no key, option, hint, or figure changed.
+
+- **587 notes on 264 pages** now read `*Source note:* The …`, each a paragraph
+  of its own: Anatomy and Physiology 422 on 137 pages, Biology 98 on 77,
+  Microbiology 67 on 50. Before: 121 + 4 whole in italics, 259 as
+  `*(Source note: …)*` at the start of a line, 323 inside a line of prose,
+  one `**Source note.**`.
+- **Where a note went.** One that stood inside a paragraph stands after that
+  paragraph, which is whole again (170, of which 33 had stood inside a
+  sentence). One inside a Key terms or reference entry is indented under its
+  entry (60). One inside a figure's caption stands after the figure (22).
+  One whose paragraph points at the figure or table below stands after that
+  figure or table (62), after a table's footnote where it has one
+  (18.5). One in a table cell stands under the table (Biology 34.2), and one
+  hard-wrapped over five lines was joined and set after its figure
+  (Biology 3.2).
+- **22.4 and 22.5** each printed the key of the item above the note. Both now
+  say what the source keys and prints and that the page differs; the reasons
+  were already in each footer.
+- **Microbiology 10.1** carried a note inside a `question`, and it said what
+  the experiment found, which is the key. It is under the item and says only
+  why the stem names Avery, MacLeod, and McCarty. A fresh Fable solver
+  answered the item from the masked page and agreed with the key.
+- **Position words** were re-read in every note that moved: 22 were reworded
+  ("the figure below" to "above", "this paragraph" to "the paragraph above",
+  "the next sentence" to "the sentence after it").
+- **Italics.** A note set whole in italics made every organism's name in it
+  italic. 13 names in 9 notes are now marked, and Microbiology 21.2's two,
+  written as roman-in-italic, were turned round.
+- **Ledger.** 17 identities changed. 16 are self-checks whose model answer
+  holds a note: a word-for-word comparison found only the note's marks, its
+  capital, and its end stop changed, and the records were carried with a note
+  saying so. The seventeenth is the Microbiology 10.1 item above. 25,109
+  records, as before.
+
+### Lints
+
+- `tools/lint/source-note-form.mjs` is an error on every page of every book:
+  the list of exempt books and the two pages let by for a printed key are
+  gone.
+- Three older lints read a note only as `*(Source note: …)*` and now read the
+  documented form: the note under a re-keyed multiple choice, run machinery
+  in a note, and the electron-configuration check's quoted notes. Reading the
+  math shelf's notes, the second took an exercise's "part c." for the
+  parent's "Part C"; it no longer does.
+- The note-before-its-figure lint had read `*Source note:*` only, so it had
+  never seen this shelf. It found 62. Its pointer must now be a paragraph of
+  prose (a figure whose description says "the table below" had sent a caption
+  note on past the next table), and two notes under one pointer are both
+  hits (the second had hidden the first).
+
+### For Derek
+
+1. **A note now follows its paragraph, not its sentence.** The core playbook
+   said "after the sentence it follows"; Chemistry's rule said "directly
+   after the corrected paragraph". The sweep took Chemistry's, which keeps
+   the source's paragraphs whole, and `docs/authoring-playbook.md` now says
+   so for every book. Recommendation: keep it.
+2. **A glossary with a note under one entry is a loose list**, so Markdown
+   sets every entry of that list as a paragraph (60 lists). Chemistry puts
+   such a note after the list. Recommendation: look at one (Microbiology
+   26.2's Key terms, "neonatal meningitis"); if the spacing is unwelcome, the
+   fix is one rule in the stylesheet, not moving 60 notes away from their
+   entries.
+3. **16 self-checks keep a note inside the model answer**, where Biology's
+   rule puts it and where this book's chapter 22 rule forbids it (6.4 is the
+   one here). Not changed. Recommendation: leave them; the keys gate passes.
+4. **Microbiology 10.1**, the Hershey and Chase item above the re-solved one,
+   reads "the molecule responsible for hereditary". The solver remarked on
+   it. Recommendation: check the CNXML, and if the source prints it, leave it.

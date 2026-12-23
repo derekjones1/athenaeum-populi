@@ -82,13 +82,15 @@ See a [video](https://openstax.org/l/22microfilvid) of a live *Loa loa* microfil
 {{< callout type="info" >}}
 **Disease Profile.** *Parasitic Skin and Eye Infections*
 
-The protozoan *Acanthamoeba* and the helminth *Loa loa* are two parasites capable of causing infections of the skin and eyes. The table below summarizes the characteristics of some common parasitic infections of the skin and eyes. *(Source note: the module's own sentence reads "fungal infections of the skin," but the table it refers to — and this section — covers protozoan and helminthic infections, not fungal ones; this appears to be copied over from the neighboring Mycoses of the Skin Disease Profile box.)*
+The protozoan *Acanthamoeba* and the helminth *Loa loa* are two parasites capable of causing infections of the skin and eyes. The table below summarizes the characteristics of some common parasitic infections of the skin and eyes.
 
 | Disease | Pathogen | Signs and Symptoms | Transmission | Antimicrobial Drugs |
 |---|---|---|---|---|
 | *Acanthamoeba* keratitis | *Acanthamoeba* | Inflammation and damage to cornea; vision impairment or blindness | Exposure to pathogens in contaminated water or on contact lenses | Polyhexamethylene biguanide, chlorhexidine, azoles |
 | Loiasis | *Loa loa* | Recurring fever and localized Calabar swelling, itching, and skin or eye pain during subcutaneous migration of worms | Larvae transmitted between humans by deerfly vector | Diethylcarbamazine, albendazole |
 {{< /callout >}}
+
+*Source note:* The module's own sentence reads "fungal infections of the skin," but the table it refers to — and this section — covers protozoan and helminthic infections, not fungal ones; this appears to be copied over from the neighboring Mycoses of the Skin Disease Profile box.
 
 ## Summary
 

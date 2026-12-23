@@ -16564,10 +16564,6 @@
     "result": "agrees"
    }
   },
-  "16d5b00bc6af8b34": {
-   "verdict": "ok",
-   "note": "Bio 28.2 Porifera/Cubozoa selfcheck: fertilization clause corrected per erratum 994 (m66394 mesohyl sentences); parent re-read Sep 23 2026"
-  },
   "16d89463fee46a91": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -20453,6 +20449,10 @@
   },
   "1c025aff00f30879": {
    "verdict": "ok"
+  },
+  "1c03503723c75491": {
+   "verdict": "ok",
+   "note": "Biology 7.4 source visual-connection selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (proton pumping into the intermembrane space per the chemiosmosis caption; visible Source note corrects the source's 'electrons') | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "1c04b93ef788fbf5": {
    "verdict": "ok",
@@ -31052,10 +31052,6 @@
     "result": "agrees"
    }
   },
-  "2b5ec0bacaef9621": {
-   "verdict": "ok",
-   "note": "16.2 source CT selfcheck; Sep 23 2026 close-out: visible Source note added for the trp receptor -> trp operon correction (footer already disclosed); model answer and rubric re-read against the module"
-  },
   "2b62c1208f525d0b": {
    "verdict": "ok",
    "note": "summary-sourced cloze on the module's own section.summary sentence fs-idp51599040 (\"...it may mean the release of sperm and eggs into the environment\"); no new claim, blanked phrase is a single content word not appearing elsewhere in the surviving prompt. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -33977,10 +33973,6 @@
    "verdict": "ok",
    "note": "carried 2026-09-27 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
-  "2f694031e51cfb70": {
-   "verdict": "ok",
-   "note": "Bio 38.3 step-forward selfcheck: hip protraction/retraction corrected to flexion/extension per erratum 1011 (module defines protraction as horizontal-plane; DISCLOSED_DEVIATIONS solution); parent re-read Sep 23 2026"
-  },
   "2f6a4046f426ed12": {
    "verdict": "ok",
    "note": "source exercise fs-idm57353488 part (a): Na₂O(s) + H₂O(l) ⟶ 2NaOH(aq)",
@@ -34136,10 +34128,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "2f9e3615b077cb66": {
-   "verdict": "ok",
-   "note": "33.1 CT selfcheck; Sep 23 2026 close-out: hint replaced with a location (Energy Requirements Related to Body Size subsection and the mouse-and-elephant photos); model answer, rubric, and hint re-read against the module"
   },
   "2f9ef2e51ef0735c": {
    "verdict": "ok",
@@ -35130,10 +35118,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "3114aad34e2d3ac4": {
-   "verdict": "ok",
-   "note": "43.3 CT selfcheck; Sep 23 2026 close-out: \"These oogonia finish\" corrected to \"These primary oocytes finish\" per the oogenesis paragraph, added to the Source note and footer; hint now names the Spermatogenesis and Oogenesis subsections and the oogenesis diagram; model answer, rubric, and hint re-read against the module"
   },
   "3115f61a96fdee2c": {
    "verdict": "ok",
@@ -36886,6 +36870,14 @@
     "result": "agrees"
    }
   },
+  "33b66e3b3ee9c293": {
+   "verdict": "ok",
+   "note": "author-built from § Griffith’s Transformation Experiments: \"They found that when DNA was degraded, the resulting mixture was no longer able to transform the R strain bacteria, whereas no other enzyma…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | Re-solved December 23, 2026: the Source note that stood inside the stem, and named what the experiment found, was moved under the item and reworded; a fresh solver answered the stem without it.",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "33b92a5651a3d57b": {
    "verdict": "ok",
    "note": "author-built from § Antibody Classes, Check Your Understanding: \"What class of antibody is involved in protection against parasites?\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -38072,10 +38064,6 @@
     "result": "agrees"
    }
   },
-  "357b787b3f2014fa": {
-   "verdict": "ok",
-   "note": "4.3 CT selfcheck; Sep 23 2026 close-out: model answer and rubric rebuilt on the section's pancreatic-cell example and \"ribosomes are the cellular structures responsible for protein synthesis\"; source muscle-cell example kept as a quoted, ungraded example; Source note and footer extended; model answer, rubric, and hint re-read against the module"
-  },
   "357ba8772eda8c7f": {
    "verdict": "ok",
    "note": "glossary recall fauces (fs-id969081); body paragraph 3 of The Mouth prints fauces; hint location checked",
@@ -38103,10 +38091,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "35807000ddce2ce4": {
-   "verdict": "ok",
-   "note": "Biology 7.4 source visual-connection selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (proton pumping into the intermembrane space per the chemiosmosis caption; visible Source note corrects the source's 'electrons')"
   },
   "358c5c527c9a3c2d": {
    "verdict": "ok",
@@ -44333,10 +44317,6 @@
   "3ed773c950391aaf": {
    "verdict": "ok",
    "note": "fs-id2574841 CT, source solution fs-id2484968 verbatim as model answer"
-  },
-  "3ed7ab29e016a63e": {
-   "verdict": "ok",
-   "note": "Bio 28.6 superclasses selfcheck: source solution + source note per erratum 1003 (m66399 five subphyla); parent re-read Sep 23 2026"
   },
   "3eda1b095ad51aef": {
    "verdict": "ok",
@@ -54266,10 +54246,6 @@
     "result": "agrees"
    }
   },
-  "4c80e196ca6dd6fe": {
-   "verdict": "ok",
-   "note": "Biology 14.6 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (mismatch-repair paragraph; visible Source note drops the xeroderma example the section assigns to nucleotide excision repair)"
-  },
   "4c82c03a8c481e67": {
    "verdict": "ok",
    "note": "KC 5 24.6 § Flukes (Liver Flukes), m58932 | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
@@ -55414,6 +55390,10 @@
     "result": "agrees"
    }
   },
+  "4e3723c0976979f4": {
+   "verdict": "ok",
+   "note": "Bio 28.2 nematocyst selfcheck: model answer corrected per erratum 993 (organelles within cnidocytes, m66395 body+glossary); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "4e3f0d01ec7dff72": {
    "verdict": "ok",
    "note": "body cloze fs-id2541716",
@@ -56140,10 +56120,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "4f6fc16b476d090f": {
-   "verdict": "ok",
-   "note": "orchestrator read (prose claim pass, September 6, 2026): model answer corrected from the source solution's 'capsule made of lipopolysaccharides' to outer membrane per m66545; erratum 388, DISCLOSED_DEVIATIONS kind solution; rubric clause updated to match | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct"
   },
   "4f717e0c1629f418": {
    "verdict": "ok",
@@ -65541,6 +65517,10 @@
     "result": "agrees"
    }
   },
+  "5cbccd823f4b2a47": {
+   "verdict": "ok",
+   "note": "Bio 22.1 endolith selfcheck: source \"hypolith\" replaced by the tolerance it describes, inline source note, erratum 990 (m66542); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "5cc2bb02b7f57146": {
    "verdict": "ok",
    "note": "source exercise fs-idm83972448, part \"basicity: BrO₂⁻, ClO₂⁻, IO₂⁻\"; selfcheck keyed model answer; re-derived against the pinned CNXML"
@@ -66226,6 +66206,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "5dd10c378a6268a1": {
+   "verdict": "ok",
+   "note": "16.2 CT selfcheck; Sep 23 2026 close-out: visible Source note added for the \"promoter region\" to \"operator region\" correction, quoting the module's activators/repressors sentence; footer clause extended; model answer, rubric, and hint re-read against the module | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "5dd168d18992f05f": {
    "verdict": "ok",
@@ -73936,6 +73920,10 @@
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
   },
+  "6a0b674b9e1998ed": {
+   "verdict": "ok",
+   "note": "Bio 38.3 step-forward selfcheck: hip protraction/retraction corrected to flexion/extension per erratum 1011 (module defines protraction as horizontal-plane; DISCLOSED_DEVIATIONS solution); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "6a0c02c15878d59e": {
    "verdict": "ok",
    "note": "Iron is one kind of atom, cannot be broken down chemically: element; source (a) element. Only change: closing period. | carried 2026-11-14 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | hint-only edit, November 15, 2026: a heading of the same page is called a subsection; stem, key, and options unchanged",
@@ -75423,10 +75411,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "6c6f2404b97a67b6": {
-   "verdict": "ok",
-   "note": "6.4 author reading: source CT fs-id1514097; model answer = solution fs-id1492144 with the claim-pass correction (parent-accepted) from m46376: secondary centers form later, usually after birth, in the epiphyses, one per epiphysis typically, one in a phalanx, several in the femur; Source note inside the model answer; checkpoint 4 now \"usually after birth, in the epiphyses\""
   },
   "6c75409555bf6b10": {
    "verdict": "ok",
@@ -89154,10 +89138,6 @@
     "result": "agrees"
    }
   },
-  "7fe40f4854c4e7ea": {
-   "verdict": "ok",
-   "note": "Bio 22.1 endolith selfcheck: source \"hypolith\" replaced by the tolerance it describes, inline source note, erratum 990 (m66542); parent re-read Sep 23 2026"
-  },
   "7fe548ab5bccd215": {
    "verdict": "ok",
    "note": "source exercise fs-idp189641568(e) — Enter the change for HCl; re-derived against the CNXML",
@@ -89221,10 +89201,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "7ff6806a7922f143": {
-   "verdict": "ok",
-   "note": "Bio 28.2 nematocyst selfcheck: model answer corrected per erratum 993 (organelles within cnidocytes, m66395 body+glossary); parent re-read Sep 23 2026"
   },
   "7ff742200484282f": {
    "verdict": "ok",
@@ -99149,6 +99125,10 @@
     "result": "agrees"
    }
   },
+  "8e91e2b5aa81d59b": {
+   "verdict": "ok",
+   "note": "6.4 author reading: source CT fs-id1514097; model answer = solution fs-id1492144 with the claim-pass correction (parent-accepted) from m46376: secondary centers form later, usually after birth, in the epiphyses, one per epiphysis typically, one in a phalanx, several in the femur; Source note inside the model answer; checkpoint 4 now \"usually after birth, in the epiphyses\" | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "8e9876669466e07f": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -106984,6 +106964,10 @@
     "result": "agrees"
    }
   },
+  "997ac31b4b9c8dad": {
+   "verdict": "ok",
+   "note": "4.3 CT selfcheck; Sep 23 2026 close-out: model answer and rubric rebuilt on the section's pancreatic-cell example and \"ribosomes are the cellular structures responsible for protein synthesis\"; source muscle-cell example kept as a quoted, ungraded example; Source note and footer extended; model answer, rubric, and hint re-read against the module | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "997ba24ba31b5598": {
    "verdict": "ok",
    "note": "Microbiology 11.2 source CYU selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the telomere and end-replication paragraphs)"
@@ -108347,6 +108331,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "9b95a8729863980a": {
+   "verdict": "ok",
+   "note": "orchestrator read (prose claim pass, September 6, 2026): model answer corrected from the source solution's 'capsule made of lipopolysaccharides' to outer membrane per m66545; erratum 388, DISCLOSED_DEVIATIONS kind solution; rubric clause updated to match | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "9b97156c503a4942": {
    "verdict": "ok",
@@ -113299,6 +113287,10 @@
     "result": "agrees"
    }
   },
+  "a29c4a5ac2967b7e": {
+   "verdict": "ok",
+   "note": "Microbiology 4.2 source SA selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the obligate-intracellular-pathogen key term; Mycoplasma premise corrected by a visible Source note) | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "a29f7621b136e3e5": {
    "verdict": "ok",
    "note": "KC 7 20.1 § Aromatic Hydrocarbons, m68846",
@@ -116202,14 +116194,6 @@
   "a6d6959195dadaf4": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
-   "solved": {
-    "by": "orchestrator-solver",
-    "result": "agrees"
-   }
-  },
-  "a6d6d227cc770b57": {
-   "verdict": "ok",
-   "note": "author-built from § Griffith’s Transformation Experiments: \"They found that when DNA was degraded, the resulting mixture was no longer able to transform the R strain bacteria, whereas no other enzyma…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -119955,6 +119939,10 @@
     "result": "agrees"
    }
   },
+  "ac7f85eb43c2e86c": {
+   "verdict": "ok",
+   "note": "16.2 source CT selfcheck; Sep 23 2026 close-out: visible Source note added for the trp receptor -> trp operon correction (footer already disclosed); model answer and rubric re-read against the module | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "ac81f555f5fefc36": {
    "verdict": "ok",
    "note": "KC 3 14.6 § Dilution Tests (Clinical Focus: Resolution), m58864",
@@ -121059,10 +121047,6 @@
   "ae3695f73a8344c1": {
    "verdict": "ok",
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
-  },
-  "ae36e767c91783b5": {
-   "verdict": "ok",
-   "note": "16.2 CT selfcheck; Sep 23 2026 close-out: visible Source note added for the \"promoter region\" to \"operator region\" correction, quoting the module's activators/repressors sentence; footer clause extended; model answer, rubric, and hint re-read against the module"
   },
   "ae37ba735ed0c2fe": {
    "verdict": "ok"
@@ -123399,6 +123383,10 @@
     "by": "orchestrator",
     "result": "agrees"
    }
+  },
+  "b1d03ac8ffa092b5": {
+   "verdict": "ok",
+   "note": "Bio 28.2 Porifera/Cubozoa selfcheck: fertilization clause corrected per erratum 994 (m66394 mesohyl sentences); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "b1d1903fbbadde3e": {
    "verdict": "ok",
@@ -132190,6 +132178,10 @@
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
     "result": "agrees"
    }
+  },
+  "be8ee364fcc8351b": {
+   "verdict": "ok",
+   "note": "33.1 CT selfcheck; Sep 23 2026 close-out: hint replaced with a location (Energy Requirements Related to Body Size subsection and the mouse-and-elephant photos); model answer, rubric, and hint re-read against the module | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "be8fecf797f3a46c": {
    "verdict": "ok",
@@ -141029,6 +141021,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "cb71082f3e5a0bbc": {
+   "verdict": "ok",
+   "note": "Bio 28.6 superclasses selfcheck: source solution + source note per erratum 1003 (m66399 five subphyla); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "cb72100e1f682fae": {
    "verdict": "ok"
@@ -150831,6 +150827,10 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
+  },
+  "da2fcd13e4bf318c": {
+   "verdict": "ok",
+   "note": "43.3 CT selfcheck; Sep 23 2026 close-out: \"These oogonia finish\" corrected to \"These primary oocytes finish\" per the oogenesis paragraph, added to the Source note and footer; hint now names the Spermatogenesis and Oogenesis subsections and the oogenesis diagram; model answer, rubric, and hint re-read against the module | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
   },
   "da32fc344e0cafbd": {
    "verdict": "ok",
@@ -161560,6 +161560,10 @@
     "result": "agrees"
    }
   },
+  "ea47fe53c1453e2d": {
+   "verdict": "ok",
+   "note": "Biology 14.6 source CT selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (mismatch-repair paragraph; visible Source note drops the xeroderma example the section assigns to nucleotide excision repair) | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "ea4d119871af99ac": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -164601,6 +164605,10 @@
     "result": "agrees"
    }
   },
+  "ee71609e7d4a2215": {
+   "verdict": "ok",
+   "note": "Bio 29.7 CT2 selfcheck: corrected per erratum 1000 (m66594 common-ancestor and four-million-year sentences); parent re-read Sep 23 2026 | Carried December 23, 2026: the Source note inside the model answer was put in the documented form, `*Source note:* The …`, as a paragraph of its own; a word-for-word comparison of the old and new model answers found no change but the note's marks, its capital, and its end stop, and the parent read three of the sixteen."
+  },
   "ee73702eab3871be": {
    "verdict": "ok",
    "note": "source exercise fs-id1167663959876 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -167307,10 +167315,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "f27ea879280e4995": {
-   "verdict": "ok",
-   "note": "Bio 29.7 CT2 selfcheck: corrected per erratum 1000 (m66594 common-ancestor and four-million-year sentences); parent re-read Sep 23 2026"
   },
   "f27f3fdb0f7e0a05": {
    "verdict": "ok",
@@ -170706,10 +170710,6 @@
     "by": "orchestrator-solver",
     "result": "agrees"
    }
-  },
-  "f70ea5d8f956822b": {
-   "verdict": "ok",
-   "note": "Microbiology 4.2 source SA selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the obligate-intracellular-pathogen key term; Mycoplasma premise corrected by a visible Source note)"
   },
   "f7102f849e9b5b61": {
    "verdict": "ok",

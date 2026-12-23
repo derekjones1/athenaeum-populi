@@ -41,7 +41,7 @@ The hypothalamus region lies inferior and anterior to the thalamus. It connects 
 | Posterior | Oxytocin | Peptide | Stimulates uterine contractions during childbirth |
 | Intermediate zone | Melanocyte-stimulating hormone | Peptide | Stimulates melanin formation in melanocytes |
 
-*(Source note: the source classes prolactin as a peptide; prolactin is a single chain of about 199 amino acids, longer than growth hormone, which the table classes as a protein, so the table gives prolactin’s class as protein.)*
+*Source note:* The source classes prolactin as a peptide; prolactin is a single chain of about 199 amino acids, longer than growth hormone, which the table classes as a protein, so the table gives prolactin’s class as protein.
 
 ## Posterior Pituitary
 
@@ -81,7 +81,7 @@ The anterior pituitary manufactures seven hormones. The hypothalamus produces se
 
 The anterior pituitary produces seven hormones. These are the growth hormone (GH), thyroid-stimulating hormone (TSH), adrenocorticotropic hormone (ACTH), follicle-stimulating hormone (FSH), luteinizing hormone (LH), beta endorphin, and prolactin. Of the hormones of the anterior pituitary, TSH, ACTH, FSH, and LH are collectively referred to as tropic hormones (trope- = “turning”) because they turn on or off the function of other endocrine glands.
 
-*(Source note: this module’s objective, Summary, and table of pituitary hormones count six anterior pituitary hormones; beta endorphin, the seventh named here, is among the products of pro-opiomelanocortin that the Adrenocorticotropic Hormone subsection describes.)*
+*Source note:* This module’s objective, Summary, and table of pituitary hormones count six anterior pituitary hormones; beta endorphin, the seventh named here, is among the products of pro-opiomelanocortin that the Adrenocorticotropic Hormone subsection describes.
 
 ### Growth Hormone
 

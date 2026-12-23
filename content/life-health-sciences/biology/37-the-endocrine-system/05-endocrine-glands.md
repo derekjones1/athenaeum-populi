@@ -161,7 +161,9 @@ The pituitary gland is located at the base of the brain and is attached to the h
 
 The thyroid gland is located in the neck and is composed of two lobes connected by the isthmus. The thyroid is made up of follicle cells that produce the hormones thyroxine and triiodothyronine. Parafollicular cells of the thyroid produce calcitonin. The parathyroid glands lie on the posterior surface of the thyroid gland and produce parathyroid hormone.
 
-The adrenal glands are located on top of the kidneys and consist of the adrenal cortex and adrenal medulla. *(Source note: the source says "consist of the renal cortex and renal medulla"; this section's own Adrenal Glands text says "The adrenal glands consist of an outer adrenal cortex and an inner adrenal medulla," and the renal cortex and medulla are regions of the kidney — corrected here.)* The adrenal cortex is the outer part of the adrenal gland and produces the corticosteroids, glucocorticoids, and mineralocorticoids. The adrenal medulla is the inner part of the adrenal gland and produces the catecholamines epinephrine and norepinephrine.
+The adrenal glands are located on top of the kidneys and consist of the adrenal cortex and adrenal medulla. The adrenal cortex is the outer part of the adrenal gland and produces the corticosteroids, glucocorticoids, and mineralocorticoids. The adrenal medulla is the inner part of the adrenal gland and produces the catecholamines epinephrine and norepinephrine.
+
+*Source note:* The source says "consist of the renal cortex and renal medulla"; this section's own Adrenal Glands text says "The adrenal glands consist of an outer adrenal cortex and an inner adrenal medulla," and the renal cortex and medulla are regions of the kidney — corrected here.
 
 The pancreas lies in the abdomen between the stomach and the small intestine. Clusters of endocrine cells in the pancreas form the islets of Langerhans, which are composed of alpha cells that release glucagon and beta cells that release insulin.
 

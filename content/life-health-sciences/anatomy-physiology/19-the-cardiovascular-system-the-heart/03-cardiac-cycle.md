@@ -80,7 +80,7 @@ Proper placement of the bell of the stethoscope facilitates auscultation. At eac
 
 - The cardiac cycle comprises a complete relaxation and contraction of both the atria and ventricles, and lasts approximately 0.8 seconds. Beginning with all chambers in diastole, blood flows passively from the veins into the atria and past the atrioventricular valves into the ventricles. The atria begin to contract (atrial systole), following depolarization of the atria, and pump blood into the ventricles. The ventricles begin to contract (ventricular systole), raising pressure within the ventricles. When ventricular pressure rises above the pressure in the atria, blood flows toward the atria, producing the first heart sound, S₁ or lub. As pressure in the ventricles rises above two major arteries, blood pushes open the two semilunar valves and moves into the pulmonary trunk and aorta in the ventricular ejection phase. Following ventricular repolarization, the ventricles begin to relax (ventricular diastole), and pressure within the ventricles drops. As ventricular pressure drops, there is a tendency for blood to flow back into the ventricles from the major arteries, producing the dicrotic notch in the arterial pressure tracing and closing the two semilunar valves. The second heart sound, S₂ or dub, occurs when the semilunar valves close. When the pressure falls below that of the atria, blood moves from the atria into the ventricles, opening the atrioventricular valves and marking one complete heart cycle. The valves prevent backflow of blood. Failure of the valves to operate properly produces turbulent blood flow within the heart; the resulting heart murmur can often be heard with a stethoscope.
 
-*Source note: the source’s summary says the blood flows “back into the atria from the major arteries, producing the dicrotic notch in the ECG”. The page prints “back into the ventricles” and “in the arterial pressure tracing”: the module’s own body places the notch in “blood pressure tracings” (Ventricular Diastole), and its glossary sends the backflow into the ventricles.*
+*Source note:* The source’s summary says the blood flows “back into the atria from the major arteries, producing the dicrotic notch in the ECG”. The page prints “back into the ventricles” and “in the arterial pressure tracing”: the module’s own body places the notch in “blood pressure tracings” (Ventricular Diastole), and its glossary sends the backflow into the ventricles.
 
 ## Key terms
 
@@ -96,7 +96,7 @@ Proper placement of the bell of the stethoscope facilitates auscultation. At eac
 - **systole** — period of time when the heart muscle is contracting.
 - **ventricular ejection phase** — second phase of ventricular systole during which blood is pumped from the ventricle.
 
-*Source note: the source’s glossary entry for isovolumic ventricular relaxation phase says “producing the dicrotic notch of the ECG”. The page prints “of the blood pressure tracing”, where the module’s own body places the notch.*
+*Source note:* The source’s glossary entry for isovolumic ventricular relaxation phase says “producing the dicrotic notch of the ECG”. The page prints “of the blood pressure tracing”, where the module’s own body places the notch.
 
 ## Practice
 

@@ -106,7 +106,9 @@ Visit [a video about mitosis](http://openstax.org/l/mitosis) to learn about mito
 ## Summary
 
 - The life of a cell consists of stages that make up the cell cycle. After a cell is born, it passes through an interphase before it is ready to replicate itself and produce daughter cells. This interphase includes two gap phases (G₁ and G₂), as well as an S phase, during which its DNA is replicated in preparation for cell division. The cell cycle is under precise regulation by chemical messengers both inside and outside the cell that provide “stop” and “go” signals for movement from one phase to the next. Failures of these signals can result in cells that continue to divide uncontrollably, which can lead to cancer.
-- Once a cell has completed interphase and is ready for cell division, it proceeds through four separate stages of mitosis (prophase, metaphase, anaphase, and telophase). Telophase is followed by the division of the cytoplasm (cytokinesis), which generates two daughter cells. This process takes place in all normally dividing cells of the body; the germ cells that produce eggs and sperm also divide by mitosis before their final divisions, which use a different process, meiosis. *(Source note: the source excludes germ cells from mitosis; the book's own Sections 27.2 and 28.1 say oogonia and spermatogonia divide by mitosis.)*
+- Once a cell has completed interphase and is ready for cell division, it proceeds through four separate stages of mitosis (prophase, metaphase, anaphase, and telophase). Telophase is followed by the division of the cytoplasm (cytokinesis), which generates two daughter cells. This process takes place in all normally dividing cells of the body; the germ cells that produce eggs and sperm also divide by mitosis before their final divisions, which use a different process, meiosis.
+
+  *Source note:* The source excludes germ cells from mitosis; the book's own Sections 27.2 and 28.1 say oogonia and spermatogonia divide by mitosis.
 
 ## Key terms
 

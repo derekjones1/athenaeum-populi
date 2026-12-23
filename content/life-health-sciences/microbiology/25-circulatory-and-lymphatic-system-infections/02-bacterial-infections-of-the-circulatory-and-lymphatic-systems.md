@@ -341,7 +341,9 @@ adults feed on larger animals such as deer or, occasionally, humans, and then ma
 {{< callout type="info" >}}
 **Micro Connection.** *Tick Tips*
 
-Many of the diseases covered in this chapter involve arthropod vectors. Of these, ticks are probably the most commonly encountered in the US. Adult ticks have eight legs and two body regions, the capitulum, which bears the mouthparts, and the idiosoma (shown below). *(Source note: the module prints "two body segments, the cephalothorax and the head"; ticks have no cephalothorax — their two body regions are the capitulum [gnathosoma], which bears the mouthparts, and the idiosoma.)* They typically range from 2 mm to 4 mm in length, and feed on the blood of the host by attaching themselves to the skin.
+Many of the diseases covered in this chapter involve arthropod vectors. Of these, ticks are probably the most commonly encountered in the US. Adult ticks have eight legs and two body regions, the capitulum, which bears the mouthparts, and the idiosoma (shown below). They typically range from 2 mm to 4 mm in length, and feed on the blood of the host by attaching themselves to the skin.
+
+*Source note:* The module prints "two body segments, the cephalothorax and the head"; ticks have no cephalothorax — their two body regions are the capitulum [gnathosoma], which bears the mouthparts, and the idiosoma.
 
 Unattached ticks should be removed and eliminated as soon as they are discovered. When removing a tick that has already attached itself, keep the following guidelines in mind to reduce the chances of exposure to pathogens:
 
@@ -419,7 +421,9 @@ Although the circulatory system is a closed system, bacteria can enter the blood
 - **gas gangrene** — rapidly spreading infection of necrotic tissues caused by the gram-positive anaerobe *Clostridium perfringens* and other *Clostridium* spp.
 - **tularemia** — infection of the lymphatic system by *Francisella tularensis*; also known as rabbit fever.
 - **cat-scratch disease (CSD)** — bacterial infection of the lymph nodes caused by *Bartonella henselae*; frequently transmitted via a cat scratch.
-- **rat-bite fever** — relapsing fever caused by either *Streptobacillus moniliformis* or *Spirillum minor*; can be transmitted by the bite of a rat or through contact with rat feces or urine. *(Source note: the book's Glossary appendix prints this entry as "relapsing fever caused by either Bacillus moniliformis or Spirillum minor"; this section's own text names the organism Streptobacillus moniliformis three times, including in the Disease Profile table, and never uses "Bacillus moniliformis.")*
+- **rat-bite fever** — relapsing fever caused by either *Streptobacillus moniliformis* or *Spirillum minor*; can be transmitted by the bite of a rat or through contact with rat feces or urine.
+
+  *Source note:* The book's Glossary appendix prints this entry as "relapsing fever caused by either *Bacillus moniliformis* or *Spirillum minor*"; this section's own text names the organism *Streptobacillus moniliformis* three times, including in the Disease Profile table, and never uses "*Bacillus moniliformis*."
 - **plague** — infectious epidemic disease caused by *Yersinia pestis*.
 - **bubonic plague** — most common form of plague in humans, marked by the presence of swollen lymph nodes (buboes).
 - **pneumonic plague** — rare form of plague that causes massive hemorrhages in the lungs and is communicable through aerosols.

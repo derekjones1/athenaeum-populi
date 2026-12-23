@@ -162,7 +162,7 @@ In general, all minerals that enter the intestine are absorbed, whether you need
 
 The small intestine absorbs the vitamins that occur naturally in food and supplements. Fat-soluble vitamins (A, D, E, and K) are absorbed along with dietary lipids in micelles via simple diffusion. This is why you are advised to eat some fatty foods when you take fat-soluble vitamin supplements. Most water-soluble vitamins (including most B vitamins and vitamin C) are absorbed by specific carrier proteins in the apical membrane. An exception is vitamin B₁₂, which is a very large molecule. Intrinsic factor secreted in the stomach binds to vitamin B₁₂, preventing its digestion and creating a complex that binds to mucosal receptors in the terminal ileum, where it is taken up by endocytosis.
 
-*Source note: the source says that most water-soluble vitamins “also are absorbed by simple diffusion”, and its summary lists “most water-soluble vitamins” among the exceptions to absorption by transport mechanisms at the apical surface of enterocytes. The page says that they are absorbed by specific carrier proteins in the apical membrane and leaves them out of the summary’s exceptions: the module itself says that water-soluble nutrients must use transport molecules embedded in the membrane to enter cells, and the literature describes the absorption of the water-soluble vitamins as specific carrier-mediated processes (Said, Biochemical Journal, 2011, doi:10.1042/BJ20110326).*
+*Source note:* The source says that most water-soluble vitamins “also are absorbed by simple diffusion”, and its summary lists “most water-soluble vitamins” among the exceptions to absorption by transport mechanisms at the apical surface of enterocytes. The page says that they are absorbed by specific carrier proteins in the apical membrane and leaves them out of the summary’s exceptions: the module itself says that water-soluble nutrients must use transport molecules embedded in the membrane to enter cells, and the literature describes the absorption of the water-soluble vitamins as specific carrier-mediated processes (Said, Biochemical Journal, 2011, doi:10.1042/BJ20110326).
 
 ### Water Absorption
 
@@ -193,7 +193,7 @@ Each day, about nine liters of fluid enter the small intestine. About 2.3 liters
 - **ribonuclease** — pancreatic enzyme that digests RNA.
 - **sucrase** — brush border enzyme that breaks down sucrose into glucose and fructose.
 
-*Source note: the source’s glossary says that pancreatic amylase “completes” the chemical digestion of carbohydrates in the small intestine. The page prints “continues”: the module’s own table of digestive enzymes gives its products as α-dextrins, disaccharides (maltose), and trisaccharides (maltotriose), which the brush border enzymes then break down into monosaccharides.*
+*Source note:* The source’s glossary says that pancreatic amylase “completes” the chemical digestion of carbohydrates in the small intestine. The page prints “continues”: the module’s own table of digestive enzymes gives its products as α-dextrins, disaccharides (maltose), and trisaccharides (maltotriose), which the brush border enzymes then break down into monosaccharides.
 
 ## Practice
 

@@ -134,7 +134,9 @@ Land plants acquired traits that made it possible to colonize land and survive o
 
 - **antheridium** — male gametangium.
 - **archegonium** — female gametangium.
-- **charophyte** — one of the two groups of green algae; considered the closest relative of land plants. *(Source note: the source glossary says "other term for green algae"; this section's own opening names the chlorophytes and charophytes as the two green-algal groups.)*
+- **charophyte** — one of the two groups of green algae; considered the closest relative of land plants.
+
+  *Source note:* The source glossary says "other term for green algae"; this section's own opening names the chlorophytes and charophytes as the two green-algal groups.
 - **diplontic** — diploid stage is the dominant stage.
 - **embryophyte** — other name for land plant; embryo is protected and nourished by the gametophyte.
 - **extant** — still-living species.

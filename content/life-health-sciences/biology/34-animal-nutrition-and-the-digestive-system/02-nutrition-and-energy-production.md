@@ -75,9 +75,11 @@ The omega-3 alpha-linolenic acid and the omega-6 linoleic acid are essential fat
 | Vitamin | Function | Deficiencies Can Lead To | Sources |
 | --- | --- | --- | --- |
 | Vitamin A (Retinol) | Critical to the development of bones, teeth, and skin; helps maintain eyesight, enhances the immune system, fetal development, gene expression | Night-blindness, skin disorders, impaired immunity | Dark green leafy vegetables, yellow-orange vegetables, fruits, milk, butter |
-| Vitamin D | Critical for calcium absorption for bone development and strength; maintains a stable nervous system; maintains a normal and strong heartbeat *(Source note: the source row adds "helps in blood clotting," the function this table's own vitamin K row assigns to vitamin K)* | Rickets, osteomalacia, immunity | Cod liver oil, milk, egg yolk |
+| Vitamin D | Critical for calcium absorption for bone development and strength; maintains a stable nervous system; maintains a normal and strong heartbeat | Rickets, osteomalacia, immunity | Cod liver oil, milk, egg yolk |
 | Vitamin E (Tocopherol) | Lessens oxidative damage of cells and prevents lung damage from pollutants; vital to the immune system | Deficiency is rare; anemia, nervous system degeneration | Wheat germ oil, unrefined vegetable oils, nuts, seeds, grains |
 | Vitamin K (Phylloquinone) | Essential to blood clotting | Bleeding and easy bruising | Leafy green vegetables, tea |
+
+*Source note:* The source's vitamin D row adds "helps in blood clotting," the function this table's own vitamin K row assigns to vitamin K.
 
 {{< mediafigure src="biology/Figure_34_02_02" kind="photo" alt="A close-up photo of a spread of foods on an orange cloth: a bowl of mixed nuts and whole walnuts at the upper left, a bowl of pale granular wheat germ, a dish of sunflower seeds, a whole cooked red lobster, a bowl of green olives, opened bivalve shells, a glass bottle of dark liquid, slices of dark-red raw liver on a plate, a bowl of ground cocoa at the right, a pile of Brazil nuts at the lower right, and scattered black peppercorns in front." >}}
 A healthy diet should include a variety of foods to ensure that needs for essential nutrients are met. (credit: Keith Weller, USDA ARS)

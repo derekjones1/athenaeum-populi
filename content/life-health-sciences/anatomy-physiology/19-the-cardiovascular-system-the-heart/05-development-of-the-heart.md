@@ -48,7 +48,7 @@ As the primitive heart tube elongates, it begins to fold within the pericardium,
 - **sinus venosus** — develops into the posterior portion of the right atrium, the SA node, and the coronary sinus.
 - **truncus arteriosus** — portion of the primitive heart that will eventually divide and give rise to the ascending aorta and pulmonary trunk.
 
-*(Source note: the source’s glossary places the heart bulge on “the anterior surface of the heart”; the page says “of the embryo”, since the module’s own body and Summary both place the bulge on the surface of the embryo.)*
+*Source note:* The source’s glossary places the heart bulge on “the anterior surface of the heart”; the page says “of the embryo”, since the module’s own body and Summary both place the bulge on the surface of the embryo.
 
 ## Practice
 
@@ -87,7 +87,7 @@ cardiogenic region
 cardiogenic tubes
 {{< /multiplechoice >}}
 
-*(Source note: the source keys the fourth option, a name this module never uses; the page keys the name the module’s own sentences and glossary give the two tubes, and the footer gives the reasoning. The options and their order are as printed.)*
+*Source note:* The source keys the fourth option, a name this module never uses; the page keys the name the module’s own sentences and glossary give the two tubes, and the footer gives the reasoning. The options and their order are as printed.
 
 {{< selfcheck
   question="Why is it so important for the human heart to develop early and begin functioning within the developing embryo?"

@@ -19,7 +19,9 @@ weight: 6
 - Identify the major clades of eutherian mammals
 {{< /callout >}}
 
-**Mammals**, comprising more than 6,000 species, are vertebrates that possess hair and mammary glands. *(Source note: the source says about 5,200; this section later counts about 6,000 placental species alone, and the Mammal Diversity Database lists about 6,500 species (Burgin et al., *Journal of Mammalogy* 99 [2018]: 1).)* Several other characteristics are distinctive to mammals, including certain features of the jaw, skeleton, integument, and internal anatomy. Modern mammals belong to three clades: monotremes, marsupials, and eutherians (or placental mammals).
+**Mammals**, comprising more than 6,000 species, are vertebrates that possess hair and mammary glands. Several other characteristics are distinctive to mammals, including certain features of the jaw, skeleton, integument, and internal anatomy. Modern mammals belong to three clades: monotremes, marsupials, and eutherians (or placental mammals).
+
+*Source note:* The source says about 5,200; this section later counts about 6,000 placental species alone, and the Mammal Diversity Database lists about 6,500 species (Burgin et al., *Journal of Mammalogy* 99 [2018]: 1).
 
 ## Characteristics of Mammals
 
@@ -96,7 +98,9 @@ There are three groups of mammals living today: monotremes, marsupials, and euth
 - **eutherian mammal** — mammal that possesses a complex placenta, which connects a fetus to the mother; sometimes called placental mammals.
 - **heterodont tooth** — different types of teeth that are modified for different purposes.
 - **mammal** — one of the groups of endothermic vertebrates that possesses hair and mammary glands.
-- **mammary gland** — gland that produces milk for newborns; present in both sexes in monotremes and eutherians and functional in females. *(Source note: the source glossary says "in female mammals"; this section's own text says both males and females of monotremes and eutherians possess mammary glands.)*
+- **mammary gland** — gland that produces milk for newborns; present in both sexes in monotremes and eutherians and functional in females.
+
+  *Source note:* The source glossary says "in female mammals"; this section's own text says both males and females of monotremes and eutherians possess mammary glands.
 - **marsupial** — one of the groups of mammals that includes the kangaroo, koala, bandicoot, Tasmanian devil, and several other species; young develop within a pouch.
 - **monotreme** — egg-laying mammal.
 - **Ornithorhynchidae** — clade that includes the duck-billed platypus.

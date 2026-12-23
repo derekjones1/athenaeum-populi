@@ -67,7 +67,7 @@ The skeletal muscles of the body typically come in seven different general shape
 The large mass at the center of a muscle is called the belly. Tendons emerge from both ends of the belly and connect the muscle to the bones, allowing the skeleton to move. The tendons of the biceps connect to the scapula at the shoulder and to the forearm. (credit: Victoria Garcia)
 {{< /mediafigure >}}
 
-*(Source note: the source caption says the tendons of the biceps “connect to the upper arm and the forearm”; it is printed as connecting to the scapula at the shoulder and to the forearm, because [Section 11.5](/life-health-sciences/anatomy-physiology/11-the-muscular-system/05-muscles-of-the-pectoral-girdle-and-upper-limbs/) gives the biceps brachii’s origin as the “coracoid process; tubercle above glenoid cavity,” both on the scapula, and its glossary says the muscle “crosses the shoulder and elbow joints.”)*
+*Source note:* The source caption says the tendons of the biceps “connect to the upper arm and the forearm”; it is printed as connecting to the scapula at the shoulder and to the forearm, because [Section 11.5](/life-health-sciences/anatomy-physiology/11-the-muscular-system/05-muscles-of-the-pectoral-girdle-and-upper-limbs/) gives the biceps brachii’s origin as the “coracoid process; tubercle above glenoid cavity,” both on the scapula, and its glossary says the muscle “crosses the shoulder and elbow joints.”
 
 **Circular** muscles are also called sphincters (see the first of the two figures above). When they relax, the sphincters’ concentrically arranged bundles of muscle fibers increase the size of the opening, and when they contract, the size of the opening shrinks to the point of closure. The orbicularis oris muscle is a circular muscle that goes around the mouth. When it contracts, the oral opening becomes smaller, as when puckering the lips for whistling. Another example is the orbicularis oculi, one of which surrounds each eye. Consider, for example, the names of the two orbicularis muscles (orbicularis oris and orbicularis oculi), where part of the first name of both muscles is the same. The first part of orbicularis, orb (orb = “circular”), is a reference to a round or circular structure; it may also make one think of orbit, such as the moon’s path around the earth. The word oris (oris = “oral”) refers to the oral cavity, or the mouth. The word oculi (ocular = “eye”) refers to the eye.
 
@@ -79,7 +79,9 @@ When a muscle has a widespread expansion over a sizable area, but then the fasci
 
 In a **unipennate** muscle, the fascicles are located on one side of the tendon. The extensor digitorum of the forearm is an example of a unipennate muscle. A **bipennate** muscle has fascicles on both sides of the tendon. In some pennate muscles, the muscle fibers wrap around the tendon, sometimes forming individual fascicles in the process. This arrangement is referred to as **multipennate**. A common example is the deltoid muscle of the shoulder, which covers the shoulder but has a single tendon that inserts on the deltoid tuberosity of the humerus.
 
-Because of fascicles, a portion of a multipennate muscle like the deltoid can be stimulated by the nervous system to change the direction of the pull. For example, when the deltoid muscle contracts, the arm abducts (moves away from midline in the coronal plane), but when only the anterior fascicle is stimulated, the arm will **abduct** and flex (move anteriorly at the shoulder joint). *(Source note: the source places this movement, here and in its glossary entry for abduct, “in the sagittal plane”; both are printed as the coronal plane, because [Section 9.5](/life-health-sciences/anatomy-physiology/09-joints/05-types-of-body-movements/) defines abduction as movement in the coronal plane.)*
+Because of fascicles, a portion of a multipennate muscle like the deltoid can be stimulated by the nervous system to change the direction of the pull. For example, when the deltoid muscle contracts, the arm abducts (moves away from midline in the coronal plane), but when only the anterior fascicle is stimulated, the arm will **abduct** and flex (move anteriorly at the shoulder joint).
+
+*Source note:* The source places this movement, here and in its glossary entry for abduct, “in the sagittal plane”; both are printed as the coronal plane, because [Section 9.5](/life-health-sciences/anatomy-physiology/09-joints/05-types-of-body-movements/) defines abduction as movement in the coronal plane.
 
 ## The Lever System of Muscle and Bone Interactions
 
@@ -89,7 +91,9 @@ The skeleton and muscles act together to move the body. Have you ever used the b
 
 ## Summary
 
-- Skeletal muscles each have an origin and an insertion. The end of the muscle that attaches to the bone being pulled is called the muscle’s insertion and the end of the muscle attached to a fixed, or stabilized, bone is called the origin. The muscle primarily responsible for a movement is called the prime mover, and muscles that assist in this action are called synergists. A synergist that makes the origin site more stable is called a fixator. Meanwhile, a muscle with the opposite action of the prime mover is called an antagonist. Several factors contribute to the force generated by a skeletal muscle. One is the arrangement of the fascicles in the skeletal muscle. Fascicles can be parallel, circular, convergent, pennate, fusiform, or triangular. Each arrangement has its own range of motion and ability to do work. *(Source note: the source’s summary says a fixator makes the “insertion site” more stable; it is printed as the origin site, because the module’s body, its glossary, and both of its Critical Thinking answers say a fixator stabilizes the prime mover’s origin.)*
+- Skeletal muscles each have an origin and an insertion. The end of the muscle that attaches to the bone being pulled is called the muscle’s insertion and the end of the muscle attached to a fixed, or stabilized, bone is called the origin. The muscle primarily responsible for a movement is called the prime mover, and muscles that assist in this action are called synergists. A synergist that makes the origin site more stable is called a fixator. Meanwhile, a muscle with the opposite action of the prime mover is called an antagonist. Several factors contribute to the force generated by a skeletal muscle. One is the arrangement of the fascicles in the skeletal muscle. Fascicles can be parallel, circular, convergent, pennate, fusiform, or triangular. Each arrangement has its own range of motion and ability to do work.
+
+  *Source note:* The source’s summary says a fixator makes the “insertion site” more stable; it is printed as the origin site, because the module’s body, its glossary, and both of its Critical Thinking answers say a fixator stabilizes the prime mover’s origin.
 
 ## Key terms
 
@@ -139,7 +143,7 @@ an insertion
 an antagonist
 {{< /multiplechoice >}}
 
-*(Source note: the source’s option b, “a fixator,” is also a correct answer by the module’s own glossary definition of that term; it is replaced by “a load,” the module’s lever term for “an object being lifted or any resistance to a movement,” so that only one option is correct.)*
+*Source note:* The source’s option b, “a fixator,” is also a correct answer by the module’s own glossary definition of that term; it is replaced by “a load,” the module’s lever term for “an object being lifted or any resistance to a movement,” so that only one option is correct.
 
 {{< sortbins
   question="Sort each muscle into the role the table of agonist and antagonist skeletal muscle pairs assigns it."

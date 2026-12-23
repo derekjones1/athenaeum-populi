@@ -115,7 +115,7 @@ Nonionizing radiation, like ultraviolet light, is not energetic enough to initia
 | **Nonionizing radiation** | | | |
 | Ultraviolet | Forms pyrimidine (usually thymine) dimers | Causes DNA replication errors | Frameshift or point |
 
-*(Source note: the source's table names "nitrous oxide" as the nucleotide-modifying agent. This section's own chemical-mutagen paragraph and nucleoside-analog figure caption both name nitrous acid as the chemical that deaminates cytosine to uracil; nitrous oxide is a different compound, so the row is printed as nitrous acid.)*
+*Source note:* The source's table names "nitrous oxide" as the nucleotide-modifying agent. This section's own chemical-mutagen paragraph and nucleoside-analog figure caption both name nitrous acid as the chemical that deaminates cytosine to uracil; nitrous oxide is a different compound, so the row is printed as nitrous acid.
 
 **Check Your Understanding**
 

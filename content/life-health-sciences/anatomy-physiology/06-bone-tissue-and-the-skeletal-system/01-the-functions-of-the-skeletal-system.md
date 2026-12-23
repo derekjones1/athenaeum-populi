@@ -39,8 +39,10 @@ Bones act as levers when muscles span a joint and contract. (credit: Benjamin J.
 Bones also protect internal organs from injury by covering or surrounding them. For example, your ribs protect your lungs and heart, the bones of your vertebral column (spine) protect your spinal cord, and the bones of your cranium (skull) protect your brain (see the figure below).
 
 {{< mediafigure src="anatomy-physiology/618_Bones_Protect_Brain" kind="diagram" alt="A front view of a head, drawn as a thin outline with ears, over a translucent gray skull through which a pinkish brain shows. The two folded cerebral hemispheres fill the rounded top of the skull, with a narrow band of bone above and beside them, and the eye sockets and nasal opening overlie their lower part. Below them, just above the upper teeth, the finely ridged cerebellum shows on both sides of the brainstem, which runs down the midline and fades over the front teeth." >}}
-The cranium completely surrounds and protects the brain from injury. *(Source note: the source says the cranium protects the brain “from non-traumatic injury”; the bones protect internal organs from injury by covering or surrounding them, and this section’s Critical Thinking answer says any trauma to these organs has to be mediated through the skeletal system.)*
+The cranium completely surrounds and protects the brain from injury.
 {{< /mediafigure >}}
+
+*Source note:* The source says the cranium protects the brain “from non-traumatic injury”; the bones protect internal organs from injury by covering or surrounding them, and this section’s Critical Thinking answer says any trauma to these organs has to be mediated through the skeletal system.
 
 {{< callout type="info" >}}
 **Career Connection.** *Orthopedist.*

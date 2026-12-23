@@ -96,7 +96,7 @@ For an individual requiring a transplant, a matching donor is essential to preve
 - **totipotent stem cell** — embryonic stem cell that is capable of differentiating into any and all cells of the body; enabling the full development of an organism.
 - **thrombopoietin** — hormone secreted by the liver and kidneys that prompts the development of megakaryocytes into thrombocytes (platelets).
 
-*Source note: the source’s glossary defines the hematopoietic stem cell as a “type of pluripotent stem cell”. The page prints “multipotent”: the module’s own hierarchy places it below that level (“The next level is the pluripotent stem cell… Beneath this level, the mesenchymal cell… One step lower on the hierarchy of stem cells is the hematopoietic stem cell, or hemocytoblast”), and the figure of the hematopoietic system labels it “Multipotent hematopoietic stem cell (hemocytoblast)”.*
+*Source note:* The source’s glossary defines the hematopoietic stem cell as a “type of pluripotent stem cell”. The page prints “multipotent”: the module’s own hierarchy places it below that level (“The next level is the pluripotent stem cell… Beneath this level, the mesenchymal cell… One step lower on the hierarchy of stem cells is the hematopoietic stem cell, or hemocytoblast”), and the figure of the hematopoietic system labels it “Multipotent hematopoietic stem cell (hemocytoblast)”.
 
 ## Practice
 

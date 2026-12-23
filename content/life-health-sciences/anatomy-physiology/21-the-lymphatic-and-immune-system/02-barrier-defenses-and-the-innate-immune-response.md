@@ -227,7 +227,7 @@ antiviral proteins
 macrophages
 {{< /multiplechoice >}}
 
-*Source note: the source’s third option, “complement”, is replaced by “antiviral proteins”, which the module says virally infected cells induce their neighbours to make, because the module never gives complement an antiviral role and Section 21.5 says that viruses are taken care of by interferons and cytotoxic T cells, which made that option a second correct answer.*
+*Source note:* The source’s third option, “complement”, is replaced by “antiviral proteins”, which the module says virally infected cells induce their neighbours to make, because the module never gives complement an antiviral role and Section 21.5 says that viruses are taken care of by interferons and cytotoxic T cells, which made that option a second correct answer.
 
 ### Describe various soluble factors that are part of the innate immune response
 

@@ -46,11 +46,11 @@ Symptoms of acidosis affect several organ systems. Both acidosis and alkalosis c
 
 \*Acid metabolites from ingested chemical.
 
-*Source note: the table’s isopropanol row is kept as printed. The source lists isopropanol, metabolized to propionic acid, as a cause of metabolic acidosis; isopropanol is metabolized to acetone and causes no metabolic acidosis, its poisoning presenting with a raised plasma osmolality alone (Kraut JA, Kurtz I, “Toxic alcohol ingestions: clinical features, diagnosis, and management,” Clin J Am Soc Nephrol 2008;3(1):208–225, DOI 10.2215/CJN.03220807).*
+*Source note:* The table’s isopropanol row is kept as printed. The source lists isopropanol, metabolized to propionic acid, as a cause of metabolic acidosis; isopropanol is metabolized to acetone and causes no metabolic acidosis, its poisoning presenting with a raised plasma osmolality alone (Kraut JA, Kurtz I, “Toxic alcohol ingestions: clinical features, diagnosis, and management,” Clin J Am Soc Nephrol 2008;3(1):208–225, DOI 10.2215/CJN.03220807).
 
 The first three of the nine causes of metabolic acidosis listed are medical (or unusual physiological) conditions. Strenuous exercise can cause temporary metabolic acidosis due to the production of lactic acid. The last five causes result from the ingestion of specific substances. The active form of aspirin is its metabolite, salicylic acid. An overdose of aspirin causes acidosis due to the acidity of this metabolite. Metabolic acidosis can also result from uremia, which is the retention of urea and uric acid. Metabolic acidosis can also arise from diabetic ketoacidosis, wherein an excess of ketone bodies are present in the blood. Other causes of metabolic acidosis are a decrease in the excretion of hydrogen ions, which inhibits the conservation of bicarbonate ions, and excessive loss of bicarbonate ions through the gastrointestinal tract due to diarrhea.
 
-*Source note: the source calls the table’s causes “the eight causes of metabolic acidosis listed”. The page says nine: the table lists nine causes, the three medical conditions, strenuous exercise, and the five ingested substances, and the paragraph’s own next sentences account for all nine.*
+*Source note:* The source calls the table’s causes “the eight causes of metabolic acidosis listed”. The page says nine: the table lists nine causes, the three medical conditions, strenuous exercise, and the five ingested substances, and the paragraph’s own next sentences account for all nine.
 
 ## Metabolic Alkalosis: Primary Bicarbonate Excess
 

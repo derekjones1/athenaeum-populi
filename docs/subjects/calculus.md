@@ -3935,7 +3935,7 @@ author writes nothing for it.
   (ruling 66; gate: the key-print lint, which reads a note in any form).
 - A Source note is written `*Source note:* The …`, never whole in italics
   (6.3 had eight; gate: `tools/lint/source-note-form.mjs`, on for every page
-  of the math shelf).
+  of every book).
 - An `answerDisplay` that prints a later fill-in's key in the same run is an
   error on every shelf (gate: `displayLaterKey`; `authoring-playbook.md`
   §3). A key of one or two characters is not read: check those by eye.

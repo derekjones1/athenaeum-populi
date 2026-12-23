@@ -73,7 +73,7 @@ Like other fluids in the body, plasma is composed primarily of water: In fact, i
 
 Visit this site (the table of normal laboratory reference values, *Laboratory Reference Values* at nbme.org) for a list of normal levels established for many of the substances found in a sample of blood. Serum, one of the specimen types included, refers to a sample of plasma after clotting factors have been removed. What types of measurements are given for levels of glucose in the blood?
 
-*(Source note: the source’s end-of-section copy of this question prints an answer to a different one — that there are values given for percent saturation, tension, and blood gas, and listings for different types of hemoglobin, none of them a measurement of glucose — so no answer is given here.)*
+*Source note:* The source’s end-of-section copy of this question prints an answer to a different one — that there are values given for percent saturation, tension, and blood gas, and listings for different types of hemoglobin, none of them a measurement of glucose — so no answer is given here.
 {{< /callout >}}
 
 ### Plasma Proteins
@@ -86,7 +86,7 @@ The three major groups of plasma proteins are as follows:
 - The second most common plasma proteins are the **globulins**. A heterogeneous group, there are three main subgroups known as alpha, beta, and gamma globulins. The alpha and beta globulins transport iron, lipids, and the fat-soluble vitamins A, D, E, and K to the cells; like albumin, they also contribute to osmotic pressure. The gamma globulins are proteins involved in immunity and are better known as **antibodies** or **immunoglobulins**. Although other plasma proteins are produced by the liver, immunoglobulins are produced by specialized leukocytes known as plasma cells. (Seek additional content for more information about immunoglobulins.) Globulins make up approximately 38 percent of the total plasma protein volume, in clinical levels of 2.0–3.5 g/dL blood.
 - **Fibrinogen** is the third of the three major groups of plasma proteins. Like albumin and the alpha and beta globulins, fibrinogen is produced by the liver. It is essential for blood clotting, a process described later in this chapter. Fibrinogen accounts for about 7 percent of the total plasma protein volume, in clinical levels of 0.2–0.45 g/dL blood.
 
-*(Source note: the source gives the clinical levels of globulins as 1.0–1.5 g/dL blood. That range does not fit the module’s own figures, since albumin at 3.5–5.0 g/dL is about 54 percent of plasma protein and globulins about 38 percent, which puts globulins near 2.5–3.5 g/dL; standard clinical references give total serum globulins as about 2.0–3.5 g/dL, the remainder of a total protein of 6–8 g/dL after albumin, so the page prints 2.0–3.5 g/dL.)*
+*Source note:* The source gives the clinical levels of globulins as 1.0–1.5 g/dL blood. That range does not fit the module’s own figures, since albumin at 3.5–5.0 g/dL is about 54 percent of plasma protein and globulins about 38 percent, which puts globulins near 2.5–3.5 g/dL; standard clinical references give total serum globulins as about 2.0–3.5 g/dL, the remainder of a total protein of 6–8 g/dL after albumin, so the page prints 2.0–3.5 g/dL.
 
 ### Other Plasma Solutes
 

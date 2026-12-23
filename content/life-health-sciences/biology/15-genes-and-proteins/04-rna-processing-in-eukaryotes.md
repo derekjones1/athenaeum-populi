@@ -21,7 +21,9 @@ After transcription, eukaryotic pre-mRNAs must undergo several processing steps 
 
 ## mRNA Processing
 
-The eukaryotic pre-mRNA undergoes extensive processing before it is ready to be translated. Eukaryotic protein-coding sequences are not continuous, as they are in prokaryotes. The coding sequences (exons) are interrupted by noncoding introns, which must be removed to make a translatable mRNA. The additional steps involved in eukaryotic mRNA maturation also create a molecule with a much longer half-life than a prokaryotic mRNA. Eukaryotic mRNAs last for several hours, whereas the typical *E. coli* mRNA lasts only a few minutes. *(Source note: the source says "no more than five seconds"; bacterial mRNA half-lives average a few minutes, from under two to over twenty in *E. coli*.)*
+The eukaryotic pre-mRNA undergoes extensive processing before it is ready to be translated. Eukaryotic protein-coding sequences are not continuous, as they are in prokaryotes. The coding sequences (exons) are interrupted by noncoding introns, which must be removed to make a translatable mRNA. The additional steps involved in eukaryotic mRNA maturation also create a molecule with a much longer half-life than a prokaryotic mRNA. Eukaryotic mRNAs last for several hours, whereas the typical *E. coli* mRNA lasts only a few minutes.
+
+*Source note:* The source says "no more than five seconds"; bacterial mRNA half-lives average a few minutes, from under two to over twenty in *E. coli*.
 
 Pre-mRNAs are first coated in RNA-stabilizing proteins; these protect the pre-mRNA from degradation while it is processed and exported out of the nucleus. The three most important steps of pre-mRNA processing are the addition of stabilizing and signaling factors at the 5′ and 3′ ends of the molecule, and the removal of the introns (see the diagram below). In rare cases, the mRNA transcript can be "edited" after it is transcribed.
 

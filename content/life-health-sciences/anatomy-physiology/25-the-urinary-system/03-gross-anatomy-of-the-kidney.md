@@ -50,7 +50,7 @@ A frontal section through the kidney reveals an outer region called the **renal 
 
 The **renal hilum** is the entry and exit site for structures servicing the kidneys: vessels, nerves, lymphatics, and ureters. The medial-facing hila are tucked into the sweeping convex outline of the cortex. Emerging from the hilum is the renal pelvis, which is formed from the major and minor calyxes in the kidney. The smooth muscle in the renal pelvis funnels urine via peristalsis into the ureter. The renal arteries form directly from the descending aorta, whereas the renal veins return cleansed blood directly to the inferior vena cava. The vein, artery, and renal pelvis are arranged in an anterior-to-posterior order.
 
-*(Source note: the source says “The artery, vein, and renal pelvis are arranged in an anterior-to-posterior order.” The page prints “The vein, artery, and renal pelvis”, because at the hilum the renal vein lies in front, the artery in the middle, and the pelvis and ureter behind (Gray’s Anatomy of the Human Body, 20th ed., 1918).)*
+*Source note:* The source says “The artery, vein, and renal pelvis are arranged in an anterior-to-posterior order.” The page prints “The vein, artery, and renal pelvis”, because at the hilum the renal vein lies in front, the artery in the middle, and the pelvis and ureter behind (Gray’s Anatomy of the Human Body, 20th ed., 1918).
 
 ### Nephrons and Vessels
 

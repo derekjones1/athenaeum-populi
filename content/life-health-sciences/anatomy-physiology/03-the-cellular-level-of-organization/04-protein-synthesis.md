@@ -39,7 +39,9 @@ In the first of the two stages of making protein from DNA, a gene on the DNA mol
 
 *Stage 1: Initiation.* A region at the beginning of the gene called a **promoter**—a particular sequence of nucleotides—triggers the start of transcription.
 
-*Stage 2: Elongation.* Transcription starts when RNA polymerase unwinds the DNA segment. One strand, referred to as the template strand, is read by the polymerase; the other, the coding strand, carries the same sequence as the RNA that will be made. The polymerase then aligns the correct nucleic acid (A, C, G, or U) with its complementary base on the template strand of DNA. *(Source note: the source calls the transcribed strand the "coding strand"; the coding (sense) strand is the one whose sequence matches the RNA, the polymerase reads the template (antisense) strand, and the page's own genetic-code figure labels the transcribed strand "Template strand".)* **RNA polymerase** is an enzyme that adds new nucleotides to a growing strand of RNA. This process builds a strand of mRNA.
+*Stage 2: Elongation.* Transcription starts when RNA polymerase unwinds the DNA segment. One strand, referred to as the template strand, is read by the polymerase; the other, the coding strand, carries the same sequence as the RNA that will be made. The polymerase then aligns the correct nucleic acid (A, C, G, or U) with its complementary base on the template strand of DNA. **RNA polymerase** is an enzyme that adds new nucleotides to a growing strand of RNA. This process builds a strand of mRNA.
+
+*Source note:* The source calls the transcribed strand the "coding strand"; the coding (sense) strand is the one whose sequence matches the RNA, the polymerase reads the template (antisense) strand, and the page's own genetic-code figure labels the transcribed strand "Template strand".
 
 *Stage 3: Termination.* At the end of the gene, a sequence of nucleotides called the terminator sequence causes the new RNA to fold up on itself. This fold causes the RNA to separate from the gene and from RNA polymerase, ending transcription.
 
@@ -224,7 +226,7 @@ the messenger molecule that provides the code for protein synthesis
 the intron
 {{< /multiplechoice >}}
 
-*(Source note: the source stem reads “not entirely or mostly made out of RNA,” but ribosomes are mostly RNA by mass, so under “or mostly” no option would be correct; this page asks only “not entirely.” The options and the key are as printed.)*
+*Source note:* The source stem reads “not entirely or mostly made out of RNA,” but ribosomes are mostly RNA by mass, so under “or mostly” no option would be correct; this page asks only “not entirely.” The options and the key are as printed.
 
 ---
 

@@ -29,7 +29,9 @@ The functional classification of joints is determined by the amount of mobility 
 
 ### Synarthrosis
 
-An immobile or nearly immobile joint is called a **synarthrosis**. The immobile nature of these joints provides for a strong union between the articulating bones. This is important at locations where the bones provide protection for internal organs. Examples include sutures, the fibrous joints between the bones of the skull that surround and protect the brain (see the figure of the suture joints of the skull below), and the first sternocostal joint, the cartilaginous joint (a synchondrosis) that anchors the first rib to the manubrium of the sternum. *(Source note: the source gives the manubriosternal joint as the example; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and every symphysis as an amphiarthrosis, so the first sternocostal joint, a synchondrosis, stands here instead.)*
+An immobile or nearly immobile joint is called a **synarthrosis**. The immobile nature of these joints provides for a strong union between the articulating bones. This is important at locations where the bones provide protection for internal organs. Examples include sutures, the fibrous joints between the bones of the skull that surround and protect the brain (see the figure of the suture joints of the skull below), and the first sternocostal joint, the cartilaginous joint (a synchondrosis) that anchors the first rib to the manubrium of the sternum.
+
+*Source note:* The source gives the manubriosternal joint as the example; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and every symphysis as an amphiarthrosis, so the first sternocostal joint, a synchondrosis, stands here instead.
 
 {{< mediafigure src="anatomy-physiology/901_Skull_Sutures" kind="diagram" eager="true" alt="A drawing of an adult skull seen from its right side, the face toward the right, with the orbit, the cheekbone, the ear opening, the lower jaw, and the teeth. Three jagged suture lines are labelled. Coronal suture, at the upper right, has a leader to the suture that runs down from the top of the skull to the side of the head behind the orbit. Squamous suture, at the bottom, has a leader up to the curved suture arching over the area above the ear. Lambdoid suture, at the lower left, has a leader up to the suture at the back of the skull." >}}
 The suture joints of the skull are an example of a synarthrosis, an immobile or essentially immobile joint.
@@ -58,7 +60,9 @@ A multiaxial joint, such as the hip joint, allows for three types of movement: a
 ## Summary
 
 - Structural classifications of the body joints are based on how the bones are held together and articulate with each other. At fibrous joints, the adjacent bones are directly united to each other by fibrous connective tissue. Similarly, at a cartilaginous joint, the adjacent bones are united by cartilage. In contrast, at a synovial joint, the articulating bone surfaces are not directly united to each other, but come together within a fluid-filled joint cavity.
-- The functional classification of body joints is based on the degree of movement found at each joint. A synarthrosis is a joint that is essentially immobile. This type of joint provides for a strong connection between the adjacent bones, which serves to protect internal structures such as the brain or heart. Examples include the fibrous joints of the skull sutures and the cartilaginous first sternocostal joint. *(Source note: the source names the manubriosternal joint, which [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) classes as a symphysis, an amphiarthrosis.)* A joint that allows for limited movement is an amphiarthrosis. An example is the pubic symphysis of the pelvis, the cartilaginous joint that strongly unites the right and left hip bones of the pelvis. The cartilaginous joints in which vertebrae are united by intervertebral discs provide for small movements between the adjacent vertebrae and are also an amphiarthrosis type of joint. Thus, based on their movement ability, both fibrous and cartilaginous joints are functionally classified as a synarthrosis or amphiarthrosis.
+- The functional classification of body joints is based on the degree of movement found at each joint. A synarthrosis is a joint that is essentially immobile. This type of joint provides for a strong connection between the adjacent bones, which serves to protect internal structures such as the brain or heart. Examples include the fibrous joints of the skull sutures and the cartilaginous first sternocostal joint. A joint that allows for limited movement is an amphiarthrosis. An example is the pubic symphysis of the pelvis, the cartilaginous joint that strongly unites the right and left hip bones of the pelvis. The cartilaginous joints in which vertebrae are united by intervertebral discs provide for small movements between the adjacent vertebrae and are also an amphiarthrosis type of joint. Thus, based on their movement ability, both fibrous and cartilaginous joints are functionally classified as a synarthrosis or amphiarthrosis.
+
+  *Source note:* The source names the manubriosternal joint, which [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) classes as a symphysis, an amphiarthrosis.
 - The most common type of joint is the diarthrosis, which is a freely moveable joint. All synovial joints are functionally classified as diarthroses. A uniaxial diarthrosis, such as the elbow, is a joint that only allows for movement within a single anatomical plane. Joints that allow for movements in two planes are biaxial joints, such as the metacarpophalangeal joints of the fingers. A multiaxial joint, such as the shoulder or hip joint, allows for three planes of motions.
 
 ## Key terms
@@ -135,7 +139,7 @@ an intervertebral disc
 the shoulder joint
 {{< /multiplechoice >}}
 
-*(Source note: the source’s option b reads “the manubriosternal joint”, which [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes as a symphysis and so an amphiarthrosis; the page prints a different joint in that position, and the footer names it and gives the reasoning. The other options are as printed.)*
+*Source note:* The source’s option b reads “the manubriosternal joint”, which [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes as a symphysis and so an amphiarthrosis; the page prints a different joint in that position, and the footer names it and gives the reasoning. The other options are as printed.
 
 {{< selfcheck
   question="Define how joints are classified based on function. Describe and give an example for each functional type of joint."
@@ -149,7 +153,7 @@ An amphiarthrosis is a slightly moveable joint, such as the pubic symphysis or a
 A diarthrosis is a freely moveable joint. These are subdivided into three categories
 {{< /selfcheck >}}
 
-*(Source note: the source’s model answer gives the manubriosternal joint as the example of a synarthrosis; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and so an amphiarthrosis, so a different joint stands in its place.)*
+*Source note:* The source’s model answer gives the manubriosternal joint as the example of a synarthrosis; [Section 9.3](/life-health-sciences/anatomy-physiology/09-joints/03-cartilaginous-joints/) of this book classes that joint as a symphysis and so an amphiarthrosis, so a different joint stands in its place.
 
 {{< selfcheck
   question="Explain the reasons for why joints differ in their degree of mobility."

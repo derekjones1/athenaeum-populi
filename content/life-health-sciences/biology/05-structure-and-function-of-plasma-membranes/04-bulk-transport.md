@@ -91,7 +91,9 @@ Active transport methods require directly using ATP to fuel the transport. In a 
 - **clathrin** — protein that coats the plasma membrane's inward-facing surface and assists in forming specialized structures, like coated pits, for phagocytosis
 - **endocytosis** — type of active transport that moves substances, including fluids and particles, into a cell
 - **exocytosis** — process of passing bulk material out of a cell
-- **pinocytosis** — a variation of endocytosis that imports small molecules, including water, that the cell needs from the extracellular fluid *(Source note: the source glossary says "macromolecules"; this section's own text calls pinocytosis "cell drinking" and its transport table lists small molecules (liquids/water) as its cargo.)*
+- **pinocytosis** — a variation of endocytosis that imports small molecules, including water, that the cell needs from the extracellular fluid
+
+  *Source note:* The source glossary says "macromolecules"; this section's own text calls pinocytosis "cell drinking" and its transport table lists small molecules (liquids/water) as its cargo.
 - **potocytosis** — variation of pinocytosis that uses a different coating protein (caveolin) on the plasma membrane's cytoplasmic side
 - **receptor-mediated endocytosis** — variation of endocytosis that involves using specific binding proteins in the plasma membrane for specific molecules or particles, and clathrin-coated pits that become clathrin-coated vesicles
 

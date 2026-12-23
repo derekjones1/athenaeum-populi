@@ -94,7 +94,9 @@ Most leukocytes have a relatively short lifespan, typically measured in hours or
 
 You may occasionally see platelets referred to as **thrombocytes**, but because this name suggests they are a type of cell, it is not accurate. A platelet is not a cell but rather a fragment of the cytoplasm of a cell called a **megakaryocyte** that is surrounded by a plasma membrane. Megakaryocytes are descended from myeloid stem cells (see [the hematopoietic system figure in Production of the Formed Elements](/life-health-sciences/anatomy-physiology/18-the-cardiovascular-system-blood/02-production-of-the-formed-elements/)) and are large, typically 50–100 µm in diameter, and contain an enlarged, lobed nucleus. As noted earlier, thrombopoietin, a glycoprotein secreted by the kidneys and liver, stimulates the proliferation of megakaryoblasts, which mature into megakaryocytes. These remain within bone marrow tissue (see the platelet figure below) and ultimately form platelet-precursor extensions that extend through the walls of bone marrow capillaries to release into the circulation thousands of cytoplasmic fragments, each enclosed by a bit of plasma membrane. These enclosed fragments are platelets. Each megakaryocyte releases 2000–3000 platelets during its lifespan. Following platelet release, megakaryocyte remnants, which are little more than a cell nucleus, are consumed by macrophages.
 
-Platelets are relatively small, 2–4 µm in diameter, but numerous, with typically 150,000–500,000 per µL of blood. After entering the circulation, approximately one-third migrate to the spleen for storage for later release in response to any rupture in a blood vessel. They then become activated to perform their primary function, which is to limit blood loss. Platelets remain only about 10 days, then are phagocytized by macrophages. *(Source note: the source prints a typical count of 150,000–160,000 per µL; the book’s own summary table of formed elements in Erythrocytes gives a range of 150,000–500,000 per µL, and 160,000 is not a typical upper bound, so the page prints the table’s range.)*
+Platelets are relatively small, 2–4 µm in diameter, but numerous, with typically 150,000–500,000 per µL of blood. After entering the circulation, approximately one-third migrate to the spleen for storage for later release in response to any rupture in a blood vessel. They then become activated to perform their primary function, which is to limit blood loss. Platelets remain only about 10 days, then are phagocytized by macrophages.
+
+*Source note:* The source prints a typical count of 150,000–160,000 per µL; the book’s own summary table of formed elements in Erythrocytes gives a range of 150,000–500,000 per µL, and 160,000 is not a typical upper bound, so the page prints the table’s range.
 
 Platelets are critical to hemostasis, the stoppage of blood loss following damage to a vessel. They also secrete a variety of growth factors essential for growth and repair of tissue, particularly connective tissue. Infusions of concentrated platelets are now being used in some therapies to stimulate healing.
 
@@ -148,7 +150,9 @@ Are you able to recognize and identify the various formed elements? You will nee
 - **positive chemotaxis** — process in which a cell is attracted to move in the direction of chemical stimuli.
 - **T lymphocytes** — (also, T cells) lymphocytes that provide cellular-level immunity by physically attacking foreign or diseased cells.
 - **thrombocytes** — platelets, one of the formed elements of blood that consists of cell fragments broken off from megakaryocytes.
-- **thrombocytopenia** — condition in which there are too few platelets, resulting in abnormal bleeding. *(Source note: the source ends this definition with “(hemophilia)”; hemophilia is an inherited deficiency of a clotting factor, as Hemostasis describes, not a shortage of platelets, so the page drops the parenthesis.)*
+- **thrombocytopenia** — condition in which there are too few platelets, resulting in abnormal bleeding.
+
+  *Source note:* The source ends this definition with “(hemophilia)”; hemophilia is an inherited deficiency of a clotting factor, as Hemostasis describes, not a shortage of platelets, so the page drops the parenthesis.
 - **thrombocytosis** — condition in which there are too many platelets, resulting in abnormal clotting (thrombosis).
 
 ## Practice

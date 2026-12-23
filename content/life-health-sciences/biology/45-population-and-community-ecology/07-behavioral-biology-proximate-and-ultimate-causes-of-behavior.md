@@ -211,7 +211,9 @@ Behaviors are responses to stimuli. They can either be instinctual/innate behavi
 - **innate behavior** — instinctual behavior that is not altered by changes in the environment
 - **intersexual selection** — selection of a desirable mate of the opposite sex
 - **intrasexual selection** — competition between members of the same sex for a mate
-- **kin selection** — lowering one's own fitness, even to the point of giving up one's life, so that one's genes will be passed on to future generations by relatives *(Source note: the source glossary says "sacrificing one's own life"; this section's own text defines kin selection as the lowering of individual fitness, and its examples (sterile workers, a sentry at risk) involve no death.)*
+- **kin selection** — lowering one's own fitness, even to the point of giving up one's life, so that one's genes will be passed on to future generations by relatives
+
+  *Source note:* The source glossary says "sacrificing one's own life"; this section's own text defines kin selection as the lowering of individual fitness, and its examples (sterile workers, a sentry at risk) involve no death.
 - **kinesis** — undirected movement of an organism in response to a stimulus
 - **learned behavior** — behavior that responds to changes in the environment
 - **migration** — long-range seasonal movement of animal species

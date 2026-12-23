@@ -87,7 +87,7 @@ import { strictTextProblems } from '../lib/katex.mjs';
 import { strayDollarHits } from './stray-dollar.mjs';
 import { exactPinHits, exactPinInScope } from './exact-pin.mjs';
 import { figureHyphenHits, figureHyphenInScope } from './figure-hyphen.mjs';
-import { sourceNoteFormHits, sourceNoteFormInScope, sourceNoteKeyPending, sourceNoteSpans } from './source-note-form.mjs';
+import { sourceNoteFormHits, sourceNoteSpans } from './source-note-form.mjs';
 // The real textin grading normalizer, so a "printed key" here means printed
 // in exactly the sense check-text.mjs would grade a retyped copy of it.
 import { foldedForms, matchesForm, normalizeText } from '../../assets/js/lib/text/check-text.mjs';
@@ -1795,7 +1795,7 @@ export function lintLeaks(src, filename = '') {
     for (const hit of sourceNumberReferences(text)) {
       err(hit.index, `"${hit.written}" is the source's number, and the site numbers no table or figure — name it by what it shows and where it is ("the table of specific heats of common substances in Section 5.1")`);
     }
-    const sourceNotes = [...text.matchAll(/\*Source note:\*[^\n]*|\*\(Source note:[\s\S]*?\)\*/g)];
+    const sourceNotes = sourceNoteSpans(text);
     const quoted = sourceNotes.map((note) => note[0]).join('\n');
     for (const figure of shortcodes(text, 'mediafigure')) {
       const description = [figure.params.alt, figure.params.longdesc, figure.inner].join('\n');
@@ -2102,8 +2102,6 @@ export function lintLeaks(src, filename = '') {
   // Errors on every book (December 20, 2026: the other books' 59 hits were
   // reworded); the footer rule is not run on Chemistry.
   for (const hit of sourceNoteKeyHits(text, items)) {
-    // Three finished pages, listed by name until their notes are reworded.
-    if (sourceNoteKeyPending(filename, text, hit.index)) continue;
     err(hit.index, `a Source note prints ${JSON.stringify(hit.printed)}, the key of the adjacent ${labelOf(hit.item.kind, hit.item.params)} — a note is read on the page the item is answered on; say what the source printed and THAT the page differs, never the answer`);
   }
   if (!chemistry) {
@@ -2116,16 +2114,14 @@ export function lintLeaks(src, filename = '') {
   }
 
   // ---- a Source note in a form other than the book's -------------------------
-  // (tools/lint/source-note-form.mjs). Errors outside `SOURCE_NOTE_FORM_EXEMPT`
-  // (December 23, 2026; docs/authoring-playbook.md, "Source defects").
-  if (sourceNoteFormInScope(filename)) {
-    for (const hit of sourceNoteFormHits(src)) {
-      if (hit.inside) {
-        err(hit.index, `the Source note ${JSON.stringify(hit.written)}… starts inside a line, not in the book's form — give it a paragraph of its own after the sentence it follows: \`*Source note:* The …\``);
-        continue;
-      }
-      err(hit.index, `the Source note ${JSON.stringify(hit.written)}… is not in the book's form — write \`*Source note:* The …\`: the label alone in italics, colon inside, then the sentence in roman`);
+  // (tools/lint/source-note-form.mjs). Errors on every book (December 23,
+  // 2026; docs/authoring-playbook.md, "Source defects").
+  for (const hit of sourceNoteFormHits(src)) {
+    if (hit.inside) {
+      err(hit.index, `the Source note ${JSON.stringify(hit.written)}… starts inside a line, not in the book's form — give it a paragraph of its own after the sentence it follows: \`*Source note:* The …\``);
+      continue;
     }
+    err(hit.index, `the Source note ${JSON.stringify(hit.written)}… is not in the book's form — write \`*Source note:* The …\`: the label alone in italics, colon inside, then the sentence in roman`);
   }
 
   // ---- a stray `$` (tools/lint/stray-dollar.mjs) ----------------------------

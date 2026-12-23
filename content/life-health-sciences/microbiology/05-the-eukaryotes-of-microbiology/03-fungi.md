@@ -21,7 +21,9 @@ weight: 3
 - Classify fungal organisms according to major groups
 {{< /callout >}}
 
-The fungi comprise a diverse group of organisms that are heterotrophic and typically saprotrophic. *(Source note: the source says "saprozoic" here; the module's own Summary says the fungi are "saprotrophic," and the book's Glossary appendix defines "saprozoic" as a feeding mode of protozoans, so this page uses the Summary's word.)* In addition to the well-known macroscopic fungi (such as mushrooms and molds), many unicellular yeasts and spores of macroscopic fungi are microscopic. For this reason, fungi are included within the field of microbiology.
+The fungi comprise a diverse group of organisms that are heterotrophic and typically saprotrophic. In addition to the well-known macroscopic fungi (such as mushrooms and molds), many unicellular yeasts and spores of macroscopic fungi are microscopic. For this reason, fungi are included within the field of microbiology.
+
+*Source note:* The source says "saprozoic" here; the module's own Summary says the fungi are "saprotrophic," and the book's Glossary appendix defines "saprozoic" as a feeding mode of protozoans, so this page uses the Summary's word.
 
 Fungi are important to humans in a variety of ways. Both microscopic and macroscopic fungi have medical relevance, with some pathogenic species that can cause **mycoses** (illnesses caused by fungi). Some pathogenic fungi are opportunistic, meaning that they mainly cause infections when the host's immune defenses are compromised and do not normally cause illness in healthy individuals. Fungi are important in other ways. They act as decomposers in the environment, and they are critical for the production of certain foods such as cheeses. Fungi are also major sources of antibiotics, such as penicillin from the fungus *Penicillium*.
 
@@ -98,7 +100,9 @@ The Basidiomycota (basidiomycetes) are fungi that have **basidia** (club-shaped 
 The life cycle of a basidiomycete alternates a haploid generation with a prolonged stage in which two nuclei (dikaryon) are present in the hyphae.
 {{< /mediafigure >}}
 
-Finally, the **Microsporidia** are unicellular fungi that are obligate intracellular parasites. They lack mitochondria, peroxisomes, and centrioles, but their spores release a unique **polar tubule** that pierces the host cell membrane to allow the fungus to gain entry into the cell. A number of microsporidia are human pathogens, and infections with microsporidia are called microsporidiosis. One pathogenic species is *Enterocytozoon bieneusi* *(Source note: the source prints "Enterocystozoan bieneusi"; the accepted name is Enterocytozoon bieneusi — "Etymologia: Enterocytozoon bieneusi," Emerging Infectious Diseases 27, no. 6 [2021], DOI 10.3201/eid2706.ET2706.)*, which can cause symptoms such as diarrhea, cholecystitis (inflammation of the gall bladder), and in rare cases, respiratory illness.
+Finally, the **Microsporidia** are unicellular fungi that are obligate intracellular parasites. They lack mitochondria, peroxisomes, and centrioles, but their spores release a unique **polar tubule** that pierces the host cell membrane to allow the fungus to gain entry into the cell. A number of microsporidia are human pathogens, and infections with microsporidia are called microsporidiosis. One pathogenic species is *Enterocytozoon bieneusi*, which can cause symptoms such as diarrhea, cholecystitis (inflammation of the gall bladder), and in rare cases, respiratory illness.
+
+*Source note:* The source prints "Enterocystozoan bieneusi"; the accepted name is *Enterocytozoon bieneusi* — "Etymologia: *Enterocytozoon bieneusi*," Emerging Infectious Diseases 27, no. 6 [2021], DOI 10.3201/eid2706.ET2706.
 
 **Select Groups of Fungi**
 

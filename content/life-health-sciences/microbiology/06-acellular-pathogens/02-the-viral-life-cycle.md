@@ -187,7 +187,9 @@ the burst size is the maximum number of virions produced per bacterium
 {{< callout type="info" >}}
 **Eye on Ethics.** *Unregistered Treatments*
 
-Ebola is incurable and deadly. The outbreak in West Africa in 2014 was unprecedented, dwarfing other human Ebola epidemics in the level of mortality. Of 24,666 suspected or confirmed cases reported, 10,179 people died (World Health Organization, "WHO Ebola Data and Statistics," March 18, 2015) *(Source note: the source dates this citation "March 18, 2005"; the cited page reports the 2014 outbreak and its URL encodes 20150318, so the year is printed as 2015.)*.
+Ebola is incurable and deadly. The outbreak in West Africa in 2014 was unprecedented, dwarfing other human Ebola epidemics in the level of mortality. Of 24,666 suspected or confirmed cases reported, 10,179 people died (World Health Organization, "WHO Ebola Data and Statistics," March 18, 2015).
+
+*Source note:* The source dates this citation "March 18, 2005"; the cited page reports the 2014 outbreak and its URL encodes 20150318, so the year is printed as 2015.
 
 No approved treatments or vaccines for Ebola are available. While some drugs have shown potential in laboratory studies and animal models, they have not been tested in humans for safety and effectiveness. Not only are these drugs untested or unregistered but they are also in short supply.
 
@@ -199,7 +201,9 @@ In August 2014, two infected US aid workers and a Spanish priest were treated wi
 {{< callout type="info" >}}
 **Case in Point.** *Ebola in the US*
 
-On September 25, 2014, Thomas Eric Duncan arrived at the Texas Health Presbyterian Hospital in Dallas complaining of a fever, headache, vomiting, and diarrhea—symptoms commonly observed in patients with the cold or the flu. After examination, an emergency department doctor diagnosed him with sinusitis, prescribed some antibiotics, and sent him home. Three days later, Duncan returned to the hospital by ambulance. His condition had deteriorated and additional blood tests confirmed that he has been infected with the Ebola virus. *(Source note: the source says Duncan arrived on September 24 and returned "two days later," and that his exposure was "nine days before he showed up at the hospital." The CDC's investigation dates his first emergency-department visit to September 25 and his return by ambulance to September 28, with symptom onset on September 24 (CDC, "Ebola Virus Disease Cluster in the United States — Dallas County, Texas, 2014," MMWR 63, November 14, 2014); this page uses those dates, so the nine-day count runs to the day his symptoms began.)*
+On September 25, 2014, Thomas Eric Duncan arrived at the Texas Health Presbyterian Hospital in Dallas complaining of a fever, headache, vomiting, and diarrhea—symptoms commonly observed in patients with the cold or the flu. After examination, an emergency department doctor diagnosed him with sinusitis, prescribed some antibiotics, and sent him home. Three days later, Duncan returned to the hospital by ambulance. His condition had deteriorated and additional blood tests confirmed that he has been infected with the Ebola virus.
+
+*Source note:* The source says Duncan arrived on September 24 and returned "two days later," and that his exposure was "nine days before he showed up at the hospital." The CDC's investigation dates his first emergency-department visit to September 25 and his return by ambulance to September 28, with symptom onset on September 24 (CDC, "Ebola Virus Disease Cluster in the United States — Dallas County, Texas, 2014," MMWR 63, November 14, 2014); this page uses those dates, so the nine-day count runs to the day his symptoms began.
 
 Further investigations revealed that Duncan had just returned from Liberia, one of the countries in the midst of a severe Ebola epidemic. On September 15, nine days before his symptoms began, Duncan had helped transport an Ebola-stricken neighbor to a hospital in Liberia. The hospital continued to treat Duncan, but he died several days after being admitted.
 

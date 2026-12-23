@@ -45,9 +45,9 @@ Natriuretic hormones are peptides that stimulate the kidneys to excrete sodium�
 
 Parathyroid hormone (PTH) is an 84-amino acid peptide produced by the parathyroid glands in response to decreased circulating Ca²⁺ levels. Among its targets is the PCT, where it stimulates the hydroxylation of calcidiol to calcitriol (1,25-dihydroxycholecalciferol, the active form of vitamin D). It also blocks reabsorption of phosphate (PO₄³⁻), causing its loss in the urine. The retention of phosphate would result in the formation of calcium phosphate in the plasma, reducing circulating Ca²⁺ levels. By ridding the blood of phosphate, higher circulating Ca²⁺ levels are permitted.
 
-*Source note: the source writes phosphate as “PO₃⁻”. The page writes PO₄³⁻, the phosphate ion as the book’s tubular reabsorption section prints it among the ions reabsorbed in the PCT.*
+*Source note:* The source writes phosphate as “PO₃⁻”. The page writes PO₄³⁻, the phosphate ion as the book’s tubular reabsorption section prints it among the ions reabsorbed in the PCT.
 
-*Source note: the source names calcitriol “1,25-hydroxycholecalciferol”. The page prints 1,25-dihydroxycholecalciferol, the name the book’s own section on the urinary system and homeostasis gives calcitriol, which carries two hydroxyl groups.*
+*Source note:* The source names calcitriol “1,25-hydroxycholecalciferol”. The page prints 1,25-dihydroxycholecalciferol, the name the book’s own section on the urinary system and homeostasis gives calcitriol, which carries two hydroxyl groups.
 
 **Major Hormones That Influence GFR and RBF**
 

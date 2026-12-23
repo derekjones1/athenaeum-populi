@@ -183,7 +183,7 @@ the immune system is still developing
 During adulthood, the thymus gland atrophies
 {{< /selfcheck >}}
 
-*(Source note: the source’s model answer adds that the thymus atrophies “because the immune system is already developed”, a cause this module does not state and Section 21.1 of this book contradicts by treating the thymus’s age-related shrinking as a cause of age-related immune deficiency, so the model answer ends at “atrophies”.)*
+*Source note:* The source’s model answer adds that the thymus atrophies “because the immune system is already developed”, a cause this module does not state and Section 21.1 of this book contradicts by treating the thymus’s age-related shrinking as a cause of age-related immune deficiency, so the model answer ends at “atrophies”.
 
 ---
 

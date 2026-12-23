@@ -150,7 +150,9 @@ phylum Cnidaria
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Explain the function of nematocysts in cnidarians." hint="Think about what happens to prey once the cnidocil is touched." >}}
-Nematocysts are stinging organelles within cnidocytes, designed to paralyze prey. The nematocysts contain a neurotoxin that renders prey immobile. *(Source note: the source answer calls nematocysts “stinging cells”; this section names the cnidocyte as the stinging cell and the nematocyst as the organelle inside it.)*
+Nematocysts are stinging organelles within cnidocytes, designed to paralyze prey. The nematocysts contain a neurotoxin that renders prey immobile.
+
+*Source note:* The source answer calls nematocysts “stinging cells”; this section names the cnidocyte as the stinging cell and the nematocyst as the organelle inside it.
 ===CHECKS===
 designed to paralyze prey
 contain a neurotoxin
@@ -254,7 +256,9 @@ Class Anthozoa
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Compare the differences in sexual reproduction between Porifera and Cubozoans. How does the difference in fertilization provide an evolutionary advantage to the Cubozoans?" hint="Look at the Class Cubozoa paragraph on reproduction, and the Reproduction subsection of the previous section, Phylum Porifera." >}}
-There are two key differences between Porifera (sponges) and Cubozoans (box jellyfish): gamete production and fertilization strategy. Box jellyfish have separate sexes, while a single sponge can produce both types of gametes. Box jellyfish also undergo internal fertilization, while sponges release sperm into the water to fertilize eggs held in the mesohyl of other sponges. *(Source note: the source answer says sponges “reproduce by external fertilization”; the previous section, Phylum Porifera, has water-borne sperm fertilize oocytes borne in another sponge’s mesohyl, where the larvae begin to develop.)* Internal fertilization allows box jellyfish to control which sperm is used for fertilization and increases the likelihood of ova and spermatozoa meeting.
+There are two key differences between Porifera (sponges) and Cubozoans (box jellyfish): gamete production and fertilization strategy. Box jellyfish have separate sexes, while a single sponge can produce both types of gametes. Box jellyfish also undergo internal fertilization, while sponges release sperm into the water to fertilize eggs held in the mesohyl of other sponges. Internal fertilization allows box jellyfish to control which sperm is used for fertilization and increases the likelihood of ova and spermatozoa meeting.
+
+*Source note:* The source answer says sponges “reproduce by external fertilization”; the previous section, Phylum Porifera, has water-borne sperm fertilize oocytes borne in another sponge’s mesohyl, where the larvae begin to develop.
 ===CHECKS===
 box jellyfish have separate sexes, while a single sponge can produce both types of gametes
 box jellyfish undergo internal fertilization, while sponges release sperm into the water to fertilize eggs held in other sponges

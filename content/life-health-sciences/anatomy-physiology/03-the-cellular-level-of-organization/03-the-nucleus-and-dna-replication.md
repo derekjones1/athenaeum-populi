@@ -43,7 +43,9 @@ Mature red blood cells lack a nucleus. As they mature, erythroblasts extrude the
 View the [University of Michigan histology slide](http://openstax.org/l/RBC) to explore the tissue sample in greater detail.
 {{< /callout >}}
 
-Inside the nucleus lies the blueprint that dictates everything a cell will do and all of the products it will make. This information is stored within DNA. The nucleus sends “commands” to the cell via molecular messengers that translate the information from DNA. Each nucleated cell in your body (with the exception of germ cells) contains the complete set of your DNA. *(Source note: the source says each cell; the same module says mature red blood cells have no nucleus.)* When a cell divides, the DNA must be duplicated so that each new cell receives a full complement of DNA. The following section will explore the structure of the nucleus and its contents, as well as the process of DNA replication.
+Inside the nucleus lies the blueprint that dictates everything a cell will do and all of the products it will make. This information is stored within DNA. The nucleus sends “commands” to the cell via molecular messengers that translate the information from DNA. Each nucleated cell in your body (with the exception of germ cells) contains the complete set of your DNA. When a cell divides, the DNA must be duplicated so that each new cell receives a full complement of DNA. The following section will explore the structure of the nucleus and its contents, as well as the process of DNA replication.
+
+*Source note:* The source says each cell; the same module says mature red blood cells have no nucleus.
 
 ## Organization of the Nucleus and Its DNA
 

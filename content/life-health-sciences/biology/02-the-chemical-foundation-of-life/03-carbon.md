@@ -98,7 +98,9 @@ below. Examples of biological molecules that incorporate the benzene ring
 include some amino acids and cholesterol and its derivatives, including the
 hormones estrogen and testosterone. We also find the benzene ring in the
 herbicide 2,4-D. Benzene is a natural component of crude oil and has been
-classified as a carcinogen. Some hydrocarbons have both aliphatic and aromatic portions. *(Source note: the source names beta-carotene as an example of such a hydrocarbon. Beta-carotene's two end rings are cyclohexene rings, not aromatic rings — its IUPAC name describes each as 2,6,6-trimethylcyclohex-1-ene — so it is aliphatic throughout, and the example is omitted here.)*
+classified as a carcinogen. Some hydrocarbons have both aliphatic and aromatic portions.
+
+*Source note:* The source names beta-carotene as an example of such a hydrocarbon. Beta-carotene's two end rings are cyclohexene rings, not aromatic rings — its IUPAC name describes each as 2,6,6-trimethylcyclohex-1-ene — so it is aliphatic throughout, and the example is omitted here.
 
 {{< mediafigure src="biology/Figure_02_03_05" alt="Four ring structures, each labeled below: cyclopentane, a five-carbon ring with two hydrogens on each carbon; cyclohexane, a six-carbon ring with two hydrogens on each carbon; benzene, a six-carbon ring with alternating single and double bonds and one hydrogen per carbon; and pyridine, the same ring as benzene with one carbon replaced by a nitrogen that has no hydrogen attached." longdesc="Four ball-and-stick ring molecules in a row, carbon shown as a dark gray sphere and hydrogen as light gray. Cyclopentane: a five-membered ring of carbons joined by single bonds, two hydrogens on each carbon. Cyclohexane: a six-membered ring of carbons joined by single bonds, two hydrogens on each carbon. Benzene: a six-membered carbon ring with three double bonds alternating with three single bonds, one hydrogen on each carbon. Pyridine: the same six-membered ring as benzene, but one corner carbon is replaced by a blue nitrogen atom with no hydrogen attached, so the ring holds five carbons and one nitrogen with alternating double and single bonds." kind="diagram" >}}
 Carbon can form five- and six-membered rings. Single or double bonds may connect the carbons in the ring, and nitrogen may be substituted for carbon.
@@ -243,7 +245,9 @@ characteristics and function.
 
 ## Key terms
 
-- **aliphatic hydrocarbon** — hydrocarbon consisting of a linear chain of carbon atoms, or of a ring of carbon atoms joined by single bonds *(Source note: the source glossary says "a linear chain of carbon atoms" only; this section's own text classes the single-bonded rings cyclopentane and cyclohexane as aliphatic, and the definition follows the text.)*
+- **aliphatic hydrocarbon** — hydrocarbon consisting of a linear chain of carbon atoms, or of a ring of carbon atoms joined by single bonds
+
+  *Source note:* The source glossary says "a linear chain of carbon atoms" only; this section's own text classes the single-bonded rings cyclopentane and cyclohexane as aliphatic, and the definition follows the text.
 - **aromatic hydrocarbon** — hydrocarbon consisting of closed rings of carbon atoms
 - **enantiomers** — molecules that share overall structure and bonding patterns, but differ in how the atoms are three dimensionally placed such that they are mirror images of each other
 - **functional group** — group of atoms that provides or imparts a specific function to a carbon skeleton

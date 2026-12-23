@@ -98,7 +98,9 @@ The phospholipid bilayer is the major component of all cellular membranes. The h
 
 The head is the hydrophilic part, and the tail contains the hydrophobic fatty acids. In a membrane, a bilayer of phospholipids forms the structure's matrix, phospholipids' fatty acid tails face inside, away from water; whereas, the phosphate group faces the outside, aqueous side (above).
 
-Phospholipids are responsible for the plasma membrane's dynamic nature. If a drop of phospholipids is placed in water, it spontaneously forms a structure that scientists call a micelle, where the hydrophilic phosphate heads face the outside and the fatty acids face the structure's interior. *(Source note: a phospholipid, with two fatty acid tails, does not usually pack into a micelle; in water it forms a bilayer, which can close into a hollow sphere called a liposome, as section 5.1 describes. Micelles form from single-tailed molecules such as fatty acids and detergents.)*
+Phospholipids are responsible for the plasma membrane's dynamic nature. If a drop of phospholipids is placed in water, it spontaneously forms a structure that scientists call a micelle, where the hydrophilic phosphate heads face the outside and the fatty acids face the structure's interior.
+
+*Source note:* A phospholipid, with two fatty acid tails, does not usually pack into a micelle; in water it forms a bilayer, which can close into a hollow sphere called a liposome, as section 5.1 describes. Micelles form from single-tailed molecules such as fatty acids and detergents.
 
 ## Steroids
 

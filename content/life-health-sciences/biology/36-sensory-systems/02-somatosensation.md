@@ -109,7 +109,9 @@ There are several types of specialized sensory receptors. Rapidly adapting free 
 - **Golgi tendon organ** — muscular proprioceptive tension receptor that provides the sensory component of the Golgi tendon reflex.
 - **Meissner's corpuscle** — (also, tactile corpuscle) encapsulated, rapidly-adapting mechanoreceptor in the skin that responds to light touch.
 - **Merkel's disk** — unencapsulated, slowly-adapting mechanoreceptor in the skin that responds to touch.
-- **muscle spindle** — proprioceptive stretch receptor that lies within a muscle and that, through the stretch reflex it triggers, returns the muscle to an optimal length for efficient contraction. *(Source note: the source glossary says the spindle "shortens the muscle"; the spindle senses stretch, and the shortening is done by the muscle's own fibers under the reflex the spindle drives (Purves et al., *Neuroscience*, 2nd ed., chapter 16).)*
+- **muscle spindle** — proprioceptive stretch receptor that lies within a muscle and that, through the stretch reflex it triggers, returns the muscle to an optimal length for efficient contraction.
+
+  *Source note:* The source glossary says the spindle "shortens the muscle"; the spindle senses stretch, and the shortening is done by the muscle's own fibers under the reflex the spindle drives (Purves et al., *Neuroscience*, 2nd ed., chapter 16).
 - **nociception** — neural processing of noxious (such as damaging) stimuli.
 - **Pacinian corpuscle** — encapsulated mechanoreceptor in the skin that responds to deep pressure and vibration.
 - **Ruffini ending** — (also, bulbous corpuscle) slowly-adapting mechanoreceptor in the skin that responds to skin stretch and joint position.

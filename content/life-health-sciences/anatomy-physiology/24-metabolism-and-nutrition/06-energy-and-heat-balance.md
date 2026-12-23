@@ -40,7 +40,7 @@ When the environment is not thermoneutral, the body uses four mechanisms of heat
 
 The **metabolic rate** is the amount of energy expended by the body per unit of time. The **basal metabolic rate (BMR)** describes the amount of daily energy expended by humans at rest, in a neutrally temperate environment, while in the postabsorptive state. It measures how much energy the body needs for normal, basic, daily activity. About 70 percent of all daily energy expenditure comes from the basic functions of the organs in the body. Another 20 percent comes from physical activity, and the remaining 10 percent is used to digest, absorb, and process food (the thermic effect of food). This rate will be higher if a person is more active or has more lean body mass. As you age, the BMR generally decreases as the percentage of muscle mass decreases.
 
-*Source note: the source defines the metabolic rate as the amount of energy consumed minus the amount of energy expended, which is the body’s energy balance; the page defines it as the energy expended per unit of time, as this paragraph’s own BMR sentence and [the book’s Overview of Metabolic Reactions](/life-health-sciences/anatomy-physiology/24-metabolism-and-nutrition/01-overview-of-metabolic-reactions/) treat it. The source also says the remaining 10 percent of daily energy expenditure is necessary for thermoregulation; the third component of daily expenditure, about 10 percent, is the energy spent digesting and processing food (diet-induced thermogenesis; Westerterp, Nutrition & Metabolism, 2004, doi:10.1186/1743-7075-1-5), so the page says so.*
+*Source note:* The source defines the metabolic rate as the amount of energy consumed minus the amount of energy expended, which is the body’s energy balance; the page defines it as the energy expended per unit of time, as this paragraph’s own BMR sentence and [the book’s Overview of Metabolic Reactions](/life-health-sciences/anatomy-physiology/24-metabolism-and-nutrition/01-overview-of-metabolic-reactions/) treat it. The source also says the remaining 10 percent of daily energy expenditure is necessary for thermoregulation; the third component of daily expenditure, about 10 percent, is the energy spent digesting and processing food (diet-induced thermogenesis; Westerterp, Nutrition & Metabolism, 2004, doi:10.1186/1743-7075-1-5), so the page says so.
 
 ## Summary
 
@@ -57,7 +57,7 @@ The **metabolic rate** is the amount of energy expended by the body per unit of 
 - **thermoneutral** — external temperature at which the body does not expend any energy for thermoregulation, about 84 °F.
 - **thermoregulation** — process of regulating the temperature of the body.
 
-*Source note: the source’s glossary defines the metabolic rate as the amount of energy consumed minus the amount of energy expended by the body; the page’s bullet gives the energy expended per unit of time, as in the Metabolic Rate subsection above.*
+*Source note:* The source’s glossary defines the metabolic rate as the amount of energy consumed minus the amount of energy expended by the body; the page’s bullet gives the energy expended per unit of time, as in the Metabolic Rate subsection above.
 
 ## Practice
 
@@ -85,7 +85,7 @@ erection of the hairs on the arms and legs
 all of the above
 {{< /multiplechoice >}}
 
-*Source note: the source’s stem says the chills of a fever help cool the temperature back down; shivering generates heat, as the section’s second paragraph says, so the page’s stem says the chills help raise it to the new set point, and asks for the mechanisms rather than the “other” mechanisms, since shivering is one of the options.*
+*Source note:* The source’s stem says the chills of a fever help cool the temperature back down; shivering generates heat, as the section’s second paragraph says, so the page’s stem says the chills help raise it to the new set point, and asks for the mechanisms rather than the “other” mechanisms, since shivering is one of the options.
 
 {{< multiplechoice
   question="The heat you feel on your chair when you stand up was transferred from your skin via ________."

@@ -42,7 +42,7 @@ The table below lists the reference values for blood plasma, cerebrospinal fluid
 | Calcium | Ca²⁺ | 2.15–2.55 (mM) | — | Up to 7.49 (mmol/day) |
 | Phosphate | HPO₄²⁻ | 0.81–1.45 (mM) | — | 12.90–42.00 (mmol/day) |
 
-*Source note: the source gives the plasma values for calcium and phosphate in mmol/day. The page gives them in mM, the unit of the table’s Plasma column for the other four ions, since a plasma value is a concentration, not a daily amount; a normal serum calcium of about 2.20–2.60 mmol/L (Merck Manual Professional, “Overview of Disorders of Calcium Concentration”) matches the printed range. The urine values, which are daily outputs, keep mmol/day.*
+*Source note:* The source gives the plasma values for calcium and phosphate in mmol/day. The page gives them in mM, the unit of the table’s Plasma column for the other four ions, since a plasma value is a concentration, not a daily amount; a normal serum calcium of about 2.20–2.60 mmol/L (Merck Manual Professional, “Overview of Disorders of Calcium Concentration”) matches the printed range. The urine values, which are daily outputs, keep mmol/day.
 
 ### Sodium
 
@@ -64,7 +64,7 @@ Some insulin-dependent diabetic patients experience a relative reduction of pota
 
 **Hyperkalemia**, an elevated potassium blood level, also can impair the function of skeletal muscles, the nervous system, and the heart. Hyperkalemia can result from increased dietary intake of potassium. In such a situation, potassium from the blood ends up in the ECF in abnormally high concentrations. This can result in a partial depolarization (excitation) of the plasma membrane of skeletal muscle fibers, neurons, and cardiac cells of the heart, and can also lead to an inability of cells to repolarize. For the heart, this means that it becomes weak and flaccid and ultimately stops pumping blood, which is fatal within minutes. Because of such effects on the nervous system, a person with hyperkalemia may also exhibit mental confusion, numbness, and weakened respiratory muscles.
 
-*Source note: the source says that the heart “won’t relax after a contraction, and will effectively ‘seize’”. The page says it becomes weak and flaccid and ultimately stops pumping blood, as [Section 19.4, Cardiac Physiology](/life-health-sciences/anatomy-physiology/19-the-cardiovascular-system-the-heart/04-cardiac-physiology/), describes the effect of an elevated blood potassium level on the heart.*
+*Source note:* The source says that the heart “won’t relax after a contraction, and will effectively ‘seize’”. The page says it becomes weak and flaccid and ultimately stops pumping blood, as [Section 19.4, Cardiac Physiology](/life-health-sciences/anatomy-physiology/19-the-cardiovascular-system-the-heart/04-cardiac-physiology/), describes the effect of an elevated blood potassium level on the heart.
 
 ### Chloride
 
@@ -86,7 +86,7 @@ Bicarbonate ions result from a chemical reaction that starts with carbon dioxide
 
 CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺
 
-*Source note: the source says that “over 90 percent” of the CO₂ is converted into bicarbonate ions. The page says about 70 percent, the share of the carbon dioxide entering the blood that [Section 22.5, Transport of Gases](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/05-transport-of-gases/), gives as transported to the lungs as bicarbonate.*
+*Source note:* The source says that “over 90 percent” of the CO₂ is converted into bicarbonate ions. The page says about 70 percent, the share of the carbon dioxide entering the blood that [Section 22.5, Transport of Gases](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/05-transport-of-gases/), gives as transported to the lungs as bicarbonate.
 
 The bidirectional arrows indicate that the reactions can go in either direction, depending on the concentrations of the reactants and products. Carbon dioxide is produced in large amounts in tissues that have a high metabolic rate. Carbon dioxide is converted into bicarbonate in the cytoplasm of red blood cells through the action of an enzyme called carbonic anhydrase. Bicarbonate is transported in the blood. Once in the lungs, the reactions reverse direction, and CO₂ is regenerated from bicarbonate to be exhaled as metabolic waste.
 
@@ -94,13 +94,13 @@ The bidirectional arrows indicate that the reactions can go in either direction,
 
 The body contains about 1,200 g of calcium for women and 1,400 g of calcium for men, the majority of which is bound up in bone, which provides hardness to the bone and serves as a mineral reserve for calcium and its salts for the rest of the tissues. Teeth also have a high concentration of calcium within them. A little less than one-half of blood calcium is bound to proteins; most of the rest is in its ionized form. Calcium ions, Ca²⁺, are necessary for muscle contraction, enzyme activity, and blood coagulation. In addition, calcium helps to stabilize cell membranes and is essential for the release of neurotransmitters from neurons and of hormones from endocrine glands.
 
-*Source note: the source says that “a little more than one-half” of blood calcium is bound to proteins, “leaving the rest in its ionized form”. The page says a little less than one-half, with most of the rest ionized, since about 40 percent of blood calcium is protein-bound and ionized calcium is about 50 percent of the total (Merck Manual Professional, “Overview of Disorders of Calcium Concentration”).*
+*Source note:* The source says that “a little more than one-half” of blood calcium is bound to proteins, “leaving the rest in its ionized form”. The page says a little less than one-half, with most of the rest ionized, since about 40 percent of blood calcium is protein-bound and ionized calcium is about 50 percent of the total (Merck Manual Professional, “Overview of Disorders of Calcium Concentration”).
 
 Calcium is absorbed through the intestines under the influence of activated vitamin D. A deficiency of vitamin D leads to a decrease in absorbed calcium and, eventually, a depletion of calcium stores from the skeletal system, potentially leading to rickets in children and osteomalacia in adults, contributing to osteoporosis.
 
 **Hypocalcemia**, or abnormally low calcium blood levels, is seen in hypoparathyroidism, which may follow the removal of the thyroid gland, because the four parathyroid glands are embedded in its posterior surface. **Hypercalcemia**, or abnormally high calcium blood levels, is seen in primary hyperparathyroidism. Some malignancies may also result in hypercalcemia.
 
-*Source note: the source says “the four nodules of the parathyroid gland are embedded in it”. The page says the four parathyroid glands are embedded in its posterior surface, since [Section 17.5, The Parathyroid Glands](/life-health-sciences/anatomy-physiology/17-the-endocrine-system/05-the-parathyroid-glands/), describes them as separate glands, most people having four, embedded in the posterior surface of the thyroid gland.*
+*Source note:* The source says “the four nodules of the parathyroid gland are embedded in it”. The page says the four parathyroid glands are embedded in its posterior surface, since [Section 17.5, The Parathyroid Glands](/life-health-sciences/anatomy-physiology/17-the-endocrine-system/05-the-parathyroid-glands/), describes them as separate glands, most people having four, embedded in the posterior surface of the thyroid gland.
 
 ### Phosphate
 

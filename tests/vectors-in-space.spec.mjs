@@ -139,3 +139,38 @@ test('an inequality sign typed with the caret still under a fraction bar brings 
   expect(await field.evaluate((el) => el.value)).toBe('\\frac{\\pi}{2}\\le\\theta\\le\\pi');
   await expect(help).toHaveText('');
 });
+
+test('an inequality sign or an equals sign typed with the caret still in an exponent brings up the line for the exponent', async ({ page }) => {
+  // After `e^y` the caret stays raised, so `<=x` joins the exponent
+  // (lib/math/fraction-caret.mjs, December 23, 2026). A one-digit exponent
+  // leaves by itself, and so brings up nothing.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const triple = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"]');
+  const help = triple.locator('.ap-fillin-help');
+  const field = triple.locator('math-field');
+  await focusMathField(page, field);
+  await page.keyboard.type('e^y', { delay: 20 });
+  await expect(help).toHaveText('');
+  await page.keyboard.type('<=x', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('e^{y\\le x}');
+  await expect(help).toHaveText(/right-arrow key .*leave the exponent/);
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('e^y', { delay: 20 });
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('<=x', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('e^{y}\\le x');
+  await expect(help).toHaveText('');
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('e^x=1', { delay: 20 });
+  await expect(help).toHaveText(/leave the exponent/);
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('x^2=4', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('x^2=4');
+  await expect(help).toHaveText('');
+});

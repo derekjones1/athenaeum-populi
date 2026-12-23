@@ -177,7 +177,7 @@ The following table summarizes the characteristics of several important genera o
 | *Desulfovibrio* | Gram-negative, comma-shaped rod | Reduce sulfur; can be used for removal of toxic and radioactive waste |
 | *Myxobacterium* | Gram-negative, coccoid bacteria forming colonies (swarms) | Live in soil; can move by gliding; used as a model organism for studies of intercellular communication (signaling) |
 
-**Source note.** The source labels *Desulfovibrio* as “formerly *Desufuromonas*.” The latter is a misspelling of *Desulfuromonas*, which is a separate valid genus rather than a former name of *Desulfovibrio*; the unsupported parenthetical is therefore omitted here.
+*Source note:* The source labels *Desulfovibrio* as “formerly *Desufuromonas*.” The latter is a misspelling of *Desulfuromonas*, which is a separate valid genus rather than a former name of *Desulfovibrio*; the unsupported parenthetical is therefore omitted here.
 
 **Check Your Understanding**
 
@@ -215,7 +215,7 @@ Helicobacter can cause chronic gastritis and peptic ulcers
 - Proteobacteria are further classified into the classes alpha-, beta-, gamma-, delta- and epsilonproteobacteria, each class having separate orders, families, genera, and species.
 - **Alphaproteobacteria** include several obligate and facultative intracellular pathogens, including the rickettsias. Some Alphaproteobacteria can convert atmospheric nitrogen to ammonia, making nitrogen usable for other forms of life.
 
-*(Source note: the source says nitrogen-fixing Alphaproteobacteria convert atmospheric nitrogen to nitrites. Sections 4.1 and 8.7 of the same book identify ammonia as the product of nitrogen fixation and describe oxidation to nitrite and nitrate as the later process of nitrification; this page uses that distinction.)*
+*Source note:* The source says nitrogen-fixing Alphaproteobacteria convert atmospheric nitrogen to nitrites. Sections 4.1 and 8.7 of the same book identify ammonia as the product of nitrogen fixation and describe oxidation to nitrite and nitrate as the later process of nitrification; this page uses that distinction.
 - **Betaproteobacteria** are a diverse group of bacteria that include human pathogens of the genus *Neisseria* and the species *Bordetella pertussis*.
 - **Gammaproteobacteria** are the largest and the most diverse group of Proteobacteria. Many are human pathogens that are aerobes or facultative anaerobes. Some Gammaproteobacteria are **enteric** bacteria that may be coliform or noncoliform. *Escherichia coli*, a member of Gammaproteobacteria, is perhaps the most studied bacterium.
 - **Deltaproteobacteria** make up a small group able to reduce sulfate or elemental sulfur. Some are scavengers and form myxospores, with multicellular fruiting bodies.
@@ -226,7 +226,7 @@ Helicobacter can cause chronic gastritis and peptic ulcers
 - **Proteobacteria** — phylum of gram-negative bacteria.
 - **Alphaproteobacteria** — class of Proteobacteria in which many members are obligate or facultative intracellular bacteria and some species are oligotrophs.
 
-*(Source note: the source glossary says all Alphaproteobacteria are oligotrophs, but this module's defining paragraph limits that description to some species; the definition here follows the module.)*
+*Source note:* The source glossary says all Alphaproteobacteria are oligotrophs, but this module's defining paragraph limits that description to some species; the definition here follows the module.
 - **oligotrophs** — organisms capable of living in low-nutrient environments.
 - **obligate intracellular pathogens** — microorganism that cannot synthesize its own ATP and, therefore, must rely on a host cell for energy; behaves like a parasite when inside a host cell, but is metabolically inactive outside of a host cell.
 - **Betaproteobacteria** — class of Proteobacteria that are all eutrophs.
@@ -313,7 +313,9 @@ noncoliforms include some notable human pathogens
 {{< /selfcheck >}}
 
 {{< selfcheck question="Why are *Mycoplasma* and *Chlamydia* classified as obligate intracellular pathogens?" hint="Start from the key-term definition of obligate intracellular pathogens." >}}
-An obligate intracellular pathogen is a microorganism that cannot synthesize its own ATP and therefore must rely on a host cell for energy, so it must carry out part of its life cycle inside host cells, as the rickettsias of this section do. This section does not describe *Mycoplasma* or *Chlamydia*; the next section describes *Chlamydia* as an obligate intracellular pathogen. *(Source note: the question's premise does not hold for Mycoplasma: this book's section on gram-positive bacteria describes Mycoplasma spp. as wall-less, pleomorphic low G+C bacteria and never classifies them as obligate intracellular.)*
+An obligate intracellular pathogen is a microorganism that cannot synthesize its own ATP and therefore must rely on a host cell for energy, so it must carry out part of its life cycle inside host cells, as the rickettsias of this section do. This section does not describe *Mycoplasma* or *Chlamydia*; the next section describes *Chlamydia* as an obligate intracellular pathogen.
+
+*Source note:* The question's premise does not hold for *Mycoplasma*: this book's section on gram-positive bacteria describes *Mycoplasma* spp. as wall-less, pleomorphic low G+C bacteria and never classifies them as obligate intracellular.
 ===CHECKS===
 cannot synthesize its own ATP
 must rely on a host cell for energy

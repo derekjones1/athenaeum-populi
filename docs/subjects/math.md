@@ -1842,7 +1842,12 @@ Each explains a lint error or a grader behavior an author will still meet:
   before typing a comma, =, or an inequality sign." under the field, before
   any Check (`assets/js/lib/math/fraction-caret.mjs`; typed in
   `tests/vectors-in-space.spec.mjs`; inequality signs since December 23,
-  2026). No stem or typing line says it.
+  2026). No stem or typing line says it. An exponent is the same trap and
+  has the same line, "… to leave the exponent before typing …": after
+  `e^y` the caret stays raised, so `e^y<=x` is `e^{y\le x}` and `e^x=1` is
+  `e^{x=1}` (a one-digit exponent, `x^2=4`, leaves by itself). The upper
+  limit of an integral or a sum is no exponent. A fraction's line comes
+  first when both hold (December 23, 2026).
 - **The field does not emit what was typed.** MathLive turns `dx` into
   `\differentialD x`, `min` and `sec` into `\min` and `\sec`, `cm` into
   `\operatorname{\mathrm{cm}}`, `<u,v>=<1,2>` into `<u,v\ge<1,2>`, and `f_xx`

@@ -215,7 +215,7 @@ This is due to a difference in structure
 fetal hemoglobin has two subunits that have a slightly different structure than the subunits of adult hemoglobin
 {{< /selfcheck >}}
 
-*Source note: the source’s model answer says that fetal hemoglobin has “about a 20-fold greater affinity” for oxygen than adult hemoglobin. The module states no fold value: its body says only that fetal hemoglobin has a greater affinity, and its fetal and adult dissociation graph shows fetal hemoglobin half-saturated at a partial pressure of 19 against 26.8 for adult hemoglobin, a modest shift. The model answer is corrected to say so.*
+*Source note:* The source’s model answer says that fetal hemoglobin has “about a 20-fold greater affinity” for oxygen than adult hemoglobin. The module states no fold value: its body says only that fetal hemoglobin has a greater affinity, and its fetal and adult dissociation graph shows fetal hemoglobin half-saturated at a partial pressure of 19 against 26.8 for adult hemoglobin, a modest shift. The model answer is corrected to say so.
 
 ### Describe the principles of carbon dioxide transport
 
@@ -230,7 +230,7 @@ Bicarbonate is removed from the erythrocyte.
 Bicarbonate is removed from the blood.
 {{< /multiplechoice >}}
 
-*Source note: the source keys the first option, “Chloride is removed from the erythrocyte.”, and prints “Chloride is exchanged for bicarbonate.” as the second. The module says that bicarbonate leaves the erythrocytes and moves into the plasma in exchange for chloride ions, so chloride enters the erythrocyte and the printed key is false, while the printed second option was also correct. The item is keyed to the third option, “Bicarbonate is removed from the erythrocyte.”, and the second option is replaced by one the module makes false: it says that by exchanging one negative ion for another, neither the electrical charge of the erythrocytes nor that of the blood is altered.*
+*Source note:* The source keys the first option and prints “Chloride is exchanged for bicarbonate.” as the second. The page keys a different option and replaces the second.
 
 {{< multiplechoice
   question="A low partial pressure of oxygen promotes hemoglobin binding to carbon dioxide. This is an example of the ________."

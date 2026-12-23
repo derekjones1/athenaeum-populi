@@ -6,8 +6,10 @@ weight: 32
 ---
 
 {{< mediafigure src="anatomy-physiology/Figure_28_00_01" kind="photo" alt="Light micrograph of ovarian tissue stained pink and purple. A large, round, pale oocyte fills the centre, its blotchy pale-pink cytoplasm marked by a single small dark magenta dot near the middle and bounded by a thin pink rim with a few flattened dark nuclei along its right edge. To its left is a much smaller round structure: a pink-rimmed capsule enclosing a cluster of purple-stained cells around a pale centre. Everywhere else the field is stroma, elongated spindle-shaped cells with purple nuclei woven through swirling pink fibrous strands." eager="true" >}}
-Following a surge of luteinizing hormone (LH), an oocyte (immature egg cell) will be released from the ovary and received by the uterine tube, where it will then be available to be fertilized by sperm. *(Source note: the source’s caption says the oocyte is released “into the uterine tube”; the Ovarian Reproductive System section says it is expelled into the peritoneal cavity and the nearby uterine tube receives it.)* Ovulation marks the end of the follicular phase of the ovarian cycle and the start of the luteal phase.
+Following a surge of luteinizing hormone (LH), an oocyte (immature egg cell) will be released from the ovary and received by the uterine tube, where it will then be available to be fertilized by sperm. Ovulation marks the end of the follicular phase of the ovarian cycle and the start of the luteal phase.
 {{< /mediafigure >}}
+
+*Source note:* The source’s caption says the oocyte is released “into the uterine tube”; the Ovarian Reproductive System section says it is expelled into the peritoneal cavity and the nearby uterine tube receives it.
 
 {{< callout type="info" >}}
 **Chapter Objectives**

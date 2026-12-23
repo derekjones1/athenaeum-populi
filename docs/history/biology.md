@@ -139,3 +139,11 @@ Section 15.2's clause “they could never be identical in base sequence” was a
 Calculus Volume 1 — and the lint that refuses a paragraph with an odd count
 of unescaped `$` is an error on every book. The key-print lint is on for
 this book too, with no hit. Recorded in `docs/history/math.md`.
+
+## Source notes put in the documented form (December 23, 2026)
+
+Every Source note of this book reads `*Source note:* The …` and is a paragraph
+of its own, after its paragraph, its figure or table, or its item. The lint
+that holds the form is an error on this book. The run, with the other two
+life-sciences books, is recorded in `docs/history/anatomy-physiology.md` under
+the same date: 98 notes on 77 pages here, among them the note taken out of 34.2's vitamin D row and 3.2's hard-wrapped note; 15 self-check records carried.

@@ -12,43 +12,12 @@
  * Prose that says "source note" and the attribution footer are no hit of
  * the first.
  *
- * Measured December 23, 2026: the finished pages of the books in
- * `SOURCE_NOTE_FORM_EXEMPT` start notes in other forms (the whole-italic
- * form, `*(Source note: …)*`, and `**Source note.**`). The math shelf was
- * swept the same day. The lint is an error everywhere outside that list, so a
- * new book is held to it from its first page. Take a line out of the list
- * when its pages are swept.
+ * An error on every page of every book. The math shelf was swept on December
+ * 23, 2026, and the three life-sciences books (587 notes) later the same day;
+ * the list of exempt books and the two pages let by for a printed key went
+ * with them.
  */
 import { blankPreservingOffsets, maskCode } from '../lib/content.mjs';
-
-export const SOURCE_NOTE_FORM_EXEMPT = Object.freeze([
-  'life-health-sciences/anatomy-physiology/',
-  'life-health-sciences/biology/',
-  'life-health-sciences/microbiology/',
-]);
-
-/**
- * Finished pages whose whole-italic note prints its item's key, found the day
- * the key-print lint began to read that form (December 23, 2026). Only a
- * whole-italic note on these pages is let by; take a page out when its
- * note is reworded.
- */
-export const SOURCE_NOTE_KEY_PENDING = Object.freeze([
-  'life-health-sciences/anatomy-physiology/22-the-respiratory-system/04-gas-exchange.md',
-  'life-health-sciences/anatomy-physiology/22-the-respiratory-system/05-transport-of-gases.md',
-]);
-
-/** True for a whole-italic note at `index` of a page in `SOURCE_NOTE_KEY_PENDING`. */
-export function sourceNoteKeyPending(filename, text, index) {
-  const path = String(filename).replace(/\\/g, '/').replace(/^.*?content\//, '');
-  return SOURCE_NOTE_KEY_PENDING.includes(path) && text.startsWith('*Source note: ', index);
-}
-
-/** True on every content page outside `SOURCE_NOTE_FORM_EXEMPT`. */
-export function sourceNoteFormInScope(filename) {
-  const path = String(filename).replace(/\\/g, '/').replace(/^.*?content\//, '');
-  return !SOURCE_NOTE_FORM_EXEMPT.some((prefix) => path.startsWith(prefix));
-}
 
 // A quote or list marker may stand before the note.
 const LEAD = String.raw`[ \t>]*(?:(?:[-+*]|\d+[.)])[ \t]+)?`;

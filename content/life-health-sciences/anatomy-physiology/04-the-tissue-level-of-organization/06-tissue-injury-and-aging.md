@@ -67,7 +67,7 @@ Note the change in cell size, nucleus size, and organization in the tissue.
 
 Watch this [video about tumors](http://openstax.org/l/tumor) to learn more about tumors. What is a tumor?
 
-*Source note: the printed answer to this question calls a tumor “a mass of cancer cells that continue to grow and divide,” but the Homeostatic Imbalances box above defines a tumor as “a mass of cells displaying abnormal architecture” and says that many tumors do not metastasize nor cause disease. Because the printed answer disagrees with the module, the question stands here as a prompt rather than a graded item.*
+*Source note:* The printed answer to this question calls a tumor “a mass of cancer cells that continue to grow and divide,” but the Homeostatic Imbalances box above defines a tumor as “a mass of cells displaying abnormal architecture” and says that many tumors do not metastasize nor cause disease. Because the printed answer disagrees with the module, the question stands here as a prompt rather than a graded item.
 {{< /callout >}}
 
 Cancer treatments vary depending on the disease’s type and stage. Traditional approaches, including surgery, radiation, chemotherapy, and hormonal therapy, aim to remove or kill rapidly dividing cancer cells, but these strategies have their limitations. Depending on a tumor’s location, for example, cancer surgeons may be unable to remove it. Radiation and chemotherapy are difficult, and it is often impossible to target only the cancer cells. The treatments inevitably destroy healthy tissue as well. To address this, researchers are working on pharmaceuticals that can target specific proteins implicated in cancer-associated molecular pathways.

@@ -22,11 +22,11 @@ weight: 4
 
 A full-term pregnancy lasts approximately 266 days (38 weeks) from conception to birth. Because it is easier to remember the first day of the last menstrual period (LMP) than to estimate the date of conception, obstetricians set the due date as 280 days (40 weeks) from the LMP. This assumes that conception occurred on day 14 of the menstrual cycle, which is usually a good approximation. The 40 weeks of an average pregnancy are usually discussed in terms of three **trimesters**, each approximately 13 weeks. During the second and third trimesters, the pre-pregnancy uterus—about the size of a fist—grows dramatically to contain the fetus, causing a number of anatomical changes in the pregnant person (see the figure below).
 
-*Source note: the source gives the due date as 284 days (approximately 40.5 weeks) from the LMP and a full-term pregnancy as approximately 270 days (approximately 38.5 weeks) from conception. The page gives 280 days (40 weeks) from the LMP, the standard due-date rule (American College of Obstetricians and Gynecologists, Committee Opinion No. 700, “Methods for Estimating the Due Date,” Obstetrics & Gynecology 2017;129:e150–e154, doi:10.1097/AOG.0000000000002046), which the paragraph’s own “40 weeks of an average pregnancy” matches, and 266 days (38 weeks) from conception, so that the two figures differ by the 14 days the paragraph assumes before conception.*
-
 {{< mediafigure src="anatomy-physiology/2917_Size_of_Uterus_Throughout_Pregnancy-02" kind="diagram" eager="true" alt="An outline drawing of a woman’s body from the front, from the shoulders to the upper thighs. Low in the pelvis is a small uterus, with its uterine tubes and ovaries, holding a tiny fetus. Two shaded domes rise from it: a smaller one reaching partway up the abdomen and a larger one reaching almost to the breasts." longdesc="Three labels at the viewer’s left, each with a leader line into the drawing, bottom to top: End of 1st trimester, to the uterus itself, drawn in the pelvis with the fetus inside it; End of 2nd trimester, to the smaller, darker shaded dome above the uterus, reaching about halfway from the pelvis to the breasts; End of 3rd trimester, to the larger, paler shaded dome, which fills most of the abdomen and reaches almost to the lower edge of the breasts." >}}
 The uterus grows throughout pregnancy to accommodate the fetus.
 {{< /mediafigure >}}
+
+*Source note:* The source gives the due date as 284 days (approximately 40.5 weeks) from the LMP and a full-term pregnancy as approximately 270 days (approximately 38.5 weeks) from conception. The page gives 280 days (40 weeks) from the LMP, the standard due-date rule (American College of Obstetricians and Gynecologists, Committee Opinion No. 700, “Methods for Estimating the Due Date,” Obstetrics & Gynecology 2017;129:e150–e154, doi:10.1097/AOG.0000000000002046), which the paragraph’s own “40 weeks of an average pregnancy” matches, and 266 days (38 weeks) from conception, so that the two figures differ by the 14 days the paragraph assumes before conception.
 
 ## Effects of Hormones
 
@@ -45,7 +45,7 @@ The placenta takes over the synthesis and secretion of progesterone throughout p
 
 The anterior pituitary enlarges and ramps up its hormone production during pregnancy, raising the levels of thyrotropin, prolactin, and adrenocorticotropic hormone (ACTH). Thyrotropin, in conjunction with placental hormones, increases the production of thyroid hormone, which raises the maternal metabolic rate. This can markedly augment a pregnant person's appetite and cause hot flashes. Prolactin stimulates enlargement of the mammary glands in preparation for milk production. ACTH stimulates maternal cortisol secretion, which contributes to fetal protein synthesis. In addition to the pituitary hormones, a rise in calcitriol (active vitamin D) doubles maternal intestinal absorption of calcium for fetal use.
 
-*Source note: the source says that increased parathyroid levels mobilize calcium from maternal bones for fetal use. The page says a rise in calcitriol doubles maternal intestinal absorption of calcium: in pregnancy, parathyroid hormone falls to the low-normal range in the first trimester, and the fetus’s calcium is supplied by a calcitriol-driven doubling of intestinal calcium absorption (Kovacs CS, “Calcium and Phosphate Metabolism and Related Disorders During Pregnancy and Lactation,” in Endotext, NCBI Bookshelf NBK279173).*
+*Source note:* The source says that increased parathyroid levels mobilize calcium from maternal bones for fetal use. The page says a rise in calcitriol doubles maternal intestinal absorption of calcium: in pregnancy, parathyroid hormone falls to the low-normal range in the first trimester, and the fetus’s calcium is supplied by a calcitriol-driven doubling of intestinal calcium absorption (Kovacs CS, “Calcium and Phosphate Metabolism and Related Disorders During Pregnancy and Lactation,” in Endotext, NCBI Bookshelf NBK279173).
 
 ## Weight Gain
 
@@ -66,7 +66,7 @@ During the first trimester, a pregnant person does not need to consume additiona
 | Uterus | 0.9–2.3 | 2–5 |
 | Total | 10–16.3 | 22–36 |
 
-*Source note: the source’s Fat row gives 0.9–4.1 kg beside 3–9 lb; 3 lb is 1.4 kg (0.9 kg is 2 lb), so the page gives 1.4–4.1 kg. Every other row converts correctly, and the Total row is the pound totals converted (22 lb is 10 kg, 36 lb is 16.3 kg), so it stays as printed.*
+*Source note:* The source’s Fat row gives 0.9–4.1 kg beside 3–9 lb; 3 lb is 1.4 kg (0.9 kg is 2 lb), so the page gives 1.4–4.1 kg. Every other row converts correctly, and the Total row is the pound totals converted (22 lb is 10 kg, 36 lb is 16.3 kg), so it stays as printed.
 
 ## Changes in Organ Systems During Pregnancy
 
@@ -112,11 +112,11 @@ A positive feedback loop of hormones works to initiate labor.
 
 A common sign that labor will begin shortly is the so-called “bloody show.” During pregnancy, a plug of mucus accumulates in the cervical canal, blocking the entrance to the uterus. Approximately 1–2 days prior to the onset of true labor, this plug loosens and is expelled, along with a small amount of blood.
 
-*Source note: the source says the bloody show is a sign that labor “will be short”. The page says it is a sign that labor will begin shortly, as the paragraph’s next sentence describes: the plug is expelled 1–2 days before true labor begins.*
+*Source note:* The source says the bloody show is a sign that labor “will be short”. The page says it is a sign that labor will begin shortly, as the paragraph’s next sentence describes: the plug is expelled 1–2 days before true labor begins.
 
 Meanwhile, the posterior pituitary has been boosting its secretion of oxytocin, a hormone that stimulates the contractions of labor. At the same time, the myometrium increases its sensitivity to oxytocin by expressing more receptors for this hormone. As labor nears, oxytocin begins to stimulate stronger, more painful uterine contractions, which—in a positive feedback loop—stimulate the secretion of prostaglandins from fetal membranes. Like oxytocin, prostaglandins also enhance uterine contractile strength. The fetal pituitary also secretes oxytocin, which increases prostaglandins even further. Given the importance of oxytocin and prostaglandins to the initiation and maintenance of labor, it is not surprising that, when a pregnancy is not progressing to labor and needs to be induced, a pharmaceutical version of oxytocin (called pitocin) is administered by intravenous drip.
 
-*Source note: the source says a pharmaceutical version of “these compounds”, oxytocin and prostaglandins, is called pitocin. The page says a version of oxytocin: Pitocin is oxytocin injection, USP, according to its FDA prescribing information, and the prostaglandin preparations used to induce labor are separate drugs.*
+*Source note:* The source says a pharmaceutical version of “these compounds”, oxytocin and prostaglandins, is called pitocin. The page says a version of oxytocin: Pitocin is oxytocin injection, USP, according to its FDA prescribing information, and the prostaglandin preparations used to induce labor are separate drugs.
 
 Finally, stretching of the myometrium and cervix by a full-term fetus in the vertex (head-down) position is regarded as a stimulant to uterine contractions. The sum of these changes initiates the regular contractions known as **true labor**, which become more powerful and more frequent with time. The pain of labor is attributed to myometrial hypoxia during uterine contractions.
 
@@ -321,7 +321,7 @@ Pitocin is a pharmaceutical preparation of synthetic oxytocin
 increase the frequency and strength of her contractions and help her labor to progress to birth
 {{< /selfcheck >}}
 
-*Source note: the source’s model answer says pitocin is a preparation of synthetic prostaglandins and oxytocin; the page says synthetic oxytocin, since Pitocin is oxytocin injection, USP, according to its FDA prescribing information.*
+*Source note:* The source’s model answer says pitocin is a preparation of synthetic prostaglandins and oxytocin; the page says synthetic oxytocin, since Pitocin is oxytocin injection, USP, according to its FDA prescribing information.
 
 ### Identify and describe each of the three stages of childbirth
 

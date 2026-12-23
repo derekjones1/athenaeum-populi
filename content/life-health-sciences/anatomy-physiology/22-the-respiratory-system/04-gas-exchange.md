@@ -115,7 +115,7 @@ Hyperbaric chamber treatment is based on the behavior of gases. As you recall, g
 - The behavior of gases can be explained by the principles of Dalton’s law and Henry’s law, both of which describe aspects of gas exchange. Dalton’s law states that each specific gas in a mixture of gases exerts force (its partial pressure) independently of the other gases in the mixture. Henry’s law states that the amount of a specific gas that dissolves in a liquid is a function of its partial pressure. The greater the partial pressure of a gas, the more of that gas will dissolve in a liquid, as the gas moves toward equilibrium. Gas molecules move down a pressure gradient; in other words, gas moves from a region of high pressure to a region of low pressure. The partial pressure of oxygen is high in the alveoli and low in the blood of the pulmonary capillaries. As a result, oxygen diffuses across the respiratory membrane from the alveoli into the blood. In contrast, the partial pressure of carbon dioxide is high in the pulmonary capillaries and low in the alveoli. Therefore, carbon dioxide diffuses across the respiratory membrane from the blood into the alveoli. The amount of oxygen and carbon dioxide that diffuses across the respiratory membrane is similar.
 - Ventilation is the process that moves air into and out of the alveoli, and perfusion affects the flow of blood in the capillaries. Both are important in gas exchange, as ventilation must be sufficient to create a high partial pressure of oxygen in the alveoli. If ventilation is insufficient and the partial pressure of oxygen drops in the alveolar air, the pulmonary arterioles serving it constrict and blood flow is redirected to alveoli with sufficient ventilation. External respiration refers to gas exchange that occurs in the alveoli, whereas internal respiration refers to gas exchange that occurs in the tissue. Both are driven by partial pressure differences.
 
-  *Source note: the source says that “the capillary is constricted”. The page says that the pulmonary arterioles constrict, because the module’s Ventilation and Perfusion subsection redirects blood flow “by constricting the pulmonary arterioles that serve the dysfunctional alveolus”, and [Section 22.2](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/02-the-lungs/) says that the pulmonary capillaries have very thin walls that lack smooth muscle fibers.*
+  *Source note:* The source says that “the capillary is constricted”. The page says that the pulmonary arterioles constrict, because the module’s Ventilation and Perfusion subsection redirects blood flow “by constricting the pulmonary arterioles that serve the dysfunctional alveolus”, and [Section 22.2](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/02-the-lungs/) says that the pulmonary capillaries have very thin walls that lack smooth muscle fibers.
 
 ## Key terms
 
@@ -202,7 +202,7 @@ The partial pressure of oxygen in the affected alveolus increases.
 Blood flow to the affected alveolus increases.
 {{< /multiplechoice >}}
 
-*Source note: the source keys this item to “The capillary constricts.” and gives “The bronchioles dilate.” as its last option. The page keys it to “The pulmonary arterioles constrict.”, because the module redirects blood flow “by constricting the pulmonary arterioles that serve the dysfunctional alveolus” and Section 22.2 says that the pulmonary capillaries lack smooth muscle fibers; and it replaces the last option with “Blood flow to the affected alveolus increases.”, which the module makes false by redirecting the blood to other alveoli, because the module’s own statement that a greater partial pressure of carbon dioxide in the alveoli causes the bronchioles to increase their diameter made “The bronchioles dilate.” a second correct answer.*
+*Source note:* The source keys this item to “The capillary constricts.”, an option this page does not print, and gives “The bronchioles dilate.” as its last option, which this page replaces. The page keys a different option than the source does.
 
 {{< multiplechoice
   question="Ventilation is regulated by the diameter of the airways, whereas perfusion is regulated by the diameter of the ________."
@@ -226,7 +226,7 @@ the pulmonary arterioles serving these alveoli will constrict
 redirecting blood flow to other alveoli that are receiving sufficient ventilation
 {{< /selfcheck >}}
 
-*Source note: the source’s answer says that “the pulmonary capillaries serving these alveoli will constrict”. The page says the pulmonary arterioles, because the module’s Ventilation and Perfusion subsection constricts “the pulmonary arterioles that serve the dysfunctional alveolus”, and [Section 22.2](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/02-the-lungs/) says that the pulmonary capillaries lack smooth muscle fibers.*
+*Source note:* The source’s answer says that “the pulmonary capillaries serving these alveoli will constrict”. The page says the pulmonary arterioles, because the module’s Ventilation and Perfusion subsection constricts “the pulmonary arterioles that serve the dysfunctional alveolus”, and [Section 22.2](/life-health-sciences/anatomy-physiology/22-the-respiratory-system/02-the-lungs/) says that the pulmonary capillaries lack smooth muscle fibers.
 
 ### Discuss the process of external respiration
 

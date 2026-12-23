@@ -64,7 +64,9 @@ Note that in fragmentation, there is generally a noticeable difference in the si
 
 **Parthenogenesis** is a form of asexual reproduction where an egg develops into a complete individual without being fertilized. The resulting offspring can be either haploid or diploid, depending on the process and the species. Parthenogenesis occurs in invertebrates such as water fleas, rotifers, aphids, stick insects, some ants, wasps, and bees. Bees use parthenogenesis to produce haploid males (drones). If eggs are fertilized, diploid females develop, and if the fertilized eggs are fed a special diet (so called royal jelly), a queen is produced.
 
-Some vertebrate animals—such as certain reptiles, amphibians, and fish—also reproduce through parthenogenesis. Although more common in plants, parthenogenesis has been observed in animal species that were segregated by sex in terrestrial or marine zoos. Two female Komodo dragons, a hammerhead shark, and a blacktip shark *(Source note: the source prints "blacktop"; the documented case is a blacktip shark, *Carcharhinus limbatus* (Chapman et al., *Journal of Fish Biology* 73 [2008]: 1473).)* have produced parthenogenic young when the females have been isolated from males.
+Some vertebrate animals—such as certain reptiles, amphibians, and fish—also reproduce through parthenogenesis. Although more common in plants, parthenogenesis has been observed in animal species that were segregated by sex in terrestrial or marine zoos. Two female Komodo dragons, a hammerhead shark, and a blacktip shark have produced parthenogenic young when the females have been isolated from males.
+
+*Source note:* The source prints "blacktop"; the documented case is a blacktip shark, *Carcharhinus limbatus* (Chapman et al., *Journal of Fish Biology* 73 [2008]: 1473).
 
 ## Sexual Reproduction
 

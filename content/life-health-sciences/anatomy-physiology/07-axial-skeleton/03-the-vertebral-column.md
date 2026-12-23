@@ -78,7 +78,7 @@ When this occurs in thoracic vertebrae, the bodies may collapse
 producing kyphosis, an enhanced posterior curvature of the thoracic vertebral column
 {{< /selfcheck >}}
 
-*(Source note: the source’s answer to this question calls kyphosis “an enhanced anterior curvature of the thoracic vertebral column”; this section defines kyphosis as an excessive posterior curvature of the thoracic region, both in the Curvatures of the Vertebral Column text and in the Disorders of the Vertebral Column box, so the model answer above says posterior.)*
+*Source note:* The source’s answer to this question calls kyphosis “an enhanced anterior curvature of the thoracic vertebral column”; this section defines kyphosis as an excessive posterior curvature of the thoracic region, both in the Curvatures of the Vertebral Column text and in the Disorders of the Vertebral Column box, so the model answer above says posterior.
 
 ## General Structure of a Vertebra
 
@@ -130,11 +130,13 @@ Thoracic vertebrae have superior and inferior articular facets on the vertebral 
 
 ### Lumbar Vertebrae
 
-**Lumbar vertebrae** carry the greatest amount of body weight and are thus characterized by the large size and thickness of the vertebral body (see the figure below). They have long, slender transverse processes and a short, blunt spinous process that projects posteriorly. *(Source note: the source says the lumbar vertebrae have “short transverse processes”; Gray’s Anatomy describes the transverse processes of the lumbar vertebrae as long and slender.)* The articular processes are large, with the superior process facing medially and the inferior facing laterally.
+**Lumbar vertebrae** carry the greatest amount of body weight and are thus characterized by the large size and thickness of the vertebral body (see the figure below). They have long, slender transverse processes and a short, blunt spinous process that projects posteriorly. The articular processes are large, with the superior process facing medially and the inferior facing laterally.
 
 {{< mediafigure src="anatomy-physiology/725_Lumbar_Vertebrae" kind="diagram" alt="At left, a side view of the whole column with its lower-back vertebrae shaded blue-green. At right, a drawing of three stacked lower-back vertebrae seen from the side and behind, with large, thick bodies at right separated by discs and short, broad, blunt spinous processes projecting back at left." longdesc="Labels on the stacked vertebrae, clockwise from the top: Superior articular process, to a process on top of the upper vertebra; Body, to the upper body; Intervertebral disc, to the lower disc; Inferior articular process, at the bottom, to the downward process of the lowest vertebra; Spinous process, to the lowest spinous process; Inferior articular process, to a downward process where the upper two vertebrae meet; Transverse process, to the upper vertebra’s transverse process." >}}
 Lumbar vertebrae are characterized by having a large, thick body and a short, rounded spinous process.
 {{< /mediafigure >}}
+
+*Source note:* The source says the lumbar vertebrae have “short transverse processes”; Gray’s Anatomy describes the transverse processes of the lumbar vertebrae as long and slender.
 
 ### Sacrum and Coccyx
 

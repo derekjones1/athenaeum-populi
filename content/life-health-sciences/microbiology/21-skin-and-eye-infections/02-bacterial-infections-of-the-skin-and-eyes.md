@@ -262,7 +262,7 @@ Bacterial infections of the skin can cause a wide range of symptoms and syndrome
 | Staphylococcal scalded skin syndrome (SSSS) | *S. aureus* | Erythema and severe peeling of skin | Infection of skin and mucous membranes, especially in children | Intravenous antibiotics, fluid therapy |
 | Wound infections | *P. aeruginosa*, others | Formation of biofilm in or on wound | Exposure of wound to microbes in environment; poor wound hygiene | Polymyxin B, gentamicin, fluoroquinolones, topical anti-biofilm agents |
 
-*(Source note: the printed table names the acne pathogen* Propionibacterium acnes*; this section's own body prose uses the current name* Cutibacterium acnes *throughout, and the table is corrected to match it here.)*
+*Source note:* The printed table names the acne pathogen *Propionibacterium acnes*; this section's own body prose uses the current name *Cutibacterium acnes* throughout, and the table is corrected to match it here.
 {{< /callout >}}
 
 ## Bacterial Conjunctivitis

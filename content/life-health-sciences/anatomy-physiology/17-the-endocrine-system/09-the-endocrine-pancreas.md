@@ -57,7 +57,9 @@ Blood glucose concentration is tightly maintained between 70 mg/dL and 100 mg/dL
 
 ### Insulin
 
-The primary function of **insulin** is to facilitate the uptake of glucose into body cells. Red blood cells, as well as cells of the brain, liver, kidneys, and the lining of the small intestine, do not require insulin for glucose uptake. *(Source note: the source adds that these cells do not have insulin receptors on their cell membranes, which this module’s own sentences on insulin stimulating the liver to convert excess glucose into glycogen contradict, so the page leaves that clause out.)* Although all other body cells do require insulin if they are to take glucose from the bloodstream, skeletal muscle cells and adipose cells are the primary targets of insulin.
+The primary function of **insulin** is to facilitate the uptake of glucose into body cells. Red blood cells, as well as cells of the brain, liver, kidneys, and the lining of the small intestine, do not require insulin for glucose uptake. Although all other body cells do require insulin if they are to take glucose from the bloodstream, skeletal muscle cells and adipose cells are the primary targets of insulin.
+
+*Source note:* The source adds that these cells do not have insulin receptors on their cell membranes, which this module’s own sentences on insulin stimulating the liver to convert excess glucose into glycogen contradict, so the page leaves that clause out.
 
 The presence of food in the intestine triggers the release of gastrointestinal tract hormones such as glucose-dependent insulinotropic peptide (previously known as gastric inhibitory peptide). This is in turn the initial trigger for insulin production and secretion by the beta cells of the pancreas. Once nutrient absorption occurs, the resulting surge in blood glucose levels further stimulates insulin secretion.
 
@@ -69,7 +71,7 @@ Precisely how insulin facilitates glucose uptake is not entirely clear. However,
 Visit this [Khan Academy animation of the pancreas](http://openstax.org/l/pancreas1) to view an animation describing the location and function of the pancreas. What goes wrong in the function of insulin in type 2 diabetes?
 {{< /callout >}}
 
-*(Source note: the source’s answer to this question, “Insulin is overproduced,” names the pancreas’s response rather than what goes wrong in the function of insulin; this module’s Diabetes Mellitus box says that in type 2 diabetes cells become resistant to the effects of insulin, and that the pancreas increases its insulin secretion in response, so the question stands here as a prompt and no answer is given for it.)*
+*Source note:* The source’s answer to this question, “Insulin is overproduced,” names the pancreas’s response rather than what goes wrong in the function of insulin; this module’s Diabetes Mellitus box says that in type 2 diabetes cells become resistant to the effects of insulin, and that the pancreas increases its insulin secretion in response, so the question stands here as a prompt and no answer is given for it.
 
 Insulin also reduces blood glucose levels by stimulating glycolysis, the metabolism of glucose for generation of ATP. Moreover, it stimulates the liver to convert excess glucose into glycogen for storage, and it inhibits enzymes involved in glycogenolysis and gluconeogenesis. Finally, insulin promotes triglyceride and protein synthesis. The secretion of insulin is regulated through a negative feedback mechanism. As blood glucose levels decrease, further insulin release is inhibited. The pancreatic hormones are summarized in the table below.
 
@@ -82,7 +84,7 @@ Insulin also reduces blood glucose levels by stimulating glycolysis, the metabol
 | Somatostatin (delta cells) | Peptide | Inhibits insulin and glucagon release |
 | Pancreatic polypeptide (PP cells) | Protein | Role in appetite |
 
-*(Source note: the source table gives somatostatin’s chemical class as protein; this module’s list of islet cells says the delta cell secretes the peptide hormone somatostatin, so the table says peptide.)*
+*Source note:* The source table gives somatostatin’s chemical class as protein; this module’s list of islet cells says the delta cell secretes the peptide hormone somatostatin, so the table says peptide.
 
 {{< callout type="info" >}}
 **Disorders of the Endocrine System.** *Diabetes Mellitus.*

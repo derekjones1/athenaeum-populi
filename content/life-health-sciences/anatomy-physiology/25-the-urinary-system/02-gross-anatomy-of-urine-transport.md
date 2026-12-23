@@ -54,7 +54,7 @@ View the [University of Michigan histology slide](http://openstax.org/l/bladderM
 
 The bladder is a highly distensible organ comprised of irregular crisscrossing bands of smooth muscle collectively called the **detrusor muscle**. The interior surface is made of transitional cellular epithelium that is structurally suited for the large volume fluctuations of the bladder. When empty, it resembles cuboidal epithelia, but when stretched, it “transitions” (hence the name) to a squamous appearance (see the figure above). Volumes in adults can range from nearly zero to 500–600 mL.
 
-*Source note: the source says the empty bladder’s lining “resembles columnar epithelia”. The page prints “cuboidal”, because the book’s own description of transitional epithelium in Section 4.2 gives the empty bladder cuboidal apical cells.*
+*Source note:* The source says the empty bladder’s lining “resembles columnar epithelia”. The page prints “cuboidal”, because the book’s own description of transitional epithelium in Section 4.2 gives the empty bladder cuboidal apical cells.
 
 The detrusor muscle contracts with significant force in the young. The bladder’s strength diminishes with age, but voluntary contractions of abdominal skeletal muscles can increase intra-abdominal pressure to promote more forceful bladder emptying. Such voluntary contraction is also used in forceful defecation and childbirth.
 
@@ -83,7 +83,7 @@ Peristaltic contractions help to move urine through the lumen with contributions
 
 - The urethra is the only urinary structure that differs significantly between males and females. This is due to the dual role of the male urethra in transporting both urine and semen. The urethra arises from the trigone area at the base of the bladder. Urination is controlled by an involuntary internal sphincter of smooth muscle and a voluntary external sphincter of skeletal muscle. The shorter female urethra contributes to the higher incidence of bladder infections in females. The male urethra receives secretions from the prostate gland, Cowper’s gland, and seminal vesicles as well as sperm. The bladder is largely retroperitoneal and can hold up to 500–600 mL urine. Micturition is the process of voiding the urine and involves both involuntary and voluntary actions. Voluntary control of micturition requires a mature and intact sacral micturition center. It also requires an intact spinal cord. Loss of control of micturition is called incontinence and results in voiding when the bladder contains about 300 to 400 mL urine. The ureters are retroperitoneal and lead from the renal pelvis of the kidney to the trigone area at the base of the bladder. A thick muscular wall consisting of longitudinal and circular smooth muscle helps move urine toward the bladder by way of peristaltic contractions.
 
-*Source note: the source’s summary puts incontinent voiding at “about 250 mL”. The page prints the body’s figure, 300 to 400 mL, because the Micturition Reflex paragraph says voluntary constraint fails as bladder volume approaches 300 to 400 mL, and 250 mL lies outside that range.*
+*Source note:* The source’s summary puts incontinent voiding at “about 250 mL”. The page prints the body’s figure, 300 to 400 mL, because the Micturition Reflex paragraph says voluntary constraint fails as bladder volume approaches 300 to 400 mL, and 250 mL lies outside that range.
 
 ## Key terms
 

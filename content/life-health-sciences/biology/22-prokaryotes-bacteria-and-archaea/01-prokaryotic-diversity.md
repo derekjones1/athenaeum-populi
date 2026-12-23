@@ -18,7 +18,9 @@ weight: 1
 - Explain why it is difficult to culture prokaryotes
 {{< /callout >}}
 
-Prokaryotes are ubiquitous. They cover every imaginable surface where there is sufficient moisture, and they also live on and inside virtually all other living things. In the typical human body, prokaryotic cells are at least as numerous as human body cells. *(Source note: the source says they outnumber human cells "by about ten to one"; Sender, Fuchs, and Milo, *PLOS Biology* 14 (2016): e1002533, count about $3.8 \times 10^{13}$ bacterial and $3.0 \times 10^{13}$ human cells, a ratio close to one to one.)* They comprise the majority of living things in all ecosystems. Some prokaryotes thrive in environments that are inhospitable for most living things. Prokaryotes recycle **nutrients**—essential substances (such as carbon and nitrogen)—and they drive the evolution of new ecosystems, some of which are natural and others man-made. Prokaryotes have been on Earth since long before multicellular life appeared. Indeed, eukaryotic cells are thought to be the descendants of ancient prokaryotic communities.
+Prokaryotes are ubiquitous. They cover every imaginable surface where there is sufficient moisture, and they also live on and inside virtually all other living things. In the typical human body, prokaryotic cells are at least as numerous as human body cells. They comprise the majority of living things in all ecosystems. Some prokaryotes thrive in environments that are inhospitable for most living things. Prokaryotes recycle **nutrients**—essential substances (such as carbon and nitrogen)—and they drive the evolution of new ecosystems, some of which are natural and others man-made. Prokaryotes have been on Earth since long before multicellular life appeared. Indeed, eukaryotic cells are thought to be the descendants of ancient prokaryotic communities.
+
+*Source note:* The source says they outnumber human cells "by about ten to one"; Sender, Fuchs, and Milo, *PLOS Biology* 14 (2016): e1002533, count about $3.8 \times 10^{13}$ bacterial and $3.0 \times 10^{13}$ human cells, a ratio close to one to one.
 
 ## Prokaryotes, the First Inhabitants of Earth
 
@@ -214,7 +216,9 @@ all of the above
 {{< /multiplechoice >}}
 
 {{< selfcheck question="A new bacterial species is discovered and classified as an endolith, an extremophile that lives inside rock. If the bacteria were discovered in the permafrost of Antarctica, describe two extremophile features the bacteria must possess." hint="The second paragraph of Microbes Are Adaptable and the extremophiles table beside it." >}}
-Possible answers include: a psychrophile, and tolerance of a low humidity/water environment. *(Source note: the source answer labels this second feature "hypolith"; a hypolith lives beneath rocks rather than inside them, and the term names a habitat, not a tolerance for low water.)*
+Possible answers include: a psychrophile, and tolerance of a low humidity/water environment.
+
+*Source note:* The source answer labels this second feature "hypolith"; a hypolith lives beneath rocks rather than inside them, and the term names a habitat, not a tolerance for low water.
 ===CHECKS===
 a psychrophile
 tolerance of a low humidity/water environment

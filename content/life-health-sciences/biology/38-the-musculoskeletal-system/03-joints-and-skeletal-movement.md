@@ -349,7 +349,9 @@ such as after the shoulders are shrugged and the scapulae return to their normal
 {{< /selfcheck >}}
 
 {{< selfcheck question="Describe the joints and motions involved in taking a step forward if a person is initially standing still. Assume the person holds his foot at the same angle throughout the motion." hint="Reread the Movement at Synovial Joints and Types of Synovial Joints sections." >}}
-Taking a step would require bending the knee (modified hinge joint) and moving the leg in the hip (ball and socket joint) since the motion of the foot is excluded. As the foot comes off the ground in the step, the hip joint is going to flex, swinging the femur forward, and the knee will flex the shin toward the thigh. As the foot lands, the knee extends the leg and the hip extends the femur. *(Source note: the source answer calls the hip's movement a "protracted motion" and says the hip "retracts the femur"; this section defines protraction and retraction as movements in the horizontal plane, and swinging the thigh forward and back at the hip is flexion and extension.)*
+Taking a step would require bending the knee (modified hinge joint) and moving the leg in the hip (ball and socket joint) since the motion of the foot is excluded. As the foot comes off the ground in the step, the hip joint is going to flex, swinging the femur forward, and the knee will flex the shin toward the thigh. As the foot lands, the knee extends the leg and the hip extends the femur.
+
+*Source note:* The source answer calls the hip's movement a "protracted motion" and says the hip "retracts the femur"; this section defines protraction and retraction as movements in the horizontal plane, and swinging the thigh forward and back at the hip is flexion and extension.
 ===CHECKS===
 taking a step would require bending the knee (modified hinge joint)
 moving the leg in the hip (ball and socket joint)

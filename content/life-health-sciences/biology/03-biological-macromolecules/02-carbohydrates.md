@@ -151,15 +151,13 @@ glycosidic bonds. The numbers 1-4 and 1-6 refer to the carbon number of the
 two residues that have joined to form the bond. As the figure below
 illustrates, unbranched glucose monomer chains (only *α* 1-4 linkages) form
 amylose; whereas, amylopectin is a branched polysaccharide (*α* 1-6
-linkages at the branch points). *(Source note: the source says the
-unbranched chains "form the starch"; the figure's own caption says
-"Unbranched glucose monomer chains comprise amylose," and the section's
-Critical Thinking answer says starch "has two different forms, one
-unbranched (amylose) and one branched (amylopectin)" — corrected here.)*
+linkages at the branch points).
 
 {{< mediafigure src="biology/Figure_03_02_06" alt="The chemical structures of amylose and amylopectin. Amylose consists of unbranched chains of glucose subunits, and amylopectin consists of branched chains of glucose subunits." longdesc="Two labeled panels, each with a green helical ribbon above a structural formula. Amylose: a single unbranched helical ribbon; below it, three glucose rings joined end to end through bridging oxygens, the middle ring in square brackets with a subscript n for the repeating unit, and the link from one ring's carbon 1 to the next ring's carbon 4 numbered 1 and 4. Amylopectin: a helical ribbon with a second ribbon branching down from its middle and a third branching right off that second one; below it, two chains of three glucose rings, each with its middle ring bracketed with a subscript n, and the upper chain's last ring joined from its carbon 1 (numbered 1), through an oxygen, down to the CH₂ at carbon 6 (numbered 6) of the lower chain's bracketed ring — the 1-6 branch point that distinguishes it from amylose." kind="diagram" >}}
 Amylose and amylopectin are two different starch forms. Unbranched glucose monomer chains comprise amylose by *α* 1-4 glycosidic linkages. Branched glucose monomer chains comprise amylopectin by *α* 1-4 and *α* 1-6 glycosidic linkages. Because of the way the subunits are joined, the glucose chains have a helical structure. Glycogen (not shown) is similar in structure to amylopectin but more highly branched.
 {{< /mediafigure >}}
+
+*Source note:* The source says in the paragraph above the figure that the unbranched chains "form the starch"; the figure's own caption says "Unbranched glucose monomer chains comprise amylose," and the section's Critical Thinking answer says starch "has two different forms, one unbranched (amylose) and one branched (amylopectin)", so the paragraph says amylose.
 
 **Glycogen** is the storage form of glucose in humans and other
 vertebrates and is comprised of monomers of glucose. Glycogen is the

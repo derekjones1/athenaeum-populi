@@ -92,13 +92,13 @@ Other species associated with NGU include *Mycoplasma genitalium*, *Ureaplasma u
 
 Several possible virulence factors have been implicated in the pathogenesis of *U. urealyticum* (see the figure below). These include the ureaplasma proteins phospholipase A, phospholipase C, multiple banded antigen (MBA), urease, and immunoglobulin α protease. The phospholipases are virulence factors that damage the cytoplasmic membrane of target cells. The immunoglobulin α protease is an important defense against antibodies. *U. urealyticum* can also generate hydrogen peroxide, which may adversely affect host cell membranes through the production of reactive oxygen species.
 
-*Source note: the source attributes hydrogen-peroxide generation to the immunoglobulin α protease itself ("It can generate hydrogen peroxide..."); in the Ureaplasma virulence-factor literature, IgA protease activity and hydrogen-peroxide production are documented as separate factors of the organism, not one enzyme performing both — corrected here.*
-
 Treatments differ for gonorrheal and nongonococcal urethritis. However, *N. gonorrhoeae* and *C. trachomatis* are often simultaneously present, which is an important consideration for treatment. NGU is most commonly treated using tetracyclines (such as doxycycline) and azithromycin; erythromycin is an alternative option. Tetracyclines and fluoroquinolones are most commonly used to treat *U. urealyticum*, but resistance to tetracyclines is becoming an increasing problem (Ken B Waites. "Ureaplasma Infection Medication." *Medscape*, 2015.). While tetracyclines have been the treatment of choice for *M. hominis*, increasing resistance means that other options must be used. Clindamycin and fluoroquinolones are alternatives. *M. genitalium* is generally susceptible to doxycycline, azithromycin, and moxifloxacin. Like other mycoplasma, *M. genitalium* does not have a cell wall and therefore β-lactams (including penicillins and cephalosporins) are not effective treatments.
 
 {{< mediafigure src="microbiology/OSC_Microbio_23_02_Microassay" kind="photo" alt="A phase-contrast micrograph of a blue-gray field with several irregular, roughly round clusters of cells; three darker, brownish clusters are marked with white arrows and one small speck is marked with a black arrow, with a 25 µm scale bar in the lower left." >}}
 *Ureaplasma urealyticum* microcolonies (white arrows) on agar surface after anaerobic incubation, visualized using phase contrast microscopy (800×). The black arrow indicates cellular debris. (credit: modification of work by American Society for Microbiology)
 {{< /mediafigure >}}
+
+*Source note:* The source attributes hydrogen-peroxide generation to the immunoglobulin α protease itself ("It can generate hydrogen peroxide..."); in the *Ureaplasma* virulence-factor literature, IgA protease activity and hydrogen-peroxide production are documented as separate factors of the organism, not one enzyme performing both — corrected here.
 
 **Check Your Understanding**
 

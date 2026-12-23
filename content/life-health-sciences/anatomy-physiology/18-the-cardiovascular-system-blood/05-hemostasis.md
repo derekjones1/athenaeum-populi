@@ -50,8 +50,6 @@ In the coagulation cascade, chemicals called **clotting factors** (or coagulatio
 
 Both of these merge into a third pathway, referred to as the common pathway (see the figure above, panel b). All three pathways are dependent upon the 12 known clotting factors, including Ca²⁺ (see the table below), and several of them require vitamin K for their synthesis. Clotting factors are secreted primarily by the liver and the platelets. The liver requires the fat-soluble vitamin K to produce many of them. Vitamin K (along with biotin and folate) is somewhat unusual among vitamins in that it is not only consumed in the diet but is also synthesized by bacteria residing in the large intestine. The calcium ion, considered factor IV, is derived from the diet and from the breakdown of bone. Some recent evidence indicates that activation of various clotting factors occurs on specific receptor sites on the surfaces of platelets.
 
-*Source note: the source says the three pathways depend on the 12 known clotting factors “including Ca²⁺ and vitamin K”, but its own table of the clotting factors lists no vitamin K factor; it marks the factors whose production requires vitamin K with an asterisk, and the next sentence says the liver needs vitamin K to produce many of them. The page names vitamin K as required for the synthesis of several factors, not as a factor.*
-
 The 12 clotting factors are numbered I through XIII according to the order of their discovery. Factor VI was once believed to be a distinct clotting factor, but is now thought to be identical to factor V. Rather than renumber the other factors, factor VI was allowed to remain as a placeholder and also a reminder that knowledge changes over time.
 
 **Clotting Factors**
@@ -74,7 +72,9 @@ The 12 clotting factors are numbered I through XIII according to the order of th
 
 \*Vitamin K required.
 
-*Source note: the source names factors VIII, IX, and XI “antihemolytic factor A”, “B”, and “C”, here and in the Intrinsic Pathway paragraph. The page prints “antihemophilic”, the factors’ name: the table’s own Pathway(s) cells say a deficiency of each results in hemophilia A, B, or C, and the National Library of Medicine’s MeSH heading for factor VIII lists “Antihemophilic Factor”.*
+*Source note:* The source names factors VIII, IX, and XI “antihemolytic factor A”, “B”, and “C”, here and in the Intrinsic Pathway paragraph. The page prints “antihemophilic”, the factors’ name: the table’s own Pathway(s) cells say a deficiency of each results in hemophilia A, B, or C, and the National Library of Medicine’s MeSH heading for factor VIII lists “Antihemophilic Factor”.
+
+*Source note:* The source says the three pathways depend on the 12 known clotting factors “including Ca²⁺ and vitamin K”, but its own table of the clotting factors lists no vitamin K factor; it marks the factors whose production requires vitamin K with an asterisk, and the sentence after it says the liver needs vitamin K to produce many of them. The page names vitamin K as required for the synthesis of several factors, not as a factor.
 
 ### Extrinsic Pathway
 
@@ -103,7 +103,7 @@ An **anticoagulant** is any substance that opposes coagulation. Several circulat
 
 View these [animations of the coagulation cascade](http://openstax.org/l/coagulation) to explore the intrinsic, extrinsic, and common pathways that are involved in the process of coagulation. The coagulation cascade restores hemostasis by activating coagulation factors in the presence of an injury.
 
-*Source note: the source's Interactive Link Question for this section repeats this note, which states a fact and asks nothing; its printed answer (“Clotting factors flow through the blood vessels in their inactive state. The endothelium does not have thrombogenic tissue factor to activate clotting factors.”) answers a question the item does not pose. The note stands here as a prompt, and no key is written for it.*
+*Source note:* The source's Interactive Link Question for this section repeats this note, which states a fact and asks nothing; its printed answer (“Clotting factors flow through the blood vessels in their inactive state. The endothelium does not have thrombogenic tissue factor to activate clotting factors.”) answers a question the item does not pose. The note stands here as a prompt, and no key is written for it.
 {{< /callout >}}
 
 ## Disorders of Clotting

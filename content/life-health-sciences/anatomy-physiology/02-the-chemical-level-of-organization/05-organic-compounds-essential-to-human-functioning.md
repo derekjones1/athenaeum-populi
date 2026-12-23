@@ -27,7 +27,7 @@ What makes organic compounds ubiquitous is the chemistry of their carbon core. R
 
 Commonly, carbon atoms share with other carbon atoms, often forming a long carbon chain referred to as a carbon skeleton. When they do share, however, they do not share all their electrons exclusively with each other. Rather, carbon atoms tend to share electrons with a variety of other elements, one of which is often hydrogen. Carbon and hydrogen groupings are called hydrocarbons. If you study the figures of organic compounds in the remainder of this chapter, you will see several with chains of hydrocarbons in one region of the compound.
 
-Many combinations are possible to fill carbon’s four “vacancies.” Carbon may share electrons with oxygen or nitrogen or other atoms in a particular region of an organic compound. Moreover, the atoms to which carbon atoms bond may also be part of a functional group. A **functional group** is a group of atoms linked by strong covalent bonds and tending to function in chemical reactions as a single unit. You can think of functional groups as tightly knit “cliques” whose members are unlikely to be parted. Five functional groups are important in human physiology; these are the hydroxyl, carboxyl, amino, methyl and phosphate groups, shown in the table below. *(Source note: the source's table lists only four of the five groups named here — hydroxyl, carboxyl, amino, and methyl — and has no phosphate row; the table is transcribed as printed.)*
+Many combinations are possible to fill carbon’s four “vacancies.” Carbon may share electrons with oxygen or nitrogen or other atoms in a particular region of an organic compound. Moreover, the atoms to which carbon atoms bond may also be part of a functional group. A **functional group** is a group of atoms linked by strong covalent bonds and tending to function in chemical reactions as a single unit. You can think of functional groups as tightly knit “cliques” whose members are unlikely to be parted. Five functional groups are important in human physiology; these are the hydroxyl, carboxyl, amino, methyl and phosphate groups, shown in the table below.
 
 **Functional Groups Important in Human Physiology**
 
@@ -38,7 +38,9 @@ Many combinations are possible to fill carbon’s four “vacancies.” Carbon m
 | Amino | —NH₂ | Amino groups are found within amino acids, the building blocks of proteins. |
 | Methyl | —CH₃ | Methyl groups are found within amino acids. |
 
-*(Source note: the carboxyl row's structural formula is a small diagram in the source, not text — R single-bonded to a carbon, which is double-bonded to one oxygen and single-bonded to a second oxygen that is itself bonded to hydrogen. It is transcribed here as the text formula —COOH, matching the style of the table's other rows.)*
+*Source note:* The carboxyl row's structural formula is a small diagram in the source, not text — R single-bonded to a carbon, which is double-bonded to one oxygen and single-bonded to a second oxygen that is itself bonded to hydrogen. It is transcribed here as the text formula —COOH, matching the style of the table's other rows.
+
+*Source note:* The source's table lists only four of the five groups named here — hydroxyl, carboxyl, amino, and methyl — and has no phosphate row; the table is transcribed as printed.
 
 Carbon’s affinity for covalent bonding means that many distinct and relatively stable organic molecules nevertheless readily form larger, more complex molecules. Any large molecule is referred to as **macromolecule** (macro- = “large”), and the organic compounds in this section all fit this description. However, some macromolecules are made up of several “copies” of single units called monomers (mono- = “one”; -mer = “part”). Like beads in a long necklace, these monomers link by covalent bonds to form long polymers (poly- = “many”). There are many examples of monomers and polymers among the organic compounds.
 
@@ -158,7 +160,9 @@ Proteins are polymers made up of nitrogen-containing monomers called amino acids
 Structure of an Amino Acid
 {{< /mediafigure >}}
 
-Notice that all amino acids contain both an acid (the carboxyl group) and a base (the amino group) (amine = “nitrogen-containing”). For this reason, they make excellent buffers, helping the body regulate acid–base balance. What distinguishes the 20 amino acids from one another is their variable group, which is referred to as a side chain or an R-group. This group can vary in size and can be polar or nonpolar, giving each amino acid its unique characteristics. For example, the side chains of two amino acids—cysteine and methionine—contain sulfur. Sulfur does not readily participate in hydrogen bonds, whereas the side chains of many other amino acids do. *(Source note: the source prints "…whereas all other amino acids do"; this section says side chains "can be polar or nonpolar," and that the secondary structure of every polypeptide "is maintained by hydrogen bonds between amino acids," cysteine and methionine included, so the contrast is restated as one between side chains.)* This variation influences the way that proteins containing cysteine and methionine are assembled.
+Notice that all amino acids contain both an acid (the carboxyl group) and a base (the amino group) (amine = “nitrogen-containing”). For this reason, they make excellent buffers, helping the body regulate acid–base balance. What distinguishes the 20 amino acids from one another is their variable group, which is referred to as a side chain or an R-group. This group can vary in size and can be polar or nonpolar, giving each amino acid its unique characteristics. For example, the side chains of two amino acids—cysteine and methionine—contain sulfur. Sulfur does not readily participate in hydrogen bonds, whereas the side chains of many other amino acids do. This variation influences the way that proteins containing cysteine and methionine are assembled.
+
+*Source note:* The source prints "…whereas all other amino acids do"; this section says side chains "can be polar or nonpolar," and that the secondary structure of every polypeptide "is maintained by hydrogen bonds between amino acids," cysteine and methionine included, so the contrast is restated as one between side chains.
 
 Amino acids join via dehydration synthesis to form protein polymers (shown below). The unique bond holding amino acids together is called a peptide bond. A **peptide bond** is a covalent bond between two amino acids that forms by dehydration synthesis. A peptide, in fact, is a very short chain of amino acids. Strands containing fewer than about 100 amino acids are generally referred to as polypeptides rather than proteins.
 
@@ -283,7 +287,9 @@ Cells can also transfer a phosphate group from ATP to another organic compound. 
 - **prostaglandin** — lipid compound derived from fatty acid chains and important in regulating several body processes.
 - **protein** — class of organic compounds that are composed of many amino acids linked together by peptide bonds.
 - **purine** — nitrogen-containing base with a double ring structure; adenine and guanine.
-- **pyrimidine** — nitrogen-containing base with a single ring structure; cytosine, thymine, and uracil. *(Source note: the source glossary prints "thiamine," a misspelling of thymine — thiamine is vitamin B1, unrelated to nucleotide bases. The module's own body text names the correct base, thymine, so this bullet uses that spelling.)*
+- **pyrimidine** — nitrogen-containing base with a single ring structure; cytosine, thymine, and uracil.
+
+  *Source note:* The source glossary prints "thiamine," a misspelling of thymine — thiamine is vitamin B1, unrelated to nucleotide bases. The module's own body text names the correct base, thymine, so this bullet uses that spelling.
 - **ribonucleic acid (RNA)** — ribose-containing nucleotide that helps manifest the genetic code as protein.
 - **steroid** — (also, sterol) lipid compound composed of four hydrocarbon rings bonded to a variety of other atoms and molecules.
 - **substrate** — reactant in an enzymatic reaction.

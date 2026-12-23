@@ -44,7 +44,7 @@ The wall of the stomach is made of the same four layers as most of the rest of t
 The stomach wall is adapted for the functions of the stomach. In the epithelium, gastric pits lead to gastric glands that secrete gastric juice. The gastric glands (one gland is shown enlarged on the right) contain different types of cells that secrete a variety of substances, including hydrochloric acid, which activates the protein-digesting enzyme pepsin.
 {{< /mediafigure >}}
 
-*Source note: the source’s caption says the gland cells “secrete a variety of enzymes, including” hydrochloric acid. The page says “a variety of substances”, because hydrochloric acid is not an enzyme: the module’s own glossary calls it a digestive acid, and the caption itself says it activates the enzyme pepsin.*
+*Source note:* The source’s caption says the gland cells “secrete a variety of enzymes, including” hydrochloric acid. The page says “a variety of substances”, because hydrochloric acid is not an enzyme: the module’s own glossary calls it a digestive acid, and the caption itself says it activates the enzyme pepsin.
 
 The stomach mucosa’s epithelial lining consists only of surface mucus cells, which secrete a protective coat of alkaline mucus. A vast number of **gastric pits** dot the surface of the epithelium, giving it the appearance of a well-used pincushion, and mark the entry to each **gastric gland**, which secretes a complex digestive fluid referred to as gastric juice.
 
@@ -66,7 +66,7 @@ The table below describes the digestive functions of important hormones secreted
 Watch this [animation (of the stomach’s structure and its role in protein digestion)](http://openstax.org/l/stomach1) that depicts the structure of the stomach and how this structure functions in the initiation of protein digestion. This view of the stomach shows the characteristic rugae. What is the function of these rugae?
 {{< /callout >}}
 
-*Source note: the source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.*
+*Source note:* The source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.
 
 **Hormones Secreted by the Stomach**
 
@@ -83,7 +83,7 @@ Watch this [animation (of the stomach’s structure and its role in protein dige
 | Somatostatin | Mucosa of stomach, especially pyloric antrum; also duodenum | Presence of food in the stomach; sympathetic axon stimulation | Pancreas | Restricts pancreatic secretions |
 | Somatostatin | Mucosa of stomach, especially pyloric antrum; also duodenum | Presence of food in the stomach; sympathetic axon stimulation | Small intestine | Reduces intestinal absorption by reducing blood flow |
 
-*Source note: the source’s Ghrelin row says the hormone regulates food intake “primarily by stimulating hunger and satiety”. The page drops “and satiety”, because ghrelin stimulates hunger only: its levels rise before meals, as the table’s own Production stimulus cell says, and fall after them (Cummings et al., Diabetes 2001;50(8):1714–1719, doi:10.2337/diabetes.50.8.1714).*
+*Source note:* The source’s Ghrelin row says the hormone regulates food intake “primarily by stimulating hunger and satiety”. The page drops “and satiety”, because ghrelin stimulates hunger only: its levels rise before meals, as the table’s own Production stimulus cell says, and fall after them (Cummings et al., Diabetes 2001;50(8):1714–1719, doi:10.2337/diabetes.50.8.1714).
 
 ## Gastric Secretion
 
@@ -170,7 +170,7 @@ The contents of the stomach are completely emptied into the duodenum within 2 to
 - **ruga** — fold of alimentary canal mucosa and submucosa in the empty stomach and other organs.
 - **stomach** — alimentary canal organ that contributes to chemical and mechanical digestion of food from the esophagus before releasing it, as chyme, to the small intestine.
 
-*Source note: the source’s glossary entry for cardia ends “the cardiac orifice (esophageal hiatus)”. The page drops “(esophageal hiatus)”, because the esophageal hiatus is the opening in the diaphragm through which the esophagus passes, as [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) says, not the opening into the stomach.*
+*Source note:* The source’s glossary entry for cardia ends “the cardiac orifice (esophageal hiatus)”. The page drops “(esophageal hiatus)”, because the esophageal hiatus is the opening in the diaphragm through which the esophagus passes, as [Section 23.3](/life-health-sciences/anatomy-physiology/23-the-digestive-system/03-the-mouth-pharynx-and-esophagus/) says, not the opening into the stomach.
 
 ## Practice
 

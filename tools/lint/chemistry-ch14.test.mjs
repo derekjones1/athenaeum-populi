@@ -86,6 +86,13 @@ test('a Source note above a figure its paragraph introduces, plain paragraphs be
   assert.deepEqual(at(`${pointer}\n\n${figure}\n\n${note}\n`), [], 'the note after the figure');
   assert.deepEqual(at(`${pointer}\n\n${note}\n\n## Heading\n\n${figure}\n`), [], 'a heading between ends the reach');
   assert.deepEqual(at(`A plain paragraph.\n\n${note}\n\n${figure}\n`), [], 'no pointer');
+  // The pointer is prose. A figure whose own description says "the table
+  // below" sends the note under it nowhere (Anatomy and Physiology 11.3 and
+  // 11.5, December 23, 2026), and neither does a note above this one.
+  const pointing = '{{< mediafigure src="chemistry/Y" kind="diagram" alt="The rows of the table below, as an image." >}}\nThe muscles are listed in the table below.\n{{< /mediafigure >}}';
+  assert.deepEqual(at(`${pointing}\n\n${note}\n\n| a | b |\n|---|---|\n| 1 | 2 |\n`), [], 'a note on a caption stays under its figure');
+  assert.deepEqual(at(`${pointer}\n\n${note}\n\n${note}\n\n${figure}\n`), [0, 0], 'two notes under one pointer are both hits');
+  assert.deepEqual(at(`${pointer}\n\n${note}\n\nAnother paragraph.\n\n${note}\n\n${figure}\n`), [1], 'a note after another paragraph is that paragraph\'s');
   const gap = `---\ntitle: X\n---\n\n${pointer}\n\n${note}\n\nAnother paragraph.\n\n${figure}\n`;
   assert.ok(lintContent(gap, CHEM).errors.some((e) => /Source note stands between[\s\S]*1 plain paragraph before it/.test(e)), 'the gap form is an error (9.1, 9.3 moved)');
   assert.ok(!lintContent(gap.replace(`${note}\n\n`, '').replace(`${figure}\n`, `${figure}\n\n${note}\n`), CHEM).errors.some((e) => /Source note stands between/.test(e)), 'the note moved after the figure');

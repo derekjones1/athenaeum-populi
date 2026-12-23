@@ -25,7 +25,7 @@ The digestive system uses mechanical and chemical activities to break food down 
 Visit this [digestion overview site](http://openstax.org/l/fooddigestion2) for an overview of digestion of food in different regions of the digestive tract. Note the route of non-fat nutrients from the small intestine to their release as nutrients to the body.
 {{< /callout >}}
 
-*Source note: the source’s answer key for this item reads “Answers may vary.”; the item stands as a prompt.*
+*Source note:* The source’s answer key for this item reads “Answers may vary.”; the item stands as a prompt.
 
 **Functions of the Digestive Organs**
 
@@ -85,7 +85,7 @@ The walls of the alimentary canal contain a variety of sensors that help regulat
 
 The walls of the entire alimentary canal are embedded with nerve plexuses that interact with the central nervous system and other nerve plexuses—either within the same digestive organ or in different ones. These interactions prompt several types of reflexes. Extrinsic nerve plexuses orchestrate long reflexes, which involve the central and autonomic nervous systems and work in response to stimuli from outside the digestive system. Short reflexes, on the other hand, are orchestrated by intrinsic nerve plexuses within the alimentary canal wall. The intrinsic plexuses and their connections were introduced earlier as the [enteric nervous system](/life-health-sciences/anatomy-physiology/23-the-digestive-system/01-overview-of-the-digestive-system/). Short reflexes regulate activities in one area of the digestive tract and may coordinate local peristaltic movements and stimulate digestive secretions. For example, the sight, smell, and taste of food initiate long reflexes that begin with a sensory neuron delivering a signal to the medulla oblongata. The response to the signal is to stimulate cells in the stomach to begin secreting digestive juices in preparation for incoming food. In contrast, food that distends the stomach initiates short reflexes that cause cells in the stomach wall to increase their secretion of digestive juices.
 
-*Source note: the source says that “these two plexuses”, the extrinsic and intrinsic nerve plexuses of the sentences before it, “were introduced earlier as the enteric nervous system”. The page says the intrinsic plexuses, because [Section 23.1](/life-health-sciences/anatomy-physiology/23-the-digestive-system/01-overview-of-the-digestive-system/) defines the enteric nervous system as the intrinsic innervation of the alimentary canal, the myenteric and submucosal plexuses, and gives the extrinsic innervation to the autonomic nervous system.*
+*Source note:* The source says that “these two plexuses”, the extrinsic and intrinsic nerve plexuses of the sentences before it, “were introduced earlier as the enteric nervous system”. The page says the intrinsic plexuses, because [Section 23.1](/life-health-sciences/anatomy-physiology/23-the-digestive-system/01-overview-of-the-digestive-system/) defines the enteric nervous system as the intrinsic innervation of the alimentary canal, the myenteric and submucosal plexuses, and gives the extrinsic innervation to the autonomic nervous system.
 
 ### Hormonal Controls
 

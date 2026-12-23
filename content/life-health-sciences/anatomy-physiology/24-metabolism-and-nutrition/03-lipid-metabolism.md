@@ -56,7 +56,7 @@ Excess acetyl CoA is diverted from the Krebs cycle to the ketogenesis pathway. T
 
 Organs that have classically been thought to be dependent solely on glucose, such as the brain, can actually use ketones as an alternative energy source. This keeps the brain functioning when glucose is limited. When ketones are produced faster than they can be used, they can be broken down into CO₂ and acetone. The acetone is removed by exhalation. One symptom of ketogenesis is that the patient’s breath smells sweet like alcohol. This effect provides one way of telling if a person with diabetes is properly controlling the disease. The ketone bodies themselves are acids and can acidify the blood, leading to diabetic ketoacidosis, a dangerous condition in people with diabetes.
 
-*Source note: the source says the carbon dioxide produced acidifies the blood; this book’s Sections 26.4 and 26.5 attribute the acidity of diabetic ketoacidosis to the ketone bodies themselves, so the page says the ketone bodies acidify the blood.*
+*Source note:* The source says the carbon dioxide produced acidifies the blood; this book’s Sections 26.4 and 26.5 attribute the acidity of diabetic ketoacidosis to the ketone bodies themselves, so the page says the ketone bodies acidify the blood.
 
 Ketones oxidize to produce energy for the brain. **Beta (β)-hydroxybutyrate** is oxidized to acetoacetate and NADH is released. An HS-CoA molecule is added to acetoacetate, forming acetoacetyl CoA. The carbon within the acetoacetyl CoA that is not bonded to the CoA then detaches, splitting the molecule in two. This carbon then attaches to another free HS-CoA, resulting in two acetyl CoA molecules. These two acetyl CoA molecules are then processed through the Krebs cycle to generate energy (see the figure below).
 
@@ -94,7 +94,7 @@ Lipids may follow one of several pathways during metabolism. Glycerol and fatty 
 - **pancreatic lipases** — enzymes released from the pancreas that digest lipids in the diet.
 - **triglycerides** — lipids, or fats, consisting of three fatty acid chains attached to a glycerol backbone.
 
-*Source note: the source’s glossary creates hydroxymethylglutaryl CoA in the first step of ketone-body synthesis; the module’s own ketogenesis figure makes acetoacetyl CoA first and HMG CoA from it, so the page’s entry says the second step.*
+*Source note:* The source’s glossary creates hydroxymethylglutaryl CoA in the first step of ketone-body synthesis; the module’s own ketogenesis figure makes acetoacetyl CoA first and HMG CoA from it, so the page’s entry says the second step.
 
 ## Practice
 
@@ -205,7 +205,7 @@ the body turns to other energy sources, including ketones
 a side effect of using ketones as fuel is a sweet alcohol smell on the breath
 {{< /selfcheck >}}
 
-*Source note: the source’s question puts its words out of order (“a person with diabetes that has breath smells like alcohol”); the page corrects the word order.*
+*Source note:* The source’s question puts its words out of order (“a person with diabetes that has breath smells like alcohol”); the page corrects the word order.
 
 ### Explain the purpose and the process of lipogenesis
 

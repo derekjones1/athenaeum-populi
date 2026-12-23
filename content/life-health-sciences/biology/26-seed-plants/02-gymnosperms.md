@@ -106,8 +106,12 @@ Gymnosperms are heterosporous seed plants that produce naked seeds. They appeare
 - **gnetophyte** — gymnosperm shrub with varied morphological features that produces vessel elements in its woody tissues; the phylum includes the genera *Ephedra, Gnetum,* and *Welwitschia*.
 - **gymnosperm** — seed plant with naked seeds (seeds exposed on modified leaves or in cones).
 - **integument** — layer of sporophyte tissue that surrounds the megasporangium, and later, the embryo.
-- **megasporocyte** — megaspore mother cell; the diploid cell that undergoes meiosis to produce the megaspores, one of which develops into the female gametophyte in a heterosporous plant. *(Source note: the source glossary calls it a spore; this section's own text says the megasporocyte undergoes meiosis to produce the spores.)*
-- **microsporocyte** — microspore mother cell; the diploid cell that undergoes meiosis to produce the microspores, which develop into male gametophytes in a heterosporous plant. *(Source note: the source glossary calls it a spore; this section's own text says the microsporocytes undergo meiosis and the resulting microspores give rise to the male gametophytes.)*
+- **megasporocyte** — megaspore mother cell; the diploid cell that undergoes meiosis to produce the megaspores, one of which develops into the female gametophyte in a heterosporous plant.
+
+  *Source note:* The source glossary calls it a spore; this section's own text says the megasporocyte undergoes meiosis to produce the spores.
+- **microsporocyte** — microspore mother cell; the diploid cell that undergoes meiosis to produce the microspores, which develop into male gametophytes in a heterosporous plant.
+
+  *Source note:* The source glossary calls it a spore; this section's own text says the microsporocytes undergo meiosis and the resulting microspores give rise to the male gametophytes.
 - **monoecious** — describes a species in which the male and female reproductive organs are on the same plant.
 - **ovulate cone** — cone containing two ovules per scale.
 - **paraphyletic group** — not all descendants of a single common ancestor are included in the group.

@@ -90,7 +90,7 @@ The respiratory system contributes to the balance of acids and bases in the body
 The respiratory system can raise blood pH by removing CO₂ from the blood.
 {{< /mediafigure >}}
 
-*Source note: the source’s caption says the respiratory system can “reduce” blood pH by removing CO₂. The page says raise, since the module itself says the loss of CO₂ from the body reduces blood levels of carbonic acid and thereby adjusts the pH upward, and that the respiratory tract can adjust the blood pH upward in minutes by exhaling CO₂.*
+*Source note:* The source’s caption says the respiratory system can “reduce” blood pH by removing CO₂. The page says raise, since the module itself says the loss of CO₂ from the body reduces blood levels of carbonic acid and thereby adjusts the pH upward, and that the respiratory tract can adjust the blood pH upward in minutes by exhaling CO₂.
 
 The chemical reactions that regulate the levels of CO₂ and carbonic acid occur in the lungs when blood travels through the lung’s pulmonary capillaries. Minor adjustments in breathing are usually sufficient to adjust the pH of the blood by changing how much CO₂ is exhaled. In fact, doubling the respiratory rate for less than 1 minute, removing “extra” CO₂, would increase the blood pH by 0.2. This situation is common if you are exercising strenuously over a period of time. To keep up the necessary energy production, you would produce excess CO₂ (and lactic acid if exercising beyond your aerobic threshold). In order to balance the increased acid production, the respiration rate goes up to remove the CO₂. This helps to keep you from developing acidosis.
 
@@ -115,7 +115,7 @@ Tubular cells are not permeable to bicarbonate; thus, bicarbonate is conserved r
 
 Salts in the filtrate, such as phosphates, and ammonia can also capture secreted hydrogen ions. The hydrogen ions are then excreted in the urine, and each one secreted leaves a new bicarbonate ion in the tubule cell to enter the blood, which raises blood pH.
 
-*Source note: the source says that salts in the filtrate, such as sulfates, phosphates, or ammonia, capturing hydrogen ions keep bicarbonate from being conserved and contribute to acidosis. The page says the captured hydrogen ions are excreted in the urine while each one secreted leaves a new bicarbonate ion to enter the blood, raising blood pH, since phosphate and ammonia buffering of secreted H⁺ is how the kidney rids the body of excess acid, as the book’s [section on the regulation of fluid volume and composition](/life-health-sciences/anatomy-physiology/25-the-urinary-system/09-regulation-of-fluid-volume-and-composition/) says.*
+*Source note:* The source says that salts in the filtrate, such as sulfates, phosphates, or ammonia, capturing hydrogen ions keep bicarbonate from being conserved and contribute to acidosis. The page says the captured hydrogen ions are excreted in the urine while each one secreted leaves a new bicarbonate ion to enter the blood, raising blood pH, since phosphate and ammonia buffering of secreted H⁺ is how the kidney rids the body of excess acid, as the book’s [section on the regulation of fluid volume and composition](/life-health-sciences/anatomy-physiology/25-the-urinary-system/09-regulation-of-fluid-volume-and-composition/) says.
 
 The hydrogen ions also compete with potassium to exchange with sodium in the renal tubules. If more potassium is present than normal, potassium, rather than the hydrogen ions, will be exchanged, and increased potassium enters the filtrate. When this occurs, fewer hydrogen ions in the filtrate participate in the conversion of bicarbonate into CO₂ and less bicarbonate is conserved. If there is less potassium, more hydrogen ions enter the filtrate to be exchanged with sodium and more bicarbonate is conserved.
 
@@ -130,7 +130,7 @@ Ketoacidosis can be severe and, if not detected and treated properly, can lead t
 
 A person who is diabetic and uses insulin can initiate ketoacidosis if a dose of insulin is missed. Among people with type 2 diabetes, those of Hispanic and African-American descent are more likely to go into ketoacidosis than those of other ethnic backgrounds, although the reason for this is unknown.
 
-*Source note: the source gives the treatment for diabetic coma as “ingestion or injection of sugar”, which treats a coma from low blood glucose. The page gives the replacement of fluids and electrolytes and the administration of insulin, the treatment of diabetic ketoacidosis (Kitabchi AE, Umpierrez GE, Miles JM, Fisher JN, “Hyperglycemic Crises in Adult Patients With Diabetes,” Diabetes Care 2009;32(7):1335–1343, doi:10.2337/dc09-9032).*
+*Source note:* The source gives the treatment for diabetic coma as “ingestion or injection of sugar”, which treats a coma from low blood glucose. The page gives the replacement of fluids and electrolytes and the administration of insulin, the treatment of diabetic ketoacidosis (Kitabchi AE, Umpierrez GE, Miles JM, Fisher JN, “Hyperglycemic Crises in Adult Patients With Diabetes,” Diabetes Care 2009;32(7):1335–1343, doi:10.2337/dc09-9032).
 {{< /callout >}}
 
 ## Summary

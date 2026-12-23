@@ -80,7 +80,7 @@ steroid hormones
 catecholamines
 {{< /multiplechoice >}}
 
-*(Source note: the source's second option, "peptide hormones", is replaced with "glycoprotein hormones", because the module itself calls a hormone that the testes produce a peptide hormone.)*
+*Source note:* The source's second option, "peptide hormones", is replaced with "glycoprotein hormones", because the module itself calls a hormone that the testes produce a peptide hormone.
 
 {{< multiplechoice
   question="The production of FSH by the anterior pituitary is reduced by which hormone?"

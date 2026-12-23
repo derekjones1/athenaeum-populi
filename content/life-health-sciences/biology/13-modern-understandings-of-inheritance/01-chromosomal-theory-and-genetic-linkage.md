@@ -19,7 +19,9 @@ weight: 1
 - Calculate the distances between three genes on a chromosome using a three-point test cross
 {{< /callout >}}
 
-Long before scientists visualized chromosomes under a microscope, the father of modern genetics, Gregor Mendel, began studying heredity in 1856. *(Source note: the source says 1843; this book's own Mendel chapter dates the start of his decade-long inheritance research to 1856, and the year here follows it.)* With improved microscopic techniques during the late 1800s, cell biologists could stain and visualize subcellular structures with dyes and observe their actions during cell division and meiosis. With each mitotic division, chromosomes replicated, condensed from an amorphous (no constant shape) nuclear mass into distinct X-shaped bodies (pairs of identical sister chromatids), and migrated to separate cellular poles.
+Long before scientists visualized chromosomes under a microscope, the father of modern genetics, Gregor Mendel, began studying heredity in 1856. With improved microscopic techniques during the late 1800s, cell biologists could stain and visualize subcellular structures with dyes and observe their actions during cell division and meiosis. With each mitotic division, chromosomes replicated, condensed from an amorphous (no constant shape) nuclear mass into distinct X-shaped bodies (pairs of identical sister chromatids), and migrated to separate cellular poles.
+
+*Source note:* The source says 1843; this book's own Mendel chapter dates the start of his decade-long inheritance research to 1856, and the year here follows it.
 
 ## Chromosomal Theory of Inheritance
 

@@ -79,7 +79,7 @@ PKU affects about 1 in every 15,000 births in the United States. People afflicte
 - **trypsinogen** — proenzyme form of trypsin.
 - **urea cycle** — process that converts potentially toxic nitrogen waste into urea that can be eliminated through the kidneys.
 
-*Source note: the source defines sodium bicarbonate as an anion; it is a salt, and its anion is bicarbonate, so the definition here says so.*
+*Source note:* The source defines sodium bicarbonate as an anion; it is a salt, and its anion is bicarbonate, so the definition here says so.
 
 ## Practice
 
@@ -126,7 +126,7 @@ activate trypsinogen
 create red blood cells
 {{< /multiplechoice >}}
 
-*Source note: the source’s third option is also true by the module’s own sentences; the page prints a different third option.*
+*Source note:* The source’s third option is also true by the module’s own sentences; the page prints a different third option.
 
 {{< selfcheck question="Release of trypsin and chymotrypsin in their active form can result in the digestion of the pancreas or small intestine itself. What mechanism does the body employ to prevent its self-destruction?" hint="Read the paragraph that follows the digestive enzymes and hormones figure." >}}
 Trypsin and chymotrypsin are released as inactive proenzymes. They are only activated in the small intestine, where they act upon ingested proteins in the food. This helps avoid unintended breakdown of the pancreas or small intestine.
@@ -201,7 +201,7 @@ converted to nitrogen
 stored to be used later
 {{< /multiplechoice >}}
 
-*Source note: the source’s first option is also true by the module’s own sentences; the page prints a different first option.*
+*Source note:* The source’s first option is also true by the module’s own sentences; the page prints a different first option.
 
 ### Explain how protein can be used for energy
 

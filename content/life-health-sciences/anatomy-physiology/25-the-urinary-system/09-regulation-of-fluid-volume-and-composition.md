@@ -46,7 +46,7 @@ Mechanisms for regulating Na⁺ concentration include the renin–angiotensin–
 
 Potassium is present in a 30-fold greater concentration inside the cell than outside the cell. A generalization can be made that K⁺ and Na⁺ concentrations will move in opposite directions. When more Na⁺ is reabsorbed, more K⁺ is secreted; when less Na⁺ is reabsorbed (leading to excretion by the kidney), more K⁺ is retained. When aldosterone causes a recovery of Na⁺ in the nephron, a negative electrical gradient is created that promotes the secretion of K⁺ into the lumen and the reabsorption of Cl⁻.
 
-*Source note: the source says the negative electrical gradient promotes the secretion of K⁺ and Cl⁻ into the lumen; a lumen-negative gradient drives the anion Cl⁻ out of the lumen, as Section 25.6 says of the collecting duct (the movement of Na⁺ out of the lumen “promotes the movement of Cl⁻ out of the lumen”) and as its table of substances secreted or reabsorbed in the nephron lists chloride as reabsorbed and never secreted, so the page says the gradient promotes the secretion of K⁺ and the reabsorption of Cl⁻.*
+*Source note:* The source says the negative electrical gradient promotes the secretion of K⁺ and Cl⁻ into the lumen; a lumen-negative gradient drives the anion Cl⁻ out of the lumen, as Section 25.6 says of the collecting duct (the movement of Na⁺ out of the lumen “promotes the movement of Cl⁻ out of the lumen”) and as its table of substances secreted or reabsorbed in the nephron lists chloride as reabsorbed and never secreted, so the page says the gradient promotes the secretion of K⁺ and the reabsorption of Cl⁻.
 
 ## Regulation of Cl⁻
 
@@ -62,7 +62,7 @@ The acid–base homeostasis of the body is a function of chemical buffers and ph
 
 As hydrogen ions are pumped into the forming urine, it is buffered by bicarbonate (HCO₃⁻), HPO₄²⁻ (monohydrogen phosphate ion, forming H₂PO₄⁻), or ammonia (forming NH₄⁺, ammonium ion). Urine pH typically varies in a normal range from 4.5 to 8.0.
 
-*Source note: the source names the buffer as H₂PO₄⁻ (dihydrogen phosphate ion); dihydrogen phosphate is the weak acid of the phosphate pair, and it is monohydrogen phosphate, the weak base, that picks up a hydrogen ion to form it, as Section 26.4’s phosphate buffer paragraph says, so the page names HPO₄²⁻ as the buffer and H₂PO₄⁻ as what it forms.*
+*Source note:* The source names the buffer as H₂PO₄⁻ (dihydrogen phosphate ion); dihydrogen phosphate is the weak acid of the phosphate pair, and it is monohydrogen phosphate, the weak base, that picks up a hydrogen ion to form it, as Section 26.4’s phosphate buffer paragraph says, so the page names HPO₄²⁻ as the buffer and H₂PO₄⁻ as what it forms.
 
 ## Regulation of Nitrogen Wastes
 

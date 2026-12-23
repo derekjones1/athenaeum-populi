@@ -153,7 +153,9 @@ GBS is solely identified by the appearance of clinical symptoms. There are no ot
 - **central nervous system (CNS)** — portion of the nervous system made up of the brain and spinal cord.
 - **meninges** — membranes that surround the brain.
 - **dura mater** — tough, outermost membrane that surrounds the brain.
-- **arachnoid mater** — middle membrane surrounding the brain that produces cerebrospinal fluid. *(Source note: this section's own text attributes CSF production to cells of the choroid plexus, not the arachnoid mater; the arachnoid mater instead bounds the CSF-filled subarachnoid space, along with the pia mater.)*
+- **arachnoid mater** — middle membrane surrounding the brain that produces cerebrospinal fluid.
+
+  *Source note:* This section's own text attributes CSF production to cells of the choroid plexus, not the arachnoid mater; the arachnoid mater instead bounds the CSF-filled subarachnoid space, along with the pia mater.
 - **pia mater** — fragile and innermost membrane layer surrounding the brain.
 - **cerebrospinal fluid (CSF)** — sterile liquid produced in the brain that fills the subarachnoid space of the brain and spinal column.
 - **neuropathy** — numbness or tingling sensation caused by damage to peripheral nerves.

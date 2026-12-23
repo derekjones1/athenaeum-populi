@@ -376,7 +376,7 @@ produce inhibins
 secrete seminal fluid
 {{< /multiplechoice >}}
 
-*Source note: the source’s third option is also true by the module’s own sentences; the page prints a different third option.*
+*Source note:* The source’s third option is also true by the module’s own sentences; the page prints a different third option.
 
 {{< multiplechoice
   question="Which hypothalamic hormone contributes to the regulation of the male reproductive system?"

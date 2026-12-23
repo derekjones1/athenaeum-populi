@@ -13,6 +13,14 @@
  * A separator inside parentheses or brackets (`\frac{1}{f(x,y)}`), inside a
  * braced group (`{,}`, a subscript), or grouping the digits of a numeral
  * (`1,000`) is where it belongs.
+ *
+ * The caret left in an exponent is the same trap: after `e^y` the field keeps
+ * the caret raised, so `e^y<=x` typed straight through is `e^{y\le x}` and
+ * `e^x=1` is `e^{x=1}` (a one-digit exponent, `x^2=4`, leaves by itself). No
+ * answer on the site has one of the three signs loose in an exponent
+ * (measured December 23, 2026, over every fill-in key and accepted form), so
+ * the field says so in the same place. The upper limit of an integral or a
+ * sum is no exponent: `\int_{x=0}^{x=1}` is how a limit is written.
  */
 
 export const FRACTION_CARET_HELP =
@@ -62,6 +70,9 @@ function holdsLooseSeparator(denominator) {
   return false;
 }
 
+export const EXPONENT_CARET_HELP =
+  'Press the right-arrow key (→) to leave the exponent before typing a comma, =, or an inequality sign.';
+
 /** Does any fraction in `latex` hold a comma, an equals sign, or an inequality sign loose in its denominator? */
 export function fractionHoldsSeparator(latex) {
   const text = String(latex ?? '');
@@ -73,4 +84,47 @@ export function fractionHoldsSeparator(latex) {
     if (denominator !== null && holdsLooseSeparator(denominator)) return true;
   }
   return false;
+}
+
+/** Is the `^` at `at` the upper limit of something that has a lower one (`_{a}^{b}`, `_a^b`, `^{b}_{a}`)? */
+function isUpperLimit(text, at, exponent) {
+  const before = text.slice(0, at);
+  if (/_(?:[A-Za-z0-9]|\\[A-Za-z]+)\s*$/.test(before)) return true;
+  if (/\}\s*$/.test(before)) {
+    // The group that closes here: is it a subscript?
+    let depth = 0;
+    for (let i = before.trimEnd().length - 1; i >= 0; i -= 1) {
+      if (before[i - 1] === '\\') continue;
+      if (before[i] === '}') depth += 1;
+      else if (before[i] === '{') {
+        depth -= 1;
+        if (!depth) { if (/_\s*$/.test(before.slice(0, i))) return true; break; }
+      }
+    }
+  }
+  return /^\s*_/.test(text.slice(at + 1 + exponent.length + 2));
+}
+
+/** Does any exponent in `latex` hold a comma, an equals sign, or an inequality sign loose in it? */
+export function exponentHoldsSeparator(latex) {
+  const text = String(latex ?? '');
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === '\\') { i += 1; continue; }
+    if (text[i] !== '^') continue;
+    const exponent = group(text, i + 1);
+    if (exponent === null || isUpperLimit(text, i, exponent)) continue;
+    if (holdsLooseSeparator(exponent)) return true;
+  }
+  return false;
+}
+
+/**
+ * The one line of typing help for what the field holds, or ''. A fraction
+ * comes first: inside an exponent it is the fraction the caret has to leave
+ * first.
+ */
+export function typingHelp(latex) {
+  if (fractionHoldsSeparator(latex)) return FRACTION_CARET_HELP;
+  if (exponentHoldsSeparator(latex)) return EXPONENT_CARET_HELP;
+  return '';
 }

@@ -4721,3 +4721,26 @@ entry, and the parent, whose own tokens are not known.
 Calculus Volume 3, Chapter 7, Second-Order Differential Equations, the last of
 the book; then the two Knowledge Checks (`kc-run.md`). Errata begin at 5363;
 rulings at 307.
+
+## The answer field's line for an exponent (December 23, 2026)
+
+Asked for by Derek. After `e^y` the field keeps the caret raised, so `e^y<=x`
+typed straight through is `e^{y\le x}`, and no line said so. While an exponent
+holds a loose comma, equals sign, or inequality sign the fill-in now shows
+"Press the right-arrow key (→) to leave the exponent before typing a comma, =,
+or an inequality sign." under the field, as it does for a denominator
+(`assets/js/lib/math/fraction-caret.mjs`, `typingHelp`). The upper limit of an
+integral or a sum is not read as an exponent, a one-digit exponent leaves by
+itself, and a fraction's line comes first when both hold. No fill-in key or
+accepted form has one of the three signs loose in an exponent. Typed in
+Chrome in `tests/vectors-in-space.spec.mjs`.
+
+Not done, and still open from the same list: `ln2/2` read as `ln(2/2)`,
+`10e-49/4` set whole over the bar, and content kept under a root
+(Chapter 6's item 8).
+
+Items 2 and 3 of Chapter 6's "For Derek" list are closed: the two Anatomy and
+Physiology notes are reworded and the life-sciences notes are swept
+(`docs/history/anatomy-physiology.md`, the same date). The Source-note lint has
+no exempt book, and the math shelf's two notes that say "part c." no longer
+trip the run-machinery lint, which now reads the documented form.

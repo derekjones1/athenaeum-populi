@@ -185,7 +185,9 @@ The cell cycle is an orderly sequence of events. Cells on the path to cell divis
 - **condensin** — proteins that help sister chromatids coil during prophase
 - **cytokinesis** — division of the cytoplasm following mitosis that forms two daughter cells
 - **G₀ phase** — distinct from the G₁ phase of interphase; a cell in G₀ is not preparing to divide
-- **G₁ phase** — (also, first gap) first phase of interphase centered on cell growth *(Source note: the source glossary ends "during mitosis"; this section's own text places G₁ in interphase, before the mitotic phase, and its G₂ entry is phrased as preparation for mitosis.)*
+- **G₁ phase** — (also, first gap) first phase of interphase centered on cell growth
+
+  *Source note:* The source glossary ends "during mitosis"; this section's own text places G₁ in interphase, before the mitotic phase, and its G₂ entry is phrased as preparation for mitosis.
 - **G₂ phase** — (also, second gap) third phase of interphase during which the cell undergoes final preparations for mitosis
 - **interphase** — period of the cell cycle leading up to mitosis; includes G₁, S, and G₂ phases (the interim period between two consecutive cell divisions)
 - **karyokinesis** — mitotic nuclear division

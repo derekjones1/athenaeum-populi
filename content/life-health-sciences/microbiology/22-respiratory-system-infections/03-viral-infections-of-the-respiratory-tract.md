@@ -116,7 +116,7 @@ Several of the most important influenza pandemics of modern times have been asso
 | 1968–1969 | Hong Kong flu | H3N2 | 1,000,000–3,000,000 |
 | 2009–2010 | Swine flu | H1N1/09 | 152,000–575,000 |
 
-*Source note: the source (and the printed book) list the 1957–1958 Asian flu's serotype as "N2N2"; the well-established designation for this pandemic strain is H2N2, corrected here.*
+*Source note:* The source (and the printed book) list the 1957–1958 Asian flu's serotype as "N2N2"; the well-established designation for this pandemic strain is H2N2, corrected here.
 
 Laboratory diagnosis of influenza is typically performed using a variety of RIDTs. These tests are inoculated by point-of-care personnel and give results within 15–20 minutes. Unfortunately, these tests have variable sensitivity and commonly yield false-negative results. Other tests include hemagglutination of erythrocytes (due to hemagglutinin action) or complement fixation. Patient serum antibodies against influenza viruses can also be detected in blood samples. Because influenza is self-limiting disease, diagnosis through these more time-consuming and expensive methods is not typically used.
 
@@ -188,7 +188,9 @@ Severe acute respiratory syndrome (**SARS**) and Middle East respiratory syndrom
 
 SARS originated in southern China in the winter of 2002 and rapidly spread to 37 countries. Within about 1 year, more than 8,000 people experienced influenza-like symptoms and nearly 800 people died. The rapid spread and severity of these infections caused grave concern at the time. However, the outbreak was controlled in 2003 and no further cases of SARS have been recorded since 2004 (Y. Huang, "The SARS Epidemic and Its Aftermath in China: A Political Perspective," in *Learning from SARS: Preparing for the Next Disease Outbreak*, edited by S. Knobler et al. (Washington, DC: National Academies Press, 2004)). Signs and symptoms of SARS include high fever, headache, body aches, and cough, and most patients will develop pneumonia.
 
-MERS was first reported in Saudi Arabia in 2012. *Source note: the source prints "2013"; WHO and CDC date the first report of MERS to September 2012, corrected here.* Although some infected individuals will be asymptomatic or have mild cold-like symptoms, most will develop a high fever, aches, cough and a severe respiratory infection that can progress to pneumonia. As of 2015, over 1,300 people in 27 countries have been infected. About 500 people have died. There are no specific treatments for either MERS or SARS. In addition, no vaccines are currently available. Several recombinant vaccines, however, are being developed.
+MERS was first reported in Saudi Arabia in 2012. Although some infected individuals will be asymptomatic or have mild cold-like symptoms, most will develop a high fever, aches, cough and a severe respiratory infection that can progress to pneumonia. As of 2015, over 1,300 people in 27 countries have been infected. About 500 people have died. There are no specific treatments for either MERS or SARS. In addition, no vaccines are currently available. Several recombinant vaccines, however, are being developed.
+
+*Source note:* The source prints "2013"; WHO and CDC date the first report of MERS to September 2012, corrected here.
 
 **Check Your Understanding**
 

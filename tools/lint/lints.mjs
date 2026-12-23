@@ -1767,10 +1767,23 @@ export function sourceNotesBeforeFigure(text) {
   const isPlain = (block) => !isNote(block) && !/^(?:\{\{|\||#|[-*+] |\d+\. |\$\$|<|---|```|>)/.test(block.text);
   const hits = [];
   blocks.forEach((block, at) => {
-    if (!isNote(block) || at === 0 || !POINTS_BELOW.test(blocks[at - 1].text)) return;
+    // The pointer is a paragraph of prose: a figure whose description says
+    // "the table below" points at nothing for the note under it (Anatomy and
+    // Physiology 11.3 and 11.5, December 23, 2026: a note on a caption, set
+    // after its figure, was sent on past the next table). Two notes under one
+    // pointer are both hits: the second is read past the first, and the first
+    // past the second.
+    if (!isNote(block)) return;
+    let pointer = at - 1;
+    while (pointer >= 0 && isNote(blocks[pointer])) pointer -= 1;
+    if (pointer < 0 || !isPlain(blocks[pointer]) || !POINTS_BELOW.test(blocks[pointer].text)) return;
     let next = at + 1;
-    while (next < blocks.length && isPlain(blocks[next])) next += 1;
-    if (next < blocks.length && isFigure(blocks[next])) hits.push({ index: block.index, pointer: blocks[at - 1].text, between: next - at - 1 });
+    let between = 0;
+    while (next < blocks.length && (isPlain(blocks[next]) || isNote(blocks[next]))) {
+      if (isPlain(blocks[next])) between += 1;
+      next += 1;
+    }
+    if (next < blocks.length && isFigure(blocks[next])) hits.push({ index: block.index, pointer: blocks[pointer].text, between });
   });
   return hits;
 }
@@ -3488,8 +3501,8 @@ export function lintHugo(src, filename = '', options = {}) {
       // 2026: 19.2, 19.5, 22.1, and 22.2 had printed the house key under
       // the item, and 22.1's note named a neighbour's key).
       const key = normalizeText(params.answer || '');
-      const note = /^[ \t]*\r?\n[ \t]*\r?\n?[ \t]*\*\(Source note:([\s\S]*?)\)\*/.exec(mediaSrc.slice(end, end + 2000));
-      if (key && note && ` ${normalizeText(note[1])} `.includes(` ${key} `)) {
+      const note = /^[ \t]*\r?\n[ \t]*\r?\n?[ \t]*(?:\*Source note:\*([^\n]*)|\*\(Source note:([\s\S]*?)\)\*)/.exec(mediaSrc.slice(end, end + 2000));
+      if (key && note && ` ${normalizeText(note[1] ?? note[2])} `.includes(` ${key} `)) {
         err(end + note.index, `multiplechoice (${q.slice(0, 40)}…): the Source note under the item prints its key ${JSON.stringify(params.answer.slice(0, 40))} — a note under a re-keyed item names the source's option by position only and says the page keys a different option; the naming clause and the reasoning go in the footer`);
       }
       // An option renders as Markdown text with `$…$` math, so TeX outside a
@@ -4182,9 +4195,11 @@ export function lintHugo(src, filename = '', options = {}) {
   const FOOTER_MACHINERY = /\blogged\b|\breported\s+(?:as|below|here|for)\b|\b(?:also|and|each|both|three|four)\s+reported\b|\berrat(?:um|a)\s+\d|\(errat(?:um|a)\)|\bbook's errata\b|\bthe erratum\b|\breported\s+(?:to|for)\s+the\s+(?:parent|errata)\b|\bfor\s+the\s+parent\b|\bflagged\b.{0,25}\bparent\b|\berrata log\b|\borchestrator\b|\bmedia (?:fetch|pull)\b|\bparent notes\b|\brun facts\b|\bPart C\b/gi;
   // Footers and inline Source notes are the two reader-facing places a
   // correction is disclosed; both must name the correction, not the log.
-  for (const m of mediaSrc.matchAll(/<small>[\s\S]*?<\/small>|\*\(Source note:[\s\S]*?\)\*/g)) {
+  for (const m of mediaSrc.matchAll(/<small>[\s\S]*?<\/small>|\*Source note:\*[^\n]*|\*\(Source note:[\s\S]*?\)\*/g)) {
     const block = m[0];
     for (const hit of block.matchAll(FOOTER_MACHINERY)) {
+      // "Part C" is the parent's decisions section; "part c." is an exercise's.
+      if (/^part c$/i.test(hit[0]) && hit[0] !== 'Part C') continue;
       const quoteStart = Math.max(0, hit.index - 30);
       const quoteEnd = Math.min(block.length, hit.index + hit[0].length + 30);
       const quote = block.slice(quoteStart, quoteEnd).replace(/\s+/g, ' ').trim();

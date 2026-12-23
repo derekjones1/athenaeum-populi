@@ -48,11 +48,11 @@ Beneath its mucous membrane covering, each half of the tongue is composed of the
 
 The top and sides of the tongue are studded with papillae, extensions of lamina propria of the mucosa, which are covered in stratified squamous epithelium (see the figure below). Filiform papillae, which are long and thin, cover a large area of the tongue. In contrast, fungiform papillae, which are mushroom shaped, are scattered among them, chiefly on the tip and sides. Fungiform papillae contain taste buds, and filiform papillae have touch receptors that help the tongue move food around in the mouth. The filiform papillae create an abrasive surface that performs mechanically, much like a cat’s rough tongue that is used for grooming. A fold of mucous membrane on the underside of the tongue, the **lingual frenulum**, tethers the tongue to the floor of the mouth. People with the congenital anomaly ankyloglossia, also known by the non-medical term “tongue tie,” have a lingual frenulum that is too short or otherwise malformed. Severe ankyloglossia can impair speech and must be corrected with surgery.
 
-*Source note: the source says that fungiform papillae cover a large area of the tongue and tend to be larger toward the rear of the tongue and smaller on the tip and sides, and that filiform papillae, in contrast, are long and thin. The page says that the long, thin filiform papillae cover a large area of the tongue and that the mushroom-shaped fungiform papillae are scattered among them, chiefly on the tip and sides, because it is the filiform papillae that cover most of the upper surface of the tongue, with the fungiform papillae mainly at its tip and sides.*
-
 {{< mediafigure src="anatomy-physiology/2407_Tongue" kind="diagram" alt="A line drawing of the upper surface of the tongue, its tip at the bottom and its root at the top. The back of the tongue is covered by a dense mass of round bumps, with a rounded mass off each side and a leaf-shaped flap above it. A curving row of larger ringed circles crosses the tongue in front of the bumps, the edge on the viewer’s right carries a few short folds, and the front two-thirds is scattered with small ovals and dots." longdesc="Labels, as printed, all on the right, top to bottom: Epiglottis, the leaf-shaped flap at the top; Palatopharyngeal arch, the fold beside it; Palatine tonsil, the rounded mass off the viewer’s right side (an unlabeled one matches it on the viewer’s left); Lingual tonsil, the dense mass of bumps over the back of the tongue; Palatoglossal arch, the fold running from that tonsil down to the edge of the tongue; Terminal sulcus, the line just behind the row of ringed circles; Foliate papillae, a bracket over the folds on the edge at the viewer’s right; Circumvallate papilla, one of the ringed circles; Dorsum of tongue, the upper surface; Fungiform papilla, one of the small ovals; Filiform papilla, one of the tiny dots near the tip." >}}
 This superior view of the tongue shows the locations and types of lingual papillae.
 {{< /mediafigure >}}
+
+*Source note:* The source says that fungiform papillae cover a large area of the tongue and tend to be larger toward the rear of the tongue and smaller on the tip and sides, and that filiform papillae, in contrast, are long and thin. The page says that the long, thin filiform papillae cover a large area of the tongue and that the mushroom-shaped fungiform papillae are scattered among them, chiefly on the tip and sides, because it is the filiform papillae that cover most of the upper surface of the tongue, with the fungiform papillae mainly at its tip and sides.
 
 ## The Salivary Glands
 
@@ -83,7 +83,7 @@ Infections of the nasal passages and pharynx can attack any salivary gland. The 
 
 In about one-third of males who are past puberty, mumps also causes testicular inflammation, typically affecting only one testis and rarely resulting in sterility. With the increasing use and effectiveness of mumps vaccines, the incidence of mumps has decreased dramatically. According to the U.S. Centers for Disease Control and Prevention (CDC), the number of mumps cases dropped from more than 150,000 in 1968 to fewer than 1700 in 1993 to 404 reported cases in 2011.
 
-*Source note: the source says “only 11 reported cases in 2011”. The page prints 404, the number of mumps cases the CDC’s Summary of Notifiable Diseases reports for the United States in 2011.*
+*Source note:* The source says “only 11 reported cases in 2011”. The page prints 404, the number of mumps cases the CDC’s Summary of Notifiable Diseases reports for the United States in 2011.
 {{< /callout >}}
 
 ### Regulation of Salivation
@@ -145,7 +145,7 @@ A short tube of skeletal muscle lined with a mucous membrane, the pharynx runs f
 The pharynx runs from the posterior nasal and oral cavities to the esophagus and the larynx.
 {{< /mediafigure >}}
 
-*Source note: the source’s caption says the pharynx runs “from the nostrils”. The page says from the posterior nasal and oral cavities, as the module’s own text does, because the nostrils open at the front of the nasal cavity and the pharynx begins behind it.*
+*Source note:* The source’s caption says the pharynx runs “from the nostrils”. The page says from the posterior nasal and oral cavities, as the module’s own text does, because the nostrils open at the front of the nasal cavity and the pharynx begins behind it.
 
 Histologically, the wall of the oropharynx is similar to that of the oral cavity. The mucosa includes a stratified squamous epithelium that is endowed with mucus-producing glands. During swallowing, the elevator skeletal muscles of the pharynx contract, raising and expanding the pharynx to receive the bolus of food. Once received, these muscles relax and the constrictor muscles of the pharynx contract, forcing the bolus into the esophagus and initiating peristalsis.
 
@@ -176,7 +176,7 @@ The mucosa of the esophagus is made up of an epithelial lining that contains non
 | Lower esophageal sphincter relaxation | Allows the bolus to move from the esophagus into the stomach; the sphincter’s closure prevents chyme from entering the esophagus |
 | Mucus secretion | Lubricates the esophagus, allowing easy passage of the bolus |
 
-*Source note: the source’s table says that lower esophageal sphincter relaxation “allows the bolus to move from the esophagus into the stomach and prevents chyme from entering the esophagus”. The page says that relaxation lets the bolus pass and that the sphincter’s closure keeps chyme out, because the module itself says the sphincter relaxes to let food pass into the stomach and then contracts to prevent stomach acids from backing up, with the diaphragm helping to close it off when no food is being swallowed.*
+*Source note:* The source’s table says that lower esophageal sphincter relaxation “allows the bolus to move from the esophagus into the stomach and prevents chyme from entering the esophagus”. The page says that relaxation lets the bolus pass and that the sphincter’s closure keeps chyme out, because the module itself says the sphincter relaxes to let food pass into the stomach and then contracts to prevent stomach acids from backing up, with the diaphragm helping to close it off when no food is being swallowed.
 
 ## Deglutition
 
@@ -204,7 +204,7 @@ The entry of food into the esophagus marks the beginning of the esophageal phase
 Watch this [animation (of swallowing, from the mouth to the stomach)](http://openstax.org/l/swallowing) to see how swallowing is a complex process that involves the nervous system to coordinate the actions of upper respiratory and digestive activities. During which stage of swallowing is there a risk of food entering respiratory pathways and how is this risk blocked?
 {{< /callout >}}
 
-*Source note: the source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.*
+*Source note:* The source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.
 
 ## Summary
 
@@ -407,7 +407,7 @@ upper esophageal sphincter
 laryngopharynx
 {{< /multiplechoice >}}
 
-*Source note: the source’s fourth option is also defensible, since the module says the muscular diaphragm surrounds that structure; the page prints a different fourth option.*
+*Source note:* The source’s fourth option is also defensible, since the module says the muscular diaphragm surrounds that structure; the page prints a different fourth option.
 
 {{< selfcheck
   question="Explain the mechanism responsible for gastroesophageal reflux."

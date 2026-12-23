@@ -25,11 +25,9 @@ As you will recall, a developing human is called a fetus from the ninth week of 
 
 Sexual differentiation, which begins in the embryo with the formation of the testes, becomes visible only in the fetal period, during weeks 9–12. Embryonic males and females, though genetically distinguishable, are morphologically identical (see the figure below). Bipotential gonads, or gonads that can develop into male or female sexual organs, are connected to a central cavity called the cloaca via Müllerian ducts and Wolffian ducts. (The cloaca is an extension of the primitive gut.) Several events lead to sexual differentiation during this period.
 
-*Source note: the source says sexual differentiation does not begin until the fetal period; the Development of the Male and Female Reproductive Systems section of the reproductive-system chapter has testosterone from the embryonic testis directing the development of the male organs, so differentiation begins in the embryo and becomes visible in the fetal period.*
-
 During male fetal development, the bipotential gonads become the testes. The Müllerian ducts degenerate. The Wolffian ducts become the epididymis and vas deferens, and the cloaca becomes the urethra and rectum.
 
-*Source note: the source has the bipotential gonads becoming the testes and associated epididymis and the Wolffian ducts the vas deferens alone; the epididymis forms from the Wolffian ducts, as the Development of the Male and Female Reproductive Systems section and the figure below show.*
+*Source note:* The source has the bipotential gonads becoming the testes and associated epididymis and the Wolffian ducts the vas deferens alone; the epididymis forms from the Wolffian ducts, as the Development of the Male and Female Reproductive Systems section and the figure below show.
 
 During female fetal development, the bipotential gonads develop into ovaries. The Wolffian ducts degenerate. The Müllerian ducts become the uterine tubes and uterus, and the cloaca divides and develops into a vagina, a urethra, and a rectum.
 
@@ -37,7 +35,9 @@ During female fetal development, the bipotential gonads develop into ovaries. Th
 The male and female reproductive systems become distinguishable only in the fetal period of development.
 {{< /mediafigure >}}
 
-*Source note: the source caption says differentiation does not occur until the fetal period; it begins in the embryo (see the Source note above).*
+*Source note:* The source caption says differentiation does not occur until the fetal period; it begins in the embryo (see the Source note above).
+
+*Source note:* The source says sexual differentiation does not begin until the fetal period; the Development of the Male and Female Reproductive Systems section of the reproductive-system chapter has testosterone from the embryonic testis directing the development of the male organs, so differentiation begins in the embryo and becomes visible in the fetal period.
 
 ## The Fetal Circulatory System
 
@@ -89,7 +89,7 @@ Aspiration of meconium with the first breath can result in labored breathing, a 
 
 - The fetal period lasts from the ninth week of development until birth. During this period, male and female gonads differentiate. The fetal circulatory system becomes much more specialized and efficient than its embryonic counterpart. It includes three shunts—the ductus venosus, the foramen ovale, and the ductus arteriosus—that enable it to bypass the semifunctional liver and pulmonary circuit until after childbirth. The brain continues to grow and its structures differentiate. Facial features develop, the body elongates, and the skeleton ossifies. In the womb, the developing fetus moves, blinks, practices sucking, and circulates amniotic fluid. The fetus grows from an embryo measuring approximately 3.3 cm (1.3 in) and weighing 7 g (0.25 oz) to an infant measuring approximately 51 cm (20 in) and weighing an average of approximately 3.4 kg (7.5 lbs). Embryonic organ structures that were primitive and nonfunctional develop to the point that the newborn can survive in the outside world.
 
-*Source note: the Embryonic Development section gives about 3 cm and 8 g for the embryo at the same moment.*
+*Source note:* The Embryonic Development section gives about 3 cm and 8 g for the embryo at the same moment.
 
 ## Key terms
 

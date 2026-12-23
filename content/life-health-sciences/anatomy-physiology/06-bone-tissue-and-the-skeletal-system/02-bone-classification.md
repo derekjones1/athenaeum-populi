@@ -23,7 +23,9 @@ Bones are classified according to their shape.
 
 ## Long Bones
 
-A **long bone** is one that is cylindrical in shape, being longer than it is wide. Keep in mind, however, that the term describes the shape of a bone, not its size. Long bones are found in the arms (humerus, ulna, radius) and legs (femur, tibia, fibula), as well as in the hands (metacarpals, phalanges) and feet (metatarsals, phalanges). *(Source note: the source says “in the fingers (metacarpals, phalanges) and toes (metatarsals, phalanges)”; the book’s Bones of the Upper Limb section says the five metacarpal bones form the palm of the hand, and its Bones of the Lower Limb section has the metatarsals forming the anterior half of the foot, so the metacarpals and metatarsals are bones of the hands and feet rather than of the fingers and toes.)* Long bones function as levers; they move when muscles contract.
+A **long bone** is one that is cylindrical in shape, being longer than it is wide. Keep in mind, however, that the term describes the shape of a bone, not its size. Long bones are found in the arms (humerus, ulna, radius) and legs (femur, tibia, fibula), as well as in the hands (metacarpals, phalanges) and feet (metatarsals, phalanges). Long bones function as levers; they move when muscles contract.
+
+*Source note:* The source says “in the fingers (metacarpals, phalanges) and toes (metatarsals, phalanges)”; the book’s Bones of the Upper Limb section says the five metacarpal bones form the palm of the hand, and its Bones of the Lower Limb section has the metatarsals forming the anterior half of the foot, so the metacarpals and metatarsals are bones of the hands and feet rather than of the fingers and toes.
 
 ## Short Bones
 
@@ -39,7 +41,7 @@ An **irregular bone** is one that does not have any easily characterized shape a
 
 ## Sesamoid Bones
 
-A **sesamoid bone** is a small, round bone that, as the name suggests, is shaped like a sesame seed. These bones form in tendons (the bands of dense connective tissue that connect muscles to bones) where a great deal of pressure is generated in a joint. *(Source note: the source calls tendons “the sheaths of tissue that connect bones to muscles”; [Section 4.3](/life-health-sciences/anatomy-physiology/04-the-tissue-level-of-organization/03-connective-tissue-supports-and-protects/) defines a tendon as the thick band of fibrous connective tissue that attaches a muscle to a bone, and the book’s Synovial Joints section makes a tendon sheath the sac around a tendon, not the tendon itself.)* The sesamoid bones protect tendons by helping them overcome compressive forces. Sesamoid bones vary in number and placement from person to person but are typically found in tendons associated with the feet, hands, and knees. The patellae (singular = patella) are the only sesamoid bones found in common with every person. The table below reviews bone classifications with their associated features, functions, and examples.
+A **sesamoid bone** is a small, round bone that, as the name suggests, is shaped like a sesame seed. These bones form in tendons (the bands of dense connective tissue that connect muscles to bones) where a great deal of pressure is generated in a joint. The sesamoid bones protect tendons by helping them overcome compressive forces. Sesamoid bones vary in number and placement from person to person but are typically found in tendons associated with the feet, hands, and knees. The patellae (singular = patella) are the only sesamoid bones found in common with every person. The table below reviews bone classifications with their associated features, functions, and examples.
 
 **Bone Classifications**
 
@@ -50,6 +52,8 @@ A **sesamoid bone** is a small, round bone that, as the name suggests, is shaped
 | Flat | Thin and curved | Points of attachment for muscles; protectors of internal organs | Sternum, ribs, scapulae, cranial bones |
 | Irregular | Complex shape | Protect internal organs | Vertebrae, facial bones |
 | Sesamoid | Small and round; embedded in tendons | Protect tendons from compressive forces | Patellae |
+
+*Source note:* The source calls tendons “the sheaths of tissue that connect bones to muscles”; [Section 4.3](/life-health-sciences/anatomy-physiology/04-the-tissue-level-of-organization/03-connective-tissue-supports-and-protects/) defines a tendon as the thick band of fibrous connective tissue that attaches a muscle to a bone, and the book’s Synovial Joints section makes a tendon sheath the sac around a tendon, not the tendon itself.
 
 ## Summary
 

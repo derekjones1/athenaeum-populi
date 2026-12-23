@@ -1690,3 +1690,11 @@ where it prints it before the definition), a test, and one sabotage;
 measured at 0 on Microbiology (159 pages), Biology 2e (264), and Anatomy
 and Physiology (204). `npm run lint` 0 errors before and after;
 `verify-section` green on the five pages.
+
+## Source notes put in the documented form (December 23, 2026)
+
+Every Source note of this book reads `*Source note:* The …` and is a paragraph
+of its own, after its paragraph, its figure or table, or its item. The lint
+that holds the form is an error on this book. The run, with the other two
+life-sciences books, is recorded in `docs/history/anatomy-physiology.md` under
+the same date: 67 notes on 50 pages here; 10.1's note left its item's stem, where it had given the answer, and the item was solved again, blind; one self-check record carried.

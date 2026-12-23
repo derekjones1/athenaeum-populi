@@ -177,7 +177,9 @@ The adults with the DNA pol mutation will have fewer mutations than average.
 {{< /multiplechoice >}}
 
 {{< selfcheck question="What is the consequence of mutation of a mismatch repair enzyme? How will this affect the function of a gene?" hint="Reread the paragraph after the proofreading figure and the section's last paragraph." >}}
-Mutations are not repaired. Gene function may be affected or it may not be expressed. *(Source note: the source answer reads "Mutations are not repaired, as in the case of xeroderma pigmentosa"; this section says people with xeroderma pigmentosa cannot repair thymine dimers "because of a defect in the nucleotide excision repair enzymes," not the mismatch repair enzymes this question asks about, so the example is dropped here.)*
+Mutations are not repaired. Gene function may be affected or it may not be expressed.
+
+*Source note:* The source answer reads "Mutations are not repaired, as in the case of xeroderma pigmentosa"; this section says people with xeroderma pigmentosa cannot repair thymine dimers "because of a defect in the nucleotide excision repair enzymes," not the mismatch repair enzymes this question asks about, so the example is dropped here.
 ===CHECKS===
 mutations are not repaired
 gene function may be affected or it may not be expressed

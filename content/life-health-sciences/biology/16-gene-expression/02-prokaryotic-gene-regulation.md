@@ -57,7 +57,9 @@ Regulation of the *lac* operon. Transcription of the *lac* operon is carefully r
 {{< /mediafigure >}}
 
 {{< selfcheck question="In E. coli, the trp operon is on by default, while the lac operon is off. Why do you think that this is the case?" hint="Reread the opening paragraphs of the section's first and third subsections." >}}
-Tryptophan is an amino acid essential for making proteins, so the cell always needs to have some on hand. However, if plenty of tryptophan is present, it is wasteful to make more, and the expression of the *trp* operon is repressed. Lactose, a sugar found in milk, is not always available. It makes no sense to make the enzymes necessary to digest an energy source that is not available, so the *lac* operon is only turned on when lactose is present. *(Source note: the source solution says "the expression of the trp receptor is repressed"; this module never names a trp receptor, and every other passage says the trp operon is repressed, so the page follows the module.)*
+Tryptophan is an amino acid essential for making proteins, so the cell always needs to have some on hand. However, if plenty of tryptophan is present, it is wasteful to make more, and the expression of the *trp* operon is repressed. Lactose, a sugar found in milk, is not always available. It makes no sense to make the enzymes necessary to digest an energy source that is not available, so the *lac* operon is only turned on when lactose is present.
+
+*Source note:* The source solution says "the expression of the trp receptor is repressed"; this module never names a trp receptor, and every other passage says the trp operon is repressed, so the page follows the module.
 ===CHECKS===
 tryptophan is essential for making proteins, so the cell always needs some on hand
 if plenty of tryptophan is present, it is wasteful to make more, and the trp operon is repressed
@@ -134,7 +136,9 @@ b and c are both true
 {{< /multiplechoice >}}
 
 {{< selfcheck question="What is the difference between a repressible and an inducible operon?" hint="Reread the section's first subsection and the opening paragraph of its third." >}}
-A repressible operon uses a protein bound to the operator region of a gene to keep the gene repressed or silent. This repressor must be actively removed in order to transcribe the gene. An inducible operon is either activated or repressed depending on the needs of the cell and what is available in the local environment. *(Source note: the source solution says the repressor is bound to the "promoter region"; this section says "activators bind to the promoter site, while repressors bind to operator regions," so the answer above reads "operator region.")*
+A repressible operon uses a protein bound to the operator region of a gene to keep the gene repressed or silent. This repressor must be actively removed in order to transcribe the gene. An inducible operon is either activated or repressed depending on the needs of the cell and what is available in the local environment.
+
+*Source note:* The source solution says the repressor is bound to the "promoter region"; this section says "activators bind to the promoter site, while repressors bind to operator regions," so the answer above reads "operator region."
 ===CHECKS===
 a repressible operon uses a protein bound to the operator region to keep the gene repressed
 this repressor must be actively removed in order to transcribe the gene

@@ -104,13 +104,18 @@ Before writing:
        Any other form that starts a line (`*Source note: the …*`,
        `**Source note.**`, `*(Source note: …)*`, a bare label) is an error
        (`tools/lint/source-note-form.mjs`, December 23, 2026) on every page
-       outside its `SOURCE_NOTE_FORM_EXEMPT`, the three life-sciences
-       shelves (Anatomy and Physiology, Biology, Microbiology), which hold
-       older forms. The math shelf was swept that day. A note never starts
-       inside a line of prose: it is a paragraph of its own after the
-       sentence it follows (indented to the item's text inside a list), and
-       the same lint refuses one that does. The key-print lint reads a note
-       in any form.
+       of every book: the math shelf and the three life-sciences books
+       (587 notes) were swept that day. A note never starts inside a line of
+       prose, and the same lint refuses one that does. It is a paragraph of
+       its own **after the paragraph that holds what it corrects**, so the
+       source's paragraph stays whole (indented to the item's text inside a
+       list); after the figure or table, when that paragraph points at one
+       below it or the note is about a caption or a row; and after the item,
+       when it is about a stem or an option, never inside a `question`. A
+       note that moves is re-read for its position words ("the figure
+       below", "this paragraph", "the next sentence"). An organism's name in
+       a note is marked italic like any other. The key-print lint reads a
+       note in any form.
      - **A one-word typo** — a misspelling, a malformed binomial, a wrong
        journal volume — is corrected in place with no inline note and no
        decisions entry (a mid-sentence note costs the reader more than it

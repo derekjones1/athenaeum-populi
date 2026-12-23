@@ -313,7 +313,7 @@ After infection with the ³²P-labeled viruses and centrifugation, both the pell
 {{< /multiplechoice >}}
 
 {{< multiplechoice
-  question="According to the experiments of Avery, MacLeod, and McCarty, which of the following enzymes will eliminate the transformation of hereditary material from pathogenic bacteria to nonpathogenic bacteria? *(Source note: the source's stem opens \"According to Beadle and Tatum's 'one gene–one enzyme' hypothesis\"; that hypothesis says nothing about transformation, and this section credits the result to Avery, MacLeod, and McCarty, who found that when DNA was degraded the mixture could no longer transform the R strain.)*"
+  question="According to the experiments of Avery, MacLeod, and McCarty, which of the following enzymes will eliminate the transformation of hereditary material from pathogenic bacteria to nonpathogenic bacteria?"
   answer="deoxyribonucleases"
   hint="Reread the Avery, MacLeod, and McCarty paragraph under Griffith's Transformation Experiments, and its figure."
 >}}
@@ -322,6 +322,8 @@ proteinases
 ribonucleases
 deoxyribonucleases
 {{< /multiplechoice >}}
+
+*Source note:* The source's stem opens "According to Beadle and Tatum's 'one gene–one enzyme' hypothesis"; that hypothesis says nothing about transformation, and this section credits the experiment the item asks about to Avery, MacLeod, and McCarty, so the stem names them.
 
 {{< selfcheck question="Bacteriophages inject their genetic material into host cells, whereas animal viruses enter host cells completely. Why was it important to use a bacteriophage in the Hershey–Chase experiment rather than an animal virus?" hint="Reread the first and third paragraphs of Hershey and Chase's Proof of DNA as Genetic Material." >}}
 The T2 bacteriophage attaches to the surface of the bacterial cell and injects only its nucleic acids inside the cell, while its protein coat remains outside, attached to the cell surface, where blending can detach it. Because a bacteriophage's protein and nucleic acid are physically separated by infection in this way, Hershey and Chase could label each component separately and then use a blender and centrifuge to determine which one — the protein that stayed outside or the DNA injected inside — was carried into the bacterial cell and directed the production of new phage particles. An animal virus that enters a host cell completely would carry both its protein and its nucleic acid inside the cell together, so this separation of the two components would not be possible.

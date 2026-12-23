@@ -28,7 +28,7 @@ The word intestine is derived from a Latin root meaning “internal,” and inde
 
 Chyme released from the stomach enters the **small intestine**, which is the primary digestive organ in the body. Not only is this where most digestion occurs, it is also where practically all absorption occurs. The longest part of the alimentary canal, the small intestine is about 3.05 meters (10 feet) long in a living person (but about twice as long in a cadaver due to the loss of muscle tone). Since this makes it about twice as long as the large intestine, you might wonder why it is called “small.” In fact, its name derives from its relatively smaller diameter of only about 2.54 cm (1 in), compared with 7.62 cm (3 in) for the large intestine. As we’ll see shortly, in addition to its length, the folds and projections of the lining of the small intestine work to give it an enormous surface area, which is approximately 200 m², more than 100 times the surface area of your skin. This large surface area is necessary for complex processes of digestion and absorption that occur within it.
 
-*Source note: the source says the small intestine’s length makes it “about five times longer than the large intestine”. The page says “about twice as long”, because the module itself later says the large intestine is “about one-half as long as the small intestine”.*
+*Source note:* The source says the small intestine’s length makes it “about five times longer than the large intestine”. The page says “about twice as long”, because the module itself later says the large intestine is “about one-half as long as the small intestine”.
 
 ### Structure
 
@@ -46,7 +46,7 @@ The **jejunum** is about 0.9 meters (3 feet) long (in life) and runs from the du
 
 The **ileum** is the longest part of the small intestine, measuring about 1.8 meters (6 feet) in length. It is thinner, less vascular, and has less developed mucosal folds than the jejunum. The ileum joins the cecum, the first portion of the large intestine, at the **ileocecal sphincter** (or valve). The jejunum and ileum are tethered to the posterior abdominal wall by the mesentery. The large intestine frames these three parts of the small intestine.
 
-*Source note: the source says the ileum “is thicker, more vascular, and has more developed mucosal folds than the jejunum”. The page reverses the comparison, because the module’s own circular folds end “near the middle of the ileum” and its absorptive adaptations are “most abundant in the proximal two-thirds of the small intestine”, and standard anatomy (Gray’s Anatomy, 1918) describes the jejunum as the thicker, more vascular part.*
+*Source note:* The source says the ileum “is thicker, more vascular, and has more developed mucosal folds than the jejunum”. The page reverses the comparison, because the module’s own circular folds end “near the middle of the ileum” and its absorptive adaptations are “most abundant in the proximal two-thirds of the small intestine”, and standard anatomy (Gray’s Anatomy, 1918) describes the jejunum as the thicker, more vascular part.
 
 Parasympathetic nerve fibers from the vagus nerve and sympathetic nerve fibers from the thoracic splanchnic nerve provide extrinsic innervation to the small intestine. The superior mesenteric artery is its main arterial supply. Veins run parallel to the arteries and drain into the superior mesenteric vein. Nutrient-rich blood from the small intestine is then carried to the liver via the hepatic portal vein.
 
@@ -101,7 +101,7 @@ The lamina propria of the small intestine mucosa is studded with quite a bit of 
 Watch this [animation (of the structure of the small intestine and its villi)](http://openstax.org/l/sintestine) that depicts the structure of the small intestine, and, in particular, the villi. Epithelial cells continue the digestion and absorption of nutrients and transport these nutrients to the lymphatic and circulatory systems. In the small intestine, the products of food digestion are absorbed by different structures in the villi. Which structure absorbs and transports fats?
 {{< /callout >}}
 
-*Source note: the source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.*
+*Source note:* The source’s answer key for this question reads “Answers may vary.”; the question stands as a prompt.
 
 ### Mechanical Digestion in the Small Intestine
 
@@ -143,7 +143,7 @@ The **large intestine** is the terminal part of the alimentary canal. The primar
 
 The large intestine runs from the cecum to the anus. It frames the small intestine on three sides. Despite its being about one-half as long as the small intestine, it is called large because it is more than twice the diameter of the small intestine, about 3 inches.
 
-*Source note: the source says the large intestine “runs from the appendix to the anus”. The page says it runs from the cecum, because the module itself says “The first part of the large intestine is the cecum” and describes the appendix as a tube that attaches to the cecum.*
+*Source note:* The source says the large intestine “runs from the appendix to the anus”. The page says it runs from the cecum, because the module itself says “The first part of the large intestine is the cecum” and describes the appendix as a tube that attaches to the cecum.
 
 ### Subdivisions
 
@@ -169,7 +169,7 @@ Each year, approximately 140,000 Americans are diagnosed with colorectal cancer,
 Colorectal cancer may be signaled by constipation or diarrhea, cramping, abdominal pain, and rectal bleeding. Bleeding from the rectum may be either obvious or occult (hidden in feces). Since most colon cancers arise from benign mucosal growths called polyps, cancer prevention is focused on identifying these polyps. The colonoscopy is both diagnostic and therapeutic. Colonoscopy not only allows identification of precancerous polyps, the procedure also enables them to be removed before they become malignant. Screening for fecal occult blood tests and colonoscopy is recommended for those over 50 years of age.
 {{< /callout >}}
 
-*Source note: the box says that “despite popular opinion to the contrary, studies support the conclusion that dietary fiber and calcium do not reduce the risk of colorectal cancer.” The page states the current evidence instead: the World Cancer Research Fund and American Institute for Cancer Research’s Continuous Update Project Expert Report, Diet, nutrition, physical activity and colorectal cancer (2018), finds strong evidence that foods containing dietary fiber, dairy products, and calcium supplements each decrease the risk.*
+*Source note:* The box says that “despite popular opinion to the contrary, studies support the conclusion that dietary fiber and calcium do not reduce the risk of colorectal cancer.” The page states the current evidence instead: the World Cancer Research Fund and American Institute for Cancer Research’s Continuous Update Project Expert Report, Diet, nutrition, physical activity and colorectal cancer (2018), finds strong evidence that foods containing dietary fiber, dairy products, and calcium supplements each decrease the risk.
 
 #### Rectum
 
@@ -234,7 +234,7 @@ By watching this [animation (of how proteins, fats, and carbohydrates are digest
 Of the three major food classes (carbohydrates, fats, and proteins), which breakdown products are absorbed into lymphatic vessels called lacteals?
 {{< /callout >}}
 
-*Source note: the source’s answer key for the last question reads “Answers may vary.”; both questions stand as prompts.*
+*Source note:* The source’s answer key for the last question reads “Answers may vary.”; both questions stand as prompts.
 
 ## Summary
 

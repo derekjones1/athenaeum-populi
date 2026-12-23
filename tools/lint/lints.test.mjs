@@ -4093,6 +4093,14 @@ test('an attribution footer naming run machinery (where a correction was logged 
   assert.deepEqual(lintHugo(clean, 'content/x/y/01-a/01-b.md').errors.filter((e) => e.includes('names run machinery')), []);
   const outsideFooter = '# T\n\nA study logged 38 reported cases.\n\n<small>Adapted from [Book] by Authors, © OpenStax. Changes: none.</small>\n';
   assert.deepEqual(lintHugo(outsideFooter, 'content/x/y/01-a/01-b.md').errors.filter((e) => e.includes('names run machinery')), []);
+  // A Source note is read in the documented form as well as the older one
+  // (December 23, 2026), and an exercise's "part c." is not the parent's "Part C".
+  const noted = (note) => lintHugo(`# T\n\nBody.\n\n${note}\n\n<small>Adapted from [Book] by Authors, © OpenStax. Changes: none.</small>\n`, 'content/x/y/01-a/01-b.md').errors
+    .filter((e) => e.includes('names run machinery'));
+  assert.equal(noted('*Source note:* The source prints 4, logged as a defect.').length, 1, 'the documented form');
+  assert.equal(noted('*(Source note: the source prints 4, logged as a defect.)*').length, 1, 'the older form');
+  assert.equal(noted('*Source note:* The route named in Part C is a link.').length, 1, 'Part C');
+  assert.deepEqual(noted('*Source note:* In part c., the source says “a power series”.'), [], 'part c. of an exercise');
 });
 
 test('a Media callout with no link is an error; one with a link is fine', () => {
@@ -4187,6 +4195,12 @@ test('multiplechoice: a Source note under the item must not print the key', () =
   assert.ok(leak.some((e) => e.includes('the Source note under the item prints its key "respiratory bronchioles"')), leak.join('\n'));
   const generic = lintHugo(item('*(Source note: the source keys the first option, which this section’s own glossary contradicts; the page keys a different option, and the footer gives the reasoning.)*'), 'content/test.md').errors;
   assert.ok(!generic.some((e) => e.includes('prints its key')), generic.join('\n'));
+  // The documented form is read too: the lint read `*(Source note: …)*` only
+  // until the life-sciences notes were swept (December 23, 2026).
+  const documented = lintHugo(item('*Source note:* The source keys “alveoli”, so the item is keyed to “respiratory bronchioles” instead.'), 'content/test.md').errors;
+  assert.ok(documented.some((e) => e.includes('the Source note under the item prints its key "respiratory bronchioles"')), documented.join('\n'));
+  const documentedGeneric = lintHugo(item('*Source note:* The source keys the first option. The page keys a different option.'), 'content/test.md').errors;
+  assert.ok(!documentedGeneric.some((e) => e.includes('prints its key')), documentedGeneric.join('\n'));
   const elsewhere = lintHugo(item('A paragraph.\n\n*(Source note: respiratory bronchioles are named here, under something else.)*'), 'content/test.md').errors;
   assert.ok(!elsewhere.some((e) => e.includes('prints its key')), 'only a note DIRECTLY under the item is read beside it');
 });

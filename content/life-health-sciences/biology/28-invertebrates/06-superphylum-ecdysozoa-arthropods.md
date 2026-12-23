@@ -42,7 +42,9 @@ The principal characteristics of all the animals in this phylum are the structur
 | Echinodermata | 7,000 |
 | Chordata | 100,000 |
 
-Phylum Arthropoda includes animals that have been successful in colonizing terrestrial, aquatic, and aerial habitats. This phylum is further classified into five subphyla: Trilobita (trilobites, all extinct), Chelicerata (horseshoe crabs, spiders, scorpions, ticks, mites, and daddy longlegs or harvestmen), Myriapoda (millipedes, centipedes, and their relatives), Crustacea (crabs, lobsters, crayfish, isopods, barnacles, and some zooplankton), and Hexapoda (insects and their six-legged relatives). Trilobites, an extinct group of arthropods found chiefly during the Cambrian Era (about 500 million years ago), are probably most closely related to the Chelicerata. These are identified based on their fossils; they were quite diverse and radiated significantly into thousands of species before their complete extinction at the end of the Permian about 252 million years ago. *(Source note: the source says 240; the Permian ended about 252 million years ago (International Commission on Stratigraphy chart).)*
+Phylum Arthropoda includes animals that have been successful in colonizing terrestrial, aquatic, and aerial habitats. This phylum is further classified into five subphyla: Trilobita (trilobites, all extinct), Chelicerata (horseshoe crabs, spiders, scorpions, ticks, mites, and daddy longlegs or harvestmen), Myriapoda (millipedes, centipedes, and their relatives), Crustacea (crabs, lobsters, crayfish, isopods, barnacles, and some zooplankton), and Hexapoda (insects and their six-legged relatives). Trilobites, an extinct group of arthropods found chiefly during the Cambrian Era (about 500 million years ago), are probably most closely related to the Chelicerata. These are identified based on their fossils; they were quite diverse and radiated significantly into thousands of species before their complete extinction at the end of the Permian about 252 million years ago.
+
+*Source note:* The source says 240; the Permian ended about 252 million years ago (International Commission on Stratigraphy chart).
 
 {{< mediafigure src="biology/Figure_28_04_04" kind="photo" eager="true" alt="A fossilized trilobite pressed into rock, its rounded front end and body ridged with fine, evenly spaced transverse segments running its length." >}}
 A trilobite. Trilobites, like the one in this fossil, are an extinct group of arthropods. Their name "trilobite" refers to the *three longitudinal lobes* making up the body: right pleural lobe, axial lobe, and left pleural lobe (credit: Kevin Walsh).
@@ -304,7 +306,9 @@ Grows with the arthropod throughout its life
 {{< /multiplechoice >}}
 
 {{< selfcheck question="Describe the various superclasses that phylum Arthropoda can be divided into." hint="Look at the Phylum Arthropoda subsection's paragraph that lists the subphyla, then the subsection on each." >}}
-The Arthropoda include the Hexapoda, which are mandibulates with six legs; the Myriapoda, which are mandibulates with many legs and include the centipedes and millipedes; the Crustacea, which are mostly marine mandibulates; and the Chelicerata, which include the spiders and scorpions and their kin. *(Source note: the section divides Arthropoda into subphyla rather than superclasses, and names a fifth, the extinct Trilobita.)*
+The Arthropoda include the Hexapoda, which are mandibulates with six legs; the Myriapoda, which are mandibulates with many legs and include the centipedes and millipedes; the Crustacea, which are mostly marine mandibulates; and the Chelicerata, which include the spiders and scorpions and their kin.
+
+*Source note:* The section divides Arthropoda into subphyla rather than superclasses, and names a fifth, the extinct Trilobita.
 ===CHECKS===
 the Hexapoda, mandibulates with six legs
 the Myriapoda, mandibulates with many legs, including the centipedes and millipedes

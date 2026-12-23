@@ -36,7 +36,9 @@ In normal cells, some genes function to prevent excess, inappropriate cell growt
 **Link to Learning.** Watch [an animation about using p53 to fight cancer](https://openstax.org/l/p53_cancer).
 {{< /callout >}}
 
-Proto-oncogenes are positive cell-cycle regulators. When mutated, proto-oncogenes can become oncogenes and cause cancer. Overexpression of the oncogene can lead to uncontrolled cell growth. This is because oncogenes can alter transcriptional activity, stability, or protein translation of another gene that directly or indirectly controls cell growth. An example of an oncogene involved in cancer is a protein called myc. **Myc** is a transcription factor that is aberrantly activated in Burkitt lymphoma, a cancer of the lymph system. *(Source note: the source spells it "Burkett's Lymphoma"; the disease is named for Denis Burkitt.)* Overexpression of myc transforms normal B cells into cancerous cells that continue to grow uncontrollably. High B-cell numbers can result in tumors that can interfere with normal bodily function. Patients with Burkitt lymphoma can develop tumors on their jaw or in their mouth that interfere with the ability to eat.
+Proto-oncogenes are positive cell-cycle regulators. When mutated, proto-oncogenes can become oncogenes and cause cancer. Overexpression of the oncogene can lead to uncontrolled cell growth. This is because oncogenes can alter transcriptional activity, stability, or protein translation of another gene that directly or indirectly controls cell growth. An example of an oncogene involved in cancer is a protein called myc. **Myc** is a transcription factor that is aberrantly activated in Burkitt lymphoma, a cancer of the lymph system. Overexpression of myc transforms normal B cells into cancerous cells that continue to grow uncontrollably. High B-cell numbers can result in tumors that can interfere with normal bodily function. Patients with Burkitt lymphoma can develop tumors on their jaw or in their mouth that interfere with the ability to eat.
+
+*Source note:* The source spells it "Burkett's Lymphoma"; the disease is named for Denis Burkitt.
 
 ## Cancer and Epigenetic Alterations
 

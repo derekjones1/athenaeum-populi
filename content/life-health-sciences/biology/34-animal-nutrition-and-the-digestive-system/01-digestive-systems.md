@@ -160,7 +160,9 @@ The human small intestine is over 6m long and is divided into three parts: the d
 
 The second part of the small intestine is called the **jejunum**. Here, hydrolysis of nutrients is continued while most of the carbohydrates and amino acids are absorbed through the intestinal lining. Some chemical digestion and the bulk of nutrient absorption occurs in the jejunum.
 
-The **ileum** is the last part of the small intestine and here the bile salts and vitamins are absorbed into the bloodstream. The undigested food is sent to the colon from the ileum via peristaltic movements of the muscle. The ileum ends and the large intestine begins at the ileocecal valve. The vermiform, "worm-like," appendix is located at the ileocecal valve. The appendix of humans secretes no enzymes and has only a minor role in immunity. *(Source note: the source says "an insignificant role"; this book's Adaptive Immune Response section lists the appendix among the mucosal immune induction sites.)*
+The **ileum** is the last part of the small intestine and here the bile salts and vitamins are absorbed into the bloodstream. The undigested food is sent to the colon from the ileum via peristaltic movements of the muscle. The ileum ends and the large intestine begins at the ileocecal valve. The vermiform, "worm-like," appendix is located at the ileocecal valve. The appendix of humans secretes no enzymes and has only a minor role in immunity.
+
+*Source note:* The source says "an insignificant role"; this book's Adaptive Immune Response section lists the appendix among the mucosal immune induction sites.
 
 ### Large Intestine
 

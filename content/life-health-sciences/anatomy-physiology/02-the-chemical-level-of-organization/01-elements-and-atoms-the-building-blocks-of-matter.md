@@ -36,7 +36,9 @@ An **atom** is the smallest quantity of an element that retains the unique prope
 
 ### Atomic Structure and Energy
 
-Atoms are made up of even smaller subatomic particles, three types of which are important: the **proton**, **neutron**, and **electron**. The number of positively-charged protons and non-charged (“neutral”) neutrons, gives mass to the atom, and the number of protons determines the element. The number of negatively-charged electrons that “spin” around the nucleus equals the number of protons. *(Source note: the source prints "…that “spin” around the nucleus at close to the speed of light equals…"; ground-state electron speeds for the light elements this section teaches are a small fraction of light speed (about 0.7% of *c* for hydrogen), and near-light speeds arise only for inner-shell electrons of very heavy elements, so the phrase is dropped.)* An electron has about 1/2000th the mass of a proton or neutron.
+Atoms are made up of even smaller subatomic particles, three types of which are important: the **proton**, **neutron**, and **electron**. The number of positively-charged protons and non-charged (“neutral”) neutrons, gives mass to the atom, and the number of protons determines the element. The number of negatively-charged electrons that “spin” around the nucleus equals the number of protons. An electron has about 1/2000th the mass of a proton or neutron.
+
+*Source note:* The source prints "…that “spin” around the nucleus at close to the speed of light equals…"; ground-state electron speeds for the light elements this section teaches are a small fraction of light speed (about 0.7% of *c* for hydrogen), and near-light speeds arise only for inner-shell electrons of very heavy elements, so the phrase is dropped.
 
 The figure below shows two models that can help you imagine the structure of an atom—in this case, helium (He). In the planetary model, helium's two electrons are shown circling the nucleus in a fixed orbit depicted as a ring. Although this model is helpful in visualizing atomic structure, in reality, electrons do not travel in fixed orbits, but whiz around the nucleus erratically in a so-called electron cloud.
 
@@ -63,7 +65,7 @@ The **periodic table of the elements**, shown below, is a chart identifying the 
 
 Visit [an interactive periodic table website](http://openstax.org/l/ptable) to view the periodic table. In the periodic table of the elements, elements in a single column have the same number of electrons that can participate in a chemical reaction. These electrons are known as “valence electrons.” For example, the elements in the first column all have a single valence electron, an electron that can be “donated” in a chemical reaction with another atom. What is the meaning of a mass number shown in parentheses?
 
-*Source note: the printed answer to this question — "The mass number is the total number of protons and neutrons in the nucleus of an atom" — defines mass number but does not say what the parentheses mean; the periodic table's own footnote, described with the figure above, says a mass number in parentheses is that of the element's longest-lived isotope. Because no sentence in the module fixes this question's answer, it stands here as a prompt rather than a graded item.*
+*Source note:* The printed answer to this question — "The mass number is the total number of protons and neutrons in the nucleus of an atom" — defines mass number but does not say what the parentheses mean; the periodic table's own footnote, described with the figure above, says a mass number in parentheses is that of the element's longest-lived isotope. Because no sentence in the module fixes this question's answer, it stands here as a prompt rather than a graded item.
 {{< /callout >}}
 
 ### Isotopes

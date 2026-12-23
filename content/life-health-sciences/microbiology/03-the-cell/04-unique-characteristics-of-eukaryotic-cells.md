@@ -136,7 +136,7 @@ The rough endoplasmic reticulum is studded with ribosomes for the synthesis of m
 
 ### Golgi Apparatus
 
-The Golgi apparatus was discovered within the endomembrane system in 1898 by Italian scientist Camillo Golgi (1843–1926), who developed a novel staining technique that showed stacked membrane structures within nerve cells. *(Source note: the source says Golgi saw these structures in the cells of *Plasmodium*, the malaria parasite. Golgi's 1898 report described the "internal reticular apparatus" in neurons of the cerebellum and spinal ganglia; his malaria work was separate and earlier.)* The **Golgi apparatus** is composed of a series of membranous disks called dictyosomes, each having a single lipid bilayer, that are stacked together (shown below).
+The Golgi apparatus was discovered within the endomembrane system in 1898 by Italian scientist Camillo Golgi (1843–1926), who developed a novel staining technique that showed stacked membrane structures within nerve cells. The **Golgi apparatus** is composed of a series of membranous disks called dictyosomes, each having a single lipid bilayer, that are stacked together (shown below).
 
 Enzymes in the Golgi apparatus modify lipids and proteins transported from the ER to the Golgi, often adding carbohydrate components to them, producing glycolipids, glycoproteins, or proteoglycans. Glycolipids and glycoproteins are often inserted into the plasma membrane and are important for signal recognition by other cells or infectious particles. Different types of cells can be distinguished from one another by the structure and arrangement of the glycolipids and glycoproteins contained in their plasma membranes. These glycolipids and glycoproteins commonly also serve as cell surface receptors.
 
@@ -148,9 +148,13 @@ Exocytosis is the process by which **secretory vesicles** (spherical membranous 
 A transmission electron micrograph (left) of a Golgi apparatus in a white blood cell. The illustration (right) shows the cup-shaped, stacked disks and several transport vesicles. The Golgi apparatus modifies lipids and proteins, producing glycolipids and glycoproteins, respectively, which are commonly inserted into the plasma membrane.
 {{< /mediafigure >}}
 
+*Source note:* The source says Golgi saw these structures in the cells of *Plasmodium*, the malaria parasite. Golgi's 1898 report described the "internal reticular apparatus" in neurons of the cerebellum and spinal ganglia; his malaria work was separate and earlier.
+
 ### Lysosomes
 
-In 1955, Belgian scientist Christian de Duve (1917–2013) discovered **lysosomes**, *(Source note: the source says "in the 1960s"; de Duve's group proposed the lysosome in 1955, and it was peroxisomes that his laboratory characterized in the 1960s.)* membrane-bound organelles of the endomembrane system that contain digestive enzymes. Certain types of eukaryotic cells use lysosomes to break down various particles, such as food, damaged organelles or cellular debris, microorganisms, or immune complexes. Compartmentalization of the digestive enzymes within the lysosome allows the cell to efficiently digest matter without harming the cytoplasmic components of the cell.
+In 1955, Belgian scientist Christian de Duve (1917–2013) discovered **lysosomes**, membrane-bound organelles of the endomembrane system that contain digestive enzymes. Certain types of eukaryotic cells use lysosomes to break down various particles, such as food, damaged organelles or cellular debris, microorganisms, or immune complexes. Compartmentalization of the digestive enzymes within the lysosome allows the cell to efficiently digest matter without harming the cytoplasmic components of the cell.
+
+*Source note:* The source says "in the 1960s"; de Duve's group proposed the lysosome in 1955, and it was peroxisomes that his laboratory characterized in the 1960s.
 
 **Check Your Understanding**
 

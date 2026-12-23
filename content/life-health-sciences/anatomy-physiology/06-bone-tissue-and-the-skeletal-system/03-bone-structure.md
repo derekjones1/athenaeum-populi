@@ -164,7 +164,9 @@ Watch this [video on the microscopic structure of bone](http://openstax.org/l/mi
 ## Summary
 
 - A hollow medullary cavity filled with yellow marrow runs the length of the diaphysis of a long bone. The walls of the diaphysis are compact bone. The epiphyses, which are wider sections at each end of a long bone, are filled with spongy bone and red marrow. The epiphyseal plate, a layer of hyaline cartilage, is replaced by osseous tissue as the organ grows in length. The medullary cavity has a delicate membranous lining called the endosteum. The outer surface of bone, except in regions covered with articular cartilage, is covered with a fibrous membrane called the periosteum. Flat bones consist of two layers of compact bone surrounding a layer of spongy bone. Bone markings depend on the function and location of bones. Articulations are places where two bones meet. Projections stick out from the surface of the bone and provide attachment points for tendons and ligaments. Holes are openings or depressions in the bones.
-- Bone matrix consists of collagen fibers and an inorganic ground substance, primarily hydroxyapatite formed from calcium salts. *(Source note: the source says “organic ground substance”; this section’s Bone Cells and Tissue subsection describes the hydroxyapatite as inorganic salt crystals, and Section 4.3 describes bone’s ground substance as mineralized and containing hydroxyapatite.)* Osteogenic cells develop into osteoblasts. Osteoblasts are cells that make new bone. They become osteocytes, the cells of mature bone, when they get trapped in the matrix. Osteoclasts engage in bone resorption. Compact bone is dense and composed of osteons, while spongy bone is less dense and made up of trabeculae. Blood vessels and nerves enter the bone through the nutrient foramina to nourish and innervate bones.
+- Bone matrix consists of collagen fibers and an inorganic ground substance, primarily hydroxyapatite formed from calcium salts. Osteogenic cells develop into osteoblasts. Osteoblasts are cells that make new bone. They become osteocytes, the cells of mature bone, when they get trapped in the matrix. Osteoclasts engage in bone resorption. Compact bone is dense and composed of osteons, while spongy bone is less dense and made up of trabeculae. Blood vessels and nerves enter the bone through the nutrient foramina to nourish and innervate bones.
+
+  *Source note:* The source says “organic ground substance”; this section’s Bone Cells and Tissue subsection describes the hydroxyapatite as inorganic salt crystals, and Section 4.3 describes bone’s ground substance as mineralized and containing hydroxyapatite.
 
 ## Key terms
 
@@ -221,7 +223,7 @@ hematopoiesis
 shock absorption
 {{< /multiplechoice >}}
 
-*(Source note: the source prints a second option, “bone remodeling,” which this section’s own figure of spongy bone and its text on osteoclasts and osteoblasts also make a correct answer; this page prints a different second option, and the footer names it. The other options and the key are as printed.)*
+*Source note:* The source prints a second option, “bone remodeling,” which this section’s own figure of spongy bone and its text on osteoclasts and osteoblasts also make a correct answer; this page prints a different second option, and the footer names it. The other options and the key are as printed.
 
 {{< multiplechoice
   question="The diaphysis contains ________."
@@ -234,7 +236,7 @@ spongy bone
 articular cartilage
 {{< /multiplechoice >}}
 
-*(Source note: the source prints a fourth option, “compact bone,” which this section also makes true of the diaphysis; this page prints a different fourth option, and the footer names it. The other options and the key are as printed.)*
+*Source note:* The source prints a fourth option, “compact bone,” which this section also makes true of the diaphysis; this page prints a different fourth option, and the footer names it. The other options and the key are as printed.
 
 {{< multiplechoice
   question="The fibrous membrane covering the outer surface of the bone is the ________."
@@ -336,7 +338,7 @@ osteocytes
 osteogenic cells
 {{< /multiplechoice >}}
 
-*(Source note: the source keys the third option, which this section’s own text on which bone cells divide contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.)*
+*Source note:* The source keys the third option, which this section’s own text on which bone cells divide contradicts; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
 
 {{< multiplechoice
   question="Which cells do not originate from osteogenic cells?"
@@ -349,7 +351,7 @@ osteocytes
 osteoprogenitor cells
 {{< /multiplechoice >}}
 
-*(Source note: the source keys the fourth option, a term this section never uses, and this section’s own text on which bone cells originate from osteogenic cells contradicts that key; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.)*
+*Source note:* The source keys the fourth option, a term this section never uses, and this section’s own text on which bone cells originate from osteogenic cells contradicts that key; the page keys a different option, and the footer gives the reasoning. The options and their order are as printed.
 
 {{< sortbins
   question="Assign each description to the type of bone cell it describes."
@@ -386,7 +388,7 @@ perforating canals
 lacunae
 {{< /multiplechoice >}}
 
-*(Source note: the source prints a third option, “lamellae,” which this section’s own figure of spongy bone, labeling lamellae inside a trabecula, also makes a correct answer; this page prints a different third option, and the footer names it. The other options and the key are as printed.)*
+*Source note:* The source prints a third option, “lamellae,” which this section’s own figure of spongy bone, labeling lamellae inside a trabecula, also makes a correct answer; this page prints a different third option, and the footer names it. The other options and the key are as printed.
 
 {{< multiplechoice
   question="Which of the following are *only* found in cancellous bone?"

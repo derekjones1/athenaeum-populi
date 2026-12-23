@@ -83,7 +83,7 @@ Patients with Cushing syndrome can exhibit high blood glucose levels and are at 
 
 Insufficient cortisol production is equally problematic. Adrenal insufficiency is characterized by the reduced production of cortisol from the adrenal gland. It can result from malfunction of the adrenal glands themselves—they do not produce enough cortisol, which is Addison’s disease—or it can be a consequence of decreased ACTH availability from the pituitary (secondary adrenal insufficiency). Patients with Addison’s disease may have low blood pressure, paleness, extreme weakness, fatigue, slow or sluggish movements, lightheadedness, and salt cravings due to the loss of sodium and high blood potassium levels (hyperkalemia). Victims also may suffer from loss of appetite, chronic diarrhea, vomiting, mouth lesions, and patchy skin color. Diagnosis typically involves blood tests and imaging tests of the adrenal and pituitary glands. Treatment involves cortisol replacement therapy, which usually must be continued for life.
 
-*Source note: the source calls adrenal insufficiency of either cause Addison’s disease. The page names Addison’s disease as the adrenal glands’ own failure to produce enough cortisol and the pituitary cause as secondary adrenal insufficiency, since Addison’s disease is primary adrenal insufficiency.*
+*Source note:* The source calls adrenal insufficiency of either cause Addison’s disease. The page names Addison’s disease as the adrenal glands’ own failure to produce enough cortisol and the pituitary cause as secondary adrenal insufficiency, since Addison’s disease is primary adrenal insufficiency.
 {{< /callout >}}
 
 ## Oxidation-Reduction Reactions
@@ -114,7 +114,7 @@ Oxidation-reduction reactions are catalyzed by enzymes that trigger the removal 
 - **oxidation-reduction reaction** — (also, redox reaction) pair of reactions in which an electron is passed from one molecule to another, oxidizing one and reducing the other.
 - **reduction** — gaining of an electron.
 
-*Source note: the source’s glossary calls NADH and FADH₂ each a “high-energy molecule needed for glycolysis”. The page says what Section 24.2 shows: glycolysis produces NADH, the Krebs cycle produces FADH₂ and NADH, and both carry electrons to the electron transport chain.*
+*Source note:* The source’s glossary calls NADH and FADH₂ each a “high-energy molecule needed for glycolysis”. The page says what Section 24.2 shows: glycolysis produces NADH, the Krebs cycle produces FADH₂ and NADH, and both carry electrons to the electron transport chain.
 
 ## Practice
 
