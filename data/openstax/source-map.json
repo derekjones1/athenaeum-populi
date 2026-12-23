@@ -293,8 +293,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 2,
-      "mappedSections": 12
+      "localChapters": 3,
+      "mappedSections": 16
     }
   },
   "sections": [
@@ -5733,6 +5733,42 @@
       "moduleId": "m53875",
       "sourceTitle": "Cylindrical and Spherical Coordinates",
       "moduleSha256": "e3b502d4b83cff6683b924207a8d52e1f9b89ba9000d1cbb1068027bba974269"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "3.1",
+      "moduleId": "m53913",
+      "sourceTitle": "Vector-Valued Functions and Space Curves",
+      "moduleSha256": "08fa44f3e4739b42d5b961e813e6d7551ce820afcceb62d57c53a289802ff013"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/02-calculus-of-vector-valued-functions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "3.2",
+      "moduleId": "m53916",
+      "sourceTitle": "Calculus of Vector-Valued Functions",
+      "moduleSha256": "be72d5a3c4172e35a872d1a7fdc0519367b770120a1afc7afe50e25b17ec9fbd"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "3.3",
+      "moduleId": "m53919",
+      "sourceTitle": "Arc Length and Curvature",
+      "moduleSha256": "3990e3b7a34f9aa2ab8f4c966c7194f8a3d2a182ff1d6ae82cf2f4520d1e7e86"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "3.4",
+      "moduleId": "m53930",
+      "sourceTitle": "Motion in Space",
+      "moduleSha256": "c0bea6181cd306409c4939eeeb0d3c1800956aa0efadecb35c1bfa2b5f3827dd"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

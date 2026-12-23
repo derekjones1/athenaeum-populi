@@ -6824,6 +6824,7 @@ test('an equation written with a reciprocal trigonometric function is the equati
  * ------------------------------------------------------------------------ */
 test('vectors', async (t) => {
   const V = String.raw;
+  const TANGENT = V`\langle\frac{2t}{\sqrt{4t^2+5}},\frac{2}{\sqrt{4t^2+5}},\frac{1}{\sqrt{4t^2+5}}\rangle`;
   const TRIG = V`\langle -\frac{4}{\sqrt5}\sin t,-\frac{4}{\sqrt5}\cos t,-\frac{2}{\sqrt5}\rangle`;
   const rows = [
     // every spelling of the brackets, as a response and as a key
@@ -6916,8 +6917,10 @@ test('vectors', async (t) => {
     ['8i-6j-2i+j', V`\langle 6,-5\rangle`, '', 'form'],
     ['3i+i-4j', V`\langle 4,-4\rangle`, '', 'form'],
     ['3i+i-4j', V`\langle 3,-4\rangle`, '', 'incorrect'],
-    // ONE numeric scalar times or over ONE vector is that vector, its components
-    // read as typed: right under no form and under `exact`, unfinished under a number's form
+    // ONE scalar times or over ONE vector is that vector: right under no form and
+    // under `exact`; under a number's form the scalar and the vector's own
+    // components are each held to it, a bare integer scalar and a common factor
+    // left to cancel being arithmetic not done
     [V`\frac{1}{\sqrt2}\langle 1,1\rangle`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, 'exact', 'correct'],
     [V`\frac{1}{\sqrt2}\cdot\langle 1,1\rangle`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, '', 'correct'],
     [V`\frac{1}{\sqrt2}(i+j)`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, 'exact', 'correct'],
@@ -6929,22 +6932,109 @@ test('vectors', async (t) => {
     [V`-\langle 3,-4\rangle`, V`\langle -3,4\rangle`, '', 'correct'],
     [V`1\langle 6,-5\rangle`, V`\langle 6,-5\rangle`, '', 'correct'],
     [V`2\langle 3,-2.5\rangle`, V`\langle 6,-5\rangle`, 'decimal', 'form'],
-    [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
-    [V`\frac{\langle 3,4\rangle}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
-    [V`\frac15(3i+4j)`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
-    [V`\frac{3i+4j}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac{\langle 3,4\rangle}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac15(3i+4j)`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac{3i+4j}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac{1}{3}\langle 1,2,2\rangle`, V`\langle\frac13,\frac23,\frac23\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac13<1,2,2>`, V`\langle\frac13,\frac23,\frac23\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac13[i+2j+2k]`, V`\langle\frac13,\frac23,\frac23\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`-\frac13\langle 1,2,2\rangle`, V`\langle-\frac13,-\frac23,-\frac23\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac13\langle 1,0,2\rangle`, V`\langle\frac13,0,\frac23\rangle`, 'lowest-terms', 'correct'],
+    [V`\frac13(i+2j+2k)`, V`\frac13i+\frac23j+\frac23k`, 'unit-vector-form decimal-or-fraction', 'correct'],
+    [V`\frac{\sqrt{2}}{2}(i-j)`, V`\langle\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'correct'],
+    [V`\frac{\sqrt{2}}{2}\langle 1,-1\rangle`, V`\langle\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'correct'],
+    [V`\frac{1}{\sqrt{2}}(i-j)`, V`\langle\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'form'],
+    [V`\frac{1}{\sqrt{2}}\langle 1,-1\rangle`, V`\langle\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'form'],
+    [V`\frac{i-j}{\sqrt2}`, V`\langle\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\rangle`, 'exact', 'correct'],
+    // … the form's refusals are not smuggled past it by a scalar in front
+    [V`\langle-1-5,-2+6,4-7\rangle`, V`\langle -6,4,-3\rangle`, 'decimal', 'form'],
+    [V`2\langle 1+1,3\rangle`, V`\langle 4,6\rangle`, 'decimal', 'form'],
+    [V`\frac12\langle 1+1,3\rangle`, V`\langle 1,\frac32\rangle`, 'decimal-or-fraction', 'form'],
+    [V`2\langle 2,3\rangle`, V`\langle 4,6\rangle`, 'decimal', 'form'],
+    [V`-\langle 2,3\rangle`, V`\langle -2,-3\rangle`, 'decimal', 'form'],
+    [V`3(i+2j)`, V`\langle 3,6\rangle`, 'decimal', 'form'],
+    [V`\frac12\langle 2,4\rangle`, V`\langle 1,2\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac{\langle 6,-8\rangle}{10}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
+    [V`\frac13\langle\frac32,1\rangle`, V`\langle\frac12,\frac13\rangle`, 'lowest-terms', 'form'],
+    [V`\frac23\langle 1,2\rangle`, V`\langle\frac23,\frac43\rangle`, 'lowest-terms', 'correct'],
+    [V`\frac23\langle 3,2\rangle`, V`\langle 2,\frac43\rangle`, 'lowest-terms', 'form'],
     [V`\frac35i+\frac45j`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
     [V`\frac15\langle 3,-4\rangle`, V`\langle\frac35,\frac45\rangle`, '', 'incorrect'],
     [V`\frac14\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'incorrect'],
     [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'unit-vector-form', 'form'],
     [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'component-form', 'correct'],
-    // … and nothing more than that: a letter scalar, two scalars' worth of vectors, a sum
-    [V`t\langle 3,4\rangle`, V`\langle 3t,4t\rangle`, '', 'incorrect'],
+    // a scalar in the item's letters, in front of the vector or under it (Calculus
+    // Volume 3 Chapter 3 prints every unit tangent and normal vector so), as response and as key
+    [V`t\langle 3,4\rangle`, V`\langle 3t,4t\rangle`, '', 'correct'],
+    [V`-t\langle 3,4\rangle`, V`\langle -3t,-4t\rangle`, '', 'correct'],
+    [V`(t+1)\langle 3,4\rangle`, V`\langle 3t+3,4t+4\rangle`, '', 'correct'],
+    [V`t+1\langle 3,4\rangle`, V`\langle 3t+3,4t+4\rangle`, '', 'incorrect'],
+    [V`\sin t\langle 3,4\rangle`, V`\langle 3\sin t,4\sin t\rangle`, '', 'correct'],
+    [V`0\langle 3,4\rangle`, V`\langle 0,0\rangle`, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, TANGENT, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\cdot\left\langle 2t,2,1\right\rangle`, TANGENT, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}<2t,2,1>`, TANGENT, '', 'correct'],
+    [V`\frac{\langle 2t,2,1\rangle}{\sqrt{4t^2+5}}`, TANGENT, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}(2ti+2j+k)`, TANGENT, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\left(2t\mathbf{i}+2\mathbf{j}+\mathbf{k}\right)`, TANGENT, '', 'correct'],
+    [V`\frac{2ti+2j+k}{\sqrt{4t^2+5}}`, TANGENT, '', 'correct'],
+    [V`\mathbf{T}(t)=\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, TANGENT, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, TANGENT, 'component-form', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}(2ti+2j+k)`, TANGENT, 'component-form', 'form'],
+    [V`\frac{1}{\sqrt{4t^2+5}}(2ti+2j+k)`, V`\frac{2t}{\sqrt{4t^2+5}}i+\frac{2}{\sqrt{4t^2+5}}j+\frac{1}{\sqrt{4t^2+5}}k`, 'unit-vector-form', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, V`\frac{2t}{\sqrt{4t^2+5}}i+\frac{2}{\sqrt{4t^2+5}}j+\frac{1}{\sqrt{4t^2+5}}k`, 'unit-vector-form', 'form'],
+    [TANGENT, V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, '', 'correct'],
+    [V`\frac{2ti+2j+k}{\sqrt{4t^2+5}}`, V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, '', 'correct'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`, '', 'correct'],
+    [V`\langle\frac13,\frac23,\frac23\rangle`, V`\frac{1}{3}\langle 1,2,2\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac{1}{3}\langle 1,2,2\rangle`, V`\frac{1}{3}\langle 1,2,2\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\langle\frac13,\frac23,\frac33\rangle`, V`\frac{1}{3}\langle 1,2,2\rangle`, 'decimal-or-fraction', 'incorrect'],
+    [V`\frac{1}{\sqrt{9t^4+76t^2+16}}([3t^2-4]\mathbf{i}+10t\mathbf{j})`, V`\langle\frac{3t^2-4}{\sqrt{9t^4+76t^2+16}},\frac{10t}{\sqrt{9t^4+76t^2+16}}\rangle`, '', 'correct'],
+    [V`\frac{1}{\sqrt{9t^4+76t^2+16}}\left(\left[3t^2-4\right]\mathbf{i}+10t\mathbf{j}\right)`, V`\frac{3t^2-4}{\sqrt{9t^4+76t^2+16}}i+\frac{10t}{\sqrt{9t^4+76t^2+16}}j`, 'unit-vector-form', 'correct'],
+    [V`[3t^2-4]i+10tj`, V`\langle 3t^2-4,10t\rangle`, '', 'correct'],
+    [V`e^{-5t}\langle 1,t\rangle`, V`\langle e^{-5t},te^{-5t}\rangle`, '', 'correct'],
+    [V`e^{-5t}(i+tj)`, V`e^{-5t}i+te^{-5t}j`, 'unit-vector-form', 'correct'],
+    [V`\frac{1}{\sqrt{2}}(\cos(t)i+\sin(t)j)`, V`\langle\frac{\cos t}{\sqrt2},\frac{\sin t}{\sqrt2}\rangle`, '', 'correct'],
+    [V`-\frac{1}{\sqrt{1+t^2}}\langle t,1\rangle`, V`\langle -\frac{t}{\sqrt{1+t^2}},-\frac{1}{\sqrt{1+t^2}}\rangle`, '', 'correct'],
+    [V`k\langle 1,1\rangle`, V`\langle k,k\rangle`, '', 'correct'],
+    // a letter scalar over a component the key writes as a number is compared by value
+    [V`e^{-5t}\langle 0,\cos t,1\rangle`, V`\langle 0,e^{-5t}\cos t,e^{-5t}\rangle`, '', 'correct'],
+    [V`\langle 0,e^{-5t}\cos t,e^{-5t}\rangle`, V`e^{-5t}\langle 0,\cos t,1\rangle`, '', 'correct'],
+    [V`e^{-5t}(\cos tj+k)`, V`\langle 0,e^{-5t}\cos t,e^{-5t}\rangle`, '', 'correct'],
+    [V`\frac{1}{t}\langle t,2t,t^2\rangle`, V`\langle 1,2,t\rangle`, '', 'correct'],
+    [V`\frac{\langle t,2t,t^2\rangle}{t}`, V`\langle 1,2,t\rangle`, '', 'correct'],
+    [V`\frac{1}{e^t\sqrt6}\langle 2e^t,e^t(\cos t-\sin t),e^t(\sin t+\cos t)\rangle`, V`\langle\frac{2}{\sqrt{6}},\frac{\cos t-\sin t}{\sqrt{6}},\frac{\cos t+\sin t}{\sqrt{6}}\rangle`, '', 'correct'],
+    [V`\frac{1}{\sqrt{9\sin^{2}(3t)+144\cos^{2}(4t)}}\langle 0,-3\sin(3t),12\cos(4t)\rangle`, V`\langle 0,\frac{-3\sin(3t)}{\sqrt{9\sin^{2}(3t)+144\cos^{2}(4t)}},\frac{12\cos(4t)}{\sqrt{9\sin^{2}(3t)+144\cos^{2}(4t)}}\rangle`, '', 'correct'],
+    [V`\frac{1}{t}\langle t,3t,t^2\rangle`, V`\langle 1,2,t\rangle`, '', 'form'], // a letter where the key has a number, and not its value
+    [V`e^{-5t}\langle 1,\cos t,1\rangle`, V`\langle 0,e^{-5t}\cos t,e^{-5t}\rangle`, '', 'form'],
+    [V`\frac{1}{t}\langle t,2t,t^3\rangle`, V`\langle 1,2,t\rangle`, '', 'incorrect'],
+    [V`\frac{1}{t}\langle t,2t,t^2\rangle`, V`\langle 1,2,t\rangle`, 'decimal', 'form'], // under a number's form the scalar is held to it
+    [V`\langle\frac{t}{t},2,t\rangle`, V`\langle 1,2,t\rangle`, '', 'correct'],
+    // a function's bare fraction argument ends at the fraction, not at the unit vector
+    [V`\ln\frac{\pi}{4}k`, V`\langle 0,0,\ln\frac{\pi}{4}\rangle`, '', 'correct'],
+    [V`e^{\frac{\pi}{4}}i+\frac{\sqrt2}{2}j+\ln\frac{\pi}{4}k`, V`\langle e^{\pi/4},\frac{\sqrt{2}}{2},\ln(\frac{\pi}{4})\rangle`, 'exact', 'correct'],
+    [V`i+\sin\frac{\pi}{3}j`, V`\langle 1,\frac{\sqrt3}{2}\rangle`, '', 'correct'],
+    [V`\ln\frac{\pi}{4}k`, V`\langle 0,0,\ln\frac{\pi}{3}\rangle`, '', 'incorrect'],
+    [V`\ln\left(\frac{\pi}{4}\right)k`, V`\langle 0,0,\ln\frac{\pi}{4}\rangle`, '', 'correct'],
+    // … wrong stays wrong, and a scalar times a point is not read
+    [V`\langle 2t,2,1\rangle`, TANGENT, '', 'incorrect'],
+    [V`\frac{1}{\sqrt{4t^2+4}}\langle 2t,2,1\rangle`, TANGENT, '', 'incorrect'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,-1\rangle`, TANGENT, '', 'incorrect'],
+    [V`\frac{1}{\sqrt{4t^2+5}}(2ti+2j-k)`, TANGENT, '', 'incorrect'],
+    [V`\frac{1}{\sqrt{4t^2+5}}\langle 2t,2\rangle`, TANGENT, '', 'incorrect'],
+    [V`\frac{1}{\sqrt{4t^2+5}}(2t,2,1)`, TANGENT, '', 'incorrect'],
+    [V`\frac13(1,2,2)`, V`\langle\frac13,\frac23,\frac23\rangle`, '', 'incorrect'],
+    [V`\langle 1,2,2\rangle\frac13`, V`\langle\frac13,\frac23,\frac23\rangle`, '', 'incorrect'],
+    // … and still no vector arithmetic: two scalars' worth of vectors, a sum, a scalar behind
+    [V`\langle1,2\rangle+\langle3,4\rangle`, V`\langle 4,6\rangle`, '', 'incorrect'],
+    [V`t\langle1,2\rangle+\langle3,4\rangle`, V`\langle t+3,2t+4\rangle`, '', 'incorrect'],
+    [V`t(i+2j)+(3i+4j)`, V`\langle t+3,2t+4\rangle`, '', 'form'],
     [V`\frac15\langle 3,4\rangle+\langle 0,0\rangle`, V`\langle\frac35,\frac45\rangle`, '', 'incorrect'],
     [V`\frac15\langle 3,4\rangle\cdot2`, V`\langle\frac65,\frac85\rangle`, '', 'incorrect'],
     [V`\frac15(3i+4j)+0i`, V`\langle\frac35,\frac45\rangle`, '', 'form'],
     [V`\frac15(2(i+j)+i+2j)`, V`\langle\frac35,\frac45\rangle`, '', 'form'],
-    [V`t(3i+4j)`, V`\langle 3t,4t\rangle`, '', 'form'],
+    [V`t(3i+4j)`, V`\langle 3t,4t\rangle`, '', 'correct'],
     [V`(-3+7t)i+(5-12t)j+(9-7t)k`, V`\langle -3+7t,5-12t,9-7t\rangle`, '', 'correct'],
     // an i, j, k key: a number's form reads each coefficient, every other token the whole writing
     ['2i+2j', '2i+2j', 'unit-vector-form decimal', 'correct'],
@@ -6954,7 +7044,8 @@ test('vectors', async (t) => {
     ['-19.6k', '-19.6k', 'unit-vector-form decimal', 'correct'],
     [V`4.8\times10^{-15}j`, V`4.8\times10^{-15}k`, 'unit-vector-form', 'incorrect'],
     [V`\langle 0,0,4.8\times10^{-15}\rangle`, V`4.8\times10^{-15}k`, 'component-form', 'correct'],
-    [V`\frac{3i-4j}{5}`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'form'],
+    [V`\frac{3i-4j}{5}`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'correct'], // the divisor and each coefficient hold the form, and nothing cancels
+    [V`\frac{6i-8j}{10}`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'form'],
     [V`\frac35i-\frac45j`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'correct'],
     // per-component forms: a bracketed response member by member, the coefficients of i, j, k
     [V`\langle\frac35,-\frac45\rangle`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'correct'],
@@ -6962,7 +7053,7 @@ test('vectors', async (t) => {
     [V`\langle\frac{6}{10},\frac45\rangle`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'incorrect'],
     [V`\frac35i-\frac45j`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'correct'],
     [V`\frac{6}{10}i-\frac45j`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
-    [V`\frac{3i-4j}{5}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'], // read as typed: 3 over 5 is not yet one number
+    [V`\frac{3i-4j}{5}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'correct'], // one scalar under the vector, nothing left to cancel
     [V`\frac{6i-8j}{10}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
     [V`\langle 2\sqrt2,1\rangle`, V`\langle 2\sqrt2,1\rangle`, 'simplified-radical', 'correct'],
     [V`\langle\sqrt8,1\rangle`, V`\langle 2\sqrt2,1\rangle`, 'simplified-radical', 'form'],
@@ -7229,8 +7320,9 @@ test('a point with its letter, a vector with a compound label, a zero component 
     [V`2\cdot\frac{1}{4}\langle 1,3\rangle`, V`\langle 0.5,1.5\rangle`, 'decimal', 'form'],
     [V`10\frac{\langle7,1,3\rangle}{\sqrt{59}}`, UNIT10, 'exact', 'incorrect'],
     [V`5\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, 'exact', 'incorrect'],
-    // … still refused: a letter scalar, a sum, two vectors
-    [V`t\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, '', 'incorrect'],
+    // … still refused: a sum, two vectors (a letter where the key has a number is `form`, as in any component)
+    [V`t\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, '', 'form'],
+    [V`\langle\frac{7t}{\sqrt{59}},-\frac{t}{\sqrt{59}},\frac{3t}{\sqrt{59}}\rangle`, UNIT10, '', 'form'],
     [V`10\frac{\langle7,-1,3\rangle+\langle0,0,0\rangle}{\sqrt{59}}`, UNIT10, '', 'incorrect'],
     [V`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}+\langle0,0,0\rangle`, UNIT10, '', 'incorrect'],
     [V`\frac{\langle7,-1,3\rangle}{\langle1,1,1\rangle}`, UNIT10, '', 'incorrect'],
@@ -7242,3 +7334,143 @@ test('a point with its letter, a vector with a compound label, a zero component 
     }
   }
 });
+
+test('one curve solved with an odd root; a label that is a norm, a word, or an upright subscript (Calculus Volume 3 chapter 3)', async (t) => {
+  const V = String.raw;
+  const rows = [
+    // B: `y=2\sqrt[3]{x}` IS `y^3=8x` over the reals, in both directions
+    [V`y^3=8x`, V`y=2\sqrt[3]{x}`, '', 'correct'],
+    [V`8x=y^3`, V`y=2\sqrt[3]{x}`, '', 'correct'],
+    [V`x=\frac{y^3}{8}`, V`y=2\sqrt[3]{x}`, '', 'correct'],
+    [V`y=2\sqrt[3]{x}`, V`y^3=8x`, '', 'correct'],
+    [V`y=2x^{1/3}`, V`y^3=8x`, '', 'correct'],
+    [V`y=2x^{\frac13}`, V`x=\frac{y^3}{8}`, '', 'correct'],
+    [V`x=y^3`, V`y=\sqrt[3]{x}`, '', 'correct'],
+    [V`y^5=x`, V`y=x^{1/5}`, '', 'correct'],
+    [V`y^3=x^2`, V`y=\sqrt[3]{x^2}`, '', 'correct'],
+    [V`y=\sqrt[3]{8x}`, V`y=2\sqrt[3]{x}`, '', 'correct'],
+    // … a different curve, the mirrored branch, a second branch, and an even root are not
+    [V`y^3=4x`, V`y=2\sqrt[3]{x}`, '', 'incorrect'],
+    [V`y^3=-8x`, V`y=2\sqrt[3]{x}`, '', 'incorrect'],
+    [V`y=-2\sqrt[3]{x}`, V`y^3=8x`, '', 'incorrect'],
+    [V`y^6=64x^2`, V`y=2\sqrt[3]{x}`, '', 'incorrect'],
+    [V`y^3=8x+1`, V`y=2\sqrt[3]{x}`, '', 'incorrect'],
+    [V`y^2=x`, V`y=\sqrt{x}`, '', 'incorrect'],
+    [V`y=\sqrt{x}`, V`y^2=x`, '', 'incorrect'],
+    [V`y^4=x`, V`y=\sqrt[4]{x}`, '', 'incorrect'],
+    // … and `solved:` still holds the writing
+    [V`y^3=8x`, V`y=2\sqrt[3]{x}`, 'solved:y', 'form'],
+    // C: a norm, a word, an upright subscript as the label of a value
+    [V`\|\mathbf{v}(t)\|=\sqrt{9+4t^2}`, V`\sqrt{9+4t^{2}}`, '', 'correct'],
+    [V`\left\|\mathbf{v}\left(t\right)\right\|=\sqrt{9+4t^2}`, V`\sqrt{9+4t^{2}}`, '', 'correct'],
+    [V`\|v\|=\sqrt{9+4t^2}`, V`\sqrt{9+4t^{2}}`, '', 'correct'],
+    [V`|v(t)|=\sqrt{9+4t^2}`, V`\sqrt{9+4t^{2}}`, '', 'correct'],
+    [V`\text{speed}=\sqrt{9+4t^2}`, V`\sqrt{9+4t^{2}}`, '', 'correct'],
+    [V`\|\mathbf{v}(t)\|=\sqrt{9+4t}`, V`\sqrt{9+4t^{2}}`, '', 'incorrect'],
+    [V`\text{speed}=3`, '4', '', 'incorrect'],
+    [V`\|\mathbf{v}(t)\|=5`, '5', 'decimal', 'correct'],
+    [V`\|\mathbf{v}(t)\|=2+3`, '5', 'decimal', 'form'],
+    [V`a_{\text{N}}=2`, '2', 'decimal', 'correct'],
+    [V`a_{\mathbf{T}}=2`, '2', 'decimal', 'correct'],
+    [V`a_N=2`, '2', 'decimal', 'correct'],
+    [V`a_{\text{N}}=1+1`, '2', 'decimal', 'form'],
+    [V`a_{\text{N}}=3`, '2', 'decimal', 'incorrect'],
+    // … an absolute-value equation is no label
+    ['|x|=5', '5', '', 'incorrect'],
+    ['|x|=5', '|x|=5', '', 'correct'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+});
+
+test('an unordered key of equations for different letters: a bare member is read at its own place (Calculus Volume 3, 2.5 and 3.2)', async (t) => {
+  const LINE = 'x=t+1,y=-t+1,z=0';
+  const rows = [
+    // labelled members in any order, as before
+    ['x=t+1,y=-t+1,z=0', LINE, 'correct'],
+    ['z=0,x=1+t,y=1-t', LINE, 'correct'],
+    ['x=1-t,y=1+t,z=0', LINE, 'incorrect'],
+    ['x=2+t,y=-t,z=0', LINE, 'incorrect'], // another parameterization: this key is one writing, as before
+    // unlabelled: the key's order only
+    ['1+t,1-t,0', LINE, 'correct'],
+    ['1-t,1+t,0', LINE, 'incorrect'],
+    ['0,1+t,1-t', LINE, 'incorrect'],
+    ['1+4t,-3+t,2+6t', 'x=1+4t,y=-3+t,z=2+6t', 'correct'],
+    ['1+4t,2+6t,-3+t', 'x=1+4t,y=-3+t,z=2+6t', 'incorrect'],
+    // mixed: a bare member at its place, the equations among the rest
+    ['x=1+t,1-t,0', LINE, 'correct'],
+    ['1+t,z=0,y=1-t', LINE, 'correct'],
+    ['1-t,x=1+t,0', LINE, 'incorrect'],
+    ['x=1+t,0,1-t', LINE, 'incorrect'],
+    // boundary: two equal components, a zero component, two equations, a member short
+    ['t,t,1', 'x=t,y=t,z=1', 'correct'],
+    ['y=t,x=t,z=1', 'x=t,y=t,z=1', 'correct'],
+    ['t,1,t', 'x=t,y=t,z=1', 'incorrect'],
+    ['3+t,1,5', 'x=3+t,y=1,z=5', 'correct'],
+    ['3+t,5,1', 'x=3+t,y=1,z=5', 'incorrect'],
+    ['0,-2t,3t', 'x=0,y=-2t,z=3t', 'correct'],
+    ['-2t,0,3t', 'x=0,y=-2t,z=3t', 'incorrect'],
+    ['2+t,3-t', 'x=2+t,y=3-t', 'correct'],
+    ['3-t,2+t', 'x=2+t,y=3-t', 'incorrect'],
+    ['y=3-t,x=2+t', 'x=2+t,y=3-t', 'correct'],
+    ['1+t,1-t', LINE, 'incorrect'],
+    ['2,3', 'x=2,y=3', 'correct'],
+    ['3,2', 'x=2,y=3', 'incorrect'],
+    ['y=3,x=2', 'x=2,y=3', 'correct'],
+    // a set of values, and equations for ONE letter, keep every order
+    ['3,2', '2,3', 'correct'],
+    ['-3,2', 'x=2,x=-3', 'correct'],
+    ['x=-3,x=2', 'x=2,x=-3', 'correct'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { mode: 'unordered', ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+});
+
+test('the zero vector by its name, and a bare 0 for it (Calculus Volume 3 chapter 3 blind solve)', async (t) => {
+  const V = String.raw;
+  const Z3 = V`\langle 0,0,0\rangle`;
+  const rows = [
+    [V`\mathbf{0}`, Z3, '', 'correct'],
+    [V`\vec{0}`, Z3, '', 'correct'],
+    [V`\overrightarrow{0}`, Z3, '', 'correct'],
+    [V`\boldsymbol{0}`, Z3, '', 'correct'],
+    [V`\bm{0}`, Z3, '', 'correct'],
+    [V`\vec{\mathbf{0}}`, Z3, '', 'correct'],
+    [V`\mathbf{0}`, V`\langle 0,0\rangle`, '', 'correct'],
+    [V`\mathbf{0}`, Z3, 'decimal', 'correct'],
+    [V`\vec{0}`, V`\langle 0,0\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\mathbf{r}'(t)=\mathbf{0}`, Z3, '', 'correct'],
+    [V`\mathbf{0}`, '0i+0j+0k', 'unit-vector-form', 'form'],
+    [V`\mathbf{0}`, Z3, 'component-form', 'form'],
+    ['0', Z3, '', 'form'],
+    ['0', V`\langle 0,0\rangle`, 'decimal', 'form'],
+    ['0', '0i+0j+0k', 'unit-vector-form', 'form'],
+    ['0.0', Z3, '', 'form'],
+    ['0i+0j+0k', Z3, '', 'correct'],
+    [Z3, Z3, 'decimal', 'correct'],
+    // a key with a nonzero component, another number, a scalar key
+    [V`\mathbf{0}`, V`\langle 0,0,1\rangle`, '', 'incorrect'],
+    [V`\vec{0}`, V`\langle 1,0\rangle`, 'decimal', 'incorrect'],
+    ['0', V`\langle 0,0,1\rangle`, '', 'incorrect'],
+    [V`\mathbf{1}`, Z3, '', 'incorrect'],
+    ['1', Z3, '', 'incorrect'],
+    [V`\mathbf{0}+1`, Z3, '', 'incorrect'],
+    ['0', '0', '', 'correct'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+  assert.equal(describeFormFeedback('0', undefined, Z3), VECTOR_FEEDBACK['component-form']);
+});
+

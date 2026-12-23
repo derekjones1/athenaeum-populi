@@ -1931,9 +1931,11 @@ author writes nothing for it.
      $\overrightarrow{PQ}\times\overrightarrow{PR}$ as the direction vector
      and the origin at $t=0.$"; CP 2.49: "Enter the equations with
      $x=t.$"). **Parametric equations** are ONE `fillin` keyed
-     `x=…,y=…,z=…` with no `answerMode` and no `answerForm` (ruling 188's
-     sentence), "Enter the three equations, separated by commas."; the
-     parameter is $t$ and the stem says so. **The vector equation** is ONE
+     `x=…,y=…,z=…` with `answerMode="unordered"` and no `answerForm`, "Enter
+     the three equations, separated by commas."; the parameter is $t$ and
+     the stem says so, pinning one parameterization. Members typed with
+     `x=`, `y=`, `z=` match in any order; members typed bare are read in
+     the key's order. **The vector equation** is ONE
      `fillin` keyed one vector, `\langle -3+7t,5-12t,9-7t\rangle`, "Enter
      $\mathbf{r}(t)$ as one vector $\langle x(t),y(t),z(t)\rangle.$", the
      source's $\mathbf{r}=\mathbf{r}_0+t\mathbf{v}$ in `answerDisplay`. The
@@ -1954,9 +1956,10 @@ author writes nothing for it.
      So it is ONE `fillin` keyed as the source prints
      (`\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`; a degenerate one
      `\frac{x+1}{5}=\frac{z-5}{-2},y=0`), no pin, "Enter symmetric
-     equations of the line." A line in space keyed as symmetric or as
-     parametric equations carries no `answerMode` and no `answerForm`: the
-     grader compares the symmetric key as a line only without both.
+     equations of the line." A line in space keyed as symmetric
+     equations, or as $x,y,z$ equations with no parameter, carries no
+     `answerMode` and no `answerForm`: the grader compares it as a line
+     (`isLineKey`) only without both.
 189. **Points on lines, distances, and how two lines lie.** "Find point $P$
      that belongs to the line and direction vector $\mathbf{v}$" (251) is
      two fill-ins pinned "Enter the point of the line at $t=0.$" and ruling
@@ -2103,6 +2106,472 @@ author writes nothing for it.
      rest of such asks are not asked and the footer says so. Every `space`
      figure is rendered and set beside the art (ruling 170). The project of
      2.5 is transcribed and not graded.
+197. **A vector-valued function as an answer** (Volume 3, chapter 3;
+     December 22, 2026) is ruling 178's `fillin` with NO `answerForm`: the
+     key ONE vector in angle brackets with its components in the
+     parameter — `\langle 3t^2,6t,\frac{1}{2}t^2\rangle`, also where the
+     source prints $\mathbf{i},\mathbf{j},\mathbf{k}$ — the stem printing
+     $\mathbf{r}(t)=\ldots$ as the source does. It is ruling 32 per
+     component: any equivalent writing of a component is right
+     (`\langle -e^{2t}\cos t-2e^{2t}\sin t-\cos^2t+\sin^2t,\ldots\rangle`
+     for CP 3.6's second key), the function retyped is `incorrect` by
+     value, and a `\frac{d}{dt}` left standing is `form`. Both writings, a
+     typed `<…>`, and a label (`\mathbf{v}(t)=`, `\mathbf{T}(t)=`,
+     `\mathbf{r}(s)=`, `T(0)=`) are taken; a two-component response to a
+     three-component key is `incorrect`, and a missing unit vector reads as
+     a zero component (`-\cos ti-\sin tj` for
+     `\langle -\cos t,-\sin t,0\rangle`). The key's dimension is the
+     stem's: 3.4's 159 ($\mathbf{r}=2\cos t\,\mathbf{j}+3\sin t\,\mathbf{k}$)
+     is keyed with three components. A constant vector — the derivative of
+     $\mathbf{i}+\mathbf{j}+\mathbf{k}$ (3.2's 45), an acceleration
+     $2\mathbf{i}$ (CP 3.14) — carries `decimal` (ruling 32's constant key);
+     a bare `0` typed for `\langle 0,0,0\rangle` is `form`, and
+     `\mathbf{0}` or `\vec{0}` is `correct` (ruling 221). **One
+     scalar in front of, or under, ONE vector is now read** — with a
+     letter in it too: `\frac{1}{\sqrt{4t^2+5}}\langle 2t,2,1\rangle`,
+     `\frac{\langle 2t,2,1\rangle}{\sqrt{(2t)^2+2^2+1^2}}`,
+     `\frac{1}{\sqrt{100t^2+13}}(3i+10tj+2k)`,
+     `b\omega\langle -\sin(\omega t),\cos(\omega t)\rangle`,
+     `e^{-5t}\langle 24\sin t-10\cos t,24\cos t+10\sin t,100\rangle` are
+     `correct` — so ruling 178's "a hint never suggests typing … a scalar
+     in front of a bracket" now reads "a sum of vectors". **Keys stay
+     written with the scalar distributed inside the brackets**, the
+     source's factored writing in `answerDisplay` where the source factors
+     (3.2's 55, 99; 3.3's 119, 121, 123): a distributed key is read by
+     every reader the tree has, the grader before this change included.
+     One scalar times or over one vector is read as that vector in
+     key and response (a letter scalar against a number component compares
+     by value), 3.2's 55 included. Governs: 3.2's CP 3.4,
+     CP 3.5, CP 3.6 (second answer), 41–49, 59, 69, 83, 85, 87, 95; 3.4's
+     155, 157, 159, 161, 165, 169, 171, CP 3.14. Where one exercise asks
+     several things, each stem ends by naming its own: "Enter the velocity
+     $\mathbf{v}(t).$", "Enter the acceleration $\mathbf{a}(t).$", "Enter
+     the speed as an expression in $t.$" (ruling 215). The typing line of
+     ruling 178 stands above the first vector item of each page and again
+     under `## Practice`.
+198. **A vector at a value** — $\mathbf{r}(a),$ a limit that exists, a
+     tangent vector, a velocity or an acceleration at a time, an integral
+     of a vector function over an interval — is ruling 178 with the value
+     form its components need, chosen so the stem's own expression with the
+     value put in is refused:
+     - whole numbers `decimal` (CP 3.1's three values, keyed
+       `\langle 0,1\rangle`, `\langle -2,5\rangle`, `\langle 28,-15\rangle`,
+       three fill-ins on one stem, each ending "Enter $\mathbf{r}(0).$" …;
+       CP 3.3 `\langle 3,-5,-1\rangle`; 3.2's 51 `\langle 1,-1,0\rangle`,
+       CP 3.8 `\langle 16,10\rangle`): `\langle(-4)^2-3(-4),4(-4)+1\rangle`,
+       `\langle 1,2\cos\frac{2\pi}{3},-3\sin\pi\rangle`, and the integral
+       typed per component are `form`;
+     - fractions `decimal-or-fraction` (3.2's 53,
+       `\langle 6,-\frac{3}{4},32\rangle`; `\langle 3e^{\ln2},\ldots\rangle`
+       is `form`);
+     - a trigonometric value `evaluated-trig exact`, "Enter exact
+       components." (3.1's 5a, 5b `\langle\frac{1}{2},\frac{\sqrt{3}}{2}\rangle`;
+       7a, 7b and 9, whose keys hold $e^{\pi/4},$ $\ln\frac{\pi}{4}$ beside
+       the sine's value; 3.2's 89
+       `\langle -\frac{\sqrt{2}}{2},-\sqrt{2},0\rangle`): under `exact`
+       alone `\langle e^{\pi/4},\sin\frac{\pi}{4},\ln\frac{\pi}{4}\rangle`
+       is `correct`, under `evaluated-trig exact` it is `form`, and
+       `\frac{1}{\sqrt2}` for `\frac{\sqrt2}{2}` and
+       `\ln\pi-\ln4` are taken;
+     - a key whose stem holds a logarithm that evaluates (3.1's 11, at
+       $t=e^2$: `\langle 2e^{2},\frac{2}{e^{4}},2\rangle`)
+       `exact evaluated-logarithm` — `exact` alone takes
+       `\langle e^2\ln(e^2),\frac{\ln(e^2)}{e^4},\sqrt{\ln(e^4)}\rangle`;
+       this token only where the key itself holds no logarithm;
+     - $e$ and a logarithm with nothing to evaluate `exact` (3.2's 101,
+       `\langle\frac{3}{4},\ln2,1-\frac{1}{e}\rangle`; `\frac{e-1}{e}` is
+       taken, decimals refused, the three integrals typed are `form`).
+     Parts a and b of 3.1's 5 and 7 key one vector twice and both are
+     asked (ruling 31: a multipart exercise stays whole); neither hint
+     says the two agree. A decimal is never keyed for these.
+199. **A limit of a vector-valued function that may not exist.** 3.1's
+     set 8–14 keys two vectors (9, 11) and one "does not exist" (13), and
+     its instruction offers nothing; a vector has no $\pm\infty$ to
+     choose, so this is ruling 92's pair (as ruling 120 uses it for a
+     sequence), on EVERY exercise taken from the set: ONE `multiplechoice`
+     over `the limit exists`, `the limit does not exist`, the stem in the
+     source's words and ending "Does the limit exist?", one hint for all
+     three; and, where it exists, a `followup` holding ONE `fillin` with
+     the whole limit again, "The limit exists. Enter it." (ruling 198's
+     form). CP 3.3 and the limits inside 5 and 7 stand outside the set and
+     are plain fill-ins. **3.2's 65b** ("find the velocity as $t$
+     approaches but is not equal to $\pi/4$ (if it exists)", keyed
+     "Undefined or infinite") is ruling 3's ONE `multiplechoice` of two
+     options — the vector a learner gets by putting $\cos\frac{\pi}{2}=0$
+     in the numerator, `$\langle 0,-8,\tfrac{7\pi}{2}\rangle$`, and
+     `does not exist` — its part a (the graph) ruling 17.
+200. **Continuity of a vector-valued function.** "Is $\mathbf{r}(t)$
+     continuous at $t=a$?" (3.1's 5c, 7c) is ruling 23's `yes`, `no`, the
+     source's reason not asked. Both keyed ones are `yes`, so one item
+     written for the page supplies `no` (ruling 8): a function with a
+     component undefined at the point asked, on numbers the page prints
+     nowhere (ruling 21). "For what values of $t$ is $\mathbf{r}(t)$
+     continuous?" (21, keyed "all $t$ such that $t\in(1,\infty)$") is
+     ruling 16's `fillin` in interval notation, `(1,\infty)` under
+     `decimal`, ending "Enter the set in interval notation." as Volume 1's
+     2.4 does (`t>1` is `form`, `[1,\infty)` `incorrect`).
+201. **The domain of a vector-valued function.** Where it is an interval or
+     all reals it is ruling 22: CP 3.1's "Does this function have any
+     domain restrictions?" keeps the source's sentence and ends "Enter the
+     domain in interval notation.", keyed `(-\infty,\infty)` with no form
+     — not a `yes`/`no`, which would be the page's third verdict about one
+     function. Where the source's answer removes infinitely many points
+     (15: $t>0,$ $t\ne(2k+1)\frac{\pi}{2}$; 17: $t>3,$ $t\ne n\pi$) no
+     interval key exists, and it is ONE `multiplechoice` among four
+     complete descriptions (ruling 27), a 2×2 of the two things a mistake
+     changes: the end of the half-line ($t>0$ against $t\ge0$ in 15; $t>3$
+     against $t>2,$ the logarithm's bound alone, in 17) × which multiples
+     of $\pi$ are removed (odd multiples of $\frac{\pi}{2}$ against whole
+     multiples of $\pi$), written as the source writes them with "where
+     $k$ is an integer". The key's position differs between the two.
+202. **"Give the component functions $x=f(t)$ and $y=g(t)$"** (3.1's 1):
+     the key is the stem's own two expressions, so it is ruling 33's ONE
+     `multiplechoice` among four complete pairs, a 2×2 — which component
+     is $f$ × whether the coefficient belongs to the component function
+     ($f(t)=3\sec t$ against $f(t)=\sec t$).
+203. **"Eliminate the parameter $t,$ write the equation in Cartesian
+     coordinates, then sketch"** (3.1's 22–26; 23 and 25 are keyed).
+     The equation is ruling 146's `fillin`, no form, "Enter the
+     rectangular equation."; the stem keeps the source's sentence and the
+     sketch is not asked (ruling 67), the footer saying so. 25
+     ($x^2+y^2=9$) takes ruling 176's `accept` — the `\pm` writing and the
+     two roots as a pair in both orders, solved for $y$ and for $x$ — and,
+     because its printed answer names the direction, ruling 147's ONE
+     `multiplechoice` of two options, `clockwise`, `counterclockwise`. 23
+     is keyed as printed, `y=2\sqrt[3]{x}`: `y^3=8x`, `x=\frac{y^3}{8}`,
+     `y=2x^{1/3}` and `y=2\sqrt[3]{x}` are one answer (odd roots only). "A variation of the cube-root function" is
+     not asked.
+204. **Sketches and graphing-utility plots.** An exercise keyed only its
+     picture is ruling 147's graph choice, at most FOUR on a page of which
+     at most two are `space` choices (ruling 196); the rest are not asked.
+     3.1: CP 3.2 (a parabola's arc with its direction: the wrong options
+     the same arc traced the other way and the curve with $x$ and $y$
+     exchanged) and 3 (the hyperbola $\frac{x^2}{9}-\frac{y^2}{4}=1$ with
+     its asymptotes and orientation: the conic on the other axis, the
+     orientation reversed) are the two plane choices; 19 (the helix about
+     the $y$-axis, the source's "side view") may be one `space` choice, its
+     wrong options the helix about the $z$-axis and about the $x$-axis in
+     the same projection. The `[T]` plots — 27, 29, 35, 37 — are not asked
+     (ruling 140: a plot alone), and neither is 5d or 3.2's 65a; the
+     footer says so, and `[T]` is dropped. 29's art
+     (`CNX_Calc_Figure_13_01_210`) is a space curve with a "view in the
+     $yt$-plane" under a plane curve's exercise: reported, never drawn.
+205. **"Find a vector-valued function that traces out the given curve in
+     the indicated direction"** (3.1's 30–32) and "construct an equation of
+     a path of a roller coaster" (39) have many right answers and ruling
+     149 would pin one; here neither keyed one can be pinned, and neither
+     is asked. 31 prints the vector function itself in its stem
+     ($\mathbf{r}(t)=\langle t,t^2\rangle,$ "from left to right") and keys
+     "$y=x^2,$ where $t$ increases": with $x(t)=t$ pinned the answer is
+     the stem's own $t^2$ (ruling 33, and nothing a mistake reaches to
+     choose among). 39 builds on the unkeyed 38 (ruling 7) and is keyed
+     "One possibility is …": every $\sin(kt),$ $k\ge2,$ in the third
+     component has more than two turning points, and so has 37's own curve
+     ($0.3\sin(2t)$: two peaks and two valleys on $[0,2\pi)$), so the
+     stem's condition excludes nothing. Both go on the "reviewed and not
+     errata" list with these reasons; the footer names them.
+206. **Unit tangent and unit normal vectors.** As functions of $t$ (3.2's
+     CP 3.7, 55, 57, 97, 99; 3.3's 115, 119, 121, 123, 125) they are
+     ruling 197: no form, the key distributed, no pin — a unit vector is
+     unique (ruling 180). The unnormalized $\mathbf{r}'(t)$ is `incorrect`;
+     the quotient $\frac{\mathbf{r}'(t)}{\|\mathbf{r}'(t)\|}$ typed with
+     the derivative worked out is a right answer and is taken. A constant
+     one (99, `\langle\frac{1}{3},\frac{2}{3},\frac{2}{3}\rangle`) is
+     `decimal-or-fraction`, and `\frac{1}{3}\langle 1,2,2\rangle` is
+     `correct` under it. At a value (3.3's CP 3.12, 113, 117): ruling 178
+     — whole numbers `decimal` (113: two fill-ins, "Enter
+     $\mathbf{T}(0).$" keyed `\langle 0,1\rangle`, "Enter $\mathbf{N}(0).$"
+     keyed `\langle -1,0\rangle`, the stem saying $a,$ $b,$ and $\omega$
+     are positive constants, ruling 116 with the footer clause alone:
+     `\langle -a,0\rangle` is `form`), radicals `exact` with "Enter exact
+     components." (117, `\langle 0,-\frac{\sqrt{2}}{2},\frac{\sqrt{2}}{2}\rangle`;
+     `\frac{-j+k}{\sqrt2}` is taken). 3.2's 97 holds for $t\ne0$ as
+     printed. The binormal vector is asked nowhere: 114 and 118 are
+     unkeyed.
+207. **Derivatives of products** (3.2's 59–66, 94–96, CP 3.6). A dot
+     product's derivative is a scalar expression under ruling 32 (61;
+     63, `900t^{7}+16t`; CP 3.6's `8e^{4t}`): the product itself typed is
+     `incorrect`, a standing `\frac{d}{dt}` is `form`. A cross product's is
+     ruling 197 (69, `\langle 0,2,4t\rangle`; 95; CP 3.6's second). CP 3.6
+     is TWO fill-ins, each carrying the whole stem and ending "Enter
+     $\frac{d}{dt}[\mathbf{r}(t)\cdot\mathbf{r}'(t)].$" and "Enter
+     $\frac{d}{dt}[\mathbf{u}(t)\times\mathbf{r}(t)].$" (ruling 79's
+     two-question checkpoint). The art above 59–66 is a perspective box
+     plot and is omitted (ruling 221).
+208. **The circular-motion set and the exercises after it** (3.2's 67–79).
+     - 67, "find the velocity function and show that $\mathbf{v}(t)$ is
+       always orthogonal to $\mathbf{r}(t)$": the velocity is the graded
+       step (ruling 56's "show that $F$ is an antiderivative": the step is
+       the derivative), keyed
+       `\langle -b\omega\sin(\omega t),b\omega\cos(\omega t)\rangle`; the
+       stem keeps the source's sentence and the orthogonality is not a
+       second item — its dot product is the stem's own claim.
+     - 73 is ruling 13's `selfcheck`, the source's chain its model answer;
+       the only one on the page.
+     - Letters: $b$ and $\omega$ are typed as they are. The page says
+       once, above 67: `*To enter $\omega,$ type omega.*` — MathLive's
+       `omega` shortcut (`INLINE_SHORTCUTS`); the grader reads `\omega` and
+       the character `ω`, and a `w` typed for it is `incorrect`. 3.4 says
+       the same above 165, its first item with $\omega.$
+     - 69 and 71 are rulings 207 and 57 (`\frac{1}{3}(10^{3/2}-1)` under
+       `exact`, "Enter the exact value.": the retyped integral is `form`,
+       `\frac{10\sqrt{10}-1}{3}` taken).
+     - 75, "find the velocity and the speed at any time", is two fill-ins:
+       the velocity (ruling 197), then "Enter the speed as an expression
+       in $t.$" keyed `\sqrt{3-2(\sin t+\cos t)}`, no form.
+     - 77, the tangent line, is ruling 187's parametric item:
+       `x=t+1,y=-t+1,z=0`, `answerMode="unordered"`, no `answerForm`, the stem
+       ending "Use the point of tangency as the point at $t=0$ and
+       $\mathbf{r}'(0)$ as the direction vector. Enter the three
+       equations, separated by commas." `x=1+t,y=1-t,z=0` is `correct`;
+       members typed with `x=`, `y=`, `z=` match in any order, members typed
+       bare are read in the key's order; another parameterization of the
+       same line (`x=2t+1,…`) and the curve's own equations are
+       `incorrect`: the pin is why.
+     - 79, "locate the highest point on the curve and give the value of
+       the function at this point" (keyed
+       "$\mathbf{r}(t)=\langle18,9\rangle$ at $t=3$"), is two fill-ins:
+       "Enter the value of $t$ at the highest point." (`3`, `decimal`)
+       and "Enter $\mathbf{r}(t)$ at the highest point."
+       (`\langle 18,9\rangle`, `decimal`; `(18,9)` is `form`).
+209. **Speed and other scalars of a motion.** A speed as a function is a
+     `fillin` with no form, keyed the source's final radical
+     (3.2's 91 `\sqrt{\sec^{4}t+\sec^{2}t\tan^{2}t}`, keyed the first of
+     the source's two writings; 3.4's `\sqrt{9+4t^{2}}`,
+     `\sqrt{4\sin^{2}t+9\cos^{2}t}`, `\sqrt{e^{2t}+e^{-2t}}`,
+     `\sqrt{4t^{2}-12t+14}`); the sum of squares left under the root is
+     `correct`, which ruling 32 accepts. 91 with the secant taken out of
+     the root is right only with bars (`\left|\sec t\right|\sqrt{…}` is
+     `correct`, `\sec t\sqrt{…}` `incorrect`), and no `accept` is added:
+     the stem gives no interval. At a value: 81, `\sqrt{161}` under
+     `simplified-radical` (`\sqrt{1+16+144}` is `form`). A minimum speed
+     (93): `\sqrt{3-2\sqrt{2}}` under `evaluated-trig exact`, "Enter the
+     exact value." — `\sqrt2-1` is taken, and the speed formula with
+     $t=\frac{\pi}{4}$ left in it is `form` (under `exact` alone it is
+     `correct`).
+210. **Integrals of vector-valued functions.** A definite integral
+     (3.2's CP 3.8, 101) is ruling 198. **An indefinite integral of a
+     vector function has no key shape and is never a fill-in**:
+     `\langle t^2,t^3\rangle+\mathbf{C}` is not read as a key, and a key
+     with a constant in each component
+     (`\langle\sin t+C_1,\cos t+C_2\rangle`) takes only its own two
+     letters and answers `incorrect`, not `form`, to the answer without
+     them. The chapter keys none (100 is unkeyed). Where a later page
+     needs one it is asked with an initial condition, as a particular
+     solution (ruling 217), or as ONE `multiplechoice` (ruling 33).
+211. **Arc length** (3.3; 3.2's 71) is rulings 57, 75, and 90 by the key,
+     "units" neither typed nor pinned: `8\sqrt{5}` `simplified-radical`
+     (103); `2\pi`, `6\pi` `evaluated-trig radians single-term`, "Enter
+     the exact value." (107, 109); a fractional power in a bracket,
+     `\frac{1}{27}(113^{3/2}-32^{3/2})` (CP 3.9) and
+     `\frac{1}{54}(37^{3/2}-1)` (105), `exact` as the source writes it
+     (ruling 155's Checkpoint 7.8: `\frac{113\sqrt{113}-128\sqrt2}{27}` is
+     taken, the integral typed is `form`, `37.785` `incorrect`);
+     `e-\frac{1}{e}` (111) and
+     `\frac{1}{4}\ln(\sqrt{17}+4)+\sqrt{17}` (149) `exact`. A key the
+     source follows with "≈" (CP 3.9, 149; 3.3's CP 3.11) is keyed exact
+     and the decimal is not asked. A graph beside the stem ("this portion
+     of the graph is shown here") is a perspective box plot and is omitted
+     (ruling 221).
+212. **The arc-length function and an arc-length parameterization** (3.3's
+     CP 3.10, 127, 129). Two asks are two fill-ins: "Enter the arc-length
+     function $s(t).$" keyed `5t` with no form (`s=5t` and `s(t)=5t` are
+     taken, a standing integral is `form`), then "Enter $\mathbf{r}(s)$ as
+     a vector." under ruling 197 in $s$
+     (`\langle 3\cos\frac{s}{5},3\sin\frac{s}{5},\frac{4s}{5}\rangle`,
+     `\langle 3-\frac{3s}{5},\frac{4s}{5}\rangle`); the function of $t$
+     retyped and the function with $s$ put for $t$ are `incorrect`. The
+     second stem does not print $s(t).$ 127 states no starting point and
+     its key measures from $t=0$: the stem says "measured from $t=0$"
+     (ruling 116, with its Source note). 129 asks $\mathbf{r}(s)$ alone,
+     keyed in brackets as the source writes each component
+     (`(1+\frac{s}{\sqrt{2}})\sin(\ln(1+\frac{s}{\sqrt{2}}))`; the
+     rationalized and the one-fraction writings are taken).
+213. **Curvature** (3.3).
+     - A number: ruling 57 — `\frac{1}{2}` `decimal-or-fraction` (133);
+       `\frac{6}{101^{3/2}}` (CP 3.11) and `\frac{1}{2\sqrt{2}}` (137)
+       `exact`, "Enter the exact value." (`\frac{6}{101\sqrt{101}}` and
+       `\frac{\sqrt2}{4}` are taken, a decimal refused). A radius of
+       curvature (147) is `\frac{10\sqrt{10}}{3}` under `exact`, not
+       `simplified-radical`, which answers `form` to the
+       `\frac{10^{3/2}}{3}` the formula itself gives.
+     - A function: a `fillin` with no form, "Enter $\kappa$ as an
+       expression in $t.$" (or $x$). 135's printed
+       $\kappa\approx\frac{49.477}{(17+144t^2)^{3/2}}$ rounds an exact
+       coefficient: the key is `\frac{12\sqrt{17}}{(17+144t^{2})^{3/2}}`
+       with the source's writing in `accept` (ruling 76), which the grader
+       otherwise calls `incorrect`. 153 is a corrected key (ruling 220).
+     - In letters (145): no form, "Enter the curvature in terms of $a,$
+       $b,$ $x,$ and $y.$" keyed
+       `\frac{a^{4}b^{4}}{(b^{4}x^{2}+a^{4}y^{2})^{3/2}}`; the answer left
+       in $t$ is `incorrect`, which the pin covers. The author and the
+       checker each test it at two parameter sets (ruling 72).
+     - The osculating circle (CP 3.13) is ONE `fillin` under
+       `circle-standard-form`, "Enter the equation in standard form.",
+       keyed `(x-1)^{2}+(y-\frac{13}{4})^{2}=\frac{1}{16}`; decimals for
+       the fractions are taken, `=(\frac{1}{4})^2` and the expanded
+       equation are `form`. The curvature and the radius are not second
+       and third items.
+     - "Find the $x$-coordinate at which the curvature … is a maximum"
+       (131, $y=1/x,$ keyed $x=1$): the curvature is as large at $x=-1.$
+       The stem adds "for $x>0$" (ruling 172's range added to a stem,
+       with its Source note and an erratum); the source's key stands: `1`
+       under `decimal`.
+     - A description: "what happens to the curvature as $x\to\infty$"
+       (139) is ONE `multiplechoice` over `it approaches $0$`,
+       `it approaches a positive constant`, `it increases without bound`;
+       "describe the curvature as $t$ increases" (151) is ruling 23 over
+       `increasing`, `decreasing`, `constant`.
+214. **Normal and osculating planes** (3.3's 141, 143) are ruling 190: an
+     equation of the plane, no form. 141's printed "$y=6x+\pi$ and
+     $x+6y=6\pi$" are two PLANES whose equations have no $z$ (the normal
+     vectors $\langle -6,1,0\rangle$ and $\langle 1,6,0\rangle$ at
+     $t=\pi$), in the order asked: two fill-ins, "Enter an equation of the
+     normal plane." and "Enter an equation of the osculating plane." Every
+     nonzero multiple and rearrangement is taken (`6x-y+\pi=0`,
+     `18x+108y=108\pi`, `2x+4z=\pi` for 143's `x+2z=\frac{\pi}{2}`), each
+     plane typed for the other is `incorrect`. No "exact" pin: the stem
+     carries the $\pi.$
+215. **Velocity, acceleration, and speed together** (3.4's 157–161, 165,
+     CP 3.14) are THREE fill-ins per exercise — velocity, acceleration
+     (ruling 197), speed (ruling 209) — on one stem, each ending with its
+     own sentence. Ruling 31 keeps an exercise whole, so the page takes
+     three of the four keyed triples and CP 3.14, about a dozen items:
+     157, 161, and 165 (the one with $\omega$), with 159 only if room is
+     left. 165's speed is keyed as printed,
+     `\sqrt{2\omega^{2}(1-\cos(\omega t))}`, with
+     `accept="\omega\sqrt{2(1-\cos(\omega t))}"` (ruling 87: right where
+     the angular velocity is positive, which is how the stem uses it);
+     `2\omega\left|\sin\frac{\omega t}{2}\right|` is then `correct` and
+     the same without bars `incorrect`. 167 is 157's function and 157's
+     speed: where 157 is taken, 167 is not (ruling 30). "At what time is
+     the speed a minimum?" (163) is `4` under `decimal`, "Enter the value
+     of $t.$" 169 and 171 are ruling 197; 171's key is the source's
+     product-rule line collected,
+     `\langle e^{-5t}(24\sin t-10\cos t),e^{-5t}(24\cos t+10\sin t),100e^{-5t}\rangle`,
+     the source's own line in `answerDisplay` (both grade `correct`).
+216. **Projectiles and orbits** (3.4's 173–181, 197, CP 3.16, CP 3.17) are
+     rulings 35 and 48: the unit in the pin in words, never typed (a typed
+     `44.185\text{ sec}` is answered `unit`), `decimal`, "Round to
+     <the key's own places>." once the author's script reproduces the
+     print from $g=9.8\ \text{m/sec}^2,$ which the stem states where the
+     source does not (ruling 116, footer clause alone: the section's own
+     value). The parent's script (`$SP/rulings-check.py`) reproduces
+     44.185 (173, three places), 88.37 (175 and 177: ONE of the two is
+     asked — they key the same number), 886.29 (179), 42.16 (181), and
+     967.15 (CP 3.16). An exact writing that rounds to the key is `form`.
+     **CP 3.17** (Titan) is keyed in the unit the calculation gives,
+     `1.224\times10^{9}` under
+     `sig-figs:4 last-digit:0 scientific-notation` (ruling 48), "Enter the
+     distance in meters, in scientific notation, rounded to four
+     significant figures."; the script gives $1.22413\times10^{9}.$ The
+     unrounded value, `1224000000`, and three figures are `form`; the
+     kilometre figure is not a second item. **197** (escape speed) gives
+     no constants: it IS asked, the givens ($G,$ Earth's mass, "Earth's
+     radius is about 6,370 km") in the stem with a Source note, keyed
+     `10.93` under `decimal`, with an erratum. With the section's own $G$ and Earth mass
+     ($6.67\times10^{-11},$ $5.97\times10^{24}\ \text{kg}$) and any
+     radius from 6,370 to 6,378 km the script gives 10.92 to 10.93 km/sec,
+     never the printed 10.94 (which needs $5.98\times10^{24}$).
+217. **Position from acceleration and initial conditions** (3.4's 183,
+     195) is ruling 106 as a vector: no form, "Enter $\mathbf{r}(t)$ as a
+     vector." 183 is keyed
+     `\langle 0,\frac{1}{6}t^{3}+\frac{9}{2}t-\frac{14}{3},\frac{t^{3}}{6}-\frac{1}{2}t+\frac{1}{3}\rangle`
+     (the source's `4.5t` typed is `correct`; the answer without the
+     constants is `incorrect`). 195 holds the letters $m,$ $c,$ and $v_0$:
+     keyed
+     `\langle -\frac{1}{m}\cos t+c+\frac{1}{m},-\frac{\sin t}{m}+(v_{0}+\frac{1}{m})t\rangle`,
+     the stem ending "Enter $\mathbf{r}(t)$ in terms of $m,$ $c,$ $v_0,$
+     and $t.$", and above it `*To enter $v_0,$ type v_0.*`; the subscript
+     is read (`\langle c+\frac{1-\cos t}{m},v_0t+\frac{t-\sin t}{m}\rangle`
+     is `correct`).
+218. **Tangential and normal components of acceleration** (3.4's CP 3.15,
+     185–193, 201) are TWO fill-ins on one stem, tangential first: "Enter
+     the tangential component $a_{\mathbf{T}}.$" and "Enter the normal
+     component $a_{\mathbf{N}}.$" — never one list. As functions of $t$:
+     ruling 32, no form (`\sqrt{3}e^{t}`, `2t`,
+     `\frac{6t+12t^{3}}{\sqrt{1+t^{4}+t^{2}}}`,
+     `6\sqrt{\frac{1+4t^{2}+t^{4}}{1+t^{2}+t^{4}}}`,
+     `\frac{2t}{\sqrt{t^{2}+4}}`); a constant one carries its value form
+     (`2` and `0` under `decimal`, ruling 32 — `2t` typed for `2` is
+     `incorrect`, not `form`). In letters (185): `a\omega^{2}`, no form,
+     "in terms of $a$ and $\omega$", the stem saying they are positive
+     constants. With $\pi$ (193): `12\pi^{2}` under `single-term`, "Enter
+     the exact value." (`3(2\pi)^2` is `form`). At a value, exact (CP
+     3.15b): `-\frac{6\sqrt{13}}{13}` and `\frac{4\sqrt{13}}{13}` under
+     `simplified-radical`, "Enter the exact value." — the source
+     rationalizes them, and `\frac{-6}{\sqrt{13}}` is answered `form`
+     (`exact` would take the unevaluated quotient). Decimals (201): `0.43`
+     and `2.46` under `decimal`, "Round to two decimal places." (the
+     script gives 0.4286 and 2.4630); the source's "m/sec²" has no unit in
+     the stem behind it and is neither typed nor pinned (footer). 185's
+     tangential key `0` beside the stem's "$t=0$" is passable by retyping
+     the stem (`t=0` grades `correct` against `0`): a `SOUND_COINCIDENCES`
+     entry for the parent, as 4.2's exercise 55.
+219. **What a hint and a stem of this chapter never do.** No hint names
+     the formula that is the answer's whole work where the item asks only
+     that formula's value ("use $\kappa=\ldots$" is the source's and is
+     kept; "the radius is the reciprocal of the item above" is not
+     written). A stem that follows another on the same curve does not
+     print the earlier key (3.3's 115 and 117 share a curve, as do 3.2's
+     87 and 89: the later stem restates $\mathbf{r}(t)$ and nothing
+     derived from it). A footer or Source note about a corrected key
+     prints no key (ruling 66).
+220. **Corrected keys and source prints to confirm** — each is the
+     author's to re-derive and the checker's to repeat before it is keyed,
+     then a `*Source note:*`, a footer clause, a reconciliation entry, and
+     an errata line (numbers from 4934):
+     - **3.3's CP 3.12** prints
+       $\mathbf{N}(2)=\frac{\sqrt2}{2}(\mathbf{i}-\mathbf{j})$ for
+       $\mathbf{r}(t)=(t^2-3t)\mathbf{i}+(4t+1)\mathbf{j}.$
+       $\mathbf{r}'(2)=\langle1,4\rangle,$ so the unit normal is
+       `\langle\frac{4}{\sqrt{17}},-\frac{1}{\sqrt{17}}\rangle` (numeric
+       derivative of $\mathbf{T}$: 0.9701, −0.2425); the print is
+       $\mathbf{N}(3.5).$ Corrected key under `exact`, "Enter exact
+       components."
+     - **3.3's 153** prints $\kappa=\frac{6}{x^{2/5}(25+4x^{6/5})}$ for
+       $y=0.25x^{1.6}$; the formula gives
+       `\frac{30}{x^{2/5}(25+4x^{6/5})^{3/2}}` (at $x=1$: 0.1921 against
+       the print's 0.2069). Corrected key, no form; the decimal-exponent
+       writing `\frac{0.24x^{-0.4}}{(1+0.16x^{1.2})^{3/2}}` is `correct`.
+     - **3.2's 85** prints "$+0\,\mathbf{j}$" for the third component, and
+       **3.4's 191** prints "$a_{T}$" with no equals sign: punctuation of a
+       printed answer the page does not show — errata lines only.
+     - **3.3's 135**: ruling 213 (an exact key beside the source's
+       decimal; no erratum).
+     - `verify:source-keys` will need a `DISCLOSED_DEVIATIONS` line for
+       the two corrected keys, and perhaps for 135 and 3.4's 171.
+221. **What chapter 3's wave ruled** (December 22, 2026).
+     - (a) **W1 (3.1's account).** A vector key under `evaluated-trig exact` that
+       holds $\ln$ of a multiple of $\pi$ (3.1's 7, 9) declares
+       `evaluated-trig radians exact`: `verify-section` asks for the angle unit
+       wherever the key holds $\pi$, and the token changes no verdict (probed).
+       `probe-answer.mjs --file` needs `--runs`.
+     - (b) **W2.** An exercise whose printed answer holds an equation AND a
+       direction or a name (3.1's 25) is two items, the equation first.
+     - (c) **W3 (3.3's account).** A key in letters that is right only for positive
+       constants (3.3's 145, $a,b$ of an ellipse) says so in the stem ("where
+       $a$ and $b$ are positive constants") and takes the formula's direct
+       writing in `accept` (ruling 87).
+     - (d) **W4.** Art that draws a mathematically impossible thing (Figure 3.7's
+       $\mathbf{N}$ on the convex side) is drawn right, with the footer clause
+       and an erratum.
+     - (e) **W5 (3.2's check).** A line keyed as parametric equations in $t$ carries
+       `answerMode="unordered"` (the lint asks for it; the key is pinned to its
+       one parameterization by the stem). Members typed with `x=`, `y=`, `z=`
+       match in any order; members typed bare are read in the key's order, so a
+       swapped bare list is `incorrect` (grader change, this run). Rulings 187
+       and 208's "no `answerMode`" holds for symmetric and $x,y,z$ keys only.
+     - A bare `0` against a vector key whose components are all zero is
+       `form`, and `\mathbf{0}` or `\vec{0}` is `correct`.
+     - A figure label writes a subscript `_{…}`, a superscript `^{…}`, and
+       a bold vector name `\mathbf{…}` (`math.md`, "Subscripts,
+       superscripts, and bold in a label"); a vector's name is bold and a
+       scalar's italic in a label as in the page's math, and no footer
+       excuses plain type.
+     - The perspective box plots beside exercises (3.2's 43, 55, 59–66,
+       83–86; 3.3's 104, 119, 135; 3.4's 161, 187) are omitted: no item
+       reads one.
 
 ## Figures
 
@@ -2132,6 +2601,14 @@ author writes nothing for it.
   formula the text states (`math.md`, "Static figures", the `functions`
   paragraph), never a sampled polyline; `from`/`to` end it where the art
   ends it.
+- A subscripted name in a figure — $a_{\mathbf N},$ $a_{\mathbf T},$ $v_y,$
+  $V_{0x}$ — is one label with the mark `_{…}` (`"a_{N}"`, `"V_x = V_{0x}"`;
+  a bold subscript `"a_{\\mathbf{T}}"`), never a second `texts` entry
+  set down and right by pixels: the `figure-split-subscript` lint refuses
+  the pair. A vector's name beside its arrow ($\mathbf T,$ $\mathbf N,$
+  $\mathbf r$) is a `texts` entry with `"bold": true`, in a graph as in a
+  `space` figure (`math.md`, "Subscripts, superscripts, and bold in a
+  label"; Volume 3, 3.3 and 3.4).
 - Axes and ticks as the art has them: `"xAxis":false` / `"yAxis":false`
   leaves out an axis whose zero line is outside the window (5.2's Figures
   5.23(b) and 5.24(b)), and `"xBareTicks"` / `"yBareTicks"` draw a regular

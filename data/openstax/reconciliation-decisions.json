@@ -19938,6 +19938,349 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4932,
       "rationale": "The source ends the sentence with a comma before “Because”; the page prints a period, covered by the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53913",
+      "sourceElementIds": [
+        "fs-id1169737424002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4934,
+      "rationale": "The source prints −4j+πk at t=π; the page prints −4i+πk, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53913",
+      "sourceElementIds": [
+        "fs-id1169738126018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4935,
+      "rationale": "The source drops the coefficient 4 and calls the circle a unit circle; the page corrects both, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53913",
+      "sourceElementIds": [
+        "fs-id1169738221453"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4936,
+      "rationale": "The source says the graphed vectors are in the domain; the page says range, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/02-calculus-of-vector-valued-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53916",
+      "sourceElementIds": [
+        "fs-id1169739028079"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4943,
+      "rationale": "The source omits “the derivative of”; the page supplies it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/02-calculus-of-vector-valued-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53916",
+      "sourceElementIds": [
+        "fs-id1169736976861"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4944,
+      "rationale": "The source sets v·v equal to the speed k; the page writes k², with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/02-calculus-of-vector-valued-functions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53916",
+      "sourceElementIds": [
+        "fs-id1169736966866"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4946,
+      "rationale": "The printed third component of the answer has t−2/t; the page keys t−1/t, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737840905"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4947,
+      "rationale": "The source prints the lower limit a; the page prints 1, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737820608"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4948,
+      "rationale": "The source calls h the distance between consecutive turns; the page says it is the whole height, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737497107"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4949,
+      "rationale": "The source prints r(t) for a function of s; the page prints r(s), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "para-00001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4950,
+      "rationale": "The source link names the curvature formulas; the page cites the dot-product property, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737378570"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4951,
+      "rationale": "The source has wrong denominators, two wrong signs and a wrong link in the working; the page corrects them, with a `*Source note:*` and footer clauses. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737531296"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4952,
+      "rationale": "The printed answer is N(3.5) and the hint links the arc-length function; the page keys N(2), with a `*Source note:*`, and points the hint to the definition of N. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_13_03_008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4953,
+      "rationale": "The caption names t=1 for a function of x; the page prints x=1, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737300010"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4954,
+      "rationale": "The source calls y=2x²−4x+5 vector-valued; the page says function, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737524273"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4955,
+      "rationale": "The source names no starting point; the page measures from t=0, with a `*Source note:*`, and rewords “as a parameter of s” (footer). Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169737294027"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4956,
+      "rationale": "The source does not restrict x; the page asks about the branch x>0, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169738133111"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4957,
+      "rationale": "The printed curvature lacks the 3/2 power and has the wrong numerator; the page keys the formula’s value, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "fs-id1169738216150"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4958,
+      "rationale": "The source says tangent vector and keys the unit tangent vector; the page says unit tangent vector, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_13_03_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4959,
+      "rationale": "The source art has another radius and pitch; the page draws the stated function, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_13_03_005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4960,
+      "rationale": "The source label omits i and j; the redrawn label has them, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53919",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_13_03_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4962,
+      "rationale": "The source art has N away from the concave side at two points; the page exchanges N and B, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169738166357"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4963,
+      "rationale": "The source sentence disagrees with its own equation; the page prints 1406.25 and 1506.25, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737389226",
+        "fs-id1169737392611"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4964,
+      "rationale": "The source writes the range with a unit vector and ends the display in j; the page corrects both, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737849145",
+        "fs-id1169737849169"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4965,
+      "rationale": "The source calls a the major axis; the page says semimajor axis, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737165368"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4966,
+      "rationale": "The printed speed does not follow from the source’s constants; the page states them and keys 10.93, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_13_04_201"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4967,
+      "rationale": "The source art draws another cycloid; the page draws the stated function, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737413633"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4968,
+      "rationale": "The source prints the subscript as a factor; the page sets a_T², named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737919199"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4969,
+      "rationale": "The source has the wrong radius letter, misplaced bars and a plain r(t); the page corrects them, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737818838"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4971,
+      "rationale": "The source prints “from to gravity”; the page prints “from gravity”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169738054626"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4972,
+      "rationale": "The source prints “that push it”; the page’s sentence is corrected, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53930",
+      "sourceElementIds": [
+        "fs-id1169737919199"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4975,
+      "rationale": "The source says the road’s force is perpendicular to the ground; the page says to the road, with a `*Source note:*`. Decided December 22, 2026."
     }
   ]
 }

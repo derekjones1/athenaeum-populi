@@ -71,7 +71,7 @@ const BUILDERS = { graph: buildGraph, numberline: buildNumberLine, figure: build
 /** a graph-core text element's tight box (see svg-geometry textBox) */
 const specTextBox = (el) => textBox({
   text: el.text, size: Number(el.attrs.fontSize || 13), x: Number(el.attrs.x), y: Number(el.attrs.y),
-  anchor: el.attrs.textAnchor, italic: el.attrs.fontStyle === 'italic',
+  anchor: el.attrs.textAnchor, italic: el.attrs.fontStyle === 'italic', bold: el.attrs.fontWeight === 'bold',
 })
 
 const grow = ([a, b, c, d], p) => [a - p, b - p, c + p, d + p]

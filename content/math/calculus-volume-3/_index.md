@@ -35,12 +35,12 @@ vector calculus, and second-order differential equations.
 - **Vectors in Space** — vectors in the plane, vectors in three dimensions,
   the dot product, the cross product, equations of lines and planes in
   space, quadric surfaces, and cylindrical and spherical coordinates.
-
-## Planned contents
-
 - **Vector-Valued Functions** — vector-valued functions and space curves,
   the calculus of vector-valued functions, arc length and curvature, and
   motion in space.
+
+## Planned contents
+
 - **Differentiation of Functions of Several Variables** — functions of
   several variables, limits and continuity, partial derivatives, tangent
   planes and linear approximations, the chain rule, directional derivatives

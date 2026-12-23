@@ -31,7 +31,14 @@
  *   shows through the hole: the page shows through instead, whatever its
  *   colour. The ring itself is a dot — unmasked, painted over the strokes —
  *   and covers the disc's edge. `texts` and `dots` are each optional.
+ *
+ * A text node's `text` is the label as the author wrote it. Where it holds a
+ * subscript, a superscript, or a bold run (`a_{N}`, `x^{n}`, `\mathbf{v}` —
+ * label-markup.mjs), both renderers write it as its runs, `<tspan>`s inside
+ * the one `<text>`; the flat list and the halo copy keep the string.
  */
+
+import { labelSpans } from './label-markup.mjs'
 
 const SVGNS = 'http://www.w3.org/2000/svg'
 
@@ -123,7 +130,18 @@ export function appendFigure(svg, g) {
   const build = ({ tag, attrs, text, children }) => {
     const el = document.createElementNS(SVGNS, tag)
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(svgAttrName(k), v)
-    if (text !== undefined) el.textContent = text
+    // a label with a subscript, a superscript, or a bold run is its runs —
+    // characters and <tspan>s — and any other text is itself (label-markup.mjs)
+    const spans = tag === 'text' && text !== undefined ? labelSpans(text, attrs.fontSize, { italic: attrs.fontStyle === 'italic' }) : null
+    if (spans) {
+      for (const span of spans) {
+        if (!span.attrs) { el.appendChild(document.createTextNode(span.text)); continue }
+        const t = document.createElementNS(SVGNS, 'tspan')
+        for (const [k, v] of Object.entries(span.attrs)) t.setAttribute(svgAttrName(k), v)
+        t.textContent = span.text
+        el.appendChild(t)
+      }
+    } else if (text !== undefined) el.textContent = text
     if (children) for (const child of children) el.appendChild(build(child))
     return el
   }

@@ -87,6 +87,19 @@ test('a fillin packet carries the question and the answer shape — never the ke
   assert.equal(gradeAnswer(fillin, '').status, 'unrecognized');
 });
 
+test('a fillin the key alone refuses stays a disagreement and says what the live item answers with its accept list', () => {
+  const fillin = exercisesIn(scratch()).find((exercise) => exercise.kind === 'fillin');
+  const keyed = { ...fillin, path: 'content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md', params: { ...fillin.params, answerMode: undefined, answerForm: undefined, answer: String.raw`\sqrt{2\omega^{2}(1-\cos(\omega t))}`, accept: String.raw`\omega\sqrt{2(1-\cos(\omega t))}` } };
+  const graded = gradeAnswer(keyed, String.raw`\omega\sqrt{2-2\cos(\omega t)}`);
+  assert.equal(graded.status, 'disagrees');
+  assert.match(graded.detail, /the live item, with its accept list, answers correct/);
+  const wrong = gradeAnswer(keyed, String.raw`2\omega\sin(\omega t)`);
+  assert.equal(wrong.status, 'disagrees');
+  assert.match(wrong.detail, /answers incorrect/);
+  const bare = gradeAnswer({ ...keyed, params: { ...keyed.params, accept: undefined } }, String.raw`\omega\sqrt{2-2\cos(\omega t)}`);
+  assert.doesNotMatch(bare.detail, /live item/);
+});
+
 test('a fillin packet carries the form and never the key', () => {
   // Chemistry 4.3. For a day (November 12, 2026) a form could carry a second
   // right answer, and the first emit printed it in the packet. A form is

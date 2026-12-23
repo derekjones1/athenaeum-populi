@@ -39,6 +39,7 @@
  */
 
 import { fitTextBox } from './text-metrics.mjs'
+import { assertLabelMarkup } from './label-markup.mjs'
 import { compileFieldExpression, compileNumber, compileParameterExpression } from './slope-field.mjs'
 
 const FONT = 13
@@ -1542,6 +1543,7 @@ export function buildSpace(props) {
       ...(t.italic ? { fontStyle: 'italic' } : {}),
       ...(t.bold ? { fontWeight: 'bold' } : {}),
     }
+    assertLabelMarkup(t.text)
     els.push({ tag: 'text', attrs, text: t.text })
     if (t.size === 'tick') digits.push(els.at(-1))
     const b = fitTextBox({ x, y, text: t.text, fontSize: size * (t.bold ? 1.06 : 1), textAnchor: anchor, italic: t.italic })

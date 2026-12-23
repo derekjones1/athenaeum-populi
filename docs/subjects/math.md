@@ -99,7 +99,16 @@ comma-separated answer:
 - A list of variable equations (`answer="x = 2, x = 3"`) is a solution set —
   it always needs `answerMode="unordered"`. The grader unwraps `x = 2` per
   member (a learner may type `2, 3` or `x=3, x=2`) and rejects a wrong
-  variable.
+  variable. Where the members are equations for DIFFERENT letters — a
+  system's solution `x=2,y=3`, a line's parametric equations
+  `x=1+4t,y=-3+t,z=2+6t` (which contain $t$, so they are never the line
+  reading of "A line in space written as equations": the key is that one
+  parameterization) — the labels are what make it a set: members typed as
+  equations are matched in any order, and a member typed bare is read at
+  its own place in the key's order, so `1+4t,-3+t,2+6t` is `correct` and
+  the swapped `1+4t,2+6t,-3+t` — another line — is `incorrect`
+  *(December 22, 2026; `checkUnordered`. Before, a bare member matched any
+  key member)*.
 - A solution set of ONE member takes no mode: the lint refuses
   `answerMode="unordered"` on a key with no top-level comma. The grader
   grades such a key as the same key with no mode (it answered `incorrect`
@@ -584,8 +593,10 @@ alone, in three ways:
    stands: `"xMarks":[{"at":2,"label":"a"}],
    "yMarks":[{"at":3,"label":"L + ε"}]`. The label prints at the digit size
    and in italic like the axis letters (`"italic": false` sets it upright), an
-   ASCII `-` prints as `−`, and Greek letters and subscripts are written as the
-   characters themselves (`"a - δ"`, `"x₀"`). It is a tick digit in
+   ASCII `-` prints as `−`, Greek letters are written as the characters
+   themselves (`"a - δ"`), and a subscript is a Unicode digit (`"x₀"`) or the
+   label mark `_{…}` (`"x_{N}"`; "Subscripts, superscripts, and bold in a
+   label" below). It is a tick digit in
    everything above — knockout, relocation, the offsets, the fit pass, the
    readability gate — and is drawn whether or not `tickLabels` is on; omit
    `label` for a bare tick. `side` (`'above'` on x, `'right'` on y) moves it
@@ -661,11 +672,70 @@ An angle mark in a `kind="figure"` drawing is a figure circle with `from`/`to`
 into `segments`.
 
 **Write exponents in a figure as superscript characters, never as TeX.** The
-SVG label layer has no typesetter: `f^{-1}(x)` prints those nine characters.
+SVG label layer has no typesetter: `\frac{1}{2}` prints those characters.
 Write `x²`, `x⁶`, `f⁻¹(x)`. The prose rule against `⁻` applies to *math
 spans* only, not inside a figure body (an `apfigure` body or a
 `multiplechoice mode="graph"` option spec), where the superscript IS the
-exponent; `text-metrics.mjs` measures superscripts accurately.
+exponent; `text-metrics.mjs` measures superscripts accurately. An exponent
+Unicode has no character for (a letter other than n, a product) is the label
+mark `^{…}` below.
+
+**Subscripts, superscripts, and bold in a label** *(December 22, 2026,
+Calculus Volume 3, Chapter 3)*. Every label the engine draws — a `texts`
+entry, a `label` on a point, line, segment, or vector, an `xMarks` / `yMarks`
+label, an axis letter, in a graph, a number line, a `figure`, and a `space`
+figure — reads three marks (`assets/js/lib/math/label-markup.mjs`):
+
+- `_{…}` is a subscript, and `_x` — one letter or digit — is the same:
+  `"a_{N}"`, `"V_{0x}"`, `"v_y"`, `"V_x = V_{0x}"`. A Unicode subscript digit
+  is still fine (`"x₀"`, `"ρ₁"`); a letter is always the mark, because
+  Unicode has no subscript N, T, or y. **A subscript is never a second
+  `texts` entry set a few pixels down and right**: that offset holds at one
+  font size, and a wide figure shown narrow scales its fonts (3.4's first
+  draft).
+- `^{…}` is a superscript, braces required: `"x^{n}"`, `"e^{kt}"`. A bare
+  `^` is the character it always was (`"5x^(1/3)"` stays as typed).
+- `\mathbf{…}` is an upright bold run, in the label or inside a script — in
+  the JSON the backslash is doubled: `"a_{\\mathbf{T}}"` is $a_{\mathbf T}$,
+  `"\\mathbf{v} = ⟨2, 4, 1⟩"` is $\mathbf v=\langle 2,4,1\rangle.$ A label
+  that is one bold name is `"bold": true` on its entry instead.
+- `\mathit{…}` is an italic run in an upright label, the same way: the
+  variable among words and units — `"\\mathit{v} = 600 ft/sec"`,
+  `"\\mathit{h} = 100 ft"`, and $m\mathbf g$ as
+  `"\\mathit{m}\\mathbf{g}"`. A label that is one variable is
+  `"italic": true` on its entry instead.
+
+A script is a `<tspan>` at three quarters of the label's size, shifted a
+quarter em down (0.38 em up for a superscript) and shifted back for what
+follows, all computed from the size the label is drawn at; the label's
+`italic` and `bold` carry into it, and a `\mathbf` run is upright. Placement,
+the fit pass, the tick knockout, and the readability gate measure the label
+at its drawn width and reach (the marks take no room, a script is narrower
+and hangs lower). Between a slanted letter that leans (a capital, d, f, i,
+j, k, l, t — italic by `\mathit` or by the label's `italic`) and a
+superscript, or an upright run that follows it at once — the `)` of
+`"(\mathit{t})"`, a bold name — the engine sets the italic correction, 0.1
+and 0.08 em, in the drawing and in the measure; the author adds no space.
+A script does not nest, and no other TeX is read. An
+unclosed or empty `_{`, `^{`, or `\mathbf{` is a build error. Every other
+character is itself — an underscore before a space, a set's braces — so a
+label with no mark is drawn as it always was. The accessible name is the
+authored `ariaLabel`, never derived from a label: write "a sub N" there.
+
+**`"bold": true` on a `texts` entry** prints the entry bold — a vector's
+name ($\mathbf T,$ $\mathbf N,$ $\mathbf r$) beside its arrow — in a graph
+and a `figure` as in a `space` figure, measured at the bold width. Until
+December 22, 2026 a graph or `figure` ignored the key (3.3's Frenet frames
+printed their vectors upright). A `label` on a graph's point, line, or
+segment has no `bold` key: write `\mathbf{…}` in it.
+
+**`"italic": true` on a `texts` entry** prints the entry italic — a scalar's
+letter ($h,$ $\theta$) — in a graph, a `space` figure, and, from December
+22, 2026, a `kind="figure"` drawing, where the key was ignored until then
+(3.4's cliff). A `figure`'s `texts` still do not read `fontSize`: every one
+is the figure's size. Two finished figures carry the ignored key (Calculus
+Volume 2, 6.4's pendulum; Precalculus 3.2's backyard), so reading it is a
+change to those pages.
 
 **Leave a blank line on both sides of the shortcode.** `<ap-figure>` is a
 custom element, so Goldmark does not treat it as an HTML block: welded to
@@ -1052,10 +1122,12 @@ A `label` is placed by the author: `labelOffset: [dx, dy]` (px, $y$ down)
 moves its anchor point from the object, the anchor following `dx` unless
 `labelAnchor` says `"start"`, `"middle"` or `"end"`; there is no placement
 pass in space, so render the figure and move what collides — the readability
-gate reads a `space` figure like any other. Labels are plain text (Greek and
-subscripts as the characters themselves, `"ρ"`, `"x₀"`); one label is all
-upright, all italic, or all bold, so a mixed $\mathbf v=\langle 2,4,1\rangle$
-is upright or two `texts`.
+gate reads a `space` figure like any other. A label is text: Greek as the
+character (`"ρ"`), a subscript as a Unicode digit (`"x₀"`) or the mark
+`_{…}` (`"a_{N}"`, `"v_y"`), a superscript `^{…}`, and a bold run inside an
+upright or italic label `\mathbf{…}` — $\mathbf v=\langle 2,4,1\rangle$ is
+`"\\mathbf{v} = ⟨2, 4, 1⟩"` on a label with `"bold": false`
+("Subscripts, superscripts, and bold in a label" above).
 
 *Hidden lines — one rule.* A stroke is hidden exactly where an opaque face
 lies between it and the viewer, and a face is opaque when it is filled (a
@@ -1318,6 +1390,11 @@ A vector is graded per component, before any other reading *(December 22,
   `component-form` and `unit-vector-form` hold the response to one writing;
   the other, with the right components, is `form`. A letter the key's own
   components use (`\langle k,2k\rangle`) is a variable, not a unit vector.
+- **The zero vector by its name.** Against a key whose components are all
+  zero, `\mathbf{0}`, `\vec{0}`, `\overrightarrow{0}` (`\boldsymbol`, `\bm`)
+  are `correct` — `form` under `component-form` or `unit-vector-form` — and a
+  bare `0` is `form` with the component-form sentence; against any other
+  vector key each is `incorrect` *(December 22, 2026)*.
 - **The dimension is part of the answer.** A two-component key never equals
   a three-component response: `\langle 3,-4,0\rangle` and `3i-4j+0k` are
   `incorrect` for `\langle 3,-4\rangle`. (`3i-4j` for `\langle 3,-4,0\rangle`
@@ -1326,25 +1403,70 @@ A vector is graded per component, before any other reading *(December 22,
 - **Parentheses are a point.** `(3,-4)` for a vector key, and a bracketed
   list for a point key `(3,-4)`, are `form` when every component matches
   (each with its own sentence), `incorrect` otherwise.
-- **No vector arithmetic.** A sum or difference of bracketed lists, a letter
-  scalar, or two lists (`2\langle 4,-3\rangle-\langle 2,-1\rangle`,
-  `\langle1,2\rangle+t\langle3,4\rangle`, `t\langle3,4\rangle`) is
+- **No vector arithmetic but one scalar multiple of one vector.** A sum or
+  difference of vectors, two bracketed lists, a scalar behind the list, a dot
+  or cross product (`2\langle 4,-3\rangle-\langle 2,-1\rangle`,
+  `\langle1,2\rangle+t\langle3,4\rangle`, `\langle1,2,2\rangle\frac13`) is
   `incorrect` against a vector key — typed with `<`/`>` it is invalid — so
   "compute $2\mathbf{u}-\mathbf{v}$" is not passable by retyping it. With
   i, j, k, a combination left unfinished is `form`: a unit vector inside
-  parentheses (`2(4i-3j)-(2i-j)`, `t(3i+4j)`) or named more than once
-  (`8i-6j-2i+j`). A coefficient in parentheses is not that
-  (`(-3+7t)i+(5-12t)j`).
-- **Letter-free scalars times or over ONE vector are that vector**, one
-  scalar or several (`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`,
-  `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`), in both writings: `\frac{1}{\sqrt2}\langle1,1\rangle`, `\frac{\langle3,-4\rangle}{5}`,
-  `-\langle3,-4\rangle`, `\frac15(3i-4j)`, `\frac{3i-4j}{5}` — each scalar a
-  number, fraction, or radical with no letter. Each component is then read
-  AS TYPED, the product or quotient not yet worked (`\frac15\cdot3`): with no
-  form, and under `exact`, it is `correct`; under a number's form (`decimal`,
-  `decimal-or-fraction`, `lowest-terms`) or `simplified-radical` it is `form`.
+  parentheses that are not the one scaled vector below (`2(4i-3j)-(2i-j)`,
+  `t(i+2j)+(3i+4j)`) or named more than once (`8i-6j-2i+j`). A coefficient
+  in parentheses or square brackets is not that (`(-3+7t)i+(5-12t)j`,
+  `[3t^2-4]i+10tj`).
+- **Scalars times or over ONE vector are that vector** *(letters in the
+  scalar: December 22, 2026, for Chapter 3's unit tangent and normal
+  vectors; `scaledParts`)*, one scalar or several
+  (`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`,
+  `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`), in both writings, as a response and
+  as a KEY: `\frac{1}{\sqrt2}\langle1,1\rangle`, `\frac{\langle3,-4\rangle}{5}`,
+  `-\langle3,-4\rangle`, `\frac15(3i-4j)`, `\frac{3i-4j}{5}`,
+  `\frac{1}{\sqrt{4t^2+5}}\langle2t,2,1\rangle`, `e^{-5t}(i+tj)`,
+  `\frac{1}{\sqrt{9t^4+76t^2+16}}([3t^2-4]\mathbf{i}+10t\mathbf{j})`,
+  `t\langle3,4\rangle`. A scalar is a number, fraction, or radical, or ONE
+  term in the item's letters (`(t+1)`, never `t+1`) that names no standard
+  unit vector; the vector is one bracketed list, or one i, j, k sum in
+  parentheses or square brackets, or the numerator of one fraction. The
+  scalar is distributed and each component compared with the key's, so a
+  wrong scalar is `incorrect`. `component-form` takes the scaled bracket and
+  `unit-vector-form` the scaled i, j, k sum. A scalar times a POINT,
+  `\frac13(1,2,2)`, is not read (`incorrect`).
+  Where the scalar holds a letter and the key writes a component as a
+  number (`e^{-5t}\langle0,\cos t,1\rangle`, `\frac1t\langle t,2t,t^2\rangle`
+  for `\langle1,2,t\rangle`), that component is compared by value, as the
+  i, j, k writing's is — the scalar item's "the answer is a number" `form`
+  is kept for a letter typed INSIDE the list and for a wrong value.
+  Under no form, and under `exact`, the product as typed (`\frac15\cdot3`)
+  is `correct`. Under a number's form (`decimal`, `decimal-or-fraction`,
+  `lowest-terms`) or `simplified-radical` the scalar and the vector's own
+  component are each held to the form — `\frac13\langle1,2,2\rangle` passes
+  `decimal-or-fraction`, `\frac{\sqrt2}{2}(i-j)` passes `simplified-radical`,
+  `\frac{1}{\sqrt2}(i-j)` and `2\langle1+1,3\rangle` are `form` — and
+  distributing must be all that is left: a bare integer or sign in front
+  (`2\langle3,-2.5\rangle`, `-\langle2,3\rangle`) is `form`, the
+  multiplication "compute $2\mathbf{u}$" asks for; so is a common factor
+  left to cancel (`\frac{6i-8j}{10}`, `\frac12\langle2,4\rangle`). A
+  decimal scalar is taken (`0.5\langle2,3\rangle` under `decimal`), so an
+  item that asks for a non-integer multiple of a printed vector is probed
+  with the stem's own writing before it is keyed.
   (On an i, j, k key the whole-writing tokens read the writing as before, so
   `\frac{3i-4j}{5}` passes `expanded no-like-terms`.)
+- **A function's bare fraction argument ends at the fraction** in an
+  i, j, k writing: `\ln\frac{\pi}{4}k` is `\ln(\frac{\pi}{4})\mathbf{k}`
+  (`fractionArgumentsGrouped`).
+- **A label on a scalar answer** may also be a norm of one letter
+  (`\|\mathbf{v}(t)\|=`, `\|v\|=`, `|v(t)|=`), one `\text{word}`
+  (`\text{speed}=`), or a letter with an upright subscript
+  (`a_{\text{N}}=`, `a_{\mathbf{T}}=`), against a key that is no equation
+  (`readNamedLabel`); `|x|=5` is never a label.
+- **One curve solved with an odd root** *(December 22, 2026;
+  `oddRootGraph`)*: `y=2\sqrt[3]{x}`, `y=2x^{1/3}`, `y^3=8x`, and
+  `x=\frac{y^3}{8}` grade equal in every direction — one side a letter
+  alone, the other one letter under an odd root, and the second equation
+  true on that graph and nowhere else along the solved letter at sample
+  points of both signs. A second branch (`y^6=64x^2`) and every even root
+  (`y^2=x` for `y=\sqrt{x}`) stay `incorrect`; `solved:y` still holds the
+  writing, and an item that prints the unsolved equation needs it.
 - **Every other token is a per-component form**, as on a tuple: a bracketed
   response is held to it member by member (`\langle\frac{6}{10},-\frac45\rangle`
   is `form` under `lowest-terms`), and so are the written coefficients of an
@@ -1405,7 +1527,7 @@ or extend `preprocess()` first and add the test with it.
 
 | Notation | Where it would arise | What happens |
 | --- | --- | --- |
-| `\langle a,b\rangle` | vector component form | **taken** *(December 22, 2026)*: one bracketed list of two or more members is a vector, graded per component before the engine sees it — see [Vectors](#vectors). Brackets anywhere else (a sum or multiple of lists, a bracket inside an expression) are still unreadable: `incorrect` against a vector key, invalid against any other |
+| `\langle a,b\rangle` | vector component form | **taken** *(December 22, 2026)*: one bracketed list of two or more members is a vector, graded per component before the engine sees it — see [Vectors](#vectors). Brackets anywhere else (a sum of lists, a bracket inside an expression — but for one scalar times or over one list) are still unreadable: `incorrect` against a vector key, invalid against any other |
 | `\binom{n}{k}` | binomial theorem | parses invalid |
 | `\lim_{x\to0^+}` | one-sided limits | parses invalid |
 | `{}_nP_r`, `{}_nC_r` | permutations, combinations | parses as a nonsense product; caught by the nonsense-parse guard in `verify-section` |

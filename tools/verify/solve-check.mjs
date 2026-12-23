@@ -290,7 +290,18 @@ export function gradeAnswer(exercise, written) {
       }
       return agreed;
     }
-    return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (${verdict})` };
+    // The key alone refused it. Say what the LIVE item answers with its
+    // accept list: a key right only under the stem's given (omega > 0) keeps
+    // the other writing there, and the parent adjudicates with that in view
+    // (Calculus Volume 3, 3.4's exercise 165, December 22, 2026). It stays
+    // a disagreement: the accept list is not the key.
+    let live = '';
+    if (exercise.params.accept) {
+      try {
+        live = `; the live item, with its accept list, answers ${checkAnswer(written, exercise.params.answer || '', { mode: exercise.params.answerMode, form: exercise.params.answerForm, accept: exercise.params.accept, ...graderOptionsFor(exercise.path) })}`;
+      } catch { live = ''; }
+    }
+    return { status: 'disagrees', detail: `solver: "${written}"; key: "${exercise.params.answer}" (${verdict})${live}` };
   }
   const verdict = checkText(written, exercise.params.answer || '', { accept: exercise.params.accept || '', form: exercise.params.answerForm });
   // Under a chemistry form, 'form' is the right atoms or a balanced multiple

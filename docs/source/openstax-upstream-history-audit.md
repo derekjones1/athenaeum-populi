@@ -18,11 +18,11 @@
 
 ## Coverage
 
-- Mapped local sections: 992
-- Sections changed upstream: 128
-- Content-level changes: 75
+- Mapped local sections: 996
+- Sections changed upstream: 131
+- Content-level changes: 78
 - Markup/metadata-only changes: 53
-- Changed Try It records: 4
+- Changed Try It records: 5
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -38,7 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 12 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 16 sections mapped
 
 ## Changed mapped sections
 
@@ -440,6 +440,25 @@ Module `m53902`; content-changed. Changed lanes: instructionalText.
 
 Module `m53903`; content-changed. Changed lanes: instructionalText.
 
+
+### calculus-volume-3 3.1 — [content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md](../../content/math/calculus-volume-3/03-vector-valued-functions/01-vector-valued-functions-and-space-curves.md)
+
+Module `m53913`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 3.3 — [content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md](../../content/math/calculus-volume-3/03-vector-valued-functions/03-arc-length-and-curvature.md)
+
+Module `m53919`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 3.4 — [content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md](../../content/math/calculus-volume-3/03-vector-valued-functions/04-motion-in-space.md)
+
+Module `m53930`; content-changed. Changed lanes: tries.
+
+- Try It `fs-id1169737700019` (math-unchanged-or-both)
+  - Before solution: v(t)=(r)^(')(t)=4i+2tja(t)=(v)^(')(t)=2j(a)_(T)=(2t)/(sqrt((t)^(2)+4)),(a)_(N)=(4)/(sqrt(4+(t)^(2))) (a)_(T)(−3)=−(6sqrt(13))/(13),(a)_(N)(−3)=(2sqrt(13))/(13)
+  - Current solution: v(t)=(r)^(')(t)=4i+2tja(t)=(v)^(')(t)=2j(a)_(T)=(2t)/(sqrt((t)^(2)+4)),(a)_(N)=(4)/(sqrt(4+(t)^(2))) (a)_(T)(−3)=−(6sqrt(13))/(13),(a)_(N)=(4sqrt(13))/(13)
+  - Local: An object moves in a path defined by the vector-valued function $\mathbf{r}(t)=4t\mathbf{i}+t^2\mathbf{j},$ where $t$ measures time in seconds. Find $a_{\mathbf{T}}$ and $a_{\mathbf{N}}$ at time $t=-3.$ Enter the tangential component $a_{\mathbf{T}}.$ Enter the exact value.
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)
 

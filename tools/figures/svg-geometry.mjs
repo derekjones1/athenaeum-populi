@@ -26,6 +26,7 @@
  * FAINT_OPACITY): grid hairlines and translucent shading are background.
  */
 import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs'
+import { scriptReach } from '../../assets/js/lib/math/label-markup.mjs'
 import { decodeHtmlEntities } from '../lib/html.mjs'
 
 // ---------------------------------------------------------------------------
@@ -37,13 +38,17 @@ export const FONT_DESCENT = 0.2
 
 /**
  * Tight [x0, y0, x1, y1] box of one run of label text: exact advance widths
- * (no fit-pass margin), baseline at `y`.
+ * (no fit-pass margin), baseline at `y`. A figure label's `_{…}`, `^{…}`,
+ * `\mathbf{…}` are read as label-markup.mjs reads them; `markup: false` for
+ * an inline SVG's own characters.
  */
-export function textBox({ text, size, x, y, anchor, italic = false, bold = false }) {
+export function textBox({ text, size, x, y, anchor, italic = false, bold = false, markup = true }) {
   // Arial Bold's advances run ≈5% wider than the regular cut the table measures.
-  const w = measureTextWidth(text, size, { italic }) * (bold ? 1.05 : 1)
+  const w = measureTextWidth(text, size, { italic, bold, markup })
   const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x
-  return [x0, y - FONT_ASCENT * size, x0 + w, y + FONT_DESCENT * size]
+  // a label's subscript hangs below the descent, a superscript stands above the ascent
+  const [up, down] = markup ? scriptReach(text, FONT_ASCENT, FONT_DESCENT) : [FONT_ASCENT, FONT_DESCENT]
+  return [x0, y - up * size, x0 + w, y + down * size]
 }
 
 // ---------------------------------------------------------------------------
@@ -493,7 +498,7 @@ export function svgInk(svgText) {
           const size = Number(st['font-size'])
           const italic = /italic|oblique/.test(st['font-style'])
           const bold = /bold|[6-9]00/.test(st['font-weight'])
-          const w = measureTextWidth(str, size, { italic: false }) * (bold ? 1.05 : 1)
+          const w = measureTextWidth(str, size, { italic: false, markup: false }) * (bold ? 1.05 : 1)
           chunk.runs.push({ str, size, italic, bold, x: penX, y: penY, baseline: st['dominant-baseline'] })
           penX += w
         } else if (child.tag === 'tspan') {
@@ -514,7 +519,7 @@ export function svgInk(svgText) {
       c.runs.at(-1).str = c.runs.at(-1).str.replace(/ $/, '')
       const boxes = c.runs.map((r) => {
         const shift = BASELINE_SHIFT[r.baseline] ?? 0
-        return textBox({ text: r.str, size: r.size, x: r.x, y: r.y + shift * r.size, anchor: 'start', italic: r.italic, bold: r.bold })
+        return textBox({ text: r.str, size: r.size, x: r.x, y: r.y + shift * r.size, anchor: 'start', italic: r.italic, bold: r.bold, markup: false })
       })
       const x0 = Math.min(...boxes.map((b) => b[0])), x1 = Math.max(...boxes.map((b) => b[2]))
       const w = x1 - x0

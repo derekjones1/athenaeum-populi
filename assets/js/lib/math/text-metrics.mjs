@@ -22,6 +22,8 @@
  *   more exotic.
  */
 
+import { BOLD_WIDTH, SCRIPT_SCALE, hasLabelMarkup, labelRuns, runGaps, scriptReach } from './label-markup.mjs'
+
 const W = {
   ' ': 278, '!': 278, '"': 355, '#': 556, '$': 556, '%': 889, '&': 667,
   "'": 191, '(': 333, ')': 333, '*': 389, '+': 584, ',': 278, '-': 333,
@@ -61,10 +63,32 @@ const DEFAULT_ADVANCE = 700
 /** Headroom for wider sans-serif fallbacks (DejaVu ≈ +8%) in the fit pass. */
 const FIT_SAFETY = 1.1
 
-/** Exact advance-sum width of `text` at `fontSize` px (placement scoring). */
-export function measureTextWidth(text, fontSize, { italic = false } = {}) {
+/**
+ * Exact advance-sum width of `text` at `fontSize` px (placement scoring).
+ * `markup: false` measures every character as itself — text that is not a
+ * figure label (an inline SVG's own run) has no marks to read.
+ */
+export function measureTextWidth(text, fontSize, { italic = false, bold = false, markup = true } = {}) {
   let units = 0
-  for (const ch of String(text)) units += W[ch] ?? DEFAULT_ADVANCE
+  if (markup && hasLabelMarkup(text)) {
+    // A label with a subscript, a superscript, or a bold run (label-markup.mjs):
+    // the marks themselves take no room, a script's characters are set at
+    // SCRIPT_SCALE, and a bold run's at the bold cut's wider advances.
+    const runs = labelRuns(text)
+    // the italic correction the renderers set between a slanted letter and what it leans into
+    for (const gap of runGaps(runs, italic)) units += gap * 1000
+    for (const run of runs) {
+      let u = 0
+      for (const ch of run.text) u += W[ch] ?? DEFAULT_ADVANCE
+      units += u * (run.script ? SCRIPT_SCALE : 1) * (run.bold && !bold ? BOLD_WIDTH : 1)
+      // a `\\mathit` run that ends an upright label overhangs as an italic label does
+      if (run.italic && !italic && run === runs.at(-1)) units += 120
+    }
+  } else {
+    for (const ch of String(text)) units += W[ch] ?? DEFAULT_ADVANCE
+  }
+  // a label set bold whole (`"bold": true`): the bold cut's advances
+  if (bold) units *= BOLD_WIDTH
   // Faux-oblique advances match the upright ones; a true italic cut runs a
   // hair wider and overhangs its last glyph, so reserve a small slant pad.
   if (italic) units += 120
@@ -79,12 +103,15 @@ function fitTextWidth(text, fontSize, opts) {
 /**
  * Conservative [x0, y0, x1, y1] box of a rendered `<text>` element from its
  * attributes, for the fit pass. `y` is the baseline; ascent/descent bounds
- * (0.9 em over, 0.25 em under) cover the stack's real values with room.
+ * (0.9 em over, 0.25 em under) cover the stack's real values with room; a
+ * label's scripts (label-markup.mjs) widen them by their baseline shift.
  */
-export function fitTextBox({ x, y, text, fontSize, textAnchor, italic }) {
+export function fitTextBox({ x, y, text, fontSize, textAnchor, italic, bold = false }) {
   const size = Number(fontSize)
-  const w = fitTextWidth(text, size, { italic })
+  const w = fitTextWidth(text, size, { italic, bold })
   const X = Number(x), Y = Number(y)
   const x0 = textAnchor === 'middle' ? X - w / 2 : textAnchor === 'end' ? X - w : X
-  return [x0, Y - 0.9 * size, x0 + w, Y + 0.25 * size]
+  // a subscript hangs below the line's descent, a superscript stands above its ascent
+  const [up, down] = scriptReach(text, 0.9, 0.25)
+  return [x0, Y - up * size, x0 + w, Y + down * size]
 }

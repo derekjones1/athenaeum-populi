@@ -2118,7 +2118,58 @@ function equationsEquivalent(studentExpr, answerExpr) {
   });
   return (cleared[0] !== null && proportionalSides([cleared[0], sides[1]], vars))
     || (cleared[1] !== null && proportionalSides([sides[0], cleared[1]], vars))
-    || (cleared[0] !== null && cleared[1] !== null && proportionalSides(cleared, vars));
+    || (cleared[0] !== null && cleared[1] !== null && proportionalSides(cleared, vars))
+    || oddRootGraph(studentExpr, answerExpr) || oddRootGraph(answerExpr, studentExpr);
+}
+
+/**
+ * One curve written two ways, one of them solved with an odd root:
+ * `y=2\sqrt[3]{x}` IS `y^3=8x` and `x=\frac{y^3}{8}` over the reals, and no
+ * constant multiple relates the sides, so each graded `incorrect` against
+ * the other (Calculus Volume 3, Section 3.1's eliminated parameters,
+ * December 22, 2026). `solved` is `v=g(x)`: one letter alone, the other side
+ * one other letter under an odd root. The pair is one curve when, at every
+ * sample x of either sign, `other` holds at v = g(x) AND changes sign there
+ * and nowhere else along v — so `y^2=x` against `y=\sqrt[3]{x^{…}}`-free
+ * keys is never reached, and an equation with a second branch (`y^6=64x^2`
+ * for `y=2\sqrt[3]{x}`, which `y=-2\sqrt[3]{x}` also satisfies) is refused.
+ * An even root is no part of this: `y^2=x` is not `y=\sqrt{x}`.
+ */
+const ODD_ROOT_OFFSETS = [0.01, 0.05, 0.2, 0.5, 1, 2, 3, 5, 8, 13, 21, 50];
+function oddRootGraph(solved, other) {
+  const at = solved.ops.findIndex((op) => typeof op.symbol === 'string' && op.symbol.length > 0);
+  if (at < 0) return false;
+  const v = solved.ops[at].symbol;
+  const g = solved.ops[1 - at];
+  if (g.unknowns.length !== 1 || g.unknowns[0] === v || !oddRootOverSymbol(g)) return false;
+  if (containsOperator(g, 'Sqrt') || containsOperator(g, 'Abs')) return false;
+  const x = g.unknowns[0];
+  const unknowns = [...new Set(other.ops.flatMap((op) => op.unknowns))];
+  if (!unknowns.includes(v) || unknowns.some((name) => name !== v && name !== x)) return false;
+  const relation = ce.box(['Subtract', other.ops[0], other.ops[1]]);
+  const real = (value) => (Number.isFinite(value?.re) && Math.abs(value.im ?? 0) <= SAMPLE_TOLERANCE ? value.re : null);
+  try {
+    for (const point of SAMPLE_POINTS) {
+      for (const sign of [1, -1]) {
+        const assignment = { [x]: sign * point };
+        const on = real(sampleValue(g, assignment));
+        if (on === null) return false;
+        const along = (offset) => real(sampleValue(relation, { ...assignment, [v]: on + offset }));
+        const above = ODD_ROOT_OFFSETS.map((offset) => along(offset));
+        const below = ODD_ROOT_OFFSETS.map((offset) => along(-offset));
+        const here = along(0);
+        if (here === null || [...above, ...below].some((value) => value === null)) return false;
+        const scale = Math.max(1, Math.abs(above[4]), Math.abs(below[4]));
+        if (Math.abs(here) > SAMPLE_TOLERANCE * scale) return false;
+        const side = Math.sign(above[0]);
+        if (side === 0 || above.some((value) => Math.sign(value) !== side)
+          || below.some((value) => Math.sign(value) !== -side)) return false;
+      }
+    }
+  } catch {
+    return false;
+  }
+  return true;
 }
 
 /**
@@ -2908,9 +2959,29 @@ function checkUnordered(studentRaw, answerRaw) {
     ? [rawParts]
     : groupedReadings(rawParts, answerParts.length)).map((reading) => unpricedMembers(reading, plain));
 
+  // A key whose members are equations for DIFFERENT letters — a line's
+  // parametric equations `x=1+4t,y=-3+t,z=2+6t`, a system's solution
+  // `x=2,y=3` — is a set only through its labels. A member typed without
+  // its `=` matched any key member through the one-sided label unwrap, so
+  // `1+4t,2+6t,-3+t` — y and z exchanged, another line — graded `correct`
+  // (Calculus Volume 3 Sections 2.5 and 3.2, December 22, 2026). Against
+  // such a key a bare member is read at its own place, in the key's order;
+  // only the members written as equations are matched in any order, among
+  // the key members no bare one has taken.
+  const keyEquations = answers.map(asVariableEquation);
+  const labelled = keyEquations.every((equation) => equation !== null && !equation.value.unknowns.includes(equation.variable))
+    && new Set(keyEquations.map((equation) => equation.variable)).size === answers.length;
   const matches = (students) => {
-    const unused = [...students];
-    for (const expected of answers) {
+    let expecteds = answers;
+    let unused = [...students];
+    if (labelled && students.some((student) => student.operator !== 'Equal')) {
+      if (students.length !== answers.length) return false;
+      const bare = students.map((student) => student.operator !== 'Equal');
+      if (!students.every((student, i) => !bare[i] || equivalentAllowingVariableEquation(student, answers[i]))) return false;
+      expecteds = answers.filter((answer, i) => !bare[i]);
+      unused = students.filter((student, i) => !bare[i]);
+    }
+    for (const expected of expecteds) {
       const match = unused.findIndex((candidate) => equivalentAllowingVariableEquation(candidate, expected));
       if (match === -1) return false;
       unused.splice(match, 1);
@@ -9358,8 +9429,35 @@ function readLabelChain(latex, answerRaw) {
   return `${application[1]}=${value}`;
 }
 
-function readExpressionLabel(latex, answerRaw) {
-  if (answerRaw == null || preprocess(String(answerRaw)).includes('=')) return latex;
+/**
+ * A label that is a norm or a word, and a subscript set upright: a speed
+ * typed `\|\mathbf{v}(t)\|=\sqrt{9+4t^2}` was `invalid`, `\text{speed}=…`
+ * `incorrect`, and `a_{\text{N}}=2` `form` under `decimal`, where `v(t)=…` and
+ * `a_N=2` are read (Calculus Volume 3 chapter 3, December 22, 2026). The norm
+ * of ONE letter — double bars, or single bars around an application
+ * `|v(t)|` — and one `\text{word}` before the only `=` are stripped;
+ * `a_{\text{N}}=` becomes `a_{N}=`, the label the readers below know. Only
+ * against a key that is no equation (the callers' own condition), so
+ * `|x|=5` stays an equation everywhere.
+ */
+const NORM_BAR = String.raw`(?:\\\||\\[lr]?Vert(?![a-zA-Z])\s*)`;
+const NAMED_LABEL = new RegExp(String.raw`^\s*(?:${NORM_BAR}\s*[a-zA-Z](?:'|\^\{?\\prime\}?)*\s*(?:\(\s*[a-zA-Z0-9]\s*\))?\s*${NORM_BAR}`
+  + String.raw`|\|\s*[a-zA-Z](?:'|\^\{?\\prime\}?)*\s*\(\s*[a-zA-Z0-9]\s*\)\s*\|`
+  + String.raw`|\\text\{\s*[a-zA-Z][a-zA-Z ]*\})\s*=(?![=<>])\s*`);
+const UPRIGHT_SUBSCRIPT_LABEL = /^(\s*[a-zA-Z])_\{\s*\\(?:text|mathrm|textbf|mathbf)\s*\{\s*([a-zA-Z0-9]+)\s*\}\s*\}(\s*=(?![=<>]))/;
+function readNamedLabel(text) {
+  const named = NAMED_LABEL.exec(text);
+  if (named) {
+    const value = text.slice(named[0].length);
+    return value.trim() && !value.includes('=') ? value : text;
+  }
+  return text.replace(UPRIGHT_SUBSCRIPT_LABEL, '$1_{$2}$3');
+}
+
+function readExpressionLabel(raw, answerRaw) {
+  if (answerRaw == null || preprocess(String(answerRaw)).includes('=')) return raw;
+  const unlabelled = readNamedLabel(raw.replace(/\\(?:left|right)\s*/g, ''));
+  const latex = unlabelled === raw.replace(/\\(?:left|right)\s*/g, '') ? raw : unlabelled;
   const text = latex.replace(/\\(?:left|right)\s*/g, '');
   if ((text.match(/=/g) || []).length !== 1 || /[<>]|\\[lg]eq?(?![a-zA-Z])|\\ne(?![a-zA-Z])/.test(text)) return latex;
   const at = text.indexOf('=');
@@ -11380,17 +11478,20 @@ function forgetGradedSymbols() {
  *   three-component response, `\langle 3,-4\rangle` against `3i-4j+0k` included.
  * - Parentheses are a point: `(3,-4)` for a vector key, and a bracketed list
  *   for a point key, are `form` when every component matches.
- * - No vector arithmetic. A sum, difference or multiple of bracketed lists is
- *   `incorrect` — "compute 2u−v" must not be passable by retyping it — and a
- *   combination of i, j, k left inside parentheses (`2(4i-3j)-(2i-j)`) is
- *   `form`; one fraction over a number (`\frac{3i-4j}{5}`) and any order of
- *   the terms are the vector itself.
+ * - No vector arithmetic but one scalar multiple of one vector. A sum or
+ *   difference of bracketed lists is `incorrect` — "compute 2u−v" must not be
+ *   passable by retyping it — and a combination of i, j, k left inside
+ *   parentheses (`2(4i-3j)-(2i-j)`) is `form`; scalars times or over ONE
+ *   vector (`\frac{3i-4j}{5}`, `\frac{1}{\sqrt{4t^2+5}}\langle2t,2,1\rangle`:
+ *   scaledParts, scaledFormHolds) and any order of the terms are the vector
+ *   itself.
  * - Every other token on the key is a per-component form, as on a tuple: a
  *   bracketed response is held to it member by member, and so are the
  *   coefficients of an i, j, k response to a bracketed key. An i, j, k key
  *   keeps the whole-writing reading it had (`expanded no-like-terms`).
  * ------------------------------------------------------------------------ */
 const VECTOR_FORM_TOKENS = new Set(['component-form', 'unit-vector-form']);
+const ZERO_VECTOR = /^\s*\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|textbf)\s*(?:\{\s*(?:\\(?:mathbf|boldsymbol|bm)\s*)?\{?\s*0\s*\}?\s*\}|0)\s*$/;
 const VECTOR_MARK = /\\[lr]ang(?:le)?(?![a-zA-Z])|[\u27E8\u27E9\u3008\u3009\u2329\u232A<>]|\\[lg]t(?![a-zA-Z])/;
 const VECTOR_LABEL = /^(?:\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|overline|text|textbf|mathrm|hat)\s*(?:\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z])|[A-Za-z])(?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?(?:'|\^\{?\\prime\}?)*(?:\(\s*[A-Za-z0-9]{1,2}\s*\))?\s*=(?!=)/;
 export const VECTOR_FEEDBACK = Object.freeze({
@@ -11427,12 +11528,14 @@ function vectorWriting(raw) {
   }
   const members = bracketMembers(text);
   if (members !== null) return { kind: 'bracket', members, text };
-  // Letter-free scalars times or over ONE bracketed list are that vector, each
-  // member read as the product it was typed as (`\frac{1}{\sqrt2}\langle1,1\rangle`,
-  // `10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`): a value form on the key then
-  // finds the multiplication left undone.
-  const scaled = scaledParts(text, (piece) => bracketMembers(piece));
-  if (scaled !== null) return { kind: 'bracket', scaled: true, members: Object.values(scaled), text };
+  // Scalars times or over ONE bracketed list are that vector, each member
+  // read as the product it was typed as (`\frac{1}{\sqrt2}\langle1,1\rangle`,
+  // `10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, `\frac{1}{\sqrt{4t^2+5}}\langle2t,2,1\rangle`);
+  // a value form on the key reads the scalar and the list apart (scaledFormHolds).
+  const scaled = scaledParts(text, (piece) => bracketMembers(piece), []);
+  if (scaled !== null) {
+    return { kind: 'bracket', scaled: true, members: Object.values(scaled.parts), split: { scalars: scaled.scalars, inner: Object.values(scaled.inner) }, text };
+  }
   if (/[\u27E8\u27E9]/.test(text)) return { kind: 'arithmetic', text };
   if (text.startsWith('(') && text.endsWith(')')) {
     const members = delimitedMembers(text);
@@ -11452,31 +11555,126 @@ function bracketMembers(text) {
 }
 
 /**
- * One vector with letter-free scalars multiplied onto it or dividing it —
- * `S\,v`, `\frac{v}{S}`, and those nested (`10\cdot\frac{1}{\sqrt{59}}v`,
- * `10\frac{v}{\sqrt{59}}`) — as its parts, each written as the product it was
- * typed as; null for anything else. `base(piece, bare)` reads the vector
- * itself into its parts, `bare` inside a fraction's numerator.
+ * One vector with scalars multiplied onto it or dividing it — `S\,v`,
+ * `\frac{v}{S}`, and those nested (`10\cdot\frac{1}{\sqrt{59}}v`,
+ * `10\frac{v}{\sqrt{59}}`) — as `{ parts, inner, scalars }`: each part written
+ * as the product it was typed as, the vector's own parts, and the scalars
+ * (a divisor as `\frac{1}{S}`); null for anything else. A scalar is a number
+ * (isNumericScalar) or ONE term in the item's letters that names none of
+ * `letters`, the standard unit vectors here (isLetterScalar):
+ * `\frac{1}{\sqrt{4t^2+5}}`, `e^{-5t}`, `t`. Calculus Volume 3 Chapter 3 prints
+ * every unit tangent and normal vector so (December 22, 2026). `base(piece,
+ * bare)` reads the vector itself into its parts, `bare` inside a fraction's
+ * numerator.
  */
-function scaledParts(raw, base, depth = 0) {
+function scaledParts(raw, base, letters, depth = 0) {
   const text = raw.trim();
   if (depth > 4) return null;
+  const isScalar = (piece) => isNumericScalar(piece) || isLetterScalar(piece, letters);
   const each = (parts, wrap) => Object.fromEntries(Object.entries(parts).map(([name, value]) => [name, wrap(value)]));
+  const read = (piece, bare) => {
+    const own = base(piece, bare);
+    return own ? { parts: own, inner: own, scalars: [] } : null;
+  };
   const fraction = wholeFraction(text);
-  if (fraction && isNumericScalar(fraction.under)) {
-    const inner = base(fraction.over.trim(), true) ?? scaledParts(fraction.over, base, depth + 1);
-    return inner && each(inner, (value) => `\\frac{1}{${fraction.under}}\\cdot\\left(${value}\\right)`);
+  if (fraction && isScalar(fraction.under)) {
+    const inner = read(fraction.over.trim(), true) ?? scaledParts(fraction.over, base, letters, depth + 1);
+    return inner && {
+      parts: each(inner.parts, (value) => `\\frac{1}{${fraction.under}}\\cdot\\left(${value}\\right)`),
+      inner: inner.inner,
+      scalars: [`\\frac{1}{${fraction.under}}`, ...inner.scalars],
+    };
   }
-  for (const start of text.matchAll(/[\u27E8<(]|\\[dt]?frac(?![a-zA-Z])/g)) {
+  for (const start of text.matchAll(/[\u27E8<(\[]|\\[dt]?frac(?![a-zA-Z])/g)) {
     if (start.index === 0) continue;
     const prefix = text.slice(0, start.index).replace(/\s*(?:\\cdot|\\times|\*)\s*$/, '').trim();
     const sign = /^[+-]$/.test(prefix);
-    if (!sign && !isNumericScalar(prefix)) continue;
+    if (!sign && !isScalar(prefix)) continue;
     const rest = text.slice(start.index);
-    const inner = base(rest, false) ?? (rest.startsWith('\\') ? scaledParts(rest, base, depth + 1) : null);
-    if (inner) return each(inner, (value) => `${sign ? `${prefix}1` : prefix}\\cdot\\left(${value}\\right)`);
+    const inner = read(rest, false) ?? (rest.startsWith('\\') ? scaledParts(rest, base, letters, depth + 1) : null);
+    if (!inner) continue;
+    const factor = sign ? `${prefix}1` : isNumericScalar(prefix) ? prefix : `\\left(${prefix}\\right)`;
+    return {
+      parts: each(inner.parts, (value) => `${factor}\\cdot\\left(${value}\\right)`),
+      inner: inner.inner,
+      // A sign belongs to the scalar it stands before (`-\frac13\langle1,2,2\rangle`).
+      scalars: sign && inner.scalars.length > 0 ? [`${prefix}${inner.scalars[0]}`, ...inner.scalars.slice(1)]
+        : [sign ? `${prefix}1` : prefix, ...inner.scalars],
+    };
   }
   return null;
+}
+
+/**
+ * One scalar term with a letter in it, in front of a vector or under one:
+ * balanced, one term (a leading sign allowed, no sum), ending in no operator
+ * or function name, naming none of `letters`, and readable by the engine.
+ */
+const SCALAR_NAMES = /\\(?:pi|theta|alpha|beta|gamma|omega|lambda|mu|phi|varphi|rho|sigma|tau|kappa)$/;
+function isLetterScalar(raw, letters) {
+  const text = String(raw ?? '').trim();
+  if (!text || /[\u27E8\u27E9<>=,]/.test(text) || !/[a-zA-Z]/.test(text)) return false;
+  if (/[+\-*/^_]$/.test(text) || (/\\[a-zA-Z]+$/.test(text) && !SCALAR_NAMES.test(text))) return false;
+  const depth = { '{': 0, '(': 0, '[': 0 };
+  const opener = { '}': '{', ')': '(', ']': '[' };
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (char === '\\') { i += 1; continue; }
+    if (char in depth) depth[char] += 1;
+    else if (char in opener && (depth[opener[char]] -= 1) < 0) return false;
+  }
+  if (Object.values(depth).some((open) => open !== 0)) return false;
+  if (signedTerms(text).length !== 1) return false;
+  if (letters.length > 0 && basisTokens(basisLetters(text), letters).length > 0) return false;
+  try {
+    return parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(text)))).isValid;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Does a scalar-in-front writing hold a per-component form? The product as
+ * typed (`\frac13\cdot2`) holds `exact` and nothing stricter; under a number's
+ * form or `simplified-radical` the writing holds when every scalar and the
+ * vector's own component each hold it — `\frac13\langle1,2,2\rangle` under
+ * `decimal-or-fraction`, `\frac{\sqrt2}{2}(i-j)` under `simplified-radical` —
+ * and distributing the scalar is all that is left to do:
+ * - no scalar is a bare integer or sign — `2\langle3,-2.5\rangle` is the
+ *   multiplication "compute 2u" asks for, left undone;
+ * - no component would then need reducing — `\frac{6i-8j}{10}` and
+ *   `\frac12\langle2,4\rangle` hide a common factor (scaledReduces).
+ * Arithmetic inside the list (`2\langle1+1,3\rangle`) is refused as it is
+ * with no scalar.
+ */
+function scaledFormHolds(split, i, held) {
+  if (!split || split.scalars.length === 0) return false;
+  if (split.scalars.some((scalar) => /^[+-]?\s*\d+$/.test(scalar.trim()))) return false;
+  const inner = split.inner[i] ?? '0';
+  return split.scalars.every((scalar) => checkFormAsGraded(scalar, held))
+    && checkFormAsGraded(inner, held) && !scaledReduces(split.scalars, inner);
+}
+
+/** An integer, or a fraction over an integer, as `{ over, under }` BigInts — `over` 1n when the numerator is no integer; else null. */
+function integerRatio(raw) {
+  const text = String(raw ?? '').trim().replace(/^[+-]\s*/, '')
+    .replace(/^(\\[dt]?frac)\s*(\d)\s*(\d)$/, '$1{$2}{$3}').replace(/^(\\[dt]?frac)\s*(\d)\s*\{/, '$1{$2}{');
+  if (/^\d+$/.test(text)) return { over: BigInt(text), under: 1n };
+  const fraction = wholeFraction(text);
+  if (!fraction || !/^\s*\d+\s*$/.test(fraction.under)) return null;
+  const top = fraction.over.trim().replace(/^[+-]\s*/, '');
+  return { over: /^\d+$/.test(top) ? BigInt(top) : 1n, under: BigInt(fraction.under.trim()) };
+}
+
+/** Would the scalars times this component, multiplied out, leave a common integer factor to cancel? */
+function scaledReduces(scalars, inner) {
+  const factors = [...scalars, inner].map(integerRatio);
+  if (factors.at(-1) === null || factors.at(-1).over === 0n) return false;
+  const known = factors.filter(Boolean);
+  const over = known.reduce((product, factor) => product * factor.over, 1n);
+  const under = known.reduce((product, factor) => product * factor.under, 1n);
+  const gcd = (a, b) => (b === 0n ? a : gcd(b, a % b));
+  return under > 1n && gcd(over, under) > 1n;
 }
 
 /** One number with no letter in it: digits, a fraction, a radical, π. */
@@ -11539,7 +11737,7 @@ function basisSubstituted(text, tokens, values) {
     out += text.slice(from, at);
     const before = out.trimEnd();
     const after = text.slice(at + 1).trimStart();
-    const leads = before === '' || /(?:[+\-({=,*]|\\cdot|\\times)$/.test(before);
+    const leads = before === '' || /(?:[+\-({[=,*]|\\cdot|\\times)$/.test(before);
     const trails = /^(?:[0-9a-zA-Z(.]|\\(?!cdot|times)[a-zA-Z])/.test(after);
     out += `${leads ? '' : '\\cdot '}${values[letter]}${trails ? '\\cdot ' : ''}`;
     from = at + 1;
@@ -11587,8 +11785,8 @@ function signedTerms(text) {
   let depth = 0;
   let term = '';
   for (const char of text) {
-    if (char === '{' || char === '(') depth += 1;
-    else if (char === '}' || char === ')') depth -= 1;
+    if (char === '{' || char === '(' || char === '[') depth += 1;
+    else if (char === '}' || char === ')' || char === ']') depth -= 1;
     if (depth === 0 && (char === '+' || char === '-') && term.trim() && !/^[+-]$/.test(term.trim())) {
       terms.push(term);
       term = char === '-' ? '-' : '';
@@ -11623,7 +11821,10 @@ function basisCoefficients(text, letters) {
  * number), else null.
  */
 function basisDecomposition(raw, letters) {
-  const text = basisLetters(raw);
+  // A function's bare fraction argument ends at the fraction: `\ln\frac{\pi}{4}k`
+  // is `\ln(\frac{\pi}{4})k`, where the engine ran the logarithm on through the
+  // number put in for k (December 22, 2026).
+  const text = fractionArgumentsGrouped(basisLetters(raw));
   const tokens = basisTokens(text, letters);
   if (tokens.length === 0) return null;
   const at = (i, j, k) => basisSubstituted(text, tokens, { i, j, k });
@@ -11631,16 +11832,22 @@ function basisDecomposition(raw, letters) {
   const linear = sameValue(at(0, 0, 0), '0')
     && sameValue(at(2, 3, 5), `2\\left(${components[0]}\\right)+3\\left(${components[1]}\\right)+5\\left(${components[2]}\\right)`);
   let written = basisCoefficients(text, letters);
-  // Letter-free scalars over or times ONE combination are that vector, each
-  // coefficient read as the quotient or product it was typed as:
-  // `\frac{3i-4j}{5}`, `\frac15(3i-4j)`, `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`.
+  // Scalars over or times ONE combination are that vector, each coefficient
+  // read as the quotient or product it was typed as: `\frac{3i-4j}{5}`,
+  // `\frac15(3i-4j)`, `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`,
+  // `\frac{1}{\sqrt{9t^4+76t^2+16}}([3t^2-4]i+10tj)`.
   let scaled = false;
+  let split = null;
   if (written === null) {
-    written = scaledParts(text, (piece, bare) => {
-      const group = /^\(([^()]*)\)$/.exec(piece);
-      return group ? basisCoefficients(group[1], letters) : bare ? basisCoefficients(piece, letters) : null;
-    });
-    scaled = written !== null;
+    const parts = scaledParts(text, (piece, bare) => {
+      const group = wholeGroup(piece);
+      return group !== null ? basisCoefficients(group, letters) : bare ? basisCoefficients(piece, letters) : null;
+    }, letters);
+    if (parts !== null) {
+      written = parts.parts;
+      split = { scalars: parts.scalars, inner: ['i', 'j', 'k'].map((letter) => parts.inner[letter] ?? '0') };
+      scaled = true;
+    }
   }
   return {
     text,
@@ -11653,7 +11860,46 @@ function basisDecomposition(raw, letters) {
     unfinished: !scaled && (tokens.some((token) => token.parenthesized)
       || new Set(tokens.map((token) => token.letter)).size !== tokens.length),
     scaled,
+    split,
   };
+}
+
+/** `\ln\frac{a}{b}`, `\sin\frac{a}{b}`, … with the fraction argument put in parentheses. */
+function fractionArgumentsGrouped(text) {
+  const CALL = /\\(?:ln|log|exp|sinh|cosh|tanh|arcsin|arccos|arctan|sin|cos|tan|sec|csc|cot)\s*(?=\\[dt]?frac\s*\{)/g;
+  let out = '';
+  let from = 0;
+  for (const call of text.matchAll(CALL)) {
+    const start = call.index + call[0].length;
+    if (start < from) continue;
+    let i = text.indexOf('{', start);
+    let groups = 0;
+    let depth = 0;
+    for (; i < text.length && groups < 2; i += 1) {
+      if (text[i] === '\\') { i += 1; continue; }
+      if (text[i] === '{') depth += 1;
+      else if (text[i] === '}' && (depth -= 1) === 0) groups += 1;
+      else if (depth === 0 && text[i] !== ' ') break;
+    }
+    if (groups < 2) continue;
+    out += `${text.slice(from, start)}\\left(${text.slice(start, i)}\\right)`;
+    from = i;
+  }
+  return out + text.slice(from);
+}
+
+/** The inside of ONE group, `(…)` or `[…]`, that is the whole piece; or null. */
+function wholeGroup(piece) {
+  const text = piece.trim();
+  const close = { '(': ')', '[': ']' }[text[0]];
+  if (!close || !text.endsWith(close)) return null;
+  let depth = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    if (text[i] === '\\') { i += 1; continue; }
+    if (text[i] === '(' || text[i] === '[') depth += 1;
+    else if (text[i] === ')' || text[i] === ']') { depth -= 1; if (depth === 0 && i < text.length - 1) return null; }
+  }
+  return depth === 0 ? text.slice(1, -1) : null;
 }
 
 /** The letters that are standard unit vectors beside this key: not one its components use as a variable. */
@@ -11733,7 +11979,8 @@ function basisFormHolds(basis, key, rest) {
   const perCoefficient = (spec) => basis.coefficients !== null
     && key.components.every((component, i) => {
       const held = componentSpec(spec, component);
-      return held === undefined || checkFormAsGraded(basis.coefficients[i], held, component);
+      return held === undefined || checkFormAsGraded(basis.coefficients[i], held, component)
+        || scaledFormHolds(basis.split, i, held);
     });
   if (key.writing !== 'basis') return perCoefficient(rest);
   // An i, j, k key keeps the whole-writing reading of its tokens — except a
@@ -11772,12 +12019,39 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   if (typed.kind === 'point') {
     return matches(typed.members, key.components) ? { verdict: 'form', reason: 'point' } : { verdict: 'incorrect' };
   }
+  // The zero vector by its name: against a key whose components are all
+  // zero, `\mathbf{0}`, `\vec{0}` and `\overrightarrow{0}` are the answer —
+  // `form` where the stem asked for a writing — and a bare `0` is the right
+  // value written as a scalar, `form` with the sentence that asks for the
+  // components. Each was `incorrect` (the Chapter 3 blind solve, December
+  // 22, 2026).
+  if (typed.kind === 'other' && key.components.every((component) => /^\s*[+-]?0+(?:\.0*)?\s*$/.test(component))) {
+    const writing = declared.includes('unit-vector-form') ? 'unit-vector-form' : 'component-form';
+    if (ZERO_VECTOR.test(typed.text)) return declared.length > 0 ? { verdict: 'form', reason: writing } : { verdict: 'correct' };
+    if (/^[+-]?0+(?:\.0*)?$/.test(typed.text.trim())) return { verdict: 'form', reason: writing };
+  }
   const rest = componentForm(tokens);
   if (typed.kind === 'bracket') {
     if (typed.members.some((member) => !member)) return { verdict: 'invalid' };
     if (typed.members.length !== key.components.length) return { verdict: 'incorrect' };
-    const verdicts = typed.members.map((member, i) => checkAnswer(member, key.components[i],
-      { form: componentSpec(rest, key.components[i]), variables: options.variables }));
+    const verdicts = typed.members.map((member, i) => {
+      const held = componentSpec(rest, key.components[i]);
+      const verdict = checkAnswer(member, key.components[i], { form: held, variables: options.variables });
+      if (verdict !== 'form' || !typed.split) return verdict;
+      // A scalar in front: the scalar and the list are each held to the form.
+      if (held !== undefined) {
+        return scaledFormHolds(typed.split, i, held)
+          && checkAnswer(member, key.components[i], { variables: options.variables }) === 'correct' ? 'correct' : verdict;
+      }
+      // A scalar with a letter over a component the key writes as a number —
+      // `e^{-5t}\langle0,\cos t,1\rangle`, `\frac1t\langle t,2t,t^2\rangle`
+      // for `\langle1,2,t\rangle`: the scalar item's "the answer is a number,
+      // evaluate it" is no verdict on a component the scalar was only
+      // distributed over, so that component is compared by value, as the
+      // i, j, k writing's always was (December 22, 2026).
+      const lettered = typed.split.scalars.some((scalar) => !isNumericScalar(scalar) && !/^[+-]1$/.test(scalar));
+      return lettered && sameValue(member, key.components[i]) ? 'correct' : verdict;
+    });
     if (verdicts.some((verdict) => verdict === 'invalid' || verdict === 'empty')) return { verdict: 'invalid' };
     if (verdicts.some((verdict) => verdict === 'incorrect')) return { verdict: 'incorrect' };
     const unfinished = verdicts.findIndex((verdict) => verdict !== 'correct');
@@ -11808,7 +12082,7 @@ function vectorFormHolds(studentRaw, tokens, answerRaw) {
     return rest === undefined || typed.members.every((member, i) => {
       const component = key?.components.length === typed.members.length ? key.components[i] : undefined;
       const held = componentSpec(rest, component);
-      return held === undefined || checkFormAsGraded(member, held, component);
+      return held === undefined || checkFormAsGraded(member, held, component) || scaledFormHolds(typed.split, i, held);
     });
   }
   if (declared.includes('component-form') || typed.kind !== 'other') return false;

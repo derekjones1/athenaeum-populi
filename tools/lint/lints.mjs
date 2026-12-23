@@ -20,6 +20,7 @@ import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs
 // build at lint time — the browser can then only ever be handed a spec the
 // engine has already accepted.
 import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../assets/js/lib/math/graph-core.mjs';
+import { measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
   graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace,
@@ -163,7 +164,8 @@ function handTickErrors(spec) {
  *
  * A `texts` entry is such a letter when all three hold:
  *   1. its text is a name — a letter with at most three more letters,
- *      subscripts, or primes (a, x₀, ρ₁, xSF), a function of one (f(a)), or
+ *      subscripts (the character, or the label mark `_{…}` / `_x`), or
+ *      primes (a, x₀, x_{N}, ρ₁, xSF), a function of one (f(a)), or
  *      two of those and digits joined by + or − (a − δ, L + ε);
  *   2. it stands where that axis's digits stand: 6 to 30px below the x-axis
  *      or 4 to 40px left of the y-axis, offsets (dx, dy) included;
@@ -176,7 +178,7 @@ function handTickErrors(spec) {
  * whatever stands near it: under a thin Riemann rectangle its midpoint is
  * within 8px of both feet (Calculus Volume 1, 6.3's Figure 6.27).
  */
-const AXIS_NAME = '[A-Za-zα-ωΑ-Ω][A-Za-z₀-₉′\']{0,3}';
+const AXIS_NAME = '[A-Za-zα-ωΑ-Ω](?:[A-Za-z₀-₉′\']|_[A-Za-z0-9]|_\\{[A-Za-z0-9]{1,3}\\}){0,3}';
 const AXIS_TERM = `(?:[A-Za-z]\\(${AXIS_NAME}\\)|${AXIS_NAME}|\\d+)`;
 const AXIS_LETTER = new RegExp(`^(?=.*[A-Za-zα-ωΑ-Ω])${AXIS_TERM}(?: [+−–-] ${AXIS_TERM})?$`);
 const AXIS_CURVE_FAMILIES = Object.freeze(['quadratics', 'cubics', 'polynomials', 'rationals', 'curves', 'areas']);
@@ -224,6 +226,58 @@ function axisLetterErrors(spec) {
 }
 
 /**
+ * figure-split-subscript — a subscript set as a second `texts` entry.
+ * Calculus Volume 3, 3.4 (December 22, 2026) drew a_N, a_T, and V_0x as two
+ * entries at one `at`: the letter, and a smaller entry pushed right and down
+ * by `dx` / `dy`. Those pixels are right at one font size only — a wide
+ * figure shown narrow scales its fonts — and the pair is two boxes to every
+ * gate. A label reads `_{…}` now (label-markup.mjs), one entry, drawn as a
+ * script of whatever size the label has.
+ *
+ * Two `texts` entries are such a pair when they share `at`, and one of them
+ * is at most three characters, is set in a smaller `fontSize` than the
+ * other, and is pushed right and down (`dx` > 0, `dy` > 0) of it — or when
+ * the smaller one stands, by its own `at`, where the other's text ends.
+ */
+function splitSubscriptErrors(spec, kind) {
+  const errors = [];
+  const texts = (Array.isArray(spec.texts) ? spec.texts : []).filter((t) => t && typeof t === 'object' && Array.isArray(t.at) && typeof t.text === 'string');
+  const size = (t) => (Number.isFinite(t.fontSize) ? t.fontSize : 13);
+  const num = (v) => (Number.isFinite(v) ? v : 0);
+  for (const sub of texts) {
+    if (Array.from(sub.text.trim()).length > 3 || !(num(sub.dx) > 0) || !(num(sub.dy) > 0)) continue;
+    const base = texts.find((t) => t !== sub && t.at.length === sub.at.length && t.at.every((v, i) => v === sub.at[i])
+      && size(t) > size(sub) && num(t.dx) < num(sub.dx) && num(t.dy) < num(sub.dy));
+    if (!base) continue;
+    errors.push(`figure-split-subscript: the texts entry "${sub.text.trim()}" is set as a subscript of "${base.text.trim()}" by hand (the same \`at\`, a smaller fontSize, dx ${sub.dx}, dy ${sub.dy}) — `
+      + `write one entry with the label mark, {"text":"${base.text.trim()}_{${sub.text.trim()}}"}: a hand-set offset holds at one font size only (docs/subjects/math.md, "Subscripts, superscripts, and bold in a label")`);
+  }
+  // The second shape (Calculus Volume 2, 6.4's pendulum): no dx or dy — the
+  // smaller entry has its own `at`, where the other entry's text ends
+  // (within 5px, measured at the 13px label size) and on its line or up to
+  // 8px under it. A `kind="figure"` drawing does not read `fontSize`, so
+  // there the "subscript" printed full size.
+  if (kind === 'space') return errors;
+  const xUnit = Number.isFinite(spec.xUnit) ? spec.xUnit : Number.isFinite(spec.unit) ? spec.unit : kind === 'figure' ? 30 : 20;
+  const yUnit = Number.isFinite(spec.yUnit) ? spec.yUnit : Number.isFinite(spec.unit) ? spec.unit : kind === 'figure' ? 30 : 20;
+  const start = (t, w) => t.at[0] * xUnit + num(t.dx) - (t.anchor === 'end' ? w : t.anchor === 'middle' ? w / 2 : 0);
+  for (const sub of texts) {
+    if (Array.from(sub.text.trim()).length > 4 || num(sub.dx) || num(sub.dy) || !Number.isFinite(sub.fontSize)) continue;
+    const subStart = start(sub, measureTextWidth(sub.text, sub.fontSize));
+    const base = texts.find((t) => {
+      if (t === sub || !(size(t) > size(sub)) || !t.text.trim()) return false;
+      const w = measureTextWidth(t.text, 13);
+      const drop = (t.at[1] - sub.at[1]) * yUnit + num(sub.dy) - num(t.dy);
+      return Math.abs(start(t, w) + w - subStart) <= 5 && drop >= 0 && drop <= 8;
+    });
+    if (!base) continue;
+    errors.push(`figure-split-subscript: the texts entry "${sub.text.trim()}" (fontSize ${sub.fontSize}) starts where "${base.text.trim()}" ends, a subscript set by hand — `
+      + `write one entry with the label mark, {"text":"${base.text.trim()}_{${sub.text.trim()}}"} (docs/subjects/math.md, "Subscripts, superscripts, and bold in a label")`);
+  }
+  return errors;
+}
+
+/**
  * Validate one figure spec — an apfigure body, or a spec-JSON graph option in
  * a multiplechoice. One implementation for both callers, so the two rules can
  * never drift (tools/lib/content.mjs is the precedent: one shortcode grammar per
@@ -265,6 +319,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
     errors.push(...axisLetterErrors(spec));
   }
   if (kind === 'numberline') errors.push(...handTickErrors(spec));
+  errors.push(...splitSubscriptErrors(spec, kind));
   try {
     APFIGURE_BUILDERS[kind](spec);
   } catch (error) {

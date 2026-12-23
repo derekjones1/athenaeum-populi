@@ -3423,6 +3423,13 @@ export const DISCLOSED_DEVIATIONS = Object.freeze([
     erratum: 4758,
     reason: 'the source solution to printed exercise 49 writes the even series with the subscripts and exponents 2n+1, the terms that are zero here; the page\'s model answer writes 2n, with a Source note after it',
   },
+  {
+    page: 'content/math/calculus-volume-3/03-vector-valued-functions/02-calculus-of-vector-valued-functions.md',
+    exercise: 'fs-id1169736976861',
+    kind: 'solution',
+    erratum: 4944,
+    reason: 'the source solution to printed exercise 73 sets v(t)·v(t) equal to the speed k; the dot product of a vector with itself is the square of its magnitude, so the page\'s model answer writes k², with a Source note after it',
+  },
 ]);
 
 /* ---- source side ---------------------------------------------------------- */

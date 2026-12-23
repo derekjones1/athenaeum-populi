@@ -64,9 +64,14 @@ until the other session says its files are committed.
    retyped, and a wrong answer. A shape the grader cannot take is a grader
    change with its tests, or a ruling for a multiple choice — decided here,
    never left to an author. `probe-answer.mjs --file <cases>` needs
-   `--runs <n>` beside it. A line in space keyed as symmetric or
-   parametric equations carries no `answerMode` and no `answerForm` (the
-   grader compares it as a line, `isLineKey`, and the lints know it). A key
+   `--runs <n>` beside it. A line in space keyed as symmetric
+   equations, or as $x,y,z$ equations with no parameter, carries no
+   `answerMode` and no `answerForm` (the grader compares it as a line,
+   `isLineKey`, and the lints know it); one keyed as parametric equations in
+   $t$ carries `answerMode="unordered"` (the lint asks for it), is pinned by
+   its stem to one parameterization, and its members typed with `x=`, `y=`,
+   `z=` match in any order while members typed bare are read in the key's
+   order. A key
    with many right answers (a bound, "a value
    of") is given one right answer by a pin, never accepted wholesale. Where
    a ruling leaves an exercise unasked, compute its key first and say why in
@@ -425,3 +430,23 @@ and 260k; the re-checker 328k; three blind solvers 139k, 149k, and 169k
 the rest (the rulings drafter 335k, the grader agent 305k across four
 rounds, the engine agent's `space` primitive 99k as last shown, the two
 Clerks above), about 5.5 million with them.
+
+Volume 3, Chapter 3, four sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 80k; authors
+164k, 149k, 298k, and about 470k (3.4, across two summaries; 3, 3, 10, and
+16 figures) in two to six rounds; checkers 342k, 352k, 320k, and 160k; the
+re-checker 345k; three blind solvers 107k, 86k, and 98k (148 items, none
+solved twice); the errata Clerk 171k — about 3.06 million, and about 815k
+more for the kit (the grader agent 230k across four rounds, the engine
+agent more than 205k across three, the rulings drafter more than 96k, the
+docs Clerk 99k, the browser agent 105k), about 3.9 million with it. What
+kept it short: the drafter's probe file carried the verdict expected of
+each case, so every grader round was re-proved by one command; a checker
+went out the moment its author reported, not when the wave did; each page
+went to its own solver as its last figure round closed; the errata Clerk
+ran beside the re-checker. A label the engine cannot draw (a letter
+subscript, bold, italic) is an engine change with a lint, asked for the
+moment an author reports the workaround — and after it lands, grep the
+chapter's footers for a clause that excuses the old limit. After a label
+round that follows the solve, emit the page again and compare hashes
+before the merge (3.4: unchanged).

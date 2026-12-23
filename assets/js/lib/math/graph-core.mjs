@@ -318,13 +318,14 @@
  *             head centred on the curve at each value, pointing the way the
  *             parameter increases; a value out of the window or at a cusp
  *             throws. An entry that draws nothing throws; so does a `label`.
- *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, fontSize? }]
+ *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, italic?, bold?, fontSize? }]
  *             escape hatch for axis words, quadrant notes, etc.
  */
 
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
 import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
+import { assertLabelMarkup, labelSpans, scriptReach } from './label-markup.mjs'
 import { compileFieldExpression, compileFunctionExpression, compileNumber, compileParameterExpression, sampleFunction, sampleParametric, traceSolution } from './slope-field.mjs'
 
 // Figures in three dimensions are their own module; every tool that reads
@@ -398,11 +399,13 @@ function fitViewBox(els, W, H) {
   }
   for (const { tag, attrs, text } of els) {
     if (tag === 'text') {
+      assertLabelMarkup(text) // an unclosed or empty `_{`, `^{`, `\mathbf{` is an error
       const b = fitTextBox({
         x: attrs.x, y: attrs.y, text,
         fontSize: attrs.fontSize || FONT,
         textAnchor: attrs.textAnchor,
         italic: attrs.fontStyle === 'italic',
+        bold: attrs.fontWeight === 'bold',
       })
       eat(b[0], b[1], 0); eat(b[2], b[3], 0)
     } else if (tag === 'line') {
@@ -451,13 +454,13 @@ function drawLabelBars(els) {
     if (el.tag !== 'text' || !String(el.text).includes('|') || el.attrs.fontStyle === 'italic') continue
     const chars = Array.from(String(el.text).replaceAll('|', BAR_GAP))
     const bars = Array.from(String(el.text)).flatMap((ch, k) => (ch === '|' ? [k] : []))
-    const size = Number(el.attrs.fontSize || FONT)
-    const w = measureTextWidth(chars.join(''), size)
+    const size = Number(el.attrs.fontSize || FONT), bold = el.attrs.fontWeight === 'bold'
+    const w = measureTextWidth(chars.join(''), size, { bold })
     const X = Number(el.attrs.x), Y = Number(el.attrs.y)
     const x0 = el.attrs.textAnchor === 'middle' ? X - w / 2 : el.attrs.textAnchor === 'end' ? X - w : X
     const gap = measureTextWidth(BAR_GAP, size), stem = 0.085 * size
     const rects = bars.map((k) => {
-      const cx = x0 + measureTextWidth(chars.slice(0, k).join(''), size) + gap / 2
+      const cx = x0 + measureTextWidth(chars.slice(0, k).join(''), size, { bold }) + gap / 2
       return {
         tag: 'rect',
         attrs: {
@@ -1212,10 +1215,11 @@ export function buildGraph(props) {
   // Tight ink box of a text node, for collision scoring. Exact advance
   // widths (no fit-pass safety), ascent/descent bounds of the glyphs this
   // stack actually inks — the fit pass keeps its own wider margins.
-  const tightBox = (x, y, text, anchor, size, italic = false) => {
-    const w = measureTextWidth(text, size, { italic })
+  const tightBox = (x, y, text, anchor, size, italic = false, bold = false) => {
+    const w = measureTextWidth(text, size, { italic, bold })
     const x0 = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x
-    return [x0, y - 0.72 * size, x0 + w, y + 0.2 * size]
+    const [up, down] = scriptReach(text, 0.72, 0.2)
+    return [x0, y - up * size, x0 + w, y + down * size]
   }
 
   // axis letters just off the arrow tips — registered as label obstacles, so
@@ -2405,8 +2409,9 @@ export function buildGraph(props) {
       fontSize: String(size), fill: 'currentColor',
       ...(t.anchor ? { textAnchor: t.anchor } : {}),
       ...(t.italic ? { fontStyle: 'italic' } : {}),
+      ...(t.bold ? { fontWeight: 'bold' } : {}),
     }
-    labelBoxes.push(tightBox(+attrs.x, +attrs.y, mathMinus(t.text), t.anchor || 'start', size, !!t.italic))
+    labelBoxes.push(tightBox(+attrs.x, +attrs.y, mathMinus(t.text), t.anchor || 'start', size, !!t.italic, !!t.bold))
     return { attrs, text: mathMinus(t.text) }
   })
 
@@ -3397,15 +3402,23 @@ export function buildFigure(props) {
     add('polygon', { points: pts, fill: 'currentColor' })
   }
 
+  // A texts entry here is always the figure's size: `fontSize` is NOT read
+  // (a graph's texts read it). Two finished figures carry the ignored key —
+  // Calculus Volume 2, 6.4's pendulum ("max", 7) and Precalculus 3.2's
+  // backyard ("existing fence", 11) — so reading it is a change to those
+  // pages, to be made with them (December 22, 2026).
+  const textSize = () => FS
+
   // px boxes of every texts entry, for gapTexts segments. The box mirrors
   // how the text element is anchored below: x from the anchor mode, the
   // baseline sitting ~0.8em above the descender line.
   const textBoxes = texts.map((t) => {
     const c = px(t.at)
-    const w = measureTextWidth(String(t.text), FS)
+    const size = textSize(t)
+    const w = measureTextWidth(String(t.text), size, { bold: !!t.bold, italic: !!t.italic })
     const x0 = c[0] + (t.dx || 0) - (t.anchor === 'middle' ? w / 2 : t.anchor === 'end' ? w : 0)
     const yBase = c[1] + (t.dy || 0)
-    return [x0, yBase - 0.8 * FS, x0 + w, yBase + 0.2 * FS]
+    return [x0, yBase - 0.8 * size, x0 + w, yBase + 0.2 * size]
   })
 
   // ---- standalone segments (heights, braces…, mapping arrows)
@@ -3511,8 +3524,10 @@ export function buildFigure(props) {
     const c = px(t.at)
     add('text', {
       x: fmtN(c[0] + (t.dx || 0)), y: fmtN(c[1] + (t.dy || 0)),
-      fontSize: String(FS), fill: 'currentColor',
+      fontSize: String(textSize(t)), fill: 'currentColor',
       ...(t.anchor ? { textAnchor: t.anchor } : {}),
+      ...(t.italic ? { fontStyle: 'italic' } : {}),
+      ...(t.bold ? { fontWeight: 'bold' } : {}),
     }, mathMinus(t.text))
   }
 
@@ -3553,7 +3568,14 @@ export function toSvgString(props, { color = '#111', builder = buildGraph, knock
       const inner = `\n${indent}  `
       return `<${tag} ${a}>${children.map((c) => inner + serialize(c, `${indent}  `)).join('')}\n${indent}</${tag}>`
     }
-    return text === undefined ? `<${tag} ${a}/>` : `<${tag} ${a}>${escXml(text)}</${tag}>`
+    if (text === undefined) return `<${tag} ${a}/>`
+    // a label's subscripts, superscripts, and bold runs are <tspan>s, set
+    // without white space between them (label-markup.mjs)
+    const spans = tag === 'text' ? labelSpans(text, attrs.fontSize, { italic: attrs.fontStyle === 'italic' }) : null
+    const inside = spans
+      ? spans.map((s) => (s.attrs ? `<tspan ${Object.entries(s.attrs).map(([k, v]) => `${svgAttrName(k)}="${v}"`).join(' ')}>${escXml(s.text)}</tspan>` : escXml(s.text))).join('')
+      : escXml(text)
+    return `<${tag} ${a}>${inside}</${tag}>`
   }
   const body = figureNodes(g, knockoutId).map((node) => serialize(node, '  ')).join('\n  ')
   const style = color === null ? '' : ` style="color:${color}"`

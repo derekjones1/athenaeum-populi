@@ -3758,3 +3758,179 @@ caret the same way and have no line; none was reported.
 
 Volume 3, Chapter 3, Vector-Valued Functions (four sections). Errata begin
 at 4934; rulings at 197.
+
+## Calculus Volume 3, Chapter 3 — Vector-Valued Functions, Sections 3.1 to 3.4 (December 22, 2026)
+
+Derek: "Author the next chapter of calculus, no need for seperate waves and
+can run more agents at once if needed." Four sections, one wave, by
+`docs/briefs/calculus/run.md`, from commit d9d210e3.
+
+| Section | Fill-ins | Multiple choice | Self-checks | Figures |
+|---|---|---|---|---|
+| 3.1 Vector-Valued Functions and Space Curves | 18 | 14 | 0 | 3, and 7 graph-choice options |
+| 3.2 Calculus of Vector-Valued Functions | 37 | 1 | 1 | 3 |
+| 3.3 Arc Length and Curvature | 33 | 2 | 0 | 10 |
+| 3.4 Motion in Space | 42 | 1 | 0 | 16 |
+
+148 graded items and one self-check (3.2's exercise 73, a proof). The
+chapter's review exercises (202–228) are not on a page; they are the
+Knowledge Check's pool. 3.4's project (the banked turn) is on the page,
+ungraded.
+
+### The kit the chapter needed
+
+- **One scalar times one vector on the grader.** The source prints its unit
+  tangent and normal vectors as `\frac{1}{\sqrt{4t^2+5}}\langle2t,2,1\rangle`,
+  and the grader answered `incorrect` to it. Scalars times or over ONE
+  bracket vector or ONE parenthesized i, j, k sum are now that vector, in
+  key and response; a letter scalar against a number component compares
+  by value; under a number's form a bare integer or sign in front stays
+  `form`. Sums of vectors stay unread.
+- **Three more readings**, each found by the rulings drafter's probes
+  before the wave: an odd root in an equation (`y^3=8x` for
+  `y=2\sqrt[3]{x}`), the labels `\|\mathbf{v}(t)\|=`, `\text{speed}=`, and
+  `a_{\text{N}}=`, and `\ln\frac{\pi}{4}\mathbf{k}` in an i, j, k answer.
+- **Subscripts, superscripts, bold, and italic in a figure label**
+  (`assets/js/lib/math/label-markup.mjs`). A label wrote a subscript as the
+  Unicode character, and Unicode has no subscript N, T, or y: 3.4's author
+  drew $a_{\mathbf N}$ as two `texts` entries a pixel offset apart, which
+  holds at one font scale only. A label now reads `_{…}`, `^{…}`,
+  `\mathbf{…}`, and `\mathit{…}` as `<tspan>`s that scale with the figure,
+  with an italic correction before a superscript; `bold` works on graph and
+  figure texts and `italic` on figure texts (both keys had been silently
+  ignored); the measure, the fit pass, and the overlap check know the
+  widths. A lint, `figure-split-subscript`, refuses the two-entry
+  subscript. 2,957 finished figures render byte-identical; the one that
+  changed on purpose is below.
+- **Rulings 197 to 221** in `docs/subjects/calculus.md`: 197–220 drafted
+  and probed before the wave (495 cases, kept in the run's scratchpad),
+  221 the wave's own.
+
+### What the checks found
+
+- **No wrong key.** Four independent checkers solved all 148 items and
+  agreed with every key; the re-checker found nothing wrong or unfaithful
+  in what the fix rounds changed; three fresh blind solvers answered 148
+  of 148 as keyed. Their ten "also defensible" writings were each graded
+  on the live item: nine `correct`, and the zero vector by its name
+  (`\mathbf{0}`) `incorrect` — now `correct` against an all-zero vector
+  key, with a bare `0` answered `form`.
+- **A wrong answer the grader took**, found by 3.2's checker: three
+  parametric equations typed without `x=`, `y=`, `z=` were matched in any
+  order, so a line with $x$ and $y$ exchanged graded `correct` on 3.2's
+  exercise 77 and on nine items of finished Section 2.5. Under an
+  unordered key of equations for different letters, a member typed bare is
+  now read at its own place in the key's order; labelled members still
+  match in any order. The same hole took `3,2` for `x=2,y=3` in every book;
+  that is `incorrect` now. The finished books' replay is unchanged
+  (14,443 replayed, 90 allowlisted, 14,008 refused on form); with this
+  chapter it is 14,696, 90, and 14,136.
+- **42 source defects, errata 4934 to 4975**, 18 suspicions reviewed and
+  dismissed, 31 reconciliation decisions. Corrected keys: Checkpoint 3.12
+  (the printed $\mathbf N(2)$ is $\mathbf N(3.5)$), 3.3's exercise 153 (the
+  exponent $3/2$ missing and the numerator wrong), 3.2's exercise 95 (a
+  third component with $t-\tfrac2t$ for $t-\tfrac1t$), and 3.4's exercise
+  197 (10.94 km/sec printed; the section's constants give 10.93). Among the
+  rest: 3.1's table gives $-4\mathbf j+\pi\mathbf k$ for
+  $-4\mathbf i+\pi\mathbf k$; 3.2's proof for exercise 73 sets
+  $\mathbf v\cdot\mathbf v=k$ for $k^2$; Figure 3.7 draws $\mathbf N$ on
+  the convex side of the curve at two points; 3.4's project says the road's
+  force is "perpendicular to the ground"; the cycloid above exercise 165 is
+  drawn for a circle of radius 2.
+- **Figures.** The checkers and the re-checker sent back their figure
+  findings before the solve: orientation arrows hidden by tick digits
+  on a graph choice, a helix that drew as a wave, a fitted curve that
+  hooked at its tips, leaders that stopped short, and labels in the wrong
+  type. No item was solved twice.
+
+### A finished page changed
+
+`content/math/calculus-volume-2/06-power-series/04-working-with-taylor-series.md`,
+the pendulum figure of the worked example (above no graded item):
+$\theta_{\max}$ had been set as "θ = −θ" with a second entry "max" at a
+`fontSize` the engine ignored, so "max" printed full size. The two labels
+are now `\mathit{θ} = −\mathit{θ}_{max}` and `\mathit{θ} = \mathit{θ}_{max}`,
+and the figure's lone θ and $L$ are italic as the art has them. The page
+verifies, no item's hash changed, and the widened lint finds no other such
+pair in the tree.
+
+### What the parent got wrong
+
+- The first brief to the grader agent said a scalar times a point "stays
+  `form`"; it was `incorrect` before and stayed so. The agent said so
+  instead of building to the brief.
+- 3.1's fix message asked for "one projection for all three options" of
+  the helix choice. No one projection shows all three coils as coils; the
+  author proved it and drew each on its own shortened axis, which the
+  re-checker judged sound.
+- `run.md` and rulings 187 and 208 said a line keyed as parametric
+  equations carries no `answerMode`. The lint demands `unordered` and the
+  pages carry it; the documents are corrected (ruling 221, W5).
+- Two pages' footers excused vector names in plain type in figure labels
+  after the engine had learned bold; the parent found them by grep, not
+  by reading the accounts.
+- The rulings drafter and two engine rounds reported a token figure after
+  a summary, so the kit's cost below is a floor.
+
+### Applied
+
+- `check-answer.mjs` and its tests (four rounds: 12,930 to 13,279 tests),
+  `label-markup.mjs`, `graph-core.mjs`, `figure-svg.mjs`,
+  `space-figure.mjs`, `text-metrics.mjs`, the overlap check, and the lints
+  — each with tests; `docs/subjects/math.md` says what is read.
+- Rulings 197 to 221, the corrections to 187, 188, and 208, and the run's
+  lessons and cost in `calculus.md` and `run.md`; the upstream audit is
+  regenerated (996 sections); the baselines moved to 14,696 replayed,
+  24,210 exercises, and 9,654 confirmed keys.
+- The pendulum figure of Volume 2's 6.4, above.
+- `tests/vector-valued-functions.spec.mjs`, eight tests in Chrome: a
+  scalar typed in front of a bracket vector, a bare `0` for the zero
+  vector, the tangent line typed bare in order, bare and swapped, and
+  labelled out of order, the word `omega` typed into a vector, `y^3=8x`
+  for a cube-root key, and every subscripted label of 3.4's trajectory and
+  projectile figures and of the pendulum as one `<text>` with a lowered,
+  smaller `<tspan>`, at the default width, at 390 px, and at a device
+  scale of 2. The whole browser suite: 247 passed, 2 skipped.
+- `solve:compare` now says, on a fill-in the key alone refuses, what the
+  live item answers with its `accept` list (3.4's exercise 165 read as a
+  disagreement until it was probed); it stays a disagreement to
+  adjudicate. Tested.
+
+### Costs
+
+Subagent tokens, each agent's last figure: authors 164k, 149k, 298k, and
+about 470k (3.4, across two summaries) in two to six rounds; checkers 342k,
+352k, 320k, and 160k; the re-checker 345k; three blind solvers 107k, 86k,
+and 98k; the errata Clerk 171k — about 3.06 million. The kit: the grader
+agent 230k across four rounds, the engine agent more than 205k across
+three, the rulings drafter more than 96k, the prep and docs Clerks 80k and
+99k, the browser agent 105k — about 815k, and about 3.9 million before the
+parent.
+
+### For Derek
+
+1. **A bare, swapped answer to a system is now `incorrect` in every book**
+   (`3,2` for `x=2,y=3`). It passed through the same hole as the swapped
+   line. Recommendation: keep; `2,3` and `y=3,x=2` are still taken.
+2. **3.1, the helix graph choice (exercise 19)**: each option draws its own
+   coil's axis at a shortened scale so that it reads as a coil; the footer
+   says so. Recommendation: keep; look at the three options.
+3. **Figure 3.7 (3.3)** is drawn with $\mathbf N$ on the concave side at
+   all four points, against the art at the two right-hand ones (erratum,
+   footer). Recommendation: keep.
+4. **Safari.** Subscripts in figure labels are `<tspan>`s with a baseline
+   shift, tested in Chrome only. Look at 3.4's trajectory figure
+   ($\mathbf a_t,$ $\mathbf a_N$) and the projectile figure in Safari.
+5. **Precalculus 3.2's fence figure** carries a `fontSize` the engine
+   ignores on that figure kind. Recommendation: remove the dead key as its
+   own small step (no rendering change); it is another book's page.
+6. The push.
+
+### Next
+
+Volume 3, Chapter 4, Differentiation of Functions of Several Variables
+(eight sections: more than five, so two waves unless Derek says
+otherwise). Errata begin at 4976; rulings at 222. `kc-run.md` names the
+halves of Volumes 1 and 2 only; Volume 3's split (seven chapters) is
+Derek's to name before its first Knowledge Check — Chapters 1–4 and 5–7
+would follow Volume 2.
