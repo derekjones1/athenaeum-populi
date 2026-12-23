@@ -16,7 +16,8 @@
  *   node tools/build/keyboard-writings.mjs --write  record what the field emits
  *
  * To add a case, write its `keys`, `key`, `form` and `verdict` with an empty
- * `latex`, and run with --write. Run it again whenever MathLive is upgraded
+ * `latex`, and run with --write. A case whose verdict rests on the item's
+ * question (the names its pin gives) carries it as `question`. Run it again whenever MathLive is upgraded
  * or a shortcut is added in fill-in.js. The browser is the machine's own
  * Chrome (AGENTS.md §Browsers).
  */

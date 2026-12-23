@@ -195,3 +195,68 @@ test('parametric: malformed entries throw a clear error, through the lint too', 
   assert.deepEqual(rest, []);
   assert.match(error, /apfigure.*spec does not build — parametric\[0\] needs from and to/);
 });
+
+test('light: far fewer vertices, the same stroke to a small part of a pixel, and nothing else moved', () => {
+  const off = (p, path) => { // from a point to a polyline, px
+    let best = Infinity;
+    for (let i = 1; i < path.length; i++) {
+      const [a, b] = [path[i - 1], path[i]], d = [b[0] - a[0], b[1] - a[1]], dd = d[0] ** 2 + d[1] ** 2;
+      const s = dd ? Math.min(1, Math.max(0, ((p[0] - a[0]) * d[0] + (p[1] - a[1]) * d[1]) / dd)) : 0;
+      best = Math.min(best, Math.hypot(p[0] - a[0] - s * d[0], p[1] - a[1] - s * d[1]));
+    }
+    return best;
+  };
+  const entries = [
+    { x: '4cos(t)', y: '4sin(t)', from: 0, to: '2pi' }, // closed
+    { r: '4sin(3theta)', from: 0, to: 'pi', orientation: [0.3] },
+    { x: 't-sin(t)', y: '1-cos(t)', from: -4, to: 4, arrows: 'end' }, // a cusp
+    { x: 't^3', y: '5t', from: -2, to: 2, dashed: true }, // cut on the edge
+  ];
+  for (const entry of entries) {
+    const full = draw(entry), light = draw({ ...entry, light: true });
+    const [a, b] = [curves(full), curves(light)];
+    assert.equal(a.length, b.length);
+    a.forEach((path, i) => {
+      assert.ok(b[i].length < path.length / 8, `${b[i].length} of ${path.length} vertices`);
+      near(b[i][0], path[0], 0.0501, 'the ends stay'); near(b[i].at(-1), path.at(-1), 0.0501, 'the ends stay');
+      // 0.05 px, and the rounding of the two paths, to 0.1 px and to 0.01
+      for (const p of path) assert.ok(off(p, b[i]) < 0.05 + 0.0708 + 0.0071, `${off(p, b[i])} px`);
+      for (const p of b[i]) assert.ok(off(p, path) < 0.0708 + 0.0071, 'a kept vertex is one of the full path');
+    });
+    const rest = (out) => out.els.filter((e) => e.tag !== 'polyline');
+    assert.deepEqual(rest(light), rest(full), 'heads and everything else');
+  }
+  // a cusp is kept: the cycloid still comes down to the axis at the origin
+  const cycloid = draw({ ...entries[2], light: true });
+  assert.ok(curves(cycloid)[0].some((p) => Math.hypot(...cycloid.map.toMath(p)) < 0.02));
+  // an area copies its curve's entry whole, light with it
+  const petal = { r: '4sin(3theta)', from: 0, to: 'pi/3' };
+  const region = (extra) => fills(buildGraph({ ...GRID, areas: [{ parametric: { ...petal, ...extra } }] }))[0];
+  assert.ok(region({ light: true }).length < region({}).length / 8);
+  close(area(region({ light: true })), area(region({})), 0.02);
+  assert.deepEqual(draw({ ...petal, light: false }).els, draw(petal).els, 'false is the default');
+  assert.throws(() => draw({ ...petal, light: 40 }), /parametric\[0\] light must be true or false/);
+});
+
+test('faint: a ruling in the gridline style, background to the labels and the digits', () => {
+  const entry = { x: 't', y: 't^2/5', from: -5, to: 5, faint: true };
+  const style = ({ attrs }) => [attrs.strokeWidth, attrs.opacity, attrs.stroke, attrs.fill ?? 'none'];
+  const segment = buildGraph({ ...GRID, grid: false, segments: [{ from: [0, 0], to: [1, 1], faint: true }] }).els.find((e) => e.attrs.opacity === '0.2');
+  for (const light of [false, true]) {
+    const out = buildGraph({ ...GRID, grid: false, parametric: [{ ...entry, light }] });
+    const ruling = out.els.filter((e) => e.attrs.opacity === '0.2');
+    assert.equal(ruling.length, 1);
+    assert.equal(ruling[0].tag, 'path', 'custom.css pins faint paths, not polylines, to a screen hairline');
+    assert.deepEqual(style(ruling[0]), style(segment), 'as a faint segment is drawn');
+    assert.equal(curves(out).length, 0);
+    const d = ruling[0].attrs.d.match(/-?[\d.]+/g).map(Number);
+    near(out.map.toMath(d.slice(0, 2)), [-5, 5], 0.01); near(out.map.toMath(d.slice(-2)), [5, 5], 0.01);
+  }
+  // no obstacle: a point's label stands where it stands with no curve there
+  const label = (parametric) => buildGraph({ ...GRID, points: [{ at: [2, 1], label: 'P' }], parametric }).els.find((e) => e.text === 'P').attrs;
+  assert.deepEqual(label([entry]), label([]));
+  assert.throws(() => draw({ ...entry, dashed: true }), /parametric\[0\]: faint strokes are never dashed/);
+  assert.throws(() => draw({ ...entry, arrows: 'end' }), /a faint curve takes no arrowheads/);
+  assert.throws(() => draw({ ...entry, orientation: true }), /a faint curve takes no orientation heads/);
+  assert.throws(() => draw({ ...entry, faint: 0.2 }), /parametric\[0\] faint must be true or false/);
+});

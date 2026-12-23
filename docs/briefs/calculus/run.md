@@ -96,6 +96,11 @@ until the other session says its files are committed.
    the same. A legend a ruling puts on every item of a kind ("Enter a
    number or $\infty$.") is added to the replay's legends in the same
    step, or the replay refuses every key the legend prints.
+   A probe of a list whose pin names its members passes the item's question,
+   the case's seventh member (`calculus.md`, ruling 268): in Volume 3's
+   Chapter 5 a "grader gap" on exchanged names was the probe's own, run
+   without the question. A gap is reproduced with the
+   question before it goes to the kit agent.
    **A grader change made by the parent is probed twice and replayed.**
    After the patch and its tests, run again every probe file of the run
    (each shape ruled so far), then `npm run verify:replay` on the whole
@@ -132,9 +137,15 @@ until the other session says its files are committed.
    the chapter landing and remove its `authoring_status`; each bullet is
    `- **Title** — description` (lint).
 8. A chapter of more than five sections is run as two waves: the first
-   through the solve, then the rest with its lessons in the run facts.
+   through its last fix round, then the rest with its lessons in the run facts.
    Chapter 4 ran ten authors in one wave and met the usage limit twice
-   mid-run; the split is not the parent's to waive. Derek may: for Volume
+   mid-run; the split is not the parent's to waive. The second wave is
+   launched when the first wave's pages are final — the re-checker's fixes in,
+   the packets emitted — and not when its solve ends: the solvers read frozen
+   pages, and the lessons are the checkers' (Volume 3's Chapter 5: 5.5 to 5.7
+   went out while 5.1 to 5.3 were being solved). Those lessons go into the run
+   facts first, under a heading that says they bind the second wave. Derek
+   may: for Volume
    3's Chapter 2, seven sections (December 22, 2026), he said "Don't split
    in waves either and you can use more agents at one time". That was his
    instruction for that run, not a change of this rule.
@@ -172,6 +183,17 @@ on them.
 A `space` figure has no `caption` key (its words go in `texts`), and an
 option of a graph choice may be `kind: "space"`.
 
+An engine fix asked for during the wave can move figures on finished pages.
+Before it is accepted, the engine agent renders every finished figure of
+every book with the old engine and the new, lists the ones that differ, and
+puts the pairs on a before/after sheet that the parent VIEWS; green tests are
+not the sweep. In Volume 3's Chapter 5 seven rounds changed 36 finished
+figures of about 3,200 (tick digits set clear of their ticks, a hidden edge
+shared by two faces drawn once), all accepted from the sheets. The chapter's
+own figures that a round changes after their check are looked at again, and
+a solved page is emitted again to see that no hash moved. The history entry
+gives the count.
+
 After a usage limit kills agents, resume each by `SendMessage`; each first
 re-reads its page to see what landed.
 
@@ -183,7 +205,10 @@ each — a "rule" finding changes `calculus.md` or the brief, not only the
 page, and becomes a lint where a lint can read it — and sends the author a
 second fix message. A rule made in this round is applied to the chapter's
 earlier pages in the same run, by a fixer who reports every item it
-re-hashed. After the second fix round, ONE fresh re-checker for the chapter
+re-hashed. The parent reads the top of each report for the rules nobody read
+the page against, and puts them in the re-checker's brief by name (Volume 3's
+Chapter 5: "Static figures" and the cited rulings, whole). After the second
+fix round, ONE fresh re-checker for the chapter
 reads exactly what that round changed — each redrawn figure against the
 art, each replaced item, each rewritten hint — from a list the parent
 writes. It finishes, and its fix round with it, BEFORE the blind solve is
@@ -228,6 +253,17 @@ npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
 emit each page in turn into the same `--out` and `--pages-out`. `--only`
 takes a FILE of hashes, one a line.
 
+**Count the packets before a solver starts.** `solve:emit` must emit each
+page's graded count from `verify-section`. One fewer is two items with one
+identity, and the solve would call both verified having seen one: in Volume
+3's Chapter 5, 5.3 emitted 41 of 42 because two stems over two graphs were
+the same and neither bound its graph. The stems are reworded to bind
+(`AGENTS.md`, the identity paragraph) before the packets go out. The
+`sameIdentityItems` lint now refuses the pair; the count stays the check for
+whatever else drops an item. An item that reads a figure without binding it
+passes both, so the parent also looks for stems that say "above" with no
+figure in their packet.
+
 One fresh Blind solver for the chapter (`docs/re-review/solve-math.md`) —
 or several fresh ones at once, each with its own packets and pages
 directory and its answers compared one directory at a time (Volume 3's
@@ -250,7 +286,13 @@ before the first edit, and emit `--only` the hashes of
 `ledger:carry plan`'s resolve list for those pages. An item changed after
 the solve goes to a second fresh solver; one whose hint alone changed (a
 multiple choice's hint is in its hash) keeps its answer, remapped to the
-new hash with a parent note.
+new hash with a parent note. So does an item whose change after the solve
+leaves the question asked and its key as they were: an `accept` added for a
+tie (5.4's 0.3125), a given the solver had supplied unasked ("in cylindrical
+coordinates", 5.6's 339). The page is emitted again, the answer is carried to
+the new hash, and its note says what changed, that the key did not, and why
+the solver's reading still answers the new wording; then `solve:compare` runs
+again. A change that could alter the answer goes to a fresh solver.
 
 ## 5. Close-out
 
@@ -266,6 +308,14 @@ new hash with a parent note.
    `docs/openstax-errata.md`, confirmed defects and the "reviewed and not
    errata" list. A corrected claim, value, or key also needs its
    `reconciliation-decisions.json` entry and the page's source note.
+   The Clerk opens the raw CNXML element (or the art file) for every claim
+   before it is logged, whoever confirmed it. In Volume 3's Chapter 5 it
+   dismissed one that an author had claimed and a checker confirmed: the bar
+   in 5.2's description of $D_3$ is in the CNXML as
+   `<menclose notation="left">`, and only the preview drops it; the page's
+   footer clause came out. The Clerk also lists each corrected claim that has
+   neither a Source note nor a footer clause; those go into the third fix
+   round, so it runs beside the re-checker.
 3. `npm run baseline:update`, then `npm test`; `npm run build`,
    `npm run check:build`, and `PLAYWRIGHT_SKIP_BUILD=1 npm run test:browser`.
 4. Regenerate `docs/source/openstax-upstream-history-audit.md` and update
@@ -480,3 +530,19 @@ shape is typed as well as probed (§1 step 3); the parent recomputes a
 3366 and 357's unworked value were both wrong, and both came back from
 checkers); and a word problem's stem is read for a missing given before the
 solve (4.4's 197, the one item solved twice).
+
+Volume 3, Chapter 5, seven sections in two waves (December 23, 2026), each
+agent's last figure as written to `PARENT-NOTES.md`: authors 358k, 341k,
+342k, 324k, 325k, 214k, and 366k across four to seven rounds (14, 29, 22, 16,
+21, 13, and 30 figures); checkers 269k, 367k, 344k, 253k, 146k, 169k, and
+308k; two re-checkers 206k and 188k; seven blind solvers, one a page, 101k,
+98k, 100k, 98k, 118k, 88k, and 101k (289 items); two errata Clerks 188k and
+265k — about 5.68 million. The kit: the prep Clerk 84k, the rulings drafter
+259k, the engine agent 358k across seven rounds, the grader agent 344k and
+150k across two, the lint agent 103k, the browser agent 147k — about 1.45
+million. With the close-out Clerk 97k and the documents agent 356k, about 7.6
+million. What the run adds to the recipe: a figure-heavy chapter spends its
+fix rounds on figures (145 figures, three rounds a page); the second wave's
+authors were launched when the first wave's pages were final, and its three
+first checks found nothing wrong and nothing unfaithful beyond two
+undisclosed rewordings.

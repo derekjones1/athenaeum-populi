@@ -372,3 +372,14 @@ test('a lettered axis mark reads as a tick digit: a solid stroke through it is t
   assert.ok(crossing && crossing.depth >= 3 && crossing.tolerated, `read as a knocked-out digit: ${JSON.stringify(found)}`);
   assert.ok(!found.some((c) => c.a === 'L + ε'), 'the y mark grazes nothing, not even its own axis or tick');
 });
+
+test('a label with knockout may stand on a curve; the same label without it, or on a point, may not', () => {
+  const on = (label, extra) => runOn(page({ ariaLabel: 'a level', xMin: -4, xMax: 4, yMin: -4, yMax: 4, unit: 30,
+    parametric: [{ x: 't', y: 't/2', from: -4, to: 4 }], texts: [{ at: [2, 0.85], text: '10', anchor: 'middle', ...label }], ...extra }));
+  assert.equal(on({}).code, 1);
+  const { code, out } = on({ knockout: true });
+  assert.equal(code, 0, out);
+  assert.match(out, /1 solid stroke\(s\) deeper than 3px through a tick digit or a knocked-out label/);
+  assert.equal(on({ knockout: true }, { points: [{ at: [2, 1] }] }).code, 1, 'a dot is not cut');
+  assert.equal(on({ knockout: true }, { texts: [{ at: [2, 0.85], text: '10', anchor: 'middle', knockout: true }, { at: [2.1, 0.85], text: '12' }] }).code, 1, 'nor other text');
+});

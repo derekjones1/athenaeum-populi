@@ -4194,3 +4194,221 @@ Volume 3, Chapter 5, Multiple Integration (seven sections, two waves), the
 second chapter of Derek's request. Errata begin at 5066; rulings at 252.
 Chapter 4 closes the first half of the volume if Derek takes the split
 above, and its Knowledge Check would follow (`kc-run.md`).
+
+## Calculus Volume 3, Chapter 5 — Multiple Integration, Sections 5.1 to 5.7 (December 23, 2026)
+
+Derek: "Author the next 2 chapters of calc 3, one at a time." This is the
+second of the two. Seven sections, so two waves by
+`docs/briefs/calculus/run.md` (5.1–5.4, then 5.5–5.7 with its lessons), from
+commit ae7b7ac1.
+
+| Section | Fill-ins | Multiple choice | Figures |
+|---|---|---|---|
+| 5.1 Double Integrals over Rectangular Regions | 31 | 5 | 14 |
+| 5.2 Double Integrals over General Regions | 45 | 3 | 29 |
+| 5.3 Double Integrals in Polar Coordinates | 42 | 0 | 22 |
+| 5.4 Triple Integrals | 26 | 10 | 16 |
+| 5.5 Triple Integrals in Cylindrical and Spherical Coordinates | 30 | 11 | 21 |
+| 5.6 Calculating Centers of Mass and Moments of Inertia | 48 | 1 | 13 |
+| 5.7 Change of Variables in Multiple Integrals | 32 | 5 | 30 |
+
+289 graded items (36, 48, 42, 36, 41, 49, 37), no self-checks, and 145
+figures. The chapter's review exercises (416–442) are not on a page; they are
+the Knowledge Check's pool. Every graded item was blind-solved by a fresh
+solver, one a page: 289 of 289, no disagreement with a key, five flags
+adjudicated after a probe (below).
+
+### The kit the chapter needed
+
+Rulings 252 to 276 were drafted and probed before the first wave (1,398 probe
+cases; 220 numerical checks of the corrected keys), and are in
+`docs/subjects/calculus.md` as they ended. The shapes that are new: the value
+of an integral is one fill-in and an integral is never a key (252); an
+integral to set up, reorder, or convert is one multiple choice among complete
+integrals, a two by two of two mistakes with only the key having the right
+value (253); a region by inequalities is one fill-in a chained inequality
+(255); moments, centers, and radii are ordered lists named by their pin
+(266–271); Jacobians and transformations (272–276).
+
+The grader (`assets/js/lib/math/check-answer.mjs`), in two rounds:
+
+- An equal bound in any writing inside a chain; each bound of an inequality
+  judged by itself under eleven forms. Before this, an inequality was split
+  at its signs and read as one sum: `0\le x\le9-r^{2}` was refused under
+  `no-like-terms` against itself, and `1\le x\le10-1-r^{2}` passed.
+- $\varphi$ is a letter. The engine read it as the golden ratio, a number, so
+  every spherical key failed. A bracket after $\theta,$ $\varphi,$ or $\rho$
+  ends a function's bare argument.
+- Names with their own values: `\bar{x}=`, `(\bar{x},\bar{y})=`, `x_c=`,
+  subscripted, Greek, barred and hatted names, and a labelled key typed in
+  another order. A list typed with names is put in the order its pin names
+  them; the right numbers under swapped names are incorrect.
+- `\ln2(2\ln2-1)` is read as the product when the key is that product; a
+  right pair in parentheses against a list key is a form message, never
+  incorrect (339's own value held parentheses, and the key was not read as a
+  list); an inverted Jacobian label is incorrect when the question names the
+  other quotient.
+- The field's help line also shows for an inequality sign left in a
+  denominator. The keyboard fixture went from 286 recorded writings to 488.
+- `tools/verify/probe-answer.mjs` takes the item's question as a seventh
+  member: a named list is ordered by its pin, and a probe without the
+  question cannot see that order.
+
+The figure engine, in seven rounds: crossing curved faces painted on their
+formulas, `"opaque":"glass"`, `"turn"`, sectors and polar rectangles, stacked
+`_{ij}^{*}` labels, `"samples"` on a sphere, `"light"` on a parametric curve
+(5.1's contour map went from 330 KB to 15 KB with every curve within a
+quarter of a pixel at scale 2), `"faint"` on a parametric curve,
+`"knockout"` on a graph's text label (the map's twelve level numbers stand on
+their curves, as the art has them), a hidden edge shared by two faces drawn
+once, a box-edge digit set clear of its tick, and an axis digit cleared
+sideways. 330 figure tests.
+
+A new lint, `sameIdentityItems`, an error on every shelf: two graded items on
+one page with one identity. It uses the ledger's own identity function; the
+whole content tree (25,655 exercises) has no case.
+
+### What the checks found
+
+Seven independent checkers agreed with every key: 290 of 290 as the pages
+then stood (one fill-in was later dropped). What they and the two re-checkers
+found:
+
+- Three answer leaks in the first wave, each of which a rule already forbade:
+  a hint that printed the finishing product of Checkpoint 5.2 (b); exercise
+  147's printed identity, whose other side was exercise 133's two keys; and
+  Checkpoint 5.9's middle interval, which the stem printed and then asked.
+  The fill-in was dropped; 147 gives its rectangular integral only.
+- Unsimplified bounds graded correct (`\frac{4x}{2}` for $2x$). Ruling 255
+  was amended three times and ends as one form, `no-like-terms`, on every
+  chain with a variable bound.
+- 5.3's two graphed polar rectangles had one stem and one key, and "is given
+  above" is not read as pointing at a figure, so the two items had one
+  identity: `solve:emit` emitted 41 items for 42. Found by the parent at
+  emit, not by a gate; the lint above is the gate. Four more items read a
+  picture or an earlier example without stating it: 5.1's map item now binds
+  its map, and five of 5.6's items state their triangle's vertices (one of
+  them uses a triangle that is never drawn, so binding the drawn one would
+  have been wrong — the author caught this).
+- 5.6's exercise 339 never said its integral was in cylindrical coordinates,
+  and its key depends on it. The blind solver inferred it and said so; the
+  stem now states it, with a footer clause and erratum 5177.
+- 5.4's midpoint sum is exactly 0.3125 against the key 0.313; the exact value
+  was graded incorrect. The item accepts it.
+- Figures: a boundary curve 0.43 units out at its top (truncated
+  coefficients), a curve with a spurious dip, label variables upright on 17
+  figures of one page, axes dashed where the art has them solid, a contour
+  label nearer its neighbour's curve than its own (the blind solver saw this
+  in the spec; the re-checker had not), and ticks, leaders, and footers on
+  every page. Each was fixed by its author and re-read.
+- Six of the seven first checkers read the figure rules only in part. The
+  re-checkers were told to read them whole and to read every figure of the
+  wave, and found faults the first checks had missed. `checker.md` now names
+  exactly what a checker reads whole.
+
+Flags from the blind solve, each probed on the page's grader and adjudicated:
+5.4's tie (above); 5.3's $r$ bound as $\frac{\sin\theta}{\cos^2\theta}$ and
+5.7's disk as a completed square, both the same answer in another writing and
+both graded correct; and answers carried to a new identity after a stem's
+wording changed (5.1's map item, 5.6's 339 and five vertex statements).
+
+Errata 5066 to 5177 (112), with 87 reconciliation entries. Among them:
+exercises 63 and 73 of 5.2 are wrong by the section's own definition of the
+two types; Checkpoints 5.29, 5.30, 5.38, and 5.39 and exercise 323 (b) have
+wrong keys; two examples of 5.5 swap $\theta$ and $\varphi$ against the
+section's convention; the spherical Jacobian of 5.7 has a missing minus sign
+and a wrong entry; and more than a dozen pieces of art are drawn wrongly, each
+confirmed by measurement. One claimed defect was dismissed against the raw
+CNXML (a bar the preview had dropped).
+
+### Finished pages
+
+- 36 finished figures of Volume 3 changed, each by an engine rule and each
+  viewed by the parent on a before-and-after sheet: 2.6 #27 (round 1); 2.2
+  #7 and #17, 2.6 #5, 4.3 #3 (a hidden edge that two faces each stroked);
+  29 box figures in 2.6, 4.1, 4.2, 4.3, 4.4, 4.6, and 4.7 (a tick mark stood
+  just before its digit and read as a minus sign); 3.1 #2 and 3.3 #1 (the
+  same on an axis: "−24" read as "-−24"). Every other figure of all books is
+  identical (3,181 compared at each round).
+- Recorded writings on finished pages, old grader against new: 60,734 on
+  11,960 fill-ins; two changed, both `\overline{x}=\tfrac25 m` from
+  incorrect to a form message (Volume 1 6.6, Volume 2 2.6).
+- Replay: 15,703 replayed after the chapter. Outside Chapter 5 it went from
+  15,197 / 90 / 14,603 to 15,201 / 90 / 14,599: four printed stem
+  inequalities (three in Intermediate Algebra 9.8, one in Precalculus 6.3)
+  now pass the form check and are graded; none is accepted.
+
+### What the parent got wrong
+
+- Ruling 260's hint for Checkpoint 5.2 (b) printed the finishing product,
+  the key.
+- The parent's message had the author of 5.4 draw exercise 213's solution
+  art on the page.
+- Ruling 265 kept 147's identity in the stem, which printed 133's keys.
+- Ruling 255's forms let unsimplified bounds through; three amendments.
+- The parent reported "swapped subscripted names grade correct" as a grader
+  gap. The page refused them; the probe had not passed the question. Real
+  faults beside it were fixed, and the probe tool now takes the question.
+- Three lines the parent appended to the kit agent's key list through a
+  shell heredoc lost their backslashes; a correction line followed.
+- The parent's instruction to bind three of 5.6's items to the drawn
+  triangle was wrong for one of them; the author did the right thing instead.
+
+### Applied
+
+- Every checker's and re-checker's finding, on the pages.
+- The grader, field, probe-tool, engine, and lint changes above, each with
+  tests; `math.md` documents each engine option and the starred-label
+  example now shows italic letters with upright parentheses.
+- Rulings 252–276 in `calculus.md`; `author.md`, `checker.md`, and `run.md`
+  amended (the emit-count check before the solve; a stem that reads a figure
+  binds it; a named list is probed with its question; a claimed defect is
+  checked in the raw CNXML or the art file; wave 2 starts when wave 1's pages
+  are final; an engine fix that reaches finished figures is swept across all
+  books with a sheet the parent views).
+- `tests/multiple-integration.spec.mjs`, 14 tests typing the chapter's
+  shapes in the real field.
+- U+2217 (the asterisk of a starred sample point in a figure label) added to
+  the font fall-through list.
+
+### Costs
+
+Each agent's last reported figure, subagent tokens: authors about 358k,
+341k, 342k, 324k, 325k, 214k, and 366k across four to seven rounds; checkers
+269k, 367k, 344k, 253k, 146k, 169k, and 308k; two re-checkers 206k and 188k;
+seven blind solvers 101k, 98k, 100k, 98k, 118k, 88k, and 101k; two errata
+Clerks 188k and 265k — about 5.68 million. The kit: the prep Clerk 84k, the
+rulings drafter 259k, the engine agent 358k across seven rounds, the grader
+agent 344k and 150k across two, the lint agent 103k, the browser agent 147k —
+about 1.45 million. With the close-out Clerk 97k and the documents agent
+356k, about 7.6 million.
+
+### For Derek
+
+1. **The push.** Chapters 4 and 5 are committed on `main` and not pushed
+   (with the earlier unpushed commits). Recommendation: look at the pages
+   below, then push.
+2. **36 finished figures re-set by engine rules.** Recommendation: leave as
+   they are now; the sheets are
+   `ba-finished.png`, `ticks-finished.png`, and `axis-ba.png` in the run's
+   scratch folder, and the plainest example is Volume 3, 3.3's first helix
+   (the $z$-axis labels).
+3. **Typing traps the field shows but does not prevent**: `ln2/2` is
+   $\ln\frac22$; `10e-49/4` puts all of it over the bar; `e^y>=` keeps the
+   sign in the exponent and no help line shows. Recommendation: a help line
+   for an inequality sign typed inside an exponent, as there is for a
+   denominator — site work on the field, so it is yours to schedule.
+4. **`ln2(x+1)` typed for $\ln(2(x+1))$ passes against $(x+1)\ln2$** because
+   the writing is ambiguous and the grader tries both readings.
+   Recommendation: leave it.
+5. **5.1's contour map** is fitted to the art's ink, not to a formula (the
+   source gives none). Recommendation: leave it; Checkpoint 5.6 on the page.
+6. **The landing's cross-reference** for the chapter opener points at 5.5's
+   spherical example though its sentence speaks of polar coordinates, as the
+   source does. Recommendation: leave it.
+7. **The Knowledge Checks.** Recommendation: Chapters 1–4 and 5–7, after
+   Chapters 6 and 7 are authored.
+
+### Next
+
+Calculus Volume 3, Chapter 6, Vector Calculus (eight sections, two waves).

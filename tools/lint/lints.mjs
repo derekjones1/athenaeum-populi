@@ -388,6 +388,7 @@ export function rubricCoverageText(text) {
     .replace(/[\u0391-\u03A9\u03B1-\u03C9]/g, (letter) => ` ${letter} `);
 }
 import { OUTCOME_LEGEND, withoutOutcomeLegend } from '../verify/verify-replay.mjs';
+import { pageExercises, SOLVED_KINDS } from '../verify/answer-ledger.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1807,6 +1808,27 @@ export function displayLaterKey(earlier, later) {
   return null;
 }
 
+/**
+ * Answer-carrying items of one page that share ONE identity in the answer
+ * ledger, as `[first, repeat]` pairs; the identity is the ledger's own
+ * (`pageExercises`), figure context included. `solve:emit` hands the blind
+ * solver one item per identity, so of two such items one is never solved
+ * while the ledger shows both verified. Two fill-ins under two figures
+ * (Calculus Volume 3, 5.3, December 23, 2026) had one stem and one key, and
+ * "The graph of the polar rectangular region $D$ is given above" is not a
+ * phrase the context reader binds, so neither item's figure told them apart.
+ */
+export function sameIdentityItems(source) {
+  const first = new Map();
+  const pairs = [];
+  for (const item of pageExercises(source)) {
+    if (!SOLVED_KINDS.has(item.kind)) continue;
+    if (first.has(item.hash)) pairs.push([first.get(item.hash), item]);
+    else first.set(item.hash, item);
+  }
+  return pairs;
+}
+
 export function lintHugo(src, filename = '', options = {}) {
   const errors = [];
   // Lazy and cached per call: only touch disk if a mediafigure shortcode is
@@ -3047,6 +3069,12 @@ export function lintHugo(src, filename = '', options = {}) {
       }
     }
     displayRun.push(item);
+  }
+
+  // ---- two items the answer ledger cannot tell apart ----------------------
+  // Every shelf (no page had one when the rule went on, December 23, 2026).
+  for (const [item, repeat] of sameIdentityItems(src)) {
+    errors.push(`L${repeat.line}: ${repeat.kind} (${(repeat.params.question || '?').slice(0, 40)}…): the same exercise as L${item.line} to the answer ledger, so the blind solve would cover only one of the two — make the stems differ, or point each at its own figure in words the context reader binds ("the graph above", "the figure above", "shown above")`);
   }
 
   // ---- fillin shortcode rules ----------------------------------------------

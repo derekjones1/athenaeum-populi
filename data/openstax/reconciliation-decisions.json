@@ -21171,6 +21171,979 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5065,
       "rationale": "The source writes units of capital as money; the page says units, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167793502305"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5066,
+      "rationale": "The source prints the letter l for the upper limit 1; the page prints 1, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "eip-550"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5067,
+      "rationale": "The source prints dx dy for dy dx in the first iterated integral; the page prints it as in the definition, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "eip-550"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5068,
+      "rationale": "The source reverses the inner limits; the page prints a to b, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167793582844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5069,
+      "rationale": "The source repeats the key-equation misprints; the page corrects both, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167794295532"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5070,
+      "rationale": "The source prints dx dy for dy dx; the page follows the theorem, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167794125799"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5071,
+      "rationale": "The source says “rectangular pairs”; the page says ordered pairs, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167793610538"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5072,
+      "rationale": "The source sets two reasons one row high; the page moves them, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167793924491"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5073,
+      "rationale": "The source drops a plural; the page supplies it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_01_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5075,
+      "rationale": "The source draws panel (a) on left-handed axes; the page draws it right-handed, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53949",
+      "sourceElementIds": [
+        "fs-id1167793640059"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5076,
+      "rationale": "The source drops the subscript of R_2; the page restores it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793337944"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5077,
+      "rationale": "The source drops the letter D; the page supplies it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793547436"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5078,
+      "rationale": "The source drops an x from the integrand over D_2; the page restores it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_02_008",
+        "CNX_Calc_Figure_15_02_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5079,
+      "rationale": "The source art draws the curve out of place; the page draws it from its equation, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793268104"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5080,
+      "rationale": "The source’s hint has 2 for -2; the page replaces the hint, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793957148"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5081,
+      "rationale": "The source misspells “respect”; the page spells it. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167794076355"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5082,
+      "rationale": "The source writes x=4 for the upper limit y=4; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_02_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5083,
+      "rationale": "The source art numbers the axis unevenly; the page draws it evenly, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793556453"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5084,
+      "rationale": "The source prints the wrong exponent; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793246020"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5085,
+      "rationale": "The source offers discrete examples of continuous variables; the page drops them, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793377822"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5086,
+      "rationale": "The source calls means the most likely outcomes; the page says average outcomes, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793298468"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5087,
+      "rationale": "The source misprints the differentials and one factor; the page corrects them, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793499072"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5088,
+      "rationale": "The source’s hint has the wrong constant and limit; the page corrects both, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793930116"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5091,
+      "rationale": "The source’s exact value, sentence, and set are misprinted; the page asks the rounded value and prints the set correctly. No `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793495393"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5092,
+      "rationale": "The source art stops short of x=1; the page draws the stated region, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53963",
+      "sourceElementIds": [
+        "fs-id1167793369250"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5093,
+      "rationale": "The source’s step label omits integration by parts; the page names both, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_03_001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5094,
+      "rationale": "The source art repeats r for theta; the page labels the point correctly, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793927747",
+        "fs-id1167793688574"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5095,
+      "rationale": "The printed key is wrong; the page keys the value of the stated integral, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793421964"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5096,
+      "rationale": "The source’s words are out of order; the page puts them in order, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793589374"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5097,
+      "rationale": "The source names one region R and D; the page uses one letter, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793941347"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5098,
+      "rationale": "The source’s solid is unbounded; the page adds the bound below the vertex, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793618233"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5099,
+      "rationale": "The source’s words contradict its formula; the page says the function depends on the angle only, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "fs-id1167793630681"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5100,
+      "rationale": "The source omits parentheses; the page adds them, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53966",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_03_008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5104,
+      "rationale": "The source art contradicts the stated surfaces; the page draws the curve from the equations, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53965",
+      "sourceElementIds": [
+        "fs-id1167794100272"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5105,
+      "rationale": "The source misspells “theorem”; the page spells it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53965",
+      "sourceElementIds": [
+        "fs-id1167793515949",
+        "fs-id1167793286969"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5106,
+      "rationale": "The source reverses the bounds and keys a negative value; the page orders them and keys 64/105, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53965",
+      "sourceElementIds": [
+        "fs-id1167793571253",
+        "sol-00001"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5107,
+      "rationale": "The printed integrands do not follow from the permutations; the page keys the permuted original, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53965",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_04_003",
+        "CNX_Calc_Figure_15_04_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5109,
+      "rationale": "The source calls general solids boxes; the page says solids, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53965",
+      "sourceElementIds": [
+        "fs-id1167793637854"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5113,
+      "rationale": "The source says numbers for letters; the page says letters, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793992366"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5114,
+      "rationale": "The source prints p for rho in a limit; the page prints rho, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793951335"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5115,
+      "rationale": "The source doubles a comma; the page prints one. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793930563"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5116,
+      "rationale": "The source names theta twice; the page prints d rho d phi d theta, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167794045822"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5117,
+      "rationale": "The source misplaces an equals sign; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793268994"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5118,
+      "rationale": "The source limit of r depends on r; the page takes it from its own E1, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793416595"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5120,
+      "rationale": "The source answers for a different region; the page keys the example region, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793940576"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5121,
+      "rationale": "The source mixes two forms of phi; the page uses one. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793811993"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5122,
+      "rationale": "The source omits dz; the page supplies it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793442451",
+        "fs-id1167793586288"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5123,
+      "rationale": "The source exchanges theta and phi against its own convention; the page exchanges them back, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793586288"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5124,
+      "rationale": "The source prints a stray 0 in a list of ranges; the page drops it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167794070921"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5125,
+      "rationale": "The source misspells “subtract”; the page spells it, under the footer’s spelling clause. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793285285"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5126,
+      "rationale": "The source prints “in” for “is”; the page prints “is”, under the footer’s wording clause. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167794324590"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5127,
+      "rationale": "The source puts r in spherical limits; the page puts rho, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "eip-554"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5128,
+      "rationale": "The source order of limits does not match its differentials; the page matches them, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793455241"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5129,
+      "rationale": "The source glossary omits the sample index; the page supplies it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_05_008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5130,
+      "rationale": "The source art omits the square in the volume element; the redrawn figure has it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167794094549"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5132,
+      "rationale": "The source limits give a negative volume; the page puts them in order, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53967",
+      "sourceElementIds": [
+        "fs-id1167793637679"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5140,
+      "rationale": "The source gives one letter two meanings; the page keeps x, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793956495"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5141,
+      "rationale": "The source prints y for x in a sum for M_y; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793888063"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5142,
+      "rationale": "The source omits an equals sign; the page supplies it, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167794296453"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5143,
+      "rationale": "The source links the wrong example; the page names the right one, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167794293257"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5144,
+      "rationale": "Two printed moments are wrong; the page keys 64/15 and 128/21, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793371056"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5145,
+      "rationale": "The printed radii rest on wrong moments; the page keys the corrected ones, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793960038"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5146,
+      "rationale": "The source swaps the names of two radii; the page keys them the right way round, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793277667",
+        "fs-id1167793626483",
+        "fs-id1167793379980",
+        "fs-id1167794067739"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5147,
+      "rationale": "The source says planes where the integrals are about axes; the page says axes, with `*Source note:*` lines. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167794155359"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5148,
+      "rationale": "The source omits a period; the page supplies it with the reworded cross-reference. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_06_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5151,
+      "rationale": "The source art prints p for rho; the redrawn figure prints rho, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_06_005",
+        "CNX_Calc_Figure_15_06_006"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5152,
+      "rationale": "The source art does not follow its equations; the page draws the true graphs, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793422020",
+        "CNX_Calc_Figure_15_06_209"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5153,
+      "rationale": "The source art draws the ellipse half as tall as its equation; the page draws it from the equation, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167794147243"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5155,
+      "rationale": "The source does not place the cube; the stem places it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793450770"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5156,
+      "rationale": "The source says plane for lamina; the page says lamina, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793373656"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5157,
+      "rationale": "The source omits a minus sign in the determinant; the page restores it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793373656"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5158,
+      "rationale": "The source prints sin for cos in one entry; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793293901"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5159,
+      "rationale": "The source calls spaces planes and prints p for rho; the page corrects both, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167794162678"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5160,
+      "rationale": "The source places the minus sign in the wrong entry; the page moves it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793376266",
+        "fs-id1167794223141"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5161,
+      "rationale": "The source contradicts its own integral, figure and table; the page agrees them, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167794058868"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5162,
+      "rationale": "The source prints a comma inside a product; the page removes it. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793371835",
+        "fs-id1167793642159",
+        "fs-id1167794058868",
+        "fs-id1167793590400",
+        "fs-id1167793940642"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5163,
+      "rationale": "The source drops and misplaces the absolute value; the page restores it, with `*Source note:*` lines and a footer clause. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793953463"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5164,
+      "rationale": "The source interval includes a point where cot is undefined; the page corrects it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_07_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5165,
+      "rationale": "The source art does not follow uv = ±1; the page draws it from the equations, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_07_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5166,
+      "rationale": "The source art contradicts its labels; the page draws the labeled planes, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_07_005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5167,
+      "rationale": "The source art points and shades wrongly; the page draws the true image, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_07_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5168,
+      "rationale": "The source art marks rho as r; the page marks rho, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_15_07_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5169,
+      "rationale": "The source strips are not the image of those in G; the page draws the image, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793395450"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5172,
+      "rationale": "The source writes a solid with points of two coordinates; the page writes three, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793925194"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5173,
+      "rationale": "The second printed Jacobian is wrong; the page keys the first only, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793619897"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5174,
+      "rationale": "The source leaves the quadrant open; the stem names it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53970",
+      "sourceElementIds": [
+        "fs-id1167793325881"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5176,
+      "rationale": "The source equation is undefined for negative x and gives two exponents; the stem states the symmetry and 2.72, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53971",
+      "sourceElementIds": [
+        "fs-id1167793372919"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5177,
+      "rationale": "The source does not say that the mass integral is in cylindrical coordinates, on which the printed answer depends; the stem says so, named in the footer. Decided December 23, 2026."
     }
   ]
 }

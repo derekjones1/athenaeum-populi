@@ -517,6 +517,229 @@ test('a tick of a thousand or more is grouped, on an axis and on a box edge, as 
   assert.ok(ticks(graph).includes('2,000'), 'the same text as a graph');
 });
 
+// Calculus Volume 3, Chapter 5: solids bounded by two surfaces, and pieces of them.
+
+/** the last tint painted over each point of a px lattice, and the tint the formulas put there; lattice points near a boundary of tints are left out */
+function tintFaults(out, truth, step = 3) {
+  const polys = out.shading.polys.map((p) => [p.points.split(' ').map((q) => q.split(',').map(Number)), p.level]);
+  const boxes = polys.map(([q]) => [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))]);
+  const holds = (q, p) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) if ((q[i][1] > p[1]) !== (q[j][1] > p[1]) && p[0] < ((q[j][0] - q[i][0]) * (p[1] - q[i][1])) / (q[j][1] - q[i][1]) + q[i][0]) c = !c; return c; };
+  const faults = [];
+  let looked = 0;
+  for (let x = out.box.x + 0.37; x < out.box.x + out.box.w; x += step) {
+    for (let y = out.box.y + 0.41; y < out.box.y + out.box.h; y += step) {
+      const want = truth(x, y);
+      if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => truth(x + a, y + b) !== want)) continue;
+      looked++;
+      const painted = (px, py) => { for (let k = polys.length - 1; k >= 0; k--) { const b = boxes[k]; if (px >= b[0] && px <= b[2] && py >= b[1] && py <= b[3] && holds(polys[k][0], [px, py])) return polys[k][1]; } return 0; };
+      // a facet is painted with a 1px stroke of its own tint, which seals the hairline two facets leave: look a quarter px around
+      const right = ([a, b]) => Math.abs(painted(x + a, y + b) - want) <= 1e-9;
+      if (![[0, 0], [0.25, 0], [-0.25, 0], [0, 0.25], [0, -0.25]].some(right)) faults.push([x, y, painted(x, y), want]);
+    }
+  }
+  return { faults, looked };
+}
+/** the world points over the px point (x, y): base + s·D */
+function sightLine(out, x, y) {
+  const o = out.project([0, 0, 0]), D = out.toViewer;
+  const col = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((e) => { const p = out.project(e); return [p[0] - o[0], p[1] - o[1]]; });
+  const drop = [0, 1, 2].reduce((m, i) => (Math.abs(D[i]) > Math.abs(D[m]) ? i : m), 0);
+  const [i, j] = [0, 1, 2].filter((k) => k !== drop);
+  const det = col[i][0] * col[j][1] - col[j][0] * col[i][1];
+  const base = [0, 0, 0];
+  base[i] = ((x - o[0]) * col[j][1] - col[j][0] * (y - o[1])) / det;
+  base[j] = (col[i][0] * (y - o[1]) - (x - o[0]) * col[i][1]) / det;
+  return { base, D };
+}
+/** where base + s·D meets q(x, y, z) = 0, a quadratic, largest s (nearest the viewer) first */
+function meets({ base, D }, q) {
+  const at = (s) => q(...base.map((b, k) => b + s * D[k]));
+  const c = at(0), p = at(1), m = at(-1), a = (p + m) / 2 - c, b = (p - m) / 2, disc = b * b - 4 * a * c;
+  return disc < 0 ? [] : [(-b + Math.sqrt(disc)) / (2 * a), (-b - Math.sqrt(disc)) / (2 * a)].sort((u, v) => v - u);
+}
+
+test('two curved faces that cross: each point carries the tint of the nearer one, up to the curve where they meet', () => {
+  for (const [name, spec, cx, zc] of [
+    ['a cylinder through a sphere', { projection: { azimuth: 35, elevation: 15 } }, 0, 2.5],
+    ['a cylinder that touches the sphere from inside', { projection: { x: [234, 0.6], y: [-9.5, 1], z: [90, 0.93] } }, 1, 2.5],
+  ]) {
+    const out = draw({ unit: 48, ...spec, quadrics: [{ kind: 'sphere', r: 2, fill: 0.1 }, { kind: 'cylinder', at: [cx, 0, 0], r: 1, from: -zc, to: zc, fill: 0.2, inside: 0.3 }] });
+    const D = out.toViewer;
+    const truth = (x, y) => {
+      const sight = sightLine(out, x, y);
+      const hits = [];
+      const s0 = meets(sight, (X, Y, Z) => X * X + Y * Y + Z * Z - 4)[0];
+      if (s0 !== undefined) hits.push([s0, 0.1]);
+      for (const s of meets(sight, (X, Y) => (X - cx) ** 2 + Y * Y - 1)) {
+        const [X, Y, Z] = sight.base.map((b, k) => b + s * D[k]);
+        if (Math.abs(Z) <= zc) hits.push([s, (X - cx) * D[0] + Y * D[1] >= 0 ? 0.2 : 0.3]);
+      }
+      return hits.length ? hits.sort((a, b) => b[0] - a[0])[0][1] : 0;
+    };
+    const { faults, looked } = tintFaults(out, truth);
+    assert.ok(looked > 2500, `${name}: ${looked} points`);
+    assert.deepEqual(faults, [], name);
+  }
+});
+
+test('glass: the solid around lies under what stands inside it, and hides only the axes and glass outlines', () => {
+  const inner = { kind: 'cone', a: 1, b: 1, from: 0, to: 1, fill: 0.2 };
+  const base = { unit: 90, projection: { azimuth: 20, elevation: 12 }, axes: { z: [0, 2.6] } };
+  const shell = { kind: 'paraboloid', a: 1, b: 1, at: [0, 0, 2], c: -1, to: 0, fill: 0.08 };
+  const alone = draw({ ...base, quadrics: [inner] });
+  const out = draw({ ...base, quadrics: [{ ...shell, opaque: 'glass' }, inner] });
+  // the cone is drawn as if nothing stood before it: every stroke and every tint of its own
+  const coneStrokes = (o) => o.els.filter((e) => e.attrs.strokeWidth === '1.3' && !e.attrs.strokeDasharray).map((e) => JSON.stringify(e));
+  for (const s of coneStrokes(alone)) assert.ok(out.els.some((e) => JSON.stringify(e) === s), s);
+  const levels = out.shading.polys.map((p) => p.level);
+  assert.ok(levels.lastIndexOf(0.08) < levels.findIndex((l) => l > 0.1), 'every glass tint is under every other');
+  // the z-axis is dashed up to the shell's top, z = 2, and solid beyond
+  const solid = linesOf(out).filter((l) => l.width === '1' && !l.dash);
+  assert.equal(solid.length, 1);
+  near(solid[0].a, out.project([0, 0, 2]), 0.6);
+  // the shell's rim: its back half dashed, not left out
+  assert.ok(out.els.some((e) => e.tag === 'path' && e.attrs.strokeDasharray));
+  // a glass box: nine edges solid, the three behind dashed
+  const box = linesOf(draw({ projection: { azimuth: 30, elevation: 20 }, boxes: [{ from: [0, 0, 0], to: [1, 1, 1], fill: 0.1, opaque: 'glass' }] }));
+  assert.deepEqual([box.filter((l) => !l.dash).length, box.filter((l) => l.dash).length], [9, 3]);
+  assert.throws(() => draw({ quadrics: [{ kind: 'sphere', r: 1, opaque: 'clear' }] }), /quadrics\[0\].opaque must be true, false, "glass"/);
+});
+
+test('turn: a quadric is cut off by two half-planes through its axis, its new edges exact, and hides only what is left of it', () => {
+  // the first octant of a sphere: three quarter ellipses, no polyline
+  const view = { projection: { azimuth: 45, elevation: 25 }, unit: 60 };
+  const octant = draw({ ...view, quadrics: [{ kind: 'sphere', r: 2, from: 0, turn: [0, 90] }] });
+  const arcs = octant.els.filter((e) => e.tag === 'path');
+  assert.equal(octant.els.length, 3);
+  assert.equal(arcs.length, 3);
+  const ends = arcs.map((e) => { const n = e.attrs.d.match(/-?[\d.]+/g).map(Number); return [n.slice(0, 2), n.slice(-2)]; }).flat();
+  for (const corner of [[2, 0, 0], [0, 2, 0], [0, 0, 2]]) assert.equal(ends.filter((p) => Math.hypot(p[0] - octant.project(corner)[0], p[1] - octant.project(corner)[1]) < 0.02).length, 2, `${corner}`);
+  // half a cylinder y² + z² = 9 above z = 0, about the x-axis: the turn runs from y toward z
+  const half = draw({ ...view, quadrics: [{ kind: 'cylinder', axis: 'x', r: 3, from: 0, to: 5, turn: [0, 180] }] });
+  const [p, q] = [half.project([0, 3, 0]), half.project([5, 3, 0])];
+  assert.ok(linesOf(half).some((l) => (Math.hypot(l.a[0] - p[0], l.a[1] - p[1]) < 0.02 && Math.hypot(l.b[0] - q[0], l.b[1] - q[1]) < 0.02)), 'the edge at y = 3, z = 0');
+  // a segment behind the part cut away is solid, behind the part kept dashed
+  const seg = (turn) => linesOf(draw({ ...view, quadrics: [{ kind: 'cylinder', r: 1, from: 0, to: 2, turn, outline: false }], segments: [{ from: [0, 0, 0.2], to: [0, 0, 0.5] }] })).map((l) => !!l.dash);
+  assert.deepEqual(seg([0, 90]), [true]);
+  assert.deepEqual(seg([90, 360]), [false]);
+  // on the lower nappe of a cone a turn names the same direction as on the upper
+  const lower = draw({ ...view, quadrics: [{ kind: 'cone', a: 1, b: 1, from: -1, to: 0, turn: [0, 90] }] });
+  const tips = linesOf(lower).flatMap((l) => [l.a, l.b]);
+  assert.ok(tips.some((t) => Math.hypot(t[0] - lower.project([1, 0, -1])[0], t[1] - lower.project([1, 0, -1])[1]) < 0.02));
+  const bad = (q, pattern) => assert.throws(() => draw({ quadrics: [q] }), pattern);
+  bad({ kind: 'sphere', r: 1, turn: [0, 360] }, /turn must be less than a whole turn, \[from, to\] in degrees from x toward y/);
+  bad({ kind: 'hyperbolic-paraboloid', a: 1, b: 1, x: [-1, 1], y: [-1, 1], turn: [0, 90] }, /takes no turn/);
+});
+
+test('an edge two faces share is drawn once where it is hidden, whichever way each face runs along it', () => {
+  // 5.4's Type II solid: two dash patterns out of phase on one edge looked nearly solid
+  const view = { projection: { azimuth: 30, elevation: 25 }, unit: 50 };
+  const cover = { points: [[3, -2, -2], [3, 4, -2], [3, 4, 5], [3, -2, 5]], fill: 0.1, stroke: false }; // hides all behind it
+  const dashes = (out) => out.els.filter((e) => e.attrs.strokeDasharray);
+  const wall = { points: [[0, 0, 0], [0, 0, 2], [0, 1.3, 2], [0, 1.3, 0]], fill: 0.1, hidden: 'dashed' };
+  const floor = { points: [[0, 1.3, 0], [0, 0, 0], [1, 0, 0], [1, 1.3, 0]], fill: 0.1, hidden: 'dashed' };
+  const both = draw({ ...view, polygons: [cover, wall, floor] });
+  assert.equal(dashes(both).length, 7, 'four edges and four, one of them shared');
+  assert.equal(dashes(draw({ ...view, polygons: [cover, wall, { ...floor, points: [...floor.points].reverse() }] })).length, 7);
+  // part of an edge: the longer is whole, the shorter adds nothing
+  const long = both.project([0, 0, 0]);
+  const short = { points: [[0, 0.4, 0], [0, 0.9, 0], [1, 0.9, 0], [1, 0.4, 0]], fill: 0.1, hidden: 'dashed' };
+  const part = draw({ ...view, polygons: [cover, wall, short] });
+  assert.equal(dashes(part).length, 7);
+  assert.ok(linesOf(part).some((l) => [l.a, l.b].some((p) => Math.hypot(p[0] - long[0], p[1] - long[1]) < 0.02)));
+  // a curved edge, traced from its two ends
+  const rim = (x, y) => ({ x, y, u: [0, 'pi'], samples: [24, 2], fill: 0.1, hidden: 'dashed' });
+  const curved = draw({ ...view, polygons: [cover], surfaces: [
+    { ...rim('cos(u)', 'sin(u)'), z: 'v', v: [0, 1] }, { ...rim('-(1-v)*cos(u)', '(1-v)*sin(u)'), z: '0', v: [0, 0.5] }] });
+  assert.equal(curved.els.filter((e) => e.tag === 'polyline' && e.attrs.strokeDasharray).length, 3, 'top, bottom, and inner arc');
+  // visible wins: a dashed edge on a solid one is not drawn
+  const roof = { points: [[0, 0, 0], [0, 2, 0], [0, 2, 1], [0, 0, 1]], fill: 0.1 };
+  const mixed = draw({ ...view, polygons: [roof, { points: [[0, 0, 0], [0, 2, 0], [2, 2, 0], [2, 0, 0]], fill: 0.1, dashed: [0] }] });
+  assert.equal(dashes(mixed).length, 0);
+  // edges that only meet or cross keep all their dashes
+  assert.equal(dashes(draw({ ...view, polygons: [cover, wall] })).length, 4);
+});
+
+test('a box edge: no tick stands at the height of the digit after it, where it reads as a minus sign', () => {
+  // 5.5: "−2" for 2 on the edge at the right, its ticks along y
+  const minus = (out) => {
+    const ticks = linesOf(out).filter((l) => l.width === '1' && !l.dash && Math.hypot(l.a[0] - l.b[0], l.a[1] - l.b[1]) < 10).map((l) => (l.a[0] > l.b[0] ? l.a : l.b));
+    return textsOf(out).filter((t) => {
+      const size = +t.attrs.fontSize, w = measureTextWidth(t.text, size), left = +t.attrs.x - (t.attrs.textAnchor === 'middle' ? w / 2 : t.attrs.textAnchor === 'end' ? w : 0);
+      return ticks.some(([x, y]) => x <= left + 1 && left - x < 0.55 * size && y < +t.attrs.y && y > +t.attrs.y - 0.7 * size);
+    }).map((t) => t.text);
+  };
+  const edge = (view, extra) => draw({ unit: 60, ...view, boxes: [{ from: [0, 0, 0], to: [3, 3, 1], ticks: [
+    { edge: '1*0', step: 1, along: '-z' }, { edge: '*10', step: 0.1, along: 'y', labels: false }, { edge: '*10', step: 1, along: 'y', ...extra }] }] });
+  const views = [
+    { projection: { x: [231.5, 0.7], y: [-13.8, 1], z: [90, 2.65] } }, // the tick runs down to its digit
+    { projection: { azimuth: 28, elevation: 16 } },
+    { projection: { x: [250, 0.7], y: [0, 1], z: [90, 1] } }, // level
+    { projection: { x: [230, 0.7], y: [12, 1], z: [90, 1] } }, // up to it
+    { projection: { x: [-60, 0.7], y: [14, 1], z: [90, 1] } }, // an edge that runs down to the right
+  ];
+  for (const view of views) assert.deepEqual(minus(edge(view)), [], JSON.stringify(view));
+  // the front corner: the 3 of one edge and the 3 of the other are two numbers
+  const threes = textsOf(edge(views[2])).filter((t) => t.text === '3').map((t) => [+t.attrs.x, +t.attrs.y, +t.attrs.fontSize]).sort((a, b) => a[0] - b[0]);
+  assert.equal(threes.length, 2);
+  const [p, q] = threes;
+  assert.ok(Math.abs(p[1] - q[1]) >= 0.7 * p[2] || q[0] - (p[0] + 0.278 * p[2]) >= 0.59 * p[2], JSON.stringify(threes));
+  // an author's offset is the author's
+  const own = edge(views[0], { offset: [13, 12] }), at = own.project([1, 3, 0]);
+  assert.ok(textsOf(own).some((t) => t.text === '1' && Math.hypot(+t.attrs.x - at[0] - 13, +t.attrs.y - at[1] - 12) < 0.02));
+});
+
+test('an axis: a number to the right of its tick does not take the tick for its minus sign, or run its own into it', () => {
+  // 3.1: the ticks of z ran into "10" and "12", which read as −10 and −12
+  const axis = (tickLabelOffset, extra) => {
+    const out = draw({ projection: { x: [203.6, 1.19], y: [-14.7, 1.48], z: [90, 1] }, unit: 22, axes: { z: { from: -5, to: 13.7, tickStep: 1, tickLabels: [-4, 2, 12], tickLabelOffset, ...extra } } });
+    return [-4, 2, 12].map((v) => {
+      const t = textsOf(out).find((e) => e.text.replace('−', '-') === String(v)), size = +t.attrs.fontSize, c = out.project([0, 0, v]);
+      return { gap: (+t.attrs.x - measureTextWidth(t.text, size) / 2 - c[0] - 3) / size, dx: +t.attrs.x - c[0], dy: +t.attrs.y - c[1] };
+    });
+  };
+  for (const t of axis([8, 4])) assert.ok(Math.abs(t.gap - 0.5) < 0.01, JSON.stringify(t));
+  const [neg, two] = axis([13, 4]);
+  assert.ok(Math.abs(neg.dx - 13) < 0.02 && two.gap >= 0.49, 'a negative number clear of the tick has its own sign');
+  // already clear, off the level of the tick, or to its left: the author's place
+  for (const off of [[22, 4], [8, 16], [-14, 4]]) for (const t of axis(off)) assert.ok(Math.hypot(t.dx - off[0], t.dy - off[1]) < 0.02, JSON.stringify([off, t]));
+});
+
+test('samples on a quadric coarsens its tint and nothing else', () => {
+  const dome = (extra) => draw({ projection: { azimuth: 35, elevation: 25 }, unit: 50, quadrics: [{ kind: 'sphere', r: 2, from: 0, mesh: [8, 3], ...extra }] });
+  const fine = dome({ fill: 0.12 }), coarse = dome({ fill: 0.12, samples: [36, 9] });
+  assert.ok(fine.els.length > 3);
+  assert.deepEqual(coarse.els, fine.els, 'every stroke is the same');
+  const weight = (out) => JSON.stringify(out.shading).length;
+  assert.ok(weight(coarse) > 1000 && weight(coarse) < weight(fine) * 0.35, `${weight(coarse)} of ${weight(fine)}`);
+  const bad = (q, pattern) => assert.throws(() => draw({ quadrics: [q] }), pattern);
+  bad({ kind: 'sphere', r: 1, from: 0, samples: [24, 9] }, /samples must be at least \[36,9\] here/);
+  bad({ kind: 'sphere', r: 1, samples: [36, 9] }, /at least \[36,18\]/);
+  assert.doesNotThrow(() => draw({ quadrics: [{ kind: 'sphere', r: 1, from: 0, turn: [0, 90], samples: [9, 9] }] }));
+  bad({ kind: 'cylinder', r: 1, from: 0, to: 1, samples: [36, 9] }, /takes no samples/);
+  bad({ kind: 'paraboloid', a: 1, b: 1, to: 1, samples: [36] }, /must be \[n, m\]/);
+});
+
+test('a filled arc is a sector, and `inner` makes it the region between two radii: exact edges, a mesh, and it hides no more than itself', () => {
+  const view = { projection: { azimuth: 30, elevation: 40 }, unit: 60 };
+  const sector = draw({ ...view, circles: [{ r: 2, plane: 'xy', from: 30, to: 80, fill: true }] });
+  assert.deepEqual(sector.els.map((e) => e.tag).sort(), ['line', 'line', 'path']);
+  assert.equal(sector.shading.polys.length, 1);
+  const half = draw({ ...view, circles: [{ r: 2, plane: 'xz', from: 0, to: 180, fill: true }] });
+  assert.deepEqual(half.els.map((e) => e.tag).sort(), ['line', 'path'], 'half a disc has one diameter');
+  const ring = draw({ ...view, circles: [{ r: 4, inner: 3, plane: 'xy', from: 30, to: 60, fill: true, mesh: [3, 2] }] });
+  assert.deepEqual(ring.els.map((e) => `${e.tag} ${e.attrs.strokeWidth}`).sort(), ['line 0.6', 'line 0.6', 'line 1.3', 'line 1.3', 'path 0.6', 'path 1.3', 'path 1.3']);
+  // what a post under the region shows: dashed under the sector, solid under the hole and beside it
+  const post = (x, y, circle) => linesOf(draw({ projection: { azimuth: 0, elevation: 89 }, unit: 60, circles: [{ r: 2, plane: 'xy', at: [0, 0, 1], fill: true, ...circle }], segments: [{ from: [x, y, 0], to: [x + 0.05, y, 0] }] })).filter((l) => ['1', '1.4'].includes(l.width)).map((l) => !!l.dash);
+  assert.deepEqual(post(1.5, 0.3, { from: 0, to: 270 }), [true]);
+  assert.deepEqual(post(1.5, -0.3, { from: 0, to: 270 }), [false]);
+  assert.deepEqual(post(0.5, 0.3, { inner: 1 }), [false]);
+  assert.deepEqual(post(1.5, 0.3, { inner: 1 }), [true]);
+  assert.throws(() => draw({ circles: [{ r: 1, inner: 2, plane: 'xy' }] }), /inner must be between 0 and r/);
+  assert.throws(() => draw({ circles: [{ r: 1, plane: 'xy', from: 0, to: 90, fill: true, arrows: 'end' }] }), /takes no arrows and no dashed spans/);
+  assert.throws(() => draw({ circles: [{ r: 1, plane: 'xy', mesh: [4, 4] }] }), /a mesh rules a region/);
+});
+
 test('a surface at the largest tessellation builds, and one more is refused', () => {
   const at = (n) => draw({ ...EGG, surfaces: [{ ...EGG.surfaces[0], samples: [n, n] }] });
   assert.ok(at(160).els.length > 0);

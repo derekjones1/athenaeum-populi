@@ -12,6 +12,8 @@
  *   _{…}          a subscript;  `_x` — one letter or digit — is the same
  *   ^{…}          a superscript. The braces are required: a bare `^` stays
  *                 the character it always was (`x^(1/3)` is in three figures)
+ *   _{…}^{…}      a subscript and a superscript with nothing between them stand
+ *                 one over the other (`x_{ij}^{*}`), in either order
  *   \mathbf{…}    an upright bold run, in the label or inside a script
  *                 (`a_{\mathbf{T}}`); in JSON the backslash is doubled
  *   \mathit{…}    an italic run in an upright label, the same way: a
@@ -27,9 +29,12 @@
  * does a fraction: it stands on the label's own line, never inside a script,
  * a bold or italic run, or another fraction (an error, never raw TeX).
  *
- * This module is a leaf (no metrics table): figure-svg.mjs draws the runs as
- * `<tspan>`s and text-metrics.mjs measures them, from the same three numbers.
+ * figure-svg.mjs draws the runs as `<tspan>`s and text-metrics.mjs measures
+ * them, from the same three numbers. The two modules import each other, for
+ * calls only: nothing here runs a metric while it loads.
  */
+
+import { advanceUnits } from './text-metrics.mjs'
 
 /** A script's font size, as a fraction of its label's. */
 export const SCRIPT_SCALE = 0.75
@@ -254,28 +259,65 @@ const POWER = new RegExp(`(?<=[\\p{L}\\p{N})\\]])(?<![${RAISED}])(?=[${RAISED}])
 /** Is `text` drawn as runs: does it hold a mark, or an italic label's `x²`? */
 export const hasLabelRuns = (text, italic = false) => hasLabelMarkup(text) || (italic && POWER.test(String(text)))
 
-/** `labelRuns`, with a slanted run cut before each Unicode superscript, where the correction goes. */
+/**
+ * `labelRuns` as they are drawn: a slanted run is cut before each Unicode
+ * superscript, where the correction goes, and of two stacked scripts the
+ * subscript comes first, whichever was written first. The first script starts
+ * where the base really ends; the second is brought back by the first one's
+ * width in our table. A subscript is letters and digits of the figure font,
+ * whose widths are known; a star or a dagger may come from any fallback font,
+ * and a `∗` (U+2217) drawn first, narrower than its entry, pulled `ij` into
+ * the θ (Volume 3, 5.3).
+ */
 export function styledRuns(text, italic = false) {
-  return labelRuns(text).flatMap((run) => (run.italic || (italic && !run.bold)
+  const runs = labelRuns(text)
+  for (let k = 0; k < runs.length; k++) {
+    if (runs[k].script !== -1) continue
+    let sub = k, end = k
+    while (runs[sub]?.script === -1) sub++
+    for (end = sub; runs[end]?.script === 1;) end++
+    if (end > sub) runs.splice(k, end - k, ...runs.slice(sub, end), ...runs.slice(k, sub))
+    k = end - 1
+  }
+  return runs.flatMap((run) => (run.italic || (italic && !run.bold)
     ? run.text.split(new RegExp(POWER, 'gu')).map((t) => ({ ...run, text: t })) : [run]))
 }
 
 /**
- * The gap before each run of `runs`, in em of the label's size (0 for most).
+ * The gap before each run of `runs`, in em of the label's size (0 for most;
+ * negative before the second of two stacked scripts), and, where a wider first
+ * script outlasts a second that ends the label, one gap more, after the last run.
  * `italic` is the label's own style: a run is slanted when it is `\mathit`,
  * or the label is italic and the run is not `\mathbf`.
  */
 export function runGaps(runs, italic = false) {
   const slanted = (run) => run.italic || (italic && !run.bold)
-  return runs.map((run, k) => {
-    const prev = runs[k - 1]
+  const gap = (run, prev) => {
     if (!prev || !slanted(prev)) return 0
     if (run.script === -1 && prev.script === 0) return LEANS.test(prev.text) ? ITALIC_SUP_GAP : TAKES_POWER.test(prev.text) ? ITALIC_LOW_SUP_GAP : 0
     if (run.script === prev.script && TAKES_POWER.test(prev.text) && STARTS_RAISED.test(run.text)) return slanted(run) ? ITALIC_RAISED_GAP : ITALIC_UPRIGHT_RAISED_GAP
     if (!LEANS.test(prev.text)) return 0
     if (run.script === prev.script && !slanted(run) && !/^[\s\u00a0]/.test(run.text)) return ITALIC_UPRIGHT_GAP
     return 0
-  })
+  }
+  const gaps = runs.map((run, k) => gap(run, runs[k - 1]))
+  // two scripts on one base, the subscript first (`styledRuns`): the superscript
+  // starts over it, with its italic correction, and what follows starts after the wider (past the last run: a gap of its own)
+  const width = (from, to) => { let w = 0; for (let k = from; k < to; k++) w += (k > from ? gaps[k] : 0) + (advanceUnits(runs[k].text) / 1000) * SCRIPT_SCALE * (runs[k].bold ? BOLD_WIDTH : 1); return w }
+  const groupEnd = (k) => { let j = k; while (runs[j]?.script === runs[k].script) j++; return j }
+  for (let k = 0; k < runs.length; k++) {
+    if (runs[k].script !== 1) continue
+    const second = groupEnd(k)
+    if (runs[second]?.script !== -1) { k = second - 1; continue }
+    const end = groupEnd(second)
+    const first = width(k, second), next = width(second, end)
+    const lean = k ? gap(runs[second], runs[k - 1]) : 0
+    gaps[second] = lean - first
+    const rest = first - lean - next
+    if (rest > 0) gaps[end] = (gaps[end] ?? 0) + rest
+    k = end - 1
+  }
+  return gaps
 }
 
 const num = (v) => String(+v.toFixed(2))

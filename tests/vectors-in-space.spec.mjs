@@ -116,3 +116,26 @@ test('a comma typed with the caret still under a fraction bar brings up the righ
   await expectStatus(triple, 'correct');
   await expect(help).toHaveText('');
 });
+
+test('an inequality sign typed with the caret still under a fraction bar brings up the same line', async ({ page }) => {
+  // `pi/2<=theta<=pi`, the bounds of a region: `<` alone is enough, and the
+  // line stays while the field turns `<=` into `\le`.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const triple = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"]');
+  const help = triple.locator('.ap-fillin-help');
+  const field = triple.locator('math-field');
+  await focusMathField(page, field);
+  await page.keyboard.type('pi/2', { delay: 20 });
+  await expect(help).toHaveText('');
+  await page.keyboard.type('<=theta<=pi', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('\\frac{\\pi}{2\\le\\theta\\le\\pi}');
+  await expect(help).toHaveText(/right-arrow key .*inequality sign/);
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('pi/2', { delay: 20 });
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('<=theta<=pi', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('\\frac{\\pi}{2}\\le\\theta\\le\\pi');
+  await expect(help).toHaveText('');
+});

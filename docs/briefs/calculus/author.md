@@ -110,6 +110,19 @@ element the table does not cover; do not improvise one.
   keystrokes in `assets/js/lib/math/keyboard-writings.json`; if they are not
   there, list the keystrokes, key, and verdict in your account, and the parent
   adds them.
+- A list whose pin names its members ("Enter $M_x$ and $M_y,$ in that
+  order") is probed WITH its question, the seventh member of a case:
+  `["<response>","<key>","<form>","<mode or empty>","<accept or empty>",null,"<question>"]`.
+  Without it the tool grades exchanged names `correct` where the page
+  refuses them. The pin names the quantities in the key's order
+  (`calculus.md`, ruling 268).
+- An item with no form is probed with an unsimplified writing all the same
+  (`\frac{4x}{2}` for a bound $2x,$ the sum an identity collapses). One that
+  prints `correct` where simplifying is the work takes a form: try the
+  candidates of `math.md`'s table on the grader before you report that none
+  reaches it (Volume 3's 5.2, CP 5.7; 5.7's 375, 377, 383, 385).
+- A rounded key whose exact value ends one place later (0.3125 for 0.313)
+  carries the exact value in `accept` (`calculus.md`, ruling 252).
 - Hints: every item has one; it names the method or the place to look,
   never the result, the verdict of a true/false, a counterexample, or the
   worked example that answers the same question. A source hint is
@@ -133,6 +146,21 @@ element the table does not cover; do not improvise one.
   grades `incorrect` goes in `accept` (`calculus.md`, ruling 87).
 - A checkpoint's stem never prints the key of an earlier checkpoint on the
   page: name the earlier result and let the learner recompute it.
+- Nothing around an item gives what a later or an earlier item asks. Before
+  you finish, read every hint, `ariaLabel`, typing line, note, and printed
+  identity against every key of the page. A hint does not finish the step
+  that uses the key; an `ariaLabel` does not speak a bound the next item asks
+  ("where $x$ and $y$ run from 0 to 3" above the item on $r$; say what the
+  stem says); an identity's other side is not another item's limits
+  (Volume 3's 5.1, 5.3, and 5.7; `calculus.md`, rulings 260 and 265). A
+  typing line stands above the first item that needs it.
+- A stem whose key is read off a figure points at it in words the context
+  reader reads: "the graph above", "the figure above", "shown above" — not
+  "is given above". A stem that builds on a region drawn further up
+  the page prints its vertices or names that figure by what it shows: "the
+  same region as above" was a different triangle in one of 5.6's items. The
+  figure is in an item's identity only when it is bound: 5.3 had two items
+  the blind solve saw as one.
 - Shared given data stands once, in an instruction line above its stems.
 - Every corrected claim, value, or label has a visible `*Source note:*`
   line at the place as well as its footer clause; a punctuation-only
@@ -154,6 +182,15 @@ element the table does not cover; do not improvise one.
 - Before you finish, read down the page's multiple choices: the key's
   position varies wherever the options have no natural order, and no option
   prints a neighbouring item's key.
+
+- A source defect you claim is checked where it stands, in the raw CNXML
+  element or the art file, never in the preview, and the ledger quotes the
+  markup. 5.2's "missing bar" was in the CNXML as
+  `<menclose notation="left">`, and its page had a footer clause for a
+  correction nobody made.
+- The footer counts author items and does not describe them ("two of its
+  questions are written for this page from the section's own text";
+  `calculus.md`, ruling 84).
 
 ## Figures
 
@@ -191,6 +228,23 @@ rendered again. Volume 3's 4.6 drew a tangent plane with a dip, polygon edges
 as extra segments, and a surface lowered to match the art; all three were
 refused.
 
+A fitted curve is measured against the art along its whole length, corners
+and tips included; its coefficients keep full precision, and the ledger
+gives the greatest deviation in units. Compare the render with the art file
+at zoom, stroke by stroke: which axis is solid or dashed, bare ticks on the
+negative stubs, no tick beside an arrowhead, every leader ending on the thing
+it names. A label's variables are italic and its parentheses upright. A
+figure drawn differently from its art, for whatever reason, has a footer
+clause, and a corrected one a Source note and an entry for the Clerk; art
+that exists only in a solution is not drawn (`calculus.md`, "Figures").
+
+Before you call a drawing impossible, or accept one over 200 KB, look up the
+engine's options in `docs/subjects/math.md`, "Static figures": `light` and
+`faint` on a `parametric` curve, `knockout` on a `texts` entry, `samples` on
+a quadric, `"opaque":"glass"` for a solid seen through another,
+`"hidden":"show"` for an axis or its ticks behind a face, `turn` for part of
+a solid.
+
 Open the PDF page of every figure and table you make, and say in your account
 which pages you opened (4.6 had opened four, and its checker had to be told).
 
@@ -206,6 +260,9 @@ which pages you opened (4.6 had opened four, and its checker had to be told).
    last fix round, and a hint edit or a figure redrawn after it changes
    the item's hash and costs a second solve (5.1's and 5.2's five items in
    Chapter 5).
+   Then `npm run solve:emit -- <page> --out $SP/<dir>/packets --pages-out
+   $SP/<dir>/pages` must emit exactly the page's graded count from
+   `verify-section`: one fewer means that two items have one identity.
 2. Write `$SP/ledger-<N.M>.md`: for every graded item — source exercise or
    checkpoint id and number, component, key, form, your independent
    derivation in one line, probe results; for every figure — source figure

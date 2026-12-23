@@ -122,8 +122,9 @@ class FillInElement extends HTMLElement {
     this.feedback = feedback;
 
     // --- typing help -------------------------------------------------------
-    // One line, shown only while it applies: a comma or an equals sign typed
-    // with the caret still under a fraction's bar (lib/math/fraction-caret.mjs).
+    // One line, shown only while it applies: a comma, an equals sign,
+    // or an inequality sign typed with the caret still under a fraction's bar
+    // (lib/math/fraction-caret.mjs).
     // Its own polite region, so it is said once when it appears and the
     // verdict line stays the verdict's.
     const help = document.createElement('p');

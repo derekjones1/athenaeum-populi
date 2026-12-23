@@ -10,7 +10,7 @@
  *
  * buildGraph(props)  → { viewBox, width, height, ariaLabel, els, knockout }
  *   els: [{ tag, attrs, text? }] with JavaScript-style attribute names —
- *   a FLAT list; `knockout` ({ texts, dots } or null) names the tick-digit
+ *   a FLAT list; `knockout` ({ texts, dots, labels? } or null) names the tick-digit
  *   els every stroke passes behind and the hollow dots no stroke shows
  *   through, and figure-svg.mjs turns them into SVG children (a mask and a
  *   masked group) for every renderer.
@@ -302,8 +302,8 @@
  *             that draws nothing in the window throws; so does a `label`
  *             (name the curve with a texts entry). `areas` takes
  *             { function:<functions entry> } as a top or bottom.
- *   parametric: [{ x, y, from, to, var?, dashed?, arrows?, orientation? }]
- *            or [{ r, from, to, var?, dashed?, arrows?, orientation? }]
+ *   parametric: [{ x, y, from, to, var?, dashed?, arrows?, orientation?, light?, faint? }]
+ *            or [{ r, from, to, var?, dashed?, arrows?, orientation?, light?, faint? }]
  *             the curve (x(t), y(t)) for the parameter from `from` to `to`
  *             (both required, from < to; numbers, or text such as "2pi" and
  *             "-pi/2"), or the polar curve r(theta), a negative r drawn on
@@ -318,8 +318,19 @@
  *             head centred on the curve at each value, pointing the way the
  *             parameter increases; a value out of the window or at a cusp
  *             throws. An entry that draws nothing throws; so does a `label`.
- *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, italic?, bold?, fontSize? }]
+ *             light: true prints only the vertices the stroke needs: those
+ *             left out lie within LIGHT_TOLERANCE px of the printed path
+ *             (`thinned`). Sampling, heads, and label placement are the same.
+ *             faint: true → the gridline style, as on a segment: background
+ *             (a ruling), never dashed, no arrows or orientation, no
+ *             placement obstacle.
+ *   texts:   [{ at:[x,y], text, anchor?, dx?, dy?, italic?, bold?, fontSize?,
+ *               knockout? }]
  *             escape hatch for axis words, quadrant notes, etc.
+ *             knockout: true → every stroke passes BEHIND this label, as
+ *             behind a tick digit: a level's number ON its contour. The halo
+ *             is wide enough to close a digit's counter and the room between
+ *             two digits; the tint of an area and a plotted dot are not cut.
  */
 
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
@@ -789,12 +800,19 @@ export function buildGraph(props) {
 
   /** Draw a px polyline with optional arrowheads at either end, trimming the
       stroke back under each arrowhead. Shared by every curve family. */
-  function strokePolyline(pts, { dashed = false, startArrow = false, endArrow = false } = {}) {
+  function strokePolyline(pts, { dashed = false, startArrow = false, endArrow = false, light = false, faint = false } = {}) {
+    if (faint) {
+      // Background, like a gridline: no obstacle, and it moves no digit. A
+      // <path>, because custom.css pins the faint line, ellipse, and path to
+      // a screen hairline and names no polyline.
+      add('path', { d: (light ? thinned(pts) : pts).map((p, i) => `${i ? 'L' : 'M'} ${p.map(light ? fmtFine : fmt).join(' ')}`).join(' '), fill: 'none', stroke: 'currentColor', ...FAINT })
+      return
+    }
     let drawn = pts
     if (endArrow && drawn.length > 1) drawn = trimTailForArrow(drawn)
     if (startArrow && drawn.length > 1) drawn = trimTailForArrow([...drawn].reverse()).reverse()
     add('polyline', {
-      points: drawn.map((p) => p.map(fmt).join(',')).join(' '),
+      points: (light ? thinned(drawn) : drawn).map((p) => p.map(light ? fmtFine : fmt).join(',')).join(' '),
       fill: 'none', stroke: 'currentColor', strokeWidth: '1.8',
       strokeLinejoin: 'round', strokeLinecap: 'round',
       ...(dashed ? { strokeDasharray: '6 5' } : {}),
@@ -812,6 +830,7 @@ export function buildGraph(props) {
   }
 
   const fmt = (n) => +n.toFixed(1)
+  const fmtFine = (n) => +n.toFixed(2) // a `light` path's few vertices, where a tenth would tilt a long chord
   // The gridline style: thin, faint, never an obstacle. Gridlines draw in it,
   // and so do `faint` lines and circles (a polar grid's spokes and rings) —
   // custom.css pins exactly this opacity to a crisp screen hairline.
@@ -1105,7 +1124,7 @@ export function buildGraph(props) {
     if (!ar || typeof ar !== 'object' || Array.isArray(ar)) throw new Error(`${where} must be an object { top, bottom?, from, to }`)
     if (ar.label !== undefined) throw new Error(`${where}: an area cannot carry a label — name it with a texts entry`)
     if (ar.parametric !== undefined) {
-      if (!fillArea(parametricRegion(ar, where))) throw new Error(`${where} fills nothing in the window`)
+      if (!fillArea(parametricRegion(ar, where), ar.parametric.light === true || ar.inner?.light === true)) throw new Error(`${where} fills nothing in the window`)
       return
     }
     for (const key of Object.keys(ar)) {
@@ -1121,11 +1140,11 @@ export function buildGraph(props) {
     fillArea([...top, ...bottom.reverse()])
   })
   // Fill a closed ring of math points, clipped to the grid; false if nothing is left.
-  function fillArea(ring) {
+  function fillArea(ring, light = false) {
     const clipped = clipPolygonToRect(ring.map(px), gx0, gy0, gx1, gy1)
     const pts = []
-    for (const p of clipped) {
-      const q = p.map(fmt), last = pts.at(-1)
+    for (const p of light ? thinned(clipped) : clipped) {
+      const q = p.map(light ? fmtFine : fmt), last = pts.at(-1)
       if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q)
     }
     if (pts.length < 3) return false
@@ -2218,7 +2237,7 @@ export function buildGraph(props) {
   // for an area's boundary (parametricRegion) alike; sampleParametric is
   // sampleFunction's bisection with the parameter in place of x.
   function compiledParametric(entry, where) {
-    const KEYS = ['x', 'y', 'r', 'var', 'from', 'to', 'dashed', 'arrows', 'orientation']
+    const KEYS = ['x', 'y', 'r', 'var', 'from', 'to', 'dashed', 'arrows', 'orientation', 'light', 'faint']
     if (!entry || typeof entry !== 'object' || Array.isArray(entry)) throw new Error(`${where} must be an object { x, y, from, to } or { r, from, to }`)
     if (entry.label !== undefined) throw new Error(`${where}: a curve cannot carry a label — curve strokes draw no text; name it with a texts entry`)
     for (const key of Object.keys(entry)) {
@@ -2253,6 +2272,8 @@ export function buildGraph(props) {
     const from = parameter(entry.from, 'from'), to = parameter(entry.to, 'to')
     if (!(from < to)) throw new Error(`${where} needs from < to (the curve is traced as the parameter increases)`)
     if (![undefined, true, false, 'start', 'end'].includes(entry.arrows)) throw new Error(`${where} arrows must be true, false, 'start', or 'end'`)
+    if (![undefined, true, false].includes(entry.light)) throw new Error(`${where} light must be true or false`)
+    if (![undefined, true, false].includes(entry.faint)) throw new Error(`${where} faint must be true or false`)
     const o = entry.orientation
     if (![undefined, true, false].includes(o) && !Array.isArray(o)) throw new Error(`${where} orientation must be true or a list of parameter values`)
     const orientation = (o === true ? [(from + to) / 2] : o || []).map((value, i) => parameter(value, `orientation[${i}]`))
@@ -2307,6 +2328,11 @@ export function buildGraph(props) {
   parametric.forEach((entry, n) => {
     const where = `parametric[${n}]`
     const { pointAt, from, to, orientation } = compiledParametric(entry, where)
+    if (entry.faint) { // background, like a faint segment
+      if (entry.dashed) throw new Error(`${where}: faint strokes are never dashed`)
+      if (entry.arrows !== undefined && entry.arrows !== false) throw new Error(`${where}: a faint curve takes no arrowheads`)
+      if (orientation.length) throw new Error(`${where}: a faint curve takes no orientation heads`)
+    }
     let runs
     try {
       runs = sampleParametric(pointAt, { from, to, xLo: xMin, xHi: xMax, yLo: yMin, yHi: yMax, ux, uy })
@@ -2325,6 +2351,8 @@ export function buildGraph(props) {
       const wantArrows = pts.length > 2
       strokePolyline(pts, {
         dashed: !!entry.dashed,
+        light: entry.light === true,
+        faint: entry.faint === true,
         startArrow: wantArrows && i === 0 && (entry.arrows === true || entry.arrows === 'start'),
         endArrow: wantArrows && i === runs.length - 1 && (entry.arrows === true || entry.arrows === 'end'),
       })
@@ -2404,7 +2432,8 @@ export function buildGraph(props) {
   // so auto-placed labels route around them instead of printing through them.
   // They are still EMITTED after the placed labels, keeping element order
   // (and therefore serialized output) stable for unaffected figures.
-  const textAnnotations = texts.map((t) => {
+  const textAnnotations = texts.map((t, i) => {
+    if (![undefined, true, false].includes(t.knockout)) throw new Error(`texts[${i}].knockout must be true or false`)
     const p = px(t.at)
     const size = t.fontSize ? t.fontSize * fsScale : FS
     const attrs = {
@@ -2415,7 +2444,7 @@ export function buildGraph(props) {
       ...(t.bold ? { fontWeight: 'bold' } : {}),
     }
     labelBoxes.push(tightBox(+attrs.x, +attrs.y, mathMinus(t.text), t.anchor || 'start', size, !!t.italic, !!t.bold))
-    return { attrs, text: mathMinus(t.text) }
+    return { attrs, text: mathMinus(t.text), knockout: t.knockout === true }
   })
 
   // --- label placement -----------------------------------------------------
@@ -2630,7 +2659,11 @@ export function buildGraph(props) {
   }
 
   // --- 9. raw text annotations (attrs computed above, before placement) -----
-  for (const t of textAnnotations) add('text', t.attrs, t.text)
+  const knockedOut = [] // the entries with `knockout`: masked out of the strokes as the digits are (step 10)
+  for (const t of textAnnotations) {
+    add('text', t.attrs, t.text)
+    if (t.knockout) knockedOut.push(els.at(-1))
+  }
   drawLabelBars(els) // every placed label's `|` becomes a drawn bar
 
   // --- 10. tick-digit knockout ----------------------------------------------
@@ -2655,6 +2688,8 @@ export function buildGraph(props) {
   // hole (a curve drawn to its open end used to run to the dot's centre).
   // Not an option — `tickKnockout: false` is about the digits only.
   if (hollowDots.length) knockout = { texts: knockout?.texts ?? [], dots: hollowDots }
+  // A `texts` entry that asked for it: strokes, not tints, pass behind it.
+  if (knockedOut.length) knockout = { texts: [], dots: [], ...knockout, labels: knockedOut }
 
   // Fit pass: no label can clip, ever. Coordinates are untouched — only the
   // viewBox grows to cover what the placement pass let stick out.
@@ -3240,6 +3275,29 @@ export function buildNumberLine(props) {
 }
 const fmtN = (n) => String(+Number(n).toFixed(1))
 
+/** How far a `light` curve's dropped vertices may lie from its printed path, in px. */
+const LIGHT_TOLERANCE = 0.05
+/** The px path `pts` without the vertices it can spare (Ramer–Douglas–Peucker):
+    its ends stay, and every vertex left out lies within LIGHT_TOLERANCE of the
+    chord that replaces it. A closed path's equal ends are one point to measure from. */
+function thinned(pts) {
+  if (pts.length < 3) return pts
+  const keep = new Set([0, pts.length - 1]), spans = [[0, pts.length - 1]]
+  while (spans.length) {
+    const [i, j] = spans.pop()
+    const [ax, ay] = pts[i], dx = pts[j][0] - ax, dy = pts[j][1] - ay, dd = dx * dx + dy * dy
+    let worst = LIGHT_TOLERANCE, at = -1
+    for (let k = i + 1; k < j; k++) {
+      const ex = pts[k][0] - ax, ey = pts[k][1] - ay
+      const s = dd ? Math.min(1, Math.max(0, (ex * dx + ey * dy) / dd)) : 0
+      const d = Math.hypot(ex - s * dx, ey - s * dy)
+      if (d > worst) { worst = d; at = k }
+    }
+    if (at > 0) { keep.add(at); spans.push([i, at], [at, j]) }
+  }
+  return pts.filter((_, k) => keep.has(k))
+}
+
 // ---------------------------------------------------------------------------
 /**
  * buildFigure(props) — same contract as buildGraph, for plain geometric
@@ -3526,6 +3584,7 @@ export function buildFigure(props) {
     if (p.label) offsetText(c, [0, -1], p.label, 12)
   }
   for (const t of texts) {
+    if (t.knockout !== undefined) throw new Error('a texts entry takes knockout in a graph only')
     const c = px(t.at)
     add('text', {
       x: fmtN(c[0] + (t.dx || 0)), y: fmtN(c[1] + (t.dy || 0)),

@@ -42,14 +42,14 @@ vector calculus, and second-order differential equations.
   several variables, limits and continuity, partial derivatives, tangent
   planes and linear approximations, the chain rule, directional derivatives
   and the gradient, maxima/minima problems, and Lagrange multipliers.
-
-## Planned contents
-
 - **Multiple Integration** — double integrals over rectangular regions,
   double integrals over general regions, double integrals in polar
   coordinates, triple integrals, triple integrals in cylindrical and
   spherical coordinates, calculating centers of mass and moments of
   inertia, and change of variables in multiple integrals.
+
+## Planned contents
+
 - **Vector Calculus** — vector fields, line integrals, conservative vector
   fields, Green’s Theorem, divergence and curl, surface integrals, Stokes’
   Theorem, and the Divergence Theorem.

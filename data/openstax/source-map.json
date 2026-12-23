@@ -293,8 +293,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 4,
-      "mappedSections": 24
+      "localChapters": 5,
+      "mappedSections": 31
     }
   },
   "sections": [
@@ -5841,6 +5841,69 @@
       "moduleId": "m53943",
       "sourceTitle": "Lagrange Multipliers",
       "moduleSha256": "0ba0af5b71b3feab52992e1bbec014a458e1f78525dea9480f9074fca09c16d6"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.1",
+      "moduleId": "m53949",
+      "sourceTitle": "Double Integrals over Rectangular Regions",
+      "moduleSha256": "ab7c5c58355f2721f3d5be1f0fa0cbea169675def6a554ecd63ed6ddccec4897"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.2",
+      "moduleId": "m53963",
+      "sourceTitle": "Double Integrals over General Regions",
+      "moduleSha256": "b120f623de70751d4951594475d4b22f52e1d0300fecf89b35c8c614ade1baaf"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.3",
+      "moduleId": "m53966",
+      "sourceTitle": "Double Integrals in Polar Coordinates",
+      "moduleSha256": "a018399900e0e7fd38115a7c4edbbe519c26fe28dfed8a1f1b52fce7ca1a24bc"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.4",
+      "moduleId": "m53965",
+      "sourceTitle": "Triple Integrals",
+      "moduleSha256": "708393cea91fe4a123c97e11a8f198a1e67c66ac476de9b2a0ae695732efebd0"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/05-triple-integrals-in-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.5",
+      "moduleId": "m53967",
+      "sourceTitle": "Triple Integrals in Cylindrical and Spherical Coordinates",
+      "moduleSha256": "c396589b7918a9a51cd38151c434553f6a2fc7ca0d5aa1b770509cc8be530a72"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/06-calculating-centers-of-mass-and-moments-of-inertia.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.6",
+      "moduleId": "m53971",
+      "sourceTitle": "Calculating Centers of Mass and Moments of Inertia",
+      "moduleSha256": "495eace52e08c1391e228f7a0f319ede64018cbf99508106b5b1877f7c4d3acb"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "5.7",
+      "moduleId": "m53970",
+      "sourceTitle": "Change of Variables in Multiple Integrals",
+      "moduleSha256": "6a1ff762435673555f85981a2028d0fd0c88fac8785dcc213d44d6cae366f630"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

@@ -2542,3 +2542,37 @@ test('a full-turn arc is the whole circle, in a graph and in a figure', () => {
   assert.equal(p.length, 1);
   assert.equal(p[0].attrs.d.match(/ A /g).length, 2, 'two half arcs, neither with coincident ends');
 });
+
+// A `texts` entry's knockout (December 23, 2026; Volume 3, 5.1's contour map):
+// the level's number stands ON its curve, and the strokes pass behind it.
+test('texts knockout: strokes pass behind the label, tints and dots do not, and the default is as before', () => {
+  const spec = { ariaLabel: 't', xMin: -4, xMax: 4, yMin: -4, yMax: 4, unit: 30, tickLabels: true, areas: [{ top: 3, from: 1, to: 3 }], lines: [{ slope: 1 }], points: [{ at: [-2, 1], open: true }] };
+  const at = { at: [2, 1.9], text: '10', anchor: 'middle' };
+  const g = buildGraph({ ...spec, texts: [{ ...at, knockout: true }, { at: [-3, 3], text: 'note' }] });
+  const label = g.els.find((e) => e.text === '10');
+  assert.deepEqual(g.knockout.labels, [label], 'the SAME object as in els, and not the plain entry');
+  const nodes = figureNodes(g, 'k');
+  assert.deepEqual(nodes.map((n) => n.tag).slice(0, 3), ['mask', 'mask', 'g']);
+  const [inner, outer, group] = nodes;
+  assert.equal(inner.attrs.id, 'k-labels'); assert.equal(outer.attrs.id, 'k');
+  const [, halo, ...others] = inner.children;
+  assert.equal(others.length, 0);
+  assert.equal(halo.text, '10'); assert.equal(halo.attrs.x, label.attrs.x); assert.equal(halo.attrs.stroke, '#000');
+  assert.ok(Math.abs(Number(halo.attrs.strokeWidth) - 0.36 * Number(label.attrs.fontSize)) < 0.006);
+  assert.ok(!outer.children.some((n) => n.text === '10'));
+  // every stroke is behind both masks, the tint behind the digits' only
+  const tint = group.children.filter((n) => n.tag === 'polygon' && n.attrs.opacity === '0.12');
+  assert.equal(tint.length, 1);
+  const masked = group.children.filter((n) => n.tag === 'g');
+  assert.ok(masked.every((n) => n.attrs.mask === 'url(#k-labels)'));
+  assert.equal(tint.length + masked.length, group.children.length);
+  const flat = group.children.flatMap((n) => n.children ?? [n]);
+  assert.deepEqual(flat, g.els.filter((e) => STROKE_TAG.test(e.tag)), 'in the paint order they had');
+  assert.ok(nodes.includes(label), 'the label itself paints over them');
+  // off by default, and false is the default
+  assert.equal(buildGraph({ ...spec, texts: [at] }).knockout.labels, undefined);
+  assert.equal(toSvgString({ ...spec, texts: [{ ...at, knockout: false }] }), toSvgString({ ...spec, texts: [at] }));
+  assert.deepEqual(buildGraph({ ariaLabel: 't', ...GRID, texts: [{ ...at, knockout: true }] }).knockout.texts, [], 'with no digits too');
+  assert.throws(() => buildGraph({ ...spec, texts: [{ ...at, knockout: 'yes' }] }), /texts\[0\]\.knockout must be true or false/);
+  assert.throws(() => buildFigure({ ariaLabel: 't', xMin: 0, xMax: 4, yMin: 0, yMax: 4, texts: [{ ...at, knockout: true }] }), /knockout in a graph only/);
+});

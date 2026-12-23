@@ -3,18 +3,20 @@
  *
  * MathLive keeps the caret under the bar after `/`: `(2,pi/3,2)` typed
  * straight through puts `,2)` in the denominator, and the right-arrow key is
- * what leaves it. No answer on the site has a comma or an equals sign loose
- * in a denominator, so one there means the learner meant to be out of the
- * fraction — the field says so while they type, before any verdict
- * (fill-in.js; December 22, 2026).
+ * what leaves it. No answer on the site has a comma, an equals sign, or an
+ * inequality sign loose in a denominator, so one there means the learner meant
+ * to be out of the fraction — the field says so while they type, before any
+ * verdict (fill-in.js; December 22, 2026). The inequality signs joined for
+ * the bounds of a region, `pi/2<=theta<=pi` (Calculus Volume 3 chapter 5,
+ * December 23, 2026).
  *
- * A comma inside parentheses or brackets (`\frac{1}{f(x,y)}`), inside a
+ * A separator inside parentheses or brackets (`\frac{1}{f(x,y)}`), inside a
  * braced group (`{,}`, a subscript), or grouping the digits of a numeral
  * (`1,000`) is where it belongs.
  */
 
 export const FRACTION_CARET_HELP =
-  'Press the right-arrow key (→) to leave the fraction before typing a comma or =.';
+  'Press the right-arrow key (→) to leave the fraction before typing a comma, =, or an inequality sign.';
 
 /** The text of the braced group opening at `start`, or null if it never closes. */
 function group(latex, start) {
@@ -31,12 +33,16 @@ function group(latex, start) {
   return null;
 }
 
+/** An inequality sign as the field emits it (`<=` becomes `\le`), or as typed or pasted. */
+const ORDER_COMMAND = /^\\(?:leqslant|geqslant|leq|geq|le|ge|lt|gt)(?![a-zA-Z])/;
+
 function holdsLooseSeparator(denominator) {
   let braces = 0;
   let fences = 0;
   for (let i = 0; i < denominator.length; i += 1) {
     const ch = denominator[i];
     if (ch === '\\') {
+      if (!braces && !fences && ORDER_COMMAND.test(denominator.slice(i))) return true;
       // A command or an escaped character: `\{` is no group, `\ne` no sign.
       i += 1;
       continue;
@@ -46,7 +52,7 @@ function holdsLooseSeparator(denominator) {
     else if (ch === '(' || ch === '[') fences += 1;
     else if (ch === ')' || ch === ']') fences = Math.max(0, fences - 1);
     else if (!braces && !fences) {
-      if (ch === '=') return true;
+      if (/[=<>≤≥]/.test(ch)) return true;
       if (ch === ',') {
         const grouping = /\d$/.test(denominator.slice(0, i)) && /^\d{3}(?!\d)/.test(denominator.slice(i + 1));
         if (!grouping) return true;
@@ -56,7 +62,7 @@ function holdsLooseSeparator(denominator) {
   return false;
 }
 
-/** Does any fraction in `latex` hold a comma or an equals sign loose in its denominator? */
+/** Does any fraction in `latex` hold a comma, an equals sign, or an inequality sign loose in its denominator? */
 export function fractionHoldsSeparator(latex) {
   const text = String(latex ?? '');
   for (const match of text.matchAll(/\\[dt]?frac(?![a-zA-Z])\s*/g)) {

@@ -87,42 +87,49 @@ export function exerciseHash(rawShortcode) {
 }
 
 /**
- * Every answer-carrying exercise under `root`, in stable path order. An
+ * Every answer-carrying exercise on one page's `source`, in page order. An
  * exercise that names page context carries `reference` (the phrase and
  * direction) and, when it resolves, `dependency: { kind, line, raw }`; its
  * `hash` then covers the dependency's source too. A reference that resolves
  * to nothing keeps raw-only identity — the lint reports it as a defect.
+ * The content lint reads this as well, so that two items of one page with
+ * one identity are refused by the identity the ledger uses.
  */
+export function pageExercises(source) {
+  // Code fences are documentation ABOUT shortcodes, not exercises. Blank
+  // them in place so line numbers stay true to the file.
+  const cleaned = maskCode(source);
+  const lineOf = (index) => cleaned.slice(0, index).split('\n').length;
+  const onPage = [];
+  for (const kind of EXERCISE_KINDS) {
+    for (const sc of shortcodes(cleaned, kind)) onPage.push({ kind, ...sc });
+  }
+  onPage.sort((a, b) => a.index - b.index);
+  const blocks = figureLikeBlocks(cleaned, { exerciseSpans: onPage });
+  return onPage.map((sc) => {
+    const raw = cleaned.slice(sc.index, sc.end);
+    const reference = referencesContext(sc);
+    const block = dependencyOf(sc, blocks, reference);
+    return {
+      line: lineOf(sc.index),
+      kind: sc.kind,
+      hash: block ? exerciseHash(`${raw}\n${block.raw}`) : exerciseHash(raw),
+      params: sc.params,
+      inner: sc.inner,
+      raw,
+      ...(reference ? { reference } : {}),
+      ...(block ? { dependency: { kind: block.kind, line: lineOf(block.index), raw: block.raw } } : {}),
+    };
+  });
+}
+
+/** Every answer-carrying exercise under `root` (`pageExercises`), each with
+ * its `path`, in stable path order. */
 export function extractExercises(root) {
   const found = [];
   for (const file of walkMarkdown(root)) {
-    const source = readFileSync(file, 'utf8');
-    // Code fences are documentation ABOUT shortcodes, not exercises. Blank
-    // them in place so line numbers stay true to the file.
-    const cleaned = maskCode(source);
-    const lineOf = (index) => cleaned.slice(0, index).split('\n').length;
-    const onPage = [];
-    for (const kind of EXERCISE_KINDS) {
-      for (const sc of shortcodes(cleaned, kind)) onPage.push({ kind, ...sc });
-    }
-    onPage.sort((a, b) => a.index - b.index);
-    const blocks = figureLikeBlocks(cleaned, { exerciseSpans: onPage });
-    for (const sc of onPage) {
-      const raw = cleaned.slice(sc.index, sc.end);
-      const reference = referencesContext(sc);
-      const block = dependencyOf(sc, blocks, reference);
-      found.push({
-        path: relative(process.cwd(), file),
-        line: lineOf(sc.index),
-        kind: sc.kind,
-        hash: block ? exerciseHash(`${raw}\n${block.raw}`) : exerciseHash(raw),
-        params: sc.params,
-        inner: sc.inner,
-        raw,
-        ...(reference ? { reference } : {}),
-        ...(block ? { dependency: { kind: block.kind, line: lineOf(block.index), raw: block.raw } } : {}),
-      });
-    }
+    const path = relative(process.cwd(), file);
+    for (const exercise of pageExercises(readFileSync(file, 'utf8'))) found.push({ path, ...exercise });
   }
   return found.sort((a, b) => (a.path === b.path ? a.line - b.line : a.path < b.path ? -1 : 1));
 }

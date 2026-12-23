@@ -42,3 +42,9 @@ test('a form the grader does not know is named, never graded as no form', () => 
   assert.match(row.verdict, /unknown answerForm "interval"/);
   assert.equal(probe([['(-1,1)', '(-1,1)', 'decimal']])[0].verdict, 'correct');
 });
+
+test('a probe given the question reads a list by the names its pin gives', () => {
+  const swapped = ['M_y=2,M_x=5', '2,5', 'decimal', null, null, 'incorrect', 'Enter $M_x$ and $M_y,$ in that order.'];
+  assert.equal(probe([swapped])[0].verdict, 'incorrect');
+  assert.equal(probeMany([swapped], 3)[0].ok, true);
+});

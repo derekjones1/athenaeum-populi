@@ -14,10 +14,10 @@ const R = String.raw;
 
 test('every recorded keyboard writing is graded as the keystrokes meant', () => {
   assert.ok(cases.length > 250);
-  for (const { keys, latex, key, form, mode, verdict } of cases) {
+  for (const { keys, latex, key, form, mode, question, verdict } of cases) {
     assert.ok(latex, `${keys}: no LaTeX recorded`);
     for (const variables of [undefined, 'real']) {
-      assert.equal(checkAnswer(latex, key, { form, mode, variables }), verdict, `typed ${keys}, emitted ${latex}, key ${key}`);
+      assert.equal(checkAnswer(latex, key, { form, mode, question, variables }), verdict, `typed ${keys}, emitted ${latex}, key ${key}`);
     }
   }
 });

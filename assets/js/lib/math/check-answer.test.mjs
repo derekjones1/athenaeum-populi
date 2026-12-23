@@ -7859,3 +7859,343 @@ test('the sentences of a constant with a unit and of a pair in parentheses', asy
   assert.equal(describeFormFeedback('(2,1)', undefined, '1,2'), WRAPPED_PAIR_FEEDBACK);
   assert.notEqual(describeFormFeedback(R`\pi(\frac{40}{\pi})^2\cdot40\text{ cm}^3`, 'single-fraction', R`\frac{64000}{\pi}`), NUMBER_KEY_FEEDBACK);
 });
+
+test('a bound equal in another trigonometric writing is the same bound of a chained inequality', () => {
+  const R = String.raw;
+  const polar = R`0\le r\le\tan\theta\sec\theta`;
+  for (const [typed, key, verdict] of [
+    [R`0\le r\le\frac{\sin\theta}{\cos^2\theta}`, polar, 'correct'],
+    [R`0\le r\le\frac{\tan\theta}{\cos\theta}`, polar, 'correct'],
+    [R`\frac{\sin\theta}{\cos^2\theta}\ge r\ge0`, polar, 'correct'],
+    [R`0\le r\le\frac{4}{\csc\theta}`, R`0\le r\le4\sin\theta`, 'correct'],
+    [R`r\le\frac{4}{\csc\theta}`, R`r\le4\sin\theta`, 'correct'],
+    [R`0\le r<\frac{4}{\csc\theta}`, R`0\le r<4\sin\theta`, 'correct'],
+    // Another bound, another variable, another sign, a swapped or missing link.
+    [R`0\le r\le\frac{4}{\sec\theta}`, R`0\le r\le4\sin\theta`, 'incorrect'],
+    [R`1\le r\le\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+    [R`0\le s\le\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+    [R`0<r<\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+    [R`0\le r<\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+    [R`1\le r<\frac{4}{\csc\theta}`, R`0\le r<4\sin\theta`, 'incorrect'],
+    [R`\frac{\sin\theta}{\cos^2\theta}\le r\le0`, polar, 'incorrect'],
+    [R`r\ge\frac{4}{\csc\theta}`, R`r\le4\sin\theta`, 'incorrect'],
+    [R`r\le\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+    [R`\frac{\sin\theta}{\cos^2\theta}`, polar, 'incorrect'],
+  ]) for (const variables of [undefined, 'real']) assert.equal(checkAnswer(typed, key, { variables }), verdict, `${typed} | ${key}`);
+  assert.equal(checkAnswer(R`0\le\theta\le\pi,0\le r\le\frac{4}{\csc\theta}`, R`0\le r\le4\sin\theta,0\le\theta\le\pi`, { mode: 'unordered', variables: 'real' }), 'correct');
+});
+
+/** Rows of [response, key, options, verdict], graded under both rules for a variable. */
+const gradesAs = (rows) => {
+  for (const [typed, key, options, verdict] of rows) {
+    for (const variables of [undefined, 'real']) {
+      assert.equal(checkAnswer(typed, key, { ...options, variables }), verdict, `${typed} | ${key} | ${JSON.stringify(options)}`);
+    }
+  }
+};
+
+test('φ is a letter, never the golden ratio, and a bracket after θ, φ or ρ ends a bare argument', () => {
+  const R = String.raw;
+  const spherical = R`\rho\sin\varphi(\cos\theta+\sin\theta)`;
+  gradesAs([
+    [R`\rho\sin\varphi\cos\theta+\rho\sin\varphi\sin\theta`, spherical, {}, 'correct'],
+    [R`\rho\sin\phi\cos\theta+\rho\sin\phi\sin\theta`, spherical, {}, 'correct'],
+    [R`\rho(\sin\varphi\cos\theta+\sin\varphi\sin\theta)`, spherical, {}, 'correct'],
+    [R`\sin\varphi\cos\theta+\sin\varphi`, R`\sin\varphi(\cos\theta+1)`, {}, 'correct'],
+    [R`\cos\theta\cos\varphi+\cos\theta`, R`\cos\theta(\cos\varphi+1)`, {}, 'correct'],
+    [R`\theta\sin\rho+\sin\rho`, R`\sin\rho(\theta+1)`, {}, 'correct'],
+    [R`x\sin2\theta+\sin2\theta`, R`\sin2\theta(x+1)`, {}, 'correct'],
+    [R`\sin(\varphi(\cos\theta+1))`, R`\sin\varphi(\cos\theta+1)`, {}, 'incorrect'],
+    [R`\rho\sin\theta(\cos\varphi+\sin\varphi)`, spherical, {}, 'incorrect'],
+    [R`1.618033988749895`, R`\varphi`, {}, 'incorrect'],
+    [R`\frac{1+\sqrt{5}}{2}\cos\theta`, R`\varphi\cos\theta`, {}, 'incorrect'],
+    // A phase keeps the bracket: \pi and \omega are not on the list.
+    [R`\sin(\pi x-\pi)`, R`\sin\pi(x-1)`, {}, 'correct'],
+    [R`\cos(\omega t-\omega)`, R`\cos\omega(t-1)`, {}, 'correct'],
+  ]);
+});
+
+test('a bracket after numerals alone is the argument, or the factor the key has', () => {
+  const R = String.raw;
+  const key = R`\frac{3}{4}\ln(\frac{5}{3})+2(\ln2)^{2}-\ln2`;
+  gradesAs([
+    [R`\ln2(2\ln2-1)+\frac34\ln\frac53`, key, { form: 'exact' }, 'correct'],
+    [R`\ln2\left(2\ln2-1\right)+\frac34\ln\left(\frac53\right)`, key, { form: 'exact' }, 'correct'],
+    [R`\ln2(2\ln2+1)+\frac34\ln\frac53`, key, { form: 'exact' }, 'incorrect'],
+    // The argument, where the key has it.
+    [R`\ln2(2\ln2-1)`, R`\ln(2(2\ln(2)-1))`, { form: 'exact' }, 'correct'],
+    [R`\ln2(x+1)`, R`\ln(2x+2)`, {}, 'correct'],
+    [R`\ln2(x+1)`, R`(x+1)\ln(2)`, {}, 'correct'],
+    [R`\sin2(x+1)`, R`\sin(2x+2)`, {}, 'correct'],
+    [R`\sin2(x+1)`, R`(x+1)\sin(2)`, {}, 'correct'],
+    [R`\ln3(x+1)`, R`(x+1)\ln(2)`, {}, 'incorrect'],
+    // Written with its own parentheses, a wrong argument is never the product.
+    [R`\ln(2(2\ln2-1))`, R`2(\ln2)^{2}-\ln2`, { form: 'exact' }, 'incorrect'],
+    [R`\sin(2(x+1))`, R`(x+1)\sin(2)`, {}, 'incorrect'],
+  ]);
+});
+
+test("the Jacobian's own quotient is a label", () => {
+  const R = String.raw;
+  gradesAs([
+    [R`\frac{\partial(x,y)}{\partial(u,v)}=\frac32`, R`\frac{3}{2}`, { form: 'decimal-or-fraction' }, 'correct'],
+    [R`\frac{\partial\left(x,y\right)}{\partial\left(u,v\right)}=2uv`, '2uv', {}, 'correct'],
+    [R`\frac{\partial(x,y,z)}{\partial(\rho,\theta,\varphi)}=2`, '2', { form: 'decimal' }, 'correct'],
+    [R`\partial(x,y)/\partial(u,v)=2uv`, '2uv', {}, 'correct'],
+    [R`\frac{\partial(x,y)}{\partial(u,v)}=2u`, '2uv', {}, 'incorrect'],
+    [R`\frac{\partial(x,y,z)}{\partial(u,v,w)}=-2`, '2', { form: 'decimal' }, 'incorrect'],
+    [R`\frac{\partial(x,y)}{\partial(u,v)}=1+1`, '2', { form: 'decimal' }, 'form'],
+    // No label: nothing after it, letters that do not pair, a key that is an equation.
+    [R`\frac{\partial(x,y)}{\partial(u,v)}`, '2uv', {}, 'incorrect'],
+    [R`\frac{\partial(x,y)}{\partial(u,v,w)}=2uv`, '2uv', {}, 'incorrect'],
+    [R`\frac{\partial(x,y)}{\partial(u,v)}=2uv`, 'w=2uv', {}, 'incorrect'],
+  ]);
+});
+
+test("a center's coordinates may carry its labels, each with its own value", () => {
+  const R = String.raw;
+  const pair = R`(\frac{12}{5},\frac{6}{5})`;
+  const form = { form: 'decimal-or-fraction' };
+  gradesAs([
+    [R`\bar{x}=2.4,\bar{y}=1.2`, pair, form, 'correct'],
+    [R`\overline{x}=\frac{12}{5},\overline{y}=\frac65`, pair, form, 'correct'],
+    [R`\bar{y}=1.2,\bar{x}=2.4`, pair, form, 'correct'],
+    [R`x_c=2.4,y_{cm}=1.2`, pair, form, 'correct'],
+    ['xbar=2.4,ybar=1.2', pair, form, 'correct'],
+    [R`\left(\bar{x},\bar{y}\right)=\left(2.4,1.2\right)`, pair, form, 'correct'],
+    [R`(x_{c},y_{c})=(2.4,1.2)`, pair, form, 'correct'],
+    [R`(\bar{y},\bar{x})=(1.2,2.4)`, pair, form, 'correct'],
+    [R`x_c=\frac4\pi,y_c=\frac4\pi,z_c=\frac23`, R`(\frac{4}{\pi},\frac{4}{\pi},\frac{2}{3})`, { form: 'no-like-terms' }, 'correct'],
+    [R`(\bar{x},\bar{y})=(\frac{24}{10},1.2)`, pair, { form: 'lowest-terms' }, 'form'],
+    [R`\bar{x}=1.2,\bar{y}=2.4`, pair, form, 'incorrect'],
+    [R`(\bar{y},\bar{x})=(2.4,1.2)`, pair, form, 'incorrect'],
+    [R`(\bar{x},\bar{y})=(2.4,1.3)`, pair, form, 'incorrect'],
+    [R`(x_c,x_c)=(2.4,1.2)`, pair, form, 'incorrect'],
+    [R`(x,y,z)=(2.4,1.2)`, pair, form, 'incorrect'],
+    [R`\bar{x}=2.4`, '2.4', { form: 'decimal' }, 'correct'],
+    [R`\bar{x}=2.5`, '2.4', { form: 'decimal' }, 'incorrect'],
+    [R`\bar{x}=1.2+1.2`, '2.4', { form: 'decimal' }, 'form'],
+  ]);
+});
+
+test('a list typed with its names is read by the names', () => {
+  const R = String.raw;
+  const key = R`\frac{243}{10},\frac{486}{5},\frac{243}{2}`;
+  const form = { form: 'decimal-or-fraction' };
+  const asked = { ...form, question: 'Find the moments of inertia. Enter $I_x,$ $I_y,$ and $I_0,$ in that order, separated by commas.' };
+  const points = { form: 'decimal', question: 'Enter $T(1,0),$ $T(0,1),$ and $T(1,1),$ in that order, as points separated by commas.' };
+  const images = '(2,1),(-1,2),(1,3)';
+  gradesAs([
+    [R`I_{0}=121.5,I_{x}=24.3,I_{y}=97.2`, key, form, 'correct'],
+    [R`I_{0}=121.5,I_{x}=24.3,I_{y}=97.2`, key, asked, 'correct'],
+    [R`I_x=24.3,I_y=97.2,I_0=121.5`, key, asked, 'correct'],
+    [R`I_x=24.3,I_y=97.2,I_0=121.5`, '121.5,24.3,97.2', { form: 'decimal', question: 'Enter $I_0,$ $I_x,$ and $I_y,$ in that order.' }, 'correct'],
+    // The right numbers under the wrong names, once the question has named them.
+    [R`I_y=24.3,I_x=97.2,I_0=121.5`, key, asked, 'incorrect'],
+    [R`I_x=24.3,I_y=97.2,I_0=121.6`, key, asked, 'incorrect'],
+    [R`I_x=24.3,I_y=97.2`, key, asked, 'incorrect'],
+    ['T(1,0)=(2,1),T(0,1)=(-1,2),T(1,1)=(1,3)', images, { form: 'decimal' }, 'correct'],
+    [R`T\left(0,1\right)=\left(-1,2\right),T\left(1,0\right)=\left(2,1\right),T\left(1,1\right)=\left(1,3\right)`, images, points, 'correct'],
+    ['T(0,1)=(2,1),T(1,0)=(-1,2),T(1,1)=(1,3)', images, points, 'incorrect'],
+    // A key that lists equations keeps its own reading.
+    ['x=2,y=3', 'x=2,y=3', {}, 'correct'],
+    ['x=3,y=2', 'x=2,y=3', { mode: 'unordered' }, 'incorrect'],
+  ]);
+});
+
+test('an event, a density, a pair of letters, and an inverse transformation are labels', () => {
+  const R = String.raw;
+  const point = R`(\frac{x-2y}{3},\frac{x+y}{3})`;
+  const equations = R`u=\frac{x-2y}{3},v=\frac{x+y}{3}`;
+  const unordered = { mode: 'unordered' };
+  gradesAs([
+    [R`P[X+Y\le6]=0.45`, '0.45', { form: 'decimal' }, 'correct'],
+    [R`P\left\lbrack X+Y\le6\right\rbrack=.45`, '0.45', { form: 'decimal' }, 'correct'],
+    [R`P(X+Y\le6)\approx0.45`, '0.45', { form: 'decimal' }, 'correct'],
+    [R`P(X\le10,Y\ge5)=\frac{11}{39}`, R`\frac{11}{39}`, { form: 'decimal-or-fraction' }, 'correct'],
+    [R`P(X\le10,Y\ge5)=\frac{11}{38}`, R`\frac{11}{39}`, { form: 'decimal-or-fraction' }, 'incorrect'],
+    [R`P(X\le6)=2\cdot0.225`, '0.45', { form: 'decimal' }, 'form'],
+    [R`X+Y\le6`, '6', { form: 'decimal' }, 'incorrect'],
+    [R`\rho(x,y,z)=x^2+y^2`, 'x^{2}+y^{2}', {}, 'correct'],
+    [R`\rho(x,y,z)=x^2-y^2`, 'x^{2}+y^{2}', {}, 'incorrect'],
+    [R`\rho(x,y,z)`, 'x^{2}+y^{2}', {}, 'incorrect'],
+    [R`(u,v)=(\frac{x-2y}{3},\frac{x+y}{3})`, point, {}, 'correct'],
+    [R`(x,y)=(2u+v,3v)`, '(2u+v,3v)', {}, 'correct'],
+    [R`T^{-1}=(\frac{x-2y}{3},\frac{x+y}{3})`, point, {}, 'correct'],
+    [R`T^{-1}=(\frac{x+y}{3},\frac{x-2y}{3})`, point, {}, 'incorrect'],
+    [R`(v,u)=(\frac{x-2y}{3},\frac{x+y}{3})`, point, {}, 'incorrect'],
+    [R`T^{-1}(x,y)=(\frac{x-2y}{3},\frac{x+y}{3})`, equations, unordered, 'correct'],
+    [R`T^{-1}(x,y)=(\frac{x+y}{3},\frac{x-2y}{3})`, equations, unordered, 'incorrect'],
+    [R`(v,u)=(\frac{x+y}{3},\frac{x-2y}{3})`, equations, unordered, 'correct'],
+    [R`(v,u)=(\frac{x-2y}{3},\frac{x+y}{3})`, equations, unordered, 'incorrect'],
+    // An answer that is itself an equation or a relation is never cut.
+    [R`x^2+y^2=4`, '4', { form: 'decimal' }, 'incorrect'],
+    [R`x+y\le6`, R`x+y\le6`, {}, 'correct'],
+  ]);
+  assert.equal(checkFormAsGraded(R`P[X+Y\le6]=0.45`, 'decimal', '0.45'), true);
+});
+
+test('a hyperbolic identity in 1/u is not refused for the rounding of large values', () => {
+  const R = String.raw;
+  const key = R`\frac{2vw}{u^{2}}`;
+  gradesAs([
+    [R`\frac{2vw}{u^2}(\cosh^2(\frac1u)-\sinh^2(\frac1u))`, key, {}, 'correct'],
+    [R`\frac{2vw}{u^2}\cosh^2(\frac1u)-\frac{2vw}{u^2}\sinh^2(\frac1u)`, key, {}, 'correct'],
+    [R`\frac{2vw}{u^2}(\cosh^2(\frac1u)-1.001\sinh^2(\frac1u))`, key, {}, 'incorrect'],
+    [R`\frac{2vw}{u^2}(\cosh^2(\frac1u)-\sinh^2(\frac1u)+0.001)`, key, {}, 'incorrect'],
+    [R`\frac{2vw}{u^2}(\cosh^2(\frac1u)+\sinh^2(\frac1u))`, key, {}, 'incorrect'],
+    [R`\cosh^2(\frac1u)-\sinh^2(\frac1u)`, '1+u', {}, 'incorrect'],
+  ]);
+});
+
+test('a form reads each bound of an inequality by itself, and each member of a list of them', () => {
+  const R = String.raw;
+  const plane = R`0\le x\le9-r^{2}`;
+  const cone = R`0\le z\le r\cos\theta+3`;
+  const form = { form: 'no-like-terms' };
+  gradesAs([
+    [plane, plane, form, 'correct'],
+    [cone, cone, form, 'correct'],
+    [R`9-r^2\ge x\ge0`, plane, form, 'correct'],
+    [R`3+r\cos\theta\ge z\ge0`, cone, form, 'correct'],
+    [R`0\le x\le10-1-r^{2}`, plane, form, 'form'],
+    [R`10-1-r^{2}\ge x\ge0`, plane, form, 'form'],
+    [R`0+0\le x\le9-r^{2}`, plane, form, 'form'],
+    [R`0\le x\le9-r^{2}+0`, plane, form, 'form'],
+    [R`0\le x\le9-2r^{2}+r^{2}`, plane, form, 'form'],
+    [R`0\le x\le8-r^{2}`, plane, form, 'incorrect'],
+    [R`0<x<9-r^{2}`, plane, form, 'incorrect'],
+    // Two bounds with a constant each are two expressions, not like terms.
+    [R`1\le x\le9-r^{2}`, R`1\le x\le9-r^{2}`, form, 'correct'],
+    [R`1\le x\le10-1-r^{2}`, R`1\le x\le9-r^{2}`, form, 'form'],
+    [R`2-1\le x\le9-r^{2}`, R`1\le x\le9-r^{2}`, form, 'form'],
+    [R`9-3r^{2}\le z\le20-r^{2}`, R`9-3r^{2}\le z\le20-r^{2}`, form, 'correct'],
+    [R`x\le y\le2x+3x`, R`x\le y\le5x`, form, 'form'],
+    // One relation, and numeral bounds, which had their own reading.
+    [R`y\le9-r^{2}`, R`y\le9-r^{2}`, form, 'correct'],
+    [R`y\le10-1-r^{2}`, R`y\le9-r^{2}`, form, 'form'],
+    [R`0\le x\le1+\sqrt{2}`, R`0\le x\le1+\sqrt{2}`, form, 'correct'],
+    // A list of two chains, in order and not.
+    [`${plane},${cone}`, `${plane},${cone}`, form, 'correct'],
+    [`${cone},${plane}`, `${plane},${cone}`, { ...form, mode: 'unordered' }, 'correct'],
+    [R`0\le x\le10-1-r^{2},0\le z\le r\cos\theta+3`, `${plane},${cone}`, form, 'form'],
+    // The other forms that read one expression.
+    ...['simplified-radical', 'expanded', 'distributed'].map((token) => [plane, plane, { form: token }, 'correct']),
+    ...['single-term', 'expanded'].map((token) => [R`0\le x\le r^{2}`, R`0\le x\le r^{2}`, { form: token }, 'correct']),
+    [R`0\le x\le r\sqrt{8}`, R`0\le x\le2r\sqrt{2}`, { form: 'simplified-radical' }, 'form'],
+    [R`0\le x\le r(r+1)`, R`0\le x\le r^{2}+r`, { form: 'expanded' }, 'form'],
+    [R`0\le x\le r^{2}+r^{2}`, R`0\le x\le2r^{2}`, { form: 'single-term' }, 'form'],
+  ]);
+});
+
+test('a label that names the inverse of the Jacobian asked is another quantity', () => {
+  const R = String.raw;
+  const inverse = R`\frac{\partial(u,v)}{\partial(x,y)}=\frac32`;
+  const asked = R`\frac{\partial(x,y)}{\partial(u,v)}=\frac32`;
+  const key = R`\frac{3}{2}`;
+  const form = 'decimal-or-fraction';
+  const both = R`Find the Jacobian $J(u,v)=\frac{\partial(x,y)}{\partial(u,v)}$ of $T.$ Enter $J.$`;
+  const quotient = R`Find $\frac{\partial(x,y)}{\partial(u,v)}.$`;
+  const letter = 'Find $J(u,v).$';
+  gradesAs([
+    ...[both, quotient, letter].flatMap((question) => [
+      [inverse, key, { form, question }, 'incorrect'],
+      [asked, key, { form, question }, 'correct'],
+      [R`J=\frac32`, key, { form, question }, 'correct'],
+      [R`\frac32`, key, { form, question }, 'correct'],
+    ]),
+    [R`\frac{\partial\left(u,v\right)}{\partial\left(x,y\right)}=1.5`, key, { form, question: both }, 'incorrect'],
+    [R`\partial(u,v)/\partial(x,y)=1.5`, key, { form, question: both }, 'incorrect'],
+    [R`\frac{\partial(u,v)}{\partial(x,y)}=1+\frac12`, key, { form, question: both }, 'incorrect'],
+    // The inverse is what some questions ask.
+    [inverse, key, { form, question: R`Find $\frac{\partial(u,v)}{\partial(x,y)}.$` }, 'correct'],
+    [asked, key, { form, question: R`Find $\frac{\partial(u,v)}{\partial(x,y)}.$` }, 'incorrect'],
+    [R`\frac{\partial(\rho,\theta,\varphi)}{\partial(x,y,z)}=2`, '2', { question: R`Find $\frac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)}.$` }, 'incorrect'],
+    [R`\frac{\partial(x,y,z)}{\partial(\rho,\theta,\varphi)}=2`, '2', { question: R`Find $\frac{\partial(x,y,z)}{\partial(\rho,\theta,\phi)}.$` }, 'correct'],
+    // Named both ways or not at all, the question does not say which.
+    [inverse, key, { form, question: R`Given $\frac{\partial(x,y)}{\partial(u,v)}=\frac23,$ find $\frac{\partial(u,v)}{\partial(x,y)}.$` }, 'correct'],
+    [inverse, key, { form, question: 'Find the Jacobian of $T.$' }, 'correct'],
+    [inverse, key, { form }, 'correct'],
+  ]);
+});
+
+test('a list typed with the names its pin gives is read by name, whatever the name', () => {
+  const R = String.raw;
+  const pinOf = (names) => `Find them. Enter ${names.map((name) => `$${name},$`).join(' ')} in that order, separated by commas.`;
+  // Calculus Volume 3 §5.6, exercises 309a, 319a, 323b and 325a, on their keys and pins.
+  const items = [
+    [['M_x', 'M_y'], [R`\frac{81}{5}`, R`\frac{162}{5}`], 'decimal-or-fraction'],
+    [['I_x', 'I_y', 'I_0'], [R`\frac{243}{10}`, R`\frac{486}{5}`, R`\frac{243}{2}`], 'decimal-or-fraction'],
+    [['R_x', 'R_y', 'R_0'], [R`\frac{3\sqrt{21}}{7}`, R`\frac{6\sqrt{21}}{7}`, R`\frac{3\sqrt{105}}{7}`], 'exact'],
+    [['I_x', 'I_y', 'I_0'], ['88', '1560', '1648'], 'decimal'],
+    // Every other kind of name.
+    ...[['x', 'y'], [R`\rho`, R`\theta`], [R`\bar{x}`, R`\bar{y}`], [R`\overline{x}`, R`\overline{y}`], [R`\hat{x}`, R`\hat{y}`],
+      ['M_{xy}', 'M_{xz}'], [R`\sigma_x`, R`\sigma_y`], [R`I_\theta`, R`I_\rho`], ['m', R`\bar{x}`], ['f_x(2,-2)', 'f_y(2,-2)'],
+      [R`\frac{\partial z}{\partial x}`, R`\frac{\partial z}{\partial y}`]].map((names) => [names, ['2', '5'], 'decimal']),
+  ];
+  for (const [names, values, form] of items) {
+    const key = values.join(',');
+    const options = { form, question: pinOf(names) };
+    const own = names.map((name, i) => `${name}=${values[i]}`);
+    const swapped = names.map((name, i) => `${name}=${values[i === 0 ? 1 : i === 1 ? 0 : i]}`);
+    gradesAs([
+      [key, key, options, 'correct'],
+      [[values[1], values[0], ...values.slice(2)].join(','), key, options, 'incorrect'],
+      [own.join(','), key, options, 'correct'],
+      [[...own].reverse().join(','), key, options, 'correct'],
+      [swapped.join(','), key, options, 'incorrect'],
+      [[...swapped].reverse().join(','), key, options, 'incorrect'],
+    ]);
+  }
+  gradesAs([
+    [R`\bar{x}=2,\overline{y}=5`, '2,5', { question: pinOf([R`\overline{x}`, R`\overline{y}`]) }, 'correct'],
+    ['M_y=4+1,M_x=2', '2,5', { form: 'decimal', question: pinOf(['M_x', 'M_y']) }, 'form'],
+    // A name the pin does not give: the order typed, as before.
+    ['a=2,b=5', '2,5', { question: pinOf(['x', 'y']) }, 'correct'],
+    ['a=5,b=2', '2,5', { question: pinOf(['x', 'y']) }, 'incorrect'],
+  ]);
+});
+
+test('a key that carries its names takes them in any order', () => {
+  const R = String.raw;
+  gradesAs([
+    ['M_x=81,M_y=162', 'M_x=81,M_y=162', { form: 'decimal' }, 'correct'],
+    ['M_y=162,M_x=81', 'M_x=81,M_y=162', { form: 'decimal' }, 'correct'],
+    ['M_y=81,M_x=162', 'M_x=81,M_y=162', { form: 'decimal' }, 'incorrect'],
+    ['M_x=162,M_y=81', 'M_x=81,M_y=162', { form: 'decimal' }, 'incorrect'],
+    ['81,162', 'M_x=81,M_y=162', { form: 'decimal' }, 'correct'],
+    ['162,81', 'M_x=81,M_y=162', { form: 'decimal' }, 'incorrect'],
+    ['M_y=160+2,M_x=81', 'M_x=81,M_y=162', { form: 'decimal' }, 'form'],
+    [R`\overline{y}=5,\bar{x}=2`, R`\bar{x}=2,\bar{y}=5`, {}, 'correct'],
+    [R`\bar{y}=2,\bar{x}=5`, R`\bar{x}=2,\bar{y}=5`, {}, 'incorrect'],
+    ['y=5,z=2', 'x=2,y=5', {}, 'incorrect'],
+  ]);
+});
+
+test('the right pair in parentheses is never wrong against a list of two values', async () => {
+  const { WRAPPED_PAIR_FEEDBACK } = await import('./check-answer.mjs');
+  const R = String.raw;
+  // Calculus Volume 3 §5.6, exercise 339: a value with parentheses of its own.
+  const key = R`\frac{3\sqrt{2}}{2\pi},\frac{3(2-\sqrt{2})}{2\pi}`;
+  const list = R`Enter the exact values of $\overline{x}$ and $\overline{y},$ in that order, separated by a comma.`;
+  const pair = 'Enter the center of mass as an ordered pair.';
+  gradesAs([
+    [key, key, { form: 'exact', question: list }, 'correct'],
+    [`(${key})`, key, { form: 'exact', question: list }, 'form'],
+    [R`\left(${key}\right)`, key, { form: 'exact', question: list }, 'form'],
+    [`(${key})`, key, { form: 'exact' }, 'form'],
+    [`(${key})`, key, { form: 'exact', question: pair }, 'correct'],
+    [R`(\frac{3(2-\sqrt{2})}{2\pi},\frac{3\sqrt{2}}{2\pi})`, key, { form: 'exact', question: list }, 'incorrect'],
+    [R`(\frac{3(2-\sqrt{2})}{2\pi},\frac{3\sqrt{2}}{2\pi})`, key, { form: 'exact', question: pair }, 'incorrect'],
+    [R`((2-\sqrt{2})\pi,5)`, R`(2-\sqrt{2})\pi,5`, { form: 'exact', question: list }, 'form'],
+    ['(2,5)', '2,5', { form: 'decimal', question: list }, 'form'],
+    ['(2,5)', '2,5', { form: 'decimal', question: pair }, 'correct'],
+    ['(2,4+1)', '2,5', { form: 'decimal', question: pair }, 'form'],
+    ['[2,5]', '2,5', { form: 'decimal', question: pair }, 'form'],
+    ['(2,6)', '2,5', { form: 'decimal', question: pair }, 'incorrect'],
+    // Points in the key are points.
+    ['((1,2),(3,4))', '(1,2),(3,4)', {}, 'incorrect'],
+  ]);
+  assert.equal(describeFormFeedback(`(${key})`, 'exact', key), WRAPPED_PAIR_FEEDBACK);
+  assert.notEqual(describeFormFeedback('(2,4+1)', 'decimal', '2,5'), WRAPPED_PAIR_FEEDBACK);
+});

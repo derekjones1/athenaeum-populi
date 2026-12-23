@@ -233,7 +233,13 @@ function parseLatex(written) {
   // `\operatorname{arcoth}` and the logarithm form graded `incorrect`
   // against it (§6.9, December 21, 2026). The other five hyperbolic inverses
   // are read as written.
+  // `\varphi` is the engine's golden ratio, a NUMBER: `\sin\varphi` was the
+  // constant sin(1.618…), and a key in φ was compared at that one value. Its
+  // `\phi` is a letter, and the two are one letter here (preprocess folds
+  // them), so the letter is what the engine is given (Calculus Volume 3
+  // chapter 5, December 23, 2026).
   let expr = ce.parse(latex
+    .replace(/\\varphi(?![a-zA-Z])/g, '\\phi')
     .replace(/\\csc\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arccsc}')
     .replace(/\\coth\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arcoth}'));
   if (holdsUnreadInverse(expr.json)) expr = ce.box(readInverses(expr.json));
@@ -786,15 +792,22 @@ export function preprocess(raw) {
  * `\sin\frac{x}{3}(y+1)` keep the engine's reading.
  * Another trig head already ends a trig run in the engine (`\sin x\cos x`).
  * A bracketed group ends a run that holds a letter (`\cos x(x+\cos x)`,
- * `2\csc x(\csc^2x+\cot^2x)`); after numerals alone (`\sin 2(x+1)`) it is
- * still the argument.
+ * `2\csc x(\csc^2x+\cot^2x)`), and one that holds θ, φ or ρ
+ * (`\rho\sin\varphi(\cos\theta+\sin\theta)`, which the engine read as the sine
+ * of the product: Calculus Volume 3 §5.5, December 23, 2026); after numerals
+ * alone (`\sin 2(x+1)`) it is still the argument, unless the product is what
+ * equals the key (numeralArgumentClosed).
  */
 const TRIG_COMMAND_NAME = /^(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?$/;
 const BARE_ARGUMENT_HEAD = /\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?|ln|log)(?![a-zA-Z])/g;
 const GREEK_ATOMS = new Set(['pi', 'theta', 'vartheta', 'alpha', 'beta', 'gamma', 'delta', 'varepsilon', 'zeta', 'eta',
   'kappa', 'lambda', 'mu', 'nu', 'xi', 'rho', 'sigma', 'tau', 'phi', 'varphi', 'chi', 'psi', 'omega']);
+// The Greek letters that name an angle or a radius: a bracket after one ends
+// the argument, as after a Latin letter. `\pi` is a number, and `\omega(t-1)`,
+// `\pi(x-1)` are how a phase is written, so the rest keep the engine's reading.
+const ANGLE_LETTERS = new Set(['theta', 'vartheta', 'phi', 'varphi', 'rho']);
 const ARGUMENT_CLOSERS = new Set(['ln', 'log', 'lg', 'lb', 'exp', 'sqrt', 'frac', 'dfrac', 'tfrac', 'cfrac', 'cdot', 'times']);
-function closeTrigArguments(text) {
+function closeTrigArguments(text, numeralsToo = false) {
   if (!/\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)|ln|log)/.test(text)) return text;
   const skipSpaces = (at) => { while (text[at] === ' ') at += 1; return at; };
   // The end of a `^…` exponent (or a `_…` subscript) at `at` — a braced
@@ -895,6 +908,7 @@ function closeTrigArguments(text) {
         lettered = true;
       } else if (command && GREEK_ATOMS.has(command)) {
         at += command.length + 1;
+        if (ANGLE_LETTERS.has(command)) lettered = true;
       } else if (command && atoms === 0 && /^[tdc]?frac$/.test(command) && afterFraction(at) > 0) {
         at = afterFraction(at);
       } else {
@@ -902,7 +916,7 @@ function closeTrigArguments(text) {
         // is cos(x)·(x+1)); after numerals alone it is the argument's
         // (`\sin 2(x+1)`, `\sin 2\pi(x-1)` keep the engine's reading).
         const group = ch === '(' || ch === '[' || command === 'left';
-        closed = atoms > 0 && ((group && lettered) || (command !== null && !group
+        closed = atoms > 0 && ((group && (lettered || numeralsToo)) || (command !== null && !group
           && (ARGUMENT_CLOSERS.has(command) || (logarithm && TRIG_COMMAND_NAME.test(command)))));
         break;
       }
@@ -1594,6 +1608,36 @@ function transcendentalOverSymbol(expr) {
  * domain (an inverse hyperbolic cosine, x ≥ 1), that function decides. The
  * points below zero stay near it: the engine's `\cosh(-143)` is infinite.
  */
+/**
+ * How far floating point alone can put `expr` from its true value at
+ * `assignment`: { value, error }, the error of each part carried up through
+ * the sums, products, quotients, powers, and exponential functions it stands
+ * in. `\cosh^2\frac1u-\sinh^2\frac1u` is 1, but at u = 0.07 it is the
+ * difference of two numbers near 6×10¹¹, and the engine's value is off in the
+ * fourth decimal place; the unsimplified Jacobian
+ * `\frac{2vw}{u^2}(\cosh^2\frac1u-\sinh^2\frac1u)` graded `incorrect` against
+ * `\frac{2vw}{u^{2}}` (Calculus Volume 3 §5.7, December 23, 2026). A point
+ * where the two sides differ by no more than this neither refutes the pair
+ * nor counts for it.
+ */
+function roundoff(expr, assignment) {
+  const value = Math.abs(sampleValue(expr, assignment).re);
+  const own = Number.EPSILON * value;
+  const parts = (expr.ops ?? []).map((part) => roundoff(part, assignment));
+  const sum = parts.reduce((total, part) => total + part.error, 0);
+  const relative = parts.reduce((total, part) => total + (part.value > 0 ? part.error / part.value : 0), 0);
+  let error = own + sum;
+  if (['Multiply', 'Divide', 'Rational'].includes(expr.operator)) error = own + value * relative;
+  else if (expr.operator === 'Power' && parts.length === 2) error = own + value * relative * Math.max(1, parts[1].value);
+  else if (['Square', 'Cosh', 'Sinh', 'Exp'].includes(expr.operator)) error = own + 2 * value * Math.max(sum, expr.operator === 'Square' ? relative : 0);
+  return { value, error };
+}
+function withinRoundoff(studentExpr, answerExpr, assignment) {
+  const [student, answer] = [studentExpr, answerExpr].map((side) => ({ at: sampleValue(side, assignment), error: roundoff(side, assignment).error }));
+  const apart = Math.abs(student.at.re - answer.at.re);
+  return Number.isFinite(apart) && Math.abs(student.at.im) <= SAMPLE_TOLERANCE && Math.abs(answer.at.im) <= SAMPLE_TOLERANCE
+    && apart <= 4 * (student.error + answer.error);
+}
 const HYPERBOLIC_POINTS = [0.23, -0.61, 1.19, -0.07, 0.83, -0.37, 0.07, -0.53, 0.61, -0.23, 2.47, -0.46];
 const HYPERBOLIC_SAMPLES_REQUIRED = 5;
 function hyperbolicEquivalent(studentExpr, answerExpr) {
@@ -1605,7 +1649,7 @@ function hyperbolicEquivalent(studentExpr, answerExpr) {
       assignment[name] = HYPERBOLIC_POINTS[(i + 5 * j) % HYPERBOLIC_POINTS.length];
     });
     const verdict = samplePointVerdict(studentExpr, answerExpr, assignment);
-    if (verdict === 'disagree') return false;
+    if (verdict === 'disagree' && !withinRoundoff(studentExpr, answerExpr, assignment)) return false;
     if (verdict === 'agree') agreed += 1;
   }
   if (agreed < HYPERBOLIC_SAMPLES_REQUIRED) return numericallyEquivalent(studentExpr, answerExpr);
@@ -2559,6 +2603,20 @@ function equivalent(studentExpr, answerExpr) {
         && studentExpr.operator === answerExpr.operator
         && studentMembers.length === answerMembers.length
         && studentMembers.every((member, i) => equivalent(member, answerMembers[i]));
+    }
+    // Two inequalities written with the same relations and as many sides are
+    // the same when their sides are, each compared as an expression is: the
+    // engine boxes `2x\ge y\ge x^2` and `x^2\le y\le2x` alike, and compares
+    // two of them only as written, so an equal bound it does not fold —
+    // `\frac{\sin\theta}{\cos^2\theta}` for `\tan\theta\sec\theta`,
+    // `\frac{4}{\csc\theta}` for `4\sin\theta` — graded `incorrect`
+    // (Calculus Volume 3 §5.3, December 23, 2026). A chain is decided here;
+    // a single relation may still be the other rearranged, and goes on. A
+    // chain of mixed strictness, `0\le r<4x`, boxes as an `And` of two.
+    if (studentExpr.operator === answerExpr.operator && ['Less', 'LessEqual', 'And'].includes(answerExpr.operator)
+      && studentExpr.ops.length === answerExpr.ops.length) {
+      if (studentExpr.ops.every((side, i) => equivalent(side, answerExpr.ops[i]))) return true;
+      if (answerExpr.operator !== 'And' && answerExpr.ops.length > 2) return false;
     }
     // Equation-vs-equation takes the sound proportionality check; an
     // equation against anything else is never equivalent (the variable
@@ -8376,7 +8434,7 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   studentRaw = (answerRaw === undefined ? null : constantWithUnit(studentRaw, answerRaw))?.value ?? studentRaw;
   const list = answerRaw === undefined ? null : wrappedList(studentRaw, answerRaw);
   if (list !== null) {
-    if (list.count === 2) return WRAPPED_PAIR_FEEDBACK;
+    if (list.count === 2 && checkFormAsGraded(list.inner, spec, answerRaw)) return WRAPPED_PAIR_FEEDBACK;
     studentRaw = list.inner;
   }
   // A vector in the wrong writing is told which writing; a component left
@@ -8674,6 +8732,36 @@ function sameWrittenQuantity(side, given) {
 
 
 /**
+ * The letter a coordinate's label names, or null: a letter alone, or the
+ * letter of a center of mass, `\bar{x}`, `\overline{x}`, `x_c`, `x_{cm}`, and
+ * `xbar`, which is what the answer field makes of the word — it has no key
+ * for the bar (Calculus Volume 3 §5.6, December 23, 2026).
+ */
+const CENTER_LETTER = /^(?:\\(?:bar|overline)\s*(?:\{\s*([a-zA-Z])\s*\}|([a-zA-Z]))|([a-zA-Z])bar|([a-zA-Z])\s*_\s*(?:c|\{\s*(?:cm?|CM|\\(?:text|mathrm)\s*\{\s*(?:cm?|CM)\s*\})\s*\}))$/;
+function coordinateName(label) {
+  const text = label.trim();
+  const center = CENTER_LETTER.exec(text);
+  if (center) return center.slice(1).find(Boolean);
+  return new RegExp(`^${LABEL_LETTER}$`).test(text) ? text : null;
+}
+/** `(x,y)=(a,b)`, `(\bar{x},\bar{y})=(a,b)`: the members `x=a`, `y=b`, each name with its own value; or null. */
+function namedTuple(raw) {
+  const text = String(raw ?? '').replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '').trim();
+  const label = /^\(([^()]*)\)\s*=(?!=)\s*(?=\()/.exec(text);
+  if (!label) return null;
+  const names = splitTopLevelCommas(label[1]).map(coordinateName);
+  const values = delimitedMembers(text.slice(label[0].length));
+  if (values === null || names.length !== values.length || names.includes(null) || new Set(names).size !== names.length) return null;
+  return names.map((name, i) => `${name}=${values[i]}`);
+}
+/** `x_c=2.4` as `x=2.4`; any other member as it stands. */
+function plainCoordinate(member) {
+  const at = member.indexOf('=');
+  const center = at > 0 ? CENTER_LETTER.exec(member.slice(0, at).trim()) : null;
+  return center ? `${center.slice(1).find(Boolean)}${member.slice(at)}` : member;
+}
+
+/**
  * The coordinates of a solution typed as labelled equations — `x=6, y=1`, or
  * `(x=6, y=1)` — or null. A system's solution is keyed as the ordered pair
  * `(6,1)`, and the labelled spelling, the one a learner naturally types,
@@ -8689,7 +8777,7 @@ function sameWrittenQuantity(side, given) {
 function labelledCoordinates(raw, arity) {
   const text = String(raw ?? '').replace(/\\left\s*|\\right\s*/g, '').trim();
   if (!text.includes('=')) return null;
-  const parts = (text.startsWith('(') && delimitedMembers(text)) || splitTopLevelCommas(text);
+  const parts = (namedTuple(text) ?? ((text.startsWith('(') && delimitedMembers(text)) || splitTopLevelCommas(text))).map(plainCoordinate);
   const readings = arity === undefined || parts.length === arity ? [parts] : groupedReadings(parts, arity);
   for (const reading of readings) {
     const labelled = reading.map((part) => part.trim().match(LABELLED_MEMBER));
@@ -8698,7 +8786,7 @@ function labelledCoordinates(raw, arity) {
     if (new Set(letters).size !== letters.length) continue;
     // A polar pair is keyed (r,θ), so `\theta=…, r=…` is the same pair.
     const polar = letters.length === 2 && letters.includes('r') && letters.includes('\\theta');
-    const ordered = letters.every((letter) => 'xyz'.includes(letter))
+    const ordered = letters.every((letter) => 'xyz'.includes(letter)) || letters.every((letter) => 'uvw'.includes(letter))
       ? [...labelled].sort((a, b) => a[1].localeCompare(b[1]))
       : polar ? [...labelled].sort((a, b) => Number(b[1] === 'r') - Number(a[1] === 'r'))
         : labelled;
@@ -9197,6 +9285,29 @@ function checkFormToken(studentRaw, token, answerRaw) {
 }
 
 /**
+ * The tokens that read ONE expression's terms or factors. Read whole, an
+ * inequality with a letter in a bound was split at its top-level signs as if
+ * it were one sum: `0\le x\le9-r^{2}` is not the terms `0\le x\le9` and
+ * `-r^2`, but `no-like-terms` took the first for a written zero term and
+ * refused the key itself, while `1\le x\le10-1-r^{2}` hid one of its two
+ * constants behind the relation and graded `correct` (Calculus Volume 3 §5.5,
+ * December 23, 2026). Each side is judged by itself; a side that is one
+ * letter, the bounded variable, is not judged. A solution set with numeral
+ * bounds keeps its own reading (ENDPOINT_FORM_TOKENS), which exempts the
+ * quantity of an estimate.
+ */
+const RELATION_SIDE_TOKENS = new Set(['simplified-radical', 'no-like-terms', 'single-term', 'exact', 'exact-radical', 'expanded',
+  'distributed', 'polynomial', 'single-power', 'reduced-fraction', 'no-trig-products']);
+/** The sides of an inequality, simple or chained, but for a lone letter — or null when the writing is not one. */
+function inequalitySides(latex) {
+  const text = preprocess(latex ?? '').replace(/\\left\s*|\\right\s*/g, '').trim();
+  if ([OR_CONNECTIVE, AND_CONNECTIVE].some((connective) => splitAtTopLevel(text, connective).length > 1)) return null;
+  const sides = splitAtTopLevel(text, ORDER_RELATION);
+  if (sides.length < 2 || sides.some((side) => !side)) return null;
+  return sides.filter((side) => !new RegExp(`^${SUBSCRIPTED_LETTER}$`).test(side));
+}
+
+/**
  * Is `studentRaw` written in every form its exercise requires? Value equality
  * is checked separately — this only reads the shape. A value form on an
  * inequality or interval is required of each number it bounds with
@@ -9253,6 +9364,8 @@ export function checkForm(studentRaw, spec, answerRaw) {
     && !EQUATION_FORM_TOKENS.has(token) && !SOLVED_TOKEN.test(token);
   const endpoints = coordinates === null && tokens.some((token) => ENDPOINT_FORM_TOKENS.has(token))
     ? solutionSetEndpoints(studentRaw, answerRaw) : null;
+  const relationSides = coordinates === null && tokens.some((token) => RELATION_SIDE_TOKENS.has(token))
+    ? inequalitySides(studentRaw) : null;
   // A polynomial shape token reads each side of an equation key (SIDE_FORM_TOKENS).
   const equationSides = coordinates === null && answerRaw !== undefined
     && tokens.some((token) => SIDE_FORM_TOKENS.has(token)) && topLevelEquationSides(preprocess(answerRaw)) !== null
@@ -9263,6 +9376,9 @@ export function checkForm(studentRaw, spec, answerRaw) {
     }
     if (endpoints !== null && ENDPOINT_FORM_TOKENS.has(token)) {
       return endpoints.every((bound) => checkFormToken(bound, token, answerRaw));
+    }
+    if (relationSides !== null && RELATION_SIDE_TOKENS.has(token)) {
+      return relationSides.every((side) => checkFormToken(side, token, answerRaw));
     }
     if (perCoordinate(token)) {
       // A coordinate the key itself rounds to a decimal is a number, not a
@@ -9410,7 +9526,9 @@ const writesY = (latex) => latex.replace(/\\[a-zA-Z]+/g, ' ').includes('y');
  * against a key in `\alpha` are the products they were.
  */
 const GREEK_FUNCTION_LETTER = String.raw`\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|varsigma|tau|upsilon|phi|varphi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Sigma|Upsilon|Phi|Psi|Omega)(?![a-zA-Z])`;
-const GREEK_APPLICATION = String.raw`(${GREEK_FUNCTION_LETTER})\s*(?:_\{p+\})?\s*(?:\\left\s*)?\(\s*[a-zA-Z]\s*(?:\\right\s*)?\)`;
+// A density has two arguments or three, `\rho(x,y,z)=x^2+y^2` (Volume 3 §5.6).
+const GREEK_ARGUMENT = String.raw`(?:[a-zA-Z]|${GREEK_FUNCTION_LETTER})`;
+const GREEK_APPLICATION = String.raw`(${GREEK_FUNCTION_LETTER})\s*(?:_\{p+\})?\s*(?:\\left\s*)?\(\s*${GREEK_ARGUMENT}(?:\s*,\s*${GREEK_ARGUMENT})*\s*(?:\\right\s*)?\)`;
 const GREEK_APPLICATION_LABEL_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*=(?![=<>])`);
 const GREEK_APPLICATION_ONLY_RE = new RegExp(String.raw`^\s*${GREEK_APPLICATION}\s*$`);
 const writesGreek = (text, letter) => new RegExp(String.raw`${letter.replace(/\\/g, '\\\\')}(?![a-zA-Z])`).test(text);
@@ -9514,12 +9632,13 @@ function readLabelChain(latex, answerRaw) {
  * `a_N=2` are read (Calculus Volume 3 chapter 3, December 22, 2026). The norm
  * of ONE letter — double bars, or single bars around an application
  * `|v(t)|` — and one `\text{word}` before the only `=` are stripped;
- * `a_{\text{N}}=` becomes `a_{N}=`, the label the readers below know. Only
+ * `a_{\text{N}}=` becomes `a_{N}=`, the label the readers below know. So is
+ * one letter under a bar, `\bar{x}=`, or `xbar=` as the field has it. Only
  * against a key that is no equation (the callers' own condition), so
  * `|x|=5` stays an equation everywhere.
  */
 const NORM_BAR = String.raw`(?:\\\||\\[lr]?Vert(?![a-zA-Z])\s*)`;
-const NAMED_LABEL = new RegExp(String.raw`^\s*(?:${NORM_BAR}\s*[a-zA-Z](?:'|\^\{?\\prime\}?)*\s*(?:\(\s*[a-zA-Z0-9]\s*\))?\s*${NORM_BAR}`
+const NAMED_LABEL = new RegExp(String.raw`^\s*(?:\\(?:bar|overline)\s*(?:\{\s*[a-zA-Z]\s*\}|[a-zA-Z])|[a-zA-Z]bar|${NORM_BAR}\s*[a-zA-Z](?:'|\^\{?\\prime\}?)*\s*(?:\(\s*[a-zA-Z0-9]\s*\))?\s*${NORM_BAR}`
   + String.raw`|\|\s*[a-zA-Z](?:'|\^\{?\\prime\}?)*\s*\(\s*[a-zA-Z0-9]\s*\)\s*\|`
   + String.raw`|\\text\{\s*[a-zA-Z][a-zA-Z ]*\})\s*=(?![=<>])\s*`);
 const UPRIGHT_SUBSCRIPT_LABEL = /^(\s*[a-zA-Z])_\{\s*\\(?:text|mathrm|textbf|mathbf)\s*\{\s*([a-zA-Z0-9]+)\s*\}\s*\}(\s*=(?![=<>]))/;
@@ -9650,6 +9769,9 @@ function readsEquations(spec) {
 // `\pi`, which is a number, not a name.
 const GREEK_LABEL_LETTER = String.raw`\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|vartheta|iota|kappa|lambda|mu|nu|xi|rho|sigma|tau|upsilon|phi|varphi|chi|psi|omega)(?![a-zA-Z])`;
 const LABEL_LETTER = String.raw`(?:[a-zA-Z]|${GREEK_LABEL_LETTER})`;
+// The same two for text whose spaces and braces are gone.
+const GREEK_LETTER_BARE = GREEK_LABEL_LETTER.replaceAll('(?![a-zA-Z])', '');
+const LABEL_LETTER_BARE = LABEL_LETTER.replaceAll('(?![a-zA-Z])', '');
 const SUBSCRIPTED_LETTER = String.raw`${LABEL_LETTER}(?:_(?:[a-zA-Z0-9]|\{\s*[a-zA-Z0-9]+\s*\}))?`;
 // A coordinate's label in labelledCoordinates(): one letter, or a Greek
 // one — the polar pair typed `r=9.8489,\theta=203.96^\circ` graded
@@ -9666,7 +9788,9 @@ const TRAILING_VARIABLE_LABEL = new RegExp(String.raw`(?<![=<>!])=\s*${SUBSCRIPT
  * each at a point too (`…(2,-2)=`, `…|_{(2,-2)}=`); `f_x(x,y)=…`,
  * `f_x(2,-2)=…`, `F_\theta=…`; the differential and the increment, `dz=…`,
  * `\Delta z=…`; `dS/dt=…` with its slash flat, as pasted text has it; the directional derivative, `D_uf=…`,
- * `D_{\mathbf{u}}f(3,4)=…`. Each graded `incorrect`, `form` or `invalid`
+ * `D_{\mathbf{u}}f(3,4)=…`; and the Jacobian's quotient,
+ * `\frac{\partial(x,y)}{\partial(u,v)}=…`, two letters over two or three over
+ * three (chapter 5, December 23, 2026). Each graded `incorrect`, `form` or `invalid`
  * where `f_x=…` and `\frac{df}{dx}=…` were read (Calculus Volume 3 chapter
  * 4, December 22, 2026).
  *
@@ -9675,7 +9799,8 @@ const TRAILING_VARIABLE_LABEL = new RegExp(String.raw`(?<![=<>!])=\s*${SUBSCRIPT
  * is graded as if typed alone. The name is not compared with anything, as
  * `f_x=`'s never was: the key's value under the wrong derivative's name
  * (`f_y=` for $f_x$) is `correct`, and another derivative's value is wrong
- * under any name. `label\approx…` leaves the `\approx` for the rounded-key
+ * under any name — but for the inverse of the Jacobian asked
+ * (labelsInverseJacobian). `label\approx…` leaves the `\approx` for the rounded-key
  * reading. A `differential` item reads its own `d<letter>=`
  * (differentialVerdict), so its response is left alone.
  */
@@ -9701,6 +9826,10 @@ const DERIVATIVE_LABEL_RE = (() => {
     String.raw`${letter}_(?:\{${letter}*${greek}${letter}*\}|${greek})(?:${list})?`,
     String.raw`${greek}_(?:\{${letter}+\}|${letter})(?:${list})?`,
     String.raw`(?:d|\\Delta)${letter}(?:${list})?`,
+    ...[1, 2].flatMap((more) => {
+      const letters = String.raw`\\partial\(${letter}(?:,${letter}){${more}}\)`;
+      return [String.raw`${fraction}\{${letters}\}\{${letters}\}`, `${letters}/${letters}`];
+    }),
     String.raw`D_(?:\{${direction}\}|${direction})${letter}(?:${list})?`,
   ].join('|')})$`);
 })();
@@ -9731,6 +9860,35 @@ function afterDerivativeLabel(member, ofNumber) {
   if (DERIVATIVE_LABEL_RE.test(head)) return rest.trim();
   return ofNumber && (RELATIVE_CHANGE_LABEL_RE.test(head.replace(/\\[lr]?vert(?![a-zA-Z])/g, '|'))
     || (at[0] !== '=' && VALUE_AT_POINT_RE.test(head))) ? rest.trim() : null;
+}
+/**
+ * Does the response label its value as the INVERSE of the Jacobian its
+ * question asks for — `\frac{\partial(u,v)}{\partial(x,y)}=\frac32` where the
+ * question names `\frac{\partial(x,y)}{\partial(u,v)}`, or only `J(u,v)`,
+ * the same quantity? The two are reciprocals, so the right number under that
+ * name is a wrong statement (Calculus Volume 3 §5.7, December 23, 2026). The
+ * letters are compared as sets: one list's order is not judged. A question
+ * that names both Jacobians, or neither, does not say which is asked, and the
+ * label is dropped unread as every derivative's is.
+ */
+const jacobianText = (written) => String(written ?? '').replace(/∂/g, '\\partial')
+  .replace(/\\(?:left|right|displaystyle)(?![a-zA-Z])|\\[,;:! ]|[\s~]/g, '')
+  .replace(/\\varphi|[φϕ]/g, '\\phi').replace(/θ/g, '\\theta').replace(/ρ/g, '\\rho');
+const JACOBIAN_QUOTIENT = /(?:\\[tdc]?frac\{)?\\partial\(([^()]*,[^()]*)\)(?:\}\{|\/)\\partial\(([^()]*,[^()]*)\)\}?/g;
+const letterSet = (list) => list.split(',').sort().join(',');
+function labelsInverseJacobian(studentRaw, answerRaw, question) {
+  if (!question || !/\\partial|∂/.test(String(studentRaw ?? '')) || String(answerRaw ?? '').includes('=')) return false;
+  const quotients = (written) => [...jacobianText(written).matchAll(JACOBIAN_QUOTIENT)].map((m) => [letterSet(m[1]), letterSet(m[2])]);
+  const named = quotients(question);
+  const functions = [...jacobianText(question).matchAll(/(?<![a-zA-Z\\])J\(([^()]*,[^()]*)\)/g)].map((m) => letterSet(m[1]));
+  return splitTopLevelCommas(String(studentRaw)).some((member) => {
+    const at = member.search(/=|\\approx(?![a-zA-Z])|≈/);
+    const [label] = at > 0 && afterDerivativeLabel(member, false) !== null ? quotients(member.slice(0, at)) : [];
+    if (!label) return false;
+    const [above, below] = label;
+    const asked = named.some(([n, d]) => n === above && d === below) || functions.includes(below);
+    return !asked && (named.some(([n, d]) => n === below && d === above) || functions.includes(above));
+  });
 }
 /** The response with the derivative labels of its members dropped — itself when it has none. */
 function withoutDerivativeLabels(studentRaw, answerRaw, spec) {
@@ -9787,6 +9945,7 @@ export function checkFormAsGraded(raw, spec, answerRaw) {
   // (wholeNumeralVerdict), so a stem's printed "0.000" reaches the grader.
   if (answerRaw !== undefined && wholeNumeralVerdict(raw, answerRaw, { form: spec }) === 'correct') return true;
   raw = withoutDerivativeLabels(raw, answerRaw, spec);
+  raw = afterProbabilityLabel(raw, answerRaw) ?? raw;
   return formAcceptedAsWritten(preprocess(raw ?? ''), spec, answerRaw);
 }
 
@@ -9956,13 +10115,26 @@ function flatRate(studentRaw) {
  * two are also a point or an interval, which a pair of solutions is not, so
  * the right pair is `form` (Calculus Volume 3 §4.8, December 22, 2026). Every
  * key member is a constant, so a key of points, equations or expressions, a
- * vector, a point and an interval keep their readings.
+ * vector, a point and an interval keep their readings. A member's own
+ * parentheses, `\frac{3(2-\sqrt{2})}{2\pi}`, are arithmetic: they made the key
+ * "not a list", and the right pair in parentheses `incorrect` (§5.6, exercise
+ * 339, December 23, 2026). A pin that asks for a pair or a point takes one.
  */
+const PAIR_PIN = /\bordered pair\b|\bas a (?:pair|point)\b|\bthe point\b/;
+function asksForPair(question) {
+  const text = String(question ?? '');
+  const from = text.lastIndexOf('Enter');
+  return from >= 0 && PAIR_PIN.test(text.slice(from)) && !/\bseparated by\b|\bnot\b/.test(text.slice(from));
+}
 function wrappedList(studentRaw, answerRaw) {
   if (studentRaw == null || answerRaw == null) return null;
   const members = splitTopLevelCommas(String(answerRaw));
   if (members.length < 2 || commasAreAllGrouping(answerRaw)) return null;
-  if (members.some((member) => !member || /[=<>()[\]a-df-zA-Z\\]/.test(member.replace(CONSTANT_COMMANDS, ' ')))) return null;
+  const arithmetic = (member) => {
+    const bare = member.replace(/\\(?:left|right)(?![a-zA-Z])/g, '').trim();
+    return /\([^()]*,/.test(bare) || bare.split('(').length !== bare.split(')').length ? member : bare.replace(/[()]/g, ' ');
+  };
+  if (members.some((member) => !member || /[=<>()[\]a-df-zA-Z\\]/.test(arithmetic(member).replace(CONSTANT_COMMANDS, ' ')))) return null;
   const text = String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '').trim();
   const closing = { '(': ')', '[': ']' }[text[0]];
   if (!closing || text.at(-1) !== closing || groupEnd(text, 0, `${text[0]}${closing}`) !== text.length - 1) return null;
@@ -12243,10 +12415,11 @@ const basisLettersFor = (components) => ['i', 'j', 'k'].filter((letter) => !comp
  * before `=` and the tuple (`Q(0,2)`, `P_1(1,2,3)`, `Q=(0,2)`) is a label,
  * and the tuple is what is graded. `Q(0,2)` was `incorrect`, and `D(6,1)`
  * `form` with the derivative's sentence — D is the engine's derivative
- * operator — whatever its coordinates. Returns the tuple, or null: a
+ * operator — whatever its coordinates. An inverse transformation before `=`,
+ * `T^{-1}=(…)`, is one too. Returns the tuple, or null: a
  * lower-case `f(2)` and every other key are read as before.
  */
-const POINT_LETTER = /^\s*[A-Z](?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?\s*=?\s*(?=(?:\\left\s*)?\()/;
+const POINT_LETTER = /^\s*[A-Z](?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?\s*(?:(?:\^\s*\{\s*-\s*1\s*\}\s*)?=|)\s*(?=(?:\\left\s*)?\()/;
 function letteredPoint(studentRaw, answerRaw) {
   if (answerRaw == null || studentRaw == null) return null;
   const unlettered = (piece) => {
@@ -12264,6 +12437,144 @@ function letteredPoint(studentRaw, answerRaw) {
   const members = splitTopLevelCommas(String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, ''));
   const read = members.map(unlettered);
   return read.some((member) => member !== null) ? read.map((member, i) => member ?? members[i]).join(',') : null;
+}
+
+/**
+ * A probability typed with its event, `P(X\le10,Y\ge5)=\frac{11}{39}`,
+ * `P[X+Y\le6]=0.45`: against a key that is one number, what follows the sign
+ * after the brackets, or null. The event is compared with nothing, as no
+ * label's name is. A bracket with no relation in it is an ordinary
+ * application (`P(3)=…`), and a key that states a relation or an equation is
+ * never read so (Calculus Volume 3 §5.2, December 23, 2026).
+ */
+const PROBABILITY_HEAD = /^\s*(?:P|\\Pr(?![a-zA-Z])|\\(?:mathbb|mathrm|operatorname)\s*\{\s*P\s*\})\s*(?=[([])/;
+const RELATION_WRITTEN = /[=<>≤≥]|\\(?:leq?|geq?|leqslant|geqslant|lt|gt|neq?)(?![a-zA-Z])/;
+function afterProbabilityLabel(studentRaw, answerRaw) {
+  if (studentRaw == null || answerRaw == null || RELATION_WRITTEN.test(String(answerRaw)) || !numberKey(answerRaw)) return null;
+  const text = String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '')
+    .replace(/\\lbrack(?![a-zA-Z])\s*/g, '[').replace(/\\rbrack(?![a-zA-Z])/g, ']');
+  const head = PROBABILITY_HEAD.exec(text);
+  if (!head) return null;
+  const open = head[0].length;
+  const close = groupEnd(text, open, text[open] === '(' ? '()' : '[]');
+  if (text[close] !== (text[open] === '(' ? ')' : ']') || !RELATION_WRITTEN.test(text.slice(open + 1, close))) return null;
+  const rest = /^\s*(?:=(?=\s*(?:\\approx(?![a-zA-Z])|≈))?|(?=\\approx(?![a-zA-Z])|≈))([\s\S]+)$/.exec(text.slice(close + 1));
+  return rest && rest[1].trim() && !RELATION_WRITTEN.test(rest[1]) ? rest[1].trim() : null;
+}
+
+/**
+ * A list of quantities typed with their names — `I_0=121.5,I_x=24.3,I_y=97.2`,
+ * `T(1,0)=(2,1),T(0,1)=(-1,2)` — against a bare ordered list. Each label names
+ * its member, so the values are put in the order the question asks for:
+ * the order in which its pin ("Enter $I_x,$ $I_y,$ and $I_0,$ in that order")
+ * writes the names. Where the question does not hold them all, the order
+ * typed is graded as it always was, and then, for one letter with the
+ * subscripts x, y, z, 0, that order. A label is one letter with a subscript,
+ * or one letter applied (never to itself: `x(x+2)=15` is a product), before
+ * the member's only `=`; every member has one and no two are alike, and the
+ * key writes no `=`. Returns the readings to grade, best first, or null
+ * (Calculus Volume 3 §§5.6 and 5.7, December 23, 2026).
+ */
+const MEMBER_NAME = /^([a-zA-Z])(?:_[a-zA-Z0-9]+)?(?:\(([^()]*)\))?$/;
+const nameText = (written) => written.replace(/\\(?:left|right|text|mathrm)(?![a-zA-Z])|\\[,;:! ]|[\s{}~]/g, '');
+const AXIS_ORDER = 'xyz0';
+function namedMemberReadings(studentRaw, answerRaw, options) {
+  if (studentRaw == null || answerRaw == null || !String(studentRaw).includes('=') || String(answerRaw).includes('=')) return null;
+  const count = splitTopLevelCommas(String(answerRaw)).length;
+  if (count < 2 || commasAreAllGrouping(answerRaw)) return null;
+  const members = splitTopLevelCommas(String(studentRaw)).map((member) => {
+    const at = member.indexOf('=');
+    const name = at > 0 ? nameText(member.slice(0, at)) : '';
+    const shape = MEMBER_NAME.exec(name);
+    const value = member.slice(at + 1).trim();
+    if (!shape || name.length === 1 || !value || RELATION_WRITTEN.test(value) || shape[2]?.replace(/\\[a-zA-Z]+/g, ' ').includes(shape[1])) return null;
+    return { name, value };
+  });
+  if (members.length !== count || members.includes(null) || new Set(members.map(({ name }) => name)).size !== count) return null;
+  const list = (order) => order.map(({ value }) => value).join(',');
+  if (options.mode === 'unordered' || options.unordered === true) return [list(members)];
+  const question = String(options.question ?? '');
+  const pin = nameText(question.slice(Math.max(0, question.lastIndexOf('Enter'))));
+  const placed = members.map((member) => ({
+    ...member,
+    at: pin.search(new RegExp(`(?<![a-zA-Z\\\\])${member.name.replace(/[()^+*.]/g, '\\$&')}(?![a-zA-Z0-9(])`)),
+  }));
+  if (placed.every(({ at }) => at >= 0)) return [list(placed.sort((a, b) => a.at - b.at))];
+  const axis = ({ name }) => AXIS_ORDER.indexOf(name.slice(2));
+  const oneLetter = members.every((member) => member.name[0] === members[0].name[0] && member.name.length === 3 && axis(member) >= 0);
+  return oneLetter ? [list(members), list([...members].sort((a, b) => axis(a) - axis(b)))] : [list(members)];
+}
+
+/**
+ * The same list under ANY name its pin gives, a bar and `\overline` alike — `x`, `\rho`,
+ * `\bar{x}`, `M_{xy}`, `I_\theta`. Single and Greek letters were read in the
+ * order typed, so the right numbers under swapped names were `correct` and
+ * the right pairs in another order `incorrect`; a barred or hatted name was
+ * not read (Calculus Volume 3 §5.6, December 23, 2026). A name is found only
+ * as a whole item of the math after "Enter", and all of them must be there;
+ * otherwise null, and the list is read as it was.
+ */
+const ANY_NAME = new RegExp(`^(?:\\\\(?:bar|hat|tilde))?${LABEL_LETTER_BARE}(?:_(?:[a-zA-Z0-9]|${GREEK_LETTER_BARE})+)?$`);
+const plainName = (written) => nameText(written).replace(/\\overline/g, '\\bar').replace(/\\widehat/g, '\\hat')
+  .replace(/\\widetilde/g, '\\tilde').replace(/\\varphi/g, '\\phi');
+/** The members `name=value` of a list, or null when one is not so written or two names are alike. */
+function namedList(raw, shape = ANY_NAME) {
+  const members = splitTopLevelCommas(String(raw)).map((member) => {
+    const at = member.indexOf('=');
+    const name = at > 0 ? plainName(member.slice(0, at)) : '';
+    const value = member.slice(at + 1).trim();
+    return shape.test(name) && value && !RELATION_WRITTEN.test(value) ? { name, value, written: member.trim() } : null;
+  });
+  return members.length < 2 || members.includes(null) || new Set(members.map(({ name }) => name)).size !== members.length ? null : members;
+}
+function pinNamedReading(studentRaw, answerRaw, options) {
+  if (studentRaw == null || answerRaw == null || !String(studentRaw).includes('=') || String(answerRaw).includes('=')) return null;
+  if (options.mode === 'unordered' || options.unordered === true) return null;
+  const question = String(options.question ?? '');
+  const from = question.lastIndexOf('Enter');
+  const members = from < 0 || commasAreAllGrouping(answerRaw) ? null : namedList(studentRaw, /./);
+  if (members === null || members.length !== splitTopLevelCommas(String(answerRaw)).length) return null;
+  const items = [...question.slice(from).matchAll(/\$([^$]+)\$/g)]
+    .flatMap(([, math]) => splitTopLevelCommas(math)).map((item) => plainName(item).replace(/[.;]$/, ''));
+  const placed = members.map((member) => ({ ...member, at: items.indexOf(member.name) }));
+  if (placed.some(({ at }) => at < 0)) return null;
+  return placed.sort((a, b) => a.at - b.at).map(({ value }) => value).join(',');
+}
+/**
+ * A KEY that carries its names, `M_x=81,M_y=162`: the same names typed in
+ * another order are the key's own list, put in its order. Names the
+ * comparison of equations cannot hold (a bar, a hat, a Greek subscript) are
+ * dropped from both once they are matched. null when the names differ or
+ * there is nothing to do.
+ */
+const EQUATION_NAME = /^[a-zA-Z](?:_[a-zA-Z0-9]+)?$/;
+function keyNamedReading(studentRaw, answerRaw) {
+  if (studentRaw == null || answerRaw == null || !String(answerRaw).includes('=') || !String(studentRaw).includes('=')) return null;
+  const keys = namedList(answerRaw);
+  const typed = keys && namedList(studentRaw);
+  if (!typed || typed.length !== keys.length) return null;
+  const ordered = keys.map(({ name }) => typed.find((member) => member.name === name));
+  if (ordered.includes(undefined)) return null;
+  const list = (members, part) => members.map((member) => member[part]).join(',');
+  if (!keys.every(({ name }) => EQUATION_NAME.test(name))) return { response: list(ordered, 'value'), key: list(keys, 'value') };
+  return ordered.every((member, i) => member === typed[i]) ? null : { response: list(ordered, 'written'), key: answerRaw };
+}
+
+/**
+ * A pair typed for a key that lists its coordinates as equations: against
+ * `u=\frac{x-2y}{3},v=\frac{x+y}{3}`, `(u,v)=(…,…)` is the two equations and
+ * `T^{-1}(x,y)=(…,…)`, a transformation's name before the pair, the two
+ * values in the key's order. null for every other key and response.
+ */
+const TRANSFORMATION_LABEL = /^\s*[A-Z]\s*(?:\^\s*\{\s*-\s*1\s*\}\s*)?(?:\(\s*[a-zA-Z]\s*(?:,\s*[a-zA-Z]\s*)+\)\s*)?=\s*(?=\()/;
+function tupleForEquations(studentRaw, answerRaw) {
+  if (studentRaw == null || answerRaw == null || !String(answerRaw).includes('=')) return null;
+  const keys = splitTopLevelCommas(String(answerRaw));
+  if (keys.length < 2 || !keys.every((member) => LABELLED_MEMBER.test(member.trim()))) return null;
+  const text = String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '').trim();
+  const label = TRANSFORMATION_LABEL.exec(text);
+  const members = namedTuple(text) ?? (label && delimitedMembers(text.slice(label[0].length)));
+  return members?.length === keys.length ? members.join(',') : null;
 }
 
 /** The key as a vector — its components and how it is written — or null when it is not one. */
@@ -12558,8 +12869,34 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
  */
 export const acceptedKeys = (accept) => String(accept ?? '').split(';;').map((member) => member.trim()).filter(Boolean);
 
-/** The key's verdict, or the best an accepted key gives: `correct` from any, else `form`/`unit` over `incorrect`. */
 function gradeWithAccepted(studentRaw, answerRaw, options) {
+  if (labelsInverseJacobian(studentRaw, answerRaw, options.question)) return 'incorrect';
+  const verdict = gradeAcceptedKeys(studentRaw, answerRaw, options);
+  const product = verdict === 'incorrect' ? numeralArgumentClosed(studentRaw) : null;
+  if (product === null) return verdict;
+  const second = gradeAcceptedKeys(product, answerRaw, options);
+  return second === 'correct' || second === 'form' ? second : verdict;
+}
+
+/**
+ * `\ln2(2\ln2-1)` is two writings in one: ln(2(2 ln 2 − 1)), which is how the
+ * engine and closeTrigArguments() read a bracket after numerals alone
+ * (`\sin 2(x+1)`), and (ln 2)(2 ln 2 − 1), which a learner who factored means.
+ * The field shows both alike. The first reading is graded first, so a key that
+ * is `\ln(2(x+1))` or `\sin(2(x+1))` takes it as before; only a response that
+ * is `incorrect` so is read as the product, and the product read must equal
+ * the key (Calculus Volume 3 §5.1, exercise 25, December 23, 2026). Returns
+ * the response with each such argument in parentheses, or null when it has none.
+ */
+function numeralArgumentClosed(studentRaw) {
+  const text = String(studentRaw ?? '');
+  if (!/\\(?:(?:arc)?(?:sin|cos|tan|cot|sec|csc)h?|ln|log)(?![a-zA-Z])/.test(text)) return null;
+  const closed = closeTrigArguments(text, true);
+  return closed === closeTrigArguments(text) ? null : closed;
+}
+
+/** The key's verdict, or the best an accepted key gives: `correct` from any, else `form`/`unit` over `incorrect`. */
+function gradeAcceptedKeys(studentRaw, answerRaw, options) {
   const { accept, ...rest } = options;
   const verdict = gradeAnswer(studentRaw, answerRaw, rest);
   const members = acceptedKeys(accept);
@@ -12574,6 +12911,12 @@ function gradeWithAccepted(studentRaw, answerRaw, options) {
 }
 
 function gradeAnswer(studentRaw, answerRaw, options = {}) {
+  // Before a derivative's label is dropped: `f_x(2,-2)=` and `\sigma_x=` are
+  // names in a list whose pin gives them.
+  const pinned = pinNamedReading(studentRaw, answerRaw, options);
+  if (pinned !== null) return gradeAnswer(pinned, answerRaw, options);
+  const keyed = keyNamedReading(studentRaw, answerRaw);
+  if (keyed !== null) return gradeAnswer(keyed.response, keyed.key, options);
   const unlabelled = withoutDerivativeLabels(studentRaw, answerRaw, options.form);
   const constant = NUMBER_KEY_EXEMPT_FORM.test(String(options.form ?? '')) ? null : constantWithUnit(unlabelled, answerRaw);
   if (constant !== null) {
@@ -12586,7 +12929,7 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
     const list = wrappedList(unlabelled, answerRaw);
     if (list !== null) {
       const inner = gradeUnlabelled(list.inner, answerRaw, options);
-      if (list.count > 2 && inner !== 'invalid') return inner;
+      if ((list.count > 2 || (/^\s*(?:\\left\s*)?\(/.test(unlabelled) && asksForPair(options.question))) && inner !== 'invalid') return inner;
       if (inner === 'correct' || inner === 'form') return 'form';
     }
   }
@@ -12677,6 +13020,15 @@ function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
     && splitTopLevelCommas(String(answerRaw)).length === 1) {
     const { mode, unordered, ...scalar } = options;
     return gradeAnswer(studentRaw, answerRaw, scalar);
+  }
+  const event = afterProbabilityLabel(studentRaw, answerRaw);
+  if (event !== null) return gradeAnswer(event, answerRaw, options);
+  const equations = tupleForEquations(studentRaw, answerRaw);
+  if (equations !== null) return gradeAnswer(equations, answerRaw, options);
+  const readings = namedMemberReadings(studentRaw, answerRaw, options);
+  if (readings !== null) {
+    const verdicts = readings.map((reading) => gradeAnswer(reading, answerRaw, options));
+    return verdicts.find((verdict) => verdict === 'correct') ?? verdicts.find((verdict) => verdict === 'form' || verdict === 'unit') ?? verdicts[0];
   }
   // A point typed with its letter, `Q(0,2)` or `Q=(0,2)`, is the point.
   const lettered = letteredPoint(studentRaw, answerRaw);

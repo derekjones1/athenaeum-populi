@@ -31,6 +31,7 @@ export const FALLS_THROUGH = new Map([
   ['\u2261', 'the triple bond \u2261 of a bond written in prose or a table cell, C\u2261C (Chemistry 7.5)'],
   ['\u2219', 'bullet operator ∙ in "liter∙atmosphere" (Chemistry Appendix C)'],
   ['\u22EF', 'the dots of a hydrogen bond written in prose, HF\u22EFHF (Chemistry 10.1); Inter 4.1 has no U+22EF'],
+  ['\u2217', 'the asterisk operator ∗ of a starred sample point in a figure label, $(x_{ij}^*, y_{ij}^*)$ (Calculus Volume 3, 5.1 and 5.3); Inter 4.1 has no U+2217, and the figure engine measures the fall-through glyph'],
   ['\u2207', 'the gradient ∇f in a figure label and its description (Calculus Volume 3, 4.6); Inter 4.1 has no U+2207, though its block is in BLOCKS'],
   ['\u226A', 'much less than, in "$x$ ≪ 0.25" beside a symbol in math (Chemistry 14.3–14.7); Inter 4.1 has no U+226A'],
   ['\u226B', 'much greater than, in a model answer\'s order of concentrations (Chemistry 14.3); Inter 4.1 has no U+226B'],

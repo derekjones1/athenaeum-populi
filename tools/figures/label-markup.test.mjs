@@ -113,14 +113,50 @@ test('the spans: a smaller size, a shift down, and the shift undone for what fol
     { text: ' = V', attrs: { dy: '-3.5' } }, { text: '0x', attrs: { fontSize: '10.5', dy: '3.5' } },
   ]);
   assert.deepEqual(labelSpans('x_{0}^{2}', 20), [
-    { text: 'x', attrs: null }, { text: '0', attrs: { fontSize: '15', dy: '5' } }, { text: '2', attrs: { fontSize: '15', dy: '-12.6' } },
+    { text: 'x', attrs: null }, { text: '0', attrs: { fontSize: '15', dy: '5' } }, { text: '2', attrs: { fontSize: '15', dx: '-8.34', dy: '-12.6' } }, // back over the 0
   ]);
   assert.deepEqual(labelSpans(`a_{${MATHBF('T')}}`, 14), [{ text: 'a', attrs: null }, { text: 'T', attrs: { fontSize: '10.5', dy: '3.5', fontWeight: 'bold', fontStyle: 'normal' } }]);
   // the shifts of a label sum to where its last run stands
-  for (const [label, end] of [['a_{N}', SUB_SHIFT], ['a_{N} b', 0], ['a^{2}_{N}', SUB_SHIFT], ['a^{2} + b_{1}^{2} c', 0]]) {
+  for (const [label, end] of [['a_{N}', SUB_SHIFT], ['a_{N} b', 0], ['a^{2}_{N}', SUP_SHIFT], ['a^{2} + b_{1}^{2} c', 0]]) {
     const total = labelSpans(label, 100).reduce((s, sp) => s + Number(sp.attrs?.dy ?? 0), 0);
     close(total, end * 100, label);
   }
+});
+
+// Calculus Volume 3, 5.1: x*_ij was drawn with its star after the subscript.
+test('a subscript and a superscript side by side are stacked, and what follows clears the wider one', () => {
+  const W = (t) => measureTextWidth(t, 100, { markup: false });
+  const within = (p, q, message) => assert.ok(Math.abs(p - q) < 0.02, `${message ?? ''} ${p} vs ${q}`); // dx is printed to 0.01
+  /** where each run of the label starts, from the spans the page draws */
+  const starts = (label, italic = false) => { let x = 0; return labelSpans(label, 100, { italic }).map((sp) => { x += Number(sp.attrs?.dx ?? 0); const at = x; x += W(sp.text) * (sp.attrs?.fontSize ? SCRIPT_SCALE : 1); return at; }); };
+  const [, sub, sup, comma] = starts('r_{ij}^{*}, s');
+  within(sup, sub, 'the star is over the i');
+  within(comma, sub + SCRIPT_SCALE * W('ij'), 'the comma clears the subscript');
+  assert.deepEqual(labelSpans('r^{*}_{ij}, s', 100), labelSpans('r_{ij}^{*}, s', 100), 'in the other order too');
+  const wideTop = starts('a_{i}^{12}b');
+  within(wideTop[3], W('a') + SCRIPT_SCALE * W('12'), 'and a wider superscript');
+  // an italic letter's superscript keeps its correction; the subscript takes none
+  const slanted = starts('f_{ij}^{*}', true);
+  within(slanted[1], W('f')); within(slanted[2], W('f') + 100 * ITALIC_SUP_GAP);
+  // measured: the base and the wider script, wherever the label ends
+  for (const label of ['r_{ij}^{*}', 'r^{*}_{ij}']) within(measureTextWidth(label, 100), W('r') + SCRIPT_SCALE * W('ij'), label);
+});
+
+test('a subscript in a stack starts where its base ends, whatever the base and whatever the superscript', () => {
+  // 5.3 wrote the star as ∗ (U+2217), before the subscript: the page moved back by the table's width of it,
+  // 0.13 em more than Chrome draws, and the i of θ_{ij} stood on the θ
+  const bases = ['r', 'x', 'z', 'f', 'T', 'θ', 'ρ', 'φ', 'Δ', '5', ')', ']', MATHIT('x'), MATHBF('r')];
+  for (const base of bases) for (const italic of [false, true]) for (const star of ['*', '∗', '†', '2']) for (const sub of ['ij', 'ijk']) {
+    for (const label of [`(${base}_{${sub}}^{${star}})`, `(${base}^{${star}}_{${sub}})`]) {
+      const spans = labelSpans(label, 100, { italic });
+      const at = spans.findIndex((sp) => sp.text === sub);
+      assert.ok(at > 0 && spans[at - 1].text.endsWith(base.replace(/^\\math..\{|\}$/g, '')), `${label}: the subscript is drawn next after its base`);
+      assert.equal(spans[at].attrs.dx, undefined, `${label}: and is moved by nothing`);
+      assert.equal(spans[at + 1].text, star);
+    }
+  }
+  // the star's own width, as Chrome draws it: what follows a stack it ends stands clear of it and no further
+  close(measureTextWidth('∗', 1000, { markup: false }), 523);
 });
 
 test('the serialized figure: one <text>, its runs set without white space, at the label size it was given', () => {

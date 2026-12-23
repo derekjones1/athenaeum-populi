@@ -47,6 +47,8 @@ const W = {
   '′': 188, '″': 354, '←': 1000, '→': 1000, '∈': 871, '−': 584,
   // measured December 22, 2026, for 4.5's derivatives (the same in Arial)
   '∂': 494, '∇': 612,
+  // measured December 23, 2026, for the sample points of Volume 3, 5.1 and 5.3
+  '∗': 523,
   '√': 549, '∞': 713, '∩': 719, '∪': 732, '≠': 549, '≤': 549, '≥': 549,
   // The superscript block, whole. A figure writes exponents as literal
   // superscript characters (`x⁶`, `f⁻¹(x)`) because the SVG label layer has
@@ -61,6 +63,24 @@ const W = {
 
 /** Unmeasured characters assume a wide 0.7 em so they can only over-reserve. */
 const DEFAULT_ADVANCE = 700
+
+/**
+ * Greek letters, for `advanceUnits` only: halfway between Helvetica's advance
+ * and Arial's (measured December 23, 2026; they differ by up to 0.12 em). A
+ * script brought back over another needs the likely width, not the wide one.
+ */
+const GREEK = {
+  'α': 595, 'β': 593, 'γ': 528, 'δ': 584, 'ε': 501, 'ζ': 443, 'η': 584, 'θ': 584,
+  'ι': 250, 'κ': 528, 'λ': 528, 'μ': 594, 'ν': 528, 'ξ': 474, 'π': 620, 'ρ': 590,
+  'σ': 614, 'τ': 448, 'υ': 579, 'φ': 685, 'ϕ': 666, 'χ': 541, 'ψ': 718, 'ω': 770,
+}
+
+/** `text`'s advances, each character as itself, in thousandths of an em: the likeliest widths, for setting one script over another. */
+export function advanceUnits(text) {
+  let units = 0
+  for (const ch of String(text)) units += GREEK[ch] ?? W[ch] ?? DEFAULT_ADVANCE
+  return units
+}
 
 /** Headroom for wider sans-serif fallbacks (DejaVu ≈ +8%) in the fit pass. */
 const FIT_SAFETY = 1.1

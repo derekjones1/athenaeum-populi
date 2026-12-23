@@ -221,6 +221,11 @@ function boxDepth(p, q) {
 // the knockout replaced, and is tolerated the same way.) Dashed strokes gap
 // behind digits in the engine, so a dashed crossing IS a defect and stays
 // gated.
+//
+// A `texts` entry with `knockout: true` is drawn the same way (a level's
+// number on its contour), so a line, curve, or circle through it is tolerated
+// too. An arrowhead, a plotted point, a dashed line, and other text are not:
+// the first loses its shape, and the rest are not cut.
 const GRAZE = 3
 
 /**
@@ -267,13 +272,13 @@ function collisions(built) {
   // which is exactly right — there are no labels to protect.
   const sizes = texts.map((t) => Number(t.attrs.fontSize))
   const maxSize = Math.max(...sizes, 0)
-  const boxes = texts.map((t) => ({ text: t.text, bb: grow(specTextBox(t), NEAR), digit: Number(t.attrs.fontSize) < maxSize }))
+  const boxes = texts.map((t) => ({ text: t.text, bb: grow(specTextBox(t), NEAR), digit: Number(t.attrs.fontSize) < maxSize, knockout: !!built.knockout?.labels?.includes(t) }))
   // A number line's `(` `)` `[` `]` marker is drawn ON its axis by design —
   // the book's interval-notation convention, the same exemption the inline
   // pass grants ('bracket on axis') — so the solid axis, its tick, and the
   // heavy shaded ray through the glyph are not findings. Nothing dashed is
   // exempt, and no other text is.
-  const tolerate = (t, kind) => (t.digit && kind !== 'dashed line') || (BRACKET.test(t.text) && kind === 'line')
+  const tolerate = (t, kind) => (t.digit && kind !== 'dashed line') || (t.knockout && ['line', 'curve', 'circle'].includes(kind)) || (BRACKET.test(t.text) && kind === 'line')
   return overlaps(boxes, strokeSegments(built.els), { tolerate })
 }
 
@@ -547,7 +552,7 @@ if (asJson) {
   }
   console.log(`\n${figures} spec-first figure(s) checked: ${figures - dirty - grazeOnly} clean, `
     + `${dirty} with real overlaps, ${grazeOnly} with only ≤${GRAZE}px grazes or knocked-out digit crossings `
-    + `(${knockedOut} solid stroke(s) deeper than ${GRAZE}px through a tick digit, drawn behind its knockout).`)
+    + `(${knockedOut} solid stroke(s) deeper than ${GRAZE}px through a tick digit or a knocked-out label, drawn behind its knockout).`)
   console.log(`${legacyFigures} legacy figure(s) previewed as spec-first re-renders: `
     + `${legacyDirty} would need label work at conversion (⚠, non-gating).`)
   console.log(`${inlineFigures} inline SVG figure(s) checked: ${inlineFigures - inlineDirty - inlineGrazeOnly} clean, `

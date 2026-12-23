@@ -2991,6 +2991,336 @@ author writes nothing for it.
      - **Surfaces to recognize**: of 4.1's 39, 41, 43, 45, keyed only their
        pictures, a page asks at most two as `space` graph choices (rulings
        196, 204).
+252. **The value of a double or triple integral, an area, a volume, a mass,
+     an average value, or a probability** (Volume 3, chapter 5; December
+     23, 2026) is ONE `fillin` of a number, its form set by the key:
+
+     | Key | Form | Examples |
+     |---|---|---|
+     | an integer, or a rounded value | `decimal` | 5.1's 1 `27`; 5.2's 83 `-63`; 5.4's 181 `192`, 205 `-0.21431` |
+     | a fraction | `decimal-or-fraction` | 5.1's CP 5.3 `-\frac{1340}{3}`; 5.2's 101 `\frac{464}{4095}`; 5.4's 203 `\frac{113}{450}` |
+     | one multiple of $\pi$ or $\pi^2$ | `evaluated-trig radians single-term` | 5.3's 139 `\frac{3367\pi}{18}`, 141 `\frac{35\pi^{2}}{576}`; 5.5's 289 `\frac{243\pi}{32}` |
+     | $\pi$ beside a number, a root, or a logarithm | `evaluated-trig radians exact` | 5.1's 27; 5.2's 67 `\frac{1}{6}(8+3\pi)`, 115c `\frac{6\pi-4}{3}`; 5.3's CP 5.21 `8\pi+9\sqrt{3}`, 157, 175; 5.5's 269, 271, 283 |
+     | $\pi$ in a denominator | `no-like-terms` | 5.3's 159 `\frac{16}{3\pi}` |
+     | $e$, a logarithm, a root, or a sine, cosine, or hyperbolic cosine of a number | `exact` | 5.1's CP 5.4, 15, 17, 19, 23, 25, 29, 31, 33, 37; 5.2's CP 5.12, 93; 5.3's 143, 145, 147, 151, 173; 5.4's 185, 187; 5.6's 299; 5.7's CP 5.47, CP 5.48, 393, 403 |
+     | $\pi$ times a power of $e$ | `single-term` | 5.5's 245 `\frac{\pi e^{2}}{6}` |
+
+     An irrational key's stem ends "Enter the exact value." A typed
+     integral, whole or half worked, is `form` against every one of these,
+     and so is the unworked product `2\pi\cdot4` for `8\pi`; `exact` takes
+     an unmultiplied product (`\frac{2\pi}{3}\cdot90\sqrt{90}` for 269). A
+     decimal for an exact key is `incorrect`.
+     - 67 is `exact`, not ruling 90's `no-like-terms`, which refuses the
+       source's own $\frac16(8+3\pi).$ 5.1's 33 is `exact` alone:
+       `evaluated-trig` would refuse the $\arctan2$ its key keeps.
+     - 5.4's 205 is asked rounded, "Round to five decimal places.": its
+       exact value has three unlike terms over 5760 and tests typing.
+     - **A rounded key whose exact value ends one place later carries that
+       value in `accept`**: 5.4's 233 is `0.313` with `accept="0.3125"`.
+       The midpoint sum is exactly $0.3125,$ a tie at the third place, and
+       without the `accept` the exact sum is `incorrect`.
+     - **An integral is never a key.** Against
+       $\int_0^{2\pi}\int_0^2r^3\,dr\,d\theta$ the same integral in the
+       other order gave no verdict in 45 seconds.
+     - **Corrected keys of the chapter**, each asked with the right value, a
+       Source note, and an erratum: 5.3's 143 (the source prints $e^2$ for
+       $e$); 5.4's 199 (its bounds of $x$ are printed in the opposite
+       order; put in order, the key is `\frac{64}{105}`) and 217 (the
+       integrands $e^y$ and $e^z,$ not $e^x$ and $\ln z$); 5.5's CP 5.30
+       ($z$ from $0,$ not from $r$) and 287 (the limits of $\varphi$ put in
+       order; the key `7.255` stands); 5.6's CP 5.38, CP 5.39, and 323b
+       (rulings 268, 269); 5.7's 385 (the source's first form only).
+     - **Keyed exercises left unasked**: 5.2's 63 (keyed "Type I but not
+       Type II") and 73 (keyed "neither") are wrong by the section's own
+       definition, and 5.5's 261 keys $\frac\pi4$ where its words give
+       $\frac\pi2$ (errata); 5.2's 65 repeats 75's region and area.
+253. **An integral to set up, reorder, permute, or convert, with no value
+     printed** (chapter 5) is ruling 59's ONE `multiplechoice` among
+     complete integrals, a 2×2 of two mistakes (rulings 74, 145). Every
+     option is evaluated by script before it is written, and only the key
+     has its value. The two features, the key's first:
+
+     | Exercise | First feature | Second feature |
+     |---|---|---|
+     | 5.2 CP 5.10 | left bound $-2+\sqrt y$ / $2+\sqrt y$ | lower piece from $x=-2$ / $x=0$ |
+     | 5.4 CP 5.24, first ask | $z$ from $-\sqrt{9-x^2-y^2}$ / $0$ | $y$ from $-\sqrt{9-x^2}$ / $0$ |
+     | 5.4 CP 5.25 ($dy\,dx\,dz$) | $x$ to $\sqrt{4-z}$ / $2$ | $y$ from $x^2$ / $0$ |
+     | 5.4 215 ($dz\,dx\,dy$) | $y^2z^2+1$ / $x^2z^2+1$ | limits of $x$ and $z$ right / exchanged |
+     | 5.4 217 ($dx\,dy\,dz$) | $e^y$ / $e^x$ | $y$ from $-z$ / $0$ |
+     | 5.4 219 | $y$ from $\sqrt{x^2+z^2}$ / $0$ | $x$ from $-\sqrt{a^2-z^2}$ / $0$ |
+     | 5.4 227a | $y$ from $0$ / $-\sqrt{r^2-x^2}$ | $z$ from $0$ / $-\sqrt{r^2-x^2-y^2}$ |
+     | 5.5 CP 5.28 | top $4-r\sin\theta$ / $4-r\cos\theta$ | factor $r$ / none |
+     | 5.5 CP 5.29 | $z$ from $r$ / $0$ | factor $r$ / none |
+     | 5.5 CP 5.30 | $z$ from $0$ / $r$ | factor $r$ / none |
+     | 5.5 CP 5.31 | $\varphi$ to $\pi/3$ / $\pi/6$ | $\rho^2\sin\varphi$ / $\rho\sin\varphi$ |
+     | 5.5 CP 5.32, cylindrical | $r$ from $1$ / $0$ | factor $r$ / none |
+     | 5.5 CP 5.32, spherical | $\rho$ from $\csc\varphi$ / $1$ | $\varphi$ in $[\frac\pi6,\frac{5\pi}6]$ / $[\frac\pi3,\frac{2\pi}3]$ |
+     | 5.5 249b | $r$ to $4\sin\theta$ / $4$ | factor $r$ / none |
+     | 5.5 285 | $\rho^6\sin\varphi$ / $\rho^4\sin\varphi$ | $\varphi$ to $\pi$ / $\frac\pi2$ |
+     | 5.5 291, cylindrical | $r$ from $2$ / $0$ | factor $r$ / none |
+     | 5.5 291, spherical | $\rho$ from $2\csc\varphi$ / $2$ | $\varphi$ in $[\frac\pi6,\frac{5\pi}6]$ / $[\frac\pi3,\frac{2\pi}3]$ |
+     | 5.7 CP 5.45 | $r^3$ / $r^2$ | $\theta$ to $\frac\pi2$ / $\pi$ |
+     | 5.7 CP 5.46 | factor $\frac12$ / $2$ | $v$ from $-u$ / $0$ |
+
+     - **5.5's 267 is no 2×2.** Its value is $0,$ and so is that of any
+       option with $\theta$ from $0$ to $\pi.$ The options: $\theta$ in
+       $[0,\pi]$ with $r^2$ (key); $[-\frac\pi2,\frac\pi2]$ with $r^2$;
+       $[0,\frac\pi2]$ with $r^2$; $[-\frac\pi2,\frac\pi2]$ with $r.$
+     - **CP 5.46's wrong factor is $2,$ not $1$**: factor $1$ with $v$ from
+       $0$ has the key's own value, $4\ln2.$ Its substitution, $u=x-y$ and
+       $v=x+y,$ is the source's answer's and stands in the stem; without it
+       no option is determined.
+     - One order is asked where the source asks five or two (CP 5.25, 215,
+       217, 227b), and CP 5.32's rectangular form is unasked; the footer
+       says so, not a hint. CP 5.24 then asks the value, `36\pi`.
+     - Ruling 57 bars the integral as a key, and limits typed one by one
+       would show the order that is the question.
+254. **Order reversal with a value** (5.2's 97 `\frac{1}{3}`, 99 `0`, 101
+     `\frac{464}{4095}`; 5.4's 185, 187, 211 `90`) asks the value alone, in
+     the form of 252. The stem keeps the order of integration in the
+     source's words, and the new limits are the hint's subject; ruling
+     253's checkpoints ask the limits themselves. 101's region is read from
+     its figure, and its two boundary equations also stand in the stem
+     (ruling 116).
+255. **A region described by inequalities** — Type I and II, polar,
+     cylindrical, spherical, a coordinate box — is ONE `fillin` for EACH
+     chained inequality, never one list and never set-builder braces. The
+     pin names the variable and, where the bounds are not numbers, their
+     variable: "Enter the inequality for $y$ in terms of $x,$ in the form
+     $a\le y\le b.$" Form by the bounds:
+
+     | Bounds | Form | Examples |
+     |---|---|---|
+     | integers | `decimal` | `4\le r\le5`, `0\le x\le2`, `0\le r\le3` |
+     | with $\pi$ | `evaluated-trig radians single-term` | `\frac{\pi}{2}\le\theta\le\pi`, `0\le\varphi\le\frac{\pi}{4}` |
+     | with a root of a number | `simplified-radical` | 5.3's 125 `0\le r\le\sqrt{2}` |
+     | with a variable | `no-like-terms` | `x^{2}\le y\le2x`, `0\le r\le4\sin\theta`, `0\le z\le r\cos\theta+3`, `0\le x\le9-r^{2}`, `0\le\rho\le2\cos\varphi` |
+
+     The grader reads a chain both ways round and in any equal writing of a
+     bound (`0\le r\le\frac{\sin\theta}{\cos^2\theta}` for 133's
+     `0\le r\le\tan\theta\sec\theta`). `<` for `\le` and an uncombined pair
+     (`r\ge4,r\le5`) are `incorrect`, which is why the form of the answer
+     is pinned.
+     - **A variable bound is never left without a form** (it was, before
+       this chapter's checks): with none, `\frac{4x}{2}` and `e^{y+1-1}`
+       were `correct`. `no-like-terms` reads each bound by itself and
+       answers `form`. Probe an unsimplified bound on every such key.
+     - 5.2's CP 5.9 carries `decimal no-like-terms` on
+       `1\le x\le e^{y}` and `\ln(y)\le x\le2`, written before the grader
+       read an integer bound under `no-like-terms`. It stays there and is
+       not copied: beside `0\le\rho\le2\cos\varphi` the pair refuses the
+       key itself.
+     - 5.2's CP 5.7 is four fill-ins. CP 5.9's stem gives the three
+       $y$-intervals and the whole middle piece (Source note) and asks $x$
+       on the other two: the middle key, $1\le x\le2,$ is the stem's own
+       interval (ruling 33).
+     - 5.3's 123, 125, 127, 129, 131, and 133 are two each; 131's $\theta$
+       adds "with $0\le\theta\le2\pi$".
+     - 5.7's 399 asks the box's intervals of $r$ and $\theta,$
+       `0\le r\le3` and `0\le\theta\le\frac{\pi}{2}`; the stem gives $T,$
+       which the body prints (ruling 30).
+     - **An exercise that asks a region and then its integral keeps one of
+       the two where the options print the bounds.** 5.5's 249 asks the
+       integral (253) and not the region; 251 asks the region, $\theta$ and
+       $z,$ and not the integral, and its $r$ bound is the stem's own
+       cylinder. 253a asks $z,$ 277a $\theta,$ 279a $\rho$ and $\varphi$;
+       the footer says that only some of the bounds are asked.
+     - **255's third coordinate is $x$**: the source writes $z=r\sin\theta$
+       and $x=z$ together, one letter for two things. The stem gives the
+       axes ("around the $x$-axis, with $y=r\cos\theta$ and
+       $z=r\sin\theta$") and asks `0\le x\le9-r^{2}`, with a Source note.
+     - **A region item above a figure says "the graph above"** or "the
+       figure above", words the context reader reads. 5.3's 129 and 131
+       said "the graph … is given above"; both had one stem and one key,
+       `3\le r\le5`, so the solve and the ledger saw one item (gate: the
+       `sameIdentityItems` lint).
+256. **A Riemann sum** from a formula or a table (CP 5.1 `0`; 5.1's 1 `27`,
+     3 `0`, 5 `21.3`, 7a `28`, 7b `1.75`, 53 `2.43`) is a `fillin` under
+     `decimal`, the stem naming the sample points. An average after a sum
+     (7b; 53b `0.61`) is a second `fillin`.
+257. **A Riemann sum read from a contour map** is ruling 45's ONE
+     `multiplechoice`, "Which value is closest to the estimate?", numbers
+     ascending, spaced so that every fair reading gives one option. The
+     source keys CP 5.6 "answers may vary", and a checkpoint may not stand
+     empty.
+     - CP 5.6a: `7`, `43`, `320` (key), `1,900` — the average, the sum
+       without $\Delta A,$ the estimate, the sum times the whole area. The
+       midpoint readings of the map as drawn are about $4,$ $10.4,$ $16.5,$
+       $-2.8,$ $4.8,$ $9.9$: sum $42.8,$ times $\Delta A=7.5,$ $321.$ Any
+       estimate from 182 to 1,110 lands on the key. Part b is unasked: its
+       options would answer part a.
+     - 9a: `0.11` (key), `0.18`, `0.45`, `0.70`. The printed readings give
+       $0.112,$ the drawn curves $x^2-y^2=k$ $0.128.$ Part b is unasked for
+       the same reason.
+258. **The isotherm map** (5.1's 59): the stem prints the four midpoint
+     temperatures $71,72,40,43$ and asks the average, `56.5` under
+     `decimal`, "in degrees Fahrenheit". The map is omitted, with a Source
+     note: a crowded weather map read by eye does not settle a key to a
+     tenth.
+259. **A function, volume, or limit in letters** (5.1): 49a
+     `\frac{1}{2}xy(x^{2}+y^{2})` and 55a `\frac{2}{n+1}+\frac{1}{4}`, no
+     form (ruling 32); 49b `\frac{1}{8}`; 55b `\frac{1}{4}`. 49c is 49b's
+     number again, since the area is $1,$ and is unasked.
+260. **"Show that $0\le\iint\le\frac1{32}$"** (CP 5.2b) is ruling 13's one
+     choice, ONE `multiplechoice`, "Between which two numbers does
+     $\sin\pi x\cos\pi y$ lie on $R?$": $0$ and $\frac{\sqrt2}2,$ $0$ and
+     $\frac12$ (key), $0$ and $1,$ $-1$ and $1.$ The hint names the method
+     and never the product that finishes the proof,
+     $\frac12\cdot\frac1{16},$ which holds the key; the finishing step
+     stands after the item as page text without either number ("Property v
+     then finishes the proof: multiply each bound by the area of $R.$").
+     CP 5.2a is `26`.
+261. **Type I or Type II** (5.2's 71) is ONE `multiplechoice` over ruling
+     23's class, `Type I only`, `Type II only`, `both Type I and Type II`,
+     `neither`; 71 keys the third. 63 and 73 being unasked (252), an author
+     item gives the class another verdict (rulings 8, 10): the region
+     between $y=0$ and $y=2+\cos x$ for $0\le x\le2\pi$ is Type I only,
+     since a horizontal line at $y=2.5$ meets it in two pieces.
+262. **Parts resting on a shown decomposition** (5.2's 87, 89; 5.4's 225).
+     The printed equation of part a goes in the stem, part a is unasked
+     (ruling 13), and part b is the value: `\frac{2}{3}`, `\frac{7}{3}`,
+     `\frac{128}{3}`.
+263. **Probability** (5.2). CP 5.16 is `\frac{11}{39}` under
+     `decimal-or-fraction`. 119 is `0.45`, "Round to two decimal places.",
+     with the exact value in no hint: the source's exact value is wrong
+     ($\frac{5}{e^{6/5}}$ for $\frac{5}{2e^{6/5}}$) while its $0.45$ is
+     right, and the corrected one is long to type. The densities and the
+     two means stay in the stem.
+264. **Intersections and area by calculator** (5.2's 117):
+     `0,0.865474` under `decimal` with `answerMode="unordered"`, then
+     `0.621135`; "Round to six decimal places."
+265. **"Verify the identity and choose the easiest way"** (5.3's 145, 147)
+     asks the value: `\frac{5}{2}\ln(1+\sqrt{2})`,
+     `\frac{1}{6}(2-\sqrt{2})`, both `exact`. The verification is unasked
+     (ruling 13), and the footer says so.
+     - 145's stem keeps the printed identity. **147's gives its rectangular
+       integral only**: the converted side holds both of 133's keys,
+       $0\le\theta\le\frac\pi4$ and $0\le r\le\tan\theta\sec\theta.$ An
+       identity printed in a stem is read against every region item of the
+       page before it stays.
+     - **163b**: "inside the double cone and above $z=0$" is unbounded. The
+       stem adds "below the vertex of the cone" (ruling 116, Source note),
+       which gives the printed `\frac{\pi}{3}`.
+266. **"Express $g$ in cylindrical (spherical) coordinates"** (5.5's 253,
+     277, 279) is a `fillin` with no form, "Enter $f(r,\theta,z).$" or
+     "Enter $f(\rho,\theta,\varphi).$": 253 `\frac{1}{r\cos\theta+3}`, 277
+     `\rho\sin\varphi(\cos\theta+\sin\theta)`, 279 `\rho\cos\varphi`. 255's
+     $f$ is the stem's choice of axes and is unasked. The typing line of
+     ruling 178 stands once on the page.
+     - **$\theta$ and $\varphi$ keep the section's meaning throughout.** The
+       source's l'Hemisphèric and ellipsoid examples use $\theta$ for the
+       angle from the positive $z$-axis; the page exchanges the letters
+       back, with one Source note. Ranges, substitution, integrand, and
+       order are read again together after such a change.
+267. **A key in letters** (5.5's 293, 295): `\frac{64\pi P_{0}}{3}` ("in
+     watts, in terms of $P_0$") and `k\pi r^{4}` ("in microcoulombs, in
+     terms of $k$ and $r$"), `single-term`.
+268. **Masses, moments, and moments of inertia** (5.6). A mass is 252's
+     number. The moments of one lamina are ONE ordered list, "Enter $M_x$
+     and $M_y,$ in that order, separated by a comma." ("Enter $I_x,$
+     $I_y,$ and $I_0,$ in that order, separated by commas."), its form that
+     of 252: 309a `\frac{81}{5},\frac{162}{5}`; 311a
+     `\frac{216\sqrt{2}}{5},\frac{432\sqrt{2}}{5}` (`exact`); 315a
+     `16\pi,8\pi`; 321a `\frac{243}{10},\frac{486}{5},\frac{243}{2}`; 325a
+     `88,1560,1648`; 327a and 329a (`evaluated-trig radians single-term`);
+     337b `\frac{3\pi}{4},\frac{9}{2},\frac{9}{2}` (`evaluated-trig radians
+     exact`). Three fill-ins each would fill the section. CP 5.38 is
+     `\frac{64}{35},\frac{64}{15},\frac{128}{21}`, a corrected key.
+     - **The pin names the quantities after "Enter", in the KEY'S order.**
+       The grader reads the order of the names there: a list typed with its
+       names is `correct` in any order, and the right numbers under
+       exchanged names, or bare in another order, are `incorrect`.
+     - **A named list is probed with its question**, the seventh member of
+       a `probe-answer.mjs` case. Without it the tool printed `correct` for
+       exchanged names that the page refuses, and that was reported as a
+       grader gap (`math.md`, "A list typed with its names").
+269. **Radii of gyration** (5.6) are an ordered list under `exact`, never
+     `simplified-radical`, "Enter the exact values of $R_x,$ $R_y,$ and
+     $R_0,$ in that order, separated by commas.": 321b
+     `\frac{3\sqrt{5}}{5},\frac{6\sqrt{5}}{5},3`, 323b, 325b, 327b, 329b,
+     331b, CP 5.39. A radius is the root of a quotient, and
+     $\sqrt{\frac{88}{76}}$ is right work, which `simplified-radical`
+     refuses. CP 5.39's $R_y=\frac{2\sqrt{15}}5$ and
+     $R_0=\frac{2\sqrt{42}}7$ are corrected keys, and 323b's $R_x$ and
+     $R_y$ are printed under each other's names.
+270. **A center of mass or centroid** (5.6) is ruling 77's ONE pair or
+     triple, "Enter the center of mass as an ordered pair.": CP 5.35, CP
+     5.36, CP 5.37, CP 5.41, 309b, 311b, 313b, 319b
+     (`decimal-or-fraction` or `decimal`); 337c
+     `(\frac{4}{\pi},\frac{4}{\pi},\frac{2}{3})` (`no-like-terms`). Typed
+     labels (`\bar{x}=`, `x_c=`) are read, but the field has no key for a
+     bar, so no pin asks for one. A pair typed bare (`\frac35,\frac12`) is
+     `form`.
+     - CP 5.36 asks the mass `\frac{1}{12}`, the moments
+       `\frac{1}{24},\frac{1}{20}` ($M_x$ first), and the center
+       `(\frac{3}{5},\frac{1}{2})`.
+     - **339's stem states that the center lies in the $xy$-plane** — the
+       source asks to show it — and asks the other two coordinates as
+       268's list, `\frac{3\sqrt{2}}{2\pi},\frac{3(2-\sqrt{2})}{2\pi}`
+       under `exact`. This replaced a triple whose last coordinate, $0,$
+       answered the "show". The stem also says "in cylindrical
+       coordinates", which the source leaves out.
+271. **Moments of inertia in space are about AXES** (5.6's CP 5.42, 349b,
+     355, and the body). $\iiint(y^2+z^2)\rho\,dV$ is about the $x$-axis;
+     the source says "about the $yz$-plane". Stem and body say axes, with a
+     Source note at the definition and at 349 and 355, and a footer clause;
+     the keys stand: CP 5.42
+     `\frac{99}{35},\frac{36}{7},\frac{243}{35}`, 349b `\frac{16\pi}{7}`,
+     355 `0.84`. 355 asks the common value, and "show that they are the
+     same" is unasked.
+272. **Densities, letters, and an unknown exponent** (5.6). 349a is
+     `x^{2}+y^{2}`, no form, "Enter $\rho(x,y,z).$" 343 is `-1` under
+     `decimal`, "Enter $n.$" 333 places the cube, $[0,1]\times[0,1]\times[0,1]$
+     (ruling 116, Source note), `\frac{1}{3}`.
+     - **351 is ONE `multiplechoice`**, not the fill-in first ruled: its
+       answer holds $f'(a),$ values of a function the stem leaves unnamed.
+       The options are a 2×2 of the factor ($\pi$ / $2\pi$) and the signs
+       of $f(0)$ and $f(a)$ (right / exchanged); the key is
+       $\pi(f(0)-f(a)+af'(a)).$
+273. **The image of the unit square** (5.7's 357, 359). The images of the
+     vertices are ONE ordered list of points, "Enter $T(1,0),$ $T(0,1),$
+     and $T(1,1),$ in that order, as points separated by commas.": 357
+     `(\frac{1}{2},0),(0,\frac{1}{3}),(\frac{1}{2},\frac{1}{3})`
+     (`decimal-or-fraction`), 359 `(2,1),(-1,2),(1,3)` (`decimal`). A page
+     takes one or two of the set (361 is unasked). The $C^1$ justification
+     and the graph are unasked, and so is the image of $G$ in CP 5.43,
+     which is unkeyed.
+274. **One-to-one or not** (5.7's 363, 365, 367) is ONE `multiplechoice`
+     over `one-to-one`, `not one-to-one`, in that order (ruling 23), with
+     one hint wording for the set. 365 keys the first, the other two the
+     second.
+275. **A transformation, its inverse, and an image region** (5.7).
+     - $T$ as a formula is a point with no form: 389a `(2u+v,3v)`, 411a
+       `(u+3v,2u+7v)`, "Enter $T(u,v)$ as an ordered pair in $u$ and
+       $v.$" CP 5.43 asks $T^{-1}(x,y)$ the same way,
+       `(\frac{3x-y}{3},\frac{y}{3})`; "show that $T$ is one-to-one" is
+       unasked, since the inverse shows it.
+     - An inverse the source writes as equations is a labelled list,
+       `answerMode="unordered"`, no form, "in the form $u=\ldots,$
+       $v=\ldots,$ separated by commas": 369, 371 `u=e^{x},v=e^{y-x}`, 373.
+     - A region is the inequality. **375 `u^{2}+v^{2}\le1` and 377
+       `u^{2}-v^{2}-w^{2}\le1` carry `no-like-terms`**: under `decimal` the
+       substitution left unsimplified,
+       `\frac{(au)^2}{a^2}+\frac{(bv)^2}{b^2}\le1`, was `correct`. 377's
+       stem gives the condition $w>0.$ 409a
+       `x^{2}+y^{2}-4x-2y+1\le0` is `decimal`, and its completed square
+       `(x-2)^2+(y-1)^2\le4` is `correct`, being a true description.
+     - 411b's vertices, a list in any order, are unasked; the area,
+       `\frac{3}{2}`, is asked. 415 says how the curve is continued where
+       $x$ or $y$ is negative (Source note); its key is `2177216`.
+276. **A Jacobian** (5.7) is a `fillin` keyed with its sign, never the
+     absolute value: CP 5.44 and 387 `2` and 381 `-1` under `decimal`, 379
+     `\frac{3}{2}` under `decimal-or-fraction`. The stem names the
+     determinant's order, "$J(u,v)=\frac{\partial(x,y)}{\partial(u,v)}$",
+     and the pin is "Enter $J.$" The labels `J=`, `J(u,v)=`, and the
+     $\partial$ quotient are taken; $|J|$ and the inverted quotient
+     $\frac{\partial(u,v)}{\partial(x,y)}=$ are `incorrect`.
+     - **A Jacobian that an identity simplifies takes a form**: with none,
+       the unsimplified sum was `correct`. 383 `2uv` is
+       `evaluated-trig no-like-terms`. 385 `\frac{2vw}{u^{2}}` is
+       `reduced-fraction`, "Enter $J$ as a single fraction."
+     - 403 adds "in the first quadrant" (ruling 116, Source note): the four
+       curves also bound a congruent piece in the third.
 
 ## Figures
 
@@ -3166,9 +3496,38 @@ author writes nothing for it.
   `(c/x^0.4)^(1/0.6)`. Never sampled, never fitted by eye. A gradient or
   tangent vector on one is a `segments` entry with `"arrows":"end"`, its
   components computed.
+- **A map that an item reads and no formula gives is fitted to the art's
+  ink** (5.1's CP 5.6), each curve a `parametric` of its own, the greatest
+  deviation in the ledger (0.05 unit there), and the key is read again off
+  the page's own figure. Its curves take `"light": true` (330 KB to 15 KB),
+  and a level's number that the art prints on its curve is a `texts` entry
+  with `"knockout": true` (`math.md`, "Static figures").
+- **A fit keeps its coefficients at full precision and is measured against
+  the art along its whole length**, corners included. 5.2's first Type II
+  panel had its coefficients cut to four decimals, and one corner stood
+  0.43 unit from the art; refitted, the greatest error is 0.028. A fit of
+  high degree is read for a turn the art lacks near each end.
+- **A figure drawn differently from its art says so.** A corrected drawing
+  has a footer clause and an erratum, and a Source note under it where its
+  mathematics or a label changed (5.7's Figures 002, 005, 009, 012, and 013;
+  5.3's Figure 008, whose curve of intersection has the footer clause).
+- **Solution art is not page art**: a drawing that exists only in an
+  exercise's solution is not put on the page (5.4's 213).
+- **Axes and ticks of a `space` figure follow the art.** An axis the art
+  draws solid through a solid takes `"hidden":"show"`, and so do ticks
+  behind a face, which are dropped otherwise (5.5's Figure 011). No tick
+  stands beside an arrowhead, and the art's bare tick on a negative stub is
+  kept. An art that is an open wireframe is not tinted (5.3's cone).
+- **A variable in a label is italic and its parentheses are upright**, as
+  the text sets them, Greek included: `"(\\mathit{x}, \\mathit{y})"`, never
+  `"italic": true` on the whole of `(x, y)`.
 
 ## Gates
 
+- Two graded items of one page with one ledger identity are an error on
+  every shelf (gate: the `sameIdentityItems` lint; December 23, 2026): the
+  blind solve and the ledger would see one of them. The stems differ, or
+  each binds its own figure (ruling 255).
 - `verify:source-keys` pairs few of this book's items with a source
   solution (folded stems, lettered parts): the third reading of its keys is
   the independent checker's solve and the blind solve, both required for

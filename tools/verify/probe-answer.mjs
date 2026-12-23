@@ -12,7 +12,12 @@
  * the verdict (`correct`, `form`, `unit`, `incorrect`, …). An author probes
  * the key as typed, the stem's own expression retyped, and a half-worked
  * line; a parent probes a new answer shape before ruling on it
- * (docs/briefs/calculus/run.md).
+ * (docs/briefs/calculus/run.md). A seventh member is the item's `question`:
+ * the grader reads it for the order its pin gives a list's names, for the
+ * Jacobian asked, and for stem numbers, so a labelled response probed
+ * without it is not graded as the page grades it (Calculus Volume 3 §5.6,
+ * December 23, 2026: swapped names printed `correct` here and `incorrect` on
+ * the page).
  *
  *   node tools/verify/probe-answer.mjs --runs <n> --file <cases.json>
  *
@@ -35,7 +40,7 @@ import { checkAnswer, parseAnswerForm } from '../../assets/js/lib/math/check-ans
 import { graderOptionsFor } from '../lib/grader-options.mjs';
 
 export function probe(cases, book = {}) {
-  return cases.map(([response, key, form, mode, accept]) => {
+  return cases.map(([response, key, form, mode, accept, , question]) => {
     let verdict;
     // A form the grader does not know is graded as no form at all: a ruling
     // probed under `interval` (no such token) passed every case, `(1-2,1)`
@@ -44,7 +49,7 @@ export function probe(cases, book = {}) {
       return { response, key, form: [form, mode].filter(Boolean).join(' '), verdict: `unknown answerForm ${JSON.stringify(form)}` };
     }
     try {
-      verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(accept ? { accept } : {}), ...book });
+      verdict = checkAnswer(response, key, { ...(form ? { form } : {}), ...(mode ? { mode } : {}), ...(accept ? { accept } : {}), ...(question ? { question } : {}), ...book });
     } catch (error) {
       verdict = `threw: ${error.message}`;
     }
@@ -55,7 +60,7 @@ export function probe(cases, book = {}) {
 /** Every case graded `runs` times: { response, key, form, verdicts, expected, ok } per case. */
 export function probeMany(cases, runs = 25, book = {}) {
   const seen = cases.map(() => new Set());
-  for (let i = 0; i < runs; i += 1) probe(cases.map((entry) => entry.slice(0, 5)), book).forEach((row, k) => seen[k].add(row.verdict));
+  for (let i = 0; i < runs; i += 1) probe(cases, book).forEach((row, k) => seen[k].add(row.verdict));
   return cases.map((entry, k) => {
     const verdicts = [...seen[k]];
     const expected = entry[5] ?? null;
@@ -77,7 +82,7 @@ if (import.meta.url === `file://${process.argv[1]}` && process.argv.includes('--
   let cases;
   try {
     cases = JSON.parse(readFileSync(argument('--file'), 'utf8'));
-    if (!Number.isInteger(runs) || runs < 1 || !Array.isArray(cases) || cases.some((entry) => !Array.isArray(entry) || entry.length < 2)) throw new Error('not --runs <n> --file <a JSON list of [response, key, form?, mode?, accept?, expected?]>');
+    if (!Number.isInteger(runs) || runs < 1 || !Array.isArray(cases) || cases.some((entry) => !Array.isArray(entry) || entry.length < 2)) throw new Error('not --runs <n> --file <a JSON list of [response, key, form?, mode?, accept?, expected?, question?]>');
   } catch (error) {
     console.error(`probe-answer: ${error.message}`);
     process.exit(2);

@@ -18,14 +18,33 @@ early, say so at the top of your report (Volume 2's 4.2 checker did both).
 
 ## Read first
 
-`docs/authoring-playbook.md` §0, §3, §4; `docs/subjects/math.md` (all);
-`docs/subjects/calculus.md` (all: the source-to-page table the author was
-given and the rulings on item shapes); `$SP/run-facts.md` (this run's facts
-and rulings). The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`;
+Read these WHOLE, before the page, a few hundred lines at a time (a long
+read comes back cut, and the cut part is unread):
+
+- `docs/authoring-playbook.md` §0, §3, §4.
+- `docs/subjects/math.md`: "Fill-in answer shapes and re-expression
+  (`answerForm`)" with its table and "Which form for which key"; and
+  "Static figures: graph-core rules" to its end.
+- `docs/subjects/calculus.md`: "Source", "The CNXML, element by element",
+  "Figures", and "Gates"; the rulings of the page's own volume (Volume 3:
+  from ruling 178 to the last; Volume 2: 81 to 177; Volume 1: 1 to 80);
+  and, for every volume, rulings 1 to 48, 57, 59, 65, 66, 74, 83, 84, 87,
+  90, 116, and 145.
+- `$SP/run-facts.md` (this run's facts and rulings), and every ruling of
+  `calculus.md` it cites by number.
+
+The rest of the two playbooks is for looking up. The list is short so that
+it is read. The first checkers of Volume 3's Chapter 5 were told "all", and
+six of the seven read the rules in part; the four of the first wave had not
+read "Static figures" whole, and passed figure faults (upright variables, a
+doubled dash, an axis dashed where the art is solid, missing bare ticks)
+that the re-checker, who had, found on the same pages.
+
+The answer key's PDF pages are `$SP/pdf/chNN/ak-NNN.png`;
 a section's key can run onto the next section's first key page.
 Take the page's graded and self-check counts from
 `npm run verify-section -- <page>`, never by hand. If you did not read a part
-of a playbook named here, say which lines at the top of your report (Volume
+named here, say which lines at the top of your report (Volume
 3's 4.7 checker did: `math.md` 561–1003 and 1226 to the end), so the parent
 knows which rules nobody read the page against.
 
@@ -51,13 +70,20 @@ knows which rules nobody read the page against.
    never mental arithmetic), then compare with the page key and the source
    `<solution>`. For each `fillin`, run the probe
    (`node tools/verify/probe-answer.mjs --page <your page> '[[response,key,form],…]'`;
-   always with `--page`, which grades by the book's rule)
+   always with `--page`, which grades by the book's rule; a list whose pin
+   names its members with its question too, as the case's seventh member,
+   `[response,key,form,mode,accept,null,question]`)
    on: the key as a learner would type it, one other ordinary writing of
    the right answer (must be `correct` or `form` with a sensible form), the
    stem's own expression retyped (must not be `correct`), and one plausible
    wrong answer. A probe is LaTeX the keyboard may never produce: name in your
    report each key shape whose keystrokes are not in
-   `assets/js/lib/math/keyboard-writings.json`, so the parent has it typed. For an antiderivative key holding a logarithm or an
+   `assets/js/lib/math/keyboard-writings.json`, so the parent has it typed. An
+   item with no form, and each bound of an inequality, is probed with an
+   unsimplified writing too: one that prints `correct` where simplifying is
+   the work is a "rule" finding with the form that refuses it, probed
+   (Volume 3's 5.2 and 5.7). A rounded key is compared with the exact value:
+   a tie, or a value that ends one place later, needs `accept`. For an antiderivative key holding a logarithm or an
    inverse hyperbolic function, also probe it with the bars dropped, with
    a constant factor inside the logarithm dropped, and in its other
    writing (`\cosh^{-1}` for the logarithm and the reverse): one that is
@@ -82,6 +108,11 @@ knows which rules nobody read the page against.
    rounds to the key is a finding (5.3's 179 and 181). For a multiple
    choice whose key differs in shape from every other option (the only
    fractional exponent), say so.
+   Run `npm run solve:emit -- <page> --out $SP/check-<N.M>/packets
+   --pages-out $SP/check-<N.M>/pages`: it must emit the page's graded count,
+   and every stem that reads a figure binds it ("the graph above", "the
+   figure above", "shown above"; the packet then holds the figure's spec).
+   A smaller count is two items with one identity.
 4. **Leaks.** Does any figure, `ariaLabel`, table, worked example, hint, or
    neighbouring item print or give away an item's key? Read every
    Practice integrand, derivative, or limit against the body's worked
@@ -92,7 +123,11 @@ knows which rules nobody read the page against.
    line above an item that states its answer is a finding. A footer that
    names an author item by its content or its reason is a finding (ruling
    84). A hint that states
-   the result is a defect. Every corrected claim, value, or label has a
+   the result is a defect, and so is one that finishes the step the key is
+   used in. Read each `ariaLabel`, typing line, and identity printed in a
+   stem against the keys of the items around it: a bound spoken above the
+   item that asks it is a leak (5.3's 147 printed 133's two keys, 5.7's 399
+   its bound of $r$). Every corrected claim, value, or label has a
    visible `*Source note:*` line at the place and its footer clause; a
    punctuation-only correction has the clause alone (ruling 46). Neither
    prints a key of the page (ruling 66).
@@ -119,9 +154,19 @@ knows which rules nobody read the page against.
    6.4's checker converted a height with the horizontal scale and reported
    two figures as off the art that were on it. Check each `ariaLabel` says what is drawn and no more, and
    read every number in it back from the function or spec.
+   Then, figure by figure, against the art FILE: each axis solid or dashed
+   as there, ticks (behind a face, on negative stubs, none beside an
+   arrowhead), leaders ending on what they name, no dash stroked twice, no
+   digit cutting a curve, variables italic with upright parentheses, the SVG
+   under about 200 KB. A fitted curve is measured at five or more places
+   along its length, ends included. A drawing that differs from the art, and
+   no footer clause that says so, is "unfaithful".
 6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
    random, and every "suspected source defect" against the raw CNXML and
-   the PDF.
+   the PDF. Quote the markup or the measurement for each: a defect seen only
+   in the preview is dismissed (5.2's bar, which the CNXML has as
+   `<menclose notation="left">`, was confirmed by a checker and found by the
+   errata Clerk).
 
 ## Report: `$SP/check-<N.M>.md`
 

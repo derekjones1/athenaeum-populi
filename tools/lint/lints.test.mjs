@@ -146,6 +146,32 @@ test("an answerDisplay does not print the key of a later fill-in in its run", ()
   assert.equal(hits([value('$f(1,0)=-1$'), where], 'content/physical-sciences/chemistry/12-kinetics/03-rate-laws.md').length, 1, 'every shelf');
 });
 
+test('two items of a page do not share one identity in the answer ledger', () => {
+  const page = 'content/math/calculus-volume-3/05-chapter/03-section.md';
+  const figure = (name) => `{{< mediafigure src="calculus-volume-3/${name}" alt="A region ${name}." >}}{{< /mediafigure >}}`;
+  const item = (stem, answer = '2') => `{{< fillin question="${stem}" answer="${answer}" answerForm="decimal" hint="Read the smaller radius." >}}`;
+  const hits = (parts, file = page) => lintHugo(parts.join('\n\n'), file).errors
+    .filter((error) => error.includes('to the answer ledger'));
+  const unread = 'The graph of the polar rectangular region $D$ is given above. Enter the lower limit of $r.$';
+  const read = 'The polar rectangular region $D$ is shown in the graph above. Enter the lower limit of $r.$';
+
+  const caught = hits([figure('one'), item(unread), figure('two'), item(unread)]);
+  assert.equal(caught.length, 1, "5.3's pair: two figures, and words that bind neither");
+  assert.match(caught[0], /^L7: fillin .*the same exercise as L3 .*"the graph above"/);
+  assert.deepEqual(hits([figure('one'), item(read), figure('two'), item(read)]), [], 'the fix: each stem binds its own figure');
+  assert.equal(hits([figure('one'), item(read), item(read)]).length, 1, 'one figure does not tell two items apart');
+
+  assert.equal(hits([item('Evaluate $1+1.$'), item('Evaluate  $1+1.$')]).length, 1, 'whitespace is not identity');
+  assert.equal(hits([item(unread), item(unread), item(unread)]).length, 2, 'each repeat is named');
+  assert.equal(hits([multiplechoice('Is it unique?'), 'Prose.', multiplechoice('Is it unique?')]).length, 1, 'every answer-carrying kind');
+  assert.deepEqual(hits([item(unread), item(unread, '3')]), [], 'another key is another item');
+  assert.deepEqual(hits([item('Evaluate $1+1.$'), item('Evaluate $1\\cdot2.$')]), [], 'another stem is another item');
+  const selfcheck = '{{< selfcheck question="Why?" >}}Because.{{< /selfcheck >}}';
+  assert.deepEqual(hits([selfcheck, selfcheck]), [], 'an ungraded item is not solved');
+  assert.deepEqual(hits([item(unread), `\`\`\`\n${item(unread)}\n\`\`\``]), [], 'a fenced example is documentation');
+  assert.equal(hits([item(unread), item(unread)], 'content/physical-sciences/chemistry/12-kinetics/03-rate-laws.md').length, 1, 'every shelf');
+});
+
 test('one source question asked in several units is one question, however many fill-ins it takes', () => {
   const stem = 'A typical barometric pressure in Kansas City is 740 torr. What is this pressure in atmospheres, in millimeters of mercury, in kilopascals, and in bar?';
   const asked = ['Enter the pressure in atmospheres.', 'Enter the pressure in millimeters of mercury.', 'Enter the pressure in kilopascals.', 'Enter the pressure in bar.'];

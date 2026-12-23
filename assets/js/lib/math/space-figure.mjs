@@ -36,10 +36,15 @@
  * segments, vectors, lines, curves, circles, angles), "omit" (the default
  * for a face's own outline, rims and mesh), or "show". On top of that the
  * author may dash any stretch by hand (`dashed`). Faces are tinted flat,
- * painted back to front.
+ * painted back to front; where two curved faces overlap, the part of each
+ * that the other hides is cut away first, on the same line of sight.
+ *
+ * GLASS — `opaque: "glass"` on a face — is the outer solid the art draws see-
+ * through: its tint lies under every other face's, and it hides only the axes
+ * and the outlines of glass faces (dashed), never what stands inside it.
  */
 
-import { fitTextBox } from './text-metrics.mjs'
+import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { assertLabelMarkup, fractionShift } from './label-markup.mjs'
 import { compileFieldExpression, compileNumber, compileParameterExpression } from './slope-field.mjs'
 
@@ -104,6 +109,10 @@ function list(v, where) {
 function oneOf(v, values, where) {
   if (!values.includes(v)) throw new Error(`${where} must be ${values.map((x) => JSON.stringify(x)).join(', ')} — got ${JSON.stringify(v)}`)
   return v
+}
+/** what a face hides: true (an opaque face — the default for a tinted one), false, or "glass" */
+function opacity(v, tinted, where) {
+  return v === undefined ? tinted : oneOf(v, [true, false, 'glass'], `${where}.opaque`)
 }
 function level(v, fallback, where) {
   if (v === undefined || v === true) return fallback
@@ -171,7 +180,7 @@ function simplify(pts, tol = 0.01) {
 const QUADRIC_KINDS = ['sphere', 'ellipsoid', 'cylinder', 'cone', 'paraboloid', 'hyperbolic-paraboloid', 'hyperboloid-1', 'hyperboloid-2']
 
 function quadricModel(q, where) {
-  only(q, ['kind', 'at', 'r', 'a', 'b', 'c', 'axis', 'from', 'to', 'x', 'y', 'z', 'mesh', 'fill', 'inside', 'opaque', 'outline', 'hidden'], where)
+  only(q, ['kind', 'at', 'r', 'a', 'b', 'c', 'axis', 'from', 'to', 'x', 'y', 'z', 'turn', 'samples', 'mesh', 'fill', 'inside', 'opaque', 'outline', 'hidden'], where)
   const kind = oneOf(q.kind, QUADRIC_KINDS, `${where}.kind`)
   const at = q.at === undefined ? [0, 0, 0] : point3(q.at, `${where}.at`)
   const axis = AXES.indexOf(oneOf(q.axis ?? 'z', AXES, `${where}.axis`))
@@ -212,7 +221,14 @@ function quadricModel(q, where) {
     const [lo, hi] = pair([q.from, q.to], `${where}.from/to`)
     return [lo - centre[2], hi - centre[2]]
   }
-  const model = { kind, where, idx, centre, toWorld, A, B, C, patches: [], rect: null, flip: false, exactOutline: false }
+  let turn = null // the angles kept, in radians, of a surface around its axis
+  if (q.turn !== undefined) {
+    if (kind === 'hyperbolic-paraboloid') throw new Error(`${where}: a hyperbolic-paraboloid is no surface around an axis — it takes no turn`)
+    const [from, to] = pair(q.turn, `${where}.turn`)
+    if (!(to - from < 360)) throw new Error(`${where}.turn must be less than a whole turn, [from, to] in degrees from ${AXES[idx[0]]} toward ${AXES[idx[1]]} — got ${JSON.stringify(q.turn)}`)
+    turn = [from * DEG, to * DEG]
+  }
+  const model = { kind, where, idx, centre, toWorld, A, B, C, patches: [], rect: null, flip: false, exactOutline: false, turn }
   const ring = (Z, RX, RY) => ({ Z, RX, RY })
   const X = AXES[idx[0]], Y = AXES[idx[1]], Zn = AXES[axis]
   if (kind !== 'hyperbolic-paraboloid') {
@@ -227,7 +243,7 @@ function quadricModel(q, where) {
       if (!(lo < hi)) throw new Error(`${where}: from/to cut the ${kind} away entirely`)
     }
     model.clip = [lo, hi]
-    model.exactOutline = lo === -C && hi === C
+    model.exactOutline = lo === -C && hi === C && !turn
     const v0 = Math.acos(hi / C), v1 = Math.acos(lo / C)
     model.patches.push({
       f: (u, v) => [A * Math.sin(v) * Math.cos(u), B * Math.sin(v) * Math.sin(u), C * Math.cos(v)],
@@ -243,7 +259,8 @@ function quadricModel(q, where) {
     const [lo, hi] = range()
     Object.assign(model, { coef: [1 / (A * A), 1 / (B * B), -1 / (C * C), 0, 0], clip: [lo, hi] })
     const nappe = (a, b) => model.patches.push({
-      f: (u, v) => [(A * v / C) * Math.cos(u), (B * v / C) * Math.sin(u), v], v: [a, b], nv: 1,
+      // a turn names the direction from the axis, on the lower nappe as on the upper
+      f: (u, v) => { const w = turn ? Math.abs(v) : v; return [(A * w / C) * Math.cos(u), (B * w / C) * Math.sin(u), v] }, v: [a, b], nv: 1,
       ringAt: (v) => ring(v, Math.abs(A * v / C), Math.abs(B * v / C)), rims: [a, b].filter((v) => v !== 0),
     })
     if (lo < 0 && hi > 0) { nappe(lo, 0); nappe(0, hi) } else nappe(lo, hi)
@@ -286,6 +303,20 @@ function quadricModel(q, where) {
     if (hi > C) sheet(1, Math.max(lo, C), hi)
     if (lo < -C) sheet(-1, Math.max(-hi, C), -lo)
     if (!model.patches.length) throw new Error(`${where}: from/to leave neither sheet — the sheets lie beyond ${Zn} = ${centre[2]} ± ${C}`)
+  }
+  if (turn) for (const patch of model.patches) Object.assign(patch, { u: turn, nu: Math.max(6, Math.ceil((72 * (turn[1] - turn[0])) / TAU)) })
+  if (q.samples !== undefined) {
+    // the tint's facets only: every stroke is found on the surface itself
+    if (kind === 'cylinder' || kind === 'cone' || kind === 'hyperbolic-paraboloid') throw new Error(`${where}: a ${kind} takes no samples — its tint is light already`)
+    const s = q.samples
+    if (!Array.isArray(s) || s.length !== 2 || !s.every((n) => Number.isInteger(n) && n <= MAX_SURFACE_SAMPLES)) throw new Error(`${where}.samples must be [n, m], whole numbers up to ${MAX_SURFACE_SAMPLES} — got ${JSON.stringify(s)}`)
+    for (const patch of model.patches) {
+      // a facet of 10° stands 0.4% of the radius inside its arc, under the outline's own half width to a radius of 170 px
+      const steps = (a, b) => Math.ceil((b - a) / (10 * DEG) - 1e-6)
+      const least = [steps(...(turn ?? [0, TAU])), kind === 'sphere' || kind === 'ellipsoid' ? steps(...patch.v) : 8]
+      if (s[0] < least[0] || s[1] < least[1]) throw new Error(`${where}.samples must be at least [${least}] here, or the tint's edge parts from the outline — got ${JSON.stringify(s)}`)
+      Object.assign(patch, { nu: s[0], nv: s[1] })
+    }
   }
   return model
 }
@@ -360,6 +391,7 @@ export function buildSpace(props) {
   // ---- output -------------------------------------------------------------
   const els = []
   const texts = []
+  const boxTicks = [] // the right-hand end of every tick on a box's edges, for the digits beside them
   let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity
   const eat = (p, pad = 2) => {
     bx0 = Math.min(bx0, p[0] - pad); by0 = Math.min(by0, p[1] - pad)
@@ -399,12 +431,20 @@ export function buildSpace(props) {
   }
 
   // ---- faces: what tints, and what hides ----------------------------------
-  const occluders = [] // { hit(p) → is something opaque between p and the viewer? }
+  const occluders = [] // { hit(p) → is something opaque between p and the viewer?, curved: the number of its curved face }
+  const panes = [] // the same, for the faces of glass
   const planar = [] // tinted flat faces { pts, level, plane }
-  const curved = [] // tinted pieces of curved faces { pts, level }
+  const curved = [] // tinted pieces of curved faces { pts, level, face: the number of the face, f and uv: the surface's formulas and the corners' parameters }
+  const glassPlanar = [], glassCurved = [] // the same, of glass: painted before every other tint
+  let faces = 0
+  const withinTurn = (angle, [from, to]) => { const d = (((angle - from) % TAU) + TAU) % TAU; return d <= to - from + 1e-12 || d >= TAU - 1e-12 }
   const jobs = [] // strokes, run once every face is known: [layer, fn]
   const later = (layer, fn) => jobs.push([layer, jobs.length, fn])
-  const visible = (p) => { for (const o of occluders) if (o.hit(p)) return false; return true }
+  const visible = (p, glass = false) => {
+    for (const o of occluders) if (o.hit(p)) return false
+    if (glass) for (const o of panes) if (o.hit(p)) return false
+    return true
+  }
 
   const planeOf = (pts) => { // Newell
     let n = [0, 0, 0]
@@ -421,7 +461,7 @@ export function buildSpace(props) {
     const plane = planeOf(pts)
     if (!plane) throw new Error(`${where}: the points enclose no area`)
     for (const p of pts) if (Math.abs(dot3(plane.n, p) - plane.c) > 1e-6 * (1 + len3(p))) throw new Error(`${where}: the points do not lie in one plane`)
-    if (lvl > 0) planar.push({ pts, level: lvl, plane })
+    if (lvl > 0) (opaque === 'glass' ? glassPlanar : planar).push({ pts, level: lvl, plane })
     if (!opaque) return plane
     const nd = dot3(plane.n, D)
     if (Math.abs(nd) < 1e-12) return plane // edge-on: hides nothing
@@ -432,7 +472,7 @@ export function buildSpace(props) {
     // (up to 1e-6 is accepted above), and a hair across the plane is more
     // along the line of sight: without this the face hid its own edges.
     const own = EPS + (1.01 * Math.max(...pts.map((p) => Math.abs(dot3(plane.n, p) - plane.c)))) / Math.abs(nd)
-    occluders.push({
+    ;(opaque === 'glass' ? panes : occluders).push({
       hit(p) {
         const s = (plane.c - dot3(plane.n, p)) / nd
         if (!(s > own)) return false
@@ -502,7 +542,7 @@ export function buildSpace(props) {
    * at the author's dashed spans, and each piece is emitted in its style by
    * `emit(ta, tb, attrs)` — by default a polyline through the samples.
    */
-  function stroke(pointAt, ts, { width, style = 'solid', dashed = [], hidden = 'show', arrows = [false, false], emit, extra } = {}) {
+  function stroke(pointAt, ts, { width, style = 'solid', dashed = [], hidden = 'show', arrows = [false, false], emit, extra, glass = false, edge = false } = {}) {
     let t0 = ts[0], t1 = ts.at(-1)
     const heads = []
     const total = () => { let L = 0; let prev = project(pointAt(ts[0])); for (const t of ts.slice(1)) { const q = project(pointAt(t)); L += dist2(prev, q); prev = q } return L }
@@ -517,16 +557,16 @@ export function buildSpace(props) {
     // visibility cuts
     const cuts = [] // [t, visibleAfter]
     let firstVisible = true
-    if (hidden !== 'show' && occluders.length && style !== 'faint') {
-      let prevT = samples[0], prevV = visible(pointAt(prevT))
+    if (hidden !== 'show' && (occluders.length || (glass && panes.length)) && style !== 'faint') {
+      let prevT = samples[0], prevV = visible(pointAt(prevT), glass)
       firstVisible = prevV
       for (const t of samples.slice(1)) {
-        const v = visible(pointAt(t))
+        const v = visible(pointAt(t), glass)
         if (v !== prevV) {
           let a = prevT, b = t
           for (let i = 0; i < 44; i++) {
             const m = (a + b) / 2
-            if (visible(pointAt(m)) === prevV) a = m; else b = m
+            if (visible(pointAt(m), glass) === prevV) a = m; else b = m
           }
           cuts.push([(a + b) / 2, v])
         }
@@ -549,19 +589,84 @@ export function buildSpace(props) {
     }
     for (const [a, b, st] of pieces) {
       const attrs = styleAttrs(st, width, extra)
-      if (emit) emit(a, b, attrs)
-      else {
+      const draw = (a, b) => {
+        if (emit) return emit(a, b, attrs)
         const pts = [a, ...samples.filter((t) => t > a && t < b), b].map((t) => project(pointAt(t)))
         const lean = simplify(pts)
         let length = 0
         for (let k = 1; k < lean.length; k++) length += dist2(lean[k - 1], lean[k])
         if (length > 0.005) addPolyline(lean, attrs)
       }
+      if (edge && st !== 'faint') {
+        const ts = [a, ...samples.filter((t) => t > a && t < b), b]
+        edgePieces.push({ dashed: st !== 'solid', ts, at2: (t) => project(pointAt(t)), draw, slot: els.length })
+        if (st !== 'solid') { els.push(null); continue } // its place in the paint order, filled by drawDashedEdges
+      }
+      draw(a, b)
     }
     for (const [tip, base, t] of heads) {
       if (hidden === 'omit' && occluders.length && !visible(pointAt(t))) continue
       arrowhead(tip, [tip[0] - base[0], tip[1] - base[1]])
     }
+  }
+
+  /**
+   * An edge two faces share is one edge: each face strokes its own, and two
+   * dash patterns out of phase on one line looked nearly solid (Volume 3,
+   * 5.4). So the dashed pieces of the faces' edges wait until every edge is
+   * known. Where one runs along a solid edge it is not drawn, and where two
+   * run together the longer is drawn, whole. "Along" is within SHARED px over
+   * a dash's length or more, or over the whole piece.
+   */
+  const edgePieces = []
+  const SHARED = 0.25, SHARED_RUN = 4
+  function drawDashedEdges() {
+    for (const p of edgePieces) {
+      // points at most 1 px apart, each with its distance along the piece
+      const pts = [{ t: p.ts[0], q: p.at2(p.ts[0]), l: 0 }]
+      for (let i = 1; i < p.ts.length; i++) {
+        const n = Math.max(1, Math.ceil(dist2(pts.at(-1).q, p.at2(p.ts[i]))))
+        for (let k = 1; k <= n; k++) {
+          const t = p.ts[i - 1] + ((p.ts[i] - p.ts[i - 1]) * k) / n, q = p.at2(t), last = pts.at(-1)
+          pts.push({ t, q, l: last.l + dist2(last.q, q) })
+        }
+      }
+      p.pts = pts
+      p.length = pts.at(-1).l
+      const xs = pts.map(({ q }) => q[0]), ys = pts.map(({ q }) => q[1])
+      p.box = [Math.min(...xs) - SHARED, Math.min(...ys) - SHARED, Math.max(...xs) + SHARED, Math.max(...ys) + SHARED]
+    }
+    const kept = edgePieces.filter((p) => !p.dashed)
+    const waiting = edgePieces.filter((p) => p.dashed).sort((a, b) => (Math.abs(b.length - a.length) > 0.01 ? b.length - a.length : a.slot - b.slot))
+    const filled = new Map()
+    for (const p of waiting) {
+      const near = kept.filter(({ box: b }) => b[0] <= p.box[2] && b[2] >= p.box[0] && b[1] <= p.box[3] && b[3] >= p.box[1])
+      const on = ({ q }) => near.some(({ box: b, pts }) => q[0] >= b[0] && q[0] <= b[2] && q[1] >= b[1] && q[1] <= b[3]
+        && pts.some((c, i) => i > 0 && pointSegDist(q, pts[i - 1].q, c.q) <= SHARED))
+      const covered = near.length ? p.pts.map(on) : []
+      // the stretches left to draw, as index ranges into p.pts
+      const left = []
+      let from = 0
+      for (let i = 0; i < covered.length; i++) {
+        if (!covered[i]) continue
+        let j = i
+        while (covered[j + 1]) j++
+        const whole = i === 0 && j === p.pts.length - 1
+        if (whole || p.pts[j].l - p.pts[i].l >= SHARED_RUN) { left.push([from, i]); from = j }
+        i = j
+      }
+      left.push([from, p.pts.length - 1])
+      const start = els.length
+      const cut = left.length > 1
+      for (const [i, j] of left) {
+        if (cut && p.pts[j].l - p.pts[i].l < 2) continue // a remnant no dash fits in
+        p.draw(p.pts[i].t, p.pts[j].t)
+      }
+      filled.set(p.slot, els.splice(start))
+      kept.push(p)
+    }
+    const all = els.splice(0)
+    all.forEach((e, i) => els.push(...(e === null ? filled.get(i) ?? [] : [e])))
   }
 
   /** a straight stroke from world A to world B */
@@ -607,14 +712,14 @@ export function buildSpace(props) {
     const n = Math.max(8, Math.min(720, Math.ceil(((th1 - th0) * Math.max(rx, ry)) / 2)))
     // A whole turn starts where the ellipse goes behind a face (if it does), so that its
     // visible part is one stroke, not two that meet at the angle 0.
-    if (th1 - th0 > TAU - 1e-9 && occluders.length && options.hidden !== 'show' && options.style !== 'faint' && !options.dashed?.length && !options.arrows?.some(Boolean)) {
-      let prev = visible(pointAt(th0))
+    if (th1 - th0 > TAU - 1e-9 && (occluders.length || (options.glass && panes.length)) && options.hidden !== 'show' && options.style !== 'faint' && !options.dashed?.length && !options.arrows?.some(Boolean)) {
+      let prev = visible(pointAt(th0), options.glass)
       for (let i = 1; i <= n; i++) {
         const t = th0 + (TAU * i) / n
-        const v = visible(pointAt(t))
+        const v = visible(pointAt(t), options.glass)
         if (v !== prev) {
           let a = t - TAU / n, b = t
-          for (let k = 0; k < 44; k++) { const m = (a + b) / 2; if (visible(pointAt(m)) === prev) a = m; else b = m }
+          for (let k = 0; k < 44; k++) { const m = (a + b) / 2; if (visible(pointAt(m), options.glass) === prev) a = m; else b = m }
           th0 = b; th1 = b + TAU
           break
         }
@@ -667,7 +772,7 @@ export function buildSpace(props) {
       for (const [lo, hi] of dashed) if (hi <= from || lo >= to) throw new Error(`${where}.dashed: the span [${lo}, ${hi}] is outside the axis`)
       const hidden = readHidden(a, where)
       const steps = Math.ceil(((to - from) * scale) / 2)
-      later(2, () => stroke((t) => mul3(e, t), Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps), { width: WIDTH.axis, dashed, hidden, arrows }))
+      later(2, () => stroke((t) => mul3(e, t), Array.from({ length: steps + 1 }, (_, i) => from + ((to - from) * i) / steps), { width: WIDTH.axis, dashed, hidden, arrows, glass: true }))
       // ticks
       if (a.tickStep !== undefined) {
         const step = num(a.tickStep, `${where}.tickStep`)
@@ -709,8 +814,11 @@ export function buildSpace(props) {
             addLine([c[0] - 3 * tdir[0], c[1] - 3 * tdir[1]], [c[0] + 3 * tdir[0], c[1] + 3 * tdir[1]], { strokeWidth: '1' })
             const numbered = labelSet ? labelSet.some((w) => Math.abs(w - v) < 1e-9) : wantLabels && !bare.some((w) => Math.abs(w - v) < 1e-9)
             if (!numbered) continue
-            if (labelOff) addText([c[0] + labelOff[0], c[1] + labelOff[1]], tickText(v), { anchor: 'middle', size: 'tick' })
-            else texts.push({ at: c, text: mathMinus(tickText(v)), tickNormal: nrm, size: 'tick' })
+            if (labelOff) {
+              addText([c[0] + labelOff[0], c[1] + labelOff[1]], tickText(v), { anchor: 'middle', size: 'tick' })
+              // a level tick with its number to the right: the layout keeps the two apart
+              if (labelOff[0] > 0 && Math.abs(tdir[1]) < 0.35) texts.at(-1).pastTick = [c[0] + 3 * Math.abs(tdir[0]), c[1] + 3 * tdir[1] * Math.sign(tdir[0])]
+            } else texts.push({ at: c, text: mathMinus(tickText(v)), tickNormal: nrm, size: 'tick' })
           }
         })
       }
@@ -734,14 +842,14 @@ export function buildSpace(props) {
   }
   function polygonObject(pts, entry, where, { meshLines = [] } = {}) {
     const lvl = level(entry.fill, DEFAULT_FILL, `${where}.fill`)
-    const opaque = entry.opaque === undefined ? lvl > 0 : entry.opaque === true
+    const opaque = opacity(entry.opaque, lvl > 0, where), glass = opaque === 'glass'
     flatFace(pts, lvl, opaque, where)
-    const hidden = readHidden(entry, where, 'omit')
-    for (const [a, b] of meshLines) later(0, () => strokeSegment(a, b, { style: 'mesh', hidden: 'omit' }))
+    const hidden = readHidden(entry, where, glass ? 'dashed' : 'omit')
+    for (const [a, b] of meshLines) later(0, () => strokeSegment(a, b, { style: 'mesh', hidden: 'omit', glass }))
     if (entry.stroke === false) return
     if (entry.stroke !== undefined && entry.stroke !== true) throw new Error(`${where}.stroke must be true or false`)
     const dashedEdges = edgeDashes(entry.dashed, pts.length, `${where}.dashed`)
-    pts.forEach((p, i) => later(1, () => strokeSegment(p, pts[(i + 1) % pts.length], { width: WIDTH.edge, hidden, dashed: dashedEdges.has(i) ? [[0, 1]] : [], extra: { strokeLinecap: 'round' } })))
+    pts.forEach((p, i) => later(1, () => strokeSegment(p, pts[(i + 1) % pts.length], { width: WIDTH.edge, hidden, glass, dashed: dashedEdges.has(i) ? [[0, 1]] : [], edge: true, extra: { strokeLinecap: 'round' } })))
   }
   list(props.polygons, 'polygons').forEach((g, i) => {
     const where = `polygons[${i}]`
@@ -855,7 +963,7 @@ export function buildSpace(props) {
     }
     const dashedSet = edgeSet(g.dashed, 'dashed'), omitSet = edgeSet(g.omit, 'omit')
     const lvl = level(g.fill, DEFAULT_FILL, `${where}.fill`) * (g.fill === undefined ? 0 : 1)
-    const opaque = g.opaque === undefined ? lvl > 0 : g.opaque === true
+    const opaque = opacity(g.opaque, lvl > 0, where), glass = opaque === 'glass'
     if (lvl > 0 || opaque) {
       for (let k = 0; k < 3; k++) {
         for (const b of [0, 1]) {
@@ -865,12 +973,12 @@ export function buildSpace(props) {
         }
       }
     }
-    const hidden = readHidden(g, where, lvl > 0 || opaque ? 'omit' : 'show')
+    const hidden = readHidden(g, where, glass ? 'dashed' : lvl > 0 || opaque ? 'omit' : 'show')
     const ends = (e) => { const a = [0, 0, 0], b = [0, 0, 0]; b[e.axis] = 1; for (const [k, bit] of e.fixed) { a[k] = bit; b[k] = bit } return [corner(a), corner(b)] }
     for (const e of BOX_EDGES) {
       if (omitSet.has(e.id)) continue
       const [a, b] = ends(e)
-      later(3, () => strokeSegment(a, b, { width: WIDTH.edge, style: g.faint ? 'faint' : 'solid', hidden, dashed: dashedSet.has(e.id) ? [[0, 1]] : [], extra: { strokeLinecap: 'round' } }))
+      later(3, () => strokeSegment(a, b, { width: WIDTH.edge, style: g.faint ? 'faint' : 'solid', hidden, glass, dashed: dashedSet.has(e.id) ? [[0, 1]] : [], edge: true, extra: { strokeLinecap: 'round' } }))
     }
     const centre2 = project(lerp3(lo, hi, 0.5))
     list(g.ticks, `${where}.ticks`).forEach((t, j) => {
@@ -907,10 +1015,10 @@ export function buildSpace(props) {
           const w = [...a]; w[k] = v
           const c = project(w)
           const end = [c[0] + out[0] * length, c[1] + out[1] * length]
-          if (length > 0) addLine(c, end, { strokeWidth: '1' })
+          if (length > 0) { addLine(c, end, { strokeWidth: '1' }); boxTicks.push(c[0] > end[0] ? c : end) }
           if (t.labels === false) continue
           if (off) addText([c[0] + off[0], c[1] + off[1]], tickText(v), { anchor: 'middle', size: 'tick' })
-          else texts.push({ at: end, text: mathMinus(tickText(v)), tickNormal: out, size: 'tick', gap: 3 })
+          else texts.push({ at: end, text: mathMinus(tickText(v)), tickNormal: out, size: 'tick', gap: 3, clear: length > 0 ? { from: c, below: !((b2[1] - a2[1]) * (b2[0] - a2[0]) > 1e-9) } : null })
         }
       })
       if (t.label !== undefined) {
@@ -942,13 +1050,14 @@ export function buildSpace(props) {
     if (!plane) return null
     return grid.every((row) => row.every((p) => Math.abs(dot3(plane.n, p) - plane.c) <= 1e-9 * (1 + len3(p)))) ? plane : null
   }
-  const quadFacets = (grid, levelOf, plane = null) => {
+  const quadFacets = (grid, levelOf, { plane = null, face, glass, f, u: [u0, u1], v: [v0, v1] }) => {
+    const at = (i, j) => [u0 + ((u1 - u0) * i) / (grid.length - 1), v0 + ((v1 - v0) * j) / (grid[0].length - 1)]
     for (let i = 0; i + 1 < grid.length; i++) {
       for (let j = 0; j + 1 < grid[i].length; j++) {
         const pts = [grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], grid[i][j + 1]]
         const lvl = levelOf(i, j, pts)
-        if (lvl > 0 && plane) planar.push({ pts, level: lvl, plane })
-        else if (lvl > 0) curved.push({ pts, level: lvl })
+        if (lvl > 0 && plane) (glass ? glassPlanar : planar).push({ pts, level: lvl, plane })
+        else if (lvl > 0) (glass ? glassCurved : curved).push({ pts, level: lvl, face, f, uv: [at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)] })
       }
     }
   }
@@ -1075,20 +1184,22 @@ export function buildSpace(props) {
   list(props.quadrics, 'quadrics').forEach((q, qi) => {
     const where = `quadrics[${qi}]`
     const model = quadricModel(q, where)
-    const { idx, centre, toWorld, coef: [qx, qy, qz, lz, kk], clip, rect } = model
+    const { idx, centre, toWorld, coef: [qx, qy, qz, lz, kk], clip, rect, turn } = model
     const fill = level(q.fill, DEFAULT_FILL, `${where}.fill`)
-    const inside = q.inside === undefined ? (fill > 0 ? Math.min(0.6, fill + 0.1) : 0) : level(q.inside, fill, `${where}.inside`)
-    const opaque = q.opaque === undefined ? fill > 0 : q.opaque === true
+    const inside = q.inside === undefined ? (q.opaque === 'glass' ? fill : fill > 0 ? Math.min(0.6, fill + 0.1) : 0) : level(q.inside, fill, `${where}.inside`)
+    const opaque = opacity(q.opaque, fill > 0, where), glass = opaque === 'glass'
+    const face = ++faces
     const mesh = readMesh(q.mesh, `${where}.mesh`)
     if (q.outline !== undefined && q.outline !== true && q.outline !== false) throw new Error(`${where}.outline must be true or false`)
-    const hidden = readHidden(q, where, 'omit')
+    const hidden = readHidden(q, where, glass ? 'dashed' : 'omit')
     const dl = idx.map((i) => D[i])
     const grad = (L) => [2 * qx * L[0], 2 * qy * L[1], 2 * qz * L[2] + lz]
     const facing = (L) => { const g = grad(L); return (g[0] * dl[0] + g[1] * dl[1] + g[2] * dl[2]) * (model.flip ? -1 : 1) }
     if (opaque) {
       const a = qx * dl[0] * dl[0] + qy * dl[1] * dl[1] + qz * dl[2] * dl[2]
       const scale = Math.max(model.A, model.B, Math.abs(model.C), 1)
-      occluders.push({
+      ;(glass ? panes : occluders).push({
+        curved: face,
         hit(p) {
           const o = [p[idx[0]] - centre[0], p[idx[1]] - centre[1], p[idx[2]] - centre[2]]
           const b = 2 * (qx * o[0] * dl[0] + qy * o[1] * dl[1] + qz * o[2] * dl[2]) + lz * dl[2]
@@ -1106,37 +1217,38 @@ export function buildSpace(props) {
               const X = o[0] + s * dl[0], Y = o[1] + s * dl[1]
               if (X < rect[0][0] || X > rect[0][1] || Y < rect[1][0] || Y > rect[1][1]) continue
             }
+            if (turn && !withinTurn(Math.atan2((o[1] + s * dl[1]) / model.B, (o[0] + s * dl[0]) / model.A), turn)) continue
             return true
           }
           return false
         },
       })
     }
-    const outline = { width: WIDTH.edge, hidden, extra: { strokeLinecap: 'round' } }
+    const outline = { width: WIDTH.edge, hidden, glass, edge: true, extra: { strokeLinecap: 'round' } }
     const eAxis = (k) => { const v = [0, 0, 0]; v[idx[k]] = 1; return v }
-    const ringStroke = (r, options) => strokeEllipse(toWorld([0, 0, r.Z]), mul3(eAxis(0), r.RX), mul3(eAxis(1), r.RY), 0, TAU, options)
+    const ringStroke = (r, options) => strokeEllipse(toWorld([0, 0, r.Z]), mul3(eAxis(0), r.RX), mul3(eAxis(1), r.RY), ...(turn ?? [0, TAU]), options)
     for (const patch of model.patches) {
       const f = (u, v) => toWorld(patch.f(u, v))
       const uR = patch.u ?? [0, TAU], vR = patch.v
       const nu = patch.nu ?? 72, nv = patch.nv
       if (fill > 0 || inside > 0) {
-        const grid = Array.from({ length: nu + 1 }, (_, i) => Array.from({ length: nv + 1 }, (_, j) => f(uR[0] + ((uR[1] - uR[0]) * (patch.open ? i : i % nu)) / nu, vR[0] + ((vR[1] - vR[0]) * j) / nv)))
+        const grid = Array.from({ length: nu + 1 }, (_, i) => Array.from({ length: nv + 1 }, (_, j) => f(uR[0] + ((uR[1] - uR[0]) * (patch.open || turn ? i : i % nu)) / nu, vR[0] + ((vR[1] - vR[0]) * j) / nv)))
         quadFacets(grid, (i, j) => {
           const L = patch.f(uR[0] + ((uR[1] - uR[0]) * (i + 0.5)) / nu, vR[0] + ((vR[1] - vR[0]) * (j + 0.5)) / nv)
           if (patch.open || facing(L) >= 0) return fill
           return model.exactOutline ? 0 : inside // the far side of a whole ellipsoid is never seen
-        })
+        }, { face, glass, f, u: uR, v: vR })
       }
       if (mesh) {
         const [mu, mv] = mesh
-        for (let k = patch.open ? 1 : 0; k < mu; k++) {
+        for (let k = patch.open || turn ? 1 : 0; k < mu; k++) {
           const u = uR[0] + ((uR[1] - uR[0]) * k) / mu
-          later(0, () => stroke((v) => f(u, v), sampleCurve((v) => f(u, v), vR[0], vR[1], where), { style: 'mesh', hidden: 'omit' }))
+          later(0, () => stroke((v) => f(u, v), sampleCurve((v) => f(u, v), vR[0], vR[1], where), { style: 'mesh', hidden: 'omit', glass }))
         }
         for (let k = 1; k < mv; k++) {
           const v = patch.parallels ? patch.parallels(k, mv) : vR[0] + ((vR[1] - vR[0]) * k) / mv
-          if (patch.ringAt) later(0, () => ringStroke(patch.ringAt(v), { style: 'mesh', hidden: 'omit' }))
-          else later(0, () => stroke((u) => f(u, v), sampleCurve((u) => f(u, v), uR[0], uR[1], where), { style: 'mesh', hidden: 'omit' }))
+          if (patch.ringAt) later(0, () => ringStroke(patch.ringAt(v), { style: 'mesh', hidden: 'omit', glass }))
+          else later(0, () => stroke((u) => f(u, v), sampleCurve((u) => f(u, v), uR[0], uR[1], where), { style: 'mesh', hidden: 'omit', glass }))
         }
       }
       if (q.outline === false) continue
@@ -1148,6 +1260,12 @@ export function buildSpace(props) {
           later(1, () => stroke(g, sampleCurve(g, r[0], r[1], where), outline))
         }
       } else for (const v of patch.rims) later(1, () => ringStroke(patch.ringAt(v), outline))
+      // the two profiles a turn is cut off by: an ellipse's arc on an ellipsoid, a segment on a cylinder or a cone
+      if (turn) for (const u of turn) {
+        if (model.kind === 'sphere' || model.kind === 'ellipsoid') later(1, () => strokeEllipse(toWorld([0, 0, 0]), mul3(eAxis(2), model.C), add3(mul3(eAxis(0), model.A * Math.cos(u)), mul3(eAxis(1), model.B * Math.sin(u))), vR[0], vR[1], outline))
+        else if (nv === 1) later(1, () => strokeSegment(f(u, vR[0]), f(u, vR[1]), outline))
+        else later(1, () => stroke((v) => f(u, v), sampleCurve((v) => f(u, v), vR[0], vR[1], where), outline))
+      }
       // the outline: where the surface turns away from the viewer
       if (model.exactOutline) continue
       later(1, () => {
@@ -1192,9 +1310,10 @@ export function buildSpace(props) {
     }
     const fill = level(g.fill, DEFAULT_FILL, `${where}.fill`)
     const inside = g.inside === undefined ? fill : level(g.inside, fill, `${where}.inside`)
-    const opaque = g.opaque === undefined ? fill > 0 : g.opaque === true
+    const opaque = opacity(g.opaque, fill > 0, where), glass = opaque === 'glass'
+    const face = ++faces
     const mesh = readMesh(g.mesh, `${where}.mesh`)
-    const hidden = readHidden(g, where, 'omit')
+    const hidden = readHidden(g, where, glass ? 'dashed' : 'omit')
     const hu = (uR[1] - uR[0]) * 1e-5, hv = (vR[1] - vR[0]) * 1e-5
     const normal = (u, v) => {
       const ua = Math.max(uR[0], u - hu), ub = Math.min(uR[1], u + hu), va = Math.max(vR[0], v - hv), vb = Math.min(vR[1], v + hv)
@@ -1202,8 +1321,9 @@ export function buildSpace(props) {
     }
     const facing = (u, v) => { const n = normal(u, v); const l = len3(n); return l < 1e-14 ? 0 : dot3(n, D) / l }
     const grid = Array.from({ length: nu + 1 }, (_, i) => Array.from({ length: nv + 1 }, (_, j) => f(uR[0] + ((uR[1] - uR[0]) * i) / nu, vR[0] + ((vR[1] - vR[0]) * j) / nv)))
+    const plane = flatGrid(grid)
     if (fill > 0 || inside > 0) {
-      quadFacets(grid, (i, j) => (inside === fill || facing(uR[0] + ((uR[1] - uR[0]) * (i + 0.5)) / nu, vR[0] + ((vR[1] - vR[0]) * (j + 0.5)) / nv) >= 0 ? fill : inside), flatGrid(grid))
+      quadFacets(grid, (i, j) => (inside === fill || facing(uR[0] + ((uR[1] - uR[0]) * (i + 0.5)) / nu, vR[0] + ((vR[1] - vR[0]) * (j + 0.5)) / nv) >= 0 ? fill : inside), { plane, face, glass, f, u: uR, v: vR })
     }
     if (opaque) {
       // the tessellation, binned on screen
@@ -1271,7 +1391,8 @@ export function buildSpace(props) {
         if (best.err > 1) return true
         return best.w > w + (best.err < 1e-4 ? near : Math.max(near, EPS_MESH))
       }
-      occluders.push({
+      ;(glass ? panes : occluders).push({
+        curved: plane ? undefined : face,
         hit(p) {
           const [x, y] = project(p)
           const cell = bins.get(Math.floor((x - x0) / cw) * 1000 + Math.floor((y - y0) / ch))
@@ -1292,12 +1413,12 @@ export function buildSpace(props) {
     }
     if (mesh) {
       const [mu, mv] = mesh
-      for (let k = 1; k < mu; k++) { const u = uR[0] + ((uR[1] - uR[0]) * k) / mu; later(0, () => stroke((v) => f(u, v), sampleCurve((v) => f(u, v), vR[0], vR[1], where), { style: 'mesh', hidden: 'omit' })) }
-      for (let k = 1; k < mv; k++) { const v = vR[0] + ((vR[1] - vR[0]) * k) / mv; later(0, () => stroke((u) => f(u, v), sampleCurve((u) => f(u, v), uR[0], uR[1], where), { style: 'mesh', hidden: 'omit' })) }
+      for (let k = 1; k < mu; k++) { const u = uR[0] + ((uR[1] - uR[0]) * k) / mu; later(0, () => stroke((v) => f(u, v), sampleCurve((v) => f(u, v), vR[0], vR[1], where), { style: 'mesh', hidden: 'omit', glass })) }
+      for (let k = 1; k < mv; k++) { const v = vR[0] + ((vR[1] - vR[0]) * k) / mv; later(0, () => stroke((u) => f(u, v), sampleCurve((u) => f(u, v), uR[0], uR[1], where), { style: 'mesh', hidden: 'omit', glass })) }
     }
     if (g.outline === false) return
     if (g.outline !== undefined && g.outline !== true) throw new Error(`${where}.outline must be true or false`)
-    const outline = { width: WIDTH.edge, hidden, extra: { strokeLinecap: 'round' } }
+    const outline = { width: WIDTH.edge, hidden, glass, edge: true, extra: { strokeLinecap: 'round' } }
     // the four edges, less a seam (two edges that coincide) and an edge shrunk to a point
     const edge = (fixedU, value) => (t) => (fixedU ? f(value, t) : f(t, value))
     const probe = (g2, r) => Array.from({ length: 9 }, (_, k) => g2(r[0] + ((r[1] - r[0]) * k) / 8))
@@ -1321,7 +1442,7 @@ export function buildSpace(props) {
   const unit3 = (v, where) => { const l = len3(v); if (l === 0) throw new Error(`${where} is the zero vector`); return mul3(v, 1 / l) }
   list(props.circles, 'circles').forEach((g, i) => {
     const where = `circles[${i}]`
-    only(g, ['at', 'r', 'plane', 'normal', 'u', 'v', 'from', 'to', 'dashed', 'faint', 'hidden', 'fill', 'opaque', 'arrows'], where)
+    only(g, ['at', 'r', 'plane', 'normal', 'u', 'v', 'from', 'to', 'inner', 'mesh', 'dashed', 'faint', 'hidden', 'fill', 'opaque', 'arrows'], where)
     const C = point3(g.at ?? [0, 0, 0], `${where}.at`)
     let U, V
     if (g.u !== undefined || g.v !== undefined) {
@@ -1346,27 +1467,67 @@ export function buildSpace(props) {
     const th0 = (g.from === undefined ? 0 : num(g.from, `${where}.from`)) * DEG, th1 = (g.to === undefined ? 360 : num(g.to, `${where}.to`)) * DEG
     if (!(th0 < th1) || th1 - th0 > TAU + 1e-9) throw new Error(`${where}: from and to are degrees with from < to, at most one turn apart`)
     const lvl = g.fill === undefined ? 0 : level(g.fill, DEFAULT_FILL, `${where}.fill`)
-    const opaque = g.opaque === undefined ? lvl > 0 : g.opaque === true
+    const opaque = opacity(g.opaque, lvl > 0, where), glass = opaque === 'glass'
+    const whole = th1 - th0 > TAU - 1e-9
+    // a region: a whole disc, a sector (the arc closed to the centre), or, with `inner`, what lies between two radii
+    let inner = 0
+    if (g.inner !== undefined) {
+      if (g.r === undefined) throw new Error(`${where}: inner goes with r — the radius the region starts from`)
+      inner = num(g.inner, `${where}.inner`) / num(g.r, `${where}.r`)
+      if (!(inner > 0 && inner < 1)) throw new Error(`${where}.inner must be between 0 and r`)
+    }
+    const mesh = readMesh(g.mesh, `${where}.mesh`)
+    const region = (!whole && (lvl > 0 || opaque !== false)) || inner > 0
+    if (mesh && !region && !(lvl > 0)) throw new Error(`${where}: a mesh rules a region — give the circle a fill, or an inner radius`)
+    if (region && (g.arrows || g.dashed)) throw new Error(`${where}: a filled sector or ring takes no arrows and no dashed spans — draw the arc as a circle of its own`)
     if (lvl > 0 || opaque) {
-      if (th1 - th0 < TAU - 1e-9) throw new Error(`${where}: only a whole circle can be filled`)
-      const disc = Array.from({ length: 96 }, (_, k) => add3(C, add3(mul3(U, Math.cos((k * TAU) / 96)), mul3(V, Math.sin((k * TAU) / 96)))))
-      const plane = planeOf(disc)
-      if (lvl > 0) planar.push({ pts: disc, level: lvl, plane })
+      const on = (t, k = 1) => add3(C, add3(mul3(U, k * Math.cos(t)), mul3(V, k * Math.sin(t))))
+      const n = whole ? 96 : Math.max(2, Math.ceil(((th1 - th0) * 96) / TAU))
+      const arc = Array.from({ length: whole && !inner ? n : n + 1 }, (_, k) => on(whole && !inner ? (k * TAU) / 96 : th0 + ((th1 - th0) * k) / n))
+      const plane = planeOf([on(0), on(TAU / 4), on(TAU / 2), on((3 * TAU) / 4)])
+      const paint = (pts) => (glass ? glassPlanar : planar).push({ pts, level: lvl, plane })
+      if (lvl > 0) {
+        if (whole && !inner) paint(arc)
+        else if (inner) for (let k = 0; k < n; k++) paint([arc[k], arc[k + 1], lerp3(C, arc[k + 1], inner), lerp3(C, arc[k], inner)])
+        else { // a sector past half a turn is not convex: two that are
+          const half = th1 - th0 > Math.PI ? Math.ceil(n / 2) : n
+          paint([C, ...arc.slice(0, half + 1)])
+          if (half < n) paint([C, ...arc.slice(half)])
+        }
+      }
       const nd = dot3(plane.n, D)
       if (opaque && Math.abs(nd) > 1e-12) {
         const uu = dot3(U, U), vv = dot3(V, V), uv = dot3(U, V), det = uu * vv - uv * uv
-        occluders.push({
+        ;(glass ? panes : occluders).push({
           hit(p) {
             const s = (plane.c - dot3(plane.n, p)) / nd
             if (!(s > EPS)) return false
             const q = sub3(add3(p, mul3(D, s)), C)
             const a = (dot3(q, U) * vv - dot3(q, V) * uv) / det, b = (dot3(q, V) * uu - dot3(q, U) * uv) / det
-            return a * a + b * b < 1
+            const rho = a * a + b * b
+            return rho < 1 && !(rho < inner * inner) && (whole || withinTurn(Math.atan2(b, a), [th0, th1]))
           },
         })
       }
     }
-    const options = { width: WIDTH.curve, style: g.faint ? 'faint' : 'solid', dashed: readDashed(g.dashed, `${where}.dashed`, th0, th1, (deg) => deg * DEG), hidden: readHidden(g, where), arrows: readArrows(g.arrows, `${where}.arrows`) }
+    if (mesh) { // n parts around and m across: the radii and the arcs between them
+      const at = (t, k) => add3(C, add3(mul3(U, k * Math.cos(t)), mul3(V, k * Math.sin(t))))
+      const ruled = { style: 'mesh', hidden: 'omit', glass }
+      for (let k = whole ? 0 : 1; k < mesh[0]; k++) { const t = th0 + ((th1 - th0) * k) / mesh[0]; later(0, () => strokeSegment(at(t, inner), at(t, 1), ruled)) }
+      for (let k = 1; k < mesh[1]; k++) { const w = inner + ((1 - inner) * k) / mesh[1]; later(0, () => strokeEllipse(C, mul3(U, w), mul3(V, w), th0, th1, ruled)) }
+    }
+    if (region) {
+      const edge = { width: WIDTH.edge, style: g.faint ? 'faint' : 'solid', hidden: readHidden(g, where), glass, edge: true, extra: { strokeLinecap: 'round' } }
+      later(1, () => strokeEllipse(C, U, V, th0, th1, edge))
+      if (inner) later(1, () => strokeEllipse(C, mul3(U, inner), mul3(V, inner), th0, th1, edge))
+      if (!whole) {
+        const end = (t) => add3(C, add3(mul3(U, Math.cos(t)), mul3(V, Math.sin(t))))
+        const radius = (t) => later(1, () => strokeSegment(lerp3(C, end(t), inner), end(t), edge))
+        if (inner || Math.abs(th1 - th0 - Math.PI) > 1e-9) { radius(th0); radius(th1) } else later(1, () => strokeSegment(end(th0), end(th1), edge)) // half a disc: one diameter
+      }
+      return
+    }
+    const options = { width: WIDTH.curve, style: g.faint ? 'faint' : 'solid', dashed: readDashed(g.dashed, `${where}.dashed`, th0, th1, (deg) => deg * DEG), hidden: readHidden(g, where), glass, arrows: readArrows(g.arrows, `${where}.arrows`) }
     later(4, () => strokeEllipse(C, U, V, th0, th1, options))
   })
 
@@ -1536,6 +1697,7 @@ export function buildSpace(props) {
   // =========================================================================
   jobs.sort((a, b) => a[0] - b[0] || a[1] - b[1])
   for (const [, , fn] of jobs) fn()
+  drawDashedEdges()
 
   // ---- tints, back to front -----------------------------------------------
   // Flat faces go into a BSP tree, so two planes that cross are each cut on
@@ -1563,7 +1725,6 @@ export function buildSpace(props) {
     return f && b ? 'split' : f ? 'front' : b ? 'back' : 'on'
   }
   const newNode = (piece) => ({ plane: piece.plane, on: [piece], front: null, back: null, frontCell: [], backCell: [] })
-  let root = null
   const insertFlat = (node, piece) => {
     const side = sideOf(piece.pts, node.plane)
     if (side === 'on') { node.on.push(piece); return }
@@ -1574,8 +1735,6 @@ export function buildSpace(props) {
       if (node[s]) insertFlat(node[s], part); else node[s] = newNode(part)
     }
   }
-  for (const piece of planar) { if (root) insertFlat(root, piece); else root = newNode(piece) }
-  const loose = []
   const insertCurved = (node, piece) => {
     const side = sideOf(piece.pts, node.plane)
     if (side === 'on') { node.on.push(piece); return }
@@ -1586,20 +1745,82 @@ export function buildSpace(props) {
       if (node[s]) insertCurved(node[s], part); else node[`${s}Cell`].push(part)
     }
   }
-  for (const piece of curved) { if (root) insertCurved(root, piece); else loose.push(piece) }
   const centreDepth = (piece) => piece.pts.reduce((s, p) => s + depth(p), 0) / piece.pts.length
   const byDepth = (cell) => cell.map((piece) => [centreDepth(piece), piece]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
   const ordered = []
-  const walk = (node) => {
+  const paint = (node) => {
     if (!node) return
     const viewerInFront = dot3(node.plane.n, D) > 0
     const [far, near] = viewerInFront ? ['back', 'front'] : ['front', 'back']
-    walk(node[far]); ordered.push(...byDepth(node[`${far}Cell`]))
+    paint(node[far]); ordered.push(...byDepth(node[`${far}Cell`]))
     ordered.push(...node.on)
-    walk(node[near]); ordered.push(...byDepth(node[`${near}Cell`]))
+    paint(node[near]); ordered.push(...byDepth(node[`${near}Cell`]))
   }
-  walk(root)
-  ordered.push(...byDepth(loose))
+  const paintAll = (flat, pieces) => {
+    let root = null
+    const loose = []
+    for (const piece of flat) { if (root) insertFlat(root, piece); else root = newNode(piece) }
+    for (const piece of pieces) { if (root) insertCurved(root, piece); else loose.push(piece) }
+    paint(root)
+    ordered.push(...byDepth(loose))
+  }
+  /**
+   * What another curved face hides of a piece is cut away before the pieces
+   * are sorted. The depth of its centre does not order a piece against one it
+   * crosses, or nearly touches: a cylinder through a sphere came out with
+   * teeth along the curve where they meet, a cap on a cone with crumbs.
+   */
+  const bends = occluders.filter((o) => o.curved !== undefined)
+  const lerp2 = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+  // Every point asked about is a point of the SURFACE, never of a facet's
+  // chord: near a point where two surfaces touch, each one's chords lie inside
+  // the other, and both were cut away.
+  const cutPolygon = (uv, { face, f }) => {
+    for (const o of bends) {
+      if (o.curved === face) continue
+      const hidden = (q) => o.hit(f(...q))
+      const hid = uv.map(hidden)
+      if (!hid.includes(true)) continue
+      if (!hid.includes(false)) {
+        if (hidden(lerp2(uv[0], uv[Math.floor(uv.length / 2)], 0.5))) return null
+        continue
+      }
+      const kept = []
+      uv.forEach((p, i) => {
+        const j = (i + 1) % uv.length
+        if (!hid[i]) kept.push(p)
+        if (hid[i] === hid[j]) return
+        let a = p, b = uv[j]
+        for (let k = 0; k < 30; k++) { const m = lerp2(a, b, 0.5); if (hidden(m) === hid[i]) a = m; else b = m }
+        kept.push(a)
+      })
+      if (kept.length < 3) return null
+      uv = kept
+    }
+    return uv
+  }
+  /** a facet as long as the whole solid (a cylinder's) is looked at slice by slice, 4 px each; whole slices are joined again */
+  const cutHidden = (piece) => {
+    let [a, b, c, d] = piece.uv // the facet's corners, in order
+    const [A, B, C, E] = piece.pts.map(project)
+    const long = Math.max(dist2(A, E), dist2(B, C)), wide = Math.max(dist2(A, B), dist2(E, C))
+    if (wide > long) [a, b, c, d] = [b, c, d, a]
+    const n = Math.max(1, Math.ceil(Math.max(long, wide) / 4))
+    const slice = (i, j) => [lerp2(a, d, i / n), lerp2(b, c, i / n), lerp2(b, c, j / n), lerp2(a, d, j / n)]
+    const drawn = (uv) => ({ ...piece, pts: uv.map((q) => piece.f(...q)) })
+    const out = []
+    let from = null // where a run of whole slices began
+    for (let i = 0; i <= n; i++) {
+      const whole = i < n ? slice(i, i + 1) : null
+      const left = whole && cutPolygon(whole, piece)
+      if (left && left === whole) { from ??= i; continue }
+      if (from !== null) { out.push(from === 0 && i === n ? piece : drawn(slice(from, i))); from = null }
+      if (left) out.push(drawn(left))
+    }
+    return out
+  }
+  paintAll(glassPlanar, glassCurved)
+  paintAll(planar, bends.length && faces > 1 ? curved.flatMap(cutHidden) : curved)
   const polys = []
   for (const piece of ordered) {
     const pts = piece.pts.map(project)
@@ -1620,19 +1841,37 @@ export function buildSpace(props) {
   const FS = Math.max(FONT, Math.ceil((MIN_EFFECTIVE_FONT / Math.min(1, cssMaxWidth / W0)) * 2) / 2)
   const tickFS = Math.ceil((11 * FS) / FONT)
   const digits = [] // tick digits: every stroke passes behind them (figure-svg.mjs, `knockout`)
+  const besideTicks = [] // digits set below or above a tick on their left
   for (const t of texts) {
     const size = t.fontSize ? (t.fontSize * FS) / FONT : t.size === 'tick' ? tickFS : FS
     let [x, y] = t.at
     if (t.lift) y += t.lift * size
-    let anchor = t.anchor ?? 'middle'
+    let anchor = t.anchor ?? 'middle', cleared = false
     if (t.tickNormal) { // a tick digit: beside its tick, on the side of the normal
       const [nx, ny] = t.tickNormal, gap = t.gap ?? 6
       anchor = nx > 0.5 ? 'start' : nx < -0.5 ? 'end' : 'middle'
       x += nx * gap
-      y += ny * gap + (ny > 0.5 ? 0.76 * size : ny < -0.5 ? 0 : 0.36 * size * (1 + ny))
+      if (t.clear && anchor === 'start' && Math.abs(ny) <= 0.5) {
+        // A mark at half the height of the digit after it reads as its minus sign ("−2" for 2; Volume 3, 5.5).
+        // So the digit goes below the whole of its tick, or above it where the edge itself runs down to the right.
+        const TICK_CLEAR = 2
+        y = t.clear.below ? Math.max(y, t.clear.from[1]) + TICK_CLEAR + 0.72 * size : Math.min(y, t.clear.from[1]) - TICK_CLEAR
+        // and a full digit's width from the next ticks of a finely divided edge
+        for (const [ex, ey] of [...boxTicks].sort((p, q) => p[0] - q[0])) {
+          if (ey > y - 0.72 * size && ey < y && ex <= x && x - ex < 0.6 * size) x = ex + 0.6 * size
+        }
+        cleared = true
+      } else y += ny * gap + (ny > 0.5 ? 0.76 * size : ny < -0.5 ? 0 : 0.36 * size * (1 + ny))
     } else if (t.beyond) { // an axis letter: centred just past the arrow tip
       x += t.beyond[0] * (5 + 0.5 * size); y += t.beyond[1] * (5 + 0.5 * size) + 0.34 * size
       anchor = 'middle'
+    } else if (t.pastTick) {
+      // The number straight after its axis tick: closer than half an em, the tick reads as its minus sign
+      // ("−10" for 10; Volume 3, 3.1 and 3.3). A negative number shows its own sign,
+      // and moves only where that sign runs into the tick.
+      const [ex, ey] = t.pastTick, w = measureTextWidth(t.text, size)
+      const least = t.text.startsWith('−') ? 0.2 : 0.5
+      if (ey > y - 0.72 * size && ey < y && x > ex && x - w / 2 - ex < least * size) x = ex + 0.5 * size + w / 2
     }
     const attrs = {
       x: fmt(x), y: fmt(y), fontSize: String(+size.toFixed(2)), fill: 'currentColor',
@@ -1643,7 +1882,21 @@ export function buildSpace(props) {
     assertLabelMarkup(t.text)
     els.push({ tag: 'text', attrs, text: t.text })
     if (t.size === 'tick') digits.push(els.at(-1))
+    if (cleared) besideTicks.push({ el: els.at(-1), x, y, size })
     const b = fitTextBox({ x, y, text: t.text, fontSize: size * (t.bold ? 1.06 : 1), textAnchor: anchor, italic: t.italic })
+    eat([b[0], b[1]], 0); eat([b[2], b[3]], 0)
+  }
+  // At a corner the last digit of the edge before stands on the same line: "10" and "5" are not to read 105.
+  for (const { el, x, y, size } of besideTicks) {
+    let at = x
+    for (const { attrs, text } of digits) {
+      if (attrs === el.attrs || Math.abs(+attrs.y - y) >= 0.7 * size) continue
+      const w = measureTextWidth(text, size), right = +attrs.x + (attrs.textAnchor === 'middle' ? w / 2 : attrs.textAnchor === 'end' ? 0 : w)
+      if (right - w < x && right > at - 0.6 * size) at = right + 0.6 * size
+    }
+    if (at === x) continue
+    el.attrs.x = fmt(at)
+    const b = fitTextBox({ x: at, y, text: el.text, fontSize: size, textAnchor: 'start' })
     eat([b[0], b[1]], 0); eat([b[2], b[3]], 0)
   }
 

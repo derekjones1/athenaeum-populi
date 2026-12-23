@@ -18,9 +18,9 @@
 
 ## Coverage
 
-- Mapped local sections: 1004
-- Sections changed upstream: 137
-- Content-level changes: 81
+- Mapped local sections: 1011
+- Sections changed upstream: 142
+- Content-level changes: 86
 - Markup/metadata-only changes: 56
 - Changed Try It records: 5
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -38,7 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 24 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 31 sections mapped
 
 ## Changed mapped sections
 
@@ -488,6 +488,31 @@ Module `m53940`; markup-or-metadata-only. Changed lanes: raw XML only.
 ### calculus-volume-3 4.8 — [content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md](../../content/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/08-lagrange-multipliers.md)
 
 Module `m53943`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 5.1 — [content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md](../../content/math/calculus-volume-3/05-multiple-integration/01-double-integrals-over-rectangular-regions.md)
+
+Module `m53949`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 5.2 — [content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md](../../content/math/calculus-volume-3/05-multiple-integration/02-double-integrals-over-general-regions.md)
+
+Module `m53963`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 5.3 — [content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md](../../content/math/calculus-volume-3/05-multiple-integration/03-double-integrals-in-polar-coordinates.md)
+
+Module `m53966`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 5.4 — [content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md](../../content/math/calculus-volume-3/05-multiple-integration/04-triple-integrals.md)
+
+Module `m53965`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 5.7 — [content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md](../../content/math/calculus-volume-3/05-multiple-integration/07-change-of-variables-in-multiple-integrals.md)
+
+Module `m53970`; content-changed. Changed lanes: instructionalText.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

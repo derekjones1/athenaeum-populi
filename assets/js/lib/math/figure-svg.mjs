@@ -32,6 +32,11 @@
  *   colour. The ring itself is a dot — unmasked, painted over the strokes —
  *   and covers the disc's edge. `texts` and `dots` are each optional.
  *
+ *   knockout { labels } → the `texts` entries with `knockout: true` (a level's
+ *   number on its contour). They cut the strokes through a second mask,
+ *   inside the first, with a halo LABEL_HALO em wide; the translucent fill of
+ *   an area stays whole under them. They paint in their place among the texts.
+ *
  * A text node's `text` is the label as the author wrote it. Where it holds a
  * subscript, a superscript, or a bold run (`a_{N}`, `x^{n}`, `\mathbf{v}` —
  * label-markup.mjs), both renderers write it as its runs, `<tspan>`s inside
@@ -51,6 +56,11 @@ const SVGNS = 'http://www.w3.org/2000/svg'
 
 /** element tags that are ink strokes, masked behind the tick digits */
 const STROKE_TAGS = new Set(['line', 'polyline', 'polygon', 'ellipse', 'path'])
+
+/** a knocked-out label's halo stroke, in em: half of it on each side closes the counter of a 0 and the room between two digits */
+const LABEL_HALO = 0.36
+/** the translucent fill of an area or a region: a tint, not a stroke */
+const isTint = ({ attrs }) => attrs.stroke === 'none' && attrs.opacity !== undefined
 
 /** SVG attributes whose real spelling is camelCase; every other key is kebab-cased */
 const CAMEL_ATTRS = new Set(['maskUnits'])
@@ -145,7 +155,28 @@ function structure(g, knockoutId) {
   const holes = (knockout.dots ?? []).map(({ attrs }) => ({
     tag: 'circle', attrs: { cx: attrs.cx, cy: attrs.cy, r: attrs.r, fill: '#000' },
   }))
+  const labels = knockout.labels ?? []
+  const nested = []
+  if (labels.length) {
+    // the strokes in their order, each stretch of them between two tints behind the labels' own mask
+    const mask = `url(#${knockoutId}-labels)`
+    for (const el of strokes.splice(0)) {
+      if (isTint(el)) strokes.push(el)
+      else if (strokes.at(-1)?.tag === 'g') strokes.at(-1).children.push(el)
+      else strokes.push({ tag: 'g', attrs: { mask }, children: [el] })
+    }
+    nested.push({
+      tag: 'mask',
+      attrs: { id: `${knockoutId}-labels`, maskUnits: 'userSpaceOnUse', ...MASK_BOUNDS },
+      children: [{ tag: 'rect', attrs: { ...MASK_BOUNDS, fill: '#fff' } }, ...labels.map(({ attrs, text }) => ({
+        tag: 'text',
+        attrs: { ...attrs, fill: '#000', stroke: '#000', strokeWidth: String(+(LABEL_HALO * Number(attrs.fontSize)).toFixed(2)), strokeLinejoin: 'round', strokeLinecap: 'round' },
+        text,
+      }))],
+    })
+  }
   return [
+    ...nested,
     {
       tag: 'mask',
       attrs: { id: knockoutId, maskUnits: 'userSpaceOnUse', ...MASK_BOUNDS },
