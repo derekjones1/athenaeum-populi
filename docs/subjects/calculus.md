@@ -72,8 +72,9 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   (December 22, 2026), so its pages are edited and re-reviewed under
   `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
 - Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
-  seven chapters, 43 sections) is `scaffolded`; its PDF index is the
-  printed folio plus 8.
+  seven chapters, 43 sections) has every chapter authored (Chapter 7,
+  December 23, 2026) and stays `scaffolded` until its two Knowledge Checks
+  are; its PDF index is the printed folio plus 8.
 
 ## The CNXML, element by element
 
@@ -1093,6 +1094,27 @@ author writes nothing for it.
     table), pinned "Enter the general solution as an expression in $x$ with
     the arbitrary constant $C.$" A letter the equation holds (257 and 259's
     $a$) is named in the pin beside $x.$
+    - **Two numbered constants** (Volume 3, chapter 7; ruling 307). The same
+      token reads a key with two numbered constants of one letter
+      (`c_{1}e^{5x}+c_{2}e^{-2x}`), affine in them, as the general solution
+      of a second-order equation, pinned "… with the arbitrary constants
+      $c_1$ and $c_2.$" in the key's own names. The grader's `form`
+      sentences are worded from the key: "write its arbitrary constants as
+      $c_1$ and $c_2$" for other names, "holds two arbitrary constants,
+      $c_1$ and $c_2$ — this answer has none" (or one, or more), "this gives
+      only some of the solutions" for a proper part, and, for a writing it
+      can neither match nor refute, "Write it as a sum in which $c_1$ and
+      $c_2$ each multiply one solution" (`math.md`, the `general-solution`
+      row). ONE constant is still `C`: a key with a single numbered
+      constant is refused by the lint (ruling 312).
+    - **The lint holds the stem to the key** (`solutionPin`, an error;
+      December 23, 2026). It reads two clauses and no more: "as an
+      expression in $x$" in the key's variable, and "with the arbitrary
+      constant $C.$" or "with the arbitrary constants $c_1$ and $c_2.$" in
+      the key's names. The opening words are free ("Enter the solutions",
+      "Enter the general solution in closed form,", "Enter every power
+      series solution $\sum a_nx^n$"; rulings 312, 324, 325), and a
+      parameter may be named beside the variable.
     - Key the widest family that is right. A response with bars passes
       against a barless key where the bars add no function (127, 131). A
       second right writing that is not the same family over the reals goes
@@ -3690,6 +3712,373 @@ author writes nothing for it.
      `sig-figs:4 last-digit:0 scientific-notation`, "in volt-meters", "in
      scientific notation, rounded to four significant figures". It is a
      corrected key: the source prints $10^9.$
+307. **A general solution with two arbitrary constants** (Volume 3,
+     chapter 7: 7.1's CP 7.5 and CP 7.6, 13 to 29; 7.2's CP 7.10, 7.11,
+     7.12, 7.14, 55 to 65, 73 to 79) keeps the book's $c_1$ and $c_2$: a
+     `fillin` under `general-solution` alone (ruling 107), keyed the source's
+     right-hand side with braced subscripts (`c_{1}e^{-2x}+c_{2}xe^{-2x}`,
+     `e^{-x/2}(c_{1}\cos\frac{\sqrt{3}x}{2}+c_{2}\sin\frac{\sqrt{3}x}{2})`),
+     the stem ending "Enter the general solution as an expression in $x$
+     with the arbitrary constants $c_1$ and $c_2.$" — in the equation's own
+     variable ($t$ in CP 7.11, 7.12(b), and 7.14(b)) and the key's own names
+     ($c_0,$ $c_1$ in 7.4; ruling 325).
+     - The two families are compared as sets. `correct`: the names
+       exchanged, capitals ($C_1,$ $C_2$), another basis
+       ($c_1\cosh 11x+c_2\sinh 11x$ for 19), a rescaled pair, the
+       amplitude–phase writing ($c_1\cos(9x-c_2)$ for 21), a typed `y=`; no
+       `accept` is needed for a second basis. `form`: other names ($A,$
+       $B$), `c1` typed without the underscore, one constant or none, a
+       proper part ($(c_1+c_2)e^{5x}$), a third constant on a member of the
+       family ($c_1+c_2x+c_3$ for 23), and one $x$ left in an answer in
+       $t.$ `incorrect`: a wrong family, a third constant on anything else,
+       and an answer wholly in $x$ where the equation is in $t.$
+     - 11 is unasked (ruling 30): its equation is CP 7.7's, whose answer
+       shows both exponentials. 31 keeps its place: CP 7.3 gives the two
+       solutions of its equation, and the exercise asks the constants.
+     - "What is the general solution" where the stem gives $y_1$ and $y_2$
+       (CP 7.5) is the same item; $y_1$ retyped is `form`.
+308. **Typing sentences of chapter 7 go by class, never by key.** ONE pair
+     ends the hint of every `fillin` of a page that is keyed an expression,
+     an equation, or a series in the variable — general solutions,
+     initial-value and boundary-value solutions, particular solutions,
+     equations of motion, charges, a derivative entered for a "verify", a
+     sum of terms, whatever its own key holds (7.1's `4x` and
+     `5y''+19y'-4y=0` included): "Type an exponent of more than one
+     character in parentheses. When the cursor is still inside an exponent,
+     a subscript, a square root, or a fraction and you want to go on, press
+     the right-arrow key until it is back on the main line." It serves a
+     subscripted constant too; no item carries a separate subscript
+     sentence.
+     - The pair says what to watch, never how many keys to press. Typed in
+       Chrome on all 92 fill-in keys of the chapter
+       (`tests/second-order-equations.spec.mjs`), a sentence that counted
+       ("after typing any exponent, press the right-arrow key") failed on a
+       dozen: a fraction inside a parenthesized exponent needs two arrows
+       (`e^(5x/2)→→`), and an arrow after a one-digit exponent inside a
+       parenthesized denominator leaves the parenthesis and loses what
+       follows (`2/(e^6→-…`). The first wordings were ruled from probes and
+       a short typing table; the pair was the wave's fourth, and each
+       change re-keyed every fill-in of the page, because a fill-in's hint
+       is in its identity.
+     - A `fillin` keyed a number (a period, a frequency, a rounded value)
+       does not carry the pair, except one whose key holds an exponential,
+       and then all such on the page alike (7.3's 97,
+       `\frac{7e^{-\pi/4}}{6}`, is its page's only one).
+     - Why. The field's exponent takes ONE digit and leaves by itself
+       (`e^5x` is $e^5x$ and `incorrect`; `e^(5x)` is right), but a LETTER
+       exponent stays raised: `e^x-2` typed straight through is $e^{x-2}.$
+       And a sentence by key marks the key: the first ruling put the long
+       exponent's sentence only on keys with one, and ruling 289's root
+       sentence only on keys with a root, so each named which Practice keys
+       held an exponential or a root (rulings 280, 281), and a right answer
+       in another writing needed the sentence its key lacked. No hint of
+       the chapter carries a separate root, exponent, or subscript
+       sentence.
+     - The sentences tell how to type, never what; the footer discloses
+       them once. No stem or hint tells a learner to type an asterisk or
+       the underscore by name.
+309. **"Classify as linear or nonlinear, and homogeneous or
+     nonhomogeneous"** (7.1's CP 7.1, 1, 3, 5) is ONE `multiplechoice` per
+     equation over one class in one order — `linear and homogeneous`,
+     `linear and nonhomogeneous`, `nonlinear` — the reason unasked (footer).
+     The five keys hold all three verdicts, so no author item is needed. The
+     source's "homogenous" (1) is spelled right, with its erratum. One hint
+     for the Practice class: what to test, never the verdict.
+310. **Show, verify, prove, and linear independence** (7.1).
+     - CP 7.2 and CP 7.3 ("show that … is a solution") are ruling 108: "Enter
+       the derivative $y'$ that you substitute into the left-hand side.",
+       `4x`; "Enter the second derivative $y''$ …", `12e^{-2x}+54e^{-3x}`.
+     - 7 to 10 (verify, graph, "what do the solutions have in common") and
+       the proofs 52 and 53 have no printed answer and are unasked (rulings
+       7, 117). Verifying is no objective of 7.1, so ruling 108's two author
+       items are not written.
+     - CP 7.4 is ONE `multiplechoice` over `linearly independent` and
+       `linearly dependent`. Its key is the page's only such verdict, so
+       ruling 8's ONE author item supplies the other ($\sin2x$ and
+       $\sin x\cos x$), counted in the footer.
+311. **Initial-value problems of chapter 7** (7.1's CP 7.7 to 7.9, 31 to 37,
+     49, 51; 7.2's 81, 83) are ruling 106 as it stands, "Enter the solution
+     as an expression in $x.$" The graph asked beside one (CP 7.8, CP 7.9,
+     49(b), 51(b)) is not asked and not drawn; the footer says so.
+     - **49 is a corrected key**, `3\cos(8x)-3\sin(8x)`: the source's
+       $3\cos(8x)$ has $y'(0)=0$ where the exercise gives $-24.$
+     - 51 is keyed with parentheses for the source's square brackets.
+     - CP 7.9 is four items: the solution, `te^{-7t}`; the position at
+       $t=0.3,$ `0.0367` under `decimal`, "Enter the position in feet. Round
+       to four decimal places."; the speed at $t=0.1,$ `0.1490`, "in feet
+       per second"; and the direction, ONE `multiplechoice` over `downward`
+       and `upward`. The source reads a positive $y$ as below equilibrium
+       before 7.3 states that convention, so the stem adds "Take a positive
+       position to be below the equilibrium position.", with a Source note
+       (ruling 116).
+312. **"Solve the boundary-value problem, if possible"** (7.1's 39 to 45) is
+     ruling 52 on ruling 109's pattern, because 41 is keyed "No solutions
+     exist" and 45 "infinitely many solutions". EVERY exercise of the set
+     asks the same `multiplechoice` first — `exactly one solution`,
+     `infinitely many solutions`, `no solution`, one hint for all four —
+     and then, where there is something to enter, a `followup` with its
+     `fillin`.
+     - 39 and 43: the solution (ruling 106), keyed the source's right-hand
+       side (`\frac{2}{e^{6}-e^{-7}}e^{6x}-\frac{2}{e^{6}-e^{-7}}e^{-7x}`),
+       "Enter the solution as an expression in $x,$ with exact
+       coefficients."
+     - 45: the family, with $C$ — `4\cos(3x)+C\sin(3x)` under
+       `general-solution`, "Enter the solutions as an expression in $x$
+       with the arbitrary constant $C.$" **A family with one arbitrary
+       constant is keyed $C$ whatever the source names it** ($c_2$ here;
+       $a_0$ and $c_0$ in 7.4): the grader and the lint take one constant
+       as `C` only, the source's name typed is `form` with the sentence
+       that asks for $C,$ and the footer says the constant is renamed.
+     - 41 has no follow-up.
+313. **"Find a differential equation with a general solution that is …"**
+     (7.1's 47) is a `fillin` with no form keyed the equation,
+     `5y''+19y'-4y=0`, the stem ending "Enter a differential equation of the
+     form $ay''+by'+cy=0,$ typing each prime with the apostrophe key." Any
+     nonzero multiple and the terms moved across the equals sign are
+     `correct`; an expression without `=0`, the characteristic equation, and
+     the stem's solution retyped are `incorrect`. So is the Leibniz writing
+     ($5\frac{d^2y}{dx^2}+\ldots$), which the grader does not read against a
+     primed key: the pin names the primes for that reason. A characteristic
+     equation, should an item ask one, is the same shape in $\lambda.$
+314. **A general solution with a particular part** (7.2) is ruling 307. A
+     particular part that differs from the key's by a solution of the
+     complementary equation is `correct`; the complementary solution alone
+     is `incorrect`; the stem's $y_p$ retyped (CP 7.10) is `form`.
+     - CP 7.10's "verify that the general solution satisfies the equation"
+       is unasked (footer).
+     - **A logarithm.** CP 7.14 keeps the source's bars
+       (`\cos x\ln|\cos x|`, `te^{t}\ln|t|`), and the barless writing goes
+       in `accept`: without it a barless response is `incorrect`. 79 states
+       $0<x<\pi/2$ and is keyed barless as printed; bars typed there are
+       `correct` with no `accept`.
+     - "Using either method" (73, 75) and "using variation of parameters"
+       (77, 79) ask the general solution; the method is not graded.
+315. **"Write the form for the particular solution" and "[T] find a
+     particular solution"** (7.2's 67, 69, 71).
+     - Part a is ONE `multiplechoice` among four forms in the source's
+       letters. A typed form cannot be graded: the letters are arbitrary,
+       and $D$ is the derivative's letter on the grader. The wrong forms are
+       real mistakes: terms of the polynomial left out, an $x$ factor no
+       root calls for, the sine without the cosine, one set of coefficients
+       for both. The ledger records that no complementary root makes the
+       $x$ factor right.
+
+       | | Key |
+       |---|---|
+       | 67 | $Ax^2+Bx+C$ |
+       | 69 | $(Ax^2+Bx+C)e^{-x}$ |
+       | 71 | $(Ax^2+Bx+C)e^x\cos x+(Dx^2+Ex+F)e^x\sin x$ |
+
+     - Part b is a `fillin` on ruling 106's terms, "Enter the particular
+       solution of that form as an expression in $x.$" The form holds no
+       solution of the complementary equation, so it fixes one function,
+       and a response with a complementary solution added is `incorrect`
+       by right. The `[T]` is dropped; the coefficients are exact
+       fractions.
+316. **Cramer's rule for two unknown functions** (7.2's CP 7.13) is ruling
+     113: TWO `fillin`s with the whole system in each stem, "Enter $z_1$ as
+     an expression in $x.$", `\frac{3x+3}{11x^{2}}`, and $z_2,$
+     `\frac{2x+2}{11x}`. A named list would have the learner type a comma
+     after a subscript, where the caret stays lowered.
+317. **Given $y_p,$ or given $y_1$ and $y_2$** (7.2's 81 to 85). 81 and 83
+     ("find the unique solution … where $y_p(x)$ is the particular
+     solution") are ruling 311; $y_p$ retyped is `incorrect`.
+     - **85, "find a particular solution", is pinned to one** (`run.md` §1
+       step 3: a key with many right answers is given one by a pin): a
+       `fillin` on ruling 106's terms keyed the source's
+       `\frac{1}{2}+\frac{10}{3}x^{2}\ln x`, the stem ending "Enter the
+       particular solution that holds no constant multiple of $y_1$ or
+       $y_2,$ as an expression in $x.$" The method's own output, with its
+       $-\tfrac{10}{9}x^2,$ is `incorrect` by the pin, and the hint says to
+       drop any term that is a constant multiple of $y_1$ or $y_2.$
+       "Constant" is needed: the key's own $x^2\ln x$ is $y_1$ times a
+       function. `\ln|x|` goes in `accept`, the stem's $x>0$
+       notwithstanding. The footer discloses the pin.
+318. **An equation of motion** (7.3's CP 7.15, 7.17 to 7.20, 87 to 95, 99)
+     is a `fillin` with no form on ruling 106's terms, keyed the source's
+     right-hand side. Each stem ends with the unit and the direction, which
+     the source leaves to the section's text: "Enter the displacement $x(t)$
+     in feet, positive below the equilibrium position, as an expression in
+     $t.$" (meters where the data are metric). A typed `x(t)=` is taken.
+     - Every coefficient and argument is exact. A decimal the source prints
+       (`0.1`, `0.6`, `-0.24`, `0.051`, `0.03825`) terminates, and its
+       fraction is `correct` beside it; a rounded one typed (`0.038`) is
+       `incorrect`. No tolerance and no rounding pin is needed.
+     - The amplitude–phase writing of a right answer is `correct` by value.
+       The differential equation the source prints before its answer (87,
+       89) is unasked.
+     - **95 is a corrected key**, both parts. A 1-kg mass that stretches the
+       spring 61.25 cm gives $k=16,$ so $x''+8x'+16x=0$ has a repeated root:
+       `5e^{-4t}+10te^{-4t}`, and (ruling 321) `critically damped`. The
+       source's answer is for a stretch of 6.25 cm with up positive.
+     - **99 is a corrected key**,
+       `\frac{1}{12}\cos(8\sqrt{2}t)-\frac{2\sqrt{2}}{21}\sin(8\sqrt{2}t)+\frac{8}{21}\sin(4t)`.
+       The source's starts at $\tfrac12$ ft where the stem says 1 inch,
+       starts with a velocity, and has no term at the forcing frequency.
+       The stem says "released from rest", which the source leaves out
+       (Source note; rulings 116, 251).
+319. **Period, frequency, a time, and a distance** (7.3's CP 7.15, 87, 89,
+     91, 97) are `fillin`s with the unit in the pin in words and never
+     typed (a typed unit is `unit`), each in the form the standing rulings
+     give its key (48, 57, 90).
+
+     | Key | Form | Items |
+     |---|---|---|
+     | a single multiple of $\pi$ | `evaluated-trig radians single-term` | the periods of 87 `\frac{\pi}{2}` and 91 `\pi`, 91's time `\frac{\pi}{2}` |
+     | $\pi$ in the denominator | `exact` | the frequencies: CP 7.15 and 89 `\frac{7}{\pi}`, 87 `\frac{2}{\pi}`, 91 `\frac{1}{\pi}` |
+     | an exponential of $\pi$ | `evaluated-trig radians exact` | 97's distance `\frac{7e^{-\pi/4}}{6}` |
+
+     - The pins: "Enter the period in seconds, as an exact value."; "Enter
+       the frequency in hertz, as an exact value."; "Enter the exact
+       distance from the equilibrium position, in feet." The source's
+       unreduced $\tfrac{14}{2\pi}$ is `correct` and its decimal
+       `incorrect`. The first ruling put all of these under `exact`, where
+       `\frac{2\pi}{4}` and 97's equation of motion with $\pi$ put in and
+       nothing evaluated were `correct`; a checker found it.
+     - 87 and 91 ask both, period first. 89 asks the frequency alone, as
+       its stem does.
+     - 91(c), "sketch a graph", is unasked. 91(d)'s block is released AT
+       equilibrium, so the stem asks when it first passes through "after it
+       is released".
+     - 97 is ONE `multiplechoice` over `above` and `below`, then the
+       distance.
+320. **"Express in the form $A\sin(\omega t+\phi)$"** (7.3's CP 7.16) is
+     THREE `fillin`s, not the expression: the source's phase is rounded,
+     and a rounded constant inside the sine cannot be compared with the
+     exact one. The amplitude, `\sqrt{17}` under `simplified-radical`
+     (`\sqrt{1^2+4^2}` is `form`), "Enter the amplitude $A$ as an exact
+     value."; the phase, `0.245` under `decimal`, "Enter $\phi$ in radians,
+     with $0<\phi<\tfrac{\pi}{2}.$ Round to three decimal places."
+     (`\arctan\frac14` is `form`); the frequency, `\frac{2}{\pi}` under
+     `exact`, "in hertz, with $t$ in seconds".
+321. **"Overdamped, critically damped, or underdamped"** (7.3's 93(b),
+     95(b)) is ONE `multiplechoice` over that class in the source's order,
+     one hint for both (the sign of $b^2-4mk$). The keys are `underdamped`
+     (93) and, corrected, `critically damped` (95). 93(b)'s graph is
+     unasked.
+322. **Transient and steady-state solutions; charge and current** (7.3's
+     CP 7.20, CP 7.21, 101, 103).
+     - CP 7.20 is three `fillin`s on ruling 318's terms: the equation of
+       motion; "Enter the transient solution — the part of $x(t)$ that
+       tends to $0$ — as an expression in $t.$",
+       `\frac{1}{2}e^{-2t}\cos(4t)-2e^{-2t}\sin(4t)`; and the steady-state
+       solution, "the part of $x(t)$ that remains in the long term",
+       `-\frac{1}{2}\cos(4t)+\frac{9}{4}\sin(4t)`. Each pin says which part
+       is meant, because here — no damping, a forcing that dies out — the
+       transient part is the particular solution and the steady state the
+       complementary one, the reverse of the example before it. The two
+       hints say to ask of each term whether it tends to $0.$
+     - A charge is "Enter the charge $q(t)$ in coulombs as an expression in
+       $t.$"; a current, "Enter the current $I(t)$ in amperes …". 103 is
+       two `fillin`s, the charge first.
+323. **7.3's two Student Projects and four media notes.** The projects
+     follow the CNXML table: whole, in place, nothing graded. A `media-2`
+     note INSIDE a project (three in the resonance project) is still one
+     sentence with its link, where it stands in the project's text. The two
+     photographs are omitted and the footer says so.
+324. **A power series solution with one arbitrary constant** (7.4's CP
+     7.22, 109) is TWO `fillin`s where the source prints a series and its
+     closed form, one where it prints the closed form alone (CP 7.22(b)).
+     - The series, with the constant set: "Take $a_0=1$ and enter the
+       solution as a power series in summation notation.",
+       `\sum_{n=0}^{\infty}\frac{(-1)^{n}}{n!}x^{2n}` under `summation`
+       (ruling 123). `summation` takes a numeral before the sum, not
+       $a_0,$ which is why the constant is set. Another index and the
+       powers gathered are `correct`; the closed form is `form`.
+     - The closed form is ruling 312's one constant, $C$: `Ce^{-x^{2}}`,
+       `C(x+1)^{3}`, `Ce^{x^{2}}` under `general-solution`, "Enter the
+       general solution in closed form, as an expression in $x$ with the
+       arbitrary constant $C.$"
+325. **A power series solution with two arbitrary constants** (7.4's 105 to
+     113). 107 is unasked (ruling 30): it is the worked example's own
+     equation.
+     - 105 is two `fillin`s. "Take $a_0=0$ and $a_1=1$ and enter the
+       solution as a power series in summation notation.",
+       `-5\sum_{n=1}^{\infty}\frac{(-x/5)^{n}}{n!}` — a corrected key: the
+       source prints $+5a_1\sum,$ whose first term is $-a_1x.$ Then the
+       closed form, ruling 307 in the source's names:
+       `c_{0}+c_{1}e^{-x/5}`, "… in closed form, as an expression in $x$
+       with the arbitrary constants $c_0$ and $c_1.$" The source's
+       $c_0+5c_1e^{-x/5}$ is the same family and `correct`.
+     - 111 is two items, one per series, since a sum of two series cannot
+       be typed as one (ruling 134). The even series is a `fillin`, "Take
+       $a_0=1$ and $a_1=0$ …", `\sum_{n=0}^{\infty}\frac{x^{2n}}{2^{n}n!}`.
+       The odd series, whose coefficient is the open product
+       $1\cdot3\cdot5\cdots(2n+1),$ is ONE `multiplechoice` (ruling 135)
+       and **its options are ruling 145's 2 by 2**: sign by denominator,
+       all four with $x^{2n+1}$ and all meeting $a_0=0,$ $a_1=1.$ The
+       equation needs $a_3=\tfrac13$; the wrong options give $-\tfrac13,$
+       $\tfrac16,$ and $-\tfrac16$ (ledger). The first ruling's three
+       one-feature distractors left the key the option with the commonest
+       value of every feature, and one printed the $2^nn!$ of
+       the fill-in above it.
+     - 113: the power series method gives one constant only — the
+       recurrence is $(n-3)(n+1)a_n=0$ — and the source's
+       $c_0x^3+\tfrac{c_1}{x}$ is the general solution found another way,
+       its second term no power series about $0.$ The key answers another
+       question (ruling 116): the item is `Cx^{3}` under
+       `general-solution`, "Enter every power series solution $\sum a_nx^n$
+       as an expression in $x$ with the arbitrary constant $C.$", with a
+       Source note, a footer clause, and an erratum.
+326. **A series solution with initial conditions; the Bessel equation**
+     (7.4's 115, CP 7.23).
+     - 115 is ruling 138 with the source's count: a `fillin` with no form
+       keyed the six terms without the ellipsis,
+       `1-3x+\frac{2x^{3}}{3!}-\frac{12x^{4}}{4!}+\frac{16x^{6}}{6!}-\frac{120x^{7}}{7!}`,
+       "Enter the first six nonzero terms as a sum, without an ellipsis."
+       The reduced coefficients are `correct`; four terms or seven are
+       `incorrect`.
+     - CP 7.23 ("verify that the expression found in the example is a
+       solution to the Bessel equation of order 0") is ruling 108: "Take
+       $a_0=1.$ Enter the derivative $y'$ that you substitute, as a power
+       series in summation notation.",
+       `\sum_{k=1}^{\infty}\frac{(-1)^{k}2k}{2^{2k}(k!)^{2}}x^{2k-1}` under
+       `summation`. The stem states the example's series; the series
+       retyped is `incorrect`.
+     - 116 (order 1) has no printed answer and is unasked.
+327. **Chapter 7's body text** is corrected where the source has it wrong,
+     each correction with a Source note at the place and a footer clause
+     (rulings 84, 302), an erratum, and a decision.
+     - 7.1: Example 7.1(f)'s standard form reads $8ty''$ (the source prints
+       $8t^2y''$); the proof for two linearly dependent functions opens
+       "Assume … are linearly dependent" (the source prints "independent",
+       then takes constants not both zero); Example 7.6(d)'s characteristic
+       equation gains its "$=0$"; Example 7.6's solutions in parts b, c,
+       and f are functions of $x,$ as the example asks (the source writes
+       $y(t)$); and the key term *linearly independent* gains "not all
+       zero", without which no set of functions would qualify.
+     - 7.2: in part a of the example on variation of parameters, the labels
+       "step 4" and "step 5" follow the strategy, which has four steps.
+     - 7.3: in the phase-shift example, part b's $\phi$ is in the second
+       quadrant ($c_1=3>0,$ $c_2=-2<0$; the source's fourth-quadrant value
+       gives a function that starts at $-3$ where the given one starts at
+       $3$). **In the motorcycle example, part b, $x'(0)=-10$**: the wheel
+       is measured against the frame, down positive, and at contact the
+       frame still falls at 10 ft/sec, so the wheel moves up relative to
+       it. Then $c_1=-\tfrac32,$ $c_2=\tfrac{11}{6},$ and
+       $x(t)=-\tfrac32e^{-8t}+\tfrac{11}{6}e^{-12t}.$ The source takes
+       $x'(0)=10$ and prints $\tfrac72e^{-8t}-\tfrac{19}{6}e^{-12t},$ which
+       stretches a spring that a landing compresses; measuring the frame
+       instead gives the negative of the corrected function, so neither
+       reading saves the print. The graph is drawn from the corrected
+       function, with the art's ticks; the source's curve fits neither
+       equation. A checker found it, the parent recomputed it, and the
+       re-checker derived it again from the CNXML before reading either.
+     - 7.4: in the example's part b the formula for $a_{2k}$ holds for
+       $k\ge1$ and the first sum begins there (the source's constant term
+       is $a_0+1$); the source's "step 3" at $a_2$ is step 5 of the
+       strategy, and its "step 5" after it reads "step 5 continued"; the
+       analysis of part a names the constants $c_0$ and $c_1,$ as the
+       solution does.
+     - **A corrected step label takes a Source note and a footer clause**
+       (ruling 84); moved or dropped punctuation takes the clause alone
+       (ruling 46: a period moved to the end of a list, the period after
+       the vertical dots that end a list).
+     - The two tables (7.1's roots and general solutions; 7.2's "Key Forms
+       for the Method of Undetermined Coefficients", ten rows) are Markdown
+       tables, every cell as printed; 7.2's title is a bold line above its
+       table, which the end-matter lint lets by ("Gates"). The class-less notes and the four
+       `problem-solving` notes follow the CNXML table as it stands.
 
 ## Figures
 
@@ -3905,6 +4294,14 @@ author writes nothing for it.
   None is shorter than its head, no two cross, and none stand closer than
   about 10 px. In space every drawn direction is at least 15° from every
   axis.
+- **A tick's number moved clear of a curve still reads at its own tick.**
+  `yTickSides` sets a number below or above its tick, and where the ticks
+  are close it then stands nearer the next one: on 7.1's first graph (Volume
+  3) "−0.2" stood beside the −0.4 tick. Render it and measure; a taller
+  `yUnit`, or `yMarks` with `"side"`, keeps each number level with its
+  tick, and the footer says which numbers moved. A figure redrawn from a
+  corrected equation keeps the art's tick steps on both axes (7.3's
+  motorcycle graph).
 
 ## Gates
 
@@ -3942,3 +4339,11 @@ author writes nothing for it.
 - The consecutive-questions lint reads a shared stem that ends inside math
   ("on the domain defined by $0\le x\le2$ and $-1\le y\le3.$", 4.7's
   Checkpoint 4.36), so the source's words are not cut to satisfy it.
+- A `general-solution` stem that does not name its key's variable and
+  constants is an error (gate: `solutionPin`, in `lints.mjs` from the
+  grader's reading of the key; ruling 107, December 23, 2026). The opening
+  words are not read.
+- The end-matter lint, which refuses a bold `**Key …**` paragraph in place
+  of a `## Key …` heading, lets by a bold line that is a whole paragraph
+  with a table directly under it: a table's own title (7.2's "Key Forms for
+  the Method of Undetermined Coefficients"; December 23, 2026).

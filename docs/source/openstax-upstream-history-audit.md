@@ -18,9 +18,9 @@
 
 ## Coverage
 
-- Mapped local sections: 1019
-- Sections changed upstream: 148
-- Content-level changes: 92
+- Mapped local sections: 1023
+- Sections changed upstream: 149
+- Content-level changes: 93
 - Markup/metadata-only changes: 56
 - Changed Try It records: 8
 - Changed Try Its where local math matches the PDF-era form: 0
@@ -38,7 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 39 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 43 sections mapped
 
 ## Changed mapped sections
 
@@ -554,6 +554,11 @@ Module `m54001`; content-changed. Changed lanes: instructionalText, tries.
 - Try It `fs-id1167793929704` (not-retained-or-unresolved)
   - Before: Use the divergence theorem to calculate flux integral (∬)_(S)F·dS, where S is the boundary of the box given by 0≤x≤2,1≤y≤4,0≤z≤1, and F=〈(x)^(2)+yz,y-z,2x+2y+2z〉 (see the following figure). This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 0 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.
   - Current: Use the divergence theorem to calculate flux integral (∬)_(S)F·dS, where S is the boundary of the box given by 0≤x≤2,1≤y≤4,0≤z≤1, and F=〈(x)^(2)+yz,y-z,2x+2y+2z〉 (see the following figure). This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 1 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.
+
+### calculus-volume-3 7.3 — [content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md](../../content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md)
+
+Module `m54044`; content-changed. Changed lanes: instructionalText.
+
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)
 

@@ -23865,6 +23865,361 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5362,
       "rationale": "The source does not say where the viewer stands; the stem states it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572233488"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5363,
+      "rationale": "The first term is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572572984"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5364,
+      "rationale": "“dependent” is written, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572268261"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5365,
+      "rationale": "The “$=0$” is supplied, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572296619",
+        "fs-id1170572468885",
+        "fs-id1170572332697"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5366,
+      "rationale": "The three solutions are written in $x,$ with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170571571130",
+        "fs-id1170572185033",
+        "fs-id1170571629723",
+        "fs-id1170572399053",
+        "fs-id1170572331344",
+        "fs-id1170571736656",
+        "fs-id1170572088637",
+        "fs-id1170572088645"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5367,
+      "rationale": "The places name $ay''+by'+cy=0,$ named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572439954"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5368,
+      "rationale": "The place names the equation, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170571683587"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5369,
+      "rationale": "“not all zero” is supplied, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170571609156",
+        "fs-id1170572370448",
+        "fs-id1170571683587"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5370,
+      "rationale": "The comma is supplied, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572337775"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5371,
+      "rationale": "The sentence is put in the singular, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572548197"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5372,
+      "rationale": "A comma is written, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572281018"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5373,
+      "rationale": "Corrected key, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54040",
+      "sourceElementIds": [
+        "fs-id1170572604547"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5374,
+      "rationale": "The spelling is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/02-nonhomogeneous-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54047",
+      "sourceElementIds": [
+        "fs-id1170572296491",
+        "fs-id1170572624732"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5375,
+      "rationale": "The labels follow the strategy, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170573298475"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5376,
+      "rationale": "The quadrant, $\\phi,$ and the function are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_17_03_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5377,
+      "rationale": "The graph is drawn from the equation, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571071163",
+        "fs-id1170573581916"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5378,
+      "rationale": "The references point to the circuit, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571080067"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5379,
+      "rationale": "Both answers are corrected from the data, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571253781"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5380,
+      "rationale": "Corrected key, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_17_03_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5381,
+      "rationale": "$L$ ends at the landing surface, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170570999591"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5382,
+      "rationale": "The period is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571048100"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5383,
+      "rationale": "The dash is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571230479"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5384,
+      "rationale": "$I(0)$ is written, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54044",
+      "sourceElementIds": [
+        "fs-id1170571105090"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5385,
+      "rationale": "The initial velocity and the equation are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170573718932",
+        "fs-id1170571376186"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5386,
+      "rationale": "The condition and the constant term are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170571458649"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5387,
+      "rationale": "Corrected key, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170571305982"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5388,
+      "rationale": "Only the power series solutions are asked, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170573518893"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5389,
+      "rationale": "The label is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170571232470"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5390,
+      "rationale": "The names are corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170573324625"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5391,
+      "rationale": "The sentence is reworded and the term written out, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170571293760"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5392,
+      "rationale": "The period is moved, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54046",
+      "sourceElementIds": [
+        "fs-id1170573525694"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5393,
+      "rationale": "The figure is computed from the series, named in the footer. Decided December 23, 2026."
     }
   ]
 }

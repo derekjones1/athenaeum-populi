@@ -332,7 +332,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // grader itself, so the trivially-satisfiable-prompt check grades a printed
 // value exactly the way a learner's submission would be graded.
 import {
-  acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, solutionKeyProblem, stemValueProblem,
+  acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, solutionPin, solutionKeyProblem, stemValueProblem,
   splitTopLevelCommas, stripGroupingCommas, vectorKeyComponents, isLineKey,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
@@ -2797,7 +2797,12 @@ export function lintHugo(src, filename = '', options = {}) {
   // End matter must be a heading, never a bold prose paragraph — a
   // `**Key terms.** …` line hides the summary from the ordering rule and
   // from readers scanning the heading outline.
+  // A table's own title is not end matter: Calculus Volume 3, 7.2 prints
+  // "Key Forms for the Method of Undetermined Coefficients" above its table
+  // (December 23, 2026). A bold line that is a whole paragraph with a table
+  // directly under it is left alone.
   for (const m of mediaSrc.matchAll(/^\*\*Key [a-z][a-z ]*[.:]?\*\*/gim)) {
+    if (/^[ \t]*\n(?:[ \t]*\n)*\|/.test(mediaSrc.slice(m.index + m[0].length))) continue;
     err(m.index, `${JSON.stringify(m[0])} is a bold prose paragraph — end matter must be a \`## Key …\` heading (drop the bold prefix, keep the content) placed before \`## Practice\``);
   }
   // A `## Key terms` glossary is a bullet list, one `- **term** — meaning`
@@ -3198,6 +3203,15 @@ export function lintHugo(src, filename = '', options = {}) {
           ?? constantKeyProblem(member, params.answerForm, { mode: params.answerMode })
           ?? solutionKeyProblem(member, params.answerForm, { mode: params.answerMode, ...graderOptionsFor(filename) });
         if (memberProblem) err(index, `${where}: accept member ${JSON.stringify(member)}: ${memberProblem}`);
+      }
+      // ---- a general solution's stem names the variable and the constants
+      // its key is written in: "… with the arbitrary constant $C.$", or
+      // "… with the arbitrary constants $c_1$ and $c_2.$" on a key with two
+      // (calculus.md ruling 107; Calculus Volume 3 chapter 7, December 23,
+      // 2026). The grader holds a response to those names.
+      const pin = shapeProblem ? null : solutionPin(params.answer, params.answerForm);
+      if (pin && !pin.holds(params.question)) {
+        err(index, `${where}: a \`general-solution\` item's stem names its key's variable and constants — end it "${pin.sentence}" (a parameter of the equation may be named beside the variable)`);
       }
       // A rule used to sit here forbidding `answerForm` beside a comma
       // answer, because the grader returned from its list paths before the

@@ -174,3 +174,57 @@ test('an inequality sign or an equals sign typed with the caret still in an expo
   expect(await field.evaluate((el) => el.value)).toBe('x^2=4');
   await expect(help).toHaveText('');
 });
+
+test('the rest of a term typed with the caret still in a subscript brings up the line for the subscript, and the arrows keep it away', async ({ page }) => {
+  // After `c_1` the caret stays lowered, so the general solution of a
+  // second-order equation typed straight through is one long subscript
+  // (lib/math/fraction-caret.mjs, December 23, 2026, for Calculus Volume 3
+  // chapter 7). The line is there one keystroke past the index.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const triple = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"]');
+  const help = triple.locator('.ap-fillin-help');
+  const field = triple.locator('math-field');
+  await focusMathField(page, field);
+  await page.keyboard.type('c_1', { delay: 20 });
+  await expect(help).toHaveText('');
+  await page.keyboard.type('e', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('c_{1e}');
+  await expect(help).toHaveText('Press the right-arrow key (→) to leave the subscript before typing the rest of the term.');
+  await page.keyboard.type('^5x+c_2e^-2x', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('c_{1e^5x+c_{2e^{-2x}}}');
+  await expect(help).toHaveText(/right-arrow key .*leave the subscript/);
+  await triple.getByRole('button', { name: /check/i }).click();
+  await expect(help).toHaveText(/leave the subscript/);
+
+  // The same answer with the arrows: out of each subscript and each exponent.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  for (const part of 'c_1→e^(5x)→+c_2→e^(-2x)'.split(/(→)/)) {
+    if (part === '→') await page.keyboard.press('ArrowRight');
+    else await page.keyboard.type(part, { delay: 20 });
+    await expect(help).toHaveText('');
+  }
+  expect(await field.evaluate((el) => el.value)).toBe('c_1e^{\\left(5x\\right)}+c_2e^{\\left(-2x\\right)}');
+
+  // Pressing the arrow after the slip does not mend it: the line stays until
+  // what the subscript took in is deleted.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('c_1+', { delay: 20 });
+  await expect(help).toHaveText(/leave the subscript/);
+  await page.keyboard.press('Backspace');
+  await expect(help).toHaveText('');
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('+c_2', { delay: 20 });
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.type('x', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('c_1+c_2x');
+  await expect(help).toHaveText('');
+
+  // An index with arithmetic in it is an index: nothing.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  await focusMathField(page, field);
+  await page.keyboard.type('a_n+1', { delay: 20 });
+  expect(await field.evaluate((el) => el.value)).toBe('a_{n+1}');
+  await expect(help).toHaveText('');
+});

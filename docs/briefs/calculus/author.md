@@ -129,7 +129,12 @@ element the table does not cover; do not improvise one.
   kept word for word unless it gives a result or names the wrong example.
   A multiple choice's hint fits more than one option; the hints of a set
   that offers non-existence are the same on every item; a hint never names
-  what the item above it asks.
+  what the item above it asks. A `fillin` has a `hint` and no
+  `explanation`: where a ruling or the run facts say "the explanation says
+  so" or "the explanation completes it", put what the learner needs before
+  answering in the hint, without the result, and leave the rest out
+  (chapter 7's draft rulings 310 and 322 asked for explanations that no
+  field holds).
 - Probe the SOURCE's own writing of every key, not only yours.
 - A general solution of a differential equation (`calculus.md`, ruling
   107): probe also the writing your own method arrives at, bars and all
@@ -201,10 +206,16 @@ element the table does not cover; do not improvise one.
   verdict's hints hold, or "Enter the exact value." missing from the zeros
   alone, gives the answer (rulings 280, 281, 304). Set the class side by
   side before you finish.
-- **A typing sentence** is the last sentence of the hint of a key with more
-  after a root or an exponent ("After typing a square root, press the
-  right-arrow key before typing what follows it."; ruling 289). It tells how,
-  never what, and the footer discloses it.
+- **A typing sentence** is the last sentence of a hint ("After typing a
+  square root, press the right-arrow key before typing what follows it.";
+  ruling 289). It tells how, never what, and the footer discloses it. **It
+  goes by class, never by key**: the run facts give the sentences and their
+  one wording, and every fill-in of the page keyed an expression, an
+  equation, or a series in the variable carries the same ones, whether or
+  not its own key holds an exponent or a root. A sentence on the keys that
+  need it and no others names them (Volume 3's chapter 7; ruling 308). If
+  the run facts are silent on a notation your keys hold, ask in your
+  account before you write a sentence of your own.
 - A stem whose sign rests on an orientation states it, a viewpoint by the
   viewer's place (ruling 283).
 - An equal writing that your own hint leads to and the grader refuses goes in

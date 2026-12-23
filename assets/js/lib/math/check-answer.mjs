@@ -7892,7 +7892,9 @@ const FORM_PREDICATES = {
   },
   // A general solution (see "General solutions" above checkAnswer;
   // solutionVerdict grades the family): the writing alone holds a `C`.
-  'general-solution': (latex) => symbolLetters(constantText(latex)).some((letter) => letter === 'C' || letter === 'c'),
+  'general-solution': (latex, answerRaw) => symbolLetters(constantText(latex)).some((letter) => letter === 'C' || letter === 'c')
+    // …or, to a key with two numbered constants, a numbered letter.
+    || (answerRaw != null && readSolutionKey(answerRaw)?.constants.length === 2 && /[a-zA-Z]\s*_/.test(constantText(latex))),
   // A vector's two writings (see "Vectors" above checkAnswer). checkAnswer
   // never reaches these — vectorVerdict grades the components and the
   // writing — and checkForm reads a vector through vectorFormHolds, where the
@@ -8508,6 +8510,11 @@ export function describeFormFeedback(studentRaw, spec, answerRaw) {
   if (operator === 'series') return UNEVALUATED_SERIES_FEEDBACK;
   // Against a number key the integral keeps the letter sentence it had.
   if (operator === 'integral') return letterAgainstNumberKey(studentRaw, answerRaw, { form: spec }) ? NUMBER_KEY_FEEDBACK : UNEVALUATED_INTEGRAL_FEEDBACK;
+  // Against a key that is one infinite series, a response that is not one
+  // sigma is `form` before anything is compared: its sentence asks for the
+  // notation and says nothing of the value. It read "That value is right"
+  // over `x^2=4` (Calculus Volume 3 §7.4, December 23, 2026).
+  if (answerRaw !== undefined && seriesAfterEquals(studentRaw, answerRaw) === null && notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) return SERIES_NOTATION_FEEDBACK;
   if (answerRaw !== undefined && letterAgainstNumberKey(studentRaw, answerRaw, { form: spec })) return NUMBER_KEY_FEEDBACK;
   const differential = answerRaw === undefined ? null : differentialVerdict(studentRaw, answerRaw, { form: spec });
   if (differential !== null) return (differential.verdict === 'form' && differentialFeedback(differential)) || describeAnswerForm(spec);
@@ -10894,6 +10901,7 @@ export function readingKeyProblem(answerRaw, spec, { mode } = {}) {
  * read: what is graded is what follows it.
  * ------------------------------------------------------------------------ */
 export const UNEVALUATED_DERIVATIVE_FEEDBACK = 'That still asks for the derivative — carry out the differentiation and enter the result.';
+export const SERIES_NOTATION_FEEDBACK = 'Write the answer in summation notation, as one sum with a Σ.';
 export const UNEVALUATED_SERIES_FEEDBACK = 'That still asks for the sum of the series — find the sum and enter the result.';
 export const UNEVALUATED_LIMIT_FEEDBACK = 'That still asks for the limit — evaluate the limit and enter its value.';
 const DIFFERENTIAL_D = String.raw`(?:\\mathrm\s*\{\s*d\s*\}|d)`;
@@ -11807,17 +11815,283 @@ function compareFamilies(key, response, count) {
   return 'equal';
 }
 
-/** A general-solution key's { text, expr, variables }, or null when the key is not one expression holding `C`. */
+/**
+ * A general-solution key's { text, expr, variables, independent, constants },
+ * or null when the key is neither one expression holding `C` nor one holding
+ * two numbered constants of one letter (`c_1`, `c_2`; `a_0`, `a_1`).
+ */
+const NUMBERED_CONSTANT = /^([a-zA-Z])_(\d+)$/;
 function readSolutionKey(answerRaw) {
   const text = solutionBody(constantText(answerRaw));
-  if (text === null || !symbolLetters(text).includes('C')) return null;
+  if (text === null) return null;
+  const lettered = symbolLetters(text).includes('C');
   let expr;
   try { expr = parseLatex(readFunctionNotation(text)); } catch { return null; }
-  if (!expr.isValid || !expr.unknowns.includes('C')) return null;
-  const variables = expr.unknowns.filter((name) => name !== 'C');
+  if (!expr.isValid) return null;
+  let constants;
+  if (lettered && expr.unknowns.includes('C')) constants = ['C'];
+  else {
+    // Two numbered constants of one letter, and no other symbol of that letter.
+    const groups = new Map();
+    for (const name of expr.unknowns) {
+      const numbered = NUMBERED_CONSTANT.exec(name);
+      if (numbered) groups.set(numbered[1], [...(groups.get(numbered[1]) ?? []), name]);
+    }
+    const pairs = [...groups.entries()].filter(([, names]) => names.length === 2);
+    if (pairs.length !== 1 || [...groups.values()].some((names) => names.length > 2)) return null;
+    const [letter, names] = pairs[0];
+    if (expr.unknowns.some((name) => !names.includes(name) && name.replace(/_.*$/, '').toLowerCase() === letter.toLowerCase())) return null;
+    constants = [...names].sort((a, b) => Number(a.slice(2)) - Number(b.slice(2)));
+  }
+  const variables = expr.unknowns.filter((name) => !constants.includes(name));
   const label = /^[a-zA-Z](?:_\{p+\})?\(\s*([a-zA-Z])\s*\)\s*=/.exec(constantText(answerRaw));
   const independent = [label?.[1], 'x', 't'].find((name) => variables.includes(name)) ?? null;
-  return { text, expr, variables, independent };
+  return { text, expr, variables, independent, constants };
+}
+
+/* ---------------------------------------------------------------------------
+ * General solutions with TWO arbitrary constants (Calculus Volume 3 chapter
+ * 7, December 23, 2026)
+ *
+ * A second-order linear equation is keyed `c_{1}e^{5x}+c_{2}e^{-2x}`,
+ * `e^{-x/2}(c_{1}\cos\frac{\sqrt{3}x}{2}+c_{2}\sin\frac{\sqrt{3}x}{2})`,
+ * `c_{1}\cos x+c_{2}\sin x+x\sin x`: two numbered constants of one letter,
+ * and the key AFFINE in them — y_p + k1·y_1 + k2·y_2 with y_1, y_2
+ * independent over the sample points (solutionKeyProblem refuses any other).
+ * What is compared is the two-parameter family, as a set of functions of
+ * the independent variable where the key is real:
+ *
+ * - every sampled member of the response's family must be one of the key's:
+ *   its two coordinates (k1, k2) are solved at two sample points and
+ *   verified at all the others. One that is not: `incorrect` (a wrong
+ *   family, or a wider one). This direction is linear algebra, whatever the
+ *   response;
+ * - three or more constants on members of the key's family: `form`
+ *   (`several`);
+ * - two constants. The coordinates are a map (a, b) → (k1, k2). Where that
+ *   map is affine — the response is affine in its constants; tested on the
+ *   samples, not assumed — its rank decides: 2 is the whole family
+ *   (`equal`), 1 a proper part (`(c_1+c_2)e^{5x}`), 0 a constant that
+ *   cancels (`incorrect`, as with one constant). Where it is not affine
+ *   (`c_1e^{x}\cos(3x-c_2)`, `c_1^{2}e^{5x}+c_2e^{-2x}`): rank below 2 at
+ *   every sample is a proper part; else each of eight sampled members of
+ *   the key is looked for by a two-unknown Newton solve from the nearest
+ *   points of a grid of starts, and verified at every sample point. All
+ *   found: `equal`. Some: a proper part (`part`). None: `unmatched` — a
+ *   `form` verdict whose sentence says the grader could not match the
+ *   writing, never `correct` and never a claim that the answer is wrong.
+ * ------------------------------------------------------------------------ */
+const TWO_CONSTANT_SAMPLES = [[1.3, -0.7], [-2.1, 0.4], [0.85, 2.9], [-0.6, -1.7], [3.4, 1.1], [-4.6, 6.3], [0.3, -3.2], [2.2, 0.15]];
+const TWO_CONSTANT_EXTRA = [0.9, -1.2, 2.6, -0.35, 1.9, -2.8, 0.55, 4.1];
+const TWO_CONSTANT_GRID = [0, 0.1, 0.3, 0.5, 1, 1.5, 2, 3, 5, 8, 12, 20, 50].flatMap((value) => (value === 0 ? [0] : [value, -value]));
+const TWO_CONSTANT_STARTS = 16;
+
+/**
+ * A two-constant key in one setting: its particular part and its two
+ * solutions at every sample point where all three are real, and the pairs of
+ * points its coordinates are solved at. 'unread' (an operation not
+ * computed), 'few' (real at too few points), 'not-affine', or 'dependent'.
+ */
+function affineSolutionKey(expr, names, assignments) {
+  let value;
+  try { value = realFunction(expr.json); } catch { return 'unread'; }
+  const at = (i, a, b) => {
+    const env = assignments[i];
+    env[names[0]] = a;
+    env[names[1]] = b;
+    const result = value(env);
+    return Number.isFinite(result) ? result : NaN;
+  };
+  const points = [];
+  for (let i = 0; i < assignments.length; i += 1) {
+    const p = at(i, 0, 0);
+    const u = at(i, 1, 0) - p;
+    const v = at(i, 0, 1) - p;
+    if (Number.isFinite(p) && Number.isFinite(u) && Number.isFinite(v)) points.push({ i, p, u, v });
+  }
+  if (points.length < SOLUTION_POINTS_REQUIRED + 2) return 'few';
+  for (const [a, b] of TWO_CONSTANT_SAMPLES.slice(0, 4)) {
+    if (points.some(({ i, p, u, v }) => !solutionClose(at(i, a, b), p + a * u + b * v))) return 'not-affine';
+  }
+  // The pairs of points where the coordinates are best read. A value there
+  // is known to one part in 1e16 of its largest term, so each point's row
+  // (u, v) is taken against the largest of |p|, |u|, |v|, and the pair
+  // scored by the determinant of its two rows: 1 where each point reads one
+  // coordinate alone. (`e^{5x}` and `e^{-2x}` at two positive points are
+  // independent, and the second coordinate is lost in the first's size
+  // there.) The solutions are dependent where the determinant, against its
+  // own two products, is nothing at every pair.
+  const scored = [];
+  let independent = false;
+  for (let m = 0; m < points.length; m += 1) {
+    for (let n = m + 1; n < points.length; n += 1) {
+      const [first, second] = [points[m].u * points[n].v, points[n].u * points[m].v];
+      const size = Math.abs(first) + Math.abs(second);
+      if (!(size > 0) || !Number.isFinite(size)) continue;
+      if (Math.abs(first - second) > 1e-6 * size) independent = true;
+      const rows = [points[m], points[n]].map(({ p, u, v }) => Math.max(Math.abs(p), Math.abs(u), Math.abs(v)));
+      scored.push([Math.abs(first - second) / (rows[0] * rows[1]), m, n]);
+    }
+  }
+  if (!independent) return 'dependent';
+  scored.sort((a, b) => b[0] - a[0]);
+  const pairs = scored.slice(0, 4).map(([, m, n]) => [points[m], points[n]]);
+  const key = { points, pairs, at };
+  // The coordinates of a function given by its values at the pair's points.
+  key.solve = ([first, second], targetFirst, targetSecond) => {
+    const det = first.u * second.v - second.u * first.v;
+    const [r1, r2] = [targetFirst - first.p, targetSecond - second.p];
+    return [(r1 * second.v - r2 * first.v) / det, (first.u * r2 - second.u * r1) / det];
+  };
+  /** The coordinates (k1, k2) of the function `target(i)` in the key's family, or null when it is not one of its members. */
+  key.member = (target) => {
+    const values = points.map(({ i }) => target(i));
+    if (values.some((entry) => !Number.isFinite(entry))) return null;
+    for (const pair of pairs) {
+      const [k1, k2] = key.solve(pair, values[points.indexOf(pair[0])], values[points.indexOf(pair[1])]);
+      if (Number.isFinite(k1) && Number.isFinite(k2)
+        && points.every(({ p, u, v }, n) => solutionClose(p + k1 * u + k2 * v, values[n]))) return [k1, k2];
+    }
+    return null;
+  };
+  return key;
+}
+
+/** Two families compared in one setting: 'equal', 'part', 'several', 'unmatched', or 'none'. */
+function compareTwoConstantFamilies(key, responseExpr, names, assignments) {
+  let value;
+  try { value = realFunction(responseExpr.json); } catch { return 'none'; }
+  const at = (i, constants) => {
+    const env = assignments[i];
+    names.forEach((name, j) => { env[name] = constants[j]; });
+    const result = value(env);
+    return Number.isFinite(result) ? result : NaN;
+  };
+  const sample = ([a, b], s) => [a, b, ...names.slice(2).map((_, j) => TWO_CONSTANT_EXTRA[(s + 3 * j) % TWO_CONSTANT_EXTRA.length])];
+  const coordinates = (constants) => key.member((i) => at(i, constants));
+  // Every sampled member of the response is a member of the key's family.
+  const read = [];
+  for (const [s, pair] of TWO_CONSTANT_SAMPLES.entries()) {
+    const constants = sample(pair, s);
+    // A member that is real at none of the key's points says nothing (`\sqrt{c_1}` below zero).
+    if (key.points.every(({ i }) => Number.isNaN(at(i, constants)))) continue;
+    const found = coordinates(constants);
+    if (found === null) return 'none';
+    read.push([constants, found]);
+  }
+  if (read.length < SOLUTION_CONSTANTS_REQUIRED) return 'none';
+  const size = Math.max(1, ...read.flatMap(([, found]) => found.map(Math.abs)));
+  const near = (a, b, tolerance = 1e-7) => Math.abs(a - b) <= tolerance * size;
+  if (read.every(([, found]) => near(found[0], read[0][1][0]) && near(found[1], read[0][1][1]))) return 'none';
+  if (names.length > 2) return 'several';
+  // Two columns that are not parallel: their determinant against their lengths.
+  const rankTwo = (first, second) => {
+    const lengths = Math.hypot(first[0], first[1]) * Math.hypot(second[0], second[1]);
+    return lengths > 0 && Math.abs(first[0] * second[1] - second[0] * first[1]) > 1e-6 * lengths;
+  };
+  // Affine in its constants: the rank of the map decides.
+  const origin = coordinates([0, 0]);
+  const [east, north] = [coordinates([1, 0]), coordinates([0, 1])];
+  if (origin && east && north) {
+    const columns = [[east[0] - origin[0], east[1] - origin[1]], [north[0] - origin[0], north[1] - origin[1]]];
+    const affine = read.every(([[a, b], found]) => near(found[0], origin[0] + a * columns[0][0] + b * columns[1][0])
+      && near(found[1], origin[1] + a * columns[0][1] + b * columns[1][1]));
+    if (affine) return rankTwo(columns[0], columns[1]) ? 'equal' : 'part';
+  }
+  // Not affine. The map's coordinates at the first pair of points, unverified, for the search.
+  const [first, second] = key.pairs[0];
+  const map = (a, b) => key.solve(key.pairs[0], at(first.i, [a, b]), at(second.i, [a, b]));
+  const jacobian = (a, b) => {
+    const [ha, hb] = [1e-5 * Math.max(1, Math.abs(a)), 1e-5 * Math.max(1, Math.abs(b))];
+    const [ap, am, bp, bm] = [map(a + ha, b), map(a - ha, b), map(a, b + hb), map(a, b - hb)];
+    return [[(ap[0] - am[0]) / (2 * ha), (ap[1] - am[1]) / (2 * ha)], [(bp[0] - bm[0]) / (2 * hb), (bp[1] - bm[1]) / (2 * hb)]];
+  };
+  const full = read.some(([[a, b]]) => {
+    const [da, db] = jacobian(a, b);
+    return [...da, ...db].every(Number.isFinite) && rankTwo(da, db);
+  });
+  if (!full) return 'part';
+  const grid = [];
+  for (const a of TWO_CONSTANT_GRID) {
+    for (const b of TWO_CONSTANT_GRID) {
+      const [k1, k2] = map(a, b);
+      if (Number.isFinite(k1) && Number.isFinite(k2)) grid.push([a, b, k1, k2]);
+    }
+  }
+  const reaches = ([t1, t2]) => {
+    const scale = Math.max(1, Math.abs(t1), Math.abs(t2));
+    const starts = grid.map(([a, b, k1, k2]) => [Math.hypot(k1 - t1, k2 - t2), a, b]).sort((x, y) => x[0] - y[0]).slice(0, TWO_CONSTANT_STARTS);
+    for (const [, startA, startB] of starts) {
+      let [a, b] = [startA, startB];
+      let [k1, k2] = map(a, b);
+      let miss = Math.hypot(k1 - t1, k2 - t2);
+      for (let step = 0; step < 60 && miss > 1e-13 * scale; step += 1) {
+        const [da, db] = jacobian(a, b);
+        const det = da[0] * db[1] - db[0] * da[1];
+        if (!Number.isFinite(det) || det === 0) break;
+        const [r1, r2] = [t1 - k1, t2 - k2];
+        const [moveA, moveB] = [(r1 * db[1] - r2 * db[0]) / det, (da[0] * r2 - da[1] * r1) / det];
+        // A damped step: halved until the miss falls.
+        let taken = false;
+        for (let damp = 1; damp > 1e-4; damp /= 2) {
+          const [nextA, nextB] = [a + damp * moveA, b + damp * moveB];
+          const [n1, n2] = map(nextA, nextB);
+          const nextMiss = Math.hypot(n1 - t1, n2 - t2);
+          if (Number.isFinite(nextMiss) && nextMiss < miss) { [a, b, k1, k2, miss, taken] = [nextA, nextB, n1, n2, nextMiss, true]; break; }
+        }
+        if (!taken) break;
+      }
+      if (miss <= 1e-8 * scale && key.points.every(({ i, p, u, v }) => solutionClose(at(i, [a, b]), p + t1 * u + t2 * v))) return true;
+    }
+    return false;
+  };
+  const reached = TWO_CONSTANT_SAMPLES.filter(reaches).length;
+  if (reached === TWO_CONSTANT_SAMPLES.length) return 'equal';
+  return reached > 0 ? 'part' : 'unmatched';
+}
+
+/** compareTwoConstantFamilies over every setting the key is read in: the least of them, or 'unread'. */
+function compareTwoConstantSolutions(keyExpr, keyNames, responseExpr, responseNames, settings) {
+  const order = ['none', 'unmatched', 'part', 'several', 'equal'];
+  let least = null;
+  for (const assignments of settings) {
+    const key = affineSolutionKey(keyExpr, keyNames, assignments);
+    if (key === 'unread') return 'unread';
+    if (typeof key === 'string') continue;
+    const relation = compareTwoConstantFamilies(key, responseExpr, responseNames, assignments);
+    if (least === null || order.indexOf(relation) < order.indexOf(least)) least = relation;
+    if (least === 'none') break;
+  }
+  return least ?? 'unread';
+}
+
+/** A constant's name as the page prints it: `c_1`, `c_{12}`. */
+const constantLatex = (name) => name.replace(/_(.{2,})$/, '_{$1}');
+/** `c_1` and `C_1` are one name: the key's letter in either case. */
+const constantNameKey = (name) => name.replace(/^[a-zA-Z]/, (letter) => letter.toLowerCase());
+
+/** The two-constant reading of a response already past its label: { verdict, reason?, names? }. */
+function twoConstantVerdict(graded, key) {
+  const names = key.constants.map(constantLatex);
+  // A subscript the caret never left — `c_{1e^{5x}}` — is no constant's name.
+  if (/_\s*\{(?:[^{}]|\{[^{}]*\})*[\\^+\-=(]/.test(graded)) return { verdict: 'invalid' };
+  // `D` and `N` are the engine's own functions, and a learner's second
+  // constant after `C` or `M`: read here as the letters they are.
+  const lettered = key.variables.some((name) => /^[DN]/.test(name)) ? graded
+    : graded.replace(/(?<!\\[a-zA-Z]*|[_^]\{?)([DN])(?!\s*_)/g, (_, letter) => (letter === 'D' ? '\\mathrm{D}' : 'N_{9}'));
+  let responseExpr;
+  try { responseExpr = parseLatex(readFunctionNotation(lettered)); } catch { return { verdict: 'invalid' }; }
+  if (!responseExpr.isValid) return { verdict: 'invalid' };
+  const constants = responseExpr.unknowns.filter((name) => !key.variables.includes(name));
+  if (constants.length < 2) return { verdict: 'form', reason: constants.length === 0 ? 'none-of-two' : 'one-of-two', names };
+  const positiveOnly = !realVariables && (radicalOverSymbol(key.expr) || radicalOverSymbol(responseExpr));
+  const relation = compareTwoConstantSolutions(key.expr, key.constants, responseExpr, constants, solutionAssignments(key.variables, key.independent, positiveOnly));
+  if (relation === 'part') return { verdict: 'form', reason: 'part-of-two', names };
+  if (relation === 'unmatched') return { verdict: 'form', reason: 'unmatched', names };
+  if (relation === 'several') return { verdict: 'form', reason: 'more-than-two', names };
+  if (relation !== 'equal') return { verdict: 'incorrect' };
+  const wanted = key.constants.map(constantNameKey);
+  return constants.map(constantNameKey).every((name) => wanted.includes(name)) ? { verdict: 'correct' } : { verdict: 'form', reason: 'other-two', names };
 }
 
 /**
@@ -11835,6 +12109,7 @@ function solutionVerdict(studentRaw, answerRaw, options = {}) {
   const graded = solutionBody(written);
   if (graded === null) return { verdict: 'incorrect' };
   if (INTEGRAL_RE.test(graded)) return { verdict: 'form', reason: 'integral' };
+  if (key.constants.length === 2) return twoConstantVerdict(graded, key);
   let responseExpr;
   try { responseExpr = parseLatex(readFunctionNotation(graded)); } catch { return { verdict: 'invalid' }; }
   if (!responseExpr.isValid) return { verdict: 'invalid' };
@@ -11854,7 +12129,24 @@ export const SOLUTION_MISSING_FEEDBACK = 'A general solution holds one arbitrary
 export const SOLUTION_OTHER_FEEDBACK = 'That general solution is right — now write its arbitrary constant as $C$.';
 export const SOLUTION_SEVERAL_FEEDBACK = 'A general solution here holds one arbitrary constant — write it as $C$, once.';
 export const SOLUTION_PART_FEEDBACK = 'This gives only some of the solutions — write the constant so that every solution is included.';
+/**
+ * The sentences of a two-constant key (twoConstantVerdict's reasons), worded
+ * from the key's own names, `c_1` and `c_2`. `unmatched` claims nothing the
+ * grader did not show: it found none of the key's sampled solutions in a
+ * writing that is not a sum of constant multiples, and says so.
+ */
+export function twoConstantFeedback(reason, names) {
+  const [first, second] = names;
+  if (reason === 'none-of-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has none.`;
+  if (reason === 'one-of-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has one.`;
+  if (reason === 'more-than-two') return `A general solution here holds two arbitrary constants, $${first}$ and $${second}$ — this answer has more.`;
+  if (reason === 'other-two') return `That general solution is right — now write its arbitrary constants as $${first}$ and $${second}$.`;
+  if (reason === 'part-of-two') return 'This gives only some of the solutions — write the constants so that every solution is included.';
+  if (reason === 'unmatched') return `The grader could not match this writing to the general solution. Write it as a sum in which $${first}$ and $${second}$ each multiply one solution.`;
+  return '';
+}
 function solutionFeedback(solution) {
+  if (solution.names) return twoConstantFeedback(solution.reason, solution.names);
   if (solution.reason === 'missing') return SOLUTION_MISSING_FEEDBACK;
   if (solution.reason === 'other') return SOLUTION_OTHER_FEEDBACK;
   if (solution.reason === 'several') return SOLUTION_SEVERAL_FEEDBACK;
@@ -11863,7 +12155,7 @@ function solutionFeedback(solution) {
   return '';
 }
 
-const GENERAL_SOLUTION_PROBLEM = 'a `general-solution` key is one expression that holds the arbitrary constant `C`, anywhere in it (`Ce^{3x}-\\frac{2}{3}`, `\\frac{1}{C-x^{2}}`), and `general-solution` is declared alone';
+const GENERAL_SOLUTION_PROBLEM = 'a `general-solution` key is one expression that holds the arbitrary constant `C`, anywhere in it (`Ce^{3x}-\\frac{2}{3}`, `\\frac{1}{C-x^{2}}`), or two numbered constants of one letter, each multiplying one solution (`c_{1}e^{5x}+c_{2}e^{-2x}`), and `general-solution` is declared alone';
 
 /**
  * Why a `general-solution` item's key cannot be graded as one, or null (the
@@ -11879,18 +12171,34 @@ export function solutionKeyProblem(answerRaw, spec, { mode, variables } = {}) {
   if (text === null) return `${GENERAL_SOLUTION_PROBLEM} — this key is an equation; key the solution itself, \`y=…\` at most`;
   if (splitTopLevelCommas(text).length > 1) return `${GENERAL_SOLUTION_PROBLEM} — this key is a list`;
   const letters = symbolLetters(text);
-  if (!letters.includes('C')) return `${GENERAL_SOLUTION_PROBLEM} — this key holds no \`C\``;
-  if (INTEGRAL_RE.test(text)) return `${GENERAL_SOLUTION_PROBLEM} — this key leaves an integral standing`;
-  if (/(?<!\\[a-zA-Z]*)[Cc]\s*_/.test(text) || letters.includes('c')) {
-    return `${GENERAL_SOLUTION_PROBLEM} — this key holds more than one constant (a numbered \`C\`, or \`c\` beside \`C\`)`;
+  const paired = INTEGRAL_RE.test(text) ? null : readSolutionKey(answerRaw);
+  const twoConstants = paired?.constants.length === 2;
+  if (!twoConstants) {
+    if (!letters.includes('C') && INTEGRAL_RE.test(text) && /[a-zA-Z]\s*_/.test(text)) return `${GENERAL_SOLUTION_PROBLEM} — this key leaves an integral standing`;
+    if (!letters.includes('C')) return `${GENERAL_SOLUTION_PROBLEM} — this key holds no \`C\`, and no two numbered constants of one letter`;
+    if (INTEGRAL_RE.test(text)) return `${GENERAL_SOLUTION_PROBLEM} — this key leaves an integral standing`;
+    if (/(?<!\\[a-zA-Z]*)[Cc]\s*_/.test(text) || letters.includes('c')) {
+      return `${GENERAL_SOLUTION_PROBLEM} — this key holds more than one constant (a numbered \`C\` that is not one of two, or \`c\` beside \`C\`)`;
+    }
   }
-  const key = readSolutionKey(answerRaw);
+  if (INTEGRAL_RE.test(text)) return `${GENERAL_SOLUTION_PROBLEM} — this key leaves an integral standing`;
+  const key = paired ?? readSolutionKey(answerRaw);
   if (key === null) return `${GENERAL_SOLUTION_PROBLEM} — this key is not an expression the grader reads`;
   if (key.variables.length === 0) return `${GENERAL_SOLUTION_PROBLEM} — this key has no variable`;
   const outermost = gradingDepth === 0;
   if (outermost) realVariables = variables === 'real';
   try {
     const settings = solutionAssignments(key.variables, key.independent, !realVariables && radicalOverSymbol(key.expr));
+    if (twoConstants) {
+      const [first, second] = key.constants.map(constantLatex);
+      const read = settings.map((assignments) => affineSolutionKey(key.expr, key.constants, assignments));
+      if (read.includes('unread')) return `${GENERAL_SOLUTION_PROBLEM} — this key holds an operation the family reading does not compute`;
+      if (read.includes('not-affine')) return `${GENERAL_SOLUTION_PROBLEM} — this key is not a sum in which $${first}$ and $${second}$ each multiply one solution (it is not affine in its two constants)`;
+      if (read.includes('dependent')) return `${GENERAL_SOLUTION_PROBLEM} — the two solutions this key's $${first}$ and $${second}$ multiply are dependent, so it holds one arbitrary constant, not two`;
+      if (read.every((entry) => entry === 'few')) return `${GENERAL_SOLUTION_PROBLEM} — this key is real at too few sample points to be compared`;
+      if (compareTwoConstantSolutions(key.expr, key.constants, key.expr, key.constants, settings) !== 'equal') return `${GENERAL_SOLUTION_PROBLEM} — the grader cannot match this key's family against itself, so no response would be right`;
+      return null;
+    }
     if (solutionFamily(key.expr, 'C', settings[0]) === null) return `${GENERAL_SOLUTION_PROBLEM} — this key holds an operation the family reading does not compute`;
     const read = settings.map((assignments) => [solutionFamily(key.expr, 'C', assignments), assignments.length])
       .map(([family, count]) => [family, count, usableConstants(family, count)]).filter(([, , constants]) => constants.length >= SOLUTION_CONSTANTS_REQUIRED);
@@ -11903,6 +12211,36 @@ export function solutionKeyProblem(answerRaw, spec, { mode, variables } = {}) {
     if (outermost) realVariables = false;
   }
   return null;
+}
+
+/**
+ * The sentence a `general-solution` item's stem ends with, from its key:
+ * "Enter the general solution as an expression in $x$ with the arbitrary
+ * constant $C.$", or "… with the arbitrary constants $c_1$ and $c_2.$" on a
+ * key with two (calculus.md ruling 107). Returns { variable, constants,
+ * clause, sentence, holds(question) }, or null when the item declares no
+ * `general-solution` or its key is not one. `holds` reads `c_{1}` as `c_1`,
+ * and lets the stem name a parameter beside the variable ("in $x$ and $a$").
+ */
+export function solutionPin(answerRaw, spec) {
+  if (!parseAnswerForm(spec).tokens.includes('general-solution') || answerRaw == null) return null;
+  const key = readSolutionKey(answerRaw);
+  if (key === null) return null;
+  const names = key.constants.map(constantLatex);
+  const clause = names.length === 2 ? `with the arbitrary constants $${names[0]}$ and $${names[1]}.$` : 'with the arbitrary constant $C.$';
+  const opening = `Enter the general solution as an expression in $${key.independent ?? 'x'}$`;
+  const plain = (text) => String(text ?? '').replace(/_\{(\w)\}/g, '_$1').replace(/\s+/g, ' ');
+  return {
+    variable: key.independent,
+    constants: names,
+    clause,
+    sentence: `${opening} ${clause}`,
+    // The opening words vary with what is asked (the solutions of a
+    // boundary-value problem, a closed form, every power series solution:
+    // calculus.md rulings 312, 324, 325); the variable and the constants
+    // are what the grader holds a response to, so those are what is read.
+    holds: (question) => plain(question).includes(plain(clause)) && (key.independent === null || plain(question).includes(`as an expression in $${key.independent}$`)),
+  };
 }
 
 /* ---------------------------------------------------------------------------
@@ -12099,6 +12437,9 @@ export const VECTOR_FEEDBACK = Object.freeze({
   'unit-vector-form': 'That vector is right — now write it in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
   combination: 'That vector is right — now finish it: multiply out the parentheses and combine, so each standard unit vector is written once.',
   component: 'Each component has the right value — now finish each one.',
+  scalar: 'That is a number, and the answer is a vector — write it in component form, between angle brackets, or with $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
+  'scalar-component-form': 'That is a number, and the answer is a vector — write it in component form, its components listed between angle brackets.',
+  'scalar-unit-vector-form': 'That is a number, and the answer is a vector — write it in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
 });
 
 /**
@@ -12831,6 +13172,16 @@ function unitlessVectorVerdict(studentRaw, answerRaw, options) {
     if (ZERO_VECTOR.test(typed.text)) return declared.length > 0 ? { verdict: 'form', reason: writing } : { verdict: 'correct' };
     if (/^[+-]?0+(?:\.0*)?$/.test(typed.text.trim())) return { verdict: 'form', reason: writing };
   }
+  // One number where a vector is asked — `5`, `\sqrt{29}`, `-\frac{3}{2}`,
+  // whatever its value: `form`, with the sentence that the answer is a
+  // vector. It was a bare "Not quite", which says nothing of the kind of
+  // answer (Calculus Volume 3 chapter 6's open item, December 23, 2026). A
+  // number with a unit, a letter, or a comma is read as before, and so is a
+  // typed `0`: `form` against the zero vector (above), `incorrect` against
+  // any other, as the Chapter 3 ruling left it.
+  if (typed.kind === 'other' && isNumericScalar(typed.text) && !/^[+-]?0+(?:\.0*)?$/.test(typed.text.trim()) && readable(typed.text)) {
+    return { verdict: 'form', reason: declared.includes('unit-vector-form') ? 'scalar-unit-vector-form' : declared.includes('component-form') ? 'scalar-component-form' : 'scalar' };
+  }
   const rest = componentForm(tokens);
   if (typed.kind === 'bracket') {
     if (typed.members.some((member) => !member)) return { verdict: 'invalid' };
@@ -13212,7 +13563,12 @@ function gradeUnlabelled(studentRaw, answerRaw, options = {}) {
   }
   const afterEquals = seriesAfterEquals(studentRaw, answerRaw);
   if (afterEquals !== null) return gradeAnswer(afterEquals, answerRaw, options);
-  if (notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) return 'form';
+  // A template with nothing typed into it is `invalid`, as everywhere; one
+  // with something typed, a bound still open, stays `form` (Calculus Volume
+  // 3 §7.4, December 23, 2026).
+  if (notOneSigmaAgainstSeriesKey(studentRaw, answerRaw)) {
+    return String(studentRaw).replace(/\\placeholder|\\sum|[\s{}_^]/g, '') === '' ? 'invalid' : 'form';
+  }
   if (letterAgainstNumberKey(studentRaw, answerRaw, options)) return 'form';
   const differential = differentialVerdict(studentRaw, answerRaw, options) ?? totalDifferentialVerdict(studentRaw, answerRaw, options);
   if (differential !== null) return differential.verdict;

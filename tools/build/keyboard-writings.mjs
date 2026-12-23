@@ -73,6 +73,8 @@ try {
       if (!smartSuperscript) el.smartSuperscript = false;
       el.focus();
       el.constructor.scientificNotationTemplate = scientificNotationTemplate;
+      // And mended as fill-in.js mends an item's field (lib/math/field-mending.mjs).
+      customElements.get('fill-in')?.mendField?.(el);
     }, settings);
     const field = page.locator('#recorder');
     await expect.poll(() => field.evaluate((el) => document.activeElement === el)).toBe(true);

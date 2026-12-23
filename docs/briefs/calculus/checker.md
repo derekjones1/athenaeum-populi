@@ -93,6 +93,16 @@ knows which rules nobody read the page against.
 2. **Mathematics.** Read every formula on the page against the raw MathML,
    not the preview. Signs, subscripts, one-sided marks (`^-`/`^+`),
    inequality directions, table cells digit by digit against the PDF.
+   **Read a worked example's set-up, not only its arithmetic.** In an
+   applied example, derive each initial condition, sign, unit, and quadrant
+   from the words of the problem before you read the source's value, then
+   check that the answer behaves as the situation must (a landing
+   compresses a spring; a function "rewritten" starts where the given one
+   does). In Volume 3's 7.3 the motorcycle example's arithmetic was right
+   from $x'(0)=10$ and the sign was wrong; the author, who had caught the
+   wrong quadrant of $\phi$ in the phase-shift example, recorded every
+   other example as agreeing with a derivation by hand. A set-up you find wrong is a "wrong" finding for the parent
+   with your derivation, even where the page copies the source faithfully.
 3. **Keys.** For every graded item: find its source exercise or
    checkpoint, confirm the stem's numbers and wording are the source's,
    SOLVE IT YOURSELF without looking at the key (compute with a script —
@@ -171,7 +181,14 @@ knows which rules nobody read the page against.
    the answer (`calculus.md`, rulings 280, 281, 304). A graph choice whose
    field, curve, or surface is another figure of the page is a leak (286).
    A typing sentence says how to type and never what, and the footer
-   discloses it (289).
+   discloses it (289). Typing sentences go by class (ruling 308): set the
+   hints of every fill-in keyed an expression, an equation, or a series
+   side by side, and report a sentence that some carry and others lack,
+   or two wordings of one sentence. Then follow each hint's sentences to
+   the letter on its own key and on one other right writing, with
+   `$SP/field-typing.md` or `math.md`'s typing rules beside you: in
+   Volume 3's 7.2 a hint followed exactly gave `c_2e^{x-2}` for
+   $c_2e^x-2,$ because a letter exponent stays raised.
 5. **Figures.** Render every `apfigure` on the page
    (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
    — if that flag differs, read the tool's usage; convert an SVG to PNG

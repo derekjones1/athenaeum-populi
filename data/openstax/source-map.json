@@ -293,8 +293,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 6,
-      "mappedSections": 39
+      "localChapters": 7,
+      "mappedSections": 43
     }
   },
   "sections": [
@@ -5976,6 +5976,42 @@
       "moduleId": "m54001",
       "sourceTitle": "The Divergence Theorem",
       "moduleSha256": "f8ba0da43faa17d69b74074d9ee22927a26ff152b98c84a59a0f1ff91f9a986d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "7.1",
+      "moduleId": "m54040",
+      "sourceTitle": "Second-Order Linear Equations",
+      "moduleSha256": "ed1f1be9b9b8a84a77d5985410323efeb4c881dfe9ae5d84c5a6c40fc8aed94b"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/02-nonhomogeneous-linear-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "7.2",
+      "moduleId": "m54047",
+      "sourceTitle": "Nonhomogeneous Linear Equations",
+      "moduleSha256": "a8e321677de27bde411df48fe5c856ec1bce57ff2e663c5503b0538d17454b14"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/03-applications.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "7.3",
+      "moduleId": "m54044",
+      "sourceTitle": "Applications",
+      "moduleSha256": "ec4e2a22e686c0857b62fe79b915559dce224218a2f072dc8a6ec2b1285a6134"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/07-second-order-differential-equations/04-series-solutions-of-differential-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "7.4",
+      "moduleId": "m54046",
+      "sourceTitle": "Series Solutions of Differential Equations",
+      "moduleSha256": "d2e3e65f29c3e79b6363f6a924b2476e821ed92b3e86c85d4efb492e377ea99c"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

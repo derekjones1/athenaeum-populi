@@ -29,6 +29,8 @@ import { focusGuard } from '../../lib/shared/focus.mjs';
 import { announceCorrect } from '../../lib/shared/item-events.mjs';
 import { typingHelp } from '../../lib/math/fraction-caret.mjs';
 import { fieldSettings } from '../../lib/math/field-settings.mjs';
+import { KEYBOARD_LAYOUTS } from '../../lib/math/keyboard-layout.mjs';
+import { caretPlace, mendField } from '../../lib/math/field-mending.mjs';
 
 
 const MESSAGES = {
@@ -56,6 +58,9 @@ const COLOR = {
 };
 
 class FillInElement extends HTMLElement {
+  /** For the recorder (tools/build/keyboard-writings.mjs): its field is mended as an item's is. */
+  static mendField = mendField;
+
   connectedCallback() {
     if (this._built) return;
     this._built = true;
@@ -125,7 +130,10 @@ class FillInElement extends HTMLElement {
     // --- typing help -------------------------------------------------------
     // One line, shown only while it applies: a comma, an equals sign,
     // or an inequality sign typed with the caret still under a fraction's bar
-    // or still raised in an exponent (lib/math/fraction-caret.mjs).
+    // or still raised in an exponent, or the rest of a term typed with the
+    // caret still lowered in a subscript (lib/math/fraction-caret.mjs).
+    // And how to fill a sum's limits, while the caret is in the upper one and
+    // the lower one is empty.
     // Its own polite region, so it is said once when it appears and the
     // verdict line stays the verdict's.
     const help = document.createElement('p');
@@ -167,6 +175,13 @@ class FillInElement extends HTMLElement {
       // Field and grader share ONE Compute Engine so they can never disagree
       // about how input parses.
       mathlive.MathfieldElement.computeEngine = ce;
+      // The on-screen keyboard with a subscript key (lib/math/keyboard-layout.mjs).
+      // One keyboard serves every field on the page, so it is set once; a
+      // copy, because MathLive writes into the layouts it is given.
+      if (window.mathVirtualKeyboard && !window.mathVirtualKeyboard.apSubscriptKey) {
+        window.mathVirtualKeyboard.layouts = structuredClone(KEYBOARD_LAYOUTS);
+        window.mathVirtualKeyboard.apSubscriptKey = true;
+      }
       this._check = checkAnswer;
       // What this item's field does with keystrokes beyond MathLive's own
       // defaults (lib/math/field-settings.mjs). Set after the import, when
@@ -180,6 +195,10 @@ class FillInElement extends HTMLElement {
         mathlive.MathfieldElement.scientificNotationTemplate = settings.scientificNotationTemplate;
       };
       this.field.addEventListener('focusin', setNotation);
+      // A parenthesis after a decimal, and the limits of a sum in the order
+      // they are read (lib/math/field-mending.mjs). Before the listener below,
+      // so the typing help reads the field as mended.
+      mendField(this.field);
       if (this.contains(document.activeElement)) setNotation();
 
       // Replace the interim label (raw TeX minus delimiters) with spoken
@@ -210,6 +229,9 @@ class FillInElement extends HTMLElement {
         if (this.status !== 'idle') this._setStatus('idle');
         this._showTypingHelp();
       });
+      // The line about a sum's limits goes by where the caret is, and the
+      // caret moves with no input: `_` sent to the lower limit, an arrow.
+      this.field.addEventListener('selection-change', () => this._showTypingHelp());
 
       this.button.disabled = false;
     } catch (error) {
@@ -222,7 +244,7 @@ class FillInElement extends HTMLElement {
 
   /** Show the typing help while the field holds what it describes; empty otherwise. */
   _showTypingHelp() {
-    const text = this.done ? '' : typingHelp(this.field.value ?? '');
+    const text = this.done ? '' : typingHelp(this.field.value ?? '', { caret: caretPlace(this.field) });
     if (this.help.textContent !== text) this.help.textContent = text;
   }
 

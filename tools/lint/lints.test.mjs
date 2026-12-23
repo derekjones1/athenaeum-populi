@@ -1808,6 +1808,16 @@ test('the section-final Practice block is enforced', () => {
       .errors.some((e) => e.includes('bold prose paragraph')),
     'the colon form of the bold Key terms paragraph is also an error',
   );
+  assert(
+    !lintHugo(`${head}\n\n## Teach\n\nProse.\n\n**Key Forms for the Method of Undetermined Coefficients**\n\n| a | b |\n|---|---|\n| 1 | 2 |\n\n${practice}`, sectionPath)
+      .errors.some((e) => e.includes('bold prose paragraph')),
+    'a bold line that is a table\'s own title is not end matter (Calculus Volume 3, 7.2)',
+  );
+  assert(
+    lintHugo(`${head}\n\n## Teach\n\nProse.\n\n**Key Forms**\n\nProse, and no table.\n\n${practice}`, sectionPath)
+      .errors.some((e) => e.includes('bold prose paragraph')),
+    'the same bold line with no table under it is still an error',
+  );
 
   assert.equal(
     lintHugo(`${head}\n\n## Teach\n\nProse.\n\n${practice}\n`, sectionPath).errors.length,
@@ -4574,7 +4584,7 @@ test('a differential or a general antiderivative declares its token alone, on a 
 
 test('a general solution declares its token alone, on a key that holds its C (Calculus Volume 2 chapter 4)', () => {
   const page = 'content/math/calculus-volume-1/04-applications-of-derivatives/10-antiderivatives.md';
-  const fillin = (answer, form, more = '') => `---\ntitle: T\nweight: 2\n---\n\n## Practice\n\n{{< fillin question="Find the general solution of $y'=3y+2.$" answer="${answer}" answerForm="${form}"${more} hint="Separate the variables, then solve for $y$." >}}\n`;
+  const fillin = (answer, form, more = '') => `---\ntitle: T\nweight: 2\n---\n\n## Practice\n\n{{< fillin question="Find the general solution of $y'=3y+2.$ Enter the general solution as an expression in $x$ with the arbitrary constant $C.$" answer="${answer}" answerForm="${form}"${more} hint="Separate the variables, then solve for $y$." >}}\n`;
   const about = (source, file = page) => lintHugo(source, file).errors.filter((e) => /`general-solution`|`plus-constant`|name no form/.test(e));
   const solution = (answer, form = 'general-solution', more = '') => about(fillin(answer, form, more));
   assert.deepEqual(solution('Ce^{3x}-\\frac{2}{3}'), []);
@@ -4584,11 +4594,45 @@ test('a general solution declares its token alone, on a key that holds its C (Ca
   assert.match(solution('Ce^{3x}-\\frac{2}{3}', 'plus-constant').join('\n'), /no `\+C` term/);
   assert.match(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution exact').join('\n'), /declared alone.*`exact` beside it/);
   assert.match(solution('e^{3x}-\\frac{2}{3}').join('\n'), /holds no `C`/);
-  assert.match(solution('C_1e^{3x}+C_2').join('\n'), /more than one constant/);
+  assert.match(solution('C_1e^{3x}-\\frac{2}{3}').join('\n'), /more than one constant/);
   assert.match(solution('Ce^{3x},Cx').join('\n'), /is a list/);
   assert.match(solution('Ce^{3x}/C').join('\n'), /does not change with its C/);
   assert.deepEqual(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution', ' accept=\"\\frac{3Ce^{3x}-2}{3}\"'), []);
   assert(solution('Ce^{3x}-\\frac{2}{3}', 'general-solution', ' accept=\"e^{3x}-\\frac{2}{3}\"').some((e) => /accept member .*holds no `C`/.test(e)));
+});
+
+test('a general solution with two numbered constants is a key, and its stem names them (Calculus Volume 3 chapter 7)', () => {
+  const page = 'content/math/calculus-volume-3/07-second-order-differential-equations/01-second-order-linear-equations.md';
+  const fillin = (answer, pin, more = '', form = 'general-solution') => `---\ntitle: T\nweight: 2\n---\n\n## Practice\n\n{{< fillin question="Find the general solution of $y''-3y'-10y=0.$ ${pin}" answer="${answer}" answerForm="${form}"${more} hint="Solve the characteristic equation." >}}\n`;
+  const about = (source, file = page) => lintHugo(source, file).errors.filter((e) => /`general-solution`/.test(e));
+  const key = 'c_{1}e^{5x}+c_{2}e^{-2x}';
+  const pin = 'Enter the general solution as an expression in $x$ with the arbitrary constants $c_1$ and $c_2.$';
+  assert.deepEqual(about(fillin(key, pin)), []);
+  assert.deepEqual(about(fillin(key, pin), 'content/math/elementary-algebra/test.md'), []);
+  assert.deepEqual(about(fillin(key, pin.replace('c_1', 'c_{1}').replace('c_2', 'c_{2}'))), []);
+  assert.deepEqual(about(fillin(key, pin, ' accept=\"c_{1}\\cosh 5x+c_{2}e^{-2x}+c_{1}\\sinh 5x\"')), []);
+  // the pin is asked for, with the key's own variable and names
+  assert.match(about(fillin(key, '')).join('\n'), /end it "Enter the general solution as an expression in \$x\$ with the arbitrary constants \$c_1\$ and \$c_2\.\$"/);
+  assert.match(about(fillin(key, 'Enter the general solution as an expression in $x$ with the arbitrary constant $C.$')).join('\n'), /arbitrary constants \$c_1\$ and \$c_2\.\$/);
+  assert.match(about(fillin(key, pin.replace('$x$', '$t$'))).join('\n'), /expression in \$x\$/);
+  assert.match(about(fillin('c_{0}x^{3}+\\frac{c_{1}}{x}', pin)).join('\n'), /arbitrary constants \$c_0\$ and \$c_1\.\$/);
+  assert.deepEqual(about(fillin('c_{1}e^{t}+c_{2}te^{t}+te^{t}\\ln|t|', pin.replace('$x$', '$t$'))), []);
+  assert.deepEqual(about(fillin('c_{1}\\cos(at)+c_{2}\\sin(at)', 'Enter the general solution as an expression in $t$ and $a$ with the arbitrary constants $c_1$ and $c_2.$')), []);
+  // the opening words may differ; the variable and the constants may not
+  assert.deepEqual(about(fillin('4\\cos(3x)+C\\sin(3x)', 'Enter the solutions as an expression in $x$ with the arbitrary constant $C.$')), []);
+  assert.deepEqual(about(fillin('Ce^{-x^{2}}', 'Enter the general solution in closed form, as an expression in $x$ with the arbitrary constant $C.$')), []);
+  assert.match(about(fillin('Ce^{-x^{2}}', 'Enter the general solution in closed form with the arbitrary constant $C.$')).join('\n'), /expression in \$x\$/);
+  assert.match(about(fillin(key, 'Enter the solutions as an expression in $x$ with two arbitrary constants.')).join('\n'), /arbitrary constants \$c_1\$ and \$c_2\.\$/);
+  // a one-constant key is asked for its own pin
+  assert.match(about(fillin('Ce^{3x}-\\frac{2}{3}', pin)).join('\n'), /with the arbitrary constant \$C\.\$/);
+  assert.match(about(fillin('Ce^{3x}-\\frac{2}{3}', '')).join('\n'), /end it "Enter the general solution as an expression in \$x\$ with the arbitrary constant \$C\.\$"/);
+  // a bad key is an error, key and accept member alike, and is not asked for a pin besides
+  assert.match(about(fillin('c_{1}e^{5x}+c_{2}e^{5x}', pin)).join('\n'), /are dependent/);
+  assert.match(about(fillin('c_{1}e^{c_{2}x}', pin)).join('\n'), /not affine in its two constants/);
+  assert.equal(about(fillin('c_{1}e^{c_{2}x}', '')).length, 1);
+  assert.match(about(fillin(key, pin, '', 'general-solution exact')).join('\n'), /declared alone/);
+  assert(about(fillin(key, pin, ' accept=\"(c_{1}+c_{2})e^{5x}\"')).some((e) => /accept member .*are dependent/.test(e)));
+  assert(about(fillin(key, pin, ' accept=\"c_{1}e^{5x}\"')).some((e) => /accept member .*no two numbered constants/.test(e)));
 });
 
 test('a fill-in may carry accept keys, each held to the key\'s shape', () => {

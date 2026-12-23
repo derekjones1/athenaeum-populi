@@ -6665,7 +6665,10 @@ test('a general-solution key that is not one is named', () => {
   assert.match(problem(R`Ce^{x}`, 'general-solution exact'), /declared alone.*`exact` beside it/);
   assert.match(problem(R`Ce^{x}`, 'general-solution', { mode: 'unordered' }), /unordered/);
   assert.match(problem(R`e^{x}`), /holds no `C`/);
-  assert.match(problem(R`C_1e^{x}+C_2`), /more than one constant/);
+  // Two numbered constants of one letter are a two-constant key (December 23, 2026); one numbered C, or three, is not.
+  assert.equal(problem(R`C_1e^{x}+C_2`), null);
+  assert.match(problem(R`C_1e^{x}-\frac{2}{3}`), /more than one constant/);
+  assert.match(problem(R`C_1e^{x}+C_2+C_3x`), /more than one constant/);
   assert.match(problem(R`Ce^{x}+c`), /more than one constant/);
   assert.match(problem(R`Ce^{x},Cx`), /is a list/);
   assert.match(problem(R`y^2=Cx`), /is an equation/);
@@ -6905,7 +6908,8 @@ test('vectors', async (t) => {
     ['3i^2-4j', V`\langle 3,-4\rangle`, '', 'incorrect'],
     ['3i-4j+7', V`\langle 3,-4\rangle`, '', 'incorrect'],
     ['3ij', V`\langle 3,-4\rangle`, '', 'incorrect'],
-    ['5', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    // a nonzero number where a vector is asked: `form` (December 23, 2026; it was `incorrect`)
+    ['5', V`\langle 3,-4\rangle`, '', 'form'],
     ['[3,-4]', V`\langle 3,-4\rangle`, '', 'incorrect'],
     ['', V`\langle 3,-4\rangle`, '', 'empty'],
     [V`\langle 3,\rangle`, V`\langle 3,-4\rangle`, '', 'invalid'],
@@ -7502,7 +7506,7 @@ test('the zero vector by its name, and a bare 0 for it (Calculus Volume 3 chapte
     [V`\vec{0}`, V`\langle 1,0\rangle`, 'decimal', 'incorrect'],
     ['0', V`\langle 0,0,1\rangle`, '', 'incorrect'],
     [V`\mathbf{1}`, Z3, '', 'incorrect'],
-    ['1', Z3, '', 'incorrect'],
+    ['1', Z3, '', 'form'],
     [V`\mathbf{0}+1`, Z3, '', 'incorrect'],
     ['0', '0', '', 'correct'],
   ];
@@ -8420,4 +8424,252 @@ test('a divergence, curl or Laplacian of an expression is a label', () => {
     [R`div(F\times G)=1`, 'y=1', { form: 'solved:y' }, 'incorrect'],
     [R`div(F\times G)=y=1`, '1', {}, 'incorrect'],
   ]);
+});
+
+/* ---------------------------------------------------------------------------
+ * General solutions with two arbitrary constants (Calculus Volume 3 chapter
+ * 7, December 23, 2026): a key with two numbered constants of one letter,
+ * affine in them, compared as a two-parameter family.
+ * ------------------------------------------------------------------------ */
+import { twoConstantFeedback } from './check-answer.mjs';
+
+// [key, a second right writing, a wrong one] — the chapter's keys.
+const TWO_CONSTANT_KEYS = [
+  [R`c_{1}e^{5x}+c_{2}e^{-2x}`, R`c_1e^{\left(5x\right)}+c_2e^{\left(-2x\right)}`, R`c_1e^{5x}+c_2e^{2x}`],
+  [R`c_{1}e^{-2x}+c_{2}xe^{-2x}`, R`\left(c_1+c_2x\right)e^{-2x}`, R`c_1e^{-2x}+c_2xe^{2x}`],
+  [R`e^{-x/2}(c_{1}\cos\frac{\sqrt{3}x}{2}+c_{2}\sin\frac{\sqrt{3}x}{2})`, R`c_1e^{-\frac{x}{2}}\cos\left(\frac{\sqrt3}{2}x\right)+c_2e^{-\frac{x}{2}}\sin\left(\frac{\sqrt3}{2}x\right)`,
+    R`e^{x/2}(c_{1}\cos\frac{\sqrt{3}x}{2}+c_{2}\sin\frac{\sqrt{3}x}{2})`],
+  [R`c_{1}+c_{2}x`, R`c_2+c_1x`, R`c_1+c_2x^2`],
+  [R`c_{1}e^{((1+\sqrt{22})/3)x}+c_{2}e^{((1-\sqrt{22})/3)x}`, R`e^{x/3}(c_1\cosh(\frac{\sqrt{22}x}{3})+c_2\sinh(\frac{\sqrt{22}x}{3}))`,
+    R`c_1e^{\frac{1+\sqrt{22}}{3}x}+c_2e^{\frac{1-\sqrt{21}}{3}x}`],
+  [R`c_{1}\cos x+c_{2}\sin x+\cos x\ln|\cos x|+x\sin x`, R`(c_1+\ln\left|\cos x\right|)\cos x+(c_2+x)\sin x`, R`c_1\cos x+c_2\sin x+\cos x\ln|\cos x|-x\sin x`],
+  [R`c_{1}e^{t}+c_{2}te^{t}+te^{t}\ln|t|`, R`e^{t}(c_1+c_2t+t\ln|t|)`, R`c_1e^{t}+c_2te^{t}`],
+  [R`x(t)=c_{1}e^{t}+c_{2}te^{t}+te^{t}\ln|t|`, R`x(t)=c_1e^{t}+c_2te^{t}+te^{t}(\ln|t|-1)`, R`c_1e^{x}+c_2xe^{x}+xe^{x}\ln|x|`],
+  [R`c_{1}e^{-5x}+c_{2}xe^{-5x}+\frac{1}{6}x^{3}e^{-5x}+\frac{4}{25}`, R`e^{-5x}(c_1+c_2x+\frac{x^3}{6})+\frac{4}{25}+3xe^{-5x}`,
+    R`c_1e^{-5x}+c_2xe^{-5x}+\frac{1}{6}x^{3}e^{-5x}`],
+  [R`c_{0}x^{3}+\frac{c_{1}}{x}`, R`\frac{c_0x^4+c_1}{x}`, R`c_0x^3+c_1x`],
+  [R`c_{0}+5c_{1}e^{-x/5}`, R`c_0+c_1e^{-\frac{x}{5}}`, R`c_0+5c_1e^{x/5}`],
+  [R`a_{0}+a_{1}x`, R`A_1x+A_0`, R`a_0+a_1x^2`],
+  [R`C_{1}\cos(\omega t)+C_{2}\sin(\omega t)`, R`c_2\cos(\omega t)+c_1\omega\sin(\omega t)`, R`C_1\cos(t)+C_2\sin(t)`],
+];
+
+test('a two-constant general solution key grades itself, a second right writing, and a wrong one, under both books\' rules', async (t) => {
+  for (const variables of [undefined, 'real']) {
+    for (const [key, rewriting, miss] of TWO_CONSTANT_KEYS) {
+      await t.test(`${key} (${variables ?? 'default'})`, () => {
+        const options = { form: 'general-solution', ...(variables ? { variables } : {}) };
+        assert.equal(solutionKeyProblem(key, 'general-solution', { variables }), null, 'is a general-solution key');
+        assert.equal(checkAnswer(key, key, options), 'correct', 'itself');
+        assert.equal(checkAnswer(rewriting, key, options), 'correct', rewriting);
+        assert.equal(checkAnswer(key, rewriting, { ...options, accept: key }), 'correct', 'the other way, and through accept');
+        assert.equal(checkAnswer(miss, key, options), 'incorrect', miss);
+        assert.notEqual(checkAnswer(key, miss, options), 'correct', 'the other way');
+        assert.equal(checkFormAsGraded(key, 'general-solution', key), true, 'the key passes its own form gate');
+      });
+    }
+  }
+});
+
+const E52 = R`c_{1}e^{5x}+c_{2}e^{-2x}`;
+const TWO_CONSTANT_CASES = [
+  [E52, [
+    // the key's names, either case, exchanged; a label dropped
+    [R`c_1e^{5x}+c_2e^{-2x}`, 'correct'], [R`c_2e^{5x}+c_1e^{-2x}`, 'correct'], [R`C_1e^{5x}+C_2e^{-2x}`, 'correct'], [R`C_1e^{5x}+c_2e^{-2x}`, 'correct'],
+    [R`y=c_1e^{5x}+c_2e^{-2x}`, 'correct'], [R`y(x)=c_1e^{5x}+c_2e^{-2x}`, 'correct'],
+    // another basis of the same space; constants rescaled
+    [R`c_1(e^{5x}+e^{-2x})+c_2(e^{5x}-e^{-2x})`, 'correct'], [R`2c_1e^{5x}-c_2e^{-2x}`, 'correct'], [R`\frac{c_1e^{7x}+c_2}{e^{2x}}`, 'correct'],
+    [R`c_1e^{5x}+\frac{c_2}{e^{2x}}`, 'correct'], [R`c_1\exp(5x)+c_2\exp(-2x)`, 'correct'],
+    // not affine, and the whole family but one line of it (ruling 107: sampling cannot see that)
+    [R`c_1(e^{5x}+c_2e^{-2x})`, 'correct'],
+    // the right family under other names
+    [R`Ae^{5x}+Be^{-2x}`, 'form'], [R`c_1e^{5x}+c_3e^{-2x}`, 'form'], [R`Ce^{5x}+De^{-2x}`, 'form'], [R`ae^{5x}+be^{-2x}`, 'form'], [R`Ne^{5x}+Me^{-2x}`, 'form'],
+    // no constant, one constant — whatever the rest
+    [R`e^{5x}+e^{-2x}`, 'form'], [R`c_1e^{5x}+e^{-2x}`, 'form'], [R`c_1e^{5x}`, 'form'], [R`Ce^{7x}`, 'form'], ['5', 'form'], [R`c_1e^{5x}+c_1e^{-2x}`, 'form'],
+    // a proper part: dimension 1, or half a plane
+    [R`(c_1+c_2)e^{5x}`, 'form'], [R`c_1e^{5x}+c_2e^{5x}`, 'form'], [R`c_1^2e^{5x}+c_2e^{-2x}`, 'form'], [R`c_1e^{5x+c_2}`, 'form'], [R`e^{c_1}e^{5x}+c_2e^{-2x}`, 'form'],
+    // three constants: on the right family, on a wrong one
+    [R`c_1e^{5x}+c_2e^{-2x}+c_3e^{5x}`, 'form'], [R`c_1e^{5x}+c_2e^{-2x}+c_3`, 'incorrect'], [R`c_{1}e^{5x}+c_{2}e^{-2x}+C`, 'incorrect'],
+    // a wrong family, a wider one, a particular part that is no solution, another variable, constants that cancel
+    [R`c_1e^{5x}+c_2e^{2x}`, 'incorrect'], [R`c_1e^{5x}+c_2e^{-2x}+1`, 'incorrect'], [R`c_1e^{5x}c_2e^{-2x}`, 'incorrect'], [R`c_1e^{5t}+c_2e^{-2t}`, 'incorrect'],
+    [R`\left(c_1+c_2x\right)e^{5x}`, 'incorrect'], [R`e^{5x}+e^{-2x}+c_1-c_1+c_2-c_2`, 'incorrect'], [R`c_1e^{5x}+c_2e^{-2x}=0`, 'incorrect'], [R`y''-3y'-10y=0`, 'incorrect'],
+    [R`y_p=c_1e^{5x}+c_2e^{-2x}`, 'incorrect'],
+    // as the field emits it (field-typing.md): the exponent in parentheses; one digit raised alone; the subscript never left
+    [R`c_1e^{\left(5x\right)}+c_2e^{\left(-2x\right)}`, 'correct'], [R`c_1e^5x+c_2e^{-2x}`, 'incorrect'], [R`c_{1e^5x+c_{2e^{-2x}}}`, 'invalid'],
+    [R`C_{1e^5x+C_{2e^{-2x}}}`, 'invalid'], [R`c_{1e^{5x}}+c_{2e^{-2x}}`, 'invalid'], [R`y=c_{1e^5x}`, 'invalid'], [R`c_{1e^{\left(5x\right)}}`, 'invalid'], [R`c_{1\cdot e^5x}`, 'invalid'],
+    [R`c1e^5x+c2e^{-2x}`, 'form'], [R`\int c_1e^{5x}dx`, 'form'], ['', 'empty'],
+  ]],
+  [R`c_{1}e^{3x}+c_{2}e^{-3x}`, [[R`c_1\cosh 3x+c_2\sinh 3x`, 'correct'], [R`c_1\cosh\left(3x\right)+c_2\sinh\left(3x\right)`, 'correct'], [R`c_1\cosh(3x+c_2)`, 'form'], [R`c_1\cosh 3x`, 'form'],
+    [R`c_1\cosh 2x+c_2\sinh 2x`, 'incorrect']]],
+  [R`c_{1}e^{x}\cos 3x+c_{2}e^{x}\sin 3x`, [[R`e^{x}(c_1\cos 3x+c_2\sin 3x)`, 'correct'], [R`c_1e^{x}\cos(3x-c_2)`, 'correct'], [R`c_1e^{x}\sin(3x+c_2)`, 'correct'],
+    [R`Ae^{x}\cos(3x-\phi)`, 'form'], [R`c_1e^{x}\cos(3x)\cos(c_2)`, 'form'], [R`e^{x}(c_1\cos 3x+c_2\sin 2x)`, 'incorrect'], [R`c_1e^{x}\cos(2x-c_2)`, 'incorrect'],
+    [R`c_1e^{x}\cos(3x-c_2)+1`, 'incorrect']]],
+  [R`c_{1}\cos 3x+c_{2}\sin 3x`, [[R`c_1\cos(3x+c_2)`, 'correct'], [R`c_1\sin(3x-c_2)`, 'correct'], [R`c_1\cos(3x)+c_2\cos(3x-1)`, 'correct'], [R`c_1\cos3x+c_2\sin3x`, 'correct'],
+    [R`c_{1\cos3x+c_{2\sin3x}}`, 'invalid'], [R`c_1\cos(2x+c_2)`, 'incorrect'], [R`c_1\cos3x+c_2\sin2x`, 'incorrect'], [R`A\cos(3x+B)`, 'form']]],
+  [R`c_{1}+c_{2}x`, [[R`c_1+c_2x`, 'correct'], [R`c_1(x+1)+c_2(x-1)`, 'correct'], [R`mx+b`, 'form'], [R`c_1x`, 'form'], [R`c_{1x}`, 'form'], [R`c_{1+c_{2x}}`, 'invalid'],
+    [R`\left(c_{1+c_{2x)e^{x}}}\right)`, 'invalid'], [R`c_1+c_2x+c_3x^2`, 'incorrect']]],
+  [R`c_{1}e^{x/2}+c_{2}xe^{x/2}`, [[R`c_1e^{\frac{x}{2}}+c_2xe^{\frac{x}{2}}`, 'correct'], [R`c_1e^{\left(\frac{x}{2}\right)}+c_2xe^{\left(\frac{x}{2}\right)}`, 'correct'],
+    [R`\left(c_1+c_2x\right)e^{\frac{x}{2}}`, 'correct'], [R`c_{1e^{\frac{x}{2}}}`, 'invalid'], [R`c_1e^{\frac{x}{2}}+c_2e^{\frac{x}{2}}`, 'form']]],
+  [R`e^{-x}(c_{1}\cos 2x+c_{2}\sin 2x)`, [[R`c_1e^{-x}\cos2x+c_2e^{-x}\sin2x`, 'correct'], [R`c_{1e^{-x\cos2x+c_{2e^{-x\sin2x}}}}`, 'invalid']]],
+  [R`c_{1}x^{2}+\frac{c_{2}}{x^{3}}`, [[R`c_1x^2+c_2x^{-3}`, 'correct'], [R`c_1x^2+c_2x^{3}`, 'incorrect']]],
+  // a particular part is right up to a solution of the homogeneous equation, and only that far
+  [R`c_{1}e^{-5x}+c_{2}xe^{-5x}+\frac{1}{6}x^{3}e^{-5x}+\frac{4}{25}`, [[R`c_1e^{-5x}+c_2xe^{-5x}+\frac{x^3}{6e^{5x}}+0.16`, 'correct'],
+    [R`c_1e^{-5x}+c_2xe^{-5x}+\frac{1}{6}x^{3}e^{-5x}+\frac{1}{6}`, 'incorrect'], [R`c_1e^{-5x}+c_2e^{-5x}+\frac{1}{6}x^{3}e^{-5x}+\frac{4}{25}`, 'form'],
+    [R`\frac{1}{6}x^{3}e^{-5x}+\frac{4}{25}`, 'form']]],
+  // real where the key is: a logarithm without the key's bars is no member; bars the key does not write pass
+  [R`c_{1}e^{t}+c_{2}te^{t}+te^{t}\ln|t|`, [[R`c_1e^{t}+c_2te^{t}+te^{t}\ln t`, 'incorrect'], [R`x=c_1e^{t}+c_2te^{t}+te^{t}\ln\left|t\right|`, 'correct']]],
+  [R`c_{1}e^{t}+c_{2}te^{t}+te^{t}\ln t`, [[R`c_1e^{t}+c_2te^{t}+te^{t}\ln|t|`, 'correct']]],
+  // the key's own names are what is asked: c_0 and c_1; a parameter of the problem is no constant
+  [R`c_{0}x^{3}+\frac{c_{1}}{x}`, [[R`c_1x^3+\frac{c_2}{x}`, 'form'], [R`a_0x^3+\frac{a_1}{x}`, 'form'], [R`C_1x^{3}+\frac{C_0}{x}`, 'correct']]],
+  [R`c_{1}\cos(\omega t)+c_{2}\sin(\omega t)`, [[R`c_1\cos(\omega t-c_2)`, 'correct'], [R`c_1\omega\cos(\omega t)+c_2\sin(\omega t)`, 'correct'], [R`c_1\cos(t)+c_2\sin(t)`, 'incorrect'],
+    [R`\omega\cos(\omega t)+c_2\sin(\omega t)`, 'form'], [R`A\cos(\omega t)+B\sin(\omega t)`, 'form']]],
+];
+
+test('a general solution with two constants is graded as a two-parameter family', async (t) => {
+  for (const [key, cases] of TWO_CONSTANT_CASES) {
+    for (const variables of [undefined, 'real']) {
+      assert.equal(solutionKeyProblem(key, 'general-solution', { variables }), null, `${key} is a general-solution key`);
+      for (const [typed, expected] of cases) {
+        await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(checkAnswer(typed, key, { form: 'general-solution', ...(variables ? { variables } : {}) }), expected));
+      }
+    }
+  }
+});
+
+test('a two-constant general solution\'s form sentences are worded from the key\'s names', () => {
+  const sentence = (typed, key = E52) => describeFormFeedback(typed, 'general-solution', key);
+  const names = ['c_1', 'c_2'];
+  assert.equal(sentence(R`e^{5x}+e^{-2x}`), twoConstantFeedback('none-of-two', names));
+  assert.equal(sentence(R`c_1e^{5x}`), twoConstantFeedback('one-of-two', names));
+  assert.equal(sentence(R`Ae^{5x}+Be^{-2x}`), twoConstantFeedback('other-two', names));
+  assert.equal(sentence(R`c_1e^{5x}+c_3e^{-2x}`), twoConstantFeedback('other-two', names));
+  assert.equal(sentence(R`c_1e^{5x}+c_2e^{-2x}+c_3e^{5x}`), twoConstantFeedback('more-than-two', names));
+  assert.equal(sentence(R`(c_1+c_2)e^{5x}`), twoConstantFeedback('part-of-two', names));
+  assert.equal(sentence(R`c_1^2e^{5x}+c_2e^{-2x}`), twoConstantFeedback('part-of-two', names));
+  assert.equal(sentence(R`\int c_1e^{5x}dx`), SOLUTION_INTEGRAL_FEEDBACK);
+  // Not affine, of full rank, every member a solution, and none of the key's
+  // sampled members reached: `form`, and the sentence claims only that.
+  const corner = R`(c_1^2+1)e^{5x}+(c_2^2+7)e^{-2x}`;
+  for (const variables of [undefined, 'real']) assert.equal(checkAnswer(corner, E52, { form: 'general-solution', variables }), 'form');
+  assert.equal(sentence(corner), twoConstantFeedback('unmatched', names));
+  assert.match(twoConstantFeedback('none-of-two', names), /holds two arbitrary constants, \$c_1\$ and \$c_2\$ — this answer has none/);
+  assert.match(twoConstantFeedback('one-of-two', names), /two arbitrary constants, \$c_1\$ and \$c_2\$ — this answer has one/);
+  assert.match(twoConstantFeedback('other-two', names), /write its arbitrary constants as \$c_1\$ and \$c_2\$/);
+  assert.match(twoConstantFeedback('part-of-two', names), /only some of the solutions/);
+  assert.match(twoConstantFeedback('unmatched', names), /could not match/);
+  assert.doesNotMatch(Object.values(['none-of-two', 'one-of-two', 'more-than-two', 'other-two', 'part-of-two', 'unmatched']).map((reason) => twoConstantFeedback(reason, names)).join(' '), /second-order/);
+  // The names are the key's: c_0 and c_1, a_0 and a_1, capitals.
+  assert.match(sentence(R`x^3`, R`c_{0}x^{3}+\frac{c_{1}}{x}`), /\$c_0\$ and \$c_1\$/);
+  assert.match(sentence(R`Ax+B`, R`a_{0}+a_{1}x`), /write its arbitrary constants as \$a_0\$ and \$a_1\$/);
+  assert.match(sentence(R`Ax+B`, R`C_{1}+C_{2}x`), /\$C_1\$ and \$C_2\$/);
+  // A one-constant key keeps its sentences.
+  assert.equal(describeFormFeedback(R`e^{3x}-\frac23`, 'general-solution', R`Ce^{3x}-\frac{2}{3}`), SOLUTION_MISSING_FEEDBACK);
+  assert.equal(describeFormFeedback(R`C_1e^{3x}+C_2`, 'general-solution', R`Ce^{3x}-\frac{2}{3}`), SOLUTION_SEVERAL_FEEDBACK);
+});
+
+test('a two-constant key that is not one is named', () => {
+  const problem = (key, spec = 'general-solution', options) => solutionKeyProblem(key, spec, options);
+  for (const variables of [undefined, 'real']) {
+    assert.equal(problem(E52, 'general-solution', { variables }), null);
+    assert.equal(problem(R`y=c_{1}e^{5x}+c_{2}e^{-2x}`, 'general-solution', { variables }), null);
+    assert.match(problem(R`c_{1}e^{c_{2}x}`, 'general-solution', { variables }), /not affine in its two constants/);
+    assert.match(problem(R`c_{1}^{2}e^{5x}+c_{2}e^{-2x}`, 'general-solution', { variables }), /not affine/);
+    assert.match(problem(R`c_{1}e^{x}\cos(3x-c_{2})`, 'general-solution', { variables }), /not affine/);
+    assert.match(problem(R`c_{1}e^{x}+c_{2}e^{x}`, 'general-solution', { variables }), /are dependent/);
+    assert.match(problem(R`(c_{1}+c_{2})x`, 'general-solution', { variables }), /are dependent/);
+    assert.match(problem(R`c_{1}\cos^{2}x+c_{2}(1+\cos 2x)`, 'general-solution', { variables }), /are dependent/);
+  }
+  assert.match(problem(R`c_{1}+c_{2}`), /no variable/);
+  assert.match(problem(R`c_{1}e^{x}+c_{2}+c_{3}x`), /no two numbered constants/);
+  assert.match(problem(R`c_{1}e^{x}+5`), /no two numbered constants/);
+  assert.match(problem(R`c_{1}e^{x}+c_{2}+c`), /no two numbered constants/);
+  assert.match(problem(R`c_{1}e^{x}+a_{1}+a_{2}x+c_{2}`), /no two numbered constants/);
+  assert.match(problem(R`C_{1}e^{x}+C_{2}+C`), /more than one constant/);
+  assert.match(problem(R`c_{1}e^{x}+c_{2},x`), /is a list/);
+  assert.match(problem(R`y^2=c_{1}x+c_{2}`), /is an equation/);
+  assert.match(problem(R`c_{1}\int x\,dx+c_{2}`), /integral/);
+  assert.match(problem(R`c_{1}\Gamma(x)+c_{2}`), /does not compute/);
+  assert.match(problem(E52, 'general-solution exact'), /declared alone.*`exact` beside it/);
+  assert.match(problem(E52, 'general-solution', { mode: 'unordered' }), /unordered/);
+  assert.equal(constantKeyProblem(E52, 'general-solution'), null);
+  // An accept member is a key too, and graded as one.
+  assert.equal(checkAnswer(R`c_1\cosh 3x+c_2\sinh 3x`, R`c_{1}e^{2x}+c_{2}e^{-2x}`, { form: 'general-solution', accept: R`c_{1}e^{3x}+c_{2}e^{-3x}` }), 'correct');
+  assert.equal(checkAnswer(R`A\cosh 3x+B\sinh 3x`, R`c_{1}e^{2x}+c_{2}e^{-2x}`, { form: 'general-solution', accept: R`c_{1}e^{3x}+c_{2}e^{-3x}` }), 'form');
+});
+
+test('a two-constant general solution is graded the same on every run, and leaves no symbol declared', () => {
+  checkAnswer('1', '1');
+  const declared = () => [...gradingEngine.context.lexicalScope.bindings.keys()].sort().join(' ');
+  const before = declared();
+  for (const [key, rewriting, miss] of TWO_CONSTANT_KEYS) {
+    for (const [typed, expected] of [[key, 'correct'], [rewriting, 'correct'], [miss, 'incorrect']]) {
+      const verdicts = new Set(Array.from({ length: 3 }, () => checkAnswer(typed, key, { form: 'general-solution' })));
+      assert.deepEqual([...verdicts], [expected], `${typed} vs ${key}`);
+      assert.equal(declared(), before, `${typed} against ${key} leaves the engine as it found it`);
+    }
+  }
+  // Without the token the key is read as any expression, as before.
+  assert.equal(checkAnswer(R`c_2e^{5x}+c_1e^{-2x}`, E52), 'incorrect');
+  assert.equal(checkAnswer(R`c_1e^{5x}+c_2e^{-2x}`, E52), 'correct');
+});
+
+test('a nonzero number typed where a vector is asked is told that the answer is a vector', async (t) => {
+  const V = String.raw;
+  const rows = [
+    ['5', V`\langle 3,-4\rangle`, '', 'form', 'scalar'], ['-4', V`\langle 3,-4\rangle`, '', 'form', 'scalar'], [V`\sqrt{29}`, V`\langle 3,-4,2\rangle`, '', 'form', 'scalar'],
+    [V`\frac{3}{2}`, V`\langle 2t,1\rangle`, '', 'form', 'scalar'], [V`3\pi`, V`\langle 3,-4\rangle`, 'decimal', 'form', 'scalar'], ['2.5', V`\langle 0,0\rangle`, '', 'form', 'scalar'],
+    ['5', V`\langle 3,-4,2\rangle`, 'component-form', 'form', 'scalar-component-form'], ['5', '3i-4j+2k', 'unit-vector-form', 'form', 'scalar-unit-vector-form'],
+    // a zero keeps the Chapter 3 ruling; a letter, a unit, a list, a point, and a vector are read as before
+    ['0', V`\langle 0,0\rangle`, '', 'form', 'component-form'], ['0', V`\langle 3,-4\rangle`, '', 'incorrect'], ['0.0', V`\langle 0,0,1\rangle`, '', 'incorrect'],
+    ['2t', V`\langle 2t,1\rangle`, '', 'incorrect'], ['x', V`\langle 3,-4\rangle`, '', 'incorrect'], ['3i', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    [V`\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'], ['3i-4j', V`\langle 3,-4\rangle`, '', 'correct'], ['(3,-4)', V`\langle 3,-4\rangle`, '', 'form', 'point'],
+    [V`\langle 3,4\rangle`, V`\langle 3,-4\rangle`, '', 'incorrect'], ['', V`\langle 3,-4\rangle`, '', 'empty'],
+    // a number key is not a vector key
+    ['5', '5', '', 'correct'], ['4', '5', '', 'incorrect'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected, reason] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => {
+        assert.equal(checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected);
+        if (reason) assert.equal(describeFormFeedback(typed, form || undefined, key), VECTOR_FEEDBACK[reason]);
+      });
+    }
+  }
+  for (const reason of ['scalar', 'scalar-component-form', 'scalar-unit-vector-form']) assert.match(VECTOR_FEEDBACK[reason], /^That is a number, and the answer is a vector/);
+});
+
+// A `form` sentence claims "that value is right" only where the value was
+// compared (Calculus Volume 3 §7.4, typed in Chrome, December 23, 2026).
+import { SERIES_NOTATION_FEEDBACK } from './check-answer.mjs';
+test('against an infinite-series key, a response that is not one sigma is asked for the notation and told nothing of its value', () => {
+  const key = R`\sum_{n=0}^{\infty}\frac{(-1)^{n}}{n!}x^{2n}`;
+  assert.doesNotMatch(SERIES_NOTATION_FEEDBACK, /right/);
+  assert.match(SERIES_NOTATION_FEEDBACK, /summation notation.*Σ/);
+  for (const form of ['summation', undefined]) {
+    for (const variables of [undefined, 'real']) {
+      // never compared: wrong or right, the sentence is the neutral one
+      for (const typed of ['x^2=4', 'e^x=1', R`e^{-x^2}`, R`1-x^2+\frac{x^4}{2}`, R`\frac{\Sigma_{n=0}^{\infty}\left(-1\right)^{n}}{n!}x^{\left(2n\right)}`,
+        R`\sum_{n=0}^{\infty}\frac{(-1)^{n}}{n!}x^{2n}+\sum_{n=0}^{\infty}x^{n}`]) {
+        assert.equal(checkAnswer(typed, key, { form, variables }), 'form', typed);
+        assert.equal(describeFormFeedback(typed, form, key), SERIES_NOTATION_FEEDBACK, typed);
+      }
+      // a template with nothing typed is `invalid`, as against every other key; one half typed stays `form`, with the neutral sentence
+      assert.equal(checkAnswer(R`\sum_{\placeholder{}}^{\placeholder{}}`, key, { form, variables }), 'invalid');
+      for (const typed of [R`\sum_{\placeholder{}}^{_{n=0}}`, R`\sum_{\placeholder{}}^{\frac{_{n=0}^{\infty}\left(-1\right)^{n}}{n!}x^{\left(2n\right)}}`]) {
+        assert.equal(checkAnswer(typed, key, { form, variables }), 'form', typed);
+        assert.equal(describeFormFeedback(typed, form, key), SERIES_NOTATION_FEEDBACK, typed);
+      }
+      // one sigma is compared, with or without its label
+      assert.equal(checkAnswer(R`\sum_{n=0}^{\infty}\frac{\left(-1\right)^{n}}{n!}x^{2n}`, key, { form, variables }), 'correct');
+      assert.equal(checkAnswer(R`y=\sum_{n=0}^{\infty}\frac{\left(-1\right)^{n}}{n!}x^{2n}`, key, { form, variables }), 'correct');
+      assert.equal(checkAnswer(R`\sum_{n=0}^{\infty}\frac{1}{n!}x^{2n}`, key, { form, variables }), 'incorrect');
+    }
+  }
+  // A finite sum IS compared: the claim stays where it is true, and a wrong value is `incorrect`.
+  const finite = R`\sum_{n=1}^{5}n^{2}`;
+  for (const typed of ['1+4+9+16+25', '55']) {
+    assert.equal(checkAnswer(typed, finite, { form: 'summation' }), 'form', typed);
+    assert.equal(describeFormFeedback(typed, 'summation', finite), 'That value is right — now write it in summation notation, with a Σ.');
+  }
+  assert.equal(checkAnswer('54', finite, { form: 'summation' }), 'incorrect');
+  assert.equal(checkAnswer(R`\sum_{\placeholder{}}^{\placeholder{}}`, finite, { form: 'summation' }), 'invalid');
 });

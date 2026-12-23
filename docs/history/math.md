@@ -4744,3 +4744,368 @@ Physiology notes are reworded and the life-sciences notes are swept
 (`docs/history/anatomy-physiology.md`, the same date). The Source-note lint has
 no exempt book, and the math shelf's two notes that say "part c." no longer
 trip the run-machinery lint, which now reads the documented form.
+
+## The answer field's line for a subscript, and a subscript key (December 23, 2026)
+
+Asked for by the Chapter 7 run of Calculus Volume 3, whose answers hold `c_1`
+and `c_2`. After `c_1` the field keeps the caret lowered, so
+`c_1e^5x+c_2e^-2x` typed straight through is `c_{1e^5x+c_{2e^{-2x}}}` and
+`c_1+c_2x` is `c_{1+c_{2x}}`, and no line said so. While a subscript holds
+more than an index the fill-in now shows "Press the right-arrow key (→) to
+leave the subscript before typing the rest of the term." under the field
+(`assets/js/lib/math/fraction-caret.mjs`, `subscriptHoldsMore`). More than an
+index is: an exponent or a subscript of its own; an equals sign or an
+inequality sign; a function with anything beside it, a fraction, or a root; a
+digit with a letter other than i, j, k, m, n, a Greek letter, or a parenthesis
+after it; a parenthesis that closes one opened outside; a sign of arithmetic
+after a number alone or among anything but digits and those five letters. So
+`a_{n+1}`, `a_{n-1}`, `a_{2n}`, `a_{1,2}`, `f_{xy}`, `r_{\min}`, `m_{\tan}`,
+and `K_{\text{sp}}` bring up nothing; the base of a logarithm is not read; the
+limits of an integral, a sum, or a limit and the value under an evaluation bar
+are no subscripts. Of 34,705 keys, accepted forms, and displayed answers on
+1,281 pages, none brings the line up; finished keys do hold `n+1`, `n+2`,
+`n-1`, a fraction as the base of a logarithm, and `\tan` as a label, which is
+where the rule was drawn. The subscript's line comes before the fraction's and
+the exponent's. Typed in Chrome in `tests/vectors-in-space.spec.mjs`. What the
+field emits for the chapter's answers, keystroke by keystroke: an exponent
+typed with `^` takes one digit and leaves, so `e^{5x}` is typed `e^(5x)`
+(`c_1→e^(5x)→+c_2→e^(-2x)` is
+`c_1e^{\left(5x\right)}+c_2e^{\left(-2x\right)}`), and a space leaves a
+subscript as the arrow does.
+
+The on-screen keyboard had no key for a subscript — MathLive keeps it behind
+Shift on the exponent key and in the long press of x — so a touch device could
+not enter those answers. The first layout is now the site's
+(`assets/js/lib/math/keyboard-layout.mjs`): MathLive's numeric layout with a
+subscript key under the exponent key, where ∀ was, named "subscript". Its e
+key writes the letter `e`: on MathLive's `\exponentialE` the exponent key
+raised nothing, and what was tapped next stood on the line. A unit test reads
+the installed MathLive's layout and fails when the copy differs in anything
+but those two keys. On the keyboard alone, at 390 pixels wide
+(`tests/on-screen-keyboard.spec.mjs`): c, subscript, 1, the arrow is `c_1`;
+`c_1e^{\left(5x\right)}+c_2e^{\left(-2x\right)}` with the parentheses and
+`c_1e^{5x}+c_2e^{-2x}` without, since the box the exponent key opens keeps
+every key until the arrow; the line for a subscript comes and goes there as
+with hardware keys; the rows end where they did and no key is narrower.
+
+Not done: the exponent key and the other keys MathLive names by their LaTeX
+still have that for an accessible name, and the long-press variants were not
+read.
+
+### Added the same day: a parenthesis after a decimal, and the limits of a sum
+
+Typing Chapter 7 in Chrome found two more faults of the field, mended the
+same day in `assets/js/lib/math/field-mending.mjs`.
+
+A parenthesis after a decimal. MathLive keeps `(` a bare character where it
+sees digits and a decimal point before it — its writing of a repeating
+decimal, `0.1(3)` — and looks one place too far left, so `0.5cos(`, `0.5x(`
+and `2.5(` got the bare character; and it will not pair a `)` with a bare `(`
+when digits and one more thing stand between them (`(8t)`). Together,
+`(0.5cos(8t)+1)` was `\left(0.5\cos\left(8t)+1\right)\right)`, `invalid`,
+and Section 7.3's exercise 101 could not be typed as its key is printed. The
+cause is inside MathLive (`insertSmartFence`), which is not patched: the field
+takes the bare `(` back as MathLive writes it and puts the pair in its place,
+the caret inside, as after an integer. It acts at the first caret move after
+MathLive announces the character, because MathLive's `input` event lags a
+fast typist. Of the 804 recorded keyboard writings, 798 emit what they
+recorded; the six that moved are the ones meant to: `0.1cos(14t)`,
+`0.15cos(14t)`, and `0.051e^(-6t)→cos(8t)+0.03825e^(-6t)→sin(8t)-0.05cos(10t)`
+(the parenthesis now a pair, each still `correct`);
+`e^(-6t)→(0.051cos(8t)+0.03825sin(8t))-1/20→cos(10t)` (`invalid` to
+`correct`); and the two below. The recorder mends its field as `fill-in.js`
+does (`FillInElement.mendField`).
+
+The limits of a sum. `sum` opens `\sum_{▢}^{▢}` with the caret in the upper
+limit, and the arrow goes upper, lower, out, so a sum typed as it is read,
+`sum_n=0→^infty→`, lowered a subscript inside the upper limit, and the line
+for a subscript then told the learner to leave a subscript. Now: `_` in the
+empty upper limit goes to the lower limit; `^` in the lower limit, or just
+after the sign, goes to the upper limit while it is empty; the right arrow at
+the end of the upper limit leaves the sign when the lower one is filled
+(`int` and `prod` the same). `sum_n=0→^infty→(-1)^n→/n!→x^(2n)` went from
+`form` to `correct` and `int_0→^2pi→4dtheta` now emits `\int_0^{2\pi}4d\theta`
+(`form` as before: its key is the value). The field's own order,
+`suminfty→n=0→`, is untouched. While a sum's lower limit is empty and the
+caret is in its upper limit the fill-in shows "Type the sum’s upper limit,
+then press the right-arrow key (→) to move to the lower limit." — the fourth
+line of `typingHelp`, first in precedence — and the line for a subscript no
+longer reads a subscript on nothing or under a capital sigma. These three keys
+read MathLive's model, which is not public; every read is guarded and falls
+back to MathLive's own handling. On the on-screen keyboard the sum with its
+limits is the long press of `+`, filled with the keyboard's arrow, upper limit
+first, and the line comes and goes there too; Shift and `+` is a bare `\sum`
+that takes no limits, which was left as it is. Unit tests in
+`field-mending.test.mjs` and `fraction-caret.test.mjs`; typed in Chrome in
+`tests/field-typing.spec.mjs`.
+
+Not done: an exponent typed with `^` still takes one digit.
+
+## Calculus Volume 3, Chapter 7 — Second-Order Differential Equations, Sections 7.1 to 7.4 (December 23, 2026)
+
+Derek: "Let's author the next chapter of calc 3". The last chapter of the
+book: four sections, one wave by `docs/briefs/calculus/run.md`, from commit
+c9e6678a. Committed on `main` with this entry; not pushed.
+
+| Section | Fill-ins | Multiple choice | Figures |
+|---|---|---|---|
+| 7.1 Second-Order Linear Equations | 29 | 12 | 2 |
+| 7.2 Nonhomogeneous Linear Equations | 24 | 3 | 0 |
+| 7.3 Applications | 28 | 3 | 13 |
+| 7.4 Series Solutions of Differential Equations | 11 | 1 | 1 |
+
+111 graded items (41, 27, 31, 12), no self-checks, and 16 figures. Checkpoint
+items 14, 8, 12, and 4; Practice 27, 19, 19, and 8, one of 7.1's an author
+item (ruling 310). 7.3's two Student Projects are on the page as reading. The
+chapter's review exercises are not on a page; they are the Knowledge Check's
+pool. Every graded item was blind-solved by a fresh solver, one a page: 111
+of 111, no disagreement with a key, no flag, and none solved twice.
+
+### The kit the chapter needed
+
+Rulings 307 to 327 were drafted and probed before the wave (325 probe cases,
+each with its expected verdict, three runs each; the keys recomputed by
+script), and are in `docs/subjects/calculus.md` as they ended. The shapes
+that are new:
+
+- A general solution with two arbitrary constants keeps the book's $c_1$ and
+  $c_2$ under `general-solution` (307, 314); a family with one constant is
+  keyed $C$ whatever the source calls it (312, 324, 325).
+- A boundary-value problem asks first how many solutions there are, then for
+  them (312).
+- "Find a differential equation" is keyed the equation, primes typed (313).
+- The form of a particular solution is a choice among four forms (315), and
+  "a particular solution" is pinned to one (317).
+- An equation of motion ends its stem with the unit and the positive
+  direction (318); a period, a frequency, and a time take the forms of the
+  standing rulings (319); "express in the form $A\sin(\omega t+\phi)$" is
+  three numbers (320).
+- A power series solution is entered with its first coefficients set, and its
+  closed form apart (324, 325).
+
+Six were amended during the wave: 308 (typing sentences, three times), 317
+(85's pin says "constant multiple"), 319 and 320 (forms), 325 (111's
+options), and 327 (corrections found by the checks).
+
+The grader (`assets/js/lib/math/check-answer.mjs`), one agent:
+
+- `general-solution` reads a key with two numbered constants of one letter,
+  affine in them: the two families are compared as sets, so exchanged names,
+  capitals, another basis, and an amplitude and a phase are `correct`; other
+  names, too few constants, and a proper part are `form`, each with a
+  sentence worded from the key's names (`math.md`, the `general-solution`
+  row).
+- A nonzero number typed where a vector is asked is `form`, with a sentence
+  that asks for a vector. It was a bare "Not quite" (Chapter 6's item 7).
+- The replay over the tree, 16,064 recorded spans, was clean after both.
+
+Two lints. `solutionPin`, new and an error: a `general-solution` stem names
+its key's variable and its constants. The grader agent wrote it to ask for
+the whole sentence; the parent narrowed it to the two clauses, with four test
+cases, because rulings 312, 324, and 325 open their pins in other words. The
+end-matter lint now lets by a bold line that is a table's title, with two
+test cases (7.2's "Key Forms for the Method of Undetermined Coefficients").
+
+The answer field and the on-screen keyboard are in the entry before this one:
+a help line while a subscript holds more than its index, a subscript key on
+the keyboard's first layout, and that layout's `e` key writing the letter
+`e`. The last was not asked for; the field agent found that the exponent key
+raised nothing after MathLive's `e`.
+
+**Every key typed in Chrome, after the solve, and what it changed.** The
+browser agent typed all 92 fill-in keys of the chapter into the built pages
+by following each hint (`tests/second-order-equations.spec.mjs`, 13 tests,
+143 typed rows). Every key could be entered, but a dozen could not be entered
+as the hints then said: a fraction inside a parenthesized exponent needs two
+arrows (`e^(5x/2)→→`), and an arrow after a one-digit exponent inside a
+parenthesized denominator leaves the parenthesis and loses what follows. The
+typing sentences became the one pair of ruling 308, which says what to watch
+and not how many keys to press: "Type an exponent of more than one character
+in parentheses. When the cursor is still inside an exponent, a subscript, a
+square root, or a fraction and you want to go on, press the right-arrow key
+until it is back on the main line." The parent applied it by script to the 80
+fill-in hints that carried the earlier sentences (27, 24, 18, and 11), and
+the separate subscript sentence came out of 29. A fill-in's hint is in its
+identity, so 80 of the 111 items were re-keyed after their solve; each
+answer was carried to its new hash by its question, with a note, and
+`solve:compare` ran again: 111 of 111. The same typing found the two field
+faults of the section above this entry, and one in the grader: against a key
+that is an infinite series, any answer that was not one Σ was told "That
+value is right — now write it in summation notation", right or wrong. It now
+reads "Write the answer in summation notation, as one sum with a Σ."; the
+claim stays where a finite sum's value was compared. The message changes on
+71 fill-ins of 9 pages and no verdict does; an empty Σ template is
+`invalid`, as an empty template is elsewhere.
+
+The keyboard fixture went from 647 recorded writings to 826; six earlier
+writings were recorded again after the field's mending, none for the worse.
+
+The gates: `npm test` 16,752 tests, 16,749 passing, none failing, 3 todo;
+`verify:replay` 16,383 spans on 1,281 files, none accepted; `npm run build`
+and `check:build` pass (8,877 of 20,000 files). The baselines moved to
+25,220 exercises and 16,383 replayed answers; the source map has 1,023
+sections; errata 5363 to 5393 and 31 reconciliation decisions.
+
+The full browser suite: 319 passed, 2 skipped, none failing.
+
+### What the checks found
+
+Four independent checkers solved all 111 items from masked packets before
+they read a key, and agreed with every one. What they and the two
+re-checkers found:
+
+- **One wrong statement, in a worked example the page had copied
+  faithfully.** 7.3's motorcycle example, part b, takes $x'(0)=10.$ The
+  wheel is measured against the frame, down positive, and at contact the
+  frame is still falling at 10 ft/sec, so $x'(0)=-10$ and
+  $x(t)=-\tfrac32e^{-8t}+\tfrac{11}{6}e^{-12t}.$ The checker found it, the
+  parent recomputed it, and the second re-checker derived it from the raw
+  CNXML before it had opened the page or the check. The page is corrected,
+  with a Source note, and its graph is drawn from the corrected function.
+- **A hint that, followed exactly, gave a wrong answer.** 7.2's hints said to
+  put an exponent of more than one character in parentheses. A letter
+  exponent stays raised, so `c_2e^x-2` typed as the hint allowed is
+  $c_2e^{x-2}.$ The pair of sentences now on every expression fill-in of the
+  chapter says to leave any exponent or root with the right-arrow key.
+- **Typing sentences that marked their keys.** The exponent sentence stood
+  only on keys with a long exponent, and the root sentence only on the three
+  keys of 7.1 and the one of 7.3 that hold a root. Ruling 308 now has them
+  by class.
+- **Forms.** Checkpoint 7.16's amplitude took `\sqrt{1^2+4^2}` under `exact`,
+  the periods took `\frac{2\pi}{4}`, and 97's distance took the equation of
+  motion with $\pi$ put in. They are now under `simplified-radical`,
+  `evaluated-trig radians single-term`, and `evaluated-trig radians exact`.
+- **111's odd series.** The options ruling 325 first gave left the key the
+  one with the commonest value of each feature, and one option printed the
+  denominator of the fill-in above. They are now ruling 145's 2 by 2.
+- 7.2's exercise 85: "no multiple of $y_1$ or $y_2$" could be read to rule
+  out the key's own $x^2\ln x.$ It says "constant multiple".
+- 7.3's exercise 99 says "released from rest", which the corrected key
+  assumes and the source leaves out, with its Source note.
+- Figures: two numbers on 7.1's graphs stood nearer a neighbouring tick than
+  their own, and the motorcycle graph's ticks were not the art's. Both
+  re-set. The lander diagram's label and its unfilled bars follow the art.
+- Corrections without a note: 7.4's two step labels and its renamed
+  constants each have a Source note now. The errata Clerk listed one gap
+  (7.4's line 110), which the author closed.
+
+Errata 5363 to 5393 (31: 7.1 twelve, 7.2 one, 7.3 ten, 7.4 eight), with 31
+reconciliation entries. The Clerk dismissed one claim against the raw CNXML
+(a comma in the answer to 7.1's exercise 51). Corrected keys, each recomputed
+by the parent:
+
+- 7.1: exercise 49, `3\cos(8x)-3\sin(8x)`; the source's $3\cos(8x)$ has
+  $y'(0)=0.$
+- 7.3: exercise 95, both parts: the spring constant is 16, so the motion is
+  critically damped, `5e^{-4t}+10te^{-4t}`. Exercise 99: three slips in the
+  source's answer.
+- 7.4: exercise 105, the sign of the series; exercise 113, where the source
+  prints the general solution and the exercise asks for power series
+  solutions, so the key is `Cx^{3}`.
+
+Corrected in the body, each with a Source note: 7.1's Example 7.1(f), the
+proof for two linearly dependent functions, Example 7.6 (the "$=0$" of part
+d; parts b, c, and f in $x$), and the key term *linearly independent*; 7.2's
+two step labels; 7.3's phase-shift example (the quadrant of $\phi$) and the
+motorcycle example; 7.4's Example part b (the formula holds for $k\ge1$) and
+its step labels.
+
+### What the parent got wrong
+
+- It ruled "keep ruling 325's distractors" against ruling 145, which the
+  drafter had not cited. `run.md` §2 now has a drafted ruling read against the
+  standing ones beside it.
+- It ruled the typing sentences in pieces: by key in the draft, by class
+  after 7.4's check, with letter exponents after 7.2's, with roots after
+  7.3's. Four pages had their hints edited three times. `run.md` §1 now has
+  them ruled once, from the field agent's table, before the wave.
+- The `solutionPin` lint was not read against the draft's own pins before the
+  wave; it refused three of them. `run.md` §1 says to.
+- Ruling 327's draft named Example 7.5(d) for 7.6(d).
+- It let the browser agent type the keys beside the blind solve. The typing
+  refuted the hints, and the fourth wording of the typing sentences re-keyed
+  80 solved items. `run.md` §4 now has every key typed by its own hint
+  before a packet is emitted, and a typing sentence that says what to watch.
+
+### Applied
+
+- Every checker's and re-checker's finding, on the pages, or ruled on.
+- The grader, field, keyboard, and lint changes above, each with tests;
+  `math.md` documents them, and its `general-solution` row now says what the
+  narrowed lint reads.
+- Rulings 307–327 in `calculus.md`; ruling 107 amended for two numbered
+  constants and for what `solutionPin` reads; one line in "Figures" and two
+  in "Gates".
+- `author.md` (typing sentences by class; a fill-in has no explanation),
+  `checker.md` (typing sentences read as a class and followed to the letter;
+  a worked example's set-up derived, not only its arithmetic), and `run.md`
+  (four lessons, and the cost paragraph).
+- Chapter 6's item 7, the message for a number where a vector is asked.
+- The book's cover lists Chapter 7 and has no "Planned contents"; the book
+  stays `scaffolded` until its Knowledge Checks are authored.
+
+### Costs
+
+Each agent's last figure as written to the run's notes, subagent tokens:
+authors 155k, 133k, 306k, and 184k across four to five rounds; checkers 319k,
+280k, 107k, and 287k; two re-checkers 141k and 178k; four blind solvers 77k,
+76k, 85k, and 57k; the errata Clerk 209k — about 2.59 million. The kit: the
+prep Clerk 94k, the rulings drafter 219k, the grader agent 271k across two
+rounds, the field agent 260k across three, the browser agent 236k across two
+— about 1.08 million. With the documents agent 239k, about 3.91 million. Not
+in it: the parent, whose own tokens are not known. No close-out Clerk ran;
+the parent made the close-out's own steps.
+
+### For Derek
+
+1. **The motorcycle example is corrected on a physical argument.** The
+   source's own worked example now reads differently on the page: 7.3,
+   "Chapter Opener: Modeling a Motorcycle Suspension System", part b (line
+   432, the paragraph on the initial conditions, and the equation under it),
+   the graph (line 439), and the Source note (line 444). Two derivations made
+   apart agree, and neither reading of "$x$" gives the printed function.
+   Recommendation: keep the correction.
+2. **The field now reads MathLive's private model in three places**, to
+   send `_` and `^` to the limits of a sum, an integral, or a product
+   (`assets/js/lib/math/field-mending.mjs`; the section above this entry).
+   Every read is guarded and falls back to MathLive's own handling, and
+   `tests/field-typing.spec.mjs` fails if an upgrade moves it. The mended
+   parenthesis after a decimal uses no private part. Recommendation: keep
+   both; read that spec first when MathLive is next upgraded. To see it: any
+   series fill-in of 7.4, `sum_n=0`, right arrow, `^infty`.
+2a. **The on-screen keyboard's `e` key writes a plain `e`.** It was not asked
+   for. On MathLive's key the exponent key raised nothing, on every book; a
+   unit test holds the site's layout to MathLive's in everything but this
+   key and the subscript key. Recommendation: keep it. To see it: any
+   fill-in at phone width, e, the exponent key, 5, x.
+3. **Practice of 19, 19, and 8 graded items in 7.2, 7.3, and 7.4**, under
+   ruling 117: every keyed exercise that can be asked is taken, and no
+   author item is added for size. 7.4's 8 is the smallest Practice in the
+   three volumes. Recommendation: leave them.
+4. **The push.** Chapters 4, 5, 6, and 7 are committed on `main` and wait
+   for him. Recommendation: look at the pages, then push the four together.
+5. **Volume 3's Knowledge Checks.** `kc-run.md` names the halves of Volumes
+   1 and 2 only. Recommendation: Chapters 1–4 and 5–7, as in Volume 2;
+   Chapter 1's block is derived from Volume 2's second check.
+6. **A Leibniz derivative typed against a primed key is `incorrect`**
+   ($5\frac{d^2y}{dx^2}+\ldots$ for 7.1's exercise 47). The pin there names
+   the primes. Recommendation: leave the grader until a chapter keys an
+   equation in Leibniz form.
+7. **Still open from Chapter 6's list**, none changed by this run: the
+   re-set figures (item 4, leave); the two adjudications that are judgement
+   (item 5, leave); "piecewise, smooth" in 6.4's exercise 173 (item 6,
+   leave); the raised page budget (item 10, keep). Item 7 is closed, above;
+   items 2 and 3 were closed on December 23.
+8. **Site work on the field, his to schedule** (Chapter 6's item 8 and the
+   two entries before this one): content kept under a root has no help line
+   (this chapter's hints say to press the right-arrow key until the cursor
+   is back on the main line); `ln2/2` is read
+   as `ln(2/2)`; `10e-49/4` is set whole over the bar; the on-screen
+   keyboard's exponent key and the others MathLive names by their LaTeX
+   have that for an accessible name. Recommendation: one pass on the field
+   after the Knowledge Checks, the root's help line first.
+
+### Next
+
+The two Knowledge Checks of Calculus Volume 3 (`kc-run.md`), once item 5 is
+settled; then the book is complete. Errata begin at 5394; rulings at 328.

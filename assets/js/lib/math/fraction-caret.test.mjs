@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { exponentHoldsSeparator, fractionHoldsSeparator, typingHelp, EXPONENT_CARET_HELP, FRACTION_CARET_HELP } from './fraction-caret.mjs';
+import { exponentHoldsSeparator, fractionHoldsSeparator, subscriptHoldsMore, sumLacksLowerLimit, typingHelp, EXPONENT_CARET_HELP, FRACTION_CARET_HELP, SUBSCRIPT_CARET_HELP, SUM_LIMIT_HELP } from './fraction-caret.mjs';
 
 test('a comma, an equals sign, or an inequality sign loose in a denominator is the caret left under the bar', () => {
   // What the field holds after `(2,pi/3,2)`, `y=1/2x=3` and the like typed
@@ -113,4 +113,199 @@ test('the field shows one line: the fraction\'s first, then the exponent\'s, els
   assert.match(EXPONENT_CARET_HELP, /leave the exponent/);
   assert.match(EXPONENT_CARET_HELP, /comma, =, or an inequality sign/);
   assert.doesNotMatch(EXPONENT_CARET_HELP, /\n/);
+});
+
+test('the rest of a term in a subscript is the caret left lowered', () => {
+  // What the field holds after `c_1e^5x+c_2e^-2x`, `c_1cos3x+c_2sin3x`,
+  // `c_1+c_2x`, `c_1e^x/2` and the like typed without the right-arrow key
+  // (typed in Chrome, December 23, 2026).
+  for (const latex of [
+    String.raw`c_{1e^5x+c_{2e^{-2x}}}`,
+    String.raw`C_{1e^5x+C_{2e^{-2x}}}`,
+    String.raw`y=c_{1e^5x}`,
+    String.raw`c_{1e^{\left(5x\right)}}`,
+    String.raw`c_{1\cos3x+c_{2\sin3x}}`,
+    String.raw`c_{1e^{-x\cos2x+c_{2e^{-x\sin2x}}}}`,
+    String.raw`c_{1+c_{2x}}`,
+    String.raw`\left(c_{1+c_{2x)e^{x}}}\right)`,
+    String.raw`c_{1e^{\frac{x}{2}}}`,
+    String.raw`c_{1\cdot e^5x}`,
+    // As soon as it can be told: one keystroke past the index.
+    String.raw`c_{1e}`,
+    String.raw`c_{1x}`,
+    String.raw`c_{2x}`,
+    String.raw`c_{1+}`,
+    String.raw`c_{1-}`,
+    String.raw`c_{1(x}`,
+    String.raw`c_{1)}`,
+    String.raw`c_{1x^2}`,
+    String.raw`c_{1\theta}`,
+    String.raw`c_{2\pi}`,
+    String.raw`c_{1\sqrt{x}}`,
+    String.raw`c_{1\left(x+1\right)}`,
+    String.raw`c_{\frac12}`,
+    String.raw`c_{1,c_2}`,
+    String.raw`c_{n\cos x}`,
+    String.raw`c_{1\le x}`,
+    String.raw`c_{1\times}`,
+    String.raw`x_{0+1}`,
+    String.raw`x_{0+h}`,
+    String.raw`x_{0y}`,
+    String.raw`x_{0=1}`,
+    String.raw`r_{1=-2}`,
+    String.raw`\lambda_{1=2}`,
+    String.raw`y_{p=2}`,
+    String.raw`y_{p+1}`,
+    String.raw`y_{p+c}`,
+  ]) assert.equal(subscriptHoldsMore(latex), true, latex);
+});
+
+test('an index, a label, a base of a logarithm, and a limit bring up nothing', () => {
+  for (const latex of [
+    '',
+    // The same answers with the caret taken out.
+    String.raw`c_1e^{5x}+c_2e^{-2x}`,
+    String.raw`c_1e^5x+c_2e^{-2x}`,
+    String.raw`c_1e^{\left(5x\right)}+c_2e^{\left(-2x\right)}`,
+    String.raw`c_{1}e^{5x}+c_{2}e^{-2x}`,
+    String.raw`c_1\cos3x+c_2\sin3x`,
+    String.raw`c_1+c_2x`,
+    String.raw`\left(c_1+c_2x\right)e^{x}`,
+    String.raw`c_1e^{\frac{x}{2}}`,
+    // Indices finished pages key, or a learner types.
+    String.raw`C_1`,
+    String.raw`c_{12}`,
+    String.raw`x_{10}`,
+    String.raw`x_{0}`,
+    String.raw`\theta_{0}`,
+    String.raw`a_{n}`,
+    String.raw`a_{n+1}`,
+    String.raw`a_{n-1}`,
+    String.raw`a_{n+2}`,
+    String.raw`a_{n+}`,
+    String.raw`a_{2n}`,
+    String.raw`a_{2n+1}`,
+    String.raw`x_{i}`,
+    String.raw`x_{i+1}`,
+    String.raw`x_{-1}`,
+    String.raw`a_{1,2}`,
+    String.raw`a_{i,j}`,
+    String.raw`a_n=\frac{2}{3}a_{n-1}`,
+    String.raw`(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0`,
+    // Labels.
+    String.raw`F_{x}`,
+    String.raw`f_{xy}`,
+    String.raw`f_{\times}`,
+    String.raw`r_{\min}`,
+    String.raw`m_{\tan}=5`,
+    String.raw`K_{sp}`,
+    String.raw`K_{\text{sp}}`,
+    String.raw`\text{p}K_\text{a}`,
+    String.raw`v_{\mathrm{avg}}`,
+    // The base of a logarithm, as keyed and as the field writes a typed one.
+    String.raw`\log_{2}8`,
+    String.raw`\log_{\frac{1}{3}}\frac{1}{27}=x`,
+    String.raw`\log_{x}`,
+    String.raw`\log_{10x}`,
+    String.raw`\log_{_2x}`,
+    String.raw`\log_{_{2x}}`,
+    String.raw`\log_{_{\frac13}27}`,
+    // Limits and evaluation bars.
+    String.raw`\int_{x=0}^{x=1}f(x)dx`,
+    String.raw`\int^{x=1}_{x=0}f(x)dx`,
+    String.raw`\int_{\theta=0}^{\theta=\pi}\int_{r=0}^{r=2\sin\theta}r\,dr\,d\theta`,
+    String.raw`\int_{-2+\sqrt{y}}^{y-y^3/16}(2x+5y)\,dx`,
+    String.raw`\int_{r^2}^r z\,dz`,
+    String.raw`\int_{\sin^{-1}(2/3)}^{\pi/2}(2-3\sin\theta)^2\,d\theta`,
+    String.raw`\sum_{n=1}^{\infty}a_n`,
+    String.raw`\lim_{x\to1^-}f(x)`,
+    String.raw`\min_{x\ge0}f`,
+    String.raw`\left.x^2\right|_{x=0}^{x=1}`,
+    String.raw`x^2\Big|_{x=1}`,
+    String.raw`\left[x^2\right]_{0+1}^{2}`,
+    // Not a subscript at all.
+    String.raw`c_{1e`,
+    String.raw`c\_{1e}`,
+  ]) assert.equal(subscriptHoldsMore(latex), false, latex);
+});
+
+test('the subscript\'s line comes before the fraction\'s and the exponent\'s', () => {
+  assert.equal(typingHelp(String.raw`c_{1e^5x+c_{2e^{-2x}}}`), SUBSCRIPT_CARET_HELP);
+  assert.equal(typingHelp(String.raw`c_{1+c_{2x}}`), SUBSCRIPT_CARET_HELP);
+  // Everything after the index is in the subscript, the later slip too:
+  // retyping starts at the subscript.
+  assert.equal(typingHelp(String.raw`c_{1e^{x=1}}`), SUBSCRIPT_CARET_HELP, 'an exponent inside the subscript');
+  assert.equal(typingHelp(String.raw`c_{1=\frac{2}{3,c_2=1}}`), SUBSCRIPT_CARET_HELP, 'a fraction inside the subscript');
+  assert.equal(typingHelp(String.raw`\frac{1}{2,3}+c_{1x}`), SUBSCRIPT_CARET_HELP, 'a fraction beside it');
+  // With the subscript left, the other two are as they were.
+  assert.equal(typingHelp(String.raw`c_1e^{x=1}`), EXPONENT_CARET_HELP);
+  assert.equal(typingHelp(String.raw`c_1=\frac{2}{3,c_2=1}`), FRACTION_CARET_HELP);
+  assert.equal(typingHelp(String.raw`a_{n+1}=\frac{1}{2,3}`), FRACTION_CARET_HELP);
+  assert.equal(typingHelp(String.raw`c_1e^{5x}+c_2e^{-2x}`), '');
+  assert.equal(typingHelp(String.raw`a_{n+1}`), '');
+  assert.match(SUBSCRIPT_CARET_HELP, /right-arrow key \(→\)/);
+  assert.match(SUBSCRIPT_CARET_HELP, /leave the subscript/);
+  assert.doesNotMatch(SUBSCRIPT_CARET_HELP, /\n/);
+});
+
+test('a sum whose lower limit is still its empty box has the line about its limits', () => {
+  // What the field holds after `sum`, `suminfty`, and — before the field sent
+  // `_` to the lower limit — `sum_n=0` (typed in Chrome, December 23, 2026).
+  for (const latex of [
+    String.raw`\sum_{\placeholder{}}^{\placeholder{}}`,
+    String.raw`\sum_{\placeholder{}}^{\infty}`,
+    String.raw`x+\sum_{\placeholder{}}^{\placeholder{}}`,
+    String.raw`\sum_{}^{\infty}`,
+    String.raw`\sum_{\placeholder{}}^{_{n=0}}`,
+    String.raw`\sum_{\placeholder{}}^{\frac{_{n=0}^{\infty}\left(-1\right)^{n}}{n!}x^{\left(2n\right)}}`,
+  ]) {
+    assert.equal(sumLacksLowerLimit(latex), true, latex);
+    assert.equal(typingHelp(latex), SUM_LIMIT_HELP, latex);
+    assert.equal(typingHelp(latex, { caret: 'upper-limit' }), SUM_LIMIT_HELP, latex);
+  }
+  for (const latex of [
+    '',
+    String.raw`\sum_{n=0}^{\placeholder{}}`,
+    String.raw`\sum_{n=0}^{\infty}x^{n}`,
+    String.raw`\sum_{n}^{\placeholder{}}`,
+    String.raw`\sum_n^{\infty}`,
+    String.raw`\sum x`,
+    String.raw`\summary_{}`,
+    String.raw`\int_{\placeholder{}}^{2xdx}`,
+    String.raw`\prod_{\placeholder{}}^{\placeholder{}}`,
+  ]) {
+    assert.equal(sumLacksLowerLimit(latex), false, latex);
+    assert.notEqual(typingHelp(latex), SUM_LIMIT_HELP, latex);
+  }
+  assert.match(SUM_LIMIT_HELP, /right-arrow key \(→\)/);
+  assert.match(SUM_LIMIT_HELP, /upper limit.*lower limit/);
+  assert.doesNotMatch(SUM_LIMIT_HELP, /\n/);
+});
+
+test('the line about a sum\'s limits goes when the caret has left the upper limit, and comes before the others', () => {
+  const opened = String.raw`\sum_{\placeholder{}}^{\placeholder{}}`;
+  assert.equal(typingHelp(opened, { caret: 'elsewhere' }), '', 'the caret sent to the lower limit');
+  assert.equal(typingHelp(opened, {}), SUM_LIMIT_HELP, 'the caret not known');
+  assert.equal(typingHelp(String.raw`c_{1x}+\sum_{\placeholder{}}^{\placeholder{}}`, { caret: 'upper-limit' }), SUM_LIMIT_HELP);
+  assert.equal(typingHelp(String.raw`c_{1x}+\sum_{\placeholder{}}^{\placeholder{}}`, { caret: 'elsewhere' }), SUBSCRIPT_CARET_HELP);
+  assert.equal(typingHelp(String.raw`\sum_{n=0}^{\infty}c_{1x}`, { caret: 'elsewhere' }), SUBSCRIPT_CARET_HELP);
+});
+
+test('a `_` typed at a sum is no subscript left too late', () => {
+  for (const latex of [
+    // In the upper limit, before the field sent the key to the lower one.
+    String.raw`\sum_{\placeholder{}}^{_{n=0}}`,
+    String.raw`\sum_{\placeholder{}}^{_{n=0}^{\infty}\left(-1\right)^{n}}`,
+    String.raw`\int_{x}^{_0^1}`,
+    String.raw`\int_{4d\theta}^{_{0}^{2\pi}}`,
+    // A subscript on nothing.
+    String.raw`_{n=0}`,
+    String.raw`x^{_{n=0}}`,
+    // A capital sigma typed for the sign.
+    String.raw`\Sigma_{n=0}^{\infty}\left(-1\right)^{n}`,
+    String.raw`\frac{\Sigma_{n=0}^{\infty}\left(-1\right)^{n}}{n!}x^{\left(2n\right)}`,
+  ]) assert.equal(subscriptHoldsMore(latex), false, latex);
+  // An index left too late under a sum's own term is still one.
+  assert.equal(subscriptHoldsMore(String.raw`\sum_{n=0}^{\infty}a_{nx^n}`), true);
+  assert.equal(typingHelp(String.raw`\Sigma_{n=0}^{\infty}x^{n}`), '');
 });

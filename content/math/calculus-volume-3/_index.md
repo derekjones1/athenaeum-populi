@@ -50,9 +50,6 @@ vector calculus, and second-order differential equations.
 - **Vector Calculus** — vector fields, line integrals, conservative vector
   fields, Green’s Theorem, divergence and curl, surface integrals, Stokes’
   Theorem, and the Divergence Theorem.
-
-## Planned contents
-
 - **Second-Order Differential Equations** — second-order linear equations,
   nonhomogeneous linear equations, applications, and series solutions of
   differential equations.

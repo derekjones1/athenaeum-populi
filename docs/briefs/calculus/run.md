@@ -71,7 +71,18 @@ until the other session says its files are committed.
    the verdict to `assets/js/lib/math/keyboard-writings.json` and regenerate
    (build, then `node tools/build/keyboard-writings.mjs --write`), or type
    them in the chapter's browser spec (`math.md`, "The field does not emit
-   what was typed"). `probe-answer.mjs --file <cases>` needs
+   what was typed"). **"Typed" includes the on-screen keyboard**: for Volume
+   3's Chapter 7 a field agent typed the chapter's shapes before the wave
+   and found that `e^5x` is $e^5x$ (an exponent takes one digit) and that
+   the caret stays in a subscript, and then that a touch device had no
+   subscript key at all and an `e` key on which the exponent key raised
+   nothing. Have a new notation entered on that keyboard alone before the
+   wave. **The typing sentences are ruled once, by class, from that
+   typing table, before the wave** (`calculus.md`, ruling 308): which
+   sentences, their one wording, and which items carry them. In Chapter 7
+   they were ruled in pieces — by key, then by class, then with letter
+   exponents, then with roots — and that cost three rounds of hint edits
+   on four pages. `probe-answer.mjs --file <cases>` needs
    `--runs <n>` beside it. A line in space keyed as symmetric
    equations, or as $x,y,z$ equations with no parameter, carries no
    `answerMode` and no `answerForm` (the grader compares it as a line,
@@ -111,6 +122,14 @@ until the other session says its files are committed.
    terms; a checker and a re-checker found them. A new comparison is
    tested in both directions and at its boundary (the finite sum of
    exactly as many terms as are compared).
+   **A lint that a kit agent builds on a pin is read against the draft
+   rulings' pins before the wave.** Chapter 7's `solutionPin` asked every
+   `general-solution` stem to open "Enter the general solution", and the
+   draft's own rulings 312, 324, and 325 pinned "Enter the solutions",
+   "… in closed form", and "Enter every power series solution"; the
+   parent narrowed it, with tests, to the two clauses the grader holds a
+   response to. Run the new lint over the pins in `$SP/rulings-draft.md`
+   the day it lands.
 4. **PDF pages and the section table.**
    `python3 tools/source/calculus-prep.py pages <V> <N> --out $SP/pdf/ch<NN>`
    finds each section's index range from the running heads and the
@@ -186,6 +205,13 @@ and one ruling 52 (the "never" exercise of 4.1's time set given its own
 component). Checkers found the 4.1 and 4.4 ones after the pages were built
 on them.
 
+A drafted ruling is read the same way before the wave: against each
+standing ruling on the shape it sits beside, not only the ones its drafter
+cites. Chapter 7's draft gave 111's series choice three one-feature
+distractors and cited ruling 135; ruling 145, the 2 by 2 for a series
+choice, was not cited, the parent ruled "keep the draft's distractors",
+and 7.4's checker found the key given away twice over.
+
 A `space` figure has no `caption` key (its words go in `texts`), and an
 option of a graph choice may be `kind: "space"`.
 
@@ -238,11 +264,30 @@ was solved twice. The list also names every grader change made during the
 wave (a form, a range, a new parameter), so the re-checker re-probes the
 keys those changes reach. Its findings are a third fix message, which says that no
 `question=`, option, or key line may change except the ones it names.
+**A checker's finding that a worked example's physics is wrong gets a
+second, independent derivation before the page is changed for good.** In
+Chapter 7 the checker of 7.3 found the sign of $x'(0)$ wrong in the
+motorcycle example; the parent recomputed it and corrected the page, and
+the re-checker was told to derive the example from the raw CNXML before it
+opened the page, the run facts, or the check. It agreed. The correction
+changes what a source example says, so it also goes to Derek as a
+judgement item with the lines to look at.
 Every figure round finishes before the solve: a figure redrawn or a hint
 edited after it changes the item's hash and costs a second solver
 (Chapter 5: five items of 5.1 and 5.2).
 
 ## 4. The blind solve
+
+**Every key is typed in Chrome before the solve, by following its hint.** In
+Volume 3's Chapter 7 the browser agent ran beside the solve; it typed all 92
+fill-in keys as the hints said and a dozen failed (a fraction in a
+parenthesized exponent, a one-digit exponent in a denominator), so the typing
+sentences changed after the solve, and a fill-in's hint is in its identity: 80
+of 111 items were re-keyed and their answers carried by hand. The browser spec
+is written when the pages' first fix round is in, it types each key the way
+the page's own hint tells the learner to, and a hint it refutes is fixed
+before a packet is emitted. A typing sentence says what to watch (the cursor
+back on the main line), never how many keys to press.
 
 A stem that leaves out the order of two steps the answer depends on (a
 loan's interest and payment, Volume 2's 5.1) is a flag at the solve and two
@@ -589,3 +634,27 @@ because `solve:emit` does not emit self-checks and only `baseline:update`
 refuses the difference; and a page with many figures is measured against the
 build's page budget before its solve (6.6, 37 figures, was over it at
 close-out).
+
+Volume 3, Chapter 7, four sections in one wave (December 23, 2026), each
+agent's last figure as written to `PARENT-NOTES.md`: authors 155k, 133k,
+306k, and 184k across four to five rounds (2, 0, 13, and 1 figures); checkers
+319k, 280k, 107k, and 287k; two re-checkers 141k and 178k; four blind
+solvers, one a page, 77k, 76k, 85k, and 57k (111 items, none solved twice);
+the errata Clerk 209k — about 2.59 million. The kit: the prep Clerk 94k, the
+rulings drafter 219k, the grader agent 271k across two rounds, the field
+agent 260k across three, the browser agent 236k across two — about 1.08
+million; with the documents agent 239k, about 3.91 million. No close-out
+Clerk ran. The parent narrowed two lints itself
+(`solutionPin`, the end-matter lint). What kept it short: 21 rulings and
+325 probe cases before the wave, a chapter of 16 figures, each page sent
+to its own solver as its last fix landed, and the errata Clerk and the
+browser agent beside the second re-checker (the browser agent too late, as
+§4 now says). What the run adds to the
+recipe: the typing sentences ruled once and by class (§1 step 3), a draft
+ruling read against the standing ones (§2), a kit agent's lint read against
+the draft's pins (§1 step 3), and a second derivation for a corrected
+worked example (§3). A footer-only edit that lands during a page's solve is
+still followed by an emit and a comparison of hashes before the merge
+(7.1). And the keys are typed by their hints before the solve (§4): typed
+beside it, they cost 80 re-keyed items and a third round for the field and
+the grader agents.
