@@ -3719,3 +3719,42 @@ stopped six agents in the third fix round; each was resumed by message.
 
 Volume 3, Chapter 3, Vector-Valued Functions (four sections). Errata begin
 at 4934; rulings at 197.
+
+## Calculus Volume 2 is `complete`, and the answer field's right-arrow line (December 22, 2026)
+
+Items 3 and 5 of the list above, applied at Derek's request, from commit
+2cb5e00e. No section page, key, or rule of the grader changed. Items 4 and
+6 stand as recommended: the source's sentence is kept, and the two grader
+behaviours are left.
+
+**Volume 2's status.**
+
+- `data/openstax/source-lock.json`: `authoringStatus` is `complete`; the map
+  rebuilt, and `npm run source:verify` prints "calculus-volume-2: complete —
+  7/7 chapters, 43/43 sections mapped". The upstream audit is regenerated.
+- The cover lost its `authoring_status` line and its "This book is being
+  written" callout, and gained the "About this edition" attribution
+  Volume 1's cover has; the shelf card no longer says "Being written".
+  Volume 3's cover and card keep theirs.
+- `AGENTS.md`, `README.md`, the source workflow, and `calculus.md` say the
+  same; `tools/source/openstax-source.test.mjs` asserts the lock and the map
+  complete.
+
+**The field's line.** A math fill-in now shows one line under the field,
+"Press the right-arrow key (→) to leave the fraction before typing a comma
+or =.", while a fraction's denominator holds a loose comma or equals sign,
+and removes it when the field no longer does. It appears as the learner
+types, before any Check, in its own polite live region, and it changes no
+verdict. The test is `fractionHoldsSeparator()` in
+`assets/js/lib/math/fraction-caret.mjs`: a comma inside parentheses or
+brackets, inside a braced group, or grouping a numeral's digits (`1,000`)
+is not one. It is every book's field, so no page says it (`math.md`,
+"Leaving a fraction is the field's line"). Tested on the function (three
+tests) and typed key by key into 2.7's `(r,\theta,z)` field in
+`tests/vectors-in-space.spec.mjs`. A square root and an exponent hold the
+caret the same way and have no line; none was reported.
+
+### Next
+
+Volume 3, Chapter 3, Vector-Valued Functions (four sections). Errata begin
+at 4934; rulings at 197.

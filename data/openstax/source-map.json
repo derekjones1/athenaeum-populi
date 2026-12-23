@@ -281,7 +281,7 @@
     "calculus-volume-2": {
       "bundle": "calculus-bundle",
       "contentPath": "content/math/calculus-volume-2",
-      "authoringStatus": "scaffolded",
+      "authoringStatus": "complete",
       "upstreamChapters": 7,
       "upstreamSections": 43,
       "localChapters": 7,

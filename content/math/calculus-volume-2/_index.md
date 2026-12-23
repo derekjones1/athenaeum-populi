@@ -5,7 +5,6 @@ prerequisites: [Calculus Volume 1]
 license: CC BY-NC-SA 4.0
 source: OpenStax Calculus Volume 2
 linkTitle: "Overview"
-authoring_status: scaffolded
 cascade:
   type: docs
 ---
@@ -16,11 +15,6 @@ Volume 1, repeated here so the volume can be read on its own — and goes on
 to the techniques of integration, first-order differential equations,
 infinite sequences and series, power series, and curves given by parametric
 equations and in polar coordinates.
-
-{{< callout type="warning" >}}
-  **This book is being written.** Chapters are published as they are
-  finished and verified; the list below shows what is planned.
-{{< /callout >}}
 
 {{< callout type="info" >}}
   **Prerequisites:** Calculus Volume 1, or comfort with limits and
@@ -54,3 +48,9 @@ equations and in polar coordinates.
 - **Parametric Equations and Polar Coordinates** — parametric equations, the
   calculus of parametric curves, polar coordinates, area and arc length in
   polar coordinates, and conic sections.
+
+## About this edition
+
+This book is adapted from **OpenStax Calculus Volume 2** by Gilbert Strang
+and Edwin “Jed” Herman, used under the terms of its **Creative Commons
+Attribution-NonCommercial-ShareAlike (CC BY-NC-SA 4.0)** license.

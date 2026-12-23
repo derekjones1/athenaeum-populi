@@ -94,3 +94,25 @@ test('the words rho, theta, and phi become the letters, and equations and triple
   expect(await typeAndCheck(page, triple, '(2,pi/3→,2)')).toBe('\\left(2,\\frac{\\pi}{3},2\\right)');
   await expectStatus(triple, 'correct');
 });
+
+test('a comma typed with the caret still under a fraction bar brings up the right-arrow line, and leaving the fraction takes it away', async ({ page }) => {
+  // The field's one line of typing help (lib/math/fraction-caret.mjs): shown
+  // while a denominator holds a loose comma or equals sign, before any Check.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const triple = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"]');
+  const help = triple.locator('.ap-fillin-help');
+  const field = triple.locator('math-field');
+  await focusMathField(page, field);
+  await page.keyboard.type('(2,pi/3', { delay: 20 });
+  await expect(help).toHaveText('');
+  await page.keyboard.type(',2)', { delay: 20 });
+  await expect(help).toHaveText(/right-arrow key/);
+  await triple.getByRole('button', { name: /check/i }).click();
+  await expect.poll(async () => triple.evaluate((el) => el.status)).not.toBe('correct');
+  await expect(help).toHaveText(/right-arrow key/);
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  expect(await typeAndCheck(page, triple, '(2,pi/3→,2)')).toBe('\\left(2,\\frac{\\pi}{3},2\\right)');
+  await expectStatus(triple, 'correct');
+  await expect(help).toHaveText('');
+});

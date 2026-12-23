@@ -68,8 +68,9 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   concerns the block. A block edited at the origin is derived and
   assembled again.
 - Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
-  seven chapters, 43 sections) is `scaffolded`; its PDF index is the
-  printed folio plus 8.
+  seven chapters, 43 sections, two Knowledge Checks) is `complete`
+  (December 22, 2026), so its pages are edited and re-reviewed under
+  `docs/re-review/README.md`; its PDF index is the printed folio plus 8.
 - Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
   seven chapters, 43 sections) is `scaffolded`; its PDF index is the
   printed folio plus 8.

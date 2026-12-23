@@ -27,6 +27,7 @@ import { mountHintToggle } from '../../lib/shared/hint-toggle.mjs';
 import { TONE } from '../../lib/shared/colors.mjs';
 import { focusGuard } from '../../lib/shared/focus.mjs';
 import { announceCorrect } from '../../lib/shared/item-events.mjs';
+import { fractionHoldsSeparator, FRACTION_CARET_HELP } from '../../lib/math/fraction-caret.mjs';
 
 
 const MESSAGES = {
@@ -120,7 +121,17 @@ class FillInElement extends HTMLElement {
     feedback.setAttribute('aria-live', 'polite');
     this.feedback = feedback;
 
-    wrap.append(form, feedback);
+    // --- typing help -------------------------------------------------------
+    // One line, shown only while it applies: a comma or an equals sign typed
+    // with the caret still under a fraction's bar (lib/math/fraction-caret.mjs).
+    // Its own polite region, so it is said once when it appears and the
+    // verdict line stays the verdict's.
+    const help = document.createElement('p');
+    help.className = 'ap-fillin-help';
+    help.setAttribute('role', 'status');
+    this.help = help;
+
+    wrap.append(form, help, feedback);
 
     // --- optional hint toggle --------------------------------------------
     // --- optional hint toggle (shared; see lib/shared/hint-toggle.mjs) ----
@@ -193,6 +204,7 @@ class FillInElement extends HTMLElement {
           return;
         }
         if (this.status !== 'idle') this._setStatus('idle');
+        this._showTypingHelp();
       });
 
       this.button.disabled = false;
@@ -202,6 +214,12 @@ class FillInElement extends HTMLElement {
       this.feedback.textContent = 'This exercise could not load. Please reload the page and try again.';
       this.feedback.style.color = COLOR.invalid;
     }
+  }
+
+  /** Show the typing help while the field holds what it describes; empty otherwise. */
+  _showTypingHelp() {
+    const text = !this.done && fractionHoldsSeparator(this.field.value ?? '') ? FRACTION_CARET_HELP : '';
+    if (this.help.textContent !== text) this.help.textContent = text;
   }
 
   _runCheck() {
@@ -322,6 +340,7 @@ class FillInElement extends HTMLElement {
       this.feedback.textContent = (status === 'form' && formMessage) || (status === 'incorrect' && missMessage) || MESSAGES[status] || '';
     }
     this.feedback.style.color = COLOR[status] || 'inherit';
+    this._showTypingHelp();
     if (status === 'correct') announceCorrect(this);
   }
 }

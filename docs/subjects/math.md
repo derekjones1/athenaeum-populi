@@ -1457,6 +1457,13 @@ Each explains a lint error or a grader behavior an author will still meet:
   notation, so `u>10` behind "write the solution in interval notation" tells
   the learner who types `(10,\infty)` to write it as an inequality. The lint requires an interval-shaped answer (every `\cup`-joined
   part opens with `[` or `(`) behind any interval-notation ask.
+- **Leaving a fraction is the field's line, not a page's.** MathLive keeps
+  the caret under the bar after `/`, so `(2,pi/3,2)` typed straight through
+  puts `,2)` in the denominator. While a denominator holds a loose comma or
+  equals sign the fill-in shows "Press the right-arrow key (→) to leave the
+  fraction before typing a comma or =." under the field, before any Check
+  (`assets/js/lib/math/fraction-caret.mjs`; typed in
+  `tests/vectors-in-space.spec.mjs`). No stem or typing line says it.
 - **Money and units on a bare-number key**. When
   `answer` is one bare number, `checkAnswer` drops a leading `\$` (the
   learner typing the price the page prints grades `correct`) and reports a

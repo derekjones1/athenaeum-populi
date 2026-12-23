@@ -373,6 +373,12 @@ math-field.ap-fillin-field::part(placeholder) {
   text-decoration: underline;
 }
 .ap-fillin-hint { font-size: 14px; color: var(--ap-muted, #6f6e69); margin: 8px 0 0; }
+/* The math field's typing help: one note under the field, present only while
+   it applies (fill-in.js), so an empty one takes no room. The colours are the
+   text field's guide's. */
+.ap-fillin-help { margin: 6px 0 0; font-size: 13px; line-height: 1.45; color: #6f6e69; }
+.ap-fillin-help:empty { margin: 0; }
+.dark .ap-fillin-help { color: #b0afa6; }
 
 /* --- Static figures (Graph, NumberLine, Figure) --------------------------- */
 /* Two delivery forms share the .ap-figure class and these rules: prerendered
