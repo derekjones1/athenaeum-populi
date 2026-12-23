@@ -227,7 +227,7 @@ Because the function is a multiple of a sine function, it is periodic with perio
 | $\tfrac{5\pi}{6}$ | $2$ | $\tfrac{11\pi}{6}$ | $-2$ |
 | | | $2\pi$ | $0$ |
 
-*Source note: the source prints 3.4 for the decimal value of $2\sqrt{3}$ in this table; $2\sqrt{3}=3.464\ldots$ rounds to 3.5.*
+*Source note:* the source prints 3.4 for the decimal value of $2\sqrt{3}$ in this table; $2\sqrt{3}=3.464\ldots$ rounds to 3.5.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"The graph of r = 4 sin θ on a polar grid: a circle of radius 2 resting on the pole, with the points (0, 0), (2√2, π/4), (4, π/2), and (2√2, 3π/4) marked.","xMin":-5.35,"xMax":5.35,"yMin":-5.35,"yMax":5.35,"unit":34,"grid":false,"xLabel":"","yLabel":"","xMarks":[{"at":1,"label":"1","italic":false},{"at":2,"label":"2","italic":false},{"at":3,"label":"3","italic":false},{"at":4,"label":"4","italic":false},{"at":5,"label":"5","italic":false}],"circles":[{"at":[0,0],"r":1,"faint":true},{"at":[0,0],"r":2,"faint":true},{"at":[0,0],"r":3,"faint":true},{"at":[0,0],"r":4,"faint":true},{"at":[0,0],"r":5,"faint":true},{"at":[0,2],"r":2}],"segments":[{"from":[-3.5355,-3.5355],"to":[3.5355,3.5355],"faint":true},{"from":[3.5355,-3.5355],"to":[-3.5355,3.5355],"faint":true}],"points":[{"at":[0,0]},{"at":[2,2]},{"at":[0,4]},{"at":[-2,2]}],"texts":[{"at":[-0.15,-0.5],"text":"(0, 0)","anchor":"end"},{"at":[2.2,1.9],"text":"(2√2, π/4)"},{"at":[0.15,4.3],"text":"(4, π/2)"},{"at":[-2.2,1.9],"text":"(2√2, 3π/4)","anchor":"end"},{"at":[1.65,3.4],"text":"r = 4 sin θ"}]}
@@ -778,7 +778,7 @@ all three
 none of the three
 {{< /multiplechoice >}}
 
-*Source note: the source gives no range for $\theta$ in the exercise on $r=2\theta,$ and its answer is for the part of the spiral its graph shows, $\theta\ge0.$ The range is stated here because it changes the answer.*
+*Source note:* the source gives no range for $\theta$ in the exercise on $r=2\theta,$ and its answer is for the part of the spiral its graph shows, $\theta\ge0.$ The range is stated here because it changes the answer.
 
 {{< multiplechoice
   question="Sketch a graph of the polar equation $r^2=4\cos(2\theta)$ and identify any symmetry. The graph is symmetric about which of the polar axis, the line $\theta=\tfrac{\pi}{2},$ and the pole?"

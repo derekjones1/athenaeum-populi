@@ -67,7 +67,7 @@ test('an unclosed or empty mark: a prefix still measures, and a builder refuses 
   for (const bad of ['a_{N', 'a_{}', 'x^{', MATHBF(''), `${BS}mathbf{v`, `a_{${BS}mathbf{T}`]) {
     assert.throws(() => labelRuns(bad, { strict: true }), /never closed|is empty/, bad);
     assert.throws(() => buildGraph({ ...GRID, texts: [{ at: [2, 2], text: bad }] }), /never closed|is empty/, `graph ${bad}`);
-    assert.throws(() => buildFigure({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, texts: [{ at: [2, 2], text: bad }] }), /never closed|is empty/, `figure ${bad}`);
+    assert.throws(() => buildFigure({ ariaLabel: 'x.', texts: [{ at: [2, 2], text: bad }] }), /never closed|is empty/, `figure ${bad}`);
     assert.throws(() => buildSpace({ ariaLabel: 'x.', texts: [{ at: [1, 1, 1], text: bad }] }), /never closed|is empty/, `space ${bad}`);
   }
 });
@@ -163,9 +163,9 @@ test('the serialized figure: one <text>, its runs set without white space, at th
   const spec = { ...GRID, texts: [{ at: [2, 3], text: 'a_{N}', fontSize: 14 }, { at: [4, 3], text: 'V_x = -V_{0y}', italic: true, anchor: 'middle' }, { at: [6, 3], text: 'x₀' }] };
   const svg = toSvgString(spec);
   assert.match(textOf(svg, '>a<'), /<text x="[\d.]+" y="[\d.]+" font-size="14" fill="currentColor">a<tspan font-size="10\.5" dy="3\.5">N<\/tspan><\/text>$/);
-  assert.match(textOf(svg, '>V<'), /font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">V<tspan font-size="9\.75" dy="3\.25">x<\/tspan><tspan dy="-3\.25"> = −V<\/tspan><tspan font-size="9\.75" dy="3\.25">0y<\/tspan><\/text>$/);
+  assert.match(textOf(svg, '>V<'), /font-size="13" fill="currentColor" text-anchor="middle" font-style="italic">V<tspan font-size="9\.75" dy="3\.25">x<\/tspan><tspan dy="-3\.25" font-style="normal"> = −<\/tspan>V<tspan font-size="9\.75" dy="3\.25" font-style="normal">0<\/tspan><tspan font-size="9\.75">y<\/tspan><\/text>$/);
   assert.match(textOf(svg, 'x₀'), />x₀<\/text>$/, 'a Unicode subscript is still the character');
-  assert.equal((svg.match(/<tspan/g) ?? []).length, 4);
+  assert.equal((svg.match(/<tspan/g) ?? []).length, 5);
   // a wide figure shown narrow scales its fonts up (the two-entry subscript of 3.4 held at scale 1 only):
   // the script and its shift are fractions of the size the label is drawn at
   const wide = textOf(toSvgString({ ...GRID, xMax: 30, texts: [{ at: [2, 3], text: 'a_{N}', fontSize: 14 }] }), '>a<');
@@ -175,7 +175,7 @@ test('the serialized figure: one <text>, its runs set without white space, at th
   // every label path the engine has: a point's label, a mark, a line's label, a figure's texts, a space figure's
   const paths = toSvgString({ ...GRID, points: [{ at: [2, 2], label: 'P_{1}' }], xMarks: [{ at: 3, label: 'x_{N}' }], lines: [{ slope: 0.5, intercept: 1, label: 'y_{T}' }] });
   for (const piece of ['>P<tspan', '>x<tspan', '>y<tspan']) assert.ok(paths.includes(piece), piece);
-  assert.ok(toSvgString({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, texts: [{ at: [2, 2], text: 'a_{T}' }] }, { builder: buildFigure }).includes('>a<tspan font-size='));
+  assert.ok(toSvgString({ ariaLabel: 'x.', texts: [{ at: [2, 2], text: 'a_{T}' }] }, { builder: buildFigure }).includes('>a<tspan font-size='));
   const space = toSvgString({ ariaLabel: 'x.', vectors: [{ to: [1, 2, 2], label: 'v_{y}' }], texts: [{ at: [1, 1, 1], text: `a_{${MATHBF('N')}}`, italic: true }] }, { builder: buildSpace });
   assert.match(space, /font-weight="bold">v<tspan font-size="[\d.]+" dy="[\d.]+">y<\/tspan><\/text>/);
   assert.match(space, /font-style="italic">a<tspan font-size="[\d.]+" dy="[\d.]+" font-weight="bold" font-style="normal">N<\/tspan><\/text>/);
@@ -215,7 +215,7 @@ test('"bold": true on a texts entry of a graph and of a figure prints bold and m
   const right = (g) => { const [x, , w] = g.viewBox.split(' ').map(Number); return x + w; };
   assert.ok(right(bold) > right(plain), 'the fit pass reserves the bold width');
   assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 2], text: 'T', bold: true, italic: true }] }), /font-style="italic" font-weight="bold">T<\/text>/);
-  const fig = buildFigure({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, texts: [{ at: [2, 2], text: 'N', bold: true }, { at: [1, 1], text: 'r' }] });
+  const fig = buildFigure({ ariaLabel: 'x.', texts: [{ at: [2, 2], text: 'N', bold: true }, { at: [1, 1], text: 'r' }] });
   assert.deepEqual(fig.els.filter((e) => e.tag === 'text').map((e) => e.attrs.fontWeight), ['bold', undefined]);
   // an auto-placed label keeps clear of a bold text by its bold box
   const placed = (bold) => buildGraph({ ...GRID, texts: [{ at: [2, 2], text: 'T', bold }] });
@@ -253,12 +253,12 @@ test('the italic correction: room between a leaning italic letter and a superscr
     { text: 't', attrs: { fontStyle: 'italic' } }, { text: '2', attrs: { fontSize: '15', dx: '2', dy: '-7.6' } }, { text: ')', attrs: { dy: '7.6' } },
   ]);
   assert.deepEqual(labelSpans(`(${MATHIT('t')})`, 20), [{ text: '(', attrs: null }, { text: 't', attrs: { fontStyle: 'italic' } }, { text: ')', attrs: { dx: '1.6' } }]);
-  assert.deepEqual(labelSpans('t^{2}', 20, { italic: true })[1].attrs, { fontSize: '15', dx: '2', dy: '-7.6' });
+  assert.deepEqual(labelSpans('t^{2}', 20, { italic: true })[1].attrs, { fontSize: '15', dx: '2', dy: '-7.6', fontStyle: 'normal' });
   close(measureTextWidth(`${MATHIT('t')}^{2})`, 20), measureTextWidth('t)', 20) + SCRIPT_SCALE * measureTextWidth('2', 20) + 20 * ITALIC_SUP_GAP);
   close(measureTextWidth(`(${MATHIT('t')})`, 20), measureTextWidth('(t)', 20) + 20 * ITALIC_UPRIGHT_GAP);
   close(measureTextWidth('t^{2}', 20, { italic: true }) - measureTextWidth('t^{2}', 20), 20 * (ITALIC_SUP_GAP + 0.12));
   // both renderers pass the label's own style
-  assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 3], text: 't^{2}', italic: true, fontSize: 20 }] }), /font-style="italic">t<tspan font-size="15" dx="2" dy="-7\.6">2<\/tspan>/);
+  assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 3], text: 't^{2}', italic: true, fontSize: 20 }] }), /font-style="italic">t<tspan font-size="15" dx="2" dy="-7\.6" font-style="normal">2<\/tspan>/);
   assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 3], text: 't^{2}', fontSize: 20 }] }), />t<tspan font-size="15" dy="-7\.6">2<\/tspan>/);
 });
 
@@ -269,34 +269,37 @@ test('an exponent clears an italic letter: by the mark or as a character, by \\m
   for (const ch of ['x', 'y', 'v', 'r', 'θ', 'n', 'f', 'T', '2', ')']) {
     const plain = measureTextWidth(ch, S), two = measureTextWidth('²', S), sup = SCRIPT_SCALE * measureTextWidth('2', S), end = 0.12 * S;
     const gap = 'fT'.includes(ch) ? ITALIC_SUP_GAP : ITALIC_LOW_SUP_GAP;
+    const own = '2)'.includes(ch) ? 0 : gap; // in an italic label a digit and a bracket are upright, and lean into nothing
     close(measureTextWidth(`${MATHIT(ch)}^{2}`, S), plain + sup + gap * S, `${ch}^{2} by the run`);
-    close(measureTextWidth(`${ch}^{2}`, S, { italic: true }), plain + sup + gap * S + end, `${ch}^{2} in an italic label`);
-    close(measureTextWidth(`${ch}²`, S, { italic: true }), plain + two + ITALIC_RAISED_GAP * S + end, `${ch}² in an italic label`);
+    close(measureTextWidth(`${ch}^{2}`, S, { italic: true }), plain + sup + own * S + end, `${ch}^{2} in an italic label`);
+    close(measureTextWidth(`${ch}²`, S, { italic: true }), plain + two + (own ? ITALIC_UPRIGHT_RAISED_GAP : 0) * S + end, `${ch}² in an italic label`);
     close(measureTextWidth(`${MATHIT(ch)}²`, S), plain + two + ITALIC_UPRIGHT_RAISED_GAP * S, `${ch}² after the run`);
     close(measureTextWidth(MATHIT(`${ch}²`), S), plain + two + ITALIC_RAISED_GAP * S + end, `${ch}² inside the run`);
   }
   // drawn where it is measured
   assert.deepEqual(labelSpans(`${MATHIT('x')}^{2} + 1`, S)[1], { text: '2', attrs: { fontSize: '15', dx: '2.6', dy: '-7.6' } });
-  assert.deepEqual(labelSpans('x² + y² = 1', S, { italic: true }), [{ text: 'x', attrs: null }, { text: '² + y', attrs: { dx: '1' } }, { text: '² = 1', attrs: { dx: '1' } }]);
+  assert.deepEqual(labelSpans('x² + y² = 1', S, { italic: true }), [
+    { text: 'x', attrs: null }, { text: '² + ', attrs: { dx: '2.6', fontStyle: 'normal' } }, { text: 'y', attrs: null },
+    { text: '² = 1', attrs: { dx: '2.6', fontStyle: 'normal' } },
+  ]);
   assert.deepEqual(labelSpans(`${MATHIT('x')}² = 1`, S)[1], { text: '² = 1', attrs: { dx: '2.6' } });
   // an upright label, a two-digit exponent, a power of nothing: as before
   assert.equal(labelSpans('x² + 1', S), null);
-  assert.equal(labelSpans(' ²', S, { italic: true }), null);
-  assert.deepEqual(labelSpans('x¹²', S, { italic: true }), [{ text: 'x', attrs: null }, { text: '¹²', attrs: { dx: '1' } }]);
+  assert.deepEqual(labelSpans(' ²', S, { italic: true }), [{ text: ' ²', attrs: { fontStyle: 'normal' } }]);
+  assert.deepEqual(labelSpans('x¹²', S, { italic: true }), [{ text: 'x', attrs: null }, { text: '¹²', attrs: { dx: '2.6', fontStyle: 'normal' } }]);
   assert.deepEqual(runGaps(labelRuns(`${MATHIT('x')}_{0}`)), [0, 0]);
 });
 
 test('"italic": true on a texts entry of a figure prints italic and measures italic, as in a graph', () => {
-  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4 };
+  const FIG = { ariaLabel: 'x.' };
   const fig = buildFigure({ ...FIG, texts: [{ at: [2, 2], text: 'h', italic: true }, { at: [1, 1], text: 'θ', italic: true, bold: true }, { at: [3, 3], text: 'cliff' }] });
   assert.deepEqual(fig.els.filter((e) => e.tag === 'text').map((e) => [e.attrs.fontStyle, e.attrs.fontWeight]), [['italic', undefined], ['italic', 'bold'], [undefined, undefined]]);
   assert.match(toSvgString({ ...FIG, texts: [{ at: [2, 2], text: 'h', italic: true }] }, { builder: buildFigure }), /font-style="italic">h<\/text>/);
   // the fit pass reserves the slant at the right edge
   const right = (italic) => { const [x, , w] = buildFigure({ ...FIG, texts: [{ at: [4, 2], text: 'hhhhhhhhhhhhhhhhhhhh', dx: 40, italic }] }).viewBox.split(' ').map(Number); return x + w; };
   assert.ok(right(true) > right(false), `${right(true)} against ${right(false)}`);
-  // a figure's texts are the figure's size: fontSize is not read here (two finished figures carry it)
-  const sized = buildFigure({ ...FIG, texts: [{ at: [2, 2], text: 'h', fontSize: 30 }, { at: [1, 1], text: 'k' }] }).els.filter((e) => e.tag === 'text');
-  assert.equal(sized[0].attrs.fontSize, sized[1].attrs.fontSize);
+  // a figure's texts are the figure's size: fontSize is a graph's key
+  assert.throws(() => buildFigure({ ...FIG, texts: [{ at: [2, 2], text: 'h', fontSize: 30 }] }), /texts\[0\]: unknown key "fontSize" \(a figure's texts are the figure's size/);
 });
 
 const TOOL = new URL('./check-figure-overlaps.mjs', import.meta.url).pathname;
@@ -327,7 +330,7 @@ test('the readability gate reads a marked label at its drawn width and reach', (
   assert.equal(bold(false).code, 0, bold(false).out);
   assert.equal(bold(true).code, 1, 'ten bold capitals reach the segment');
   // an italic text of a figure is read with its slant: "l" at the figure's size ends 1.56px sooner upright
-  const slant = (italic) => check({ ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 100, maxWidth: 800, segments: [{ from: [2, 1], to: [2, 3] }], texts: [{ at: [2, 2], text: 'llllllllll', dx: -30, italic }] }, 'figure');
+  const slant = (italic) => check({ ariaLabel: 'x.', unit: 100, maxWidth: 800, segments: [{ from: [2, 1], to: [2, 3] }], texts: [{ at: [2, 2], text: 'llllllllll', dx: -30, italic }] }, 'figure');
   assert.match(slant(false).out, /1 spec-first figure\(s\) checked: 1 clean/);
   assert.match(slant(true).out, /1 spec-first figure\(s\) checked: 0 clean, 0 with real overlaps, 1 with only/, 'the slant grazes the segment');
 });
@@ -344,7 +347,7 @@ test('a fraction is cut out of its line, with the other marks left in its parts'
 });
 
 test('a malformed fraction is refused by every builder, and a prefix still measures', () => {
-  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4 };
+  const FIG = { ariaLabel: 'x.' };
   for (const [text, why] of [
     [`${BS}frac{a}`, /needs a denominator/], [`${BS}frac{a} {b}`, /needs a denominator/], [`${BS}frac{a}{b`, /never closed/], [`${BS}frac{a`, /never closed/],
     [FRAC('', 'b'), /empty numerator or denominator/], [FRAC('a', ' '), /empty numerator or denominator/], [FRAC(FRAC('a', 'b'), 'c'), /does not nest/],
@@ -379,7 +382,7 @@ test('a fraction is as wide as its wider part and reaches over and under its lin
 });
 
 test('a fraction is drawn as its two lines centred on a bar, in both renderers', () => {
-  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 40 };
+  const FIG = { ariaLabel: 'x.', unit: 40 };
   const spec = { ...FIG, texts: [{ at: [2, 2], text: `z = ${FRAC('∂z', 'x_{0}')}${FRAC('dx', 'dt')}`, anchor: 'middle', italic: true }] };
   const built = buildFigure(spec);
   assert.equal(built.els.filter((e) => e.tag === 'text').length, 1, 'the flat list keeps one label');
@@ -426,7 +429,7 @@ test('a label the engine places clears its point with the fraction\'s own reach'
 });
 
 test('the readability gate reads a fraction at its height and width', () => {
-  const FIG = { ariaLabel: 'x.', xMin: 0, xMax: 4, yMin: 0, yMax: 4, unit: 100, maxWidth: 800 };
+  const FIG = { ariaLabel: 'x.', unit: 100, maxWidth: 800 };
   // a stroke 12 px over the baseline of a 13px label: over "x", through a numerator
   const over = (text) => check({ ...FIG, segments: [{ from: [1, 2.12], to: [3, 2.12] }], texts: [{ at: [2, 2], text }] }, 'figure');
   assert.match(over('x').out, /1 clean/, over('x').out);
@@ -470,4 +473,46 @@ test('figure-split-subscript: a subscript set as a second texts entry is refused
   assert.deepEqual(split(`{${PEND},"texts":[{"at":[-1.88,-5.68],"text":"${BS}${BS}mathit{θ} = −${BS}${BS}mathit{θ}_{max}","anchor":"end"}]}`, 'figure'), []);
   assert.deepEqual(split(`{${BARE},"texts":[{"at":[2,3],"text":"v"},{"at":[3,2.9],"text":"0","fontSize":9}]}`), []);
   assert.deepEqual(split(`{${BARE},"texts":[{"at":[2,3],"text":"v"},{"at":[2.27,2],"text":"0","fontSize":9}]}`), []);
+});
+
+// Calculus Volume 3, 6.2 (December 23, 2026): "italic": true slanted the Δ, the
+// subscript 1 of Δs₁, and every bracket. Set mathematics slants the letters alone.
+test('in an italic label only the letters slant: every other class stands upright, in the base and in the scripts', () => {
+  const S = 20;
+  const spans = (label) => labelSpans(label, S, { italic: true }) ?? [{ text: label, attrs: null }];
+  const upright = (label) => spans(label).filter((s) => s.attrs?.fontStyle === 'normal').map((s) => s.text.trim());
+  const slanted = (label) => spans(label).filter((s) => s.attrs?.fontStyle !== 'normal').map((s) => s.text.trim());
+  const cases = {
+    'digits and capital Greek': [['Δs_{1}', ['Δ', '1']], ['N = 1,000', ['= 1,000']], ['C₁ + Σa_{Ω}', ['₁ + Σ', 'Ω']], ['f⁻¹', ['⁻¹']]],
+    'brackets and bars': [['f(x)', ['(', ')']], ['[a, b)', ['[', ',', ')']], ['⟨a, b⟩', ['⟨', ',', '⟩']], ['{t | t > 0}', ['{', '|', '> 0}']]],
+    'operators and relations': [['a + b', ['+']], ['x − y', ['−']], ['a = b', ['=']], ['a < b', ['<']], ['a > b', ['>']], ['a · b × c', ['·', '×']], ['l/w', ['/']], ['L ≤ R', ['≤']], ['P_{i−1}^{*}', ['−1', '*']], ['∇f', ['∇']], ['√x', ['√']]],
+    'commas and primes': [['x, y', [',']], ['f′', ['′']], ['r″', ['″']], ["g'", ["'"]]],
+    'function names': [['ln x', ['ln']], ['2sin(4x)', ['2sin(4', ')']], ['y = cos θ', ['= cos']], ['arctan x', ['arctan']]],
+  };
+  for (const [name, list] of Object.entries(cases)) for (const [label, want] of list) assert.deepEqual(upright(label), want, `${name}: ${label}`);
+  // letters, small Greek, ∂, and plain words: the engine cannot tell a word from a product, and leaves both slanted
+  for (const label of ['x', 'PQ', 'xSF', 'θ', '∂z', 'dx', 'Curve', 'Slope of', 'cost', 'since', 'Farmer’s cost', 'xₙ']) assert.deepEqual(slanted(label), [label], label);
+  assert.equal(labelSpans('Slope of', S, { italic: true }), null, 'a label of letters alone is written as before');
+  assert.deepEqual(slanted('Price (p)'), ['Price', 'p']);
+  assert.deepEqual(upright(MATHIT('Δ2)')), [], 'a \\mathit run is the author’s word');
+  assert.equal(labelSpans('f(x) = 2', S), null, 'an upright label is untouched');
+  // the room a leaning letter needs, and none where nothing meets the lean
+  const dx = (label, k = 1) => spans(label)[k].attrs?.dx;
+  assert.equal(dx('f(x)'), '1.6'); assert.equal(dx('x(t)'), undefined);
+  assert.equal(dx('f′'), '2'); assert.equal(dx('x′'), '1'); assert.equal(dx('π/2'), '2');
+  for (const label of ['P₁', 'C_{1}', 'P, Q', 'P+Q']) assert.equal(dx(label), undefined, label);
+  // measured where it is drawn
+  close(measureTextWidth('f(x)', S, { italic: true }), measureTextWidth('f(x)', S) + (ITALIC_UPRIGHT_GAP + 0.12) * S);
+  // a fraction's parts, and a mark on an axis
+  assert.match(toSvgString({ ...GRID, texts: [{ at: [2, 2], text: FRAC('Δy', 'Δx'), italic: true }] }), /font-style="normal">Δ<\/tspan>y<\/text>/);
+  assert.match(toSvgString({ ...GRID, xMarks: [{ at: 2, label: 'x_{0}' }] }), />x<tspan font-size="[\d.]+" dy="[\d.]+" font-style="normal">0<\/tspan>/);
+});
+
+test('a bar in an italic label is the drawn bar, clear of a leaning letter; beside an unmeasured character it is the font’s own', () => {
+  const rects = (text, italic) => buildGraph({ ...GRID, texts: [{ at: [1, 2], text, italic, fontSize: 20 }] }).els.filter((e) => e.tag === 'rect').map((e) => +e.attrs.x);
+  const [up, it] = [rects('|x|', false), rects('|x|', true)];
+  assert.equal(it.length, 2);
+  it.forEach((x, k) => close(x, up[k], 0.02));
+  assert.ok(rects('|f|', true)[1] - rects('|f|', false)[1] > 1, 'room after a slanted f');
+  assert.equal(rects('|z₂ − z₁|', true).length, 0);
 });

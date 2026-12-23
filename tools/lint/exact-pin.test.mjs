@@ -58,4 +58,6 @@ test('a page outside the scope is not flagged', () => {
   assert.equal(pinErrors(src, 'content/math/precalculus/02-x/01-y.md').length, 0);
   assert.equal(pinErrors(src, 'content/life-health-sciences/biology/01-x/01-y.md').length, 0);
   assert.equal(exactPinInScope('content\\math\\calculus-volume-1\\01-x\\01-y.md'), true);
+  assert.equal(exactPinInScope('content/math/calculus-volume-2/03-x/01-y.md'), true);
+  assert.equal(exactPinInScope('content/math/calculus-volume-3/06-x/02-y.md'), true);
 });

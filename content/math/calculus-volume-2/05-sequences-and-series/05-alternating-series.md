@@ -150,7 +150,7 @@ satisfying the hypotheses of the alternating series test. Let $S$ denote the sum
 
 $$|R_N|=|S-S_N|\le|S_{N+1}-S_N|=b_{N+1}.$$
 
-*Source note: the source prints the last subscript in this line as $n+1;$ the term that separates $S_N$ from $S_{N+1}$ has the subscript $N+1,$ as in the theorem below.*
+*Source note:* the source prints the last subscript in this line as $n+1;$ the term that separates $S_N$ from $S_{N+1}$ has the subscript $N+1,$ as in the theorem below.
 
 {{< callout type="info" >}}
 **Remainders in Alternating Series**
@@ -496,7 +496,7 @@ no
   hint="Find $N$ first, then add that many terms, with their signs, and round only at the end."
 >}}
 
-*Source note: the source prints this partial sum to six decimal places, cut off rather than rounded; one more place is asked for here.*
+*Source note:* the source prints this partial sum to six decimal places, cut off rather than rounded; one more place is asked for here.
 
 {{< fillin
   question="Use the estimate $|R_N|\le b_{N+1}$ to find a value of $N$ that guarantees that the partial sum $S_N=\sum_{n=2}^N(-1)^{n+1}b_n$ of the alternating series $\sum_{n=2}^{\infty}(-1)^{n+1}b_n$ differs from the infinite sum by at most the given error: $b_n=1/\ln(n),$ $n\ge2,$ error $<10^{-1}.$ Enter the smallest whole number $N$ for which $b_{N+1}<10^{-1}.$"
@@ -554,7 +554,7 @@ no
   hint="Find the number of terms first, then add them with a calculator and round only at the end."
 >}}
 
-*Source note: the source’s answer key drops a digit from this partial sum; the answer here is the sum of the terms.*
+*Source note:* the source’s answer key drops a digit from this partial sum; the answer here is the sum of the terms.
 
 {{< fillin
   question="The following alternating series converges to the given multiple of $\pi:$ $\tfrac{\pi}{\sqrt{12}}=\sum_{k=0}^{\infty}\tfrac{(-3)^{-k}}{2k+1}.$ With $S_N=\sum_{k=0}^N\tfrac{(-3)^{-k}}{2k+1},$ find the value of $N$ predicted by the remainder estimate such that $S_N$ accurately approximates the left-hand side to within the given error, error $<0.0001.$ Enter the minimum $N$ for which the error bound holds."
@@ -572,11 +572,11 @@ no
   hint="Find $N$ first, then add the terms from $k=0$ through $k=N,$ with their signs, and round only at the end."
 >}}
 
-*Source note: the value printed in the source’s answer key leaves out the last term, the one with $k=N,$ for the $N$ it names; the answer here includes that term.*
+*Source note:* the value printed in the source’s answer key leaves out the last term, the one with $k=N,$ for the $N$ it names; the answer here includes that term.
 
 The *Euler transform* rewrites $S=\sum_{n=0}^{\infty}(-1)^nb_n$ as $S=\sum_{n=0}^{\infty}(-1)^n2^{-n-1}\sum_{m=0}^n(-1)^m\binom{n}{m}b_{n-m}.$ For the alternating harmonic series, it takes the form $\ln(2)=\sum_{n=1}^{\infty}\tfrac{(-1)^{n-1}}{n}=\sum_{n=1}^{\infty}\tfrac{1}{n2^n}.$
 
-*Source note: the source omits the factor $(-1)^m$ from the inner sum; without it the formula does not give $\ln(2)$ for the alternating harmonic series.*
+*Source note:* the source omits the factor $(-1)^m$ from the inner sum; without it the formula does not give $\ln(2)$ for the alternating harmonic series.
 
 {{< fillin
   question="Compute partial sums of $\sum_{n=1}^{\infty}\tfrac{1}{n2^n}$ until they approximate $\ln(2)$ accurate to within $0.0001.$ How many terms are needed? Enter the smallest whole number of terms."
@@ -727,7 +727,7 @@ $12\sum_{n=1}^{\infty}\tfrac{(-1)^{n-1}}{n^2}$
 {{< /multiplechoice >}}
 {{< /followup >}}
 
-*Source note: in this exercise the source prints the letter $S$ and the coefficient of the alternating series in each other’s places; they are put back here.*
+*Source note:* in this exercise the source prints the letter $S$ and the coefficient of the alternating series in each other’s places; they are put back here.
 
 {{< multiplechoice
   question="If $\sum_{n=1}^N(-1)^{n-1}\tfrac{1}{n}\to\ln2,$ what is $1+\tfrac{1}{3}+\tfrac{1}{5}-\tfrac{1}{2}-\tfrac{1}{4}-\tfrac{1}{6}+\tfrac{1}{7}+\tfrac{1}{9}+\tfrac{1}{11}-\tfrac{1}{8}-\tfrac{1}{10}-\tfrac{1}{12}+\cdots?$"

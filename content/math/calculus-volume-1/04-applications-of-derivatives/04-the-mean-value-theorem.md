@@ -112,7 +112,7 @@ Rolle’s theorem is a special case of the Mean Value Theorem. In Rolle’s theo
 
 *The Mean Value Theorem says that for a function that meets its conditions, at some point the tangent line has the same slope as the secant line between the ends. For this function, there are two values $c_1$ and $c_2$ such that the tangent line to $f$ at $c_1$ and $c_2$ has the same slope as the secant line.*
 
-*Source note: the source art sets its mark for $c_1$ near the lowest point of the curve, where the tangent line is not parallel to the secant line; $c_1$ is marked here where the tangent line is parallel to the secant line.*
+*Source note:* the source art sets its mark for $c_1$ near the lowest point of the curve, where the tangent line is not parallel to the secant line; $c_1$ is marked here where the tangent line is parallel to the secant line.
 
 {{< callout type="info" >}}
 **Mean Value Theorem**
@@ -518,7 +518,7 @@ By the Mean Value Theorem, there is a time
 Car 1 and Car 2 are traveling at the same speed
 {{< /selfcheck >}}
 
-*Source note: the source prints this proof as the answer to the exercise on $y=\csc^2x$ and $y=\cot^2x;$ it proves the two-cars exercise, and is given here as that exercise’s model answer.*
+*Source note:* the source prints this proof as the answer to the exercise on $y=\csc^2x$ and $y=\cot^2x;$ it proves the two-cars exercise, and is given here as that exercise’s model answer.
 
 ### State three important consequences of the Mean Value Theorem
 

@@ -76,7 +76,7 @@ iii. There exists a real number $R>0$ such that the series converges if $|x-a|<R
 
 Suppose that the power series is centered at $a=0.$ (For a series centered at a value of $a$ other than zero, the result follows by letting $y=x-a$ and considering the series $\sum_{n=0}^{\infty}c_ny^n.$) We must first prove the following fact:
 
-*Source note: the source starts the series in $y$ at $n=1,$ which leaves out the constant term $c_0;$ it starts at $n=0$ here, as the series in the theorem does.*
+*Source note:* the source starts the series in $y$ at $n=1,$ which leaves out the constant term $c_0;$ it starts at $n=0$ here, as the series in the theorem does.
 
 If there exists a real number $d\ne0$ such that $\sum_{n=0}^{\infty}c_nd^n$ converges, then the series $\sum_{n=0}^{\infty}c_nx^n$ converges absolutely for all $x$ such that $|x|<|d|.$
 
@@ -380,7 +380,7 @@ only at $x=0$ and $x=0.000001$
 only at $x=0,$ $x=0.000001,$ and $x=5.99$
 {{< /multiplechoice >}}
 
-*Source note: the source’s printed answer to this exercise is corrected here; the list of points it gives does not agree with the interval it gives.*
+*Source note:* the source’s printed answer to this exercise is corrected here; the list of points it gives does not agree with the interval it gives.
 
 In the following exercises, suppose that $\left|\tfrac{a_{n+1}}{a_n}\right|\to1$ as $n\to\infty.$ Enter exact values.
 
@@ -519,7 +519,7 @@ Use the next exercise to find the radius of convergence of the given series in t
 {{< selfcheck question="Explain why, if $|a_n|^{1/n}\to r>0,$ then $|a_nx^n|^{1/n}\to|x|r<1$ whenever $|x|<\tfrac{1}{r}$ and, therefore, the radius of convergence of $\sum_{n=1}^{\infty}a_nx^n$ is $R=\tfrac{1}{r}.$" hint="Take the $n\text{th}$ root of $|a_nx^n|$ with $x$ held fixed, and apply the root test on each side of $\tfrac{1}{r}.$" >}}
 $|a_nx^n|^{1/n}=|a_n|^{1/n}|x|\to|x|r$ as $n\to\infty$ and $|x|r<1$ when $|x|<\tfrac{1}{r}.$ Therefore, $\sum_{n=1}^{\infty}a_nx^n$ converges when $|x|<\tfrac{1}{r}$ by the $n\text{th}$ root test. When $|x|>\tfrac{1}{r},$ the limit $|x|r$ is greater than $1,$ and the series diverges by the same test, so $R=\tfrac{1}{r}.$
 
-*Source note: the source’s answer stops at convergence; the last sentence is added here, because a radius of convergence also needs the series to diverge beyond it.*
+*Source note:* the source’s answer stops at convergence; the last sentence is added here, because a radius of convergence also needs the series to diverge beyond it.
 ===CHECKS===
 |a_n|^{1/n}|x| → |x|r as n → ∞
 the series converges when |x| < 1/r by the nth root test
@@ -541,7 +541,7 @@ the series diverges when |x| > 1/r by the same test
   hint="Take the $n\text{th}$ root of the absolute value of the $n\text{th}$ term, and find its limit with $x$ held fixed."
 >}}
 
-*Source note: the source prints a stray “$a_n=$” inside this series.*
+*Source note:* the source prints a stray “$a_n=$” inside this series.
 
 In the following exercise, find the interval of convergence.
 
@@ -553,7 +553,7 @@ In the following exercise, find the interval of convergence.
   hint="Let $y=2x-1,$ and find the values of $x$ that put $y$ in the interval where $p(y)$ converges."
 >}}
 
-*Source note: the source’s printed answer to this exercise is corrected here; it does not follow the endpoints of the interval given for $p(x).$*
+*Source note:* the source’s printed answer to this exercise is corrected here; it does not follow the endpoints of the interval given for $p(x).$
 
 In the following exercises, suppose that $p(x)=\sum_{n=0}^{\infty}a_nx^n$ satisfies $\lim_{n\to\infty}\tfrac{a_{n+1}}{a_n}=1$ where $a_n\ge0$ for each $n.$ Use the comparison test when appropriate.
 
@@ -673,7 +673,7 @@ In the following exercise, explain your reasoning.
 {{< selfcheck question="Suppose that $p(x)=\sum_{n=0}^{\infty}a_nx^n$ such that $a_n=0$ if $n$ is odd. Explain why $p(x)=p(-x).$" hint="Write out which powers of $x$ are left in the series, and see what replacing $x$ by $-x$ does to each." >}}
 We can rewrite $p(x)=\sum_{n=0}^{\infty}a_{2n}x^{2n}$ and $p(x)=p(-x)$ since only even powers of $x$ remain, $p(x)$ is an even function, for which, by definition $p(x)=p(-x).$
 
-*Source note: the source writes this series with the odd subscripts and exponents $2n+1,$ the terms that are zero here.*
+*Source note:* the source writes this series with the odd subscripts and exponents $2n+1,$ the terms that are zero here.
 ===CHECKS===
 only even powers of x remain
 p(x) is an even function

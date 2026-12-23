@@ -22144,6 +22144,1727 @@
       "status": "correct-local-source-defect",
       "errataEntry": 5177,
       "rationale": "The source does not say that the mass integral is in cylindrical coordinates, on which the printed answer depends; the stem says so, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793522409"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5178,
+      "rationale": "The printed answer is the force for units of 10^8 meters; the question uses meters, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793609901"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5179,
+      "rationale": "The printed answer does not fit the printed field; the page asks the field it fits, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167794056759"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5180,
+      "rationale": "One component of the printed derivative is wrong; the page keys e^t, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793932094"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5181,
+      "rationale": "The source computes the dot product with the opposite of the field’s vector; the page uses the field’s own, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793720015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5182,
+      "rationale": "The source names the wrong function; the page writes h, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793432372"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5183,
+      "rationale": "The potential is that of a line of charge on the z-axis; the page says so, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167794060214"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5184,
+      "rationale": "The link names the wrong figure; the page names the right one, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793384700"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5185,
+      "rationale": "The link names the wrong figure; the page names the right one, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793378664"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5186,
+      "rationale": "The source breaks the item into a fragment; the page prints one sentence, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793584400"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5187,
+      "rationale": "Punctuation corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793419791"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5188,
+      "rationale": "The source writes one-variable functions; the page writes f = g + C, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167794136730",
+        "fs-id1167793514871"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5190,
+      "rationale": "Two field letters printed without bold are set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53989",
+      "sourceElementIds": [
+        "fs-id1167793629405"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5191,
+      "rationale": "The printed component is truncated; the page keys the rounded value, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794330401"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5192,
+      "rationale": "Typographical slips corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_02_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5193,
+      "rationale": "The art’s axis numbers do not fit its marks; the page numbers the axis anew, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794210535"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5194,
+      "rationale": "The sentence is shortened to what it says of the function, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793300195"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5195,
+      "rationale": "Punctuation corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793925124"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5196,
+      "rationale": "The hint names the wrong version of the formula; the page names the right one, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793366060"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5197,
+      "rationale": "The missing equals sign is supplied, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794160237"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5198,
+      "rationale": "The range and the point are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794127155"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5199,
+      "rationale": "The limits are supplied, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793925445"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5200,
+      "rationale": "The differential is corrected to ds, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794126725"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5201,
+      "rationale": "The link names the scalar formula; the page names the vector formula, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793693424"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5202,
+      "rationale": "The product is the mass of the piece; the page calls it that, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794054229"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5203,
+      "rationale": "The entries under the radical are corrected, with a `*Source note:*`; the parentheses are named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_02_011"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5204,
+      "rationale": "The art draws another curve; the page draws the path of the example, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793594106"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5205,
+      "rationale": "The link names the wrong example; the page names the right one, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793617594",
+        "fs-id1167794226185"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5206,
+      "rationale": "The sign with a circle is restored, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793617594"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5207,
+      "rationale": "The link names an example on an open curve; the page names one on a closed curve, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167794212220"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5208,
+      "rationale": "The link names an example with no vector field; corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793463655"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5209,
+      "rationale": "The coefficient is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "eip-557",
+        "fs-id1167793927471"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5210,
+      "rationale": "The vector letter is set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793545835"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5211,
+      "rationale": "The printed value is that of the dx integral; the page keys the ds integral, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54012",
+      "sourceElementIds": [
+        "fs-id1167793553836"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5212,
+      "rationale": "The stem states the orientation the printed answer requires, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793378763"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5214,
+      "rationale": "The printed answer is wrong; the page keys “not conservative”, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793912263"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5215,
+      "rationale": "The coefficient is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793547524"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5216,
+      "rationale": "The differential is supplied, with a `*Source note:*`, and the repeated clause dropped. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793927957"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5217,
+      "rationale": "The definition is completed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793394250"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5218,
+      "rationale": "The path is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793441838"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5219,
+      "rationale": "The domain is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793705645"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5220,
+      "rationale": "The missing word is supplied, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167794024153"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5221,
+      "rationale": "Misspelling corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793619993"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5222,
+      "rationale": "Word corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167794128287"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5223,
+      "rationale": "Wording and bold corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167794143324"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5224,
+      "rationale": "Word corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_03_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5225,
+      "rationale": "The art’s labels contradict the example; the page exchanges them, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_03_008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5226,
+      "rationale": "The art contradicts the proof; the page mirrors it, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_03_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5227,
+      "rationale": "The page numbers the axis evenly, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "fs-id1167793366630",
+        "fs-id1167793927681",
+        "fs-id1167793427728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5231,
+      "rationale": "Vector letters are set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53987",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_03_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5232,
+      "rationale": "The page draws the hole clear of the rim so that the printed answer holds, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167794283092",
+        "fs-id1167793956403"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5233,
+      "rationale": "The curve name and the sign are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167793953531",
+        "fs-id1167794223760"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5234,
+      "rationale": "The letter and the variable are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_04_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5235,
+      "rationale": "The label is corrected with a `*Source note:*`, the hyphen named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_04_014"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5236,
+      "rationale": "The art’s letters differ from the text; the page uses the text’s, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_04_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5237,
+      "rationale": "The art’s label names no vector of the text; the page draws the tangent arrow as dr, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167794094247"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5238,
+      "rationale": "Punctuation corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167793545015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5239,
+      "rationale": "The parenthesis is moved, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167793423616"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5240,
+      "rationale": "The false instruction is left out, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167793275441"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5241,
+      "rationale": "The stem states the direction that the printed answer requires, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53982",
+      "sourceElementIds": [
+        "fs-id1167794314549"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5245,
+      "rationale": "The missing word is supplied, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167794023734"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5246,
+      "rationale": "Four derivative variables are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167793568842"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5247,
+      "rationale": "The variables are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167793426386"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5248,
+      "rationale": "The repeated phrase is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167793604548"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5249,
+      "rationale": "The slip is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167794169128"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5250,
+      "rationale": "The condition on the domain is added to the statement, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "fs-id1167793945652"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5251,
+      "rationale": "The axis is left out of the stems, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53986",
+      "sourceElementIds": [
+        "eip-560"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5258,
+      "rationale": "The zero vector is set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794296350"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5260,
+      "rationale": "The point is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793270843"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5261,
+      "rationale": "The domain is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794018058"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5262,
+      "rationale": "The condition is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_06_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5263,
+      "rationale": "The letters are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793473408"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5264,
+      "rationale": "The letters are exchanged, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793473585"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5265,
+      "rationale": "The zero vector is set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_06_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5266,
+      "rationale": "The vector is set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_06_010"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5267,
+      "rationale": "The condition is completed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794160163"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5268,
+      "rationale": "The stray word is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793876645"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5269,
+      "rationale": "The word is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793480761"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5270,
+      "rationale": "The range is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793848794"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5271,
+      "rationale": "The limit is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_06_014"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5273,
+      "rationale": "The end is labeled b and C dropped, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793616552"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5274,
+      "rationale": "The denominator is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794121495",
+        "fs-id1167794200116"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5275,
+      "rationale": "The integrand is restored, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793473649"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5276,
+      "rationale": "The component is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794200116"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5277,
+      "rationale": "The fraction is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793401857"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5279,
+      "rationale": "The sentence is completed; no note names the changed word. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_06_017"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5280,
+      "rationale": "The label is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793521276"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5281,
+      "rationale": "The vector is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793219659"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5282,
+      "rationale": "Parentheses are added, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793521276"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5283,
+      "rationale": "The link is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167791724544"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5284,
+      "rationale": "The stray word is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793325845"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5285,
+      "rationale": "The link is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794173352"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5286,
+      "rationale": "Parentheses are added, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794212243"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5287,
+      "rationale": "The sentence is reworded, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793719931"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5288,
+      "rationale": "The letters are corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793449396"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5289,
+      "rationale": "The velocity is set in bold, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793312182",
+        "fs-id1167793384673"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5290,
+      "rationale": "The side integral and the total are corrected to -1650π, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793442634",
+        "fs-id1167794324508"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5291,
+      "rationale": "The component is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793776582"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5292,
+      "rationale": "The name of the disk is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793312182"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5293,
+      "rationale": "The order is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793543431"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5294,
+      "rationale": "The link is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793445716"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5295,
+      "rationale": "The key is corrected to “no”, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794213790"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5296,
+      "rationale": "The hint is worded without the wrong link, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793776880"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5297,
+      "rationale": "The stem states k = 55, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793611844"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5298,
+      "rationale": "The link is corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793705331",
+        "fs-id1167794283014"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5299,
+      "rationale": "The words are corrected in the stems; no note names it. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793569409"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5300,
+      "rationale": "The arrows are drawn outward, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793480990"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5301,
+      "rationale": "The range is stated in the stem, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167794138085",
+        "fs-id1167794021157"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5302,
+      "rationale": "The missing word is supplied in the stems; no note names it. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54004",
+      "sourceElementIds": [
+        "fs-id1167793656535"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5305,
+      "rationale": "The edge is numbered from 0 to 1, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793696474"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5310,
+      "rationale": "The name is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_07_005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5311,
+      "rationale": "The caption is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_07_005"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5312,
+      "rationale": "Arrowheads on the boundary replace the arrows, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793400648"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5313,
+      "rationale": "The parameters and the limit are corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793831988"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5314,
+      "rationale": "The reference is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794058637"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5315,
+      "rationale": "The surface is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793776702"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5316,
+      "rationale": "The orientation is stated, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793771053"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5317,
+      "rationale": "Both are supplied, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793887198"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5318,
+      "rationale": "The stem states the orientation the answer requires, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794213147"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5319,
+      "rationale": "The hypothesis is strengthened, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_07_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5320,
+      "rationale": "The axes are drawn right-handed, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793959013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5321,
+      "rationale": "The axis is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794041119"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5322,
+      "rationale": "The law is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793705376"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5323,
+      "rationale": "The words are added, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794011756"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5324,
+      "rationale": "The words are corrected, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793245812"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5325,
+      "rationale": "One inequality is made strict, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793413064"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5326,
+      "rationale": "The sentence is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793937793"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5327,
+      "rationale": "The key is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794098514"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5328,
+      "rationale": "The key is corrected to 16√3π, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793525040"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5329,
+      "rationale": "The orientation is stated in the stem. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794051262"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5330,
+      "rationale": "The orientation is stated in the stem. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167794025003"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5331,
+      "rationale": "The stem says from where the curve is viewed, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793925128"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5333,
+      "rationale": "The view is stated, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793960043"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5334,
+      "rationale": "The direction is supplied, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793420098"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5335,
+      "rationale": "The arrows are computed from the printed field, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794055007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5336,
+      "rationale": "The power of ten is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793937793"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5337,
+      "rationale": "The key is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794028868"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5338,
+      "rationale": "The letter is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793926122"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5339,
+      "rationale": "The letter is written as a capital, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794122678"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5340,
+      "rationale": "The division is supplied, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793275081"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5341,
+      "rationale": "The word is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794023011",
+        "fs-id1167793944166"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5342,
+      "rationale": "The condition is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793931487"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5343,
+      "rationale": "The field’s name is made whole, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_16_08_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5344,
+      "rationale": "The name is corrected with a `*Source note:*`, the period named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793932468",
+        "fs-id1167793928517"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5345,
+      "rationale": "The references are worded by their subject, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794207200"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5346,
+      "rationale": "The reference is worded by its subject, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793949480"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5347,
+      "rationale": "The reference is worded by its subject, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794250028"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5348,
+      "rationale": "The word is corrected, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793953378"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5349,
+      "rationale": "dS is written, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793419223"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5350,
+      "rationale": "The orientation is stated, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794168043"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5352,
+      "rationale": "The wording of the solid is completed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793573717"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5353,
+      "rationale": "The missing word is added, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794058115",
+        "fs-id1167793275081",
+        "fs-id1167793828742"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5359,
+      "rationale": "The comma is removed, named in the footer. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167793383387"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5360,
+      "rationale": "The box is drawn right-handed from another side, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54001",
+      "sourceElementIds": [
+        "fs-id1167794246555"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5361,
+      "rationale": "“closed” is added, with a `*Source note:*`. Decided December 23, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m54009",
+      "sourceElementIds": [
+        "fs-id1167793360746"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 5362,
+      "rationale": "The source does not say where the viewer stands; the stem states it, with a `*Source note:*`. Decided December 23, 2026."
     }
   ]
 }

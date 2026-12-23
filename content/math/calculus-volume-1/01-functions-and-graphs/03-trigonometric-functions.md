@@ -305,7 +305,7 @@ $$\tan^2\theta+1=\sec^2\theta.$$
 {{< selfcheck question="Prove the trigonometric identity $1+\cot^2\theta=\csc^2\theta.$" hint="Divide both sides of the identity $\sin^2\theta+\cos^2\theta=1$ by $\sin^2\theta.$" >}}
 $$\begin{array}{rcl}1+\cot^2\theta&=&1+\tfrac{\cos^2\theta}{\sin^2\theta}\\[4pt] &=&\tfrac{\sin^2\theta}{\sin^2\theta}+\tfrac{\cos^2\theta}{\sin^2\theta}\\[4pt] &=&\tfrac{\sin^2\theta+\cos^2\theta}{\sin^2\theta}\\[4pt] &=&\tfrac{1}{\sin^2\theta}\\[4pt] &=&\csc^2\theta\end{array}$$
 
-*Source note: the source’s solution prints this chain with every trigonometric function name dropped ($1+\theta=1+\tfrac{\theta}{\theta}=\ldots=\theta$); the names are restored here from the identity being proved and the hint.*
+*Source note:* the source’s solution prints this chain with every trigonometric function name dropped ($1+\theta=1+\tfrac{\theta}{\theta}=\ldots=\theta$); the names are restored here from the identity being proved and the hint.
 ===CHECKS===
 1 + cot²θ = 1 + cos²θ/sin²θ
 (sin²θ + cos²θ)/sin²θ = 1/sin²θ = csc²θ

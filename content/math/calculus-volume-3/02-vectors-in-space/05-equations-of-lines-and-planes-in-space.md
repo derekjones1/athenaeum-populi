@@ -236,7 +236,7 @@ $$
 
 *Point $(1,1,3)$ is approximately $2.7$ units from the line with symmetric equations $\tfrac{x-3}{4}=\tfrac{y+1}{2}=z-3.$*
 
-*Source note: the source draws line $L$ and the foot of the perpendicular inside the first octant. The point of $L$ nearest $(1,1,3)$ has a negative $y$-coordinate, so the figure here is drawn from the equations, in a box that reaches behind the $xz$-plane.*
+*Source note:* the source draws line $L$ and the foot of the perpendicular inside the first octant. The point of $L$ nearest $(1,1,3)$ has a negative $y$-coordinate, so the figure here is drawn from the equations, in a box that reaches behind the $xz$-plane.
 
 {{< fillin
   question="Find the distance between point $(0,3,6)$ and the line with parametric equations $x=1-t,y=1+2t,z=5+3t.$ Enter the exact value."
@@ -571,7 +571,7 @@ $$d=\tfrac{\left|\overrightarrow{QP}\cdot\mathbf{n}\right|}{\lVert\mathbf{n}\rVe
 
 where $Q$ is a point on the plane, $P$ is a point not on the plane, and $\mathbf{n}$ is the normal vector that passes through point $Q.$
 
-*Source note: the source prints this formula without the absolute value bars that the theorem gives it; they are restored here.*
+*Source note:* the source prints this formula without the absolute value bars that the theorem gives it; they are restored here.
 
 Consider the distance from point $(x_0,y_0,z_0)$ to plane $ax+by+cz+k=0.$ Let $(x_1,y_1,z_1)$ be any point in the plane. Substituting into the formula yields
 
@@ -668,7 +668,7 @@ Write down the vectors along the lines representing those pipes, find the cross 
 | **Scalar Equation of a Plane** | $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$ |
 | **Distance between a Plane and a Point** | $d=\lVert\text{proj}_{\mathbf{n}}\overrightarrow{QP}\rVert=\left\lvert\text{comp}_{\mathbf{n}}\overrightarrow{QP}\right\rvert=\tfrac{\left\lvert\overrightarrow{QP}\cdot\mathbf{n}\right\rvert}{\lVert\mathbf{n}\rVert}$ |
 
-*Source note: the source labels the second row “Parametric Equations of a Line”; the equations it prints there are the symmetric equations.*
+*Source note:* the source labels the second row “Parametric Equations of a Line”; the equations it prints there are the symmetric equations.
 
 ## Key terms
 

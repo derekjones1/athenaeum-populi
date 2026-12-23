@@ -619,7 +619,7 @@ For the following exercises, find the mass of the two-dimensional object that is
   hint="Convert the distances to meters. The work to lift is $\int GMm/x^2\,dx$ from $6.4\times10^6$ to $6.5\times10^6.$"
 >}}
 
-*Source note: the source’s printed answer to this exercise differs from the value its own numbers give; the key here is the value the stem’s numbers give.*
+*Source note:* the source’s printed answer to this exercise differs from the value its own numbers give; the key here is the value the stem’s numbers give.
 
 ### Calculate the work done in pumping a liquid from one height to another
 

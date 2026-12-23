@@ -96,6 +96,13 @@
  *                        'pi' axis); every other tick is numbered as usual.
  *                        A value that is not a numbered tick of that axis
  *                        (or an axis tickLabels does not number) throws
+ *   xTickSides,yTickSides [{ at, side }] — the number of ONE regular tick (at
+ *                        in step units, as in xBareTicks) set in a corner of
+ *                        the crossing of its tick and its axis: side 'ne',
+ *                        'nw', 'se', or 'sw' — for a curve that meets the axis
+ *                        AT that tick and would run through the number. It is
+ *                        still a tick digit. A number a solid stroke crosses
+ *                        in the stated corner throws, naming the clear ones.
  *   xAxis,yAxis          false → leave out that axis (line, arrowheads,
  *                        letter) where its zero line lies outside the window
  *                        and the engine would draw it along the grid edge.
@@ -250,7 +257,9 @@
  *             through the origin (a polar sector), and inner:<parametric
  *             entry> closes it back along a second curve traced the same way
  *             (the region between two polar curves). Clipped to the grid; a
- *             curve that breaks on its from/to throws.
+ *             curve that breaks on its from/to throws. `parametric` may be a
+ *             list of pieces, joined in order by straight lines, and
+ *             holes:[<entry or list>] cuts closed curves out (even-odd).
  *   slopeField: { f, xStep, yStep, xFrom?, xTo?, yFrom?, yTo?, length?,
  *                 arrows?, vars?, solutions?: [{ through:[x0,y0], from?, to?,
  *                 dashed?, arrows?, point? }] }
@@ -286,6 +295,18 @@
  *             draws no text of its own (a `label` throws) — name the curve
  *             with a texts entry. An equilibrium solution is an ordinary
  *             horizontal `lines` entry.
+ *   vectorField: { P, Q, xStep, yStep, xFrom?, xTo?, yFrom?, yTo?,
+ *                 scale? | unitLength?, centered?, dots?, exclude? }
+ *             the arrows of F = ⟨P, Q⟩ on a lattice, each scale·F from its
+ *             point (vector-field.mjs has the rules). Thin (1px), under every
+ *             curve; an arrow a label or a tick digit would cut is left out
+ *             whole. Not together with slopeField.
+ *   axes:     false → no axis, letter, tick, or grid (a schematic region).
+ *   orientation (on segments, polylines, circles, parametric): direction
+ *             heads centred on the stroke — fractions of a segment, piece
+ *             positions of a polyline, degrees of a circle (traced from → to,
+ *             so from:360, to:0 is clockwise), parameter values; true = the
+ *             middle (of every piece, on a polyline).
  *   functions: [{ f, var?, from?, to?, dashed?, arrows? }]
  *             the curve y = f(x) of a formula no family above draws, `f`
  *             written as text in slope-field.mjs's expression form with one
@@ -334,10 +355,11 @@
  */
 
 import { GEOMETRY_EPSILON } from './geometry-constants.mjs'
-import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
+import { fitTextBox, measureTextWidth, isMeasured } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
-import { assertLabelMarkup, fractionShift, hasFraction, labelSpans, scriptReach, splitFractions } from './label-markup.mjs'
+import { assertLabelMarkup, fractionShift, hasFraction, labelSpans, scriptReach, splitFractions, leans } from './label-markup.mjs'
 import { compileFieldExpression, compileFunctionExpression, compileNumber, compileParameterExpression, sampleFunction, sampleParametric, traceSolution } from './slope-field.mjs'
+import { NO_ARROW_DOT, TAIL_DOT, fieldArrow, fieldPaths, readVectorField } from './vector-field.mjs'
 
 // Figures in three dimensions are their own module; every tool that reads
 // the builders from here finds this one beside them.
@@ -397,10 +419,12 @@ function fontFloor(naturalWidth, maxWidth) {
  * Final fit pass: expand the viewBox to cover every element the builder
  * emitted, so no label (or out-of-grid annotation) can ever clip. Sides that
  * nothing crosses stay exactly at the natural 0/0/W/H, so an in-bounds
- * figure keeps its historical viewBox byte for byte. `<path>` data is the one
- * shape not parsed here: paths come from circle arcs and smoothCurve
- * beziers, both bounded by grid geometry that never approaches the margin.
+ * figure keeps its historical viewBox byte for byte. `<path>` data is read
+ * only where it is all straight lines (a vector field may leave the window):
+ * the other paths come from circle arcs and smoothCurve beziers, both bounded
+ * by grid geometry that never approaches the margin.
  */
+const STRAIGHT_PATH = /^[ML\d\s.Z-]+$/ // a vector field's arrows, a region with holes: every number is a vertex
 function fitViewBox(els, W, H) {
   let x0 = 0, y0 = 0, x1 = W, y1 = H
   const eat = (x, y, pad = 2) => {
@@ -426,6 +450,9 @@ function fitViewBox(els, W, H) {
         const [x, y] = pair.split(',')
         eat(+x, +y)
       }
+    } else if (tag === 'path' && STRAIGHT_PATH.test(attrs.d)) {
+      const c = attrs.d.match(/-?[\d.]+/g).map(Number)
+      for (let i = 0; i + 1 < c.length; i += 2) eat(c[i], c[i + 1])
     } else if (tag === 'circle') {
       const r = +attrs.r
       eat(+attrs.cx - r, +attrs.cy - r); eat(+attrs.cx + r, +attrs.cy + r)
@@ -455,26 +482,33 @@ const BAR_GAP = ' '
  * Helvetica, Arial, and Liberation Sans advances agree). A rect is fill, not
  * stroke: it is never masked behind a tick digit or read by the overlap
  * checker as a line through its own label, and `currentColor` keeps it in
- * the label's colour in dark mode. An italic label keeps its glyph — an
- * upright bar would not match a slanted run. Run once per builder, before the
+ * the label's colour in dark mode. In an italic label too: only its letters
+ * slant (since December 23, 2026). Run once per builder, before the
  * fit pass; it mutates the text els in place, so `knockout` identities hold.
  */
 function drawLabelBars(els) {
   for (let i = 0; i < els.length; i++) {
     const el = els[i]
-    if (el.tag !== 'text' || !String(el.text).includes('|') || el.attrs.fontStyle === 'italic') continue
+    if (el.tag !== 'text' || !String(el.text).includes('|')) continue
+    const italic = el.attrs.fontStyle === 'italic'
+    // a bar is placed by measured widths: an italic label with a character the
+    // table lacks (`|z₂ − z₁|`) keeps the font's own bar, which stands upright
+    if (italic && !isMeasured(el.text.replace(/\\\w+|[{}_^]/g, ''))) continue
     if (hasFraction(el.text) && splitFractions(el.text).some((part) => `${part.num ?? ''}${part.den ?? ''}`.includes('|'))) {
       throw new Error(`label "${el.text}": a | inside a \\frac is not drawn — set the bars around the fraction, or write the label another way`)
     }
     const chars = Array.from(String(el.text).replaceAll('|', BAR_GAP))
     const bars = Array.from(String(el.text)).flatMap((ch, k) => (ch === '|' ? [k] : []))
     const size = Number(el.attrs.fontSize || FONT), bold = el.attrs.fontWeight === 'bold'
-    const w = measureTextWidth(chars.join(''), size, { bold })
+    // the advance alone: an italic label's measured width ends in a pad for its slant
+    const advance = (text) => (text ? measureTextWidth(text, size, { bold, italic }) - (italic ? 0.12 * size : 0) : 0)
+    const w = advance(chars.join(''))
     const X = Number(el.attrs.x), Y = Number(el.attrs.y)
     const x0 = el.attrs.textAnchor === 'middle' ? X - w / 2 : el.attrs.textAnchor === 'end' ? X - w : X
     const gap = measureTextWidth(BAR_GAP, size), stem = 0.085 * size
     const rects = bars.map((k) => {
-      const cx = x0 + measureTextWidth(chars.slice(0, k).join(''), size, { bold }) + gap / 2
+      // and it clears a slanted f or P that leans into it
+      const cx = x0 + advance(chars.slice(0, k).join('')) + gap / 2 + (italic && leans(chars[k - 1] ?? '') ? 0.06 * size : 0)
       return {
         tag: 'rect',
         attrs: {
@@ -589,14 +623,82 @@ export const mathMinus = (s) => String(s).replace(/-/g, '−')
 export const GRAPH_PLOT_RENDER_DEFAULTS = Object.freeze({ tickLabels: true, tickStep: 2 })
 
 // ---------------------------------------------------------------------------
+/**
+ * Every key buildGraph reads, top level and per entry (December 23, 2026). A
+ * key outside these lists throws: `vectors` and `rightAngles` belong to the
+ * other builders, and a graph that ignored them lost the objects without a
+ * word. (`functions`, `parametric`, `areas`, `slopeField`, `vectorField`, and
+ * the axis marks check their own entries; buildSpace checks everything.)
+ */
+const GRAPH_KEYS = Object.freeze([
+  'ariaLabel', 'kind', 'type', 'maxWidth', 'xMin', 'xMax', 'yMin', 'yMax', 'unit', 'xUnit', 'yUnit', 'margin',
+  'caption', 'xLabel', 'yLabel', 'axes', 'xAxis', 'yAxis', 'xAxisDashed', 'yAxisDashed',
+  'grid', 'gridStep', 'xGridStep', 'yGridStep', 'tickLabels', 'tickStep', 'xTickStep', 'yTickStep',
+  'tickGrouping', 'xTickGrouping', 'yTickGrouping', 'tickKnockout', 'xTickOffset', 'yTickOffset',
+  'xTickFormat', 'yTickFormat', 'xTickSides', 'yTickSides', 'xBareTicks', 'yBareTicks', 'xMarks', 'yMarks', 'quadrantLabels',
+  'points', 'lines', 'quadratics', 'cubics', 'polynomials', 'rationals', 'smoothCurves', 'segments', 'guides',
+  'circles', 'hyperbolas', 'polylines', 'curves', 'functions', 'parametric', 'slopeTriangles', 'regions', 'areas',
+  'texts', 'slopeField', 'vectorField',
+])
+const STROKE = ['from', 'to', 'dashed', 'arrows']
+const GRAPH_ENTRY_KEYS = Object.freeze({
+  points: ['at', 'label', 'labelSide', 'labelNudge', 'open'],
+  lines: ['through', 'slope', 'intercept', 'x', 'y', 'label', 'labelSide', 'labelAt', 'dashed', 'arrows', 'faint'],
+  quadratics: ['a', 'b', 'c', 'sideways', ...STROKE],
+  cubics: ['a', 'b', 'c', 'd', ...STROKE],
+  polynomials: ['coeffs', ...STROKE],
+  rationals: ['num', 'den', ...STROKE],
+  smoothCurves: ['through', 'freeform', 'dashed', 'arrows'],
+  curves: ['kind', 'a', 'h', 'k', 'b', 'c', 'reflect', ...STROKE],
+  segments: [...STROKE, 'label', 'labelSide', 'nudge', 'faint', 'orientation'],
+  circles: ['at', 'r', 'rx', 'ry', 'from', 'to', 'dashed', 'faint', 'orientation'],
+  hyperbolas: ['at', 'a', 'b', 'vertical', ...STROKE], // from and to are refused below, with the reason
+  polylines: ['through', 'dashed', 'arrows', 'orientation'],
+  slopeTriangles: ['from', 'to', 'riseLabel', 'runLabel', 'riseNudge', 'runNudge', 'order'],
+  regions: ['line', 'quadratic', 'side', 'dashed', 'label', 'labelSide', 'labelAt'],
+  texts: ['at', 'text', 'dx', 'dy', 'anchor', 'fontSize', 'italic', 'bold', 'knockout'],
+})
+/** what to write instead, for the keys an author carries over from another kind */
+const NOT_ON_A_GRAPH = Object.freeze({
+  vectors: 'a "space" key; on a graph a vector is a segments entry with "arrows":"end", and a field is vectorField',
+  rightAngles: 'a "figure" key; on a graph draw the square mark as a polylines entry',
+  polygons: 'a "figure" or "space" key; on a graph the outline is a polylines entry and the fill an areas entry',
+  surfaces: 'a "space" key', quadrics: 'a "space" key', boxes: 'a "space" key', planes: 'a "space" key',
+  angles: 'a "space" key; on a graph an angle arc is a circles entry with from and to', projection: 'a "space" key',
+})
+/** throw on a key of the object `value` outside `allowed`; anything but a plain object is left to the builder's own checks */
+function assertKeys(value, allowed, where, hints = {}) {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return
+  for (const key of Object.keys(value)) {
+    if (allowed.includes(key)) continue
+    throw new Error(`${where}: unknown key ${JSON.stringify(key)}${Object.hasOwn(hints, key) ? hints[key] : ''} — the keys are ${allowed.join(', ')}`)
+  }
+}
+function assertEntryKeys(props, families, hints) {
+  for (const [family, allowed] of Object.entries(families)) {
+    if (Array.isArray(props[family])) props[family].forEach((entry, i) => assertKeys(entry, allowed, `${family}[${i}]`, hints))
+  }
+}
+
+function assertGraphKeys(props) {
+  for (const key of Object.keys(props)) {
+    if (GRAPH_KEYS.includes(key)) continue
+    const why = Object.hasOwn(NOT_ON_A_GRAPH, key) ? NOT_ON_A_GRAPH[key] : `the keys are ${GRAPH_KEYS.join(', ')}`
+    throw new Error(`graph spec: unknown key ${JSON.stringify(key)} — ${why}`)
+  }
+  assertEntryKeys(props, GRAPH_ENTRY_KEYS, { label: ' (it draws no text; name it with a texts entry)' })
+}
+
 export function buildGraph(props) {
+  assertGraphKeys(props)
   const {
     xMin = -7, xMax = 7, yMin = -7, yMax = 7,
     unit = 20, xUnit: ux = unit, yUnit: uy = unit,
     margin = 26,
     caption,
     xLabel = 'x', yLabel = 'y',
-    grid = true, gridStep = 1, xGridStep: xGridUnits = gridStep, yGridStep: yGridUnits = gridStep,
+    axes = true,
+    grid = axes, gridStep = 1, xGridStep: xGridUnits = gridStep, yGridStep: yGridUnits = gridStep,
     tickLabels = false, tickStep,
     xTickStep: xTickUnits = tickStep ?? xGridUnits, yTickStep: yTickUnits = tickStep ?? yGridUnits,
     tickGrouping = true, xTickGrouping = tickGrouping, yTickGrouping = tickGrouping,
@@ -606,8 +708,9 @@ export function buildGraph(props) {
     smoothCurves = [], segments = [], guides = [],
     circles = [], hyperbolas = [], polylines = [], curves = [], functions = [], parametric = [],
     slopeTriangles = [], regions = [], areas = [], texts = [],
-    xMarks = [], yMarks = [], xAxis = true, yAxis = true, xBareTicks = [], yBareTicks = [],
-    xAxisDashed = [], yAxisDashed = [], slopeField,
+    xMarks = [], yMarks = [], xAxis = axes, yAxis = axes, xBareTicks = [], yBareTicks = [],
+    xTickSides = [], yTickSides = [],
+    xAxisDashed = [], yAxisDashed = [], slopeField, vectorField,
   } = props
 
   // A 'pi' axis states its steps in units of π: xTickStep 0.5 ticks every
@@ -1124,7 +1227,8 @@ export function buildGraph(props) {
     if (!ar || typeof ar !== 'object' || Array.isArray(ar)) throw new Error(`${where} must be an object { top, bottom?, from, to }`)
     if (ar.label !== undefined) throw new Error(`${where}: an area cannot carry a label — name it with a texts entry`)
     if (ar.parametric !== undefined) {
-      if (!fillArea(parametricRegion(ar, where), ar.parametric.light === true || ar.inner?.light === true)) throw new Error(`${where} fills nothing in the window`)
+      const light = [ar.parametric, ar.inner].flat().some((entry) => entry?.light === true)
+      if (!fillArea(parametricRegion(ar, where), light, parametricHoles(ar, where))) throw new Error(`${where} fills nothing in the window`)
       return
     }
     for (const key of Object.keys(ar)) {
@@ -1140,14 +1244,27 @@ export function buildGraph(props) {
     fillArea([...top, ...bottom.reverse()])
   })
   // Fill a closed ring of math points, clipped to the grid; false if nothing is left.
-  function fillArea(ring, light = false) {
-    const clipped = clipPolygonToRect(ring.map(px), gx0, gy0, gx1, gy1)
-    const pts = []
-    for (const p of light ? thinned(clipped) : clipped) {
-      const q = p.map(light ? fmtFine : fmt), last = pts.at(-1)
-      if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q)
+  function fillArea(ring, light = false, holes = []) {
+    const clippedRing = (r) => {
+      const clipped = clipPolygonToRect(r.map(px), gx0, gy0, gx1, gy1)
+      const pts = []
+      for (const p of light ? thinned(clipped) : clipped) {
+        const q = p.map(light ? fmtFine : fmt), last = pts.at(-1)
+        if (!last || last[0] !== q[0] || last[1] !== q[1]) pts.push(q)
+      }
+      return pts
     }
+    const pts = clippedRing(ring)
     if (pts.length < 3) return false
+    if (holes.length) {
+      // one path, its holes left open by the even-odd rule: no seam from the rim to a hole
+      const rings = [pts, ...holes.map(clippedRing).filter((h) => h.length > 2)]
+      add('path', {
+        d: rings.map((r) => `${r.map((q, i) => `${i ? 'L' : 'M'} ${q.join(' ')}`).join(' ')} Z`).join(' '),
+        fill: 'currentColor', fillRule: 'evenodd', opacity: '0.12', stroke: 'none',
+      })
+      return true
+    }
     add('polygon', {
       points: pts.map((q) => q.join(',')).join(' '),
       fill: 'currentColor', opacity: '0.12', stroke: 'none',
@@ -1167,11 +1284,19 @@ export function buildGraph(props) {
   // grid edge, which source art often does not show (a window y ∈ [0.4, 2]
   // drawn with only its y-axis). An axis the window contains is never left
   // out, and a left-out axis carries nothing that rides it.
+  // axes: false is a plain plane — a region, a curve with its direction, a
+  // path in pieces — whose art has no axes at all: neither line, letter, tick,
+  // nor grid, wherever the origin lies.
+  if (axes !== true && axes !== false) throw new Error('axes must be true (the default) or false — one axis alone is left out with xAxis or yAxis')
+  if (!axes) {
+    if (props.xAxis || props.yAxis || grid) throw new Error('axes: false draws no axis and no grid — leave out xAxis, yAxis, and grid')
+    if (guides.length) throw new Error('axes: false leaves guides nothing to run to — draw segments')
+  }
   for (const [name, show, lo, hi, axis] of [['xAxis', xAxis, yMin, yMax, 'x'], ['yAxis', yAxis, xMin, xMax, 'y']]) {
     if (show !== true && show !== false) throw new Error(`${name} must be true (the default) or false`)
     if (show) continue
     const zero = axis === 'x' ? 'y = 0' : 'x = 0'
-    if (lo <= 0 && hi >= 0) throw new Error(`${name}: false hides the ${axis}-axis, but its line ${zero} is inside the window — only an axis drawn along the grid edge may be left out`)
+    if (axes && lo <= 0 && hi >= 0) throw new Error(`${name}: false hides the ${axis}-axis, but its line ${zero} is inside the window — only an axis drawn along the grid edge may be left out`)
     if (tickLabels === true || tickLabels === axis) throw new Error(`${name}: false leaves out the ${axis}-axis, so its ticks have nothing to ride — set tickLabels to '${axis === 'x' ? 'y' : 'x'}' or false`)
     if ((axis === 'x' ? xMarks : yMarks).length) throw new Error(`${name}: false leaves out the ${axis}-axis, so ${axis}Marks have nothing to ride`)
   }
@@ -1277,6 +1402,35 @@ export function buildGraph(props) {
     }
   }
   const bareMatched = { x: new Set(), y: new Set() }
+  // xTickSides / yTickSides: the number of one regular tick in a stated corner.
+  const TICK_SIDES = ['ne', 'nw', 'se', 'sw']
+  const sideLists = { x: xTickSides, y: yTickSides }
+  for (const axis of ['x', 'y']) {
+    const name = `${axis}TickSides`, list = sideLists[axis]
+    if (!Array.isArray(list)) throw new Error(`${name} must be a list of { at, side }`)
+    list.forEach((entry, i) => {
+      if (!entry || typeof entry !== 'object' || Object.keys(entry).some((k) => k !== 'at' && k !== 'side')
+        || !Number.isFinite(entry.at) || !TICK_SIDES.includes(entry.side)) {
+        throw new Error(`${name}[${i}] must be { at, side } — at a tick's value, side 'ne', 'nw', 'se', or 'sw' (got ${JSON.stringify(entry)})`)
+      }
+      if (list.findIndex((other) => other.at === entry.at) !== i) throw new Error(`${name} names the tick ${entry.at} twice`)
+    })
+    if (list.length && !(tickLabels === true || tickLabels === axis)) throw new Error(`${name} places numbers of the ${axis}-axis, but that axis has none — turn them on with tickLabels`)
+  }
+  const sideMatched = { x: new Set(), y: new Set() }
+  const tickSideOf = (axis, m, format) => {
+    const scale = format === 'pi' ? Math.PI : 1
+    const i = sideLists[axis].findIndex(({ at }) => Math.abs(at * scale - m) < 1e-9 * Math.max(1, Math.abs(m)))
+    if (i < 0) return undefined
+    sideMatched[axis].add(i)
+    return sideLists[axis][i].side
+  }
+  /** the number's place in a corner of the crossing [cx, cy] of its tick and its axis: 6px across, on the row a digit keeps under or over an axis */
+  const cornerAt = ([cx, cy], side) => ({
+    x: fmt(cx + (side[1] === 'e' ? 6 : -6)), textAnchor: side[1] === 'e' ? 'start' : 'end',
+    y: fmt(cy + (side[0] === 's' ? 4 + tickFS : -4 - 0.2 * tickFS)),
+  })
+  const cornered = new Map() // digit element → { name, at, side, corner: its crossing }
   const isBare = (axis, m, format) => {
     const scale = format === 'pi' ? Math.PI : 1
     const i = bareLists[axis].findIndex((v) => Math.abs(v * scale - m) < 1e-9 * Math.max(1, Math.abs(m)))
@@ -1347,6 +1501,8 @@ export function buildGraph(props) {
       digitAt.x.push(mx)
       add('line', segAttrs([cx, axisY - 3], [cx, axisY + 3], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(cx), y: fmt(axisY + 4 + tickFS + xTickOffset), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'middle' }, text }
+      const side = tickSideOf('x', mx, xTickFormat)
+      if (side) { Object.assign(el.attrs, cornerAt([cx, axisY], side)); cornered.set(el, { name: 'xTickSides', side, corner: [cx, axisY] }) }
       els.push(el); xDigits.push(el)
     }
     const yTicks = wantY ? axisTicks(yMin, yMax, yTickStep, yTickGrouping, yTickFormat, yTickRational, 'yTickStep') : []
@@ -1361,6 +1517,8 @@ export function buildGraph(props) {
       digitAt.y.push(my)
       add('line', segAttrs([axisX - 3, cy], [axisX + 3, cy], { strokeWidth: '1' }))
       const el = { tag: 'text', attrs: { x: fmt(axisX - 6 - yTickOffset), y: fmt(cy + 4), fontSize: String(tickFS), fill: 'currentColor', textAnchor: 'end' }, text }
+      const side = tickSideOf('y', my, yTickFormat)
+      if (side) { Object.assign(el.attrs, cornerAt([axisX, cy], side)); cornered.set(el, { name: 'yTickSides', side, corner: [axisX, cy] }) }
       els.push(el); yDigits.push(el)
     }
     // On a dense grid the x digit and y digit nearest the origin share the
@@ -1371,8 +1529,8 @@ export function buildGraph(props) {
     // tick numbers, and a stroke-gap box, so dashed lines and guides gap
     // behind the numbers rather than strike through them (solid strokes
     // pass behind them through the knockout mask, step 10).
-    const xDigitBoxes = xDigits.map((el) => tightBox(+el.attrs.x, +el.attrs.y, el.text, 'middle', tickFS))
-    const yDigitBoxes = yDigits.map((el) => tightBox(+el.attrs.x, +el.attrs.y, el.text, 'end', tickFS))
+    const xDigitBoxes = xDigits.map((el) => tightBox(+el.attrs.x, +el.attrs.y, el.text, el.attrs.textAnchor, tickFS))
+    const yDigitBoxes = yDigits.map((el) => tightBox(+el.attrs.x, +el.attrs.y, el.text, el.attrs.textAnchor, tickFS))
     const overlaps = (p, q) => (
       Math.min(p[2], q[2]) - Math.max(p[0], q[0]) > 0
       && Math.min(p[3], q[3]) - Math.max(p[1], q[1]) > 0)
@@ -1382,6 +1540,7 @@ export function buildGraph(props) {
       // set type does the same. If even that space is taken (a next y digit
       // is already there), keep the original position: the figure is too
       // dense for this tick labeling and the layout check will say so.
+      if (cornered.has(el)) return // the author's placement
       const bb = yDigitBoxes[i]
       const hits = xDigitBoxes.filter((xb) => overlaps(bb, xb))
       if (!hits.length) return
@@ -1397,6 +1556,10 @@ export function buildGraph(props) {
       if (bad !== undefined) {
         throw new Error(`${axis}BareTicks ${bad} is not a numbered tick of the ${axis}-axis (its ticks are multiples of ${axis}TickStep inside the window, the origin excepted)`)
       }
+    }
+    for (const axis of ['x', 'y']) {
+      const lost = sideLists[axis].find((_, i) => !sideMatched[axis].has(i))
+      if (lost) throw new Error(`${axis}TickSides ${lost.at} is not a numbered tick of the ${axis}-axis (its ticks are multiples of ${axis}TickStep inside the window, the origin and ${axis}BareTicks excepted)`)
     }
     labelBoxes.push(...xDigitBoxes, ...yDigitBoxes)
     strokeGapBoxes.push(...xDigitBoxes, ...yDigitBoxes)
@@ -1496,7 +1659,21 @@ export function buildGraph(props) {
   const allPoints = [...points] // a solution's `point` appends its initial condition
   const fieldStrokes = [] // { a, b, head? } px, in lattice order
   const fieldIndex = els.length
+  const vectorArrows = [], vectorDots = [] // the vector field, drawn the same way: { shaft, head } and dots, px
   if (slopeField !== undefined) drawSlopeField(slopeField)
+  if (vectorField !== undefined) {
+    if (slopeField !== undefined) throw new Error('a graph takes a slopeField or a vectorField, not both')
+    const { vectors, dots } = readVectorField(vectorField, {
+      where: 'vectorField', letters: ['x', 'y'],
+      range: (l) => (l === 'x' ? [xMin, xMax] : [yMin, yMax]),
+      project: ([x, y]) => [x * ux, -y * uy],
+    })
+    for (const { from, to } of vectors) {
+      const a = px(from), arrow = fieldArrow(a, px(to))
+      if (arrow) { vectorArrows.push(arrow); obstacles.push({ seg: [a, arrow.head[0]], soft: true }) }
+      if (dots || !arrow) vectorDots.push({ at: a, r: dots ? TAIL_DOT : NO_ARROW_DOT })
+    }
+  }
   function drawSlopeField(sf) {
     const FIELD_KEYS = ['f', 'xFrom', 'xTo', 'xStep', 'yFrom', 'yTo', 'yStep', 'length', 'arrows', 'vars', 'solutions']
     const SOLUTION_KEYS = ['through', 'from', 'to', 'dashed', 'arrows', 'point']
@@ -2061,6 +2238,24 @@ export function buildGraph(props) {
     }
   }
 
+  /** The direction heads of a stroke that is not a `parametric`: its
+      `orientation`, a list of positions (or true, the entry's own default
+      list), each drawn on the px path `pathAt` samples from `lo` to `hi` — a head AH long,
+      centred there, pointing the way the position runs. */
+  function orientationHeads(orientation, { where, unit: measure, lo, hi, standard, pathAt }) {
+    if (orientation === undefined || orientation === false) return
+    if (orientation !== true && !Array.isArray(orientation)) throw new Error(`${where} orientation must be true or a list of ${measure}`)
+    for (const v of orientation === true ? standard : orientation) {
+      if (!Number.isFinite(v) || v < Math.min(lo, hi) || v > Math.max(lo, hi)) throw new Error(`${where} orientation ${JSON.stringify(v)} must be a number from ${Math.min(lo, hi)} to ${Math.max(lo, hi)}, ${measure}`)
+      const { pts, index } = pathAt(v)
+      const head = headOnPath(pts, index)
+      if (!head) throw new Error(`${where} orientation ${v}: the piece is shorter than the arrowhead, or has no one direction there`)
+      arrowhead(head.tip, head.dir)
+    }
+  }
+  /** a head on the straight px piece a → b at the fraction s of it, as headOnPath reads it */
+  const straightAt = (a, b, s) => ({ pts: [a, [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s], b], index: 1 })
+
   // --- 6b. straight polylines (piecewise-linear graphs such as y = |x|) ------
   // Corners are preserved exactly; smoothCurves would round them off.
   for (const p of polylines) {
@@ -2073,6 +2268,11 @@ export function buildGraph(props) {
       dashed: !!p.dashed,
       startArrow: p.arrows === true || p.arrows === 'start',
       endArrow: p.arrows === true || p.arrows === 'end',
+    })
+    orientationHeads(p.orientation, {
+      where: 'polyline', unit: 'positions along it (2.5 is the middle of the third piece)', lo: 0, hi: through.length - 1,
+      standard: through.slice(1).map((_, i) => i + 0.5),
+      pathAt: (v) => { const k = Math.min(through.length - 2, Math.floor(v)); return straightAt(px(through[k]), px(through[k + 1]), v - k) },
     })
   }
 
@@ -2120,7 +2320,20 @@ export function buildGraph(props) {
     } else {
       add('ellipse', { cx: fmt(cx), cy: fmt(cy), rx: fmt(pxRx), ry: fmt(pxRy), ...stroke })
     }
+    if (c.faint && c.orientation) throw new Error('a faint circle takes no orientation heads')
     if (c.faint) continue // background, like a gridline: no placement obstacle
+    orientationHeads(c.orientation, {
+      where: 'circle', unit: 'degrees', lo: a0, hi: a1, standard: [(a0 + a1) / 2],
+      // the arc a head covers, sampled at a tenth of a degree and less
+      pathAt: (deg) => {
+        const reach = Math.min(90, (AH / Math.min(pxRx, pxRy)) * (180 / Math.PI)) * Math.sign(a1 - a0)
+        const whole = Math.abs(a1 - a0) === 360
+        const clip = (v) => (whole ? v : Math.min(Math.max(a0, a1), Math.max(Math.min(a0, a1), v)))
+        const from = clip(deg - reach), to = clip(deg + reach), n = 400
+        const pts = Array.from({ length: n + 1 }, (_, i) => at(from + ((to - from) * i) / n))
+        return { pts, index: Math.round(((deg - from) / (to - from)) * n) }
+      },
+    })
     let prev = null
     for (let i = 0; i <= 36; i++) {
       const q = at(a0 + ((a1 - a0) * i) / 36)
@@ -2288,7 +2501,7 @@ export function buildGraph(props) {
   // copied from the stroke whole.
   function parametricRegion(ar, where) {
     for (const key of Object.keys(ar)) {
-      if (!['parametric', 'toPole', 'inner'].includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (a parametric area takes parametric, toPole, inner; from and to go inside the curve's entry)`)
+      if (!['parametric', 'toPole', 'inner', 'holes'].includes(key)) throw new Error(`${where} has an unknown key ${JSON.stringify(key)} (a parametric area takes parametric, toPole, inner, holes; from and to go inside the curve's entry)`)
     }
     if (![undefined, true, false].includes(ar.toPole)) throw new Error(`${where} toPole must be true or false`)
     if (ar.toPole && ar.inner !== undefined) throw new Error(`${where} takes toPole or inner, not both`)
@@ -2303,9 +2516,21 @@ export function buildGraph(props) {
       }
       return runs[0]
     }
+    // A boundary in pieces: each is joined to the next, and the last to the first, by a straight line.
+    if (Array.isArray(ar.parametric)) {
+      if (ar.parametric.length < 2) throw new Error(`${where} parametric is a list of two or more curves, traced one after the other, or one curve`)
+      if (ar.toPole || ar.inner !== undefined) throw new Error(`${where}: a boundary in pieces takes neither toPole nor inner — trace the whole of it`)
+      return ar.parametric.flatMap((entry, i) => boundary(entry, `parametric[${i}]`))
+    }
     const ring = boundary(ar.parametric, 'parametric')
     if (ar.toPole) return [...ring, [0, 0]]
     return ar.inner === undefined ? ring : [...ring, ...boundary(ar.inner, 'inner').reverse()]
+  }
+  /** The holes of a parametric area, each a closed curve (or a boundary in pieces) of its own. */
+  function parametricHoles(ar, where) {
+    if (ar.holes === undefined) return []
+    if (!Array.isArray(ar.holes) || !ar.holes.length) throw new Error(`${where} holes must be a list of parametric entries, one for each hole (a hole in pieces is a list of them)`)
+    return ar.holes.map((h, i) => parametricRegion({ parametric: h }, `${where} holes[${i}]`))
   }
   /** A head AH long centred on the px path at its vertex `index`, along the
       chord it covers (kept whole inside the path near an end). Null where
@@ -2387,6 +2612,7 @@ export function buildGraph(props) {
       // gridline it is no obstacle and moves no digit.
       if (s.dashed) throw new Error('faint strokes are never dashed')
       if (s.arrows !== undefined && s.arrows !== false) throw new Error('a faint segment takes no arrowheads')
+      if (s.orientation) throw new Error('a faint segment takes no orientation heads')
       if (s.label !== undefined) throw new Error('a faint segment takes no label — name it with a texts entry')
       add('line', segAttrs(a, b, FAINT))
       continue
@@ -2403,6 +2629,7 @@ export function buildGraph(props) {
     else add('line', segAttrs(s0, s1, { strokeWidth: '1.4' }))
     if (headEnd) arrowhead(b, dir)
     if (headStart) arrowhead(a, [-dir[0], -dir[1]])
+    orientationHeads(s.orientation, { where: 'segment', unit: 'fractions of it', lo: 0, hi: 1, standard: [0.5], pathAt: (v) => straightAt(a, b, v) })
     obstacles.push([a, b])
     if (!s.dashed) solidInk.push([a, b])
     if (s.label) {
@@ -2607,6 +2834,19 @@ export function buildGraph(props) {
   const dotNear = (bb) => dotPx.some(([x, y]) => Math.hypot(
     Math.max(bb[0] - x, 0, x - bb[2]), Math.max(bb[1] - y, 0, y - bb[3])) < 4)
   for (const d of tickDigits) {
+    // A number in a stated corner stays there, and must be clear there.
+    if (cornered.has(d.el)) {
+      // A number ends at its baseline: no descender, so none is reserved
+      // between two circles 20px apart. 2px of air is kept all round.
+      const crossed = (at) => {
+        const [x0, y0, x1] = tightBox(+at.x, +at.y, d.el.text, at.textAnchor, tickFS)
+        return solidCrosses(grownBy([x0, y0, x1, +at.y], 2))
+      }
+      if (!crossed(d.el.attrs)) continue
+      const { name, side, corner } = cornered.get(d.el)
+      const clear = TICK_SIDES.filter((s) => !crossed(cornerAt(corner, s)))
+      throw new Error(`${name}: a stroke crosses the number ${d.el.text} at '${side}' — ${clear.length ? `clear of every stroke: ${clear.map((s) => `'${s}'`).join(', ')}` : 'no corner is clear; leave the number bare and place a texts entry'}`)
+    }
     // An offset row or column is the author's placement: leave it alone.
     if ((d.axis === 'x' ? xTickOffset : yTickOffset) !== 0) continue
     // ... and so is a lettered mark whose `side` the author stated.
@@ -2656,6 +2896,18 @@ export function buildGraph(props) {
       if (head) parts.push({ tag: 'polygon', attrs: { points: head.map((q) => q.map(fmt).join(',')).join(' '), fill: 'currentColor' } })
     }
     els.splice(fieldIndex, 0, ...parts)
+  }
+
+  // The vector field under the same rule: an arrow a label would cut is left
+  // out whole, its dot too. So is one a tick digit would cut: behind the
+  // digit's halo a level arrow's remnant stood before the 3 as its minus sign.
+  if (vectorArrows.length || vectorDots.length) {
+    const inkBoxes = labelBoxes.map((bb) => grownBy(bb, 2))
+    const clear = ({ shaft: [a], head }) => !inkBoxes.some((bb) => segBoxInterval(a, head[0], bb) || head.some((q, i) => segBoxInterval(q, head[(i + 1) % 3], bb)))
+    const off = ({ at: [x, y], r }) => !inkBoxes.some((bb) => x > bb[0] - r && x < bb[2] + r && y > bb[1] - r && y < bb[3] + r)
+    const kept = vectorArrows.filter(clear)
+    const gone = new Set(vectorArrows.filter((v) => !kept.includes(v)).map((v) => v.shaft[0]))
+    els.splice(fieldIndex, 0, ...fieldPaths(kept, vectorDots.filter((p) => !gone.has(p.at) && off(p))))
   }
 
   // --- 9. raw text annotations (attrs computed above, before placement) -----
@@ -2817,7 +3069,33 @@ export function buildGraph(props) {
  * from `at` values — never hand-placed. A spec using none of the new keys
  * renders byte for byte as before.
  */
+const NUMBER_LINE_KEYS = Object.freeze([
+  'ariaLabel', 'kind', 'type', 'maxWidth', 'min', 'max', 'step', 'width', 'marker', 'shade', 'title', 'points', 'intervals',
+  'labelEvery', 'labelDecimals', 'annotations', 'rows', 'dividers', 'path',
+])
+const NUMBER_LINE_ENTRY_KEYS = Object.freeze({
+  points: ['at', 'label', 'labelSide', 'labelNudge', 'leader'],
+  intervals: ['from', 'to', 'fromType', 'toType'],
+  rows: ['label', 'signs', 'side'],
+  dividers: ['at', 'dashed'],
+})
+const ANNOTATION_KEYS = Object.freeze({
+  arrow: ['kind', 'from', 'to', 'arrows', 'label', 'side'], arc: ['kind', 'from', 'to', 'label', 'side'],
+  pointer: ['kind', 'at', 'label', 'side'], text: ['kind', 'at', 'label', 'side'],
+})
+/** an unknown key throws, as on a graph (December 23, 2026); `path` checks its own */
+function assertNumberLineKeys(props) {
+  assertKeys(props, NUMBER_LINE_KEYS, 'number line spec')
+  assertEntryKeys(props, NUMBER_LINE_ENTRY_KEYS)
+  assertKeys(props.marker, ['at', 'type'], 'marker')
+  if (Array.isArray(props.rows)) props.rows.forEach((r, i) => assertEntryKeys({ [`rows[${i}].signs`]: r?.signs }, { [`rows[${i}].signs`]: ['at', 'text'] }))
+  if (Array.isArray(props.annotations)) {
+    props.annotations.forEach((a, i) => { if (Object.hasOwn(ANNOTATION_KEYS, a?.kind)) assertKeys(a, ANNOTATION_KEYS[a.kind], `annotations[${i}]`) })
+  }
+}
+
 export function buildNumberLine(props) {
+  assertNumberLineKeys(props)
   const { min, max, marker, shade, title, points = [], intervals = [], labelEvery = 1, annotations = [], rows = [], dividers = [], path } = props
   const stepped = props.step !== undefined
   const LINE = props.width === undefined ? 264 : props.width
@@ -3343,7 +3621,32 @@ function thinned(pts) {
  *   points     [{ at, r?, label? }]
  *   texts      [{ at, text, anchor?, dx?, dy? }]
  */
+const FIGURE_KEYS = Object.freeze([
+  'ariaLabel', 'kind', 'type', 'maxWidth', 'unit', 'padding', 'polygons', 'segments', 'circles', 'points', 'rightAngles', 'texts',
+])
+const FIGURE_ENTRY_KEYS = Object.freeze({
+  polygons: ['points', 'fill', 'edgeLabels', 'vertexLabels', 'dashedEdges', 'rightAngles'],
+  segments: ['from', 'to', 'dashed', 'arrow', 'label', 'labelSide', 'gapTexts'],
+  circles: ['at', 'r', 'from', 'to', 'dashed', 'radius', 'diameter', 'label'],
+  points: ['at', 'r', 'label'],
+  rightAngles: ['at', 'dirs'],
+  texts: ['at', 'text', 'dx', 'dy', 'anchor', 'italic', 'bold', 'knockout'], // knockout is refused below, with the reason
+})
+/** an unknown key throws, as on a graph (December 23, 2026) */
+function assertFigureKeys(props) {
+  assertKeys(props, FIGURE_KEYS, 'figure spec')
+  assertEntryKeys(props, FIGURE_ENTRY_KEYS, { fontSize: " (a figure's texts are the figure's size; only a graph's take fontSize)", arrows: ' (a figure\'s segment takes "arrow": true or "both")' })
+  if (Array.isArray(props.circles)) {
+    props.circles.forEach((c, i) => {
+      assertKeys(c?.radius, ['angle', 'label'], `circles[${i}].radius`)
+      assertKeys(c?.diameter, ['angle', 'label', 'dashed'], `circles[${i}].diameter`)
+      assertKeys(c?.label, ['angle', 'text'], `circles[${i}].label`)
+    })
+  }
+}
+
 export function buildFigure(props) {
+  assertFigureKeys(props)
   const {
     unit: u = 30, padding = 36,
     polygons = [], segments = [], circles = [], points = [],
@@ -3464,11 +3767,8 @@ export function buildFigure(props) {
     add('polygon', { points: pts, fill: 'currentColor' })
   }
 
-  // A texts entry here is always the figure's size: `fontSize` is NOT read
-  // (a graph's texts read it). Two finished figures carry the ignored key —
-  // Calculus Volume 2, 6.4's pendulum ("max", 7) and Precalculus 3.2's
-  // backyard ("existing fence", 11) — so reading it is a change to those
-  // pages, to be made with them (December 22, 2026).
+  // A texts entry here is always the figure's size: `fontSize` is a graph's
+  // key, and an error in a figure (December 23, 2026).
   const textSize = () => FS
 
   // px boxes of every texts entry, for gapTexts segments. The box mirrors

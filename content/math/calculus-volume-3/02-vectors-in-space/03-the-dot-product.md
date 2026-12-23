@@ -530,13 +530,13 @@ Therefore, AAA Party Supply Store made \$14,383.70 in May.
 
 As we have seen, addition combines two vectors to create a resultant vector. But what if we are given a vector and we need to find its component parts? We use vector projections to perform the opposite process; they can break down a vector into its components. The signed length of a vector projection is a scalar projection. For example, if a child is pulling the handle of a wagon at a $55^\circ$ angle, we can use projections to determine how much of the force on the handle is actually moving the wagon forward (see the following figure). We return to this example and learn how to solve it after we see how to calculate projections.
 
-*Source note: the source calls a scalar projection the magnitude of the vector projection here, in the key concepts, and in the key terms, which does not agree with its own definition below when the angle between the vectors is obtuse; the wording in all three places follows the definition.*
-
 {{< apfigure kind="figure" >}}
 {"ariaLabel":"A dot labeled wagon with two arrows from it: a force F along the handle, up and to the right at 55 degrees to the horizontal, and a horizontal arrow to the right labeled force in the direction of motion.","unit":50,"segments":[{"from":[0,0],"to":[1.78,2.54],"arrow":true},{"from":[0,0],"to":[2.6,0],"arrow":true}],"circles":[{"at":[0,0],"r":0.74,"from":0,"to":54.98}],"points":[{"at":[0,0],"r":4}],"texts":[{"at":[-0.2,-0.08],"text":"wagon","anchor":"end"},{"at":[0.8,0.36],"text":"55°"},{"at":[1.9,2.5],"text":"F"},{"at":[1.3,-0.38],"text":"force in the","anchor":"middle"},{"at":[1.3,-0.74],"text":"direction of motion","anchor":"middle"}]}
 {{< /apfigure >}}
 
 *When a child pulls a wagon, only the horizontal component of the force propels the wagon forward.*
+
+*Source note:* the source calls a scalar projection the magnitude of the vector projection here, in the key concepts, and in the key terms, which does not agree with its own definition below when the angle between the vectors is obtuse; the wording in all three places follows the definition.
 
 {{< callout type="info" >}}
 **Definition.** The **vector projection** of $\mathbf{v}$ onto $\mathbf{u}$ is the vector labeled $\operatorname{proj}_{\mathbf{u}}\mathbf{v}$ in the following figure. It has the same initial point as $\mathbf{u}$ and $\mathbf{v}$ and the same direction as $\mathbf{u},$ and represents the component of $\mathbf{v}$ that acts in the direction of $\mathbf{u}.$ If $\theta$ represents the angle between $\mathbf{u}$ and $\mathbf{v},$ then, by properties of triangles, we know the length of $\operatorname{proj}_{\mathbf{u}}\mathbf{v}$ is $\lVert\operatorname{proj}_{\mathbf{u}}\mathbf{v}\rVert=\lVert\mathbf{v}\rVert\cdot\lvert\cos\theta\rvert.$ Note that when the angle $\theta$ between $\mathbf{u}$ and $\mathbf{v}$ is an obtuse angle, the projection will be in the opposite direction of $\mathbf{u}.$ When expressing $\cos\theta$ in terms of the dot product, this becomes

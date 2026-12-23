@@ -105,7 +105,7 @@ Recall that a plane vector consists of two quantities: direction and magnitude. 
 
 A vector is considered to be in *standard position* if the initial point is located at the origin. When graphing a vector-valued function, we typically graph the vectors in the range of the function in standard position, because doing so guarantees the uniqueness of the graph. This convention applies to the graphs of three-dimensional vector-valued functions as well. The graph of a vector-valued function of the form $\mathbf{r}(t)=f(t)\,\mathbf{i}+g(t)\,\mathbf{j}$ consists of the set of all $(t,\mathbf{r}(t)),$ and the path it traces is called a **plane curve**. The graph of a vector-valued function of the form $\mathbf{r}(t)=f(t)\,\mathbf{i}+g(t)\,\mathbf{j}+h(t)\,\mathbf{k}$ consists of the set of all $(t,\mathbf{r}(t)),$ and the path it traces is called a **space curve**. Any representation of a plane curve or space curve using a vector-valued function is called a **vector parameterization** of the curve.
 
-*Source note: the source writes “the vectors in the domain of the function”; the domain consists of real numbers and the vectors make up the range, as the paragraph before this heading says.*
+*Source note:* the source writes “the vectors in the domain of the function”; the domain consists of real numbers and the vectors make up the range, as the paragraph before this heading says.
 
 ### Example: Graphing a Vector-Valued Function
 
@@ -169,17 +169,17 @@ c. We go through the same procedure for a three-dimensional vector function.
 | $\tfrac{3\pi}{4}$ | $-2\sqrt{2}\,\mathbf{i}+2\sqrt{2}\,\mathbf{j}+\tfrac{3\pi}{4}\mathbf{k}$ | $\tfrac{7\pi}{4}$ | $2\sqrt{2}\,\mathbf{i}-2\sqrt{2}\,\mathbf{j}+\tfrac{7\pi}{4}\mathbf{k}$ |
 | $2\pi$ | $4\mathbf{i}+2\pi\mathbf{k}$ | | |
 
-*Source note: the source prints the entry for $t=\pi$ as $-4\mathbf{j}+\pi\mathbf{k};$ since $4\cos\pi=-4$ and $4\sin\pi=0,$ it reads $-4\mathbf{i}+\pi\mathbf{k}$ here.*
+*Source note:* the source prints the entry for $t=\pi$ as $-4\mathbf{j}+\pi\mathbf{k};$ since $4\cos\pi=-4$ and $4\sin\pi=0,$ it reads $-4\mathbf{i}+\pi\mathbf{k}$ here.
 
 The values then repeat themselves, except for the fact that the coefficient of $\mathbf{k}$ is always increasing (see the following figure). This curve is called a **helix**. Notice that if the $\mathbf{k}$ component is eliminated, then the function becomes $\mathbf{r}(t)=4\cos t\,\mathbf{i}+4\sin t\,\mathbf{j},$ which is a circle of radius $4$ centered at the origin.
-
-*Source note: the source writes $\mathbf{r}(t)=\cos t\,\mathbf{i}+\sin t\,\mathbf{j}$ and “a unit circle” in the last sentence; the function of part c. has the coefficient $4$ in both components.*
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A helix around the z-axis. It starts at 4 on the x-axis, winds counterclockwise as seen from above, and climbs through two full turns, ending just above z = 12, over its starting point. Arrows on the curve point in the direction of the climb.","unit":22,"projection":{"x":[203.6,1.19],"y":[-14.7,1.48],"z":[90,1]},"axes":{"x":{"from":-4.6,"to":5.2,"tickStep":1,"tickLabels":[-4,-2,2,4]},"y":{"from":-4.35,"to":5,"tickStep":1,"tickLabels":[-4,-2,2,4]},"z":{"from":-0.9,"to":13.7,"tickStep":1,"tickLabels":[2,4,6,8,10,12],"tickLabelOffset":[8,4]}},"curves":[{"x":"4cos(t)","y":"4sin(t)","z":"t","from":0,"to":"4pi","orientation":[1.6,7.88]}],"texts":[{"at":[0,0,13.7],"text":"r(t) = 4 cos t i + 4 sin t j + t k","dx":26,"dy":4}]}
 {{< /apfigure >}}
 
 *The graph of the third vector-valued function is a helix.*
+
+*Source note:* the source writes $\mathbf{r}(t)=\cos t\,\mathbf{i}+\sin t\,\mathbf{j}$ and “a unit circle” in the last sentence above the figure; the function of part c. has the coefficient $4$ in both components.
 
 You may notice that the graphs in parts a. and b. are identical. This happens because the function describing curve b is a so-called **reparameterization** of the function describing curve a. In fact, any curve has an infinite number of reparameterizations; for example, we can replace $t$ with $2t$ in any of the three previous curves without changing the shape of the curve. The interval over which $t$ is defined may change, but that is all. We return to this idea later in this chapter when we study arc-length parameterization.
 

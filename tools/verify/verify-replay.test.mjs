@@ -301,6 +301,10 @@ test('a sig-figs fill-in that answers its own stem number "that value is right" 
   assert.equal(tellsOnStem('20', { question: 'x', answer: '18', answerForm: 'sig-figs:2 last-digit:1' }, ''), 'That agrees with the answer as far as it goes — now give it to 2 significant figures.');
   // Not tells: a printed calculation typed back unfinished, a declared stem-value, a form without sig-figs.
   assert.equal(tellsOnStem('628 \\times 342', { question: 'Calculate $628 \\times 342$', answer: '2.15\\times10^{5}', answerForm: 'sig-figs:3 last-digit:0' }), null);
+  // An integral of the stem typed back unworked is no tell; the value it names, unrounded, is.
+  const flux = { question: 'Find $\\iint_S\\mathbf{E}\\cdot d\\mathbf{S}$', answer: '6.777\\times10^{8}', answerForm: 'sig-figs:4 last-digit:0 scientific-notation' };
+  assert.equal(tellsOnStem('\\iint_S\\mathbf{E}\\cdot d\\mathbf{S}', flux), null);
+  assert.match(tellsOnStem('6.7766\\times10^{8}', flux, ''), /^That value is right/);
   assert.equal(tellsOnStem('0.424', { question: 'Round 0.424', answer: '0.42', answerForm: 'sig-figs:2 last-digit:0 stem-value' }), null);
   assert.equal(tellsOnStem('0.5', { question: 'Write 0.5 as a fraction', answer: '\\frac{1}{2}', answerForm: 'fraction' }), null);
 });

@@ -131,8 +131,15 @@ const maxTotalHtmlBytes = 600 * 1024 * 1024;
 // 1.42 MiB (Chemistry 13.2). 2.0 MiB and 55,000 keep ~20% over that page. A
 // page that trips these is a section to measure, not a number to move again
 // without one.
-const maxPageBytes = 2.0 * 1024 * 1024;
-const maxPageElements = 55_000;
+// Raised again December 23, 2026, with a measurement, on the Calculus Volume
+// 3 chapter 6 commit: Section 6.6, Surface Integrals, the book's longest
+// section (37 figures, 1,092 math expressions, which are 1.90 MiB of the
+// page), is 2.02 MiB and 55,073 elements; the next largest page of the
+// corpus is 1.72 MiB (Calculus Volume 3, 5.7). The figures hold 52 KiB of
+// the page, so there is nothing to trim but mathematics. 2.5 MiB and 66,000
+// keep ~20% over that page.
+const maxPageBytes = 2.5 * 1024 * 1024;
+const maxPageElements = 66_000;
 // Duplicated non-content markup, as an ABSOLUTE mean per page.
 //
 // `maxSidebarShare` below is kept — it is cheap and it matches the historical

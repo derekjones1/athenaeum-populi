@@ -202,7 +202,7 @@ unstable
 semi-stable
 {{< /multiplechoice >}}
 
-*Source note: the source classifies these equilibrium solutions without saying where; the factor $x+5$ changes sign at $x=-5,$ so each classification holds on one side of that line and reverses on the other. The questions above say which side.*
+*Source note:* the source classifies these equilibrium solutions without saying where; the factor $x+5$ changes sign at $x=-5,$ so each classification holds on one side of that line and reverses on the other. The questions above say which side.
 
 ## Euler’s Method
 
@@ -272,7 +272,7 @@ What we have just shown is the idea behind **Euler’s Method**. Repeating these
 
 *Using Euler’s Method to Approximate Solutions to a Differential Equation*
 
-*Source note: the source prints the last four values of $y_n$ with a $1$ before the decimal point where the calculation gives a $0,$ and prints $y_6$ as $1.0004;$ the values here are the ones the steps above produce.*
+*Source note:* the source prints the last four values of $y_n$ with a $1$ before the decimal point where the calculation gives a $0,$ and prints $y_6$ as $1.0004;$ the values here are the ones the steps above produce.
 
 {{< callout type="info" >}}
 **Euler’s Method**
@@ -330,7 +330,7 @@ We are given $h=0.1$ and $f(x,y)=3x^2-y^2+1.$ Furthermore, the initial condition
 
 *Using Euler’s Method to Approximate Solutions to a Differential Equation*
 
-*Source note: the source says “with $n=0$” here; the formula for $y_n$ uses $y_{n-1},$ so its first use is with $n=1,$ as the theorem above says.*
+*Source note:* the source says “with $n=0$” here; the formula for $y_n$ uses $y_{n-1},$ so its first use is with $n=1,$ as the theorem above says.
 
 With ten calculations, we are able to approximate the values of the solution to the initial-value problem for values of $x$ between $0$ and $1.$
 
@@ -618,7 +618,7 @@ semi-stable
   hint="Integrate both sides, use the initial condition to find the constant, then substitute $t=1.$"
 >}}
 
-*Source note: the source’s printed exact value for this exercise is the initial value $y(0),$ not the value at $t=1;$ the answer graded here is computed from the exact solution.*
+*Source note:* the source’s printed exact value for this exercise is the initial value $y(0),$ not the value at $t=1;$ the answer graded here is computed from the exact solution.
 
 {{< fillin
   question="Estimate the solution of $y'=y+t^2,$ $y(0)=3$ using Euler’s method with $n=5$ steps over the interval $[0,1].$ Enter the estimate of $y(1),$ rounded to six decimal places."
@@ -684,7 +684,7 @@ semi-stable
   hint="Substitute $t=1$ into the exact solution, taking care with both signs."
 >}}
 
-*Source note: the source’s printed exact value for this exercise does not agree with the exact solution it states; the answer graded here is the value that solution gives.*
+*Source note:* the source’s printed exact value for this exercise does not agree with the exact solution it states; the answer graded here is the value that solution gives.
 
 {{< fillin
   question="Consider the initial-value problem $y'=ty,$ $y(0)=2.$ Solve the initial-value problem for the exact solution. Enter the solution as an expression in $t.$"
@@ -693,7 +693,7 @@ semi-stable
   hint="Try a function of the form $y=Ae^{g(t)},$ and find the $g(t)$ and the $A$ that satisfy the equation and the initial condition."
 >}}
 
-*Source note: the source labels its answer to this exercise $y';$ it is the solution $y.$*
+*Source note:* the source labels its answer to this exercise $y';$ it is the solution $y.$
 
 {{< fillin
   question="Use Euler’s Method to compute an approximate solution to the initial-value problem $y'=ty,$ $y(0)=2$ at $t=1.$ Compute using $h=1.$"
@@ -719,7 +719,7 @@ semi-stable
   hint="Each step multiplies $y$ by the same number. Find that number and count the steps."
 >}}
 
-*Source note: the source prints the power of ten in this answer as a power of $e,$ from a calculator’s E-notation.*
+*Source note:* the source prints the power of ten in this answer as a power of $e,$ from a calculator’s E-notation.
 
 ---
 

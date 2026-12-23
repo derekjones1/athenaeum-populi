@@ -75,7 +75,7 @@ $$\lim\limits_{x\to a}\tfrac{f(x)}{g(x)}=\lim\limits_{x\to a}\tfrac{f'(x)}{g'(x)
 assuming the limit on the right exists or is $\infty$ or $-\infty.$ This result also holds if we are considering one-sided limits, or if $a=\infty$ or $-\infty.$
 {{< /callout >}}
 
-*Source note: the source prints “if $a=\infty$ and $-\infty$”; it reads “or” here, as the rule for the $\infty/\infty$ case says.*
+*Source note:* the source prints “if $a=\infty$ and $-\infty$”; it reads “or” here, as the rule for the $\infty/\infty$ case says.
 
 **Proof**
 
@@ -371,7 +371,7 @@ which leads to
 
 $$\lim\limits_{x\to\infty}y=e^{\ln(y)}=\lim e^0=1.\ \text{(All limits as }x\to\infty\text{.)}$$
 
-*Source note: the source prints “(All limits $x\ge\infty$.)”; it reads “as $x\to\infty$” here, the limit every step of the example takes.*
+*Source note:* the source prints “(All limits $x\ge\infty$.)”; it reads “as $x\to\infty$” here, the limit every step of the example takes.
 
 Hence,
 
@@ -593,7 +593,7 @@ Similarly, it is not difficult to show that $x^p$ grows more rapidly than $\ln x
 - **indeterminate forms** — when evaluating a limit, the forms $\tfrac{0}{0},$ $\infty/\infty,$ $0\cdot\infty,$ $\infty-\infty,$ $0^0,$ $\infty^0,$ and $1^\infty$ are considered indeterminate because further analysis is required to determine whether the limit exists and, if so, what its value is
 - **L’Hôpital’s rule** — if $f$ and $g$ are differentiable functions over an open interval containing $a,$ except possibly at $a,$ and $\lim_{x\to a}f(x)=0=\lim_{x\to a}g(x)$ or $\lim_{x\to a}f(x)$ and $\lim_{x\to a}g(x)$ are infinite, then $\lim_{x\to a}\tfrac{f(x)}{g(x)}=\lim_{x\to a}\tfrac{f'(x)}{g'(x)},$ assuming the limit on the right exists or is $\infty$ or $-\infty$
 
-*Source note: the source’s glossary prints “over an interval $a$”; it reads “over an open interval containing $a$” here, as the rule itself says.*
+*Source note:* the source’s glossary prints “over an interval $a$”; it reads “over an open interval containing $a$” here, as the rule itself says.
 
 ## Practice
 

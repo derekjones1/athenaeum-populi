@@ -680,7 +680,7 @@ $f(t)=2\cos(6t)-\cos(4t)$
   hint="Integrate each cosine term of the estimated function, with a substitution for its multiple angle."
 >}}
 
-*Source note: the source’s answer integrates the estimated function over $[0,\pi],$ where the exercise asks for the integral over $\left[0,\tfrac{\pi}{2}\right];$ the key here is the integral over $\left[0,\tfrac{\pi}{2}\right].$*
+*Source note:* the source’s answer integrates the estimated function over $[0,\pi],$ where the exercise asks for the integral over $\left[0,\tfrac{\pi}{2}\right];$ the key here is the integral over $\left[0,\tfrac{\pi}{2}\right].$
 
 ---
 

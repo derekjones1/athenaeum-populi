@@ -250,7 +250,7 @@ for any real number $k,$ we conclude that
 
 $$\int kf(x)\,dx=kF(x)+C.$$
 
-*Source note: the source prints the derivative above as $\tfrac{d}{dx}(kf(x))=k\tfrac{d}{dx}F(x)=kf'(x);$ since $F$ is the antiderivative of $f,$ it reads $\tfrac{d}{dx}(kF(x))=k\tfrac{d}{dx}F(x)=kf(x)$ here.*
+*Source note:* the source prints the derivative above as $\tfrac{d}{dx}(kf(x))=k\tfrac{d}{dx}F(x)=kf'(x);$ since $F$ is the antiderivative of $f,$ it reads $\tfrac{d}{dx}(kF(x))=k\tfrac{d}{dx}F(x)=kf(x)$ here.
 
 These properties are summarized next.
 
@@ -320,7 +320,7 @@ Therefore,
 
 $$\int\tan x\cos x\,dx=\int\sin x\,dx=-\cos x+C.$$
 
-*Source note: the source prints both integrals in this line without $dx$; it is added here.*
+*Source note:* the source prints both integrals in this line without $dx$; it is added here.
 
 {{< fillin
   question="Evaluate $\int(4x^3-5x^2+x-7)\,dx.$"
@@ -386,7 +386,7 @@ Next we need to look for a solution $y$ that satisfies the initial condition. Th
 
 $$C=5+\cos(0)=6.$$
 
-*Source note: the source writes the condition as $-\cos x+C=5;$ the initial condition is at $x=0,$ so it reads $-\cos(0)+C=5$ here.*
+*Source note:* the source writes the condition as $-\cos x+C=5;$ the initial condition is at $x=0,$ so it reads $-\cos(0)+C=5$ here.
 
 The solution of the initial-value problem is $y=-\cos x+6.$
 
@@ -411,7 +411,7 @@ b. How far does the car travel during that time?
 
 a. First we introduce variables for this problem. Let $t$ be the time (in seconds) after the brakes are first applied. Let $a(t)$ be the acceleration of the car (in feet per second squared) at time $t.$ Let $v(t)$ be the velocity of the car (in feet per second) at time $t.$ Let $s(t)$ be the car’s position (in feet) beyond the point where the brakes are applied at time $t.$
 
-*Source note: the source reads “feet per seconds squared”; corrected to “feet per second squared.”*
+*Source note:* the source reads “feet per seconds squared”; corrected to “feet per second squared.”
 
 The car is traveling at a rate of $88\text{ ft/sec}.$ Therefore, the initial velocity is $v(0)=88$ ft/sec. Since the car is decelerating, the acceleration is
 

@@ -4412,3 +4412,312 @@ about 1.45 million. With the close-out Clerk 97k and the documents agent
 ### Next
 
 Calculus Volume 3, Chapter 6, Vector Calculus (eight sections, two waves).
+
+## Calculus Volume 3, Chapter 6 — Vector Calculus, Sections 6.1 to 6.8 (December 23, 2026)
+
+Derek: "Monitor the other open session. It's working on chapter 4, then will
+author chapter 5. … Once chapter 5 is done, then author chapter 6". Eight
+sections, so two waves by `docs/briefs/calculus/run.md` (6.1–6.4, then
+6.5–6.8 with fifteen lessons from the first), from commit cf2d694f.
+Committed on `main` with this entry; not pushed.
+
+| Section | Fill-ins | Multiple choice | Figures |
+|---|---|---|---|
+| 6.1 Vector Fields | 14 | 16 | 15 |
+| 6.2 Line Integrals | 38 | 4 | 14 |
+| 6.3 Conservative Vector Fields | 26 | 17 | 13 |
+| 6.4 Green's Theorem | 32 | 2 | 21 |
+| 6.5 Divergence and Curl | 28 | 9 | 9 |
+| 6.6 Surface Integrals | 37 | 8 | 37 |
+| 6.7 Stokes' Theorem | 26 | 0 | 13 |
+| 6.8 The Divergence Theorem | 32 | 0 | 10 |
+
+289 graded items (30, 42, 43, 34, 37, 45, 26, 32), no self-checks, and 132
+figures, with 16 more drawings as the options of 6.1's four graph choices.
+The chapter's review exercises (427–451) are not on a page; they are the
+Knowledge Check's pool. Every graded item was blind-solved by a fresh solver,
+one a page: 289 of 289, no disagreement with a key, five flags adjudicated,
+and one stem reworded after the solve and solved again by another fresh
+solver (below).
+
+### The kit the chapter needed
+
+Rulings 277 to 306 were drafted and probed before the first wave (1,328 probe
+cases, 126 of them failing as six named grader gaps; 275 checks of the keys
+by script), and are in `docs/subjects/calculus.md` as they ended. The shapes
+that are new: a vector field is one fill-in in angle brackets with no form
+(277, 278); a potential function is keyed with no constant, `+C` accepted
+(279); "is it conservative?" is a choice with the potential as its follow-up
+(280); the orientation is in the stem wherever a sign rests on it (283); a
+field to draw is a graph choice (286); a divergence is a scalar and a curl
+always a vector of three components (295–297); a parameterization is pinned to
+one (300). Five were amended during the run: 283, 286, 288, 298, and 304.
+
+The grader (`assets/js/lib/math/check-answer.mjs`), in three rounds:
+
+- **A.** A combination of i, j, k over a denominator. `\frac{xi+yj}{3}` was
+  incorrect, and so was the source's own answer to 6.1's exercise 23. The
+  engine throws on a quotient of a sum whose every term is a letter times 0.
+- **B.** A bracketed vector over a sum.
+- **C.** The field made a typed `xi` into the Greek letter, so an i, j, k
+  answer in $x$ was marked wrong. The field now shows `xi` as typed unless the
+  item has a $\xi$, and the grader reads one that arrives anyway. The field's
+  part is a new module, `field-settings.mjs`.
+- **D.** The labels of a divergence, a curl, and a Laplacian are dropped
+  before the key, also over an expression in parentheses
+  (`\operatorname{div}(\mathbf{F}\times\mathbf{G})=`).
+- **E.** A readable vector typed for a scalar key is `incorrect`; before, the
+  learner was told the answer could not be read.
+- **F.** `f(x,y,z)=…+C` is read under `plus-constant`.
+- A unit after a right vector is `unit`, as after a number. The message now
+  reads "That value is right — enter it without the unit."; it had said
+  "Right number", which a vector is not.
+- The keyboard fixture went from 488 recorded writings to 647.
+
+The replay (`tools/verify/verify-replay.mjs`) no longer calls a message of the
+form "That still asks for the …" (an integral, a series, a limit, a
+derivative) a tell. It had refused two of 6.8's stems, whose printed integral
+was rightly answered with the form message.
+
+The figure engine, in five rounds:
+
+1. `vectorField` in graphs and in space (a new module, `vector-field.mjs`);
+   `orientation` heads on segments, polylines, and circles; `areas` with
+   `holes` and a boundary in pieces; `"axes": false` on a graph; the seam of a
+   Möbius strip no longer drawn as an edge.
+2. An unknown key in a graph spec is an error, as it was in a space spec.
+3. An italic label slants its variables and not its digits or capital Greek;
+   `xTickSides` and `yTickSides` put a tick's number in a corner of its own
+   tick, clear of a curve.
+4. In an italic label only letters slant: brackets, bars, operators, commas,
+   primes, and function names are upright too.
+5. An unknown key is an error in `figure` and `numberline` as well, so in
+   every kind of figure. The render tool retries a failed Chrome launch and
+   reports it, where one failure had ended the run on 6.6.
+
+901 figure and lint tests.
+
+Two lints. The exact-pin lint ("Enter the exact value." on a fraction with no
+terminating decimal) read Volume 1 only; it reads Volumes 1 to 3. A new one,
+`tools/lint/source-note-form.mjs`, holds a Source note to the documented form,
+`*Source note:*`, on a line of its own; it is an error on every shelf except
+the three life-sciences books. The lint that refuses a note printing a key now
+reads a note in any form, on every book.
+
+### What the checks found
+
+Eight independent checkers agreed with 289 of the 290 keys as the pages then
+stood (one zero was later dropped). What they and the two re-checkers found:
+
+- The one wrong key was 6.1's Checkpoint 6.7: the source truncated its third
+  component to $-9.93752$ and ruling 288 copied it. It is $-9.93753$ (times
+  $10^{-19}$).
+- 6.1's exercise 7 was given away by the figure of exercise 33, which draws
+  the same field. Exercise 11 replaced it.
+- Hints that marked a verdict: in 6.3 the three fields that are not
+  conservative carried a remark the others lacked; in 6.5 two hints leaned to
+  their keys. A class of verdicts now has one hint pattern.
+- Three of 6.2's stems (59, 61, 87) lacked "Enter the exact value."; the lint
+  above was not reading the book.
+- Right answers refused in 6.6: `|r|` for Checkpoint 6.52 and
+  `\sqrt{9-9\cos^2(u)}` for the second component of exercise 277. Both are
+  accepted.
+- Three of 6.7's seven zeros rested on one reason; exercise 375 was dropped.
+  Ruling 304 now lets a checkpoint stand beside one Practice zero of the same
+  reason.
+- Figures took most of the fixes: tick digits cut by a curve, field arrows
+  lying on an axis or a drawn curve or crowding each other (31 pairs under
+  10 px in one figure of 6.7), and differences from the art that the footer did
+  not disclose. The re-checkers viewed every figure, 63 and 69.
+- The errata Clerk listed five corrections in 6.6 with neither a Source note
+  nor a footer clause; the footer now names them.
+
+Neither re-checker asked for a change to a question, an option, or a key.
+
+Flags from the blind solve, each adjudicated with no change to the page:
+
+- 6.3, Checkpoint 6.24, "Is the curve simple and closed?": the key is yes. The
+  printed range goes round the ellipse three times, so no can be defended; by
+  the section's definition some parameterization going round once is enough.
+- 6.6, Checkpoint 6.53: a logarithm for $\sinh^{-1}(1)$, graded correct.
+- 6.6, Checkpoint 6.57: the unit normal as a scalar times a vector, graded
+  correct.
+- 6.6, exercise 321, the paper cup: the key 4.57 is the integral of the
+  pressure over the cone, and 2.05 is the net vector force. The key is the
+  source's and the section's reading.
+- 6.8, Checkpoint 6.67: `36\ln(2)` for $9\ln(16)$, graded correct.
+
+The stem that was reworded is 6.7's Checkpoint 6.62. The source's "clockwise
+when looking along the positive $y$-axis" has two readings, $\pi$ and $-\pi$.
+The stem now says where the viewer stands, a Source note gives the source's
+words, and a fresh solver answered $\pi$ with no doubt left (erratum 5362).
+
+Errata 5178 to 5362 (185), with 155 reconciliation entries. Corrected keys,
+each recomputed by the parent:
+
+- 6.1: exercise 31, the third component of $\mathbf{c}'(t)$; Checkpoint 6.7
+  (above).
+- 6.2: exercise 81, $-1.538$ for the stem's $ds$.
+- 6.3: exercise 125, not conservative.
+- 6.6: Checkpoint 6.50, not a smooth parameterization.
+- 6.7: Checkpoint 6.64, the minus sign of Faraday's law; exercise 371,
+  $16\sqrt{3}\pi$ for $48\pi$.
+- 6.8: Checkpoint 6.68, $10^{8}$ for $10^{9}$.
+
+Corrected in the body, each with a Source note: 6.6's heat flow is $-1650\pi$,
+not $-110\pi$, because the source changes the limits of the side from 1 and 4
+to 0 and 1 in the middle of the calculation. In 6.8, the divergence must be
+continuous, and not only the field; $S$ encloses a solid, not a surface; Gauss'
+law needs its division by $\varepsilon_0$; and "any smooth surface" is any
+closed one. The errata Clerk dismissed one claimed defect against the raw CNXML
+(a velocity field that the source does set in bold).
+
+### Finished pages
+
+- **262 Source notes on 81 math pages** put in the documented form: Calculus
+  Volume 1 41, Volume 2 159, Volume 3 Chapters 1 to 4 50, Precalculus 11,
+  Intermediate Algebra 1. The identities of the 2,929 graded items on those
+  pages are the same before and after.
+- Eight of those notes moved to stand after their figure's or table's caption:
+  Volume 1 3.8 and 6.9; Volume 2 2.9; Volume 3 2.1, 2.3, 2.6, 3.1, and 3.4.
+  Four had a position word reworded ("in this paragraph").
+- Volume 1 4.6: the note beside a limit item printed its key, $\sqrt{3}$. It
+  was reworded, and the parent read it before and after.
+- Precalculus 8.8 and 9.7: a note inside a line of prose was made its own
+  paragraph (23 and 12 identities unchanged).
+- Three self-check records carried: Volume 1 1.3, and two in Volume 2 6.1. The
+  sweep changed the emphasis marks of a note inside the model answer, which is
+  in the identity. The parent read the three differences and carried the
+  records with a re-read note.
+- Precalculus 3.2: a `fontSize` key that the engine ignored was
+  deleted (the drawing is identical to the byte, 28 identities unchanged).
+- **216 finished figures re-set by the italic-label rule.** Round 3 changed
+  115 of 3,260 figures (Volume 1 23, Volume 2 28, Volume 3 59, Precalculus 5)
+  and round 4 changed 198 (38, 26, 51, 83). The two sets share 81, and 16 of
+  the 232 in their union are this chapter's own, so the finished ones are
+  Volume 1 45, Volume 2 34, Volume 3 54, and Precalculus 83. Nothing moved in
+  round 3. Three figures moved in round 4, by at most 1.2 px: Volume 1 4.9 #5,
+  Precalculus 1.3 #4, and Volume 3 4.2 #2. Rounds 1, 2, and 5 changed none.
+- The before-and-after sheets are under
+  `/private/tmp/claude-501/s/852084807194/scratchpad/v3ch06/engine/r3/` (10)
+  and `/private/tmp/claude-501/s/852084807194/scratchpad/v3ch06/engine/r4/`
+  (17), each folder with a `changed.md` that lists every figure by page, line,
+  and sheet. The parent viewed round 3's sheets 1 and 4 and round 4's sheet 12.
+- Recorded writings on finished pages, old grader against new: 63,326 on
+  12,214 fill-ins; 56 changed, all from invalid to incorrect (48 in Volume 3
+  Chapters 2 to 4, 8 in Precalculus 8.8). They are vectors typed for a scalar.
+- Replay outside Chapter 6: 15,703 replayed, none accepted. With the chapter it
+  is 16,064.
+
+### What the parent got wrong
+
+- Ruling 288 copied the source's truncated component. The parent recomputed
+  the seven keys it was correcting, and not the one it was copying. A rounded
+  key the source prints is now recomputed to one place more than it is asked
+  to (`author.md`).
+- The exact-pin lint's scope was not checked when the book started, so it was
+  silent on Volume 3 for four chapters. `run.md` §1 now has each gate's scope
+  checked at a book's start.
+- A lint was built on the re-checker's finding about the form of a Source note
+  before the convention was adjudicated, and 526 notes on finished pages stood
+  in other forms. `run.md` §3 now puts the ruling before the tool.
+- The run facts the checkers were told to read first print the ruled keys.
+  `checker.md` has a new section, "Solve before you read the keys", and
+  `run.md` §3 says the same to the parent.
+- The brief of the note sweep asked for graded identities only, and
+  `solve:emit` does not emit self-checks. "0 moved" was reported, and three
+  self-check identities had moved. The answer-ledger gate caught it:
+  `baseline:update` refused. `run.md`, in this chapter's cost paragraph, now
+  says that a sweep compares self-checks too.
+- Engine sheets were accepted after being viewed in part: 2 of round 3's 10,
+  1 of round 4's 17, and `plane.png` and `space.png` of round 1's three. The
+  run's notes record no viewing of the rest. `run.md` §2 asks for the sheets
+  to be viewed; nothing enforces it.
+- A wakeup loop was left firing after it had no more to wait for. No rule
+  prevents it; stopping it is on this run's close-out list.
+
+### Applied
+
+- Every checker's and re-checker's finding, on the pages, or ruled on.
+- The grader, field, replay, engine, render-tool, and lint changes above, each
+  with tests; `math.md` documents the engine options and the unit rule.
+- Rulings 277–306 in `calculus.md`, with its "Figures" and "Gates" sections
+  brought up to date; `author.md`, `checker.md`, and `run.md` amended (six
+  lessons for the parent); the authoring playbook's rule on a note's own line.
+- `tests/vector-calculus.spec.mjs`, 19 tests typing the chapter's shapes in
+  the real field.
+- 6.6's page was over the build budget (2,121,165 bytes against 2.00 MiB, and
+  55,073 elements against 55,000). The parent first had its body figures
+  trimmed (`samples` lowered on four, 248,628 bytes off their drawings, no
+  identity moved), which changed nothing: a figure is 52 KiB of the built
+  page as its spec, and the page's 1,092 math expressions are 1.90 MiB of it.
+  The budget was then raised in `tools/build/audit-build.mjs`, with the
+  measurement, to 2.5 MiB and 66,000 elements, as the file's own rule and
+  the December 14 raise for Volume 1's 4.6 have it. The parent measured after
+  asking for the trim, and should have measured first.
+- The gates: `npm test` 16,447 tests, none failing, before that trim and again after the budget change; `check:build` passes; the full
+  browser suite 295 passed, 2 skipped, none failing. The baselines moved to 25,109 exercises and
+  9,679 confirmed source keys; the source map has 1,019 sections.
+- `corpus:words` reports the reading lists of a Calculus author and checker at
+  about four times their recorded size (73,051 and 72,294 words). No count is
+  a limit; the consolidation belongs to the block's end.
+
+### Costs
+
+Each agent's figure as written to the run's notes, subagent tokens: authors
+267k, 570k, 421k, 274k, 290k, 314k, 242k, and 547k across three to four rounds;
+checkers 158k, 225k, 132k, 152k, 184k, 216k, 169k, and 229k; two re-checkers
+186k and 287k; eight blind solvers 86k, 100k, 102k, 101k, 82k, 132k, 104k, and
+91k, and a ninth on the one reworded item 83k; two errata Clerks 261k and 310k
+— about 6.32 million. The kit: the prep Clerk 84k, the rulings drafter 281k,
+the engine agent 643k across five rounds, the grader agent 332k across three,
+the lint agent 130k across two, the Source-note sweep 95k, the browser agent
+190k — about 1.76 million. With the close-out Clerk 130k and the documents
+agent 179k, about 8.38 million. Not in it: 6.6's trim, the writer of this
+entry, and the parent, whose own tokens are not known.
+
+### For Derek
+
+1. **The push.** Chapters 4, 5, and 6 are committed on `main` and wait for
+   him. Recommendation: look at the pages, then push the three together.
+2. **Two Anatomy and Physiology notes print a key**: 22.4 (line 205) and 22.5
+   (line 233), each under its item. They are another shelf's pages, so nothing
+   was changed; the lint lets them by, by name. Recommendation: reword the two
+   now.
+3. **587 life-sciences notes are not in the documented form**: 264 that start
+   a line and 323 inside a line of prose (Anatomy and Physiology, Biology,
+   Microbiology). Recommendation: sweep the shelf in its own re-review, and
+   end the lint's exemption there.
+4. **The re-set figures** (115 and 198, above). Recommendation: leave them as
+   they are now. Three sheets are worth opening, all in
+   `/private/tmp/claude-501/s/852084807194/scratchpad/v3ch06/engine/r4/`:
+   `sheet-12.png` (Precalculus axis labels), `sheet-3.png` (Volume 1), and
+   `sheet-6.png` (Volume 3). Each holds one of the three figures that moved.
+5. **Two adjudications that are judgement**: 6.3, Checkpoint 6.24 (yes), and
+   6.6, exercise 321, the paper cup (4.57). Recommendation: leave both.
+6. **6.4, exercise 173**: the stem keeps the source's "piecewise, smooth",
+   which 6.6 and 6.8 write without the comma. Recommendation: leave it; the
+   stem is the source's, and it is solved.
+7. **A nonzero number typed where a vector is asked** gets a plain "Not
+   quite". Recommendation: a grader message about the form, in the next
+   chapter's kit.
+8. **Content kept under a root.** `8sqrt3/5` typed straight through puts the 5
+   under the root, and no help line shows. The hints of the items it reaches
+   say to press the right-arrow key. Recommendation: a help line under the
+   field, as there is for a denominator. It is site work on the field, so it
+   is his to schedule.
+9. **The Knowledge Checks.** `kc-run.md` says "A volume takes one check per
+   half of the book (Volume 1: chapters 1–3 and 4–6; Volume 2: chapters 1–4
+   and 5–7), authored after the last chapter of the half." It does not name
+   Volume 3's halves. Recommendation: Chapters 1–4 and 5–7, as in Volume 2.
+10. **The per-page build budget was raised** for 6.6 (2.02 MiB, 55,073
+    elements; now 2.5 MiB and 66,000). On December 14 he chose a raise over
+    trimming a page, and this page has nothing to trim but mathematics.
+    Recommendation: keep the raise; if the page should be lighter, the lever
+    is how the site renders mathematics, not this section.
+
+### Next
+
+Calculus Volume 3, Chapter 7, Second-Order Differential Equations, the last of
+the book; then the two Knowledge Checks (`kc-run.md`). Errata begin at 5363;
+rulings at 307.

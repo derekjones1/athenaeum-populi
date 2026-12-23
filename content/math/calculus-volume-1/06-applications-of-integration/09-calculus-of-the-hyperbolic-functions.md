@@ -150,8 +150,6 @@ $$\int\tanh x\,dx=\ln(\cosh x)+C.$$
 
 Looking at the graphs of the hyperbolic functions, we see that with appropriate domain restrictions, they all have inverses. Most of the necessary domain restrictions can be discerned by close examination of the graphs. The domains and ranges of the inverse hyperbolic functions are summarized in the following table.
 
-*Source note: the source writes “range restrictions” in both places in this paragraph and in the key concepts; it is the domain of a hyperbolic function that is restricted so that the function has an inverse, and the words are written “domain restrictions” in all three places.*
-
 | Function | Domain | Range |
 | :--- | :--- | :--- |
 | $\sinh^{-1}x$ | $(-\infty,\infty)$ | $(-\infty,\infty)$ |
@@ -162,6 +160,8 @@ Looking at the graphs of the hyperbolic functions, we see that with appropriate 
 | $\operatorname{csch}^{-1}x$ | $(-\infty,0)\cup(0,\infty)$ | $(-\infty,0)\cup(0,\infty)$ |
 
 *Domains and Ranges of the Inverse Hyperbolic Functions*
+
+*Source note:* the source writes “range restrictions” in both places in the paragraph above the table and in the key concepts; it is the domain of a hyperbolic function that is restricted so that the function has an inverse, and the words are written “domain restrictions” in all three places.
 
 The graphs of the inverse hyperbolic functions are shown in the following figure.
 

@@ -208,7 +208,7 @@ The function and the first three Maclaurin polynomials are shown below.
 
 *The graph shows the function $y=e^x$ and the Maclaurin polynomials $p_0,p_1,p_2$ and $p_3.$*
 
-*Source note: the source’s drawing of $p_3$ reaches the height $-2$ at $x=-2,$ but the formula above gives $p_3(-2)=-\tfrac{1}{3}.$ The curve here is drawn from the formula.*
+*Source note:* the source’s drawing of $p_3$ reaches the height $-2$ at $x=-2,$ but the formula above gives $p_3(-2)=-\tfrac{1}{3}.$ The curve here is drawn from the formula.
 
 b. For $f(x)=\sin x,$ the values of the function and its first four derivatives at $x=0$ are given as follows:
 
@@ -253,7 +253,7 @@ Graphs of the function and its Maclaurin polynomials are shown below.
 
 *The graph shows the function $y=\sin x$ and the Maclaurin polynomials $p_1,p_3$ and $p_5.$*
 
-*Source note: the curve labeled $p_5$ in the source’s drawing turns away from the sine curve before $x=2$ and passes near $(2,-0.3),$ but the formula above gives $p_5(2)\approx0.93.$ The curve here is drawn from the formula.*
+*Source note:* the curve labeled $p_5$ in the source’s drawing turns away from the sine curve before $x=2$ and passes near $(2,-0.3),$ but the formula above gives $p_5(2)\approx0.93.$ The curve here is drawn from the formula.
 
 c. For $f(x)=\cos x,$ the values of the function and its first four derivatives at $x=0$ are given as follows:
 
@@ -290,7 +290,7 @@ p_{2m}(x) & =p_{2m+1}(x) \\[4pt]
 \end{array}
 $$
 
-*Source note: the source leaves out the $(0)$ after $f^{(2m+1)}$ in the sentence on the pattern, and it prints $n\ge0$ where the formula’s letter is $m.$*
+*Source note:* the source leaves out the $(0)$ after $f^{(2m+1)}$ in the sentence on the pattern, and it prints $n\ge0$ where the formula’s letter is $m.$
 
 Graphs of the function and the Maclaurin polynomials appear below.
 
@@ -349,7 +349,7 @@ $$|R_n(x)|\le\tfrac{M}{(n+1)!}|x-a|^{n+1}$$
 
 for all $x$ in the interval $I.$
 
-*Source note: the source says “$n$ times differentiable” in this paragraph. The formula uses the derivative of order $n+1,$ and the theorem below asks for $n+1$ derivatives.*
+*Source note:* the source says “$n$ times differentiable” in this paragraph. The formula uses the derivative of order $n+1,$ and the theorem below asks for $n+1$ derivatives.
 
 We now state Taylor’s theorem, which provides the formal relationship between a function $f$ and its $n$th degree Taylor polynomial $p_n(x).$ This theorem allows us to bound the error when using a Taylor polynomial to approximate a function value, and will be important in proving that a Taylor series for $f$ converges to $f.$
 
@@ -389,7 +389,7 @@ g(x) &=& f(x)-f(x)-0-\cdots-0 \\[4pt]
 \end{array}
 $$
 
-*Source note: the source says that $g$ is itself a polynomial in $t,$ which is true only when $f$ is a polynomial; what the proof needs is that $g$ is differentiable. In the first line for $g(a)$ the source prints plus signs before and after the dots, where the definition of $g$ has minus signs.*
+*Source note:* the source says that $g$ is itself a polynomial in $t,$ which is true only when $f$ is a polynomial; what the proof needs is that $g$ is differentiable. In the first line for $g(a)$ the source prints plus signs before and after the dots, where the definition of $g$ has minus signs.
 
 Therefore, $g$ satisfies Rolle’s theorem, and consequently, there exists $c$ between $a$ and $x$ such that $g'(c)=0.$ We now calculate $g'.$ Using the product rule, we note that
 
@@ -493,7 +493,7 @@ Since $f'''(x)=\tfrac{10}{27x^{8/3}},$ the maximum value of $f'''$ on the interv
 
 $$|R_2(11)|\le\tfrac{0.0014468}{3!}(11-8)^3\approx0.0065104.$$
 
-*Source note: in the last line the source prints $0.0011468$ for the value of $f'''(8)$ it has just found; its final bound is the one that $0.0014468$ gives.*
+*Source note:* in the last line the source prints $0.0011468$ for the value of $f'''(8)$ it has just found; its final bound is the one that $0.0014468$ gives.
 
 {{< fillin
   question="Find the first and second Taylor polynomials for $f(x)=\sqrt{x}$ at $x=4.$ Enter $p_2(x).$"
@@ -623,7 +623,7 @@ diverges. Therefore, the interval of convergence is $(0,2).$
   hint="Find a formula for $f^{(n)}(2)$ from the first few derivatives, and check that the first term of your series is $f(2).$"
 >}}
 
-*Source note: the source’s answer, like its hint, is off by a constant factor: at $x=2$ its series does not give $f(2).$ The answer here is worked out from the derivatives of $f.$*
+*Source note:* the source’s answer, like its hint, is off by a constant factor: at $x=2$ its series does not give $f(2).$ The answer here is worked out from the derivatives of $f.$
 
 {{< fillin
   question="Determine the interval of convergence of the Taylor series for $f(x)=\tfrac{1}{2x}$ at $x=2.$ Enter the interval of convergence in interval notation."
@@ -905,7 +905,7 @@ $\sum_{n=0}^{\infty}2^n(x-1)^{2n+1}-\sum_{n=0}^{\infty}2^n(x-1)^{2n}$
   hint="Add the eleven terms from $n=0$ to $n=10,$ and round only at the end."
 >}}
 
-*Source note: the source asks for the value of $x$ without naming the function $f,$ and its answer gives the sum of the series in place of $x.$ The function and the value of $x$ are stated here.*
+*Source note:* the source asks for the value of $x$ without naming the function $f,$ and its answer gives the sum of the series in place of $x.$ The function and the value of $x$ are stated here.
 
 {{< fillin
   question="Recall that Newton’s method $x_{n+1}=x_n-\tfrac{f(x_n)}{f'(x_n)}$ approximates solutions of $f(x)=0$ near the input $x_0.$ Let $p_N(x)$ be the $N$th degree Maclaurin polynomial of $e^x.$ Use Newton’s method to approximate the positive solution of $p_N(x)-2=0$ for $N=4,5,6.$ Enter the solutions for $N=4,5,6$ in order, separated by commas, each rounded to six decimal places."
@@ -917,7 +917,7 @@ $\sum_{n=0}^{\infty}2^n(x-1)^{2n+1}-\sum_{n=0}^{\infty}2^n(x-1)^{2n}$
 
 In the following exercises, use the fact that if $q(x)=\sum_{n=0}^{\infty}a_n(x-c)^n$ converges in an interval containing $c,$ then $\lim_{x\to c}q(x)=a_0$ to evaluate each limit using Taylor series.
 
-*Source note: the source starts this sum at $n=1,$ which leaves out the term $a_0$ that the limit is equal to.*
+*Source note:* the source starts this sum at $n=1,$ which leaves out the term $a_0$ that the limit is equal to.
 
 {{< fillin
   question="$\lim_{x\to0}\tfrac{\ln(1-x^2)}{x^2}$"
@@ -1006,7 +1006,7 @@ It converges to $f(x)$ at $x=0$ and diverges for every other $x.$
   hint="Add the eleven terms from $n=0$ to $n=10,$ keeping every digit your calculator holds until the end: large terms nearly cancel."
 >}}
 
-*Source note: the source asks for the value of $x$ without naming the function $f,$ and its answer names the function’s value in place of $x.$ The function and the value of $x$ are stated here.*
+*Source note:* the source asks for the value of $x$ without naming the function $f,$ and its answer names the function’s value in place of $x.$ The function and the value of $x$ are stated here.
 
 {{< fillin
   question="The polynomial $C_4(x)=1-\tfrac{x^2}{2}+\tfrac{x^4}{24}$ approximates $\cos x$ on $[-\pi,\pi].$ What bound on $|R_4|$ over this interval does the Taylor remainder estimate give, with $M=1?$ Enter the exact value."

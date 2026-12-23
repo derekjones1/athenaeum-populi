@@ -100,7 +100,7 @@ b. The average velocity of the ball during its fall is
 
 $$v_{ave}=\tfrac{s(2)-s(0)}{2-0}=\tfrac{0-64}{2}=-32\text{ ft/s}.$$
 
-*Source note: the source prints “we obtain $v(t)=-64$ ft/s” in part a; the value $-64$ ft/s is the velocity at $t=2,$ as the sentence before it says, so $v(2)$ is written here.*
+*Source note:* the source prints “we obtain $v(t)=-64$ ft/s” in part a; the value $-64$ ft/s is the velocity at $t=2,$ as the sentence before it says, so $v(2)$ is written here.
 
 ### Example: Interpreting the Relationship between $v(t)$ and $a(t)$
 
@@ -269,7 +269,7 @@ The marginal revenue is a fairly good estimate in this case and has the advantag
 - **population growth rate** — is the derivative of the population with respect to time
 - **speed** — is the absolute value of velocity, that is, $|v(t)|$ is the speed of an object at time $t$ whose velocity is given by $v(t)$
 
-*Source note: the source's entry for average rate of change reads “is a function $f(x)$ over an interval $[x,x+h]$ is $\tfrac{f(a+h)-f(a)}{h}$”, which mixes $x$ and $a$; the entry is written here to match the section's definition of the average rate of change.*
+*Source note:* the source's entry for average rate of change reads “is a function $f(x)$ over an interval $[x,x+h]$ is $\tfrac{f(a+h)-f(a)}{h}$”, which mixes $x$ and $a$; the entry is written here to match the section's definition of the average rate of change.
 
 ## Practice
 

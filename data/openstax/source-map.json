@@ -293,8 +293,8 @@
       "authoringStatus": "scaffolded",
       "upstreamChapters": 7,
       "upstreamSections": 43,
-      "localChapters": 5,
-      "mappedSections": 31
+      "localChapters": 6,
+      "mappedSections": 39
     }
   },
   "sections": [
@@ -5904,6 +5904,78 @@
       "moduleId": "m53970",
       "sourceTitle": "Change of Variables in Multiple Integrals",
       "moduleSha256": "6a1ff762435673555f85981a2028d0fd0c88fac8785dcc213d44d6cae366f630"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/01-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.1",
+      "moduleId": "m53989",
+      "sourceTitle": "Vector Fields",
+      "moduleSha256": "cc4c5da2581186ba9fa94f9636d95261d52979fd0d36fc51b1600fea0556f6d8"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.2",
+      "moduleId": "m54012",
+      "sourceTitle": "Line Integrals",
+      "moduleSha256": "a98b080c65a9e38971fa5ba2690edb790b059e9e559ad8026455ca4d617eead6"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.3",
+      "moduleId": "m53987",
+      "sourceTitle": "Conservative Vector Fields",
+      "moduleSha256": "025a32fa9b23b79637497e47dbaeb86fb9163c1122fb7eb8fb3ffcac28f634ed"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.4",
+      "moduleId": "m53982",
+      "sourceTitle": "Green’s Theorem",
+      "moduleSha256": "03e9058bacdc34a870eeedfccdcfb4086216373140e3776bd268f632374e263d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/05-divergence-and-curl.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.5",
+      "moduleId": "m53986",
+      "sourceTitle": "Divergence and Curl",
+      "moduleSha256": "cc20c473e610df1aeb49bb8fcd2e5b05a78cbced73e9f69926a7d6df232e3527"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.6",
+      "moduleId": "m54004",
+      "sourceTitle": "Surface Integrals",
+      "moduleSha256": "2f61a9001ffe7c2cf278a068a549fb38207fe825427ec99d08cf65332f07fc37"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.7",
+      "moduleId": "m54009",
+      "sourceTitle": "Stokes’ Theorem",
+      "moduleSha256": "ac583a53465da602edaf6c7bcb8a1a736c056e545b48038aa4b0b38e4b95c0dd"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "6.8",
+      "moduleId": "m54001",
+      "sourceTitle": "The Divergence Theorem",
+      "moduleSha256": "f8ba0da43faa17d69b74074d9ee22927a26ff152b98c84a59a0f1ff91f9a986d"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

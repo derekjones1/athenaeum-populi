@@ -8199,3 +8199,225 @@ test('the right pair in parentheses is never wrong against a list of two values'
   assert.equal(describeFormFeedback(`(${key})`, 'exact', key), WRAPPED_PAIR_FEEDBACK);
   assert.notEqual(describeFormFeedback('(2,4+1)', 'decimal', '2,5'), WRAPPED_PAIR_FEEDBACK);
 });
+
+test('a combination of i, j, k over a denominator', () => {
+  const R = String.raw;
+  const norm = R`\sqrt{x^2+y^2}`;
+  const thirds = R`\langle\frac{x}{3},\frac{y}{3}\rangle`;
+  const unit = R`\langle\frac{-x}{${norm}},\frac{-y}{${norm}}\rangle`;
+  // Calculus Volume 3 §6.1, exercise 23. With 0 put in for i and j the engine
+  // met `\frac{x\cdot0+y\cdot0}{3}`, a sum of zero terms, and threw.
+  gradesAs([
+    [R`\frac{xi+yj}{3}`, thirds, {}, 'correct'],
+    [R`\frac{x\mathbf{i}+y\mathbf{j}}{3}`, thirds, {}, 'correct'],
+    [R`\frac{\left(xi+yj\right)}{3}`, thirds, {}, 'correct'],
+    [R`\frac{yj+xi}{3}`, thirds, {}, 'correct'],
+    [R`\frac{xi-yj}{3}`, thirds, {}, 'incorrect'],
+    [R`\frac{yi+xj}{3}`, thirds, {}, 'incorrect'],
+    [R`\frac{xi+yj}{2}`, thirds, {}, 'incorrect'],
+    [R`xi+yj`, thirds, {}, 'incorrect'],
+    [R`\frac{xi+yj+1}{3}`, thirds, {}, 'incorrect'],
+    [R`\frac{xi\cdot yj}{3}`, thirds, {}, 'incorrect'],
+    ['(xi+yj)/3', thirds, {}, 'correct'],
+    ['-(xi+yj)/3', thirds, {}, 'incorrect'],
+    [R`-(xi+yj)/\sqrt{x^2+y^2}`, unit, {}, 'correct'],
+    ['<x,y>/3', thirds, {}, 'correct'],
+    [R`\frac{xi+yj+zk}{3}`, R`\langle\frac{x}{3},\frac{y}{3},\frac{z}{3}\rangle`, {}, 'correct'],
+    [R`\frac{xi+yj}{3}`, R`\langle\frac{x}{3},\frac{y}{3},\frac{z}{3}\rangle`, {}, 'incorrect'],
+    [R`\frac{-x\mathbf{i}-y\mathbf{j}}{${norm}}`, unit, {}, 'correct'],
+    [R`-\frac{xi+yj}{${norm}}`, unit, {}, 'correct'],
+    [R`\frac{-xi-yj}{x^2+y^2}`, unit, {}, 'incorrect'],
+    [R`\frac{\cos ti+\sin tj}{3}`, R`\langle\frac{\cos t}{3},\frac{\sin t}{3}\rangle`, {}, 'correct'],
+    // The engine's fault is mended wherever it is met.
+    [R`\frac{0x+0y}{3}`, '0', {}, 'correct'],
+    [R`1+2\left(\frac{0x+0y}{3}\right)`, '1', {}, 'correct'],
+    [R`1+2\left(\frac{0x+0y}{3}\right)`, '2', {}, 'incorrect'],
+    // Parentheses round the whole vector change nothing.
+    ['(xi+yj)', R`\langle x,y\rangle`, {}, 'correct'],
+    ['(<x,y>)', R`\langle x,y\rangle`, {}, 'correct'],
+    ['(<x,-y>)', R`\langle x,y\rangle`, {}, 'incorrect'],
+    ['(x,y)', R`\langle x,y\rangle`, {}, 'form'],
+    ['2(4i-3j)-(2i-j)', R`\langle6,-5\rangle`, {}, 'form'],
+  ]);
+});
+
+test('a bracketed vector over a sum', () => {
+  const R = String.raw;
+  const key = R`\langle\frac{x}{x^2+y^2},\frac{y}{x^2+y^2}\rangle`;
+  gradesAs([
+    [R`\frac{\langle x,y\rangle}{x^2+y^2}`, key, {}, 'correct'],
+    [R`\frac{<x,y>}{x^2+y^2}`, key, {}, 'correct'],
+    [R`\frac{\left(<x,y>\right)}{x^2+y^2}`, key, {}, 'correct'],
+    [R`<x,y>/(x^2+y^2)`, key, {}, 'correct'],
+    [R`\frac{xi+yj}{x^2+y^2}`, key, {}, 'correct'],
+    [R`\frac{\langle y,x\rangle}{x^2+y^2}`, key, {}, 'incorrect'],
+    [R`\frac{\langle x,y\rangle}{x^2-y^2}`, key, {}, 'incorrect'],
+    [R`\frac{\langle x,y\rangle}{\sqrt{x^2+y^2}}`, key, {}, 'incorrect'],
+    [R`\frac{\langle x,y\rangle}{x^2+}`, key, {}, 'incorrect'],
+    [R`\frac{c\langle x,y\rangle}{x^2+y^2}`, R`\langle\frac{cx}{x^2+y^2},\frac{cy}{x^2+y^2}\rangle`, {}, 'correct'],
+    // A sum in front, with nothing to group it, multiplies only its last term.
+    [R`x+y\langle1,2\rangle`, R`\langle x+y,2x+2y\rangle`, {}, 'incorrect'],
+  ]);
+});
+
+test('ξ from the keyboard is x times i, unless the item has a ξ', () => {
+  const R = String.raw;
+  gradesAs([
+    [R`\xi+yj`, R`\langle x,y\rangle`, {}, 'correct'],
+    [R`2\xi+4yj`, R`\langle2x,4y\rangle`, {}, 'correct'],
+    [R`-\xi-yj`, R`\langle-x,-y\rangle`, {}, 'correct'],
+    [R`\frac{\left(-\xi-yj\right)}{\sqrt{x^2+y^2}}`, R`\langle\frac{-x}{\sqrt{x^2+y^2}},\frac{-y}{\sqrt{x^2+y^2}}\rangle`, {}, 'correct'],
+    [R`\cos\xi+\sin xj`, R`\langle\cos x,\sin x\rangle`, {}, 'correct'],
+    [R`\xi`, R`\langle x,0\rangle`, {}, 'correct'],
+    [R`\xi`, R`x\mathbf{i}`, { form: 'unit-vector-form' }, 'correct'],
+    ['ξ+yj', R`\langle x,y\rangle`, {}, 'correct'],
+    [R`\xi-yj`, R`\langle x,y\rangle`, {}, 'incorrect'],
+    [R`2\xi+yj`, R`\langle x,y\rangle`, {}, 'incorrect'],
+    [R`\xi`, 'x', {}, 'incorrect'],
+    // A ξ in the key, an accepted key or the question is that letter.
+    [R`2\xi+1`, R`2\xi+1`, {}, 'correct'],
+    [R`2xi+1`, R`2\xi+1`, {}, 'incorrect'],
+    [R`\xi^2`, 'x^2', { accept: R`\xi^2` }, 'correct'],
+    [R`\xi+yj`, R`\langle x,y\rangle`, { question: R`Write $\xi$ as a vector.` }, 'incorrect'],
+    // A label's name is a name.
+    [R`\xi=5`, '5', {}, 'correct'],
+    [R`\xi(t)=t^2`, 't^2', {}, 'correct'],
+  ]);
+});
+
+test('a Greek letter the field left in letters after π', () => {
+  const R = String.raw;
+  gradesAs([
+    [R`4\pi rho\sqrt5`, R`4\pi\rho\sqrt{5}`, { form: 'single-term' }, 'correct'],
+    [R`4\pi phi`, R`4\pi\varphi`, {}, 'correct'],
+    [R`2\pi rhoh`, R`2\pi\rho h`, {}, 'correct'],
+    [R`2\pi rho`, R`4\pi\rho`, {}, 'incorrect'],
+    // The letters r, h, o where the key has no ρ.
+    [R`\pi rho`, R`\pi rho`, {}, 'correct'],
+    [R`\pi rho`, R`\pi hor`, {}, 'correct'],
+  ]);
+});
+
+test("a divergence's, a curl's and a Laplacian's label", () => {
+  const R = String.raw;
+  const curl = R`\langle1,x^2,y^2\rangle`;
+  const divergences = [R`\operatorname{div}\mathbf{F}`, R`div\mathbf{F}`, 'divF', R`\operatorname{div}F`, R`\nabla\cdot\mathbf{F}`, R`\nabla\cdot F`,
+    R`\operatorname{\mathrm{div}}\vec{F}`, R`\text{div }\mathbf{F}`, R`\operatorname{div}\left(\mathbf{F}\right)`, R`\nabla\cdot\mathbf{F}(x,y,z)`,
+    R`\nabla\cdot(\nabla\times\mathbf{F})`, R`\nabla^2f`, R`\operatorname{curl}\mathbf{F}\cdot\mathbf{k}`];
+  for (const label of divergences) {
+    gradesAs([
+      [`${label}=y-z^2`, 'y-z^2', {}, 'correct'],
+      [`${label}=y-z`, 'y-z^2', {}, 'incorrect'],
+      [`${label}=y`, 'y-z^2', {}, 'incorrect'],
+      [`${label}=6`, '6', { form: 'decimal' }, 'correct'],
+      [`${label}=2+4`, '6', { form: 'decimal' }, 'form'],
+    ]);
+  }
+  for (const label of [R`\operatorname{curl}\mathbf{F}`, R`\nabla\times\mathbf{F}`, 'curlF', R`\nabla\times F`, R`curl\mathbf{F}`, R`(\nabla\times\mathbf{F})(1,2,3)`]) {
+    gradesAs([
+      [`${label}=<1,x^2,y^2>`, curl, {}, 'correct'],
+      [`${label}=i+x^2j+y^2k`, curl, {}, 'correct'],
+      [`${label}=<1,x^2,y>`, curl, {}, 'incorrect'],
+      [`${label}=<1,x^2>`, curl, {}, 'incorrect'],
+      [`${label}=(1,x^2,y^2)`, curl, {}, 'form'],
+    ]);
+  }
+  gradesAs([
+    // An answer that is an equation or a relation is compared as one.
+    ['y=1', 'y=1', { form: 'solved:y' }, 'correct'],
+    ['divF=1', 'y=1', { form: 'solved:y' }, 'incorrect'],
+    ['divF=y=1', '1', {}, 'incorrect'],
+    [R`x\ge2`, R`x\ge2`, {}, 'correct'],
+    [R`divF\ge2`, '2', {}, 'incorrect'],
+    // No label: the letters with no field after them, and the operator alone.
+    ['dF=2', '3', {}, 'incorrect'],
+    [R`\nabla\cdot\mathbf{F}`, '2', {}, 'invalid'],
+  ]);
+});
+
+test('a vector typed for a scalar, and a scalar for a vector, is a wrong answer', () => {
+  const R = String.raw;
+  gradesAs([
+    [R`\langle2x,2y,2z\rangle`, '2x+2y+2z', {}, 'incorrect'],
+    ['<2x,2y,2z>', '2x+2y+2z', {}, 'incorrect'],
+    [R`2<x,y,z>`, '2x+2y+2z', {}, 'incorrect'],
+    ['2xi+2yj+2zk', '2x+2y+2z', {}, 'incorrect'],
+    ['divF=<2x,2y,2z>', '2x+2y+2z', {}, 'incorrect'],
+    ['<1,2>', '3', { form: 'decimal' }, 'incorrect'],
+    ['2x+2y+2z', R`\langle2x,2y,2z\rangle`, {}, 'incorrect'],
+    ['divF=2x+2y+2z', R`\langle2x,2y,2z\rangle`, {}, 'incorrect'],
+    // What cannot be read is still said to be so.
+    ['<2x,,2z>', '2x+2y+2z', {}, 'invalid'],
+    [R`<2x,\placeholder{}>`, '2x+2y', {}, 'invalid'],
+    [R`<2x,\frac{1}{}>`, '2x+2y', {}, 'invalid'],
+    [R`2x+\placeholder{}`, R`\langle2x,2y\rangle`, {}, 'invalid'],
+    // A point is not one scalar.
+    ['<2,5>', '(2,5)', {}, 'form'],
+  ]);
+});
+
+test('a potential function labelled with its variables', () => {
+  gradesAs([
+    ['f(x,y,z)=x^2y+y^2z+C', 'x^2y+y^2z+C', { form: 'plus-constant' }, 'correct'],
+    ['f(x,y,z)=x^2y+y^2z', 'x^2y+y^2z+C', { form: 'plus-constant' }, 'form'],
+    ['f(x,y,z)=x^2y+yz+C', 'x^2y+y^2z+C', { form: 'plus-constant' }, 'incorrect'],
+    ['f(x,2)=x^2y+y^2z+C', 'x^2y+y^2z+C', { form: 'plus-constant' }, 'incorrect'],
+  ]);
+});
+
+test('a right vector with a unit after it is told to drop the unit', () => {
+  const R = String.raw;
+  const key = R`\langle3,-4\rangle`;
+  const decimal = { form: 'decimal' };
+  gradesAs([
+    ...[R`\langle3,-4\rangle\text{ N}`, R`<3,-4>\ \mathrm{N}`, R`\langle3,-4\rangle\text{ N}\cdot\text{m}`, R`<3,-4>\text{ m/s}`, R`<3,-4>\frac{m}{s}`,
+      '<3,-4>m/s', '<3,-4>ft', R`3i-4j\text{ N}`, R`3\mathbf{i}-4\mathbf{j}\text{ N}`, R`(3i-4j)\text{ N}`,
+      R`\langle3\text{ N},-4\text{ N}\rangle`, R`\mathbf{F}=\langle3,-4\rangle\text{ N}`].map((typed) => [typed, key, decimal, 'unit']),
+    [R`3i-4j\text{ N}`, '3i-4j', { form: 'unit-vector-form' }, 'unit'],
+    // The vector is judged first: a wrong one, an unfinished one, the other writing.
+    [R`\langle3,4\rangle\text{ N}`, key, decimal, 'incorrect'],
+    [R`3i+4j\text{ N}`, key, decimal, 'incorrect'],
+    [R`\langle3\text{ N},4\text{ N}\rangle`, key, decimal, 'incorrect'],
+    [R`5\text{ N}`, key, decimal, 'incorrect'],
+    [R`\langle1+2,-4\rangle\text{ N}`, key, decimal, 'form'],
+    [R`<3,-4>\text{ N}`, '3i-4j', { form: 'unit-vector-form' }, 'form'],
+    [R`\langle3,\rangle\text{ N}`, key, decimal, 'invalid'],
+    // No unit: an upright unit vector, and letters the key has.
+    [R`3\mathrm{i}-4\mathrm{j}`, key, decimal, 'correct'],
+    [R`(3)\mathrm{i}+(-4)\mathrm{j}`, key, decimal, 'correct'],
+    [R`m\langle x,y\rangle`, R`\langle mx,my\rangle`, {}, 'correct'],
+    [R`\frac{m}{s}<3,-4>`, R`\langle\frac{3m}{s},\frac{-4m}{s}\rangle`, {}, 'correct'],
+  ]);
+});
+
+test('a divergence, curl or Laplacian of an expression is a label', () => {
+  const R = String.raw;
+  const scalar = [R`\operatorname{div}(\mathbf{F}\times\mathbf{G})`, R`\nabla\cdot(\mathbf{F}\times\mathbf{G})`, R`\nabla\cdot\left(\mathbf F\times\mathbf G\right)`,
+    R`div\left(F\times G\right)`, R`\operatorname{div}(\mathbf{F}+\mathbf{G})`, R`\operatorname{div}(2\mathbf{F}-\frac{1}{2}\mathbf{G})`,
+    R`\operatorname{div}(f\mathbf{F})`, R`\nabla\cdot(\nabla f)`, R`\nabla\cdot\nabla\times\mathbf{F}`, R`\operatorname{div}(\operatorname{curl}\mathbf{F})`,
+    R`\nabla^2(fg)`, R`\nabla^{2}f`, R`\nabla^2(\mathbf{F}\cdot\mathbf{G})`, R`(\nabla\cdot(\mathbf{F}\times\mathbf{G}))(1,2,3)`];
+  for (const label of scalar) {
+    gradesAs([
+      [`${label}=2z+3x`, '2z+3x', {}, 'correct'],
+      [`${label}=2z-3x`, '2z+3x', {}, 'incorrect'],
+      [`${label}=<2z,3x>`, '2z+3x', {}, 'incorrect'],
+      [`${label}=2+4`, '6', { form: 'decimal' }, 'form'],
+    ]);
+  }
+  for (const label of [R`\operatorname{curl}(\mathbf{F}+\mathbf{G})`, R`\nabla\times(\mathbf{F}\times\mathbf{G})`, R`\nabla\times(\nabla f)`,
+    R`\operatorname{curl}(3\mathbf{F})`, R`\nabla\times(\nabla\times\mathbf{F})`, R`\nabla^2\mathbf{F}`]) {
+    gradesAs([
+      [`${label}=<1,x^2,y^2>`, R`\langle1,x^2,y^2\rangle`, {}, 'correct'],
+      [`${label}=i+x^2j+y^2k`, R`\langle1,x^2,y^2\rangle`, {}, 'correct'],
+      [`${label}=<1,x^2,y>`, R`\langle1,x^2,y^2\rangle`, {}, 'incorrect'],
+    ]);
+  }
+  gradesAs([
+    // Not the operator's whole operand: no label.
+    [R`\operatorname{div}(\mathbf{F}\times\mathbf{G})+x=2z+3x`, '2z+3x', {}, 'incorrect'],
+    // An answer that is an equation is compared as one.
+    ['y=1', 'y=1', { form: 'solved:y' }, 'correct'],
+    [R`div(F\times G)=1`, 'y=1', { form: 'solved:y' }, 'incorrect'],
+    [R`div(F\times G)=y=1`, '1', {}, 'incorrect'],
+  ]);
+});

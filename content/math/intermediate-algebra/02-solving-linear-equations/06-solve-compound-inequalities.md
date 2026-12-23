@@ -353,7 +353,7 @@ billing range.
 >}}
 
 {{< callout type="info" >}}
-  **Source note.** The source module (m81367) prints this exercise’s
+  *Source note:* The source module (m81367) prints this exercise’s
   Conservation Usage bill ceiling as \$52.12, which does not produce its own
   Answer Key result: $(52.12-24.72)/1.32=20.76$ hcf, not $20$. The bill at
   exactly $20$ hcf is $24.72+1.32(20)=51.12$ dollars, which this page prints,

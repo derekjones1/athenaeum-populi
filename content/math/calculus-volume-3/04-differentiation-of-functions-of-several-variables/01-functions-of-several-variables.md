@@ -172,7 +172,7 @@ $$
 
 Since $z<16,$ we know that $16-z>0,$ so the previous equation describes a circle with radius $\sqrt{16-z}$ centered at the point $(3,2).$ Therefore, the range of $f(x,y)$ is $\{z\in\mathbb{R}\mid 0\le z\le16\}.$ The graph of $f(x,y)$ is also a paraboloid, and this paraboloid points downward as shown.
 
-*Source note: the source prints the range as all real numbers $z\le16.$ The solution has just restricted the domain to the pairs that yield a nonnegative profit, so no value of $f$ on that domain is negative, and the lower bound $0$ is added here.*
+*Source note:* the source prints the range as all real numbers $z\le16.$ The solution has just restricted the domain to the pairs that yield a nonnegative profit, so no value of $f$ on that domain is negative, and the lower bound $0$ is added here.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A paraboloid opening down. Its highest point is (3, 2, 16), and it is drawn down to the circle of radius 4 centered at (3, 2) in the xy-plane. It is labeled z = f(x, y) = 16 − (x − 3)² − (y − 2)².","unit":22,"projection":{"x":[209,0.8],"y":[-17,0.95],"z":[90,0.62]},"axes":{"x":[0,11],"y":[0,10],"z":[0,18]},"quadrics":[{"kind":"paraboloid","at":[3,2,16],"a":1,"b":1,"c":-1,"to":0,"mesh":[28,8]}],"texts":[{"at":[0,0,16],"text":"z = f(x, y) = 16 − (x − 3)² − (y − 2)²","dx":12,"dy":0}]}
@@ -290,7 +290,7 @@ Domain: $(x,y)$ on or inside the ellipse $\tfrac{(x-1)^2}{4}+\tfrac{(y+2)^2}{16}
 
 Range: $[0,4]$
 
-*Source note: the source gives the domain as the points inside the ellipse and the range as $[0,4).$ The function is $0$ at every point of the ellipse itself and $4$ at the point $(1,-2),$ so the ellipse is added to the domain and $4$ to the range here.*
+*Source note:* the source gives the domain as the points inside the ellipse and the range as $[0,4).$ The function is $0$ at every point of the ellipse itself and $4$ at the point $(1,-2),$ so the ellipse is added to the domain and $4$ to the range here.
 
 {{< fillin
   question="Find and graph the level curve of the function $g(x,y)=x^2+y^2-6x+2y$ corresponding to $c=15.$ Enter the equation in standard form."
@@ -340,7 +340,7 @@ In a similar fashion, we can substitute the $y$-values in the equation $f(x,y)$ 
 
 The three traces parallel to the $yz$-plane are cosine functions; the three traces parallel to the $xz$-plane are sine functions. These curves appear in the intersections of the surface with the planes $x=-\tfrac{\pi}{4},x=0,x=\tfrac{\pi}{4}$ and $y=-\tfrac{\pi}{4},y=0,y=\tfrac{\pi}{4}$ as shown in the following figures.
 
-*Source note: the source interchanges the two coordinate planes in the titles of both tables, in the sentences on either side of the second table, and in the caption of the figures. A plane $x=c$ is parallel to the $yz$-plane, and the traces in it are the cosine curves; a plane $y=d$ is parallel to the $xz$-plane, and the traces in it are the sine curves. The names are corrected here.*
+*Source note:* the source interchanges the two coordinate planes in the titles of both tables, in the sentences on either side of the second table, and in the caption of the figures. A plane $x=c$ is parallel to the $yz$-plane, and the traces in it are the cosine curves; a plane $y=d$ is parallel to the $xz$-plane, and the traces in it are the sine curves. The names are corrected here.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"The surface z = sin x cos y inside a box, cut by three upright planes y = −π/4, y = 0, and y = π/4. Along each cut runs a curve that rises as x increases.","unit":130,"projection":{"x":[237,0.73],"y":[-21.4,1],"z":[90,0.5]},"boxes":[{"from":[-1,-1,-1],"to":[1,1,1],"hidden":"dashed","ticks":[{"edge":"1*0","step":0.5,"along":"x","label":"y"},{"edge":"*10","step":0.5,"along":"y","label":"x"},{"edge":"10*","step":0.5,"along":"-y","label":"z","from":-0.5,"to":0.5}]}],"surfaces":[{"x":"u","y":"v","z":"sin(u)cos(v)","u":[-1,1],"v":[-1,1],"samples":[32,32],"mesh":[10,10]}],"planes":[{"y":"-pi/4","within":{"x":[-1,1],"y":[-1,1],"z":[-1,1]},"opaque":false,"fill":0.08},{"y":0,"within":{"x":[-1,1],"y":[-1,1],"z":[-1,1]},"opaque":false,"fill":0.08},{"y":"pi/4","within":{"x":[-1,1],"y":[-1,1],"z":[-1,1]},"opaque":false,"fill":0.08}],"curves":[{"x":"t","y":"-pi/4","z":"sin(t)/sqrt(2)","from":-1,"to":1},{"x":"t","y":"0","z":"sin(t)","from":-1,"to":1},{"x":"t","y":"pi/4","z":"sin(t)/sqrt(2)","from":-1,"to":1}],"texts":[{"at":[-1,"-pi/4",1],"text":"y = −π/4","dx":4,"dy":-6},{"at":[-1,0,1],"text":"y = 0","dx":4,"dy":-6},{"at":[-1,"pi/4",1],"text":"y = π/4","dx":4,"dy":-6}]}
@@ -463,7 +463,7 @@ Find the level surface for the function $f(x,y,z)=4x^2+9y^2-z^2$ corresponding t
 
 The level surface is defined by the equation $4x^2+9y^2-z^2=1.$ This equation describes a hyperboloid of one sheet. It is the second of the following figures, which show the level surfaces for $c=0,$ $c=1,$ $c=2,$ and $c=3.$
 
-*Source note: the caption in the source calls these the level surfaces of a hyperboloid of one sheet. They are level surfaces of the function $f,$ and the one for $c=0$ is a cone, so each surface has its own caption here.*
+*Source note:* the caption in the source calls these the level surfaces of a hyperboloid of one sheet. They are level surfaces of the function $f,$ and the one for $c=0$ is a cone, so each surface has its own caption here.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A double cone around the z-axis: two cones, one opening up and one opening down, that touch at the origin. Their cross-sections are ellipses.","unit":38,"projection":{"x":[217,0.736],"y":[-21.7,0.87],"z":[90,0.733]},"axes":{"x":[0,4.2],"y":[0,4.2],"z":[-3,4.5]},"quadrics":[{"kind":"cone","a":"1/2","b":"1/3","c":1,"from":-3,"to":3,"mesh":[24,10]}]}

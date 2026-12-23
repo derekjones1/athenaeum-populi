@@ -112,7 +112,7 @@ None of them are power functions
 {{< /multiplechoice >}}
 
 {{< callout type="info" >}}
-  **Source note.** The source module’s Try It justifies this answer with
+  *Source note:* The source module’s Try It justifies this answer with
   “$f(x)=8x^4$”. Multiplying $2x^2$ by $4x^3$ adds the exponents,
   so the single term is $8x^5$: at $x=2$ the product is $2(4)\cdot4(8)=256$,
   which is $8x^5$ and not $8x^4=128$. This page writes $8x^5$. The
@@ -334,7 +334,7 @@ $f(x)=a_nx^n+a_{n-1}x^{n-1}+\ldots+a_2x^2+a_1x+a_0$ where the powers are
 non-negative integers and the coefficients are real numbers.
 
 {{< callout type="info" >}}
-  **Source note.** The source module prints this closing term with a
+  *Source note:* The source module prints this closing term with a
   duplicated subscript, $\ldots+a_1x+a_1$, where the general form should end
   in the constant term $a_0$. The same module writes $a_0$ correctly three
   other times — the Polynomial Functions definition box, the Terminology of
@@ -786,7 +786,7 @@ The degree is 3 so the graph has at most 2 turning points.
 | :--- | :--- |
 
 {{< callout type="info" >}}
-  **Source note.** The source module prints this closing term with a
+  *Source note:* The source module prints this closing term with a
   duplicated subscript, $\ldots+a_1x+a_1$, where the general form should end
   in the constant term $a_0$. The same module writes $a_0$ correctly three
   other times — the Polynomial Functions definition box, the Terminology of

@@ -439,7 +439,7 @@ After $0.104$ second, the height is given by
 
 $$h(0.104)=-0.2423e^{-11.7096(0.104)}-0.8369(0.104)+1.2423\approx1.0836\text{ meter}.$$
 
-*Source note: the source leaves the variable $t$ on the right-hand side of this last line; the time $0.104$ is substituted for it here.*
+*Source note:* the source leaves the variable $t$ on the right-hand side of this last line; the time $0.104$ is substituted for it here.
 
 The weight of a penny is $2.5$ grams (United States Mint, “Coin Specifications,” accessed April 9, 2015, http://www.usmint.gov/about_the_mint/?action=coin_specifications), and the upper observation deck of the Empire State Building is $369$ meters above the street. Since the penny is a small and relatively smooth object, air resistance acting on the penny is actually quite small. We assume the air resistance is numerically equal to $0.0025v.$ Furthermore, the penny is dropped with no initial velocity imparted to it. As in the racquetball example, take the upward direction as positive and use the same value of $g.$
 
@@ -565,7 +565,7 @@ C &=& \tfrac{400}{89}.
 \end{array}
 $$
 
-*Source note: the source names the initial condition in step 5 as $v(0)=2,$ which belongs to the racquetball example; the condition of this example, which the work below the label uses, is $i(0)=0.$*
+*Source note:* the source names the initial condition in step 5 as $v(0)=2,$ which belongs to the racquetball example; the condition of this example, which the work below the label uses, is $i(0)=0.$
 
 Therefore the solution to the initial-value problem is $i(t)=\tfrac{250\sin20t-400\cos20t+400e^{-12.5t}}{89}=\tfrac{250\sin20t-400\cos20t}{89}+\tfrac{400e^{-12.5t}}{89}.$
 
@@ -698,7 +698,7 @@ not linear
   hint="Write the equation in standard form before you identify $p(x).$ To integrate, write the hyperbolic tangent as a quotient and substitute for its denominator."
 >}}
 
-*Source note: the source’s printed answer to this exercise does not satisfy $\mu'(x)=\mu(x)p(x),$ so it is not an integrating factor of the equation; the key here is the integrating factor that the section’s formula gives.*
+*Source note:* the source’s printed answer to this exercise does not satisfy $\mu'(x)=\mu(x)p(x),$ so it is not an integrating factor of the equation; the key here is the integrating factor that the section’s formula gives.
 
 {{< fillin
   question="Solve the differential equation $y'=3y+2$ by using integrating factors. Enter the general solution as an expression in $x$ with the arbitrary constant $C.$"

@@ -561,7 +561,7 @@ $$x=\pm\tfrac{1}{\sqrt{y-1}}.$$
 
 Since $1/\sqrt{y-1}$ is a real number if and only if $y>1,$ the range of $f\circ g$ is the set $\{y\mid y>1\}.$
 
-*Source note: the source prints “To find the range of $f$” here; the equation solved is $(f\circ g)(x)=y$ and the paragraph concludes with the range of $f\circ g,$ so $f\circ g$ is written here.*
+*Source note:* the source prints “To find the range of $f$” here; the equation solved is $(f\circ g)(x)=y$ and the paragraph concludes with the range of $f\circ g,$ so $f\circ g$ is written here.
 
 d. $(f\circ g)(4)=f(g(4))=f\left(\tfrac{1}{4}\right)=\left(\tfrac{1}{4}\right)^2+1=\tfrac{17}{16}$
 

@@ -3567,6 +3567,9 @@ export function lintHugo(src, filename = '', options = {}) {
     if (!params.ariaLabel) err(index, 'graphplot: missing ariaLabel — describe the empty grid in prose');
     try {
       const cfg = parseGraphPlotConfig(inner.trim(), params.snap || 1);
+      // The component hands this grid to buildGraph outside its own error
+      // message, so a key or a value the engine refuses must fail here.
+      buildGraph({ ...cfg.grid, ariaLabel: params.ariaLabel || 'A grid.' });
       // Corpus policy, not an engine limit: a two-point line (or vertex-plus-
       // one parabola) can be gamed from the answer display without engaging
       // the graph, so authored line and quadratic exercises must ask for at

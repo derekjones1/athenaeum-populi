@@ -134,7 +134,7 @@ $$
 
 The value $0.0357$ represents the probability of no accidents in 10 months under the initial conditions. Since this value is small, it is reasonable to conclude the changes were effective.
 
-*Source note: the source’s last paragraph gives the value as $3.8\times10^{-11},$ the time as 8 months, and calls the value “very, very small,” which does not match the calculation above it; the paragraph here uses the calculation’s own value and time.*
+*Source note:* the source’s last paragraph gives the value as $3.8\times10^{-11},$ the time as 8 months, and calls the value “very, very small,” which does not match the calculation above it; the paragraph here uses the calculation’s own value and time.
 
 ### Example: Evaluating an Improper Integral over an Infinite Interval
 
@@ -150,7 +150,7 @@ $$
 
 The improper integral converges to $\tfrac{\pi}{4}.$
 
-*Source note: in the first step the source prints $x\to-\infty$ under the limit; the variable that decreases without bound is $t.$*
+*Source note:* in the first step the source prints $x\to-\infty$ under the limit; the variable that decreases without bound is $t.$
 
 ### Example: Evaluating an Improper Integral on $(-\infty,+\infty)$
 

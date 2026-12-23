@@ -397,7 +397,7 @@ $x=-5$ with multiplicity 3, $x=-1$ with multiplicity 2, and $x=3$ with multiplic
 {{< /apfigure >}}
 
 {{< callout type="info" >}}
-  **Source note.** OpenStax's current source calls this graph "the function of
+  *Source note:* OpenStax's current source calls this graph "the function of
   degree 9", and its drawing agrees. The source's printed answer does not: its
   multiplicities sum to a different degree. This page follows the prompt and
   the drawing; the page footer gives the details.

@@ -16,6 +16,22 @@ first batch of reads, even to see what is in it: once you have seen the
 author's derivations, nothing you find is a second reading. If you open it
 early, say so at the top of your report (Volume 2's 4.2 checker did both).
 
+## Solve before you read the keys
+
+The run facts print the parent's keys, and so do the ledger and the page. In
+Volume 3's Chapter 6 two checkers read the run facts first and had seen the
+keys before they solved. So your first work, before
+`$SP/run-facts.md`, the ledger, or the page is opened, is the solve:
+
+1. `npm run solve:emit -- <page> --out $SP/check-<N.M>/packets --pages-out
+   $SP/check-<N.M>/pages` gives the graded items with their keys masked.
+2. Solve every item from its packet, by script, and write your answers to
+   `$SP/check-<N.M>/answers.md`. Note each stem that reads two ways.
+3. Then read the rules below, the run facts, and the page, and compare.
+
+If you saw a key before you solved its item, name the item at the top of your
+report.
+
 ## Read first
 
 Read these WHOLE, before the page, a few hundred lines at a time (a long
@@ -31,7 +47,20 @@ read comes back cut, and the cut part is unread):
   and, for every volume, rulings 1 to 48, 57, 59, 65, 66, 74, 83, 84, 87,
   90, 116, and 145.
 - `$SP/run-facts.md` (this run's facts and rulings), and every ruling of
-  `calculus.md` it cites by number.
+  `calculus.md` it cites by number — after your solve, never before it.
+- Where the page has a graph choice or a graph that items read, `math.md`,
+  "GraphPlot: answer shapes and graph recognition".
+
+**Take the line ranges before you read.** `grep -n '^## \|^### '
+docs/subjects/math.md` and `grep -n '^[0-9]*\. \*\*'
+docs/subjects/calculus.md` give where each part named here starts and ends
+today. Write the ranges down, read each in pieces of at most 250 lines, and
+mark it off. "Static figures" runs through its `###` headings ("Vectors", "A
+line in space", "Notation the grader cannot take yet") to the next `##`.
+**The first lines of your report are the ranges you did not read**, or
+"everything named was read". In Volume 3's Chapter 6 every checker still
+read the list in part: "GraphPlot", the part from "Vectors" on, and most
+rulings before 178 went unread.
 
 The rest of the two playbooks is for looking up. The list is short so that
 it is read. The first checkers of Volume 3's Chapter 5 were told "all", and
@@ -83,7 +112,9 @@ knows which rules nobody read the page against.
    unsimplified writing too: one that prints `correct` where simplifying is
    the work is a "rule" finding with the form that refuses it, probed
    (Volume 3's 5.2 and 5.7). A rounded key is compared with the exact value:
-   a tie, or a value that ends one place later, needs `accept`. For an antiderivative key holding a logarithm or an
+   a tie, or a value that ends one place later, needs `accept`. Compute it to
+   one place more than the stem asks, component by component: the source
+   truncates, and a ruling can have copied it (`calculus.md`, ruling 288). For an antiderivative key holding a logarithm or an
    inverse hyperbolic function, also probe it with the bars dropped, with
    a constant factor inside the logarithm dropped, and in its other
    writing (`\cosh^{-1}` for the logarithm and the reverse): one that is
@@ -130,7 +161,17 @@ knows which rules nobody read the page against.
    its bound of $r$). Every corrected claim, value, or label has a
    visible `*Source note:*` line at the place and its footer clause; a
    punctuation-only correction has the clause alone (ruling 46). Neither
-   prints a key of the page (ruling 66).
+   prints a key of the page (ruling 66). A difference from the CNXML with
+   neither is a finding: on Volume 3's 6.6 the errata Clerk found five after
+   the check.
+   Read each class as a whole too: set side by side the hints and the form
+   instructions of every item that shares an ask (conservative or not, the
+   curls, the integrals). A remark, a length, or an "Enter the exact value."
+   that only one verdict, only the zeros, or only the nonzero keys carry marks
+   the answer (`calculus.md`, rulings 280, 281, 304). A graph choice whose
+   field, curve, or surface is another figure of the page is a leak (286).
+   A typing sentence says how to type and never what, and the footer
+   discloses it (289).
 5. **Figures.** Render every `apfigure` on the page
    (`node tools/figures/render-page-figures.mjs <page> --out $SP/check-<N.M>/`
    — if that flag differs, read the tool's usage; convert an SVG to PNG
@@ -160,7 +201,15 @@ knows which rules nobody read the page against.
    digit cutting a curve, variables italic with upright parentheses, the SVG
    under about 200 KB. A fitted curve is measured at five or more places
    along its length, ends included. A drawing that differs from the art, and
-   no footer clause that says so, is "unfaithful".
+   no footer clause that says so, is "unfaithful". So is a difference that
+   no rule or engine limit requires, disclosed or not: ask of each one which
+   rule made it necessary. The differences found most in Volume 3's Chapter 6
+   were a changed viewpoint, dropped ticks, added arrowheads, and fewer
+   arrows than the art. For a field, look for an arrow on an axis, a curve,
+   or a box edge, one shorter than its head, a pair that crosses or stands
+   under 10 px apart, and in space a direction within 15° of an axis
+   (`calculus.md`, "Figures"; `math.md` for `vectorField`, `orientation`, and
+   `xTickSides`).
 6. **The author's own account.** Now read `$SP/ledger-<N.M>.md`. Check three of the author's derivations at
    random, and every "suspected source defect" against the raw CNXML and
    the PDF. Quote the markup or the measurement for each: a defect seen only

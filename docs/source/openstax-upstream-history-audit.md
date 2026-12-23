@@ -18,11 +18,11 @@
 
 ## Coverage
 
-- Mapped local sections: 1011
-- Sections changed upstream: 142
-- Content-level changes: 86
+- Mapped local sections: 1019
+- Sections changed upstream: 148
+- Content-level changes: 92
 - Markup/metadata-only changes: 56
-- Changed Try It records: 5
+- Changed Try It records: 8
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
 
@@ -38,7 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
-- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 31 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 39 sections mapped
 
 ## Changed mapped sections
 
@@ -514,6 +514,46 @@ Module `m53965`; content-changed. Changed lanes: instructionalText.
 
 Module `m53970`; content-changed. Changed lanes: instructionalText.
 
+
+### calculus-volume-3 6.2 — [content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md](../../content/math/calculus-volume-3/06-vector-calculus/02-line-integrals.md)
+
+Module `m54012`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 6.3 — [content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md](../../content/math/calculus-volume-3/06-vector-calculus/03-conservative-vector-fields.md)
+
+Module `m53987`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 6.4 — [content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md](../../content/math/calculus-volume-3/06-vector-calculus/04-greens-theorem.md)
+
+Module `m53982`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 6.6 — [content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md](../../content/math/calculus-volume-3/06-vector-calculus/06-surface-integrals.md)
+
+Module `m54004`; content-changed. Changed lanes: instructionalText, tries.
+
+- Try It `fs-id1167793706026` (not-retained-or-unresolved)
+  - Before solution: 400 kg/sec/m
+  - Current solution: 400 kg/sec
+
+### calculus-volume-3 6.7 — [content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md](../../content/math/calculus-volume-3/06-vector-calculus/07-stokes-theorem.md)
+
+Module `m54009`; content-changed. Changed lanes: instructionalText, tries.
+
+- Try It `fs-id1167793959789` (math-unchanged-or-both)
+  - Before solution: −π
+  - Current solution: π
+  - Local: Use Stokes’ theorem to calculate surface integral $\iint_S\operatorname{curl}\mathbf{F}\cdot d\mathbf{S},$ where $\mathbf{F}=\langle z,x,y\rangle$ and $S$ is the surface shown in the figure above. The boundary curve, $C,$ is the unit circle in the $xz$-plane, oriented clockwise as seen from a point on the negative $y$-axis looking in the direction of the positive $y$-axis. Enter the exact value.
+
+### calculus-volume-3 6.8 — [content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md](../../content/math/calculus-volume-3/06-vector-calculus/08-the-divergence-theorem.md)
+
+Module `m54001`; content-changed. Changed lanes: instructionalText, tries.
+
+- Try It `fs-id1167793929704` (not-retained-or-unresolved)
+  - Before: Use the divergence theorem to calculate flux integral (∬)_(S)F·dS, where S is the boundary of the box given by 0≤x≤2,1≤y≤4,0≤z≤1, and F=〈(x)^(2)+yz,y-z,2x+2y+2z〉 (see the following figure). This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 0 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.
+  - Current: Use the divergence theorem to calculate flux integral (∬)_(S)F·dS, where S is the boundary of the box given by 0≤x≤2,1≤y≤4,0≤z≤1, and F=〈(x)^(2)+yz,y-z,2x+2y+2z〉 (see the following figure). This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 1 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)
 

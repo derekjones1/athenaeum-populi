@@ -544,7 +544,7 @@ Graph the linear function $y=x+3$ on the interval $(-\infty,1)$ and graph the qu
 {"xMin":-6,"xMax":5,"yMin":-4,"yMax":7,"unit":22,"grid":false,"tickLabels":true,"ariaLabel":"A line rising from (−6, −4) to a closed dot at (2, 4), and a separate line falling from an open circle at (2, 0) to (5, −3).","segments":[{"from":[-6,-4],"to":[2,4]},{"from":[2,0],"to":[5,-3]}],"points":[{"at":[2,4]},{"at":[2,0],"open":true}]}
 {{< /multiplechoice >}}
 
-*Source note: the source’s answer graph for this checkpoint draws the piece $f(x)=x+2$ with a slope of $3/2$ instead of $1;$ the graphs here are drawn from the formulas.*
+*Source note:* the source’s answer graph for this checkpoint draws the piece $f(x)=x+2$ with a slope of $3/2$ instead of $1;$ the graphs here are drawn from the formulas.
 
 ### Example: Parking Fees Described by a Piecewise-Defined Function
 

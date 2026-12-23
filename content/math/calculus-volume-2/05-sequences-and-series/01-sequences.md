@@ -250,7 +250,7 @@ $$\lim_{n\to\infty}a_n=L.$$
 
 We can use this theorem to evaluate $\lim\limits_{n\to\infty}r^n$ for $0\le r\le1.$ For example, consider the sequence $\{(1/2)^n\}$ and the related exponential function $f(x)=(1/2)^x.$ Since $\lim\limits_{x\to\infty}(1/2)^x=0,$ we conclude that the sequence $\{(1/2)^n\}$ converges and its limit is $0.$ Similarly, for any real number $r$ such that $0\le r<1,$ $\lim\limits_{x\to\infty}r^x=0,$ and therefore the sequence $\{r^n\}$ converges. On the other hand, if $r=1,$ then $\lim\limits_{x\to\infty}r^x=1,$ and therefore the limit of the sequence $\{1^n\}$ is $1.$ If $r>1,$ $\lim\limits_{x\to\infty}r^x=\infty,$ and therefore we cannot apply this theorem. However, in this case, just as the function $r^x$ grows without bound as $x\to\infty,$ the terms $r^n$ in the sequence become arbitrarily large as $n\to\infty,$ and we conclude that the sequence $\{r^n\}$ diverges to infinity if $r>1.$
 
-*Source note: in the last sentence above, the source prints $n\to\infty$ for the growth of the function $r^x,$ whose variable is $x.$*
+*Source note:* in the last sentence above, the source prints $n\to\infty$ for the growth of the function $r^x,$ whose variable is $x.$
 
 We summarize these results regarding the geometric sequence $\{r^n\}\text{:}$
 
@@ -401,7 +401,7 @@ Let $\varepsilon>0.$ Since $f$ is continuous at $L,$ there exists $\delta>0$ suc
 
 *Because $f$ is a continuous function as the inputs $a_1,a_2,a_3,\ldots$ approach $L,$ the outputs $f(a_1),f(a_2),f(a_3),\ldots$ approach $f(L).$*
 
-*Source note: the source’s figure prints “aa” at the first tick mark on the $x$-axis; the label here is the input of the point above it.*
+*Source note:* the source’s figure prints “aa” at the first tick mark on the $x$-axis; the label here is the input of the point above it.
 
 ### Example: Limits Involving Continuous Functions Defined on Convergent Sequences
 
@@ -464,7 +464,7 @@ Therefore, $-\varepsilon<b_n-L<\varepsilon,$ and we conclude that $|b_n-L|<\vare
 
 *Each term $b_n$ satisfies $a_n\le b_n\le c_n$ and the sequences $\{a_n\}$ and $\{c_n\}$ converge to the same limit, so the sequence $\{b_n\}$ must converge to the same limit as well.*
 
-*Source note: the source’s figure labels the top row of points $a_n$ and the bottom row $c_n,$ which reverses the inequality in the theorem and the caption; the two labels are exchanged here.*
+*Source note:* the source’s figure labels the top row of points $a_n$ and the bottom row $c_n,$ which reverses the inequality in the theorem and the caption; the two labels are exchanged here.
 
 ### Example: Using the Squeeze Theorem
 
@@ -586,7 +586,7 @@ b. $\{a_n\}$ defined recursively such that
 
 $$a_1=2\ \text{and}\ a_{n+1}=\tfrac{a_n}{2}+\tfrac{1}{2a_n}\ \text{for all}\ n\ge1.$$
 
-*Source note: the source prints $n\ge2$ in part b., which leaves $a_2$ undefined; the solution computes $a_2$ from $a_1$ by this rule.*
+*Source note:* the source prints $n\ge2$ in part b., which leaves $a_2$ undefined; the solution computes $a_2$ from $a_1$ by this rule.
 
 **Solution**
 
@@ -824,7 +824,7 @@ Here we look at properties of the Fibonacci numbers.
   hint="Continue the recurrence relation for the amount owed, and find the first month in which nothing is left to pay."
 >}}
 
-*Source note: the source does not say when in the month a payment is made; the two loan questions state that each payment follows that month’s interest, the order the source’s answers use.*
+*Source note:* the source does not say when in the month a payment is made; the two loan questions state that each payment follows that month’s interest, the order the source’s answers use.
 
 {{< fillin
   question="The binary representation $x=0.b_1b_2b_3\ldots$ of a number $x$ between $0$ and $1$ can be defined as follows. Let $b_1=0$ if $x<1/2$ and $b_1=1$ if $1/2\le x<1.$ Let $x_1=2x-b_1.$ Let $b_2=0$ if $x_1<1/2$ and $b_2=1$ if $1/2\le x_1<1.$ Let $x_2=2x_1-b_2$ and in general, $x_n=2x_{n-1}-b_n$ and $b_{n+1}=0$ if $x_n<1/2$ and $b_{n+1}=1$ if $1/2\le x_n<1.$ Find the binary expansion of $1/3.$ Enter the first six digits, $b_1$ to $b_6,$ in order, separated by commas."
@@ -834,7 +834,7 @@ Here we look at properties of the Fibonacci numbers.
   hint="Alternate between the two rules: compare the current number with one half to get a digit, then double and subtract that digit to get the next number."
 >}}
 
-*Source note: the source tests $x$ where the rule for $b_2$ must test $x_1,$ and in the general rule it prints $b_{n-1}$ for the digit that $x_n$ decides, which is $b_{n+1}.$*
+*Source note:* the source tests $x$ where the rule for $b_2$ must test $x_1,$ and in the general rule it prints $b_{n-1}$ for the digit that $x_n$ decides, which is $b_{n+1}.$
 
 ### Calculate the limit of a sequence if it exists
 
@@ -949,7 +949,7 @@ diverges
 >}}
 {{< /followup >}}
 
-*Source note: the source prints $n\ge2$ for this rule, but the rule cannot give $a_2,$ since there is no $a_0.$*
+*Source note:* the source prints $n\ge2$ for this rule, but the rule cannot give $a_2,$ since there is no $a_0.$
 
 {{< multiplechoice
   question="Plot the first $25$ terms of the sequence $a_n=\cos n.$ Does the graphical evidence suggest that the sequence converges or diverges?"

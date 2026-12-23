@@ -235,7 +235,7 @@ The logarithm $y$ is the exponent to which $10$ must be raised to get $x$.
 Currently, we use $\log(x)$ or $\text{lg}(x)$ as the common logarithm, $\text{lb}(x)$ as the binary logarithm, and $\ln(x)$ as the natural logarithm. Writing $\log(x)$ without specifying a base is now considered bad form, despite being frequently found in older materials.
 
 {{< callout type="info" >}}
-  **Source note.** The source module (m49363) gets this sentence wrong
+  *Source note:* The source module (m49363) gets this sentence wrong
   twice. It prints “$\log_b(x)$, $\text{lg}(x)$ as the common logarithm”,
   but a base-$b$ logarithm is not the common (base-10) logarithm the
   paragraph above defines; and it then deprecates the wrong notation, “Writing

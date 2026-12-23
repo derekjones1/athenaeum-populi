@@ -39,6 +39,10 @@
  * painted back to front; where two curved faces overlap, the part of each
  * that the other hides is cut away first, on the same line of sight.
  *
+ * `vectorField: { P, Q, R, … }` draws F's arrows on a lattice (vector-field.mjs);
+ * an arrow an opaque face hides at its tail, middle, or tip is left out whole
+ * unless `hidden: "show"`.
+ *
  * GLASS — `opaque: "glass"` on a face — is the outer solid the art draws see-
  * through: its tint lies under every other face's, and it hides only the axes
  * and the outlines of glass faces (dashed), never what stands inside it.
@@ -47,6 +51,7 @@
 import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { assertLabelMarkup, fractionShift } from './label-markup.mjs'
 import { compileFieldExpression, compileNumber, compileParameterExpression } from './slope-field.mjs'
+import { NO_ARROW_DOT, TAIL_DOT, fieldArrow, fieldPaths, readVectorField } from './vector-field.mjs'
 
 const FONT = 13
 const MIN_EFFECTIVE_FONT = 12
@@ -326,7 +331,7 @@ function quadricModel(q, where) {
 export function buildSpace(props) {
   const TOP = ['ariaLabel', 'kind', 'type', 'unit', 'projection', 'view', 'hidden', 'window', 'maxWidth', 'padding',
     'axes', 'points', 'guides', 'segments', 'vectors', 'lines', 'polylines', 'boxes', 'polygons', 'planes',
-    'curves', 'surfaces', 'quadrics', 'circles', 'angles', 'texts']
+    'curves', 'surfaces', 'quadrics', 'circles', 'angles', 'texts', 'vectorField']
   only(props, TOP, 'space spec')
   const unit = props.unit === undefined ? 30 : props.unit
   if (!(Number.isFinite(unit) && unit > 0)) throw new Error('unit must be a positive number of px')
@@ -407,11 +412,11 @@ export function buildSpace(props) {
     els.push({ tag: 'polyline', attrs: { points: pts.map((p) => `${fmt(p[0])},${fmt(p[1])}`).join(' '), fill: 'none', ...STROKE, strokeLinejoin: 'round', ...attrs } })
     for (const p of pts) eat(p)
   }
-  const arrowhead = (tip, dir) => {
+  const arrowhead = (tip, dir, ah = AH) => {
     const l = Math.hypot(dir[0], dir[1]) || 1
-    const ux = dir[0] / l, uy = dir[1] / l
-    const bx = tip[0] - AH * ux, by = tip[1] - AH * uy
-    const tri = [tip, [bx - AW * uy, by + AW * ux], [bx + AW * uy, by - AW * ux]]
+    const ux = dir[0] / l, uy = dir[1] / l, aw = (AW * ah) / AH
+    const bx = tip[0] - ah * ux, by = tip[1] - ah * uy
+    const tri = [tip, [bx - aw * uy, by + aw * ux], [bx + aw * uy, by - aw * ux]]
     els.push({ tag: 'polygon', attrs: { points: tri.map((q) => `${fmt(q[0])},${fmt(q[1])}`).join(' '), fill: 'currentColor' } })
     for (const q of tri) eat(q)
   }
@@ -545,11 +550,14 @@ export function buildSpace(props) {
   function stroke(pointAt, ts, { width, style = 'solid', dashed = [], hidden = 'show', arrows = [false, false], emit, extra, glass = false, edge = false } = {}) {
     let t0 = ts[0], t1 = ts.at(-1)
     const heads = []
+    let ah = AH // a stroke not longer than its head(s) has them drawn smaller, three quarters of it
     const total = () => { let L = 0; let prev = project(pointAt(ts[0])); for (const t of ts.slice(1)) { const q = project(pointAt(t)); L += dist2(prev, q); prev = q } return L }
     if (arrows[0] || arrows[1]) {
       const L = total()
       if (L < 1e-6) return
-      const need = Math.min(AH - 2, L / (arrows[0] && arrows[1] ? 2.5 : 1.25))
+      const room = L / (arrows[0] && arrows[1] ? 2 : 1)
+      if (room <= AH) ah = 0.75 * room
+      const need = ah === AH ? Math.min(AH - 2, L / (arrows[0] && arrows[1] ? 2.5 : 1.25)) : 0.8 * ah
       if (arrows[1]) { const t = paramAtDistance(pointAt, t1, t0, need); if (t !== null) { heads.push([project(pointAt(t1)), project(pointAt(t)), t1]); t1 = t } }
       if (arrows[0]) { const t = paramAtDistance(pointAt, t0, t1, need); if (t !== null) { heads.push([project(pointAt(t0)), project(pointAt(t)), t0]); t0 = t } }
     }
@@ -606,7 +614,24 @@ export function buildSpace(props) {
     }
     for (const [tip, base, t] of heads) {
       if (hidden === 'omit' && occluders.length && !visible(pointAt(t))) continue
-      arrowhead(tip, [tip[0] - base[0], tip[1] - base[1]])
+      arrowhead(tip, [tip[0] - base[0], tip[1] - base[1]], ah)
+    }
+  }
+  /** `orientation` of a stroke in space: heads centred on it at the given positions, pointing the way the position runs */
+  function orientationHeads(v, { where, pointAt, lo, hi, standard, scale = (x) => x, unit: measure, hidden }) {
+    if (v === undefined || v === false) return
+    const at = v === true ? standard : list(v, `${where}.orientation`).map((x, k) => num(x, `${where}.orientation[${k}]`))
+    for (const x of at) {
+      const t = scale(x)
+      if (!(t > lo && t < hi)) throw new Error(`${where}.orientation: ${x} is not inside ${measure}`)
+      later(6, () => {
+        if (hidden === 'omit' && !visible(pointAt(t))) return // its stretch of the stroke is not drawn
+        const a = paramAtDistance(pointAt, t, hi, AH / 2), b = paramAtDistance(pointAt, t, lo, AH / 2)
+        if (a === null || b === null) throw new Error(`${where}.orientation: no room for a head at ${x}`)
+        const tip = project(pointAt(a)), base = project(pointAt(b))
+        if (dist2(tip, base) < 0.8 * AH) throw new Error(`${where}.orientation: the stroke has no one direction at ${x} (a corner, or a turn seen edge-on)`)
+        arrowhead(tip, [tip[0] - base[0], tip[1] - base[1]])
+      })
     }
   }
 
@@ -1426,7 +1451,8 @@ export function buildSpace(props) {
     for (const [fixedU, r, values] of [[true, vR, uR], [false, uR, vR]]) {
       const [ea, eb] = values.map((value) => edge(fixedU, value))
       const pa = probe(ea, r), pb = probe(eb, r)
-      if (same(pa, pb)) continue
+      // the edges coincide: a seam, no edge — also where one runs against the other, the half twist of a Möbius strip
+      if (same(pa, pb) || same(pa, [...pb].reverse())) continue
       for (const [g2, pr] of [[ea, pa], [eb, pb]]) {
         if (same(pr, pr.map(() => pr[0]))) continue
         later(1, () => stroke(g2, sampleCurve(g2, r[0], r[1], where), outline))
@@ -1442,7 +1468,7 @@ export function buildSpace(props) {
   const unit3 = (v, where) => { const l = len3(v); if (l === 0) throw new Error(`${where} is the zero vector`); return mul3(v, 1 / l) }
   list(props.circles, 'circles').forEach((g, i) => {
     const where = `circles[${i}]`
-    only(g, ['at', 'r', 'plane', 'normal', 'u', 'v', 'from', 'to', 'inner', 'mesh', 'dashed', 'faint', 'hidden', 'fill', 'opaque', 'arrows'], where)
+    only(g, ['at', 'r', 'plane', 'normal', 'u', 'v', 'from', 'to', 'inner', 'mesh', 'dashed', 'faint', 'hidden', 'fill', 'opaque', 'arrows', 'orientation'], where)
     const C = point3(g.at ?? [0, 0, 0], `${where}.at`)
     let U, V
     if (g.u !== undefined || g.v !== undefined) {
@@ -1479,7 +1505,7 @@ export function buildSpace(props) {
     const mesh = readMesh(g.mesh, `${where}.mesh`)
     const region = (!whole && (lvl > 0 || opaque !== false)) || inner > 0
     if (mesh && !region && !(lvl > 0)) throw new Error(`${where}: a mesh rules a region — give the circle a fill, or an inner radius`)
-    if (region && (g.arrows || g.dashed)) throw new Error(`${where}: a filled sector or ring takes no arrows and no dashed spans — draw the arc as a circle of its own`)
+    if (region && (g.arrows || g.dashed || g.orientation)) throw new Error(`${where}: a filled sector or ring takes no arrows and no dashed spans, and no orientation — draw the arc as a circle of its own`)
     if (lvl > 0 || opaque) {
       const on = (t, k = 1) => add3(C, add3(mul3(U, k * Math.cos(t)), mul3(V, k * Math.sin(t))))
       const n = whole ? 96 : Math.max(2, Math.ceil(((th1 - th0) * 96) / TAU))
@@ -1529,6 +1555,12 @@ export function buildSpace(props) {
     }
     const options = { width: WIDTH.curve, style: g.faint ? 'faint' : 'solid', dashed: readDashed(g.dashed, `${where}.dashed`, th0, th1, (deg) => deg * DEG), hidden: readHidden(g, where), glass, arrows: readArrows(g.arrows, `${where}.arrows`) }
     later(4, () => strokeEllipse(C, U, V, th0, th1, options))
+    if (g.faint && g.orientation) throw new Error(`${where}: a faint circle takes no orientation heads`)
+    orientationHeads(g.orientation, {
+      where, unit: `the arc, ${+(th0 / DEG).toFixed(6)} to ${+(th1 / DEG).toFixed(6)} degrees`, hidden: options.hidden, scale: (deg) => deg * DEG,
+      pointAt: (t) => add3(C, add3(mul3(U, Math.cos(t)), mul3(V, Math.sin(t)))),
+      lo: th0 - (whole ? 1 : 0), hi: th1 + (whole ? 1 : 0), standard: [(th0 + th1) / (2 * DEG)], // a whole turn has no ends
+    })
   })
 
   list(props.angles, 'angles').forEach((g, i) => {
@@ -1574,12 +1606,13 @@ export function buildSpace(props) {
   const LABEL_KEYS = ['label', 'labelAt', 'labelOffset', 'labelAnchor', 'italic', 'bold']
   list(props.segments, 'segments').forEach((g, i) => {
     const where = `segments[${i}]`
-    only(g, ['from', 'to', 'dashed', 'faint', 'arrows', 'hidden', 'width', ...LABEL_KEYS], where)
+    only(g, ['from', 'to', 'dashed', 'faint', 'arrows', 'orientation', 'hidden', 'width', ...LABEL_KEYS], where)
     const A = point3(g.from, `${where}.from`), B = point3(g.to, `${where}.to`)
-    if (g.faint && (g.dashed || g.arrows)) throw new Error(`${where}: a faint segment is never dashed and takes no arrowheads`)
+    if (g.faint && (g.dashed || g.arrows || g.orientation)) throw new Error(`${where}: a faint segment is never dashed and takes no arrowheads`)
     const width = g.width === undefined ? WIDTH.segment : oneOf(g.width, ['thin', 'heavy'], `${where}.width`) === 'thin' ? 1 : WIDTH.vector
     const options = { width, style: g.faint ? 'faint' : 'solid', dashed: readDashed(g.dashed, `${where}.dashed`, 0, 1), hidden: readHidden(g, where), arrows: readArrows(g.arrows, `${where}.arrows`) }
     later(5, () => strokeSegment(A, B, options))
+    orientationHeads(g.orientation, { where, pointAt: (t) => lerp3(A, B, t), lo: 0, hi: 1, standard: [0.5], unit: 'the segment, 0 to 1', hidden: options.hidden })
     segmentLabel(A, B, g, where)
   })
   list(props.vectors, 'vectors').forEach((g, i) => {
@@ -1618,7 +1651,7 @@ export function buildSpace(props) {
   })
   list(props.polylines, 'polylines').forEach((g, i) => {
     const where = `polylines[${i}]`
-    only(g, ['through', 'closed', 'dashed', 'faint', 'hidden', 'arrows'], where)
+    only(g, ['through', 'closed', 'dashed', 'faint', 'hidden', 'arrows', 'orientation'], where)
     if (!Array.isArray(g.through) || g.through.length < 2) throw new Error(`${where}.through needs two or more [x, y, z] points`)
     const pts = g.through.map((p, j) => point3(p, `${where}.through[${j}]`))
     if (g.closed) pts.push(pts[0])
@@ -1632,6 +1665,8 @@ export function buildSpace(props) {
     ts.push(pts.length - 1)
     const options = { width: WIDTH.segment, style: g.faint ? 'faint' : 'solid', dashed: g.dashed ? [[0, pts.length - 1]] : [], hidden: readHidden(g, where), arrows: readArrows(g.arrows, `${where}.arrows`) }
     later(5, () => stroke(pointAt, ts, options))
+    if (g.faint && g.orientation) throw new Error(`${where}: a faint polyline takes no orientation heads`)
+    orientationHeads(g.orientation, { where, pointAt, lo: 0, hi: pts.length - 1, standard: pts.slice(1).map((_, k) => k + 0.5), unit: `the polyline, 0 to ${pts.length - 1} (2.5 is the middle of the third piece)`, hidden: options.hidden })
   })
   list(props.curves, 'curves').forEach((g, i) => {
     const where = `curves[${i}]`
@@ -1647,16 +1682,7 @@ export function buildSpace(props) {
     const ts = sampleCurve(pointAt, t0, t1, where, 96)
     const options = { width: WIDTH.curve, dashed: readDashed(g.dashed, `${where}.dashed`, t0, t1), hidden: readHidden(g, where), arrows: readArrows(g.arrows, `${where}.arrows`) }
     later(5, () => stroke(pointAt, ts, options))
-    const marks = g.orientation === undefined || g.orientation === false ? [] : g.orientation === true ? [(t0 + t1) / 2] : list(g.orientation, `${where}.orientation`).map((v, k) => num(v, `${where}.orientation[${k}]`))
-    for (const t of marks) {
-      if (!(t > t0 && t < t1)) throw new Error(`${where}.orientation: ${t} is not inside the parameter range`)
-      later(6, () => {
-        const a = paramAtDistance(pointAt, t, t1, AH / 2), b = paramAtDistance(pointAt, t, t0, AH / 2)
-        if (a === null || b === null) throw new Error(`${where}.orientation: no room for a head at ${t}`)
-        const tip = project(pointAt(a)), base = project(pointAt(b))
-        arrowhead(tip, [tip[0] - base[0], tip[1] - base[1]])
-      })
-    }
+    orientationHeads(g.orientation, { where, pointAt, lo: t0, hi: t1, standard: [(t0 + t1) / 2], unit: 'the parameter range', hidden: options.hidden })
   })
   list(props.guides, 'guides').forEach((g, i) => {
     const where = `guides[${i}]`
@@ -1670,6 +1696,31 @@ export function buildSpace(props) {
     const hidden = readHidden(g, where, 'show')
     for (const [a, b] of segs) if (len3(sub3(a, b)) > 0) later(3, () => strokeSegment(a, b, { width: WIDTH.guide, dashed: [[0, 1]], hidden: hidden === 'omit' ? 'omit' : 'show', extra: { strokeDasharray: '4 3' } }))
   })
+
+  // ---- the vector field ---------------------------------------------------
+  // Drawn under the axes and every stroke. An arrow any part of which an
+  // opaque face hides is left out whole, as one a label would print across is
+  // (which is known once the texts are set): half a 12 px arrow is a crumb.
+  let field = null // { slot, arrows, dots }
+  if (props.vectorField !== undefined) {
+    const g = props.vectorField, where = 'vectorField'
+    const { vectors, dots } = readVectorField(g, {
+      where, letters: AXES, extra: ['hidden'],
+      range: (l) => (windowBox ? windowBox[AXES.indexOf(l)] : null),
+      project,
+    })
+    const hidden = oneOf(g.hidden ?? 'omit', ['omit', 'show'], `${where}.hidden`)
+    later(1.5, () => {
+      field = { slot: { tag: 'path', attrs: { d: '' } }, arrows: [], dots: [] }
+      els.push(field.slot)
+      for (const { from, to } of vectors) {
+        if (hidden === 'omit' && [0, 0.5, 1].some((t) => !visible(lerp3(from, to, t)))) continue
+        const a = project(from), arrow = fieldArrow(a, project(to))
+        if (arrow) { field.arrows.push(arrow); eat(a); eat(arrow.head[0]) }
+        if (dots || !arrow) { field.dots.push({ at: a, r: dots ? TAIL_DOT : NO_ARROW_DOT }); eat(a) }
+      }
+    })
+  }
 
   // ---- points and texts ---------------------------------------------------
   list(props.points, 'points').forEach((g, i) => {
@@ -1841,6 +1892,7 @@ export function buildSpace(props) {
   const FS = Math.max(FONT, Math.ceil((MIN_EFFECTIVE_FONT / Math.min(1, cssMaxWidth / W0)) * 2) / 2)
   const tickFS = Math.ceil((11 * FS) / FONT)
   const digits = [] // tick digits: every stroke passes behind them (figure-svg.mjs, `knockout`)
+  const inked = [] // the box of every label and number, which no arrow of a vector field crosses
   const besideTicks = [] // digits set below or above a tick on their left
   for (const t of texts) {
     const size = t.fontSize ? (t.fontSize * FS) / FONT : t.size === 'tick' ? tickFS : FS
@@ -1884,6 +1936,7 @@ export function buildSpace(props) {
     if (t.size === 'tick') digits.push(els.at(-1))
     if (cleared) besideTicks.push({ el: els.at(-1), x, y, size })
     const b = fitTextBox({ x, y, text: t.text, fontSize: size * (t.bold ? 1.06 : 1), textAnchor: anchor, italic: t.italic })
+    inked.push(b)
     eat([b[0], b[1]], 0); eat([b[2], b[3]], 0)
   }
   // At a corner the last digit of the edge before stands on the same line: "10" and "5" are not to read 105.
@@ -1898,6 +1951,25 @@ export function buildSpace(props) {
     el.attrs.x = fmt(at)
     const b = fitTextBox({ x: at, y, text: el.text, fontSize: size, textAnchor: 'start' })
     eat([b[0], b[1]], 0); eat([b[2], b[3]], 0)
+  }
+
+  if (field) {
+    const crosses = (a, b, [x0, y0, x1, y1]) => { // does the px segment a → b meet the box?
+      let t0 = 0, t1 = 1
+      for (const [p, q] of [[a[0] - b[0], a[0] - x0], [b[0] - a[0], x1 - a[0]], [a[1] - b[1], a[1] - y0], [b[1] - a[1], y1 - a[1]]]) {
+        if (p === 0) { if (q < 0) return false; continue }
+        if (p < 0) t0 = Math.max(t0, q / p); else t1 = Math.min(t1, q / p)
+      }
+      return t0 <= t1
+    }
+    const gone = new Set()
+    const arrows = field.arrows.filter(({ shaft: [a], head: [tip, w1, w2] }) => {
+      const cut = inked.some((bb) => crosses(a, tip, bb) || crosses(tip, w1, bb) || crosses(w1, w2, bb) || crosses(w2, tip, bb))
+      if (cut) gone.add(a)
+      return !cut
+    })
+    const dots = field.dots.filter(({ at, r }) => !gone.has(at) && !inked.some((bb) => crosses(at, at, [bb[0] - r, bb[1] - r, bb[2] + r, bb[3] + r])))
+    els.splice(els.indexOf(field.slot), 1, ...fieldPaths(arrows, dots))
   }
 
   const x = Math.floor(bx0 - padding), y = Math.floor(by0 - padding)

@@ -166,7 +166,7 @@ $$
 $$
 
 {{< callout type="info" >}}
-  **Source note.** The source's next Try It prints "with $\theta$ in quadrant I," but every other part of the item — including its own solution — uses $\alpha$. This page states $\alpha$ throughout.
+  *Source note:* The source's next Try It prints "with $\theta$ in quadrant I," but every other part of the item — including its own solution — uses $\alpha$. This page states $\alpha$ throughout.
 {{< /callout >}}
 
 {{< fillin

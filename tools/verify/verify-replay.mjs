@@ -191,8 +191,10 @@ export function tellsOnStem(spelling, params, question = params.question) {
   try { status = checkAnswer(spelling, params.answer, { mode: params.answerMode, form, question }); } catch { return null; }
   if (status !== 'form') return null;
   const sentence = describeFormFeedback(spelling, form, params.answer) || 'a form sentence';
-  // A series the stem prints, typed back unsummed, is the same: not a tell.
-  return /finish the calculation|still asks for the sum of the series/.test(sentence) ? null : sentence;
+  // A series, an integral, a limit or a derivative the stem prints, typed
+  // back unworked, is the same: not a tell (\iint_S E·dS in Calculus Volume 3
+  // §6.8, December 23, 2026).
+  return /finish the calculation|still asks for the /.test(sentence) ? null : sentence;
 }
 
 /**

@@ -458,7 +458,7 @@ represent the width of the garden and the length of the fence section
 parallel to the backyard fence.
 
 {{< apfigure kind="figure" >}}
-{"ariaLabel":"A rectangular backyard with a smaller rectangular garden set against its top edge, which is the existing fence. The garden's two vertical sides have length L and its bottom side has length W.","polygons":[{"points":[[0,0],[10,0],[10,7],[0,7]]},{"points":[[2,4],[7,4],[7,7],[2,7]],"edgeLabels":["W","L",null,null]}],"texts":[{"at":[4.5,5.3],"text":"Garden","anchor":"middle"},{"at":[5,1.5],"text":"Backyard","anchor":"middle"},{"at":[5,7.35],"text":"existing fence","fontSize":11,"anchor":"middle"}]}
+{"ariaLabel":"A rectangular backyard with a smaller rectangular garden set against its top edge, which is the existing fence. The garden's two vertical sides have length L and its bottom side has length W.","polygons":[{"points":[[0,0],[10,0],[10,7],[0,7]]},{"points":[[2,4],[7,4],[7,7],[2,7]],"edgeLabels":["W","L",null,null]}],"texts":[{"at":[4.5,5.3],"text":"Garden","anchor":"middle"},{"at":[5,1.5],"text":"Backyard","anchor":"middle"},{"at":[5,7.35],"text":"existing fence","anchor":"middle"}]}
 {{< /apfigure >}}
 
 1. We know we have only 80 feet of fence available, and $L+W+L=80$, or more
@@ -862,7 +862,7 @@ modeled by the equation $H(t)=-16t^2+80t+40$.
 {{< /apfigure >}}
 
 {{< callout type="info" >}}
-  **Source note.** OpenStax's printed Figure 16 here (module m49337) labels
+  *Source note:* OpenStax's printed Figure 16 here (module m49337) labels
   the vertical axis "$t$" and plots the height values $50$, $100$, $150$ on
   it, and labels the horizontal axis "$H$" and plots the time values $1$
   through $6$ on it — the reverse of the function $H(t)$ it illustrates —

@@ -15,14 +15,14 @@ import { join } from 'node:path';
 import { toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
 import { decodeHtmlEntities } from '../lib/html.mjs';
 import { convertPage, compareRenders, parseSvgElements, classifyPins, tidySpecPins } from './convert-figures.mjs';
-import { buildGraph } from '../../assets/js/lib/math/graph-core.mjs';
+import { buildGraph, buildNumberLine } from '../../assets/js/lib/math/graph-core.mjs';
 
 const TOOL = new URL('./convert-figures.mjs', import.meta.url).pathname;
 
 /** a legacy figure block exactly as tools/figures/render-figure.mjs emitted it */
 function legacyBlock(spec, { svg } = {}) {
   const { type = 'graph', ...props } = spec;
-  const body = svg ?? toSvgString(props, { color: null });
+  const body = svg ?? toSvgString(props, { builder: type === 'numberline' ? buildNumberLine : buildGraph, color: null });
   const attr = JSON.stringify({ type, ...props })
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/'/g, '&#39;');
   return `<div class="ap-figure" data-spec='${attr}'>\n${body}\n</div>`;

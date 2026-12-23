@@ -537,7 +537,7 @@ two functions, find the intersection, and then see where the $K(d)$ function
 is smaller.
 
 {{< callout type="info" >}}
-  **Source note.** OpenStax names the other company here — "we are looking for
+  *Source note:* OpenStax names the other company here — "we are looking for
   when Move It Your Way, will cost less, or when $K(d)<M(d)$." Since $K$ is
   Keep on Trucking, the inequality $K(d)<M(d)$ is the condition for *Keep on
   Trucking* to cost less, which is also what the question asks and what the

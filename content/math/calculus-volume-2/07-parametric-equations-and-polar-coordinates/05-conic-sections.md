@@ -203,7 +203,7 @@ If we refer back to the figure above, then the length of each of the two line se
 
 $$\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}=1.$$
 
-*Source note: In the sentence that cites the Pythagorean theorem, the source sets the squares of $b$ and $c$ equal to each other and makes $c$ the hypotenuse. Both equations are corrected here to the triangle the sentence describes.*
+*Source note:* In the sentence that cites the Pythagorean theorem, the source sets the squares of $b$ and $c$ equal to each other and makes $c$ the hypotenuse. Both equations are corrected here to the triangle the sentence describes.
 
 Finally, if the center of the ellipse is moved from the origin to a point $(h,k),$ we have the following standard form of an ellipse.
 
@@ -289,7 +289,7 @@ A graph of a typical hyperbola appears as follows.
 
 *A typical hyperbola in which the difference of the distances from any point on the hyperbola to the foci is constant. The transverse axis is also called the major axis, and the conjugate axis is also called the minor axis.*
 
-*Source note: The source’s caption says “any point on the ellipse” here.*
+*Source note:* The source’s caption says “any point on the ellipse” here.
 
 The derivation of the equation of a hyperbola in standard form is virtually identical to that of an ellipse. One slight hitch lies in the definition: The difference between two numbers is always positive. Let $P$ be a point on the hyperbola with coordinates $(x,y).$ Then the definition of the hyperbola gives $|d(P,F_1)-d(P,F_2)|=\text{constant}.$ To simplify the derivation, assume that $P$ is on the right branch of the hyperbola, so the absolute value bars drop. If it is on the left branch, then the subtraction is reversed. The vertex of the right branch has coordinates $(a,0),$ so
 
@@ -307,7 +307,7 @@ Now isolate the radical on the right-hand side and square again:
 
 $$\begin{array}{rcl}2cx&=&4a^2+4a\sqrt{(x-c)^2+y^2}-2cx\\[4pt]4a\sqrt{(x-c)^2+y^2}&=&-4a^2+4cx\\[4pt]\sqrt{(x-c)^2+y^2}&=&-a+\tfrac{cx}{a}\\[4pt](x-c)^2+y^2&=&a^2-2cx+\tfrac{c^2x^2}{a^2}\\[4pt]x^2-2cx+c^2+y^2&=&a^2-2cx+\tfrac{c^2x^2}{a^2}\\[4pt]x^2+c^2+y^2&=&a^2+\tfrac{c^2x^2}{a^2}.\end{array}$$
 
-*Source note: In the two displays above, the source exchanges the two radicals, so that its lines belong to a point on the left branch and set a square root equal to a negative number when $P$ is on the right branch. The signs of $c$ are corrected here to follow from the equation the displays start with; the last line is the source’s own.*
+*Source note:* In the two displays above, the source exchanges the two radicals, so that its lines belong to a point on the left branch and set a square root equal to a negative number when $P$ is on the right branch. The signs of $c$ are corrected here to follow from the equation the displays start with; the last line is the source’s own.
 
 Isolate the variables on the left-hand side of the equation and the constants on the right-hand side:
 
@@ -563,7 +563,7 @@ To determine the rotated coefficients, use the formulas given above:
 
 $$\begin{array}{rcl}A'&=&A\cos^2\theta+B\cos\theta\sin\theta+C\sin^2\theta\\[4pt]&=&13\cos^2 60^\circ+(-6\sqrt{3})\cos60^\circ\sin60^\circ+7\sin^2 60^\circ\\[4pt]&=&13\left(\tfrac{1}{2}\right)^2-6\sqrt{3}\left(\tfrac{1}{2}\right)\left(\tfrac{\sqrt{3}}{2}\right)+7\left(\tfrac{\sqrt{3}}{2}\right)^2\\[4pt]&=&4,\\[4pt]B'&=&0,\\[4pt]C'&=&A\sin^2\theta-B\sin\theta\cos\theta+C\cos^2\theta\\[4pt]&=&13\sin^2 60^\circ-(-6\sqrt{3})\sin60^\circ\cos60^\circ+7\cos^2 60^\circ\\[4pt]&=&13\left(\tfrac{\sqrt{3}}{2}\right)^2+6\sqrt{3}\left(\tfrac{\sqrt{3}}{2}\right)\left(\tfrac{1}{2}\right)+7\left(\tfrac{1}{2}\right)^2\\[4pt]&=&16,\\[4pt]D'&=&D\cos\theta+E\sin\theta\\[4pt]&=&(0)\cos60^\circ+(0)\sin60^\circ\\[4pt]&=&0,\\[4pt]E'&=&-D\sin\theta+E\cos\theta\\[4pt]&=&-(0)\sin60^\circ+(0)\cos60^\circ\\[4pt]&=&0,\\[4pt]F'&=&F\\[4pt]&=&-256.\end{array}$$
 
-*Source note: In the source’s calculation of $C',$ the first line of numbers has a plus sign for the minus sign of the formula and an equals sign for its last plus sign, and the next line leaves out the factor $13.$ These are corrected here; the source’s value of $C'$ is right.*
+*Source note:* In the source’s calculation of $C',$ the first line of numbers has a plus sign for the minus sign of the formula and an equals sign for its last plus sign, and the next line leaves out the factor $13.$ These are corrected here; the source’s value of $C'$ is right.
 
 The equation of the conic in the rotated coordinate system becomes
 
@@ -906,7 +906,7 @@ hyperbola
   hint="The numerator is $ep.$ The table of focal parameters gives $p$ for an ellipse in terms of $a$ and $e,$ where $a$ is half the length of the major axis."
 >}}
 
-*Source note: The numerator in the source’s printed answer does not follow from the major axis and eccentricity it gives. The answer here does.*
+*Source note:* The numerator in the source’s printed answer does not follow from the major axis and eccentricity it gives. The answer here does.
 
 {{< fillin
   question="Determine the polar equation form of the orbit of Jupiter, given the length of the major axis and eccentricity: length of major axis = 10.408, eccentricity = 0.0484. Distance is given in astronomical units (AU), and the Sun is at the origin. Enter the equation in the form $r=\tfrac{k}{1+e\cos\theta},$ with the number $k$ rounded to three decimal places."

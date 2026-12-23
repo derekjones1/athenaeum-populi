@@ -352,7 +352,7 @@ We have
 
 $$\int_N^{\infty}\tfrac{1}{x^3}\,dx=\lim_{b\to\infty}\int_N^b\tfrac{1}{x^3}\,dx=\lim_{b\to\infty}\left[-\tfrac{1}{2x^2}\right]_N^b=\lim_{b\to\infty}\left[-\tfrac{1}{2b^2}+\tfrac{1}{2N^2}\right]=\tfrac{1}{2N^2}.$$
 
-*Source note: the source prints 10 as the lower limit of the two integrals in this line and then evaluates them from $N;$ the lower limit is written $N$ throughout here.*
+*Source note:* the source prints 10 as the lower limit of the two integrals in this line and then evaluates them from $N;$ the lower limit is written $N$ throughout here.
 
 Therefore, the error is $R_{10}<\tfrac{1}{2(10)^2}=0.005.$
 
@@ -366,7 +366,7 @@ b. Find $N$ such that $R_N<0.001.$ In part a. we showed that $R_N<1/(2N^2).$ The
   hint="Add the first five terms of the series with a calculator, and round only at the end."
 >}}
 
-*Source note: the value of $S_5$ printed in the source’s answer key is larger than the sum of the whole series, so it cannot be a partial sum of it; the answer here is the one the five terms give.*
+*Source note:* the value of $S_5$ printed in the source’s answer key is larger than the sum of the whole series, so it cannot be a partial sum of it; the answer here is the one the five terms give.
 
 {{< fillin
   question="For $\sum_{n=1}^{\infty}\tfrac{1}{n^4},$ use the remainder estimate to find an upper bound for the error $R_5.$ Enter the exact value of the bound the estimate gives."
@@ -713,7 +713,7 @@ diverges
   hint="Find $N$ first, then add that many terms with a calculator and round only at the end."
 >}}
 
-*Source note: the value of this partial sum printed in the source’s answer key includes more terms than the $N$ it names; the answer here is the sum of exactly $N$ terms.*
+*Source note:* the value of this partial sum printed in the source’s answer key includes more terms than the $N$ it names; the answer here is the sum of exactly $N$ terms.
 
 {{< fillin
   question="Find the limit as $n\to\infty$ of $\tfrac{1}{n}+\tfrac{1}{n+1}+\cdots+\tfrac{1}{2n}.$ Enter the exact value."

@@ -220,7 +220,7 @@ $$\frac{1/96}{1/3}=0.03125\approx3.1\%.$$
   hint="Use the previous examples as a guide."
 >}}
 
-*Source note: the source says that this estimate was found using $T_2;$ the checkpoint that gave it used the midpoint rule.*
+*Source note:* the source says that this estimate was found using $T_2;$ the checkpoint that gave it used the midpoint rule.
 
 In the two previous examples, we were able to compare our estimate of an integral with the actual value of the integral; however, we do not typically have this luxury. In general, if we are approximating an integral, we are doing so because we cannot compute the exact value of the integral itself easily. Therefore, it is often helpful to be able to determine an upper bound for the error in an approximation of an integral. The following theorem provides error bounds for the midpoint and trapezoidal rules. The theorem is stated without proof.
 
@@ -312,7 +312,7 @@ Combining these two approximations, we get
 
 $$\int_{x_0}^{x_4}f(x)\,dx\approx\frac{\Delta x}{3}(f(x_0)+4f(x_1)+2f(x_2)+4f(x_3)+f(x_4)).$$
 
-*Source note: the source prints the lower limit of this last integral as $x_2$ and joins the two sides with an equals sign; the two approximations together cover the interval from $x_0$ to $x_4,$ and their sum is an approximation.*
+*Source note:* the source prints the lower limit of this last integral as $x_2$ and joins the two sides with an equals sign; the two approximations together cover the interval from $x_0$ to $x_4,$ and their sum is an approximation.
 
 The pattern continues as we add pairs of subintervals to our approximation. The general rule may be stated as follows.
 
@@ -356,7 +356,7 @@ $$\text{Error in }S_2\le\frac{0(1)^5}{180\cdot2^4}=0.$$
 
 This bound indicates that the value obtained through Simpson’s rule is exact. A quick check will verify that, in fact, $\int_0^1x^3\,dx=\tfrac{1}{4}.$
 
-*Source note: the source labels the estimate in this solution $S_4;$ it uses two subintervals, so it is $S_2.$*
+*Source note:* the source labels the estimate in this solution $S_4;$ it uses two subintervals, so it is $S_2.$
 
 ### Example: Applying Simpson’s Rule 2
 
@@ -634,7 +634,7 @@ the whole interval $[0,2]$
   hint="The first endpoint is not zero; add $\Delta x$ repeatedly to it to find the others, and use radian mode."
 >}}
 
-*Source note: the source asks for the three approximations above to three decimal places, but the answers it prints are rounded to four; the instruction here follows the answers.*
+*Source note:* the source asks for the three approximations above to three decimal places, but the answers it prints are rounded to four; the instruction here follows the answers.
 
 {{< fillin
   question="Using Simpson’s rule with four subdivisions, find $\int_0^{\pi/2}\cos(x)\,dx$ to three decimal places."
@@ -652,7 +652,7 @@ the whole interval $[0,2]$
   hint="Factor the constant out of the sum, and multiply by it once at the end."
 >}}
 
-*Source note: the answer the source prints for this exercise differs in its third decimal place from the value Simpson’s rule gives; the answer here is the value the rule gives.*
+*Source note:* the answer the source prints for this exercise differs in its third decimal place from the value Simpson’s rule gives; the answer here is the value the rule gives.
 
 {{< fillin
   question="The growth rate of a certain tree (in feet) is given by $y=\tfrac{2}{t+1}+e^{-t^2/2},$ where $t$ is time in years. Estimate the growth of the tree through the end of the second year by using Simpson’s rule, using two subintervals. (Round the answer to the nearest hundredth.) Enter the growth in feet."

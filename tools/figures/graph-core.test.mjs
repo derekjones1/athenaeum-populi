@@ -10,7 +10,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import {
-  buildGraph, buildFigure, buildNumberLine, toSvgString, GRAPH_PLOT_RENDER_DEFAULTS,
+  buildGraph, buildFigure, buildNumberLine, buildSpace, toSvgString, GRAPH_PLOT_RENDER_DEFAULTS,
 } from '../../assets/js/lib/math/graph-core.mjs';
 import { figureNodes, svgAttrName } from '../../assets/js/lib/math/figure-svg.mjs';
 import { fitTextBox, measureTextWidth } from '../../assets/js/lib/math/text-metrics.mjs';
@@ -2537,7 +2537,7 @@ test('a full-turn arc is the whole circle, in a graph and in a figure', () => {
   assert.equal(e.length, 1);
   assert.ok(e[0].attrs.strokeDasharray, 'the full turn keeps its dash');
   assert.equal(g.els.filter((x) => x.tag === 'path' && / A /.test(x.attrs.d || '')).length, 0);
-  const f = buildFigure({ width: 200, height: 200, unit: 20, origin: [100, 100], circles: [{ at: [0, 0], r: 2, from: 0, to: 360 }] });
+  const f = buildFigure({ unit: 20, circles: [{ at: [0, 0], r: 2, from: 0, to: 360 }] });
   const p = f.els.filter((x) => x.tag === 'path' && / A /.test(x.attrs.d || ''));
   assert.equal(p.length, 1);
   assert.equal(p[0].attrs.d.match(/ A /g).length, 2, 'two half arcs, neither with coincident ends');
@@ -2574,5 +2574,94 @@ test('texts knockout: strokes pass behind the label, tints and dots do not, and 
   assert.equal(toSvgString({ ...spec, texts: [{ ...at, knockout: false }] }), toSvgString({ ...spec, texts: [at] }));
   assert.deepEqual(buildGraph({ ariaLabel: 't', ...GRID, texts: [{ ...at, knockout: true }] }).knockout.texts, [], 'with no digits too');
   assert.throws(() => buildGraph({ ...spec, texts: [{ ...at, knockout: 'yes' }] }), /texts\[0\]\.knockout must be true or false/);
-  assert.throws(() => buildFigure({ ariaLabel: 't', xMin: 0, xMax: 4, yMin: 0, yMax: 4, texts: [{ ...at, knockout: true }] }), /knockout in a graph only/);
+  assert.throws(() => buildFigure({ ariaLabel: 't', texts: [{ ...at, knockout: true }] }), /knockout in a graph only/);
+});
+
+test('a key a graph does not read is refused, at the top and in every entry, and names what to write instead', () => {
+  // A graph with `vectors` and `rightAngles` (keys of the other kinds) drew
+  // without them and said nothing (Calculus Volume 3, 6.1, December 23, 2026).
+  const bad = (spec, pattern) => assert.throws(() => buildGraph({ ...GRID, ...spec }), pattern);
+  bad({ vectors: [{ to: [1, 2] }] }, /graph spec: unknown key "vectors" — a "space" key.*"arrows":"end"/);
+  bad({ rightAngles: [] }, /unknown key "rightAngles" — a "figure" key/);
+  bad({ xmin: 0 }, /unknown key "xmin" — the keys are ariaLabel/);
+  bad({ constructor: 1 }, /unknown key "constructor" — the keys are/);
+  bad({ points: [{ at: [1, 1], labelOffset: [3, 3] }] }, /points\[0\]: unknown key "labelOffset" — the keys are at, label, labelSide, labelNudge, open/);
+  bad({ curves: [{ kind: 'sqrt', label: 'f' }] }, /curves\[0\]: unknown key "label" \(it draws no text; name it with a texts entry\)/);
+  const one = {
+    points: { at: [1, 1] }, lines: { slope: 1 }, quadratics: { a: 1 }, cubics: { a: 1 }, polynomials: { coeffs: [0, 1] },
+    rationals: { num: [1], den: [0, 1] }, smoothCurves: { through: [[0, 0], [1, 1]], freeform: true }, curves: { kind: 'sqrt' },
+    segments: { from: [0, 0], to: [1, 1] }, circles: { at: [0, 0], r: 1 }, hyperbolas: { at: [0, 0], a: 1, b: 1 },
+    polylines: { through: [[0, 0], [1, 1]] }, slopeTriangles: { from: [0, 0], to: [1, 1] },
+    regions: { line: { slope: 1 }, side: [0, 3] }, texts: { at: [1, 1], text: 'T' },
+  };
+  for (const [family, entry] of Object.entries(one)) {
+    buildGraph({ ...GRID, [family]: [entry] });
+    bad({ [family]: [{ ...entry, colour: 'red' }] }, new RegExp(`${family}\\[0\\]: unknown key "colour"`));
+  }
+});
+
+test('a space figure refuses the keys of a graph', () => {
+  for (const key of ['xMin', 'parametric', 'areas', 'tickLabels', 'rightAngles']) {
+    assert.throws(() => buildSpace({ points: [{ at: [0, 0, 1] }], [key]: [] }), new RegExp(`space spec: unknown key "${key}"`));
+  }
+});
+
+test('xTickSides / yTickSides set one number in a corner of its own tick, clear of a curve that meets the axis there', () => {
+  const SPEC = { xMin: -3, xMax: 3, yMin: -3, yMax: 3, unit: 50, grid: false, tickLabels: true, tickStep: 1, circles: [{ at: [0, 0], r: 2 }] };
+  const sides = { xTickSides: [{ at: 2, side: 'se' }, { at: -2, side: 'sw' }], yTickSides: [{ at: 2, side: 'nw' }, { at: -2, side: 'sw' }] };
+  const out = buildGraph({ ...SPEC, ...sides });
+  const digits = (g) => g.els.filter((e) => e.tag === 'text' && /^−?\d$/.test(e.text));
+  const FS = Number(digits(out)[0].attrs.fontSize);
+  const at = (p) => out.map.toPx(p);
+  for (const [text, p, dx, dy, anchor] of [
+    ['2', [2, 0], 6, 4 + FS, 'start'], ['−2', [-2, 0], -6, 4 + FS, 'end'], ['2', [0, 2], -6, -4 - 0.2 * FS, 'end'], ['−2', [0, -2], -6, 4 + FS, 'end'],
+  ]) {
+    const [x, y] = at(p);
+    const hit = digits(out).filter((e) => e.text === text && Math.abs(+e.attrs.x - x - dx) < 0.02 && Math.abs(+e.attrs.y - y - dy) < 0.02);
+    assert.equal(hit.length, 1, `${text} at ${p}`);
+    assert.equal(hit[0].attrs.textAnchor, anchor);
+    assert.ok(out.knockout.texts.includes(hit[0]), 'still a tick digit');
+  }
+  const plain = buildGraph(SPEC);
+  assert.equal(digits(out).length, digits(plain).length);
+  assert.equal(out.els.filter((e) => e.tag === 'line').length, plain.els.filter((e) => e.tag === 'line').length, 'every tick mark stays');
+  // a number that is still crossed is refused, with the corners that are clear
+  const bad = (extra, pattern) => assert.throws(() => buildGraph({ ...SPEC, ...extra }), pattern);
+  bad({ yTickSides: [{ at: 2, side: 'nw' }], segments: [{ from: [-1, 2.2], to: [1, 2.2] }] }, /yTickSides: a stroke crosses the number 2 at 'nw' — clear of every stroke: 'se', 'sw'/);
+  bad({ xTickSides: [{ at: 2.5, side: 'se' }] }, /xTickSides 2\.5 is not a numbered tick/);
+  bad({ xTickSides: [{ at: 2, side: 'below' }] }, /side 'ne', 'nw', 'se', or 'sw'/);
+  bad({ xTickSides: [{ at: 2, side: 'se' }, { at: 2, side: 'sw' }] }, /names the tick 2 twice/);
+  bad({ xTickSides: [{ at: 2, side: 'se' }], xBareTicks: [2] }, /xTickSides 2 is not a numbered tick/);
+  bad({ xTickSides: [{ at: 2, side: 'se' }], tickLabels: 'y' }, /that axis has none/);
+  // π units, as in xBareTicks
+  buildGraph({ xMin: -1, xMax: 7, yMin: -2, yMax: 2, unit: 40, grid: false, tickLabels: 'x', xTickFormat: 'pi', xTickStep: 1, xTickSides: [{ at: 1, side: 'ne' }], functions: [{ f: 'sin(x)' }] });
+});
+
+// Round 5 of the same day: the other two builders. Precalculus 3.2's backyard
+// carried a fontSize the figure never read.
+test('an unknown key in a figure or a number line is an error, at every level', () => {
+  const FIG = { polygons: [{ points: [[0, 0], [4, 0], [4, 3]] }] };
+  const LINE = { min: -3, max: 3 };
+  const fig = (more, re) => assert.throws(() => buildFigure({ ...FIG, ...more }), re);
+  const line = (more, re) => assert.throws(() => buildNumberLine({ ...LINE, ...more }), re);
+  fig({ lines: [] }, /figure spec: unknown key "lines" — the keys are ariaLabel/);
+  fig({ constructor: 1 }, /unknown key "constructor" — the keys are/);
+  fig({ polygons: [{ points: [[0, 0], [4, 0], [4, 3]], labels: ['a'] }] }, /polygons\[0\]: unknown key "labels"/);
+  fig({ segments: [{ from: [0, 0], to: [1, 1], arrows: 'end' }] }, /segments\[0\]: unknown key "arrows" \(a figure's segment takes "arrow"/);
+  fig({ points: [{ at: [0, 0], open: true }] }, /points\[0\]: unknown key "open"/);
+  fig({ rightAngles: [{ at: [4, 0], dirs: [[-1, 0], [0, 1]], size: 4 }] }, /rightAngles\[0\]: unknown key "size"/);
+  fig({ circles: [{ at: [0, 0], r: 1, radius: { angel: 3 } }] }, /circles\[0\]\.radius: unknown key "angel"/);
+  fig({ circles: [{ at: [0, 0], r: 1, diameter: { text: 'd' } }] }, /circles\[0\]\.diameter: unknown key "text"/);
+  fig({ circles: [{ at: [0, 0], r: 1, label: { label: 'c' } }] }, /circles\[0\]\.label: unknown key "label"/);
+  fig({ texts: [{ at: [0, 0], text: 'a', knockout: true }] }, /knockout in a graph only/);
+  line({ xMin: 0 }, /number line spec: unknown key "xMin"/);
+  line({ points: [{ at: 1, open: true }] }, /points\[0\]: unknown key "open"/);
+  line({ intervals: [{ from: 0, to: 1, type: 'open' }] }, /intervals\[0\]: unknown key "type"/);
+  line({ marker: { at: 1, open: true } }, /marker: unknown key "open"/);
+  line({ rows: [{ signs: [{ at: 1, text: '+', bold: true }] }] }, /rows\[0\]\.signs\[0\]: unknown key "bold"/);
+  line({ dividers: [{ at: 1, solid: true }] }, /dividers\[0\]: unknown key "solid"/);
+  line({ annotations: [{ kind: 'arc', from: 0, to: 1, arrows: 'end' }] }, /annotations\[0\]: unknown key "arrows"/);
+  // every key a spec may carry still builds, the shortcode's own among them
+  assert.ok(buildFigure({ ...FIG, ariaLabel: 'a', kind: 'figure', maxWidth: 300, unit: 30, padding: 20, circles: [{ at: [0, 0], r: 1, dashed: true, radius: { angle: 3, label: 'r' }, diameter: { angle: 0, label: 'd', dashed: false }, label: { angle: 9, text: 'c' } }] }));
+  assert.ok(buildNumberLine({ ...LINE, ariaLabel: 'a', kind: 'numberline', step: 1, width: 300, title: 't', labelEvery: 1, labelDecimals: 0, marker: { at: 1, type: 'open' }, shade: 'right', points: [{ at: 0, label: 'p', labelSide: 'below', leader: true }], annotations: [{ kind: 'arrow', from: 0, to: 1, arrows: 'both', label: 'a', side: 'above' }], dividers: [{ at: 1, dashed: false }] }));
 });

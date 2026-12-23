@@ -319,7 +319,7 @@ $$
 {"ariaLabel":"Two translucent bands crossing in an X shape: one band carries both labels x − 2y + 3z = 0 and 2x − 4y + 6z = 0, since those two equations describe the same plane; the other band is labeled 3x + y − 2z = 0. A horizontal double-headed arrow spans the diamond where the bands overlap, marking the line of intersection along which every solution lies.","unit":46,"polygons":[{"points":[[-2.3,-1.6],[-0.9,-1.6],[2.3,1.6],[0.9,1.6]],"fill":true},{"points":[[0.9,-1.6],[2.3,-1.6],[-0.9,1.6],[-2.3,1.6]],"fill":true}],"segments":[{"from":[-0.7,0],"to":[0.7,0],"arrow":"both"}],"texts":[{"at":[2.45,1.65],"text":"x − 2y + 3z = 0","anchor":"start"},{"at":[2.45,1.2],"text":"2x − 4y + 6z = 0","anchor":"start"},{"at":[2.45,-1.45],"text":"3x + y − 2z = 0","anchor":"start"}]}
 {{< /apfigure >}}
 
-*(Source note: the source's own version of this figure labels the second plane $3x+y+2z=0$, the sign-flipped spelling of the equation its example states as $3x+y-2z=0$ — a figure-label slip; the label above matches the example's printed system.)*
+*Source note:* the source's own version of this figure labels the second plane $3x+y+2z=0$, the sign-flipped spelling of the equation its example states as $3x+y-2z=0$ — a figure-label slip; the label above matches the example's printed system.
 
 ### Understanding Properties of Determinants
 

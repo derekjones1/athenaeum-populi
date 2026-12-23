@@ -109,7 +109,7 @@ Another operation we can perform on vectors is to add them together in vector ad
 
 A second method for adding vectors is called the **parallelogram method**. With this method, we place the two vectors so they have the same initial point, and then we draw a parallelogram with the vectors as two adjacent sides, as in panel (b) of the next figure. The diagonal of the parallelogram is the sum. Comparing panels (b) and (a), we can see that we get the same answer using either method. The vector $\mathbf{v}+\mathbf{w}$ is called the **vector sum**.
 
-*Source note: the source says that “the length of the diagonal of the parallelogram is the sum.” The sum is a vector, the diagonal itself, as the section’s glossary says; its length is the magnitude of the sum.*
+*Source note:* the source says that “the length of the diagonal of the parallelogram is the sum.” The sum is a vector, the diagonal itself, as the section’s glossary says; its length is the magnitude of the sum.
 
 {{< callout type="info" >}}
 **Definition.** The sum of two vectors $\mathbf{v}$ and $\mathbf{w}$ can be constructed graphically by placing the initial point of $\mathbf{w}$ at the terminal point of $\mathbf{v}.$ Then, the vector sum, $\mathbf{v}+\mathbf{w},$ is the vector with an initial point that coincides with the initial point of $\mathbf{v}$ and has a terminal point that coincides with the terminal point of $\mathbf{w}.$ This operation is known as **vector addition**.
@@ -550,13 +550,13 @@ $$\mathbf{v}=\langle x,y\rangle=\langle x,0\rangle+\langle0,y\rangle=x\langle1,0
 
 Thus, $\mathbf{v}$ is the sum of a horizontal vector with magnitude $|x|,$ and a vertical vector with magnitude $|y|,$ as in the following figure.
 
-*Source note: the source gives the two magnitudes as $x$ and $y.$ A component can be negative and a magnitude cannot, so the magnitudes are the absolute values.*
-
 {{< apfigure kind="figure" >}}
 {"ariaLabel":"A right triangle made of three arrows. The horizontal arrow is labeled xi, the vertical arrow at its right end is labeled yj, and the hypotenuse, an arrow from the start of xi to the tip of yj, is labeled v.","unit":34,"segments":[{"from":[0,0],"to":[5,0],"arrow":true},{"from":[5,0],"to":[5,3.2],"arrow":true},{"from":[0,0],"to":[5,3.2],"arrow":true}],"texts":[{"at":[2.3,1.95],"text":"v","anchor":"end"},{"at":[2.5,-0.6],"text":"xi","anchor":"middle"},{"at":[5.3,1.4],"text":"yj","anchor":"start"}]}
 {{< /apfigure >}}
 
 *The vector $\mathbf{v}$ is the sum of $x\mathbf{i}$ and $y\mathbf{j}.$*
+
+*Source note:* the source gives the two magnitudes as $x$ and $y.$ A component can be negative and a magnitude cannot, so the magnitudes are the absolute values.
 
 ### Example: Using Standard Unit Vectors
 
@@ -586,7 +586,7 @@ $$
 
 *The terminal point of $\mathbf{u}$ lies on the unit circle $(\cos\theta,\sin\theta).$*
 
-*Source note: the source numbers the lowest point of the circle “1” on the $y$-axis; that point is at $y=-1,$ and the figure here numbers it so.*
+*Source note:* the source numbers the lowest point of the circle “1” on the $y$-axis; that point is at $y=-1,$ and the figure here numbers it so.
 
 {{< fillin
   question="Let $\mathbf{a}=\langle16,-11\rangle.$ Express $\mathbf{a}$ in terms of the standard unit vectors. Enter the vector using the standard unit vectors $\mathbf{i}$ and $\mathbf{j}$."
@@ -655,7 +655,7 @@ When the airspeed and the wind act together on the plane, we can add their vecto
 
 $$\mathbf{p}+\mathbf{w}=-425\mathbf{i}+\left(-\tfrac{40}{\sqrt{2}}\mathbf{i}-\tfrac{40}{\sqrt{2}}\mathbf{j}\right)=\left(-425-\tfrac{40}{\sqrt{2}}\right)\mathbf{i}-\tfrac{40}{\sqrt{2}}\mathbf{j}.$$
 
-*Source note: the source calls this sum the resultant force; both vectors are velocities, and so is their sum.*
+*Source note:* the source calls this sum the resultant force; both vectors are velocities, and so is their sum.
 
 The magnitude of the resultant vector shows the effect of the wind on the ground speed of the airplane:
 
@@ -1098,7 +1098,7 @@ $\mathbf{u}=\tfrac{1}{\sqrt{1+[f'(x_0)]^2}}\langle f'(x_0),1\rangle$
   hint="The angle between the weight and the perpendicular to the ramp equals the ramp’s angle."
 >}}
 
-*Source note: the source calls $\mathbf{v}_1$ a horizontal vector and $\mathbf{v}_2$ a vertical vector, and their magnitudes the horizontal and vertical components of the weight. A vector parallel to the ramp is not horizontal, so the two exercises above name each vector by its direction relative to the ramp.*
+*Source note:* the source calls $\mathbf{v}_1$ a horizontal vector and $\mathbf{v}_2$ a vertical vector, and their magnitudes the horizontal and vertical components of the weight. A vector parallel to the ramp is not horizontal, so the two exercises above name each vector by its direction relative to the ramp.
 
 {{< apfigure kind="figure" >}}
 {"ariaLabel":"A right triangle formed by a vertical pole 75 ft high, the ground, and a guy-wire from the top of the pole to a point on the ground 50 ft from its base. At the ground end of the wire, an arrow points up along the wire. From the same point, one arrow points along the ground toward the pole and another points straight up. Dashed segments complete a rectangle with the wire’s arrow as its diagonal.","unit":30,"segments":[{"from":[0,0],"to":[0,9]},{"from":[-1.2,0],"to":[6.9,0]},{"from":[0,9],"to":[6,0]},{"from":[6,0],"to":[3.6,3.6],"arrow":true},{"from":[6,0],"to":[3.6,0],"arrow":true},{"from":[6,0],"to":[6,3.6],"arrow":true},{"from":[3.6,3.6],"to":[3.6,0],"dashed":true},{"from":[3.6,3.6],"to":[6,3.6],"dashed":true}],"texts":[{"at":[-0.35,4.4],"text":"75 ft","anchor":"end"},{"at":[1.8,-0.65],"text":"50 ft","anchor":"middle"}]}

@@ -172,7 +172,7 @@ $$
 - Use the formulas listed in the rule on integration formulas resulting in inverse trigonometric functions to match up the correct format and make alterations as necessary to solve the problem.
 - Substitution is often required to put the integrand in the correct form.
 
-*Source note: the source names the section these derivative formulas come from as Derivatives of Exponential and Logarithmic Functions; its link, and the formulas, are in Derivatives of Inverse Functions.*
+*Source note:* the source names the section these derivative formulas come from as Derivatives of Exponential and Logarithmic Functions; its link, and the formulas, are in Derivatives of Inverse Functions.
 
 ## Key equations
 
@@ -182,7 +182,7 @@ $$
 | | $\int\tfrac{du}{a^2+u^2}=\tfrac{1}{a}\tan^{-1}\left(\tfrac{u}{a}\right)+C$ |
 | | $\int\tfrac{du}{u\sqrt{u^2-a^2}}=\tfrac{1}{a}\sec^{-1}\left(\tfrac{\lvert u\rvert}{a}\right)+C$ |
 
-*Source note: the source’s table writes the inverse secant formula with $\tfrac{u}{a}$ where the rule above writes $\tfrac{\lvert u\rvert}{a};$ without the absolute value the formula fails for $u<-a,$ so the table follows the rule.*
+*Source note:* the source’s table writes the inverse secant formula with $\tfrac{u}{a}$ where the rule above writes $\tfrac{\lvert u\rvert}{a};$ without the absolute value the formula fails for $u<-a,$ so the table follows the rule.
 
 ## Practice
 
@@ -287,7 +287,7 @@ Use a calculator to graph the antiderivative $\int f$ with $C=0$ over the given 
   hint="Match the integrand to the inverse secant formula and read off $a.$"
 >}}
 
-*Source note: the source’s answer omits the absolute value that the rule’s inverse secant formula has, which is right only for $x>2;$ the key here follows the rule, and the source’s writing is accepted too.*
+*Source note:* the source’s answer omits the absolute value that the rule’s inverse secant formula has, which is right only for $x>2;$ the key here follows the rule, and the source’s writing is accepted too.
 
 {{< fillin
   question="$\int\tfrac{(\sin x+x\cos x)}{1+x^2\sin^2x}\,dx$ over $[-6,6].$ Enter the general antiderivative, ending in $+C.$"
@@ -372,7 +372,7 @@ Compute each definite integral.
   hint="After multiplying through, rewrite $\csc^2x$ in the denominator with the identity, then find $du$ and keep its sign."
 >}}
 
-*Source note: the source’s solution drops a minus sign when it writes its antiderivative back in terms of $x;$ the key here keeps the sign the substitution gives.*
+*Source note:* the source’s solution drops a minus sign when it writes its antiderivative back in terms of $x;$ the key here keeps the sign the substitution gives.
 
 {{< fillin
   question="Approximate the points at which the graphs of $f(x)=x^2-1$ and $g(x)=(x^2+1)^{\frac{1}{2}}$ intersect to four decimal places, and approximate the area between their graphs to three decimal places. Enter the $x$-value(s) of every intersection point."

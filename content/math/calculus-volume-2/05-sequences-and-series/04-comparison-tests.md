@@ -87,7 +87,7 @@ diverges.
 
 *Comparing a series with the harmonic series*
 
-*Source note: the source prints 2.0933 for the harmonic series at $k=4.$ The sum $1+\tfrac{1}{2}+\tfrac{1}{3}+\tfrac{1}{4}$ is $2.0833$ to four decimal places.*
+*Source note:* the source prints 2.0933 for the harmonic series at $k=4.$ The sum $1+\tfrac{1}{2}+\tfrac{1}{3}+\tfrac{1}{4}$ is $2.0833$ to four decimal places.
 
 {{< callout type="info" >}}
 **Comparison Test**
@@ -301,7 +301,7 @@ diverges
 - **comparison test** — if $0\le a_n\le b_n$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ converges, then $\sum_{n=1}^{\infty}a_n$ converges; if $a_n\ge b_n\ge0$ for all $n\ge N$ and $\sum_{n=1}^{\infty}b_n$ diverges, then $\sum_{n=1}^{\infty}a_n$ diverges
 - **limit comparison test** — suppose $a_n,\ b_n\ge0$ for all $n\ge1.$ If $\lim_{n\to\infty}a_n/b_n=L\ne0,$ then $\sum_{n=1}^{\infty}a_n$ and $\sum_{n=1}^{\infty}b_n$ both converge or both diverge; if $\lim_{n\to\infty}a_n/b_n=0$ and $\sum_{n=1}^{\infty}b_n$ converges, then $\sum_{n=1}^{\infty}a_n$ converges. If $\lim_{n\to\infty}a_n/b_n=\infty,$ and $\sum_{n=1}^{\infty}b_n$ diverges, then $\sum_{n=1}^{\infty}a_n$ diverges
 
-*Source note: in the entry for the limit comparison test, the source prints an arrow between each limit and its value; an equals sign stands there here, as in the theorem.*
+*Source note:* in the entry for the limit comparison test, the source prints an arrow between each limit and its value; an equals sign stands there here, as in the theorem.
 
 ## Practice
 
@@ -385,7 +385,7 @@ converges
 diverges
 {{< /multiplechoice >}}
 
-*Source note: the source starts this series at $n=1,$ where the term is $0^0,$ which is not defined. The series here starts at $n=2.$*
+*Source note:* the source starts this series at $n=1,$ where the term is $0^0,$ which is not defined. The series here starts at $n=2.$
 
 {{< multiplechoice
   question="Suppose that $a_n>0$ for all $n$ and that $\sum_{n=1}^{\infty}a_n$ diverges. Suppose that $b_n$ is an arbitrary sequence of zeros and ones with infinitely many terms equal to one. Does $\sum_{n=1}^{\infty}a_nb_n$ necessarily diverge?"
@@ -426,7 +426,7 @@ no
 
 Deleting from the harmonic series all terms $1/n$ where $n=mk$ for some integer $k,$ with $m>1$ fixed, results in a divergent series. In view of this, it may be surprising that a subseries of the harmonic series in which about one in every five terms is deleted might converge. A *depleted harmonic series* is a series obtained from $\sum_{n=1}^{\infty}\tfrac{1}{n}$ by removing any term $1/n$ if a given digit, say $9,$ appears in the decimal expansion of $n.$ Argue that this depleted harmonic series converges by answering the following questions. The whole numbers $n$ here start at $1,$ as the terms of the series do.
 
-*Source note: the source does not say where the whole numbers start, and counting $0$ as a one-digit number would change the answers. The last sentence above is added here.*
+*Source note:* the source does not say where the whole numbers start, and counting $0$ as a one-digit number would change the answers. The last sentence above is added here.
 
 {{< fillin
   question="How many whole numbers $n$ have $d$ digits? Enter the number as an expression in $d.$"
@@ -442,7 +442,7 @@ Deleting from the harmonic series all terms $1/n$ where $n=mk$ for some integer 
   hint="Count the choices for the first digit, and then the choices for each digit after it."
 >}}
 
-*Source note: the source’s answer key gives an upper bound for this count. The answer here is the count itself.*
+*Source note:* the source’s answer key gives an upper bound for this count. The answer here is the count itself.
 
 {{< fillin
   question="What is the smallest $d$-digit number $m(d)?$ Enter $m(d)$ as an expression in $d.$"
@@ -451,7 +451,7 @@ Deleting from the harmonic series all terms $1/n$ where $n=mk$ for some integer 
   hint="Write down the smallest number with one digit, with two digits, and with three digits, and look for the pattern."
 >}}
 
-*Source note: the expression printed in the source’s answer key is not the smallest number with $d$ digits, as trying $d=1$ shows, and the answer here differs from it.*
+*Source note:* the expression printed in the source’s answer key is not the smallest number with $d$ digits, as trying $d=1$ shows, and the answer here differs from it.
 
 {{< selfcheck
   question="Explain why the deleted harmonic series is bounded by $\sum_{d=1}^{\infty}\tfrac{h(d)}{m(d)}.$"

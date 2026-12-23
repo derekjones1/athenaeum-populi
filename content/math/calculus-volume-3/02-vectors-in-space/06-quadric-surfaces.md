@@ -162,13 +162,13 @@ Now that we know what traces of this solid look like, we can sketch the surface 
 
 The trace of an ellipsoid is an ellipse in each of the coordinate planes. However, this does not have to be the case for all quadric surfaces. Many quadric surfaces have traces that are different kinds of conic sections, and this is usually indicated by the name of the surface. For example, if a surface can be described by an equation of the form $\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}=\tfrac{z}{c},$ then we call that surface an **elliptic paraboloid**. The traces in planes parallel to the $xy$-plane are ellipses, but the traces in the $xz$-plane and $yz$-plane are parabolas (see the figure below). Other elliptic paraboloids can have other orientations simply by interchanging the variables to give us a different variable in the linear term of the equation $\tfrac{x^2}{a^2}+\tfrac{z^2}{c^2}=\tfrac{y}{b}$ or $\tfrac{y^2}{b^2}+\tfrac{z^2}{c^2}=\tfrac{x}{a}.$
 
-*Source note: the source says that the trace in the $xy$-plane is an ellipse. In that plane $z=0,$ and the equation $\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}=0$ is satisfied only at the origin, as the next example shows, so the sentence is corrected here to planes parallel to the $xy$-plane.*
-
 {{< apfigure kind="space" >}}
 {"ariaLabel":"An elliptic paraboloid: a bowl with its lowest point at the origin, opening up around the z-axis, with an elliptical rim. The z-axis is dashed inside it.","unit":40,"projection":{"x":[201.7,1.1],"y":[-36,0.95],"z":[90,0.95]},"axes":{"x":[-3.2,3.9],"y":[-3.9,3.7],"z":[0,6.7]},"quadrics":[{"kind":"paraboloid","a":1.35,"b":0.85,"c":1.15,"to":4.7,"mesh":[28,12]}]}
 {{< /apfigure >}}
 
 *This quadric surface is called an elliptic paraboloid.*
+
+*Source note:* the source says that the trace in the $xy$-plane is an ellipse. In that plane $z=0,$ and the equation $\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}=0$ is satisfied only at the origin, as the next example shows, so the sentence is corrected here to planes parallel to the $xy$-plane.
 
 ### Example: Identifying Traces of Quadric Surfaces
 
@@ -332,7 +332,7 @@ $$
 
 This is an elliptic paraboloid centered at $(1,-2,0).$
 
-*Source note: the source prints the center as $(1,2,0).$ The factor $(y+2)^2$ in the last line is zero at $y=-2,$ so the sign of the second coordinate is corrected here.*
+*Source note:* the source prints the center as $(1,2,0).$ The factor $(y+2)^2$ in the last line is zero at $y=-2,$ so the sign of the second coordinate is corrected here.
 
 {{< fillin
   question="Complete the square to write the equation $9x^2+y^2-z^2+2z-10=0$ in standard form. Enter the equation in standard form."

@@ -47,12 +47,12 @@ vector calculus, and second-order differential equations.
   coordinates, triple integrals, triple integrals in cylindrical and
   spherical coordinates, calculating centers of mass and moments of
   inertia, and change of variables in multiple integrals.
-
-## Planned contents
-
 - **Vector Calculus** — vector fields, line integrals, conservative vector
   fields, Green’s Theorem, divergence and curl, surface integrals, Stokes’
   Theorem, and the Divergence Theorem.
+
+## Planned contents
+
 - **Second-Order Differential Equations** — second-order linear equations,
   nonhomogeneous linear equations, applications, and series solutions of
   differential equations.

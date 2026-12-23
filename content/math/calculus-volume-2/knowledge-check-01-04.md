@@ -337,7 +337,7 @@ false
 11:32 a.m.
 {{< /multiplechoice >}}
 
-*Source note: the source gives the unit of the cooling constant as °F/min; the constant in Newton’s law of cooling is a rate per minute.*
+*Source note:* the source gives the unit of the cooling constant as °F/min; the constant in Newton’s law of cooling is a rate per minute.
 
 ### 2.9 Calculus of the Hyperbolic Functions
 
@@ -419,7 +419,7 @@ false
   answerDisplay="$-\tfrac{\sqrt{4-\sin^2(x)}}{\sin(x)}-\sin^{-1}\left(\tfrac{\sin(x)}{2}\right)+C$"
 >}}
 
-*Source note: one term of the source’s answer to this exercise is wrong, so that its derivative is not the integrand; the key here corrects that term.*
+*Source note:* one term of the source’s answer to this exercise is wrong, so that its derivative is not the integrand; the key here corrects that term.
 
 ### 3.6 Numerical Integration
 

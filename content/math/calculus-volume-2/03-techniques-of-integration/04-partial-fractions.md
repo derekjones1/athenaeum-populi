@@ -581,7 +581,7 @@ $\tfrac{A}{x+2}+\tfrac{B}{(x-3)^2}+\tfrac{Cx+D}{\left(x^2+4\right)^2}$
   hint="Compare the degrees before you decompose."
 >}}
 
-*Source note: the source lists this integral among those with irreducible quadratic factors; its denominator has none.*
+*Source note:* the source lists this integral among those with irreducible quadratic factors; its denominator has none.
 
 ### Recognize quadratic factors in a rational function
 

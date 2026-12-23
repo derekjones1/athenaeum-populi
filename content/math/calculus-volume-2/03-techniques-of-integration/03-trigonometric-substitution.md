@@ -43,7 +43,7 @@ $$
 \begin{aligned}\sqrt{a^2-x^2}&=\sqrt{a^2-(a\sin\theta)^2}&&\text{Let }x=a\sin\theta\text{ where }-\tfrac{\pi}{2}\le\theta\le\tfrac{\pi}{2}.\text{ Simplify.}\\[4pt]&=\sqrt{a^2-a^2\sin^2\theta}&&\text{Factor out }a^2.\\[4pt]&=\sqrt{a^2\left(1-\sin^2\theta\right)}&&\text{Substitute }1-\sin^2x=\cos^2x.\\[4pt]&=\sqrt{a^2\cos^2\theta}&&\text{Take the square root.}\\[4pt]&=\lvert a\cos\theta\rvert\\[4pt]&=a\cos\theta.\end{aligned}
 $$
 
-*Source note: in the sentence that introduces this substitution, the source writes $dx$ without its $d\theta;$ it is supplied here.*
+*Source note:* in the sentence that introduces this substitution, the source writes $dx$ without its $d\theta;$ it is supplied here.
 
 Since $\cos\theta\ge0$ on $-\tfrac{\pi}{2}\le\theta\le\tfrac{\pi}{2}$ and $a>0,$ $\lvert a\cos\theta\rvert=a\cos\theta.$ We can see, from this discussion, that by making the substitution $x=a\sin\theta,$ we are able to convert an integral involving a radical into an integral involving trigonometric functions. After we evaluate the integral, we can convert the solution back to an expression involving $x.$ To see how to do this, let’s begin by assuming that $0<x<a.$ In this case, $0<\theta<\tfrac{\pi}{2}.$ Since $\sin\theta=\tfrac{x}{a},$ we can draw the reference triangle in the following figure to assist in expressing the values of $\cos\theta,$ $\tan\theta,$ and the remaining trigonometric functions in terms of $x.$ It can be shown that this triangle actually produces the correct values of the trigonometric functions evaluated at $\theta$ for all $\theta$ satisfying $-\tfrac{\pi}{2}\le\theta\le\tfrac{\pi}{2}.$ It is useful to observe that the expression $\sqrt{a^2-x^2}$ actually appears as the length of one side of the triangle. Last, should $\theta$ appear by itself, we use $\theta=\sin^{-1}\left(\tfrac{x}{a}\right).$
 
@@ -254,7 +254,7 @@ $$
 \begin{aligned}\int_0^{1/2}\sqrt{1+4x^2}\,dx&=\int_0^{\pi/4}\sqrt{1+\tan^2\theta}\,\tfrac{1}{2}\sec^2\theta\,d\theta&&\begin{array}{l}\text{After substitution,}\\\sqrt{1+4x^2}=\sqrt{1+\tan^2\theta}.\\\text{Substitute }1+\tan^2\theta=\sec^2\theta\\\text{and simplify.}\end{array}\\[4pt]&=\tfrac{1}{2}\int_0^{\pi/4}\sec^3\theta\,d\theta&&\begin{array}{l}\text{We derived this integral}\\\text{in the previous section.}\end{array}\\[4pt]&=\tfrac{1}{2}\Big(\tfrac{1}{2}\sec\theta\tan\theta\\&\qquad+\tfrac{1}{2}\ln\lvert \sec\theta+\tan\theta\rvert\Big)\Big|_0^{\pi/4}&&\text{Evaluate and simplify.}\\[4pt]&=\tfrac{1}{4}\left(\sqrt{2}+\ln\left(\sqrt{2}+1\right)\right).\end{aligned}
 $$
 
-*Source note: beside the first line, the source gives $\sqrt{1+4x^2}$ as $\tan\theta$ after the substitution; the radical it becomes is written here.*
+*Source note:* beside the first line, the source gives $\sqrt{1+4x^2}$ as $\tan\theta$ after the substitution; the radical it becomes is written here.
 
 {{< multiplechoice
   question="Rewrite $\int x^3\sqrt{x^2+4}\,dx$ by using a substitution involving $\tan\theta.$"
@@ -285,7 +285,7 @@ The domain of the expression $\sqrt{x^2-a^2}$ is $(-\infty,-a]\cup[a,+\infty).$ 
 5. Use the reference triangles below to rewrite the result in terms of $x.$ You may also need to use some trigonometric identities and the relationship $\theta=\sec^{-1}\left(\tfrac{x}{a}\right).$ (*Note*: We need both reference triangles, since the values of some of the trigonometric ratios are different depending on whether $x\ge a$ or $x\le-a.$)
 {{< /callout >}}
 
-*Source note: the first step of this strategy reads “cannot be evaluated” in the source, which reverses the advice that follows it; it reads “can be evaluated” here, as in the strategy for $\sqrt{a^2+x^2}.$*
+*Source note:* the first step of this strategy reads “cannot be evaluated” in the source, which reverses the advice that follows it; it reads “can be evaluated” here, as in the strategy for $\sqrt{a^2+x^2}.$
 
 {{< apfigure kind="figure" >}}
 {"ariaLabel":"First panel: a right triangle in the first quadrant of a coordinate plane, with the angle θ at the origin and the right angle on the positive x-axis. The hypotenuse is labeled x, the horizontal leg along the x-axis is labeled a, and the vertical leg is labeled √(x² − a²). Beside it stand the equations sec θ = x/a, x > a; sin θ = √(x² − a²)/x; cos θ = a/x; and tan θ = √(x² − a²)/a.","unit":20,"polygons":[{"points":[[0,0],[5,0],[5,3]],"rightAngles":[1],"edgeLabels":["a",null,"x"]}],"circles":[{"at":[0,0],"r":0.87,"from":0,"to":30.9638}],"segments":[{"from":[-6.65,0],"to":[6.65,0],"arrow":true},{"from":[0,-2.7],"to":[0,5.65],"arrow":true}],"texts":[{"at":[1.15,0.18],"text":"θ"},{"at":[5.3,1.3],"text":"√(x² − a²)"},{"at":[-0.35,-0.75],"text":"0","anchor":"end"},{"at":[6.5,-0.85],"text":"x","anchor":"middle"},{"at":[-0.35,5.3],"text":"y","anchor":"end"},{"at":[-6.4,3.4],"text":"sec θ = x/a, x > a"},{"at":[-5.2,-3.9],"text":"sin θ = √(x² − a²)/x"},{"at":[-5.2,-5.1],"text":"cos θ = a/x"},{"at":[-5.2,-6.3],"text":"tan θ = √(x² − a²)/a"}]}
@@ -317,7 +317,7 @@ $$
 \begin{aligned}\text{Area}&=\int_3^5\sqrt{x^2-9}\,dx\\[4pt]&=\int_0^{\sec^{-1}(5/3)}9\tan^2\theta\sec\theta\,d\theta&&\text{Use }\tan^2\theta=\sec^2\theta-1.\\[4pt]&=\int_0^{\sec^{-1}(5/3)}9\left(\sec^2\theta-1\right)\sec\theta\,d\theta&&\text{Expand.}\\[4pt]&=\int_0^{\sec^{-1}(5/3)}9\left(\sec^3\theta-\sec\theta\right)d\theta&&\text{Evaluate the integral.}\\[4pt]&=\left(\tfrac{9}{2}\ln\lvert \sec\theta+\tan\theta\rvert+\tfrac{9}{2}\sec\theta\tan\theta\right)\\[4pt]&\quad-9\ln\lvert \sec\theta+\tan\theta\rvert\,\Big|_0^{\sec^{-1}(5/3)}&&\text{Simplify.}\\[4pt]&=\tfrac{9}{2}\sec\theta\tan\theta-\tfrac{9}{2}\ln\lvert \sec\theta+\tan\theta\rvert\,\Big|_0^{\sec^{-1}(5/3)}&&\begin{array}{l}\text{Evaluate. Use}\\\sec\left(\sec^{-1}\tfrac{5}{3}\right)=\tfrac{5}{3}\\[4pt]\text{and }\tan\left(\sec^{-1}\tfrac{5}{3}\right)=\tfrac{4}{3}.\end{array}\\[4pt]&=\tfrac{9}{2}\cdot\tfrac{5}{3}\cdot\tfrac{4}{3}-\tfrac{9}{2}\ln\left|\tfrac{5}{3}+\tfrac{4}{3}\right|-\left(\tfrac{9}{2}\cdot1\cdot0-\tfrac{9}{2}\ln|1+0|\right)\\[4pt]&=10-\tfrac{9}{2}\ln3.\end{aligned}
 $$
 
-*Source note: beside the second line, the source writes the identity for $\tan^2\theta$ with its two terms in the wrong order; they are put right here.*
+*Source note:* beside the second line, the source writes the identity for $\tan^2\theta$ with its two terms in the wrong order; they are put right here.
 
 {{< fillin
   question="Evaluate $\int\tfrac{dx}{\sqrt{x^2-4}}.$ Assume that $x>2.$"

@@ -113,7 +113,7 @@ c. In this case, use multiples of $\pi/6$ for $t$ and create another table of va
 | $\tfrac{5\pi}{6}$ | $-2\sqrt3\approx-3.5$ | $2$ | $2\pi$ | $4$ | $0$ |
 | $\pi$ | $-4$ | $0$ | | | |
 
-*Source note: the source prints $y(t)=2$ at $t=\tfrac{7\pi}{6}$ and at $t=\tfrac{11\pi}{6};$ the sine is negative at both, so $y(t)=4\sin t=-2.$*
+*Source note:* the source prints $y(t)=2$ at $t=\tfrac{7\pi}{6}$ and at $t=\tfrac{11\pi}{6};$ the sine is negative at both, so $y(t)=4\sin t=-2.$
 
 The graph of this plane curve appears in the following graph.
 
@@ -292,7 +292,7 @@ $$x(t)=-a\sin t,\quad y(t)=-a\cos t.$$
 
 $$x(t)=a(t-\sin t),\quad y(t)=a(1-\cos t).$$
 
-*Source note: the motion is clockwise with the negative signs and without them. The signs set the starting point: at $t=0$ the ant is at the bottom of the wheel with them, and at the top without them.*
+*Source note:* the motion is clockwise with the negative signs and without them. The signs set the starting point: at $t=0$ the ant is at the bottom of the wheel with them, and at the top without them.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"Six positions of a wheel rolling along the x-axis, each a circle with its center and one point of its rim marked and joined by a radius. The marked point draws two equal arches: the first rises from the road, reaches the height of the wheel’s diameter, and comes down to touch the road in a sharp point at the origin, where the second arch begins.","xMin":-7.6,"xMax":7.6,"yMin":-0.6,"yMax":2.4,"unit":36,"maxWidth":560,"grid":false,"circles":[{"at":[-6.2832,1],"r":1},{"at":[-3.7699,1],"r":1},{"at":[-1.2566,1],"r":1},{"at":[1.2566,1],"r":1},{"at":[3.7699,1],"r":1},{"at":[6.2832,1],"r":1}],"segments":[{"from":[-6.2832,1],"to":[-6.2832,0.0]},{"from":[-3.7699,1],"to":[-4.3577,1.809]},{"from":[-1.2566,1],"to":[-0.3056,0.691]},{"from":[1.2566,1],"to":[0.3056,0.691]},{"from":[3.7699,1],"to":[4.3577,1.809]},{"from":[6.2832,1],"to":[6.2832,0.0]}],"points":[{"at":[-6.2832,1]},{"at":[-3.7699,1]},{"at":[-1.2566,1]},{"at":[1.2566,1]},{"at":[3.7699,1]},{"at":[6.2832,1]},{"at":[-6.2832,0.0]},{"at":[-4.3577,1.809]},{"at":[-0.3056,0.691]},{"at":[0.3056,0.691]},{"at":[4.3577,1.809]},{"at":[6.2832,0.0]}],"parametric":[{"x":"t-sin(t)","y":"1-cos(t)","from":"-2pi","to":"2pi"}]}
@@ -548,7 +548,7 @@ right to left
   hint="Find the time at which the bullet lands, and use it in the equation for the horizontal position."
 >}}
 
-*Source note: the source prints the value of $g$ twice, as “$g=9.8=9.8$”.*
+*Source note:* the source prints the value of $g$ twice, as “$g=9.8=9.8$”.
 
 ### Convert the parametric equations of a curve into the form $y=f(x)$
 
@@ -637,7 +637,7 @@ right to left
   hint="The restriction on $t$ restricts $x.$ Find the values that $t^n$ takes on that interval."
 >}}
 
-*Source note: the source’s answer gives the domain of the logarithm itself and leaves out the restriction on $t;$ the domain here is the set of values that $x$ takes.*
+*Source note:* the source’s answer gives the domain of the logarithm itself and leaves out the restriction on $t;$ the domain here is the set of values that $x$ takes.
 
 {{< fillin
   question="Convert the parametric equations of the curve into rectangular form: $x=2\sin(8t),$ $y=2\cos(8t).$ Enter the rectangular equation."

@@ -154,7 +154,7 @@ Follow the five-step method of separation of variables.
 
    $$y=\tfrac{2-6e^{4x^2+12x}}{1+3e^{4x^2+12x}}.$$
 
-*Source note: where step 5 first names the earlier equation, the source leaves the $x$ off the $12x$ in its exponent; it is supplied here.*
+*Source note:* where step 5 first names the earlier equation, the source leaves the $x$ off the $12x$ in its exponent; it is supplied here.
 
 A graph of this solution appears in the following figure.
 
@@ -239,7 +239,7 @@ The solution to the initial value problem is $u(t)=50-46e^{-t/50}.$ To find the 
 
 $$\begin{aligned}\lim_{t\to\infty}u(t)&=\lim_{t\to\infty}\left(50-46e^{-t/50}\right)\\[4pt]&=50-46(0)\\[4pt]&=50.\end{aligned}$$
 
-*Source note: the source drops the limit sign from the right-hand side of the first line of this calculation; it is supplied here.*
+*Source note:* the source drops the limit sign from the right-hand side of the first line of this calculation; it is supplied here.
 
 Note that this was the constant solution to the differential equation. If the initial amount of salt in the tank is $50$ kilograms, then it remains constant. If it starts at less than 50 kilograms, then it approaches 50 kilograms over time.
 
@@ -257,7 +257,7 @@ Note that this was the constant solution to the differential equation. If the in
   hint="A concentration is an amount of salt per liter of solution. The volume of solution in the tank does not change."
 >}}
 
-*Source note: the source’s answer to this checkpoint labels the amount of salt in the tank, in kilograms, as its concentration; the two are asked separately here.*
+*Source note:* the source’s answer to this checkpoint labels the amount of salt in the tank, in kilograms, as its concentration; the two are asked separately here.
 
 ## Newton’s law of cooling
 
@@ -325,7 +325,7 @@ To solve the differential equation, we use the five-step technique for solving s
 
 Therefore we need to wait an additional $6.13$ minutes (after the temperature of the pizza reached $200^\circ\text{F}).$ That should be just enough time to finish this calculation.
 
-*Source note: the source prints this time as $6.12$ minutes; the quotient is $6.126\ldots,$ which rounds to the value given here.*
+*Source note:* the source prints this time as $6.12$ minutes; the quotient is $6.126\ldots,$ which rounds to the value given here.
 
 {{< multiplechoice
   question="A cake is removed from the oven after baking thoroughly, and the temperature of the cake when it comes out of the oven is $450^\circ\text{F}.$ The temperature of the kitchen is $70^\circ\text{F},$ and after $10$ minutes the temperature of the cake is $330^\circ\text{F}.$ Which is the appropriate initial-value problem to describe this situation?"
@@ -396,7 +396,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Separate the variables with $1-y$ in the denominator, and watch the sign its antiderivative brings. Use the initial condition last."
 >}}
 
-*Source note: the source’s answer to this exercise leaves an arbitrary constant in the solution; the initial condition given with the exercise fixes it, and the answer here uses that condition.*
+*Source note:* the source’s answer to this exercise leaves an arbitrary constant in the solution; the initial condition given with the exercise fixes it, and the answer here uses that condition.
 
 {{< fillin
   question="Find the general solution to the differential equation $x^2y'=(x+1)y.$ Enter the general solution as an expression in $x$ with the arbitrary constant $C.$"
@@ -491,7 +491,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Divide both sides by $y^3,$ integrate, and solve for $y^2$ first."
 >}}
 
-*Source note: the source’s answer to this exercise gives only the solutions with $y>0,$ though its question does not say so; the question here asks for those.*
+*Source note:* the source’s answer to this exercise gives only the solutions with $y>0,$ though its question does not say so; the question here asks for those.
 
 {{< fillin
   question="Solve explicitly the differential equation $y'=y\ln(x).$ Enter the general solution as an expression in $x$ with the arbitrary constant $C.$"
@@ -531,7 +531,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="A concentration is an amount of salt per liter of solution. The volume of solution in the tank does not change."
 >}}
 
-*Source note: the source’s answer to this exercise is the amount of salt in the tank, in kilograms, where the question asks for the concentration, and it writes $x$ for the time $t;$ the two are asked separately here, both in $t.$*
+*Source note:* the source’s answer to this exercise is the amount of salt in the tank, in kilograms, where the question asks for the concentration, and it writes $x$ for the time $t;$ the two are asked separately here, both in $t.$
 
 {{< fillin
   question="A tank containing $10$ kilograms of salt dissolved in $1{,}000$ liters of water has two salt solutions pumped in. The first solution of $0.2$ kg salt/L is pumped in at a rate of $20$ L/min and the second solution of $0.05$ kg salt/L is pumped in at a rate of $5$ L/min. The tank drains at $25$ L/min. Assume the tank is well mixed. Find how much salt is in the tank $1$ hour after the process begins. Enter the amount in kilograms, rounded to one decimal place."
@@ -549,7 +549,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Set the two expressions for $\tfrac{dV}{dt}$ equal, separate $h$ from $t,$ and use the initial height to find the constant. The tank is empty when $h=0.$"
 >}}
 
-*Source note: the source gives neither a value for $g$ nor the unit of the tank’s radius; both are supplied here, chosen to agree with the feet and seconds of the exercise and its answer.*
+*Source note:* the source gives neither a value for $g$ nor the unit of the tank’s radius; both are supplied here, chosen to agree with the feet and seconds of the exercise and its answer.
 
 {{< fillin
   question="Use Newton’s law of cooling. The liquid base of an ice cream has an initial temperature of $210^\circ\text{F}$ before it is placed in a freezer with a constant temperature of $20^\circ\text{F}.$ After $2$ hours, the temperature of the ice-cream base has decreased to $170^\circ\text{F}.$ At what time will the ice cream be ready to eat? (Assume $30^\circ\text{F}$ is the optimal eating temperature.) Enter the time in hours after the base is placed in the freezer, rounded to two decimal places."
@@ -559,7 +559,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Find $k$ from the temperature after $2$ hours and keep it exact, then solve for the time at which the optimal temperature is reached."
 >}}
 
-*Source note: the source’s printed time for this exercise, in hours and minutes, is about two minutes later than its own data give, as if the cooling constant had been rounded first; the key here is computed from the exact constant.*
+*Source note:* the source’s printed time for this exercise, in hours and minutes, is about two minutes later than its own data give, as if the cooling constant had been rounded first; the key here is computed from the exact constant.
 
 {{< fillin
   question="Assume a cooling constant of $k=-0.125$ and assume time $t$ is in minutes. You have a cup of coffee at temperature $70^\circ\text{C}$ and the ambient temperature in the room is $20^\circ\text{C}.$ Assuming a cooling rate of $0.125,$ write and solve the differential equation to describe the temperature of the coffee with respect to time. Enter $T(t)$ as an expression in $t.$"
@@ -575,7 +575,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Find the starting temperature of the mixture first: average the two temperatures, weighting each by its number of parts."
 >}}
 
-*Source note: the source does not give the room temperature in this exercise; it is supplied here from the first exercise of the same set.*
+*Source note:* the source does not give the room temperature in this exercise; it is supplied here from the first exercise of the same set.
 
 {{< fillin
   question="Assume an initial nutrient amount of $I$ kilograms in a tank with $L$ liters. Assume a concentration of $c$ kg/L being pumped in at a rate of $r$ L/min. The tank is well mixed and is drained at a rate of $r$ L/min. Find the equation describing the amount of nutrient in the tank. Enter the amount $y(t),$ in kilograms, in terms of $I,$ $L,$ $c,$ $r,$ and $t.$"
@@ -591,7 +591,7 @@ $\tfrac{dT}{dt}=k(T-450),$ $T(0)=450$
   hint="Litter is added at a constant rate and lost at a rate proportional to the amount on the ground."
 >}}
 
-*Source note: the source does not say how much litter is on the ground at the start, though its answer assumes there is none; the condition is supplied here, as the source’s preceding exercise on leaf litter states it.*
+*Source note:* the source does not say how much litter is on the ground at the start, though its answer assumes there is none; the condition is supplied here, as the source’s preceding exercise on leaf litter states it.
 
 {{< fillin
   question="Leaves accumulate on the forest floor at a rate of $4$ g/cm²/yr. These leaves decompose at a rate of $10\%$ per year. Does the number of grams of leaf litter per square centimeter of forest floor approach a steady value? What is that value? Enter the value in grams per square centimeter."

@@ -122,6 +122,12 @@ until the other session says its files are committed.
    family there). Download every image the modules name from the public
    OpenStax repository at the pinned commit into `$SP/art/`, and name that
    folder in every author and checker prompt.
+   **Check each gate's scope when a book starts.** A lint that names the
+   books it reads is silent on a new one: the exact-pin lint covered Volume
+   1 only until Volume 3's Chapter 6, where 6.2 had three stems without
+   "Enter the exact value." that a checker found by eye. Search
+   `tools/lint/` and `tools/verify/` for lists of the earlier volumes'
+   paths, and add the new book before its first wave.
 5. **Previews.** `python3 tools/source/cnxml-preview.py <module>/index.cnxml
    > $SP/src/<module>.preview.txt` per section. An image outside a
    `<figure>` — an exercise's own drawing — is printed `[MEDIA …]`: a
@@ -192,12 +198,26 @@ figures of about 3,200 (tick digits set clear of their ticks, a hidden edge
 shared by two faces drawn once), all accepted from the sheets. The chapter's
 own figures that a round changes after their check are looked at again, and
 a solved page is emitted again to see that no hash moved. The history entry
-gives the count.
+gives the count. Each round has its own sweep over every book: in Chapter 6
+two rounds of one label rule re-set finished figures, 115 and then 198 of
+3,260, and the parent viewed before/after sheets of both.
 
 After a usage limit kills agents, resume each by `SendMessage`; each first
 re-reads its page to see what landed.
 
 ## 3. The independent check
+
+**The checker solves before it can see a key.** The run facts print the
+ruled keys, and two checkers of Volume 3's Chapter 6 read them first. Either
+the copy a checker is given holds no key tables, or the checker solves from
+the masked packets before it opens the run facts (`checker.md`, "Solve
+before you read the keys"). Its prompt holds no key.
+
+**A convention finding is adjudicated against the documented form before a
+tool is built on it.** In Chapter 6 the form of a Source note became a lint,
+and 526 notes on finished pages stood in other forms. The parent first reads
+what the playbooks document and counts the finished pages, then rules which
+form stands; the tool and the sweep follow the ruling.
 
 One Checker per section (`checker.md`), fresh, after the author's fix
 round. Its findings come back as `$SP/check-<N.M>.md`. The parent rules on
@@ -227,11 +247,16 @@ edited after it changes the item's hash and costs a second solver
 A stem that leaves out the order of two steps the answer depends on (a
 loan's interest and payment, Volume 2's 5.1) is a flag at the solve and two
 items solved twice: the checker's brief asks for it, and the parent reads
-every word problem's stem for it before the solve.
+every word problem's stem for it before the solve. A stem a solver finds
+ambiguous is reworded even where the key is right, and only that item is
+solved again, by a fresh solver (Volume 3's CP 6.62, the direction of a
+curve; `calculus.md`, ruling 283).
 
 After the last fix round, `node tools/verify/verify-replay.mjs --file
 <page>` on each page (it runs in `baseline:update`, not in
 `verify-section`: a key the stem prints is found at close-out otherwise).
+Where pages go to their solvers one at a time, each page has its replay
+before its own solve, and again after a later fix to it.
 Run `npm run verify:source-keys` here too: a key the gate cannot pair with
 the source's print (6.5: a fraction the source writes with a slash, an
 exact key beside the source's rounded figure in `accept`) is a gate
@@ -546,3 +571,21 @@ fix rounds on figures (145 figures, three rounds a page); the second wave's
 authors were launched when the first wave's pages were final, and its three
 first checks found nothing wrong and nothing unfaithful beyond two
 undisclosed rewordings.
+
+Volume 3, Chapter 6, eight sections in two waves of four (December 23, 2026),
+each agent's figure as written to `PARENT-NOTES.md`: authors 267k, 570k, 421k,
+274k, 290k, 314k, 242k, and 547k across three to four rounds (15, 14, 13, 21,
+9, 37, 13, and 10 figures; 6.6's last trim not shown); checkers 158k, 225k,
+132k, 152k, 184k, 216k, 169k, and 229k; two re-checkers 186k and 287k; eight
+blind solvers, one a page, 86k, 100k, 102k, 101k, 82k, 132k, 104k, and 91k
+(289 items), and a ninth on one reworded item 83k; two errata Clerks 261k and
+310k — about 6.32 million. The kit: the prep Clerk 84k, the rulings drafter
+281k, the engine agent 643k across five rounds, the grader agent 332k across
+three, the lint agent 130k across two, the Source-note sweep 95k, the browser
+agent 190k — about 1.76 million. With the close-out Clerk 130k and the
+documents agent 179k, about 8.38 million. What the run adds to the recipe: a
+sweep of finished pages compares self-check identities as well as graded ones,
+because `solve:emit` does not emit self-checks and only `baseline:update`
+refuses the difference; and a page with many figures is measured against the
+build's page budget before its solve (6.6, 37 figures, was over it at
+close-out).

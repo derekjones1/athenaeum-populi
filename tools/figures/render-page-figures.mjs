@@ -33,7 +33,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
@@ -103,11 +103,29 @@ function viewBoxSize(svg) {
   return m ? { w: Number(m[1]), h: Number(m[2]) } : { w: 600, h: 300 };
 }
 
+/**
+ * Run `shot`; if it throws, once more; if it throws again, say so under `name`
+ * and return false. One Chrome launch that failed among a page's hundred ended
+ * the run with a stack trace and left the rest unrendered (Calculus Volume 3,
+ * 6.6, December 23, 2026).
+ */
+export function tryShot(name, shot, log = console.log) {
+  for (let attempt = 1; ; attempt++) {
+    try { shot(); return true; } catch (err) {
+      if (attempt < 2) continue;
+      log(`${name} SHOT ERROR: ${String(err.message).split('\n')[0]}${err.code ? ` (${err.code})` : ''}`);
+      return false;
+    }
+  }
+}
+
 function shoot(htmlPath, pngPath, width, height) {
-  execFileSync(SHIM, [
+  const shot = tryShot(basename(pngPath, '.png'), () => execFileSync(SHIM, [
     '--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=2',
     `--window-size=${width},${height}`, `--screenshot=${pngPath}`, pathToFileURL(htmlPath).href,
-  ], { stdio: 'ignore', timeout: 60_000 });
+  ], { stdio: 'ignore', timeout: 60_000 }));
+  if (!shot) process.exitCode = 1;
+  return shot;
 }
 
 const BODY = 'margin:8px;background:#fff;color:#111;font-family:sans-serif';
@@ -142,7 +160,7 @@ async function main() {
       if (drawn < w) svg = svg.replace(/ width="[\d.]+" height="[\d.]+"/, ` width="${drawn}" height="${(h * drawn / w).toFixed(1)}"`);
       const html = join(out, `A${line}.html`);
       writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"></head><body style="${BODY};width:600px">${svg}</body></html>`);
-      shoot(html, join(out, `A${line}.png`), 620, Math.ceil(h * (drawn / w)) + 60);
+      if (!shoot(html, join(out, `A${line}.png`), 620, Math.ceil(h * (drawn / w)) + 60)) continue;
       const where = option ? `[option ${option} of the graph choice at line ${choiceLine}] ` : '';
       console.log(`A${line} ${where}${spec.ariaLabel || '(no ariaLabel)'}`);
     }
@@ -160,7 +178,7 @@ async function main() {
       const scale = drawn / w;
       const html = join(out, `L${line}.html`);
       writeFileSync(html, `<!doctype html><html><head><meta charset="utf-8"></head><body style="${BODY};width:600px">${text}</body></html>`);
-      shoot(html, join(out, `L${line}.png`), 620, Math.ceil(h * scale) + 60);
+      if (!shoot(html, join(out, `L${line}.png`), 620, Math.ceil(h * scale) + 60)) continue;
       console.log(`L${line} ${(text.match(/aria-label="([^"]*)"/) || [, '(no aria-label)'])[1]}`);
     }
   }
@@ -182,7 +200,7 @@ async function main() {
       // it (three fixers re-shot at 1,500px in the EA chapter 8–9 re-review):
       // the body grows to the block's own width and the window leaves room;
       // a row of stacked fractions is about twice a plain row's height.
-      shoot(html, join(out, `B${line}.png`), 1600, 80 + rows * (/\\[dt]?frac/.test(tex) ? 110 : 50));
+      if (!shoot(html, join(out, `B${line}.png`), 1600, 80 + rows * (/\\[dt]?frac/.test(tex) ? 110 : 50))) continue;
       console.log(`B${line} ${tex.split('\n').find((l) => l.trim() && !l.includes('\\begin')) || tex}`.slice(0, 120));
     }
   }

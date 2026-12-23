@@ -66,7 +66,7 @@ $$
 
 At this point, there are probably a few items that need clarification. First of all, you may be curious about what would have happened if we had chosen $u=\sin x$ and $dv=x\,dx.$ If we had done so, then we would have $du=\cos x\,dx$ and $v=\tfrac{1}{2}x^2.$ Thus, after applying integration by parts, we have $\int x\sin x\,dx=\tfrac{1}{2}x^2\sin x-\int\tfrac{1}{2}x^2\cos x\,dx.$ Unfortunately, with the new integral, we are in no better position than before. It is important to keep in mind that when we apply integration by parts, we may need to try several choices for $u$ and $dv$ before finding a choice that works.
 
-*Source note: the source prints the alternative choice of $dv$ in this paragraph without its $dx$; it is added here.*
+*Source note:* the source prints the alternative choice of $dv$ in this paragraph without its $dx$; it is added here.
 
 Second, you may wonder why, when we find $v=\int\sin x\,dx=-\cos x,$ we do not use $v=-\cos x+K.$ To see that it makes no difference, we can rework the problem using $v=-\cos x+K:$
 
@@ -124,7 +124,7 @@ $$
 \begin{aligned}\int\tfrac{\ln x}{x^3}\,dx&=\int x^{-3}\ln x\,dx=(\ln x)\left(-\tfrac{1}{2}x^{-2}\right)-\int\left(-\tfrac{1}{2}x^{-2}\right)\left(\tfrac{1}{x}\,dx\right)\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x+\int\tfrac{1}{2}x^{-3}\,dx&&\text{Simplify.}\\[4pt]&=-\tfrac{1}{2}x^{-2}\ln x-\tfrac{1}{4}x^{-2}+C&&\text{Integrate.}\\[4pt]&=-\tfrac{1}{2x^2}\ln x-\tfrac{1}{4x^2}+C.&&\text{Rewrite with positive exponents.}\end{aligned}
 $$
 
-*Source note: the source labels the last step “Rewrite with positive integers”; what the step makes positive is the exponents.*
+*Source note:* the source labels the last step “Rewrite with positive integers”; what the step makes positive is the exponents.
 
 {{< fillin
   question="Evaluate $\int x\ln x\,dx.$"
@@ -298,7 +298,7 @@ $$
 \begin{aligned}\text{Volume}&=2\pi\int_0^1xe^{-x}\,dx=2\pi\left(-xe^{-x}\Big|_0^1+\int_0^1e^{-x}\,dx\right)&&\text{Use integration by parts.}\\[4pt]&=-2\pi xe^{-x}\Big|_0^1-2\pi e^{-x}\Big|_0^1&&\text{Evaluate }\int_0^1e^{-x}\,dx=-e^{-x}\Big|_0^1.\\[4pt]&=2\pi-\tfrac{4\pi}{e}.&&\text{Evaluate and simplify.}\end{aligned}
 $$
 
-*Source note: the source prints $dv$ and the integral for $v$ in this solution without $dx$; it is added here.*
+*Source note:* the source prints $dv$ and the integral for $v$ in this solution without $dx$; it is added here.
 
 **Analysis**
 
@@ -580,7 +580,7 @@ Find the integral by using the simplest method. Not all problems require integra
   hint="Let $u=\sec x$ and $dv=\sec^2x\,dx,$ replace $\tan^2x$ by $\sec^2x-1,$ and solve for the integral."
 >}}
 
-*Source note: the source asks for this answer to two significant digits, but the answer it prints is rounded to two decimal places; the instruction here follows the answer.*
+*Source note:* the source asks for this answer to two significant digits, but the answer it prints is rounded to two decimal places; the instruction here follows the answer.
 
 {{< fillin
   question="Find the area of the region enclosed by the curve $y=x\cos x$ and the $x$-axis for $\tfrac{11\pi}{2}\le x\le\tfrac{13\pi}{2}.$ (Express the answer in exact form.)"

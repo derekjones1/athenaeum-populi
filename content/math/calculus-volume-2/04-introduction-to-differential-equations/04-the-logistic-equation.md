@@ -95,7 +95,7 @@ Step 2: Rewrite the differential equation and multiply both sides by $dt\text{:}
 
 $$\begin{aligned}\tfrac{dP}{dt}&=0.2311P\left(\tfrac{1{,}072{,}764-P}{1{,}072{,}764}\right)\\[4pt]dP&=0.2311P\left(\tfrac{1{,}072{,}764-P}{1{,}072{,}764}\right)dt.\end{aligned}$$
 
-*Source note: the source’s sentence for Step 2 ends at “multiply both sides by” and does not say by what; $dt$ is supplied here from the second line.*
+*Source note:* the source’s sentence for Step 2 ends at “multiply both sides by” and does not say by what; $dt$ is supplied here from the second line.
 
 Divide both sides by $P(1{,}072{,}764-P)\text{:}$
 
@@ -117,7 +117,7 @@ Here $C_2=e^{C_1}$ but after eliminating the absolute value, it can be negative 
 
 $$\begin{aligned}P&=C_2e^{0.2311t}(1{,}072{,}764-P)\\[4pt]P&=1{,}072{,}764C_2e^{0.2311t}-C_2Pe^{0.2311t}\\[4pt]P+C_2Pe^{0.2311t}&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P\left(1+C_2e^{0.2311t}\right)&=1{,}072{,}764C_2e^{0.2311t}\\[4pt]P(t)&=\tfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}.\end{aligned}$$
 
-*Source note: the source’s sentence before these lines ends at “solve for” and does not name the variable; $P$ is supplied here.*
+*Source note:* the source’s sentence before these lines ends at “solve for” and does not name the variable; $P$ is supplied here.
 
 Step 5: To determine the value of $C_2,$ it is actually easier to go back a couple of steps to where $C_2$ was defined. In particular, use the equation
 
@@ -169,7 +169,7 @@ Therefore
 
 $$\begin{aligned}P(t)&=\tfrac{1{,}072{,}764C_2e^{0.2311t}}{1+C_2e^{0.2311t}}\\[4pt]&=\cfrac{1{,}072{,}764\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}{1+\left(-\tfrac{100{,}000}{10{,}603}\right)e^{0.2311t}}\\[4pt]&=\tfrac{107{,}276{,}400{,}000e^{0.2311t}}{100{,}000e^{0.2311t}-10{,}603}\\[4pt]&\approx\tfrac{10{,}117{,}551e^{0.2311t}}{9.43129e^{0.2311t}-1}.\end{aligned}$$
 
-*Source note: the source prints a minus sign in front of the third of these four expressions. Multiplying the numerator and the denominator of the second by $-10{,}603$ leaves none, and the fourth, which follows from the third, is positive in the source too.*
+*Source note:* the source prints a minus sign in front of the third of these four expressions. Multiplying the numerator and the denominator of the second by $-10{,}603$ leaves none, and the fourth, which follows from the third, is positive in the source too.
 
 This equation is graphed in the following figure.
 
@@ -213,7 +213,7 @@ We define $C_1=e^C$ and, noting that $K,P>0$ and $P<K,$ so that $\tfrac{P}{K-P}>
 
 $$\tfrac{P}{K-P}=C_1e^{rt}.$$
 
-*Source note: the source writes the exponent in the definition of $C_1$ as a small $c;$ it is the constant of integration $C$ of the lines above.*
+*Source note:* the source writes the exponent in the definition of $C_1$ as a small $c;$ it is the constant of integration $C$ of the lines above.
 
 To solve this equation for $P(t),$ first multiply both sides by $K-P$ and collect the terms containing $P$ on the left-hand side of the equation:
 
@@ -261,7 +261,7 @@ This is the same as the original solution. The graph of this solution is shown a
 
 *A comparison of exponential versus logistic growth for the same initial population of $900{,}000$ organisms and growth rate of $23.11\%.$*
 
-*Source note: the exponential curve is drawn here as the source draws it, and it is not the graph of $900{,}000e^{0.2311t},$ as the paragraph above and the caption say: that graph would cross the vertical axis at $900{,}000,$ where the logistic curve does. The curve drawn has the same growth rate and is the one the logistic curve follows at the left, while the population is still small compared with the carrying capacity; the next paragraph describes this curve.*
+*Source note:* the exponential curve is drawn here as the source draws it, and it is not the graph of $900{,}000e^{0.2311t},$ as the paragraph above and the caption say: that graph would cross the vertical axis at $900{,}000,$ where the logistic curve does. The curve drawn has the same growth rate and is the one the logistic curve follows at the left, while the population is still small compared with the carrying capacity; the next paragraph describes this curve.
 
 Working under the assumption that the population grows according to the logistic differential equation, this graph predicts that approximately $20$ years earlier (1984), the growth of the population was very close to exponential. The net growth rate at that time would have been around $23.1\%$ per year. As time goes on, the two graphs separate. This happens because the population increases, and the logistic differential equation states that the growth rate decreases as the population increases. At the time the population was measured (2004), it was close to carrying capacity, and the population was starting to level off.
 
@@ -290,7 +290,7 @@ Notice that if $P_0>K,$ then this quantity is undefined, and the graph does not 
   hint="First determine the values of $r,K,$ and $P_0.$ Then create the initial-value problem, draw the direction field, and solve the problem."
 >}}
 
-*Source note: the source’s printed answer to this question leaves a factor out of the right-hand side; the key here has the form the definition of the logistic differential equation gives.*
+*Source note:* the source’s printed answer to this question leaves a factor out of the right-hand side; the key here has the form the definition of the logistic differential equation gives.
 
 {{< fillin
   question="A population of rabbits in a meadow is observed to be $200$ rabbits at time $t=0.$ After a month, the rabbit population is observed to have increased by $4\%.$ Using an initial population of $200$ and a growth rate of $0.04,$ with a carrying capacity of $750$ rabbits, solve the initial-value problem for $P(t).$ Enter the solution as an expression in $t.$"
@@ -423,7 +423,7 @@ unstable
 semi-stable
 {{< /multiplechoice >}}
 
-*Source note: for $400$ trout caught per year the source’s printed answer names one equilibrium and a different behavior. The equation with this number has two equilibria, as the source’s own direction field for it shows two exercises earlier, and the keys here are the ones the equation gives.*
+*Source note:* for $400$ trout caught per year the source’s printed answer names one equilibrium and a different behavior. The equation with this number has two equilibria, as the source’s own direction field for it shows two exercises earlier, and the keys here are the ones the equation gives.
 
 {{< multiplechoice
   question="The population of trout in a pond is given by $P'=0.4P\left(1-\tfrac{P}{10{,}000}\right)-f,$ where $f$ trout are caught per year. Consider the case where a certain number of fish are added to the pond, or $f=-200.$ What is the stability of the positive equilibrium?"
@@ -492,7 +492,7 @@ semi-stable
   hint="Combine the terms in $P$ and rewrite the right-hand side in the form $rP\left(1-\tfrac{P}{K}\right)$ with a new $r$ and a new $K.$"
 >}}
 
-*Source note: the source’s printed answer to this exercise does not have the value $2{,}000$ at $t=0$ and does not satisfy the equation; the key here is the solution the exercise’s own numbers give.*
+*Source note:* the source’s printed answer to this exercise does not have the value $2{,}000$ at $t=0$ and does not satisfy the equation; the key here is the solution the exercise’s own numbers give.
 
 {{< fillin
   question="A minimal threshold value for the species to survive, $T,$ changes the differential equation to $P'(t)=rP\left(1-\tfrac{P}{K}\right)\left(1-\tfrac{T}{P}\right).$ Bengal tigers in a conservation park have a carrying capacity of $100$ and need a minimum of $10$ to survive. If they grow in population at a rate of $1\%$ per year, with an initial population of $15$ tigers, solve for the number of tigers present. Enter the solution as an expression in $t.$"
@@ -517,7 +517,7 @@ semi-stable
   hint="Count $t$ in years from 1959 and let $u=\ln\left(\tfrac{K}{P}\right),$ which satisfies $u'=-\alpha u.$ Use the population in 1999 to find $\alpha,$ and keep it unrounded."
 >}}
 
-*Source note: the date the source prints as the answer to this exercise is not the one its own numbers give; the key here is the time they give.*
+*Source note:* the date the source prints as the answer to this exercise is not the one its own numbers give; the key here is the time they give.
 
 ---
 

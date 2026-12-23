@@ -324,7 +324,7 @@ Therefore, the dimensions of the rectangle are $L=2x=2\sqrt{2}$ and $W=2y=\tfrac
   hint="Find the $x$-coordinates a first-quadrant corner on the circle can have, endpoints included, as in the example above."
 >}}
 
-*Source note: the source’s hint to the checkpoint above calls the inscribed figure “the square” twice; the figure is a rectangle, and the hint says so here.*
+*Source note:* the source’s hint to the checkpoint above calls the inscribed figure “the square” twice; the figure is a rectangle, and the hint says so here.
 
 ## Solving Optimization Problems when the Interval Is Not Closed or Is Unbounded
 
@@ -380,7 +380,7 @@ $$S(6\sqrt[3]{2})=\tfrac{864}{6\sqrt[3]{2}}+(6\sqrt[3]{2})^2=108\sqrt[3]{4}\text
 
 *We can use a graph to determine the dimensions of a box of the given volume and the minimum surface area.*
 
-*Source note: the source’s caption reads “a box of given the volume”; it reads “a box of the given volume” here.*
+*Source note:* the source’s caption reads “a box of given the volume”; it reads “a box of the given volume” here.
 
 {{< fillin
   question="Consider the same open-top box, which is to have volume $216\text{ in.}^3.$ Suppose the cost of the material for the base is $20$¢/in.² and the cost of the material for the sides is $30$¢/in.² and we are trying to minimize the cost of this box. Write the cost as a function of the side lengths of the base. (Let $x$ be the side length of the base and $y$ be the height of the box.) Enter the cost $c(x),$ in dollars, as a function of $x.$"

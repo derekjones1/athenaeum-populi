@@ -234,7 +234,7 @@ We conclude that the present value of this annuity is
 
 $$P=\tfrac{C}{1+r}\cdot\tfrac{1+r}{r}=\tfrac{C}{r}.$$
 
-*Source note: in part c., the source says “a power series in $r$”; the series has powers of $\tfrac{1}{1+r},$ not of $r.$*
+*Source note:* in part c., the source says “a power series in $r$”; the series has powers of $\tfrac{1}{1+r},$ not of $r.$
 
 d. From the result to part c. we conclude that the present value $P$ of $C=1\text{ million dollars}$ paid out every year indefinitely, assuming an annual interest rate $r=0.05,$ is given by
 
@@ -402,7 +402,7 @@ $$
 
 for $|x|<1.$ The theorem on term-by-term differentiation and integration does not guarantee anything about the behavior of this series at the endpoints. Testing the endpoints by using the divergence test, we find that the series diverges at both endpoints $x=\pm1.$ Note that this is the same result found by multiplying the series for $\tfrac{1}{1-x}$ by itself, in the exercise that ends the discussion of products above.
 
-*Source note: for the same result, the source points to the example on multiplying power series, whose product is the series for a different function, $\tfrac{1}{(1-x)(1-x^2)}.$*
+*Source note:* for the same result, the source points to the example on multiplying power series, whose product is the series for a different function, $\tfrac{1}{(1-x)(1-x^2)}.$
 
 b. From part a. we know that
 
@@ -480,7 +480,7 @@ for $|x|<1.$ Again, the theorem does not guarantee anything about the convergenc
   hint="Use the fact that $\tfrac{x^{n+1}}{(n+1)n}$ is an antiderivative of $\tfrac{x^n}{n}.$"
 >}}
 
-*Source note: the source asks for the indefinite integral and prints an answer with no constant of integration; the instruction to take the constant to be $0$ is added here.*
+*Source note:* the source asks for the indefinite integral and prints an answer with no constant of integration; the instruction to take the constant to be $0$ is added here.
 
 Up to this point, we have shown several techniques for finding power series representations for functions. However, how do we know that these power series are unique? That is, given a function $f$ and a power series for $f$ at $a,$ is it possible that there is a different power series for $f$ at $a$ that we could have found if we had used a different technique? The answer to this question is no. This fact should not seem surprising if we think of power series as polynomials with an infinite number of terms. Intuitively, if
 
@@ -571,7 +571,7 @@ In this section we have shown how to find power series representations for certa
   hint="Treat $x^2$ as the variable when you find the partial fractions. Check your series by multiplying out the first two terms."
 >}}
 
-*Source note: the source’s answer to this exercise has the wrong power of $2$ in the last step of its working; the power here is the one its preceding step gives.*
+*Source note:* the source’s answer to this exercise has the wrong power of $2$ in the last step of its working; the power here is the one its preceding step gives.
 
 {{< fillin
   question="Subtract the infinite series of $\ln(1-x)$ from $\ln(1+x)$ to get a power series for $\ln\left(\tfrac{1+x}{1-x}\right).$ Enter the series in sigma notation."
@@ -734,7 +734,7 @@ In this section we have shown how to find power series representations for certa
   hint="Integrate each term with the power rule, and evaluate it at $x$ and at $0.$"
 >}}
 
-*Source note: the source prints the series for $f$ with every sign reversed, and its answer has a sign error and does not equal $0$ at $x=0,$ as an integral from zero to $x$ must. The signs in the question are corrected here, and the answer is the integral of the corrected series.*
+*Source note:* the source prints the series for $f$ with every sign reversed, and its answer has a sign error and does not equal $0$ at $x=0,$ as an integral from zero to $x$ must. The signs in the question are corrected here, and the answer is the integral of the corrected series.
 
 {{< fillin
   question="Evaluate $\sum_{n=1}^{\infty}\tfrac{n}{2^n}$ by identifying it with the value of a derivative of a geometric series: use $f'\left(\tfrac{1}{2}\right),$ where $f(x)=\sum_{n=0}^{\infty}x^n.$ Enter the sum of the series $\sum_{n=1}^{\infty}\tfrac{n}{2^n}.$"
@@ -752,7 +752,7 @@ In this section we have shown how to find power series representations for certa
   hint="Write $f''\left(\tfrac{1}{2}\right)$ as a series, and compare the power of $2$ in its terms with the power of $2$ in the given series."
 >}}
 
-*Source note: in this exercise and the one before it, the source asks for the series “as” the value of the derivative. The two are not equal: they differ by a constant factor, which the source’s answers take into account.*
+*Source note:* in this exercise and the one before it, the source asks for the series “as” the value of the derivative. The two are not equal: they differ by a constant factor, which the source’s answers take into account.
 
 {{< fillin
   question="Given that $\tfrac{1}{1-x}=\sum_{n=0}^{\infty}x^n,$ use term-by-term differentiation or integration to find the power series for $f(x)=\ln x$ centered at $x=1.$ Enter the series in sigma notation."

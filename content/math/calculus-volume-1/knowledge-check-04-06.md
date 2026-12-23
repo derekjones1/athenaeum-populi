@@ -530,7 +530,7 @@ false
 11:32 a.m.
 {{< /multiplechoice >}}
 
-*Source note: the source gives the unit of the cooling constant as °F/min; the constant in Newton’s law of cooling is a rate per minute.*
+*Source note:* the source gives the unit of the cooling constant as °F/min; the constant in Newton’s law of cooling is a rate per minute.
 
 ### 6.9 Calculus of the Hyperbolic Functions
 

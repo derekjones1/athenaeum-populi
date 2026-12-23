@@ -26,6 +26,7 @@
  */
 
 import { ComputeEngine } from '@cortex-js/compute-engine';
+import { holdsXi } from './field-settings.mjs';
 import {
   compareMeasured, numeralFromNumber, readNumeral, sameNumber, withinDivisions, withinReading,
 } from './significant-figures.mjs';
@@ -238,10 +239,18 @@ function parseLatex(written) {
   // `\phi` is a letter, and the two are one letter here (preprocess folds
   // them), so the letter is what the engine is given (Calculus Volume 3
   // chapter 5, December 23, 2026).
-  let expr = ce.parse(latex
+  const spelled = latex
     .replace(/\\varphi(?![a-zA-Z])/g, '\\phi')
     .replace(/\\csc\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arccsc}')
-    .replace(/\\coth\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arcoth}'));
+    .replace(/\\coth\s*\^\s*(?:\{\s*-\s*1\s*\}|-\s*1)/g, '\\operatorname{arcoth}');
+  let expr;
+  try {
+    expr = ce.parse(spelled);
+  } catch (error) {
+    expr = parseZeroTerms(spelled);
+    if (expr === null) throw error;
+  }
+  if (holdsDelimiter(expr.json)) expr = parseZeroTerms(spelled) ?? expr;
   if (holdsUnreadInverse(expr.json)) expr = ce.box(readInverses(expr.json));
   if (holdsNaN(expr.json)) expr = splitComplexQuotients(latex) ?? expr;
   if (parseCache.size >= PARSE_CACHE_LIMIT) parseCache.clear();
@@ -249,6 +258,36 @@ function parseLatex(written) {
   return expr;
 }
 
+/**
+ * The pinned engine throws on a quotient that holds a sum whose every term is
+ * a letter times 0 — `\frac{0x+0y}{3}`, `\frac{3}{0x+0y}` — where `0x+0y`
+ * alone, `\frac{0x}{3}` and `\frac{0\cdot2x+0\cdot4y}{3}` are read. A
+ * combination of i, j, k is read by putting 0 and 1 in for the unit vectors
+ * (basisDecomposition), so `\frac{xi+yj}{3}` always met it and the right
+ * vector graded `incorrect` (Calculus Volume 3 §6.1, December 23, 2026). In
+ * parentheses the engine catches its own error and leaves the group unread, a
+ * `Delimiter` in the parse. When the parse throws or holds one, each product with a written factor 0 becomes that 0 in the
+ * raw parse, which is boxed again; null when there is none.
+ */
+function parseZeroTerms(latex) {
+  let changed = false;
+  const rewrite = (json) => {
+    if (!Array.isArray(json)) return json;
+    if ((json[0] === 'Multiply' || json[0] === 'InvisibleOperator') && json.slice(1).includes(0)) {
+      changed = true;
+      return 0;
+    }
+    return json.map(rewrite);
+  };
+  try {
+    const json = rewrite(ce.parse(latex, { form: 'raw' }).json);
+    return changed ? ce.box(json) : null;
+  } catch {
+    return null;
+  }
+}
+
+const holdsDelimiter = (json) => Array.isArray(json) && (json[0] === 'Delimiter' || json.some(holdsDelimiter));
 const holdsNaN = (json) => json === 'NaN' || (Array.isArray(json) && json.some(holdsNaN));
 const holdsSubscript = (json) => Array.isArray(json) && (json[0] === 'Subscript' || json.some(holdsSubscript));
 const holdsImaginaryUnit = (json) => json === 'i' || json === 'ImaginaryUnit'
@@ -653,10 +692,20 @@ export const enDashSigns = (raw) => String(raw ?? '')
  *   is a less-than sign.
  * - `inf` alone at an end of an interval is infinity, and a `U` between two
  *   intervals the union, against a key that has one.
+ * - `xi` was the Greek letter ξ: `xi+yj` came as `\xi+yj`, so every vector
+ *   typed with i, j, k and a component x was `incorrect`. The field no longer
+ *   makes it where the item has no ξ (field-settings.mjs), and a `\xi` from
+ *   anywhere else is x times i here, unless the key, an accepted key or the
+ *   question (`context`) has a ξ, or it is a label's name (`\xi(t)=…`)
+ *   (Calculus Volume 3 §6.1, December 23, 2026).
+ * - A Greek letter right after `\pi` stays letters, `4\pi rho`: the name of
+ *   one the key has is that letter.
  */
 const FIELD_UNIT = String.raw`(?=\s*(?:$|[}/]|\^\s*(?:\{\s*\d\s*\}|\d)\s*(?:$|[}/])))`;
+const FIELD_XI = /(\\[a-zA-Z]+)?(?:\\xi(?![a-zA-Z])|ξ)(?!\s*(?:_|(?:\\left\s*)?\([^()]*\)\s*=|=))\s*/g;
+const FIELD_GREEK_NAMES = ['alpha', 'beta', 'gamma', 'delta', 'theta', 'lambda', 'sigma', 'omega', 'rho', 'tau', 'phi', 'psi'];
 const FIELD_OPERATOR_UNIT = new RegExp(String.raw`\\(min|sec|in)(?![a-zA-Z])${FIELD_UNIT}`, 'g');
-export function readKeyboard(studentRaw, answerRaw) {
+export function readKeyboard(studentRaw, answerRaw, context = '') {
   if (studentRaw == null) return studentRaw;
   const typed = String(studentRaw);
   const key = String(answerRaw ?? '');
@@ -675,6 +724,10 @@ export function readKeyboard(studentRaw, answerRaw) {
     .replace(/\{\s*\\partial\s*\}\s*([a-zA-Z])(?=\s*(?:=|\(|\\left))/g, '{\\partial $1}')
     .replace(/(?<![\\a-zA-Z])\\in\s*f(?=\s*$)/, '\\infty');
   text = text.replace(FIELD_OPERATOR_UNIT, (match, unit) => (unit === 'sec' && /\\sec(?![a-zA-Z])/.test(key) ? match : ` \\mathrm{${unit}}`));
+  if (!holdsXi(key, context)) text = text.replace(FIELD_XI, (match, command) => `${command ? `${command} ` : ''}xi`);
+  for (const name of FIELD_GREEK_NAMES) {
+    if (new RegExp(`\\\\(?:var)?${name}(?![a-zA-Z])`).test(key)) text = text.replace(new RegExp(`(?<![\\\\a-zA-Z{])${name}`, 'g'), `\\${name} `);
+  }
   if (/\\infty(?![a-zA-Z])/.test(key)) text = text.replace(/(^|[=,([+\-]|\\lbrack|[<>])(\s*)inf(?=\s*(?:$|[,)\]]|\\right|\\rbrack))/g, '$1$2\\infty');
   if (/\\cup(?![a-zA-Z])/.test(key)) text = text.replace(/([)\]]|\\rbrack)\s*U\s*(?=(?:\\left\s*)?(?:[([]|\\lbrack))/g, '$1\\cup');
   return text === typed ? studentRaw : text;
@@ -9790,7 +9843,11 @@ const TRAILING_VARIABLE_LABEL = new RegExp(String.raw`(?<![=<>!])=\s*${SUBSCRIPT
  * `\Delta z=…`; `dS/dt=…` with its slash flat, as pasted text has it; the directional derivative, `D_uf=…`,
  * `D_{\mathbf{u}}f(3,4)=…`; and the Jacobian's quotient,
  * `\frac{\partial(x,y)}{\partial(u,v)}=…`, two letters over two or three over
- * three (chapter 5, December 23, 2026). Each graded `incorrect`, `form` or `invalid`
+ * three (chapter 5, December 23, 2026); a divergence, a curl and a Laplacian,
+ * `\operatorname{div}\mathbf{F}=`, `divF=`, `\nabla\cdot\mathbf{F}(1,2,3)=`,
+ * `\operatorname{curl}\mathbf{F}\cdot\mathbf{k}=`, `\nabla^2f=` (chapter 6,
+ * December 23, 2026: before a vector the curl's was read, before a scalar
+ * none was). Each graded `incorrect`, `form` or `invalid`
  * where `f_x=…` and `\frac{df}{dx}=…` were read (Calculus Volume 3 chapter
  * 4, December 22, 2026).
  *
@@ -9848,16 +9905,55 @@ const RELATIVE_CHANGE_LABEL_RE = (() => {
 })();
 const VALUE_AT_POINT_RE = /^[a-zA-Z]\((?=[^()]*,)[^()]+\)$/;
 const numberKey = (answerRaw) => !/[a-zA-Z]/.test(String(answerRaw).replace(/\\(?:[tdc]?frac|sqrt|pi|left|right|cdot)(?![a-zA-Z])/g, ' '));
+/**
+ * The operators of a vector field as a label's whole head: a divergence, a
+ * curl or a Laplacian of ONE name, of another such operator's (`div curl F`),
+ * or of a parenthesised expression of names — sums, products, a scalar
+ * multiple, a gradient: `\operatorname{div}(\mathbf{F}\times\mathbf{G})=`,
+ * `\nabla\cdot(\nabla f)=`, `\nabla\times(2\mathbf{F}-\mathbf{G})=` (Calculus
+ * Volume 3 §6.5, exercise 235, December 23, 2026). The whole may stand in
+ * parentheses, and a point and one dot product may follow (`(1,2,3)`,
+ * `\cdot\mathbf{k}`). `head` is labelHead()'s: no spaces.
+ */
+const FIELD_NAME = String.raw`(?:\\(?:mathbf|vec|boldsymbol|bm|overrightarrow|hat|mathit)(?:\{[a-zA-Z]\}|[a-zA-Z])|${LABEL_LETTER_BARE})(?:_(?:\{[a-zA-Z0-9]+\}|[a-zA-Z0-9]))?`;
+const FIELD_WORD = String.raw`(?:\\(?:operatorname|mathrm|text)\{(?:div|curl|grad)\}|div|curl|grad)`;
+const FIELD_OPERATOR_RE = /^(?:\\(?:operatorname|mathrm|text)\{(?:div|curl)\}|div|curl|\\nabla(?:\\cdot|\\times|\^(?:\{2\}|2)))/;
+const FIELD_NAME_RE = new RegExp(`^${FIELD_NAME}`);
+const FIELD_EXPRESSION_RE = new RegExp(String.raw`^(?:${FIELD_WORD}|\\nabla(?:\^(?:\{2\}|2))?|\\(?:cdot|times)|\\[tdc]?frac(?:\{\d+\}|\d)(?:\{\d+\}|\d)|\d+(?:\.\d+)?|[+\-*/(),]|${FIELD_NAME})+$`);
+const parenthesized = (text) => (text[0] === '(' ? text.slice(0, groupEnd(text, 0, '()') + 1) : '');
+/** What follows the operator and its operand at the head's start, or null. */
+function afterFieldOperator(head) {
+  const operator = FIELD_OPERATOR_RE.exec(head);
+  if (!operator) return null;
+  const rest = head.slice(operator[0].length);
+  const group = parenthesized(rest);
+  if (group) return group.endsWith(')') && group.length > 2 && /[a-zA-Z]/.test(group) && FIELD_EXPRESSION_RE.test(group) ? rest.slice(group.length) : null;
+  const inner = afterFieldOperator(rest);
+  if (inner !== null) return inner;
+  const name = FIELD_NAME_RE.exec(rest);
+  return name ? rest.slice(name[0].length) : null;
+}
+function isFieldOperatorLabel(head) {
+  const whole = parenthesized(head);
+  const inside = whole && afterFieldOperator(whole.slice(1, -1)) === '';
+  let rest = inside ? head.slice(whole.length) : afterFieldOperator(head);
+  if (rest === null) return false;
+  rest = rest.slice(parenthesized(rest).length);
+  return rest === '' || (rest.startsWith('\\cdot') && FIELD_NAME_RE.exec(rest.slice(5))?.[0].length === rest.length - 5);
+}
+const isDerivativeLabel = (head) => DERIVATIVE_LABEL_RE.test(head) || isFieldOperatorLabel(head);
+/** What stands before a label's sign, as isDerivativeLabel reads it: no spaces, no `\left`, one spelling of ∂, Δ and d. */
+const labelHead = (written) => written
+  .replace(/∂/g, '\\partial ').replace(/[Δ∆]/g, '\\Delta ')
+  .replace(/\\left\s*\./g, '').replace(/\\(?:left|right|displaystyle|bigg?|Bigg?)(?![a-zA-Z])|\\[,;:! ]|[\s~]/g, '')
+  .replace(/\\(?:mathrm|operatorname)\{d\}/g, 'd');
 function afterDerivativeLabel(member, ofNumber) {
   const at = /=|\\approx(?![a-zA-Z])|≈/.exec(member);
   if (!at || at.index === 0) return null;
   const rest = member.slice(at.index + (at[0] === '=' ? 1 : 0));
   if (/[=<>]|\\(?:le|ge|ne|lt|gt)(?:q|qslant)?(?![a-zA-Z])/.test(rest) || !rest.replace(/^(?:\\approx|≈)/, '').trim()) return null;
-  const head = member.slice(0, at.index)
-    .replace(/∂/g, '\\partial ').replace(/[Δ∆]/g, '\\Delta ')
-    .replace(/\\left\s*\./g, '').replace(/\\(?:left|right|displaystyle|bigg?|Bigg?)(?![a-zA-Z])|\\[,;:! ]|[\s~]/g, '')
-    .replace(/\\(?:mathrm|operatorname)\{d\}/g, 'd');
-  if (DERIVATIVE_LABEL_RE.test(head)) return rest.trim();
+  const head = labelHead(member.slice(0, at.index));
+  if (isDerivativeLabel(head)) return rest.trim();
   return ofNumber && (RELATIVE_CHANGE_LABEL_RE.test(head.replace(/\\[lr]?vert(?![a-zA-Z])/g, '|'))
     || (at[0] !== '=' && VALUE_AT_POINT_RE.test(head))) ? rest.trim() : null;
 }
@@ -11169,7 +11265,7 @@ export function differentialKeyProblem(answerRaw, spec, { mode } = {}) {
  * ------------------------------------------------------------------------ */
 const PLUS_CONSTANT_FORM = /(?:^|\s)plus-constant(?:\s|$)/;
 const INTEGRAL_RE = /\\int(?![a-zA-Z])/;
-const ANTIDERIVATIVE_LABEL = /^[a-zA-Z](?:_\{p+\})?(?:\(\s*[a-zA-Z]\s*\))?$/;
+const ANTIDERIVATIVE_LABEL = /^[a-zA-Z](?:_\{p+\})?(?:\(\s*[a-zA-Z](?:\s*,\s*[a-zA-Z])*\s*\))?$/;
 const PLAIN_CONSTANT_TERM = /^\+?\s*[Cc]$/;
 const CONSTANT_POINTS_REQUIRED = SAMPLES_REQUIRED + 1;
 
@@ -12023,18 +12119,22 @@ function vectorWriting(raw) {
   else {
     // A compound label — `a+b=`, `2a=`, `PQ=`, `u\times v=`, `\text{proj}_u v=`,
     // `(r\cdot p)q=` — names what was computed: one `=`, and a left side
-    // that is no vector itself (no bracket, no i, j, k term of its own).
+    // that is no vector itself (no bracket, no i, j, k term of its own; the
+    // i of `divF=` is a letter of its name).
     const sides = text.split('=');
     if (sides.length === 2 && sides[0].trim() && sides[1].trim() && !/[\u27E8\u27E9<>]/.test(sides[0])
-      && basisTokens(basisLetters(sides[0]), ['i', 'j', 'k']).length === 0) text = sides[1].trim();
+      && (basisTokens(basisLetters(sides[0]), ['i', 'j', 'k']).length === 0 || isDerivativeLabel(labelHead(sides[0])))) text = sides[1].trim();
   }
-  const members = bracketMembers(text);
+  // Parentheses around one bracketed list, or around it as a numerator
+  // (`(<-x,-y>)/sqrt…` as the field has it), group it and change nothing.
+  const list = (piece) => bracketMembers((piece.trim().startsWith('(') ? wholeGroup(piece) : null)?.trim() ?? piece);
+  const members = list(text);
   if (members !== null) return { kind: 'bracket', members, text };
   // Scalars times or over ONE bracketed list are that vector, each member
   // read as the product it was typed as (`\frac{1}{\sqrt2}\langle1,1\rangle`,
   // `10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, `\frac{1}{\sqrt{4t^2+5}}\langle2t,2,1\rangle`);
   // a value form on the key reads the scalar and the list apart (scaledFormHolds).
-  const scaled = scaledParts(text, (piece) => bracketMembers(piece), []);
+  const scaled = scaledParts(text, list, []);
   if (scaled !== null) {
     return { kind: 'bracket', scaled: true, members: Object.values(scaled.parts), split: { scalars: scaled.scalars, inner: Object.values(scaled.inner) }, text };
   }
@@ -12063,7 +12163,8 @@ function bracketMembers(text) {
  * as the product it was typed as, the vector's own parts, and the scalars
  * (a divisor as `\frac{1}{S}`); null for anything else. A scalar is a number
  * (isNumericScalar) or ONE term in the item's letters that names none of
- * `letters`, the standard unit vectors here (isLetterScalar):
+ * `letters`, the standard unit vectors here (isLetterScalar); under a bar,
+ * which groups it, a sum too (`\frac{\langle x,y\rangle}{x^2+y^2}`, December 23, 2026):
  * `\frac{1}{\sqrt{4t^2+5}}`, `e^{-5t}`, `t`. Calculus Volume 3 Chapter 3 prints
  * every unit tangent and normal vector so (December 22, 2026). `base(piece,
  * bare)` reads the vector itself into its parts, `bare` inside a fraction's
@@ -12078,8 +12179,8 @@ function scaledParts(raw, base, letters, depth = 0) {
     const own = base(piece, bare);
     return own ? { parts: own, inner: own, scalars: [] } : null;
   };
-  const fraction = wholeFraction(text);
-  if (fraction && isScalar(fraction.under)) {
+  const fraction = wholeFraction(text) ?? slashedGroup(text);
+  if (fraction && (isScalar(fraction.under) || isLetterScalar(fraction.under, letters, true))) {
     const inner = read(fraction.over.trim(), true) ?? scaledParts(fraction.over, base, letters, depth + 1);
     return inner && {
       parts: each(inner.parts, (value) => `\\frac{1}{${fraction.under}}\\cdot\\left(${value}\\right)`),
@@ -12093,7 +12194,7 @@ function scaledParts(raw, base, letters, depth = 0) {
     const sign = /^[+-]$/.test(prefix);
     if (!sign && !isScalar(prefix)) continue;
     const rest = text.slice(start.index);
-    const inner = read(rest, false) ?? (rest.startsWith('\\') ? scaledParts(rest, base, letters, depth + 1) : null);
+    const inner = read(rest, false) ?? (rest.startsWith('\\') || slashedGroup(rest) ? scaledParts(rest, base, letters, depth + 1) : null);
     if (!inner) continue;
     const factor = sign ? `${prefix}1` : isNumericScalar(prefix) ? prefix : `\\left(${prefix}\\right)`;
     return {
@@ -12109,11 +12210,12 @@ function scaledParts(raw, base, letters, depth = 0) {
 
 /**
  * One scalar term with a letter in it, in front of a vector or under one:
- * balanced, one term (a leading sign allowed, no sum), ending in no operator
+ * balanced, one term (a leading sign allowed, no sum unless `sums`: a whole
+ * denominator is grouped by its bar), ending in no operator
  * or function name, naming none of `letters`, and readable by the engine.
  */
 const SCALAR_NAMES = /\\(?:pi|theta|alpha|beta|gamma|omega|lambda|mu|phi|varphi|rho|sigma|tau|kappa)$/;
-function isLetterScalar(raw, letters) {
+function isLetterScalar(raw, letters, sums = false) {
   const text = String(raw ?? '').trim();
   if (!text || /[\u27E8\u27E9<>=,]/.test(text) || !/[a-zA-Z]/.test(text)) return false;
   if (/[+\-*/^_]$/.test(text) || (/\\[a-zA-Z]+$/.test(text) && !SCALAR_NAMES.test(text))) return false;
@@ -12126,7 +12228,7 @@ function isLetterScalar(raw, letters) {
     else if (char in opener && (depth[opener[char]] -= 1) < 0) return false;
   }
   if (Object.values(depth).some((open) => open !== 0)) return false;
-  if (signedTerms(text).length !== 1) return false;
+  if (!sums && signedTerms(text).length !== 1) return false;
   if (letters.length > 0 && basisTokens(basisLetters(text), letters).length > 0) return false;
   try {
     return parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(text)))).isValid;
@@ -12281,6 +12383,16 @@ function wholeFraction(text) {
   return { over: text.slice(head[0].length, top), under: text.slice(open + 1, bottom) };
 }
 
+/** One group, `(…)` or a bracketed list, over one number, letter, root or group after a flat slash, `(xi+yj)/3`: the two halves, or null. */
+function slashedGroup(text) {
+  const parts = /^([\u27E8<(][\s\S]*[\u27E9>)])\s*\/\s*(\d+(?:\.\d+)?|[a-zA-Z]|\\sqrt\s*(?:\d|\{[\s\S]*\})|\([\s\S]*\))$/.exec(text);
+  if (!parts || (parts[1][0] === '(' ? wholeGroup(parts[1]) === null : bracketMembers(parts[1]) === null)) return null;
+  if (parts[2][0] === '(' && wholeGroup(parts[2]) === null) return null;
+  const root = /^\\sqrt\s*\{/.exec(parts[2]);
+  if (root && groupEnd(parts[2], root[0].length - 1, '{}') !== parts[2].length - 1) return null;
+  return { over: parts[1], under: parts[2] };
+}
+
 /** splitTopLevelTerms, each term keeping the minus sign it was split at. */
 function signedTerms(text) {
   const terms = [];
@@ -12326,13 +12438,18 @@ function basisDecomposition(raw, letters) {
   // A function's bare fraction argument ends at the fraction: `\ln\frac{\pi}{4}k`
   // is `\ln(\frac{\pi}{4})k`, where the engine ran the logarithm on through the
   // number put in for k (December 22, 2026).
-  const text = fractionArgumentsGrouped(basisLetters(raw));
+  const grouped = fractionArgumentsGrouped(basisLetters(raw)).trim();
+  // Parentheses around the whole combination leave nothing to multiply out.
+  const whole = grouped.startsWith('(') ? wholeGroup(grouped) : null;
+  const text = whole ?? grouped;
   const tokens = basisTokens(text, letters);
   if (tokens.length === 0) return null;
   const at = (i, j, k) => basisSubstituted(text, tokens, { i, j, k });
   const components = [at(1, 0, 0), at(0, 1, 0), at(0, 0, 1)];
-  const linear = sameValue(at(0, 0, 0), '0')
-    && sameValue(at(2, 3, 5), `2\\left(${components[0]}\\right)+3\\left(${components[1]}\\right)+5\\left(${components[2]}\\right)`);
+  // A component that is zero is left out of the sum: in parentheses the engine
+  // logs the error parseZeroTerms works round.
+  const sum = [2, 3, 5].map((weight, i) => (sameValue(components[i], '0') ? '' : `${weight}\\left(${components[i]}\\right)`)).filter(Boolean);
+  const linear = sameValue(at(0, 0, 0), '0') && sameValue(at(2, 3, 5), sum.join('+') || '0');
   let written = basisCoefficients(text, letters);
   // Scalars over or times ONE combination are that vector, each coefficient
   // read as the quotient or product it was typed as: `\frac{3i-4j}{5}`,
@@ -12633,12 +12750,55 @@ function basisFormHolds(basis, key, rest) {
   return (!numeric || perCoefficient(numeric)) && (!whole || checkFormAsGraded(basis.text, whole, key.text));
 }
 
+/** Does the engine read this writing? An empty or half-filled one it does not. */
+function readable(written) {
+  const text = String(written ?? '');
+  if (!text.trim() || text.includes('\\placeholder')) return false;
+  try { return parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(text)))).isValid; } catch { return false; }
+}
+
+/**
+ * Is the key ONE scalar: no list, point, interval, equation or relation? A
+ * bracketed vector typed for it is a wrong answer, not an unreadable one:
+ * `\langle2x,2y,2z\rangle` for the divergence `2x+2y+2z` was `invalid`
+ * (Calculus Volume 3 §6.5, December 23, 2026). A key in i or j, `6i-5j` with no
+ * form, may be the vector itself, and is left as it was.
+ */
+const scalarKey = (answerRaw) => !RELATION_WRITTEN.test(String(answerRaw)) && splitTopLevelCommas(String(answerRaw)).length === 1
+  && !/\\(?:in|cup|cap|text[a-z]*|mathbb|infty|emptyset|varnothing)(?![a-zA-Z])/.test(String(answerRaw))
+  && basisTokens(basisLetters(String(answerRaw)), ['i', 'j']).length === 0 && readable(answerRaw);
+
+/**
+ * A unit typed after a vector, `\langle3,-4\rangle\text{ N}`,
+ * `3\mathbf{i}-4\mathbf{j}\ \text{m/s}`, `<3,-4>\frac{m}{s}` as the field stacks
+ * a typed `m/s`: what stands before it, or null. A unit is what it is after a
+ * constant (constantWithUnit): upright words, or bare letters that spell one.
+ */
+const VECTOR_END = String.raw`(?:[)\]}>\u27E9\u3009\u232A]|\\rang(?:le)?(?![a-zA-Z])|\\gt(?![a-zA-Z])|(?<![\\a-zA-Z])\d*[ijk])`;
+const VECTOR_UNIT_TAIL = new RegExp(String.raw`^([\s\S]*${VECTOR_END})(?:\s|\\[,;:! ])*(?:${ONE_UNIT}(?:\s*(?:\/|\\cdot\s*)?\s*${RATE_UNIT}${POWERED})*`
+  + String.raw`|m\s*\/\s*${RATE_UNIT}${POWERED}|\\[tdc]?frac\s*\{\s*${RATE_UNIT}${POWERED}\s*\}\s*\{\s*${RATE_UNIT}${POWERED}\s*\})\s*$`);
+
 /**
  * The verdict on a response to a vector key, or on a bracketed list typed
  * for a point key, as `{ verdict, reason? }`; null when the item is neither
- * and grades as before.
+ * and grades as before. A right vector with a unit after it is `unit`, as a
+ * right number is; it was `incorrect` (Calculus Volume 3 §6.1, December 23,
+ * 2026). The writing is graded as typed first, so a letter the key has is
+ * never taken for a unit.
  */
 function vectorVerdict(studentRaw, answerRaw, options = {}) {
+  const graded = unitlessVectorVerdict(studentRaw, answerRaw, options);
+  if (graded === null || (graded.verdict !== 'incorrect' && graded.verdict !== 'invalid')) return graded;
+  const { tokens, valid } = parseAnswerForm(options.form);
+  if (vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : []) === null) return graded;
+  const unit = VECTOR_UNIT_TAIL.exec(String(studentRaw ?? ''));
+  const bare = unit && unitlessVectorVerdict(unit[1], answerRaw, options);
+  if (!bare) return graded;
+  if (bare.verdict === 'correct') return { verdict: 'unit' };
+  return bare.verdict === 'form' || vectorWriting(unit[1]).kind === 'bracket' ? bare : graded;
+}
+
+function unitlessVectorVerdict(studentRaw, answerRaw, options) {
   if (answerRaw == null) return null;
   const { tokens, valid } = parseAnswerForm(options.form);
   const declared = valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : [];
@@ -12651,7 +12811,7 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
   if (key === null) {
     if (typed.kind !== 'bracket') return null;
     const point = vectorWriting(answerRaw);
-    if (point.kind !== 'point') return null;
+    if (point.kind !== 'point') return scalarKey(answerRaw) && typed.members.every(readable) ? { verdict: 'incorrect' } : null;
     return matches(typed.members, point.members) ? { verdict: 'form', reason: 'point-key' } : { verdict: 'incorrect' };
   }
   if (!preprocess(response)) return { verdict: 'empty' };
@@ -12695,16 +12855,14 @@ function vectorVerdict(studentRaw, answerRaw, options = {}) {
     });
     if (verdicts.some((verdict) => verdict === 'invalid' || verdict === 'empty')) return { verdict: 'invalid' };
     if (verdicts.some((verdict) => verdict === 'incorrect')) return { verdict: 'incorrect' };
-    const unfinished = verdicts.findIndex((verdict) => verdict !== 'correct');
+    const unfinished = verdicts.findIndex((verdict) => verdict !== 'correct' && verdict !== 'unit');
+    // A unit on the components, `\langle3\text{ N},-4\text{ N}\rangle`.
+    if (unfinished < 0 && verdicts.includes('unit')) return { verdict: 'unit' };
     if (unfinished >= 0) return { verdict: 'form', reason: 'component', member: typed.members[unfinished], component: key.components[unfinished] };
     return declared.includes('unit-vector-form') ? { verdict: 'form', reason: 'unit-vector-form' } : { verdict: 'correct' };
   }
   const basis = basisDecomposition(typed.text, key.letters);
-  if (basis === null) {
-    let readable = false;
-    try { readable = parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(typed.text)))).isValid; } catch { /* unreadable */ }
-    return { verdict: readable ? 'incorrect' : 'invalid' };
-  }
+  if (basis === null) return { verdict: readable(typed.text) ? 'incorrect' : 'invalid' };
   if (!basis.linear || (basis.hasK && key.components.length !== 3) || key.components.length > 3
     || !key.components.every((component, i) => sameValue(basis.components[i], component))) return { verdict: 'incorrect' };
   if (declared.includes('component-form')) return { verdict: 'form', reason: 'component-form' };
@@ -12847,7 +13005,7 @@ export function checkAnswer(studentRaw, answerRaw, options = {}) {
   }
   gradingDepth += 1;
   try {
-    return gradeWithAccepted(gradingDepth === 1 ? readKeyboard(studentRaw, answerRaw) : studentRaw, answerRaw, options);
+    return gradeWithAccepted(gradingDepth === 1 ? readKeyboard(studentRaw, answerRaw, `${options.accept ?? ''} ${options.question ?? ''}`) : studentRaw, answerRaw, options);
   } finally {
     gradingDepth -= 1;
     if (gradingDepth === 0) {

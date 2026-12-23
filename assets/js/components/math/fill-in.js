@@ -28,6 +28,7 @@ import { TONE } from '../../lib/shared/colors.mjs';
 import { focusGuard } from '../../lib/shared/focus.mjs';
 import { announceCorrect } from '../../lib/shared/item-events.mjs';
 import { fractionHoldsSeparator, FRACTION_CARET_HELP } from '../../lib/math/fraction-caret.mjs';
+import { fieldSettings } from '../../lib/math/field-settings.mjs';
 
 
 const MESSAGES = {
@@ -38,9 +39,9 @@ const MESSAGES = {
   // describeAnswerForm(), so it names the shape the exercise actually asks for.
   form: '',
   incorrect: 'Not quite — try again.',
-  // A right number with a unit word typed after it (checkAnswer 'unit'): the
-  // question names the unit, so the learner enters the number alone.
-  unit: 'Right number — enter it without the unit.',
+  // A right number or vector with a unit typed after it (checkAnswer 'unit'):
+  // the question names the unit, so the learner enters the value alone.
+  unit: 'That value is right — enter it without the unit.',
   // `correct` is built per-instance (may include the answerDisplay).
 };
 
@@ -167,27 +168,19 @@ class FillInElement extends HTMLElement {
       // about how input parses.
       mathlive.MathfieldElement.computeEngine = ce;
       this._check = checkAnswer;
-      // A measured quantity is one numeral, and the only superscript in it is
-      // a power of ten — usually of two digits (10²³, 10⁻¹⁹). MathLive's smart
-      // superscript leaps out of an exponent after ONE digit, which suits
-      // `x^2+3x` and turns a typed `6.022*10^23` into 10² followed by a 3.
-      // Here every digit typed after `^` stays in the exponent. Set after the
-      // import, when <math-field> is defined and the property is its own.
-      if (/(?:^|\s)(?:sig-figs|decimal-places):/.test(this.answerForm)) this.field.smartSuperscript = false;
-
-      // MathLive has a shortcut for five of the six hyperbolic functions and
-      // none for the cosecant: a typed `csch` became `\csc h`.
-      // It also reads a shortcut that straddles a function and its argument:
-      // `xsint` came out as x, s and an integral sign (`int`), `arcsint` the
-      // same, and `sinnt`, `tannt`, `lnnt` as an intersection (`nn`). Each
-      // function with that letter after it is a longer match, so it wins.
-      this.field.inlineShortcuts = {
-        ...this.field.inlineShortcuts,
-        csch: '\\operatorname{csch}',
-        sint: '\\sin t', sintheta: '\\sin\\theta', sinn: '\\sin n',
-        arcsint: '\\arcsin t', arcsintheta: '\\arcsin\\theta', arcsinn: '\\arcsin n',
-        tann: '\\tan n', arctann: '\\arctan n', lnn: '\\ln n',
+      // What this item's field does with keystrokes beyond MathLive's own
+      // defaults (lib/math/field-settings.mjs). Set after the import, when
+      // <math-field> is defined and the properties are its own.
+      const settings = fieldSettings({
+        answer: this.answer, accept: this.dataset.accept, question: this.dataset.question, form: this.answerForm,
+      }, this.field.inlineShortcuts);
+      this.field.inlineShortcuts = settings.inlineShortcuts;
+      if (!settings.smartSuperscript) this.field.smartSuperscript = false;
+      const setNotation = () => {
+        mathlive.MathfieldElement.scientificNotationTemplate = settings.scientificNotationTemplate;
       };
+      this.field.addEventListener('focusin', setNotation);
+      if (this.contains(document.activeElement)) setNotation();
 
       // Replace the interim label (raw TeX minus delimiters) with spoken
       // math now the serializer is here — BEFORE the Check button enables,

@@ -3321,6 +3321,375 @@ author writes nothing for it.
        `reduced-fraction`, "Enter $J$ as a single fraction."
      - 403 adds "in the first quadrant" (ruling 116, Source note): the four
        curves also bound a congruent piece in the third.
+277. **A vector field as the answer** (Volume 3, chapter 6; December 23,
+     2026) is ruling 178's ONE `fillin`, keyed in angle brackets with
+     components in the variables and no `answerForm`: "Enter
+     $\mathbf{F}(x,y)$ as a vector." One key serves both of the source's
+     writings: i, j, k typed bare or bold, a scalar in front, a
+     denominator under the whole, and a label are taken. The scalar
+     potential, one sign changed, and components exchanged are
+     `incorrect`; parentheses are `form`; a unit after the right vector is
+     `unit`.
+
+     | Exercise | Key |
+     |---|---|
+     | 6.1's 15 | `\langle\sin(y),x\cos(y)-\sin(y)\rangle` |
+     | 6.1's 17 | `\langle2xy+y,x^2+x+2yz,y^2\rangle` |
+     | 6.1's 19 | `\langle\frac{2x}{1+x^2+2y^2},\frac{4y}{1+x^2+2y^2}\rangle` |
+     | 6.1's 25 | `\langle y,-x\rangle` |
+     | 6.1's 27 | `\langle\frac{-10x}{(x^2+y^2)^{3/2}},\frac{-10y}{(x^2+y^2)^{3/2}}\rangle` |
+     | 6.3's 115 | `\langle10x+3y,3x+20y\rangle` |
+     | 6.5's 261 | `\langle bz-cy,cx-az,ay-bx\rangle` |
+
+     A value at a point is a number vector under `decimal`: CP 6.1
+     `\langle12,-1\rangle`.
+278. **A unit vector field** (6.1, 6.6) has roots in its denominators and
+     takes no form: 6.1's 21
+     `\langle\frac{1-x}{\sqrt{(1-x)^2+y^2}},\frac{-y}{\sqrt{(1-x)^2+y^2}}\rangle`
+     and 23
+     `\langle\frac{-x}{\sqrt{x^2+y^2}},\frac{-y}{\sqrt{x^2+y^2}}\rangle`;
+     6.6's CP 6.57
+     `\langle\frac{-y}{\sqrt{1+x^2+y^2}},\frac{-x}{\sqrt{1+x^2+y^2}},\frac{1}{\sqrt{1+x^2+y^2}}\rangle`,
+     "Enter the unit normal vector $\mathbf{N}(x,y).$" 23 says only
+     "constant length", which fits every positive multiple, so its stem
+     adds "Take the constant length to be $1.$"
+279. **A potential function** (6.3) is ONE `fillin`, no form, keyed without
+     a constant: "Enter the potential function with no constant term."
+     `accept` is the key with `+C`; the key plus a number is `incorrect`.
+
+     | Exercise | Key |
+     |---|---|
+     | CP 6.28 | `e^{x}y^{3}+xy` |
+     | CP 6.29 | `4x^{3}+\sin(y)\cos(z)+z` |
+     | CP 6.30 | `\frac{G}{\sqrt{x^{2}+y^{2}+z^{2}}}` |
+     | 109 | `3x^{2}+5xy+2y^{2}` |
+     | 111 | `ye^{x}+x\sin(y)` |
+     | 119 | `xye^{z}` |
+     | 121 | `z^{2}-z-\frac{x}{y}` |
+     | 123 | `x^{2}y+y^{2}z` |
+
+     - A condition such as $f(0,0)=0$ does not pin the constant: CP 6.30
+       and 121 are undefined there. `plus-constant` would call the source's
+       own printed key `form`.
+     - A stream function takes the same pin and `accept`, "Enter the stream
+       function with no constant term.": 6.4's CP 6.37 `-x\cos(y)`. The
+       body above it states $P=g_y$ and $Q=-g_x$; the opposite convention
+       gives the negative.
+280. **"Is the field conservative? If so, find a potential function"** is
+     rulings 92 and 199's pair: ONE `multiplechoice` over `conservative` and
+     `not conservative`, and for a conservative field a `followup` with
+     279's fill-in. In 6.3, 109, 111, 119, 121, and 123 are conservative;
+     107, 117, and 125 are not. CP 6.31 and 6.5's 257, both
+     `conservative`, are the choice alone.
+     - **One hint wording serves the class**: "Compare $P_y$ with $Q_x.$"
+       in two variables, and the three pairs of partial derivatives in
+       three. It names what to compare, never a value. A remark that only
+       the fields that are not conservative carried had marked the verdict.
+     - 257's domain has a hole, and its hint says that a zero curl does not
+       settle it.
+281. **Other yes/no and named verdicts** (chapter 6) are ruling 8.
+     - Yes/no: 6.1's CP 6.5, CP 6.9, and CP 6.12 `no`; 6.3's CP 6.24 `yes`;
+       6.5's CP 6.41 and CP 6.46 `yes`, CP 6.45 and 265 `no`; 6.6's CP 6.50
+       `no` (ruling 301).
+     - `harmonic` / `not harmonic`: 6.4's CP 6.38 is not, 6.5's 233 is.
+     - Named: CP 6.3 over `radial`, `rotational`, `neither` is
+       `rotational`; CP 6.33 over `positive`, `negative`, `zero` is
+       `negative`; CP 6.17, over the integral along $C$ and the one along
+       $-C$, is `$\int_C\mathbf{F}\cdot\mathbf{T}\,ds$`.
+     - True/false: 6.1's 3 F; 6.2's 39 T, 41 F, 43 F; 6.3's 99 T, 101 T;
+       6.5's 207 F, 209 T, 211 T; 6.6's 269 T, 271 T.
+     - 265 is worded "necessarily", so its key is `no`: the source's
+       sentence is too strong and is not copied.
+     - The members of a class share a hint pattern (6.5's true/false:
+       "Compare the statement with the definitions and theorems of this
+       section."), so that no hint's length or remark marks a verdict.
+282. **Author items of chapter 6** (rulings 8, 10), each checked by script
+     and counted in the footer, not described (ruling 84).
+     - For a missing verdict: 6.1, is $x^2y$ a potential function for
+       $\langle2xy,x^2\rangle$ (`yes`), and "every gradient field has a
+       potential function" (`true`); 6.3, "$\langle yz,xz,xy+x\rangle$ is
+       conservative" (`false`); 6.4, is $f=xy$ harmonic (`harmonic`); 6.6,
+       the part of the plane $z=y$ over the unit square has area 1
+       (`false`).
+     - For an objective with no keyed exercise: 6.3, one choice of four on
+       the curve $\langle t^2-1,t^3-t\rangle,$ $-2\le t\le2$ (`neither
+       simple nor closed`); 6.7, two on the curl,
+       `\langle-2ty,-z,-3x\rangle` and `5`; 6.8, two on electrostatic
+       fields, `20\pi` and `2.259\times10^{8}`.
+283. **Orientation is always in the stem when a sign rests on it**, in the
+     source's words and beside the ask, and the key carries its sign. The
+     hint may say how to fix the normal, never the sign. 6.7's 327, 329, and
+     331 say "oriented upward" for the source's "positive orientation".
+     - **Where the source is silent, the stem supplies it with a Source
+       note** (ruling 116): 6.2's 89, "from left to right" (`-20`); 6.4's
+       151, "counterclockwise" (`\pi`); 6.7's 345, "when viewed from the
+       origin" (`-\frac{\pi}{4}`), 349, 363, 367, "when viewed from above",
+       369, "in the direction of increasing $t$", and CP 6.63 (ruling 301);
+       6.8's 415, the normal with positive $x$-component (`72`; the other
+       normal gives $-72$). 6.2's 87, from $(0,0)$ to $(1,2),$ is the
+       source's own (`-\frac{1}{3}`).
+     - **A viewpoint is stated by the viewer's place**, not only by a line
+       of sight. The source's CP 6.62 says "clockwise when looking along the
+       positive $y$-axis", and a blind solver read it the other way. The
+       stem now says "as seen from a point on the negative $y$-axis looking
+       in the direction of the positive $y$-axis", key `\pi`.
+284. **Show, verify, prove** (chapter 6) is ruling 233: where the argument
+     turns on one computation, that computation is a `fillin`.
+     - 6.1: CP 6.11 asks $P_y$ (`x`) and $Q_x$ (`-2xy`) for the corrected
+       field $xy\,\mathbf{i}-x^2y\,\mathbf{j}.$ 31 asks
+       $\mathbf{c}'(t),$ `\langle\cos(t),-\sin(t),e^t\rangle`, a corrected
+       key. 29 asks $\mathbf{E}=-\nabla V$ "in terms of $c,$ $x,$ and $y$",
+       `\langle\frac{cx}{x^2+y^2},\frac{cy}{x^2+y^2}\rangle`.
+     - CP 6.10's gradient is its stem's own field (ruling 33), so it is ONE
+       `multiplechoice` over what must be shown, key
+       `$\nabla f=\mathbf{v}$`.
+     - 6.3's CP 6.27 has a key of words. Its two integrals are asked: the
+       segment `\frac{136}{15}`, then the parabola `10`.
+     - 6.5's CP 6.44 asks the curl (ruling 297).
+     - 6.6's CP 6.52 asks $\lVert\mathbf{r}_u\times\mathbf{r}_v\rVert$ with
+       $r>0$ in the stem: `r`, no form, `accept="|r|"`. $-r$ and $r^2$ are
+       `incorrect`; $\sqrt{r^2}$ is taken. 325 asks the net outward flux,
+       `0`.
+285. **The stem never asks for a labelled integral** ("$\int_C\ldots=$") to
+     be typed. An integral typed alone is `form`.
+286. **Fields to draw** (6.1). An answer that is only a graph is ONE
+     `multiplechoice mode="graph"` (147), at most four on the page and two
+     in space: CP 6.2, CP 6.6 (in space), CP 6.8, and 11,
+     $\langle y,\sin x\rangle.$ 5, 7, 9, and 13 are unasked.
+     - **A graph choice's field, curve, or surface appears in no other
+       figure on its page.** 7 was asked first; its field is the figure of
+       33, and 11 replaced it.
+     - The wrong graphs are real mistakes: for 11, the components
+       exchanged, the second sign changed, and the first sign changed.
+     - An `ariaLabel` describes arrows, never the formula (110). CP 6.2's
+       source alt says that the arrows stretch away from the origin; they
+       point toward it.
+     - Every option in space has one projection, chosen so that every drawn
+       direction of every option stands at least 15° from each axis: CP
+       6.6's has its $x$-axis at 215° with length 0.4.
+287. **Matching a field to its plot** (6.1's 33, 35, 37; ruling 26): the
+     field's figure, then ONE `multiplechoice` over the source's list,
+     "does the graph above show?" The keys are `$\mathbf{H}$`,
+     `$-\mathbf{F}+\mathbf{G}$`, and `$\mathbf{F}+\mathbf{G}$`; the stem
+     prints $\mathbf{F},$ $\mathbf{G},$ and $\mathbf{H}.$ They do not count
+     against 286's four.
+288. **Forces and speeds** (6.1). CP 6.7's units are $10^8$ meters, not
+     kilometers (Source note); key
+     `\langle-1.49063\times10^{-18},4.96876\times10^{-19},-9.93753\times10^{-19}\rangle`
+     under `no-like-terms`, "Enter the vector in newtons, with each
+     component rounded to six significant figures." CP 6.4 is `\sqrt{65}`
+     under `exact`, "in meters per second". Exercise 1 is ONE
+     `multiplechoice`, `vectors`.
+     - **A rounded key the source prints is recomputed to one place more
+       than it is asked to.** The source had truncated the third component
+       ($-9.937527\times10^{-19}$), and the first ruling copied it.
+289. **Line integrals, work, flux, circulation, and mass** (6.2) take
+     ruling 252's forms.
+
+     | Key | Form | Exercises |
+     |---|---|---|
+     | integer | `decimal` | CP 6.18 `-26`, CP 6.19 `0`, CP 6.23 `0`, 45 `10`, 49 `8`, 55 `4`, 57 `-1`, 65 `-66`, 69 `2`, 71a `11`, 89 `-20`, 91 `0`, 95 `0` |
+     | fraction | `decimal-or-fraction` | CP 6.21 `\frac{3}{2}`, 47 `\frac{8192}{5}`, 59 `\frac{245}{6}`, 61 `\frac{190}{3}`, 71b `\frac{39}{4}`, 77 `6.15`, 87 `-\frac{1}{3}` |
+     | one $\pi$ term | `evaluated-trig radians single-term` | CP 6.20 `18\sqrt{2}\pi^2`, CP 6.22 `2\pi`, 51 `\frac{3\pi}{4}`, 53 `\pi`, 67 `-10\pi^2`, 73 `2\pi` |
+     | a $\pi$ sum | `evaluated-trig radians exact` | CP 6.14 `2\sqrt{10}\pi+2\sqrt{10}\pi^2` |
+     | roots, logarithms | `exact` | CP 6.13 `\sqrt{2}`, CP 6.15 `-\frac{1000\sqrt{30}}{3}`, CP 6.16 `4\sqrt{17}`, 63 `\sqrt{2}\ln(5)`, 75 `\frac{25\sqrt{5}+1}{120}` |
+     | rounded | `decimal` | 79 `7.157`, 81 `-1.538`, 83 `-1.133`, 85 `22.857` |
+     | letters | `single-term` | 93 `4\pi\rho\sqrt{5}`, 97 `\frac{k}{2}` |
+
+     - A fraction key with no terminating decimal ends its stem "Enter the
+       exact value." (ruling 48; 59, 61, 87).
+     - CP 6.15 is one item for its two parameterizations. 71c follows from
+       a and b and is unasked. 83 and 85 follow 48: the source prints only
+       decimals, and `-\frac{17}{15}` is `form`.
+     - **A key with a root followed by a factor or a quotient carries a
+       typing sentence**, the last of its hint: "After typing a square root,
+       press the right-arrow key before typing what follows it." (CP 6.14,
+       CP 6.15, CP 6.20, 63, 75). For an exponent it is "After typing an
+       exponent, press the right-arrow key before typing what follows it."
+       (6.8's 425). The sentence tells how to type, never what, and the
+       footer discloses it once. No stem tells a learner to type an
+       asterisk.
+290. **6.2's 81 keeps the stem's $ds$**: `-1.538`, a corrected key with its
+     Source note. The printed $-1.379$ is the integral in $dx.$
+291. **Connected, simply connected, simple, closed** (6.3). CP 6.25 is two
+     yes/no choices on one figure: connected `yes`, simply connected `no`.
+     The figure's hole stands clear of the rim, because the circles that
+     touch in the art would make the region simply connected; the footer
+     says so. CP 6.24 is `yes`: by the section's definition a curve is
+     simple and closed if some parameterization shows it, though
+     $0\le t\le6\pi$ goes round three times.
+292. **6.3's values.**
+
+     | Form | Exercises |
+     |---|---|
+     | `decimal` | CP 6.26 `2`, 103 `24`, 113 `32`, 129 `-2`, 133 `7`, 135 `159`, 137 `-1`, 141 `2.9923`, 143 flux `0` |
+     | `evaluated-trig radians single-term` | CP 6.32 `-10\pi`, 131 `-8\pi` |
+     | `evaluated-trig radians exact` | 105 `e-\frac{3\pi}{2}` |
+     | `exact` | 127 `e^{2}+1` |
+     | `single-term` | 143 circulation `\pi a^{2}`, asked first |
+     | `sig-figs:1 last-digit:0 scientific-notation` | 139 `4\times10^{29}` |
+
+     139's distance is a tenth of the true one; the page keeps the source's
+     number and a Source note says so. 137's "show that it is conservative"
+     is unasked.
+293. **6.3's 125 is `not conservative`**, a corrected verdict with its Source
+     note and no `followup`: as printed, $P_y=e^{x^2}$ and
+     $Q_x=2xe^{y^2}.$ The printed potential belongs to the unkeyed 118.
+294. **6.4's values.**
+
+     | Form | Exercises |
+     |---|---|
+     | `decimal` | 183 `-3`, 187 `2`, 195 `4`, 199 `4`, 203 `4.7124`, and the zeros 153, 173, 201 |
+     | `decimal-or-fraction` | CP 6.34 `\frac{45}{2}`, CP 6.35 `\frac{2}{3}`, 147 `\frac{32}{3}`, 149 `\frac{1}{12}`, 171 `\frac{1}{2}`, 175 `\frac{225}{2}`, 181 `\frac{1}{3}`, 191 `\frac{22}{21}`, 205 `\frac{1}{3}` |
+     | `evaluated-trig radians single-term` | CP 6.36 `\frac{3\pi}{2}`, CP 6.39 `105\pi`, 151 `\pi`, 155 `-20\pi`, 157 `8\pi`, 161 `19\pi`, 163 `\frac{3\pi}{8}`, 167 `\frac{9\pi}{8}`, 177 `12\pi`, 179 `2\pi`, 185 `36\pi`, 193 `\frac{15\pi}{4}`, 197 `\pi` |
+     | `exact` | 169 `\frac{8\sqrt{3}}{5}` |
+
+     - **Three of six zeros are asked, each for its own reason**: 153 by
+       symmetry, 173 from a field undefined at the origin, 201 because
+       $P_x+Q_y=0.$ 159, 165, and 189 are unasked.
+     - 171 loses the source's "Use $ds=dx+dy$" (Source note): with it the
+       signed sum is not $\frac12.$ 193's first component is
+       $\cos(x^5)-\frac13y^3,$ its parenthesis moved (Source note).
+     - 169's curve is traced clockwise and an area is positive; its hint
+       says to check the direction.
+295. **A divergence** (6.5) is ONE `fillin` of a scalar, no form; any
+     equivalent expression is right, and the labels
+     $\operatorname{div}\mathbf{F}=$ and $\nabla\cdot\mathbf{F}=$ are read.
+     A vector typed for it is `incorrect`.
+
+     | Exercise | Key |
+     |---|---|
+     | CP 6.40 | `y-z^2` |
+     | 223 | `3yz^2+2y\sin(z)+2xe^{2z}` |
+     | 225 | `2x+2y+2z` |
+     | 227 | `\frac{1}{\sqrt{x^2+y^2}}` |
+     | 229 | `a+b` |
+     | 231 | `x+y+z` |
+     | 235 | `2z+3x` |
+     | 237 | `2x^2+2y^2+2z^2` |
+     | 259 | `\cosh(x)+\sinh(y)-xy` |
+     | 267 | `-200k(1+2x^2+2y^2+2z^2)e^{-x^2+y^2+z^2}` |
+
+     At a point it takes a number's form: 245 `0` and 249 `0` (`decimal`),
+     247 `2-2e^{-6}` (`exact`). 235 and 237 stand in the source under "is it
+     harmonic?"; each carries its own ask. 255, the unknown constant, is
+     `3` (`decimal`). 223's hint says to put an exponent such as $3x$ in
+     parentheses, because a typed `e^2z` closes the exponent after the 2.
+296. **A curl** (6.5) is 277's vector, always with THREE components, and
+     every curl stem ends "Enter $\operatorname{curl}\mathbf{F}$ as a
+     vector."
+
+     | Form | Exercises |
+     |---|---|
+     | none | 213 `\langle1,x^2,y^2\rangle`, 215 `\langle xz^2-xy^2,x^2y-yz^2,y^2z-x^2z\rangle`, 219 `\langle-y,-z,-x\rangle`, 243 `\langle0,0,\frac{2x}{x^2+y^2}\rangle`, 263 `\langle2a,2b,2c\rangle` |
+     | `decimal` | CP 6.43 `\langle-1,0,0\rangle`, 217 `\langle1,1,1\rangle`, 251 `\langle0,1,-3\rangle`, 253 `\langle0,2,-1\rangle` |
+
+     263 says "in terms of $a,$ $b,$ and $c$": the source's $2\omega$ is
+     `incorrect`.
+297. **A zero curl** (6.5's CP 6.44, 221, 239) is `\langle0,0,0\rangle`
+     under `decimal`; `\mathbf{0}` is right and a bare `0` is `form`. The
+     stem carries 296's instruction as every curl does; CP 6.44's adds "with
+     three components". 241 is unasked: the body's gravitational example
+     works it out.
+298. **A line keyed as an equation with its value** (6.5's CP 6.42) is `y=1`
+     under `solved:y decimal`, "Enter the equation of the line on which
+     these points lie." Under `solved:y` alone `y=1+1-1` was `correct`.
+299. **A claim true only on some domains takes its domain** (6.5's 209).
+     CP 6.44's own field has curl zero and circulation $2\pi.$ The stem adds
+     "on a simply connected domain" (Source note); key `true`. 261 and 263
+     leave out the source's axis, which contradicts
+     $\boldsymbol\omega=\langle a,b,c\rangle$ (Source note).
+300. **Surfaces and parameterizations** (6.6).
+     - CP 6.47 and CP 6.48 are ONE `multiplechoice` each over complete
+       descriptions, name with equation (27): `cylinder $x^2+y^2=4$` and
+       `cone $x^2+y^2=z^2$`.
+     - **A parameterization to find is pinned to one** (149), "Enter
+       $\mathbf{r}(u,v)$ as a vector.": 273 `\langle u,v,2-3u+2v\rangle` and
+       275 `\langle u,v,\frac{16-2u+4v}{3}\rangle` with $x=u$ and $y=v;$
+       CP 6.49 `\langle u\cos(v),u\sin(v),u\rangle` with $u$ the distance
+       from the $z$-axis and $v$ the polar angle; 277
+       `\langle3\cos(u),3\sin(u),v\rangle` with $x=3\cos u$ and $z=v.$
+     - **An equal writing that the hint leads to goes in `accept`**: 277's
+       is `\langle3\cos(u),\sqrt{9-9\cos^2(u)},v\rangle`.
+     - 277 then asks $u$'s interval, `0\le u\le\frac{\pi}{2}`
+       (`evaluated-trig radians single-term`), "in the form $a\le u\le b.$"
+       CP 6.49's is unasked: the source's half-open interval and the closed
+       one describe the octant equally well.
+301. **CP 6.50 of 6.6 is not smooth**: at $(\frac\pi2,0)$
+     $\mathbf{r}_u\times\mathbf{r}_v=\mathbf{0}.$ Key `no`, corrected.
+     **6.7's CP 6.63** is $\frac32$ one way round and $-\frac32$ the other:
+     its stem says "counterclockwise when viewed from above", key
+     `\frac{3}{2}`.
+302. **Areas, masses, surface integrals, and fluxes** (6.6).
+
+     | Form | Exercises |
+     |---|---|
+     | `decimal` | CP 6.54 `24`, CP 6.55 `0`, CP 6.58 `0`, CP 6.59 `400`; rounded: CP 6.51 `43.02`, CP 6.56 `120.640`, 287 `13.0639`, 289 `228.5313`, 293 `0.9617`, 299 `10.1`, 321 `4.57` |
+     | `decimal-or-fraction` | 303 `\frac{13}{24}`, 305 `\frac{3}{4}` |
+     | `evaluated-trig radians single-term` | CP 6.60 `-\frac{440\pi}{3}`, 279 `28\pi`, 281 `8\pi`, 283 `16\pi`, 285 `\frac{4\pi}{3}`, 295 `\frac{4\pi}{3}`, 297 `\frac{1023\sqrt{2}\pi}{5}`, 315 `\frac{\sqrt{2}\pi}{4}`, 317 `16\pi` |
+     | `evaluated-trig radians exact` | CP 6.53 `2\pi(\sqrt{2}+\sinh^{-1}(1))`, whose logarithm writing is taken |
+     | `exact` | 291 `3\sqrt{14}`, 313 `171\sqrt{14}` |
+     | `single-term`, "in terms of $a$" | 301 `\pi a^3`, 311 `\frac{\pi a^5}{2}`, 319 `\frac{\pi a^7}{192}`, 323 `8\pi a` |
+
+     - CP 6.60's stem supplies the conductivity $k=55$ from the worked
+       example. CP 6.56's printed "$38.401\pi$" is itself rounded, so the
+       key is the decimal.
+     - **A claim of the body that the source has wrong is corrected where
+       it stands, with a Source note**: the heat-flow example's total is
+       $-1650\pi,$ printed $-110\pi.$ 6.8 has four: the theorem needs
+       $\operatorname{div}\mathbf{F}$ continuous, not only $\mathbf{F};$
+       $S$ encloses a solid, not a surface; a surface is closed where the
+       source leaves the word out; and Gauss' law has its $\varepsilon_0.$
+       A wrong power of ten in an example is corrected the same way.
+     - "Piecewise smooth" is written without the source's comma ("piecewise,
+       smooth"), with a footer clause.
+303. **6.6's 307 and 309, an integral to set up** (253), are ONE
+     `multiplechoice` each, a 2×2 with every option evaluated.
+
+     | | First feature | Second feature | Values, key first |
+     |---|---|---|---|
+     | 307 | factor $\frac{\sqrt{17}}4$ / none | $0\le y\le8,$ $0\le z\le6$ / limits exchanged | $-181.42,$ $-176.00,$ $-12.37,$ $-12.00$ |
+     | 309 | factor $\sqrt{17}$ / $\frac{\sqrt{17}}4$ | $x$ to $2$ / $8$ | $-181.42,$ $-45.35,$ $7982.33,$ $1995.58$ |
+304. **6.7's values.** Exercises that ask "both" the flux of the curl and
+     the circulation (327, 329, 331, CP 6.61) are ONE item: the two are
+     equal.
+
+     | Form | Exercises |
+     |---|---|
+     | `decimal` | 353 `-4`, 341 `2.6667`, 363 `84.8230`, and the zeros |
+     | `decimal-or-fraction` | CP 6.63 `\frac{3}{2}`, 343 `-\frac{1}{6}` |
+     | `evaluated-trig radians single-term` | CP 6.62 `\pi`, 329 `18\pi`, 331 `-8\pi`, 337 `-3\pi`, 345 `-\frac{\pi}{4}`, 347 `3\pi`, 357 `-36\pi`, 367 `2\pi`, 371 `16\sqrt{3}\pi` (corrected) |
+     | `single-term` | 327 `\pi a^2`, 349 `2\pi c` |
+     | none | 369 `\pi(\cos(\varphi)-\sin(\varphi))`; CP 6.64 `\langle-x,-y,2z\rangle` (corrected), "Enter $\operatorname{curl}\mathbf{E}$ as a vector." |
+
+     - **Zeros.** Eleven keys are 0. Asked: CP 6.61 and 335 (a conservative
+       field), 339 (the curl has no component along the normal of the disk
+       with the same boundary), 359 (a closed surface), 361 (symmetry), and
+       373 (the curl's $\mathbf{k}$-component is zero on $z=3$). A
+       checkpoint may stand beside ONE Practice zero that rests on the same
+       reason; every other zero kept has its own. 333, 351, 355, 365, and
+       375 are unasked. The first ruling kept 375, whose reason is 335's.
+     - **Every integral stem on the page carries a form instruction**
+       ("Enter the exact value.", a rounding, or the letters), the zeros and
+       353 included, so that a zero is not marked by its stem.
+305. **6.8's values.**
+
+     | Form | Exercises |
+     |---|---|
+     | `decimal` | CP 6.66 `30`, 387 `0`, 391 net flux `0`, 401 `20`, 403 `8`, 413 `21`, 415 `72` |
+     | `decimal-or-fraction` | 405 `\frac{1}{8}` |
+     | `evaluated-trig radians single-term` | CP 6.65 `6\pi`, 377 `24\pi`, 379 `\frac{243\pi}{2}`, 381 `12\pi`, 385 `\frac{4\pi}{3}`, 389 `\frac{384\pi}{5}`, 391 paraboloid `-\pi`, 393 `\frac{2\pi}{3}`, 395 `16\sqrt{6}\pi`, 397 `-\frac{128\pi}{3}`, 399 `-224\pi`, 409 `\frac{4\pi}{15}`, 417 `-\frac{32\pi}{3}`, 421 `\frac{5\pi}{2}`, 423 `\frac{21\pi}{2}` |
+     | `exact` | CP 6.67 `9\ln(16)`, 411 `3e-2+\frac{1}{2}\sin(1)`, 425 `e^{-1}-1` |
+     | `single-term`, letters named | 383 `\frac{9\pi a^{4}}{2}`, 407 `4\pi a^{4}`, 419 `\pi a^{4}b^{2}` |
+
+     Where the source prints an exact value and a decimal, the exact one is
+     the key (48). 391 is two fill-ins, the net flux first. A stem states
+     "oriented outward" where the source leaves it to the theorem.
+306. **6.8's CP 6.68** gives the four charges, $0.002$ coulomb each, and
+     $\varepsilon_0=8.854\times10^{-12};$ key `6.777\times10^{8}` under
+     `sig-figs:4 last-digit:0 scientific-notation`, "in volt-meters", "in
+     scientific notation, rounded to four significant figures". It is a
+     corrected key: the source prints $10^9.$
 
 ## Figures
 
@@ -3519,8 +3888,23 @@ author writes nothing for it.
   stands beside an arrowhead, and the art's bare tick on a negative stub is
   kept. An art that is an open wireframe is not tinted (5.3's cone).
 - **A variable in a label is italic and its parentheses are upright**, as
-  the text sets them, Greek included: `"(\\mathit{x}, \\mathit{y})"`, never
-  `"italic": true` on the whole of `(x, y)`.
+  the text sets them, Greek included. `"italic": true` on the entry does
+  this for the whole of `(x, y)`: since December 23, 2026 only the letters
+  of such a label slant. A label that mixes words and variables stays
+  upright, with `\mathit` on each variable and no digit or bracket inside
+  the mark (`math.md`, "Static figures").
+- **A figure differs from its art only where a rule or the engine requires
+  it, and the footer names the reason** (chapter 6; the most frequent
+  finding of both its waves). Not dropped: an origin dot, axis numbers,
+  ticks, a drawn label, a pointer from a label. Not added: dots or
+  arrowheads the art lacks. Not changed: the viewpoint and the number of
+  arrows. A mirrored or relabelled figure has a Source note under it.
+- **A field's arrows** (`vectorField`; `math.md`, "Static figures"): no
+  arrow stands on a drawn curve, a side, an axis, or a box edge, where it
+  reads as a second direction head; the lattice is shifted half a step.
+  None is shorter than its head, no two cross, and none stand closer than
+  about 10 px. In space every drawn direction is at least 15° from every
+  axis.
 
 ## Gates
 
@@ -3548,7 +3932,10 @@ author writes nothing for it.
   a re-expression of its key: the engine would take that $i$ for the
   imaginary unit (gate: `verify:answers`, December 20, 2026).
 - A Source note or a footer that prints a key is an error on every book
-  (ruling 66; gate: the key-print lint).
+  (ruling 66; gate: the key-print lint, which reads a note in any form).
+- A Source note is written `*Source note:* The …`, never whole in italics
+  (6.3 had eight; gate: `tools/lint/source-note-form.mjs`, on for every page
+  of the math shelf).
 - An `answerDisplay` that prints a later fill-in's key in the same run is an
   error on every shelf (gate: `displayLaterKey`; `authoring-playbook.md`
   §3). A key of one or two characters is not read: check those by eye.

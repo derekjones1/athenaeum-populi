@@ -148,6 +148,14 @@ function strokeSegments(els) {
         }
         continue
       }
+      // A path of straight lines — the arrows of a vector field, all shafts in
+      // one path and all heads in another — is ink like any line.
+      if (/^[ML\d\s.Z-]+$/.test(String(attrs.d))) {
+        for (const { pts, closed } of flattenPath(String(attrs.d))) {
+          for (let i = closed ? 0 : 1; i < pts.length; i++) segs.push({ seg: [pts.at(i - 1), pts[i]], kind: attrs.fill === 'none' ? 'line' : 'arrowhead' })
+        }
+        continue
+      }
       const arcRe = /M ([\d.-]+) ([\d.-]+) A ([\d.-]+) ([\d.-]+) 0 ([01]) ([01]) ([\d.-]+) ([\d.-]+)/g
       for (const m of String(attrs.d).matchAll(arcRe)) {
         const [x0, y0, rx, ry, large, sweep, x1, y1] = m.slice(1).map(Number)

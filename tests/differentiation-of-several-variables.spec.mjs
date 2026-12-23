@@ -96,14 +96,14 @@ test('4.5: a rate typed with its unit, in^2 or in^2/min, hears that the unit is 
   const area = page.locator('fill-in[data-question^="A closed box is in the shape of a rectangular solid"]');
   await typeAndCheck(page, area, '12in^2');
   await expectStatus(area, 'unit');
-  await expect(feedback(area)).toHaveText('Right number — enter it without the unit.');
+  await expect(feedback(area)).toHaveText('That value is right — enter it without the unit.');
 
   // The "/" key puts what stands before it over a bar, and "min" is the
   // field's word for the minimum: the grader is handed \frac{12in^2}{\min}.
   await gotoBuiltPage(page, '/math/calculus-volume-3/04-differentiation-of-functions-of-several-variables/05-the-chain-rule/');
   await typeAndCheck(page, area, '12in^2→/min');
   await expectStatus(area, 'unit');
-  await expect(feedback(area)).toHaveText('Right number — enter it without the unit.');
+  await expect(feedback(area)).toHaveText('That value is right — enter it without the unit.');
 });
 
 test('4.6: a gradient typed with ∇f= first grades correct, and its components swapped do not', async ({ page }) => {

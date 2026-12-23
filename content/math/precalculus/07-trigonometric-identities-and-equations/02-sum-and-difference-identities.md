@@ -559,7 +559,7 @@ $$\tan\theta=\tfrac{m_1-m_2}{1+m_1m_2}$$
 where $m_1$ and $m_2$ are the slopes of $L_1$ and $L_2$ respectively. (**Hint:** Use the fact that $\tan\theta_1=m_1$ and $\tan\theta_2=m_2$.)
 
 {{< callout type="info" >}}
-  **Source note.** The source states this goal as $\tan\theta=\tfrac{m_2-m_1}{1+m_1m_2}$, but its own solution — reproduced below — sets $\theta=\theta_1-\theta_2$ and derives $\tfrac{m_1-m_2}{1+m_1m_2}$, the negative of that statement, and its figure (recreated here) draws $\theta_1>\theta_2$, which matches the derivation. This page states the goal the solution actually proves; the mathematics of the derivation is unchanged.
+  *Source note:* The source states this goal as $\tan\theta=\tfrac{m_2-m_1}{1+m_1m_2}$, but its own solution — reproduced below — sets $\theta=\theta_1-\theta_2$ and derives $\tfrac{m_1-m_2}{1+m_1m_2}$, the negative of that statement, and its figure (recreated here) draws $\theta_1>\theta_2$, which matches the derivation. This page states the goal the solution actually proves; the mathematics of the derivation is unchanged.
 {{< /callout >}}
 
 {{< apfigure kind="graph" >}}

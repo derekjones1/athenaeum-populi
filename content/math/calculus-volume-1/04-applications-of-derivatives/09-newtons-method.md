@@ -239,7 +239,7 @@ The figure below provides a graphical argument that the values approach $8$ as $
   hint="Consider the point where the lines $y=x$ and $y=F(x)$ intersect."
 >}}
 
-*Source note: the source’s checkpoint defines $x_n=F(x_{n-1})$ “for $n\ge2,$” which leaves $x_1$ undefined; its own answer, $x_1=6=F(x_0),$ uses the rule from $n=1$ on, as the example above does, and the two items above say $n\ge1.$*
+*Source note:* the source’s checkpoint defines $x_n=F(x_{n-1})$ “for $n\ge2,$” which leaves $x_1$ undefined; its own answer, $x_1=6=F(x_0),$ uses the rule from $n=1$ on, as the example above does, and the two items above say $n\ge1.$
 
 ### Student Project: Iterative Processes and Chaos
 

@@ -407,7 +407,7 @@ $$
 Recall that an angle's **reference angle** is the acute angle, $t'$, formed by the terminal side of the angle $t$ and the horizontal axis. A reference angle is always an angle between $0$ and $90^\circ$, or $0$ and $\tfrac{\pi}{2}$ radians. As we can see from the panels below, for any angle in quadrants II, III, or IV, there is a reference angle in quadrant I.
 
 {{< callout type="info" >}}
-  **Source note.** The source module (m49372) writes this sentence with a bare
+  *Source note:* The source module (m49372) writes this sentence with a bare
   $t$ in both places — “the acute angle, $t$, formed by the terminal side of
   the angle $t$” — which defines the reference angle to be the very angle it
   is measured from. That is false outside quadrant I, and it contradicts the

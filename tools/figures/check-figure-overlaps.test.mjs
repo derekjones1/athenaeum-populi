@@ -383,3 +383,27 @@ test('a label with knockout may stand on a curve; the same label without it, or 
   assert.equal(on({ knockout: true }, { points: [{ at: [2, 1] }] }).code, 1, 'a dot is not cut');
   assert.equal(on({ knockout: true }, { texts: [{ at: [2, 0.85], text: '10', anchor: 'middle', knockout: true }, { at: [2.1, 0.85], text: '12' }] }).code, 1, 'nor other text');
 });
+
+test('the arrows of a vector field are ink, and the engine keeps them off every label', () => {
+  // Shafts and heads are straight-line paths, which the checker reads; the
+  // engine leaves out an arrow that a label would cut, so the page is clean.
+  const { code, out } = runOn(page({
+    ariaLabel: 'field',
+    xMin: -3, xMax: 3, yMin: -3, yMax: 3, unit: 40, grid: false, tickLabels: true, tickStep: 1,
+    vectorField: { P: '1', Q: '0.3', xStep: 0.5, yStep: 0.5 },
+    texts: [{ at: [0.8, 1.3], text: 'Curve C' }],
+  }));
+  assert.equal(code, 0, `got:\n${out}`);
+  assert.match(out, /1 clean/);
+});
+
+test('a number set by xTickSides is read by the checker: another label over it is an overlap', () => {
+  const spec = { ariaLabel: 'circle', xMin: -3, xMax: 3, yMin: -3, yMax: 3, unit: 50, grid: false, tickLabels: true, tickStep: 1,
+    circles: [{ at: [0, 0], r: 2 }], xTickSides: [{ at: 2, side: 'se' }, { at: -2, side: 'sw' }], yTickSides: [{ at: 2, side: 'nw' }, { at: -2, side: 'sw' }] };
+  const clean = runOn(page(spec));
+  assert.equal(clean.code, 0, clean.out);
+  assert.match(clean.out, /1 clean/);
+  const dirty = runOn(page({ ...spec, texts: [{ at: [2, 0], text: 'rim', dx: 4, dy: 15 }] }));
+  assert.equal(dirty.code, 1);
+  assert.match(dirty.out, /text-text/);
+});

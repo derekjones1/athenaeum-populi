@@ -68,7 +68,7 @@ Plotting some of these values in the graph below, it appears that the sequence $
 
 *The graph shows the sequence of partial sums $\{S_k\}.$ It appears that the sequence is approaching the value $2.$*
 
-*Source note: the source’s graph starts one partial sum late, with $\tfrac{3}{2}$ plotted at $1.$ The points here are the values of $S_1$ to $S_5$ listed above.*
+*Source note:* the source’s graph starts one partial sum late, with $\tfrac{3}{2}$ plotted at $1.$ The points here are the values of $S_1$ to $S_5$ listed above.
 
 Let’s look for more convincing evidence. In the following table, we list the values of $S_k$ for several values of $k.$
 
@@ -152,7 +152,7 @@ $$
 
 From this pattern we can see that $S_k>k\left(\tfrac{1}{2}\right)$ for every integer $k>1.$ Therefore, $\{S_k\}$ is unbounded and consequently, diverges. Therefore, the infinite series $\sum_{n=1}^{\infty}n/(n+1)$ diverges.
 
-*Source note: the source states this inequality for every integer $k,$ but at $k=1$ the two sides are equal, as the first line above shows.*
+*Source note:* the source states this inequality for every integer $k,$ but at $k=1$ the two sides are equal, as the first line above shows.
 
 b. The sequence of partial sums $\{S_k\}$ satisfies
 
@@ -345,7 +345,7 @@ If $|r|\ge1,$ $S_k$ diverges, and therefore
 
 $$\sum_{n=1}^{\infty}ar^{n-1}\ \text{diverges if}\ |r|\ge1.$$
 
-*Source note: the source says that $r^k$ also diverges if $r=1.$ That sequence is constant and converges to $1$; the series diverges for $r=1$ because its partial sums are $ak,$ as shown above.*
+*Source note:* the source says that $r^k$ also diverges if $r=1.$ That sequence is constant and converges to $1$; the series diverges for $r=1$ because its partial sums are $ak,$ as shown above.
 
 {{< callout type="info" >}}
 **Definition.** A geometric series is a series of the form
@@ -573,7 +573,7 @@ Consider the series $\sum_{n=1}^{\infty}\tfrac{1}{n(n+1)}.$ We discussed this se
 
 $$\tfrac{1}{n(n+1)}=\tfrac{1}{n}-\tfrac{1}{n+1}.$$
 
-*Source note: the source says the partial sums were written out as far as $S_6$; its example stops at $S_5.$*
+*Source note:* the source says the partial sums were written out as far as $S_6$; its example stops at $S_5.$
 
 Therefore, the series can be written as
 
@@ -1023,7 +1023,7 @@ diverges
   hint="Start with the perimeter of the unit square, and add the perimeters of all the squares removed at each stage."
 >}}
 
-*Source note: the source’s printed total for the removed area has a wrong factor in front of it, and its printed sum for the perimeter has no upper limit. The answers to these two questions are worked out from the number and size of the squares removed at each stage.*
+*Source note:* the source’s printed total for the removed area has a wrong factor in front of it, and its printed sum for the perimeter has no upper limit. The answers to these two questions are worked out from the number and size of the squares removed at each stage.
 
 ### Evaluate a telescoping series
 

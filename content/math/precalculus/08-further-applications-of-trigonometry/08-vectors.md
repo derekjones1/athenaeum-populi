@@ -452,7 +452,9 @@ $$
 \end{array}
 $$
 
-The vector $\mathbf{u}=-\tfrac{5}{13}i+\tfrac{12}{13}j$ is the unit vector in the same direction as $\mathbf{v}=\langle -5,12\rangle$. *(Source note: the printed text states this final coefficient as $\tfrac{5}{13}$, but $\mathbf{v}$ terminates in Quadrant II, so its horizontal component must be negative — matching the computation above; corrected here.)*
+The vector $\mathbf{u}=-\tfrac{5}{13}i+\tfrac{12}{13}j$ is the unit vector in the same direction as $\mathbf{v}=\langle -5,12\rangle$.
+
+*Source note:* The printed text states this final coefficient as $\tfrac{5}{13}$, but $\mathbf{v}$ terminates in Quadrant II, so its horizontal component must be negative — matching the computation above; corrected here.
 
 ### Performing Operations with Vectors in Terms of $i$ and $j$
 

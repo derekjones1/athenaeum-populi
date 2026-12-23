@@ -117,7 +117,7 @@ This gives the solutions $\theta=\tfrac{\pi}{6}$ and $\theta=\tfrac{5\pi}{6},$ w
 
 $$\begin{array}{rcl}A&=&\text{circle}-\text{cardioid}\\[6pt]&=&\displaystyle\tfrac{1}{2}\int_{\pi/6}^{5\pi/6}[6\sin\theta]^2\,d\theta-\tfrac{1}{2}\int_{\pi/6}^{5\pi/6}[2+2\sin\theta]^2\,d\theta\\[10pt]&=&\displaystyle\tfrac{1}{2}\int_{\pi/6}^{5\pi/6}36\sin^2\theta\,d\theta-\tfrac{1}{2}\int_{\pi/6}^{5\pi/6}\left[4+8\sin\theta+4\sin^2\theta\right]d\theta\\[10pt]&=&\displaystyle18\int_{\pi/6}^{5\pi/6}\tfrac{1-\cos(2\theta)}{2}\,d\theta-2\int_{\pi/6}^{5\pi/6}\left[1+2\sin\theta+\tfrac{1-\cos(2\theta)}{2}\right]d\theta\\[10pt]&=&9\left[\theta-\tfrac{\sin(2\theta)}{2}\right]_{\pi/6}^{5\pi/6}-2\left[\tfrac{3\theta}{2}-2\cos\theta-\tfrac{\sin(2\theta)}{4}\right]_{\pi/6}^{5\pi/6}\\[10pt]&=&9\left(\tfrac{5\pi}{6}-\tfrac{\sin2(5\pi/6)}{2}\right)-9\left(\tfrac{\pi}{6}-\tfrac{\sin2(\pi/6)}{2}\right)\\[8pt]&&-\left(3\left(\tfrac{5\pi}{6}\right)-4\cos\tfrac{5\pi}{6}-\tfrac{\sin2(5\pi/6)}{2}\right)+\left(3\left(\tfrac{\pi}{6}\right)-4\cos\tfrac{\pi}{6}-\tfrac{\sin2(\pi/6)}{2}\right)\\[8pt]&=&4\pi.\end{array}$$
 
-*Source note: Where the source names the outer function it prints the circle as $r=3\sin\theta.$ The circle of this example is $r=6\sin\theta,$ as here.*
+*Source note:* Where the source names the outer function it prints the circle as $r=3\sin\theta.$ The circle of this example is $r=6\sin\theta,$ as here.
 
 {{< fillin
   question="Find the area inside the circle $r=4\cos\theta$ and outside the circle $r=2.$ Enter the exact value."
@@ -464,7 +464,7 @@ $\tfrac{4+\pi}{4-\pi}$
 undefined
 {{< /multiplechoice >}}
 
-*Source note: The source’s printed answer to this exercise contradicts itself. The answer here is computed from the formula for $\tfrac{dy}{dx}.$*
+*Source note:* The source’s printed answer to this exercise contradicts itself. The answer here is computed from the formula for $\tfrac{dy}{dx}.$
 
 {{< multiplechoice
   question="For the cardioid $r=1+\sin\theta,$ find the slope of the tangent line when $\theta=\tfrac{\pi}{3}.$"

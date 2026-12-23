@@ -169,7 +169,7 @@ $$
 \begin{array}{rcl}\lim\limits_{(x,y)\to(2,-1)}(2x+3y)&=&\lim\limits_{(x,y)\to(2,-1)}2x+\lim\limits_{(x,y)\to(2,-1)}3y\\[8pt]&=&2\left(\lim\limits_{(x,y)\to(2,-1)}x\right)+3\left(\lim\limits_{(x,y)\to(2,-1)}y\right)\\[8pt]&=&2(2)+3(-1)\\[4pt]&=&1.\end{array}
 $$
 
-*Source note: the source names the difference law for the numerator; the numerator is a sum, so the law used is the sum law.*
+*Source note:* the source names the difference law for the numerator; the numerator is a sum, so the law used is the sum law.
 
 Therefore, according to the quotient law we have
 
@@ -201,7 +201,7 @@ $$f(x,0)=\frac{2x(0)}{3x^2+0^2}=0$$
 
 for any value of $x.$ Therefore the value of $f$ remains constant for any point on the $x$-axis, and as $x$ approaches zero, the function remains fixed at zero.
 
-*Source note: the source writes “as $y$ approaches zero”; on the $x$-axis $y$ is already zero, and it is $x$ that approaches zero.*
+*Source note:* the source writes “as $y$ approaches zero”; on the $x$-axis $y$ is already zero, and it is $x$ that approaches zero.
 
 Next, consider the line $y=x.$ Substituting $y=x$ into $f(x,y)$ gives
 
@@ -365,11 +365,11 @@ $$
   hint="Use the three-part definition of continuity."
 >}}
 
-*Source note: the source’s solution puts a different constant under the radical from the one in the function. The function’s own constant is used here.*
+*Source note:* the source’s solution puts a different constant under the radical from the one in the function. The function’s own constant is used here.
 
 Continuity of a function of any number of variables can also be defined in terms of delta and epsilon. A function of two variables is continuous at a point $(x_0,y_0)$ in its domain if for every $\varepsilon>0$ there exists a $\delta>0$ such that, whenever $\sqrt{(x-x_0)^2+(y-y_0)^2}<\delta$ it is true, $|f(x,y)-f(x_0,y_0)|<\varepsilon.$ This definition can be combined with the formal definition (that is, the *epsilon–delta definition*) of continuity of a function of one variable to prove the following theorems:
 
-*Source note: the source writes $f(a,b)$ in the last inequality; the point in this definition is $(x_0,y_0),$ so the value is $f(x_0,y_0).$*
+*Source note:* the source writes $f(a,b)$ in the last inequality; the point in this definition is $(x_0,y_0),$ so the value is $f(x_0,y_0).$
 
 {{< callout type="info" >}}
 **The Sum of Continuous Functions Is Continuous**
@@ -444,7 +444,7 @@ $$
 \begin{array}{l}\lim\limits_{(x,y,z)\to(4,1,-3)}(2x+5y-z)\\[8pt]\quad=2\left(\lim\limits_{(x,y,z)\to(4,1,-3)}x\right)+5\left(\lim\limits_{(x,y,z)\to(4,1,-3)}y\right)-\left(\lim\limits_{(x,y,z)\to(4,1,-3)}z\right)\\[8pt]\quad=2(4)+5(1)-(-3)\\[4pt]\quad=16.\end{array}
 $$
 
-*Source note: the source names the constant law here; the step takes the factors $2$ and $5$ outside their limits, which is the constant multiple law.*
+*Source note:* the source names the constant law here; the step takes the factors $2$ and $5$ outside their limits, which is the constant multiple law.
 
 Since this is nonzero, we next find the limit of the numerator. Using the product law, difference law, constant multiple law, and identity law,
 
@@ -484,7 +484,7 @@ $$
 - **open set** — a set $S$ that contains none of its boundary points
 - **region** — an open, connected, nonempty subset of $\mathbb{R}^2$
 
-*Source note: in the entry for an interior point, the source’s glossary prints “is a boundary point”; the condition it goes on to state is the one for an interior point.*
+*Source note:* in the entry for an interior point, the source’s glossary prints “is a boundary point”; the condition it goes on to state is the one for an interior point.
 
 ## Practice
 
@@ -644,7 +644,7 @@ the limit exists
 the limit does not exist
 {{< /multiplechoice >}}
 
-*Source note: the source asks for the values along the paths in one exercise and for the limit in the next. Here the two are joined, and the value along the path is worked out for this page.*
+*Source note:* the source asks for the values along the paths in one exercise and for the limit in the next. Here the two are joined, and the value along the path is worked out for this page.
 
 {{< fillin
   question="Evaluate $\lim_{(x,y)\to(0,0)}\tfrac{x^2y}{x^4+y^2}$ by determining the value the function approaches along the indicated paths. Find the value the function approaches along the path $y=x^2.$"
@@ -663,7 +663,7 @@ the limit exists
 the limit does not exist
 {{< /multiplechoice >}}
 
-*Source note: these two items join two exercises of the source in the same way, and the value along the path is worked out for this page.*
+*Source note:* these two items join two exercises of the source in the same way, and the value along the path is worked out for this page.
 
 {{< apfigure kind="space" >}}
 {"ariaLabel":"A surface over the square from −1 to 1 in x and in y, inside a box whose height runs from 0 to 10. The surface is low at the edges of the square and climbs steeply toward the middle, where it is cut off by the top of the box in a circle around the z-direction.","unit":100,"projection":{"x":[-22.4,1.35],"y":[30,1.05],"z":[90,0.12]},"boxes":[{"from":[-1,-1,0],"to":[1,1,10],"hidden":"dashed","ticks":[{"edge":"*00","step":0.5,"along":"-y","offset":[-6,17],"label":"x"},{"edge":"1*0","step":0.5,"along":"x","label":"y"},{"edge":"00*","step":5,"along":"-x","offset":[-13,1],"label":"z"},{"edge":"*00","step":0.1,"along":"-y","length":2.5,"labels":false},{"edge":"1*0","step":0.1,"along":"x","length":2.5,"labels":false},{"edge":"00*","step":1,"along":"-x","length":2.5,"labels":false}]}],"surfaces":[{"x":"(0.316228(1-u)+u/((abs(cos(v))+abs(sin(v))+abs(abs(cos(v))-abs(sin(v))))/2))*cos(v)","y":"(0.316228(1-u)+u/((abs(cos(v))+abs(sin(v))+abs(abs(cos(v))-abs(sin(v))))/2))*sin(v)","z":"1/(0.316228(1-u)+u/((abs(cos(v))+abs(sin(v))+abs(abs(cos(v))-abs(sin(v))))/2))^2","u":[0,1],"v":[0,"2pi"],"samples":[48,136],"mesh":[10,32]}],"circles":[{"at":[0,0,10],"r":0.316228,"plane":"xy","fill":0.25}]}
@@ -787,7 +787,7 @@ hyperbola
   hint="Set $z$ equal to $c,$ square both sides, and collect the terms in $x$ and $y$ on one side."
 >}}
 
-*Source note: the radius and the equation in the source’s answer do not follow from the function. The equation is corrected here.*
+*Source note:* the radius and the equation in the source’s answer do not follow from the function. The equation is corrected here.
 
 {{< fillin
   question="What is the maximum value of $z$ for $z=\sqrt{9-x^2-y^2}?$"

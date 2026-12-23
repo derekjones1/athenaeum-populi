@@ -86,7 +86,7 @@ $$|a_{N+1}|+|a_{N+2}|+|a_{N+3}|+\cdots$$
 
 diverges, and therefore the series $\sum_{n=1}^{\infty}|a_n|$ diverges.
 
-*Source note: in the proof of part ii., the source leaves out the three limit signs, prints the subscript $n+1$ as “$n-$” in the two inequalities between terms, keeps the absolute value bars in the line that begins “It follows that,” so that it repeats the line before it, and begins its last sentence at the displayed series; the limits, the subscripts, and the opening words “In the same way, the series” are supplied here, and those bars are removed.*
+*Source note:* in the proof of part ii., the source leaves out the three limit signs, prints the subscript $n+1$ as “$n-$” in the two inequalities between terms, keeps the absolute value bars in the line that begins “It follows that,” so that it repeats the line before it, and begins its last sentence at the displayed series; the limits, the subscripts, and the opening words “In the same way, the series” are supplied here, and those bars are removed.
 
 For part iii. we show that the test does not provide any information if $\rho=1$ by considering the *p*-series $\sum_{n=1}^{\infty}1/n^p.$ For any real number $p,$
 
@@ -168,7 +168,7 @@ The expression on the right-hand side is a geometric series. As in the ratio tes
 
 $$\rho=\lim_{n\to\infty}\sqrt[n]{\left|\tfrac{1}{n^p}\right|}=\lim_{n\to\infty}\tfrac{1}{n^{p/n}}.$$
 
-*Source note: in the paragraph above this equation, the source prints $\rho\ge1$ as the condition for divergence, which contradicts its next sentence and the theorem below.*
+*Source note:* in the paragraph above this equation, the source prints $\rho\ge1$ as the condition for divergence, which contradicts its next sentence and the theorem below.
 
 To evaluate this limit, we use the natural logarithm function. Doing so, we see that
 
@@ -284,7 +284,7 @@ Step 2. The series is alternating. Since we are interested in absolute convergen
 
 $$\sum_{n=1}^{\infty}\tfrac{3n+1}{n!}.$$
 
-*Source note: the source prints a different series here, with terms $\tfrac{3n}{(n+1)!};$ the absolute values of the given terms, which step 4 uses, are the ones shown.*
+*Source note:* the source prints a different series here, with terms $\tfrac{3n}{(n+1)!};$ the absolute values of the given terms, which step 4 uses, are the ones shown.
 
 Step 3. The series is not similar to a *p*-series or geometric series.
 
@@ -294,7 +294,7 @@ $$\lim_{n\to\infty}\cfrac{(3(n+1)+1)/(n+1)!}{(3n+1)/n!}=\lim_{n\to\infty}\tfrac{
 
 Therefore, this series converges, and we conclude that the original series converges absolutely, and thus converges.
 
-*Source note: the source writes the numerator of the $(n+1)\text{st}$ term as $3(n+1),$ which becomes $3n+3;$ replacing $n$ by $n+1$ in $3n+1$ gives $3n+4.$ The limit is the same.*
+*Source note:* the source writes the numerator of the $(n+1)\text{st}$ term as $3(n+1),$ which becomes $3n+3;$ replacing $n$ by $n+1$ in $3n+1$ gives $3n+4.$ The limit is the same.
 
 c. Step 1. The series is not a familiar series.
 
@@ -568,7 +568,7 @@ the test is inconclusive
   hint="Find $\rho$ in terms of $x,$ and solve the inequality."
 >}}
 
-*Source note: the source’s answer also takes in values of $x$ where the ratio test is inconclusive; the answer here holds only those where the test itself gives convergence, which is what the question asks.*
+*Source note:* the source’s answer also takes in values of $x$ where the ratio test is inconclusive; the answer here holds only those where the test itself gives convergence, which is what the question asks.
 
 {{< fillin
   question="The $k\text{th}$ term of the series $\sum_{k=1}^{\infty}\tfrac{x^k}{k!}$ has a factor $x^k.$ Find the range of $x$ for which the ratio test implies that the series converges. Enter the set of $x$ where the ratio test gives $\rho<1,$ in interval notation."
@@ -817,7 +817,7 @@ only $x>2\ln2$
 no $x>0$
 {{< /multiplechoice >}}
 
-*Source note: the source states this test without requiring positive, decreasing terms, and it can fail without them; the source also asks for a proof of an upper bound on $a_{2n}/a_n$ that does not hold for every $n,$ and that request is left out here.*
+*Source note:* the source states this test without requiring positive, decreasing terms, and it can fail without them; the source also asks for a proof of an upper bound on $a_{2n}/a_n$ that does not hold for every $n,$ and that request is left out here.
 
 The following series converge by the ratio test. Use summation by parts, $\sum_{k=1}^na_k(b_{k+1}-b_k)=[a_{n+1}b_{n+1}-a_1b_1]-\sum_{k=1}^nb_{k+1}(a_{k+1}-a_k),$ to find the sum of the given series.
 

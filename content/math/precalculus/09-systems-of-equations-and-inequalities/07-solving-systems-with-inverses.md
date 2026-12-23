@@ -264,7 +264,9 @@ $$\left[\begin{array}{cc|cc}3&6&1&0\\1&2&0&1\end{array}\right]$$
 
    $$\left[\begin{array}{cc|cc}1&2&0&1\\0&0&1&-3\end{array}\right]$$
 
-3. There is nothing further we can do. The zeros in row 2 indicate that this matrix has no inverse. *(Source note: the pinned CNXML prints this step's two augmented matrices with an internal arithmetic inconsistency — its "switch row 1 and row 2" line shows row 1 becoming $\begin{bmatrix}1&3\end{bmatrix}$ rather than $\begin{bmatrix}1&2\end{bmatrix}$, and the matrices that follow do not reduce from either reading by the stated row operation. The two augmented matrices above are the correct row reduction of $A$; the conclusion — $\det A=3(2)-6(1)=0$, so $A$ has no inverse — is unaffected and matches the source's own final sentence.)*
+3. There is nothing further we can do. The zeros in row 2 indicate that this matrix has no inverse.
+
+   *Source note:* The pinned CNXML prints this step's two augmented matrices with an internal arithmetic inconsistency — its "switch row 1 and row 2" line shows row 1 becoming $\begin{bmatrix}1&3\end{bmatrix}$ rather than $\begin{bmatrix}1&2\end{bmatrix}$, and the matrices that follow do not reduce from either reading by the stated row operation. The two augmented matrices above are the correct row reduction of $A$; the conclusion — $\det A=3(2)-6(1)=0$, so $A$ has no inverse — is unaffected and matches the source's own final sentence.
 
 ### Finding the Multiplicative Inverse of $3\times3$ Matrices
 

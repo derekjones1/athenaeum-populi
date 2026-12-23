@@ -172,7 +172,7 @@ We can approximate $(1.01)^3$ by evaluating $L(0.01)$ when $n=3.$ We conclude th
 
 $$(1.01)^3=f(0.01)\approx L(0.01)=1+3(0.01)=1.03.$$
 
-*Source note: the source writes $(1.01)^3=f(1.01);$ since $f(x)=(1+x)^3,$ it reads $f(0.01)$ here.*
+*Source note:* the source writes $(1.01)^3=f(1.01);$ since $f(x)=(1+x)^3,$ it reads $f(0.01)$ here.
 
 {{< apfigure kind="graph" >}}
 {"ariaLabel":"Panel (a): the graph of f(x) = (1 + x)³ for x from about −2 to 0.4, an S-shaped curve that rises from about (−2, −0.94), flattens at (−1, 0), and climbs steeply through (0, 1), with the line L(x) = 1 + 3x running from (−0.67, −1) to about (0.65, 2.95) and touching the curve at the marked point (0, 1). A small box is drawn around the point of tangency.","caption":"(a)","xMin":-2.3,"xMax":2.4,"yMin":-1.4,"yMax":3.3,"unit":55,"grid":false,"tickLabels":true,"polynomials":[{"coeffs":[1,3,3,1],"from":-1.98,"to":0.43,"arrows":false}],"segments":[{"from":[-0.6667,-1],"to":[0.65,2.95]}],"polylines":[{"through":[[-0.27,0.8],[0.29,0.8],[0.29,1.22],[-0.27,1.22],[-0.27,0.8]]}],"points":[{"at":[0,1],"label":"(0, 1)","labelSide":"ne","labelNudge":[12,-6]}],"texts":[{"at":[1.05,2.7],"text":"L(x) = 1 + 3x"},{"at":[-1.5,0.7],"text":"f(x) = (1 + x)³","anchor":"middle"}]}

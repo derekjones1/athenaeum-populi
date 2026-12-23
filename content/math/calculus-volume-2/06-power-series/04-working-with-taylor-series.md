@@ -166,7 +166,7 @@ For $n$ even, this term is zero. For $n$ odd, this term is $\tfrac{x^n}{n!}.$ Th
 
 $$\sum_{n=0}^{\infty}\tfrac{x^{2n+1}}{(2n+1)!}=x+\tfrac{x^3}{3!}+\tfrac{x^5}{5!}+\cdots.$$
 
-*Source note: The source leaves the factor $\tfrac{1}{2}$ out of the $n\text{th}$ term, and so prints twice the term for $n$ odd. The series it arrives at is right.*
+*Source note:* The source leaves the factor $\tfrac{1}{2}$ out of the $n\text{th}$ term, and so prints twice the term for $n$ odd. The series it arrives at is right.
 
 {{< fillin
   question="Find the Maclaurin series for $\sin(x^2).$ Enter the series in sigma notation."
@@ -203,7 +203,7 @@ $\sum_{n=0}^{\infty}\tfrac{(-1)^n}{n!}\,\tfrac{1\cdot3\cdot5\cdots(2n+1)}{2^n}x^
 $\sum_{n=0}^{\infty}\tfrac{(-1)^n}{n!}\,\tfrac{1\cdot3\cdot5\cdots(2n+1)}{2^{n+1}}x^n$
 {{< /multiplechoice >}}
 
-*Source note: The source’s printed answer repeats the sum from the example above, which belongs to $\tfrac{1}{\sqrt{1+x}},$ and not to the function asked about. The answer here comes from the source’s own hint.*
+*Source note:* The source’s printed answer repeats the sum from the example above, which belongs to $\tfrac{1}{\sqrt{1+x}},$ and not to the function asked about. The answer here comes from the source’s own hint.
 
 In this example, we differentiated a known Taylor series to construct a Taylor series for another function. The ability to differentiate power series term by term makes them a powerful tool for solving differential equations. We now show how this is accomplished.
 
@@ -235,7 +235,7 @@ If $y$ satisfies the differential equation, then
 
 $$c_0+c_1x+c_2x^2+c_3x^3+\cdots=c_1+2c_2x+3c_3x^2+4c_4x^3+\cdots.$$
 
-*Source note: In the last term of this equation the source prints $c_3$ where its own derivative above has $c_4.$*
+*Source note:* In the last term of this equation the source prints $c_3$ where its own derivative above has $c_4.$
 
 Using the [Uniqueness of Power Series](/math/calculus-volume-2/06-power-series/02-properties-of-power-series/) theorem on the uniqueness of power series representations, we know that these series can only be equal if their coefficients are equal. Therefore,
 
@@ -371,7 +371,7 @@ The sum of the first four terms is approximately $0.74.$ By the alternating seri
   hint="Integrate the series for $\cos\sqrt{x}$ term by term from $0$ to $1,$ and compare the first term you leave out with the error allowed."
 >}}
 
-*Source note: The value the source prints for this definite integral, $0.514,$ is not within $0.01$ of it. The answer here is the partial sum of the source’s own series.*
+*Source note:* The value the source prints for this definite integral, $0.514,$ is not within $0.01$ of it. The answer here is the partial sum of the source’s own series.
 
 As mentioned above, the integral $\int e^{-x^2}dx$ arises often in probability theory. Specifically, it is used when studying data sets that are normally distributed, meaning the data values lie under a bell-shaped curve. For example, if a set of data values is normally distributed with mean $\mu$ and standard deviation $\sigma,$ then the probability that a randomly chosen value lies between $x=a$ and $x=b$ is given by
 
@@ -385,7 +385,7 @@ $$\tfrac{1}{\sigma\sqrt{2\pi}}\int_a^be^{-(x-\mu)^2/(2\sigma^2)}dx.$$
 
 *If data values are normally distributed with mean $\mu$ and standard deviation $\sigma,$ the probability that a randomly selected data value is between $a$ and $b$ is the area under the curve $y=\tfrac{1}{\sigma\sqrt{2\pi}}e^{-(x-\mu)^2/(2\sigma^2)}$ between $x=a$ and $x=b.$*
 
-*Source note: The source’s art labels the left end of the interval $\alpha,$ where its text and caption call it $a.$*
+*Source note:* The source’s art labels the left end of the interval $\alpha,$ where its text and caption call it $a.$
 
 To simplify this integral, we typically let $z=\tfrac{x-\mu}{\sigma}.$ This quantity $z$ is known as the $z$ score of a data value. With this simplification, the integral above becomes
 
@@ -417,7 +417,7 @@ Using the first six terms, we estimate that the probability is approximately $0.
 
 $$\tfrac{1}{\sqrt{2\pi}}\,\tfrac{2^{13}}{13\cdot2^6\cdot6!}\approx0.00546.$$
 
-*Source note: The source asks for six terms, and its error bound is the one for six terms, but it prints the estimate that five terms give, $0.4922.$ The estimate here is the one for six terms.*
+*Source note:* The source asks for six terms, and its error bound is the one for six terms, but it prints the estimate that five terms give, $0.4922.$ The estimate here is the one for six terms.
 
 **Analysis**
 
@@ -491,7 +491,7 @@ $$\tfrac{\pi k^2}{2}(1+k^2+k^4+\cdots)=\tfrac{\pi k^2}{2}\cdot\tfrac{1}{1-k^2},$
 
 which is small for $k$ small.
 
-*Source note: In the integral to consider, the source keeps the term $1$ that the first-order estimate already counts, and with it the bound does not hold. In the line after it, the source prints $1.3$ for $1\cdot3$ and joins two equal expressions with $<.$*
+*Source note:* In the integral to consider, the source keeps the term $1$ that the first-order estimate already counts, and with it the bound does not hold. In the line after it, the source prints $1.3$ for $1\cdot3$ and joins two equal expressions with $<.$
 
 b. For larger values of $\theta_{\text{max}},$ we can approximate $T$ by using more terms in the integrand. By using the first two terms in the integral, we arrive at the estimate
 
@@ -598,7 +598,7 @@ $\sum_{n=0}^{\infty}2^{1-2n}\tbinom{-1/2}{n}(x-4)^n$
   hint="Write $(1+4x)^{4/3}=(1+4x)(1+4x)^{1/3},$ and collect the products that have the same power of $x.$"
 >}}
 
-*Source note: The source’s printed answer goes on to a sixth term. That term comes from multiplying a series that has been cut off, and it is not the next term of the expansion, so it is not asked for.*
+*Source note:* The source’s printed answer goes on to a sixth term. That term comes from multiplying a series that has been cut off, and it is not the next term of the expansion, so it is not asked for.
 
 {{< fillin
   question="Use the expansion $(1+x)^{1/3}=1+\tfrac{1}{3}x-\tfrac{1}{9}x^2+\tfrac{5}{81}x^3-\tfrac{10}{243}x^4+\cdots$ to write the first five terms (not necessarily a quartic polynomial) of $(x^2+6x+10)^{1/3}$ at $a=-3.$ Enter the five terms as a sum, without an ellipsis."
@@ -686,7 +686,7 @@ $\sum_{n=0}^{\infty}\tbinom{-1/2}{n}\tfrac{x^{2n+1}}{2n+1}$
 $\sum_{n=0}^{\infty}\tbinom{-1/2}{n}x^{2n+1}$
 {{< /multiplechoice >}}
 
-*Source note: The source writes the coefficients of $f$ with a different binomial symbol and a factorial, which do not give the series of $\tfrac{1}{\sqrt{1-t^2}},$ and its printed answer carries the same coefficients. The coefficients here come from the definition of the binomial series.*
+*Source note:* The source writes the coefficients of $f$ with a different binomial symbol and a factorial, which do not give the series of $\tfrac{1}{\sqrt{1-t^2}},$ and its printed answer carries the same coefficients. The coefficients here come from the definition of the binomial series.
 
 {{< fillin
   question="Find the Maclaurin series of $F(x)=\int_0^x\tfrac{\ln(1+t)}{t}dt$ by integrating the Maclaurin series of $f$ term by term, where $f(t)=\sum_{n=0}^{\infty}(-1)^n\tfrac{t^n}{n+1}.$ Enter the series in sigma notation."
@@ -782,7 +782,7 @@ $(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0$
   hint="The initial conditions give $a_0$ and $a_1.$ Each later coefficient comes from the two before it."
 >}}
 
-*Source note: The values the source prints for these coefficients do not satisfy the relation it derives. The values here are computed from that relation.*
+*Source note:* The values the source prints for these coefficients do not satisfy the relation it derives. The values here are computed from that relation.
 
 ### Use Taylor series to evaluate nonelementary integrals
 
@@ -834,7 +834,7 @@ $(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0$
   hint="Factor $\sqrt{x}$ out of the integrand, multiply it into each term of the polynomial, and integrate the powers of $x.$"
 >}}
 
-*Source note: The source prints the denominator of the $x^4$ term in this exercise as $2{,}128;$ its own solution, and the same approximation earlier in the set, have $128.$*
+*Source note:* The source prints the denominator of the $x^4$ term in this exercise as $2{,}128;$ its own solution, and the same approximation earlier in the set, have $128.$
 
 {{< fillin
   question="Use the approximation $T\approx2\pi\sqrt{\tfrac{L}{g}}\left(1+\tfrac{k^2}{4}\right)$ to approximate the period of a pendulum having length $10$ meters and maximum angle $\theta_{\text{max}}=\tfrac{\pi}{6}$ where $k=\sin\left(\tfrac{\theta_{\text{max}}}{2}\right).$ Take $g=9.8$ meters per second squared. Enter the period in seconds, rounded to three decimal places."
@@ -852,7 +852,7 @@ $(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0$
   hint="This estimate does not use the maximum angle."
 >}}
 
-*Source note: The source’s exercise does not give a value for $g.$ The value used here is the one in its solution.*
+*Source note:* The source’s exercise does not give a value for $g.$ The value used here is the one in its solution.
 
 {{< fillin
   question="Evaluate $\int_0^{\pi/2}\sin^4\theta\,d\theta$ in the approximation $T=4\sqrt{\tfrac{L}{g}}\int_0^{\pi/2}\left(1+\tfrac{1}{2}k^2\sin^2\theta+\tfrac{3}{8}k^4\sin^4\theta+\cdots\right)d\theta.$ Enter the exact value of $\int_0^{\pi/2}\sin^4\theta\,d\theta.$"
@@ -870,6 +870,6 @@ $(n+2)(n+1)a_{n+2}-(n+1)a_{n+1}+a_n=0$
   hint="Multiply the last term’s coefficient by the integral of $\sin^4\theta,$ and then account for the factor $2\pi$ taken out in front."
 >}}
 
-*Source note: The coefficient of $k^4$ in the source’s printed estimate does not follow from the integral it gives. The answer here does.*
+*Source note:* The coefficient of $k^4$ in the source’s printed estimate does not follow from the integral it gives. The answer here does.
 
 <small>This section is adapted from [Calculus Volume 2, Section 6.4: Working with Taylor Series](https://openstax.org/books/calculus-volume-2/pages/6-4-working-with-taylor-series) by Gilbert Strang and Edwin “Jed” Herman, © OpenStax, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Access the original for free at [openstax.org](https://openstax.org/details/books/calculus-volume-2). Changes: The three source figures are recreated as apfigure specs, drawn in one colour, with roots, fractions, and exponents in the labels set on one line; the left end of the shaded interval under the normal curve is labeled as the text names it, with a note. Equation numbers are dropped, and cross-references to numbered equations, tables, figures, and examples are reworded to name the thing or point to it in place. The list of derivatives of $(1+x)^r$ and their values at $0$ is set as two displays, and the long display in the probability example is broken across lines. A missing factor in the $n\text{th}$ term of the series for $\sinh x,$ a wrong subscript in the first differential equation example, the estimate in the probability example, and the integral, the product, and the inequality sign in the argument about small $k$ in the pendulum example are corrected, each with a note. Each checkpoint is an interactive component. The answers to the checkpoints on $\tfrac{1}{(1+x)^{3/2}}$ and on the definite integral of $\cos\sqrt{x}$ are corrected, with notes; the second states how many terms to use and how to round, and the series for the indefinite integral is asked without its constant. The recurrence in the hint to the checkpoint on $y'=2y$ is corrected, and the hint to the checkpoint on $\cos\sqrt{x}$ names the example it cites. The hints to the second question of that checkpoint and to the accuracy question of the checkpoint on test scores were written for this page. The checkpoint on test scores carries the mean and standard deviation of the example before it, and its estimate and its accuracy are asked separately. Selected end-of-section exercises are adapted into interactive practice, grouped under the section’s objectives, each exercise’s instruction carried in its own stem, with a note on the form of the answer, a rounding instruction where the answer is rounded, and the [T] technology marker dropped. Series with binomial coefficients are asked as multiple choice. The hint the source prints inside the exercise on $\sqrt{2x-x^2}$ is that item’s hint; the other practice hints were written for this page. Comparisons with calculator values, plots of partial sums, and the comparison of the two pendulum periods are not asked. The exercises on $(1+4x)^{4/3},$ on $\sin^{-1}x,$ on the coefficients for $y''-y'+y=0,$ and on the improved pendulum estimate have corrected answers, and the exercise on $\int_0^{1/4}\sqrt{x-x^2}\,dx$ a corrected denominator, each with a note. The exercise on $(1{,}001)^{1/3}$ asks for the estimate from the fewest terms that meet its error bound, where the source’s solution works a fourth-degree one. The exercise on $\tfrac{\pi}{2}$ prints the polynomial of degree $8$ that the source’s solution derives. The exercises on $\tan x,$ $e^x\cos x,$ $\sec^2x,$ and $\tfrac{\tan\sqrt{x}}{\sqrt{x}}$ ask for exactly the number of nonzero terms that the source’s answer prints, where the source asks for at least three; the source’s remark that the terms need not make a quadratic polynomial says cubic where four terms are asked, and is left out of the last. The exercise on $2^{1/3}$ writes its product with a multiplication dot, where the source prints a decimal point. In the exercise on $\tfrac{\sin t}{t}$ the polynomial is named $P_8$ and written in $t,$ the remainder estimate is written with $|t-a|$ in place of $|x-a|,$ and its remainder and its integral are asked separately; the value of $g$ in the pendulum exercise is supplied from the source’s solution, with a note. The formula for the coefficients of $f''=-f$ is asked for the even ones, the odd ones being given. The exercises the source leaves without an answer are not included.</small>

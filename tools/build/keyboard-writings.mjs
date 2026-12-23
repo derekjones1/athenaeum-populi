@@ -26,6 +26,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { chromium, expect } from '@playwright/test';
 import { focusMathField, gotoBuiltPage } from '../../tests/helpers.mjs';
+import { fieldSettings } from '../../assets/js/lib/math/field-settings.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const FIXTURE = `${root}assets/js/lib/math/keyboard-writings.json`;
@@ -50,18 +51,29 @@ try {
   const page = await browser.newPage({ baseURL: base });
   await gotoBuiltPage(page, PAGE);
   await focusMathField(page, page.locator('fill-in math-field').first());
+  // MathLive's own shortcuts, before the page's field changed them.
+  const defaults = await page.evaluate(() => {
+    const el = document.body.appendChild(document.createElement('math-field'));
+    const shortcuts = { ...el.inlineShortcuts };
+    el.remove();
+    return shortcuts;
+  });
   for (const entry of cases) {
-    // A new field each time, set as fill-in.js sets the page's own: MathLive
-    // remembers the last keystrokes, and a cleared field reads them on.
-    await page.evaluate(() => {
+    const settings = fieldSettings({ answer: entry.key, question: entry.question, form: entry.form }, defaults);
+    // A new field each time, set as fill-in.js sets an item with this key
+    // (field-settings.mjs): MathLive remembers the last keystrokes, and a
+    // cleared field reads them on.
+    await page.evaluate(({ inlineShortcuts, smartSuperscript, scientificNotationTemplate }) => {
       const model = document.querySelector('fill-in math-field:not(#recorder)');
       document.querySelector('#recorder')?.remove();
       const el = document.createElement('math-field');
       el.id = 'recorder';
       model.parentElement.prepend(el);
-      el.inlineShortcuts = { ...model.inlineShortcuts };
+      el.inlineShortcuts = inlineShortcuts;
+      if (!smartSuperscript) el.smartSuperscript = false;
       el.focus();
-    });
+      el.constructor.scientificNotationTemplate = scientificNotationTemplate;
+    }, settings);
     const field = page.locator('#recorder');
     await expect.poll(() => field.evaluate((el) => document.activeElement === el)).toBe(true);
     for (const key of entry.keys) {

@@ -92,7 +92,7 @@ $$
   hint="Let $u=3e^x-2.$"
 >}}
 
-*Source note: the source’s answer to this checkpoint omits the constant of integration, $+C,$ that an indefinite integral carries.*
+*Source note:* the source’s answer to this checkpoint omits the constant of integration, $+C,$ that an indefinite integral carries.
 
 ### Example: Using Substitution with an Exponential Function
 
@@ -120,7 +120,7 @@ $$
   hint="Let $u=x^4.$"
 >}}
 
-*Source note: the source’s answer to this checkpoint omits the constant of integration, $+C,$ that an indefinite integral carries.*
+*Source note:* the source’s answer to this checkpoint omits the constant of integration, $+C,$ that an indefinite integral carries.
 
 As mentioned at the beginning of this section, exponential functions are used in many real-life applications. The number $e$ is often associated with compounded or accelerating growth, as we have seen in earlier sections about the derivative. Although the derivative represents a rate of change or a growth rate, the integral represents the total change or the total growth. Let’s look at an example in which integration of an exponential function solves a common business application.
 

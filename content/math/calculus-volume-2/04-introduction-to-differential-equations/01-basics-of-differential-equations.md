@@ -296,7 +296,7 @@ a. We already know the velocity function for this problem is $v(t)=-9.8t+10.$ Th
 
 $$s'(t)=-9.8t+10,\quad s(0)=3.$$
 
-*Source note: the source’s sentence stops at “is,” and the initial-value problem it announces is missing; the page writes it from the velocity function and the initial height the sentence before gives.*
+*Source note:* the source’s sentence stops at “is,” and the initial-value problem it announces is missing; the page writes it from the velocity function and the initial height the sentence before gives.
 
 To solve the initial-value problem, we first find the antiderivatives:
 
@@ -584,7 +584,7 @@ reaches neither
   hint="On each planet, find the velocity function, the time at which the velocity is zero, and the height gained by that time. Subtract before you round."
 >}}
 
-*Source note: the source’s question gives Earth’s value of $g$ for Mars and does not name Earth, and its printed answer differs from the value the stated accelerations give; the key here is the value they give.*
+*Source note:* the source’s question gives Earth’s value of $g$ for Mars and does not name Earth, and its printed answer differs from the value the stated accelerations give; the key here is the value they give.
 
 {{< fillin
   question="A car on the freeway accelerates according to $a=15\cos(\pi t),$ where $t$ is measured in hours, and it has an initial speed of $50$ mph. Find the expression for the distance the car has traveled in time $t,$ assuming an initial distance of $0.$ Enter the distance in miles as an expression in $t.$"
@@ -593,7 +593,7 @@ reaches neither
   hint="Solve one initial-value problem for the velocity and a second one for the distance. Each has its own constant."
 >}}
 
-*Source note: the constant term in the source’s printed answer does not make the distance zero at $t=0;$ the key here meets that condition.*
+*Source note:* the constant term in the source’s printed answer does not make the distance zero at $t=0;$ the key here meets that condition.
 
 {{< fillin
   question="A car on the freeway accelerates according to $a=15\cos(\pi t),$ where $t$ is measured in hours, and it has an initial speed of $50$ mph. Assuming an initial distance of $0,$ how long does it take the car to travel $100$ miles? Enter the time in hours."
@@ -603,7 +603,7 @@ reaches neither
   hint="Find the distance as a function of $t,$ set it equal to $100,$ and use a calculator to find where the two sides agree."
 >}}
 
-*Source note: the source’s printed time comes from its expression for the distance, which is not zero at $t=0;$ the key here comes from the expression that is.*
+*Source note:* the source’s printed time comes from its expression for the distance, which is not zero at $t=0;$ the key here comes from the expression that is.
 
 {{< fillin
   question="Solve $y'=e^{kt}$ with the initial condition $y(0)=0$ and solve $y'=1$ with the same initial condition. As $k$ approaches $0,$ what do you notice? Enter the solution of $y'=e^{kt}$ in terms of $k$ and $t.$"
@@ -619,7 +619,7 @@ reaches neither
   hint="Integrate both sides, then use the initial condition to find the constant of integration."
 >}}
 
-*Source note: the source’s printed answer writes this second solution in a different variable from the first; the page keeps one variable for both.*
+*Source note:* the source’s printed answer writes this second solution in a different variable from the first; the page keeps one variable for both.
 
 ### Identify whether a given function is a solution to a differential equation or an initial-value problem
 

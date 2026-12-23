@@ -99,6 +99,18 @@ Before writing:
        fill-in's key or a multiple-choice key written as mathematics, on
        every book (December 20, 2026: 59 such clauses
        in six finished books were reworded).
+     - **A note on its own line is written `*Source note:* The …`**: the
+       label alone in italics, colon inside, then the sentence in roman.
+       Any other form that starts a line (`*Source note: the …*`,
+       `**Source note.**`, `*(Source note: …)*`, a bare label) is an error
+       (`tools/lint/source-note-form.mjs`, December 23, 2026) on every page
+       outside its `SOURCE_NOTE_FORM_EXEMPT`, the three life-sciences
+       shelves (Anatomy and Physiology, Biology, Microbiology), which hold
+       older forms. The math shelf was swept that day. A note never starts
+       inside a line of prose: it is a paragraph of its own after the
+       sentence it follows (indented to the item's text inside a list), and
+       the same lint refuses one that does. The key-print lint reads a note
+       in any form.
      - **A one-word typo** — a misspelling, a malformed binomial, a wrong
        journal volume — is corrected in place with no inline note and no
        decisions entry (a mid-sentence note costs the reader more than it

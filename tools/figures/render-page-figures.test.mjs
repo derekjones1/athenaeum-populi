@@ -2,7 +2,7 @@
 // each at the line it starts on (the PNG names the reviewer cites back).
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { extractRenderables } from './render-page-figures.mjs';
+import { extractRenderables, tryShot } from './render-page-figures.mjs';
 
 test('finds multi-line SVGs, fenced and one-line display blocks, with start lines', () => {
   const page = [
@@ -83,4 +83,11 @@ test('a graph-choice option drawn in space keeps its kind', () => {
   ].join('\n');
   const { specs } = extractRenderables(page);
   assert.deepEqual(specs.map((s) => s.kind), ['space', 'graph']);
+});
+
+test('a failed Chrome launch is tried once more, then reported by name, and never ends the run', () => {
+  const run = (failures) => { let calls = 0; const said = []; const ok = tryShot('A601', () => { calls += 1; if (calls <= failures) throw Object.assign(new Error('Command failed\nmore'), { code: 'ETIMEDOUT' }); }, (line) => said.push(line)); return { ok, calls, said }; };
+  assert.deepEqual(run(0), { ok: true, calls: 1, said: [] });
+  assert.deepEqual(run(1), { ok: true, calls: 2, said: [] });
+  assert.deepEqual(run(9), { ok: false, calls: 2, said: ['A601 SHOT ERROR: Command failed (ETIMEDOUT)'] });
 });

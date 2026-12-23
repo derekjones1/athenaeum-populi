@@ -637,7 +637,7 @@ For the following exercises, find the definite or indefinite integral.
   hint="Let $u=\ln x.$"
 >}}
 
-*Source note: the source’s answer to this exercise omits the constant of integration, $+C,$ that an indefinite integral carries.*
+*Source note:* the source’s answer to this exercise omits the constant of integration, $+C,$ that an indefinite integral carries.
 
 ### Define the number $e$ through an integral
 

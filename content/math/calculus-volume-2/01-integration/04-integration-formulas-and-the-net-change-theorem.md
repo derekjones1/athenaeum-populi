@@ -208,7 +208,7 @@ Andrew is 25 mi from his starting point after 1 hour.
   hint="Don’t forget that Andrew’s iceboat moves twice as fast as the wind."
 >}}
 
-*Source note: the source’s sentence gives a formula for the second half hour’s wind speed that differs from its own piecewise definition; the piecewise definition is used, and the sentence is written to match it here.*
+*Source note:* the source’s sentence gives a formula for the second half hour’s wind speed that differs from its own piecewise definition; the piecewise definition is used, and the sentence is written to match it here.
 
 ## Integrating Even and Odd Functions
 
@@ -280,7 +280,7 @@ $$
 
 *The graph shows areas between a curve and the $x$-axis for an odd function.*
 
-*Source note: the source’s graph labels this curve $f(x)=5\sin x;$ the curve it draws, and the function of the example, are $-5\sin x,$ so the label is written $f(x)=-5\sin x$ here.*
+*Source note:* the source’s graph labels this curve $f(x)=5\sin x;$ the curve it draws, and the function of the example, are $-5\sin x,$ so the label is written $f(x)=-5\sin x$ here.
 
 {{< fillin
   question="Integrate the function $\int_{-2}^2x^4\,dx.$"
@@ -420,7 +420,7 @@ Suppose that a particle moves along a straight line with velocity defined by $v(
   hint="Add $d(3)$ to the integral of $2s-6$ from $3$ to $t.$"
 >}}
 
-*Source note: the source’s solution evaluates this piece with a fixed upper limit, $6,$ where the displacement at time $t$ needs the upper limit $t;$ the key here uses the upper limit $t.$*
+*Source note:* the source’s solution evaluates this piece with a fixed upper limit, $6,$ where the displacement at time $t$ needs the upper limit $t;$ the key here uses the upper limit $t.$
 
 {{< fillin
   question="Find the total distance traveled up to $t=6.$ Enter the distance in meters."
@@ -446,7 +446,7 @@ A ball is thrown upward from a height of 1.5 m at an initial speed of 40 m/sec. 
   hint="Integrate the velocity, and use the initial height to fix the constant."
 >}}
 
-*Source note: the source’s answer gives the height’s unit as m/s; a height is measured in meters.*
+*Source note:* the source’s answer gives the height’s unit as m/s; a height is measured in meters.
 
 Water flows into a conical tank with cross-sectional area $\pi x^2$ at height $x$ and volume $\tfrac{\pi x^3}{3}$ up to height $x.$ If water flows into the tank at a rate of 1 m³/min, find the height of water in the tank after 5 min. Find the change in height between 5 min and 10 min.
 

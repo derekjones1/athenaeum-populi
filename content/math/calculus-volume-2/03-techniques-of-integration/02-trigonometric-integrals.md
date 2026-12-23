@@ -295,7 +295,7 @@ Dividing by 2, we arrive at
 
 $$\int\sec^3x\,dx=\tfrac{1}{2}\sec x\tan x+\tfrac{1}{2}\ln|\sec x+\tan x|+C.$$
 
-*Source note: in the choices for the integration by parts, the source writes $du$ without its $dx;$ it is supplied here.*
+*Source note:* in the choices for the integration by parts, the source writes $du$ without its $dx;$ it is supplied here.
 
 {{< fillin
   question="Evaluate $\int\tan^3x\sec^7x\,dx.$"
@@ -354,7 +354,7 @@ $\tfrac{1}{4}\sec^3x\tan x+\tfrac{3}{4}\int\sec^3x\,dx$
 $\tfrac{1}{5}\sec^3x\tan x+\tfrac{4}{5}\int\sec^4x\,dx$
 {{< /multiplechoice >}}
 
-*Source note: the source’s answer leaves out the $dx$ of the integral that remains; the choices here write it.*
+*Source note:* the source’s answer leaves out the $dx$ of the integral that remains; the choices here write it.
 
 ## Key concepts
 
@@ -608,7 +608,7 @@ $-\sin x+\sin(5x)$
   hint="Set aside $\sec^2x,$ write the remaining factor of $\sec^2x$ in terms of $\tan x,$ and let $u=\tan x.$"
 >}}
 
-*Source note: the source’s answer sets the exponent of its secant on $x$ instead of on the secant; the key here moves it.*
+*Source note:* the source’s answer sets the exponent of its secant on $x$ instead of on the secant; the key here moves it.
 
 {{< multiplechoice
   question="For the pair of integrals, determine which one is more difficult to evaluate. Explain your reasoning. The first integral is $\int\tan^{350}x\sec^2x\,dx$ and the second integral is $\int\tan^{350}x\sec x\,dx.$"

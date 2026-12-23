@@ -533,7 +533,7 @@ Therefore, $f(x)$ approaches the horizontal asymptote $y=\tfrac{3}{2}$ as $x\to\
   hint="Divide the numerator and denominator by $|x|.$"
 >}}
 
-*Source note: the source prints the answer as $\pm\sqrt{3},$ the limits as $x\to\infty$ and as $x\to-\infty$ together; the limit asked, as $x\to\infty,$ is $\sqrt{3}.$*
+*Source note:* the source’s answer gives the limits as $x\to\infty$ and as $x\to-\infty$ together, where the question asks only for the limit as $x\to\infty;$ that one limit is the key here.
 
 ## Determining End Behavior for Transcendental Functions
 
@@ -595,7 +595,7 @@ $$\lim\limits_{x\to\infty}\tfrac{2}{e^x}=0=\lim\limits_{x\to\infty}\tfrac{7}{e^x
 
 We conclude that $\lim_{x\to\infty}f(x)=-\tfrac{3}{5},$ and the graph of $f$ approaches the horizontal asymptote $y=-\tfrac{3}{5}$ as $x\to\infty.$ To find the limit as $x\to-\infty,$ use the fact that $e^x\to0$ as $x\to-\infty$ to conclude that $\lim_{x\to-\infty}f(x)=\tfrac{2}{7},$ and therefore the graph of $f$ approaches the horizontal asymptote $y=\tfrac{2}{7}$ as $x\to-\infty.$
 
-*Source note: the source writes this limit as $\lim_{x\to\infty}f(x)=\tfrac{2}{7};$ the limit the sentence finds is the one as $x\to-\infty.$*
+*Source note:* the source writes this limit as $\lim_{x\to\infty}f(x)=\tfrac{2}{7};$ the limit the sentence finds is the one as $x\to-\infty.$
 
 {{< fillin
   question="Find the limit as $x\to\infty$ for $f(x)=\tfrac{(3e^x-4)}{(5e^x+2)}.$"
@@ -613,7 +613,7 @@ We conclude that $\lim_{x\to\infty}f(x)=-\tfrac{3}{5},$ and the graph of $f$ app
   hint="$\lim_{x\to\infty}e^x=\infty$ and $\lim_{x\to-\infty}e^x=0.$"
 >}}
 
-*Source note: the source’s hint for this checkpoint writes $x\to\infty$ under both limits; the second limit, $e^x\to0,$ is the one as $x\to-\infty.$*
+*Source note:* the source’s hint for this checkpoint writes $x\to\infty$ under both limits; the second limit, $e^x\to0,$ is the one as $x\to-\infty.$
 
 ## Guidelines for Drawing the Graph of a Function
 
@@ -753,7 +753,7 @@ To determine the intervals where $f$ is concave up and where $f$ is concave down
 | $(-1,1)$ | $x=0$ | $+/+=+$ | $f$ is concave up. |
 | $(1,\infty)$ | $x=2$ | $+/-=-$ | $f$ is concave down. |
 
-*Source note: the source writes the middle interval as $(-1,-1)$ in the sentence and the table above; the interval between the test points' neighbours $x=-1$ and $x=1$ is $(-1,1).$*
+*Source note:* the source writes the middle interval as $(-1,-1)$ in the sentence and the table above; the interval between the test points' neighbours $x=-1$ and $x=1$ is $(-1,1).$
 
 Combining all this information, we arrive at the graph of $f$ shown below. Note that, although $f$ changes concavity at $x=-1$ and $x=1,$ there are no inflection points at either of these places because $f$ is not continuous at $x=-1$ or $x=1.$
 

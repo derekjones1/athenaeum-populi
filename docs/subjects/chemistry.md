@@ -1695,7 +1695,7 @@ keys", "A numeric key is what this book's own data give")
 against the key `2`. Against a key of `0` a zero typed with decimals
 (`0.000`, `-0.00`) is correct — the same exact zero the page prints as
 0.000 V — and the right number typed with a unit after it (`0 V`, `6 V`)
-is told "Right number — enter it without the unit.", as a measured
+is told "That value is right — enter it without the unit.", as a measured
 quantity is (grader). A stem that prints the zero it is keyed with is a
 sound coincidence, recorded in `SOUND_COINCIDENCES` (17.4 exercise 27 (a)).
 
@@ -3552,7 +3552,7 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
 | `0.67442` | form | "That value is right — now round it to 3 significant figures." |
 | `0.67` | form | "That agrees with the answer as far as it goes — now give it to 3 significant figures." Said of a response written to fewer figures that EQUALS the key rounded to the response's own count of figures |
 | `6.52/128.9/0.0750` written as a fraction | form | "…now finish the calculation and enter just the result, to 3 significant figures." |
-| `0.674 M`, `0.674 mol/L` | unit | "Right number — enter it without the unit." |
+| `0.674 M`, `0.674 mol/L` | unit | "That value is right — enter it without the unit." |
 | `0.676` | incorrect | "Close, but not within rounding of the answer. If you rounded partway through, carry the extra digits through every step and round only the final result. If you looked up a value, such as an atomic mass, use every digit the table prints." Said of a response written to the right count of figures (or a readout that rounds to one) that misses the allowance by one unit of the last figure of a two-figure key, or by up to two of a longer one; never at one figure |
 | `0.6`, `0.774` | incorrect | |
 | `802` against `-802`; `-265` against `265` | incorrect | "The size is right, but the sign is not. Check whether the value should be positive or negative." Said of a response right but for its sign, inside the item's own allowance (or the readout of such a value); no key or allowance changes, and it names no quantity |
@@ -3560,7 +3560,7 @@ What the learner sees, against the key `0.674` under `sig-figs:3 last-digit:1`:
 | `3` against `-3`; `-1` against `1`, under `whole-number` (an oxidation state, a formal charge) | incorrect | "The size is right, but the sign is not. Check whether the value should be positive or negative." — never against a key of 0 |
 | `3-` against `-3`; `4+` against `4`, under `whole-number` (an oxidation state, a formal charge) — the sign typed after the number, as a charge is written | form | "That has its sign after the number. Type the sign first." A sign typed last on another size is plainly incorrect |
 | `0.000`, `-0.00` against `0`, under `whole-number` (a zero from a datum of zero or a definition, 17.4) | correct | the page's own 0.000 V; a nonzero key still refuses `2.0` (form) |
-| `0 V` against `0`; `6 V` against `6`, under `whole-number` | unit | "Right number — enter it without the unit." Read as a measured quantity reads its unit; `6.0 V` against `6` is form, `5 V` incorrect |
+| `0 V` against `0`; `6 V` against `6`, under `whole-number` | unit | "That value is right — enter it without the unit." Read as a measured quantity reads its unit; `6.0 V` against `6` is form, `5 V` incorrect |
 | `4+` against `4`; `3-`, `3−` against `-3`, under `whole-number charge` | correct | a charge written number first, as Section 4.2 writes it |
 | `+4` against `4`; `-3` against `-3`, under `whole-number charge` | form | "That is how an oxidation number is written. A charge is written with its number first, then its sign." |
 | `4` against `4`; `3` against `-3`, under `whole-number charge` | form | "A charge carries its sign: type + or - after its number." — the ion-symbol field's sentence |
@@ -3604,7 +3604,7 @@ Against the pH `4.74` under `decimal-places:2 last-digit:0`:
 | `5` | incorrect | two places short, from fewer than two shown |
 | `4.76` | incorrect | the near-miss sentence: one unit at one place, two from two |
 | `-4.74`; `0.40` against `-0.40` | incorrect | the sign sentence |
-| `4.74 M` | unit | "Right number — enter it without the unit." |
+| `4.74 M` | unit | "That value is right — enter it without the unit." |
 
 A pH has no unit to be a thousand times off in: no thousand sentence.
 

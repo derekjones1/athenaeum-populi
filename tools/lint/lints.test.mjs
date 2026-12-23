@@ -2500,6 +2500,17 @@ test('apfigure rejects bad JSON, a bad kind, and a missing ariaLabel', () => {
     .errors.some((e) => e.includes('non-empty ariaLabel')));
 });
 
+test('a key the graph or space engine does not know is a lint error, on a graphplot grid too', () => {
+  const errors = (kind, spec) => lintHugo(APFIG(kind, JSON.stringify({ ariaLabel: 'x.', ...spec })), SECTION).errors.join('\n');
+  assert.match(errors('graph', { vectors: [{ to: [1, 2] }] }), /apfigure: spec does not build — graph spec: unknown key "vectors"/);
+  assert.match(errors('graph', { points: [{ at: [1, 1], labelOffset: [4, 4] }] }), /points\[0\]: unknown key "labelOffset"/);
+  assert.match(errors('space', { axes: { x: [0, 1], y: [0, 1], z: [0, 1] }, xMin: 0 }), /space spec: unknown key "xMin"/);
+  const plot = (grid) => lintHugo(`{{< graphplot question="Graph the line." ariaLabel="A grid." hint="Plot." >}}\n${JSON.stringify({ answer: { slope: 1, plotPoints: 3 }, grid })}\n{{< /graphplot >}}`, SECTION)
+    .errors.filter((e) => e.includes('unknown key')).length;
+  assert.equal(plot({ xMin: -5, xMax: 5 }), 0);
+  assert.equal(plot({ xMin: -5, xmax: 5 }), 1);
+});
+
 test('apfigure builds every spec through the real engine and reports what fails', () => {
   // bounds inverted — buildGraph itself must reject this
   assert(lintHugo(APFIG('graph', '{"ariaLabel":"x.","xMin":5,"xMax":-5}'), SECTION)

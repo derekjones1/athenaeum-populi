@@ -82,6 +82,9 @@ export function advanceUnits(text) {
   return units
 }
 
+/** Is every character of `text` in the measured table? A lowered `₁` is not: its width is the platform's fallback font's. */
+export const isMeasured = (text) => Array.from(String(text)).every((ch) => W[ch] !== undefined)
+
 /** Headroom for wider sans-serif fallbacks (DejaVu ≈ +8%) in the fit pass. */
 const FIT_SAFETY = 1.1
 

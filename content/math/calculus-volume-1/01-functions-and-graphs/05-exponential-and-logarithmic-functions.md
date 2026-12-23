@@ -419,7 +419,7 @@ Use a calculating utility to evaluate $\log_3 7$ with the change-of-base formula
 
 Use the second equation with $a=3$ and $b=e$:
 
-*Source note: the source prints “$a=3$ and $e=3$” here; the second change-of-base formula is applied with $a=3$ and $b=e,$ as the line that follows shows.*
+*Source note:* the source prints “$a=3$ and $e=3$” here; the second change-of-base formula is applied with $a=3$ and $b=e,$ as the line that follows shows.
 
 $$\log_3 7=\tfrac{\ln7}{\ln3}\approx1.77124.$$
 

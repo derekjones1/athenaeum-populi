@@ -191,6 +191,27 @@ element the table does not cover; do not improvise one.
 - The footer counts author items and does not describe them ("two of its
   questions are written for this page from the section's own text";
   `calculus.md`, ruling 84).
+- **A rounded key is recomputed to one place more than the stem asks**,
+  component by component, even where the source or a ruling prints it: the
+  source truncates (6.1's CP 6.7; `calculus.md`, ruling 288).
+- **Nothing in an item's fields marks its answer.** The items that share an
+  ask (conservative or not, harmonic or not, the curls, the integrals)
+  share one hint pattern, and every stem of the kind carries its form
+  instruction, a zero's and an integer's included. A remark that only one
+  verdict's hints hold, or "Enter the exact value." missing from the zeros
+  alone, gives the answer (rulings 280, 281, 304). Set the class side by
+  side before you finish.
+- **A typing sentence** is the last sentence of the hint of a key with more
+  after a root or an exponent ("After typing a square root, press the
+  right-arrow key before typing what follows it."; ruling 289). It tells how,
+  never what, and the footer discloses it.
+- A stem whose sign rests on an orientation states it, a viewpoint by the
+  viewer's place (ruling 283).
+- An equal writing that your own hint leads to and the grader refuses goes in
+  `accept` (ruling 300).
+- Before you finish, walk every word of the page that differs from the CNXML:
+  each has its Source note or its footer clause. The errata Clerk found five
+  on 6.6 with neither.
 
 ## Figures
 
@@ -243,7 +264,21 @@ engine's options in `docs/subjects/math.md`, "Static figures": `light` and
 `faint` on a `parametric` curve, `knockout` on a `texts` entry, `samples` on
 a quadric, `"opaque":"glass"` for a solid seen through another,
 `"hidden":"show"` for an axis or its ticks behind a face, `turn` for part of
-a solid.
+a solid, `vectorField` for a field's arrows, `orientation` for the direction
+of a path, `xTickSides` and `yTickSides` for a number a curve would cut.
+
+**A figure differs from its art only where a rule or the engine requires it,
+and the footer names the reason.** A disclosed difference with no such reason
+is still sent back. This was the most frequent finding of both waves of
+Volume 3's Chapter 6: a viewpoint changed, ticks dropped, arrowheads added,
+fewer arrows than the art. Set each figure beside its art, enlarged, and list
+the differences with the rule behind each before you report.
+
+A field's arrows stand clear: none on an axis, a drawn curve, a side, or a
+box edge, none shorter than its head, no two crossing or under 10 px apart,
+and in space every drawn direction 15° from every axis, for every option of a
+graph choice. A graph choice's field, curve, or surface is no other figure of
+the page (`calculus.md`, "Figures" and ruling 286).
 
 Open the PDF page of every figure and table you make, and say in your account
 which pages you opened (4.6 had opened four, and its checker had to be told).

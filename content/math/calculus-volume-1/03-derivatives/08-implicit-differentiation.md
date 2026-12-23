@@ -28,8 +28,6 @@ $$y=\sqrt{25-x^2},\quad y=-\sqrt{25-x^2},\quad\text{and}\quad y=\begin{cases}\sq
 
 which are illustrated in the figure below, are just three of the many functions defined implicitly by the equation $x^2+y^2=25.$
 
-*Source note: the source prints the second condition of the piecewise function as $0<x<25;$ the function $-\sqrt{25-x^2}$ is defined only for $-5\le x\le5,$ and the source's own figure labels this piece $0<x<5,$ so $0<x<5$ is written here.*
-
 {{< apfigure kind="graph" >}}
 {"xMin":-5.8,"xMax":5.8,"yMin":-5.8,"yMax":5.8,"unit":16,"grid":false,"tickLabels":true,"tickStep":5,"ariaLabel":"The circle of radius 5 centred at the origin, drawn whole: it passes through (5, 0), (0, 5), (−5, 0), and (0, −5).","caption":"x² + y² = 25","circles":[{"at":[0,0],"r":5}]}
 {{< /apfigure >}}
@@ -47,6 +45,8 @@ which are illustrated in the figure below, are just three of the many functions 
 {{< /apfigure >}}
 
 *The equation $x^2+y^2=25$ defines many functions implicitly.*
+
+*Source note:* the source prints the second condition of the piecewise function as $0<x<25;$ the function $-\sqrt{25-x^2}$ is defined only for $-5\le x\le5,$ and the source's own figure labels this piece $0<x<5,$ so $0<x<5$ is written here.
 
 If we want to find the slope of the line tangent to the graph of $x^2+y^2=25$ at the point $(3,4),$ we could evaluate the derivative of the function $y=\sqrt{25-x^2}$ at $x=3.$ On the other hand, if we want the slope of the tangent line at the point $(3,-4),$ we could use the derivative of $y=-\sqrt{25-x^2}.$ However, it is not always easy to solve for a function defined implicitly by an equation. Fortunately, the technique of **implicit differentiation** allows us to find the derivative of an implicitly defined function without ever solving for the function explicitly. The process of finding $\tfrac{dy}{dx}$ using implicit differentiation is described in the following problem-solving strategy.
 

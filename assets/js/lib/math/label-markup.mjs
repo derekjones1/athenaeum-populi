@@ -23,6 +23,9 @@
  *                 ∂z/∂x): two small labels, each with the marks above, one
  *                 over the other with a bar between them
  *
+ * In a label set italic whole only the letters slant (`cutUpright`), in the
+ * base and in the scripts.
+ *
  * Every other character — an underscore before a space, a set's braces — is
  * itself, so a label with none of these marks is drawn exactly as before.
  * A script does not nest: inside the braces `_` and `^` are characters. Nor
@@ -250,14 +253,53 @@ export const ITALIC_LOW_SUP_GAP = 0.13
 /** Before a Unicode superscript after a slanted letter: a slanted one (`x²` in one run), and an upright one, which stands closer. */
 export const ITALIC_RAISED_GAP = 0.05
 export const ITALIC_UPRIGHT_RAISED_GAP = 0.13
+/** Before an upright prime, star, or slash after a slanted letter that does not lean: x′, x*, π/2. */
+export const ITALIC_PRIME_GAP = 0.05
+const PRIME = /^['’′″‴*∗/]/
+/** What an italic label's leaning letter would touch: a tall upright character. An operator, a comma, and a lowered digit stand clear of the lean. */
+const MEETS_LEAN = /^[\p{L}0-9()[\]{}|!?]/u
+/** Does a slanted `text` end in a letter that leans into what follows it? */
+export const leans = (text) => LEANS.test(String(text))
 const LEANS = /[A-Zdfijklt]$/
 const TAKES_POWER = /[\p{L}\p{N})\]]$/u
 const RAISED = '⁰¹²³⁴-⁾ⁿ'
 const STARTS_RAISED = new RegExp(`^[${RAISED}]`)
 const POWER = new RegExp(`(?<=[\\p{L}\\p{N})\\]])(?<![${RAISED}])(?=[${RAISED}])`, 'u')
 
-/** Is `text` drawn as runs: does it hold a mark, or an italic label's `x²`? */
-export const hasLabelRuns = (text, italic = false) => hasLabelMarkup(text) || (italic && POWER.test(String(text)))
+/**
+ * What slants in an italic label, as in set mathematics (December 23, 2026):
+ * the letters, small Greek and `∂` with them. Everything else stands upright —
+ * numbers, capital Greek, brackets, bars, operators and relation signs,
+ * commas, primes — and so does the name of a function (`FUNCTION_NAMES`). A
+ * plain word slants: the engine cannot tell one from a product (`Cost`, `xSF`,
+ * `PQ`), and keeps its apostrophe and its hyphen with it. A `\mathit` run is
+ * the author's word and slants whole.
+ */
+const FUNCTION_NAMES = 'arcsin|arccos|arctan|sinh|cosh|tanh|sin|cos|tan|cot|sec|csc|ln|log|exp|lim|max|min|det|curl|div'
+// a word of our list with no Latin letter against it; else a letter with its accents; else, inside a word, ' ’ ‐ ‑
+const TOKEN = new RegExp(`(?<name>(?<![A-Za-z])(?:${FUNCTION_NAMES})(?![A-Za-z]))|(?<slant>(?:(?![\\u0391-\\u03A9])\\p{L}|∂)\\p{M}*|(?<=[A-Za-z]{2})['’‐‑](?=[A-Za-z]))|(?<space>\\s)|(?<other>[^])`, 'gu')
+
+/** a run of an italic label cut into its slanted and its upright stretches; a space goes with what stands before it */
+function cutUpright(run) {
+  const out = []
+  let lead = ''
+  for (const { 0: text, groups } of run.text.matchAll(TOKEN)) {
+    const last = out.at(-1)
+    if (groups.space) { if (last) last.text += text; else lead += text; continue }
+    const upright = !groups.slant
+    if (last && !!last.upright === upright) last.text += text
+    else out.push({ ...run, text: lead + text, ...(upright ? { upright } : {}) })
+    lead = ''
+  }
+  return out.length ? out : [run]
+}
+const UPRIGHT = { test: (text) => cutUpright({ text }).some((run) => run.upright) }
+
+/** Is `text` drawn as runs: does it hold a mark, or an italic label's `xⁿ`, or anything that stands upright in one? */
+export const hasLabelRuns = (text, italic = false) => hasLabelMarkup(text) || (italic && (UPRIGHT.test(String(text)) || POWER.test(String(text))))
+
+/** is a run slanted, in a label whose own style is `italic`? */
+const isSlanted = (run, italic) => run.italic || (italic && !run.bold && !run.upright)
 
 /**
  * `labelRuns` as they are drawn: a slanted run is cut before each Unicode
@@ -279,7 +321,8 @@ export function styledRuns(text, italic = false) {
     if (end > sub) runs.splice(k, end - k, ...runs.slice(sub, end), ...runs.slice(k, sub))
     k = end - 1
   }
-  return runs.flatMap((run) => (run.italic || (italic && !run.bold)
+  const cut = italic ? runs.flatMap((run) => (run.italic || run.bold ? [run] : cutUpright(run))) : runs
+  return cut.flatMap((run) => (isSlanted(run, italic)
     ? run.text.split(new RegExp(POWER, 'gu')).map((t) => ({ ...run, text: t })) : [run]))
 }
 
@@ -288,15 +331,17 @@ export function styledRuns(text, italic = false) {
  * negative before the second of two stacked scripts), and, where a wider first
  * script outlasts a second that ends the label, one gap more, after the last run.
  * `italic` is the label's own style: a run is slanted when it is `\mathit`,
- * or the label is italic and the run is not `\mathbf`.
+ * or the label is italic and the run is neither `\mathbf` nor one of the
+ * upright stretches `cutUpright` finds.
  */
 export function runGaps(runs, italic = false) {
-  const slanted = (run) => run.italic || (italic && !run.bold)
+  const slanted = (run) => isSlanted(run, italic)
   const gap = (run, prev) => {
     if (!prev || !slanted(prev)) return 0
     if (run.script === -1 && prev.script === 0) return LEANS.test(prev.text) ? ITALIC_SUP_GAP : TAKES_POWER.test(prev.text) ? ITALIC_LOW_SUP_GAP : 0
     if (run.script === prev.script && TAKES_POWER.test(prev.text) && STARTS_RAISED.test(run.text)) return slanted(run) ? ITALIC_RAISED_GAP : ITALIC_UPRIGHT_RAISED_GAP
-    if (!LEANS.test(prev.text)) return 0
+    if (run.upright && run.script === prev.script && PRIME.test(run.text)) return LEANS.test(prev.text) || prev.text.endsWith('π') ? ITALIC_SUP_GAP : TAKES_POWER.test(prev.text) ? ITALIC_PRIME_GAP : 0
+    if (!LEANS.test(prev.text) || (run.upright && !MEETS_LEAN.test(run.text))) return 0
     if (run.script === prev.script && !slanted(run) && !/^[\s\u00a0]/.test(run.text)) return ITALIC_UPRIGHT_GAP
     return 0
   }
@@ -345,6 +390,7 @@ export function labelSpans(text, fontSize, { italic = false } = {}) {
     if (target !== shift) attrs.dy = num((target - shift) * size)
     if (run.bold) { attrs.fontWeight = 'bold'; attrs.fontStyle = 'normal' }
     if (run.italic) attrs.fontStyle = 'italic'
+    else if (run.upright) attrs.fontStyle = 'normal'
     shift = target
     return { text: run.text, attrs: Object.keys(attrs).length ? attrs : null }
   })

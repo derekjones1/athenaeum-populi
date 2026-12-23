@@ -301,7 +301,7 @@ $$
 \begin{aligned}A_n&=\sum_{i=1}^{n}y(\overline{t}_i)\left(\tfrac{x(t_i)-x(t_{i-1})}{t_i-t_{i-1}}\right)(t_i-t_{i-1})\\[4pt]&=\sum_{i=1}^{n}y(\overline{t}_i)\left(\tfrac{x(t_i)-x(t_{i-1})}{\Delta t}\right)\Delta t.\end{aligned}
 $$
 
-*Source note: the source prints $y(x(\overline{t}_i))$ for the height in these two sums. Here $y$ is a function of $t,$ and the height is $y(\overline{t}_i),$ as in the sum above them.*
+*Source note:* the source prints $y(x(\overline{t}_i))$ for the height in these two sums. Here $y$ is a function of $t,$ and the height is $y(\overline{t}_i),$ as in the sum above them.
 
 Taking the limit as $n$ approaches infinity gives
 
@@ -309,7 +309,7 @@ $$A=\lim_{n\to\infty}A_n=\int_a^b y(t)x'(t)\,dt.$$
 
 If $x$ is a decreasing function for $a\le t\le b,$ a similar derivation will show that the area is given by $-\int_a^b y(t)x'(t)\,dt=\int_b^a y(t)x'(t)\,dt.$
 
-*Source note: the source prints the same limits, $a$ to $b,$ on both of these integrals, which would make the integral equal to its own negative.*
+*Source note:* the source prints the same limits, $a$ to $b,$ on both of these integrals, which would make the integral equal to its own negative.
 
 This leads to the following theorem.
 
@@ -347,7 +347,7 @@ $$
   hint="Use the formula for the area under a parametric curve, along with the identities $\sin\alpha\sin\beta=\tfrac{1}{2}[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$ and $\sin^2t=\tfrac{1-\cos2t}{2}.$"
 >}}
 
-*Source note: the note in the source’s answer to this checkpoint gives $[0,2\pi]$ as the interval on which $x(t)$ is decreasing. The curve here is defined only for $0\le t\le\pi.$*
+*Source note:* the note in the source’s answer to this checkpoint gives $[0,2\pi]$ as the interval on which $x(t)$ is decreasing. The curve here is defined only for $0\le t\le\pi.$
 
 ## Arc Length of a Parametric Curve
 
@@ -495,7 +495,7 @@ This value is just over three quarters of the way to home plate. The speed of th
 
 $$s'\left(\tfrac{1}{3}\right)=2\sqrt{256\left(\tfrac{1}{3}\right)^2-32\left(\tfrac{1}{3}\right)+4{,}901}\approx140.27\text{ ft/s}.$$
 
-*Source note: the source prints $16\left(\tfrac{1}{3}\right)$ in place of $32\left(\tfrac{1}{3}\right)$ in this line, and so a speed of $140.34$ ft/s. The formula for $s'(t)$ above has $-32t.$*
+*Source note:* the source prints $16\left(\tfrac{1}{3}\right)$ in place of $32\left(\tfrac{1}{3}\right)$ in this line, and so a speed of $140.34$ ft/s. The formula for $s'(t)$ above has $-32t.$
 
 This speed translates to approximately 95 mph—a major-league fastball.
 
