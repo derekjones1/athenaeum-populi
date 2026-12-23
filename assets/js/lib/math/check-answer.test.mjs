@@ -6345,6 +6345,32 @@ test('a hyperbolic answer that parts from its key past a kink is refused', () =>
   }
 });
 
+test('an equation with a bar on one side only is read below zero and past its kink', () => {
+  // proportionalSides() sampled positive points alone (Calculus Volume 2,
+  // Knowledge Check for chapters 5–7, December 22, 2026).
+  const R = String.raw;
+  const ellipse = R`\frac{x^2}{16}+(y-1)^2=1`;
+  const rows = [
+    [R`\frac{x^2}{16}+(\left|y\right|-1)^2=1`, ellipse, 'incorrect'],
+    [R`\frac{x\left|x\right|}{16}+(y-1)^2=1`, ellipse, 'incorrect'],
+    [R`\frac{x^2}{16}+(y-1)^2=1+\left|y\right|-y`, ellipse, 'incorrect'],
+    [R`\frac{x^2}{16}+(y-1)^2=1+\left|x-9\right|-(9-x)`, ellipse, 'incorrect'],
+    [R`\frac{x^2}{16}+(y-1)^2=1+\left|x-60\right|-(60-x)`, ellipse, 'incorrect'],
+    [R`x^2+16(y-1)^2=16`, ellipse, 'correct'],
+    [R`\frac{\left|x\right|^2}{16}+(y-1)^2=1`, ellipse, 'correct'],
+    [R`\frac{x^2}{16}+\left|y-1\right|^2=1`, ellipse, 'correct'],
+    [R`y=\left|x\right|+1`, R`y=x+1`, 'incorrect'],
+    // the square-root sections' nonnegative convention, the default
+    [R`y=\left|x\right|`, R`y=\sqrt{x^2}`, 'correct'],
+  ];
+  for (const [response, key, expected] of rows) {
+    const verdicts = new Set(Array.from({ length: 20 }, () => checkAnswer(response, key)));
+    assert.deepEqual([...verdicts], [expected], `${response} vs ${key}`);
+  }
+  assert.equal(checkAnswer(R`y=\left|x\right|`, R`y=\sqrt{x^2}`, { variables: 'real' }), 'correct');
+  assert.equal(checkAnswer(R`y^2=\left|x\right|`, R`y^2=x`, { variables: 'real' }), 'incorrect');
+});
+
 test('a bar written on one side only is read past its kink and below zero', () => {
   // Three agreeing positive points once decided these (Calculus Volume 1
   // Knowledge Check preparation, December 21, 2026).

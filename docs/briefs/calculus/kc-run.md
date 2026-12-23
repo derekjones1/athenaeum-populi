@@ -78,7 +78,8 @@ this volume's section numbers, and the head counts its exception.
    `isEqual()` guesses on hyperbolic functions"). For each key in a
    variable include: a second ordinary writing; the stem retyped; a sign
    error; **an answer wrong only for negative values**
-   (`\left|x\right|` for one `x`); and **one that differs only past a
+   (`\left|x\right|` for one `x`; in an equation key, for each variable
+   in turn); and **one that differs only past a
    point** (`+\left|x-9\right|-(9-x)`, and for a `plus-constant` key the
    same before `+C`). A wrong answer taken or a right one refused is a
    grader change with its test, or a ruling, made here.
@@ -260,3 +261,31 @@ chapters).**
 - **Costs**: two authors 224k and 258k tokens; two checkers 149k and 163k;
   the blind solver 54k (30 items); the errata Clerk 121k — about 970k,
   before the parent.
+
+**Volume 2, chapters 5–7 (December 22, 2026; three authored chapters).**
+
+- **The prep can be done before the tree is ready.** The pool, the page
+  renders, the probe, the run facts, and the filled prompts touch only the
+  scratchpad; the probe is repeated once the grader it read is committed.
+- **Every section had a keyed review exercise**, the first check with no
+  exception under rule 3. One keyed exercise fits two sections (a series
+  that telescopes and also yields to limit comparison): the run facts
+  place it where a section would otherwise be empty, and say so.
+- **Six source defects, all seen by the parent's own computation on the
+  first reading** and confirmed by author and checker: two sequences
+  keyed in two senses of "monotone", a sequence that is not real, a
+  factorial without its parentheses, an area for a region the stem never
+  names, and an orbit whose printed numbers do not follow from its stem.
+- **A form the parent prints in a ruling can give an answer away**: a
+  coefficient list that stops at the polynomial's degree, a parabola pin
+  that names one orientation. An author's "Decisions for the parent" is
+  where both were caught.
+- **A probe of an equation key includes a bar on one variable**
+  (`|y|` for `y`): the grader compared two equations at positive points
+  only and took it; changed, with a test.
+- **An `accept` list for a both-branch key is probed with the writings a
+  learner solves to**, not only the ones the author thought of: the
+  checker found six right writings refused.
+- **Costs**: three authors 236k, 196k, and 253k tokens, one round each;
+  three checkers 191k, 153k, and 224k; the blind solver 58k (47 items);
+  the errata Clerk 77k — about 1.39 million, before the parent.

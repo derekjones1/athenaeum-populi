@@ -125,6 +125,11 @@ const REPRESENTATIVE_PAGES = [
     path: '/math/calculus-volume-2/knowledge-check-01-04/',
   },
   {
+    // Series fill-ins in sigma notation and a parametric graph choice.
+    name: 'calculus volume 2 knowledge check (chapters 5–7)',
+    path: '/math/calculus-volume-2/knowledge-check-05-07/',
+  },
+  {
     name: 'biology unit 1 knowledge check (chapters 01–03)',
     path: '/life-health-sciences/biology/knowledge-check-01-03/',
   },

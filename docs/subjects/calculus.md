@@ -1747,6 +1747,29 @@ author writes nothing for it.
      `undefined`. The cone schematic's ellipse is checked in the render to
      lie inside the cone's outline (the tool's sign error, fixed this run,
      had put it outside on two finished Precalculus pages).
+177. **What the check for chapters 5–7 taught** (December 22, 2026).
+     Ruling 176's "one root alone stays `incorrect`" is a `y=` or `x=`
+     root's rule: a POLAR root that traces the whole curve over a full
+     turn ($r=\tfrac{2}{\sqrt{-\cos(2\theta)}}$ for
+     $r^2=\tfrac{4}{\sin^2\theta-\cos^2\theta}$) is in `accept` with either
+     sign. A polar key's `accept` also holds the minus written in front of
+     the fraction and the double angle written out ($1-2\cos^2\theta,$
+     $2\sin^2\theta-1$), under the root and around it; an ellipse or circle
+     key holds the pair solved for $x$ as well as the pair solved for $y.$
+     "The Taylor expansion of degree $n$" of a polynomial of lower degree
+     (ruling 137) prints the form through $c_n$ and asks $c_0$ to $c_n$: a
+     form that stops at the polynomial's own degree tells the learner the
+     rest are zero. A parabola's pin offers both forms, as 7.5 does
+     ("$(x-h)^2=4p(y-k)$ or $(y-k)^2=4p(x-h),$ where $p$ is negative if the
+     parabola opens down or to the left"): one form alone says which way
+     it opens. `conic-standard-form` answers `form` to a key whose
+     denominators are squared decimals ($19.63^2$), even against itself:
+     such an equation is ONE `multiplechoice`. "Is the sequence monotone"
+     where the source keys two exercises in two senses of the word is not
+     asked. The grader read two equations at positive points only, so an
+     ellipse with `|y|` for `y` was `correct`; an equation with a bar on
+     one side is now read below zero and at the shifts
+     (`proportionalSides`, with its test).
 
 ## Figures
 

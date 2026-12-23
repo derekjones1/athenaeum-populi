@@ -2189,12 +2189,43 @@ function proportionalSides(sides, vars) {
   if (samples.length < 2) return false;
   const mul = (a, b) => ({ re: a.re * b.re - a.im * b.im, im: a.re * b.im + a.im * b.re });
   const [first, ...rest] = samples;
-  return rest.every((sample) => {
+  const sameMultiple = (sample) => {
     const left = mul(sample[0], first[1]);
     const right = mul(sample[1], first[0]);
     const scale = Math.max(1, Math.hypot(left.re, left.im), Math.hypot(right.re, right.im));
     return Math.hypot(left.re - right.re, left.im - right.im) <= SAMPLE_TOLERANCE * scale;
-  });
+  };
+  if (!rest.every(sameMultiple)) return false;
+  // An absolute value written on ONE side only: the points above are all
+  // positive, so `\frac{x^2}{16}+(|y|-1)^2=1`, `\frac{x|x|}{16}+(y-1)^2=1`,
+  // and `…=1+|y|-y` each graded `correct` against the ellipse
+  // `\frac{x^2}{16}+(y-1)^2=1` (Calculus Volume 2, Knowledge Check for
+  // chapters 5–7, December 22, 2026). As agreesBeyondABar() does for an
+  // expression, such a pair is read at every shift and — unless a radical
+  // puts the square-root sections' nonnegative convention in force — at the
+  // mirrored points too. These points can only refute.
+  if (containsOperator(sides[0], 'Abs') === containsOperator(sides[1], 'Abs')) return true;
+  const positiveOnly = !realVariables && sides.some(radicalOverSymbol) && !sides.some(transcendentalOverSymbol);
+  const patterns = positiveOnly ? 1 : 2 ** Math.min(vars.length, 3);
+  for (const shift of SAMPLE_SHIFTS) {
+    for (let i = 0; i < SAMPLE_POINTS.length; i += 1) {
+      for (let signs = 0; signs < patterns; signs += 1) {
+        const assignment = {};
+        vars.forEach((name, j) => {
+          const negative = j < 3 && ((signs >> j) & 1) === 1;
+          assignment[name] = (negative ? -1 : 1) * (SAMPLE_POINTS[(i + 2 * j) % SAMPLE_POINTS.length] + shift);
+        });
+        if (sides.some((side) => outsideRealDomain(side, assignment))) continue;
+        const values = sides.map((side) => side.subs(assignment).N());
+        if (!values.every((v) => Number.isFinite(v.re) && Number.isFinite(v.im))) continue;
+        const vanished = values.map(sampleIsZero);
+        if (vanished[0] !== vanished[1]) return false;
+        if (vanished[0]) continue;
+        if (!sameMultiple(values)) return false;
+      }
+    }
+  }
+  return true;
 }
 
 /**

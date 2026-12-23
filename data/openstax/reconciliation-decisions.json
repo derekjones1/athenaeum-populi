@@ -19230,6 +19230,42 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4862,
       "rationale": "$a(1-e^2)=2.62298$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/knowledge-check-05-07.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53769",
+      "sourceElementIds": [
+        "fs-id1167023827605",
+        "fs-id1167023827639"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4876,
+      "rationale": "The Chapter 6 review exercise on the Maclaurin series of cos(3x) prints the denominator 2n! for (2n)!. The item \"Find the Maclaurin series for $f(x)=\\cos(3x).$ Enter the series in sigma notation.\" keys (2n)!, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/knowledge-check-05-07.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794049241",
+        "fs-id1167794049251"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4878,
+      "rationale": "The Chapter 7 review exercise on Pluto's orbit prints e = 0.2447; the stem's lengths, 39.26 AU and 38.07 AU, give 0.2443. The item \"The orbit of Pluto around the Sun is an ellipse. The length of the major axis is $39.26$ AU and the length of the minor axis is $38.07$ AU. What is the eccentricity? Round to three decimal places.\" keys 0.244, with a visible Source note and a footer clause. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-2/knowledge-check-05-07.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794049241",
+        "fs-id1167794049251"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4878,
+      "rationale": "The Chapter 7 review exercise on Pluto's orbit prints the semi-minor axis as 19.03 where half of 38.07 is 19.035. The multiple choice \"Determine the Cartesian equation describing the orbit of Pluto around the Sun. The length of the major axis is $39.26$ AU and the length of the minor axis is $38.07$ AU. Place the center of the orbit at the origin and the major axis along the $x$-axis.\" is keyed with 19.035; the footer discloses it, and the source's claim that this is the most eccentric orbit around the Sun is omitted as false. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026."
     }
   ]
 }

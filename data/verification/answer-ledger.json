@@ -458,6 +458,14 @@
     "result": "agrees"
    }
   },
+  "00b418d86e9175d6": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 385, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "00b4cbc78bbe84c6": {
    "verdict": "ok",
    "note": "source exercise fs-idp282297472 part (b); key barium oxide | carried November 11, 2026: the stem lost only the retired pointer sentence \"Use the periodic table.\" (the table is now a control on every Chemistry page) | carried 2026-11-26 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form | lint sweep December 1, 2026: the hint rewritten to print no word of its family's keys (hint-prints-key-word)",
@@ -2849,6 +2857,14 @@
   "04364a56ac6e3714": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "043871c4e8a8ae0d": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § Review Exercise 325, m53846",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -6757,6 +6773,14 @@
   },
   "09fbc118c8476bc4": {
    "verdict": "ok"
+  },
+  "09fbe5ae5724b21d": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 401, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "0a046c0324a57cd6": {
    "verdict": "ok",
@@ -19494,6 +19518,14 @@
     "result": "agrees"
    }
   },
+  "1ca268fb28dbaa69": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 261, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "1ca333543807c440": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -24713,6 +24745,14 @@
     "result": "agrees"
    }
   },
+  "24c6a1e30a7b48c0": {
+   "verdict": "ok",
+   "note": "KC 2 7.3 § Review Exercise 331, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "24c93d37a5e99d10": {
    "verdict": "ok",
    "note": "source exercise fs-idp30217376, answer sentence: CO has the strongest carbon-oxygen bond",
@@ -28010,6 +28050,14 @@
     "result": "agrees"
    }
   },
+  "29b83a9372ce667d": {
+   "verdict": "ok",
+   "note": "KC 2 5.3 § Review Exercise 379, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "29ba00d2407afaaf": {
    "verdict": "ok",
    "note": "source exercise fs-idp153725776; stem reaction set as math, split after the arrow; key acid-base re-derived against the CNXML",
@@ -28323,6 +28371,14 @@
    "note": "key-term recall: excystment; printed in § Characteristics of Protists: \"When conditions become more favorable, these cysts are triggered by environmental cues to become active again through excystment .\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "2a46d19d8e79505f": {
+   "verdict": "ok",
+   "note": "KC 2 5.2 § Review Exercise 403, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -37259,6 +37315,14 @@
   "37e56ff6b32434e6": {
    "verdict": "ok"
   },
+  "37e7e04d7bd1e383": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 345, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "37e81f75d066ec7a": {
    "verdict": "ok",
    "note": "author-built from § introduction: \"The propionic acid produced during propionic acid fermentation contributes to the distinctive flavor of Swiss cheese, for example.\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -45391,6 +45455,14 @@
     "result": "agrees"
    }
   },
+  "44736d6f8b7fcbd7": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Review Exercise 277, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "44770ed5b2041024": {
    "verdict": "ok",
    "note": "Microbiology 20.3 source CYU selfcheck; Sep 23 2026 close-out: model answer and rubric re-read against the module (the cross-match paragraph and the donor-recipient compatibility sentence) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -45612,6 +45684,14 @@
   "44c03a7b7b2183c1": {
    "verdict": "ok",
    "note": "KC 2 5.5 § Review Exercise 451, m53636",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "44c168ad9d85e1f9": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 257, m53769",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -49555,6 +49635,14 @@
     "result": "agrees"
    }
   },
+  "4aaf17e2ce323340": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 345, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "4aaf2b18234f68fc": {
    "verdict": "ok",
    "note": "source exercise fs-idp102347760 part (b); key 50.2 re-derived against the CNXML",
@@ -52239,6 +52327,14 @@
   },
   "4efc4f43d7b6afc4": {
    "verdict": "ok"
+  },
+  "4f03c3ad0b843b12": {
+   "verdict": "ok",
+   "note": "KC 2 5.2 § Review Exercise 403, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "4f0538498ea6cfc4": {
    "verdict": "ok",
@@ -56149,6 +56245,14 @@
     "result": "agrees"
    }
   },
+  "5509faec7ef76f80": {
+   "verdict": "ok",
+   "note": "KC 2 5.6 § Review Exercise 395, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5510162469fcf870": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -57253,6 +57357,14 @@
   "56d4f7c9b33e0cc3": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp836192; key 1.69\\times10^{-4}",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "56d90abb0188bc71": {
+   "verdict": "ok",
+   "note": "KC 2 5.6 § Review Exercise 391, m53747",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -62161,6 +62273,14 @@
     "result": "agrees"
    }
   },
+  "5e0dc7445508ec15": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Review Exercise 327, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5e0e870d7f8c0e40": {
    "verdict": "ok",
    "note": "KC 4 17.5 § Acute Inflammation, m58881 — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -62477,6 +62597,14 @@
     "result": "agrees"
    }
   },
+  "5ea047ee3208e357": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Review Exercise 269, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "5ea1040a9f9853b1": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -62708,6 +62836,14 @@
    "note": "orchestrator solve (solve-check.mjs) | prior derivation (before the Oct 5 2026 re-review edit): y=3sin(3x) first max for x>0: 3x=pi/2 -> x=pi/6, y=3, matching the source's own five-key-point table (pi/6, 3).",
    "solved": {
     "by": "fable-solver",
+    "result": "agrees"
+   }
+  },
+  "5f038e62a2fb1a48": {
+   "verdict": "ok",
+   "note": "KC 2 7.4 § Review Exercise 335, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -64128,6 +64264,14 @@
   "616494607b5a7f3e": {
    "verdict": "ok",
    "note": "Check Your Learning of example fs-idp23171216, both questions; model answer is the source Answer note fs-idp136824288 verbatim"
+  },
+  "61666799149ba5d6": {
+   "verdict": "ok",
+   "note": "KC 2 5.4 § Review Exercise 389, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "61682715a471d6b6": {
    "verdict": "ok",
@@ -87066,6 +87210,14 @@
    "verdict": "ok",
    "note": "parent re-derivation (Aug 28 2026 ch.11 pass): fillin L313 of 07-probability.md — re-hashed by a parent wording/token edit after the author's verdict; value re-derived by script by the parent and confirmed against the CNXML solution"
   },
+  "85736d62a3068357": {
+   "verdict": "ok",
+   "note": "KC 2 5.5 § Review Exercise 381, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "85757e0638f4e274": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -87179,6 +87331,14 @@
   "859bbdff331e0727": {
    "verdict": "ok",
    "note": "Body selfcheck, CYU bullet 3 (vaginal microbiota factors). Model answer assembled from the Normal Microbiota subsection's paragraph on establishment, estrogen regulation, and dominant organisms."
+  },
+  "85a067960691df47": {
+   "verdict": "ok",
+   "note": "KC 2 5.5 § Review Exercise 393, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "85a7a4e123d53937": {
    "verdict": "ok",
@@ -87696,6 +87856,14 @@
     "result": "agrees"
    }
   },
+  "868aebf73ea5637e": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Review Exercise 263, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "8698efe57b21669d": {
    "verdict": "ok",
    "note": "m66408 Critical Thinking fs-idp106942944 (photoreceptor/bipolar-cell tonic inhibition); model answer reuses the source solution verbatim. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct"
@@ -87994,6 +88162,14 @@
   "870dcc2803f90a34": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "870df32dfe9e2ca7": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 347, m53846",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -90661,6 +90837,14 @@
    "note": "carried 2026-10-04 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form",
    "solved": {
     "by": "opus-solver (8 book groups + context pass + reworded pass), adjudicated by the orchestrator",
+    "result": "agrees"
+   }
+  },
+  "8b4f781dbf297ca1": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Review Exercise 255, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -98477,6 +98661,14 @@
     "result": "agrees"
    }
   },
+  "97075f1c8249278d": {
+   "verdict": "ok",
+   "note": "KC 2 5.5 § Review Exercise 397, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "970cd4838bc12da9": {
    "verdict": "ok",
    "note": "source exercise fs-idm57693344 (answer percent yield = 48.3%); computed 48.33 -> 48.3; same data as the Check Your Learning of fs-idm49018784",
@@ -100337,6 +100529,14 @@
     "result": "agrees"
    }
   },
+  "9a0355caae994916": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 383, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "9a093a81f31fbeaa": {
    "verdict": "ok"
   },
@@ -101453,6 +101653,14 @@
   },
   "9bb4cb237e447e3f": {
    "verdict": "ok"
+  },
+  "9bba0f267f6782de": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 261, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "9bbc0c7c73807f0d": {
    "verdict": "ok",
@@ -104884,6 +105092,14 @@
     "result": "agrees"
    }
   },
+  "a155b2f67607afd4": {
+   "verdict": "ok",
+   "note": "KC 2 7.3 § Review Exercise 333, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "a156e579d635e5fc": {
    "verdict": "ok",
    "note": "author-built from § Lactic Acid Fermentation: \"This type of fermentation is used routinely in mammalian red blood cells, which do not have mitochondria, and in skeletal muscle that has a…\" — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -106602,6 +106818,14 @@
   "a3a7302cd9f3f6cf": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a3a9c2ecc2aaaa37": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 385, m53747",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -109169,6 +109393,14 @@
   "a7c7efb08fb8c723": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "a7c8c330c8946d24": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 259, m53769",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -117752,6 +117984,14 @@
     "result": "agrees"
    }
   },
+  "b5910613c2a29f75": {
+   "verdict": "ok",
+   "note": "KC 2 6.4 § Review Exercise 273, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "b5914efefce6ceb6": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
@@ -118976,6 +119216,14 @@
   "b7a000ca25ff78df": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "b7ad4f693ca99d0a": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 259, m53769",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -121360,6 +121608,14 @@
     "result": "agrees"
    }
   },
+  "bb2b2f414d8fe12e": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 343, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "bb2b78210dc52b18": {
    "verdict": "ok",
    "note": "source exercise fs-id1933014 (confirmed) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried Sep 22 2026 (fix wave): re-hashed by a hint/figure-context/reorder/plural-fold accept edit; stem, options, key, and graded forms unchanged",
@@ -121914,6 +122170,14 @@
   "bbef8e85fb04a5e8": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "bbefc83186c595a5": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Review Exercise 265, m53769",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -123125,6 +123389,14 @@
   },
   "bdb857a21b1248fa": {
    "verdict": "ok"
+  },
+  "bdb89dde373706bb": {
+   "verdict": "ok",
+   "note": "KC 2 6.4 § Review Exercise 271, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "bdbc4720cba9bc37": {
    "verdict": "ok",
@@ -129664,6 +129936,14 @@
     "result": "agrees"
    }
   },
+  "c8417f6dbc3371f6": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 347, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "c84525abd3674f5b": {
    "verdict": "ok",
    "note": "RQ fs-id2321507 key A loop of Henle; options verbatim",
@@ -130935,6 +131215,14 @@
    "note": "glossary fs-idm167087216 (budding); prompt is the glossary meaning, answer is exactly the defined term. | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "ca1d89f05e681a21": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 401, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -132639,6 +132927,14 @@
   "ccc913ac5b307c57": {
    "verdict": "ok",
    "note": "source exercise fs-idm83972448, part \"basicity: NH₂⁻, HS⁻, HTe⁻, PH₂⁻\"; selfcheck keyed model answer; re-derived against the pinned CNXML"
+  },
+  "cccbb4ebb0af7116": {
+   "verdict": "ok",
+   "note": "KC 2 6.3 § Review Exercise 267, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "cccbce63a4c0efa4": {
    "verdict": "ok",
@@ -135185,6 +135481,14 @@
   "d0d0b4d1d6255b89": {
    "verdict": "ok",
    "note": "source exercise fs-idp6498944, model answer the CNXML solution whole; hint names the Heterogeneous Equilibria subsection of Section 13.2 (ruling G2)"
+  },
+  "d0d27ccc6b7522fb": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Review Exercise 327, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "d0d42e77150f3fa5": {
    "verdict": "ok",
@@ -138320,6 +138624,14 @@
    "note": "glossary recall: uniramous (fs-idp69952144) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs) | carried 2026-09-24 (ledger-carry): re-hashed by a hint/accept edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct",
    "solved": {
     "by": "orchestrator",
+    "result": "agrees"
+   }
+  },
+  "d5f2fc32b9fb9eba": {
+   "verdict": "ok",
+   "note": "KC 2 6.2 § Review Exercise 253, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
     "result": "agrees"
    }
   },
@@ -141736,6 +142048,14 @@
     "result": "agrees"
    }
   },
+  "db6f2a02fb4da780": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 261, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "db7171584dfca05a": {
    "verdict": "ok",
    "note": "Summary fs-id2352128: 'The urethra arises from the trigone area at the base of the bladder.'",
@@ -144711,6 +145031,14 @@
   "e021d3f8529c4087": {
    "verdict": "ok",
    "note": "orchestrator solve (solve-check.mjs)",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
+  "e0268165d5e0270c": {
+   "verdict": "ok",
+   "note": "KC 2 7.2 § Review Exercise 339, m53846",
    "solved": {
     "by": "orchestrator-solver",
     "result": "agrees"
@@ -147801,6 +148129,14 @@
    "verdict": "ok",
    "note": "CT fs-id1884598 solution verbatim"
   },
+  "e4faa424c5ac7372": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 385, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "e4fe07ce2d189fa0": {
    "verdict": "ok",
    "note": "source exercise fs-idm89275552 part (e), key \"Low temperatures\"; parent ruling: two-option multiplechoice",
@@ -148647,6 +148983,14 @@
   "e662da18a2a3d66f": {
    "verdict": "ok",
    "note": "source exercise fs-idm103127008 (printed 47), solution fs-idm106679184 verbatim"
+  },
+  "e663c6d701d6c9a0": {
+   "verdict": "ok",
+   "note": "KC 2 7.5 § Review Exercise 341, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "e6659d2642b2a4a7": {
    "verdict": "ok",
@@ -154940,6 +155284,14 @@
     "result": "agrees"
    }
   },
+  "f05966f7b81604f7": {
+   "verdict": "ok",
+   "note": "KC 2 7.1 § Review Exercise 329, m53846",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f05b3377fc2bd4d8": {
    "verdict": "ok",
    "note": "Glossary recall, term id fs-id1443896 (\"probe\"), meaning fs-id1728096 used as prompt.; re-hashed on 2026-09-06 by the plural-folding retrofit: regular-plural accept member(s) removed because the grader now folds a trailing s/es onto every accepted form; the key, question, hint, and every other accept member are unchanged, and the item was covered by the corpus re-audit (eight Sonnet auditors over all 1,444 textin items) | carried Sep 23 2026 (sweep close-out): re-hashed by a hint/reorder/accept edit; stem, options, and key unchanged, every previously graded form still graded correct",
@@ -157398,6 +157750,14 @@
     "result": "agrees"
    }
   },
+  "f40aa75304437d58": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 401, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f40be7748fd35050": {
    "verdict": "ok",
    "note": "glossary recall: proprioceptor; body Structural Receptor Types para 2",
@@ -159442,6 +159802,14 @@
    "verdict": "ok",
    "note": "Re-read by the parent December 3, 2026 after the table it names changed in one row it does not use (PbSO4/Pb, erratum 3896): Br2/Br- +1.0873 and I2/I- +0.5355 from the table give 1.0873 - 0.5355 = 0.5518 V, negative for the oxidation of bromide by iodine and positive for the reverse, as the model answer and m68823's solution print; both equations balance."
   },
+  "f6fc584a84408524": {
+   "verdict": "ok",
+   "note": "KC 2 5.1 § Review Exercise 383, m53747",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
+  },
   "f6ff9faba70d5200": {
    "verdict": "ok",
    "note": "glossary recall: zygospore (fs-idp2640112) — provenance backfilled Sep 26 2026 (ledger-provenance.mjs)",
@@ -159977,6 +160345,14 @@
   "f7952be7d6372f01": {
    "verdict": "ok",
    "note": "Try It 5 part a: adjacent = 20*cos(pi/3) = 10, computed with node; matches CNXML solution 'adjacent=10'. | carried 2026-10-05 (ledger-carry): re-hashed by a hint/accept/answerForm edit; stem, options, key, and dependency unchanged, every previously graded form still graded correct, the key correct under its form"
+  },
+  "f797affe59e9486a": {
+   "verdict": "ok",
+   "note": "KC 2 6.1 § Review Exercise 257, m53769",
+   "solved": {
+    "by": "orchestrator-solver",
+    "result": "agrees"
+   }
   },
   "f7a36524c8e35478": {
    "verdict": "ok",

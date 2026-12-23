@@ -3472,3 +3472,92 @@ The Knowledge Check for Chapters 5–7 of Volume 2; then Volume 3, whose
 Chapter 1 is derived from this chapter
 (`node tools/source/calculus-shared.mjs write 7.1 …`). Errata begin at
 4873; rulings at 177.
+
+## Calculus Volume 2 — the Knowledge Check for Chapters 5–7 (December 22, 2026)
+
+`knowledge-check-05-07.md`, by `docs/briefs/calculus/kc-run.md`: 47 items
+over 15 sections (26 fill-ins, 21 multiple choices), none with a hint. The
+volume's second and last check; all three chapters were authored, none
+derived. The session started it when Chapter 7's commit landed, with the
+pool read, the page renders, the probe, and the run facts prepared in the
+scratchpad while that commit was pending.
+
+| Chapter | Items | Keyed review exercises used |
+|---|---|---|
+| 5 Sequences and Series | 17 | 11 of 13 |
+| 6 Power Series | 16 | 12 of 13 |
+| 7 Parametric Equations and Polar Coordinates | 14 | 11 of 13 |
+
+Every section has a keyed review exercise, so the page has no exception
+under rule 3 and the head names none. Not asked: 387 (below), 399 (the 5.2
+page asks the same series), 275 (answers vary), 323 and 337 (below), and
+the monotone parts of 383 and 385.
+
+### What the checks found
+
+- **The keys the page carries are right**: three checkers and the blind
+  solver agreed with all 47 (47 of 47, none solved twice).
+- **Six source defects, errata 4873 to 4878**, each flagged by the parent
+  on its first reading of the pool and named in the run facts without the
+  parent's values: 385 keyed "monotone" where the terms rise through
+  $n=6$ and then fall, beside 383's "not monotone" for a sequence that
+  decreases from $n=3$; 383 undefined at $n=1$; 387, $\ln(\cos n)/n,$ not
+  a real sequence; 267's `2n!` for `(2n)!`; 337's area, a signed integral
+  of a curve that crosses the axis, for a region the stem never names;
+  and 347's semi-minor axis (19.03 for 19.035), eccentricity (0.2447 for
+  0.2443), and "most eccentric orbit around the Sun".
+- **323 is withdrawn** ("represent a hyperbola" for one branch), by the
+  rule the check for Chapters 1–4 wrote.
+- **The grader took a wrong equation.** Two equations were compared at
+  positive points only, so `\frac{x^2}{16}+(|y|-1)^2=1` was `correct`
+  against the ellipse (Chapter 7's checker). `proportionalSides` now reads
+  a pair with a bar on one side below zero and at the shifts, with a test.
+- **Right answers refused, fixed in `accept`**: the polar equation's
+  solved writings (the minus in front of the fraction, the double angle
+  written out, the negative root) and the ellipse solved for $x.$
+
+### What the parent got wrong
+
+Two rulings written before the wave were amended by their authors' first
+reports: ruling 5 printed the Taylor form of the cubic through
+$(x+3)^3,$ which tells the learner $c_4=0$ (now through $c_4$); ruling 10
+pinned the parabola to one form, which says which way it opens (now both
+forms, as 7.5 offers them). A chained command stopped at a probe that
+wanted `--file`, and the Chapter 6 rulings were appended to the run facts
+twice; the duplicate was removed before a checker reported.
+
+### Applied
+
+- `check-answer.mjs`, `proportionalSides`, with its test.
+- Ruling 177 in `docs/subjects/calculus.md`; this run in `kc-run.md` §5.
+- Reconciliation decisions for 267 and both of 347's items; the check's
+  route in `tests/accessibility.spec.mjs`.
+
+### Costs
+
+Three authors 236k, 196k, and 253k tokens, one round each; three checkers
+191k, 153k, and 224k; the blind solver 58k (47 items); the errata Clerk
+77k — about 1.39 million before the parent, and about 15 minutes of agent
+wall time. The parent applied every fix itself; no item went back to an
+author.
+
+### For Derek
+
+1. **The monotone parts of 383 and 385 are not asked.** Recommendation:
+   leave them out; either reading of "monotone" marks one printed answer
+   wrong. Look at 5.1 on the check and the footer's clause.
+2. **347 is keyed against the source twice** (the equation with 19.035,
+   the eccentricity 0.244 to three places). Recommendation: keep both;
+   author, checker, and solver reached them from the stem. Look at the
+   last two items of 7.5.
+3. **An ordered list typed in parentheses is `incorrect`, not `form`**
+   (ruling 137's coefficient lists), and `|x/3|<1` for an interval is
+   `incorrect` where `|x|<3` is `form`. Recommendation: leave both; the
+   stems show the writing wanted and neither takes a wrong answer.
+4. The push.
+
+### Next
+
+Volume 3, whose Chapter 1 is derived from Volume 2's Chapter 7
+(`node tools/source/calculus-shared.mjs write 7.1 …`). Errata begin at
+4879; rulings at 178.
