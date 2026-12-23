@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -148,8 +148,18 @@ test('run-facts prints the template rows with the existing page names and URL sl
 });
 
 test('a missing module, an unknown module, and a missing pdftotext give clean errors', () => {
-  // Volume 3's Chapter 2: the first chapter of the bundle that no pinned book holds.
-  const missing = run(['inventory', '3', '2']);
+  // Every module of the three volumes is checked out, so the missing module is
+  // staged: a bundle holding Volume 3's collection and no modules.
+  const bare = mkdtempSync(path.join(tmpdir(), 'calc-bundle-'));
+  let missing;
+  try {
+    const collection = path.join('collections', 'calculus-volume-3.collection.xml');
+    mkdirSync(path.join(bare, 'collections'));
+    copyFileSync(path.join(REPO, 'sources', 'openstax', 'osbooks-calculus-bundle', collection), path.join(bare, collection));
+    missing = run(['inventory', '3', '2'], { CALC_BUNDLE: bare });
+  } finally {
+    rmSync(bare, { recursive: true, force: true });
+  }
   assert.equal(missing.status, 2);
   assert.match(missing.err, /module m\d+ is not checked out/);
   assert.equal(missing.out, '', 'nothing is printed before the error');

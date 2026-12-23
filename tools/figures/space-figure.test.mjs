@@ -1,0 +1,434 @@
+// Figures in three dimensions — buildSpace, `apfigure kind="space"`
+// (Calculus Volume 3, Chapter 2, December 22, 2026). Pinned here: the
+// parallel projection, the exact ellipse a circle or a sphere's outline
+// projects to, the hidden-line rule (cut points against a quadric and a flat
+// face, the three `hidden` modes, spans dashed by hand), the back-to-front
+// order of the tinted faces, ticks and arrowheads on projected positions, the
+// refusals, the gates that read a `space` spec, and every example the docs
+// print.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
+import { figureNodes } from '../../assets/js/lib/math/figure-svg.mjs';
+import { flattenPath } from './svg-geometry.mjs';
+import { pageSpecs, renderSpec } from './figure-regression.mjs';
+import { lintHugo } from '../lint/lints.mjs';
+import { figureHyphenHits } from '../lint/figure-hyphen.mjs';
+
+const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
+const DEG = Math.PI / 180;
+const draw = (spec) => buildSpace({ ariaLabel: 'A figure in space.', ...spec });
+const close = (a, b, tol, message) => assert.ok(Math.abs(a - b) <= tol, `${message ?? ''} ${a} vs ${b} (±${tol})`);
+const near = (p, q, tol = 0.011, message) => { close(p[0], q[0], tol, message); close(p[1], q[1], tol, message); };
+const linesOf = (out) => out.els.filter((e) => e.tag === 'line').map((e) => ({ a: [+e.attrs.x1, +e.attrs.y1], b: [+e.attrs.x2, +e.attrs.y2], dash: e.attrs.strokeDasharray, width: e.attrs.strokeWidth, opacity: e.attrs.opacity }));
+const headsOf = (out) => out.els.filter((e) => e.tag === 'polygon').map((e) => e.attrs.points.split(' ').map((p) => p.split(',').map(Number)));
+const pathsOf = (out) => out.els.filter((e) => e.tag === 'path');
+const textsOf = (out) => out.els.filter((e) => e.tag === 'text');
+/** every arc of a path: [{ rx, ry, rotation }] */
+const arcsOf = (path) => [...path.attrs.d.matchAll(/A ([\d.-]+) ([\d.-]+) ([\d.-]+) ([01]) ([01]) /g)].map((m) => ({ rx: +m[1], ry: +m[2], rotation: +m[3] }));
+/** the semi-axes of the image of the unit circle under the 2×2 map with columns p and q, longest first */
+const semiAxes = (p, q) => {
+  const a = p[0] * p[0] + q[0] * q[0], b = p[0] * p[1] + q[0] * q[1], d = p[1] * p[1] + q[1] * q[1];
+  const mid = (a + d) / 2, r = Math.hypot((a - d) / 2, b);
+  return [Math.sqrt(mid + r), Math.sqrt(Math.max(0, mid - r))];
+};
+const sorted = (rx, ry) => [Math.max(rx, ry), Math.min(rx, ry)];
+
+test('projection: the default, three stated axes, and an orthographic view', () => {
+  const plain = draw({ points: [{ at: [0, 0, 0] }] });
+  near(plain.project([0, 2, 0]), [60, 0], 1e-9); // y: 30 px a unit, to the right
+  near(plain.project([0, 0, 2]), [0, -60], 1e-9); // z: up
+  near(plain.project([2, 0, 0]), [30 * Math.cos(225 * DEG), -30 * Math.sin(225 * DEG)], 1e-9); // x: half scale, lower left
+  const fitted = draw({ unit: 40, projection: { x: [200, 0.9], y: [-20, 1], z: [90, 1.1] }, points: [{ at: [0, 0, 0] }] });
+  near(fitted.project([1, 2, 3]), [36 * Math.cos(200 * DEG) + 80 * Math.cos(20 * DEG), -(36 * Math.sin(200 * DEG) - 80 * Math.sin(20 * DEG) + 132)], 1e-9);
+  // the line of sight is the one direction the projection flattens, and it points at a viewer above
+  for (const out of [plain, fitted]) {
+    near(out.project(out.toViewer), [0, 0], 1e-9, 'line of sight');
+    close(Math.hypot(...out.toViewer), 1, 1e-12);
+    assert.ok(out.toViewer[2] > 0);
+    close(out.depth(out.toViewer), 1, 1e-12);
+  }
+  const below = draw({ view: 'below', points: [{ at: [0, 0, 0] }] });
+  assert.ok(below.toViewer[2] < 0);
+  // orthographic: the viewer at azimuth 30°, elevation 20°; lengths across the line of sight are true
+  const ortho = draw({ unit: 50, projection: { azimuth: 30, elevation: 20 }, points: [{ at: [0, 0, 0] }] });
+  near(ortho.toViewer, [Math.cos(20 * DEG) * Math.cos(30 * DEG), Math.cos(20 * DEG) * Math.sin(30 * DEG)], 1e-12);
+  near(ortho.project(ortho.toViewer), [0, 0], 1e-9);
+  near(ortho.project([0, 0, 1]), [0, -50 * Math.cos(20 * DEG)], 1e-9);
+  close(Math.hypot(...ortho.project([-Math.sin(30 * DEG), Math.cos(30 * DEG), 0])), 50, 1e-9);
+  // a point is drawn where it projects
+  const dot = draw({ points: [{ at: [1, 2, 3] }] }).els.find((e) => e.tag === 'circle');
+  near([+dot.attrs.cx, +dot.attrs.cy], plain.project([1, 2, 3]));
+});
+
+test('a sphere is outlined by one exact ellipse — a circle under an orthographic view', () => {
+  const round = draw({ unit: 40, projection: { azimuth: 35, elevation: 25 }, quadrics: [{ kind: 'sphere', at: [1, 2, 0.5], r: 2 }] });
+  assert.equal(round.els.filter((e) => e.tag === 'polyline' || e.tag === 'line').length, 0, 'no sampled outline');
+  const [outline] = pathsOf(round);
+  assert.equal(pathsOf(round).length, 1);
+  const centre = round.project([1, 2, 0.5]);
+  for (const arc of arcsOf(outline)) { close(arc.rx, 80, 0.006); close(arc.ry, 80, 0.006); }
+  assert.equal(arcsOf(outline).length, 4);
+  for (const { pts } of flattenPath(outline.attrs.d)) for (const p of pts) close(Math.hypot(p[0] - centre[0], p[1] - centre[1]), 80, 0.02, 'on the circle');
+  // under an oblique projection the outline is the ellipse the sphere's shadow is: semi-axes from the map itself
+  const projection = { x: [225, 0.5], y: [0, 1], z: [90, 1] };
+  const oblique = draw({ unit: 40, projection, quadrics: [{ kind: 'sphere', r: 2 }] });
+  const cols = [oblique.project([1, 0, 0]), oblique.project([0, 1, 0]), oblique.project([0, 0, 1])];
+  const a = cols.reduce((s, c) => s + c[0] * c[0], 0), b = cols.reduce((s, c) => s + c[0] * c[1], 0), d = cols.reduce((s, c) => s + c[1] * c[1], 0);
+  const expected = [Math.sqrt((a + d) / 2 + Math.hypot((a - d) / 2, b)) * 2, Math.sqrt((a + d) / 2 - Math.hypot((a - d) / 2, b)) * 2];
+  const [arc] = arcsOf(pathsOf(oblique)[0]);
+  close(sorted(arc.rx, arc.ry)[0], expected[0], 0.006); close(sorted(arc.rx, arc.ry)[1], expected[1], 0.006);
+  // an ellipsoid with the equation's own constants, likewise one ellipse
+  const egg = draw({ projection: { azimuth: 90, elevation: 0 }, quadrics: [{ kind: 'ellipsoid', a: 1, b: 2, c: 3 }] });
+  const [eggArc] = arcsOf(pathsOf(egg)[0]); // seen along the y-axis: semi-axes a and c
+  close(sorted(eggArc.rx, eggArc.ry)[0], 90, 0.006); close(sorted(eggArc.rx, eggArc.ry)[1], 30, 0.006);
+});
+
+test('a circle in a plane is the exact ellipse it projects to, whole or as an arc', () => {
+  const out = draw({ unit: 40, projection: { x: [210, 0.7], y: [-10, 1], z: [90, 1] }, circles: [{ at: [1, 1, 2], r: 1.5, plane: 'xy' }] });
+  assert.equal(out.els.length, 1);
+  const [ring] = pathsOf(out);
+  const ex = out.project([1.5, 0, 0]), ey = out.project([0, 1.5, 0]);
+  const expected = semiAxes(ex, ey);
+  for (const arc of arcsOf(ring)) { close(sorted(arc.rx, arc.ry)[0], expected[0], 0.006); close(sorted(arc.rx, arc.ry)[1], expected[1], 0.006); }
+  // every vertex of the flattened path is on the true ellipse: |M⁻¹(p − c)| = 1
+  const c = out.project([1, 1, 2]), det = ex[0] * ey[1] - ex[1] * ey[0];
+  for (const { pts } of flattenPath(ring.attrs.d)) {
+    for (const p of pts) {
+      const dx = p[0] - c[0], dy = p[1] - c[1];
+      close(Math.hypot((dx * ey[1] - dy * ey[0]) / det, (dy * ex[0] - dx * ex[1]) / det), 1, 5e-4);
+    }
+  }
+  // an arc ends where its angles say, and an ellipse is written with the equation's semi-axes
+  const arc = draw({ circles: [{ r: 2, plane: 'yz', from: 0, to: 90 }] });
+  const d = pathsOf(arc)[0].attrs.d.match(/[-\d.]+/g).map(Number);
+  near([d[0], d[1]], arc.project([0, 2, 0])); near(d.slice(-2), arc.project([0, 0, 2]));
+  const trace = draw({ circles: [{ at: [0, 0, 2], u: [2, 0, 0], v: [0, 3, 0] }] });
+  const flat = flattenPath(pathsOf(trace)[0].attrs.d)[0].pts;
+  near(flat[0], trace.project([2, 0, 2])); near(flat.at(-1), trace.project([2, 0, 2]));
+  // seen edge-on a circle is a straight stroke, not a zero-width arc
+  const edge = draw({ projection: { azimuth: 0, elevation: 0 }, circles: [{ r: 1, plane: 'xz' }] });
+  assert.equal(pathsOf(edge).length, 0);
+  assert.ok(edge.els.every((e) => e.tag === 'line' || e.tag === 'polyline'));
+});
+
+test('axes: ticks and digits on projected positions, arrowheads on the tips, spans dashed by hand', () => {
+  const out = draw({ unit: 40, projection: { x: [210, 0.7], y: [-10, 1], z: [90, 1] }, axes: { x: { from: -2, to: 4, tickStep: 1, tickLabels: true, dashed: [[-2, 0]] }, y: [0, 4], z: { from: 0, to: 3, label: false, arrows: false, tickStep: 1, tickLabels: [2], bareTicks: [] } } });
+  const lines = linesOf(out);
+  const mid = (l) => [(l.a[0] + l.b[0]) / 2, (l.a[1] + l.b[1]) / 2];
+  const ticks = lines.filter((l) => Math.abs(Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]) - 6) < 0.02);
+  // x: ticks at −2 (its plain end), −1, 1, 2, 3 — none at 0, none under the arrowhead at 4; z: 1, 2, 3
+  const expected = [[-2, 0, 0], [-1, 0, 0], [1, 0, 0], [2, 0, 0], [3, 0, 0], [0, 0, 1], [0, 0, 2], [0, 0, 3]];
+  assert.equal(ticks.length, expected.length);
+  for (const p of expected) assert.ok(ticks.some((l) => Math.hypot(mid(l)[0] - out.project(p)[0], mid(l)[1] - out.project(p)[1]) < 0.011), `a tick at ${p}`);
+  assert.deepEqual(textsOf(out).map((t) => t.text).sort(), ['1', '2', '2', '3', 'x', 'y', '−1', '−2']);
+  assert.deepEqual(out.knockout.texts.map((t) => t.text).sort(), ['1', '2', '2', '3', '−1', '−2'], 'strokes pass behind the digits');
+  // the dashed span is one dashed line from −2 to 0, and the axis runs on solid to the base of its head
+  const dashed = lines.filter((l) => l.dash);
+  assert.equal(dashed.length, 1);
+  near(dashed[0].a, out.project([-2, 0, 0])); near(dashed[0].b, out.project([0, 0, 0]));
+  const tipX = out.project([4, 0, 0]);
+  const solid = lines.find((l) => !l.dash && Math.hypot(l.a[0], l.a[1]) < 0.011 && Math.hypot(l.b[0] - tipX[0], l.b[1] - tipX[1]) < 9);
+  close(Math.hypot(solid.b[0] - tipX[0], solid.b[1] - tipX[1]), 8, 0.02, 'the shaft stops under the head');
+  // two heads (x and y; z takes none), each with its apex on the axis's end, 10 long and 7 wide
+  const heads = headsOf(out);
+  assert.equal(heads.length, 2);
+  for (const [k, tip] of [[0, tipX], [1, out.project([0, 4, 0])]]) {
+    const head = heads.find((h) => Math.hypot(h[0][0] - tip[0], h[0][1] - tip[1]) < 0.011);
+    assert.ok(head, `a head on axis ${k}`);
+    const base = [(head[1][0] + head[2][0]) / 2, (head[1][1] + head[2][1]) / 2];
+    close(Math.hypot(base[0] - tip[0], base[1] - tip[1]), 10, 0.02);
+    close(Math.hypot(head[1][0] - head[2][0], head[1][1] - head[2][1]), 7, 0.02);
+  }
+});
+
+test('vectors, segments, lines and angle arcs: heads end on the tip and the shaft never pokes past it', () => {
+  const out = draw({ vectors: [{ from: [0, 0, 1], to: [1, 3, 2], label: 'v' }] });
+  const tip = out.project([1, 3, 2]), tail = out.project([0, 0, 1]);
+  const [head] = headsOf(out), [shaft] = linesOf(out);
+  near(head[0], tip);
+  near(shaft.a, tail);
+  const along = [(tip[0] - tail[0]) / Math.hypot(tip[0] - tail[0], tip[1] - tail[1]), (tip[1] - tail[1]) / Math.hypot(tip[0] - tail[0], tip[1] - tail[1])];
+  near(shaft.b, [tip[0] - 8 * along[0], tip[1] - 8 * along[1]], 0.02);
+  assert.equal(shaft.width, '1.8');
+  assert.equal(textsOf(out)[0].attrs.fontWeight, 'bold');
+  // a segment with both arrows; a line through a point, cut off by the window
+  const both = draw({ segments: [{ from: [0, 0, 0], to: [0, 4, 0], arrows: true }] });
+  assert.deepEqual(headsOf(both).map((h) => h[0]).sort((p, q) => p[0] - q[0]), [[0, 0], [120, 0]]);
+  const line = draw({ window: { x: [0, 2], y: [0, 4], z: [0, 3] }, lines: [{ through: [1, 2, 1], direction: [0, 1, 0] }] });
+  near(linesOf(line)[0].a, line.project([1, 0, 1])); near(linesOf(line)[0].b, line.project([1, 4, 1]));
+  // an angle arc is an exact arc from the first direction to the second, its head on the far end
+  const angle = draw({ angles: [{ from: [0, 0, 1], to: [0, 1, 1], r: 2, label: 'φ', arrows: 'end' }] });
+  const d = pathsOf(angle)[0].attrs.d.match(/[-\d.]+/g).map(Number);
+  near([d[0], d[1]], angle.project([0, 0, 2]));
+  near(headsOf(angle)[0][0], angle.project([0, Math.SQRT2, Math.SQRT2]));
+  for (const arc of arcsOf(pathsOf(angle)[0])) { close(arc.rx, 60, 0.006); close(arc.ry, 60, 0.006); }
+  assert.equal(textsOf(angle)[0].text, 'φ');
+  const square = draw({ angles: [{ at: [1, 1, 0], from: [0, 0, 1], to: [0, -1, 0], r: 0.3, rightAngle: true }] });
+  assert.equal(linesOf(square).length, 2);
+  near(linesOf(square)[0].b, square.project([1, 0.7, 0.3]));
+});
+
+test('hidden lines: an axis is cut exactly where a cylinder hides it', () => {
+  const spec = { unit: 40, projection: { x: [210, 0.7], y: [-10, 1], z: [90, 1] }, axes: { x: { from: -6, to: 6, arrows: false, label: false } }, quadrics: [{ kind: 'cylinder', r: 2, from: -5, to: 5, outline: false, fill: false, opaque: true }] };
+  const out = draw(spec);
+  // a point (t, 0, 0) is hidden from the viewer by the cylinder x² + y² = 4 from the far tangent of its
+  // line of sight to where the axis comes out of the near wall at t = 2
+  const [dx, dy] = out.toViewer;
+  const cut = -2 * Math.hypot(dx, dy) / Math.abs(dy);
+  const lines = linesOf(out);
+  assert.equal(lines.length, 3);
+  near(lines[0].a, out.project([-6, 0, 0])); near(lines[0].b, out.project([cut, 0, 0]));
+  near(lines[1].a, out.project([cut, 0, 0])); near(lines[1].b, out.project([2, 0, 0]));
+  near(lines[2].a, out.project([2, 0, 0])); near(lines[2].b, out.project([6, 0, 0]));
+  assert.deepEqual(lines.map((l) => [l.dash, l.width]), [[undefined, '1'], ['4 3', '1'], [undefined, '1']]);
+  // the three modes, and a face that is not opaque hides nothing
+  const mode = (hidden, quadric = {}) => linesOf(draw({ ...spec, axes: { x: { ...spec.axes.x, hidden } }, quadrics: [{ ...spec.quadrics[0], ...quadric }] }));
+  assert.equal(mode('omit').length, 2);
+  assert.equal(mode('show').length, 1);
+  assert.equal(mode('dashed', { opaque: false }).length, 1);
+  assert.equal(linesOf(draw({ ...spec, hidden: 'omit' })).length, 2, 'the figure-wide default');
+  // a span dashed by hand keeps the hand's dash through the hidden stretch
+  assert.deepEqual(mode(undefined).map((l) => l.dash), [undefined, '4 3', undefined]);
+  const byHand = linesOf(draw({ ...spec, axes: { x: { ...spec.axes.x, dashed: [[-6, 0]] } } }));
+  assert.deepEqual(byHand.map((l) => l.dash), ['5 4', '4 3', undefined]);
+  near(byHand[0].b, out.project([0, 0, 0]));
+});
+
+test('hidden lines: flat faces, a sphere, and a tessellated surface', () => {
+  // a segment through the plane z = 0, seen from above: its lower part is hidden up to the plane
+  const pierced = draw({ planes: [{ z: 0, within: { x: [-5, 5], y: [-5, 5], z: [-1, 1] } }], segments: [{ from: [0, 0, -1], to: [0, 0, 1] }] });
+  const stem = linesOf(pierced).filter((l) => l.width !== '1.3');
+  assert.deepEqual(stem.map((l) => l.dash), ['4 3', undefined]);
+  near(stem[0].b, pierced.project([0, 0, 0])); near(stem[1].a, pierced.project([0, 0, 0]));
+  // seen from below, the other half
+  const under = linesOf(draw({ view: 'below', planes: [{ z: 0, within: { x: [-5, 5], y: [-5, 5], z: [-1, 1] } }], segments: [{ from: [0, 0, -1], to: [0, 0, 1] }] })).filter((l) => l.width !== '1.3');
+  assert.deepEqual(under.map((l) => l.dash), [undefined, '4 3']);
+  // a radius of a sphere is hidden until it reaches the surface; the centre's dot is drawn all the same
+  const ball = draw({ projection: { azimuth: 20, elevation: 15 }, quadrics: [{ kind: 'sphere', r: 2 }], segments: [{ from: [0, 0, 0], to: [0, 3, 3] }], points: [{ at: [0, 0, 0] }] });
+  const radius = linesOf(ball);
+  assert.deepEqual(radius.map((l) => l.dash), ['4 3', undefined]);
+  near(radius[0].b, ball.project([0, Math.SQRT2, Math.SQRT2]));
+  assert.equal(ball.els.filter((e) => e.tag === 'circle').length, 1);
+  // a sphere's own equator: the far half is hidden, the near half is drawn — two half-ellipses
+  const equator = draw({ projection: { azimuth: 20, elevation: 15 }, quadrics: [{ kind: 'sphere', r: 2, outline: false }], circles: [{ r: 2, plane: 'xy' }] });
+  assert.deepEqual(pathsOf(equator).map((p) => p.attrs.strokeDasharray).sort(), ['4 3', undefined].sort());
+  // a `surfaces` entry hides a stroke on its tessellation: to three quarters of a pixel
+  const sheet = draw({ surfaces: [{ x: 'u', y: 'v', z: '0', u: [-5, 5], v: [-5, 5], outline: false }], segments: [{ from: [0, 0, -1], to: [0, 0, 1] }] });
+  const through = linesOf(sheet);
+  assert.deepEqual(through.map((l) => l.dash), ['4 3', undefined]);
+  near(through[0].b, sheet.project([0, 0, 0]), 0.8);
+});
+
+test('a cylinder and a cone: straight outlines tangent to exact rims, the hidden half of a rim left out', () => {
+  const out = draw({ unit: 40, projection: { x: [210, 0.7], y: [-10, 1], z: [90, 1] }, quadrics: [{ kind: 'cylinder', r: 2, from: 0, to: 3 }] });
+  // the two outline rulings are single straight lines at the angles where the wall turns from the viewer
+  const [dx, dy] = out.toViewer, n = Math.hypot(dx, dy);
+  const rulings = linesOf(out);
+  assert.equal(rulings.length, 2);
+  for (const sign of [1, -1]) {
+    const foot = [(-sign * 2 * dy) / n, (sign * 2 * dx) / n];
+    const line = rulings.find((l) => Math.hypot(l.a[0] - out.project([...foot, 0])[0], l.a[1] - out.project([...foot, 0])[1]) < 0.02 || Math.hypot(l.b[0] - out.project([...foot, 0])[0], l.b[1] - out.project([...foot, 0])[1]) < 0.02);
+    assert.ok(line, 'a ruling from the foot of the outline');
+    const top = out.project([...foot, 3]);
+    assert.ok(Math.min(Math.hypot(line.a[0] - top[0], line.a[1] - top[1]), Math.hypot(line.b[0] - top[0], line.b[1] - top[1])) < 0.02);
+  }
+  // rims: the whole top (seen through the open end) and the near half of the bottom — exact arcs, 4 + 2 quarter turns
+  const rims = pathsOf(out);
+  assert.equal(rims.length, 2);
+  assert.deepEqual(rims.map((p) => arcsOf(p).length).sort(), [2, 4]);
+  // the tint: the wall facing the viewer at the fill, the inside seen through the top darker
+  assert.deepEqual([...new Set(out.shading.polys.map((p) => p.level))].sort(), [0.12, 0.22]);
+  // a cone's outline is two straight strokes from its vertex (one stroke bent at the vertex, or two)
+  const cone = draw({ quadrics: [{ kind: 'cone', a: 1, b: 1, c: 1, from: 0, to: 2 }] });
+  const bent = cone.els.filter((e) => e.tag === 'polyline').map((e) => e.attrs.points.split(' ').map((p) => p.split(',').map(Number)));
+  const sides = [...linesOf(cone).map((l) => [l.a, l.b]), ...bent.flatMap((pts) => pts.slice(1).map((p, i) => [pts[i], p]))];
+  assert.equal(sides.length, 2);
+  for (const [a, b] of sides) assert.ok(Math.min(Math.hypot(...a), Math.hypot(...b)) < 0.02, 'from the vertex');
+});
+
+test('every quadric kind draws from the equation\'s own constants, with or without a mesh', () => {
+  const kinds = [
+    { kind: 'sphere', r: 2 }, { kind: 'sphere', r: 2, from: 0 }, { kind: 'ellipsoid', a: 1, b: 2, c: 3 },
+    { kind: 'cylinder', a: 2, b: 1, from: -1, to: 2 }, { kind: 'cylinder', r: 1, axis: 'x', from: -2, to: 2 },
+    { kind: 'cone', a: 1, b: 2, from: -2, to: 2 }, { kind: 'paraboloid', a: 1, b: 2, to: 4 }, { kind: 'paraboloid', a: 1, b: 1, c: -1, at: [0, 0, 4], to: 0 },
+    { kind: 'hyperbolic-paraboloid', a: 1, b: 1, x: [-2, 2], y: [-2, 2] }, { kind: 'hyperboloid-1', a: 1, b: 1, c: 1, from: -2, to: 2 },
+    { kind: 'hyperboloid-2', a: 1, b: 1, c: 1, from: -3, to: 3 }, { kind: 'hyperboloid-2', a: 1, b: 1, c: 1, axis: 'y', from: 1, to: 3 },
+  ];
+  for (const q of kinds) {
+    for (const mesh of [undefined, [12, 6]]) {
+      const out = draw({ quadrics: [{ ...q, ...(mesh ? { mesh } : {}) }] });
+      assert.ok(out.shading.polys.length > 0 && out.els.length > 0, JSON.stringify(q));
+      for (const e of out.els) for (const v of Object.values(e.attrs)) assert.ok(!/NaN|Infinity/.test(String(v)), `${JSON.stringify(q)} ${e.tag}`);
+      if (mesh) assert.ok(out.els.some((e) => e.attrs.strokeWidth === '0.6' && e.attrs.opacity === '0.5'), 'mesh strokes are hairlines');
+    }
+  }
+  // the rim of z = x² + y²/4 at z = 4 is the ellipse with semi-axes 2 and 4, and the vertex is on the surface
+  const bowl = draw({ projection: { azimuth: 0, elevation: 90 - 1e-9 }, unit: 10, quadrics: [{ kind: 'paraboloid', a: 1, b: 2, to: 4 }] });
+  const rim = arcsOf(pathsOf(bowl)[0])[0];
+  close(sorted(rim.rx, rim.ry)[0], 40, 0.006); close(sorted(rim.rx, rim.ry)[1], 20, 0.006);
+  // a hyperboloid of two sheets has no point between its vertices
+  const gap = draw({ quadrics: [{ kind: 'hyperboloid-2', a: 1, b: 1, c: 1, from: -3, to: 3, outline: false, fill: false, opaque: true }], segments: [{ from: [0, -3, 0], to: [0, 3, 0] }] });
+  assert.equal(linesOf(gap).length, 1, 'nothing hides a segment in the gap');
+});
+
+test('tints are painted back to front: the nearer face last, crossing planes cut on their line', () => {
+  const two = (view) => draw({ view, planes: [{ z: 0, within: { x: [0, 2], y: [0, 2], z: [-1, 1] }, fill: 0.1 }, { z: 1, within: { x: [0, 2], y: [0, 2], z: [0, 2] }, fill: 0.3 }] });
+  assert.deepEqual(two('above').shading.polys.map((p) => p.level), [0.1, 0.3], 'from above, z = 1 is nearer');
+  assert.deepEqual(two('below').shading.polys.map((p) => p.level), [0.3, 0.1], 'from below, z = 0 is nearer');
+  // the same whatever order the spec lists them in
+  const swapped = draw({ planes: [{ z: 1, within: { x: [0, 2], y: [0, 2], z: [0, 2] }, fill: 0.3 }, { z: 0, within: { x: [0, 2], y: [0, 2], z: [-1, 1] }, fill: 0.1 }] });
+  assert.deepEqual(swapped.shading.polys.map((p) => p.level), [0.1, 0.3]);
+  // two planes that cross: the second is cut along the line where they meet, and its far half is painted first
+  const cross = draw({ planes: [{ z: 0, within: { x: [-2, 2], y: [-2, 2], z: [-1, 1] }, fill: 0.1 }, { x: 0, within: { x: [-1, 1], y: [-2, 2], z: [-2, 2] }, fill: 0.3 }] });
+  assert.deepEqual(cross.shading.polys.map((p) => p.level), [0.3, 0.1, 0.3]);
+  const onLine = [cross.project([0, -2, 0]), cross.project([0, 2, 0])].map((p) => p.map((v) => String(+v.toFixed(2))).join(','));
+  for (const half of [cross.shading.polys[0], cross.shading.polys[2]]) for (const p of onLine) assert.ok(half.points.split(' ').includes(p), 'cut on the line of intersection');
+  // the facets of a sphere: far side first
+  const ball = draw({ quadrics: [{ kind: 'sphere', r: 1 }] });
+  assert.ok(ball.shading.polys.length > 500);
+  // the renderers paint them opaque into a mask and show one currentColor rect through it
+  const nodes = figureNodes(cross, 'k');
+  assert.equal(nodes[0].tag, 'mask'); assert.equal(nodes[0].attrs.id, 'k-shade');
+  assert.deepEqual(nodes[0].children.map((c) => c.attrs.fill), ['#4d4d4d', '#1a1a1a', '#4d4d4d']);
+  assert.deepEqual([nodes[1].tag, nodes[1].attrs.fill, nodes[1].attrs.mask], ['rect', 'currentColor', 'url(#k-shade)']);
+  const svg = toSvgString({ ariaLabel: 'x', planes: [{ z: 0, within: { x: [0, 1], y: [0, 1], z: [0, 1] } }] }, { builder: buildSpace });
+  assert.match(svg, /<mask id="ap-knockout-shade"[^>]*>\s*<polygon [^>]*fill="#1f1f1f"/);
+});
+
+test('boxes, planes, polygons, guides, curves and surfaces', () => {
+  // a box: twelve edges; "hidden" dashes the three behind; an edge may be left out
+  const box = draw({ boxes: [{ from: [0, 0, 0], to: [2, 3, 1], dashed: 'hidden' }] });
+  assert.equal(linesOf(box).length, 12);
+  const back = linesOf(box).filter((l) => l.dash);
+  assert.equal(back.length, 3);
+  const far = box.project([0, 0, 0]); // the default viewer is in the first octant, so the origin is the far corner
+  for (const l of back) assert.ok(Math.min(Math.hypot(l.a[0] - far[0], l.a[1] - far[1]), Math.hypot(l.b[0] - far[0], l.b[1] - far[1])) < 0.011);
+  assert.equal(linesOf(draw({ boxes: [{ from: [0, 0, 0], to: [2, 3, 1], omit: ['*00', '0*0', '00*'], dashed: true }] })).filter((l) => l.dash).length, 9);
+  // a solid box hides its own far edges and what stands behind it
+  const solid = draw({ boxes: [{ from: [0, 0, 0], to: [2, 3, 1], fill: true }] });
+  assert.equal(linesOf(solid).length, 9);
+  assert.equal(solid.shading.polys.length, 6);
+  // a parallelepiped on three edge vectors
+  const skew = draw({ boxes: [{ u: [0, 1, 3], v: [0, 4, 0], w: [-3, 2, 1], dashed: 'hidden' }] });
+  assert.equal(linesOf(skew).filter((l) => l.dash).length, 3);
+  // frame ticks sit on the edge
+  const frame = draw({ boxes: [{ from: [0, 0, 0], to: [2, 2, 2], ticks: [{ edge: '*10', step: 1, along: 'y' }] }] });
+  assert.deepEqual(textsOf(frame).map((t) => t.text), ['0', '1', '2']);
+  // x + y + z = 1 in the unit cube is the triangle on the three intercepts
+  const tri = draw({ planes: [{ normal: [1, 1, 1], d: 1, within: { x: [0, 1], y: [0, 1], z: [0, 1] } }] });
+  assert.equal(linesOf(tri).length, 3);
+  const corners = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].map((p) => tri.project(p));
+  for (const l of linesOf(tri)) for (const end of [l.a, l.b]) assert.ok(corners.some((c) => Math.hypot(c[0] - end[0], c[1] - end[1]) < 0.011));
+  assert.equal(tri.shading.polys.length, 1);
+  // a plane's mesh: lines at the multiples of the step, hairlines
+  const mesh = draw({ planes: [{ z: 0, within: { x: [0, 2], y: [0, 2], z: [0, 1] }, mesh: 0.5, stroke: false }] });
+  assert.equal(linesOf(mesh).length, 6);
+  assert.ok(linesOf(mesh).every((l) => l.width === '0.6' && l.opacity === '0.5'));
+  // a parallelogram on two vectors, and guides down to the axes
+  const para = draw({ polygons: [{ corner: [0, 0, 0], u: [0, 2, 0], v: [0, 1, 2], fill: false }] });
+  assert.equal(linesOf(para).length, 4); assert.equal(para.shading, null);
+  const drop = draw({ guides: [{ at: [2, 3, 2] }] });
+  assert.equal(linesOf(drop).length, 3);
+  assert.ok(linesOf(drop).every((l) => l.dash === '4 3'));
+  assert.equal(linesOf(draw({ guides: [{ at: [2, 3, 2], kind: 'box' }] })).length, 9);
+  // a helix: every vertex of the polyline on the curve, no chord sagging; a head where it ends
+  const helix = draw({ unit: 40, curves: [{ x: 'cos(t)', y: 'sin(t)', z: 't/4', from: 0, to: '4pi', arrows: 'end', orientation: ['2pi'] }] });
+  const run = helix.els.find((e) => e.tag === 'polyline').attrs.points.split(' ').map((p) => p.split(',').map(Number));
+  near(run[0], helix.project([1, 0, 0]));
+  assert.ok(run.length > 60);
+  assert.equal(headsOf(helix).length, 2);
+  near(headsOf(helix)[0][0], helix.project([1, 0, Math.PI]));
+  // a parametric surface: tint, mesh hairlines, an outline, and a refusal where it is undefined
+  const wave = draw({ surfaces: [{ x: 'u', y: 'v', z: 'sin(u)', u: [-3, 3], v: [0, 2], samples: [48, 2], mesh: [12, 2] }] });
+  assert.equal(wave.shading.polys.length, 96);
+  assert.ok(wave.els.some((e) => e.attrs.strokeWidth === '1.3'));
+  assert.throws(() => draw({ surfaces: [{ x: 'u', y: 'v', z: 'ln(u)', u: [-1, 1], v: [0, 1] }] }), /surfaces\[0\]: the surface is undefined at u = -1, v = 0/);
+});
+
+test('the output is the same every time, and has no page colour in it', () => {
+  const spec = { ariaLabel: 'A hyperboloid.', axes: { x: [-3, 3], y: [-3, 3], z: [-3, 3] }, quadrics: [{ kind: 'hyperboloid-1', a: 1, b: 1, c: 1, from: -2, to: 2, mesh: [12, 6] }] };
+  const first = toSvgString(spec, { builder: buildSpace, color: null });
+  assert.equal(toSvgString(JSON.parse(JSON.stringify(spec)), { builder: buildSpace, color: null }), first);
+  // ink is currentColor; the only literal colours are the mask's greys
+  const outside = first.replace(/<mask[\s\S]*?<\/mask>/g, '');
+  assert.ok(!/#[0-9a-f]{3,6}|rgb\(|white|black/i.test(outside));
+  assert.match(outside, /fill="currentColor" mask="url\(#ap-knockout-shade\)"/);
+});
+
+test('a malformed spec is refused with a message that says what and where', () => {
+  const bad = (spec, pattern) => assert.throws(() => draw(spec), pattern);
+  bad({ sphere: [] }, /space spec: unknown key "sphere" — the keys are ariaLabel/);
+  bad({}, /Space figure has no geometry/);
+  bad({ unit: 0, points: [{ at: [0, 0, 0] }] }, /unit must be a positive number of px/);
+  bad({ projection: { x: [0, 1], y: [0, 1], z: [0, 1] }, points: [{ at: [0, 0, 0] }] }, /the three axes are drawn along one screen line/);
+  bad({ projection: { x: 225 }, points: [{ at: [0, 0, 0] }] }, /projection.x must be \[angle, scale\]/);
+  bad({ projection: { azimuth: 30 }, points: [{ at: [0, 0, 0] }] }, /azimuth and elevation are degrees/);
+  bad({ projection: { azimuth: 30, elevation: 20, x: [0, 1] }, points: [{ at: [0, 0, 0] }] }, /not both/);
+  bad({ view: 'side', points: [{ at: [0, 0, 0] }] }, /view must be "above", "below"/);
+  bad({ hidden: 'dotted', points: [{ at: [0, 0, 0] }] }, /hidden must be "dashed", "omit", "show"/);
+  bad({ points: [{ at: [1, 2] }] }, /points\[0\].at must be \[x, y, z\] — got \[1,2\]/);
+  bad({ points: [{ at: [1, 2, 'q'] }] }, /points\[0\].at\[2\]: .*unknown name "q"/);
+  bad({ points: [{ at: [0, 0, 0], colour: 'red' }] }, /points\[0\]: unknown key "colour"/);
+  bad({ points: {} }, /points must be a list/);
+  bad({ axes: { x: [2, 1] } }, /axes.x from\/to needs from < to/);
+  bad({ axes: { x: { to: 4, tickStep: 1, bareTicks: [1.5] } } }, /axes.x: 1.5 is not a tick of this axis/);
+  bad({ axes: { x: { to: 4, dashed: [[5, 6]] } } }, /axes.x.dashed: the span \[5, 6\] is outside the axis/);
+  bad({ axes: { w: [0, 1] } }, /axes: unknown key "w"/);
+  bad({ vectors: [{ to: [0, 0, 0] }] }, /vectors\[0\]: from and to are the same point/);
+  bad({ lines: [{ through: [0, 0, 0], direction: [1, 0, 0] }] }, /lines\[0\]: needs within: .* \(or a window on the figure\)/);
+  bad({ lines: [{ through: [0, 0, 5], direction: [1, 0, 0], within: { x: [0, 1], y: [0, 1], z: [0, 1] } }] }, /does not cross the box/);
+  bad({ planes: [{ z: 5, within: { x: [0, 1], y: [0, 1], z: [0, 1] } }] }, /planes\[0\]: the plane does not cross the box/);
+  bad({ planes: [{ normal: [1, 1, 1] }] }, /needs d \(ax \+ by \+ cz = d\) or through/);
+  bad({ polygons: [{ points: [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 1]] }] }, /polygons\[0\]: the points do not lie in one plane/);
+  bad({ boxes: [{ from: [0, 0, 0], to: [1, 1, 0] }] }, /boxes\[0\]: from must be below to in z/);
+  bad({ boxes: [{ from: [0, 0, 0], to: [1, 1, 1], dashed: ['x00'] }] }, /"\*00" is the edge along x/);
+  bad({ quadrics: [{ kind: 'torus' }] }, /quadrics\[0\].kind must be "sphere", "ellipsoid"/);
+  bad({ quadrics: [{ kind: 'sphere' }] }, /quadrics\[0\]: a sphere needs r/);
+  bad({ quadrics: [{ kind: 'ellipsoid', a: 1, b: 2 }] }, /a ellipsoid needs c/);
+  bad({ quadrics: [{ kind: 'cylinder', r: 1 }] }, /a cylinder needs from and to, the z-values where it is cut off/);
+  bad({ quadrics: [{ kind: 'paraboloid', a: 1, b: 1, to: -2 }] }, /from\/to must lie on the side the paraboloid opens to \(above its vertex z = 0\)/);
+  bad({ quadrics: [{ kind: 'hyperboloid-2', a: 1, b: 1, c: 2, from: -1, to: 1 }] }, /from\/to leave neither sheet/);
+  bad({ quadrics: [{ kind: 'hyperbolic-paraboloid', a: 1, b: 1 }] }, /needs the ranges x: \[from, to\] and y: \[from, to\]/);
+  bad({ quadrics: [{ kind: 'sphere', r: 1, fill: 2 }] }, /fill must be true, false, or a tint from 0 to 0.6/);
+  bad({ quadrics: [{ kind: 'sphere', r: 1, mesh: 8 }] }, /mesh must be false or \[n, m\]/);
+  bad({ circles: [{ r: 1 }] }, /a circle needs plane \("xy", "yz" or "xz"\) or normal/);
+  bad({ circles: [{ r: 1, plane: 'xy', from: 90, to: 0 }] }, /from and to are degrees with from < to/);
+  bad({ angles: [{ from: [1, 0, 0], to: [2, 0, 0], r: 1 }] }, /from and to point along one line/);
+  bad({ curves: [{ x: 't', y: 't', z: 'u', from: 0, to: 1 }] }, /curves\[0\]: .*unknown name "u"/);
+  bad({ curves: [{ x: 't', y: 't', z: '1/t', from: 0, to: 1 }] }, /curves\[0\]: undefined at 0/);
+  bad({ surfaces: [{ x: 'u', y: 'v', z: '0', u: [0, 1] }] }, /surfaces\[0\] needs u and v, each \[from, to\]/);
+  bad({ texts: [{ at: [0, 0, 0], text: '' }] }, /texts\[0\].text must be non-empty text/);
+});
+
+test('the gates read a space spec: the lint builds it, the regression snapshot renders it, the docs\' examples draw', () => {
+  const page = (spec, kind = 'space') => `Text.\n\n{{< apfigure kind="${kind}" >}}\n${JSON.stringify(spec)}\n{{< /apfigure >}}\n\nText.\n`;
+  const errorsOf = (spec) => lintHugo(page(spec), 'content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md').errors;
+  const good = { ariaLabel: 'The point (2, 3, 2) with dashed guides to the axes.', axes: { x: [0, 4], y: [0, 4], z: [0, 3] }, points: [{ at: [2, 3, 2], label: '(2, 3, 2)' }], guides: [{ at: [2, 3, 2] }] };
+  assert.deepEqual(errorsOf(good), []);
+  const [error, ...rest] = errorsOf({ ...good, quadrics: [{ kind: 'sphere' }] });
+  assert.deepEqual(rest, []);
+  assert.match(error, /apfigure.*spec does not build — quadrics\[0\]: a sphere needs r/);
+  assert.ok(errorsOf({ ...good, ariaLabel: '' }).some((e) => /needs a non-empty ariaLabel/.test(e)));
+  // a word hyphen in a drawn label is caught in a space spec as in any other
+  assert.deepEqual(figureHyphenHits(page({ ...good, texts: [{ at: [0, 0, 0], text: 'xy-plane' }] })).map((h) => h.word), ['xy-plane']);
+  const [[kind, json]] = pageSpecs(page(good));
+  assert.equal(kind, 'space');
+  assert.match(renderSpec(kind, json), /^<svg /);
+  assert.match(renderSpec(kind, JSON.stringify({ ...good, nope: 1 })), /^ERROR space spec: unknown key "nope"/);
+  // every example printed in the `space` paragraphs of the docs builds
+  const docs = readFileSync(resolve(REPO, 'docs/subjects/math.md'), 'utf8');
+  const from = docs.indexOf('**A figure in three dimensions is a `kind="space"` figure');
+  const to = docs.indexOf('**Curves with no primitive are sampled');
+  assert.ok(from > 0 && to > from, 'the space paragraphs are where the test looks');
+  const examples = docs.slice(from, to).split('\n').filter((line) => line.startsWith('{"ariaLabel"'));
+  assert.ok(examples.length >= 3, `three or more complete examples, found ${examples.length}`);
+  for (const line of examples) {
+    const out = buildSpace(JSON.parse(line));
+    assert.ok(out.els.length > 0, line.slice(0, 60));
+  }
+});

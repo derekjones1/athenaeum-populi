@@ -1,0 +1,96 @@
+import { test, expect } from '@playwright/test';
+import { focusMathField, gotoBuiltPage } from './helpers.mjs';
+
+/**
+ * Calculus Volume 3, Chapter 2 prints two typing lines: "type its components
+ * between < and >, as in <3,-4>, or use the standard unit vectors, as in
+ * 3i-4j" and "To enter ρ, θ, or φ, type rho, theta, or phi." These tests type
+ * exactly that, key by key, into the real MathLive field, so the lines stay
+ * true: the field must hold what the keyboard gave it and the grader must
+ * read it (December 22, 2026).
+ */
+
+
+/** Type into one fill-in on a freshly loaded page; "→" is the right-arrow key. */
+async function typeAndCheck(page, card, keystrokes) {
+  await expect(card).toHaveCount(1);
+  const field = card.locator('math-field');
+  await focusMathField(page, field);
+  for (const part of keystrokes.split(/(→)/)) {
+    if (part === '→') await page.keyboard.press('ArrowRight');
+    else if (part) await page.keyboard.type(part, { delay: 20 });
+  }
+  const value = await field.evaluate((el) => el.value);
+  await card.getByRole('button', { name: /check/i }).click();
+  return value;
+}
+
+/** The component's own state, not page text: "incorrect" contains "correct". */
+async function expectStatus(card, status) {
+  await expect
+    .poll(async () => card.evaluate((el) => el.status), { timeout: 5000 })
+    .toBe(status);
+}
+
+test('a vector typed between < and > grades correct, a wrong one incorrect, and the other writing is held back', async ({ page }) => {
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  // Keyed ⟨8,−4⟩. Selected by its question: a selector cannot hold the key's
+  // backslashes (tools/build/browser-fixtures.test.mjs).
+  const bracket = () => page.locator('fill-in[data-question*="PQ}-2"][data-answer-form^="component-form"]');
+  // The keyboard's < and > stay as typed; the grader reads them as ⟨ and ⟩.
+  expect(await typeAndCheck(page, bracket(), '<8,-4>')).toBe('<8,-4>');
+  await expectStatus(bracket(), 'correct');
+  await expect(bracket().locator('.ap-fillin-feedback')).toHaveText(/^Correct\b/);
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  await typeAndCheck(page, bracket(), '<-4,8>');
+  await expectStatus(bracket(), 'incorrect');
+
+  // The right vector in the writing the item did not ask for is neither.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  await typeAndCheck(page, bracket(), '8i-4j');
+  await expectStatus(bracket(), 'form');
+});
+
+test('a vector typed with i, j, and k grades correct, in the plane and in space', async ({ page }) => {
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  const plane = page.locator('fill-in[data-answer="16i-11j"]');
+  expect(await typeAndCheck(page, plane, '16i-11j')).toBe('16i-11j');
+  await expectStatus(plane, 'correct');
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane/');
+  await typeAndCheck(page, plane, '16i+11j');
+  await expectStatus(plane, 'incorrect');
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space/');
+  const space = page.locator('fill-in[data-answer="3i-2j+4k"]');
+  expect(await typeAndCheck(page, space, '3i-2j+4k')).toBe('3i-2j+4k');
+  await expectStatus(space, 'correct');
+});
+
+test('the words rho, theta, and phi become the letters, and equations and triples written with them grade correct', async ({ page }) => {
+  // Keyed ρcosφ=6, then r=16cosθ, then (2,π/3,2), each selected by its question.
+  // MathLive turns "phi" into \phi; the key is written with \varphi.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const spherical = page.locator('fill-in[data-question^="The equation $z=6$ of a surface"][data-question$="Enter the equation in spherical coordinates."]');
+  expect(await typeAndCheck(page, spherical, 'rhocosphi=6')).toBe('\\rho\\cos\\phi=6');
+  await expectStatus(spherical, 'correct');
+
+  // The same surface solved for ρ.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  expect(await typeAndCheck(page, spherical, 'rho=6secphi')).toBe('\\rho=6\\sec\\phi');
+  await expectStatus(spherical, 'correct');
+
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const cylindrical = page.locator('fill-in[data-question^="The equation $x^2+y^2-16x=0$ of a surface"]');
+  expect(await typeAndCheck(page, cylindrical, 'r=16costheta')).toBe('r=16\\cos\\theta');
+  await expectStatus(cylindrical, 'correct');
+
+  // A fraction keeps the caret in its denominator: the right-arrow key leaves
+  // it. Without that key the comma lands under the bar and the triple is
+  // read as wrong.
+  await gotoBuiltPage(page, '/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates/');
+  const triple = page.locator('fill-in[data-question*="{3},2).$ Enter $(r,"]');
+  expect(await typeAndCheck(page, triple, '(2,pi/3→,2)')).toBe('\\left(2,\\frac{\\pi}{3},2\\right)');
+  await expectStatus(triple, 'correct');
+});

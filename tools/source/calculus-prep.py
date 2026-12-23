@@ -259,7 +259,7 @@ def load(bundle, module_id):
     path = os.path.join(bundle, "modules", module_id, "index.cnxml")
     if not os.path.exists(path):
         raise PrepError(f"module {module_id} is not checked out ({path} is missing); "
-                        "only Volume 1's modules are in the pinned checkout")
+                        "the checkout holds only the modules the pinned volumes' collections name")
     try:
         return ET.parse(path).getroot()
     except ET.ParseError as error:

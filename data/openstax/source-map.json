@@ -286,6 +286,15 @@
       "upstreamSections": 43,
       "localChapters": 7,
       "mappedSections": 43
+    },
+    "calculus-volume-3": {
+      "bundle": "calculus-bundle",
+      "contentPath": "content/math/calculus-volume-3",
+      "authoringStatus": "scaffolded",
+      "upstreamChapters": 7,
+      "upstreamSections": 43,
+      "localChapters": 2,
+      "mappedSections": 12
     }
   },
   "sections": [
@@ -5616,6 +5625,114 @@
       "moduleId": "m53846",
       "sourceTitle": "Conic Sections",
       "moduleSha256": "86f061ee3413836bf2b37a5da40b8f5a85116f0cf71e155caf294fdf3a0ccb2d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "1.1",
+      "moduleId": "m53834",
+      "sourceTitle": "Parametric Equations",
+      "moduleSha256": "92ab5b51883546ae6bf98f77d692f53243aa2a65ce9e3f8f17f468212a74db55"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "1.2",
+      "moduleId": "m53850",
+      "sourceTitle": "Calculus of Parametric Curves",
+      "moduleSha256": "40d8de4ea460550f808e06efac381bc53662435c661cbae716d16cc499c38347"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "1.3",
+      "moduleId": "m53852",
+      "sourceTitle": "Polar Coordinates",
+      "moduleSha256": "8067da91ea97d585e842cff79e3bfc24150137d0fe7dc632c267ab07436a1c9b"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "1.4",
+      "moduleId": "m53840",
+      "sourceTitle": "Area and Arc Length in Polar Coordinates",
+      "moduleSha256": "c77724fe91612caa15a58b6e9d3e24800fe082b8971a822de5bd66044d41a528"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "1.5",
+      "moduleId": "m53846",
+      "sourceTitle": "Conic Sections",
+      "moduleSha256": "86f061ee3413836bf2b37a5da40b8f5a85116f0cf71e155caf294fdf3a0ccb2d"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.1",
+      "moduleId": "m53900",
+      "sourceTitle": "Vectors in the Plane",
+      "moduleSha256": "2c06fe10fbce5538902ad6ca44377b0cdea119b2f7050e7bbc1869fb03fa5dc6"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.2",
+      "moduleId": "m53897",
+      "sourceTitle": "Vectors in Three Dimensions",
+      "moduleSha256": "bcf0e4617d01c54d7f00a4ad6f4d7bf52efc6d5480874294b6f6b5f2b479dcf0"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.3",
+      "moduleId": "m53902",
+      "sourceTitle": "The Dot Product",
+      "moduleSha256": "e93696613c854d3b0db328762d3d142789241f93bc15501de907924edf253029"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.4",
+      "moduleId": "m53903",
+      "sourceTitle": "The Cross Product",
+      "moduleSha256": "fef203f9a52ce87ed5d1b213a7175192b72b45956091a44ca44e15e2cada3ee1"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.5",
+      "moduleId": "m53870",
+      "sourceTitle": "Equations of Lines and Planes in Space",
+      "moduleSha256": "933277faebc72b54d52def9d3c6d442fb30ec1b9266bead4c5d3470de7d86bce"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.6",
+      "moduleId": "m53874",
+      "sourceTitle": "Quadric Surfaces",
+      "moduleSha256": "6b2efda2a1f7f3419823fba1e0a1174abbdcacfd8e01a066dfbc69ea229250fc"
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "book": "calculus-volume-3",
+      "sourceSection": "2.7",
+      "moduleId": "m53875",
+      "sourceTitle": "Cylindrical and Spherical Coordinates",
+      "moduleSha256": "e3b502d4b83cff6683b924207a8d52e1f9b89ba9000d1cbb1068027bba974269"
     },
     {
       "localPath": "content/math/elementary-algebra/01-foundations/01-introduction-to-whole-numbers.md",

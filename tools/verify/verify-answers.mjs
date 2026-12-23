@@ -490,6 +490,13 @@ function checkReexpression(question, answer, answerMode) {
     return skip('re-expression', 'asks for a component of the answer');
   }
 
+  // A vector's name is not a variable: "Find the product $\lVert\mathbf{p}\rVert^2$
+  // for $\mathbf{p}=\langle 7,0,2\rangle$" is computed from the components
+  // (Calculus Volume 3, 2.3, December 22, 2026).
+  if (/\\langle\b/.test(question)) {
+    return skip('re-expression', 'vector item');
+  }
+
   const answerExpr = parseMath(answer);
   if (!answerExpr) return skip('re-expression', 'unparseable answer');
 
@@ -1264,6 +1271,9 @@ function checkStandardFormRewrite(question, answer) {
   const subjects = [];
   for (const raw of questionSpans(question)) {
     if (/[<>]/.test(raw)) continue;
+    // `$y=\ldots$` names the side to solve for, not a subject (Calculus
+    // Volume 3, 2.6, December 22, 2026).
+    if (/\\(?:ldots|dots|cdots)\b/.test(raw)) continue;
     const m = unfenced(raw).trim().match(/^([a-zA-Z])\s*(?:\(\s*[a-zA-Z]\s*\))?\s*=\s*([\s\S]+)$/);
     if (!m) continue;
     const rhs = parseMath(m[2].replace(/[\s.,;]+$/, ''));

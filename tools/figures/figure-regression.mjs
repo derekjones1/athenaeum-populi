@@ -23,12 +23,12 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { relative, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildFigure, buildGraph, buildNumberLine, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
+import { buildFigure, buildGraph, buildNumberLine, buildSpace, toSvgString } from '../../assets/js/lib/math/graph-core.mjs';
 import { maskCode, shortcodes, walkMarkdown } from '../lib/content.mjs';
 import { decodeHtmlEntities } from '../lib/html.mjs';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const BUILDERS = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure };
+const BUILDERS = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace };
 
 /** `[[kind|null, json]]`, every figure spec on one page, in page order per family. */
 export function pageSpecs(source) {

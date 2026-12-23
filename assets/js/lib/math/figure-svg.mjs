@@ -48,11 +48,36 @@ export const svgAttrName = (k) => (CAMEL_ATTRS.has(k) ? k : k.replace(/[A-Z]/g, 
 const MASK_BOUNDS = { x: '-10000', y: '-10000', width: '20000', height: '20000' }
 
 /**
+ * The tinted faces of a `space` figure (space-figure.mjs), `shading.polys`
+ * back to front, each `{ points, level }`. They are painted OPAQUE into a
+ * luminance mask — grey at the tint's opacity, each sealed to its neighbours
+ * by a 1px stroke of its own grey — and one currentColor rect shows
+ * through the mask. So a nearer face replaces a farther one's tint instead of
+ * adding to it (two translucent polygons would darken where they overlap, and
+ * a tessellated face would show every seam), on any background and in both
+ * colour schemes, with no page colour in the engine.
+ */
+function shadingNodes(shading, id) {
+  const grey = (level) => { const v = Math.round(Math.max(0, Math.min(1, level)) * 255).toString(16).padStart(2, '0'); return `#${v}${v}${v}` }
+  return [
+    {
+      tag: 'mask',
+      attrs: { id, maskUnits: 'userSpaceOnUse', ...MASK_BOUNDS },
+      children: shading.polys.map(({ points, level }) => ({
+        tag: 'polygon', attrs: { points, fill: grey(level), stroke: grey(level), strokeWidth: '1', strokeLinejoin: 'round' },
+      })),
+    },
+    { tag: 'rect', attrs: { ...MASK_BOUNDS, fill: 'currentColor', mask: `url(#${id})` } },
+  ]
+}
+
+/**
  * The node tree for one built figure: `[{ tag, attrs, text?, children? }]`.
  * `knockoutId` names the mask; it must be unique within the HTML document,
  * since many figures share one page.
  */
 export function figureNodes(g, knockoutId) {
+  if (g.shading) return [...shadingNodes(g.shading, `${knockoutId}-shade`), ...figureNodes({ ...g, shading: null }, knockoutId)]
   const knockout = g.knockout
   if (!knockout) return g.els
   const texts = knockout.texts ?? []
@@ -94,7 +119,7 @@ let knockoutSequence = 0
 
 /** Append a built figure's elements to an `<svg>` element (browser only). */
 export function appendFigure(svg, g) {
-  const id = g.knockout ? `ap-knockout-${++knockoutSequence}` : undefined
+  const id = g.knockout || g.shading ? `ap-knockout-${++knockoutSequence}` : undefined
   const build = ({ tag, attrs, text, children }) => {
     const el = document.createElementNS(SVGNS, tag)
     for (const [k, v] of Object.entries(attrs)) el.setAttribute(svgAttrName(k), v)

@@ -111,7 +111,9 @@ export function derivePage(text, from, to) {
 
   const left = [];
   for (const [index, line] of page.split('\n').entries()) {
-    const stripped = line.replace(siteLink, '](').replaceAll(`Calculus Volume ${to.volume}`, '').replaceAll(toBook, '')
+    // A site link the origin makes into a third volume (Volume 2's 7.2 into
+    // Volume 1's Chapter 4, read from Volume 3) is a cross-book link too.
+    const stripped = line.replace(siteLink, '](').replace(/\]\(\/math\/calculus-volume-\d+\/\d\d-/g, '](').replaceAll(`Calculus Volume ${to.volume}`, '').replaceAll(toBook, '')
       .replaceAll(`Section ${to.section}`, '');
     const found = stripped.match(/calculus-volume-\d+|Calculus Volume \d+|\b(?:Sections?|Chapters?) \d+|\b(?:Examples?|Figures?|Tables?|Theorems?|Checkpoints?|Exercises?|Equations?) \d+\.\d+/);
     if (found) left.push(`line ${index + 1}: "${found[0]}"`);

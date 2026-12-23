@@ -37,12 +37,13 @@ reviewed commit. Every book belongs to exactly one bundle.
   introductions, 114 numbered sections, and 13 appendices).
 
 - [`openstax/osbooks-calculus-bundle`](https://github.com/openstax/osbooks-calculus-bundle)
-  — Calculus Volume 1 and Volume 2. The bundle also ships Volume 3, so the
-  checkout is scoped to the modules the two collections reference
-  (`moduleScope: "mapped-collections"`, 88 modules; Volume 1's 55 are a
+  — Calculus Volumes 1, 2, and 3. The checkout is scoped to the modules the
+  three collections reference
+  (`moduleScope: "mapped-collections"`, 133 modules; Volume 1's 55 are a
   preface, 6 chapter introductions, 45 numbered sections, and three
   appendices). The volumes share modules — Volume 1's Chapters 5 and 6 are
-  Volume 2's Chapters 1 and 2 — so the map holds one page per module in
+  Volume 2's Chapters 1 and 2, and Volume 2's Chapter 7 is Volume 3's
+  Chapter 1 — so the map holds one page per module in
   each BOOK, not in the bundle, and the higher volume's page is derived
   from the lower's, never authored twice
   (`node tools/source/calculus-shared.mjs`; `docs/subjects/calculus.md`,
@@ -55,7 +56,8 @@ pages are still being written, so parity is only checked for what exists,
 and `build-map`/`verify-map` print the partial count on the book's own line
 (`k/N chapters, k/N sections mapped`), never folded silently into a
 "0 errors" run. Nine books are `complete` (Calculus Volume 1 was the last, on
-December 21, 2026); Calculus Volume 2, pinned the same day, is `scaffolded`. Chemistry 2e is the first book whose appendices are
+December 21, 2026); Calculus Volume 2, pinned the same day, is `scaffolded`, as is Calculus
+Volume 3, pinned December 22, 2026. Chemistry 2e is the first book whose appendices are
 mapped (`verify-map` prints the count on its line).
 
 Every book's lock entry also carries a `contentPath` (for example

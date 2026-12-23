@@ -63,7 +63,11 @@ until the other session says its files are committed.
    key as typed, a second ordinary writing of it, the stem's expression
    retyped, and a wrong answer. A shape the grader cannot take is a grader
    change with its tests, or a ruling for a multiple choice — decided here,
-   never left to an author. A key with many right answers (a bound, "a value
+   never left to an author. `probe-answer.mjs --file <cases>` needs
+   `--runs <n>` beside it. A line in space keyed as symmetric or
+   parametric equations carries no `answerMode` and no `answerForm` (the
+   grader compares it as a line, `isLineKey`, and the lints know it). A key
+   with many right answers (a bound, "a value
    of") is given one right answer by a pin, never accepted wholesale. Where
    a ruling leaves an exercise unasked, compute its key first and say why in
    the run facts. Write the rulings into `$SP/run-facts.md`.
@@ -117,7 +121,10 @@ until the other session says its files are committed.
 8. A chapter of more than five sections is run as two waves: the first
    through the solve, then the rest with its lessons in the run facts.
    Chapter 4 ran ten authors in one wave and met the usage limit twice
-   mid-run; the split is not the parent's to waive.
+   mid-run; the split is not the parent's to waive. Derek may: for Volume
+   3's Chapter 2, seven sections (December 22, 2026), he said "Don't split
+   in waves either and you can use more agents at one time". That was his
+   instruction for that run, not a change of this rule.
 
 ## 2. The wave
 
@@ -148,6 +155,12 @@ parent's own rulings contradicted the book's: two set ruling 7 aside
 and one ruling 52 (the "never" exercise of 4.1's time set given its own
 component). Checkers found the 4.1 and 4.4 ones after the pages were built
 on them.
+
+A `space` figure has no `caption` key (its words go in `texts`), and an
+option of a graph choice may be `kind: "space"`.
+
+After a usage limit kills agents, resume each by `SendMessage`; each first
+re-reads its page to see what landed.
 
 ## 3. The independent check
 
@@ -202,7 +215,10 @@ npm run solve:emit -- content/math/calculus-volume-<V>/<chapter folder> \
 emit each page in turn into the same `--out` and `--pages-out`. `--only`
 takes a FILE of hashes, one a line.
 
-One fresh Blind solver for the chapter (`docs/re-review/solve-math.md`),
+One fresh Blind solver for the chapter (`docs/re-review/solve-math.md`) —
+or several fresh ones at once, each with its own packets and pages
+directory and its answers compared one directory at a time (Volume 3's
+Chapter 2: three, divided by pages) —
 told that a figure is an `apfigure` JSON spec to be read from its objects,
 that an infinite limit is answered `\infty` or `-\infty`, and that a
 rounded table value is computed by script and rounded once. Then
@@ -399,3 +415,13 @@ The parent made the grader's change and two tool fixes itself and wrote
 the close-out documentation. A chapter whose curves no primitive draws
 gets its primitive BEFORE the wave: the engine agent ran beside the
 rulings, and the authors drew every curve with it from their first draft.
+
+Volume 3, Chapter 2, seven sections in one wave (December 22, 2026), each
+agent's figure as written to `PARENT-NOTES.md`: the prep Clerk 50k and the
+docs Clerk 73k; authors 193k, 265k, 219k, 239k, 308k, 187k, and 217k
+(2.7's last round not shown); checkers 326k, 261k, 256k, 278k, 324k, 279k,
+and 260k; the re-checker 328k; three blind solvers 139k, 149k, and 169k
+(351 items); the errata Clerk 255k — about 4.65 million, and 862k more for
+the rest (the rulings drafter 335k, the grader agent 305k across four
+rounds, the engine agent's `space` primitive 99k as last shown, the two
+Clerks above), about 5.5 million with them.

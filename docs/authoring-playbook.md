@@ -350,7 +350,7 @@ option, disclosing the change).
 separated by a line `===OPT===`, with `answerIndex` (0-based). Author each
 option as its graph-core spec JSON — the same spec language as `apfigure`,
 with the kind riding INSIDE the JSON when it is not a plain graph
-(`"kind": "graph" | "numberline" | "figure"`, default `graph`) — and the
+(`"kind": "graph" | "numberline" | "figure" | "space"`, default `graph`) — and the
 `<ap-figure>` component renders it in the option button with the full
 measured-metrics/auto-fit treatment:
 
@@ -427,9 +427,11 @@ pasted SVG:
 {{</* /apfigure */>}}
 ```
 
-`kind` is `graph`, `numberline`, or `figure`; the body is one JSON object
-whose properties map to the matching `buildGraph`, `buildNumberLine`, or
-`buildFigure` builder in `assets/js/lib/math/graph-core.mjs`. Every figure MUST
+`kind` is `graph`, `numberline`, `figure`, or `space` (a figure in three
+dimensions); the body is one JSON object
+whose properties map to the matching `buildGraph`, `buildNumberLine`,
+`buildFigure`, or `buildSpace` builder in `assets/js/lib/math/graph-core.mjs`
+(`buildSpace` in `space-figure.mjs` beside it). Every figure MUST
 carry an `ariaLabel` — it is the accessible name and the no-JS fallback
 description. The `<ap-figure>` Web Component lays the spec out from
 measured text metrics and fits the viewBox around everything it drew, so a

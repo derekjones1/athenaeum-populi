@@ -47,7 +47,7 @@ export function extractRenderables(markdown) {
   const blocks = [];
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const ap = line.match(/^\{\{<\s*apfigure\s+kind="(graph|numberline|figure)"\s*>\}\}/);
+    const ap = line.match(/^\{\{<\s*apfigure\s+kind="(graph|numberline|figure|space)"\s*>\}\}/);
     if (ap) {
       // The spec is the next non-blank line; a malformed one is reported, not thrown.
       let j = i + 1;
@@ -72,7 +72,8 @@ export function extractRenderables(markdown) {
           option += 1;
           let spec = null; let error = null;
           try { spec = JSON.parse(text); } catch (err) { error = err.message; }
-          specs.push({ line: j + 1, kind: 'graph', spec, error, option, choiceLine: i + 1 });
+          // An option may be drawn in space: `"kind":"space"` in its own spec (as the shortcode reads it).
+          specs.push({ line: j + 1, kind: spec && spec.kind === 'space' ? 'space' : 'graph', spec, error, option, choiceLine: i + 1 });
         }
         i = j;
         continue;
@@ -124,7 +125,7 @@ async function main() {
 
   if (!args.includes('--math-only') && specs.length) {
     const core = await import(pathToFileURL(join(ROOT, 'assets/js/lib/math/graph-core.mjs')).href);
-    const builders = { graph: core.buildGraph, numberline: core.buildNumberLine, figure: core.buildFigure };
+    const builders = { graph: core.buildGraph, numberline: core.buildNumberLine, figure: core.buildFigure, space: core.buildSpace };
     for (const { line, kind, spec, error, option, choiceLine } of specs) {
       if (error) { console.log(`A${line} SPEC ERROR: ${error}`); continue; }
       let svg;

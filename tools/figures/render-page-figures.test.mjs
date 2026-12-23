@@ -72,3 +72,15 @@ test('finds each option graph of a graph choice, numbered, and skips a text choi
   assert.equal(specs[1].spec.ariaLabel, 'second');
   assert.match(specs[2].error, /JSON/);
 });
+
+test('a graph-choice option drawn in space keeps its kind', () => {
+  const page = [
+    '{{< multiplechoice', '  mode="graph"', '  question="Which point?"', '>}}',
+    '{"kind":"space","ariaLabel":"a point in space","points":[{"at":[1,2,3]}]}',
+    '===OPT===',
+    '{"ariaLabel":"flat","lines":[{"slope":1,"intercept":0}]}',
+    '{{< /multiplechoice >}}',
+  ].join('\n');
+  const { specs } = extractRenderables(page);
+  assert.deepEqual(specs.map((s) => s.kind), ['space', 'graph']);
+});

@@ -10,7 +10,7 @@
                      `===OPT===`; `answerIndex` = 0-based correct option.
                      Every option is a graph-core spec JSON object (same
                      language as the apfigure shortcode; optional "kind" key:
-                     graph | numberline | figure, default graph) rendered in
+                     graph | numberline | figure | space, default graph) rendered in
                      the browser by <ap-figure>. The prerendered <svg> form
                      was retired in September 2026 and now errorf's.
 
@@ -91,8 +91,8 @@
               {{- $aria = $parsed.ariaLabel | default "" -}}
               {{- $kind = $parsed.kind | default "graph" -}}
             {{- end -}}
-            {{- if not (in (slice "graph" "numberline" "figure") $kind) -}}
-              {{- errorf "multiplechoice(graph) option %d kind must be graph, numberline, or figure — got %q (%s)" $i $kind $.Position -}}
+            {{- if not (in (slice "graph" "numberline" "figure" "space") $kind) -}}
+              {{- errorf "multiplechoice(graph) option %d kind must be graph, numberline, figure, or space — got %q (%s)" $i $kind $.Position -}}
             {{- end -}}
             {{- if not (trim $aria " ") -}}
               {{- errorf "multiplechoice(graph) option %d spec needs a non-empty ariaLabel — it is the option's accessible name (%s)" $i $.Position -}}

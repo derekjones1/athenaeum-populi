@@ -19088,6 +19088,50 @@
       "rationale": "Both sign choices are clockwise; the note says the signs set the starting point. The page carries a `*Source note:*`. Decided December 22, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169295591562"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4825,
+      "rationale": "$4\\sin t=-2$ at $t=7\\pi/6$ and $11\\pi/6$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169293200728"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4829,
+      "rationale": "$t\\ge1$ gives $x\\ge1$; the page keys $[1,\\infty)$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169293314055"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4830,
+      "rationale": "The duplicated “$=9.8$” is removed. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/01-parametric-equations.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53834",
+      "sourceElementIds": [
+        "fs-id1169295557735"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4832,
+      "rationale": "Both sign choices are clockwise; the note says the signs set the starting point. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53850",
@@ -19132,6 +19176,50 @@
       "rationale": "$x(t)$ decreases on $[0,\\pi]$ only. The page carries a `*Source note:*`. Decided December 22, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id11677940383122"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4836,
+      "rationale": "The second integral needs limits $b$ to $a$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794064704"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4837,
+      "rationale": "The height is $y(\\bar t_i)$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794135267"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4838,
+      "rationale": "$s^{\\prime}(t)$ has $-32t$; the speed is $140.27$ ft/s. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53850",
+      "sourceElementIds": [
+        "fs-id1167794074320"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4840,
+      "rationale": "$x(t)$ decreases on $[0,\\pi]$ only. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53852",
@@ -19154,6 +19242,28 @@
       "rationale": "The printed answer holds for $\\theta\\ge0$, which the page states. The page carries a `*Source note:*`. Decided December 22, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53852",
+      "sourceElementIds": [
+        "fs-id1167794052334"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4846,
+      "rationale": "$2\\sqrt3$ rounds to $3.5$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/03-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53852",
+      "sourceElementIds": [
+        "fs-id1167793299653"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4848,
+      "rationale": "The printed answer holds for $\\theta\\ge0$, which the page states. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53840",
@@ -19166,6 +19276,28 @@
     },
     {
       "localPath": "content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53840",
+      "sourceElementIds": [
+        "fs-id1167793371338"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4853,
+      "rationale": "The slope is $(4+\\pi)/(4-\\pi)$, which is defined. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53840",
+      "sourceElementIds": [
+        "fs-id1167793262008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4852,
+      "rationale": "The example’s circle is $r=6\\sin\\theta$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/04-area-and-arc-length-in-polar-coordinates.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53840",
       "sourceElementIds": [
@@ -19232,6 +19364,62 @@
       "rationale": "$a(1-e^2)=2.62298$. The page carries a `*Source note:*`. Decided December 22, 2026."
     },
     {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167793300582"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4856,
+      "rationale": "The hypotenuse is $a$: $c^2+b^2=a^2$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167793369366",
+        "fs-id1167793369369"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4857,
+      "rationale": "The radicals are exchanged in the source; the signs of $c$ follow from the starting equation. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_11_05_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4858,
+      "rationale": "The caption describes a hyperbola. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794119115"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4859,
+      "rationale": "$9.75+4.5+1.75=16$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53846",
+      "sourceElementIds": [
+        "fs-id1167794052507"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4862,
+      "rationale": "$a(1-e^2)=2.62298$. The page carries a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
       "localPath": "content/math/calculus-volume-2/knowledge-check-05-07.md",
       "bundle": "calculus-bundle",
       "moduleId": "m53769",
@@ -19266,6 +19454,490 @@
       "status": "correct-local-source-defect",
       "errataEntry": 4878,
       "rationale": "The Chapter 7 review exercise on Pluto's orbit prints the semi-minor axis as 19.03 where half of 38.07 is 19.035. The multiple choice \"Determine the Cartesian equation describing the orbit of Pluto around the Sun. The length of the major axis is $39.26$ AU and the length of the minor axis is $38.07$ AU. Place the center of the orbit at the origin and the major axis along the $x$-axis.\" is keyed with 19.035; the footer discloses it, and the source's claim that this is the most eccentric orbit around the Sun is omitted as false. Found by the author and confirmed by the independent checker. localPath is a knowledge-check composite and is deliberately absent from source-map.json. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793492741"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4880,
+      "rationale": "The source prints “the length of the diagonal of the parallelogram is the sum”; the page calls the diagonal, not its length, the sum, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793418694"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4881,
+      "rationale": "The source calls the sum of the airplane’s velocity and the wind’s a “resultant force”; the page calls it a velocity, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793593852"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4882,
+      "rationale": "The source gives the magnitudes of the horizontal and vertical vectors as $x$ and $y$; the page gives $|x|$ and $|y|$, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793234037"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4883,
+      "rationale": "The source prints “margnitude”; the page prints “magnitude”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_01_008"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4884,
+      "rationale": "The source caption lacks a period before “(b)”; the page supplies it, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793375025",
+        "CNX_Calc_Figure_12_01_016"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4885,
+      "rationale": "The source links figure 017, a component triangle; the page points to the figure of the translation, 016, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793582481"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4886,
+      "rationale": "The source prints “Three forces act on object”; the page prints “an object”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "fs-id1167793546872"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4887,
+      "rationale": "The source calls the vectors parallel and perpendicular to a 30° ramp horizontal and vertical; the page names them relative to the ramp, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_01_019"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4888,
+      "rationale": "The source art numbers the lowest point of the unit circle 1; the page’s figure numbers it −1, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53900",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_01_025",
+        "CNX_Calc_Figure_12_01_008",
+        "CNX_Calc_Figure_12_01_009"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4892,
+      "rationale": "The source art draws v at a different angle in each solution figure of the example; the page draws all from the given pair, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53897",
+      "sourceElementIds": [
+        "fs-id1163723952420"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4893,
+      "rationale": "The source prints “How was arrangement determined?”; the page prints “How was this arrangement determined?”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53897",
+      "sourceElementIds": [
+        "fs-id1163723701848"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4894,
+      "rationale": "The source prints “consider the line shown” of two lines; the page prints “lines”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53897",
+      "sourceElementIds": [
+        "fs-id1163724076331",
+        "fs-id1163723090187"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4895,
+      "rationale": "The source’s printed answer names the unit vector a, the letter of the given vector 3i−4j; the page drops the letter, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53902",
+      "sourceElementIds": [
+        "fs-id1163724097591",
+        "fs-id1163723268360",
+        "fs-id1163724022867"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4899,
+      "rationale": "The source calls the scalar projection the magnitude of the vector projection in three places; the page calls it the signed length, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53902",
+      "sourceElementIds": [
+        "fs-id1163723122497"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4900,
+      "rationale": "The source links the component formula as the equation rearranged for cos θ; the page points to the theorem’s formula, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53902",
+      "sourceElementIds": [
+        "fs-id1163723268360"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4901,
+      "rationale": "The source prints W = F·s with s unbolded; the page sets the displacement vector in bold, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53902",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_03_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4902,
+      "rationale": "The source art draws the tip of q too low for ⟨10,3,−2⟩; the page draws it at the stated components, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53902",
+      "sourceElementIds": [
+        "fs-id1163723139879"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4903,
+      "rationale": "The source art draws the point S of the methane molecule below its coordinates; the page draws it at (−1,−1,−1), named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "fs-id1163723500108"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4904,
+      "rationale": "The source prints the second component of u×0 as −(u2(0)−u3(0)); the page prints −(u1(0)−u3(0)), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "fs-id1163724074785",
+        "fs-id1163723093177"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4905,
+      "rationale": "The source cites Properties of the Cross Product for the magnitude in the example and the checkpoint; the page cites the magnitude theorem, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "fs-id1163724057826"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4906,
+      "rationale": "The source names u and v; the page names the example’s vectors p and q, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_04_013"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4907,
+      "rationale": "The source art draws v=⟨3,−1,0⟩ where ⟨3,0,−1⟩ belongs; the page draws the stated vector, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_04_015"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4908,
+      "rationale": "The source art labels w as W and has a stray arrowhead; the page’s figure corrects both, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53903",
+      "sourceElementIds": [
+        "fs-id1163723085877"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4909,
+      "rationale": "The source says the velocity v is given by the formula for F; the page rewords the stem so the formula gives the force, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53870",
+      "sourceElementIds": [
+        "fs-id1163724081835",
+        "fs-id1163724081843"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4910,
+      "rationale": "The source prints the distance formula without absolute value bars; the page restores them, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53870",
+      "sourceElementIds": [
+        "eip-535"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4911,
+      "rationale": "The source labels the symmetric equations “Parametric Equations of a Line”; the page labels them symmetric, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53870",
+      "sourceElementIds": [
+        "fs-id1163723326629"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4912,
+      "rationale": "The source prints “eliminate the one of the variables”; the page drops “the”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53870",
+      "sourceElementIds": [
+        "fs-id1163723200547"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4913,
+      "rationale": "The source prints “as the direction vector equation”; the page prints “direction vector”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53870",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_05_004"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4914,
+      "rationale": "The source art draws line L and the foot of the perpendicular in the first octant; the page draws them from the equations, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53874",
+      "sourceElementIds": [
+        "fs-id1163723987244",
+        "fs-id1163723986379"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4916,
+      "rationale": "The source prints the center as (1,2,0); the page prints (1,−2,0), with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53874",
+      "sourceElementIds": [
+        "fs-id1163723954966"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4917,
+      "rationale": "The source prints “The following figures summarizes”; the page rewords the sentence, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53874",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_06_022",
+        "CNX_Calc_Figure_12_06_023"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4918,
+      "rationale": "The source captions print “Quadratic Surfaces”; the page prints “Quadric”, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53874",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_06_002"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4922,
+      "rationale": "The source art sets the axes of z=x³ at a corner of the sheet; the page draws them through the true origin, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/06-quadric-surfaces.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53874",
+      "sourceElementIds": [
+        "fs-id1163723236850"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4923,
+      "rationale": "The source says the trace of an elliptic paraboloid in the xy-plane is an ellipse; the page says planes parallel to the xy-plane, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163724138611"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4924,
+      "rationale": "The source stem prints 102.91°; the page prints 112.91°, which the source’s answer 22.91° S needs, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163724042585"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4925,
+      "rationale": "The source prints θ = arctan(−1) = 3π/4; the page adds +π, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163723222256",
+        "CNX_Calc_Figure_12_07_012"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4926,
+      "rationale": "The source links the cone figure for ρ²=r²+z²; the page points to the triangle figure, named in the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_07_007"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4927,
+      "rationale": "The source art draws the whole plane for θ=π/4; the page draws the half-plane, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_07_017"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4928,
+      "rationale": "The source art labels the π/6 angle 5π/6 and has a stray φ; the page marks the angle from the positive z-axis, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "CNX_Calc_Figure_12_07_019"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4929,
+      "rationale": "The source art’s longitude arrow ends off the prime meridian; the page’s ends on it, with a `*Source note:*`. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163723569688"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4930,
+      "rationale": "The source prints “is it useful”; the page prints “it is useful”, covered by the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163723567687"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4931,
+      "rationale": "The source prints “best the best choice”; the page prints “the best choice”, covered by the footer. Decided December 22, 2026."
+    },
+    {
+      "localPath": "content/math/calculus-volume-3/02-vectors-in-space/07-cylindrical-and-spherical-coordinates.md",
+      "bundle": "calculus-bundle",
+      "moduleId": "m53875",
+      "sourceElementIds": [
+        "fs-id1163723570199"
+      ],
+      "status": "correct-local-source-defect",
+      "errataEntry": 4932,
+      "rationale": "The source ends the sentence with a comma before “Because”; the page prints a period, covered by the footer. Decided December 22, 2026."
     }
   ]
 }

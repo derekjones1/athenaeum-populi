@@ -98,7 +98,7 @@ Take the page's graded and self-check counts from
    it) and compare each with its PDF page image: window, intercepts,
    asymptotes, open and closed endpoints, arrowheads, labels, shading,
    which pieces are dashed. Zoom on endpoints and curve tips. For a fitted
-   curve or a three-dimensional drawing, overlay or set side by side with
+   curve or a drawing in space (`kind="space"`), overlay or set side by side with
    the source art: silhouette, corner heights, plateaus the source lacks —
    compute a fitted curve's slope at both ends of its drawn interval. For a figure in panels, say whether the panels draw one curve where the source does, and whether every branch leaves the grid where the source's does. Where
    the source sets a letter at a tick on an axis, the page has an

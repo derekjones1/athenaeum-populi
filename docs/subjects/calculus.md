@@ -1,6 +1,6 @@
 # OpenStax Calculus — book playbook
 
-The book file for **Calculus Volume 1** (and, when they are pinned, Volumes
+The book file for **Calculus Volume 1** (and Volumes
 2 and 3). `docs/authoring-playbook.md` is the core and
 [`math.md`](math.md) is the subject playbook: its notation, `answerForm`
 vocabulary, `graphplot` and graph-core rules all hold here. This file
@@ -18,8 +18,8 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
 ## Source
 
 - Bundle `calculus-bundle` (`openstax/osbooks-calculus-bundle`), pinned in
-  `data/openstax/source-lock.json`; the checkout is scoped to the Volume 1
-  and Volume 2 collections (88 modules; Volume 1's are a preface, 6
+  `data/openstax/source-lock.json`; the checkout is scoped to the three
+  volumes' collections (133 modules; Volume 1's are a preface, 6
   chapter introductions, 45 numbered sections, three appendices). Authors: Gilbert Strang and Edwin “Jed”
   Herman.
 - PDFs: `sources/Math/calculus-volume-<n>_-_WEB.pdf`. The Volume 1 PDF index
@@ -68,6 +68,9 @@ volume's Knowledge Checks from `docs/briefs/calculus/kc-run.md`, whose
   concerns the block. A block edited at the origin is derived and
   assembled again.
 - Volume 2 (`content/math/calculus-volume-2/`, pinned December 21, 2026,
+  seven chapters, 43 sections) is `scaffolded`; its PDF index is the
+  printed folio plus 8.
+- Volume 3 (`content/math/calculus-volume-3/`, pinned December 22, 2026,
   seven chapters, 43 sections) is `scaffolded`; its PDF index is the
   printed folio plus 8.
 
@@ -1770,6 +1773,335 @@ author writes nothing for it.
      ellipse with `|y|` for `y` was `correct`; an equation with a bar on
      one side is now read below zero and at the shifts
      (`proportionalSides`, with its test).
+178. **A vector as an answer** (Volume 3, chapter 2; December 22, 2026) is
+     a `fillin` keyed ONE vector, ALWAYS written in angle brackets —
+     `\langle a,b,c\rangle`, also where the source's answer uses
+     $\mathbf{i},\mathbf{j},\mathbf{k}$ — and the grader takes either
+     writing and a typed `<a,b,c>` for it. The one exception is an item
+     graded `unit-vector-form` (ruling 179's second item), keyed in i, j,
+     k; an i, j, k key with neither vector token is not read as a vector at
+     all. A written label (`\mathbf{v}=`) is stripped; parentheses are a
+     point and are answered `form`. No writing token stands on it except
+     under ruling 179 (and `component-form` where the stem prints the key
+     in the other writing, as 2.3 does for one
+     $(\mathbf{a}\cdot\mathbf{b})\mathbf{c}$). The value form is the
+     components' own, applied per component as on a tuple: whole numbers
+     `decimal` (which refuses `\langle-1-5,-2+6,4-7\rangle`), fractions
+     `decimal-or-fraction`, a component the stem asks rounded `decimal`
+     with "Round each component to two decimal places." (ruling 48: the
+     script reproduces it; an exact component such as `35` stays `35`),
+     components in a letter ($t,$ $e^t,$ $\cos1,$ $w_3$) NO form. **A
+     radical component takes `exact`** on every vector of the chapter, with
+     "Enter exact components.": the book does not rationalize
+     ($\tfrac{1}{\sqrt2},$ $\tfrac{70}{\sqrt{59}}$) except in one key
+     (2.1's 27), so `simplified-radical` would answer `form` to the book's
+     own writing; `exact` takes both. A vector from a magnitude and an
+     angle (CP 2.7, 2.9, 29–33) takes `evaluated-trig exact`, which refuses
+     the retyped $\langle2\cos30^\circ,2\sin30^\circ\rangle$. The grader
+     reads no vector arithmetic, so a hint never suggests typing a sum of
+     vectors or a scalar in front of a bracket, and a stem that gives
+     vectors to combine is safe from its own retyping. How a vector is
+     typed is said once on a page, directly above its first graded item
+     with a vector key, and again as the first line under `## Practice` if
+     that item was in the body:
+     `*To enter a vector, type its components between < and >, as in <3,-4>, or use the standard unit vectors, as in 3i-4j.*`;
+     a page that needs a Greek letter typed says so once, above the first
+     item that needs one:
+     `*To enter $\rho,$ $\theta,$ or $\varphi,$ type rho, theta, or phi.*`
+     The footer says the line was added.
+179. **"In component form and by using standard unit vectors"** (2.1's 1–9,
+     15, CP 2.9; 2.2's 77, 79, CP 2.18) is TWO fill-ins on one stem, the
+     first ending "Enter the vector in component form." under
+     `component-form`, the second "Enter the vector using the standard unit
+     vectors $\mathbf{i}$ and $\mathbf{j}$." (", $\mathbf{j},$ and
+     $\mathbf{k}$" in space) under `unit-vector-form`, each beside its
+     value form. Where the stem gives the vector in one writing (15, CP
+     2.9), only the other writing is asked. A page takes at most three
+     exercises of one set both ways (ruling 31); the others of the set ask
+     one writing, alternating. A key with a zero component is written as
+     the source does (`6j`); `0i+6j` is taken. An instruction that names a
+     writing the printed answer does not use (2.2's 93, 95: "using standard
+     unit vectors", answers in brackets) asks no writing: ruling 178, keyed
+     in the instruction's writing.
+180. **A vector with many right answers is pinned or both are taken.** A
+     unit vector "in the direction of" and a vector of given magnitude and
+     direction are unique and take no pin. Two right answers (CP 2.37, "a
+     unit vector orthogonal to both"; 2.4's 229, magnitude 10 perpendicular
+     to a plane): the source's vector is the key and its negative is in
+     `accept` (ruling 77), the footer naming the exercises. A family is
+     pinned to one: "a vector $\mathbf{w}$ orthogonal to $\mathbf{u}$ and
+     $\mathbf{v}$" by determinant (199) ends "Enter
+     $\mathbf{w}=\mathbf{u}\times\mathbf{v}.$"; a normal vector to a given
+     plane (271, 273) "Enter the normal vector whose components are the
+     coefficients of $x,$ $y,$ and $z.$"; a direction vector of a given
+     line (251) "Enter the direction vector whose components are the
+     coefficients of $t.$" A unit vector along a cross product (189, 191,
+     241) is unique.
+181. **A scalar of the chapter** — a magnitude, a distance, an area, a
+     volume, a dot product, a triple scalar product, a determinant, a
+     scalar the exercise solves for — is ruling 57's `fillin` by its key:
+     `decimal` for a whole number (it answers `form` to the unworked
+     `5\cdot(-1)+6\cdot4-2\cdot1`), `decimal-or-fraction` for a fraction,
+     `simplified-radical` for a radical with none under a bar ($5\sqrt6,$
+     $2\sqrt{29}$; `\sqrt{150}` is `form`), and `exact` with "Enter the
+     exact value." for a key the source leaves unrationalized
+     ($\tfrac{16}{\sqrt{14}},$ $\sqrt{\tfrac{10}{7}},$
+     $\tfrac{5\sqrt6}{\sqrt{59}}$; the rationalized writing is taken, a
+     decimal refused). "units²", "units³" are neither typed nor pinned
+     (ruling 69). Two magnitudes in one exercise (87, 89) are two fill-ins;
+     a triple scalar product and the parallelepiped's volume (213) are two.
+182. **Angles.** The angle between two vectors or two planes is a `fillin`.
+     Where the instruction says "in radians rounded to two decimal places,
+     if it is not possible to express it exactly", each item carries its
+     own pin (ruling 70): an exact key ($\tfrac{\pi}{2},$ $\tfrac{\pi}{3},$
+     $\tfrac{\pi}{4}$) "Enter the exact value in radians." under
+     `evaluated-trig radians single-term` (`\arccos\frac12` and `60^\circ`
+     are `form`), a rounded key "Round to two decimal places." under
+     `decimal`, keyed at the set's places (139's printed "2 rad" is `2.00`,
+     151's "105.8°" is `105.80`; ruling 91). An angle in degrees is keyed
+     the bare number under `decimal`, pinned "Enter the angle in degrees,
+     rounded to the nearest integer." in the source's rounding; a typed
+     `62^\circ` is answered `unit`. The angle a plane vector makes with the
+     positive $x$-axis (2.1's 35) keeps the source's "$\theta\in[0,2\pi)$"
+     and takes `evaluated-trig radians single-term`; a direction angle of a
+     force (49, 51) is pinned "Enter the direction angle in degrees, from
+     $0^\circ$ up to $360^\circ,$ rounded to two decimal places."
+     **Direction cosines** are ONE ordered `fillin` list, "Enter
+     $\cos\alpha,$ $\cos\beta,$ $\cos\gamma$ in order, separated by
+     commas.", `decimal-or-fraction` or `exact`; **direction angles** a
+     second ordered list under `decimal`, "in degrees, rounded to the
+     nearest integer". "Is $\theta$ an acute angle?" (131, 133) is not
+     asked: the item above it settles it (ruling 23).
+183. **A point, and a list of points.** A point is ONE `fillin` keyed the
+     triple (pair) in parentheses, its value form per coordinate (ruling
+     77); a vector bracket typed for it is `form`. Several points (the
+     box's vertices, 61; a plane's intercepts, 271; a line's meets with a
+     cone, 347) are ONE `fillin` with `answerMode="unordered"`, pinned
+     under ruling 51 so the count is not given away where an exercise of
+     the set has one member (273: "Enter the point(s) where the plane meets
+     the coordinate axes.").
+184. **Verdicts about vectors** are ruling 23, one class in one order on
+     the page: `orthogonal`, `not orthogonal` (141, 143); `equivalent`,
+     `not equivalent` (2.2's 97, with ruling 8's author item for the other
+     verdict); `yes`, `no` for "linearly dependent?" (225), with a
+     `followup` holding "Enter $\alpha$ and $\beta$ in order" where the
+     printed answer gives them. "Are the vectors coplanar?" (CP 2.41) is
+     the triple scalar product as a `fillin` first, then `coplanar`,
+     `not coplanar` (ruling 129's order, never a `followup`). "Which (if
+     any) pairs are orthogonal" (155) is ONE `multiplechoice` among
+     complete lists of pairs, `none` last (ruling 52). "Find ALL vectors
+     orthogonal to" (145, 147) is ONE `multiplechoice` among four complete
+     families (ruling 27, a 2×2). "Find all $\mathbf{w}$ with
+     $\langle1,1,1\rangle\times\mathbf{w}=\ldots$" (233) is a `fillin`
+     pinned "Enter $\mathbf{w}$ in terms of its third component $w_3.$"
+185. **Projections, work, and the chapter's applied numbers.** A vector
+     projection is ruling 178; a scalar projection ruling 181 (`exact` for
+     $\tfrac{16}{\sqrt{29}}$). A decomposition
+     $\mathbf{v}=\mathbf{w}+\mathbf{q}$ (171, CP 2.27) is TWO fill-ins, the
+     projection and then "Enter $\mathbf{q},$ the component orthogonal to
+     $\mathbf{u}.$" — never the sum typed. Work, torque, force, speed are
+     rulings 35, 48, and 76: the unit in the pin in words ("Enter the work
+     in joules.", "in foot-pounds", "in newtons"), the number reproduced by
+     script before it is keyed. CP 2.26 is two fill-ins in dollars (ruling
+     142); CP 2.28 and CP 2.20 carry the example's data in their own stem
+     (ruling 7). Two components or two tensions in one exercise (47, 55–59)
+     are two fill-ins that name which is which.
+186. **The cross product** (2.4). $\mathbf{u}\times\mathbf{v}$ and a
+     determinant with $\mathbf{i},\mathbf{j},\mathbf{k}$ are ruling 178,
+     keyed as the source writes each. The sketch (183, 185) is ruling 17.
+     "In which direction does $\mathbf{u}\times\mathbf{v}$ point" (CP 2.31)
+     is ONE `multiplechoice` of exactly two options,
+     `the positive $z$-direction` and `the negative $z$-direction` (ruling
+     174's reasoning: any other direction contradicts the stem). "Find
+     vectors $\mathbf{a},\mathbf{b},\mathbf{c}$ whose triple scalar product
+     is the determinant" (217) asks the product alone (rows or columns both
+     serve). 219 is two fill-ins ($\alpha,$ then $h$). 227's key is a
+     vector. A force with a power of ten (239) is keyed
+     `\langle0,0,4.8\times10^{-15}\rangle` under `no-like-terms`, pinned
+     "Enter the force as a vector, in newtons."
+187. **Parametric equations and the vector equation of a line** (2.5). A
+     line has many parameterizations and a pin gives one: the source's ask,
+     then "Use $P$ as the point at $t=0$ and $\overrightarrow{PQ}$ as the
+     direction vector." (247, 249: "… and $\mathbf{v}$ as the direction
+     vector."; 277: "… and the plane's normal vector $\langle2,-3,1\rangle$
+     …" written with the item's own vector only where the stem prints it,
+     else "the normal vector whose components are the plane's
+     coefficients"; 281c: "Use
+     $\overrightarrow{PQ}\times\overrightarrow{PR}$ as the direction vector
+     and the origin at $t=0.$"; CP 2.49: "Enter the equations with
+     $x=t.$"). **Parametric equations** are ONE `fillin` keyed
+     `x=…,y=…,z=…` with no `answerMode` and no `answerForm` (ruling 188's
+     sentence), "Enter the three equations, separated by commas."; the
+     parameter is $t$ and the stem says so. **The vector equation** is ONE
+     `fillin` keyed one vector, `\langle -3+7t,5-12t,9-7t\rangle`, "Enter
+     $\mathbf{r}(t)$ as one vector $\langle x(t),y(t),z(t)\rangle.$", the
+     source's $\mathbf{r}=\mathbf{r}_0+t\mathbf{v}$ in `answerDisplay`. The
+     two are one answer in two writings, so an exercise that asks both
+     (243, 245) asks ONE of them, alternating through the set, and the
+     symmetric equations (ruling 188); the footer names the parts not asked
+     (ruling 67). **A line segment** (CP 2.44; 243d, 245d) is the
+     parametric item pinned "with $t=0$ at $P$ and $t=1$ at $Q$", the stem
+     stating $0\le t\le1$; in 243 and 245, where it repeats part b's key,
+     it is not asked.
+188. **Symmetric equations of a line** are compared as the line (`math.md`,
+     "A line in space written as equations"; `isLineKey`). Before that
+     change a chain $A=B=C$ was compared as written:
+     `\frac{x-1}{2}=3-y=\frac{z}{4}` is taken, but
+     `\frac{x+3}{7}=-\frac{y-5}{12}=\ldots`, `\frac{5-y}{12}`, the links in
+     another order, the direction scaled or negated, and another point of
+     the same line are all `incorrect` — right answers no pin can exclude.
+     So it is ONE `fillin` keyed as the source prints
+     (`\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`; a degenerate one
+     `\frac{x+1}{5}=\frac{z-5}{-2},y=0`), no pin, "Enter symmetric
+     equations of the line." A line in space keyed as symmetric or as
+     parametric equations carries no `answerMode` and no `answerForm`: the
+     grader compares the symmetric key as a line only without both.
+189. **Points on lines, distances, and how two lines lie.** "Find point $P$
+     that belongs to the line and direction vector $\mathbf{v}$" (251) is
+     two fill-ins pinned "Enter the point of the line at $t=0.$" and ruling
+     180's direction pin. A distance is ruling 181; "verify whether the
+     lines are parallel; if so find the distance" (255) and "show that the
+     lines are skew, and find the distance" (295) ask the distance, the
+     stem keeping the source's sentence (ruling 67). "Equal, parallel but
+     not equal, skew, or intersecting" (261–264, CP 2.46) is ONE
+     `multiplechoice` over those four in that order; a point of
+     intersection asked by itself (259) is ruling 183. "Find the
+     intersection of the line with the $xy$-plane" (247c, 249c: one keyed
+     "does not intersect") is ruling 52 on every exercise taken from the
+     set: ONE `multiplechoice` among points a real mistake reaches,
+     `the line does not meet the plane` last. "Determine whether the line
+     intersects the plane; if it does, find the point" (287) is ruling 92's
+     pair: `intersects`, `does not intersect`, then a `followup` holding
+     the point.
+190. **Planes** (2.5). An equation of a plane is a `fillin` keyed the
+     source's equation with NO form, "Enter an equation of the plane.": the
+     grader takes every nonzero multiple and rearrangement, so no pin is
+     needed (CP 2.47, 285, 299, 301b; `x\cos1-y\sin1+2z=4` is taken for
+     301's key). "Find the scalar equation … find the general form" (267,
+     269) is ONE `fillin` for the general form under
+     `expanded distributed no-like-terms`, "Enter the equation in the
+     general form $ax+by+cz+d=0.$" — it answers `form` to the point-normal
+     equation; the scalar equation is not a second item (the section itself
+     calls both scalar equations). 281a is the same item. A normal vector
+     is ruling 180's pin, under `unit-vector-form` where the instruction
+     says "using standard unit vectors"; intercepts are ruling 183; the
+     sketch ruling 17. The vector equation
+     $\mathbf{n}\cdot\overrightarrow{PS}=0$ (281b) cannot be typed and is
+     not asked. "Parallel, orthogonal, or neither; if neither, the angle"
+     (291–294) is ONE `multiplechoice` over `parallel`, `orthogonal`,
+     `neither` on every exercise of the set, and — where the key is
+     `neither` — a `followup` holding the angle (ruling 182). The line of
+     intersection of two planes (CP 2.49) is ruling 187 with its pin.
+191. **Spheres, and "describe the set of points"** (2.2). A sphere's
+     equation is a `fillin` under `circle-standard-form` (which takes a
+     sphere), "Enter the equation in standard form." 73 is keyed as printed
+     (`(y-3.5)^2`, `\frac{29}{4}`). "Find the center and radius" (75) is
+     two fill-ins, the center a triple. A plane parallel to a coordinate
+     plane is `solved:z decimal` (ruling 172; `z-1=0` is `form`). "Describe
+     and graph the set of points" (63, 65, CP 2.16, 2.17) is ONE
+     `multiplechoice` among four complete descriptions (ruling 27: two
+     planes, their line of intersection, one plane, a point; a cylinder's
+     radius × the line it is centered on); the graph is ruling 17.
+192. **Quadric surfaces** (2.6).
+     - **Name**: ONE `multiplechoice` over `ellipsoid`,
+       `hyperboloid of one sheet`, `hyperboloid of two sheets`,
+       `elliptic cone`, `elliptic paraboloid`, `hyperbolic paraboloid`,
+       `cylinder`, in that order on every item of the page. **Axis** (309,
+       311), and the direction of a cylinder's rulings (303–307, the
+       description the printed answer gives): ONE `multiplechoice` over
+       `the $x$-axis`, `the $y$-axis`, `the $z$-axis`. The name never
+       stands directly under a standard form that settles it: it is asked
+       first.
+     - **Match** (313–317) is ruling 26, the six equations once in the
+       source's order, a choice over their letters; 337b the same over its
+       three equations.
+     - **Standard form.** An ellipsoid or hyperboloid is a `fillin` under
+       `conic-standard-form`, "Enter the equation in standard form." (325,
+       337c, 341, 345; a cylinder's 339). Keys with a fraction for a
+       denominator (319, 321) ask the standard form too: the token takes a
+       reduced-fraction denominator. A paraboloid (323, 329) is `solved:y`
+       or `solved:x`, "Enter the equation in the form $y=\ldots$" —
+       `5y=x^2-z^2` is `form`. A cone's standard form is not unique (any
+       multiple is one): 327 and 343 ask the name, and 343 the center.
+     - **Completing the square** (339–343, CP 2.54): the standard form as
+       above, then "Enter the center of the surface." as a triple (for 339,
+       "the point $(x,z)$ the cylinder is centered on"), then the name.
+     - **A trace** (331–335, 361b; 349 asks the surface's name only, 331's
+       stem printing its equation): the equation as a `fillin` with no
+       form, "Enter an equation of the trace." (ruling 146; the surface's
+       own equation retyped is `incorrect`), then ONE `multiplechoice` over
+       `parabola`, `ellipse`, `hyperbola` (ruling 148). 333 and 335 key the
+       same trace: the page takes one. CP 2.53 is ONE `multiplechoice`
+       among complete descriptions (ruling 27).
+     - **Intersections.** Points (347) ruling 183; 355's curve is "Enter
+       $x$ in terms of $z.$" and then $y$ as an unordered pair (ruling 51),
+       `accept` holding the pair written $\pm\tfrac12\sqrt{4z^2-z^4}$; 357,
+       359b–d, 361a need a CAS and are not asked (ruling 44); 359a
+       (`3963^2` denominators) is a `fillin` under `conic-standard-form`,
+       which takes a whole number squared as a denominator whichever way
+       the key writes it.
+193. **Cylindrical and spherical coordinates of a point** (2.7) are ONE
+     `fillin` keyed the triple. The section fixes only $0\le\varphi\le\pi,$
+     and its keys carry $\theta$ in $(-\pi,\pi]$ while its Example adds
+     $2\pi$; a pin gives one triple (ruling 156). From rectangular
+     coordinates: "Enter $(r,\theta,z)$ with $r>0$ and $0\le\theta<2\pi.$"
+     / "Enter $(\rho,\theta,\varphi)$ with $0\le\theta<2\pi.$", under
+     `evaluated-trig radians simplified-radical no-like-terms`; θ is pinned
+     to $0\le\theta<2\pi$ throughout: 369 keys $\tfrac{7\pi}{4}$ where the
+     source prints $-\tfrac{\pi}{4},$ the footer saying the pin was added.
+     Where $\theta$ is given and only carried, the key keeps the given
+     value, negative or not. Between cylindrical and spherical (403–409, CP
+     2.58), where $\theta$ is given: "Keep $\theta$ as given." To
+     rectangular: `evaluated-trig simplified-radical` (ruling 157). An
+     angle in degrees is keyed as a bare number (389, 391, 417, CP 2.60):
+     the triple of bare numbers under `decimal`, "Enter the angles in
+     degrees, without the degree sign, with $0\le\theta<360$" (417, CP
+     2.60: "with $\theta$ positive to the east of the prime meridian and
+     negative to the west"). 403 keeps its mixed key
+     `(\sqrt{10},\frac{\pi}{4},0.3218)`, "with $\varphi$ rounded to four
+     decimal places".
+194. **An equation in another coordinate system** (2.7). To rectangular
+     (371–377, 393–397): ruling 146, "Enter the rectangular equation.", no
+     form, a coordinate plane or a plane $x=2$ under `solved:x decimal`; a
+     sphere or cylinder key takes ruling 176's `accept`. To cylindrical or
+     spherical (381, 383, 401): ruling 160, "Enter the equation in
+     cylindrical coordinates." / "… in spherical coordinates.", no form;
+     383 is keyed `r=16\cos\theta` with `accept="r^2=16r\cos\theta"` (the
+     source's "$r=0$" is on the key's surface). 399 is an unordered list,
+     "Enter the equation(s) in the form $\varphi=c.$",
+     `evaluated-trig radians single-term` (`\sin^2\varphi=3\cos^2\varphi`
+     is not read as the pair). 379, whose key is its stem, is not asked
+     (ruling 33). The page writes `\varphi` and `\rho`; the grader reads
+     `\phi` as `\varphi`. **"Identify the surface"** (and CP 2.57, 2.59) is
+     ONE `multiplechoice` over one list in one order on the page: `plane`,
+     `half-plane`, `sphere`, `cylinder`, `cone`, `half-cone`,
+     `hyperboloid of one sheet`, `hyperboloid of two sheets`; it stands
+     above the equation item, never under it; the graph is ruling 17.
+195. **Suitable systems, regions, and the globe** (2.7). "The most suitable
+     system of coordinates" (411, 413, CP 2.61) is ONE `multiplechoice`
+     over `rectangular`, `cylindrical`, `spherical`; the set description
+     beside it is not asked. "Describe the region in cylindrical
+     coordinates" (415) is ONE `multiplechoice` among four complete sets
+     (ruling 27, a 2×2: the bounds on $z$ swapped × the bound on $r$).
+     Latitude and longitude to spherical coordinates is ruling 193.
+     Spherical coordinates to latitude and longitude (419): "Enter the
+     latitude in degrees, as a positive number." under `decimal`, then ONE
+     `multiplechoice` over `north and east`, `north and west`,
+     `south and east`, `south and west`. 421 is not asked (its printed part
+     a is no equation of the torus; part b has no solution; part c is a CAS
+     plot).
+196. **Figures in space, and what is drawn.** A figure the stem reads (the
+     box of 61, the methane molecule, the quadrics of 309–311 and 337, the
+     coordinate diagram above 363) is a `space` figure above its items
+     (ruling 6), its `ariaLabel` naming no answer (ruling 12). A sketch
+     that is one part beside asked parts is ruling 17. An exercise keyed
+     only its picture (CP 2.1, 2.2, 2.11, 2.52) is ruling 147's ONE graph
+     choice — every option the same projection, axes, and box, the wrong
+     options a named mistake's own figure (a coordinate's sign, the rulings
+     along another axis) — at most two `space` graph choices a page; the
+     rest of such asks are not asked and the footer says so. Every `space`
+     figure is rendered and set beside the art (ruling 170). The project of
+     2.5 is transcribed and not graded.
 
 ## Figures
 
@@ -1834,11 +2166,22 @@ author writes nothing for it.
   an opening starts clear of the inner front rim and ends where the art
   ends it. A full ellipse may be written `"from":0,"to":360`; the engine
   draws the whole turn.
-- A three-dimensional figure is a `kind="figure"` drawing under an oblique
-  projection, its edges sampled from formulas recorded in the ledger and
-  fitted to the source art from measured corner and edge points: silhouette,
-  corner heights, edge curvature, and which edges the source draws solid
-  must agree, set side by side, before it is accepted.
+- A figure in space — axes in three dimensions, a point with its drops, a
+  vector, a box, a plane, a line, a sphere, a cylinder, a quadric surface, a
+  cylindrical or spherical coordinate diagram — is a `kind="space"` figure
+  (`math.md`, "Static figures", the `space` paragraphs), never edges sampled
+  by script into a `kind="figure"` drawing (finished pages drawn that way
+  stand as they are). Its `projection` is fitted to the art — each axis's
+  screen direction and unit length measured from the image's origin and
+  ticks, or `azimuth`/`elevation` where a sphere must be round — and every
+  surface is written with the constants its equation states (`quadrics`), a
+  surface with no quadric form as a `surfaces` entry on its formulas. The
+  engine cuts hidden lines itself; say `dashed`, `hidden`, or `opaque` on an
+  object only where the art differs. Silhouette, which strokes are solid,
+  dashed or absent, tick digits, and every label must agree with the art,
+  set side by side, before it is accepted; the art's colour gradients and
+  perspective are not reproduced. What the primitive cannot draw (the list
+  closing those paragraphs) is reported, not improvised from `polylines`.
 - A hyperbolic or inverse hyperbolic curve (6.9; 1.5) has no engine kind:
   it is a `polylines` entry sampled by script from the exact formula at
   a step of 0.025 or finer, and along $y$ from the inverse relation where

@@ -16,7 +16,7 @@ import {
   ce, foldPrimes,
   acceptedKeys, ANSWER_FORM_TOKENS, bracketsAsParentheses, checkAnswer, checkFormAsGraded, describeAnswerForm,
   describeFormFeedback, describeIncorrectFeedback, READING_NEAR_MISS_FEEDBACK, READING_UNWORKED_FEEDBACK, readingKeyProblem, NEAR_MISS_FEEDBACK, NEAR_MISS_TABLE_SENTENCE, WRONG_SIGN_FEEDBACK, THOUSAND_FEEDBACK, measuredKeyProblem, parseAnswerForm,
-  preprocess, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
+  preprocess, checkForm, VECTOR_FEEDBACK, UNEVALUATED_DERIVATIVE_FEEDBACK, UNEVALUATED_LIMIT_FEEDBACK, UNEVALUATED_SERIES_FEEDBACK, EXACT_VALUE_FEEDBACK,
 } from './check-answer.mjs';
 
 const ANSWER = 'x^2 + 5x + 6';
@@ -1707,6 +1707,12 @@ const formCases = [
   ['e^{3x}-\\frac{2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'form'],
   ['e^{3x+C}-\\frac{2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'form'],
   ['\\frac{3Ce^{3x}-2}{3}', 'Ce^{3x}-\\frac{2}{3}', 'general-solution', 'correct'],
+  // A vector's two writings (the table "vectors" at the end of the file has the rest).
+  ['\\langle 3,-4,2\\rangle', '\\langle 3,-4,2\\rangle', 'component-form', 'correct'],
+  ['3i-4j+2k', '\\langle 3,-4,2\\rangle', 'component-form', 'form'],
+  ['3i-4j+2k', '3i-4j+2k', 'unit-vector-form', 'correct'],
+  ['\\langle 3,-4,2\\rangle', '3i-4j+2k', 'unit-vector-form', 'form'],
+  ['2(4i-3j)-(2i-j)', '6i-5j', 'unit-vector-form', 'form'],
   // no answerForm — grading is exactly what it was
   ['0.5', '\\frac{1}{2}', undefined, 'correct'],
   ['\\frac{2}{4}', '\\frac{1}{2}', undefined, 'correct'],
@@ -4883,7 +4889,10 @@ const precalculusChapters9And10 = [
   ["(x')^2/4-(y')^2/9=1", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'correct'],
   ["\\frac{(x')^2}{4}+(y')^2=1", "\\frac{x'^2}{4}+\\frac{y'^2}{1}=1", 'conic-standard-form', undefined, 'correct'],
   ["9(x')^2-4(y')^2=36", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'form'],
-  ["\\frac{(x')^2}{2^2}-\\frac{(y')^2}{3^2}=1", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'form'],
+  // Was `form` until December 22, 2026 (the parent's ruling for Calculus
+  // Volume 3 Section 2.6): a standard form x²/a² + y²/b² = 1 written with a²
+  // as `a^2` IS standard form, whichever way the key writes it.
+  ["\\frac{(x')^2}{2^2}-\\frac{(y')^2}{3^2}=1", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'correct'],
   ["\\frac{(x')^2}{4}-\\frac{(y')^2}{9}=\\frac{36}{36}", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'form'],
   ["\\frac{x^2}{4}-\\frac{y^2}{9}=1", "\\frac{x'^2}{4}-\\frac{y'^2}{9}=1", 'conic-standard-form', undefined, 'incorrect'],
   ["(y')^2=4(x')", "y'^2=4x'", 'parabola-standard-form', undefined, 'correct'],
@@ -6803,6 +6812,433 @@ test('an equation written with a reciprocal trigonometric function is the equati
   for (const variables of [undefined, 'real']) {
     for (const [typed, key, expected] of rows) {
       await t.test(`${typed}  vs  ${key} (${variables ?? 'default'})`, () => assert.equal(checkAnswer(typed, key, variables ? { variables } : {}), expected));
+    }
+  }
+});
+
+/* ---------------------------------------------------------------------------
+ * Vectors (Calculus Volume 3, December 22, 2026). A vector is one bracketed
+ * list or a combination of i, j, k, graded per component; `component-form`
+ * and `unit-vector-form` hold a response to one writing. Each row is graded
+ * under both variable conventions.
+ * ------------------------------------------------------------------------ */
+test('vectors', async (t) => {
+  const V = String.raw;
+  const TRIG = V`\langle -\frac{4}{\sqrt5}\sin t,-\frac{4}{\sqrt5}\cos t,-\frac{2}{\sqrt5}\rangle`;
+  const rows = [
+    // every spelling of the brackets, as a response and as a key
+    [V`\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\left\langle 3,-4\right\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\left<3,-4\right>`, V`\langle 3,-4\rangle`, '', 'correct'],
+    ['<3,-4>', V`\langle 3,-4\rangle`, '', 'correct'], // what MathLive emits for the typed keys
+    [V`\lt3,-4\gt`, V`\langle 3,-4\rangle`, '', 'correct'],
+    ['\u27E83,-4\u27E9', V`\langle 3,-4\rangle`, '', 'correct'],
+    ['\u30083,-4\u3009', V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\langle 3,-4\rangle`, '<3,-4>', '', 'correct'],
+    [V`\langle 3,-4\rangle`, V`\left\langle 3,-4\right\rangle`, '', 'correct'],
+    ['<3,-4,2>', V`\langle 3,-4,2\rangle`, '', 'correct'],
+    // a wrong component, a swapped pair, a wrong dimension
+    [V`\langle 3,4\rangle`, V`\langle 3,-4\rangle`, '', 'incorrect'],
+    [V`\langle -4,3\rangle`, V`\langle 3,-4\rangle`, '', 'incorrect'],
+    [V`\langle 3,-4,0\rangle`, V`\langle 3,-4\rangle`, '', 'incorrect'],
+    [V`\langle 3,-4\rangle`, V`\langle 3,-4,2\rangle`, '', 'incorrect'],
+    [V`\langle 3,-4\rangle`, V`\langle 3,-4,0\rangle`, '', 'incorrect'],
+    // the same vector with i, j, k — every spelling, any order, a missing one zero
+    ['3i-4j+2k', V`\langle 3,-4,2\rangle`, '', 'correct'],
+    [V`3\mathbf{i}-4\mathbf{j}+2\mathbf{k}`, V`\langle 3,-4,2\rangle`, '', 'correct'],
+    [V`3\hat{\imath}-4\hat{\jmath}+2\hat{k}`, V`\langle 3,-4,2\rangle`, '', 'correct'],
+    [V`3\hat{i}-4\hat{j}+2\hat{k}`, V`\langle 3,-4,2\rangle`, '', 'correct'],
+    [V`3\vec{i}-4\vec{j}+2\vec{k}`, V`\langle 3,-4,2\rangle`, '', 'correct'],
+    [V`3\hat{\mathbf{i}}-4\hat{\mathbf{j}}+2\hat{\mathbf{k}}`, V`\langle 3,-4,2\rangle`, '', 'correct'],
+    ['2k-4j+3i', V`\langle 3,-4,2\rangle`, '', 'correct'],
+    ['3i+2k', V`\langle 3,0,2\rangle`, '', 'correct'],
+    ['3i-4j', V`\langle 3,-4,0\rangle`, '', 'correct'],
+    ['i-j', V`\langle 1,-1\rangle`, '', 'correct'],
+    ['-j', V`\langle 0,-1\rangle`, '', 'correct'],
+    [V`\frac{3i-4j}{5}`, V`\langle\frac35,-\frac45\rangle`, '', 'correct'],
+    [V`\frac{i+j}{\sqrt2}`, V`\langle\frac{\sqrt2}{2},\frac{\sqrt2}{2}\rangle`, '', 'correct'],
+    ['3i+4j', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['3i-4j+2k', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['3i-4j+0k', V`\langle 3,-4\rangle`, '', 'incorrect'], // the dimension is part of the answer
+    ['3i^2-4j', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['3i-4j+7', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['3ij', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['5', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['[3,-4]', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['', V`\langle 3,-4\rangle`, '', 'empty'],
+    [V`\langle 3,\rangle`, V`\langle 3,-4\rangle`, '', 'invalid'],
+    [V`\langle 3,\placeholder{}\rangle`, V`\langle 3,-4\rangle`, '', 'invalid'],
+    // a point is not a vector, either way
+    ['(3,-4)', V`\langle 3,-4\rangle`, '', 'form'],
+    [V`\left(3,-4\right)`, V`\langle 3,-4\rangle`, '', 'form'],
+    ['(3,4)', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    ['(3,-4,2)', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    [V`\langle 3,-4\rangle`, '(3,-4)', '', 'form'],
+    ['<3,-4>', '(3,-4)', '', 'form'],
+    [V`\langle 3,4\rangle`, '(3,-4)', '', 'incorrect'],
+    [V`\langle 3,-4,1\rangle`, '(3,-4)', '', 'incorrect'],
+    ['(3,-4)', '(3,-4)', '', 'correct'],
+    // component-form: the response is the bracketed list, whichever way the key is written
+    [V`\langle 3,-4,2\rangle`, V`\langle 3,-4,2\rangle`, 'component-form', 'correct'],
+    [V`\langle 3,-4,2\rangle`, '3i-4j+2k', 'component-form', 'correct'],
+    ['3i-4j+2k', V`\langle 3,-4,2\rangle`, 'component-form', 'form'],
+    ['3i-4j+2k', '3i-4j+2k', 'component-form', 'form'],
+    ['3i+4j+2k', V`\langle 3,-4,2\rangle`, 'component-form', 'incorrect'],
+    ['(3,-4,2)', V`\langle 3,-4,2\rangle`, 'component-form', 'form'],
+    // unit-vector-form: the response is the combination of i, j, k
+    ['3i-4j+2k', '3i-4j+2k', 'unit-vector-form', 'correct'],
+    ['3i-4j+2k', V`\langle 3,-4,2\rangle`, 'unit-vector-form', 'correct'],
+    ['2k+3i-4j', '3i-4j+2k', 'unit-vector-form', 'correct'],
+    [V`\langle 3,-4,2\rangle`, '3i-4j+2k', 'unit-vector-form', 'form'],
+    [V`\langle 3,-4,2\rangle`, V`\langle 3,-4,2\rangle`, 'unit-vector-form', 'form'],
+    [V`\langle 3,4,2\rangle`, '3i-4j+2k', 'unit-vector-form', 'incorrect'],
+    [V`\langle 3,-4\rangle`, '3i-4j', 'unit-vector-form', 'form'],
+    [V`\langle 3,-4,0\rangle`, '3i-4j', 'unit-vector-form', 'incorrect'],
+    ['3i+2k', '3i+2k', 'unit-vector-form', 'correct'],
+    [V`\langle 3,0,2\rangle`, '3i+2k', 'component-form', 'correct'],
+    // … and the i, j, k key keeps the readings it had under its other tokens
+    [V`\frac{3i-4j}{5}`, V`\frac35i-\frac45j`, 'unit-vector-form expanded no-like-terms', 'correct'],
+    ['0.6i-0.8j', V`\frac35i-\frac45j`, 'unit-vector-form expanded no-like-terms', 'correct'],
+    [V`-\frac45j+\frac35i`, V`\frac35i-\frac45j`, 'unit-vector-form expanded no-like-terms', 'correct'],
+    ['8i-6j-2i+j', '6i-5j', 'unit-vector-form expanded no-like-terms', 'form'],
+    ['8i-6j-2i+j', '6i-5j', 'unit-vector-form', 'form'], // a unit vector named twice is not finished
+    [V`\langle\frac35,-\frac45\rangle`, V`\frac35i-\frac45j`, 'unit-vector-form expanded no-like-terms', 'form'],
+    // no vector arithmetic
+    [V`2\langle 4,-3\rangle-\langle 2,-1\rangle`, V`\langle 6,-5\rangle`, '', 'incorrect'],
+    [V`\langle 8,-6\rangle-\langle 2,-1\rangle`, V`\langle 6,-5\rangle`, '', 'incorrect'],
+    [V`\langle1,2\rangle+t\langle3,4\rangle`, V`\langle 1+3t,2+4t\rangle`, '', 'incorrect'],
+    [V`2\langle 4,-3\rangle-\langle 2,-1\rangle`, '6i-5j', 'unit-vector-form', 'incorrect'],
+    ['2<4,-3>-<2,-1>', V`\langle 6,-5\rangle`, '', 'invalid'],
+    ['2(4i-3j)-(2i-j)', V`\langle 6,-5\rangle`, '', 'form'],
+    ['2(4i-3j)-(2i-j)', '6i-5j', 'unit-vector-form', 'form'],
+    [V`2\left(4i-3j\right)-\left(2i-j\right)`, '6i-5j', 'unit-vector-form expanded no-like-terms', 'form'],
+    ['2(4i-3j)-(2i+j)', V`\langle 6,-5\rangle`, '', 'incorrect'],
+    ['8i-6j-2i+j', V`\langle 6,-5\rangle`, '', 'form'],
+    ['3i+i-4j', V`\langle 4,-4\rangle`, '', 'form'],
+    ['3i+i-4j', V`\langle 3,-4\rangle`, '', 'incorrect'],
+    // ONE numeric scalar times or over ONE vector is that vector, its components
+    // read as typed: right under no form and under `exact`, unfinished under a number's form
+    [V`\frac{1}{\sqrt2}\langle 1,1\rangle`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, 'exact', 'correct'],
+    [V`\frac{1}{\sqrt2}\cdot\langle 1,1\rangle`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, '', 'correct'],
+    [V`\frac{1}{\sqrt2}(i+j)`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, 'exact', 'correct'],
+    [V`\frac{i+j}{\sqrt2}`, V`\langle\frac{1}{\sqrt2},\frac{1}{\sqrt2}\rangle`, 'exact', 'correct'],
+    [V`\frac{\langle 3,-4\rangle}{5}`, V`\langle\frac35,-\frac45\rangle`, '', 'correct'],
+    [V`\frac15\langle 3,-4\rangle`, V`\langle\frac35,-\frac45\rangle`, '', 'correct'],
+    [V`\frac15(3i-4j)`, V`\langle\frac35,-\frac45\rangle`, '', 'correct'],
+    [V`\frac{3i-4j}{5}`, V`\langle\frac35,-\frac45\rangle`, 'exact', 'correct'],
+    [V`-\langle 3,-4\rangle`, V`\langle -3,4\rangle`, '', 'correct'],
+    [V`1\langle 6,-5\rangle`, V`\langle 6,-5\rangle`, '', 'correct'],
+    [V`2\langle 3,-2.5\rangle`, V`\langle 6,-5\rangle`, 'decimal', 'form'],
+    [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac{\langle 3,4\rangle}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac15(3i+4j)`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac{3i+4j}{5}`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'form'],
+    [V`\frac35i+\frac45j`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'correct'],
+    [V`\frac15\langle 3,-4\rangle`, V`\langle\frac35,\frac45\rangle`, '', 'incorrect'],
+    [V`\frac14\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'decimal-or-fraction', 'incorrect'],
+    [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'unit-vector-form', 'form'],
+    [V`\frac15\langle 3,4\rangle`, V`\langle\frac35,\frac45\rangle`, 'component-form', 'correct'],
+    // … and nothing more than that: a letter scalar, two scalars' worth of vectors, a sum
+    [V`t\langle 3,4\rangle`, V`\langle 3t,4t\rangle`, '', 'incorrect'],
+    [V`\frac15\langle 3,4\rangle+\langle 0,0\rangle`, V`\langle\frac35,\frac45\rangle`, '', 'incorrect'],
+    [V`\frac15\langle 3,4\rangle\cdot2`, V`\langle\frac65,\frac85\rangle`, '', 'incorrect'],
+    [V`\frac15(3i+4j)+0i`, V`\langle\frac35,\frac45\rangle`, '', 'form'],
+    [V`\frac15(2(i+j)+i+2j)`, V`\langle\frac35,\frac45\rangle`, '', 'form'],
+    [V`t(3i+4j)`, V`\langle 3t,4t\rangle`, '', 'form'],
+    [V`(-3+7t)i+(5-12t)j+(9-7t)k`, V`\langle -3+7t,5-12t,9-7t\rangle`, '', 'correct'],
+    // an i, j, k key: a number's form reads each coefficient, every other token the whole writing
+    ['2i+2j', '2i+2j', 'unit-vector-form decimal', 'correct'],
+    ['2j+2i', '2i+2j', 'unit-vector-form decimal', 'correct'],
+    ['0i+6j', '6j', 'unit-vector-form decimal', 'correct'],
+    ['(1+1)i+2j', '2i+2j', 'unit-vector-form decimal', 'form'],
+    ['-19.6k', '-19.6k', 'unit-vector-form decimal', 'correct'],
+    [V`4.8\times10^{-15}j`, V`4.8\times10^{-15}k`, 'unit-vector-form', 'incorrect'],
+    [V`\langle 0,0,4.8\times10^{-15}\rangle`, V`4.8\times10^{-15}k`, 'component-form', 'correct'],
+    [V`\frac{3i-4j}{5}`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'form'],
+    [V`\frac35i-\frac45j`, V`\frac35i-\frac45j`, 'unit-vector-form lowest-terms', 'correct'],
+    // per-component forms: a bracketed response member by member, the coefficients of i, j, k
+    [V`\langle\frac35,-\frac45\rangle`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'correct'],
+    [V`\langle\frac{6}{10},-\frac45\rangle`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
+    [V`\langle\frac{6}{10},\frac45\rangle`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'incorrect'],
+    [V`\frac35i-\frac45j`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'correct'],
+    [V`\frac{6}{10}i-\frac45j`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
+    [V`\frac{3i-4j}{5}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'], // read as typed: 3 over 5 is not yet one number
+    [V`\frac{6i-8j}{10}`, V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', 'form'],
+    [V`\langle 2\sqrt2,1\rangle`, V`\langle 2\sqrt2,1\rangle`, 'simplified-radical', 'correct'],
+    [V`\langle\sqrt8,1\rangle`, V`\langle 2\sqrt2,1\rangle`, 'simplified-radical', 'form'],
+    [V`\frac{1}{\sqrt2}i+\frac{1}{\sqrt2}j`, V`\langle\frac{\sqrt2}{2},\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'form'],
+    [V`\frac{\sqrt2}{2}i+\frac{\sqrt2}{2}j`, V`\langle\frac{\sqrt2}{2},\frac{\sqrt2}{2}\rangle`, 'simplified-radical', 'correct'],
+    [V`\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, 'decimal', 'correct'],
+    [V`\langle 1+2,-4\rangle`, V`\langle 3,-4\rangle`, 'decimal', 'form'],
+    [V`\langle 2t,3t^2\rangle`, V`\langle 2t,3t^2\rangle`, 'expanded no-like-terms', 'correct'],
+    [V`\langle t+t,3t^2\rangle`, V`\langle 2t,3t^2\rangle`, 'expanded no-like-terms', 'form'],
+    [V`\langle 0.6,-0.8\rangle`, V`\langle 0.6,-0.8\rangle`, 'component-form decimal', 'correct'],
+    [V`\langle\frac35,-\frac45\rangle`, V`\langle 0.6,-0.8\rangle`, 'component-form decimal', 'form'],
+    // expression components
+    [TRIG, TRIG, '', 'correct'],
+    [V`-\frac{4}{\sqrt5}\sin t\,\mathbf{i}-\frac{4}{\sqrt5}\cos t\,\mathbf{j}-\frac{2}{\sqrt5}\mathbf{k}`, TRIG, '', 'correct'],
+    [V`\langle -\frac{4}{\sqrt5}\cos t,-\frac{4}{\sqrt5}\sin t,-\frac{2}{\sqrt5}\rangle`, TRIG, '', 'incorrect'],
+    [V`\langle 2t,3t^2,e^t\rangle`, V`\langle 2t,3t^2,e^{t}\rangle`, '', 'correct'],
+    [V`2ti+3t^2j+e^tk`, V`\langle 2t,3t^2,e^{t}\rangle`, '', 'correct'],
+    [V`2ti+3t^2j-e^tk`, V`\langle 2t,3t^2,e^{t}\rangle`, '', 'incorrect'],
+    [V`\langle k,2k\rangle`, V`\langle k,2k\rangle`, '', 'correct'], // a key's own letter k is no unit vector
+    // a label is stripped, on the response and on the key
+    [V`\mathbf{u}=\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\text{u}=\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\vec{u}=<3,-4>`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`u=\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    ['u=3i-4j', V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\overrightarrow{PQ}=\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\mathbf{r}(t)=\langle 2t,3\rangle`, V`\langle 2t,3\rangle`, '', 'correct'],
+    [V`\mathbf{r}'\left(t\right)=\langle 2,0\rangle`, V`\langle 2,0\rangle`, '', 'correct'],
+    [V`\mathbf{F}_1=\langle 3,-4\rangle`, V`\langle 3,-4\rangle`, '', 'correct'],
+    [V`\langle 3,-4\rangle`, V`\mathbf{u}=\langle 3,-4\rangle`, '', 'correct'],
+    [V`\mathbf{u}=\langle 3,4\rangle`, V`\langle 3,-4\rangle`, '', 'incorrect'],
+    // an inequality is still an inequality
+    ['2<x<5', '2<x<5', '', 'correct'],
+    ['x<3', 'x<3', '', 'correct'],
+    ['3>x', 'x<3', '', 'correct'],
+    ['x>3', 'x<3', '', 'incorrect'],
+    [V`x\lt3`, 'x<3', '', 'correct'],
+    // Precalculus 8.8's bare keys, which carry neither token, grade as they did
+    ['6i-5j', '6i-5j', 'expanded no-like-terms', 'correct'],
+    ['-5j+6i', '6i-5j', 'expanded no-like-terms', 'correct'],
+    ['8i-6j-2i+j', '6i-5j', 'expanded no-like-terms', 'form'],
+    ['2(4i-3j)-(2i-j)', '6i-5j', '', 'incorrect'],
+    [V`\langle 6,-5\rangle`, '6i-5j', '', 'invalid'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+  await t.test('an accepted key may be a vector in the other writing', () => {
+    assert.equal(checkAnswer('<3,-4>', '(3,-4)', { accept: V`\langle 3,-4\rangle` }), 'correct');
+    assert.equal(checkAnswer('<3,4>', '(3,-4)', { accept: V`\langle 3,-4\rangle` }), 'incorrect');
+  });
+  await t.test('each form verdict says which writing is wanted', () => {
+    assert.equal(describeFormFeedback('(3,-4)', undefined, V`\langle 3,-4\rangle`), VECTOR_FEEDBACK.point);
+    assert.equal(describeFormFeedback('<3,-4>', undefined, '(3,-4)'), VECTOR_FEEDBACK['point-key']);
+    assert.equal(describeFormFeedback('3i-4j', 'component-form', V`\langle 3,-4\rangle`), VECTOR_FEEDBACK['component-form']);
+    assert.equal(describeFormFeedback('<3,-4>', 'unit-vector-form', '3i-4j'), VECTOR_FEEDBACK['unit-vector-form']);
+    assert.equal(describeFormFeedback('2(4i-3j)-(2i-j)', undefined, V`\langle 6,-5\rangle`), VECTOR_FEEDBACK.combination);
+    assert.equal(describeFormFeedback(V`\langle\frac{6}{10},-\frac45\rangle`, 'lowest-terms', V`\langle\frac35,-\frac45\rangle`),
+      describeAnswerForm('lowest-terms'));
+    assert.equal(describeFormFeedback(V`\langle 3,4\rangle`, undefined, V`\langle 3,-4\rangle`), '');
+  });
+  await t.test('checkForm reads a vector as checkAnswer does', () => {
+    assert.equal(checkForm(V`\langle 3,-4\rangle`, 'component-form', V`\langle 3,-4\rangle`), true);
+    assert.equal(checkForm('3i-4j', 'component-form', V`\langle 3,-4\rangle`), false);
+    assert.equal(checkForm('3i-4j', 'unit-vector-form expanded no-like-terms', '3i-4j'), true);
+    assert.equal(checkForm('8i-6j-2i+j', 'unit-vector-form expanded no-like-terms', '6i-5j'), false);
+    assert.equal(checkForm('2(4i-3j)-(2i-j)', 'unit-vector-form', '6i-5j'), false);
+    assert.equal(checkForm(V`\langle 3,-4\rangle`, 'unit-vector-form', '3i-4j'), false);
+    assert.equal(checkForm(V`\langle\frac35,-\frac45\rangle`, 'lowest-terms', V`\langle\frac35,-\frac45\rangle`), true);
+    assert.equal(checkForm(V`\langle\frac{6}{10},-\frac45\rangle`, 'lowest-terms', V`\langle\frac35,-\frac45\rangle`), false);
+  });
+});
+
+/* ---------------------------------------------------------------------------
+ * Calculus Volume 3, Chapter 2 (December 22, 2026): a sphere under
+ * `circle-standard-form`, a fraction denominator under `conic-standard-form`,
+ * phi in every spelling, and a line's symmetric equations compared as a line.
+ * ------------------------------------------------------------------------ */
+test('a sphere, a quadric with a fraction semi-axis, phi, and a line in space', async (t) => {
+  const V = String.raw;
+  const SPHERE = '(x+1)^2+(y-7)^2+(z-4)^2=16';
+  const HALVES = V`(x+3)^2+(y-3.5)^2+(z-8)^2=\frac{29}{4}`;
+  const QUADRIC = V`-\frac{x^2}{9}+\frac{y^2}{\frac{1}{4}}+\frac{z^2}{\frac{1}{4}}=1`;
+  const LINE = V`\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`;
+  const ZERO = V`\frac{x-1}{1}=\frac{z-6}{-1},y=4`;
+  const rows = [
+    // G1: the four sphere keys, and the same refusals a circle has
+    [SPHERE, SPHERE, 'circle-standard-form', 'correct'],
+    ['(z-4)^2+(y-7)^2+(x+1)^2=16', SPHERE, 'circle-standard-form', 'correct'],
+    ['x^2+(y-2)^2+(z+2)^2=14', 'x^2+(y-2)^2+(z+2)^2=14', 'circle-standard-form', 'correct'],
+    [HALVES, HALVES, 'circle-standard-form', 'correct'],
+    [V`(x+3)^2+(y-\frac{7}{2})^2+(z-8)^2=\frac{29}{4}`, HALVES, 'circle-standard-form', 'correct'],
+    [V`(x+3)^2+(y-\frac72)^2+(z-8)^2=7.25`, HALVES, 'circle-standard-form', 'correct'],
+    ['x^2+y^2+(z-2)^2=1', 'x^2+y^2+(z-2)^2=1', 'circle-standard-form', 'correct'],
+    ['x^2+y^2+z^2+2x-14y-8z+50=0', SPHERE, 'circle-standard-form', 'form'],
+    ['(x+1)^2+(y-7)^2+(z-4)^2=4^2', SPHERE, 'circle-standard-form', 'form'],
+    ['(x-0)^2+y^2+(z-2)^2=1', 'x^2+y^2+(z-2)^2=1', 'circle-standard-form', 'form'],
+    [V`(x+3)^2+(y-\frac{14}{4})^2+(z-8)^2=\frac{29}{4}`, HALVES, 'circle-standard-form', 'form'],
+    [V`(x+3)^2+(y-3.5)^2+(z-8)^2=\frac{58}{8}`, HALVES, 'circle-standard-form', 'form'],
+    [V`(x+3)^2+(y-3.5)^2+(z-8)^2=\frac{29}{1}`, '(x+3)^2+(y-3.5)^2+(z-8)^2=29', 'circle-standard-form', 'form'],
+    ['(x-1)^2+(y-7)^2+(z-4)^2=16', SPHERE, 'circle-standard-form', 'incorrect'],
+    // … and the two-term circle as it was
+    ['(x+5)^2+(y+3)^2=4', '(x+5)^2+(y+3)^2=4', 'circle-standard-form', 'correct'],
+    ['x^2+y^2=36', 'x^2+y^2=36', 'circle-standard-form', 'correct'],
+    ['x^2+y^2+10x+6y+30=0', '(x+5)^2+(y+3)^2=4', 'circle-standard-form', 'form'],
+    ['(x+5)^2+(y+3)^2=2^2', '(x+5)^2+(y+3)^2=4', 'circle-standard-form', 'form'],
+    ['(x+5)^2+(y-0)^2=4', '(x+5)^2+y^2=4', 'circle-standard-form', 'form'],
+    // G2: a reduced fraction as a denominator
+    [QUADRIC, QUADRIC, 'conic-standard-form', 'correct'],
+    [V`\frac{y^2}{\frac14}+\frac{z^2}{\frac14}-\frac{x^2}{9}=1`, QUADRIC, 'conic-standard-form', 'correct'],
+    [V`-\frac{x^2}{\frac{10}{3}}+\frac{y^2}{2}-\frac{z^2}{10}=1`, V`-\frac{x^2}{\frac{10}{3}}+\frac{y^2}{2}-\frac{z^2}{10}=1`, 'conic-standard-form', 'correct'],
+    [V`-\frac{x^2}{9}+4y^2+4z^2=1`, QUADRIC, 'conic-standard-form', 'form'],
+    [V`-\frac{x^2}{9}+\frac{y^2}{\frac{2}{8}}+\frac{z^2}{\frac{1}{4}}=1`, QUADRIC, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{\frac{4}{1}}+\frac{y^2}{9}=1`, V`\frac{x^2}{4}+\frac{y^2}{9}=1`, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{40}+\frac{y^2}{8}-\frac{z^2}{5}=0`, V`\frac{x^2}{40}+\frac{y^2}{8}-\frac{z^2}{5}=0`, 'conic-standard-form', 'form'],
+    // … or a whole number squared, whichever way the key writes it
+    [V`\frac{x^2}{3963^2}+\frac{y^2}{3963^2}+\frac{z^2}{3950^2}=1`, V`\frac{x^2}{3963^2}+\frac{y^2}{3963^2}+\frac{z^2}{3950^2}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{20^{2}}+\frac{z^2}{15^2}=1`, V`\frac{x^2}{100}+\frac{y^2}{400}+\frac{z^2}{225}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{2^2}+\frac{y^2}{3^2}=1`, V`\frac{x^2}{4}+\frac{y^2}{9}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{2^2}+\frac{y^2}{4^2}=1`, V`\frac{x^2}{4}+\frac{y^2}{9}=1`, 'conic-standard-form', 'incorrect'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{20^{2}}+\frac{z^2}{15^2}=1`, V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+\frac{z^2}{15^2}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{400}+\frac{z^2}{15^2}=1`, V`\frac{x^2}{100}+\frac{y^2}{20^2}+\frac{z^2}{225}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{100}+\frac{y^2}{400}+\frac{z^2}{225}=1`, V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+\frac{z^2}{15^2}=1`, 'conic-standard-form', 'correct'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+\frac{z^2}{16^2}=1`, V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+\frac{z^2}{15^2}=1`, 'conic-standard-form', 'incorrect'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+\frac{z^2}{1^2}=1`, V`\frac{x^2}{10^2}+\frac{y^2}{20^2}+z^2=1`, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{2^4}+\frac{y^2}{9}=1`, V`\frac{x^2}{4^2}+\frac{y^2}{9}=1`, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{4^{1}}+\frac{y^2}{3^2}=1`, V`\frac{x^2}{4}+\frac{y^2}{3^2}=1`, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{(2\cdot5)^2}+\frac{y^2}{9}=1`, V`\frac{x^2}{10^2}+\frac{y^2}{9}=1`, 'conic-standard-form', 'form'],
+    [V`\frac{x^2}{10^2}+\frac{y^2}{8^2}-\frac{z^2}{5^2}=0`, V`\frac{x^2}{10^2}+\frac{y^2}{8^2}-\frac{z^2}{5^2}=0`, 'conic-standard-form', 'form'],
+    [V`-\frac{x^2}{9}+\frac{y^2}{\frac{1}{4}}+\frac{z^2}{\frac{1}{9}}=1`, QUADRIC, 'conic-standard-form', 'incorrect'],
+    // G4: phi is one letter in every spelling, both ways
+    [V`\rho\cos\phi=6`, V`\rho\cos\varphi=6`, '', 'correct'],
+    [V`\rho\cos\varphi=6`, V`\rho\cos\phi=6`, '', 'correct'],
+    ['\\rho\\cos\u03d5=6', V`\rho\cos\varphi=6`, '', 'correct'],
+    ['\\rho\\cos\u03c6=6', V`\rho\cos\varphi=6`, '', 'correct'],
+    [V`\rho=\frac{6}{\cos\phi}`, V`\rho\cos\varphi=6`, '', 'correct'],
+    [V`\phi=\frac{\pi}{3}`, V`\varphi=\frac{\pi}{3}`, '', 'correct'],
+    [V`\frac{\pi}{3}`, V`\varphi=\frac{\pi}{3}`, '', 'correct'],
+    [V`\phi=\frac{\pi}{6}`, V`\varphi=\frac{\pi}{3}`, '', 'incorrect'],
+    [V`\rho\cos\theta=6`, V`\rho\cos\varphi=6`, '', 'incorrect'],
+    [V`\rho\sin\phi=6`, V`\rho\cos\varphi=6`, '', 'incorrect'],
+    // G3: the same line — another point, the direction scaled or negated, the links reordered
+    [LINE, LINE, '', 'correct'],
+    [V`\frac{x+3}{7}=-\frac{y-5}{12}=-\frac{z-9}{7}`, LINE, '', 'correct'],
+    [V`\frac{x+3}{-7}=\frac{y-5}{12}=\frac{z-9}{7}`, LINE, '', 'correct'],
+    [V`\frac{x+3}{14}=\frac{y-5}{-24}=\frac{z-9}{-14}`, LINE, '', 'correct'],
+    [V`\frac{x-4}{7}=\frac{y+7}{-12}=\frac{z-2}{-7}`, LINE, '', 'correct'],
+    [V`\frac{y-5}{-12}=\frac{z-9}{-7}=\frac{x+3}{7}`, LINE, '', 'correct'],
+    [V`\frac{x+3}{7}=\frac{5-y}{12},\frac{5-y}{12}=\frac{9-z}{7}`, LINE, '', 'correct'],
+    [ZERO, ZERO, '', 'correct'],
+    [V`y=4,\frac{x-1}{1}=\frac{z-6}{-1}`, ZERO, '', 'correct'],
+    ['x-1=6-z,y=4', ZERO, '', 'correct'],
+    ['-x=y=z', 'x=-y=-z', '', 'correct'],
+    // … a wrong point, a wrong direction
+    [V`\frac{x-3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`, LINE, '', 'incorrect'],
+    [V`\frac{x+3}{7}=\frac{y-5}{12}=\frac{z-9}{-7}`, LINE, '', 'incorrect'],
+    ['x-1=6-z,y=5', ZERO, '', 'incorrect'],
+    ['x=y=z', 'x=-y=-z', '', 'incorrect'],
+    // … one link missing (a plane), a third independent equation (a point), the line in t
+    [V`\frac{x+3}{7}=\frac{y-5}{-12}`, LINE, '', 'incorrect'],
+    ['x-1=6-z', ZERO, '', 'incorrect'],
+    [V`\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7},x=4`, LINE, '', 'incorrect'],
+    ['x-1=6-z,y=4,x=1', ZERO, '', 'incorrect'],
+    ['x-1=6-z,y=4,2y=8', ZERO, '', 'correct'], // a dependent third equation adds nothing
+    ['x=-3+7t,y=5-12t,z=9-7t', LINE, '', 'incorrect'],
+    ['', LINE, '', 'empty'],
+    // other keys grade as they did: a parametric key, a plane, a solution list
+    ['x=-3+7t,y=5-12t,z=9-7t', 'x=-3+7t,y=5-12t,z=9-7t', '', 'correct'],
+    ['x+2y+3z=14', 'x+2y+3z=14', '', 'correct'],
+    ['2x+4y+6z=28', 'x+2y+3z=14', '', 'correct'],
+    ['z=5,y=1', 'y=1,z=5', '', 'correct'],
+    // … and a line key refuses bare values, which are no equations
+    ['1,5', 'y=1,z=5', '', 'incorrect'],
+    ['(1,5)', 'y=1,z=5', '', 'incorrect'],
+    ['7', LINE, '', 'incorrect'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
+    }
+  }
+});
+
+/* ---------------------------------------------------------------------------
+ * Two labels (Calculus Volume 3 chapter 2, December 22, 2026): a point typed
+ * with its capital letter, and a vector typed after a compound label. And a
+ * zero component under `scientific-notation`.
+ * ------------------------------------------------------------------------ */
+test('a point with its letter, a vector with a compound label, a zero component in scientific notation', async (t) => {
+  const V = String.raw;
+  const TINY = V`\langle 0,0,4.8\times10^{-15}\rangle`;
+  const UNIT10 = V`\langle\frac{70}{\sqrt{59}},-\frac{10}{\sqrt{59}},\frac{30}{\sqrt{59}}\rangle`;
+  const rows = [
+    // (A) one capital letter before a point, against a point key
+    ['Q(0,2)', '(0,2)', '', 'correct'],
+    ['D(6,1)', '(6,1)', '', 'correct'],
+    ['P_1(1,2,3)', '(1,2,3)', '', 'correct'],
+    ['P_{1}(1,2,3)', '(1,2,3)', '', 'correct'],
+    ['Q=(0,2)', '(0,2)', '', 'correct'],
+    [V`Q\left(0,2\right)`, '(0,2)', '', 'correct'],
+    ['Q(0,2)', '(0,2)', 'decimal', 'correct'],
+    ['Q(0,1+1)', '(0,2)', 'decimal', 'form'],
+    ['Q(0,3)', '(0,2)', '', 'incorrect'],
+    ['D(6,2)', '(6,1)', '', 'incorrect'],
+    ['Q(2,0)', '(0,2)', '', 'incorrect'],
+    ['Q(0,2,0)', '(0,2)', '', 'incorrect'],
+    ['PQ(0,2)', '(0,2)', '', 'incorrect'],
+    ['(0,2)', '(0,2)', '', 'correct'],
+    // … only a point key: a number key keeps its readings
+    ['f(2)', '2', '', 'form'],
+    ['Q(2)', '2', '', 'incorrect'],
+    // … and each member of a list of points, in order or not, some lettered or all
+    ['A(5,0,0),B(0,4,0),C(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', '', 'correct'],
+    [V`P(1,-1,0),Q(\frac{13}{3},4,\frac{5}{3})`, V`(1,-1,0),(\frac{13}{3},4,\frac{5}{3})`, '', 'correct'],
+    [V`P\left(1,-1,0\right),Q\left(\frac{13}{3},4,\frac{5}{3}\right)`, V`(1,-1,0),(\frac{13}{3},4,\frac{5}{3})`, '', 'correct'],
+    ['C(1,2),D(6,1)', '(1,2),(6,1)', '', 'correct'],
+    ['A(5,0,0),(0,4,0),C(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', '', 'correct'],
+    ['A(5,0,0),B(0,4,0),C(0,0,3)', '(5,0,0),(0,4,0),(0,0,2)', '', 'incorrect'],
+    ['C(1,2),D(6,2)', '(1,2),(6,1)', '', 'incorrect'],
+    ['B(0,4,0),A(5,0,0),C(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', '', 'incorrect'],
+    ['A(5,0,0),B(0,4,0)', '(5,0,0),(0,4,0),(0,0,2)', '', 'incorrect'],
+    ['B(0,4,0),A(5,0,0),C(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', 'unordered', 'correct'],
+    ['D(0,4,0),(5,0,0),C(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', 'unordered', 'correct'],
+    ['B(0,4,0),A(5,0,0),C(0,0,3)', '(5,0,0),(0,4,0),(0,0,2)', 'unordered', 'incorrect'],
+    ['(0,4,0),(5,0,0),(0,0,2)', '(5,0,0),(0,4,0),(0,0,2)', 'unordered', 'correct'],
+    // (B) a compound label before a vector, against a vector key
+    [V`a+b=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'correct'],
+    ['2a=<4,2>', V`\langle 4,2\rangle`, '', 'correct'],
+    [V`PQ=\langle 2,2\rangle`, V`\langle 2,2\rangle`, '', 'correct'],
+    [V`\overrightarrow{PQ}=2i+2j`, V`\langle 2,2\rangle`, '', 'correct'],
+    [V`-5a+3b=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'correct'],
+    [V`u\times v=\langle 1,2,3\rangle`, V`\langle 1,2,3\rangle`, '', 'correct'],
+    [V`\mathbf{u}\times\mathbf{v}=i+2j+3k`, V`\langle 1,2,3\rangle`, '', 'correct'],
+    [V`\text{proj}_u v=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'correct'],
+    [V`(r\cdot p)q=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'correct'],
+    ['a+b=3i+4j', '3i+4j', 'unit-vector-form', 'correct'],
+    [V`a+b=\langle 3,4\rangle`, '3i+4j', 'unit-vector-form', 'form'],
+    [V`a+b=\langle 3,-4\rangle`, V`\langle 3,4\rangle`, '', 'incorrect'],
+    [V`a+b=(3,4)`, V`\langle 3,4\rangle`, '', 'form'],
+    // … two `=`, or a left side that is itself a vector, stay as they were
+    [V`a+b=c=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'incorrect'],
+    [V`\langle 1,2\rangle+\langle 2,2\rangle=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'incorrect'],
+    [V`\langle 3,4\rangle=\langle 3,4\rangle`, V`\langle 3,4\rangle`, '', 'incorrect'],
+    // a zero component of a vector key is `0` in any notation
+    [TINY, TINY, 'scientific-notation', 'correct'],
+    [V`4.8\times10^{-15}k`, TINY, 'scientific-notation', 'correct'],
+    [V`\langle 0,0,48\times10^{-16}\rangle`, TINY, 'scientific-notation', 'form'],
+    [V`\langle 0,4.8\times10^{-15},0\rangle`, TINY, 'scientific-notation', 'incorrect'],
+    [V`\langle 1\times10^{-20},0,4.8\times10^{-15}\rangle`, TINY, 'scientific-notation', 'incorrect'],
+    // … and only there: a scalar zero and a list keep the token
+    ['0', '0', 'scientific-notation', 'form'],
+    // several letter-free scalars on ONE vector are that vector, components as typed
+    [V`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, 'exact', 'correct'],
+    [V`\frac{10}{\sqrt{59}}\langle7,-1,3\rangle`, UNIT10, 'exact', 'correct'],
+    [V`10\cdot\frac{1}{\sqrt{59}}\langle7,-1,3\rangle`, UNIT10, '', 'correct'],
+    [V`10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`, UNIT10, 'exact', 'correct'],
+    [V`10\frac{7i-j+3k}{\sqrt{59}}`, UNIT10, '', 'correct'],
+    [V`\frac{10\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, '', 'correct'],
+    [V`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, 'simplified-radical', 'form'],
+    [V`2\cdot\frac{1}{4}\langle 1,3\rangle`, V`\langle 0.5,1.5\rangle`, 'decimal', 'form'],
+    [V`10\frac{\langle7,1,3\rangle}{\sqrt{59}}`, UNIT10, 'exact', 'incorrect'],
+    [V`5\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, 'exact', 'incorrect'],
+    // … still refused: a letter scalar, a sum, two vectors
+    [V`t\frac{\langle7,-1,3\rangle}{\sqrt{59}}`, UNIT10, '', 'incorrect'],
+    [V`10\frac{\langle7,-1,3\rangle+\langle0,0,0\rangle}{\sqrt{59}}`, UNIT10, '', 'incorrect'],
+    [V`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}+\langle0,0,0\rangle`, UNIT10, '', 'incorrect'],
+    [V`\frac{\langle7,-1,3\rangle}{\langle1,1,1\rangle}`, UNIT10, '', 'incorrect'],
+  ];
+  for (const variables of [undefined, 'real']) {
+    for (const [typed, key, form, expected] of rows) {
+      await t.test(`${typed}  vs  ${key} [${form}] (${variables ?? 'default'})`, () => assert.equal(
+        checkAnswer(typed, key, { ...(form === 'unordered' ? { mode: form } : form ? { form } : {}), ...(variables ? { variables } : {}) }), expected));
     }
   }
 });

@@ -143,7 +143,7 @@ element the table does not cover; do not improvise one.
 ## Figures
 
 Analytic primitives only (`math.md` "Static figures"; `calculus.md`
-"Figures" for shaded areas and three-dimensional drawings): a piecewise graph is
+"Figures" for shaded areas; a drawing in space is `kind="space"`): a piecewise graph is
 separate trimmed primitives with open and closed endpoints as the source
 draws them; a "generic" curve is fitted to a formula recorded in your
 ledger; never `smoothCurves`. A letter or expression the source sets at a

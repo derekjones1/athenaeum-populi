@@ -258,6 +258,29 @@ test('a comma-list answer with no order cue is an error', () => {
     );
   }
 });
+test('a vector key is one answer, not a list that needs an order', () => {
+  // Calculus Volume 3, December 22, 2026: the commas of `\langle 3,-4\rangle`
+  // part components, which the grader reads in the order a vector has.
+  for (const [answer, form] of [['\\langle 3,-4\\rangle', ''], ['\\langle 3,-4,2\\rangle', 'component-form']]) {
+    const source = listFillin('Find the vector from $P$ to $Q$.', answer).replace(' hint=', `${form ? ` answerForm="${form}"` : ''} hint=`);
+    assert(!lintHugo(source, 'content/math/book/01-chapter/01-section.md').errors
+      .some((error) => error.includes('never tells the learner the order')), `${answer} needs no order cue`);
+  }
+  // … and a bare pair with no brackets still does.
+  assert(lintHugo(listFillin('Find the vector from $P$ to $Q$.', '3,-4'), 'content/math/book/01-chapter/01-section.md').errors
+    .some((error) => error.includes('never tells the learner the order')));
+});
+test('a line in space keyed as equations needs no order, no mode, and no value form', () => {
+  // Calculus Volume 3, 2.5 (December 22, 2026): the grader compares the line,
+  // and only when the key carries neither a mode nor a form.
+  const path = 'content/math/calculus-volume-3/02-vectors-in-space/05-equations-of-lines-and-planes-in-space.md';
+  for (const answer of ['y=1,z=5', '\\frac{x+1}{5}=\\frac{z-5}{-2},y=0']) {
+    const errors = lintHugo(listFillin('Find symmetric equations of the line. Enter symmetric equations of the line.', answer), path).errors;
+    assert(!errors.some((error) => /answerMode="unordered"|never tells the learner the order|accepted unworked/.test(error)), `${answer}: ${errors.join(' | ')}`);
+  }
+  // Two equations in x and y alone are a solution set, as before.
+  assert(lintHugo(listFillin('Solve the system.', 'x=1,y=5'), path).errors.some((error) => error.includes('answerMode="unordered"')));
+});
 test('a prescribed order or an explicit unordered mode resolves the ambiguity', () => {
   for (const [source, reason] of [
     [listFillin('Solve $x^2=1$. Enter both solutions from least to greatest, separated by a comma.', '-1, 1'),
@@ -2408,7 +2431,7 @@ test('apfigure rejects bad JSON, a bad kind, and a missing ariaLabel', () => {
   assert(lintHugo(APFIG('graph', '{not json'), SECTION)
     .errors.some((e) => e.includes('apfigure: spec is not valid JSON')));
   assert(lintHugo(APFIG('pie', '{"ariaLabel":"x."}'), SECTION)
-    .errors.some((e) => e.includes('kind must be graph, numberline, or figure')));
+    .errors.some((e) => e.includes('kind must be graph, numberline, figure, or space')));
   assert(lintHugo(APFIG('graph', '{"lines":[{"slope":1}]}'), SECTION)
     .errors.some((e) => e.includes('non-empty ariaLabel')));
 });
@@ -2862,7 +2885,7 @@ test('a spec-JSON graph option is validated like an apfigure body', () => {
   assert(lintHugo(MC_GRAPH([LINE_SPEC, '{"lines":[{"slope":1}]}']), SECTION)
     .errors.some((e) => e.includes('option 1: spec needs a non-empty ariaLabel')));
   assert(lintHugo(MC_GRAPH([LINE_SPEC, '{"kind":"pie","ariaLabel":"x."}']), SECTION)
-    .errors.some((e) => e.includes('option 1: kind must be graph, numberline, or figure')));
+    .errors.some((e) => e.includes('option 1: kind must be graph, numberline, figure, or space')));
   assert(lintHugo(MC_GRAPH([LINE_SPEC, '{"ariaLabel":"x.","xMin":5,"xMax":-5}']), SECTION)
     .errors.some((e) => e.includes('option 1: spec does not build')));
   // an in-JSON kind that IS valid routes to the right builder

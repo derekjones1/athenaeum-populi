@@ -536,3 +536,22 @@ test('verify-answers: a derivative named in Leibniz notation is not a printed su
   assert.equal(analyze('Simplify $\\frac{6x}{3}$.', '2x').status, 'pass');
   assert.equal(analyze('Simplify $\\frac{6x}{3}$.', '3x').status, 'fail');
 });
+
+test('a vector given by its components is not a variable, and `y=\\ldots` names a side, not a subject', () => {
+  const norm = analyzeFillin({
+    question: 'Find the product $\\lVert\\mathbf{p}\\rVert^2$ for $\\mathbf{p}=\\langle 7,0,2\\rangle.$',
+    answer: '53',
+  });
+  assert.notEqual(norm.status, 'fail');
+  const quadric = analyzeFillin({
+    question: 'Rewrite the given equation of the quadric surface in standard form: $5y=x^2-z^2.$ Enter the equation in the form $y=\\ldots$',
+    answer: 'y=-\\frac{z^2}{5}+\\frac{x^2}{5}',
+  });
+  assert.notEqual(quadric.status, 'fail');
+  // A printed subject is still checked.
+  const wrong = analyzeFillin({
+    question: 'Rewrite $y=x^2+2x+1$ in standard form.',
+    answer: 'y=(x+2)^2',
+  });
+  assert.equal(wrong.status, 'fail');
+});

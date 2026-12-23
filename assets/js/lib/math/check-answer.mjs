@@ -462,6 +462,19 @@ function splitEquationSides(latex) {
 const NONZERO_SHIFT = String.raw`[+-][1-9]\d*`;
 const SQUARED_CONIC_UNIT = new RegExp(String.raw`^(?:[a-zA-Z](?:_\{p+\})?|\([a-zA-Z](?:_\{p+\})?${NONZERO_SHIFT}\))\^\{?2\}?$`);
 const isSquaredConicUnit = (term) => SQUARED_CONIC_UNIT.test(term);
+// `circle-standard-form`'s unit: the same, its shift any finished positive number.
+const SQUARED_SPHERE_UNIT = new RegExp(String.raw`^(?:([a-zA-Z](?:_\{p+\})?)|\(([a-zA-Z](?:_\{p+\})?)[+-]([^()]+)\))\^\{?2\}?$`);
+/** A positive whole number, a reduced fraction over a denominator other than 1, or a plain decimal — whitespace removed. */
+function isFinishedPositive(text) {
+  if (/^[1-9]\d*$/.test(text)) return true;
+  if (/^(?:\d+\.\d+|\.\d+)$/.test(text)) return Number(text) > 0;
+  const fraction = /^\\[tdc]?frac(?:\{(\d+)\}|(\d))(?:\{(\d+)\}|(\d))$/.exec(text);
+  if (!fraction) return false;
+  const over = Number(fraction[1] ?? fraction[2]);
+  const under = Number(fraction[3] ?? fraction[4]);
+  const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+  return over > 0 && under > 1 && gcd(over, under) === 1;
+}
 
 /**
  * The Compute Engine reads a `\frac` with a lone `d` numerator as Leibniz
@@ -688,6 +701,10 @@ export function preprocess(raw) {
     // 2026). Fold every spelling onto `\varepsilon`; the trailing space keeps
     // a following letter out of the command name.
     .replace(/\\epsilon(?![a-zA-Z])|[\u03b5\u03f5]/g, '\\varepsilon ')
+    // Phi likewise (Calculus Volume 3 Section 2.7, December 22, 2026): the
+    // page prints the book's `\varphi`, MathLive's "phi" types `\phi`, and
+    // `\rho\cos\phi=6` graded `incorrect` against `\rho\cos\varphi=6`.
+    .replace(/\\phi(?![a-zA-Z])|[\u03c6\u03d5]/g, '\\varphi ')
     // Likewise a typed Unicode delta or infinity is the command.
     .replace(/\u03b4/g, '\\delta ')
     .replace(/\u221e/g, '\\infty ')
@@ -6972,7 +6989,17 @@ const FORM_PREDICATES = {
         ?? term.match(/^([^/]+)\/(\d+)$/)?.slice(1);
       if (!halves) return false;
       const [numerator, denominator] = halves.map((half) => half.replace(/\s+/g, ''));
-      return isSquaredConicUnit(numerator) && /^\d+$/.test(denominator) && Number(denominator) > 0;
+      // … or over a reduced fraction, `\frac{y^2}{\frac14}`: a quadric's
+      // semi-axis may be a half, and `4y^2` is the general form's term
+      // (Calculus Volume 3 Section 2.6, December 22, 2026).
+      return isSquaredConicUnit(numerator) && ((/^\d+$/.test(denominator) && Number(denominator) > 0)
+        || (denominator.includes('frac') && isFinishedPositive(denominator))
+        // … or a whole number squared, `\frac{x^2}{3963^2}`: Section 2.6
+        // writes a quadric's semi-axes so. A base above 1, the exponent 2,
+        // whichever way the key writes it: x²/a² + y²/b² = 1 with a² written
+        // `a^2` IS standard form (the parent's ruling, December 22, 2026 —
+        // against a key over `100`, `10^2` was told to write what it wrote).
+        || (/^[1-9]\d*\^(?:\{2\}|2)$/.test(denominator) && parseInt(denominator, 10) > 1));
     });
   },
   // The parabola of the same class, in the conic chapter's own shape: "Write
@@ -7026,10 +7053,18 @@ const FORM_PREDICATES = {
   'circle-standard-form': (latex) => {
     const sides = splitEquationSides(latex);
     if (!sides) return false;
-    const [radius, body] = /^\d+$/.test(sides[0]) ? sides : [sides[1], sides[0]];
-    if (!/^\d+$/.test(radius) || Number(radius) === 0) return false;
+    // A sphere is the same form with a third squared unit, and its numbers
+    // may be halves (Calculus Volume 3 Section 2.2, December 22, 2026): the
+    // right side and each shift a positive whole number, a reduced fraction
+    // over a denominator other than 1, or a plain decimal —
+    // `(x+3)^2+(y-3.5)^2+(z-8)^2=\frac{29}{4}`. Each unit is in its own letter.
+    const [radius, body] = isFinishedPositive(sides[0]) ? sides : [sides[1], sides[0]];
+    if (!isFinishedPositive(radius)) return false;
     const terms = splitTopLevelTerms(body).map((term) => term.replace(/\s+/g, ''));
-    return terms.length === 2 && terms.every(isSquaredConicUnit);
+    if (terms.length !== 2 && terms.length !== 3) return false;
+    const letters = terms.map((term) => SQUARED_SPHERE_UNIT.exec(term)).map((unit) => unit && (unit[1] ?? unit[2])
+      && (unit[1] !== undefined || isFinishedPositive(unit[3])) && (unit[1] ?? unit[2]));
+    return letters.every(Boolean) && new Set(letters).size === letters.length;
   },
   // "Write the point-slope form of an equation of a line with a slope of $-2$
   // that passes through $(-2,2)$" answers $y-2=-2(x+2)$. The prompt prints
@@ -7607,6 +7642,15 @@ const FORM_PREDICATES = {
   // A general solution (see "General solutions" above checkAnswer;
   // solutionVerdict grades the family): the writing alone holds a `C`.
   'general-solution': (latex) => symbolLetters(constantText(latex)).some((letter) => letter === 'C' || letter === 'c'),
+  // A vector's two writings (see "Vectors" above checkAnswer). checkAnswer
+  // never reaches these — vectorVerdict grades the components and the
+  // writing — and checkForm reads a vector through vectorFormHolds, where the
+  // other tokens are per-component forms; alone, each names its writing.
+  'component-form': (latex) => vectorWriting(latex).kind === 'bracket',
+  'unit-vector-form': (latex) => {
+    const basis = vectorWriting(latex).kind === 'other' ? basisDecomposition(latex, ['i', 'j', 'k']) : null;
+    return basis !== null && !basis.unfinished;
+  },
 };
 
 /**
@@ -7947,6 +7991,8 @@ const FORM_PHRASES = {
   differential: 'as a differential, an expression multiplied by the differential of its variable, such as $dx$',
   'plus-constant': 'as a general antiderivative, ending in $+C$',
   'general-solution': 'as a general solution, with one arbitrary constant $C$',
+  'component-form': 'in component form, its components listed between angle brackets',
+  'unit-vector-form': 'in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$',
 };
 
 export function describeAnswerForm(spec) {
@@ -8184,6 +8230,16 @@ export function describeIncorrectFeedback(studentRaw, spec, answerRaw) {
 }
 
 export function describeFormFeedback(studentRaw, spec, answerRaw) {
+  // A vector in the wrong writing is told which writing; a component left
+  // unfinished gets the sentence of the per-component form it missed.
+  const vector = answerRaw === undefined ? null : vectorVerdict(studentRaw, answerRaw, { form: spec });
+  if (vector !== null) {
+    if (vector.verdict !== 'form') return '';
+    if (vector.reason !== 'component') return VECTOR_FEEDBACK[vector.reason];
+    const rest = componentForm(parseAnswerForm(spec).tokens);
+    return (vector.member === undefined ? '' : describeFormFeedback(vector.member, componentSpec(rest, vector.component), vector.component))
+      || describeAnswerForm(rest) || VECTOR_FEEDBACK.component;
+  }
   if (answerRaw !== undefined && (exactValueOfRoundedKey(studentRaw, answerRaw, spec)
     || exactMembersOfRoundedList(studentRaw, answerRaw, spec, true))) return EXACT_VALUE_FEEDBACK;
   const operator = answerRaw === undefined ? null : unevaluatedOperator(studentRaw, answerRaw);
@@ -9000,6 +9056,13 @@ function checkFormToken(studentRaw, token, answerRaw) {
 export function checkForm(studentRaw, spec, answerRaw) {
   const { tokens, valid } = parseAnswerForm(spec);
   if (!valid) return true;
+  // A vector is read per component (vectorFormHolds): under one of its two
+  // tokens, or against a key that is one bracketed list. Against any other
+  // key a bracketed response keeps the whole-writing reading it had.
+  if (tokens.some((token) => VECTOR_FORM_TOKENS.has(token))
+    || (answerRaw != null && VECTOR_MARK.test(String(answerRaw)) && vectorWriting(answerRaw).kind === 'bracket')) {
+    return vectorFormHolds(studentRaw, tokens, answerRaw);
+  }
   // `solved:<v>` with other tokens: the formula must be solved for v, and the
   // other tokens describe the side v equals — `a=\frac{b}{bc-1}` under
   // `solved:a single-fraction reduced-fraction` reads `\frac{b}{bc-1}`, so
@@ -11291,6 +11354,575 @@ function forgetGradedSymbols() {
   if (removed) parseCache.clear();
 }
 
+/* ---------------------------------------------------------------------------
+ * Vectors
+ *
+ * Calculus Volume 3 keys a vector on nearly every page, and the engine reads
+ * neither writing of one: `\langle 3,-4\rangle` parsed invalid as a key and
+ * as a response, and `3i-4j` is a complex number to it (December 22, 2026).
+ * A vector is graded here, before any other reading, per component:
+ *
+ * - The component form is ONE bracketed list of two or more members, the
+ *   whole answer after a label (`\mathbf{u}=`, `\vec{u}=`, `\overrightarrow{PQ}=`,
+ *   `\mathbf{r}(t)=`, `u=`): `\langle a,b\rangle`, `\left\langle…\right\rangle`,
+ *   `\left<…\right>`, the unicode brackets, and the `<3,-4>` a learner types —
+ *   MathLive emits the two keys as themselves. `2<x<5` and `x<3` are not one
+ *   bracketed list and stay inequalities.
+ * - A key in brackets is a vector; so is any key under `component-form` or
+ *   `unit-vector-form`, which is how `3i-4j+2k` is declared one. Every other
+ *   key grades as it did: Precalculus §8.8's bare `ai+bj` keys are untouched.
+ * - A vector key takes both writings, the bracketed list and the combination
+ *   of i, j, k (`\mathbf{i}`, `\hat{\imath}`, `\hat{i}`, `\vec{i}`), a missing
+ *   basis vector reading as a zero component. `component-form` holds the
+ *   response to the brackets and `unit-vector-form` to i, j, k; the other
+ *   writing with the right components is `form`.
+ * - The dimension is part of the answer: a two-component key never equals a
+ *   three-component response, `\langle 3,-4\rangle` against `3i-4j+0k` included.
+ * - Parentheses are a point: `(3,-4)` for a vector key, and a bracketed list
+ *   for a point key, are `form` when every component matches.
+ * - No vector arithmetic. A sum, difference or multiple of bracketed lists is
+ *   `incorrect` — "compute 2u−v" must not be passable by retyping it — and a
+ *   combination of i, j, k left inside parentheses (`2(4i-3j)-(2i-j)`) is
+ *   `form`; one fraction over a number (`\frac{3i-4j}{5}`) and any order of
+ *   the terms are the vector itself.
+ * - Every other token on the key is a per-component form, as on a tuple: a
+ *   bracketed response is held to it member by member, and so are the
+ *   coefficients of an i, j, k response to a bracketed key. An i, j, k key
+ *   keeps the whole-writing reading it had (`expanded no-like-terms`).
+ * ------------------------------------------------------------------------ */
+const VECTOR_FORM_TOKENS = new Set(['component-form', 'unit-vector-form']);
+const VECTOR_MARK = /\\[lr]ang(?:le)?(?![a-zA-Z])|[\u27E8\u27E9\u3008\u3009\u2329\u232A<>]|\\[lg]t(?![a-zA-Z])/;
+const VECTOR_LABEL = /^(?:\\(?:mathbf|boldsymbol|bm|vec|overrightarrow|overline|text|textbf|mathrm|hat)\s*(?:\{(?:[^{}]|\{[^{}]*\})*\}|[A-Za-z])|[A-Za-z])(?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?(?:'|\^\{?\\prime\}?)*(?:\(\s*[A-Za-z0-9]{1,2}\s*\))?\s*=(?!=)/;
+export const VECTOR_FEEDBACK = Object.freeze({
+  point: 'Those components are right — now write it as a vector, in angle brackets or with $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$. Parentheses name a point.',
+  'point-key': 'Those coordinates are right — now write it as a point, in parentheses. Angle brackets name a vector.',
+  'component-form': 'That vector is right — now write it in component form, its components listed between angle brackets.',
+  'unit-vector-form': 'That vector is right — now write it in terms of the standard unit vectors $\\mathbf{i}$, $\\mathbf{j}$, $\\mathbf{k}$.',
+  combination: 'That vector is right — now finish it: multiply out the parentheses and combine, so each standard unit vector is written once.',
+  component: 'Each component has the right value — now finish each one.',
+});
+
+/**
+ * How a response or key is written, past its label: `bracket` (one bracketed
+ * list, with its `members`), `arithmetic` (brackets, but not one list),
+ * `point` (one parenthesized list), or `other`.
+ */
+function vectorWriting(raw) {
+  let text = String(raw ?? '')
+    .replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, '')
+    .replace(/\\lang(?:le)?(?![a-zA-Z])\s*|[\u27E8\u3008\u2329]/g, '\u27E8')
+    .replace(/\\rang(?:le)?(?![a-zA-Z])\s*|[\u27E9\u3009\u232A]/g, '\u27E9')
+    .replace(/\\[lg]t(?![a-zA-Z])\s*/g, (mark) => (mark[1] === 'l' ? '<' : '>'))
+    .replace(/\\(?:[,;:! ]|q?quad(?![a-zA-Z]))/g, ' ')
+    .trim();
+  const label = VECTOR_LABEL.exec(text);
+  if (label && !text.slice(label[0].length).includes('=')) text = text.slice(label[0].length).trim();
+  else {
+    // A compound label — `a+b=`, `2a=`, `PQ=`, `u\times v=`, `\text{proj}_u v=`,
+    // `(r\cdot p)q=` — names what was computed: one `=`, and a left side
+    // that is no vector itself (no bracket, no i, j, k term of its own).
+    const sides = text.split('=');
+    if (sides.length === 2 && sides[0].trim() && sides[1].trim() && !/[\u27E8\u27E9<>]/.test(sides[0])
+      && basisTokens(basisLetters(sides[0]), ['i', 'j', 'k']).length === 0) text = sides[1].trim();
+  }
+  const members = bracketMembers(text);
+  if (members !== null) return { kind: 'bracket', members, text };
+  // Letter-free scalars times or over ONE bracketed list are that vector, each
+  // member read as the product it was typed as (`\frac{1}{\sqrt2}\langle1,1\rangle`,
+  // `10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`): a value form on the key then
+  // finds the multiplication left undone.
+  const scaled = scaledParts(text, (piece) => bracketMembers(piece));
+  if (scaled !== null) return { kind: 'bracket', scaled: true, members: Object.values(scaled), text };
+  if (/[\u27E8\u27E9]/.test(text)) return { kind: 'arithmetic', text };
+  if (text.startsWith('(') && text.endsWith(')')) {
+    const members = delimitedMembers(text);
+    if (members !== null) return { kind: 'point', members, text };
+  }
+  return { kind: 'other', text };
+}
+
+/** The members of ONE bracketed list of two or more, `⟨a,b⟩` or `<a,b>` (already normalized), or null. */
+function bracketMembers(text) {
+  const inner = text.slice(1, -1);
+  const angled = text.startsWith('\u27E8') && text.endsWith('\u27E9') && !/[\u27E8\u27E9]/.test(inner);
+  const typed = text.startsWith('<') && text.endsWith('>') && !/[<>\u27E8\u27E9]|\\(?:le|ge|leq|geq|ne|neq)(?![a-zA-Z])/.test(inner);
+  if (text.length < 2 || !(angled || typed)) return null;
+  const members = splitTopLevelCommas(inner);
+  return members.length >= 2 ? members : null;
+}
+
+/**
+ * One vector with letter-free scalars multiplied onto it or dividing it —
+ * `S\,v`, `\frac{v}{S}`, and those nested (`10\cdot\frac{1}{\sqrt{59}}v`,
+ * `10\frac{v}{\sqrt{59}}`) — as its parts, each written as the product it was
+ * typed as; null for anything else. `base(piece, bare)` reads the vector
+ * itself into its parts, `bare` inside a fraction's numerator.
+ */
+function scaledParts(raw, base, depth = 0) {
+  const text = raw.trim();
+  if (depth > 4) return null;
+  const each = (parts, wrap) => Object.fromEntries(Object.entries(parts).map(([name, value]) => [name, wrap(value)]));
+  const fraction = wholeFraction(text);
+  if (fraction && isNumericScalar(fraction.under)) {
+    const inner = base(fraction.over.trim(), true) ?? scaledParts(fraction.over, base, depth + 1);
+    return inner && each(inner, (value) => `\\frac{1}{${fraction.under}}\\cdot\\left(${value}\\right)`);
+  }
+  for (const start of text.matchAll(/[\u27E8<(]|\\[dt]?frac(?![a-zA-Z])/g)) {
+    if (start.index === 0) continue;
+    const prefix = text.slice(0, start.index).replace(/\s*(?:\\cdot|\\times|\*)\s*$/, '').trim();
+    const sign = /^[+-]$/.test(prefix);
+    if (!sign && !isNumericScalar(prefix)) continue;
+    const rest = text.slice(start.index);
+    const inner = base(rest, false) ?? (rest.startsWith('\\') ? scaledParts(rest, base, depth + 1) : null);
+    if (inner) return each(inner, (value) => `${sign ? `${prefix}1` : prefix}\\cdot\\left(${value}\\right)`);
+  }
+  return null;
+}
+
+/** One number with no letter in it: digits, a fraction, a radical, π. */
+function isNumericScalar(text) {
+  const bare = String(text ?? '').trim();
+  if (!bare || /[\u27E8\u27E9<>=,]/.test(bare)) return false;
+  if (!/\d|\\pi(?![a-zA-Z])/.test(bare)) return false;
+  return !/[a-zA-Z]/.test(bare.replace(/\\(?:[tdc]?frac|sqrt|pi|cdot|times)(?![a-zA-Z])/g, ' '));
+}
+
+/** Every spelling of a standard unit vector read as its bare letter. */
+function basisLetters(text) {
+  const bare = (match, braced, command, letter, offset, whole) => {
+    const name = (braced ?? command ?? letter).replace('\\imath', 'i').replace('\\jmath', 'j');
+    return `${/[a-zA-Z]$/.test(whole.slice(0, offset)) ? ' ' : ''}${name}`;
+  };
+  const WRAPPED = /\\(?:hat|widehat|vec|mathbf|boldsymbol|bm|mathrm|textbf|text)\s*(?:\{\s*(\\imath|\\jmath|[ijk])\s*\}|(\\imath|\\jmath)(?![a-zA-Z])|([ijk])(?![a-zA-Z]))/g;
+  let out = String(text ?? '').replace(/\u00EE|\u0131\u0302|i\u0302/g, '\\hat{i}').replace(/\u0135|\u0237\u0302|j\u0302/g, '\\hat{j}').replace(/k\u0302/g, '\\hat{k}');
+  for (let pass = 0; pass < 3 && WRAPPED.test(out); pass += 1) out = out.replace(WRAPPED, bare);
+  return out.replace(/(\\imath|\\jmath)(?![a-zA-Z])/g, (match, command, offset, whole) => bare(match, undefined, command, undefined, offset, whole));
+}
+
+/**
+ * The standard unit vectors a writing holds: each bare `i`, `j`, `k` of
+ * `letters` outside a command name, an upright group and a subscript, with
+ * whether it sits inside parentheses.
+ */
+function basisTokens(text, letters) {
+  const found = [];
+  let parens = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const char = text[i];
+    if (char === '\\') {
+      const command = /^\\[a-zA-Z]+/.exec(text.slice(i));
+      if (!command) { i += 1; continue; }
+      i += command[0].length - 1;
+      if (/^\\(?:text[a-z]*|mathrm|operatorname)$/.test(command[0])) {
+        const group = /^\*?\s*\{[^{}]*\}/.exec(text.slice(i + 1));
+        if (group) i += group[0].length;
+      }
+      continue;
+    }
+    if (char === '_') {
+      const group = /^_\s*(?:\{[^{}]*\}|.)/.exec(text.slice(i));
+      if (group) i += group[0].length - 1;
+      continue;
+    }
+    if (char === '(') parens += 1;
+    else if (char === ')') parens -= 1;
+    else if (letters.includes(char)) found.push({ at: i, letter: char, parenthesized: parens > 0 });
+  }
+  return found;
+}
+
+/** The writing with each standard unit vector replaced by a number. */
+function basisSubstituted(text, tokens, values) {
+  let out = '';
+  let from = 0;
+  for (const { at, letter } of tokens) {
+    out += text.slice(from, at);
+    const before = out.trimEnd();
+    const after = text.slice(at + 1).trimStart();
+    const leads = before === '' || /(?:[+\-({=,*]|\\cdot|\\times)$/.test(before);
+    const trails = /^(?:[0-9a-zA-Z(.]|\\(?!cdot|times)[a-zA-Z])/.test(after);
+    out += `${leads ? '' : '\\cdot '}${values[letter]}${trails ? '\\cdot ' : ''}`;
+    from = at + 1;
+  }
+  return out + text.slice(from);
+}
+
+/** Do two writings parse to the same value? Nothing else is asked of either. */
+function sameValue(left, right) {
+  try {
+    const a = parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(left))));
+    const b = parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(right))));
+    return a.isValid && b.isValid && equivalentAllowingVariableEquation(a, b);
+  } catch {
+    return false;
+  }
+}
+
+/** `\frac{N}{D}` as the whole writing: its two halves, or null. */
+function wholeFraction(text) {
+  const head = /^\\[dt]?frac\s*\{/.exec(text);
+  if (!head) return null;
+  const close = (open) => {
+    let depth = 0;
+    for (let i = open; i < text.length; i += 1) {
+      if (text[i] === '\\') { i += 1; continue; }
+      if (text[i] === '{') depth += 1;
+      else if (text[i] === '}') { depth -= 1; if (depth === 0) return i; }
+    }
+    return -1;
+  };
+  const top = close(head[0].length - 1);
+  if (top < 0) return null;
+  const rest = /^\s*\{/.exec(text.slice(top + 1));
+  if (!rest) return null;
+  const open = top + rest[0].length;
+  const bottom = close(open);
+  if (bottom !== text.length - 1) return null;
+  return { over: text.slice(head[0].length, top), under: text.slice(open + 1, bottom) };
+}
+
+/** splitTopLevelTerms, each term keeping the minus sign it was split at. */
+function signedTerms(text) {
+  const terms = [];
+  let depth = 0;
+  let term = '';
+  for (const char of text) {
+    if (char === '{' || char === '(') depth += 1;
+    else if (char === '}' || char === ')') depth -= 1;
+    if (depth === 0 && (char === '+' || char === '-') && term.trim() && !/^[+-]$/.test(term.trim())) {
+      terms.push(term);
+      term = char === '-' ? '-' : '';
+      continue;
+    }
+    term += char;
+  }
+  terms.push(term);
+  return terms.map((part) => part.trim()).filter(Boolean);
+}
+
+/** The coefficient each term of `a i+b j+c k` writes, one term per letter, or null. */
+function basisCoefficients(text, letters) {
+  const coefficients = {};
+  for (const term of signedTerms(text)) {
+    const tokens = basisTokens(term, letters);
+    if (tokens.length !== 1 || tokens[0].parenthesized || tokens[0].letter in coefficients) return null;
+    const { at, letter } = tokens[0];
+    const before = term.slice(0, at).replace(/(?:\\cdot|\\times|\*)\s*$/, '');
+    const after = term.slice(at + 1).replace(/^\s*(?:\\cdot|\\times|\*)/, '');
+    const alone = /(?:^|[+\-{])\s*$/.test(before) && /^\s*(?:$|\})/.test(after);
+    coefficients[letter] = `${before}${alone ? '1' : ''}${after}`.replace(/^\s*\+\s*/, '').trim();
+  }
+  return coefficients;
+}
+
+/**
+ * A combination of i, j, k read into components, or null when the writing
+ * holds none of them. `linear` is false for anything but a combination
+ * (`3i^2`, `ij`, `3i+7`); `components` are value texts, and `coefficients`
+ * the written ones when each letter has one term (or one such sum is over a
+ * number), else null.
+ */
+function basisDecomposition(raw, letters) {
+  const text = basisLetters(raw);
+  const tokens = basisTokens(text, letters);
+  if (tokens.length === 0) return null;
+  const at = (i, j, k) => basisSubstituted(text, tokens, { i, j, k });
+  const components = [at(1, 0, 0), at(0, 1, 0), at(0, 0, 1)];
+  const linear = sameValue(at(0, 0, 0), '0')
+    && sameValue(at(2, 3, 5), `2\\left(${components[0]}\\right)+3\\left(${components[1]}\\right)+5\\left(${components[2]}\\right)`);
+  let written = basisCoefficients(text, letters);
+  // Letter-free scalars over or times ONE combination are that vector, each
+  // coefficient read as the quotient or product it was typed as:
+  // `\frac{3i-4j}{5}`, `\frac15(3i-4j)`, `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`.
+  let scaled = false;
+  if (written === null) {
+    written = scaledParts(text, (piece, bare) => {
+      const group = /^\(([^()]*)\)$/.exec(piece);
+      return group ? basisCoefficients(group[1], letters) : bare ? basisCoefficients(piece, letters) : null;
+    });
+    scaled = written !== null;
+  }
+  return {
+    text,
+    linear,
+    components,
+    coefficients: written && ['i', 'j', 'k'].map((letter) => written[letter] ?? '0'),
+    hasK: tokens.some((token) => token.letter === 'k'),
+    // Left unfinished: a unit vector inside parentheses (but for the one
+    // scalar above), or one named more than once (`8i-6j-2i+j`).
+    unfinished: !scaled && (tokens.some((token) => token.parenthesized)
+      || new Set(tokens.map((token) => token.letter)).size !== tokens.length),
+    scaled,
+  };
+}
+
+/** The letters that are standard unit vectors beside this key: not one its components use as a variable. */
+const basisLettersFor = (components) => ['i', 'j', 'k'].filter((letter) => !components
+  .some((component) => basisTokens(basisLetters(component), [letter]).length > 0));
+
+/**
+ * A point typed with its letter (Calculus Volume 3 chapter 2, December 22,
+ * 2026): against a key that is a point — one parenthesized pair or triple —
+ * ONE capital letter, optionally subscripted, directly before the tuple or
+ * before `=` and the tuple (`Q(0,2)`, `P_1(1,2,3)`, `Q=(0,2)`) is a label,
+ * and the tuple is what is graded. `Q(0,2)` was `incorrect`, and `D(6,1)`
+ * `form` with the derivative's sentence — D is the engine's derivative
+ * operator — whatever its coordinates. Returns the tuple, or null: a
+ * lower-case `f(2)` and every other key are read as before.
+ */
+const POINT_LETTER = /^\s*[A-Z](?:_(?:\{[^{}]*\}|[A-Za-z0-9]))?\s*=?\s*(?=(?:\\left\s*)?\()/;
+function letteredPoint(studentRaw, answerRaw) {
+  if (answerRaw == null || studentRaw == null) return null;
+  const unlettered = (piece) => {
+    const letter = POINT_LETTER.exec(piece);
+    if (!letter) return null;
+    const tuple = piece.slice(letter[0].length);
+    return vectorWriting(tuple).kind === 'point' && !tuple.includes('=') ? tuple : null;
+  };
+  if (tupleKeyMembers(answerRaw) !== null) return unlettered(String(studentRaw));
+  // A key that is a LIST of points — `(5,0,0),(0,4,0),(0,0,2)`, in order or
+  // not — reads each member of the response so: `A(5,0,0),B(0,4,0),C(0,0,2)`,
+  // some members lettered or all.
+  const keyMembers = splitTopLevelCommas(String(answerRaw));
+  if (keyMembers.length < 2 || !keyMembers.every((member) => tupleKeyMembers(member) !== null)) return null;
+  const members = splitTopLevelCommas(String(studentRaw).replace(/\\(?:left|right)(?![a-zA-Z])\s*/g, ''));
+  const read = members.map(unlettered);
+  return read.some((member) => member !== null) ? read.map((member, i) => member ?? members[i]).join(',') : null;
+}
+
+/** The key as a vector — its components and how it is written — or null when it is not one. */
+function vectorKey(answerRaw, declared) {
+  const writing = vectorWriting(answerRaw);
+  if (writing.kind === 'bracket') {
+    return { writing: 'bracket', components: writing.members, letters: basisLettersFor(writing.members), text: writing.text };
+  }
+  if (declared.length === 0 || writing.kind !== 'other') return null;
+  const basis = basisDecomposition(writing.text, ['i', 'j', 'k']);
+  if (basis === null || !basis.linear) return null;
+  const all = basis.coefficients ?? basis.components;
+  return { writing: 'basis', components: basis.hasK ? all : all.slice(0, 2), letters: ['i', 'j', 'k'], text: basis.text };
+}
+
+/**
+ * The components of a key the grader reads as a vector, or null. Exported for
+ * the content lint: a bracketed key's commas part components, not the
+ * members of a list that needs an order.
+ */
+export function vectorKeyComponents(answerRaw, spec) {
+  const { tokens, valid } = parseAnswerForm(spec);
+  return vectorKey(answerRaw, valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : [])?.components ?? null;
+}
+
+/**
+ * The form one component is held to: the item's per-component form, without
+ * `scientific-notation` where the key's component is a bare `0` — a zero
+ * component is `0` in any notation, and `\langle 0,0,4.8\times10^{-15}\rangle`
+ * refused itself (December 22, 2026). Only a vector's component is read so.
+ */
+function componentSpec(rest, component) {
+  if (rest === undefined || !/^\s*[+-]?0+(?:\.0*)?\s*$/.test(String(component ?? ''))) return rest;
+  return rest.split(' ').filter((token) => token !== 'scientific-notation').join(' ') || undefined;
+}
+
+/** The other tokens of a vector item's form: each a per-component form. */
+const componentForm = (tokens) => tokens.filter((token) => !VECTOR_FORM_TOKENS.has(token)).join(' ') || undefined;
+
+/** Does an i, j, k response hold the key's per-component forms? */
+function basisFormHolds(basis, key, rest) {
+  if (rest === undefined) return true;
+  const perCoefficient = (spec) => basis.coefficients !== null
+    && key.components.every((component, i) => {
+      const held = componentSpec(spec, component);
+      return held === undefined || checkFormAsGraded(basis.coefficients[i], held, component);
+    });
+  if (key.writing !== 'basis') return perCoefficient(rest);
+  // An i, j, k key keeps the whole-writing reading of its tokens — except a
+  // token whose shape is one number (`decimal`, `lowest-terms`, …), which no
+  // sum of terms can have: that one reads each coefficient.
+  const tokens = rest.split(' ');
+  const numeric = tokens.filter(distributesOverBounds).join(' ');
+  const whole = tokens.filter((token) => !distributesOverBounds(token)).join(' ');
+  return (!numeric || perCoefficient(numeric)) && (!whole || checkFormAsGraded(basis.text, whole, key.text));
+}
+
+/**
+ * The verdict on a response to a vector key, or on a bracketed list typed
+ * for a point key, as `{ verdict, reason? }`; null when the item is neither
+ * and grades as before.
+ */
+function vectorVerdict(studentRaw, answerRaw, options = {}) {
+  if (answerRaw == null) return null;
+  const { tokens, valid } = parseAnswerForm(options.form);
+  const declared = valid ? tokens.filter((token) => VECTOR_FORM_TOKENS.has(token)) : [];
+  const response = String(studentRaw ?? '');
+  if (declared.length === 0 && !VECTOR_MARK.test(String(answerRaw)) && !VECTOR_MARK.test(response)) return null;
+  const key = vectorKey(answerRaw, declared);
+  const typed = vectorWriting(response);
+  const matches = (members, components) => members.length === components.length
+    && members.every((member, i) => sameValue(member, components[i]));
+  if (key === null) {
+    if (typed.kind !== 'bracket') return null;
+    const point = vectorWriting(answerRaw);
+    if (point.kind !== 'point') return null;
+    return matches(typed.members, point.members) ? { verdict: 'form', reason: 'point-key' } : { verdict: 'incorrect' };
+  }
+  if (!preprocess(response)) return { verdict: 'empty' };
+  if (response.includes('\\placeholder')) return { verdict: 'invalid' };
+  if (typed.kind === 'arithmetic') return { verdict: 'incorrect' };
+  if (typed.kind === 'point') {
+    return matches(typed.members, key.components) ? { verdict: 'form', reason: 'point' } : { verdict: 'incorrect' };
+  }
+  const rest = componentForm(tokens);
+  if (typed.kind === 'bracket') {
+    if (typed.members.some((member) => !member)) return { verdict: 'invalid' };
+    if (typed.members.length !== key.components.length) return { verdict: 'incorrect' };
+    const verdicts = typed.members.map((member, i) => checkAnswer(member, key.components[i],
+      { form: componentSpec(rest, key.components[i]), variables: options.variables }));
+    if (verdicts.some((verdict) => verdict === 'invalid' || verdict === 'empty')) return { verdict: 'invalid' };
+    if (verdicts.some((verdict) => verdict === 'incorrect')) return { verdict: 'incorrect' };
+    const unfinished = verdicts.findIndex((verdict) => verdict !== 'correct');
+    if (unfinished >= 0) return { verdict: 'form', reason: 'component', member: typed.members[unfinished], component: key.components[unfinished] };
+    return declared.includes('unit-vector-form') ? { verdict: 'form', reason: 'unit-vector-form' } : { verdict: 'correct' };
+  }
+  const basis = basisDecomposition(typed.text, key.letters);
+  if (basis === null) {
+    let readable = false;
+    try { readable = parseLatex(readFunctionNotation(preprocess(bracketsAsParentheses(typed.text)))).isValid; } catch { /* unreadable */ }
+    return { verdict: readable ? 'incorrect' : 'invalid' };
+  }
+  if (!basis.linear || (basis.hasK && key.components.length !== 3) || key.components.length > 3
+    || !key.components.every((component, i) => sameValue(basis.components[i], component))) return { verdict: 'incorrect' };
+  if (declared.includes('component-form')) return { verdict: 'form', reason: 'component-form' };
+  if (basis.unfinished) return { verdict: 'form', reason: 'combination' };
+  return basisFormHolds(basis, key, rest) ? { verdict: 'correct' } : { verdict: 'form', reason: 'component' };
+}
+
+/** checkForm for a vector: the writing the tokens name, each other token read per component. */
+function vectorFormHolds(studentRaw, tokens, answerRaw) {
+  const declared = tokens.filter((token) => VECTOR_FORM_TOKENS.has(token));
+  const typed = vectorWriting(studentRaw);
+  const rest = componentForm(tokens);
+  const key = answerRaw == null ? null : vectorKey(answerRaw, declared);
+  if (typed.kind === 'bracket') {
+    if (declared.includes('unit-vector-form')) return false;
+    return rest === undefined || typed.members.every((member, i) => {
+      const component = key?.components.length === typed.members.length ? key.components[i] : undefined;
+      const held = componentSpec(rest, component);
+      return held === undefined || checkFormAsGraded(member, held, component);
+    });
+  }
+  if (declared.includes('component-form') || typed.kind !== 'other') return false;
+  const basis = basisDecomposition(typed.text, key?.letters ?? ['i', 'j', 'k']);
+  if (basis === null || basis.unfinished) return false;
+  if (key !== null) return basisFormHolds(basis, key, rest);
+  return rest === undefined || checkFormAsGraded(basis.text, rest);
+}
+
+/* ---------------------------------------------------------------------------
+ * A line in space written as equations
+ *
+ * Calculus Volume 3 Section 2.5 keys a line by its symmetric equations,
+ * `\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`, and the same line has as
+ * many right writings as it has points and direction vectors: another point,
+ * the direction scaled or negated, the links in another order,
+ * `-\frac{y-5}{12}`, and — where a direction number is zero — the list
+ * `\frac{x-1}{1}=\frac{z-6}{-1},y=4`. The engine compared the chain link by
+ * link and called each of them `incorrect` (December 22, 2026).
+ *
+ * When the KEY is a chain or a list of equations, every side linear in x, y
+ * and z with z among them, and its links have rank 2 — a line — key and
+ * response are each read as the linear equations their links give, rows over
+ * (x, y, z, 1). The response is `correct` when its rows also have rank 2 and
+ * the two sets stacked still have rank 2: the same line. One link missing
+ * (a plane), a third independent equation (a point), a wrong point or
+ * direction, and a response in another letter (the parametric equations in
+ * t) are `incorrect`. A key with a declared form or `unordered` mode, or
+ * that is anything else, grades as before.
+ * ------------------------------------------------------------------------ */
+const LINE_VARIABLES = ['x', 'y', 'z'];
+
+/** The rows over (x, y, z, 1) of a chain or list of linear equations, or null when it is not one. */
+function linearEquationRows(raw) {
+  const text = preprocess(bracketsAsParentheses(String(raw ?? ''))).replace(/\\left\s*|\\right\s*/g, '');
+  if (!text || /[<>]|\\(?:le|ge|leq|geq|ne|neq|lt|gt|approx|pm|mp)(?![a-zA-Z])/.test(text)) return null;
+  const rows = [];
+  for (const piece of splitTopLevelCommas(text)) {
+    const sides = piece.split('=');
+    if (sides.length < 2 || sides.some((side) => !side.trim())) return null;
+    const read = sides.map((side) => {
+      let expr;
+      try { expr = parseLatex(side); } catch { return null; }
+      if (!expr.isValid || expr.unknowns.some((name) => !LINE_VARIABLES.includes(name))) return null;
+      const at = (x, y, z) => {
+        const value = expr.subs({ x, y, z }).N();
+        return value.isNumberLiteral === true && Math.abs(value.im ?? 0) < 1e-12 && Number.isFinite(value.re) ? value.re : NaN;
+      };
+      const constant = at(0, 0, 0);
+      const row = [at(1, 0, 0) - constant, at(0, 1, 0) - constant, at(0, 0, 1) - constant, constant];
+      const check = at(2, 3, 5);
+      const expected = 2 * row[0] + 3 * row[1] + 5 * row[2] + constant;
+      return row.every(Number.isFinite) && Math.abs(check - expected) <= 1e-9 * Math.max(1, Math.abs(expected)) ? row : null;
+    });
+    if (read.some((row) => row === null)) return null;
+    for (let i = 1; i < read.length; i += 1) rows.push(read[i - 1].map((value, k) => value - read[i][k]));
+  }
+  return rows;
+}
+
+/** The rank of a small matrix, by elimination with partial pivoting. */
+function matrixRank(matrix) {
+  const rows = matrix.map((row) => [...row]);
+  const scale = Math.max(1, ...rows.flat().map(Math.abs));
+  let rank = 0;
+  for (let column = 0; column < (rows[0]?.length ?? 0) && rank < rows.length; column += 1) {
+    let pivot = rank;
+    for (let i = rank + 1; i < rows.length; i += 1) if (Math.abs(rows[i][column]) > Math.abs(rows[pivot][column])) pivot = i;
+    if (Math.abs(rows[pivot][column]) <= 1e-9 * scale) continue;
+    [rows[rank], rows[pivot]] = [rows[pivot], rows[rank]];
+    for (let i = rank + 1; i < rows.length; i += 1) {
+      const factor = rows[i][column] / rows[rank][column];
+      for (let k = column; k < rows[i].length; k += 1) rows[i][k] -= factor * rows[rank][k];
+    }
+    rank += 1;
+  }
+  return rank;
+}
+
+/** A consistent pair of independent equations: the coefficient part has rank 2 as the whole does. */
+const isLineRows = (rows) => rows !== null && rows.length >= 2
+  && matrixRank(rows) === 2 && matrixRank(rows.map((row) => row.slice(0, 3))) === 2;
+
+/**
+ * Whether a key is graded as a line in space (lineVerdict): a chain or list of
+ * equations linear in x, y, z, with z in it, that has rank 2, under no
+ * answerForm and no unordered mode. The lints ask it, so such a key needs no
+ * order, no mode, and no value form: every writing of the line is taken.
+ */
+export function isLineKey(answerRaw, form, mode) {
+  if (answerRaw == null || form || mode === 'unordered') return false;
+  const keyText = String(answerRaw);
+  if (!keyText.includes('=') || !/(?<![a-zA-Z\\])z(?![a-zA-Z])/.test(keyText)) return false;
+  return isLineRows(linearEquationRows(keyText));
+}
+
+/** The verdict on a response to a key that is a line's equations, or null when the key is not one. */
+function lineVerdict(studentRaw, answerRaw, options = {}) {
+  if (answerRaw == null || options.form || options.mode === 'unordered' || options.unordered === true) return null;
+  const keyText = String(answerRaw);
+  if (!keyText.includes('=') || !/(?<![a-zA-Z\\])z(?![a-zA-Z])/.test(keyText)) return null;
+  const key = linearEquationRows(keyText);
+  if (!isLineRows(key)) return null;
+  if (!preprocess(studentRaw ?? '')) return 'empty';
+  if (String(studentRaw).includes('\\placeholder')) return 'invalid';
+  // Bare values are not equations of a line: `1,5` for `y=1,z=5` passed the
+  // old list grading. A response of equations that are not linear in x, y,
+  // z still falls through to it.
+  if (!String(studentRaw).includes('=')) return 'incorrect';
+  const typed = linearEquationRows(studentRaw);
+  if (typed === null) return null;
+  return isLineRows(typed) && matrixRank([...key, ...typed]) === 2 ? 'correct' : 'incorrect';
+}
+
 export function checkAnswer(studentRaw, answerRaw, options = {}) {
   if (gradingDepth === 0) {
     forgetGradedSymbols();
@@ -11348,6 +11980,15 @@ function gradeAnswer(studentRaw, answerRaw, options = {}) {
     const { mode, unordered, ...scalar } = options;
     return gradeAnswer(studentRaw, answerRaw, scalar);
   }
+  // A point typed with its letter, `Q(0,2)` or `Q=(0,2)`, is the point.
+  const lettered = letteredPoint(studentRaw, answerRaw);
+  if (lettered !== null) return gradeAnswer(lettered, answerRaw, options);
+  // A vector, in either writing, is graded per component (vectorVerdict).
+  const vector = vectorVerdict(studentRaw, answerRaw, options);
+  if (vector !== null) return vector.verdict;
+  // A line's symmetric equations are compared as the line (lineVerdict).
+  const line = lineVerdict(studentRaw, answerRaw, options);
+  if (line !== null) return line;
   if (unevaluatedOperator(studentRaw, answerRaw) !== null) return 'form';
   // `\\cos x=\\sum…` against a series key: the source prints its answers so,
   // and the series after the one `=` is what is graded (Calculus Volume 2

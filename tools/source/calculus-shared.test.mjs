@@ -74,6 +74,22 @@ test('a link into a shared chapter goes to the derived volume, and one into a ch
   assert.ok(third.includes('[a](/math/calculus-volume-3/01-parametric/01-x/) [b](/math/calculus-volume-2/03-techniques/01-x/)'));
 });
 
+test('a link the origin makes into a third volume stays, and a bare name of that volume still stops the derivation', () => {
+  const origin = ORIGIN.replaceAll('Volume 1', 'Volume 2').replaceAll('volume-1', 'volume-2').replaceAll('5.1', '7.1').replaceAll('5-1', '7-1');
+  const from = { volume: 2, section: '7.1' };
+  const to = { volume: 3, section: '1.1' };
+  const third = '[the Mean Value Theorem](/math/calculus-volume-1/04-applications-of-derivatives/04-the-mean-value-theorem/)';
+  const own = '[Arc Length](/math/calculus-volume-2/02-applications-of-integration/04-arc-length-of-a-curve-and-surface-area/)';
+  const shared = '[Polar Coordinates](/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/03-polar-coordinates/)';
+  const withLine = (line) => origin.replace('\n<small>', `\n${line}\n\n<small>`);
+  const derived = derivePage(withLine(`${third} ${own} ${shared}`), from, to);
+  assert.ok(derived.includes(third), 'Volume 1 link stays');
+  assert.ok(derived.includes(own), 'Volume 2 Chapter 2 is not in Volume 3: the link stays');
+  assert.ok(derived.includes('](/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/03-polar-coordinates/)'), 'the shared chapter is renumbered');
+  assert.throws(() => derivePage(withLine('as in Calculus Volume 1'), from, to), /cannot renumber/);
+  assert.throws(() => derivePage(withLine('see /math/calculus-volume-1/ for more'), from, to), /cannot renumber/);
+});
+
 test('a page that lacks one of the three places, or is asked to change its place in the chapter, is refused', () => {
   assert.throws(() => derivePage(ORIGIN.replace('source_section: "5.1"\n', ''), FROM, TO), /source_section: expected 1, found 0/);
   assert.throws(() => derivePage(ORIGIN.replace('pages/5-1-', 'pages/5-2-'), FROM, TO), /link to the section: expected 1, found 0/);

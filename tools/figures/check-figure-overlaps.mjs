@@ -43,8 +43,8 @@
  * uncomfortably tight placements.
  */
 import { readFileSync } from 'node:fs'
-import { buildGraph, buildNumberLine, buildFigure } from '../../assets/js/lib/math/graph-core.mjs'
-import { textBox, arcPoints, svgInk, apply, invert, FAINT_OPACITY } from './svg-geometry.mjs'
+import { buildGraph, buildNumberLine, buildFigure, buildSpace } from '../../assets/js/lib/math/graph-core.mjs'
+import { textBox, arcPoints, flattenPath, svgInk, apply, invert, FAINT_OPACITY } from './svg-geometry.mjs'
 import { extractRenderables } from './render-page-figures.mjs'
 import { parseCliArgs } from '../lib/cli.mjs'
 import { maskCode, shortcodes, walkMarkdown } from '../lib/content.mjs'
@@ -63,7 +63,7 @@ const statusMode = cli.bool('status')
 const NEAR = Number(cli.flag('near') ?? 0)
 const roots = cli.positional.length ? cli.positional : ['content']
 
-const BUILDERS = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure }
+const BUILDERS = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace }
 
 // ---------------------------------------------------------------------------
 // geometry: tight text boxes + segment/rect intersection
@@ -138,6 +138,16 @@ function strokeSegments(els) {
       // standard endpoint-to-center conversion. smoothCurve beziers are not:
       // spline interpolation is bounded by its through points, which the
       // authoring rules keep on grid geometry.
+      // A `space` figure's arcs are the exact ellipses its circles project to:
+      // rotated, several to a path, the rotation always written with three
+      // decimals (so the strict form below never half-reads one). They are
+      // flattened by the SVG reader's own path walk.
+      if (/ A [\d.-]+ [\d.-]+ -?\d+\.\d{3} /.test(String(attrs.d))) {
+        for (const { pts } of flattenPath(String(attrs.d))) {
+          for (let i = 1; i < pts.length; i++) segs.push({ seg: [pts[i - 1], pts[i]], kind: attrs.strokeDasharray ? 'dashed line' : 'circle' })
+        }
+        continue
+      }
       const arcRe = /M ([\d.-]+) ([\d.-]+) A ([\d.-]+) ([\d.-]+) 0 ([01]) ([01]) ([\d.-]+) ([\d.-]+)/g
       for (const m of String(attrs.d).matchAll(arcRe)) {
         const [x0, y0, rx, ry, large, sweep, x1, y1] = m.slice(1).map(Number)

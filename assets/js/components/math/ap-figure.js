@@ -23,7 +23,7 @@ import { graphplotEngineUrl } from '@params';
 import { appendFigure } from '../../lib/math/figure-svg.mjs';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
-const BUILDERS = { graph: 'buildGraph', numberline: 'buildNumberLine', figure: 'buildFigure' };
+const BUILDERS = { graph: 'buildGraph', numberline: 'buildNumberLine', figure: 'buildFigure', space: 'buildSpace' };
 
 class ApFigureElement extends HTMLElement {
   connectedCallback() {

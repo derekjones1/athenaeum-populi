@@ -11,16 +11,17 @@
  *   node tools/figures/render-figure.mjs graph '{"ariaLabel":"…","lines":[{"slope":2,"intercept":1}]}'
  *   node tools/figures/render-figure.mjs numberline '{"ariaLabel":"…","min":-5,"max":5,"marker":{"at":3,"type":"paren"},"shade":"right"}'
  *   node tools/figures/render-figure.mjs figure '{"ariaLabel":"…","polygons":[{"points":[[0,0],[4,0],[0,3]],"edgeLabels":["b","c","a"],"rightAngles":[0]}]}'
+ *   node tools/figures/render-figure.mjs space '{"ariaLabel":"…","axes":{"x":[0,4],"y":[0,4],"z":[0,3]},"points":[{"at":[2,3,2],"label":"(2, 3, 2)"}],"guides":[{"at":[2,3,2]}]}'
  *
  * JSON property names follow the graph-core builder contracts. Prints the SVG
  * to stdout.
  */
-import { toSvgString, buildGraph, buildNumberLine, buildFigure } from '../../assets/js/lib/math/graph-core.mjs';
+import { toSvgString, buildGraph, buildNumberLine, buildFigure, buildSpace } from '../../assets/js/lib/math/graph-core.mjs';
 
-const builders = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure };
+const builders = { graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace };
 const [, , type, json] = process.argv;
 if (!builders[type] || !json) {
-  console.error('usage: node tools/figures/render-figure.mjs <graph|numberline|figure> \'<json spec>\'');
+  console.error('usage: node tools/figures/render-figure.mjs <graph|numberline|figure|space> \'<json spec>\'');
   process.exit(2);
 }
 const props = JSON.parse(json);

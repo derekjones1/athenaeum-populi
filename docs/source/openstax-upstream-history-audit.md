@@ -18,10 +18,10 @@
 
 ## Coverage
 
-- Mapped local sections: 980
-- Sections changed upstream: 122
-- Content-level changes: 72
-- Markup/metadata-only changes: 50
+- Mapped local sections: 992
+- Sections changed upstream: 128
+- Content-level changes: 75
+- Markup/metadata-only changes: 53
 - Changed Try It records: 4
 - Changed Try Its where local math matches the PDF-era form: 0
 - Local-impact drift decisions recorded: 4
@@ -38,6 +38,7 @@
 - chemistry (`chemistry-bundle`): `7d41ed008e9b83a6690c09c26a16f63f96046ec0`
 - calculus-volume-1 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94`
 - calculus-volume-2 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 43 sections mapped
+- calculus-volume-3 (`calculus-bundle`): `9a3f443b5ccf97e9be5da0e6df79120f1525fa94` — scaffolded, 12 sections mapped
 
 ## Changed mapped sections
 
@@ -408,6 +409,36 @@ Module `m53850`; content-changed. Changed lanes: instructionalText.
 ### calculus-volume-2 7.5 — [content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md](../../content/math/calculus-volume-2/07-parametric-equations-and-polar-coordinates/05-conic-sections.md)
 
 Module `m53846`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 1.2 — [content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md](../../content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/02-calculus-of-parametric-curves.md)
+
+Module `m53850`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 1.5 — [content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md](../../content/math/calculus-volume-3/01-parametric-equations-and-polar-coordinates/05-conic-sections.md)
+
+Module `m53846`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 2.1 — [content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md](../../content/math/calculus-volume-3/02-vectors-in-space/01-vectors-in-the-plane.md)
+
+Module `m53900`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 2.2 — [content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md](../../content/math/calculus-volume-3/02-vectors-in-space/02-vectors-in-three-dimensions.md)
+
+Module `m53897`; markup-or-metadata-only. Changed lanes: raw XML only.
+
+
+### calculus-volume-3 2.3 — [content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md](../../content/math/calculus-volume-3/02-vectors-in-space/03-the-dot-product.md)
+
+Module `m53902`; content-changed. Changed lanes: instructionalText.
+
+
+### calculus-volume-3 2.4 — [content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md](../../content/math/calculus-volume-3/02-vectors-in-space/04-the-cross-product.md)
+
+Module `m53903`; content-changed. Changed lanes: instructionalText.
 
 
 ### elementary-algebra 1.2 — [content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md](../../content/math/elementary-algebra/01-foundations/02-use-the-language-of-algebra.md)

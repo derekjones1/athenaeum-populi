@@ -3561,3 +3561,161 @@ author.
 Volume 3, whose Chapter 1 is derived from Volume 2's Chapter 7
 (`node tools/source/calculus-shared.mjs write 7.1 …`). Errata begin at
 4879; rulings at 178.
+
+## Calculus Volume 3 — the book set up, Chapter 1 derived, and Chapter 2, Vectors in Space (December 22, 2026)
+
+Derek: "Let's derive the similar chapters from calc 2 into calc 3 and then
+author the first unique chapter of calc 3", and during the run, "Don't
+split in waves either and you can use more agents at one time". The seven
+sections ran as one wave on that instruction; the rule in `run.md` stands
+for a run that is not told otherwise.
+
+**The book.** `calculus-volume-3` is pinned in `source-lock.json`
+(col11966, seven chapters, 43 sections; the bundle's checkout holds 133
+modules), is on the shelf, and runs with real variables in
+`data/grader.json`. `npm run source:fetch` refused on another bundle's
+`.DS_Store`; the fetch was run for `calculus-bundle` alone.
+
+**Chapter 1, Parametric Equations and Polar Coordinates**, is Volume 2's
+Chapter 7: `node tools/source/calculus-shared.mjs write 1.1 1.2 1.3 1.4 1.5
+--volume 3` (the argument is the derived volume's section number). The
+derivation stopped on 1.2, whose origin links into Volume 1: `derivePage`
+now leaves a link into a third volume as it is, with a test. The five
+pages verify and replay (129 items).
+
+**Chapter 2, Vectors in Space**, by `docs/briefs/calculus/run.md`:
+
+| Section | Fill-ins | Multiple choice | Figures |
+|---|---|---|---|
+| 2.1 Vectors in the Plane | 50 | 5 | 34 |
+| 2.2 Vectors in Three Dimensions | 44 | 7 | 27 |
+| 2.3 The Dot Product | 47 | 5 | 17 |
+| 2.4 The Cross Product | 41 | 4 | 12 |
+| 2.5 Equations of Lines and Planes in Space | 44 | 8 | 17 |
+| 2.6 Quadric Surfaces | 24 | 27 | 28 |
+| 2.7 Cylindrical and Spherical Coordinates | 28 | 17 | 24 |
+
+351 graded items and one self-check (2.1's exercise 41, a proof). The
+chapter's review exercises are not on a page; they are the Knowledge
+Check's pool.
+
+### The kit the chapter needed
+
+- **Vectors on the grader.** `\langle a,b,c\rangle`, typed `<a,b,c>`, and
+  the same vector in $\mathbf{i},\mathbf{j},\mathbf{k}$ are one answer;
+  the tokens `component-form` and `unit-vector-form` hold a writing where
+  the stem asks for it; a point for a vector is `form`. A sphere is read
+  under `circle-standard-form`, a quadric's fractions under
+  `conic-standard-form`, a line in space keyed as equations is compared
+  as a line (another point, another direction vector, either order),
+  `\phi` is `\varphi`, and a label (`\mathbf{v}=`, `a+b=`, `Q(0,2)`,
+  each member of a list of points) is stripped. `docs/subjects/math.md`,
+  "Vectors" and "A line in space written as equations".
+- **Drawings in space.** `kind="space"` (`space-figure.mjs`): a parallel
+  projection with axes, points, vectors, boxes, planes, quadrics,
+  circles, angles, curves, and surfaces, a hidden-line rule, and flat
+  grey tints. Most of the chapter's 159 figures from 2.2 on use it; every earlier
+  figure renders byte-identical.
+- **Rulings 178 to 196**, each probed on the grader before the wave, now
+  in `docs/subjects/calculus.md`.
+
+### What the checks found
+
+- **No wrong key.** Seven independent checkers solved every item; the
+  re-checker solved each replaced one; three fresh blind solvers answered
+  351 of 351 as keyed. Their 29 flags were alternative writings, each
+  graded on the live item: `correct`, or `unit` for a typed degree sign
+  where the item asks for a number.
+- **Three leaks**, all found by checkers: an author item in 2.4 reused
+  exercise 213's vectors (replaced); 2.6's 331 printed 349's equation
+  (349 is now named only); 2.5's 267 and 273 answered each other (267
+  removed). 2.7's 381 and 393 were removed under rulings 30 and 83. The
+  replay gate found one more: 2.3's $(\mathbf{a}\cdot\mathbf{b})\mathbf{c}$
+  equals the printed $\mathbf{c},$ so the item now requires component
+  form.
+- **55 source defects, errata 4879 to 4933**, and 22 suspicions reviewed
+  and dismissed; 43 reconciliation decisions. Among them: 2.7's exercise
+  419 prints 102.91° for 112.91°; Example 2.64's arctangent lacks its
+  $+\pi$; 2.6's last example moves a center from $(1,-2,0)$ to
+  $(1,2,0)$; 2.3 calls the scalar projection a magnitude in three places;
+  2.4's exercise 239 gives a velocity "by F".
+- **Right answers the grader refused**, found by checkers and fixed there
+  with tests: a point typed with its letter, a vector with a compound
+  label, several scalars on one vector, a zero component under
+  `scientific-notation`, and a standard form written over `10^2` — the
+  learner was told to write what they had written.
+  `conic-standard-form` now takes a whole number squared as a denominator
+  whichever way the key writes it; one Precalculus 10.4 fixture row moved
+  from `form` to `correct`, and the whole-tree replay (14,441 replayed,
+  90 allowlisted, 14,010 refused on form) shows no finished item taking
+  its own stem.
+
+### What the parent got wrong
+
+- A script that rewrote the run facts opened the file for writing before
+  it failed, and emptied it; the facts were rebuilt from a generator
+  (`mkfacts.py`) and are regenerated, never patched.
+- The rule that a line's key carries no mode or form met two lints that
+  demand them; the lints learned the line key (`isLineKey`) after an
+  author reported the conflict.
+- A `space` graph choice rendered as a blank grid in the page renderer
+  until two authors reported it.
+- The half-built squared-denominator rule was accepted at the grader
+  agent's word; the re-checker showed it wrong on four items.
+- The first full test run failed on three items the answer gate misread
+  (a vector's name taken for a variable; `$y=\ldots$` taken for a
+  subject) and on the new browser spec's computed paths. `verify-section`
+  does not run that gate over a page's re-expression asks the way
+  `baseline:update` does.
+
+### Applied
+
+- `check-answer.mjs` and its tests (four rounds), the `fillin` token
+  list, `space-figure.mjs` with its engine, renderer, overlap-check, and
+  lint support, `calculus-shared.mjs`, `verify-answers.mjs`, the lints
+  for vector and line keys — each with a test.
+- `tests/vectors-in-space.spec.mjs`: a bracket vector, an
+  $\mathbf{i},\mathbf{j},\mathbf{k}$ vector, a $\rho,\varphi$ equation, a
+  $\theta$ equation, and a $\pi$ triple typed by keyboard in Chrome.
+- Rulings 178 to 196 and the run's lessons and cost in `calculus.md` and
+  `run.md`; the source workflow, `AGENTS.md`, and `README.md` name the
+  third volume; the upstream audit is regenerated (992 sections).
+
+### Costs
+
+Subagent tokens, each agent's last figure: authors 193k, 265k, 219k, 239k,
+311k, 187k, and 223k across three rounds; checkers 326k, 261k, 256k, 278k,
+324k, 279k, and 260k; the re-checker 328k; three blind solvers 139k, 149k,
+and 169k; the errata Clerk 255k — about 4.66 million. The kit: the rulings
+drafter 335k, the grader agent 305k, the engine agent 99k as last shown,
+the prep and docs Clerks 50k and 73k; at close-out a docs Clerk 132k and
+the browser agent 78k — about 5.7 million before the parent. A usage limit
+stopped six agents in the third fix round; each was resumed by message.
+
+### For Derek
+
+1. **`space` figures are tinted in flat greys**, not the art's colours.
+   Recommendation: keep; the site's figures are grey throughout. Look at
+   2.6's first three surfaces.
+2. **2.3, the first ship figure of the work examples**: "15°" sits
+   just outside its arc. Recommendation: leave it; inside the arc it
+   touches the vector at the source's radii.
+3. **After a fraction the learner must press the right-arrow key** before
+   a comma or `=` — `(2,pi/3,2)` typed straight through puts the rest in
+   the denominator. This is every book's answer field. Recommendation:
+   one line in the field's help, as site work, not a sentence on these
+   pages.
+4. **The chapter's introduction says "In this first chapter"** in
+   Chapter 2 (erratum 4879). Recommendation: keep the source's sentence;
+   it is the first chapter of the volume's new material.
+5. **Volume 2 is still `scaffolded` in the source lock** with 43 of 43
+   sections mapped. Recommendation: mark it complete as its own step.
+6. **Left as they are on the grader**: a typed unit (`17J`) on a keyed
+   number is `incorrect`, not `unit`; direction cosines typed in brackets
+   are `invalid`. Neither takes a wrong answer.
+7. The push.
+
+### Next
+
+Volume 3, Chapter 3, Vector-Valued Functions (four sections). Errata begin
+at 4934; rulings at 197.

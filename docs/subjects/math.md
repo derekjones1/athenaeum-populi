@@ -196,9 +196,9 @@ names):
 | `slope-intercept-form` | after an optional written `y=`/`f(x)=` label, at most one $mx$ monomial plus at most a constant — for "Write the equation in slope-intercept form", whether the answer is authored as the equation or as the bare expression following $y=$. A one-letter label other than `y` (or the key's own label letter) fails: `x=-\tfrac23y-\tfrac23` is the line solved for $x$. The writing is finished too: at most one written constant term, no numeral product or power left, every fraction reduced (`y=\tfrac12x+1-5`, `y=\tfrac{2}{4}x-4`, `y=\tfrac{2x}{4}-4` fail), and every number finished as `lowest-terms` means it: a numerals-only fraction half is one integer with the sign reduced, a numerals-only group is one number, and no sign is stacked on a signed group (`y=\tfrac{-3-1}{1-(-2)}x`, `y=(2+1)x-4`, `y=\tfrac{4}{-3}x`, `y=-\tfrac{-4}{3}x`, `y=2x-(-3)` fail; `y=\tfrac{-4}{3}x`, `y=\tfrac13x-3\tfrac13`, `y=(-3)x+2` pass); a one-letter label that is not a variable of the expression (`d=100-10t`) is stripped, a written zero term and a point-slope shape fail (`2x+0`, `2(x-0)`), and either term order passes (`0.5x+12.5`, `12025-205t`) |
 | `line-standard-form` | an equation or ONE order relation with every variable term on one side — each a letter with at most a numeral coefficient, each letter once, no constant — and one numeral on the other, either orientation, fractions reduced with the sign reduced (`x+y\ge\tfrac{6}{-2}` fails) — for "keep $x+y$ on the left side, as the boundary line is written" inequality asks and $Ax+By=C$ standard-form asks, where every half-plane or line restatement ($y\ge3-x$) grades equal in value |
 | `vertex-form` | one $a(x-h)^2+k$ term shape (either orientation, optional written `y=`/`x=`/`f(x)=` label): exactly one squared-binomial term plus at most a constant — for "Write $y=2x^2+4x+5$ in standard form"; a constant left uncombined or written zero fails (`-4(x+1)^2+1+4`, `+0`) |
-| `conic-standard-form` | an equation with one side exactly $1$ and the other a sum/difference of $\ge 2$ fractions, each a coefficient-1 squared term ($x^2$, $(y-k)^2$) over a positive integer (a bare squared term counts as over the unwritten $1$, so $(y-1)^2-\tfrac{x^2}{4}=1$ passes) — for ellipse/hyperbola "write in standard form". Primed variables ($x'$, $y'$) are folded onto one symbol first, so $\tfrac{x'^2}{4}+\tfrac{y'^2}{9}=1$ is keyable; a primed letter alone in parentheses is the primed letter (`(x')^2`, `\left(x^{\prime}\right)^2` pass against `x'^2`) |
+| `conic-standard-form` | an equation with one side exactly $1$ and the other a sum/difference of $\ge 2$ fractions, each a coefficient-1 squared term ($x^2$, $(y-k)^2$) over a positive integer (a bare squared term counts as over the unwritten $1$, so $(y-1)^2-\tfrac{x^2}{4}=1$ passes) — for ellipse/hyperbola "write in standard form". Primed variables ($x'$, $y'$) are folded onto one symbol first, so $\tfrac{x'^2}{4}+\tfrac{y'^2}{9}=1$ is keyable; a primed letter alone in parentheses is the primed letter (`(x')^2`, `\left(x^{\prime}\right)^2` pass against `x'^2`). A denominator may also be a reduced fraction — `\frac{y^2}{\frac14}`, `\frac{x^2}{\frac{10}{3}}` (positive, lowest terms, not over 1) — for a quadric surface with a fractional semi-axis; or a whole number squared, `\frac{x^2}{10^2}`, `\frac{x^2}{3963^2}` (base above 1, exponent exactly 2), as Calculus Volume 3 Section 2.6 writes a quadric's semi-axes, whichever way the key writes it: `\frac{x^2}{100}` and `\frac{x^2}{10^2}` answer each other's keys (Precalculus §10.4's `2^2`, `3^2` against `4`, `9` was `form` until this date). `4y^2`, `\frac{y^2}{\frac28}`, any other power (`2^4`, `1^2`, `(2\cdot5)^2`) and a right side of 0 (a cone) stay `form`. Three-term (quadric) keys pass as two-term ones do *(December 22, 2026)* |
 | `parabola-standard-form` | an equation with one side a single coefficient-1 squared unit ($x^2$, $y^2$, $(x-h)^2$, $(y-k)^2$) and the other ONE term in the other variable — an optional numeric coefficient (the $4p$: integer, decimal, or written fraction) on the bare variable or its shifted binomial, or that variable/binomial over an integer — for "write the parabola in standard form" $(x-h)^2=4p(y-k)$ asks, which `vertex-form` cannot serve (it wants $y=a(x-h)^2+k$) and which the general form, $x=\tfrac{y^2}{8}$, and the distributed $(x-2)^2=-8y-8$ otherwise pass on value; the token alone passes an unworked $4p$ (`x^2=-\frac{2500}{20}(y-20)`), so a parabola key composes `no-like-terms` |
-| `circle-standard-form` | two coefficient-1 squared terms against a positive integer — $(x-h)^2+(y-k)^2=r^2$ for the circle asks; every shift is a nonzero integer, so a written-in zero ($(x-0)^2$) is `form` here and in `conic-standard-form` and `parabola-standard-form`, as $(y-(-4))^2$ already was |
+| `circle-standard-form` | two coefficient-1 squared terms against a positive integer — $(x-h)^2+(y-k)^2=r^2$ for the circle asks; every shift is a nonzero integer, so a written-in zero ($(x-0)^2$) is `form` here and in `conic-standard-form` and `parabola-standard-form`, as $(y-(-4))^2$ already was. **A sphere is the same form with a third squared unit** (`(x+1)^2+(y-7)^2+(z-4)^2=16`), each unit in its own letter; under this token the right side and each shift may be a positive whole number, a reduced fraction over a denominator other than 1, or a plain decimal (`(y-3.5)^2`, `(y-\frac72)^2`, `=\frac{29}{4}`, `=7.25`), so `=4^2`, `=\frac{58}{8}` and the expanded sphere are `form` *(December 22, 2026)* |
 | `exponential-form` | against a conversion key ($b^y=x$), one power $b^y$ — an atom base, a braced or one-character exponent — equal to a log-free number, either orientation, with the key's base, exponent, and number, each compared by value — for "convert from logarithmic to exponential form". The value path compares an equation's sides by value, so `64=64`, `64=2^6`, and `64=8^2` matched `64=4^3`; a response that keeps the key's three numbers also settles the value, so the identity key `1=x^0` accepts `x^0=1`. The number side must not write the power again — no power in it with the same base and exponent by value — so `e^{-3}=e^{-3}` and `e^{-3}=e^{-3}+0` against `e^{-3}=\frac{1}{e^3}` are `form`; a power of another base or exponent there (`\frac{1}{e^3}`, `2^6`) is still the number. Against a key that is no conversion equation (`100`), only no logarithm left |
 | `logarithmic-form` | the mirror: one logarithm ($\log_b x$, $\log x$ as base 10, $\ln x$ as base $e$) equal to a log-free exponent, with the key's base, argument, and value — for "convert to logarithmic form", where `2=2` and `\log_2 4=2` matched `\log_3 9=2` in value. Without a conversion key, the one-logarithm shape alone |
 | `base-e` | no base other than $e$ raised to a variable exponent — for "change $y=3(0.5)^x$ to one having $e$ as the base". A numeric exponent ($x^2$) is a power function and is left alone |
@@ -216,6 +216,8 @@ names):
 | `differential` | alone, on a key `<expression> d<variable>` (`2xe^{x^{2}}dx`, `4\pi r^{2}dr`, `(\cos x-x\sin x)dx`; the variable is the letter after the key's last `d`, a Greek letter included) — for "find the differential $dy$", where the engine reads `dx` as the product $d\cdot x$. It changes how the value is compared: a leading `d<letter>=` label (`dy=`, `dV=`) is dropped, every `d<variable>` of the response is read as one symbol, and the response is compared with the key's coefficient times it — so `(…)dx`, `…\,dx`, `…\cdot dx`, a sum with `dx` on every term (`\cos x\,dx-x\sin x\,dx`), `dx` in a numerator (`-\frac{dx}{(x+1)^2}`) and `dx` written first are all `correct` when the coefficient is an equivalent writing. The coefficient with no `dx` is `form` ("multiply it by $dx$"), and so is one whose `dx` does not multiply all of it (`\cos x-x\sin x\,dx`: "put it in parentheses before $dx$"); an unevaluated `\frac{d}{dx}(…)` or `(…)'` is `form` as on any key; a wrong coefficient, or the differential of another letter (`dt` for `dx`), is `incorrect`. Not read: another token beside it, a list, a key with two `d<variable>` (key the sum as `(…)dx`) — the lint refuses each (`differentialKeyProblem`) *(December 14, 2026)* |
 | `plus-constant` | alone, on a key `<expression>+C` (`-\cos x+C`) — for a general antiderivative or an indefinite integral, where the engine reads `C` as one more variable. It changes how the value is compared: a label is dropped (`y=`, `F(x)=`, `\int\sin x\,dx=`); the response's top-level terms holding a letter and none of the key's variables are its constants; with those and the key's `+C` set aside, response minus key must be CONSTANT — one number at every sample point where the key is real, the response real wherever the key is — so `C-\cos x`, `-\cos x+5+C` and `\frac{x^2}{2}-x+4\sin^2x+C` against `\frac{x^{2}}{2}-x-2\cos(2x)+C` are `correct`. One constant written `+C` or `+c` is `correct`; none is `form` ("a general antiderivative ends in $+C$"); any other writing of it (`+K`, `+2C`, `-C`, `+C_1`, two constants) is `form` ("write its arbitrary constant as $+C$, once"); an `\int` left standing in the answer is `form`; a wrong antiderivative is `incorrect`. Against `\ln|x|+C` the response `\ln x+C` is `incorrect` (not real where the key is) and `\ln(-x)+C` too; against a key `\ln x+C`, `\ln|x|+C` is `correct` — key the book's `\ln|x|`. Not read: another token beside it, a list, a key with `C` inside its expression or with no `+C` term (`constantKeyProblem`, a lint error) *(December 14, 2026)* A second writing the book prints (the answer key's barless `\frac13\sec^{-1}(\frac{x}{3})+C` beside the rule's `|x|` key) goes in the fill-in's `accept="…"`, further keys separated by `;;`, each graded as the key is and held to the same key rules; an `\int` left standing in a response against a key holding none is `form` before anything is evaluated. |
 | `general-solution` | alone, on a key that is one expression holding the arbitrary constant `C` anywhere in it (`Ce^{3x}-\frac{2}{3}`, `\frac{1}{C-x^{2}}`, `\sin(\ln t+C)`, `Ce^{x}-a(x+1)`) — for the general solution of a differential equation, where the constant is not an added term and `plus-constant` refuses the key. It changes how the value is compared: a label is dropped (`y=`, `y(x)=`, `P(t)=`), and the response's symbols that the key does not hold beside its `C` are its constants — a parameter the key writes (`a`, `k`) is not one, and with the independent variable known (the one the key's label names, `P(t)=`, else `x`, else `t`) each parameter is held at a value while the families are compared, so the constant may take one in (`Cae^{x}-a(x+1)` for `Ce^{x}-a(x+1)`). With one constant, the two one-parameter FAMILIES are compared: for each sampled value of the key's `C` (both signs, several sizes, passing over a value where the key is real at fewer than four sample points) some real value of the response's constant must give the key's function at every sample point where the key is real — solved at one point, verified at the others, each value computed over the reals — and the converse for sampled values of the response's constant, read where the key's family is real. Both hold and the constant is `C` or `c`: `correct` — `-\frac{1}{x^{2}+C}` for `\frac{1}{C-x^{2}}`, `\sin(\ln(Ct))` for `\sin(\ln t+C)`, `(3Ce^{3x}-2)/3`, `2Ce^{3x}-\frac23`; an added constant is a special case (`x^{2}+5+C` for `x^{2}+C`). No constant is `form` ("a general solution holds one arbitrary constant, $C$") whatever the rest; the right family under another name (`K`, `C_1`) is `form`, and so are two constants; a proper part of the family is `form` ("this gives only some of the solutions") — `e^{x+C}` for `Ce^{x}`, `C^{2}e^{3x}-\frac23`. A wrong family, a constant that cancels (`Ce^{x}/C`), a single other letter on a wrong family, and a response whose family holds every function of the key's and others besides (`e^{Ce^{x}}` against `e^{e^{C+x}}`, `\ln|C-\cos x|` against `\ln(C-\cos x)`) are `incorrect`: key the widest family the book means, and put a second writing the book prints in `accept`. A bar the key does not write passes where it adds no function (`-\frac{2}{C+\ln|x|}` for `-\frac{2}{C+\ln x}`). Not read: another token beside it, a list, an equation (`y^{2}=Cx`), a key with no `C`, with a numbered `C_1` or a `c` beside its `C`, with no variable, that does not change with its `C`, that holds an operation the family reading does not compute (a sum, an integral, a function it does not know), or whose family the grader cannot match against itself (`solutionKeyProblem`, a lint error, read by the page's own rule in `data/grader.json`) *(December 21, 2026)* |
+| `component-form` | a VECTOR written as one bracketed list, `\langle a,b\rangle` or `\langle a,b,c\rangle` — for "write the vector in component form". The right vector typed with $\mathbf{i}$, $\mathbf{j}$, $\mathbf{k}$ is `form`. It also declares an i, j, k key to be a vector (see [Vectors](#vectors)); every other token beside it is read per component *(December 22, 2026)* |
+| `unit-vector-form` | a VECTOR written as a combination of the standard unit vectors, `3i-4j+2k` — for "express the vector in terms of the standard unit vectors". The right vector typed as a bracketed list is `form`, and so is a combination left inside parentheses (`2(4i-3j)-(2i-j)`). This token is what makes a key `3i-4j+2k` a vector at all: without it (or `component-form`) such a key grades as Precalculus §8.8's do, by the engine's complex arithmetic. The key's other tokens keep their whole-writing reading (`unit-vector-form expanded no-like-terms`: `\frac{3i-4j}{5}`, `0.6i-0.8j` and any order pass for `\frac35i-\frac45j`; `8i-6j-2i+j` is `form`) *(December 22, 2026)* |
 | `denominator:<n>` | that exact denominator — for equivalent-fraction asks, which are deliberately **not** reduced |
 | `solved:<variable>` | one written equation with that variable alone on one side and absent from the other — for "Solve the formula $7x+y=11$ for $y$", where equation-equivalence grading accepts the printed formula retyped; the variable is named because a formula can arrive solved for the *other* side ($x=5y-10$). An inequality counts the same way (`y\ge-2x+3` is solved for $y$; `2x+y\ge3` is not). Composed with other tokens, those tokens read the side the variable equals (equation forms such as `slope-intercept-form` still read the whole): `solved:a single-fraction reduced-fraction` refuses `a=\frac{2b}{2bc-2}`, and `solved:w expanded distributed no-like-terms` refuses `w=2(v+3)+1` — `solved:` alone passes an unfinished right side, so a formula or variation key that is a fraction or a combined sum declares its value form too; the cleared variable denominator `xy=16` grades equal to `y=\frac{16}{x}`, which is why a solve-for key keeps its `solved:` form |
 
@@ -397,7 +399,9 @@ the half-worked line (probe each: the key `correct`, the retyped subject
 | a sinusoid or transformed-trig formula; a damped model | `no-like-terms` (reads inside the argument) |
 | product-to-sum, power reduction, a sum formula expanded; sum-to-product | `no-trig-products no-like-terms` (add `distributed` when the stem says so; `expanded no-trig-products no-like-terms` for "in terms of $\sin x$ and $\cos x$"); `trig-product` |
 | a single trig function of the key's argument | `single-trig-function` |
-| a vector; polar-form products and roots; rectangular-to-polar pairs | `expanded no-like-terms`; `simplified-radical no-like-terms`; `evaluated-trig radians simplified-radical no-like-terms` |
+| a vector keyed bare $ai+bj$ (Precalculus §8.8); polar-form products and roots; rectangular-to-polar pairs | `expanded no-like-terms`; `simplified-radical no-like-terms`; `evaluated-trig radians simplified-radical no-like-terms` |
+| a vector keyed in brackets (`\langle 3,-4,2\rangle`, Calculus Volume 3) | no token when either writing answers the ask; the value form of its components, read per component (`lowest-terms`, `simplified-radical`, `decimal`, `expanded no-like-terms`); `component-form` or `unit-vector-form` added when the stem names the writing. "Compute $2\mathbf{u}-\mathbf{v}$" needs none: a sum or multiple of bracketed lists is `incorrect` and a parenthesized combination of i, j, k is `form` |
+| a vector keyed with i, j, k that must be read as a vector (the bracketed list accepted or refused by name) | `unit-vector-form` (or `component-form`) with the whole-writing tokens: `unit-vector-form expanded no-like-terms` |
 | a condensed or expanded logarithm; an exact log value; a quotient of natural logs; "with a positive exponent" on a numeral power | `single-logarithm` / `expanded-logarithms` / `exact-log` / `natural-log single-fraction` / `single-power positive-exponents` |
 | a binomial-expansion term | `single-term` alone |
 | an "evaluate" ask the engine evaluates (factorial, finite sum, limit, derivative) | `decimal` or `fraction`; `polynomial` on a polynomial derivative |
@@ -912,6 +916,207 @@ polar grid with one petal shaded:
 {"ariaLabel":"…","xMin":-4,"xMax":4,"yMin":-4,"yMax":4,"unit":40,"grid":false,"circles":[{"at":[0,0],"r":1,"faint":true},{"at":[0,0],"r":2,"faint":true},{"at":[0,0],"r":3,"faint":true}],"lines":[{"slope":1,"faint":true},{"slope":-1,"faint":true}],"parametric":[{"r":"3sin(2theta)","from":0,"to":"2pi","orientation":["pi/8"]}],"areas":[{"parametric":{"r":"3sin(2theta)","from":0,"to":"pi/2"}}]}
 ```
 
+**A figure in three dimensions is a `kind="space"` figure, never sampled
+edges** (December 22, 2026; `assets/js/lib/math/space-figure.mjs`,
+`buildSpace`). The author places objects in $(x,y,z)$ and states the
+projection the source art uses; the engine computes every pixel. The
+projection is PARALLEL (axonometric): parallel lines stay parallel, there is
+no vanishing point, and a circle in any plane is drawn as the exact ellipse it
+projects to — an SVG arc, as a sphere's outline and every rim of a cylinder,
+cone, paraboloid or hyperboloid are. Art drawn in perspective (grid walls
+whose lines converge) is redrawn parallel.
+
+```
+{{</* apfigure kind="space" */>}}
+{"ariaLabel":"…","axes":{"x":[0,4],"y":[0,4],"z":[0,3]},"points":[{"at":[2,3,2],"label":"(2, 3, 2)"}],"guides":[{"at":[2,3,2]}]}
+{{</* /apfigure */>}}
+```
+
+*The projection.* `"projection":{"x":[angle, scale],"y":[…],"z":[…]}` gives
+each axis its screen direction, in degrees counter-clockwise from
+screen-right, and its length scale as a multiple of `unit` (px per unit,
+default 30). The default is `{"x":[225,0.5],"y":[0,1],"z":[90,1]}`: $x$ toward
+the lower left at half length, $y$ to the right, $z$ up. **Fit it to the art:**
+on the image, take the origin's pixel and one numbered tick on each axis (the
+arrow tip where an axis has no ticks); the vector from the origin to the tick,
+divided by the tick's value, is that axis's screen unit — its angle is
+`atan2(−Δy, Δx)` (image $y$ runs down) and its length over `unit` is the
+scale. An axis that runs to the lower right at 20° below horizontal is
+`[-20, …]`; one to the lower left at 20° is `[200, …]`. Choose `unit` so the
+figure comes out 300 to 420 px wide (wider figures are shrunk to a phone's
+width, and their type is scaled up to stay legible). The other form,
+`"projection":{"azimuth":45,"elevation":20}`, is the orthographic view from
+that direction (the viewer's bearing around the $z$-axis from $+x$ toward
+$+y$, and height above the $xy$-plane, in degrees), every length across the
+line of sight true: **use it wherever a sphere must come out round** — under
+three freely chosen axes a sphere's outline is an ellipse, because that is
+what the projection makes of it. The viewer is taken to look from above
+(`"view":"below"` turns the same three axes into the view from underneath);
+this decides what is in front.
+
+*Objects*, each a list unless noted, all coordinates in the figure's units
+(a number, or text such as `"sqrt(2)"`, `"pi/2"`):
+
+- `axes` — one object, `{"x":…,"y":…,"z":…}`, each `[from, to]` or
+  `{ from, to, label, labelOffset, arrows, tickStep, tickFrom, tickTo,
+  tickLabels, bareTicks, tickAlong, tickLabelOffset, dashed, hidden }`.
+  `arrows` is `"end"` (default: a head at `to`), `"both"` or `false`; `label`
+  is the letter past the tip (the axis's own by default, `false` for none).
+  `tickStep` draws ticks at its nonzero multiples (none under an arrowhead),
+  `tickFrom`/`tickTo` confine them, and they are bare unless `tickLabels` is
+  `true` (number all) or a list of the values to number; `bareTicks` lists
+  values to leave unnumbered. A tick is a 6 px stroke across its axis, or
+  along another axis with `"tickAlong":"x"`; digits sit below the axis (left
+  of a vertical one), or at `tickLabelOffset: [dx, dy]`. Every stroke passes
+  behind a tick digit, as in a graph. `dashed: [[from, to], …]` dashes spans
+  by hand. A tick hidden behind a face goes with its stretch of axis.
+- `points` — `{ at, label, labelOffset, labelAnchor, open, italic, bold }`.
+- `guides` — `{ at, kind }`: the thin dashed drops from a point, `"drop"`
+  (down to the $xy$-plane, then to the $x$- and $y$-axes) or `"box"` (the nine
+  edges of the box from the origin that are not on an axis).
+- `segments` — `{ from, to, dashed, faint, arrows, width, hidden, label, … }`;
+  `arrows` is `true` (both ends), `"start"`, `"end"`; `width` is `"thin"` or
+  `"heavy"`; `dashed` is `true` or spans `[[0.2, 0.6]]` in fractions of its
+  length. `vectors` — `{ from, to, label, … }`, `from` the origin by default,
+  the heavy stroke with the engine's head at `to` and a bold label.
+  `polylines` — `{ through, closed, dashed, faint, arrows }`.
+- `lines` — `{ through, direction }` with `from`/`to` (the parameter $t$ of
+  through + $t\cdot$direction), or cut off by `within` (a box, below).
+- `boxes` — `{ from, to }` (opposite corners), or a parallelepiped
+  `{ at, u, v, w }`. `dashed` is `true`, `"hidden"` (the three edges behind
+  the box) or a list of edges; `omit` lists edges to leave out (those lying
+  on drawn axes). An edge is named by three characters, `*` where it runs:
+  `"*00"` is the edge along $x$ (or `u`) at $y$ and $z$ = `from`, `"1*0"` the
+  edge along $y$ at $x$ = `to`, $z$ = `from`. `fill` tints the six faces and
+  makes the box solid; `faint` draws a frame in the gridline style. `ticks` —
+  `{ edge, step, from, to, labels, along, length, offset, label,
+  labelOffset }` — numbers an edge of a box frame, for art with no axes
+  (`along` is the direction the tick points, `"y"` or `"-y"`; `label` the
+  edge's letter).
+- `polygons` — `{ points }`, or a parallelogram `{ corner, u, v }`; `fill`
+  (`true`, `false`, or a tint 0 to 0.6; default 0.12), `stroke`, `dashed`
+  (`true` or edge numbers), `opaque`. `planes` — `{"z":1}` (or `x`, `y`), or
+  `{ normal: [a, b, c], d }` for $ax+by+cz=d$, or `{ normal, through }`, cut
+  off by `within: {"x":[…],"y":[…],"z":[…]}` (or the figure's `window`, the
+  same shape, which `lines` use too); `mesh: step` rules it with lines at
+  the multiples of the step.
+- `quadrics` — `{ kind, at, … }` with the equation's own constants: `a`, `b`,
+  `c` belong to $x$, $y$, $z$, `at` is the centre or vertex, and `axis`
+  (`"z"` by default) names the variable that stands apart. `sphere` (`r`);
+  `ellipsoid` $\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}=1$ (both take
+  `from`/`to` to keep a slab, a hemisphere); `cylinder`
+  $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ (`r` for a circular one) for $z$ from
+  `from` to `to`; `cone` $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z^2}{c^2}$
+  (`c` 1 by default; a range across the vertex draws both nappes);
+  `paraboloid` $\frac{x^2}{a^2}+\frac{y^2}{b^2}=\frac{z}{c}$ up to `to` (a
+  negative `c` opens it downward); `hyperbolic-paraboloid`
+  $\frac{x^2}{a^2}-\frac{y^2}{b^2}=\frac{z}{c}$ over the ranges
+  `"x":[…],"y":[…]`; `hyperboloid-1`
+  $\frac{x^2}{a^2}+\frac{y^2}{b^2}-\frac{z^2}{c^2}=1$ and `hyperboloid-2`
+  $\frac{z^2}{c^2}-\frac{x^2}{a^2}-\frac{y^2}{b^2}=1,$ each from `from` to
+  `to`. With another `axis` the letters rotate: `"axis":"y"` makes the
+  one-sheeted hyperboloid $\frac{x^2}{a^2}-\frac{y^2}{b^2}+\frac{z^2}{c^2}=1.$
+  `from`/`to` are values of the axis variable itself, not distances from
+  `at`. Options: `fill` and `inside` (the tint of the side facing the viewer
+  and of the inside seen through an open end; `inside` is 0.1 darker by
+  default), `mesh: [n, m]` (n rulings or profiles around, m traces across;
+  `false` by default), `outline`, `opaque`. A quadric is an open surface: no
+  lid is drawn on a cylinder or a cone (a lid is a `circles` entry with
+  `fill`).
+- `surfaces` — `{ x, y, z, u: [from, to], v: [from, to] }`, three formulas
+  in `u` and `v` in the `functions` expression form (`vars` renames them);
+  `samples: [n, m]` is the tessellation (48 each by default; a ruled
+  direction needs only 2), `mesh: [n, m]`, `fill`, `inside`, `outline`,
+  `opaque`. Its outline — the curve where it turns away from the viewer — is
+  found on the formulas; its edges are drawn unless two coincide (a seam) or
+  one shrinks to a point (a pole). Use it for a cylinder on a curve
+  ($z=\sin x$), a torus, a graph $z=f(x,y)$.
+- `curves` — `{ x, y, z, from, to }` in `t` (`var` renames it), with
+  `dashed` (`true`, or spans in `t`), `arrows`, `orientation` as on a
+  `parametric` entry.
+- `circles` — `{ at, r, plane }` (`"xy"`, `"yz"`, `"xz"`), or
+  `{ at, r, normal }`, or the ellipse `{ at, u, v }` = at + u cos t + v sin t
+  (a trace $\frac{x^2}{4}+\frac{y^2}{9}=1$ at $z=2$ is
+  `{"at":[0,0,2],"u":[2,0,0],"v":[0,3,0]}`); `from`/`to` in degrees of $t$
+  (from the plane's first letter toward its second) draw an arc; `dashed`
+  (`true` or spans in degrees), `faint`, `arrows`, and `fill` for a disc.
+- `angles` — `{ at, from, to, r, label }`: the arc of radius `r` (figure
+  units) at the vertex `at`, from the direction `from` to the direction `to`,
+  in the plane the two span — exact, like every arc; `arrows` (`"end"` where
+  the art puts a head), `"rightAngle": true` for the square mark instead, and
+  the label just outside the arc's middle (italic unless `"italic": false`).
+- `texts` — `{ at, text, dx, dy, anchor, italic, bold, fontSize }`, as in a
+  graph but anchored at a point in space.
+
+A `label` is placed by the author: `labelOffset: [dx, dy]` (px, $y$ down)
+moves its anchor point from the object, the anchor following `dx` unless
+`labelAnchor` says `"start"`, `"middle"` or `"end"`; there is no placement
+pass in space, so render the figure and move what collides — the readability
+gate reads a `space` figure like any other. Labels are plain text (Greek and
+subscripts as the characters themselves, `"ρ"`, `"x₀"`); one label is all
+upright, all italic, or all bold, so a mixed $\mathbf v=\langle 2,4,1\rangle$
+is upright or two `texts`.
+
+*Hidden lines — one rule.* A stroke is hidden exactly where an opaque face
+lies between it and the viewer, and a face is opaque when it is filled (a
+polygon, a plane, a solid box, a disc, a quadric, a surface; `"opaque":
+false` makes one glass, `"fill": false, "opaque": true` an unshaded face that
+still hides). The engine finds the cut points on the stroke itself — in
+closed form against a quadric or a flat face, on the tessellation (to under a
+pixel) against a `surfaces` entry. What happens to the hidden stretch is the
+stroke's `hidden`: `"dashed"` (thin dashes; the default for axes, segments,
+vectors, lines, curves and circles, since that is how the art shows an axis
+inside a solid), `"omit"` (the default for a face's own outline, rims, mesh
+and edges, and for the edges of a solid box), or `"show"` (the default for
+angle marks, guides, and the edges of an unfilled box). The figure's own `"hidden"` changes the first
+default. Where the art differs — it dashes an axis the engine sees in front,
+or draws through a face — say so on that object: `dashed` spans by hand
+(which keep the hand's dash through a hidden stretch), or `"hidden":"show"`.
+Points and labels are never hidden. Tints are flat and painted back to front,
+a nearer face replacing a farther one's tint (they do not add up); two planes
+that cross are cut on their line of intersection. The source's colour
+gradients are not reproduced: one colour, `currentColor`, in both schemes.
+
+*It cannot draw:* perspective; a surface given only by an equation $F(x,y,z)=0$
+that is none of the quadrics (parametrize it as a `surfaces` entry); a
+quadric cut off by anything but planes across its axis (a paraboloid inside a
+box, a sphere with a wedge removed — use `surfaces` with the ranges that
+leave the piece); a solid region between two surfaces as one body (draw its
+faces); a label that turns with a face or hides behind one; gradient or
+lighted shading; a picture (a globe's continents, a satellite dish). Where two
+*curved* faces of different tints cross, the boundary between the tints is
+only as fine as the facets (planes against anything are exact). Report a case
+this leaves out rather than improvising one from `polylines`.
+
+Three complete figures — a point with its box and dimension labels, the
+cylinder $x^2+y^2=9$ on numbered axes with the hidden axis spans dashed by the
+engine, and spherical coordinates with their angle arcs:
+
+```
+{"ariaLabel":"…","unit":30,"projection":{"x":[223,0.73],"y":[0,0.96],"z":[90,1.05]},"axes":{"x":[0,3.7],"y":[0,7],"z":[0,4.1]},"boxes":[{"from":[0,0,0],"to":[2,4,2],"dashed":true,"omit":["*00","0*0","00*"]}],"segments":[{"from":[0,0,0],"to":[2,0,0],"width":"heavy"},{"from":[0,0,0],"to":[0,4,0],"width":"heavy"},{"from":[0,0,0],"to":[0,0,2],"width":"heavy"}],"points":[{"at":[2,4,2],"label":"(x, y, z)","labelOffset":[-8,-12],"labelAnchor":"end"}]}
+{"ariaLabel":"…","unit":26,"projection":{"x":[200,1],"y":[-20,1],"z":[90,1]},"axes":{"x":{"from":-6.6,"to":7,"tickStep":2,"tickLabels":true},"y":{"from":-6.6,"to":7,"tickStep":2,"tickLabels":true},"z":{"from":-8,"to":7}},"quadrics":[{"kind":"cylinder","r":3,"from":-7,"to":6}]}
+{"ariaLabel":"…","unit":40,"projection":{"x":[244,0.6],"y":[-4,1],"z":[90,1]},"axes":{"x":[0,5.6],"y":[0,8.7],"z":[0,7.9]},"segments":[{"from":[0,0,0],"to":[4.87,8.44,7.45],"width":"heavy","label":"ρ","italic":true,"labelOffset":[-6,-8]},{"from":[0,0,0],"to":[4.87,8.44,0],"dashed":true,"label":"r","italic":true,"labelOffset":[-4,18]},{"from":[4.87,8.44,0],"to":[4.87,8.44,7.45],"dashed":true,"label":"z","italic":true,"labelOffset":[10,4]}],"angles":[{"from":[0,0,1],"to":[4.87,8.44,7.45],"r":1.1,"label":"φ","arrows":"end"},{"from":[1,0,0],"to":[4.87,8.44,0],"r":2.2,"label":"θ","arrows":"end","labelOffset":[0,16]},{"at":[4.87,8.44,0],"from":[0,0,1],"to":[-4.87,-8.44,0],"r":0.45,"rightAngle":true}],"points":[{"at":[4.87,8.44,7.45],"label":"P(ρ, θ, φ)","labelOffset":[-4,-12],"labelAnchor":"start"}]}
+```
+
+A quadric with its mesh, a plane cut off by a box with the line it meets a
+second plane in, and a surface on formulas inside a numbered box frame:
+
+```
+{"ariaLabel":"…","unit":40,"projection":{"x":[199,0.8],"y":[-12,1],"z":[90,1]},"axes":{"x":[-3.6,3.6],"y":[-3.4,3.8],"z":[-4.2,4.4]},"quadrics":[{"kind":"hyperboloid-1","a":0.8,"b":0.8,"c":1,"from":-3.5,"to":3.5,"mesh":[28,14]}]}
+{"ariaLabel":"…","unit":14,"projection":{"x":[199,1],"y":[-20,1.07],"z":[90,1]},"axes":{"x":[-10,10],"y":[-10,9],"z":[-11.5,8.5]},"planes":[{"z":1,"within":{"x":[-5,9],"y":[-8,8],"z":[0,2]},"fill":0.2},{"x":2,"within":{"x":[0,4],"y":[-9,5],"z":[-9,9]},"fill":0.1}],"segments":[{"from":[2,-8,1],"to":[2,5,1]}]}
+{"ariaLabel":"…","unit":20,"projection":{"x":[-23,1],"y":[53,2.04],"z":[90,4.3]},"boxes":[{"from":[-5,-2,-1],"to":[5,2,1],"hidden":"dashed","ticks":[{"edge":"*00","step":2,"from":-4,"to":4,"along":"-y","label":"x"},{"edge":"1*0","step":1,"along":"x","label":"y"},{"edge":"00*","step":0.5,"along":"-x","label":"z"}]}],"surfaces":[{"x":"u","y":"v","z":"sin(u)","u":[-5,5],"v":[-2,2],"samples":[96,4],"mesh":[40,8],"inside":0.22}]}
+```
+
+A panel of ordinary axes beside a figure in space (a surface and its traces)
+is its own `kind="graph"` figure, as every multi-panel figure is. The gates
+read a `space` spec as they read the others: the lint builds it, the
+readability gate checks every label against every stroke (mesh hairlines and
+tints are background), the regression snapshot renders it, and
+`render-page-figures` and `render-figure.mjs space '…'` print it. The
+`figure-hand-ticks` and `figure-axis-letter` lints do not apply (they read a
+graph's own axes), and a mesh or tint is never an obstacle. Tests:
+`tools/figures/space-figure.test.mjs`.
+
 **Curves with no primitive are sampled from their exact equation into
 `polylines`, and `polylines` are NOT clipped to the grid.** That is now for
 a curve with neither form above: a $y=f(x)$ is a `functions` entry, and a
@@ -1076,6 +1281,121 @@ Recreated graphs and diagrams still require visual comparison with the PDF.
 Check geometry, labels, axes, endpoints, direction, and dark-mode contrast; a
 valid accessible SVG can still be mathematically wrong.
 
+### Vectors
+
+A vector is graded per component, before any other reading *(December 22,
+2026, for Calculus Volume 3; `vectorVerdict` in `check-answer.mjs`)*.
+
+- **What is a vector.** A key written as ONE bracketed list of two or more
+  members — `\langle 3,-4\rangle`, `\langle 2t,3t^2,e^{t}\rangle` — and any key
+  under `component-form` or `unit-vector-form`, which is how `3i-4j+2k` is
+  declared one. Every other key grades as it always did: a bare `6i-5j` with
+  neither token is Precalculus §8.8's complex-arithmetic key.
+- **The brackets, in every spelling.** `\langle…\rangle`,
+  `\left\langle…\right\rangle`, `\left<…\right>`, the unicode `⟨ ⟩` and `〈 〉`,
+  and the `<3,-4>` a learner types: MathLive emits the `<` and `>` keys as
+  themselves (`\lt`/`\gt` are read too). On the virtual keyboard `\langle`
+  and `\rangle` are long-press variants of the `(` and `)` keys, and the
+  inline shortcuts `(:` and `:)` type them. The reading applies only when the
+  whole answer, after a label, is one bracketed list — `2<x<5` and `x<3`
+  stay inequalities.
+- **A label is stripped** from a response and from a key: `\mathbf{u}=`,
+  `\text{u}=`, `\vec{u}=`, `u=`, `\overrightarrow{PQ}=`, `\mathbf{r}(t)=`,
+  `\mathbf{r}'(t)=`, `\mathbf{F}_1=`. So is a compound label, anything before
+  ONE `=` that is no vector itself (no bracketed list, no i, j, k term):
+  `a+b=\langle3,4\rangle`, `2a=<4,2>`, `PQ=…`, `u\times v=…`,
+  `\text{proj}_u v=…`, `(r\cdot p)q=…`. Two `=`, or a left side that is a
+  vector expression, grade as before (invalid or `incorrect`).
+- **A zero component is `0` in any notation.** Under `scientific-notation` a
+  component the key writes as a bare `0` is not held to the token, so
+  `\langle 0,0,4.8\times10^{-15}\rangle` passes its own key; only a vector's
+  component is read so (a scalar `0` under the token is still `form`).
+- **Both writings answer a vector key.** `3i-4j+2k` is `\langle 3,-4,2\rangle`
+  in every spelling of the unit vectors (`\mathbf{i}`, `\hat{\imath}`,
+  `\hat{i}`, `\vec{i}`, `\hat{\mathbf{i}}`), in any order, a missing one
+  reading as a zero component (`3i+2k` is `\langle 3,0,2\rangle`), and one
+  fraction over a number is the vector itself (`\frac{3i-4j}{5}`).
+  `component-form` and `unit-vector-form` hold the response to one writing;
+  the other, with the right components, is `form`. A letter the key's own
+  components use (`\langle k,2k\rangle`) is a variable, not a unit vector.
+- **The dimension is part of the answer.** A two-component key never equals
+  a three-component response: `\langle 3,-4,0\rangle` and `3i-4j+0k` are
+  `incorrect` for `\langle 3,-4\rangle`. (`3i-4j` for `\langle 3,-4,0\rangle`
+  is correct: the missing $\mathbf{k}$ is the zero.) An i, j, k key that
+  writes no $\mathbf{k}$ is a two-component vector.
+- **Parentheses are a point.** `(3,-4)` for a vector key, and a bracketed
+  list for a point key `(3,-4)`, are `form` when every component matches
+  (each with its own sentence), `incorrect` otherwise.
+- **No vector arithmetic.** A sum or difference of bracketed lists, a letter
+  scalar, or two lists (`2\langle 4,-3\rangle-\langle 2,-1\rangle`,
+  `\langle1,2\rangle+t\langle3,4\rangle`, `t\langle3,4\rangle`) is
+  `incorrect` against a vector key — typed with `<`/`>` it is invalid — so
+  "compute $2\mathbf{u}-\mathbf{v}$" is not passable by retyping it. With
+  i, j, k, a combination left unfinished is `form`: a unit vector inside
+  parentheses (`2(4i-3j)-(2i-j)`, `t(3i+4j)`) or named more than once
+  (`8i-6j-2i+j`). A coefficient in parentheses is not that
+  (`(-3+7t)i+(5-12t)j`).
+- **Letter-free scalars times or over ONE vector are that vector**, one
+  scalar or several (`10\frac{\langle7,-1,3\rangle}{\sqrt{59}}`,
+  `10\cdot\frac{1}{\sqrt{59}}(7i-j+3k)`), in both writings: `\frac{1}{\sqrt2}\langle1,1\rangle`, `\frac{\langle3,-4\rangle}{5}`,
+  `-\langle3,-4\rangle`, `\frac15(3i-4j)`, `\frac{3i-4j}{5}` — each scalar a
+  number, fraction, or radical with no letter. Each component is then read
+  AS TYPED, the product or quotient not yet worked (`\frac15\cdot3`): with no
+  form, and under `exact`, it is `correct`; under a number's form (`decimal`,
+  `decimal-or-fraction`, `lowest-terms`) or `simplified-radical` it is `form`.
+  (On an i, j, k key the whole-writing tokens read the writing as before, so
+  `\frac{3i-4j}{5}` passes `expanded no-like-terms`.)
+- **Every other token is a per-component form**, as on a tuple: a bracketed
+  response is held to it member by member (`\langle\frac{6}{10},-\frac45\rangle`
+  is `form` under `lowest-terms`), and so are the written coefficients of an
+  i, j, k response to a bracketed key (`\frac{6}{10}i-\frac45j`,
+  `\frac{6i-8j}{10}`). A component graded alone behaves as a scalar item
+  does, so a letter typed for a number component is `form` ("still has a
+  letter in it"). An i, j, k key keeps the whole-writing reading of its
+  tokens, except a token whose shape is one number (`decimal`, `fraction`,
+  `lowest-terms`, `decimal-or-fraction`, `scientific-notation`,
+  `denominator:<n>`, …), which reads each coefficient: `2i+2j` and `-19.6k`
+  pass `unit-vector-form decimal`. **An i, j, k key with neither vector token
+  is not a vector**: `-2j-4k` refuses `\langle 0,-2,-4\rangle` as invalid and
+  `-19.6k` under `decimal` alone refuses itself — key it in brackets (both
+  writings are then taken) or add the token.
+- **Typing a fraction inside the brackets** meets MathLive's usual
+  behaviour: after `/` the denominator takes everything typed until the
+  right-arrow key, the comma and the closing bracket included (`<1/2,3>`
+  typed straight through is `<\frac{1}{2,3>}`, invalid) — as it does inside
+  a point's parentheses.
+
+### A point typed with its letter
+
+Against a key that is a point — one parenthesized pair or triple — ONE
+capital letter, optionally subscripted, directly before the tuple or before
+`=` and the tuple is a label: `Q(0,2)`, `D(6,1)`, `P_1(1,2,3)`, `Q=(0,2)` are
+graded as the tuple *(December 22, 2026; `letteredPoint`)*. Before, `Q(0,2)`
+was `incorrect` and `D(6,1)` was `form` with the derivative's sentence, wrong
+coordinates included. A key that is a LIST of points, ordered or
+`answerMode="unordered"`, reads each member so, some lettered or all:
+`A(5,0,0),B(0,4,0),C(0,0,2)`. Two letters (`PQ(0,2)`), a lower-case `f(2)`,
+and every key that is not a point or a list of points grade as before.
+
+### A line in space written as equations
+
+A key that is a chain or a list of equations, every side linear in $x$, $y$,
+$z$ with $z$ among them, whose links have rank 2 — a line's symmetric
+equations, `\frac{x+3}{7}=\frac{y-5}{-12}=\frac{z-9}{-7}`, or
+`\frac{x-1}{1}=\frac{z-6}{-1},y=4` where a direction number is zero — is
+compared as the line *(December 22, 2026; `lineVerdict`)*. Key and response
+are each read as the linear equations their links give, and the response is
+`correct` when it too has rank 2 and the two together still have rank 2. So
+another point of the line, the direction scaled or negated, the links in
+another order, `-\frac{y-5}{12}`, `\frac{5-y}{12}`, and `x-1=6-z,y=4` are all
+taken; a wrong point or direction, one link missing (a plane), a third
+independent equation (a point), and the parametric equations in $t$ are
+`incorrect`, and so is a response with no `=` in it (`1,5` for `y=1,z=5`:
+bare values are not equations of a line). It applies with no `answerForm`
+and no `answerMode` only (`isLineKey`); a response of equations that are not
+linear in $x$, $y$, $z$, and every other key — a parametric key, one plane,
+a system's solution — grade as before.
+
 ### Notation the grader cannot take yet
 
 The Compute Engine's LaTeX reader sets these limits; each was confirmed
@@ -1085,11 +1405,11 @@ or extend `preprocess()` first and add the test with it.
 
 | Notation | Where it would arise | What happens |
 | --- | --- | --- |
-| `\langle a,b\rangle` | vector component form | parses invalid |
+| `\langle a,b\rangle` | vector component form | **taken** *(December 22, 2026)*: one bracketed list of two or more members is a vector, graded per component before the engine sees it — see [Vectors](#vectors). Brackets anywhere else (a sum or multiple of lists, a bracket inside an expression) are still unreadable: `incorrect` against a vector key, invalid against any other |
 | `\binom{n}{k}` | binomial theorem | parses invalid |
 | `\lim_{x\to0^+}` | one-sided limits | parses invalid |
 | `{}_nP_r`, `{}_nC_r` | permutations, combinations | parses as a nonsense product; caught by the nonsense-parse guard in `verify-section` |
-| `2(4i-3j)-(2i-j)` (an unsimplified vector combination) | vectors (Precalculus §8.8) | `i` is the engine's imaginary unit and its complex arithmetic is wrong (see `tools/verify/verify-answers.mjs` `hasComplexDivision`), so a parenthesized combination grades `incorrect` against its keyed result. The distributed spelling (`8i-6j-2i+j`) and the simplified result grade correct — key vector results as bare $ai+bj$. Folding `i`/`j` into basis symbols would make every "compute $2\mathbf{u}-\mathbf{v}$" item passable by retyping its prompt, so it would need a form token on each of those keys |
+| `2(4i-3j)-(2i-j)` (an unsimplified vector combination) | vectors (Precalculus §8.8) | `i` is the engine's imaginary unit and its complex arithmetic is wrong (see `tools/verify/verify-answers.mjs` `hasComplexDivision`), so a parenthesized combination grades `incorrect` against its keyed result. The distributed spelling (`8i-6j-2i+j`) and the simplified result grade correct — key vector results as bare $ai+bj$. Those keys carry neither vector token and grade exactly so. A key that IS a vector — bracketed, or under `unit-vector-form`/`component-form` — reads i, j, k as the standard unit vectors by its own arithmetic, and refuses the parenthesized combination deliberately, as `form` ([Vectors](#vectors)) |
 | `D`, `N` as variables | `D` for distance, `N` for a count | reserved by the engine as the derivative and numeric-evaluation operators; any answer using them is ungradeable. Rename the variable (`d`, `n`). |
 | `x'`, `x^{\prime}` (a primed variable) | rotated axes (Precalculus §10.4) | **taken**, by folding: `preprocess()` rewrites every spelling of a primed letter — `x'`, MathLive's `x^{\prime}` / `x^{\doubleprime}` / `x^{\prime2}`, `\theta'` — onto one subscripted symbol (`x_{p}`, `x_{pp}`) on both sides, so a primed answer grades on value and shape. A genuine `f'(x)` derivative is folded too (the symbol $f_p$ applied to $x$), so derivative answers key the resulting expression. A learner's written label is stripped before grading the way `f(x)=` is: `f'(x)=2x+3`, `f^{\prime}\left(x\right)=2x+3`, `f'(3)=6`, `f(2)=5` (a numeral argument is a label, never the output $y$), and `\frac{dy}{dx}=2x+3` all grade on the value that follows |
 | `\ln^5(2)`, `\ln^2x`, `\ln^2\left|x\right|`, `\log_b^2x` (a power of a logarithm) | integrals and derivatives of logarithms (Calculus) | **taken**: `preprocess()` reads a logarithm to a positive whole power as the power of the logarithm (`\left(\ln(2)\right)^{5}`) in a response, a key, and an `accept` member. `\ln(x)^2` was already $(\ln x)^2$. `\ln^{-1}(x)` stays invalid, never a silent reciprocal |
@@ -1287,7 +1607,13 @@ Each explains a lint error or a grader behavior an author will still meet:
   `-k\pi` ($k$ ranges over every integer; `2k\pi` for `k\pi` stays
   `incorrect`), and a degree family key declares no `degrees`.
 - **`\mathbf{i}`, `\mathbf{j}` (also `\boldsymbol`, `\bm`) around one letter read
-  as the plain letter**, so a bold basis vector grades like `i` and `j`.
+  as the plain letter**, so a bold basis vector grades like `i` and `j`. Beside
+  a vector key every spelling is read ([Vectors](#vectors)).
+- **Phi is one letter in every spelling.** `\phi` (what MathLive's "phi"
+  types), `ϕ`, and `φ` are read as `\varphi`, in a key, a response, and a
+  label (`\phi=\frac{\pi}{3}`), so a page prints the book's `\varphi` and
+  `\rho\cos\phi=6` is the key `\rho\cos\varphi=6` *(Calculus Volume 3
+  Section 2.7, December 22, 2026)*.
 - **Epsilon is one letter in every spelling.** `\epsilon` (what MathLive's
   "epsilon" shortcut types), `ε`, and `ϵ` are read as `\varepsilon`, and a
   typed `δ` and `∞` as `\delta` and `\infty`, so a key written

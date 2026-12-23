@@ -19,10 +19,10 @@ import { parseSortbinsConfig } from '../../assets/js/lib/text/check-sortbins.mjs
 // The real figure builders, so every authored apfigure spec is proven to
 // build at lint time — the browser can then only ever be handed a spec the
 // engine has already accepted.
-import { buildFigure, buildGraph, buildNumberLine } from '../../assets/js/lib/math/graph-core.mjs';
+import { buildFigure, buildGraph, buildNumberLine, buildSpace } from '../../assets/js/lib/math/graph-core.mjs';
 
 const APFIGURE_BUILDERS = Object.freeze({
-  graph: buildGraph, numberline: buildNumberLine, figure: buildFigure,
+  graph: buildGraph, numberline: buildNumberLine, figure: buildFigure, space: buildSpace,
 });
 
 /**
@@ -244,7 +244,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
   const errors = [];
   const kind = kindFromParam ?? spec.kind ?? 'graph';
   if (!APFIGURE_BUILDERS[kind]) {
-    return [`kind must be graph, numberline, or figure — got ${JSON.stringify(kind)}`];
+    return [`kind must be graph, numberline, figure, or space — got ${JSON.stringify(kind)}`];
   }
   if (!String(spec.ariaLabel || '').trim()) {
     errors.push("spec needs a non-empty ariaLabel — it is the figure's accessible name");
@@ -278,7 +278,7 @@ function figureSpecErrors(rawJson, kindFromParam) {
 // value exactly the way a learner's submission would be graded.
 import {
   acceptedKeys, ANSWER_FORM_TOKENS, ce, checkAnswer, checkFormAsGraded, constantKeyProblem, differentialKeyProblem, measuredKeyProblem, parseAnswerForm, preprocess, readingKeyProblem, solutionKeyProblem, stemValueProblem,
-  splitTopLevelCommas, stripGroupingCommas,
+  splitTopLevelCommas, stripGroupingCommas, vectorKeyComponents, isLineKey,
 } from '../../assets/js/lib/math/check-answer.mjs';
 // The shared content primitives: one shortcode grammar, one math-span escape
 // strategy, and one set of HTML readers, so this lint and the verifiers can
@@ -2974,7 +2974,14 @@ export function lintHugo(src, filename = '', options = {}) {
     // ---- comma-list answers: the ordered/unordered choice must be deliberate.
     // The grader's default is positional, so a bare list is only fair when the
     // question prescribes the order; a solution set never has one.
-    const answerParts = splitTopLevelCommas(params.answer || '');
+    // A vector key's commas part its components (the grader's vectorVerdict):
+    // `\langle 3,-4\rangle` is one answer, with the order a vector has.
+    // A line in space written as equations (`y=1,z=5`; symmetric equations
+    // with a zero direction number) is one answer too: the grader compares
+    // the line (lineVerdict), and only under no mode and no form.
+    const lineKey = isLineKey(params.answer, params.answerForm, params.answerMode);
+    const answerParts = lineKey || vectorKeyComponents(params.answer || '', params.answerForm) ? [params.answer]
+      : splitTopLevelCommas(params.answer || '');
     if (answerParts.length > 1 && params.answerMode !== 'unordered') {
       if (splitTopLevelCommas(stripGroupingCommas(params.answer)).length === 1) {
         err(index, `${where}: answer ${JSON.stringify(params.answer)} reads as ONE digit-grouped number, not a list — write the scalar without commas (answerDisplay can show the grouped form) or add answerMode="unordered" for a true list`);
@@ -3228,7 +3235,7 @@ export function lintHugo(src, filename = '', options = {}) {
     // and a rule that guessed which prompts are hazards from their wording
     // would miss the next word problem phrased like a rounding ask (Derek,
     // October 4, 2026).
-    const unworked = unworkedKey(params.answer || '');
+    const unworked = isLineKey(params.answer, params.answerForm, params.answerMode) ? null : unworkedKey(params.answer || '');
     if (unworked !== null) {
       let verdict;
       try {

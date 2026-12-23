@@ -327,6 +327,10 @@ import { fitTextBox, measureTextWidth } from './text-metrics.mjs'
 import { figureNodes, svgAttrName } from './figure-svg.mjs'
 import { compileFieldExpression, compileFunctionExpression, compileNumber, compileParameterExpression, sampleFunction, sampleParametric, traceSolution } from './slope-field.mjs'
 
+// Figures in three dimensions are their own module; every tool that reads
+// the builders from here finds this one beside them.
+export { buildSpace } from './space-figure.mjs'
+
 const FONT = 13
 
 /** t-interval (within [0,1]) where segment a→b passes through box bb, or null */
